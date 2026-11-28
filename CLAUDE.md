@@ -81,11 +81,14 @@ touching before you change a formula.
   Not all of it scores the same way. `cba-scoring.ts` implements a different
   rule, from `docs/automated-cba/SKILL.md`: three factors rather than five, a
   depth attenuation of `0.5^(d-1)` that nothing else has, an unargued
-  importance of 1.0 where the static site reads 0.5, and no uniqueness
-  multiplier at all. `applyArgumentDeduplication`, the defence it has instead
-  of that multiplier, is exported and called by nothing: 57 lines, one
-  reference in the whole repository, its own definition. Wiring it in would
-  move published numbers, so it is a decision rather than a fix.
+  importance of 1.0 where the static site reads 0.5. It does now share the
+  uniqueness multiplier: `recalculateCBA` runs `dedupeEstimateArguments` on every
+  estimate before scoring, so the weaker of two overlapping sibling arguments
+  (same side, any depth) has its `uniquenessScore` lowered to the share it does
+  not repeat, and a point made three ways counts about once. Pro and con are
+  never compared with each other, and impact-level de-duplication still runs
+  separately afterwards. The two published CBAs have no overlapping arguments,
+  so wiring it in moved none of their numbers.
   `tests/unit/core/scoring/cba-scoring.test.ts` pins each of those differences
   so that reconciling the two engines has to be deliberate.
 - **`src/lib/ise-pages/` is a proposed successor, not yet wired.** No route or
@@ -112,12 +115,12 @@ touching before you change a formula.
   of this is ever wired to a page, it needs a page arguing it like every other
   factor. Nothing imports the scoring half today.
 
-  Two of its files do not parse: `main.py` (line 137, a `FastAPI(...)` call cut off
-  mid-argument and followed by imports) and `services.py` (line 785, a `return`
-  followed by orphaned keyword arguments). Both look like a botched merge rather
-  than unfinished work, both have been in this state since the directory landed,
-  and nothing imports either, which is why nothing noticed. The missing lines are
-  gone, so this is a restore-or-delete decision and not a fix.
+  Every Python file in it parses (`python3 -m py_compile src/core/ai/*.py`). The
+  topic-overlap web server that did not (`main.py`, `services.py`, and the
+  `demo.py`/`demo_data.py` scripts that imported them and a `database` module
+  that was never in this directory) was deleted in November 2026: no version in
+  history parsed and the missing lines existed nowhere else. Its models survive in
+  `_archive/legacy-root/`.
 
 Adding a sixth is the wrong move. If the page/edge model wins, migrate
 `src/core/scoring/` onto it and delete the loser; if it doesn't, delete
@@ -174,8 +177,8 @@ the current one and comparing them on real pages over replacing a rule unseen.
 
 ### Open decisions, for the owner rather than for a session
 
-Six things are unresolved. Most are calls somebody has to make rather than bugs; the one about files that do
-not parse is a defect whose fix requires knowing what the code was meant to say.
+Four things are unresolved, all calls about scoring or content rather than bugs. (Argument-level CBA
+de-duplication and the unparseable `src/core/ai` files were resolved in November 2026; see the sections above.)
 
 1. **The two engines still disagree about volume.** `src/core/scoring/scoring-engine.ts` scores `A / (A + D)`
    over argument strengths; `tools/static-site/` scores rows signed and now prints the owner's starting rule
@@ -186,15 +189,7 @@ not parse is a defect whose fix requires knowing what the code was meant to say.
    the premise it supports changes what the argument says, so it is an editorial act, not a refactor.
 3. **Every cost and benefit is a point estimate.** `mag_low` and `mag_high` exist and are empty, and every
    belief page says so. Filling them is the owner's estimate to make, not a session's.
-4. **`applyArgumentDeduplication` in `cba-scoring.ts` is exported and called by nothing.** The CBA engine
-   applies impact-level de-duplication in `recalculateCBA` and never the argument-level kind, so a point made
-   three ways in one argument tree counts three times. Wire it in, or delete it and say the defence is
-   impact-level only. Either changes what `/cba` publishes, which is why it is here rather than done.
-5. **`src/core/ai/main.py` and `services.py` do not parse.** Nothing imports either, so nothing fails; the
-   missing lines are gone, so restoring them means writing them. Delete the two files, restore them from
-   whatever they were pasted out of, or leave them and accept that `src/core/ai/` cannot be run as a whole.
-   Any of the three is fine; the current state is the one that reads as working code and is not.
-6. **The load-bearing cap treats "unargued" as 0.50 and lets it cap.** That is conservative and correct as
+4. **The load-bearing cap treats "unargued" as 0.50 and lets it cap.** That is conservative and correct as
    probability, and with the unargued-row rule it is what holds most beliefs at 0.50. The owner's direction on
    volume points toward counting contributions from the start; changing the argued rule is still a rule change,
    with a conformance diff to review, and waits on the comparison above.
@@ -254,7 +249,7 @@ propose-a-belief form (also on the home and topic pages), each a plain GET to a 
 one line on the page (a link that opens the form as a popover, so no table is followed by a box of empty fields), and
 `contribute.js` checks what is typed against `data/claims_index.json` (written by `build()` from the full tables, drafts
 included) so a duplicate becomes a vote for the claim already there; `intake.py` does the same check on the issue and
-records a vote in `content/votes.csv` or opens a pull request. A proposed belief has no row pointing at it to carry an `added_by`, so intake records who proposed it in `content/proposals.csv` (beside `votes.csv`, never in `pages`, which names no author on purpose), and `contributors.html` counts Beliefs started from it, the maintainer's line taking every belief the table names nobody for. Every login that proposes a belief, adds a row (its `added_by`) or votes gets a page at `u/<login>.html`, and `content/users.csv` with `user_links.csv` give a person a profile; the one marked maintainer (the owner, Mike Laub) is credited in every page footer and citation. No scorer reads any of it. A vote never moves a score: the page shows the counts on the
+records a vote in `content/votes.csv` or opens a pull request. A proposed belief has no row pointing at it to carry an `added_by`, so intake records who proposed it in `content/proposals.csv` (beside `votes.csv`, never in `pages`, which names no author on purpose), and `contributors.html` counts Beliefs started from it, the maintainer's line taking every belief the table names nobody for; the belief's page names the proposer and the exports carry it as `proposal`. A belief or row recorded as added by `anonymous` counts for nobody. Every login that proposes a belief, adds a row (its `added_by`) or votes gets a page at `u/<login>.html`, and `content/users.csv` with `user_links.csv` give a person a profile; the one marked maintainer (the owner, Mike Laub) is credited in every page footer and citation. No scorer reads any of it. A vote never moves a score: the page shows the counts on the
 heading line after the score badge, and a home card ranks the gap between the vote share and the truth score only once
 anyone has voted. Reader-facing pages use plain words;
 `test_render.py::TestThePagesSpeakPlainly` fails the build on engine words like "corpus" anywhere but the

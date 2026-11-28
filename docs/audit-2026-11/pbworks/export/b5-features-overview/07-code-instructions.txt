@@ -1,5 +1,4 @@
 DRIVE FILE: Code Instructions.html 1iqRJ8X44vIDFo-vxjk2n56CK7gkgqd0g 2026-03-12T03:23:25Z
-<!-- page=Code Instructions --> <!-- time=1764435694 --> <!-- name=Mike -->
 (Text as returned by read_file_content, tags stripped. The reader's text ends inside the Similar Beliefs table.)
 
 Belief: Instructions for Programmers: Argument Extraction, Decomposition, and Scoring

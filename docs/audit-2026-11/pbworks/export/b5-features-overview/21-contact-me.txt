@@ -1,5 +1,4 @@
 DRIVE FILE: Contact Me.html 1EflmDOnfnTSn5rR4FvgkcuNCuvmj8XDw 2026-03-12T02:50:53Z
-<!-- page=Contact Me --> <!-- time=1772503362 --> <!-- name=Mike -->
 (Text as returned by read_file_content, tags stripped. Topic template; boilerplate identical to 13-debate-reform.txt is abbreviated, page-specific cells kept. The Definition is cut off mid-word in the export.)
 
 Home > Topics > Idea Stock Exchange > Contact Me

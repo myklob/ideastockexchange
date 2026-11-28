@@ -1,5 +1,4 @@
 DRIVE FILE: Candidate Evaluation.html 1DHKRU0_Kr_w7j3cy879Y1S1Bewmxhcwb 2026-03-12T03:23:15Z
-<!-- page=Candidate Evaluation --> <!-- time=1772334369 --> <!-- name=Mike -->
 (Text as returned by read_file_content, tags stripped. The reader's text ends inside the Similar Beliefs table.)
 
 Belief: Candidate Evaluation Template
