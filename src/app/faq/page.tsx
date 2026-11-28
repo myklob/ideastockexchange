@@ -541,17 +541,6 @@ export default function FAQPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <header className="bg-white border-b">
-        <div className="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
-          <h1 className="text-2xl font-bold text-blue-900">Idea Stock Exchange</h1>
-          <nav className="flex gap-6 text-sm">
-            <Link href="/" className="text-blue-600 hover:text-blue-800">Home</Link>
-            <Link href="/debate-topics" className="text-blue-600 hover:text-blue-800">Debate Topics</Link>
-            <Link href="/beliefs" className="text-blue-600 hover:text-blue-800">Beliefs</Link>
-            <Link href="/faq" className="text-blue-600 hover:text-blue-800 font-semibold">FAQ</Link>
-          </nav>
-        </div>
-      </header>
 
       <main className="max-w-5xl mx-auto px-4 py-10">
         <div className="mb-8">
@@ -674,9 +663,6 @@ export default function FAQPage() {
         </div>
       </main>
 
-      <footer className="border-t border-gray-200 mt-16 py-8 text-center text-sm text-gray-500">
-        <Link href="/" className="text-blue-600 hover:underline">← Back to Home</Link>
-      </footer>
     </div>
   );
 }
