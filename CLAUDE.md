@@ -112,12 +112,11 @@ touching before you change a formula.
   of this is ever wired to a page, it needs a page arguing it like every other
   factor. Nothing imports the scoring half today.
 
-  Two of its files do not parse: `main.py` (line 137, a `FastAPI(...)` call cut off
-  mid-argument and followed by imports) and `services.py` (line 785, a `return`
-  followed by orphaned keyword arguments). Both look like a botched merge rather
-  than unfinished work, both have been in this state since the directory landed,
-  and nothing imports either, which is why nothing noticed. The missing lines are
-  gone, so this is a restore-or-delete decision and not a fix.
+  Its FastAPI topic-overlap server (`main.py`, `services.py`, `demo.py`,
+  `demo_data.py`) was deleted in November 2026: `main.py` and `services.py` had
+  not parsed since the directory landed (a botched merge, the missing lines gone),
+  and the two demos could only run through them. Nothing else imported any of the
+  four. The CLI (`cli.py`, `__main__.py`) and the generators are untouched.
 
 Adding a sixth is the wrong move. If the page/edge model wins, migrate
 `src/core/scoring/` onto it and delete the loser; if it doesn't, delete
@@ -174,8 +173,7 @@ the current one and comparing them on real pages over replacing a rule unseen.
 
 ### Open decisions, for the owner rather than for a session
 
-Six things are unresolved. Most are calls somebody has to make rather than bugs; the one about files that do
-not parse is a defect whose fix requires knowing what the code was meant to say.
+Five things are unresolved. They are calls somebody has to make rather than bugs.
 
 1. **The two engines still disagree about volume.** `src/core/scoring/scoring-engine.ts` scores `A / (A + D)`
    over argument strengths; `tools/static-site/` scores rows signed and now prints the owner's starting rule
@@ -190,10 +188,8 @@ not parse is a defect whose fix requires knowing what the code was meant to say.
    applies impact-level de-duplication in `recalculateCBA` and never the argument-level kind, so a point made
    three ways in one argument tree counts three times. Wire it in, or delete it and say the defence is
    impact-level only. Either changes what `/cba` publishes, which is why it is here rather than done.
-5. **`src/core/ai/main.py` and `services.py` do not parse.** Nothing imports either, so nothing fails; the
-   missing lines are gone, so restoring them means writing them. Delete the two files, restore them from
-   whatever they were pasted out of, or leave them and accept that `src/core/ai/` cannot be run as a whole.
-   Any of the three is fine; the current state is the one that reads as working code and is not.
+5. **Resolved November 2026:** the unparseable `src/core/ai/main.py` and `services.py`, and the two demos that
+   could only run through them, were deleted.
 6. **The load-bearing cap treats "unargued" as 0.50 and lets it cap.** That is conservative and correct as
    probability, and with the unargued-row rule it is what holds most beliefs at 0.50. The owner's direction on
    volume points toward counting contributions from the start; changing the argued rule is still a rule change,
