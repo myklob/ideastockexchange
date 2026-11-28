@@ -1,0 +1,3 @@
+NOT IN EXPORT: LinkageStrengthAnalysisTemplate
+Searched Drive (2026-11-22): title = 'LinkageStrengthAnalysisTemplate.html'; title contains 'LinkageStrength'; title contains 'Linkage Strength'; title contains 'Template' and mimeType = 'text/html'. No copy of this page; nearest hits are Strength of Linkages.html and unrelated spreadsheets.
+Audited instead: the crawled live page, SCRATCH/pb/b2-linkage-importance-evidence/04-linkagestrengthanalysistemplate.txt (http://myclob.pbworks.com/w/page/163966659/LinkageStrengthAnalysisTemplate).

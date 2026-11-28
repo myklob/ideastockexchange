@@ -1,0 +1,20 @@
+DRIVE FILE: strong to weak.html 1wAkjroRq9_tFw6pTs1CFMkBM5ypEtzZh 2026-03-12T03:34:58Z
+(page time stamp 1772207094 = 2026-02-27, name=Mike.) The text the Drive reader returned ends inside the Similar Beliefs table.
+Shape: the current belief template, empty except the two argument rows. HTML stripped.
+
+H1: Belief: The Strong-to-Weak Spectrum: Separating Valid Concerns from Extreme Claims
+Meta box: Topic: [Category] | Topic IDs: Dewey: [Number] | Belief Positivity Towards Topic: [Scale -100% to +100%] | Each section builds a complete analysis from multiple angles. View the full technical documentation on GitHub.
+Argument Trees: "Each reason is a belief with its own page. Scoring is recursive based on truth, linkage, and importance."
+Top Scoring Reasons to Agree (Argument Score | Linkage Score | Impact):
+  Positive <-> Negative What side are you on? Direction of the claim relative to the topic. Pro vs. con. Support vs. oppose. | (blank) | (blank) | (blank)
+  Total Pro:
+Top Scoring Reasons to Disagree (Argument Score | Linkage Score | Impact):
+  Strong <-> Weak How much are you claiming? Intensity of the claim. How much it asserts, and therefore how much evidence it requires to be defensible. | (blank) | (blank) | (blank)
+  Total Con:
+Evidence: "All claims need evidence to support them, and all evidence is evaluated for its truth, quality and relevance." Top Supporting Evidence (ID) / Top Weakening Evidence (ID): Evidence Score | Linkage Score | Type (T1) | Contributing Amount; empty.
+Objective Criteria: If True, Value Supporters / If False, Value Opponents; Advertised / Actual; empty.
+Core Values Conflict: Supporters & Their Interests | Opponents & Their Interests | Shared Interests | Conflicting Interests; empty.
+Conflict Resolution Framework: Required to Accept | Required to Reject | Potential Benefits (Improvements created, Who gains, Positive externalities) | Potential Costs (Problems created, Who loses, Negative externalities). Best Compromise or Solution | Obstacles for Supporters | Obstacles for Opponents. Biases for Supporters / Opponents (Confirmation bias? Motivated reasoning? Availability heuristic?).
+Media Resources: Supporting / Opposing, each Books, Articles, Podcasts, Movies, Songs; empty.
+General to Specific / Upstream Support & Downstream Dependencies: "To understand any belief well, we must see where it fits in the larger map of ideas. Most beliefs are part of a chain, from abstract values to specific claims. Organizing them this way helps us avoid repeating debates, trace disagreements to their root, and build more efficient systems for evaluating ideas." Most General (Upstream) Beliefs That Support / Oppose This; More Specific (Downstream) Beliefs That Support / Oppose This.
+Similar Beliefs (Extreme & Moderate Versions): More Extreme Versions | More Moderate Versions: 1. 2. (text ends here)

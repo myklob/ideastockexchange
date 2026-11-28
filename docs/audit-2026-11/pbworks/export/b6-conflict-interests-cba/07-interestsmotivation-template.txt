@@ -1,0 +1,9 @@
+DRIVE FILE: InterestsMotivation Template.html 10VWB0OBHC5Wejep8vIjxbypT-9uqQLHF 2026-03-12T03:25:51Z
+<!-- page=InterestsMotivation Template --> <!-- time=1735774911 --> <!-- name=Mike -->
+(Text as returned by read_file_content, tags stripped. The reader's text ends inside the Similar Beliefs table.)
+
+Belief: InterestsMotivation Template
+Topic: [Category]   Topic IDs: Dewey: [Number]   Belief Positivity Towards Topic: [Scale -100% to +100%]
+
+The body is word for word the blank belief template saved as 01-cost-benefit-analysis.txt in this folder: Argument Trees (Top Scoring Reasons to Agree / Disagree with Argument Score, Linkage Score, Impact, Total Pro / Total Con); Evidence (Top Supporting / Weakening Evidence (ID), Evidence Score, Linkage Score, Type T1, Contributing Amount); Objective Criteria (If True - Value Supporters / If False - Value Opponents, Advertised and Actual); Core Values Conflict (Supporters & Their Interests, Opponents & Their Interests, Shared Interests, Conflicting Interests); Conflict Resolution Framework (Required to Accept, Required to Reject, Potential Benefits "Improvements created / Who gains / Positive externalities", Potential Costs "Problems created / Who loses / Negative externalities"; Best Compromise or Solution "How could we address both sides' core interests? What creative solutions haven't been tried? What partial implementations could test ideas?"; Obstacles for Supporters "What prevents acknowledging costs? Incentives for extreme positions?"; Obstacles for Opponents "What prevents acknowledging benefits? Incentives for extreme positions?"; Biases for Supporters / Opponents "Confirmation bias? Motivated reasoning? Availability heuristic?"); Media Resources (Books, Articles, Podcasts, Movies, Songs each side); General to Specific (upstream and downstream, each side); Similar Beliefs (More Extreme / More Moderate Versions).
+No line of the body is specific to interests or motivation.

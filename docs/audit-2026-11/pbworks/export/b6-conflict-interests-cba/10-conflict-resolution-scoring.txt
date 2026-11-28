@@ -1,0 +1,92 @@
+DRIVE FILE: NOT IN EXPORT (searched title = 'Conflict Resolution Scoring.html', title contains 'Conflict Resolution' with mimeType text/html, title contains 'Resolution Scoring', fullText contains 'Maslow Validity Prior'; none is this page). Text below is the crawled live page, pb/b6-conflict-interests-cba/10-conflict-resolution-scoring.txt.
+TITLE: Conflict Resolution Scoring
+URL: http://myclob.pbworks.com/w/page/164190102/Conflict%20Resolution%20Scoring
+LAST EDITED: last edited by Mike 5 months, 3 weeks ago
+
+===== PAGE TEXT =====
+Home › Topics › ISE Framework › Applications › Automated Conflict Resolution › Scoring
+
+Scoring Conflict Resolution: How the Engine Finds Common Ground
+
+This is the scoring companion to Automating Conflict Resolution. That page explains why conflict resolution is a solvable engineering problem. This one explains how the numbers actually work. There is no second engine here. Conflict resolution is the same scored argument trees as everything else on the platform, read sideways across the parties instead of up a single belief.
+
+Step One: Score Each Interest
+
+Following stakeholder interest analysis, every interest a party brings to a conflict is scored on two independent questions. They are kept separate on purpose, because a motive can be real without being legitimate, and legitimate without being the real driver.
+
+Score	Question it answers	How it is decided
+Interest Validity (0 to 100)	Should this interest be honored?	Legitimacy, scored by a pro and con argument table. An interest fails the test when it requires another party to lose (zero-sum domination), when the underlying need can be met another way (available substitutes), or when the party would not accept the same standard applied to itself (reciprocity failure).
+Linkage Accuracy (0 to 100)	Is this the real driver, or a cover story?	Confidence that the stated interest actually motivates the party's behavior. Backed by tiered evidence (T1 through T7). Affirming arguments raise it, challenging arguments lower it.
+Composite	Default ranking	Validity × 0.6 + Linkage × 0.4. Legitimacy is weighted over confidence, but both count.
+
+A low-validity, high-linkage interest is not deleted. It is scored low and de-weighted, and that combination is informative. It tells you the motive is real but illegitimate, which is a different problem from a motive that is both real and legitimate.
+
+The Maslow Validity Prior
+
+Baseline validity starts from where the interest sits on the hierarchy of needs, then adjusts within the band for impact scope, reversibility, substitute availability, the universal test, and reciprocity. Survival interests start with more legitimacy than status interests, which is the prior most people already hold once it is stated plainly. See American Values for the values frame.
+
+Need level	Validity band	Example
+Physiological	85 to 100	Civilian survival, food, shelter
+Safety	70 to 85	Security, predictability, rule of law
+Belonging	50 to 70	Recognition by a community
+Esteem	40 to 60	Status, prestige, saving face
+Self-Actualization	30 to 50	Long-term self-determination
+Invalid / Zero-Sum	0 to 20	An interest satisfied only by another party's loss
+Step Two: Read the Scored Interests Sideways
+
+Once both sides' interests are scored, the resolution falls out of the same data, read across parties rather than up a tree.
+
+Shared Interest / Resolution Potential Score. The average validity of interests scoring 70 or above that appear on both sides. This is the common ground, and it is the floor every compromise is built on. A high score means there is a lot to work with; a low one means the conflict is closer to genuinely zero-sum.
+The Compromise Engine. Surfaces those shared high-validity interests and generates bridging proposals keyed to the need level they serve.
+Structural trade-offs. Interest pairs in genuine tension, where satisfying one truly reduces the other. The system flags these honestly as needing a human political choice rather than pretending an algorithm can dissolve them. Naming the real trade-offs is as important as finding the shared ground.
+The Firewall: Legitimacy and Feasibility Never Mix
+
+Each stakeholder also carries five Power dimensions, scored 0 to 100: political, economic, military, narrative, and institutional. Power answers a completely different question from validity, and the two must never be multiplied into one number.
+
+Two columns, never one.
+
+Legitimacy (Validity, fed by the Maslow prior) decides whether an interest should be honored. Feasibility (Power, and the roadmap items below) decides whether a resolution can pass and hold. Power may tell you whether a deal is reachable and who can veto it. It must never raise the validity of an interest. The moment a powerful party's interests score higher as interests because of their power, the system has rebuilt "might makes right," and that breaks the rule that who holds a position never changes what it is worth.
+
+Designed, Not Yet Built
+
+The scores above are live. The following are specified and on the roadmap. They are listed here so the picture is honest, not to imply they already run.
+
+Planned score	What it adds
+BATNA Score	Each party's best alternative to no deal, scored by its own argument tree. A resolution only holds if it beats every party's walk-away. Cost-benefit analysis already supplies the key input by making the status quo's cost explicit; the per-party walk-away score itself is still to be built.
+Resolution Stability	Given the BATNAs and each party's power to defect, how likely a proposed deal survives. This is the one legitimate place Power enters: predicting durability, never adjusting whose interest counts.
+Compromise Leverage	Ranks the moves on the shared ground by impact times achievability, so the engine can say which disagreement to negotiate first instead of just listing common ground.
+Interest Intensity	How hard a party will fight for an interest, scored separately from its validity. You need this because a low-legitimacy interest held intensely is exactly the thing that detonates an otherwise fair deal, and folding need-urgency into validity hides it.
+How It Reads as a Resolution
+
+Put together, the output is four things in order of usefulness:
+
+Shared high-validity interests (the resolution floor).
+Compromise moves ranked by leverage (where to negotiate first).
+Structural trade-offs no algorithm can dissolve (where a political choice is unavoidable).
+A stability check: does the proposed deal beat every party's walk-away by enough to hold.
+
+That sequence is "find a solution that meets the fundamental needs of all parties" made computable, with an honest line drawn at the trade-offs that genuinely cannot be.
+
+Contribute
+
+Contact me to help build the BATNA, stability, and leverage scores, or to apply the engine to a specific conflict. View the technical framework on GitHub.
+
+Related: Automating Conflict Resolution | Stakeholder Interests | Compromise Framework | Objective Criteria Scores | Cost-Benefit Analysis | American Values
+
+ 
+
+===== LINKS TO OTHER PBWORKS PAGES =====
+  American Values -> http://myclob.pbworks.com/w/page/21956745/American%20values
+  Automated Conflict Resolution -> http://myclob.pbworks.com/w/page/156186840/automate%20conflict%20resolution
+  Automating Conflict Resolution -> http://myclob.pbworks.com/w/page/156186840/automate%20conflict%20resolution
+  Compromise Engine -> http://myclob.pbworks.com/w/page/162560439/Compromise
+  Compromise Framework -> http://myclob.pbworks.com/w/page/162560439/Compromise
+  Contact me -> http://myclob.pbworks.com/w/page/160433328/Contact%20Me
+  Cost-Benefit Analysis -> http://myclob.pbworks.com/w/page/156187122/cost-benefit%20analysis
+  Cost-benefit analysis -> http://myclob.pbworks.com/w/page/156187122/cost-benefit%20analysis
+  Home -> http://myclob.pbworks.com/w/page/21957696/Colorado%20Should
+  Objective Criteria Scores -> http://myclob.pbworks.com/w/page/159351732/Objective%20criteria%20scores
+  Stakeholder Interests -> http://myclob.pbworks.com/w/page/159301140/Interests
+  Topics -> http://myclob.pbworks.com/w/page/159323433/One%20Page%20Per%20Topic
+  stakeholder interest analysis -> http://myclob.pbworks.com/w/page/159301140/Interests
+  tiered evidence -> http://myclob.pbworks.com/w/page/159353568/Evidence

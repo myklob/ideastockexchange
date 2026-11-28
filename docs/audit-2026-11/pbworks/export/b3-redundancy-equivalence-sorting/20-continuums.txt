@@ -1,0 +1,24 @@
+DRIVE FILE: continuums.html 1oJjRlUIAq-ue-cXtEHXdV5QqGQp7WoqJ 2026-03-12T02:31:24Z
+(page time stamp 1771788372 = 2026-02-22, name=Mike.) A trailing compressed "pbraw" comment omitted.
+Shape: an older, empty topic template (two spectrums, not four). HTML stripped.
+
+Breadcrumb: Home > Topics > [Category] > [Topic Name]
+H1: Topic: [Topic Name]
+Definition: [Neutral, objective definition of the topic]. Scope: [What is included in this topic vs. what belongs in related topics].
+Topic Metrics: Importance: [0-100] | Evidence Depth: [Low/Med/High] | Controversy Rating: [0-100]
+Spectrum 1: The Debate Landscape (Negative <-> Positive). "Mapping beliefs based on their sentiment towards the topic, from total opposition (-100%) to total support (+100%)."
+Position | Core Belief / Claim | Top Underlying Argument | Truth Score | Media
+-100% (Strongly Oppose) [Belief that the topic is fundamentally harmful/false] [Primary reason: e.g., "Violates human rights"] [-XX] [Link]
+-50% (Skeptical) [Belief that the topic has significant flaws or costs] ["Too expensive"] [-XX] [Link]
+0% (Neutral/Nuanced) [Belief that the topic is complex/context-dependent] ["Depends on implementation"] [0] [Link]
++50% (Supportive) [Belief that the topic is generally beneficial] ["Solves specific problem"] [+XX] [Link]
++100% (Strongly Support) [Belief that the topic is essential/moral imperative] ["Saves lives"] [+XX] [Link]
+See: Full Positivity Framework
+Foundational Assumptions: What You Must Believe at Each Position. "Your position on this spectrum depends on deeper assumptions about reality, values, and causation. This section maps those dependencies from most general (worldview) to most specific (this topic)." Key Insight: [State the core assumption that divides the two sides. E.g., "Most disagreements about X are really disagreements about Y."] Bands -100% to -50%, -50% to -20%, -20% to +20%, +20% to +50%, +50% to +100%, each listing numbered assumptions ordered general to specific.
+Spectrum 2: The Abstraction Ladder (General <-> Specific). "Organizing the assumption chains by level of abstraction. Shows how general worldviews lead to specific positions on this topic." Levels: Most General (Worldview) / Political/Ethical Philosophy / This Topic / Most Specific (Policy/Action), Pro-Topic and Anti-Topic Assumption Chain.
+Core Values Conflict: Values Supporting / Opposing This Topic; Advertised; Actual (critics say).
+Common Ground & Compromise: What Both Sides Might Agree On / Possible Compromise Positions.
+The Evidence Ledger: "Weighing the raw data. Quality scores are based on methodology, sample size, and reproducibility." Supporting Evidence (Pro) | Quality | Weakening Evidence (Con) | Quality.
+Best Media & Resources: "Curated resources sorted by their bias (positivity) and informational value." Title | Medium | Bias/Tone | Positivity | Key Insight.
+Related Topics: Broader Categories (Parents) | Specific Sub-Issues (Children) | Related Concepts (Siblings).
+Contribute: Contact me to add beliefs, strengthen arguments, or link new evidence. GitHub for technical implementation and scoring algorithms.

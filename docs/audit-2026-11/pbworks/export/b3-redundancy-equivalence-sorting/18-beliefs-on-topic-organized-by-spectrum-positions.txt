@@ -1,0 +1,23 @@
+DRIVE FILE: Beliefs_on_topic_organized_by_Spectrum_Positions.html 13hCzS1WkcqjGIKEArXrv1Oeh9soAXe_J 2026-03-12T03:23:04Z
+(page time stamp 1772934351 = 2026-03-08, name=Mike. Identical copy 11UflxNuU_u3qfhR-xVIvBz272gwhC0SC; a December 2025 copy 1HFoUXCgTOMfoie6bfdqQxuzxByuK_Aji.)
+The text the Drive reader returned ends inside the Similar Beliefs table.
+Shape: the belief template with topic-template content pasted into its cells (a hybrid). HTML stripped.
+
+H1: Belief: Home > Topics > [Category] > [Topic Name]
+Meta box: Topic: Evidence Depth > Controversy Rating | Topic IDs: Dewey: [Number] | Belief Positivity Towards Topic: [Scale -100% to +100%] | Each section builds a complete analysis from multiple angles. View the full technical documentation on GitHub.
+Argument Trees: "Each reason is a belief with its own page. Scoring is recursive based on truth, linkage, and importance."
+Top Scoring Reasons to Agree (Argument Score | Linkage Score | Impact), holding the topic template's Claim Magnitude rows:
+  Weak (20%) Modest Assertion | "[Topic] has some advantages, though it has real flaws that need addressing." | "[Topic] has some structural inefficiencies that make it less effective than alternatives in certain contexts." | Narrow scope. Leaves room for exceptions and context-dependence.
+  Moderate (50%) Standard Assertion | "[Topic], when functioning well, produces significantly better outcomes than the available alternatives." | "[Topic] is significantly compromised by [specific flaw], producing reliably suboptimal outcomes." | Clear claim without overstating. The level at which most serious academic arguments operate.
+  Strong (80%) Broad Assertion | "[Topic] is the only approach that provides [key benefit], and any alternative is fundamentally unjust or ineffective." | "[Topic] is fundamentally broken and cannot produce good outcomes without changes so drastic it would cease to be recognizable." | Wide scope, absolute framing.
+  Extreme (100%) Maximal Assertion | "[Topic] is the pinnacle of human achievement ..." | "[Topic] is a total fraud ..." | Catastrophic framing with no limiting conditions. The hardest to defend and the easiest to dismiss without engaging the moderate arguments that deserve serious responses.
+  Total Pro:
+Top Scoring Reasons to Disagree, holding Evidence Ledger placeholders: [Study/Data Title] Source ... [95%] (Peer Reviewed) | [Study/Data Title] ... [80%] (Meta-analysis); [Historical Precedent/Statistic] ... [XX%] | [Logical Paradox/Counter-Statistic] ... [XX%]; Total Con:
+Evidence (Supporting / Weakening (ID): Evidence Score | Linkage Score | Type | Contributing Amount): the same placeholders; weakening rows typed T1.
+Objective Criteria (If True / If False): [Criterion 1] [One-line description of what it measures and how] | [92%]
+Core Values Conflict (Supporters & Their Interests | Opponents | Shared | Conflicting): empty.
+Conflict Resolution Framework (Required to Accept | Required to Reject | Potential Benefits | Potential Costs): -100% to -50% (Strongly Oppose) | 1. [Most general worldview assumption] 2. [Political/philosophical assumption] 3. [Causal assumption about this domain] 4. [Specific assumption about this topic] 5. [Most specific claim] | Improvements created / Who gains / Positive externalities | Problems created / Who loses / Negative externalities
+Best Compromise or Solution / Obstacles for Supporters / Opponents; Biases for Supporters / Opponents: template prompts.
+Media Resources: Supporting [Title] | Opposing [Book/Doc/Article]
+General to Specific: Upstream: Most General (Worldview) | "[Fundamental belief about human nature, society, or reality that supports this topic]"; Downstream: template prompts.
+Similar Beliefs (Extreme & Moderate Versions): 1. 2. (text ends here)
