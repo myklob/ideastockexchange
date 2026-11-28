@@ -66,35 +66,37 @@ function SharedValuesTable({ rows, whatWouldShift }: { rows: ValueRankingItem[];
   const { top, rest } = rankByScore(rows, r => r.score)
   const data: Array<ValueRankingItem | null> = top.length > 0 ? top : [null, null, null]
   return (
-    <table className="w-full border-collapse border border-gray-300 text-sm mb-2">
-      <thead>
-        <tr className="bg-gray-100">
-          <th className={`${TH} w-[24%]`}>
-            Value
-          </th>
-          <th className={`${TH} text-center w-[10%]`}>Supporter Rank</th>
-          <th className={`${TH} text-center w-[10%]`}>Opponent Rank</th>
-          <th className={`${TH} w-[48%]`}>Why Rankings Differ on This Issue</th>
-          <th className={`${TH} text-center w-[8%]`}>Score</th>
-        </tr>
-      </thead>
-      <tbody>
-        {data.map((row, i) => (
-          <ValueRow key={row?.id ?? i} row={row} striped={i % 2 === 1} />
-        ))}
-        <ExpandableRows moreCount={rest.length} colSpan={5}>
-          {rest.map((row, i) => (
-            <ValueRow key={row.id} row={row} striped={(top.length + i) % 2 === 1} />
+    <div className="overflow-x-auto">
+      <table className="w-full border-collapse border border-gray-300 text-sm mb-2">
+        <thead>
+          <tr className="bg-gray-100">
+            <th className={`${TH} w-[24%]`}>
+              Value
+            </th>
+            <th className={`${TH} text-center w-[10%]`}>Supporter Rank</th>
+            <th className={`${TH} text-center w-[10%]`}>Opponent Rank</th>
+            <th className={`${TH} w-[48%]`}>Why Rankings Differ on This Issue</th>
+            <th className={`${TH} text-center w-[8%]`}>Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          {data.map((row, i) => (
+            <ValueRow key={row?.id ?? i} row={row} striped={i % 2 === 1} />
           ))}
-        </ExpandableRows>
-        <tr className="bg-gray-100">
-          <td className={TD} colSpan={5}>
-            <strong>What would shift these rankings?</strong>{' '}
-            {whatWouldShift ?? <span className="text-[var(--muted-foreground)] italic">What evidence, cost-benefit findings, or likelihood changes would cause either side to re-rank?</span>}
-          </td>
-        </tr>
-      </tbody>
-    </table>
+          <ExpandableRows moreCount={rest.length} colSpan={5}>
+            {rest.map((row, i) => (
+              <ValueRow key={row.id} row={row} striped={(top.length + i) % 2 === 1} />
+            ))}
+          </ExpandableRows>
+          <tr className="bg-gray-100">
+            <td className={TD} colSpan={5}>
+              <strong>What would shift these rankings?</strong>{' '}
+              {whatWouldShift ?? <span className="text-[var(--muted-foreground)] italic">What evidence, cost-benefit findings, or likelihood changes would cause either side to re-rank?</span>}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   )
 }
 
@@ -118,42 +120,44 @@ function InterestTable({ entries, headerClass }: { entries: InterestEntryItem[];
   const { top, rest } = rankByScore(main, e => e.score)
   const mainRows: Array<InterestEntryItem | null> = top.length > 0 ? top : [null]
   return (
-    <table className="w-full border-collapse border border-gray-300 text-sm">
-      <thead>
-        <tr className={headerClass}>
-          <th className={`${TH} w-[30%]`}>
-            Interest
-          </th>
-          <th className={`${TH} text-center w-[12%]`}>Prevalence (typed, with source)</th>
-          <th className={`${TH} text-center w-[12%]`}>
-            <Link href="/algorithms/linkage-scores" className="text-[var(--accent)] hover:underline">Linkage Confidence</Link>
-          </th>
-          <th className={`${TH} text-center w-[12%]`}>Validity</th>
-          <th className={`${TH} w-[18%]`}>Evidence Basis</th>
-          <th className={`${TH} w-[18%]`}>Connected Value</th>
-        </tr>
-      </thead>
-      <tbody>
-        {mainRows.map((e, i) => (
-          <InterestRow key={e?.id ?? `m${i}`} e={e} />
-        ))}
-        <ExpandableRows moreCount={rest.length} colSpan={6}>
-          {rest.map(e => (
-            <InterestRow key={e.id} e={e} />
-          ))}
-        </ExpandableRows>
-        {(pretextual.length > 0 ? pretextual : [null]).map((e, i) => (
-          <tr key={e?.id ?? `p${i}`} className="bg-gray-50 italic">
-            <td className={TD}>{e?.interest ?? <em>Pretextual / Low-validity (if any)</em>}</td>
-            <td className={TDC}>{e?.prevalence ?? <span>&nbsp;</span>}</td>
-            <td className={TDC}>{e?.linkageConfidence ?? <span>&nbsp;</span>}</td>
-            <td className={`${TDC} text-[#c0392b] font-bold`}>{e?.validity ?? '0-20'}</td>
-            <td className={TD}>{e?.evidenceBasis ?? <span>&nbsp;</span>}</td>
-            <td className={TD}>{e?.connectedValue ?? <span>&nbsp;</span>}</td>
+    <div className="overflow-x-auto">
+      <table className="w-full border-collapse border border-gray-300 text-sm">
+        <thead>
+          <tr className={headerClass}>
+            <th className={`${TH} w-[30%]`}>
+              Interest
+            </th>
+            <th className={`${TH} text-center w-[12%]`}>Prevalence (typed, with source)</th>
+            <th className={`${TH} text-center w-[12%]`}>
+              <Link href="/algorithms/linkage-scores" className="text-[var(--accent)] hover:underline">Linkage Confidence</Link>
+            </th>
+            <th className={`${TH} text-center w-[12%]`}>Validity</th>
+            <th className={`${TH} w-[18%]`}>Evidence Basis</th>
+            <th className={`${TH} w-[18%]`}>Connected Value</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {mainRows.map((e, i) => (
+            <InterestRow key={e?.id ?? `m${i}`} e={e} />
+          ))}
+          <ExpandableRows moreCount={rest.length} colSpan={6}>
+            {rest.map(e => (
+              <InterestRow key={e.id} e={e} />
+            ))}
+          </ExpandableRows>
+          {(pretextual.length > 0 ? pretextual : [null]).map((e, i) => (
+            <tr key={e?.id ?? `p${i}`} className="bg-gray-50 italic">
+              <td className={TD}>{e?.interest ?? <em>Pretextual / Low-validity (if any)</em>}</td>
+              <td className={TDC}>{e?.prevalence ?? <span>&nbsp;</span>}</td>
+              <td className={TDC}>{e?.linkageConfidence ?? <span>&nbsp;</span>}</td>
+              <td className={`${TDC} text-[#c0392b] font-bold`}>{e?.validity ?? '0-20'}</td>
+              <td className={TD}>{e?.evidenceBasis ?? <span>&nbsp;</span>}</td>
+              <td className={TD}>{e?.connectedValue ?? <span>&nbsp;</span>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }
 
@@ -173,26 +177,28 @@ function SharedInterestsTable({ rows }: { rows: SharedInterestItem[] }) {
   const { top, rest } = rankByScore(rows, r => r.score)
   const data: Array<SharedInterestItem | null> = top.length > 0 ? top : [null]
   return (
-    <table className="w-full border-collapse border border-gray-300 text-sm">
-      <thead>
-        <tr className="bg-green-100">
-          <th className={`${TH} w-[36%]`}>Shared Interest</th>
-          <th className={`${TH} text-center w-[12%]`}>Validity</th>
-          <th className={`${TH} w-[44%]`}>Compromise direction it opens</th>
-          <th className={`${TH} text-center w-[8%]`}>Score</th>
-        </tr>
-      </thead>
-      <tbody>
-        {data.map((row, i) => (
-          <SharedInterestRow key={row?.id ?? i} row={row} />
-        ))}
-        <ExpandableRows moreCount={rest.length} colSpan={4}>
-          {rest.map(row => (
-            <SharedInterestRow key={row.id} row={row} />
+    <div className="overflow-x-auto">
+      <table className="w-full border-collapse border border-gray-300 text-sm">
+        <thead>
+          <tr className="bg-green-100">
+            <th className={`${TH} w-[36%]`}>Shared Interest</th>
+            <th className={`${TH} text-center w-[12%]`}>Validity</th>
+            <th className={`${TH} w-[44%]`}>Compromise direction it opens</th>
+            <th className={`${TH} text-center w-[8%]`}>Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          {data.map((row, i) => (
+            <SharedInterestRow key={row?.id ?? i} row={row} />
           ))}
-        </ExpandableRows>
-      </tbody>
-    </table>
+          <ExpandableRows moreCount={rest.length} colSpan={4}>
+            {rest.map(row => (
+              <SharedInterestRow key={row.id} row={row} />
+            ))}
+          </ExpandableRows>
+        </tbody>
+      </table>
+    </div>
   )
 }
 
@@ -211,30 +217,32 @@ function PrimaryConflictPair({ interests }: { interests: InterestsAnalysisData |
         . Standalone Validity (how legitimate the interest is in general) and Claim Strength (how
         much it supports this position) are different numbers; conflating them is a scoring error.
       </p>
-      <table className="w-full border-collapse border border-gray-300 text-sm">
-        <thead>
-          <tr className="bg-gray-100">
-            <th className={`${TH} w-[26%]`}>Interest in the pair</th>
-            <th className={`${TH} text-center w-[18%]`}>Standalone Validity</th>
-            <th className={`${TH} text-center w-[18%]`}>Claim strength on THIS issue</th>
-            <th className={`${TH} w-[38%]`}>What drives its claim here</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td className={TD}><strong>{sup ?? '[Supporter interest]'}</strong></td>
-            <td className={TDC}>{interests?.primaryPairSupporterValidity ?? <span>&nbsp;</span>}</td>
-            <td className={TDC}>{interests?.primaryPairSupporterClaim ?? <span>&nbsp;</span>}</td>
-            <td className={TD}>{lines(interests?.primaryPairSupporterDrives)}</td>
-          </tr>
-          <tr className="bg-gray-50">
-            <td className={TD}><strong>{opp ?? '[Opponent interest]'}</strong></td>
-            <td className={TDC}>{interests?.primaryPairOpponentValidity ?? <span>&nbsp;</span>}</td>
-            <td className={TDC}>{interests?.primaryPairOpponentClaim ?? <span>&nbsp;</span>}</td>
-            <td className={TD}>{lines(interests?.primaryPairOpponentDrives)}</td>
-          </tr>
-        </tbody>
-      </table>
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse border border-gray-300 text-sm">
+          <thead>
+            <tr className="bg-gray-100">
+              <th className={`${TH} w-[26%]`}>Interest in the pair</th>
+              <th className={`${TH} text-center w-[18%]`}>Standalone Validity</th>
+              <th className={`${TH} text-center w-[18%]`}>Claim strength on THIS issue</th>
+              <th className={`${TH} w-[38%]`}>What drives its claim here</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td className={TD}><strong>{sup ?? '[Supporter interest]'}</strong></td>
+              <td className={TDC}>{interests?.primaryPairSupporterValidity ?? <span>&nbsp;</span>}</td>
+              <td className={TDC}>{interests?.primaryPairSupporterClaim ?? <span>&nbsp;</span>}</td>
+              <td className={TD}>{lines(interests?.primaryPairSupporterDrives)}</td>
+            </tr>
+            <tr className="bg-gray-50">
+              <td className={TD}><strong>{opp ?? '[Opponent interest]'}</strong></td>
+              <td className={TDC}>{interests?.primaryPairOpponentValidity ?? <span>&nbsp;</span>}</td>
+              <td className={TDC}>{interests?.primaryPairOpponentClaim ?? <span>&nbsp;</span>}</td>
+              <td className={TD}>{lines(interests?.primaryPairOpponentDrives)}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </>
   )
 }
@@ -247,34 +255,36 @@ function AdvertisedVsActual({ values }: { values: ValuesAnalysisData | null }) {
     ['Evidence for divergence', values?.supportingDivergenceEvidence, values?.opposingDivergenceEvidence],
   ]
   return (
-    <table className="w-full border-collapse border border-gray-300 text-sm">
-      <thead>
-        <tr className="bg-gray-100">
-          <th className={`${TH} w-[25%]`}>&nbsp;</th>
-          <th className={`${TH} w-[37%]`}>Supporters</th>
-          <th className={`${TH} w-[38%]`}>Opponents</th>
-        </tr>
-      </thead>
-      <tbody>
-        {rowsDef.map(([label, s, o]) => (
-          <tr key={label}>
-            <td className={`${TD} bg-gray-100`}><strong>{label}</strong></td>
-            <td className={TD}>{lines(s)}</td>
-            <td className={TD}>{lines(o)}</td>
+    <div className="overflow-x-auto">
+      <table className="w-full border-collapse border border-gray-300 text-sm">
+        <thead>
+          <tr className="bg-gray-100">
+            <th className={`${TH} w-[25%]`}>&nbsp;</th>
+            <th className={`${TH} w-[37%]`}>Supporters</th>
+            <th className={`${TH} w-[38%]`}>Opponents</th>
           </tr>
-        ))}
-        <tr className="bg-gray-50">
-          <td className={`${TD} bg-gray-100`}>
-            <strong>Divergence Score</strong>{' '}
-            <span className="text-[11px] text-[#555] font-normal">
-              (performance of the sub-debate that advertised &ne; actual)
-            </span>
-          </td>
-          <td className={`${TDC} font-mono`}>{formatScore(values?.supportingDivergenceScore) ?? <span>&nbsp;</span>}</td>
-          <td className={`${TDC} font-mono`}>{formatScore(values?.opposingDivergenceScore) ?? <span>&nbsp;</span>}</td>
-        </tr>
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {rowsDef.map(([label, s, o]) => (
+            <tr key={label}>
+              <td className={`${TD} bg-gray-100`}><strong>{label}</strong></td>
+              <td className={TD}>{lines(s)}</td>
+              <td className={TD}>{lines(o)}</td>
+            </tr>
+          ))}
+          <tr className="bg-gray-50">
+            <td className={`${TD} bg-gray-100`}>
+              <strong>Divergence Score</strong>{' '}
+              <span className="text-[11px] text-[#555] font-normal">
+                (performance of the sub-debate that advertised &ne; actual)
+              </span>
+            </td>
+            <td className={`${TDC} font-mono`}>{formatScore(values?.supportingDivergenceScore) ?? <span>&nbsp;</span>}</td>
+            <td className={`${TDC} font-mono`}>{formatScore(values?.opposingDivergenceScore) ?? <span>&nbsp;</span>}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   )
 }
 
@@ -285,26 +295,28 @@ function DisputeTypesTable({ rows }: { rows: DisputeTypeItem[] }) {
   const typed = order.map(t => ({ type: t, row: rows.find(r => r.disputeType === t) ?? null }))
   typed.sort(byScoreDesc(t => t.row?.score))
   return (
-    <table className="w-full border-collapse border border-gray-300 text-sm">
-      <thead>
-        <tr className="bg-gray-100">
-          <th className={`${TH} w-[18%]`}>Dispute Type</th>
-          <th className={`${TH} w-[37%]`}>The Specific Disagreement</th>
-          <th className={`${TH} w-[37%]`}>Evidence That Would Move Both Sides</th>
-          <th className={`${TH} text-center w-[8%]`}>Score</th>
-        </tr>
-      </thead>
-      <tbody>
-        {typed.map(({ type, row }, i) => (
-          <tr key={type} className={i % 2 === 1 ? 'bg-gray-50' : ''}>
-            <td className={TD}><strong>{type}</strong></td>
-            <td className={TD}>{lines(row?.disagreement)}</td>
-            <td className={TD}>{lines(row?.evidenceThatMoves)}</td>
-            <td className={`${TDC} font-mono`}>{formatScore(row?.score) ?? <span>&nbsp;</span>}</td>
+    <div className="overflow-x-auto">
+      <table className="w-full border-collapse border border-gray-300 text-sm">
+        <thead>
+          <tr className="bg-gray-100">
+            <th className={`${TH} w-[18%]`}>Dispute Type</th>
+            <th className={`${TH} w-[37%]`}>The Specific Disagreement</th>
+            <th className={`${TH} w-[37%]`}>Evidence That Would Move Both Sides</th>
+            <th className={`${TH} text-center w-[8%]`}>Score</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {typed.map(({ type, row }, i) => (
+            <tr key={type} className={i % 2 === 1 ? 'bg-gray-50' : ''}>
+              <td className={TD}><strong>{type}</strong></td>
+              <td className={TD}>{lines(row?.disagreement)}</td>
+              <td className={TD}>{lines(row?.evidenceThatMoves)}</td>
+              <td className={`${TDC} font-mono`}>{formatScore(row?.score) ?? <span>&nbsp;</span>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }
 
@@ -328,26 +340,28 @@ function ObstaclesTable({ obstacles }: { obstacles: ObstacleItem[] }) {
   const top = rows.slice(0, TABLE_TOP_LIMIT)
   const rest = rows.slice(TABLE_TOP_LIMIT)
   return (
-    <table className="w-full border-collapse border border-gray-300 text-sm">
-      <thead>
-        <tr className="bg-gray-100">
-          <th className={`${TH} w-[42%]`}>Obstacles for Supporters</th>
-          <th className={`${TH} text-center w-[8%]`}>Score</th>
-          <th className={`${TH} w-[42%]`}>Obstacles for Opponents</th>
-          <th className={`${TH} text-center w-[8%]`}>Score</th>
-        </tr>
-      </thead>
-      <tbody>
-        {top.map(i => (
-          <ObstaclePairRow key={i} sup={sup[i] ?? null} opp={opp[i] ?? null} />
-        ))}
-        <ExpandableRows moreCount={rest.length} colSpan={4}>
-          {rest.map(i => (
+    <div className="overflow-x-auto">
+      <table className="w-full border-collapse border border-gray-300 text-sm">
+        <thead>
+          <tr className="bg-gray-100">
+            <th className={`${TH} w-[42%]`}>Obstacles for Supporters</th>
+            <th className={`${TH} text-center w-[8%]`}>Score</th>
+            <th className={`${TH} w-[42%]`}>Obstacles for Opponents</th>
+            <th className={`${TH} text-center w-[8%]`}>Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          {top.map(i => (
             <ObstaclePairRow key={i} sup={sup[i] ?? null} opp={opp[i] ?? null} />
           ))}
-        </ExpandableRows>
-      </tbody>
-    </table>
+          <ExpandableRows moreCount={rest.length} colSpan={4}>
+            {rest.map(i => (
+              <ObstaclePairRow key={i} sup={sup[i] ?? null} opp={opp[i] ?? null} />
+            ))}
+          </ExpandableRows>
+        </tbody>
+      </table>
+    </div>
   )
 }
 
@@ -366,26 +380,28 @@ function CompromiseRow({ c }: { c: CompromiseItem | null }) {
 function CompromisesTable({ compromises }: { compromises: CompromiseItem[] }) {
   const { top, rest } = rankByScore(compromises, c => c.score)
   return (
-    <table className="w-full border-collapse border border-gray-300 text-sm">
-      <thead>
-        <tr className="bg-gray-100">
-          <th className={`${TH} w-[28%]`}>Shared Premise Both Sides Accept</th>
-          <th className={`${TH} w-[30%]`}>Proposed Synthesis</th>
-          <th className={`${TH} w-[28%]`}>Why This Is Difficult</th>
-          <th className={`${TH} text-center w-[14%]`}>Score (interests satisfied)</th>
-        </tr>
-      </thead>
-      <tbody>
-        {(top.length > 0 ? top : [null]).map((c, i) => (
-          <CompromiseRow key={c?.id ?? i} c={c} />
-        ))}
-        <ExpandableRows moreCount={rest.length} colSpan={4}>
-          {rest.map(c => (
-            <CompromiseRow key={c.id} c={c} />
+    <div className="overflow-x-auto">
+      <table className="w-full border-collapse border border-gray-300 text-sm">
+        <thead>
+          <tr className="bg-gray-100">
+            <th className={`${TH} w-[28%]`}>Shared Premise Both Sides Accept</th>
+            <th className={`${TH} w-[30%]`}>Proposed Synthesis</th>
+            <th className={`${TH} w-[28%]`}>Why This Is Difficult</th>
+            <th className={`${TH} text-center w-[14%]`}>Score (interests satisfied)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {(top.length > 0 ? top : [null]).map((c, i) => (
+            <CompromiseRow key={c?.id ?? i} c={c} />
           ))}
-        </ExpandableRows>
-      </tbody>
-    </table>
+          <ExpandableRows moreCount={rest.length} colSpan={4}>
+            {rest.map(c => (
+              <CompromiseRow key={c.id} c={c} />
+            ))}
+          </ExpandableRows>
+        </tbody>
+      </table>
+    </div>
   )
 }
 
@@ -411,26 +427,18 @@ function BiasesTable({ biases }: { biases: BiasItem[] }) {
   const topPairs = pairs.length > 0 ? pairs.slice(0, TABLE_TOP_LIMIT) : [[null, null] as [BiasItem | null, BiasItem | null]]
   const restPairs = pairs.slice(TABLE_TOP_LIMIT)
   return (
-    <table className="w-full border-collapse border border-gray-300 text-sm">
-      <thead>
-        <tr className="bg-gray-100">
-          <th className={`${TH} w-[42%]`}>Biases Affecting Supporters</th>
-          <th className={`${TH} text-center w-[8%]`}>Score</th>
-          <th className={`${TH} w-[42%]`}>Biases Affecting Opponents</th>
-          <th className={`${TH} text-center w-[8%]`}>Score</th>
-        </tr>
-      </thead>
-      <tbody>
-        {topPairs.map(([s, o], i) => (
-          <tr key={s?.id ?? o?.id ?? i}>
-            <td className={TD}><BiasCell b={s} /></td>
-            <td className={`${TDC} font-mono`}>{formatScore(s?.score) ?? <span>&nbsp;</span>}</td>
-            <td className={TD}><BiasCell b={o} /></td>
-            <td className={`${TDC} font-mono`}>{formatScore(o?.score) ?? <span>&nbsp;</span>}</td>
+    <div className="overflow-x-auto">
+      <table className="w-full border-collapse border border-gray-300 text-sm">
+        <thead>
+          <tr className="bg-gray-100">
+            <th className={`${TH} w-[42%]`}>Biases Affecting Supporters</th>
+            <th className={`${TH} text-center w-[8%]`}>Score</th>
+            <th className={`${TH} w-[42%]`}>Biases Affecting Opponents</th>
+            <th className={`${TH} text-center w-[8%]`}>Score</th>
           </tr>
-        ))}
-        <ExpandableRows moreCount={restPairs.length} colSpan={4}>
-          {restPairs.map(([s, o], i) => (
+        </thead>
+        <tbody>
+          {topPairs.map(([s, o], i) => (
             <tr key={s?.id ?? o?.id ?? i}>
               <td className={TD}><BiasCell b={s} /></td>
               <td className={`${TDC} font-mono`}>{formatScore(s?.score) ?? <span>&nbsp;</span>}</td>
@@ -438,9 +446,19 @@ function BiasesTable({ biases }: { biases: BiasItem[] }) {
               <td className={`${TDC} font-mono`}>{formatScore(o?.score) ?? <span>&nbsp;</span>}</td>
             </tr>
           ))}
-        </ExpandableRows>
-      </tbody>
-    </table>
+          <ExpandableRows moreCount={restPairs.length} colSpan={4}>
+            {restPairs.map(([s, o], i) => (
+              <tr key={s?.id ?? o?.id ?? i}>
+                <td className={TD}><BiasCell b={s} /></td>
+                <td className={`${TDC} font-mono`}>{formatScore(s?.score) ?? <span>&nbsp;</span>}</td>
+                <td className={TD}><BiasCell b={o} /></td>
+                <td className={`${TDC} font-mono`}>{formatScore(o?.score) ?? <span>&nbsp;</span>}</td>
+              </tr>
+            ))}
+          </ExpandableRows>
+        </tbody>
+      </table>
+    </div>
   )
 }
 

@@ -236,7 +236,21 @@ export async function getDebateTopic(slug: string): Promise<DebateTopic | null> 
     include: FULL_INCLUDE,
   });
   if (!row) return null;
-  return mapTopicFromDb(row);
+  const topic = mapTopicFromDb(row);
+
+  // A related topic can name a slug before its page exists; link it only once it does.
+  const wanted = topic.relatedTopics.flatMap((t) => (t.relatedSlug ? [t.relatedSlug] : []));
+  if (wanted.length > 0) {
+    const found: Array<{ slug: string }> = await db.debateTopic.findMany({
+      where: { slug: { in: wanted } },
+      select: { slug: true },
+    });
+    const existing = new Set(found.map((f) => f.slug));
+    topic.relatedTopics = topic.relatedTopics.map((t) =>
+      t.relatedSlug && !existing.has(t.relatedSlug) ? { ...t, relatedSlug: undefined } : t,
+    );
+  }
+  return topic;
 }
 
 export async function listDebateTopics(): Promise<

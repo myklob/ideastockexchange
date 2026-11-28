@@ -86,49 +86,51 @@ function ItemsTable({
       .reduce((sum, i) => sum + (i.expectedValue as number), 0)
 
   return (
-    <table className="w-full border-collapse border border-gray-300 text-sm">
-      <thead>
-        <tr>
-          <th className={`border border-gray-300 text-center font-semibold px-3 py-2 ${headerClass}`} colSpan={5}>
-            {header}
-          </th>
-        </tr>
-        <tr className="bg-gray-100 text-xs">
-          <th className={`${TH} w-[34%]`}>{claimHeader}</th>
-          <th className={`${TH} text-center w-[16%]`}>Category (Units)</th>
-          <th className={`${TH} text-center w-[16%]`}>Magnitude</th>
-          <th className={`${TH} text-center w-[14%]`}>Likelihood %</th>
-          <th className={`${TH} text-center w-[20%]`}>Expected Value</th>
-        </tr>
-      </thead>
-      <tbody>
-        {(top.length > 0 ? top : [null]).map((item, i) => (
-          <ItemRow key={item?.id ?? i} item={item} />
-        ))}
-        <ExpandableRows moreCount={rest.length} colSpan={5}>
-          {rest.map(item => (
-            <ItemRow key={item.id} item={item} />
-          ))}
-        </ExpandableRows>
-        {categories.length > 0 ? (
-          categories.map(cat => (
-            <tr key={cat} className="bg-gray-100 italic text-[#666]">
-              <td className={`${TD} text-right font-semibold`} colSpan={4}>
-                Subtotal ({cat} only):
-              </td>
-              <td className={`${TDC} font-mono`}>{formatScore(subtotal(cat))}</td>
-            </tr>
-          ))
-        ) : (
-          <tr className="bg-gray-100 italic text-[#666]">
-            <td className={`${TD} text-right font-semibold`} colSpan={4}>
-              Subtotal (within each category only):
-            </td>
-            <td className={TDC}>&nbsp;</td>
+    <div className="overflow-x-auto">
+      <table className="w-full border-collapse border border-gray-300 text-sm">
+        <thead>
+          <tr>
+            <th className={`border border-gray-300 text-center font-semibold px-3 py-2 ${headerClass}`} colSpan={5}>
+              {header}
+            </th>
           </tr>
-        )}
-      </tbody>
-    </table>
+          <tr className="bg-gray-100 text-xs">
+            <th className={`${TH} w-[34%]`}>{claimHeader}</th>
+            <th className={`${TH} text-center w-[16%]`}>Category (Units)</th>
+            <th className={`${TH} text-center w-[16%]`}>Magnitude</th>
+            <th className={`${TH} text-center w-[14%]`}>Likelihood %</th>
+            <th className={`${TH} text-center w-[20%]`}>Expected Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          {(top.length > 0 ? top : [null]).map((item, i) => (
+            <ItemRow key={item?.id ?? i} item={item} />
+          ))}
+          <ExpandableRows moreCount={rest.length} colSpan={5}>
+            {rest.map(item => (
+              <ItemRow key={item.id} item={item} />
+            ))}
+          </ExpandableRows>
+          {categories.length > 0 ? (
+            categories.map(cat => (
+              <tr key={cat} className="bg-gray-100 italic text-[#666]">
+                <td className={`${TD} text-right font-semibold`} colSpan={4}>
+                  Subtotal ({cat} only):
+                </td>
+                <td className={`${TDC} font-mono`}>{formatScore(subtotal(cat))}</td>
+              </tr>
+            ))
+          ) : (
+            <tr className="bg-gray-100 italic text-[#666]">
+              <td className={`${TD} text-right font-semibold`} colSpan={4}>
+                Subtotal (within each category only):
+              </td>
+              <td className={TDC}>&nbsp;</td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+    </div>
   )
 }
 
@@ -196,20 +198,22 @@ export default function CostBenefitSection({
             />
           </div>
         ) : (
-          <table className="w-full border-collapse border border-gray-300 text-sm">
-            <thead>
-              <tr className="bg-gray-100">
-                <th className={`${TH} w-1/2`}>Benefits</th>
-                <th className={`${TH} w-1/2`}>Costs and Risks</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className={TD}>{lines(cba?.benefits)}</td>
-                <td className={TD}>{lines(cba?.costs)}</td>
-              </tr>
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse border border-gray-300 text-sm">
+              <thead>
+                <tr className="bg-gray-100">
+                  <th className={`${TH} w-1/2`}>Benefits</th>
+                  <th className={`${TH} w-1/2`}>Costs and Risks</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td className={TD}>{lines(cba?.benefits)}</td>
+                  <td className={TD}>{lines(cba?.costs)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 
@@ -217,37 +221,39 @@ export default function CostBenefitSection({
         <h3 className="text-base font-semibold mb-2 flex items-center gap-2">
           <span>&#127919;</span> Short vs. Long-Term Impacts
         </h3>
-        <table className="w-full border-collapse border border-gray-300 text-sm">
-          <thead>
-            <tr className="bg-gray-100">
-              <th className={`${TH} w-[42%]`}>Short-Term (0-2 Years)</th>
-              <th className={`${TH} text-center w-[8%]`}>Score</th>
-              <th className={`${TH} w-[42%]`}>Long-Term (5+ Years)</th>
-              <th className={`${TH} text-center w-[8%]`}>Score</th>
-            </tr>
-          </thead>
-          <tbody>
-            {impactPairs.length > 0 ? (
-              <>
-                {topImpactPairs.map(([s, l], i) => (
-                  <ImpactPairRow key={s?.id ?? l?.id ?? i} s={s} l={l} />
-                ))}
-                <ExpandableRows moreCount={restImpactPairs.length} colSpan={4}>
-                  {restImpactPairs.map(([s, l], i) => (
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse border border-gray-300 text-sm">
+            <thead>
+              <tr className="bg-gray-100">
+                <th className={`${TH} w-[42%]`}>Short-Term (0-2 Years)</th>
+                <th className={`${TH} text-center w-[8%]`}>Score</th>
+                <th className={`${TH} w-[42%]`}>Long-Term (5+ Years)</th>
+                <th className={`${TH} text-center w-[8%]`}>Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              {impactPairs.length > 0 ? (
+                <>
+                  {topImpactPairs.map(([s, l], i) => (
                     <ImpactPairRow key={s?.id ?? l?.id ?? i} s={s} l={l} />
                   ))}
-                </ExpandableRows>
-              </>
-            ) : (
-              <tr>
-                <td className={TD}>{joined(impact?.shortTermEffects, impact?.shortTermCosts)}</td>
-                <td className={TDC}>&nbsp;</td>
-                <td className={TD}>{joined(impact?.longTermEffects, impact?.longTermChanges)}</td>
-                <td className={TDC}>&nbsp;</td>
-              </tr>
-            )}
-          </tbody>
-        </table>
+                  <ExpandableRows moreCount={restImpactPairs.length} colSpan={4}>
+                    {restImpactPairs.map(([s, l], i) => (
+                      <ImpactPairRow key={s?.id ?? l?.id ?? i} s={s} l={l} />
+                    ))}
+                  </ExpandableRows>
+                </>
+              ) : (
+                <tr>
+                  <td className={TD}>{joined(impact?.shortTermEffects, impact?.shortTermCosts)}</td>
+                  <td className={TDC}>&nbsp;</td>
+                  <td className={TD}>{joined(impact?.longTermEffects, impact?.longTermChanges)}</td>
+                  <td className={TDC}>&nbsp;</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       {rankedCompromises && (
@@ -256,36 +262,38 @@ export default function CostBenefitSection({
             <span>&#129309;</span>
             <Link href="/how-it-works" className="text-[var(--accent)] hover:underline">Best Compromise Solutions</Link>
           </h3>
-          <table className="w-full border-collapse border border-gray-300 text-sm">
-            <thead>
-              <tr className="bg-gray-100">
-                <th className={`${TH} w-[28%]`}>Shared Premise Both Sides Accept</th>
-                <th className={`${TH} w-[30%]`}>Proposed Synthesis</th>
-                <th className={`${TH} w-[28%]`}>Why This Is Difficult</th>
-                <th className={`${TH} text-center w-[14%]`}>Score (interests satisfied)</th>
-              </tr>
-            </thead>
-            <tbody>
-              {(rankedCompromises.top.length > 0 ? rankedCompromises.top : [null]).map((c, i) => (
-                <tr key={c?.id ?? i}>
-                  <td className={TD}>{lines(c?.sharedPremise)}</td>
-                  <td className={TD}>{lines(c?.synthesis ?? c?.description)}</td>
-                  <td className={TD}>{lines(c?.whyDifficult)}</td>
-                  <td className={`${TDC} font-mono`}>{formatScore(c?.score) ?? <span>&nbsp;</span>}</td>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse border border-gray-300 text-sm">
+              <thead>
+                <tr className="bg-gray-100">
+                  <th className={`${TH} w-[28%]`}>Shared Premise Both Sides Accept</th>
+                  <th className={`${TH} w-[30%]`}>Proposed Synthesis</th>
+                  <th className={`${TH} w-[28%]`}>Why This Is Difficult</th>
+                  <th className={`${TH} text-center w-[14%]`}>Score (interests satisfied)</th>
                 </tr>
-              ))}
-              <ExpandableRows moreCount={rankedCompromises.rest.length} colSpan={4}>
-                {rankedCompromises.rest.map(c => (
-                  <tr key={c.id}>
-                    <td className={TD}>{lines(c.sharedPremise)}</td>
-                    <td className={TD}>{lines(c.synthesis ?? c.description)}</td>
-                    <td className={TD}>{lines(c.whyDifficult)}</td>
-                    <td className={`${TDC} font-mono`}>{formatScore(c.score) ?? <span>&nbsp;</span>}</td>
+              </thead>
+              <tbody>
+                {(rankedCompromises.top.length > 0 ? rankedCompromises.top : [null]).map((c, i) => (
+                  <tr key={c?.id ?? i}>
+                    <td className={TD}>{lines(c?.sharedPremise)}</td>
+                    <td className={TD}>{lines(c?.synthesis ?? c?.description)}</td>
+                    <td className={TD}>{lines(c?.whyDifficult)}</td>
+                    <td className={`${TDC} font-mono`}>{formatScore(c?.score) ?? <span>&nbsp;</span>}</td>
                   </tr>
                 ))}
-              </ExpandableRows>
-            </tbody>
-          </table>
+                <ExpandableRows moreCount={rankedCompromises.rest.length} colSpan={4}>
+                  {rankedCompromises.rest.map(c => (
+                    <tr key={c.id}>
+                      <td className={TD}>{lines(c.sharedPremise)}</td>
+                      <td className={TD}>{lines(c.synthesis ?? c.description)}</td>
+                      <td className={TD}>{lines(c.whyDifficult)}</td>
+                      <td className={`${TDC} font-mono`}>{formatScore(c.score) ?? <span>&nbsp;</span>}</td>
+                    </tr>
+                  ))}
+                </ExpandableRows>
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
     </section>

@@ -29,22 +29,24 @@ export default function DecisionObstaclesSection({ obstacles }: DecisionObstacle
   return (
     <section>
       <h2 className="text-xl font-bold mb-2">🚧 Decision Obstacles</h2>
-      <table className="w-full border-collapse border border-gray-300 text-sm">
-        <thead>
-          <tr>
-            <th className={`${TH} w-[42%]`}>Why buyers overpay in this category</th>
-            <th className={`${TH} w-[8%] text-center`}>Score</th>
-            <th className={`${TH} w-[42%]`}>Why buyers underinvest in this category</th>
-            <th className={`${TH} w-[8%] text-center`}>Score</th>
-          </tr>
-        </thead>
-        <tbody>
-          {topPairs.map((pair, i) => row(pair, pair[0]?.id ?? pair[1]?.id ?? i))}
-          <ExpandableRows moreCount={restPairs.length} colSpan={4}>
-            {restPairs.map((pair, i) => row(pair, pair[0]?.id ?? pair[1]?.id ?? i))}
-          </ExpandableRows>
-        </tbody>
-      </table>
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse border border-gray-300 text-sm">
+          <thead>
+            <tr>
+              <th className={`${TH} w-[42%]`}>Why buyers overpay in this category</th>
+              <th className={`${TH} w-[8%] text-center`}>Score</th>
+              <th className={`${TH} w-[42%]`}>Why buyers underinvest in this category</th>
+              <th className={`${TH} w-[8%] text-center`}>Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            {topPairs.map((pair, i) => row(pair, pair[0]?.id ?? pair[1]?.id ?? i))}
+            <ExpandableRows moreCount={restPairs.length} colSpan={4}>
+              {restPairs.map((pair, i) => row(pair, pair[0]?.id ?? pair[1]?.id ?? i))}
+            </ExpandableRows>
+          </tbody>
+        </table>
+      </div>
     </section>
   )
 }
