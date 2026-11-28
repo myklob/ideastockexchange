@@ -1,0 +1,48 @@
+DRIVE FILE: Evidence Scoring.html 1tJSJYMw0DeG-SroGjUIP0V3GuC5MuiuY 2026-03-12T02:50:56Z
+(page=Evidence Scoring; page time stamp 1772324243 = 2026-03-01, name=Mike)
+Breadcrumb: Home > Topics > Page Design > Algorithms > Evidence Scores: When Arguments Break Under Pressure
+[The export text is identical to 06-evidence-scores.txt line for line from the H1 onward (same H1, Definition, Topic Metrics, Spectrum 1 rows linking Truth Scores, Linkage Scores, ReasonRank, Media Genre and Style Scores, Objective Criteria Scores; same Evidence Ledger, Best Objective Criteria, Media, Related Topics Page Design / Algorithms, Contribute). The only difference is the breadcrumb above, which omits 'Linkage Score'. Text follows, copied from 06.]
+H1: Topic: Evidence Scores: When Arguments Break Under Pressure
+[Text of the export, HTML markup stripped; emoji glyphs dropped. Bracketed text is the template's own placeholder. The export is the topic template; the sections not shown in full below are word-for-word the same as 03-strength-of-linkages.txt with the topic name substituted.]
+Definition: Home > Page Design > Algorithms > Evidence Scores
+Scope: [What is included in this topic vs. what belongs in related topics].
+Topic Metrics: Importance: 0-100 | Evidence Depth: Med | Controversy Rating: 0-100
+
+## Spectrum 1: The Debate Landscape (Negative <-> Positive)
+(same intro text as the topic template)
+Table: Position | Core Belief / Claim | Top Underlying Argument | Belief Score
+-100% (Strongly Oppose) | Truth Scores (overview) [link] | [Primary reason] | [-XX]
+-50% (Skeptical) | Linkage Scores [link] | [Primary reason] | [-XX]
+0% (Neutral/Nuanced) | ReasonRank [link] | [Primary reason] | [0]
++50% (Supportive) | Media Genre and Style Scores [link] | [Primary reason] | [+XX]
++100% (Strongly Support) | Objective Criteria Scores [link] | [Primary reason] | [+XX]
+
+## Spectrum 2: Claim Magnitude (Weak <-> Strong)  (template, examples worded about "Evidence Scores: When Arguments Break Under Pressure")
+## Spectrum 3: Civic Engagement Level (Passive <-> Active)  (template)
+## Foundational Assumptions: What You Must Believe at Each Position  (template)
+## Spectrum 4: The Abstraction Ladder (General <-> Specific)  (template)
+## Core Values Conflict  (template)
+## Common Ground and Compromise  (template)
+
+## The Evidence Ledger
+Weighing the raw data. Quality scores based on methodology, sample size, and reproducibility.
+Table: Supporting Evidence (Pro) | Quality | Weakening Evidence (Con) | Quality
+Row: [Study/Data Title] Source: [Institution/Author] (Year) Finding: [Brief summary] | [95%] (Peer Reviewed) | [Study/Data Title] ... | [80%] (Meta-analysis)
+See: Evidence Scoring Methodology
+
+## Best Objective Criteria for Measuring Beliefs on This Topic
+Before arguments about this topic can be scored, users must first agree on what good measurement looks like. This section lists proposed criteria sorted by their community-assigned Objective Criteria Score.
+Table: Proposed Criterion | Criteria Score | Validity | Reliability | Linkage | Importance
+[Criterion 1] | [92%] | High | High | High | High
+[Criterion 2] | [85%] | High | High | High | Med
+Don't see a criterion that belongs here? Submit a proposal with reasons to support its validity, reliability, linkage, and importance.
+
+## Best Media and Resources
+Curated resources sorted by positivity score and informational value.
+Table: Title | Medium | Bias/Tone | Positivity | Magnitude | Escalation | Key Insight
+
+## Related Topics
+Broader Categories (Parents): Page Design | Specific Sub-Issues (Children): Algorithms | Related Concepts (Siblings): (blank) | Opposing / Critical Views: (blank)
+
+## Contribute
+Contact me to add beliefs, strengthen arguments, link new evidence, or propose objective criteria. GitHub for technical implementation and scoring algorithms.

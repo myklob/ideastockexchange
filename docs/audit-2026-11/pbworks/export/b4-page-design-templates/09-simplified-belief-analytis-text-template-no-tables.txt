@@ -1,0 +1,8 @@
+DRIVE FILE: NOT FOUND IN EXPORT (no fileId)
+Searches run on 2026-11-22 with search_files:
+  title = 'Simplified Belief Analytis Text Template (No Tables).html'   -> no result
+  title contains 'Simplified' and mimeType = 'text/html'              -> no result
+  (title contains 'Text Template' or 'No Tables' or 'Analytis') and mimeType = 'text/html' -> no result
+The page was audited from the crawled live copy:
+  SCRATCH/pb/b4-page-design-templates/09-simplified-belief-analytis-text-template-no-tables.txt
+  (http://myclob.pbworks.com/w/page/164833032/, "last edited by Mike 3 months ago", so probably created after the 2026-03-08 export).

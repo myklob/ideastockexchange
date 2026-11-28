@@ -1,0 +1,25 @@
+DRIVE FILE: Scattered Arguments.html 1y0QNA5g24ZTu2H-7j7zq77suZ5dNrQfc 2026-03-12T02:51:17Z
+(page time stamp 1772204514 = 2026-02-27, name=Mike. A December 2025 copy also exists: 1-hKi7T5LRqIRNO9eoL9Rj0iNRMrsfI8O.)
+Shape: the topic template, the same text as "Redundancy Scoring.html" (saved as 03-redundancy-scoring.txt) except the breadcrumb,
+the Spectrum 1 cells and the Related Topics row, given in full below. HTML stripped.
+
+Breadcrumb: Home > Topics > The Problem > One Page Per Topic > Sub-Argument Score Cascades > Scattered Arguments: Why Good Reasoning Gets Lost
+H1: Topic: Scattered Arguments: Why Good Reasoning Gets Lost
+Definition: Home > The Problem > Scattered Arguments
+Scope: [What is included in this topic vs. what belongs in related topics].
+Topic Metrics: Importance: 0-100 | Evidence Depth: Med | Controversy Rating: 0-100
+Spectrum 1: The Debate Landscape (Negative <-> Positive). "Maps the overall direction of a belief toward the topic, from total opposition (-100%) to total support (+100%). This spectrum captures direction only. ... By plotting a percentage on each of the three spectrums, we can accurately match and organize beliefs that are saying the same thing."
+Position | Core Belief / Claim | Top Underlying Argument | Belief Score
+-100% (Strongly Oppose): The Problem: Why Online Debate Is Broken, the full failure landscape | [Primary reason] | [-XX]
+-50% (Skeptical): One Page Per Topic, canonical home for every argument | [Primary reason] | [-XX]
+0% (Neutral/Nuanced): Belief Equivalency Scores, linking synonymous beliefs across pages to the best-argued version | [Primary reason] | [0]
++50% (Supportive): Spectrums: positive to negative and strong to weak (-100% to +100%), organizing the full family of related claims on one page | [Primary reason] | [+XX]
++100% (Strongly Support): ReasonRank, how argument quality determines what rises | [Primary reason] | [+XX]
+See: Full Positivity Framework | Why We Need This Spectrum
+Spectrum 2: Claim Magnitude (Weak <-> Strong): identical to 03 (Weak 20%, Moderate 50%, Strong 80%, Extreme 100%; "so that equivalent claims can be matched and grouped correctly"; Key insight on Moderate 50% and straw men).
+Spectrum 3: Civic Engagement Level (Passive <-> Active): identical to 03 (levels 1 to 4; "The three spectrums are fully independent. Plotting a coordinate on each spectrum is what lets the system match beliefs accurately rather than bundling very different positions together. For engagement beyond Level 4, see: Escalation Spectrum.")
+Foundational Assumptions: What You Must Believe at Each Position: identical to 03 (five bands, placeholders).
+Spectrum 4: The Abstraction Ladder (General <-> Specific): identical to 03 (placeholders).
+Core Values Conflict (Advertised / Critics say the actual motivation is); Common Ground and Compromise; The Evidence Ledger ("Quality scores based on methodology, sample size, and reproducibility"); Best Objective Criteria ("sorted by their community-assigned Objective Criteria Score", Criteria Score | Validity | Reliability | Linkage | Importance); Best Media and Resources ("sorted by positivity score and informational value"; Title | Medium | Bias/Tone | Positivity | Magnitude | Escalation | Key Insight): all placeholders, identical to 03.
+Related Topics: Broader Categories (Parents): The Problem; Belief Equivalency Scores | Specific Sub-Issues (Children): spectrum; strongly negative to strongly positive | Related Concepts (Siblings): strong to weak; The Problem: Why Online Debate Is Broken | Opposing / Critical Views: Belief Equivalency Scores; Spectrums; positive to negative
+Contribute: Contact me to add beliefs, strengthen arguments, link new evidence, or propose objective criteria. GitHub for technical implementation and scoring algorithms.

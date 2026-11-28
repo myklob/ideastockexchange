@@ -1,0 +1,24 @@
+DRIVE FILE: Evidence Tiers and Objective Criteria Would Make Quality Visible.html 1JcLo7Pp9Bj-nNw4U-5S5SreCQoJEfE1G 2026-03-12T02:50:56Z
+(page=Evidence Tiers and Objective Criteria Would Make Quality Visible; page time stamp 1763954857 = 2025-11-24, name=Mike)
+Breadcrumb: Home > Topics > Part 2: Linking Evidence to Conclusions > Part 3: Grouping and Detecting Fallacies > Evidence Tiers and Objective Criteria Would Make Quality Visible
+H1: Topic: Evidence Tiers and Objective Criteria Would Make Quality Visible
+[Text of the export, HTML markup stripped; emoji glyphs dropped. Bracketed text is the template's own placeholder. The export is the topic template; every section is word-for-word as in 03-strength-of-linkages.txt with the topic name substituted, except the lines given below.]
+Definition: Current Debate Systems Are Designed to Manipulate, Not Inform
+Scope: [What is included in this topic vs. what belongs in related topics].
+Topic Metrics: Importance: 95 | Evidence Depth: Med | Controversy Rating: 0-100
+
+## Spectrum 1 (template placeholders: [Belief that the topic is fundamentally harmful or false] ... [Belief that the topic is essential or a moral imperative])
+## Spectrum 2 (template; examples worded about "Evidence Tiers and Objective Criteria Would Make Quality Visible")
+## Spectrum 3, Foundational Assumptions, Spectrum 4, Core Values Conflict, Common Ground and Compromise (template)
+## The Evidence Ledger (template: "Weighing the raw data. Quality scores based on methodology, sample size, and reproducibility." Supporting Evidence (Pro) | Quality | Weakening Evidence (Con) | Quality; [95%] (Peer Reviewed), [80%] (Meta-analysis))
+## Best Objective Criteria for Measuring Beliefs on This Topic (template: "Before arguments about this topic can be scored, users must first agree on what good measurement looks like. This section lists proposed criteria sorted by their community-assigned Objective Criteria Score." Proposed Criterion | Criteria Score | Validity | Reliability | Linkage | Importance; footer "Submit a proposal with reasons to support its validity, reliability, linkage, and importance.")
+## Best Media and Resources (template)
+
+## Related Topics
+Broader Categories (Parents): Current Debate Systems Are Designed to Manipulate, Not Inform; Linking Evidence to Conclusions Would Automatically Update Truth
+Specific Sub-Issues (Children): Grouping Similar Arguments and Detecting Fallacies Would End Repetitive Debates; Wikipedia, Google, and Stack Overflow Already Proved This Model Works
+Related Concepts (Siblings): Part 2: Linking Evidence to Conclusions; Part 3: Grouping and Detecting Fallacies
+Opposing / Critical Views: Grouping Similar Arguments and Detecting Fallacies Would End Repetitive Debates; Wikipedia, Google, and Stack Overflow Already Proved This Model Works; Linking Evidence to Conclusions Would Automatically Update Truth
+
+## Contribute
+Contact me to add beliefs, strengthen arguments, link new evidence, or propose objective criteria. GitHub for technical implementation and scoring algorithms.

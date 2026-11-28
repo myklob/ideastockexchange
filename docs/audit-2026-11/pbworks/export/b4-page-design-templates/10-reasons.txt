@@ -1,0 +1,66 @@
+DRIVE FILE: reasons.html 1ZYzFE9YiyZAgWC7bhPWsH8ExNcrH8grn 2026-03-12T03:34:50Z
+(PBWorks header: page=reasons, time=1159564601 = 2006-09-29T21:16:41Z, name=myclob, role=admin. Another Drive copy, Reasons.html 1p6mTrQMQHHWi9vez-k85C2oO07FdXBLI, 106498 bytes, modified 2025-12-26, was not used: the brief prefers the March 2026 file.)
+(Text as returned by read_file_content, HTML tags reduced to structure; wording of every cell kept.)
+
+H1 Belief: Beliefs about Reason
+Header box (right aligned):
+  Topic (link /One Page Per Topic): [Category]
+  Topic IDs: Dewey: [Number]
+  Belief Positivity (link /beliefs grouped and eventually sorted along the the positivity continuum) Towards Topic: [Scale -100% to +100%]
+  Each section builds a complete analysis from multiple angles. View the full technical documentation on GitHub (https://github.com/myklob/ideastockexchange).
+
+H1 Argument Trees (link /Reasons)
+  Each reason is a belief with its own page. Scoring is recursive based on truth (/truth), linkage (/Linkage Scores), and importance (/Importance Score).
+  Table, green header: Top Scoring (/Scoring) Reasons to Agree | Argument Score | Linkage Score (/w/page/159338766/Linkage Scores) | Impact
+    R1 Putting reasons to agree and disagree in separate columns, could let you create a computer algorithm that gives points to the main idea, depending on things like the number of reasons to agree & disagree.
+    R2 Every issue should have it's own website with a comprehensive list of reasons to agree or disagree.
+    R3 Putting reasons to agree and disagree in separate columns allows me to put the best reasons at the top of each column
+    R4 Could allow me to perform a Google duel between all the items that agree and disagree, which could represent the overall strength of the idea.
+    R5 I could let people rate the reasons to agree or disagree, were the overall score of the reasons that agree contribute to the idea, and the overall score of the reasons that disagree take away from the score of the main idea.
+    R6 I could assign a score to each reason based on the number of reasons that agree with it. The overall score of the reasons in the "reasons to agree" category would contribute to the overall score of the main idea.
+    R7 This will allow us to talk to our ancestors, and include all the smart things that they said, about issues that we still face today. As we start thinking about this, we can see why a web site like the history channel may want to adopt it. What does Abraham Lincoln have to say about issues we are facing today?
+    R8 Like Abraham Lincoln said, it is not so important that we pray that God is on ourside, but that we are on God's side. The same thing about the truth. We shoudn't work to try to prove that the truth is on our side, but that we are on the truth's side. If we have a truth promoting forum, then it is safe to investigate both sides of an issue. We have nothing to fear from those who would disagree with us, as long as we are on the side of truth, and we have a format that alows for rational debate. Using lists of reasons to agree or disagree is a very good way of thouroughly investigating an issue, without letting either side hi-jack the discusion, by changing the topic, talking too long. Each side should bring their best arguments, and list them on a page. If we are not in a shouting mach, or competing for a limited amount of time, why not thoroughly investigate an idea? We don't need to silence the other side, we just need to prove that they are wrong.
+    R9 Usually, one point won't convince someone they are wrong. Everyone needs to feel that they got all of their reasons out on the table. We are not discounting people's beliefs, we are responding to them.
+    (score columns blank on every row); footer row "Total Pro:" | blank
+  Table, red header: Top Scoring Reasons to Disagree | Argument Score | Linkage Score | Impact
+    two blank rows; footer row "Total Con:" | blank
+
+H1 Evidence (link /Evidence)
+  All claims need evidence (/Evidence Scores) to support them, and all evidence is evaluated for its truth, quality and relevance.
+  Table: Top Supporting Evidence (ID) | Evidence Score | Linkage Score | Type | Contributing Amount   (first row Type = T1, otherwise blank)
+  Table: Top Weakening Evidence (ID) | Evidence Score | Linkage Score | Type | Contributing Amount   (first row Type = T1, otherwise blank)
+
+H1 Objective Criteria (link /Objective Criteria)
+  Table: If True, Value Supporters | If False, Value Opponents
+    each cell: Advertised: 1.  Actual: 1.
+
+H1 Core Values (link /Core Values) Conflict
+  Table: Supporters (/Supporters) & Their Interests | Opponents (/Opponents) & Their Interests | Shared Interests | Conflicting Interests
+    cells numbered 1. 2. 3. / 1. 2. 3. / 1. 2. / 1. 2.
+
+H1 Conflict Resolution Framework (link /Conflict Resolution Framework)
+  Table: Required to Accept | Required to Reject | Potential Benefits | Potential Costs
+    Benefits cell: 1. Improvements created: 2. Who gains: 3. Positive externalities:
+    Costs cell: 1. Problems created: 2. Who loses: 3. Negative externalities:
+  Table: Best Compromise or Solution | Obstacles for Supporters | Obstacles for Opponents
+    1. How could we address both sides' core interests? 2. What creative solutions haven't been tried? 3. What partial implementations could test ideas?
+    1. What prevents acknowledging costs? 2. Incentives for extreme positions?
+    1. What prevents acknowledging benefits? 2. Incentives for extreme positions?
+  Table: Biases for Supporters | Biases for Opponents
+    each: 1. Confirmation bias? 2. Motivated reasoning? 3. Availability heuristic?
+
+H1 Media (link /Media) Resources
+  Table: Supporting | Opposing
+    each cell: Books (/Books) 1.  Articles 1.  Podcasts (/Podcasts) 1.  Movies (/Movies) 1.  Songs (/Songs that agree) 1.
+
+H1 General to Specific (link /General to Specific) / Upstream Support & Downstream Dependencies
+  To understand any belief well, we must see where it fits in the larger map of ideas. Most beliefs are part of a chain, from abstract values to specific claims. Organizing them this way helps us avoid repeating debates, trace disagreements to their root, and build more efficient systems for evaluating ideas.
+  Table: Most General (Upstream) Beliefs That Support This | Most General (Upstream) Beliefs That Oppose This
+    1. Broader principles that, if true, would support this belief | 1. Broader principles that, if true, would oppose this belief
+  Table: More Specific (Downstream) Beliefs That Support This | More Specific (Downstream) Beliefs That Oppose This
+    1. More specific claims that depend on this belief being true | 1. More specific claims that depend on this belief being false
+
+H1 Similar Beliefs (Extreme & Moderate Versions)
+  Table: More Extreme Versions | More Moderate Versions
+    1. 2. | 1. 2.
+[The reader returned the file cut off here, inside the Similar Beliefs table.]
