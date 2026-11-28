@@ -1,0 +1,22 @@
+DRIVE FILE: Inventing Options for Mutual Gain.html 1Mu4JN2vj1V-6zCfwoTccqgeNirbV1ZRo 2026-03-12T03:25:52Z
+<!-- page=Inventing Options for Mutual Gain --> <!-- time=1735071139 --> <!-- name=Mike -->
+(Text as returned by read_file_content, tags stripped. An older copy, Drive 1295uspb3QlmfsqUc2bgNQj1PrP6dEkQT dated 2025-12-26, was not used. The reader's text ends inside the Similar Beliefs table.)
+
+Belief: Inventing Options for Mutual Gain Code
+Topic: [Category]   Topic IDs: Dewey: [Number]   Belief Positivity Towards Topic: [Scale -100% to +100%]
+Each section builds a complete analysis from multiple angles. View the full technical documentation on GitHub.
+
+The body is the blank belief template, word for word the same as 01-cost-benefit-analysis.txt in this folder
+(Argument Trees with Argument Score / Linkage Score / Impact and Total Pro / Total Con, Evidence with Evidence Score /
+Linkage Score / Type / Contributing Amount, Objective Criteria with Advertised / Actual, Core Values Conflict with
+Supporters & Their Interests / Opponents & Their Interests / Shared Interests / Conflicting Interests, Conflict
+Resolution Framework with Required to Accept / Required to Reject / Potential Benefits (Improvements created, Who gains,
+Positive externalities) / Potential Costs (Problems created, Who loses, Negative externalities), Best Compromise or
+Solution / Obstacles for Supporters / Obstacles for Opponents, Biases for Supporters / Opponents, Media Resources, General
+to Specific, Similar Beliefs). Every cell is empty or holds the template prompts. The prompts in the compromise row:
+
+Best Compromise or Solution: 1. How could we address both sides' core interests? 2. What creative solutions haven't been
+tried? 3. What partial implementations could test ideas?
+Obstacles for Supporters: 1. What prevents acknowledging costs? 2. Incentives for extreme positions?
+Obstacles for Opponents: 1. What prevents acknowledging benefits? 2. Incentives for extreme positions?
+Biases for Supporters / Opponents: 1. Confirmation bias? 2. Motivated reasoning? 3. Availability heuristic?

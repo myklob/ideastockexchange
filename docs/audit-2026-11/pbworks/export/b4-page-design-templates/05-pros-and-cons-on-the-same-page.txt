@@ -1,0 +1,22 @@
+DRIVE FILE: Pros and Cons on the Same Page.html 1xzO8xYvfBMlseOsgqLr8GOQelJ4a2vUl 2026-03-12T03:28:10Z
+(PBWorks header: page=Pros and Cons on the Same Page, time=1771691851 = 2026-02-21T16:37:31Z, name=Mike. Text as returned by read_file_content, tags reduced to structure. The reader returned the file cut off inside the Similar Beliefs table.)
+
+The export is the belief template, the same sections, headers and prompts as Colorado Should.html (Drive 1Sf2DI8dunM4T6GYYJBPknKPoKW8X2DBi, saved as 01-colorado-should.txt in this folder), except the lines below.
+
+H1 Belief: The Problem: Scattered Arguments Make Truth Invisible
+Header box: Topic (/One Page Per Topic): Stakeholder Analysis > Assumptions | Topic IDs: Dewey: [Number] | Belief Positivity Towards Topic: [Scale -100% to +100%] | Each section builds a complete analysis from multiple angles. View the full technical documentation on GitHub.
+
+Argument Trees: Each reason is a belief with its own page. Scoring is recursive based on truth, linkage, and importance.
+  Top Scoring Reasons to Agree | Argument Score | Linkage Score | Impact
+    • Safety from threats
+    • Constitutional rights
+    • Effective law enforcement
+    Total Pro:
+  Top Scoring Reasons to Disagree | Argument Score | Linkage Score | Impact
+    • Who controls data
+    • Scope of monitoring
+    • Transparency vs. secrecy
+    Total Con:
+
+Evidence (Top Supporting / Top Weakening Evidence (ID) | Evidence Score | Linkage Score | Type (T1) | Contributing Amount), Objective Criteria, Core Values Conflict, Conflict Resolution Framework, Media Resources, General to Specific (upstream and downstream tables, same prompts as Colorado Should), Similar Beliefs (Extreme & Moderate Versions): as in Colorado Should.
+[text ends here: the reader returned no more of the file]

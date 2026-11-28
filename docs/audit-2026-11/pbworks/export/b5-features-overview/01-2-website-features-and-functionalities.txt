@@ -1,0 +1,69 @@
+DRIVE FILE: 2) Website Features and Functionalities.html 1Tr1nNGgNIzLumN0ME-AdSCcZeAj3J-7q 2026-03-12T02:31:24Z
+<!-- page=2) Website Features and Functionalities --> <!-- time=1762657000 --> <!-- name=Mike -->
+(Text as returned by read_file_content, tags stripped; the trailing pbraw blob omitted.)
+
+Website Features
+This Isn't Another Forum
+The Idea Stock Exchange is designed to discover truth, not just host debates. Every feature pushes discussions toward evidence, logic, and better decisions.
+What Makes Us Different
+1. Arguments Are Scored Like Stocks
+Traditional forums rank by popularity (upvotes). We rank by quality.
+Users vote on whether arguments:
+- Strengthen or weaken the conclusion - Does this evidence actually matter?
+- Connect logically - Even if true, does this argument support the conclusion?
+- Say something new - Or is this just another way of saying what's already been said?
+Example: "Trump is unqualified" and "Trump lacks experience" say the same thing. Our system groups them, preventing the same argument from being counted twice.
+2. Pros AND Cons on the Same Page
+No more echo chambers. Every belief page shows:
+- Top reasons to agree (sorted by evidence quality)
+- Top reasons to disagree (sorted by evidence quality)
+- Both sides, one place, scored transparently
+Result: You see the strongest version of both arguments, no strawmen, no weak opponents.
+3. Intelligent Deduplication
+Our algorithms detect when arguments are essentially identical:
+Duplicate arguments detected: "Biden is too old" / "Biden is elderly" / "Biden's age is a concern"
+System groups these -> scores them once
+This prevents one argument from dominating just because it's repeated 50 different ways.
+4. Logical Fallacy Detection
+Users can flag common fallacies:
+- Ad hominem: "Biden is senile" vs "Biden's policies hurt workers"
+- False equivalence: "Both parties are the same"
+- Strawman: Misrepresenting the opponent's actual position
+- Appeal to emotion: Fear-based arguments without evidence
+Arguments flagged as fallacious receive lower scores. Logic wins, not volume.
+5. Linkage Scoring
+The critical question: Even if this argument is true, does it actually support the conclusion?
+Example: "Nuclear power is essential for climate action"
+High linkage: "Nuclear provides baseload power without emissions"
+Low linkage: "France uses nuclear power" (true, but doesn't prove it's essential)
+This prevents technically-true-but-irrelevant arguments from cluttering debates.
+6. Precision Scoring
+Users compare statements for accuracy:
+- "Inflation is high" (vague) vs "Inflation is 6.5% YoY" (precise)
+- "Many experts agree" (weasel words) vs "82% of economists in IGM survey" (specific)
+Precise claims score higher. Vague claims get challenged.
+How Users Interact
+Submit Arguments
+- Add reasons to agree or disagree with any belief
+- Attach evidence (studies, data, expert testimony)
+- Link to supporting sub-arguments
+Rate Quality
+- Vote on whether arguments strengthen or weaken conclusions
+- Score logical connection (linkage)
+- Flag fallacies and imprecision
+- Mark duplicate arguments
+See Results
+- Every belief gets an overall score: +X (pro) / -Y (con)
+- Top arguments float to the top of each column
+- Weak arguments sink
+- Everyone can see why
+The Result
+Discussions that actually go somewhere
+- Arguments ranked by quality, not popularity
+- Evidence defeats volume
+- Both sides represented fairly
+- Logical fallacies caught and scored down
+- Duplicate arguments merged automatically
+- Truth emerges through transparent scoring
+This is how the internet should work. Let's build it.
+[Help Build This Platform ->] (link /w/page/21957890/Help%20me)

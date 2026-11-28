@@ -1,0 +1,14 @@
+DRIVE FILE: Buy stock in an idea.html 104Oa9lfK0a2D4Dz9JXPErJds1zaJSI_r 2026-03-12T02:50:51Z
+<!-- page=Buy stock in an idea --> <!-- time=1763386379 --> <!-- name=Mike -->
+(Text as returned by read_file_content, tags stripped. The body is the topic template; apart from the title and the first line of the Definition every cell is a placeholder. Boilerplate identical to 13-debate-reform.txt is abbreviated.)
+
+Home > Topics > Buy stock in an idea > Buy stock in an idea
+Topic: Buy stock in an idea
+Definition: If you buy stock in an idea, you're basically saying two things:
+Scope: [What is included in this topic vs. what belongs in related topics].
+Topic Metrics: Importance: 0-100 | Evidence Depth: Med | Controversy Rating: 0-100
+Spectrum 1: The Debate Landscape: -100% [Belief that the topic is fundamentally harmful or false] | -50% [Belief that the topic has significant flaws or costs] | 0% [Belief that the topic is complex or context-dependent] | +50% [Belief that the topic is generally beneficial] | +100% [Belief that the topic is essential or a moral imperative]; Top Underlying Argument [Primary reason]; Belief Score [-XX] to [+XX]
+Spectrum 2: Claim Magnitude: Weak (20%), Moderate (50%), Strong (80%), Extreme (100%), examples filled with "Buy stock in an idea". Key insight (straw man).
+Spectrum 3: Civic Engagement Level 1 to 4 (template text).
+Foundational Assumptions (five bands), Spectrum 4: Abstraction Ladder, Core Values Conflict, Common Ground and Compromise, The Evidence Ledger, Best Objective Criteria, Best Media and Resources (with Escalation), Related Topics ([Link to Parent 1] ...): all placeholders.
+Contribute: Contact me to add beliefs, strengthen arguments, link new evidence, or propose objective criteria. GitHub for technical implementation and scoring algorithms.

@@ -1,0 +1,18 @@
+DRIVE FILE: Interests.html 1g5s2FGaZu8Vcfpy2xEhA4VLaodbHWMjJ 2026-03-12T02:51:01Z
+<!-- page=Interests --> <!-- time=1770507514 --> <!-- name=Mike -->
+(Text as returned by read_file_content, tags stripped. The page-specific lines are given verbatim; the unfilled template boilerplate is described in the last paragraph.)
+
+Home > Topics > Topic > ISE Framework > Conflict Resolution > What We Build: The Interest Profile
+Topic: What We Build: The Interest Profile
+Definition: Interest Analysis: Score the "Why" Behind Beliefs
+
+Spectrum 1: The Debate Landscape, Core Belief / Claim column:
+-100%: Evidence strength: Surveys, interviews, public statements ( Evidence tiers )
+-50%: Dynamic updates: Recalculates scores when new evidence / arguments appear
+0%: Contextual Relevance (C): Linkage strength to specific belief
++50%: Stakeholder Interest Analysis Framework  (link: Interests)
++100%: Values Framework  (link: Values of those who agree and disagree)
+
+Related Topics: Parents: ISE Framework, Conflict Resolution, Interest Analysis. Children: evidence, Evidence-to-Conclusion Linkage Methodology, Insisting on Objective Criteria. Siblings: evidence, Cost-Benefit Analysis Framework, compromise. Opposing: Interest Analysis Implementation Code, values, Linkage strength.
+
+The rest of the body is the unfilled topic template, word for word as on every topic page in the export: Topic Metrics (Importance 0-100 | Evidence Depth Med | Controversy Rating 0-100); Spectrum 1 explainer ("Maps the overall direction of a belief toward the topic, from total opposition (-100%) to total support (+100%) ... By plotting a percentage on each of the three spectrums, we can accurately match and organize beliefs that are saying the same thing."), with Top Underlying Argument "[Primary reason]" and Belief Score "[-XX]" to "[+XX]" in every row; Spectrum 2: Claim Magnitude (Weak 20% / Moderate 50% / Strong 80% / Extreme 100%, the page title pasted into each example; "Key insight: The strongest arguments on either side typically operate at Moderate (50%) magnitude ... The ISE requires engaging with the best version of the opposing argument, not the loudest one."); Spectrum 3: Civic Engagement Level (1. Preference, 2. Active Advocacy, 3. Principled Non-Compliance, 4. Civil Disobedience; "The three spectrums are fully independent."); Foundational Assumptions by position band; Spectrum 4: The Abstraction Ladder; Core Values Conflict (Advertised / "Critics say the actual motivation is:"); Common Ground and Compromise (What Both Sides Might Agree On / Possible Compromise Positions: "[Solution addressing both sides concerns] [Incremental approach] [Pilot program or experiment]"); The Evidence Ledger ("Quality scores based on methodology, sample size, and reproducibility."); Best Objective Criteria ("sorted by their community-assigned Objective Criteria Score", columns Criteria Score, Validity, Reliability, Linkage, Importance); Best Media and Resources (Title, Medium, Bias/Tone, Positivity, Magnitude, Escalation, Key Insight; "sorted by positivity score and informational value"); Related Topics (Parents, Children, Siblings, Opposing / Critical Views); Contribute ("Contact me to add beliefs, strengthen arguments, link new evidence, or propose objective criteria. GitHub for technical implementation and scoring algorithms.").

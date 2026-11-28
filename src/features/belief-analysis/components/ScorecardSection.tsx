@@ -102,93 +102,97 @@ export default function ScorecardSection({
       <h2 className="text-xl font-bold text-[var(--foreground)] flex items-center gap-2 mb-3">
         <span>&#128203;</span> What the numbers are made of
       </h2>
-      <table className="w-full border-collapse border border-gray-300 text-sm">
-        <tbody>
-          <tr>
-            <td className={LABEL}>Net Belief Score</td>
-            <td className={TD}>
-              <strong>{netLabel}</strong>
-              {hasArgs && (
-                <> · Pro +{totalPro.toFixed(1)} vs. Con -{totalCon.toFixed(1)}</>
-              )}{' '}
-              <span className="text-xs text-[#555]">
-                · scores are the{' '}
-                <Link href="/algorithms/reason-rank" className="text-[var(--accent)] hover:underline">ReasonRank</Link>{' '}
-                performance of each row&apos;s pro/con sub-debate
-              </span>
-            </td>
-          </tr>
-          <tr className="bg-gray-50">
-            <td className={LABEL}>Bottom line</td>
-            <td className={TD}>
-              {bottomLine ?? (
-                <span className="text-[var(--muted-foreground)] italic">
-                  One-sentence verdict, scoped to what the argument tree above actually supports.
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse border border-gray-300 text-sm">
+          <tbody>
+            <tr>
+              <td className={LABEL}>Net Belief Score</td>
+              <td className={TD}>
+                <strong>{netLabel}</strong>
+                {hasArgs && (
+                  <> · Pro +{totalPro.toFixed(1)} vs. Con -{totalCon.toFixed(1)}</>
+                )}{' '}
+                <span className="text-xs text-[#555]">
+                  · scores are the{' '}
+                  <Link href="/algorithms/reason-rank" className="text-[var(--accent)] hover:underline">ReasonRank</Link>{' '}
+                  performance of each row&apos;s pro/con sub-debate
                 </span>
-              )}
-            </td>
-          </tr>
-          <tr>
-            <td className={LABEL}>Strongest pro / con</td>
-            <td className={TD}>
-              <ArgumentLink arg={bestPro} /> · <ArgumentLink arg={bestCon} />{' '}
-              <span className="text-[11px] text-[#999]">
-                (auto-derived: the top-ranked row from each side of the Argument Trees)
-              </span>
-            </td>
-          </tr>
-          <tr className="bg-gray-50">
-            <td className={LABEL}>What would move this score most</td>
-            <td className={TD}>
-              {topMover ?? (
-                <span className="text-[var(--muted-foreground)] italic">
-                  The single piece of evidence that would most change the verdict; see the Falsifiability Test above.
+              </td>
+            </tr>
+            <tr className="bg-gray-50">
+              <td className={LABEL}>Bottom line</td>
+              <td className={TD}>
+                {bottomLine ?? (
+                  <span className="text-[var(--muted-foreground)] italic">
+                    One-sentence verdict, scoped to what the argument tree above actually supports.
+                  </span>
+                )}
+              </td>
+            </tr>
+            <tr>
+              <td className={LABEL}>Strongest pro / con</td>
+              <td className={TD}>
+                <ArgumentLink arg={bestPro} /> · <ArgumentLink arg={bestCon} />{' '}
+                <span className="text-[11px] text-[#999]">
+                  (auto-derived: the top-ranked row from each side of the Argument Trees)
                 </span>
-              )}{' '}
-              <span className="text-[11px] text-[#999]">
-                (auto-derived: the top-scoring row of the Falsifiability Test above)
-              </span>
-            </td>
-          </tr>
-          <tr>
-            <td className={LABEL}>How a row counts</td>
-            <td className={TD}>
-              sign × (2 × Truth − 1) × Confidence ×{' '}
-              <Link href="/algorithms/linkage-scores" className="text-[var(--accent)] hover:underline">Linkage</Link> ×{' '}
-              <Link href="/algorithms/importance-score" className="text-[var(--accent)] hover:underline">Importance</Link> ×{' '}
-              <Link href="/algorithms/unique-scores" className="text-[var(--accent)] hover:underline">Uniqueness</Link>.
-              A claim nobody has argued sits at Truth 0.50 and reads exactly 0, so no score here can be
-              padded by listing more. Confidence is how much of the work behind the row&apos;s page has
-              been done; Linkage, Importance and Uniqueness each read a labelled constant until a page
-              argues them.
-            </td>
-          </tr>
-        </tbody>
-      </table>
+              </td>
+            </tr>
+            <tr className="bg-gray-50">
+              <td className={LABEL}>What would move this score most</td>
+              <td className={TD}>
+                {topMover ?? (
+                  <span className="text-[var(--muted-foreground)] italic">
+                    The single piece of evidence that would most change the verdict; see the Falsifiability Test above.
+                  </span>
+                )}{' '}
+                <span className="text-[11px] text-[#999]">
+                  (auto-derived: the top-scoring row of the Falsifiability Test above)
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td className={LABEL}>How a row counts</td>
+              <td className={TD}>
+                sign × (2 × Truth − 1) × Confidence ×{' '}
+                <Link href="/algorithms/linkage-scores" className="text-[var(--accent)] hover:underline">Linkage</Link> ×{' '}
+                <Link href="/algorithms/importance-score" className="text-[var(--accent)] hover:underline">Importance</Link> ×{' '}
+                <Link href="/algorithms/unique-scores" className="text-[var(--accent)] hover:underline">Uniqueness</Link>.
+                A claim nobody has argued sits at Truth 0.50 and reads exactly 0, so no score here can be
+                padded by listing more. Confidence is how much of the work behind the row&apos;s page has
+                been done; Linkage, Importance and Uniqueness each read a labelled constant until a page
+                argues them.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       {dimensions && (
         <details className="mt-3 text-sm border border-gray-300">
           <summary className="cursor-pointer px-3 py-2 bg-[#f0f3f6] font-semibold hover:text-[var(--accent)]">
             The twelve score dimensions (engine readout)
           </summary>
-          <table className="w-full border-collapse text-sm">
-            <tbody>
-              {dimensions.map((d, i) => (
-                <tr key={d.name} className={i % 2 === 1 ? 'bg-gray-50' : ''}>
-                  <td className="border-t border-gray-300 px-3 py-1.5 w-1/4 font-medium">
-                    {d.href ? (
-                      <Link href={d.href} className="text-[var(--accent)] hover:underline">{d.name}</Link>
-                    ) : (
-                      d.name
-                    )}
-                  </td>
-                  <td className="border-t border-gray-300 px-3 py-1.5 w-[12%] text-center font-mono text-xs">
-                    {formatDimension(d)}
-                  </td>
-                  <td className="border-t border-gray-300 px-3 py-1.5 text-xs text-[#555]">{d.note}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <tbody>
+                {dimensions.map((d, i) => (
+                  <tr key={d.name} className={i % 2 === 1 ? 'bg-gray-50' : ''}>
+                    <td className="border-t border-gray-300 px-3 py-1.5 w-1/4 font-medium">
+                      {d.href ? (
+                        <Link href={d.href} className="text-[var(--accent)] hover:underline">{d.name}</Link>
+                      ) : (
+                        d.name
+                      )}
+                    </td>
+                    <td className="border-t border-gray-300 px-3 py-1.5 w-[12%] text-center font-mono text-xs">
+                      {formatDimension(d)}
+                    </td>
+                    <td className="border-t border-gray-300 px-3 py-1.5 text-xs text-[#555]">{d.note}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </details>
       )}
       <p className="text-sm mt-3 p-2 bg-[#f0f3f6] border border-gray-300">

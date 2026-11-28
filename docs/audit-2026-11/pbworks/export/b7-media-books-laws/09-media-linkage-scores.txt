@@ -1,0 +1,43 @@
+DRIVE FILE: Media Linkage Scores.html 1WdHUuwde_8j_zGq5C1ttbrSVD2SDFSqu 2026-03-12T02:31:24Z
+<!-- page=Media Linkage Scores --> <!-- time=1763239093 --> <!-- name=Mike -->
+(Text as returned by read_file_content, tags stripped, spelling as in the original. The trailing pbraw comment, a compressed copy of the page, is omitted.)
+
+Media Linkage Scores
+
+Each movie, for example, will have two types of linkage score: one for how central an aspect of that movie should be considered to the quality of that movie. Of course, these are scored like everything else by the performance of pro/con sub-arguments and evdience that that aspect should or shouldn't be considered important to that movie. There is another type of linkage score that must assess how much work that piece of media is doing to currently, or in the past, to advance specific beliefs. For example, many people blame or credit the movie one flew over the cookoo's nest for causing insane assylums to emptied and their people, depending on your perspective, dumped on the street or "freed." Also, silent spring was intrumental or should have a very high "linkage strength" for the belief that we shouldn't be dumping unnatural chemicals into the environemnt. For every belief, we should be able to identify the political cartoon, image, movie, or song that is currently, or has in the past done the most to strengthen or weaken each belief.
+
+Media Linkage Scores
+Each piece of media has two linkage scores, both derived from structured argument evaluation.
+
+1. Internal Linkage - Importance Within the Work
+Measures: How central a theme, character, or idea is to the media's meaning.
+The Process
+For each potential aspect:
+1. Users propose: "X is central to this work's quality/message"
+2. Others provide Reasons to agree or disagree
+3. Evidence supports or contradicts the centrality claim
+4. System calculates Linkage Score based on argument performance
+Example: One Flew Over the Cuckoo's Nest
+Theme | Internal Linkage | Status
+Freedom vs. institutional control | 0.95 | Core theme
+Individual dignity | 0.90 | Central
+Power and resistance | 0.88 | Central
+1960s mental health procedures | 0.35 | Context
+Fishing trip cinematography | 0.15 | Peripheral
+Internal linkage clarifies what the work is really about, preventing misrepresentation or overemphasis on minor details.
+Related: Linkage Scores for measurement methodology
+
+2. External Linkage - Influence on Beliefs
+Measures: How much a work has shaped, reinforced, or challenged public beliefs - historically or currently.
+This recognizes media not just as entertainment but as a driver of collective beliefs.
+Major Examples
+Media | Belief Influenced | External Linkage | Why It Matters
+Silent Spring | We must regulate chemical pollution | 0.95 | Sparked EPA creation; reshaped environmental policy; still cited today
+Uncle Tom's Cabin | Slavery is morally wrong | 0.98 | Lincoln: "the little woman who wrote the book that started this war"
+Cuckoo's Nest | Mental institutions should be closed | 0.85 | Widely credited/blamed for deinstitutionalization movement
+An Inconvenient Truth | Climate change requires immediate action | 0.82 | Changed public discourse; influenced policy debates globally
+Viral political cartoon | Politicians are corrupt | 0.70 | Changed perception of specific figures; shaped election outcomes
+Famous protest song | [Specific social movement belief] | 0.75 | Became anthem; mobilized activists; still referenced in current debates
+Documentary (Super Size | Fast food industry practices harm public health | 0.68 | Changed consumption patterns; influenced regulation discussions
+Me) | | |
+Viral meme | [Specific political belief] | 0.55 | Brief but measurable impact on public opinion

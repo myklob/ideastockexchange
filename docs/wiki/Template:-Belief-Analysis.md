@@ -98,9 +98,9 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   5.  Logical Anatomy & Foundational Assumptions (logical form, Component
 >       Claims table with Load Bearing (typed), Assumptions by Side with Scores)
 >   6.  Cost-Benefit Analysis (Benefits table + Costs table: Claim / Category
->       (Units) / Magnitude / Range / Likelihood / Expected Value), then Net by
->       Category and Who Gains, Who Pays (built site), then Short vs. Long-Term
->       Impacts (with Scores)
+>       (Units) / Magnitude / Range / Likelihood / Expected Value), then Totals for
+>       Each Category, Net by Unit and Who Gains, Who Pays (built site), then
+>       Short vs. Long-Term Impacts (with Scores)
 >   7.  Conflict Resolution Framework (in the software it opens with the computed
 >       Pipeline readout, the scored cost-benefit trees read sideways)
 >       a. Shared Values, Different Rankings (Value / Supporters Rank / Opponents
@@ -326,10 +326,19 @@ Every cost and benefit is itself a debatable claim with its own argument tree, a
 
 > **Builder notes**
 >
-> NET BY CATEGORY and WHO GAINS, WHO PAYS: built site. Both are computed from the two
->     tables above and never typed.
+> TOTALS FOR EACH CATEGORY, NET BY UNIT and WHO GAINS, WHO PAYS: built site. All three are
+>     computed from the two tables above and never typed. A row is filed under a category by the
+>     words of the unit it is counted in; a unit the list does not recognise is Other.
 
-## Net by Category
+## Totals for Each Category
+
+| Category | Benefits | Costs | Benefit Expected Value | Cost Expected Value | Net |
+|---|---|---|---|---|---|
+| [Money / Lives / Time / Environment / Health / Freedom / Trust / Innovation / Security / Education / Government / Culture and sport / Other] |   |   |   |   |   |
+
+Counts always add. Expected values are added only when every priced row in the category shares one unit; a category priced in several units prints no total and says how many units it holds.
+
+## Net by Unit
 
 | Units | Benefit Expected Value | Cost Expected Value | Net |
 |---|---|---|---|
@@ -546,7 +555,7 @@ The forms a built page carries, one per table: a reason to agree and a reason to
 
 | Finding | How serious | What it means |
 |---|---|---|
-| [Circular support / Assumes its own conclusion / The same page listed more than once / Rows that may be the same point twice / Rests only on authority or experience / Evidence filed above the premise it bears on / Costs and benefits given as single figures / Nothing stated would show it false / Nobody has argued the other side] | [serious / worth checking / a note] |   |
+| [Circular support / Assumes its own conclusion / The same page listed more than once / Rows that may be the same point twice / Rests only on authority or experience / Evidence filed above the premise it bears on / Costs and benefits given as single figures / Nothing stated would show it false / No criterion that fails / Nobody has argued the other side] | [serious / worth checking / a note] |   |
 
 Fallacy detection by pattern-matching the prose is not done: a score moved by a pattern match has no page to appeal to. A fallacy is argued as a reason to disagree on the linkage page of the row it infects.
 
@@ -564,6 +573,11 @@ Fallacy detection by pattern-matching the prose is not done: a score moved by a 
 Every value here is computed from the tables above at build time. What it reads but does not compute, because an author typed it: a position on the topic axis; the source type, replications and share agreeing on each finding; the four labels on each objective criterion; the supporters’ and opponents’ value rankings; the load-bearing flag on each component; the cost and benefit estimates and their ranges; the bottom line.
 
 Cite this page: [Belief]. Idea Stock Exchange, belief page [Page_Key], truth [Truth_Score], confidence [Confidence]%, revision [Revision] of [Date].
+
+> **Builder notes**
+>
+> CONTRIBUTE: on the built site, the maintainer linked to their contributor page, a link to open an
+>     issue for anything no Add link takes, and the repository link.
 
 # 📬 Contribute
 

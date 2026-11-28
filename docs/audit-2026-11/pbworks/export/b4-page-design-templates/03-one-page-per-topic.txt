@@ -1,0 +1,29 @@
+DRIVE FILE: One Page Per Topic.html 1UFiLJQ4-E9oHrXwg0AGeApMYBtZvC6-y 2026-03-12T02:51:11Z
+(PBWorks header: page=One Page Per Topic, time=1772917818 = 2026-03-07T21:10:18Z, name=Mike. Text as returned by read_file_content, tags reduced to structure.)
+
+The export is the topic template filled with a placeholder topic name. Every section, caption, table header, band and key insight is word for word the one in Page Design.html (Drive 1-x5DibcEbbwOh-KI2nGhVTCqkXe4svQr, saved as 02-page-design.txt in this folder), except the lines below.
+
+Breadcrumb: Home (/Colorado Should) > Topics (/One Page Per Topic) > Page Design > Topic: [Topic Name]
+H1 Topic: Topic: [Topic Name]
+Definition: Home > Page Design > Topic Template
+Scope: [What is included in this topic vs. what belongs in related topics].
+Topic Metrics: Importance: 0-100 | Evidence Depth: Med | Controversy Rating: 0-100
+
+Spectrum 1 table, Core Belief / Claim column:
+  -100% (Strongly Oppose): Topic Drift: Conversations wander off subject, losing focus and momentum. (link /Topic Drift)
+  -50% (Skeptical): Topic Drift: Conversations wander off subject, losing focus and momentum.
+  0% (Neutral/Nuanced): Scattered Arguments: Brilliant insights vanish into endless, unsearchable comment threads. (link /Scattered Arguments)
+  +50% (Supportive): Scattered Arguments: Brilliant insights vanish into endless, unsearchable comment threads.
+  +100% (Strongly Support): Repetition Without Progress: The same points get relitigated every election cycle as if nobody has thought about them before. (link /Repetition Without Progress)
+  Top Underlying Argument: [Primary reason]; Belief Score: [-XX] / [0] / [+XX]
+
+Spectrum 2 examples read "Topic: [Topic Name] has some advantages..." and so on (same four bands Weak 20%, Moderate 50%, Strong 80%, Extreme 100%; same key insight on straw men).
+Spectrum 3, Foundational Assumptions, Spectrum 4, Core Values Conflict, Common Ground and Compromise, The Evidence Ledger, Best Objective Criteria, Best Media and Resources: as in Page Design.
+
+Related Topics table (filled):
+  Broader Categories (Parents): Page Design; Importance; Evidence Depth
+  Specific Sub-Issues (Children): Weak <-> Strong; Why We Need This Spectrum; Preference <-> Any Means Necessary (/escalation spectrum)
+  Related Concepts (Siblings): Core Values Conflict; Common Ground and Compromise; Truth Score
+  Opposing / Critical Views: Media Framework; Contact me; One Page Per Belief
+
+Contribute: Contact me to add beliefs, strengthen arguments, link new evidence, or propose objective criteria. GitHub for technical implementation and scoring algorithms.

@@ -1,0 +1,37 @@
+DRIVE FILE: Insisting on Objective Criteria.html 1sAOwIizrrwC5MXqcmPbA0nqRpVuQJaND 2026-03-12T03:25:50Z
+(page=Insisting on Objective Criteria; page time stamp 1735069457 = 2024-12-24, name=Mike)
+H1: Belief: Insisting on Objective Criteria
+[Text of the export, HTML markup stripped; empty table cells shown as blank; emoji glyphs dropped. The export is the belief template; every section after the reasons tables is word-for-word as in 01-linkage-scores.txt.]
+Topic: [Category]
+Topic IDs: Dewey: [Number]
+Belief Positivity Towards Topic: [Scale -100% to +100%]
+Each section builds a complete analysis from multiple angles. View the full technical documentation on GitHub.
+# Argument Trees
+Each reason is a belief with its own page. Scoring is recursive based on truth, linkage, and importance.
+Table: Top Scoring Reasons to Agree | Argument Score | Linkage Score | Impact
+Rows: "Create a hierarchical structure for arguments:" | "Visualize these layers in an expandable tree or flowchart format to clarify their relationships." (all score cells blank)
+Total Pro:
+Table: Top Scoring Reasons to Disagree | Argument Score | Linkage Score | Impact
+Rows: (two empty rows)
+Total Con:
+# Evidence
+All claims need evidence to support them, and all evidence is evaluated for its truth, quality and relevance.
+Table: Top Supporting Evidence (ID) | Evidence Score | Linkage Score | Type | Contributing Amount   (row: blank, blank, blank, T1, blank)
+Table: Top Weakening Evidence (ID) | Evidence Score | Linkage Score | Type | Contributing Amount   (row: blank, blank, blank, T1, blank)
+# Objective Criteria
+Table: If True, Value Supporters | If False, Value Opponents. Each: Advertised: 1. / Actual: 1.
+# Core Values Conflict
+Table: Supporters & Their Interests | Opponents & Their Interests | Shared Interests | Conflicting Interests
+# Conflict Resolution Framework
+Table: Required to Accept | Required to Reject | Potential Benefits (1. Improvements created: 2. Who gains: 3. Positive externalities:) | Potential Costs (1. Problems created: 2. Who loses: 3. Negative externalities:)
+Table: Best Compromise or Solution (How could we address both sides core interests? What creative solutions have not been tried? What partial implementations could test ideas?) | Obstacles for Supporters (What prevents acknowledging costs? Incentives for extreme positions?) | Obstacles for Opponents (What prevents acknowledging benefits? Incentives for extreme positions?)
+Table: Biases for Supporters | Biases for Opponents (1. Confirmation bias? 2. Motivated reasoning? 3. Availability heuristic?)
+# Media Resources
+Table: Supporting | Opposing. Each: Books, Articles, Podcasts, Movies, Songs.
+# General to Specific / Upstream Support & Downstream Dependencies
+To understand any belief well, we must see where it fits in the larger map of ideas. Most beliefs are part of a chain, from abstract values to specific claims. Organizing them this way helps us avoid repeating debates, trace disagreements to their root, and build more efficient systems for evaluating ideas.
+Table: Most General (Upstream) Beliefs That Support This | Most General (Upstream) Beliefs That Oppose This
+Table: More Specific (Downstream) Beliefs That Support This | More Specific (Downstream) Beliefs That Oppose This
+# Similar Beliefs (Extreme & Moderate Versions)
+Table: More Extreme Versions | More Moderate Versions
+[export text ends here]

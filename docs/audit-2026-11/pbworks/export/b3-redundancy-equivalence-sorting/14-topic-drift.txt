@@ -1,0 +1,22 @@
+DRIVE FILE: Topic Drift.html 1lVl6eqItEGawUeY5Ua0m-qIVoB4uxvVz 2026-03-12T02:51:22Z
+(page time stamp 1752447047 = 2025-07-13, name=Mike. A December 2025 copy also exists: 1OGimMWf3qVSp2kvsVNQQ9rplL_wJMckL.)
+Shape: the topic template, the same template text as "Redundancy Scoring.html" (03) and "Scattered Arguments.html" (13) except the
+items given in full below. HTML stripped.
+
+Breadcrumb: Home > Topics > Problems > Topic Drift
+H1: Topic: Topic Drift
+Definition: Undermined Logical Progression :
+Scope: [What is included in this topic vs. what belongs in related topics].
+Topic Metrics: Importance: 0-100 | Evidence Depth: Med | Controversy Rating: 0-100
+Spectrum 1: The Debate Landscape (Negative <-> Positive), same explanatory paragraph as 03 ("By plotting a percentage on each of the three spectrums, we can accurately match and organize beliefs that are saying the same thing.")
+Position | Core Belief / Claim | Top Underlying Argument | Belief Score
+-100% (Strongly Oppose): One page per topic, | [Primary reason] | [-XX]
+-50% (Skeptical): One page per topic, | [Primary reason] | [-XX]
+0% (Neutral/Nuanced): One page per topic, | [Primary reason] | [0]
++50% (Supportive): Grouping and ranking similar ways of saying the same thing and linking all the unique pro/con arguments and evidence . | [Primary reason] | [+XX]
++100% (Strongly Support): Grouping and ranking similar ways of saying the same thing and linking all the unique pro/con arguments and evidence . | [Primary reason] | [+XX]
+Spectrum 2 Claim Magnitude, with "Topic Drift" substituted into the example sentences (Weak 20%, Moderate 50%, Strong 80%, Extreme 100%); Key insight on Moderate (50%).
+Spectrum 3 Civic Engagement Level (levels 1 to 4; "The three spectrums are fully independent ..."; Escalation Spectrum link).
+Foundational Assumptions (five bands), Spectrum 4 Abstraction Ladder, Core Values Conflict, Common Ground and Compromise, Evidence Ledger, Best Objective Criteria, Best Media and Resources: placeholders, identical to 03.
+Related Topics: Parents: Problems | Children: One page per topic, | Siblings: similar ways of saying the same thing | Opposing / Critical Views: linking; arguments; evidence
+Contribute: Contact me to add beliefs, strengthen arguments, link new evidence, or propose objective criteria. GitHub.

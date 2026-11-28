@@ -716,8 +716,8 @@ async function main() {
     data: {
       claim: 'Automation will displace workers at scale',
       famousQuote: 'The future is already here — it is just not evenly distributed.',
-      quoteAuthor: 'Myclob',
-      quoteAuthorUrl: '/Myclob',
+      quoteAuthor: 'William Gibson',
+      quoteAuthorUrl: null,
       argumentScore: 62,
     },
   })

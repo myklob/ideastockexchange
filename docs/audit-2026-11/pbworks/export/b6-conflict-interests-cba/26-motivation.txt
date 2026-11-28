@@ -1,0 +1,9 @@
+DRIVE FILE: Motivation.html 1AfCNA-egN3NhiDQ618fvrtdvSAHCUV0l 2026-03-20T18:47:19Z
+<!-- page=Motivation --> <!-- time=1735761817 --> <!-- name=Mike -->
+(Text as returned by read_file_content, tags stripped. An older copy, Drive 1NJG6UCL4cV-D5bYaJPQ0NkZY3uNDNqQz dated 2025-12-26, was not used. The reader's text ends inside the Similar Beliefs table.)
+
+Belief: "It is difficult to get a man to understand something when his job depends on not understanding it."
+Topic: [Category]   Topic IDs: Dewey: [Number]   Belief Positivity Towards Topic: [Scale -100% to +100%]
+
+The body is the blank belief template, word for word the same as 25-candidate-evaluation.txt in this folder. Every cell
+is empty or holds the template prompts.

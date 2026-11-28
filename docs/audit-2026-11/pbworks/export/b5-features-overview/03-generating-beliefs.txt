@@ -1,0 +1,20 @@
+DRIVE FILE: Generating beliefs.html 1nSnpweYciyGIEd2USaCcywiUfZnM38CV 2026-03-12T03:24:50Z
+<!-- page=Generating beliefs --> <!-- time=1764363948 --> <!-- name=Mike -->
+(Text as returned by read_file_content, tags stripped. The reader's text ends inside the Similar Beliefs table.)
+
+Belief: Automating Belief Generation: How the ISE Maps Wikipedia to Arguments
+Topic: [Category] / Topic IDs: Dewey: [Number] / Belief Positivity Towards Topic: [Scale -100% to +100%]
+Each section builds a complete analysis from multiple angles. View the full technical documentation on GitHub.
+Argument Trees: Each reason is a belief with its own page. Scoring is recursive based on truth, linkage, and importance.
+Table "Top Scoring Reasons to Agree": Argument Score | Linkage Score | Impact; footer "Total Pro:" (rows empty)
+Table "Top Scoring Reasons to Disagree": Argument Score | Linkage Score | Impact; footer "Total Con:" (rows empty)
+Evidence: All claims need evidence to support them, and all evidence is evaluated for its truth, quality and relevance.
+Tables "Top Supporting Evidence (ID)" and "Top Weakening Evidence (ID)": Evidence Score | Linkage Score | Type (T1) | Contributing Amount
+Objective Criteria: If True, Value Supporters (Advertised: 1. / Actual: 1.) | If False, Value Opponents (Advertised / Actual)
+Core Values Conflict: Supporters & Their Interests | Opponents & Their Interests | Shared Interests | Conflicting Interests
+Conflict Resolution Framework: Required to Accept | Required to Reject | Potential Benefits (Improvements created, Who gains, Positive externalities) | Potential Costs (Problems created, Who loses, Negative externalities)
+Best Compromise or Solution (How could we address both sides' core interests? What creative solutions haven't been tried? What partial implementations could test ideas?) | Obstacles for Supporters (What prevents acknowledging costs? Incentives for extreme positions?) | Obstacles for Opponents
+Biases for Supporters | Biases for Opponents (Confirmation bias? Motivated reasoning? Availability heuristic?)
+Media Resources: Supporting | Opposing, each Books, Articles, Podcasts, Movies, Songs
+General to Specific / Upstream Support & Downstream Dependencies: "Most beliefs are part of a chain, from abstract values to specific claims. Organizing them this way helps us avoid repeating debates, trace disagreements to their root..." Upstream beliefs that support / oppose; Downstream beliefs that support / oppose.
+Similar Beliefs (Extreme & Moderate Versions): More Extreme Versions | More Moderate Versions [text ends]

@@ -18,9 +18,9 @@ export default async function CBAPage({ params }: CBAPageProps) {
   return (
     <div className="min-h-screen bg-[var(--muted)]">
       {/* Navigation */}
-      <nav className="bg-white border-b border-[var(--border)] sticky top-0 z-50">
-        <div className="max-w-[1400px] mx-auto px-4 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-4">
+      <nav className="bg-white border-b border-[var(--border)]">
+        <div className="max-w-[1400px] mx-auto px-4 py-3 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-4 min-w-0">
             <Link href="/" className="text-lg font-bold text-[var(--foreground)]">
               ISE
             </Link>
@@ -32,13 +32,13 @@ export default async function CBAPage({ params }: CBAPageProps) {
               Cost-Benefit Analysis
             </Link>
             <span className="text-[var(--muted-foreground)]">/</span>
-            <span className="text-sm text-[var(--muted-foreground)] font-mono truncate max-w-[200px]">
+            <span className="text-sm text-[var(--muted-foreground)] font-mono truncate max-w-[200px] min-w-0">
               {cba.id}
             </span>
           </div>
           <Link
             href={`/api/cba/${id}`}
-            className="text-xs font-mono text-[var(--muted-foreground)] hover:text-[var(--accent)] border border-[var(--border)] px-2 py-1 rounded"
+            className="text-xs font-mono text-[var(--muted-foreground)] hover:text-[var(--accent)] border border-[var(--border)] px-2 py-1 rounded shrink-0"
           >
             View JSON
           </Link>

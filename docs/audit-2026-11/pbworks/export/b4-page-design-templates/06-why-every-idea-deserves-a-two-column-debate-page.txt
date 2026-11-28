@@ -1,0 +1,13 @@
+DRIVE FILE: Why Every Idea Deserves a Two-Column Debate Page.html 1pbCfggOE97bcjmw2bIDCweuNCJK1CR9M 2026-03-12T03:31:20Z
+(PBWorks header: page=Why Every Idea Deserves a Two-Column Debate Page, time=1755393641 = 2025-08-17T01:20:41Z, name=Mike. Text as returned by read_file_content, tags reduced to structure. The reader returned the file cut off inside the Similar Beliefs table.)
+
+The export is the blank belief template, the same sections, headers and prompts as Colorado Should.html (Drive 1Sf2DI8dunM4T6GYYJBPknKPoKW8X2DBi, saved as 01-colorado-should.txt in this folder), every table with blank rows, except the lines below.
+
+H1 Belief: Why Every Belief Must Face Its Critics, and Why Every Idea Deserves a Two-Column Debate Page   (the export uses an em dash between the two clauses)
+Header box: Topic (/One Page Per Topic): See: Reasons to Agree and Disagree » > See: Logical Arguments » | Topic IDs: Dewey: [Number] | Belief Positivity Towards Topic: [Scale -100% to +100%] | Each section builds a complete analysis from multiple angles. View the full technical documentation on GitHub.
+
+Argument Trees: Each reason is a belief with its own page. Scoring is recursive based on truth, linkage, and importance.
+  Top Scoring Reasons to Agree | Argument Score | Linkage Score | Impact : two blank rows, Total Pro:
+  Top Scoring Reasons to Disagree | Argument Score | Linkage Score | Impact : two blank rows, Total Con:
+Evidence, Objective Criteria, Core Values Conflict, Conflict Resolution Framework, Media Resources, General to Specific, Similar Beliefs (Extreme & Moderate Versions): as in Colorado Should, blank.
+[text ends here: the reader returned no more of the file]

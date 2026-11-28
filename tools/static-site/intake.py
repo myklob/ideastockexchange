@@ -22,7 +22,9 @@ whether that row bears on that page, which is a vote on the argument as an argum
 
 Every row a submission adds says who added it and when (`added_by`, `added`) and, for a source, where it can be
 read and the day it was checked (`url`, `checked`), as named fields in the row's extra cell, so the exports
-carry them and the page shows them under the row.
+carry them and the page shows them under the row. A proposed belief is the one page a submission adds that no row
+points at, so no row can say who proposed it: content/proposals.csv does (key, login, date, issue), written in the
+same pull request as the belief (record_proposals). Like votes.csv it is outside the two scored tables.
 
 Nothing here runs gh or git directly. Every command goes through a runner that a test replaces and that
 --dry-run replaces with print, so the whole flow can be exercised without a token or a repository.
@@ -119,6 +121,7 @@ FIELDS = {
                'A reason to disagree': 'disagree', 'Source': 'source'},
     'vote': {'Page': 'page', 'Vote': 'vote', 'On page': 'on', 'Why': 'why'},
     'outline': {'The outline': 'text', 'Note': 'note'},
+    'stake': {'Page': 'page', 'Kind': 'kind', 'Side': 'side', 'Amount': 'amount'},
 }
 FORMS = tuple(FIELDS)
 LABELS = {label for form in FIELDS.values() for label in form}
@@ -131,7 +134,7 @@ OPTIONAL = {'Source', 'URL', 'Date checked', 'Category', 'Why it bears on the pa
 # the estimate a cost or benefit form takes, field id -> edges column; each is copied only when it is a number
 ESTIMATE = (('magnitude', 'magnitude'), ('mag_low', 'mag_low'), ('mag_high', 'mag_high'))
 # one heading that only that form carries, for an issue whose label did not stick
-SIGNATURE = {'contribution': 'The claim', 'belief': 'The belief', 'vote': 'Vote', 'outline': 'The outline'}
+SIGNATURE = {'contribution': 'The claim', 'belief': 'The belief', 'vote': 'Vote', 'outline': 'The outline', 'stake': 'Amount'}
 THING = {'argument': 'reason', 'evidence': 'finding', 'prediction': 'prediction', 'criterion': 'criterion',
          'cba': 'cost or benefit', 'interest': 'interest', 'falsify': 'evidence that would move it', 'assumption': 'assumption',
          'component': 'component', 'short_term': 'short-term effect', 'long_term': 'long-term effect', 'value': 'value',
@@ -143,6 +146,9 @@ THING = {'argument': 'reason', 'evidence': 'finding', 'prediction': 'prediction'
          'common': 'common ground', 'criteria': 'criterion', 'related': 'related topic'}
 PR_SETTING = ('Allow GitHub Actions to create and approve pull requests')
 NO_MOVE = 'A vote never moves a score; the page shows it next to what the analysis says, as what people think.'
+PLAY = 'It is play money and no score reads it: the price of a share is the truth score, and money does not move it.'
+# what the stake form's two dropdowns say, and what the ledger calls it
+STAKE_SIDE = {'for': 'agree', 'against': 'disagree', 'agree': 'agree', 'disagree': 'disagree'}
 
 
 class IntakeError(Exception):
@@ -313,6 +319,18 @@ def stamp(e, sub):
     x.update(provenance(sub))
     e['extra'] = IT.fmt_extra(x)
     return e
+
+
+def record_proposals(content, pages, sub):
+    """Who proposed each belief among the pages a submission adds, written to content/proposals.csv. A new belief
+    has no row pointing at it for stamp() to mark, and the pages table names no author on purpose (no scorer may
+    read one), so without this a belief proposed with no reason attached says nowhere who proposed it. Returns the
+    file written, for the commit, or None when the submission proposes no belief."""
+    new = [p['key'] for p in pages if p.get('kind') == 'belief']
+    if not new: return None
+    rows = [r for r in IT.read_proposals(content) if r['key'] not in new]
+    rows += [{'key': k, 'login': str(sub['login']).strip(), 'date': sub['date'], 'issue': str(sub['number'])} for k in new]
+    return IT.write_proposals(rows, content)
 
 
 def _number(v):
@@ -578,6 +596,7 @@ def rows_for(sub, tables):
         elif f['topic']: notes.append(f'No topic matches {f["topic"]!r} by key or name, so the topic is left empty.')
         else: notes.append('No topic was given, so the topic is left empty.')
         notes.append('Strength and positivity are left empty; both are typed by a person, never scored.')
+        notes.append('Who proposed the belief, and when, is one new line in content/proposals.csv: no row points at a new belief to carry it.')
         pages.append(row)
         for side in SIDES:
             reason = f[side]
@@ -962,6 +981,7 @@ def process_outline(sub, tables, git, matcher, content, workbook):
         git.branch(n)
         tables.write()
         if later: recorded(later)
+        proposed = record_proposals(content, filed.pages, sub)
         git('python3', os.path.join(HERE, 'sync_content.py'), '--to-workbook')
         git('python3', os.path.join(HERE, 'sync_content.py'), '--check')
         git('python3', os.path.join(HERE, 'integrity.py'), content)
@@ -972,6 +992,7 @@ def process_outline(sub, tables, git, matcher, content, workbook):
                              f'review and never moves a score.']
         if later: tail += ['', f'{len(later)} vote{"s are" if len(later) > 1 else " is"} on pages this pull request adds, so '
                                f'{"they are" if len(later) > 1 else "it is"} in it, and count{"" if len(later) > 1 else "s"} once it is merged.']
+        if proposed: tail += ['', 'Who proposed each new belief, and when, is in content/proposals.csv: no row points at a new belief to carry it.']
         if filed.requests: tail += ['', 'Requests, which add no row:'] + bound([f'- line {r["line"]}: {inert(r["text"])}' for r in filed.requests], 12000)
         if filed.corrections:
             tail += ['', 'Correction requests (nothing stored was changed):'] + bound([f'- line {r["line"]}: {inert(r["text"])}' for r in filed.corrections], 12000)
@@ -983,6 +1004,7 @@ def process_outline(sub, tables, git, matcher, content, workbook):
         body = head + [fenced(reply, min(REPLY_ROOM, room))] + tail
         paths = [os.path.join(content, x) for x in ('pages.csv', 'edges.csv', 'topics.csv') if os.path.exists(os.path.join(content, x))] + [workbook]
         if later: paths.append(votes_path)
+        if proposed: paths.append(proposed)
         git.commit(paths, f'{title}\n\nFrom #{n} by @{login}.')
         url, existed = git.open_pr(n, title, '\n'.join(body))
     elif git.has_branch(n):
@@ -1019,6 +1041,98 @@ def process_outline(sub, tables, git, matcher, content, workbook):
 
 # ------------------------------------------------------------------------------------------- the flow
 def page_link(key, site=SITE): return f'{site}p/{key}.html'
+
+
+# ------------------------------------------------------------------------------------------- play money
+def process_stake(sub, tables, git, matcher, content):
+    """A stake form in, and a row in content/stakes.csv out: play money put on a page, as shares in a claim or as a
+    bet on a prediction, or shares sold back (market.py). The price of a share is the page's truth score in the
+    tables as they stand, so it is computed here and written beside the amount; nothing a scorer reads is touched. A stake that cannot
+    be taken (no such page, a bet on something that is not a prediction, more than the account has left) is
+    answered in a comment and the issue closed, because it is the sender's to correct and not a fault to fail on."""
+    import market as MK, predictions as PR
+    f, n, login = sub['fields'], sub['number'], sub['login']
+    key, kind = f['page'], f['kind'].strip().lower()
+    side = STAKE_SIDE.get(f['side'].strip().lower())
+
+    def refuse(why, code):
+        git.comment(n, f'{why} Nothing was recorded. Correct the form and submit it again.')
+        git.close(n, 'not planned')
+        return {'did': 'nothing', 'why': code}
+
+    # what the sender typed is read back short and as code, so a field stuffed with markup says nothing in the reply
+    said = lambda v: '`' + re.sub(r'[`\s]+', ' ', v)[:40] + '`'
+    if not tables.has(key): return refuse(f'There is no page with the key {said(key)}.', 'unknown page')
+    if kind not in MK.KINDS: return refuse(f'Kind must be invest, sell or bet, not {said(f["kind"])}.', 'unknown kind')
+    if side is None: return refuse(f'Side must be for or against, not {said(f["side"])}.', 'unknown side')
+    everything = kind == 'sell' and f['amount'].strip().lower() in ('all', 'everything')
+    amount = None if everything else MK._num(f['amount'])
+    if not everything and (amount is None or amount < (0.01 if kind == 'sell' else MK.MIN_STAKE)):
+        least = 'or the word all' if kind == 'sell' else f'at least {MK.MIN_STAKE:g}'
+        return refuse(f'The amount must be a number of play dollars, {least}; {said(f["amount"])} is not.', 'bad amount')
+    if amount is not None: amount = round(amount, 2)
+    c = (matcher or Matcher(content)).c
+    pid = c.tabs[key]
+    name = f'[{tables.by_key[key].get("text") or key}]({page_link(key)})'
+    settled = {}
+    tracked = PR.tracker(c)
+    for r in tracked['resolved']:
+        if r['outcome'] in ('came true', 'did not'): settled[c.key[r['page']]] = 'agree' if r['outcome'] == 'came true' else 'disagree'
+    if kind in MK.PRICED:
+        if c.kind(pid) not in ('belief', 'claim'):
+            return refuse(f'Shares can be bought in a belief or a claim, and {name} is neither.', 'not a claim')
+    else:
+        predictions = {c.key[r['page']] for rows in tracked.values() for r in rows}
+        if key not in predictions:
+            return refuse(f'A bet goes on a dated prediction, and {name} is not listed as one on any belief. To take a position on it '
+                          f'with no end date, invest in it instead.', 'not a prediction')
+        if key in settled:
+            return refuse(f'{name} has already been settled, so its pool is closed.', 'already settled')
+    truth_of = lambda k: c.truth(c.tabs[k]) if k in c.tabs else None
+    path = MK.path_of(content)
+    # what the account can still stake, not counting this issue's own earlier stake when the form was edited and sent again
+    def before(): return [r for r in MK.read(content) if str(r.get('issue') or '') != str(n)]
+    book = MK.Book(before(), truth_of, settled.get)
+    cash = book.cash(login)
+    price = MK.price(c.truth(pid), side) if kind in MK.PRICED else None
+    words = 'for' if side == 'agree' else 'against'
+    if kind == 'sell':
+        held = book.held(login, key, side)
+        worth = held['shares'] * price
+        if worth < 0.01:
+            return refuse(f'This account holds no shares {words} {name}, so there is nothing to sell.', 'nothing held')
+        if everything: amount = round(worth, 2)
+        elif amount > worth + MK.DUST:
+            return refuse(f'That is {amount:,.2f} play dollars and the shares this account holds {words} {name} are worth {worth:,.2f} '
+                          f'at today\'s price. Type all to sell every one of them.', 'more than held')
+        amount = min(amount, round(worth, 2)) or 0.01
+        paid = held['cost'] * min(1.0, amount / worth)
+    elif amount > cash + 1e-9:
+        return refuse(f'That is {amount:,.2f} play dollars and this account has {cash:,.2f} left of the {MK.START:,.0f} it started with.', 'not enough left')
+
+    def apply():
+        MK.write(content, MK.record(before(), key, login, kind, side, amount, price, n, sub['date']))
+    apply()
+    git.identity()
+    left = cash + amount if kind == 'sell' else cash - amount
+    if kind == 'sell':
+        gain = amount - paid
+        git.push_master([path], f'Record a stake from #{n}: {login} sells {amount:g} of {words} {key}', apply)
+        git.comment(n, f'Sold: {amount:,.2f} play dollars of your shares {words} {name}, at {price:.2f} a share. They cost you {paid:,.2f}, '
+                       f'so you {"made" if gain >= 0 else "lost"} {abs(gain):,.2f}. You have {left:,.2f} play dollars to stake. {PLAY}')
+    elif kind == 'invest':
+        git.push_master([path], f'Record a stake from #{n}: {login} invests {amount:g} {words} {key}', apply)
+        git.comment(n, f'Recorded: {amount:,.2f} play dollars {words} {name}, at {price:.2f} a share, which buys {amount / price:,.2f} shares. '
+                       f'They are worth more when the truth score moves your way, and the only thing that moves it is a better reason or a '
+                       f'finding on the page: {page_link(key)}#take-part. You have {left:,.2f} play dollars left. {PLAY}')
+    else:
+        outcome = 'happens' if side == 'agree' else 'does not happen'
+        git.push_master([path], f'Record a stake from #{n}: {login} bets {amount:g} that {key} {outcome}', apply)
+        git.comment(n, f'Recorded: {amount:,.2f} play dollars that {name} {outcome}. It settles when what happened is recorded on the '
+                       f'prediction\'s page, and the whole pool then goes to the side that was right, in proportion to what each person put '
+                       f'in. You have {left:,.2f} play dollars left. {PLAY}')
+    git.close(n)
+    return {'did': 'stake', 'key': key, 'kind': kind, 'side': side, 'amount': amount, 'price': price}
 
 
 def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=ROOT, workbook=WORKBOOK):
@@ -1073,6 +1187,7 @@ def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=RO
         return {'did': 'vote', 'key': key, 'vote': vote, 'on': on}
 
     if sub['form'] == 'outline': return process_outline(sub, tables, git, matcher, content, workbook)
+    if sub['form'] == 'stake': return process_stake(sub, tables, git, matcher, content)
     text = sub['fields']['text']
     if not text: raise IntakeError('the submitted text is empty')
     if sub['form'] == 'contribution' and not (tables.has(sub['fields']['page']) or tables.is_topic(sub['fields']['page'])):
@@ -1115,6 +1230,7 @@ def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=RO
     git.identity()
     git.branch(n)
     tables.write()
+    proposed = record_proposals(content, pages, sub)
     git('python3', os.path.join(HERE, 'sync_content.py'), '--to-workbook')
     git('python3', os.path.join(HERE, 'sync_content.py'), '--check')
     git('python3', os.path.join(HERE, 'integrity.py'), content)
@@ -1122,7 +1238,7 @@ def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=RO
     def row_line(e):
         where = f'- {e["page"]} / {e["section"]}' + (f' / {e["side"]}' if e.get('side') else '') + (f' / {e["category"]}' if e.get('category') else '')
         return where + (f' -> `{e["claim"]}`' if e.get('claim') else f': {e.get("text") or e.get("extra") or ""}')
-    body = [f'From #{n}, submitted by @{login}.', '', 'Pages added:', listing, '', 'Rows added:', '\n'.join(row_line(e) for e in edges)]
+    body = [f'From #{n}, submitted by @{login}.', '', 'Pages added:', listing, '', 'Rows added:', '\n'.join(row_line(e) for e in edges) or '- none']
     if notes: body += ['', 'Notes:'] + [f'- {x}' for x in notes]
     if near and hit is None:
         body += ['', 'Near matches already on the site (read wording, not meaning; decide whether this is one of them):']
@@ -1134,6 +1250,7 @@ def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=RO
     # the title is the commit message's first line, and on merge the default branch's: no issue reference or CI marker
     title = inert(title)
     paths = [os.path.join(content, f) for f in ('pages.csv', 'edges.csv', 'topics.csv') if os.path.exists(os.path.join(content, f))] + [workbook]
+    if proposed: paths.append(proposed)
     git.commit(paths, f'{title}\n\nFrom #{n} by @{login}.')
     url, existed = git.open_pr(n, title, '\n'.join(body))
     if existed:
@@ -1150,6 +1267,27 @@ def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=RO
     return {'did': 'placed' if hit is not None else 'pr', 'key': hit['key'] if hit else None, 'pages': pages, 'edges': edges, 'near': near, 'url': url, 'notes': notes}
 
 
+NOT_FILED = ('Nothing from this issue was filed: {why}. Edit the issue so it carries the form\'s fields '
+             '(the page, the section, the side and the claim) and it is read again, or reply here and the '
+             'maintainer files it by hand. Nothing typed here is lost.')
+
+
+def tell_the_sender(event, error, run):
+    """A post the intake cannot read used to fail with only a red workflow run, which the person who sent it
+    never sees. Say why on the issue itself. An issue that did not come from a form is not ours to answer,
+    and a comment that cannot be posted must not hide the error it was reporting."""
+    issue = event.get('issue') or {}
+    n = issue.get('number')
+    if not n or "did not come from one of the site's forms" in str(error): return False
+    repo = (event.get('repository') or {}).get('html_url') or REPO
+    try:
+        Git(run, ROOT, repo).comment(n, NOT_FILED.format(why=str(error).rstrip('.')))
+    except Exception as e:  # noqa: BLE001
+        print(f'::warning::could not comment on issue {n}: {e}')
+        return False
+    return True
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--event', required=True, help='the GitHub event payload (a JSON file)')
@@ -1161,6 +1299,7 @@ def main(argv=None):
         done = process(event, content=a.content, run=dry_runner if a.dry_run else subprocess_runner)
     except IntakeError as e:
         print(f'::error::{e}')
+        tell_the_sender(event, e, dry_runner if a.dry_run else subprocess_runner)
         return 1
     print(json.dumps({k: v for k, v in done.items() if k in ('did', 'key', 'vote', 'on', 'score', 'url', 'why')}))
     return 0

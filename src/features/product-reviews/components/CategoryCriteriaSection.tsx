@@ -36,22 +36,24 @@ export default function CategoryCriteriaSection({ categoryType, criteria }: Cate
         Criteria before brands: these apply to every product in the category and are the yardstick
         the rest of this page measures against.
       </p>
-      <table className="w-full border-collapse border border-gray-300 text-sm">
-        <thead>
-          <tr>
-            <th className={`${TH} w-[34%]`}>Criterion (applies to every product in the category)</th>
-            <th className={`${TH} w-[34%]`}>How to measure it</th>
-            <th className={`${TH} w-[16%] text-center`}>Importance</th>
-            <th className={`${TH} w-[16%] text-center`}>Score</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((c, i) => row(c, c?.id ?? i))}
-          <ExpandableRows moreCount={rest.length} colSpan={4}>
-            {rest.map(c => row(c, c.id))}
-          </ExpandableRows>
-        </tbody>
-      </table>
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse border border-gray-300 text-sm">
+          <thead>
+            <tr>
+              <th className={`${TH} w-[34%]`}>Criterion (applies to every product in the category)</th>
+              <th className={`${TH} w-[34%]`}>How to measure it</th>
+              <th className={`${TH} w-[16%] text-center`}>Importance</th>
+              <th className={`${TH} w-[16%] text-center`}>Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((c, i) => row(c, c?.id ?? i))}
+            <ExpandableRows moreCount={rest.length} colSpan={4}>
+              {rest.map(c => row(c, c.id))}
+            </ExpandableRows>
+          </tbody>
+        </table>
+      </div>
     </section>
   )
 }
