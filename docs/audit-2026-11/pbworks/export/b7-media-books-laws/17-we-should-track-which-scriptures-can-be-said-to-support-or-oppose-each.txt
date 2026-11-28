@@ -1,5 +1,4 @@
 DRIVE FILE: We should track which scriptures can be said to support or oppose each belief.html 1rsi6jcznIt48U8E4DvZJbm6b0JPQd5YB 2026-03-12T03:30:59Z
-<!-- page=We should track which scriptures can be said to support or oppose each belief --> <!-- time=1764184440 (2025-11-26) --> <!-- name=Mike -->
 (Text as returned by read_file_content, tags stripped. The returned text ends inside the Similar Beliefs table.)
 
 Belief: We should track which scriptures can be said to support or oppose different beliefs

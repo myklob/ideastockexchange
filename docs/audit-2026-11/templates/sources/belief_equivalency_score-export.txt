@@ -330,7 +330,6 @@ View the full codebase and technical documentation on GitHub.
 
 
 ===================== DRIVE FILE 1DtWGUjI_kzjTay1HR1CozbjF3y8BWurR "Belief Equivalency Scores.html" (page 163411203, 2026-03-01) =====================
-<!-- page=Belief Equivalency Scores --> <!-- time=1772325372 --> <!-- content-type=text/html --> <!-- name=Mike -->
 H1: Belief: Identifying redundant arguments is required to address the problems of scattered and redundant arguments , and problems that never get solved.
 Header box (right-aligned): "Topic: strong-to-weak > spectrums" | "Topic IDs: Dewey: [Number]" | "Belief Positivity Towards Topic: [Scale -100% to +100%]" | "Each section builds a complete analysis from multiple angles. View the full technical documentation on GitHub."
 H1: Argument Trees. "Each reason is a belief with its own page. Scoring is recursive based on truth, linkage, and importance."

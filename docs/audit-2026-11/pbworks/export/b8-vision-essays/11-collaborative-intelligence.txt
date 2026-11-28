@@ -1,0 +1,350 @@
+DRIVE FILE: Collaborative Intelligence.html 1AwII9OAp4u7V65Gj9gKDovVF9XByMpXM 2026-03-12T02:50:52Z
+\<\!-- page=Collaborative Intelligence --\>  
+\<\!-- content-type=text/html --\>  
+\<\!-- name=Mike --\>  
+\<h2 style="font-family: 'Segoe UI', 'Lucida Grande', Arial, sans-serif; font-size: 20px; font-weight: bold; text-align: right;"\>\<a style="font-size: 13px;" href="/w/page/21957696/Colorado%20Should"\>Home\</a\>\<span style="font-size: 13px;"\> \&rsaquo; \</span\>\<a style="font-size: 13px;" href="/w/page/159323433/One%20Page%20Per%20Topic"\>Topics\</a\>\<span style="font-size: 13px;"\> \&rsaquo; \</span\>\<strong style="font-family: inherit; font-style: inherit;"\>Collaborative Intelligence \&rsaquo; Collaborative Intelligence\</strong\>\</h2\>  
+\<div style="font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: \#333;"\>  
+\<h1\>Topic: Collaborative Intelligence\</h1\>  
+\<p style="font-size: 13px;"\>\<strong\>Definition:\</strong\> Collaborative Intelligence - CI\<br /\>\<strong\>Scope:\</strong\> \[What is included in this topic vs. what belongs in related topics\].\</p\>  
+\<div style="border: 1px solid \#ccc; padding: 10px; background-color: \#f9f9f9;"\>  
+\<p style="text-align: center; margin: 0;"\>\<strong\>Topic Metrics\</strong\>\<br /\>\<a href="/w/page/162731388/Importance%20Score"\>Importance\</a\>: \<strong\>0-100\</strong\> | \<a href="/w/page/159353568/Evidence%20Scores"\>Evidence Depth\</a\>: \<strong\>Med\</strong\> | \<a href="/w/page/159300543/ReasonRank"\>Controversy Rating\</a\>: \<strong\>0-100\</strong\>\</p\>  
+\</div\>  
+\<hr /\>  
+\<h2 style="font-family: 'Segoe UI', 'Lucida Grande', Arial, sans-serif; font-size: 20px; font-weight: bold;"\>ð Spectrum 1: The Debate Landscape (\<a href="/positive%20to%20negative"\>Negative \&harr; Positive\</a\>)\</h2\>  
+\<p style="font-size: 13px;"\>Maps the overall direction of a belief toward the topic, from total opposition (-100%) to total support (+100%). This spectrum captures \<em\>direction only\</em\>. How extreme the phrasing of the claim is, and how many principles someone is willing to violate to advance it, are separate dimensions measured in Spectrums 2 and 3. By plotting a percentage on each of the three spectrums, we can accurately match and organize beliefs that are saying the same thing.\</p\>  
+\<table style="border-collapse: collapse; width: 100%; margin-bottom: 2em;" border="1" cellpadding="8"\>  
+\<thead\>  
+\<tr style="background-color: \#f0f3f6;"\>  
+\<th width="12%"\>Position\</th\>  
+\<th width="55%"\>Core Belief / Claim\</th\>  
+\<th width="25%"\>Top Underlying Argument\</th\>  
+\<th width="8%"\>Belief Score\</th\>  
+\</tr\>  
+\</thead\>  
+\<tbody\>  
+\<tr\>  
+\<td style="background-color: \#ffcccc; text-align: center;"\>\<strong\>-100%\</strong\>\<br /\>(Strongly Oppose)\</td\>  
+\<td\>\<a href="/Collaborative%20Intelligence"\>Collaborative Intelligence - CI\</a\>\</td\>  
+\<td\>\[Primary reason\]\</td\>  
+\<td align="center"\>\<span style="color: \#d32f2f; font-weight: bold;"\>\[-XX\]\</span\>\</td\>  
+\</tr\>  
+\<tr\>  
+\<td style="background-color: \#ffe6e6; text-align: center;"\>\<strong\>-50%\</strong\>\<br /\>(Skeptical)\</td\>  
+\<td\>\<a href="/The%20Problem%20with%20Personalized%20AI%E2%80%94and%20Why%20We%20Need%20Collective%20Intelligence"\>There is a big problem with personalized AI, and we need to replace our AI efforts with collective intelligence efforts .\</a\>\</td\>  
+\<td\>\[Primary reason\]\</td\>  
+\<td align="center"\>\<span style="color: \#d32f2f; font-weight: bold;"\>\[-XX\]\</span\>\</td\>  
+\</tr\>  
+\<tr\>  
+\<td style="background-color: \#ffffcc; text-align: center;"\>\<strong\>0%\</strong\>\<br /\>(Neutral/Nuanced)\</td\>  
+\<td\>\<a href="/Colaborative%20Debate"\>Colaborative Debate\</a\>\</td\>  
+\<td\>\[Primary reason\]\</td\>  
+\<td align="center"\>\<span style=""\>\[0\]\</span\>\</td\>  
+\</tr\>  
+\<tr\>  
+\<td style="background-color: \#e6ffe6; text-align: center;"\>\<strong\>+50%\</strong\>\<br /\>(Supportive)\</td\>  
+\<td\>\<a href="/Individual%20conversations%20with%20AI%20are%20a%20problem"\>Individual conversations with AI are a problem .\</a\>\</td\>  
+\<td\>\[Primary reason\]\</td\>  
+\<td align="center"\>\<span style="color: \#2e7d32; font-weight: bold;"\>\[+XX\]\</span\>\</td\>  
+\</tr\>  
+\<tr\>  
+\<td style="background-color: \#ccffcc; text-align: center;"\>\<strong\>+100%\</strong\>\<br /\>(Strongly Support)\</td\>  
+\<td\>\<a href="/AI%20Threats"\>AI has already lied, manipulated, and threatened researchers — ignoring this risk is reckless.\</a\>\</td\>  
+\<td\>\[Primary reason\]\</td\>  
+\<td align="center"\>\<span style="color: \#2e7d32; font-weight: bold;"\>\[+XX\]\</span\>\</td\>  
+\</tr\>  
+\</tbody\>  
+\</table\>  
+\<p style="text-align: right; font-style: italic;"\>See: \<a href="/w/page/162417909/beliefs%20grouped"\>Full Positivity Framework\</a\> | \<a href="/positive%20to%20negative"\>Why We Need This Spectrum\</a\>\</p\>  
+\<hr /\>  
+\<h2 style="font-family: 'Segoe UI', 'Lucida Grande', Arial, sans-serif; font-size: 20px; font-weight: bold;"\>ðª Spectrum 2: Claim Magnitude (\<a href="/strong%20to%20weak"\>Weak \&harr; Strong\</a\>)\</h2\>  
+\<p style="font-size: 13px;"\>This spectrum captures how extreme or absolute the phrasing of a claim is, independent of whether it is true and independent of which direction the claim runs. A weak pro-topic claim and a weak anti-topic claim are both modest assertions \&ndash; they just point in opposite directions. The \<strong\>Belief Score\</strong\>, calculated dynamically from linked pro and con sub-arguments, separately indicates how well-supported any given claim actually is. Spectrum 2 just identifies the structural magnitude of the assertion so that equivalent claims can be matched and grouped correctly.\</p\>  
+\<table style="border-collapse: collapse; width: 100%; margin-bottom: 2em;" border="1" cellpadding="8"\>  
+\<thead\>  
+\<tr style="background-color: \#f0f3f6;"\>  
+\<th width="18%"\>Claim Magnitude\</th\>  
+\<th width="35%"\>Pro-Topic Example\</th\>  
+\<th width="35%"\>Anti-Topic Example\</th\>  
+\<th width="12%"\>Scope\</th\>  
+\</tr\>  
+\</thead\>  
+\<tbody\>  
+\<tr\>  
+\<td align="center"\>\<strong\>Weak (20%)\</strong\>\<br /\>Modest Assertion\</td\>  
+\<td\>"Collaborative Intelligence has some advantages, though it has real flaws that need addressing."\</td\>  
+\<td\>"Collaborative Intelligence has some structural inefficiencies that make it less effective than alternatives in certain contexts."\</td\>  
+\<td\>Narrow scope. Leaves room for exceptions and context-dependence.\</td\>  
+\</tr\>  
+\<tr\>  
+\<td align="center"\>\<strong\>Moderate (50%)\</strong\>\<br /\>Standard Assertion\</td\>  
+\<td\>"Collaborative Intelligence, when functioning well, produces significantly better outcomes than the available alternatives."\</td\>  
+\<td\>"Collaborative Intelligence is significantly compromised by \[specific flaw\], producing reliably suboptimal outcomes."\</td\>  
+\<td\>Clear claim without overstating. The level at which most serious academic arguments operate.\</td\>  
+\</tr\>  
+\<tr\>  
+\<td align="center"\>\<strong\>Strong (80%)\</strong\>\<br /\>Broad Assertion\</td\>  
+\<td\>"Collaborative Intelligence is the only approach that provides \[key benefit\], and any alternative is fundamentally unjust or ineffective."\</td\>  
+\<td\>"Collaborative Intelligence is fundamentally broken and cannot produce good outcomes without changes so drastic it would cease to be recognizable."\</td\>  
+\<td\>Wide scope, absolute framing. Leaves little room for alternatives or incremental improvement.\</td\>  
+\</tr\>  
+\<tr\>  
+\<td align="center"\>\<strong\>Extreme (100%)\</strong\>\<br /\>Maximal Assertion\</td\>  
+\<td\>"Collaborative Intelligence is the pinnacle of human achievement in this domain and any deviation from it, however small, must be resisted by any means necessary."\</td\>  
+\<td\>"Collaborative Intelligence is a total fraud, a permanent mechanism of \[harm\], that has never served \[intended beneficiaries\] and never will."\</td\>  
+\<td\>Catastrophic framing with no limiting conditions. The hardest to defend and the easiest to dismiss without engaging the moderate arguments that deserve serious responses.\</td\>  
+\</tr\>  
+\</tbody\>  
+\</table\>  
+\<p style="font-size: 13px; background-color: \#f4f9ff; padding: 10px; border-left: 4px solid \#0055a4;"\>\<strong\>Key insight:\</strong\> The strongest arguments on either side typically operate at Moderate (50%) magnitude, not Extreme (100%). Dismissing opposition by attacking only the Extreme (100%) versions is a straw man. The ISE requires engaging with the best version of the opposing argument, not the loudest one.\</p\>  
+\<p style="text-align: right; font-style: italic;"\>See: \<a href="/strong%20to%20weak"\>Why We Need This Spectrum\</a\>\</p\>  
+\<hr /\>  
+\<h2\>⚡ Spectrum 3: Civic Engagement Level (\<a href="/escalation%20spectrum"\>Passive \&harr; Active\</a\>)\</h2\>  
+\<p\>This captures how actively someone is willing to act on their position \&ndash; not how extreme their belief is (Spectrum 2) or which direction it runs (Spectrum 1). Two people can hold identical beliefs at identical magnitudes and still differ enormously in how much they are willing to sacrifice to advance them. Mapping this dimension separately prevents the ISE from conflating conviction with action, and action with extremism.\</p\>  
+\<table style="width: 100%;" border="1" cellpadding="8"\>  
+\<thead\>  
+\<tr\>  
+\<th width="18%"\>Engagement Level\</th\>  
+\<th width="27%"\>Pro-Topic: What It Looks Like\</th\>  
+\<th width="27%"\>Anti-Topic: What It Looks Like\</th\>  
+\<th width="14%"\>Pro-Topic Example\</th\>  
+\<th width="14%"\>Anti-Topic Example\</th\>  
+\</tr\>  
+\</thead\>  
+\<tbody\>  
+\<tr\>  
+\<td style="background-color: \#e8f5e9;"\>\<strong\>1. Preference\</strong\>\<br /\>Passive lean\</td\>  
+\<td\>Would support the topic if convenient. Would not prioritize it over other concerns.\</td\>  
+\<td\>Mildly skeptical. Would prefer alternatives in certain contexts. Would not act on this preference.\</td\>  
+\<td\>\[Pro example: typical casual supporter\]\</td\>  
+\<td\>\[Anti example: typical casual skeptic\]\</td\>  
+\</tr\>  
+\<tr\>  
+\<td style="background-color: \#c8e6c9;"\>\<strong\>2. Active Advocacy\</strong\>\<br /\>Engaged participant\</td\>  
+\<td\>Votes, donates, signs petitions, argues publicly in favor of the topic.\</td\>  
+\<td\>Votes, donates, lobbies, and argues publicly against the topic or for alternatives.\</td\>  
+\<td\>\[Pro example: standard civic participation in support\]\</td\>  
+\<td\>\[Anti example: standard civic participation in opposition\]\</td\>  
+\</tr\>  
+\<tr\>  
+\<td style="background-color: \#fff9c4;"\>\<strong\>3. Principled Non-Compliance\</strong\>\<br /\>Conscientious objector\</td\>  
+\<td\>Refuses personal participation in what they consider unjust opposition to this topic, even at personal cost. Does not obstruct others.\</td\>  
+\<td\>Refuses to implement or participate in this topic even when required. Does not obstruct others.\</td\>  
+\<td\>\[Pro example: accepts personal cost rather than act against conscience\]\</td\>  
+\<td\>\[Anti example: official who resigns rather than implement a policy they consider unjust\]\</td\>  
+\</tr\>  
+\<tr\>  
+\<td style="background-color: \#ffe082;"\>\<strong\>4. Civil Disobedience\</strong\>\<br /\>Principled lawbreaking\</td\>  
+\<td\>Openly breaks specific unjust laws considered obstacles to this topic. Accepts legal consequences and uses prosecution as moral leverage.\</td\>  
+\<td\>Openly defies specific laws or mandates related to this topic. Accepts legal consequences and uses prosecution as moral leverage.\</td\>  
+\<td\>\[Pro example: MLK / Gandhi equivalent for this topic's pro side\]\</td\>  
+\<td\>\[Anti example: conscientious objectors who accepted imprisonment rather than comply\]\</td\>  
+\</tr\>  
+\</tbody\>  
+\</table\>  
+\<p\>\<strong\>Key insight:\</strong\>\&nbsp;The three spectrums are fully independent. Plotting a coordinate on each spectrum is what lets the system match beliefs accurately rather than bundling very different positions together. For engagement beyond Level 4, see:\&nbsp;\<a href="/escalation%20spectrum"\>Escalation Spectrum\</a\>.\</p\>  
+\<p style="text-align: right;"\>\<a href="/w/page/21956745/American%20values"\>Core Values Framework\</a\>\</p\>  
+\<hr /\>  
+\<h2 style="font-family: 'Segoe UI', 'Lucida Grande', Arial, sans-serif; font-size: 20px; font-weight: bold;"\>ð \<a href="/Assumptions"\>Foundational Assumptions\</a\>: What You Must Believe at Each Position\</h2\>  
+\<p style="font-size: 13px;"\>Your position on Spectrum 1 depends on deeper assumptions about reality, values, and causation. This section maps those dependencies from most general (worldview) to most specific (this topic).\</p\>  
+\<p style="font-size: 13px;"\>\<strong\>Key Insight:\</strong\> \[State the core assumption that divides the two sides.\]\</p\>  
+\<table style="border-collapse: collapse; width: 100%; margin-bottom: 2em;" border="1" cellpadding="8"\>  
+\<thead\>  
+\<tr style="background-color: \#f0f3f6;"\>  
+\<th width="15%"\>To Hold Position\</th\>  
+\<th width="85%"\>You Must Believe These Assumptions (Ordered General to Specific)\</th\>  
+\</tr\>  
+\</thead\>  
+\<tbody\>  
+\<tr\>  
+\<td style="background-color: \#ffcccc; text-align: center;"\>\<strong\>-100% to -50%\</strong\>\<br /\>(Strongly Oppose)\</td\>  
+\<td style="font-size: 13px;"\>\<strong\>1. \[Most general worldview assumption\]:\</strong\> \[Description\]\<br /\>\<strong\>2. \[Political/philosophical assumption\]:\</strong\> \[Description\]\<br /\>\<strong\>3. \[Causal assumption about this domain\]:\</strong\> \[Description\]\<br /\>\<strong\>4. \[Specific assumption about this topic\]:\</strong\> \[Description\]\<br /\>\<strong\>5. \[Most specific claim\]:\</strong\> \[Description\]\</td\>  
+\</tr\>  
+\<tr\>  
+\<td style="background-color: \#ffe6e6; text-align: center;"\>\<strong\>-50% to -20%\</strong\>\<br /\>(Skeptical)\</td\>  
+\<td style="font-size: 13px;"\>\<strong\>1. \[Worldview\]:\</strong\> \[Description\]\<br /\>\<strong\>2. \[Values\]:\</strong\> \[Description\]\<br /\>\<strong\>3. \[Causal beliefs\]:\</strong\> \[Description\]\<br /\>\<strong\>4. \[Topic-specific\]:\</strong\> \[Description\]\</td\>  
+\</tr\>  
+\<tr\>  
+\<td style="background-color: \#ffffcc; text-align: center;"\>\<strong\>-20% to +20%\</strong\>\<br /\>(Nuanced/Mixed)\</td\>  
+\<td style="font-size: 13px;"\>\<strong\>1. \[Acknowledges complexity\]:\</strong\> \[Description\]\<br /\>\<strong\>2. \[Both sides have valid points\]:\</strong\> \[Description\]\<br /\>\<strong\>3. \[Context matters\]:\</strong\> \[Description\]\<br /\>\<strong\>4. \[Implementation determines outcome\]:\</strong\> \[Description\]\</td\>  
+\</tr\>  
+\<tr\>  
+\<td style="background-color: \#e6ffe6; text-align: center;"\>\<strong\>+20% to +50%\</strong\>\<br /\>(Supportive)\</td\>  
+\<td style="font-size: 13px;"\>\<strong\>1. \[Worldview\]:\</strong\> \[Description\]\<br /\>\<strong\>2. \[Values\]:\</strong\> \[Description\]\<br /\>\<strong\>3. \[Causal beliefs\]:\</strong\> \[Description\]\<br /\>\<strong\>4. \[Topic-specific\]:\</strong\> \[Description\]\</td\>  
+\</tr\>  
+\<tr\>  
+\<td style="background-color: \#ccffcc; text-align: center;"\>\<strong\>+50% to +100%\</strong\>\<br /\>(Strongly Support)\</td\>  
+\<td style="font-size: 13px;"\>\<strong\>1. \[Most general worldview assumption\]:\</strong\> \[Description\]\<br /\>\<strong\>2. \[Political/philosophical assumption\]:\</strong\> \[Description\]\<br /\>\<strong\>3. \[Causal assumption about this domain\]:\</strong\> \[Description\]\<br /\>\<strong\>4. \[Specific assumption about this topic\]:\</strong\> \[Description\]\<br /\>\<strong\>5. \[Most specific claim\]:\</strong\> \[Description\]\</td\>  
+\</tr\>  
+\</tbody\>  
+\</table\>  
+\<hr /\>  
+\<h2 style="font-family: 'Segoe UI', 'Lucida Grande', Arial, sans-serif; font-size: 20px; font-weight: bold;"\>ðª Spectrum 4: The Abstraction Ladder (General \&harr; Specific)\</h2\>  
+\<p style="font-size: 13px;"\>Shows how general worldviews cascade down into specific positions on this topic. Two people can agree at the top level and still reach opposite conclusions at the bottom, or disagree at the top and still agree on specific reforms.\</p\>  
+\<table style="border-collapse: collapse; width: 100%; margin-bottom: 2em;" border="1" cellpadding="8"\>  
+\<thead\>  
+\<tr style="background-color: \#f0f3f6;"\>  
+\<th width="15%"\>Level\</th\>  
+\<th width="42%"\>Pro-Topic Assumption Chain\</th\>  
+\<th width="43%"\>Anti-Topic Assumption Chain\</th\>  
+\</tr\>  
+\</thead\>  
+\<tbody\>  
+\<tr\>  
+\<td align="center"\>\<strong\>Most General\</strong\>\<br /\>(Worldview)\</td\>  
+\<td\>"\[Fundamental belief about human nature, society, or reality that supports this topic\]"\</td\>  
+\<td\>"\[Fundamental belief about human nature, society, or reality that opposes this topic\]"\</td\>  
+\</tr\>  
+\<tr\>\<td align="center"\>\&darr;\</td\>\<td align="center"\>\&darr;\</td\>\<td align="center"\>\&darr;\</td\>\</tr\>  
+\<tr\>  
+\<td align="center"\>\<strong\>Political/Ethical Philosophy\</strong\>\</td\>  
+\<td\>"\[Political principle that follows from the worldview\]"\</td\>  
+\<td\>"\[Political principle that follows from the worldview\]"\</td\>  
+\</tr\>  
+\<tr\>\<td align="center"\>\&darr;\</td\>\<td align="center"\>\&darr;\</td\>\<td align="center"\>\&darr;\</td\>\</tr\>  
+\<tr\>  
+\<td align="center"\>\<strong\>This Topic\</strong\>\</td\>  
+\<td\>"\[Position on this specific topic: +50% to +100%\]"\</td\>  
+\<td\>"\[Position on this specific topic: -50% to -100%\]"\</td\>  
+\</tr\>  
+\<tr\>\<td align="center"\>\&darr;\</td\>\<td align="center"\>\&darr;\</td\>\<td align="center"\>\&darr;\</td\>\</tr\>  
+\<tr\>  
+\<td align="center"\>\<strong\>Most Specific\</strong\>\<br /\>(Policy/Action)\</td\>  
+\<td\>"\[Specific policy or action that follows from supporting this topic\]"\</td\>  
+\<td\>"\[Specific policy or action that follows from opposing this topic\]"\</td\>  
+\</tr\>  
+\</tbody\>  
+\</table\>  
+\<p style="text-align: right; font-style: italic;"\>See: \<a href="/w/page/21957696/General%20to%20Specific"\>General to Specific Framework\</a\>\</p\>  
+\<hr /\>  
+\<h2 style="font-family: 'Segoe UI', 'Lucida Grande', Arial, sans-serif; font-size: 20px; font-weight: bold;"\>⚖️ \<a href="/Core%20Values%20Conflict" target="\_blank"\>Core Values Conflict\</a\>\</h2\>  
+\<table style="border-collapse: collapse; width: 100%; margin-bottom: 2em;" border="1" cellpadding="8"\>  
+\<thead\>  
+\<tr style="background-color: \#f0f3f6;"\>  
+\<th width="50%"\>Values Supporting This Topic\</th\>  
+\<th width="50%"\>Values Opposing This Topic\</th\>  
+\</tr\>  
+\</thead\>  
+\<tbody\>  
+\<tr\>  
+\<td style="font-size: 13px;" valign="top"\>\<strong\>Advertised:\</strong\>\<br /\> 1. \[Value supporters claim to uphold\]\<br /\> 2. \[Value supporters claim to uphold\]\<br /\>\<br /\>\<strong\>Critics say the actual motivation is:\</strong\>\<br /\> 1. \[Hidden motivation critics attribute\]\</td\>  
+\<td style="font-size: 13px;" valign="top"\>\<strong\>Advertised:\</strong\>\<br /\> 1. \[Value opponents claim to uphold\]\<br /\> 2. \[Value opponents claim to uphold\]\<br /\>\<br /\>\<strong\>Critics say the actual motivation is:\</strong\>\<br /\> 1. \[Hidden motivation critics attribute\]\</td\>  
+\</tr\>  
+\</tbody\>  
+\</table\>  
+\<hr /\>  
+\<h2 style="font-family: 'Segoe UI', 'Lucida Grande', Arial, sans-serif; font-size: 20px; font-weight: bold;"\>ð¤ \<a href="/w/page/162560439/Compromise"\>Common Ground and Compromise\</a\>\</h2\>  
+\<table style="border-collapse: collapse; width: 100%; margin-bottom: 2em;" border="1" cellpadding="8"\>  
+\<thead\>  
+\<tr style="background-color: \#f0f3f6;"\>  
+\<th width="50%"\>What Both Sides Might Agree On\</th\>  
+\<th width="50%"\>Possible Compromise Positions\</th\>  
+\</tr\>  
+\</thead\>  
+\<tbody\>  
+\<tr\>  
+\<td style="font-size: 13px;" valign="top"\>1. \[Shared value or goal\]\<br /\>2. \[Shared concern\]\<br /\>3. \[Common enemy or problem\]\</td\>  
+\<td style="font-size: 13px;" valign="top"\>1. \[Solution addressing both sides' concerns\]\<br /\>2. \[Incremental approach\]\<br /\>3. \[Pilot program or experiment\]\</td\>  
+\</tr\>  
+\</tbody\>  
+\</table\>  
+\<hr /\>  
+\<h2 style="font-family: 'Segoe UI', 'Lucida Grande', Arial, sans-serif; font-size: 20px; font-weight: bold;"\>⚖️ The Evidence Ledger\</h2\>  
+\<p style="font-size: 13px;"\>Weighing the raw data. Quality scores based on methodology, sample size, and reproducibility.\</p\>  
+\<table style="border-collapse: collapse; width: 100%; margin-bottom: 2em;" border="1" cellpadding="8"\>  
+\<thead\>  
+\<tr style="background-color: \#f0f3f6;"\>  
+\<th width="40%"\>Supporting Evidence (Pro)\</th\>  
+\<th width="10%"\>Quality\</th\>  
+\<th width="40%"\>Weakening Evidence (Con)\</th\>  
+\<th width="10%"\>Quality\</th\>  
+\</tr\>  
+\</thead\>  
+\<tbody\>  
+\<tr\>  
+\<td\>\[Study/Data Title\]\<br /\>\<span style="font-size: 85%;"\>Source: \[Institution/Author\] (Year)\</span\>\<br /\>\<span style="font-size: 85%;"\>Finding: \[Brief summary\]\</span\>\</td\>  
+\<td align="center"\>\<strong\>\[95%\]\</strong\>\<br /\>\<span style="font-size: 75%;"\>(Peer Reviewed)\</span\>\</td\>  
+\<td\>\[Study/Data Title\]\<br /\>\<span style="font-size: 85%;"\>Source: \[Institution/Author\] (Year)\</span\>\<br /\>\<span style="font-size: 85%;"\>Finding: \[Brief summary\]\</span\>\</td\>  
+\<td align="center"\>\<strong\>\[80%\]\</strong\>\<br /\>\<span style="font-size: 75%;"\>(Meta-analysis)\</span\>\</td\>  
+\</tr\>  
+\</tbody\>  
+\</table\>  
+\<p style="text-align: right; font-style: italic;"\>See: \<a href="/w/page/159353568/Evidence%20Scores"\>Evidence Scoring Methodology\</a\>\</p\>  
+\<hr /\>  
+\<h2 style="font-family: 'Segoe UI', 'Lucida Grande', Arial, sans-serif; font-size: 20px; font-weight: bold;"\>ð \<a href="/w/page/159351732/Objective%20criteria%20scores"\>Best Objective Criteria\</a\> for Measuring Beliefs on This Topic\</h2\>  
+\<p style="font-size: 13px;"\>Before arguments about this topic can be scored, users must first agree on \<em\>what good measurement looks like\</em\>. This section lists proposed criteria sorted by their community-assigned \<a href="/w/page/159351732/Objective%20criteria%20scores"\>Objective Criteria Score\</a\>.\</p\>  
+\<table style="border-collapse: collapse; width: 100%; margin-bottom: 2em;" border="1" cellpadding="8"\>  
+\<thead\>  
+\<tr style="background-color: \#f0f3f6;"\>  
+\<th width="28%"\>Proposed Criterion\</th\>  
+\<th width="12%" align="center"\>\<a href="/w/page/159351732/Objective%20criteria%20scores"\>Criteria Score\</a\>\</th\>  
+\<th width="15%" align="center"\>Validity\</th\>  
+\<th width="15%" align="center"\>Reliability\</th\>  
+\<th width="15%" align="center"\>\<a href="/w/page/159338766/Linkage%20Scores"\>Linkage\</a\>\</th\>  
+\<th width="15%" align="center"\>\<a href="/w/page/162731388/Importance%20Score"\>Importance\</a\>\</th\>  
+\</tr\>  
+\</thead\>  
+\<tbody\>  
+\<tr\>  
+\<td\>\[Criterion 1\]\<br /\>\<span style="font-size: 85%; color: \#666;"\>\[One-line description of what it measures and how\]\</span\>\</td\>  
+\<td align="center"\>\<strong\>\<span style="color: \#2e7d32;"\>\[92%\]\</span\>\</strong\>\</td\>  
+\<td align="center"\>High\</td\>\<td align="center"\>High\</td\>\<td align="center"\>High\</td\>\<td align="center"\>High\</td\>  
+\</tr\>  
+\<tr\>  
+\<td\>\[Criterion 2\]\<br /\>\<span style="font-size: 85%; color: \#666;"\>\[One-line description\]\</span\>\</td\>  
+\<td align="center"\>\<strong\>\<span style="color: \#2e7d32;"\>\[85%\]\</span\>\</strong\>\</td\>  
+\<td align="center"\>High\</td\>\<td align="center"\>High\</td\>\<td align="center"\>High\</td\>\<td align="center"\>Med\</td\>  
+\</tr\>  
+\<tr\>  
+\<td style="font-size: 85%; font-style: italic; color: \#555;" colspan="6"\>Don't see a criterion that belongs here? \<a href="/w/page/160433328/Contact%20Me"\>Submit a proposal\</a\> with reasons to support its validity, reliability, linkage, and importance.\</td\>  
+\</tr\>  
+\</tbody\>  
+\</table\>  
+\<p style="text-align: right; font-style: italic;"\>See: \<a href="/w/page/159351732/Objective%20criteria%20scores"\>Full Objective Criteria Scoring Methodology\</a\>\</p\>  
+\<hr /\>  
+\<h2 style="font-family: 'Segoe UI', 'Lucida Grande', Arial, sans-serif; font-size: 20px; font-weight: bold;"\>ð Best Media and Resources\</h2\>  
+\<p style="font-size: 13px;"\>Curated resources sorted by positivity score and informational value.\</p\>  
+\<table style="border-collapse: collapse; width: 100%; margin-bottom: 2em;" border="1" cellpadding="8"\>  
+\<thead\>  
+\<tr style="background-color: \#f0f3f6;"\>  
+\<th width="28%"\>Title\</th\>  
+\<th width="12%"\>Medium\</th\>  
+\<th width="12%"\>Bias/Tone\</th\>  
+\<th width="10%"\>Positivity\</th\>  
+\<th width="10%"\>Magnitude\</th\>  
+\<th width="10%"\>Escalation\</th\>  
+\<th width="18%"\>Key Insight\</th\>  
+\</tr\>  
+\</thead\>  
+\<tbody\>  
+\<tr\>  
+\<td\>\[Title\]\</td\>\<td\>\[Book/Doc/Article\]\</td\>\<td\>\[Academic/Polemic\]\</td\>  
+\<td align="center"\>\[+XX%\]\</td\>\<td align="center"\>\[XX%\]\</td\>\<td align="center"\>\[1-6\]\</td\>  
+\<td\>\[One sentence summary\]\</td\>  
+\</tr\>  
+\<tr\>  
+\<td\>\[Title\]\</td\>\<td\>\[Book/Doc/Article\]\</td\>\<td\>\[Critical/Satire\]\</td\>  
+\<td align="center"\>\[-XX%\]\</td\>\<td align="center"\>\[XX%\]\</td\>\<td align="center"\>\[1-6\]\</td\>  
+\<td\>\[One sentence summary\]\</td\>  
+\</tr\>  
+\</tbody\>  
+\</table\>  
+\<p style="text-align: right; font-style: italic;"\>See: \<a href="/w/page/21958666/media"\>Media Framework\</a\>\</p\>  
+\<hr /\>  
+\<h2 style="font-family: 'Segoe UI', 'Lucida Grande', Arial, sans-serif; font-size: 20px; font-weight: bold;"\>ð Related Topics\</h2\>  
+\<table style="border-collapse: collapse; width: 100%; margin-bottom: 2em;" border="1" cellpadding="10"\>  
+\<thead\>  
+\<tr style="background-color: \#f0f3f6;"\>  
+\<th width="25%"\>Broader Categories (Parents)\</th\>  
+\<th width="25%"\>Specific Sub-Issues (Children)\</th\>  
+\<th width="25%"\>Related Concepts (Siblings)\</th\>  
+\<th width="25%"\>Opposing / Critical Views\</th\>  
+\</tr\>  
+\</thead\>  
+\<tbody\>  
+\<tr style="font-size: 13px;" valign="top"\>\<td\>\<a href="/Collaborative%20Intelligence"\>Collaborative Intelligence\</a\>\</td\>\<td\>\<a href="/We%20should%20exhaust%20our%20collective%20intelligence%20efforts%2C%20before%20turning%20to%20AI"\>We should exhaust our collective intelligence efforts, before turning to AI\</a\>\</td\>\<td\>\<a href="/Individual%20conversations%20with%20AI%20are%20a%20problem"\>Individual conversations with AI are a problem\</a\>\</td\>\<td\>\<a href="/Colaborative%20Debate"\>Colaborative Debate\</a\>\</td\>\</tr\>  
+\</tbody\>  
+\</table\>  
+\<hr /\>  
+\<h2 style="font-size: 20px;"\>ð¬ Contribute\</h2\>  
+\<p\>\<a href="/w/page/160433328/Contact%20Me"\>Contact me\</a\> to add beliefs, strengthen arguments, link new evidence, or propose objective criteria.\<br /\>\<a href="https://github.com/myklob/ideastockexchange"\>GitHub\</a\> for technical implementation and scoring algorithms.\</p\>  
+\</div\>  
+\<p\>\&nbsp;

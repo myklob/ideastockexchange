@@ -1,5 +1,4 @@
 DRIVE FILE: bias.html 15WlkAQkcbK58Qx0GdM7KRepBAXE5cpl9 2026-03-12T03:31:50Z
-<!-- page=bias --> <!-- time=1764384547 --> <!-- name=Mike -->
 (Text as returned by read_file_content, tags stripped. An older copy, Drive 1oQ-QyYQRnIfBPAI8xY-N052UxxgdkSFd dated 2025-12-26, was not used. The reader's text ends inside the Similar Beliefs table.)
 
 Belief: Cognitive Biases in the ISE: How We Identify, Score, and Integrate Them
