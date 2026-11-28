@@ -43,22 +43,24 @@ export default function AlternativesSection({ alternatives }: AlternativesSectio
   return (
     <section>
       <h2 className="text-xl font-bold mb-2">🔄 Alternatives</h2>
-      <table className="w-full border-collapse border border-gray-300 text-sm">
-        <thead>
-          <tr>
-            <th className={`${TH} w-[26%]`}>Alternative</th>
-            <th className={`${TH} w-[18%] text-center`}>Relationship</th>
-            <th className={`${TH} w-[44%]`}>Key difference from this product</th>
-            <th className={`${TH} w-[12%] text-center`}>Score</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((a, i) => row(a, a?.id ?? i))}
-          <ExpandableRows moreCount={rest.length} colSpan={4}>
-            {rest.map(a => row(a, a.id))}
-          </ExpandableRows>
-        </tbody>
-      </table>
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse border border-gray-300 text-sm">
+          <thead>
+            <tr>
+              <th className={`${TH} w-[26%]`}>Alternative</th>
+              <th className={`${TH} w-[18%] text-center`}>Relationship</th>
+              <th className={`${TH} w-[44%]`}>Key difference from this product</th>
+              <th className={`${TH} w-[12%] text-center`}>Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((a, i) => row(a, a?.id ?? i))}
+            <ExpandableRows moreCount={rest.length} colSpan={4}>
+              {rest.map(a => row(a, a.id))}
+            </ExpandableRows>
+          </tbody>
+        </table>
+      </div>
     </section>
   )
 }

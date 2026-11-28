@@ -33,60 +33,64 @@ export default function UserProfilesSection({ profiles, decisionRules = [] }: Us
     <section className="space-y-5">
       <div>
         <h2 className="text-xl font-bold mb-2">👥 Who Should Buy This</h2>
-        <table className="w-full border-collapse border border-gray-300 text-sm">
-          <thead>
-            <tr>
-              <th className={`${TH} w-[42%]`}>Ideal for</th>
-              <th className={`${TH} w-[8%] text-center`}>Score</th>
-              <th className={`${TH} w-[42%]`}>Not ideal for</th>
-              <th className={`${TH} w-[8%] text-center`}>Score</th>
-            </tr>
-          </thead>
-          <tbody>
-            {topPairs.map((pair, i) => pairRow(pair, pair[0]?.id ?? pair[1]?.id ?? i))}
-            <ExpandableRows moreCount={restPairs.length} colSpan={4}>
-              {restPairs.map((pair, i) => pairRow(pair, pair[0]?.id ?? pair[1]?.id ?? i))}
-            </ExpandableRows>
-          </tbody>
-        </table>
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse border border-gray-300 text-sm">
+            <thead>
+              <tr>
+                <th className={`${TH} w-[42%]`}>Ideal for</th>
+                <th className={`${TH} w-[8%] text-center`}>Score</th>
+                <th className={`${TH} w-[42%]`}>Not ideal for</th>
+                <th className={`${TH} w-[8%] text-center`}>Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              {topPairs.map((pair, i) => pairRow(pair, pair[0]?.id ?? pair[1]?.id ?? i))}
+              <ExpandableRows moreCount={restPairs.length} colSpan={4}>
+                {restPairs.map((pair, i) => pairRow(pair, pair[0]?.id ?? pair[1]?.id ?? i))}
+              </ExpandableRows>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <div>
         <h3 className="text-base font-semibold mb-2">Decision rules</h3>
-        <table className="w-full border-collapse border border-gray-300 text-sm">
-          <thead>
-            <tr>
-              <th className={`${TH} w-[88%]`}>
-                If you prioritize [criterion], buy [this product / named alternative], because [evidence]
-              </th>
-              <th className={`${TH} w-[12%] text-center`}>Score</th>
-            </tr>
-          </thead>
-          <tbody>
-            {(rules.top.length > 0 ? rules.top : [null]).map((r, i) => (
-              <tr key={r?.id ?? i}>
-                <td className={TD}>
-                  {r ? (
-                    <>
-                      <strong>{r.condition}:</strong> {r.advice}
-                    </>
-                  ) : (
-                    <span>&nbsp;</span>
-                  )}
-                </td>
-                <td className={`${TDC} font-mono`}>{formatScore(r?.score) ?? <span>&nbsp;</span>}</td>
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse border border-gray-300 text-sm">
+            <thead>
+              <tr>
+                <th className={`${TH} w-[88%]`}>
+                  If you prioritize [criterion], buy [this product / named alternative], because [evidence]
+                </th>
+                <th className={`${TH} w-[12%] text-center`}>Score</th>
               </tr>
-            ))}
-            <ExpandableRows moreCount={rules.rest.length} colSpan={2}>
-              {rules.rest.map(r => (
-                <tr key={r.id}>
-                  <td className={TD}><strong>{r.condition}:</strong> {r.advice}</td>
-                  <td className={`${TDC} font-mono`}>{formatScore(r.score) ?? <span>&nbsp;</span>}</td>
+            </thead>
+            <tbody>
+              {(rules.top.length > 0 ? rules.top : [null]).map((r, i) => (
+                <tr key={r?.id ?? i}>
+                  <td className={TD}>
+                    {r ? (
+                      <>
+                        <strong>{r.condition}:</strong> {r.advice}
+                      </>
+                    ) : (
+                      <span>&nbsp;</span>
+                    )}
+                  </td>
+                  <td className={`${TDC} font-mono`}>{formatScore(r?.score) ?? <span>&nbsp;</span>}</td>
                 </tr>
               ))}
-            </ExpandableRows>
-          </tbody>
-        </table>
+              <ExpandableRows moreCount={rules.rest.length} colSpan={2}>
+                {rules.rest.map(r => (
+                  <tr key={r.id}>
+                    <td className={TD}><strong>{r.condition}:</strong> {r.advice}</td>
+                    <td className={`${TDC} font-mono`}>{formatScore(r.score) ?? <span>&nbsp;</span>}</td>
+                  </tr>
+                ))}
+              </ExpandableRows>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
   )

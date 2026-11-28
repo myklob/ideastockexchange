@@ -74,47 +74,49 @@ function InterestTable({ rows, promotedRows, headerClass }: {
   const top = rows.slice(0, TABLE_TOP_LIMIT)
   const rest = rows.slice(TABLE_TOP_LIMIT)
   return (
-    <table className="w-full border-collapse border border-gray-300 text-sm">
-      <thead>
-        <tr>
-          <th className={`${TH} w-[46%] ${headerClass}`}>Interest (a hypothesis about what drives this side)</th>
-          <th className={`${TH} w-[18%] text-center ${headerClass}`}>Prevalence</th>
-          <th className={`${TH} w-[18%] text-center ${headerClass}`}>Linkage Accuracy</th>
-          <th className={`${TH} w-[18%] text-center ${headerClass}`}>Validity</th>
-        </tr>
-      </thead>
-      <tbody>
-        {(top.length > 0 ? top : [null]).map((row, i) => (
-          <tr key={row?.id ?? i}>
-            <td className={TD}>{row?.interest ?? <span>&nbsp;</span>}</td>
-            <td className={`${TDC} font-mono`}>{pct(row?.prevalenceScore) ?? row?.prevalence ?? <span>&nbsp;</span>}</td>
-            <td className={`${TDC} font-mono`}>{formatScore(row?.linkageAccuracy) ?? <span>&nbsp;</span>}</td>
-            <td className={`${TDC} font-mono`}>{formatScore(row?.validityScore) ?? row?.validity ?? <span>&nbsp;</span>}</td>
+    <div className="overflow-x-auto">
+      <table className="w-full border-collapse border border-gray-300 text-sm">
+        <thead>
+          <tr>
+            <th className={`${TH} w-[46%] ${headerClass}`}>Interest (a hypothesis about what drives this side)</th>
+            <th className={`${TH} w-[18%] text-center ${headerClass}`}>Prevalence</th>
+            <th className={`${TH} w-[18%] text-center ${headerClass}`}>Linkage Accuracy</th>
+            <th className={`${TH} w-[18%] text-center ${headerClass}`}>Validity</th>
           </tr>
-        ))}
-        <ExpandableRows moreCount={rest.length} colSpan={4}>
-          {rest.map(row => (
-            <tr key={row.id}>
-              <td className={TD}>{row.interest}</td>
-              <td className={`${TDC} font-mono`}>{pct(row.prevalenceScore) ?? row.prevalence ?? <span>&nbsp;</span>}</td>
-              <td className={`${TDC} font-mono`}>{formatScore(row.linkageAccuracy) ?? <span>&nbsp;</span>}</td>
-              <td className={`${TDC} font-mono`}>{formatScore(row.validityScore) ?? row.validity ?? <span>&nbsp;</span>}</td>
+        </thead>
+        <tbody>
+          {(top.length > 0 ? top : [null]).map((row, i) => (
+            <tr key={row?.id ?? i}>
+              <td className={TD}>{row?.interest ?? <span>&nbsp;</span>}</td>
+              <td className={`${TDC} font-mono`}>{pct(row?.prevalenceScore) ?? row?.prevalence ?? <span>&nbsp;</span>}</td>
+              <td className={`${TDC} font-mono`}>{formatScore(row?.linkageAccuracy) ?? <span>&nbsp;</span>}</td>
+              <td className={`${TDC} font-mono`}>{formatScore(row?.validityScore) ?? row?.validity ?? <span>&nbsp;</span>}</td>
             </tr>
           ))}
-        </ExpandableRows>
-        {promotedRows.map(c => (
-          <tr key={`u${c.id}`} className="bg-gray-50 italic">
-            <td className={TD}>
-              {c.interest}{' '}
-              <span className="text-xs text-[#555] not-italic">(unstated — promoted from the candidates table below)</span>
-            </td>
-            <td className={TDC}>&nbsp;</td>
-            <td className={`${TDC} font-mono`}>{formatScore(c.score) ?? <span>&nbsp;</span>}</td>
-            <td className={TDC}>&nbsp;</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+          <ExpandableRows moreCount={rest.length} colSpan={4}>
+            {rest.map(row => (
+              <tr key={row.id}>
+                <td className={TD}>{row.interest}</td>
+                <td className={`${TDC} font-mono`}>{pct(row.prevalenceScore) ?? row.prevalence ?? <span>&nbsp;</span>}</td>
+                <td className={`${TDC} font-mono`}>{formatScore(row.linkageAccuracy) ?? <span>&nbsp;</span>}</td>
+                <td className={`${TDC} font-mono`}>{formatScore(row.validityScore) ?? row.validity ?? <span>&nbsp;</span>}</td>
+              </tr>
+            ))}
+          </ExpandableRows>
+          {promotedRows.map(c => (
+            <tr key={`u${c.id}`} className="bg-gray-50 italic">
+              <td className={TD}>
+                {c.interest}{' '}
+                <span className="text-xs text-[#555] not-italic">(unstated — promoted from the candidates table below)</span>
+              </td>
+              <td className={TDC}>&nbsp;</td>
+              <td className={`${TDC} font-mono`}>{formatScore(c.score) ?? <span>&nbsp;</span>}</td>
+              <td className={TDC}>&nbsp;</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }
 
@@ -218,79 +220,81 @@ export default async function InterestsDashboardPage({ params }: PageProps) {
         {/* ── Conflict Readout (verdict-first, auto-derived) ────────── */}
         <section className="mb-10">
           <h2 className="text-xl font-bold mb-2">📋 Conflict Readout</h2>
-          <table className="w-full border-collapse border border-gray-300 text-sm">
-            <tbody>
-              <tr>
-                <td className={`${TD} bg-[#f0f3f6] w-1/4 font-semibold`}>Most likely driver, supporters</td>
-                <td className={TD}>
-                  {topSupporter ? (
-                    <>
-                      {topSupporter.interest}
-                      {topSupporter.linkageAccuracy != null && (
-                        <span className="text-xs text-[#555]"> · Linkage Accuracy {formatScore(topSupporter.linkageAccuracy)}</span>
-                      )}
-                    </>
-                  ) : (
-                    <span className="text-[var(--muted-foreground)] italic">[pending — computed from the ranked hypotheses below]</span>
-                  )}
-                </td>
-              </tr>
-              <tr className="bg-gray-50">
-                <td className={`${TD} bg-[#f0f3f6] font-semibold`}>Most likely driver, opponents</td>
-                <td className={TD}>
-                  {topOpponent ? (
-                    <>
-                      {topOpponent.interest}
-                      {topOpponent.linkageAccuracy != null && (
-                        <span className="text-xs text-[#555]"> · Linkage Accuracy {formatScore(topOpponent.linkageAccuracy)}</span>
-                      )}
-                    </>
-                  ) : (
-                    <span className="text-[var(--muted-foreground)] italic">[pending]</span>
-                  )}
-                </td>
-              </tr>
-              <tr>
-                <td className={`${TD} bg-[#f0f3f6] font-semibold`}>Primary conflict pair</td>
-                <td className={TD}>
-                  {ia?.primaryPairSupporter || ia?.primaryPairOpponent ? (
-                    <>{ia?.primaryPairSupporter ?? '[supporter interest]'} vs {ia?.primaryPairOpponent ?? '[opponent interest]'}</>
-                  ) : (
-                    <span className="text-[var(--muted-foreground)] italic">[pending — see the head-to-head below]</span>
-                  )}
-                </td>
-              </tr>
-              <tr className="bg-gray-50">
-                <td className={`${TD} bg-[#f0f3f6] font-semibold`}>Strongest unstated candidate</td>
-                <td className={TD}>
-                  {topCandidate ? (
-                    <>
-                      {topCandidate.interest}{' '}
-                      <span className="text-xs text-[#555]">
-                        ({topCandidate.side}s{topCandidate.score != null && <> · score {formatScore(topCandidate.score)}</>}
-                        {topCandidate.promoted && <> · promoted</>})
-                      </span>
-                    </>
-                  ) : (
-                    <span className="text-[var(--muted-foreground)] italic">[none yet — hypotheses must earn their place below]</span>
-                  )}
-                </td>
-              </tr>
-              <tr>
-                <td className={`${TD} bg-[#f0f3f6] font-semibold`}>Best solution so far</td>
-                <td className={TD}>
-                  {bestSolution ? (
-                    <>
-                      {bestSolution.solution}{' '}
-                      <span className="text-xs text-[#555]">· score {bestSolution.rankScore.toFixed(2)}</span>
-                    </>
-                  ) : (
-                    <span className="text-[var(--muted-foreground)] italic">[pending — ranked in the payoff table below]</span>
-                  )}
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse border border-gray-300 text-sm">
+              <tbody>
+                <tr>
+                  <td className={`${TD} bg-[#f0f3f6] w-1/4 font-semibold`}>Most likely driver, supporters</td>
+                  <td className={TD}>
+                    {topSupporter ? (
+                      <>
+                        {topSupporter.interest}
+                        {topSupporter.linkageAccuracy != null && (
+                          <span className="text-xs text-[#555]"> · Linkage Accuracy {formatScore(topSupporter.linkageAccuracy)}</span>
+                        )}
+                      </>
+                    ) : (
+                      <span className="text-[var(--muted-foreground)] italic">[pending — computed from the ranked hypotheses below]</span>
+                    )}
+                  </td>
+                </tr>
+                <tr className="bg-gray-50">
+                  <td className={`${TD} bg-[#f0f3f6] font-semibold`}>Most likely driver, opponents</td>
+                  <td className={TD}>
+                    {topOpponent ? (
+                      <>
+                        {topOpponent.interest}
+                        {topOpponent.linkageAccuracy != null && (
+                          <span className="text-xs text-[#555]"> · Linkage Accuracy {formatScore(topOpponent.linkageAccuracy)}</span>
+                        )}
+                      </>
+                    ) : (
+                      <span className="text-[var(--muted-foreground)] italic">[pending]</span>
+                    )}
+                  </td>
+                </tr>
+                <tr>
+                  <td className={`${TD} bg-[#f0f3f6] font-semibold`}>Primary conflict pair</td>
+                  <td className={TD}>
+                    {ia?.primaryPairSupporter || ia?.primaryPairOpponent ? (
+                      <>{ia?.primaryPairSupporter ?? '[supporter interest]'} vs {ia?.primaryPairOpponent ?? '[opponent interest]'}</>
+                    ) : (
+                      <span className="text-[var(--muted-foreground)] italic">[pending — see the head-to-head below]</span>
+                    )}
+                  </td>
+                </tr>
+                <tr className="bg-gray-50">
+                  <td className={`${TD} bg-[#f0f3f6] font-semibold`}>Strongest unstated candidate</td>
+                  <td className={TD}>
+                    {topCandidate ? (
+                      <>
+                        {topCandidate.interest}{' '}
+                        <span className="text-xs text-[#555]">
+                          ({topCandidate.side}s{topCandidate.score != null && <> · score {formatScore(topCandidate.score)}</>}
+                          {topCandidate.promoted && <> · promoted</>})
+                        </span>
+                      </>
+                    ) : (
+                      <span className="text-[var(--muted-foreground)] italic">[none yet — hypotheses must earn their place below]</span>
+                    )}
+                  </td>
+                </tr>
+                <tr>
+                  <td className={`${TD} bg-[#f0f3f6] font-semibold`}>Best solution so far</td>
+                  <td className={TD}>
+                    {bestSolution ? (
+                      <>
+                        {bestSolution.solution}{' '}
+                        <span className="text-xs text-[#555]">· score {bestSolution.rankScore.toFixed(2)}</span>
+                      </>
+                    ) : (
+                      <span className="text-[var(--muted-foreground)] italic">[pending — ranked in the payoff table below]</span>
+                    )}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
         {/* ── 1. Most Likely Interests: ranked competing hypotheses ──── */}
@@ -330,37 +334,39 @@ export default async function InterestsDashboardPage({ params }: PageProps) {
             the driving. A large advertised-versus-revealed gap is the opening evidence for the
             candidates table below.
           </p>
-          <table className="w-full border-collapse border border-gray-300 text-sm mb-5">
-            <thead>
-              <tr>
-                <th className={`${TH} w-1/4`}>&nbsp;</th>
-                <th className={`${TH} w-[37%]`}>Supporters</th>
-                <th className={`${TH} w-[38%]`}>Opponents</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className={`${TD} bg-gray-100 font-semibold`}>Advertised reason</td>
-                <td className={TD}>{lines(va?.supportingAdvertised)}</td>
-                <td className={TD}>{lines(va?.opposingAdvertised)}</td>
-              </tr>
-              <tr>
-                <td className={`${TD} bg-gray-100 font-semibold`}>Revealed driver (if different)</td>
-                <td className={TD}>{lines(va?.supportingActual)}</td>
-                <td className={TD}>{lines(va?.opposingActual)}</td>
-              </tr>
-              <tr>
-                <td className={`${TD} bg-gray-100 font-semibold`}>Evidence for the gap</td>
-                <td className={TD}>{lines(va?.supportingDivergenceEvidence)}</td>
-                <td className={TD}>{lines(va?.opposingDivergenceEvidence)}</td>
-              </tr>
-              <tr className="bg-gray-50">
-                <td className={`${TD} bg-gray-100 font-semibold`}>Divergence Score</td>
-                <td className={`${TDC} font-mono`}>{formatScore(va?.supportingDivergenceScore) ?? <span>&nbsp;</span>}</td>
-                <td className={`${TDC} font-mono`}>{formatScore(va?.opposingDivergenceScore) ?? <span>&nbsp;</span>}</td>
-              </tr>
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse border border-gray-300 text-sm mb-5">
+              <thead>
+                <tr>
+                  <th className={`${TH} w-1/4`}>&nbsp;</th>
+                  <th className={`${TH} w-[37%]`}>Supporters</th>
+                  <th className={`${TH} w-[38%]`}>Opponents</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td className={`${TD} bg-gray-100 font-semibold`}>Advertised reason</td>
+                  <td className={TD}>{lines(va?.supportingAdvertised)}</td>
+                  <td className={TD}>{lines(va?.opposingAdvertised)}</td>
+                </tr>
+                <tr>
+                  <td className={`${TD} bg-gray-100 font-semibold`}>Revealed driver (if different)</td>
+                  <td className={TD}>{lines(va?.supportingActual)}</td>
+                  <td className={TD}>{lines(va?.opposingActual)}</td>
+                </tr>
+                <tr>
+                  <td className={`${TD} bg-gray-100 font-semibold`}>Evidence for the gap</td>
+                  <td className={TD}>{lines(va?.supportingDivergenceEvidence)}</td>
+                  <td className={TD}>{lines(va?.opposingDivergenceEvidence)}</td>
+                </tr>
+                <tr className="bg-gray-50">
+                  <td className={`${TD} bg-gray-100 font-semibold`}>Divergence Score</td>
+                  <td className={`${TDC} font-mono`}>{formatScore(va?.supportingDivergenceScore) ?? <span>&nbsp;</span>}</td>
+                  <td className={`${TDC} font-mono`}>{formatScore(va?.opposingDivergenceScore) ?? <span>&nbsp;</span>}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
           <h3 className="text-base font-semibold mb-1">Candidate unstated interests</h3>
           <p className="text-xs text-[var(--muted-foreground)] italic mb-2">
@@ -370,36 +376,38 @@ export default async function InterestsDashboardPage({ params }: PageProps) {
             suspicion to both sides. A candidate that earns its score is promoted into the ranked
             list in section 1.
           </p>
-          <table className="w-full border-collapse border border-gray-300 text-sm">
-            <thead>
-              <tr>
-                <th className={`${TH} w-[10%]`}>Side</th>
-                <th className={`${TH} w-[22%]`}>Candidate unstated interest</th>
-                <th className={`${TH} w-[26%]`}>Behavior it explains that stated interests do not</th>
-                <th className={`${TH} w-[24%]`}>Evidence</th>
-                <th className={`${TH} w-[8%] text-center`}>Score</th>
-                <th className={`${TH} w-[10%] text-center`}>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {(candidates.length > 0 ? candidates : [null]).map((c, i) => (
-                <tr key={c?.id ?? i}>
-                  <td className={`${TDC} capitalize`}>{c ? `${c.side}s` : <span>&nbsp;</span>}</td>
-                  <td className={TD}>{c?.interest ?? <span>&nbsp;</span>}</td>
-                  <td className={TD}>{c?.behaviorExplained ?? <span>&nbsp;</span>}</td>
-                  <td className={TD}>{c?.evidence ?? <span>&nbsp;</span>}</td>
-                  <td className={`${TDC} font-mono`}>{formatScore(c?.score) ?? <span>&nbsp;</span>}</td>
-                  <td className={TDC}>
-                    {c ? (
-                      c.promoted ? <strong className="text-green-700">Promoted</strong> : 'Candidate'
-                    ) : (
-                      <span>&nbsp;</span>
-                    )}
-                  </td>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse border border-gray-300 text-sm">
+              <thead>
+                <tr>
+                  <th className={`${TH} w-[10%]`}>Side</th>
+                  <th className={`${TH} w-[22%]`}>Candidate unstated interest</th>
+                  <th className={`${TH} w-[26%]`}>Behavior it explains that stated interests do not</th>
+                  <th className={`${TH} w-[24%]`}>Evidence</th>
+                  <th className={`${TH} w-[8%] text-center`}>Score</th>
+                  <th className={`${TH} w-[10%] text-center`}>Status</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {(candidates.length > 0 ? candidates : [null]).map((c, i) => (
+                  <tr key={c?.id ?? i}>
+                    <td className={`${TDC} capitalize`}>{c ? `${c.side}s` : <span>&nbsp;</span>}</td>
+                    <td className={TD}>{c?.interest ?? <span>&nbsp;</span>}</td>
+                    <td className={TD}>{c?.behaviorExplained ?? <span>&nbsp;</span>}</td>
+                    <td className={TD}>{c?.evidence ?? <span>&nbsp;</span>}</td>
+                    <td className={`${TDC} font-mono`}>{formatScore(c?.score) ?? <span>&nbsp;</span>}</td>
+                    <td className={TDC}>
+                      {c ? (
+                        c.promoted ? <strong className="text-green-700">Promoted</strong> : 'Candidate'
+                      ) : (
+                        <span>&nbsp;</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
 
         {/* ── 3. Validity, firewalled ────────────────────────────────── */}
@@ -413,30 +421,32 @@ export default async function InterestsDashboardPage({ params }: PageProps) {
           <h3 className="text-base font-semibold mb-1">
             Primary conflict pair, head to head
           </h3>
-          <table className="w-full border-collapse border border-gray-300 text-sm">
-            <thead>
-              <tr>
-                <th className={`${TH} w-[26%]`}>Interest in the pair</th>
-                <th className={`${TH} w-[18%] text-center`}>Standalone Validity</th>
-                <th className={`${TH} w-[18%] text-center`}>Claim strength on THIS issue</th>
-                <th className={`${TH} w-[38%]`}>What drives its claim here</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className={TD}><strong>{ia?.primaryPairSupporter ?? <span className="text-[var(--muted-foreground)] italic font-normal">[supporter interest]</span>}</strong></td>
-                <td className={`${TDC} font-mono`}>{ia?.primaryPairSupporterValidity ?? <span>&nbsp;</span>}</td>
-                <td className={TDC}>{ia?.primaryPairSupporterClaim ?? <span>&nbsp;</span>}</td>
-                <td className={TD}>{lines(ia?.primaryPairSupporterDrives)}</td>
-              </tr>
-              <tr className="bg-gray-50">
-                <td className={TD}><strong>{ia?.primaryPairOpponent ?? <span className="text-[var(--muted-foreground)] italic font-normal">[opponent interest]</span>}</strong></td>
-                <td className={`${TDC} font-mono`}>{ia?.primaryPairOpponentValidity ?? <span>&nbsp;</span>}</td>
-                <td className={TDC}>{ia?.primaryPairOpponentClaim ?? <span>&nbsp;</span>}</td>
-                <td className={TD}>{lines(ia?.primaryPairOpponentDrives)}</td>
-              </tr>
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse border border-gray-300 text-sm">
+              <thead>
+                <tr>
+                  <th className={`${TH} w-[26%]`}>Interest in the pair</th>
+                  <th className={`${TH} w-[18%] text-center`}>Standalone Validity</th>
+                  <th className={`${TH} w-[18%] text-center`}>Claim strength on THIS issue</th>
+                  <th className={`${TH} w-[38%]`}>What drives its claim here</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td className={TD}><strong>{ia?.primaryPairSupporter ?? <span className="text-[var(--muted-foreground)] italic font-normal">[supporter interest]</span>}</strong></td>
+                  <td className={`${TDC} font-mono`}>{ia?.primaryPairSupporterValidity ?? <span>&nbsp;</span>}</td>
+                  <td className={TDC}>{ia?.primaryPairSupporterClaim ?? <span>&nbsp;</span>}</td>
+                  <td className={TD}>{lines(ia?.primaryPairSupporterDrives)}</td>
+                </tr>
+                <tr className="bg-gray-50">
+                  <td className={TD}><strong>{ia?.primaryPairOpponent ?? <span className="text-[var(--muted-foreground)] italic font-normal">[opponent interest]</span>}</strong></td>
+                  <td className={`${TDC} font-mono`}>{ia?.primaryPairOpponentValidity ?? <span>&nbsp;</span>}</td>
+                  <td className={TDC}>{ia?.primaryPairOpponentClaim ?? <span>&nbsp;</span>}</td>
+                  <td className={TD}>{lines(ia?.primaryPairOpponentDrives)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
         {/* ── 4. The payoff: solutions ───────────────────────────────── */}
@@ -449,30 +459,32 @@ export default async function InterestsDashboardPage({ params }: PageProps) {
             build solutions on these first. Same threshold the CompromiseEngine ships, so wiki and
             code speak one language.
           </p>
-          <table className="w-full border-collapse border border-gray-300 text-sm mb-5">
-            <thead>
-              <tr>
-                <th className={`${TH} w-[40%] bg-green-100`}>Shared interest</th>
-                <th className={`${TH} w-[14%] text-center bg-green-100`}>Validity</th>
-                <th className={`${TH} w-[46%] bg-green-100`}>Compromise direction it opens</th>
-              </tr>
-            </thead>
-            <tbody>
-              {(floor.length > 0 ? floor : [null]).map((s, i) => (
-                <tr key={s?.id ?? i}>
-                  <td className={TD}>
-                    {s?.interest ?? (
-                      <span className="text-[var(--muted-foreground)] italic">
-                        No shared interests clear the floor yet — score them in the belief page&apos;s Shared Interests table.
-                      </span>
-                    )}
-                  </td>
-                  <td className={`${TDC} font-mono`}>{formatScore(s?.validityScore) ?? <span>&nbsp;</span>}</td>
-                  <td className={TD}>{lines(s?.compromiseDirection)}</td>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse border border-gray-300 text-sm mb-5">
+              <thead>
+                <tr>
+                  <th className={`${TH} w-[40%] bg-green-100`}>Shared interest</th>
+                  <th className={`${TH} w-[14%] text-center bg-green-100`}>Validity</th>
+                  <th className={`${TH} w-[46%] bg-green-100`}>Compromise direction it opens</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {(floor.length > 0 ? floor : [null]).map((s, i) => (
+                  <tr key={s?.id ?? i}>
+                    <td className={TD}>
+                      {s?.interest ?? (
+                        <span className="text-[var(--muted-foreground)] italic">
+                          No shared interests clear the floor yet — score them in the belief page&apos;s Shared Interests table.
+                        </span>
+                      )}
+                    </td>
+                    <td className={`${TDC} font-mono`}>{formatScore(s?.validityScore) ?? <span>&nbsp;</span>}</td>
+                    <td className={TD}>{lines(s?.compromiseDirection)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
           <h3 className="text-base font-semibold mb-1">Candidate solutions, ranked</h3>
           <p className="text-xs text-[var(--muted-foreground)] italic mb-2">
@@ -481,59 +493,61 @@ export default async function InterestsDashboardPage({ params }: PageProps) {
             counts extra because its holders are powerful. Lopsided solutions rank below balanced
             ones; a solution that satisfies only one side resolves nothing.
           </p>
-          <table className="w-full border-collapse border border-gray-300 text-sm">
-            <thead>
-              <tr>
-                <th className={`${TH} w-[30%]`}>Solution</th>
-                <th className={`${TH} w-[24%]`}>Valid supporter interests satisfied</th>
-                <th className={`${TH} w-[24%]`}>Valid opponent interests satisfied</th>
-                <th className={`${TH} w-[11%] text-center`}>Supporter / Opponent</th>
-                <th className={`${TH} w-[11%] text-center`}>Score</th>
-              </tr>
-            </thead>
-            <tbody>
-              {(topSolutions.length > 0 ? topSolutions : [null]).map((s, i) => (
-                <tr key={s?.id ?? i}>
-                  <td className={TD}>
-                    {s ? (
-                      <>
-                        <strong>{s.solution}</strong>
-                        {s.description && (
-                          <>
-                            <br />
-                            <span className="text-xs text-[#555]">{s.description}</span>
-                          </>
-                        )}
-                      </>
-                    ) : (
-                      <span>&nbsp;</span>
-                    )}
-                  </td>
-                  <td className={TD}>{s ? (s.supporterNames.join('; ') || <span className="text-[var(--muted-foreground)] italic">none</span>) : <span>&nbsp;</span>}</td>
-                  <td className={TD}>{s ? (s.opponentNames.join('; ') || <span className="text-[var(--muted-foreground)] italic">none</span>) : <span>&nbsp;</span>}</td>
-                  <td className={`${TDC} font-mono`}>
-                    {s && s.satisfactions.length > 0
-                      ? `${s.breakdown.supporterScore.toFixed(2)} / ${s.breakdown.opponentScore.toFixed(2)}`
-                      : <span>&nbsp;</span>}
-                  </td>
-                  <td className={`${TDC} font-mono font-bold`}>
-                    {s ? (s.satisfactions.length > 0 ? s.rankScore.toFixed(2) : formatScore(s.score) ?? '') : <span>&nbsp;</span>}
-                  </td>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse border border-gray-300 text-sm">
+              <thead>
+                <tr>
+                  <th className={`${TH} w-[30%]`}>Solution</th>
+                  <th className={`${TH} w-[24%]`}>Valid supporter interests satisfied</th>
+                  <th className={`${TH} w-[24%]`}>Valid opponent interests satisfied</th>
+                  <th className={`${TH} w-[11%] text-center`}>Supporter / Opponent</th>
+                  <th className={`${TH} w-[11%] text-center`}>Score</th>
                 </tr>
-              ))}
-              <ExpandableRows moreCount={restSolutions.length} colSpan={5}>
-                {restSolutions.map(s => (
-                  <tr key={s.id}>
-                    <td className={TD}><strong>{s.solution}</strong></td>
-                    <td className={TD}>{s.supporterNames.join('; ') || <span className="text-[var(--muted-foreground)] italic">none</span>}</td>
-                    <td className={TD}>{s.opponentNames.join('; ') || <span className="text-[var(--muted-foreground)] italic">none</span>}</td>
-                    <td className={`${TDC} font-mono`}>{`${s.breakdown.supporterScore.toFixed(2)} / ${s.breakdown.opponentScore.toFixed(2)}`}</td>
-                    <td className={`${TDC} font-mono font-bold`}>{s.rankScore.toFixed(2)}</td>
+              </thead>
+              <tbody>
+                {(topSolutions.length > 0 ? topSolutions : [null]).map((s, i) => (
+                  <tr key={s?.id ?? i}>
+                    <td className={TD}>
+                      {s ? (
+                        <>
+                          <strong>{s.solution}</strong>
+                          {s.description && (
+                            <>
+                              <br />
+                              <span className="text-xs text-[#555]">{s.description}</span>
+                            </>
+                          )}
+                        </>
+                      ) : (
+                        <span>&nbsp;</span>
+                      )}
+                    </td>
+                    <td className={TD}>{s ? (s.supporterNames.join('; ') || <span className="text-[var(--muted-foreground)] italic">none</span>) : <span>&nbsp;</span>}</td>
+                    <td className={TD}>{s ? (s.opponentNames.join('; ') || <span className="text-[var(--muted-foreground)] italic">none</span>) : <span>&nbsp;</span>}</td>
+                    <td className={`${TDC} font-mono`}>
+                      {s && s.satisfactions.length > 0
+                        ? `${s.breakdown.supporterScore.toFixed(2)} / ${s.breakdown.opponentScore.toFixed(2)}`
+                        : <span>&nbsp;</span>}
+                    </td>
+                    <td className={`${TDC} font-mono font-bold`}>
+                      {s ? (s.satisfactions.length > 0 ? s.rankScore.toFixed(2) : formatScore(s.score) ?? '') : <span>&nbsp;</span>}
+                    </td>
                   </tr>
                 ))}
-              </ExpandableRows>
-            </tbody>
-          </table>
+                <ExpandableRows moreCount={restSolutions.length} colSpan={5}>
+                  {restSolutions.map(s => (
+                    <tr key={s.id}>
+                      <td className={TD}><strong>{s.solution}</strong></td>
+                      <td className={TD}>{s.supporterNames.join('; ') || <span className="text-[var(--muted-foreground)] italic">none</span>}</td>
+                      <td className={TD}>{s.opponentNames.join('; ') || <span className="text-[var(--muted-foreground)] italic">none</span>}</td>
+                      <td className={`${TDC} font-mono`}>{`${s.breakdown.supporterScore.toFixed(2)} / ${s.breakdown.opponentScore.toFixed(2)}`}</td>
+                      <td className={`${TDC} font-mono font-bold`}>{s.rankScore.toFixed(2)}</td>
+                    </tr>
+                  ))}
+                </ExpandableRows>
+              </tbody>
+            </table>
+          </div>
         </section>
 
         {/* ── Contribute ─────────────────────────────────────────────── */}

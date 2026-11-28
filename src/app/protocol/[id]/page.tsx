@@ -19,8 +19,8 @@ export default async function ProtocolPage({ params }: ProtocolPageProps) {
     <div className="min-h-screen bg-[var(--muted)]">
       {/* Top navigation bar */}
       <nav className="bg-white border-b border-[var(--border)]">
-        <div className="max-w-[1400px] mx-auto px-4 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-4">
+        <div className="max-w-[1400px] mx-auto px-4 py-3 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-4 min-w-0">
             <Link
               href="/"
               className="text-lg font-bold text-[var(--foreground)]"
@@ -35,13 +35,13 @@ export default async function ProtocolPage({ params }: ProtocolPageProps) {
               Protocol Views
             </Link>
             <span className="text-[var(--muted-foreground)]">/</span>
-            <span className="text-sm text-[var(--muted-foreground)] font-mono">
+            <span className="text-sm text-[var(--muted-foreground)] font-mono truncate min-w-0">
               {belief.beliefId}
             </span>
           </div>
           <Link
             href={`/api/protocol/${id}`}
-            className="text-xs font-mono text-[var(--muted-foreground)] hover:text-[var(--accent)] border border-[var(--border)] px-2 py-1 rounded"
+            className="text-xs font-mono text-[var(--muted-foreground)] hover:text-[var(--accent)] border border-[var(--border)] px-2 py-1 rounded shrink-0"
           >
             View JSON
           </Link>

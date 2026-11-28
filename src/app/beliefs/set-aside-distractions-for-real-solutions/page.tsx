@@ -37,19 +37,19 @@ export default async function DistractionsBeliefPage() {
     <div className="min-h-screen bg-white">
       {/* Navigation */}
       <nav className="bg-white border-b border-[var(--border)]">
-        <div className="max-w-[960px] mx-auto px-4 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+        <div className="max-w-[960px] mx-auto px-4 py-3 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
             <Link href="/" className="text-lg font-bold text-[var(--foreground)]">ISE</Link>
             <span className="text-[var(--muted-foreground)]">/</span>
             <Link href="/beliefs" className="text-sm text-[var(--accent)] hover:underline">Beliefs</Link>
             <span className="text-[var(--muted-foreground)]">/</span>
-            <span className="text-sm text-[var(--muted-foreground)] truncate max-w-[300px]">
+            <span className="text-sm text-[var(--muted-foreground)] truncate max-w-[300px] min-w-0">
               Set aside distractions for real solutions
             </span>
           </div>
           <Link
             href={`/api/beliefs/${belief.id}`}
-            className="text-xs font-mono text-[var(--muted-foreground)] hover:text-[var(--accent)] border border-[var(--border)] px-2 py-1 rounded"
+            className="text-xs font-mono text-[var(--muted-foreground)] hover:text-[var(--accent)] border border-[var(--border)] px-2 py-1 rounded shrink-0"
           >
             View JSON
           </Link>
