@@ -1,0 +1,30 @@
+DRIVE FILE: Linking Evidence to Conclusions Would Automatically Update Truth.html 1j1Dv4knPjzJadMzKhHqexhe1nB182NKN 2026-03-12T02:51:06Z
+(page=Linking Evidence to Conclusions Would Automatically Update Truth; page time stamp 1763954361 = 2025-11-24, name=Mike)
+Breadcrumb: Home > Topics > Part 3: Grouping Similar Arguments and Detecting Fallacies > Part 4: Evidence Tiers and Objective Criteria > Part 3: Grouping Similar Arguments > Linking Evidence to Conclusions Would Automatically Update Truth
+H1: Topic: Linking Evidence to Conclusions Would Automatically Update Truth
+[Text of the export, HTML markup stripped; emoji glyphs dropped. Bracketed text is the template's own placeholder. The export is the topic template; every section is word-for-word as in 03-strength-of-linkages.txt with the topic name substituted, except the lines given below.]
+Definition: Current Debate Systems Are Designed to Manipulate, Not Inform
+Scope: [What is included in this topic vs. what belongs in related topics].
+Topic Metrics: Importance: 0-100 | Evidence Depth: Med | Controversy Rating: 0-100
+
+## Spectrum 1: The Debate Landscape
+-100% (Strongly Oppose) | Argument Scoring Algorithm [link: Argument scores from sub-argument scores] | [Primary reason] | [-XX]
+-50% (Skeptical) | Linkage Scores [link] | [Primary reason] | [-XX]
+0% (Neutral/Nuanced) | Evidence Quality Framework [link: Evidence] | [Primary reason] | [0]
++50% (Supportive) | Belief Analysis Template [link: Template] | [Primary reason] | [+XX]
++100% (Strongly Support) | Voter Turnout Metric Analysis [link: Voter turnout is a poor metric for democratic health] | [Primary reason] | [+XX]
+
+## Spectrum 2 (template; examples worded about "Linking Evidence to Conclusions Would Automatically Update Truth")
+## Spectrum 3, Foundational Assumptions, Spectrum 4, Core Values Conflict, Common Ground and Compromise (template)
+## The Evidence Ledger (template: "Weighing the raw data. Quality scores based on methodology, sample size, and reproducibility." Pro | Quality | Con | Quality)
+## Best Objective Criteria for Measuring Beliefs on This Topic (template)
+## Best Media and Resources (template)
+
+## Related Topics
+Broader Categories (Parents): Current Debate Systems Are Designed to Manipulate, Not Inform; Grouping Similar Arguments and Detecting Fallacies Would End Repetitive Debates; Evidence Tiers and Objective Criteria Would Make Quality Visible
+Specific Sub-Issues (Children): Part 3: Grouping Similar Arguments and Detecting Fallacies; Part 4: Evidence Tiers and Objective Criteria; Part 3: Grouping Similar Arguments
+Related Concepts (Siblings): Grouping Similar Arguments and Detecting Fallacies Would End Repetitive Debates; Evidence Tiers and Objective Criteria Would Make Quality Visible; Wikipedia, Google, and Stack Overflow Already Proved This Model Works
+Opposing / Critical Views: Linkage Scores; Evidence Quality Framework; Belief Analysis Template
+
+## Contribute
+Contact me to add beliefs, strengthen arguments, link new evidence, or propose objective criteria. GitHub for technical implementation and scoring algorithms.

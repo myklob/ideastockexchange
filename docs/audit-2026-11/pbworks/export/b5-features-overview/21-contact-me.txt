@@ -1,0 +1,12 @@
+DRIVE FILE: Contact Me.html 1EflmDOnfnTSn5rR4FvgkcuNCuvmj8XDw 2026-03-12T02:50:53Z
+<!-- page=Contact Me --> <!-- time=1772503362 --> <!-- name=Mike -->
+(Text as returned by read_file_content, tags stripped. Topic template; boilerplate identical to 13-debate-reform.txt is abbreviated, page-specific cells kept. The Definition is cut off mid-word in the export.)
+
+Home > Topics > Idea Stock Exchange > Contact Me
+Topic: Contact Me
+Definition: I am building the Idea Stock Exchange, open-source infrastructure that ties the strength of conclusions to the strength of their evidence, so that the best argument wins regardless of which side made it. If you want to contribute, collaborate, or just argue about it, reach out on any of these platf
+Scope: [What is included in this topic vs. what belongs in related topics].
+Topic Metrics: Importance: 0-100 | Evidence Depth: Med | Controversy Rating: 0-100
+Spectrum 1 (five placeholder bands); Spectrum 2: Claim Magnitude, examples filled with "Contact Me"; Spectrum 3; Foundational Assumptions; Spectrum 4; Core Values Conflict; Common Ground and Compromise; The Evidence Ledger; Best Objective Criteria; Best Media and Resources: all placeholders.
+Related Topics: Broader Categories (Parents): Idea Stock Exchange (links to Myclob). Children, Siblings, Opposing: empty.
+Contribute: Contact me to add beliefs, strengthen arguments, link new evidence, or propose objective criteria. GitHub for technical implementation and scoring algorithms.

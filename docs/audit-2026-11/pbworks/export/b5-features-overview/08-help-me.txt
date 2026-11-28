@@ -1,0 +1,16 @@
+DRIVE FILE: Help me.html 1zqfXSqrzFbCaj1nGusHfhcIpcalrS6vs 2026-03-12T03:25:37Z
+<!-- page=Help me --> <!-- time=1766289238 --> <!-- name=Mike -->
+(Text as returned by read_file_content, tags stripped. The reader's text ends inside the Similar Beliefs table.)
+
+Belief: Help me
+Topic: [Category] / Topic IDs: Dewey: [Number] / Belief Positivity Towards Topic: [Scale -100% to +100%]
+Each section builds a complete analysis from multiple angles. View the full technical documentation on GitHub.
+Argument Trees: Each reason is a belief with its own page. Scoring is recursive based on truth, linkage, and importance.
+Tables Top Scoring Reasons to Agree / Disagree: Argument Score | Linkage Score | Impact; Total Pro / Total Con (rows empty)
+Evidence: All claims need evidence to support them, and all evidence is evaluated for its truth, quality and relevance. Supporting / Weakening Evidence (ID): Evidence Score | Linkage Score | Type (T1) | Contributing Amount
+Objective Criteria: If True, Value Supporters (Advertised / Actual) | If False, Value Opponents
+Core Values Conflict: Supporters & Their Interests | Opponents & Their Interests | Shared Interests | Conflicting Interests
+Conflict Resolution Framework: Required to Accept | Required to Reject | Potential Benefits | Potential Costs; Best Compromise or Solution | Obstacles for Supporters | Obstacles for Opponents; Biases for Supporters | Biases for Opponents
+Media Resources: Supporting | Opposing (Books, Articles, Podcasts, Movies, Songs)
+General to Specific / Upstream Support & Downstream Dependencies
+Similar Beliefs (Extreme & Moderate Versions) [text ends]

@@ -1,0 +1,16 @@
+DRIVE FILE: By Topic.html 1e3Gy0izBXhG_rXk9MdzH2CeCFXQBjEMV 2026-03-12T02:50:51Z
+<!-- page=By Topic --> <!-- time=1763849425 --> <!-- name=Mike -->
+(Text as returned by read_file_content, tags stripped; the reader's text ends inside the Contribute paragraph.)
+
+Home > Topics > Page Design > Topics A-Z
+Topic: Topics A-Z
+Definition: Home > Page Design > Topics A-Z
+Scope: [What is included in this topic vs. what belongs in related topics].
+Topic Metrics: Importance: 0-100 | Evidence Depth: Med | Controversy Rating: 0-100
+Spectrum 1: The Debate Landscape. Table Position | Core Belief / Claim | Top Underlying Argument | Belief Score:
+ -100% (Strongly Oppose): [link] One Page Per Topic
+ -50% (Skeptical): [link] One Page Per Topic
+ 0% (Neutral/Nuanced): [link] One Page Per Belief
+ +50% (Supportive): [link] Spectrum Positions (Beliefs_on_topic_organized_by_Spectrum_Positions)
+ +100% (Strongly Support): [link] Contact Me to contribute
+Spectrum 2 Claim Magnitude with "Topics A-Z has some advantages..." examples; Key insight (straw man); Spectrum 3 engagement levels 1 to 4; Escalation Spectrum link; Foundational Assumptions (five bands); Spectrum 4 Abstraction Ladder; Core Values Conflict; Common Ground and Compromise; Evidence Ledger (Quality); Best Objective Criteria; Best Media and Resources; Related Topics; Contribute (Contact me; GitHub). All placeholder text identical to the blank topic template.
