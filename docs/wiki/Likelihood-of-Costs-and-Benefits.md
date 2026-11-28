@@ -31,7 +31,7 @@ The repository has two engines that both compute a likelihood, and they do it di
 | A status and a confidence interval on the likelihood | Not built | Built. Status `calibrated`, `contested` or `emerging`; interval from the spread of the estimates | App only |
 | Which likelihood, moved, would flip the decision | Not built for costs and benefits (the sensitivity sweep covers truth scores, not nets) | Built. Swing per item, three scenarios, and compromise candidates | App only, and the Excel workbook |
 
-The short version: **the Next.js app runs the owner's design almost exactly, on two sample analyses held in memory. The published site runs a simpler rule on real pages, and on every one of them the likelihood currently reads 0.50.** Both halves of that sentence are explained below.
+The short version: **the Next.js app runs the owner's design almost exactly, on two sample analyses held in memory. The published site runs a simpler rule on real pages, and on almost every one of them the likelihood currently reads 0.50.** Both halves of that sentence are explained below.
 
 ## 1. The likelihood is a "conclusion"
 
@@ -43,7 +43,7 @@ This is the single most important design move on the page, and it is worth a mom
 
 Every cost and benefit on a belief page is a row pointing at a claim page of its own ([the code: render_site.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/render_site.py), the "What Acting On This Would Cost and Gain" section). The section's own caption says it plainly: "Every cost and benefit is a claim with its own page, so Likelihood is that page's truth score, and Exp. value is the estimate times Likelihood."
 
-A live example. The belief [The U.S. unemployment rate will reach 5 percent or higher before the end of 2027](https://myklob.github.io/ideastockexchange/beliefs/p/u-s-unemployment-rate-3.html) (filed under [The U.S. economy](https://myklob.github.io/ideastockexchange/beliefs/t/us-economy.html)) lists as a cost: [A rise in the U.S. unemployment rate from 4.2 percent to 5 percent would mean roughly 1.4 million more unemployed Americans](https://myklob.github.io/ideastockexchange/beliefs/p/rise-u-s-unemployment.html). Its estimate is typed as 1,360,000 people. Its likelihood is the truth score of its own page, 0.50, so its expected value is 680,000 people (a calculation from `content/edges.csv`, October 2026).
+A live example. The belief [The U.S. unemployment rate will reach 5 percent or higher before the end of 2027](https://myklob.github.io/ideastockexchange/beliefs/p/u-s-unemployment-rate-3.html) (filed under [The U.S. economy](https://myklob.github.io/ideastockexchange/beliefs/t/us-economy.html)) lists as a cost: [A rise in the U.S. unemployment rate from 4.2 percent to 5 percent would mean roughly 1.4 million more unemployed Americans](https://myklob.github.io/ideastockexchange/beliefs/p/rise-u-s-unemployment.html). Its estimate is typed as 1,360,000 people. Its likelihood is the truth score of its own page, 0.50, so its expected value is 680,000 people (a calculation from `content/edges.csv`, checked against the build of 28 November 2026).
 
 What the site does **not** do is hold several competing probabilities for one row. There is one row, one claim page, one truth score. The method page says so under "Not computed": "The wiki's likelihood ... is a winning estimate among several competing ones, each argued, with a status and a confidence interval. Here there is one estimate per row, and its likelihood is simply its page's truth score: a cost nobody has argued is taken at 0.50" ([method.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/method.py), section `cba`).
 
@@ -241,26 +241,35 @@ The Excel workbook that [build_pages.py](https://github.com/myklob/ideastockexch
 
 "the expected value still up for grabs on this row, in its own units. Large where the stakes are high and the likelihood is near 0.5." The workbook then names the row with the most swing on each side: "These are the rows a compromise has to move: high stakes, likelihood still near the middle."
 
-### The live tables, October 2026
+### The live tables, 28 November 2026
 
-A calculation over `content/edges.csv` and the scoring model:
+A calculation over `content/edges.csv` (section `cba`) and the scoring model at revision `3eb69f1`:
 
 | Count | Value |
 |---|---|
-| Beliefs with a cost-benefit table | 42 |
-| Cost and benefit rows | 218 |
-| Rows with an estimate typed | 93 |
+| Beliefs with a cost-benefit table | 91 |
+| Cost and benefit rows | 451 |
+| Rows naming who gains or pays | 411 |
+| Rows with an estimate typed | 151, on 51 beliefs |
 | Rows with a low and a high end | 0 |
-| Beliefs whose priced rows are in more than one unit (so no single net) | 23 |
-| Rows whose likelihood is anything other than 0.50 | **0** |
+| Priced beliefs whose rows use more than one unit string, so no single net | 41 of the 51 |
+| Rows whose likelihood is anything other than 0.50 | 10, and none further from it than 0.44 |
 
-Every expected value on the published site today is exactly half its estimate. That is not a bug in the arithmetic. It is the next section.
+Nearly every expected value on the published site today is half its estimate. That is not a bug in the arithmetic. It is the next section.
+
+The same rows appear across every belief at once on the [costs view](https://myklob.github.io/ideastockexchange/beliefs/costs.html): for each belief the most likely benefit and cost, the category each falls in and the totals per category, with expected values added only inside one unit ([lists.html#costs](https://myklob.github.io/ideastockexchange/beliefs/lists.html#costs)). It prints only what the belief page prints.
+
+### Costs, benefits and importance stay outside the belief score
+
+None of this reaches the belief's truth score. The truth score is arguments, evidence and predictions only: the row rule `sign x (2 x Truth - 1) x Conf x Link x Imp x Uniq` runs over those three kinds of row (`tools/static-site/score_reference.py:172`), and a cost or benefit row is not one of them. Whether a belief is true and whether acting on it is worth it are kept as two questions, answered in two sections of the same page, because a decision needs the second and a priced cost is not a reason. The owner's direction says the same thing from the other end: for choices of action the question is costs and benefits across every stakeholder with a legitimate interest, which is a different question from belief strength.
+
+Importance is the closest the two come. A reason's importance is the truth of its importance page, which reads the largest Validity x Bears among the interests listed on it, under **Interests at stake in this row** (`score_reference.py:246-248`); with no importance page it reads `DEFIMP = 0.5`. Importance multiplies how much a reason counts toward its belief, so the interests a cost or benefit serves can matter to the score, but only through a reason's importance page, never through a priced row. The 2025 **Belief Impact Score**, a blend of argument strength with cost-benefit analysis, is computed nowhere in the repository.
 
 ## 8. Why every likelihood on the site reads 0.50
 
 On the published site a row contributes `sign × (2 × Truth − 1) × Confidence × Link × Imp × Uniq`. A claim nobody has argued has Truth 0.50, so (2 × 0.50 − 1) = 0 and it contributes nothing. A page whose rows all contribute nothing reads its starting point, and with no evidence declared the starting point is 0.50. By induction, **every page in a graph where nothing is cited reads exactly 0.50 forever**. The test `test_engines.py::test_argument_alone_can_never_leave_the_neutral_point` pins it ([the code: test_engines.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/test_engines.py)). Argument about argument never touches the world.
 
-Cost and benefit pages are claim pages, so they inherit this exactly. None of the 218 declares `etype`, `erq` or `erp`, so all 218 start at 0.50 and stay there. The way out is the same as for any page: cite the base rate. Put the owner's "60 of 100 similar bridges went over budget" on the overrun claim's page as a `statistics` source and that page's likelihood moves the moment the site rebuilds.
+Cost and benefit pages are claim pages, so they inherit this exactly. None of the 451 declares `etype`, `erq` or `erp`, so all 451 start at 0.50; the ten that have moved did so by a few hundredths, through reasons argued beneath them. The way out is the same as for any page: cite the base rate. Put the owner's "60 of 100 similar bridges went over budget" on the overrun claim's page as a `statistics` source and that page's likelihood moves the moment the site rebuilds.
 
 This is also where the two engines part company on volume. The Next.js estimate score is ProRank / (ProRank + ConRank), so listing an unargued pro argument raises an estimate's score. The published rule gives that argument exactly zero. CLAUDE.md lists the disagreement as open decision 1, unresolved and not accidental.
 

@@ -107,25 +107,25 @@ It drops exactly two things from the argued rule: the `2 x Truth - 1` and the co
 
 ### A worked example from the live tables (a calculation)
 
-Take [Barring members of Congress and the president from owning or trading individual stocks would reduce the use of public office for private gain](https://myklob.github.io/ideastockexchange/beliefs/p/barring-members-congress-president.html), filed under the topic [Public office and private gain](https://myklob.github.io/ideastockexchange/beliefs/t/public-office-private-gain.html). These numbers were computed from `tools/static-site/content/` on 17 October 2026 with the site's own `Corpus` class.
+Take [Barring members of Congress and the president from owning or trading individual stocks would reduce the use of public office for private gain](https://myklob.github.io/ideastockexchange/beliefs/p/barring-members-congress-president.html), filed under the topic [Public office and private gain](https://myklob.github.io/ideastockexchange/beliefs/t/public-office-private-gain.html). These numbers are read off the page as built at revision `3eb69f1` (28 November 2026).
 
 | Side | Reason (abridged) | Truth | Conf | Link | Imp | Uniq | Score |
 |---|---|---|---|---|---|---|---|
-| Agree | Members regularly trade in the industries their own committees oversee | 0.50 | 0.28 | 0.50 | 0.50 | 1 | 0.00 |
-| Agree | Disclosure has failed as a check: 78 members of one Congress filed late under the STOCK Act, and the standard penalty is a $200 fee that is routinely waived | 0.50 | 0.28 | 0.50 | 0.50 | 1 | 0.00 |
-| Agree | A holdings ban removes the conflict itself | 0.50 | 0.28 | 0.50 | 0.50 | 1 | 0.00 |
-| Agree | The Federal Reserve barred its own policymakers from holding individual stocks in 2022 and kept functioning | 0.50 | 0.28 | 0.50 | 0.50 | 1 | 0.00 |
-| Agree | Trading on a closed briefing is almost impossible to prosecute | 0.50 | 0.26 | 0.50 | 0.50 | 1 | 0.00 |
-| Disagree | The best-identified studies find congressional portfolios underperform the market | 0.50 | 0.28 | 0.50 | 0.50 | 1 | 0.00 |
-| Disagree | A ban on the official leaves the conflict in place through spouses, children, partnerships, real estate and crypto | 0.50 | 0.26 | 0.50 | 0.50 | 1 | 0.00 |
-| Disagree | Forced divestiture narrows who can afford to serve | 0.50 | 0.28 | 0.50 | 0.50 | 1 | 0.00 |
-| Disagree | Members keep the property rights of other citizens | 0.50 | 0.28 | 1 | 0.50 | 1 | 0.00 |
-| Disagree | Congress will not enforce a ban on itself | 0.50 | 0.28 | 0.50 | 0.50 | 0.50 | 0.00 |
-| Disagree | A qualified blind trust already removes knowledge and control | 0.50 | 0.00 | 1 | 0.50 | 1 | 0.00 |
+| Agree | Members regularly trade in the industries their own committees oversee | 0.50 | 0.28 | 1.00 | 0.50 | 1.00 | +0.00 |
+| Agree | Disclosure has failed as a check: 78 members of one Congress filed late under the STOCK Act | 0.50 | 0.28 | 1.00 | 0.50 | 1.00 | +0.00 |
+| Agree | A holdings ban removes the conflict itself | 0.50 | 0.28 | 1.00 | 0.50 | 1.00 | +0.00 |
+| Agree | The Federal Reserve barred its own policymakers from holding individual stocks in 2022 and kept functioning | 0.50 | 0.28 | 0.99 | 0.50 | 1.00 | +0.00 |
+| Agree | Trading on a closed briefing is almost impossible to prosecute | 0.50 | 0.26 | 1.00 | 0.50 | 1.00 | +0.00 |
+| Disagree | Members keep the property rights of other citizens | 0.51 | 0.37 | 1.00 | 0.49 | 1.00 | +0.00 |
+| Disagree | The best-identified studies find congressional portfolios underperform the market | 0.50 | 0.28 | 1.00 | 0.50 | 1.00 | +0.00 |
+| Disagree | Forced divestiture narrows who can afford to serve | 0.50 | 0.28 | 1.00 | 0.50 | 1.00 | +0.00 |
+| Disagree | Congress will not enforce a ban on itself | 0.50 | 0.28 | 1.00 | 0.50 | 1.00 | +0.00 |
+| Disagree | A ban on the official leaves the conflict in place through spouses, children, partnerships, real estate and crypto | 0.49 | 0.32 | 1.00 | 0.49 | 1.00 | +0.00 |
+| Disagree | A qualified blind trust already removes knowledge and control | 0.44 | 0.22 | 1.00 | 0.50 | 1.00 | +0.01 |
 
-Eleven reasons, every one scoring 0.00, because nobody has yet argued any of them away from 0.50. Notice the Link column: rows with a linkage page read 0.50, and the two rows with no linkage page read 1. That is because an empty linkage page starts at its evidence prior, 0.50, while a missing one falls back to `DEFLINK = 1` (the code). The owner's direction on linkage is to start trusting and lower it as people show a reason is unrelated, and to let a well-argued link rise; the site honours that for rows with no linkage page and not yet for rows whose linkage page exists but is empty. That gap is real and worth knowing when you read a Link cell.
+Eleven reasons, and all but one score +0.00 to two places, because almost nothing beneath them has been argued off 0.50. The exception is instructive: the blind-trust reason was filed to disagree, has been argued down to 0.44, and so scores +0.01 *for* the belief, because a reason argued false counts against the side it was filed on. Notice the Link and Uniq columns: every cell reads 1.00 (or 0.99 where a linkage page has been argued a little), including the rows that have a linkage or uniqueness page nobody has argued yet. An empty linkage or uniqueness page starts at `DEFLINK` or `DEFUNIQ` (`FACTOR_START = {'linkage': 1.0, 'uniqueness': 1.0}`, `tools/static-site/evidence.py:106`), so opening one to question a row moves nothing until somebody argues there. That is the owner's direction on linkage: start trusting, lower it as people show a reason is unrelated, and let a well-argued link rise.
 
-The evidence ledger on the same page does carry weight: supporting findings weigh 0.4193, weakening ones 0.0964, so the raw reading is `(0.4193 + 1 x 0.5) / (0.4193 + 0.0964 + 1) = 0.6065` (a calculation from the `_share` rule). The page still reads **0.50**, because three load-bearing components ("Officials' financial holdings currently influence how they vote", "Removing the holding removes the influence rather than relocating it", "A holdings ban can be enacted and enforced") each sit at 0.50, and the code caps a page at its weakest load-bearing part: `truth = min(raw, min(lb))`. Meanwhile the owner's tally rule, printed beside it, counts 5 independent reasons for and 5.5 against (one row carries uniqueness 0.5), weighs 2.73 for against 1.91 against, and reads **0.572**. Same page, two rules, both shown. That is the comparison the owner asked for.
+The evidence ledger on the same page does carry weight. The page's Scoring Engine table prints an argument score of +0.01, an evidence score of +0.76, a positive total of 0.97 and a negative total of 0.20, so the argued reading is `(0.97 + 1 x 0.50) / (0.97 + 0.20 + 1) = 0.68`. The page still reads **0.50**, because two load-bearing components ("Officials' financial holdings currently influence how they vote and what they say" and one other) each sit at 0.50, and the code caps a page at its weakest load-bearing part: `truth = min(raw, min(lb))`. Meanwhile the owner's count-every-reason rule, printed beside it, counts 5 independent reasons for and 6 against, weighs 5.86 for against 3.41 against, and reads **62% for**. Same page, two rules, both shown. That is the comparison the owner asked for, and [compare.html](https://myklob.github.io/ideastockexchange/beliefs/compare.html) ranks every belief by the gap between the two.
 
 ## 2. Upstream beliefs: what this belief depends on
 
@@ -147,7 +147,7 @@ There are three ways up from any page, and they do different jobs.
 
 In the worked example above, the upstream table holds two rows: [Public office should not be usable for private gain](https://myklob.github.io/ideastockexchange/beliefs/p/public-office-usable-private.html) supports it, and [Citizens keep their ordinary rights when they take public office](https://myklob.github.io/ideastockexchange/beliefs/p/citizens-keep-ordinary-rights.html) opposes it. Both read 0.50. Neither changes the belief's score by a hair, whatever it reads. What does change it are the three load-bearing components named above.
 
-**How much of this exists yet (a calculation).** Across the whole corpus (4,263 pages, 196 beliefs, 9,472 edge rows) there are **5 upstream rows and 8 downstream rows**. The General to Specific section is rendered only when a page has at least one; otherwise the page lists it at the end as work to do ("not linked to broader or narrower beliefs"). Every belief page carries an "Add a broader belief" form ("A broader principle this inherits from, as one sentence") and an "Add a narrower belief" form, each with a supports-or-opposes choice.
+**How much of this exists yet (a calculation).** Across the whole corpus (7,123 pages, 245 beliefs, 8,473 edge rows at revision `3eb69f1`) there are **5 upstream rows and 8 downstream rows**. The General to Specific section is rendered only when a page has at least one; otherwise the page lists it at the end as work to do ("not linked to broader or narrower beliefs"). Every belief page carries an "Add a broader belief" form ("A broader principle this inherits from, as one sentence") and an "Add a narrower belief" form, each with a supports-or-opposes choice.
 
 **A gap against Rule 8.** On the site the upstream and downstream tables are drawn by `simple_rows`, which keeps the order the rows were filed in. They are not sorted by score, and when one passes five rows the collapse hides rows six onward by position, not by rank. The rules say every table ranks by its score. No table has reached five rows yet, so nobody has seen it bite.
 
@@ -210,7 +210,7 @@ The original page's summary of the result:
 
 ### Why most of the web reads 0.50 right now (the code, and a calculation)
 
-You will click through a lot of pages that read exactly 0.50. On 17 October 2026, **178 of the 196 beliefs** read 0.50 (a calculation). That is not a bug, and it is worth understanding before you conclude the site has no opinions.
+You will click through a lot of pages that read exactly 0.50. On the build of 28 November 2026, **183 of the 245 beliefs** read exactly 0.50 and 205 read 0.50 to two places (counted from `data/pages_index.json`). That is not a bug, and it is worth understanding before you conclude the site has no opinions.
 
 A row contributes `sign x (2 x Truth - 1) x ...`, so an unargued row contributes zero. A page with no scored rows therefore reads 0.50, so its parent reads 0.50, and by induction **every page of an argument graph in which nothing is cited reads exactly 0.50 forever.** Argument about argument never touches the world. A test pins this: `test_engines.py::test_argument_alone_can_never_leave_the_neutral_point` in [test_engines.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/test_engines.py).
 
@@ -225,15 +225,20 @@ ESIW runs from 0.90 for statistics with a cited source (and for a primary offici
 
 ## Getting around the site
 
-The original page described one belief page. The site now has several ways in, all static pages built from the tables by [render_site.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/render_site.py):
+The original page described one belief page. The site now has several ways in, all static pages built from the tables by [render_site.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/render_site.py). [[A Tour of the Site]] walks through every one with the code that writes it; the short version:
 
 | Page | What it is for |
 |---|---|
-| [Home](https://myklob.github.io/ideastockexchange/beliefs/index.html) | A way in: search, the ranked lists as cards, topics |
-| [Lists](https://myklob.github.io/ideastockexchange/beliefs/lists.html) | For every ranking, what it shows, how it is worked out and why it is tracked: best beliefs, most argued over, [hardest to resolve](https://myklob.github.io/ideastockexchange/beliefs/lists.html#hardest), most relied on, what to argue next, [who has a stake](https://myklob.github.io/ideastockexchange/beliefs/lists.html#stake), [best books, studies and reports](https://myklob.github.io/ideastockexchange/beliefs/lists.html#works), [votes vs the analysis](https://myklob.github.io/ideastockexchange/beliefs/lists.html#votes), [topics](https://myklob.github.io/ideastockexchange/beliefs/lists.html#topics) |
+| [Home](https://myklob.github.io/ideastockexchange/beliefs/index.html) | A way in: search, the ranked lists as cards, topics, and two sentences at the foot on what the site is, with a link to [about.html](https://myklob.github.io/ideastockexchange/beliefs/about.html) |
+| [Lists](https://myklob.github.io/ideastockexchange/beliefs/lists.html) | For every ranking, what it shows, how it is worked out and why it is tracked; every card and ranked column links here. Each list is on [[Every Ranked List]] |
 | [Topics](https://myklob.github.io/ideastockexchange/beliefs/topics.html) | Every topic, nested; for example [Government ethics](https://myklob.github.io/ideastockexchange/beliefs/t/government-ethics.html) contains [Public office and private gain](https://myklob.github.io/ideastockexchange/beliefs/t/public-office-private-gain.html) |
-| [Method](https://myklob.github.io/ideastockexchange/beliefs/method.html) | The formula, the constants, and every engine, in plain words |
-| One page per claim (`p/<key>.html`) | The belief page this wiki page is about |
+| The five views | The same beliefs five ways, joined by one line at the top of each and of every belief page: [scores](https://myklob.github.io/ideastockexchange/beliefs/all.html), [costs and benefits](https://myklob.github.io/ideastockexchange/beliefs/costs.html), [investing](https://myklob.github.io/ideastockexchange/beliefs/invest.html), [betting](https://myklob.github.io/ideastockexchange/beliefs/bets.html) and [conflict resolution](https://myklob.github.io/ideastockexchange/beliefs/resolve.html). A view prints only what the belief page prints (`tools/static-site/views.py`); investing and betting are play money that no score reads |
+| [Method](https://myklob.github.io/ideastockexchange/beliefs/method.html) | The formula, the constants and every rule, generated from the live modules, ending with the downloadable tables ([[Data and Downloads]]) |
+| [Grouping](https://myklob.github.io/ideastockexchange/beliefs/grouping.html) | How the site decides what counts as the same claim and where a belief is placed |
+| [Vocabulary](https://myklob.github.io/ideastockexchange/beliefs/vocab.html), [Reason Outline](https://myklob.github.io/ideastockexchange/beliefs/outline.html), [contributors](https://myklob.github.io/ideastockexchange/beliefs/contributors.html) | What a post can be, the plain-text format for posting many rows at once, and who has taken part (each login at `u/<login>.html`; none of it scored) |
+| One page per claim (`p/<key>.html`) | The belief page this wiki page is about, with its numbers as `p/<key>.json` and its rows as `p/<key>.txt` beside it |
+
+Every belief in the tables is published, however far along. One that meets the publish bar (`CORE_BAR`, `tools/static-site/publish.py:13-21`) is complete and comes first in every ranking; the rest carry a "draft" mark saying what they still need (91 complete and 154 drafts at revision `3eb69f1`).
 
 Section order on a belief page follows the canonical template ([[Template: Belief Analysis]]): the arguments come first, no score is announced above them (Rule 1: a number a reader meets before the reasons for it is a verdict), and definitions come last. Sections with nothing in them are not drawn; they are listed once at the end as work to do.
 
