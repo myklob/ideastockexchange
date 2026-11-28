@@ -1,5 +1,4 @@
 DRIVE FILE: Interests.html 1g5s2FGaZu8Vcfpy2xEhA4VLaodbHWMjJ 2026-03-12T02:51:01Z
-<!-- page=Interests --> <!-- time=1770507514 --> <!-- name=Mike -->
 (Text as returned by read_file_content, tags stripped. The page-specific lines are given verbatim; the unfilled template boilerplate is described in the last paragraph.)
 
 Home > Topics > Topic > ISE Framework > Conflict Resolution > What We Build: The Interest Profile

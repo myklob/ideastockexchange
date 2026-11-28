@@ -1,5 +1,4 @@
 DRIVE FILE: Generating beliefs.html 1nSnpweYciyGIEd2USaCcywiUfZnM38CV 2026-03-12T03:24:50Z
-<!-- page=Generating beliefs --> <!-- time=1764363948 --> <!-- name=Mike -->
 (Text as returned by read_file_content, tags stripped. The reader's text ends inside the Similar Beliefs table.)
 
 Belief: Automating Belief Generation: How the ISE Maps Wikipedia to Arguments

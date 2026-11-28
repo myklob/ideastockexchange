@@ -1,0 +1,17 @@
+DRIVE FILE: A conclusion is the place where you got tired of thinking.html 1GgDuvwH4pWqG0AjzWMsCTKqikpNcE9-Z 2026-03-12T02:50:47Z
+page=A conclusion is the place where you got tired of thinking; time=1772916406; name=Mike
+Home > Topics > Page Design > Algorithms > ReasonRank > Argument Scores from Sub-Argument Scores
+Topic: Argument Scores from Sub-Argument Scores
+Definition: Home > Page Design > Algorithms > ReasonRank > Argument Scores from Sub-Argument Scores
+Scope: [What is included in this topic vs. what belongs in related topics].
+Spectrum 1: The Debate Landscape (Negative <-> Positive). "Maps the overall direction of a belief toward the topic ... By plotting a percentage on each of the three spectrums, we can accurately match and organize beliefs that are saying the same thing."
+-100%: The Truth Score asks: is this sub-argument actually true? It's derived recursively from the sub-argument's own foundations. For leaf nodes at the bottom of the tree, it comes from Evidence Scores based on study design, sample size, replication, and peer review. | [Primary reason] | [-XX]
+-50%: A conclusion is the place where you got tired of thinking | [Primary reason] | [-XX]
+0%: Independence Scores: preventing correlated arguments from inflating conclusions | [Primary reason] | [0]
++50%: Evidence Scores: how strong is the underlying data? | [Primary reason] | [+XX]
++100%: Media Truth Score | [Primary reason] | [+XX]
+Spectrum 2 text: "The Belief Score, calculated dynamically from linked pro and con sub-arguments, separately indicates how well-supported any given claim actually is."
+Key insight: "The ISE requires engaging with the best version of the opposing argument, not the loudest one."
+Key insight: "The three spectrums are fully independent. Plotting a coordinate on each spectrum is what lets the system match beliefs accurately rather than bundling very different positions together."
+Related Topics: Parents: Algorithms | Children: The Tree Structure | Siblings: Algorithm | Opposing: Preventing Manipulation; A conclusion is the place where you got tired of thinking; Linking Evidence to Conclusions Would Automatically Update Truth
+[Saved as visible text with markup removed. The remainder of this export is the standard blank Topic Template (Topic Metrics Importance 0-100 | Evidence Depth Med | Controversy Rating 0-100; Spectrum 2 Claim Magnitude Weak 20%/Moderate 50%/Strong 80%/Extreme 100% with the topic name substituted; Spectrum 3 Civic Engagement Level 1-4; Foundational Assumptions five bands; Spectrum 4 Abstraction Ladder; Core Values Conflict; Common Ground and Compromise; The Evidence Ledger 'Quality scores based on methodology, sample size, and reproducibility'; Best Objective Criteria 'sorted by their community-assigned Objective Criteria Score' with Validity/Reliability/Linkage/Importance; Best Media and Resources 'sorted by positivity score and informational value'; Related Topics; Contribute), word for word as in 10-14 in this folder, which are saved in full.]

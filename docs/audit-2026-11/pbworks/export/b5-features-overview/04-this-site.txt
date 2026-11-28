@@ -1,5 +1,4 @@
 DRIVE FILE: This Site.html 1DXlJcl6fqdQJa76uU9JQfxW6SFc9Nzp_ 2026-03-12T02:51:21Z
-<!-- page=This Site --> <!-- time=1737340890 --> <!-- name=Mike -->
 (Text as returned by read_file_content, tags stripped.)
 
 Home > Topics > This Site > The Idea Stock Exchange: A New Framework for Evaluating Ideas
