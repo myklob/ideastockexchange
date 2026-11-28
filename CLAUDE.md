@@ -316,11 +316,15 @@ uniqueness) or a labelled constant when no such page exists yet.
   scorer. `npm run ise:score -- --card 1` prints every page and the belief
   page's scorecard.
 - **Cross-implementation contract:** `tests/unit/lib/ise-pages.test.ts` pins all
-  131 page scores to values transcribed from the Python reference's output. It
-  catches TypeScript drift, but it does not execute the Python, so it cannot
-  catch reference drift — re-run `score_reference.py` by hand and re-transcribe
-  whenever a rule changes. Changing a rule means changing the engine, the
-  reference and those numbers together.
+  131 page scores to values transcribed from the Python reference's output, which
+  catches the TypeScript engine drifting from them. `examples/ise-zoning/check_contract.py`
+  closes the other direction: it runs the reference and compares it with those
+  pinned numbers at all ten decimal places, failing on a value that moved, a page
+  the reference no longer scores, a page pinned that it does not produce, and a
+  typo in the last digit. CI runs it on any change to the engine, the example or
+  the test (`.github/workflows/app-check.yml`), so the three no longer have to be
+  reconciled by hand. Changing a rule still means changing the engine, the
+  reference and those numbers together; the check says so until they agree.
 - **The older process:** `src/lib/conclusion-score.ts`,
   `sql/conclusion_score_process.sql` and `examples/php-score-retrieval/` keep
   the founding workbook's process runnable (one point per listed reason,
