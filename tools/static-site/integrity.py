@@ -209,7 +209,7 @@ class Integrity:
             except Exception: st = None
             if st and st.get('weakest') is not None and st.get('raw') is not None and st['weakest'] < st['raw'] - 1e-9:
                 here = len(sp.get('evid', {}).get('for', [])) + len(sp.get('evid', {}).get('against', []))
-                capping = [d for d in lb if abs(c.truth(d['id']) - st['weakest']) < 1e-9]
+                capping = [d for d in lb if c.model.caps(d['id']) and abs(c.truth(d['id']) - st['weakest']) < 1e-9]
                 beneath = sum(self._cited(d['id']) for d in capping)
                 if here and not beneath:
                     out.append(('worth checking', 'Evidence filed above the premise it bears on',

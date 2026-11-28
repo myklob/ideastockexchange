@@ -221,7 +221,7 @@ class Corpus:
             s['npred'] = len(PT) + len(PF)
             s['share'] = (s['pos'] / (s['pos'] + s['neg'])) if s['pos'] + s['neg'] > 0 else None
             s['tally'] = TALLY.tally(rows, self.specs, {'agree': A, 'disagree': D, 'for': EF, 'against': EA, 'pt': PT, 'pf': PF}, EV.prior(sp, K))
-            comps = [(c, self.truth(c['id'])) for c in sp.get('components', []) if str(c.get('lb', '')).upper() == 'Y' and is_page(c.get('id'))]
+            comps = [(c, self.truth(c['id'])) for c in sp.get('components', []) if str(c.get('lb', '')).upper() == 'Y' and is_page(c.get('id')) and self.model.caps(c['id'])]
             s['weakest'] = min((t for _, t in comps), default=None)
             s['weakest_comp'] = min(comps, key=lambda ct: ct[1])[0] if comps else None
             s['conj'] = None
@@ -716,7 +716,7 @@ VIEWS_HERE = '<!--views-->'
 def render_belief(c, pid):
     H = Html(c); H.pid = pid; sp = c.specs[pid]; s = c.stats(pid); k = c.kind(pid)
     o = [head(c, pid, c.short(pid, 80, full=True), json_ld(c, pid))]
-    o.append(f'<p class="kind">{esc(KINDNAME[k])}</p><h1>{esc(c.standalone(pid))} {score_badge(s["truth"])} {vote_links(c, pid, detail=True)}</h1>')
+    o.append(f'<p class="kind">{esc(KINDNAME[k])}</p><h1>{esc(c.standalone(pid))} {tally_badge(s.get("tally"))}{score_badge(s["truth"])} {vote_links(c, pid, detail=True)}</h1>')
     tk = c.topic_of(pid)
     meta = [f'Topic: <a href="../t/{c.topic_href(tk)}">{esc(c.topics[tk]["name"])}</a>'] if tk else []
     if k == 'belief' and not c.complete(pid):
@@ -744,7 +744,7 @@ def render_belief(c, pid):
     cap = ''
     if s['weakest'] is not None and s['weakest'] < s['raw']:
         tied = [d for d in sp.get('components', []) if str(d.get('lb', '')).upper() == 'Y' and is_page(d.get('id'))
-                and abs(c.truth(d['id']) - s['weakest']) < 1e-9]
+                and c.model.caps(d['id']) and abs(c.truth(d['id']) - s['weakest']) < 1e-9]
         if len(tied) > 1:
             cap = (f' Argues to {f2(s["raw"])}, held at {f2(s["weakest"])} by {len(tied)} load-bearing components tied '
                    'at that level, any one of which caps it: ' + '; '.join(H.a(d['id'], strip_period(c.brief(d['id'])[0])) for d in tied) + '.')
@@ -770,11 +770,12 @@ def render_belief(c, pid):
         start = EV.prior(sp, K)
         begins = (f'starting where the truth score starts, at {f2(start["p0"])} because of what the page rests on'
                   if start['grounded'] else 'starting from the same even split as the truth score')
-        read.append(('Counting every reason until it is argued down',
+        read.insert(0, ('Counting every reason until it is argued down',
                      f'{pct(t["share"])} for, {begins}: {nn(t["reasons_for"])} independent reason'
                      f'{"" if t["reasons_for"] == 1 else "s"} for and {nn(t["reasons_against"])} against, findings weighing '
                      f'{f2(t["findings_for"])} for and {f2(t["findings_against"])} against. A second rule shown beside the truth score '
-                     '<a href="../method.html#tally">so the two can be compared</a>: here a reason counts from the moment it is posted.'))
+                     'This leads the page because a reason counts from the moment it is posted; the truth score, beside it, counts a reason '
+                     'only once it has been argued (<a href="../method.html#tally">how the two compare</a>).'))
     tp = VW.truth_parts(c, pid, K)
     read.append(('The two parts of the truth score',
                  f'Logical validity {grey(tp["validity"], tp["argued"])}, what the score would be on the reasons alone. '
@@ -918,7 +919,7 @@ def render_belief(c, pid):
     else: todo.append(('Testable Predictions', 'nothing stated that we should observe if this ' + ('belief' if k == 'belief' else 'claim') + ' is true or false'))
     # ---- anatomy
     if [d for d in sp.get('components', []) if has(d)]:
-      o.append(H.section('Logical Anatomy', 'One sentence is usually several claims. The truth score other pages read cannot exceed the weakest load-bearing component that has its own page.', ('Assumptions', WIKI['assumptions'])))
+      o.append(H.section('Logical Anatomy', 'One sentence is usually several claims. The truth score other pages read cannot exceed the weakest load-bearing component that has its own page and has been argued or sourced.', ('Assumptions', WIKI['assumptions'])))
       if sp.get('form'): o.append(f'<p class="form"><span class="lab">Logical form</span> {esc(sp["form"])}</p>')
       o.append('<table class="plain"><thead><tr><th>Component claim</th><th>Type</th><th>Stated?</th><th>Load bearing (typed)</th><th>Truth</th><th>What it silently assumes</th></tr></thead><tbody>')
       for d in sp.get('components', []):
@@ -1343,7 +1344,7 @@ def engine_table(H, c, pid):
         r('Starting point', f2(b['p0']), 'where this claim starts before any of its own rows count: ' + EV.label(sp, K))
         r('Weight of the starting point', f2(b['weight']), f'k x a bounded reward for independent replication, k = {K}, capped at {EV.REP_CAP} x k')
         r('Truth score, argued', f2(s['raw']), '(positive + weight x starting point) / (positive + negative + weight)')
-        r('Truth score', f2(s['truth']), 'argued truth, capped by the weakest load-bearing component that has its own page')
+        r('Truth score', f2(s['truth']), 'argued truth, capped by the weakest load-bearing component that has its own page and has been argued or sourced')
         t = s['tally']
         r('Independent reasons for', f2(t['reasons_for']), 'the sum of Uniqueness over the reasons to agree: two reasons a uniqueness page shows say the same thing count as one')
         r('Independent reasons against', f2(t['reasons_against']), 'the same, over the reasons to disagree')
@@ -1741,6 +1742,13 @@ def root_head(title, crumbs, up='', skip='Skip to the content', main_class=''):
 SCORE_TIP = ('How well this claim holds up on the reasons and evidence filed so far, from 0 to 1. 1 means the case filed is all '
              'for it, 0 that it is all against it, and 0.50 that it is evenly balanced or nothing filed yet moves it. '
              'Votes do not change it.')
+
+def tally_badge(t, up='../'):
+    """The owner's count-every-reason share, which leads the heading of a belief or claim page: a reason counts
+    from the moment it is posted and is argued down from there. Empty when nothing is listed on either side."""
+    if not t or t.get('share') is None: return ''
+    return (f'<span class="hs" title="Every reason counts from the moment it is posted, weighed by how well it has been argued">'
+            f'<a class="hl" href="{up}method.html#tally">Counting every reason</a> <b>{pct(t["share"])} for</b></span> ')
 
 def score_badge(v, up='../'):
     """The truth score, on the same line as the claim it belongs to and named in words, so a reader never has to
@@ -2778,7 +2786,7 @@ def render_best(c, title):
     o.append(f'<p class="kind">Idea Stock Exchange</p><h1>Highest belief scores</h1>')
     o.append('<p class="lede">Every belief on the site, the best argued first. Belief score is the weight for minus the weight against, from the '
              'reasons, findings and predictions beneath it; scored rows is how many of those there are. Truth is capped by the weakest '
-             'load-bearing part that has a page, which is why a well-argued belief can still read 0.50.</p>')
+             'load-bearing part that has a page and something behind it, so a belief can read lower than its own reasons argue.</p>')
     o.append(EXPLAIN_BLOCK['best'])
     o.append('<section>' + best_table(c, best_beliefs(c)) + '</section>')
     o.append(stamp(c) + FOOT)
@@ -4466,7 +4474,7 @@ def page_json(c, pid):
                    possible_fallacies=[{'row': c.key.get(d['id']) if d.get('id') in c.specs else None, 'side': side, 'fallacy': n, 'words': w}
                                        for d, side, fl in FALLACY.page_flags(c, pid) for n, _, w in fl],
                    capped_by=[d['id'] for d in c.specs[pid].get('components', [])
-                              if str(d.get('lb', '')).upper() == 'Y' and is_page(d.get('id'))
+                              if str(d.get('lb', '')).upper() == 'Y' and is_page(d.get('id')) and c.model.caps(d['id'])
                               and s['weakest'] is not None and abs(c.truth(d['id']) - s['weakest']) < 1e-9]
                    if (s['weakest'] is not None and s['weakest'] < s['raw'] - 1e-9) else [])
     else:
