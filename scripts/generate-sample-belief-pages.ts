@@ -9,9 +9,10 @@
  * lets you click through the parent belief, its Truth and Importance children,
  * and the Linkage Score Analysis page.
  *
- * Numbers are internally consistent: impact = sign x truth01 x importance x
- * linkage x 100, with truth01 and importance both derived from belief net
- * scores via the same (net + 100) / 200 mapping the live engine uses.
+ * Numbers follow the live page's row rule:
+ *   Impact = sign x (2 x Truth - 1) x Confidence x Linkage x Importance x Uniqueness
+ * where the Score column is (2 x Truth - 1) x 100. A row nobody has argued has
+ * no Score and stays blank, so it contributes nothing.
  */
 
 import fs from 'fs'
@@ -19,16 +20,35 @@ import path from 'path'
 import {
   renderBeliefHtml,
   renderLinkageHtml,
+  type ArgRow,
   type BeliefHtmlInput,
 } from '../src/lib/html-generator/belief-html'
 
 const OUT_DIR = path.resolve(process.cwd(), 'generated/belief-pages')
 
-const norm01 = (net: number) => Math.max(0, Math.min(1, (net + 100) / 200))
-const impact = (side: 'agree' | 'disagree', truthNet: number, importanceNet: number, linkage: number) => {
-  const raw = norm01(truthNet) * norm01(importanceNet) * linkage * 100
-  return Math.round((side === 'agree' ? raw : -raw) * 10) / 10
+/** Importance sourced from a sub-belief: its net score mapped onto 0..1, as the engine does. */
+const importanceFrom = (net: number) => Math.max(0, Math.min(1, (net + 100) / 200))
+
+type Factors = { score: number; confidence: number; linkage: number; importance: number; uniqueness: number }
+
+/** An argued row: Impact is computed from its five factors by the live rule. */
+function argued(label: string, side: ArgRow['side'], f: Factors, extra: Partial<ArgRow> = {}): ArgRow {
+  const raw = (f.score / 100) * f.confidence * f.linkage * f.importance * f.uniqueness * 100
+  return {
+    label,
+    side,
+    score: f.score,
+    confidenceScore: f.confidence,
+    linkageScore: f.linkage,
+    importanceScore: f.importance,
+    uniquenessScore: f.uniqueness,
+    impactScore: Math.round(Math.abs(raw) * 10) / 10,
+    ...extra,
+  }
 }
+
+/** A row somebody listed but nobody has argued yet: every score cell stays blank (Rule 6). */
+const unargued = (label: string, side: ArgRow['side']): ArgRow => ({ label, side, linkageScore: null })
 
 // ── Child belief net scores (would come from the DB in production) ──
 const TRUTH_NET = 72 // "RCV eliminates the spoiler effect"
@@ -43,47 +63,21 @@ const parent: BeliefHtmlInput = {
   subcategory: 'Electoral Reform',
   netScore: 41,
   args: [
-    {
-      label: 'RCV eliminates the spoiler effect',
-      side: 'agree',
-      childSlug: 'rcv-eliminates-spoiler-effect',
-      truthScore: TRUTH_NET,
-      importanceScore: norm01(IMPORTANCE_NET),
-      importanceSlug: 'spoiler-effect-major-problem',
-      linkageScore: LINKAGE,
-      argumentId: 1,
-      impactScore: impact('agree', TRUTH_NET, IMPORTANCE_NET, LINKAGE),
-    },
-    {
-      label: 'RCV winners reflect majority support',
-      side: 'agree',
-      childSlug: null,
-      truthScore: null,
-      importanceScore: 0.6,
-      linkageScore: 0.7,
-      argumentId: null,
-      impactScore: null,
-    },
-    {
-      label: 'Exhausted ballots stop counting before the final round',
-      side: 'disagree',
-      childSlug: null,
-      truthScore: null,
-      importanceScore: 0.5,
-      linkageScore: 0.55,
-      argumentId: null,
-      impactScore: null,
-    },
-    {
-      label: 'Ranking confuses a meaningful share of voters',
-      side: 'disagree',
-      childSlug: null,
-      truthScore: null,
-      importanceScore: 0.4,
-      linkageScore: 0.45,
-      argumentId: null,
-      impactScore: null,
-    },
+    argued(
+      'RCV eliminates the spoiler effect',
+      'agree',
+      { score: TRUTH_NET, confidence: 0.8, linkage: LINKAGE, importance: importanceFrom(IMPORTANCE_NET), uniqueness: 1 },
+      { childSlug: 'rcv-eliminates-spoiler-effect', importanceSlug: 'spoiler-effect-major-problem', argumentId: 1 },
+    ),
+    argued('RCV winners reflect majority support', 'agree', { score: 40, confidence: 0.6, linkage: 0.7, importance: 0.6, uniqueness: 0.9 }),
+    argued('Candidates must court rivals for second choices', 'agree', { score: 35, confidence: 0.5, linkage: 0.6, importance: 0.5, uniqueness: 1 }),
+    argued('Ranking lets voters express a fuller preference', 'agree', { score: 50, confidence: 0.4, linkage: 0.5, importance: 0.4, uniqueness: 0.8 }),
+    argued('RCV replaces costly separate runoff elections', 'agree', { score: 30, confidence: 0.5, linkage: 0.5, importance: 0.3, uniqueness: 1 }),
+    unargued('Ranked ballots reduce negative campaigning', 'agree'),
+    argued('Exhausted ballots stop counting before the final round', 'disagree', { score: 45, confidence: 0.7, linkage: 0.55, importance: 0.5, uniqueness: 1 }),
+    argued('Ranking confuses a meaningful share of voters', 'disagree', { score: 20, confidence: 0.5, linkage: 0.45, importance: 0.4, uniqueness: 1 }),
+    argued('Tabulation is slower and harder to audit', 'disagree', { score: 30, confidence: 0.4, linkage: 0.4, importance: 0.3, uniqueness: 0.9 }),
+    unargued('Non-monotonic outcomes can punish extra support', 'disagree'),
   ],
   evidence: [
     { tier: 'T1', source: 'Maine 2018 federal election results', stance: 'Supports', bearsOn: 'RCV eliminates the spoiler effect', linkage: 'strong' },
@@ -169,9 +163,9 @@ const truthChild: BeliefHtmlInput = {
     { parentStatement: 'Adopt ranked-choice voting', parentSlug: 'ranked-choice-voting', argumentLabel: 'RCV eliminates the spoiler effect' },
   ],
   args: [
-    { label: 'A later choice still counts once a first choice is eliminated', side: 'agree', importanceScore: 0.9, linkageScore: 0.95, argumentId: null, impactScore: null },
-    { label: 'Voters have no incentive to abandon a sincere first choice', side: 'agree', importanceScore: 0.8, linkageScore: 0.85, argumentId: null, impactScore: null },
-    { label: 'A broadly preferred centrist can still be eliminated early', side: 'disagree', importanceScore: 0.5, linkageScore: 0.6, argumentId: null, impactScore: null },
+    argued('A later choice still counts once a first choice is eliminated', 'agree', { score: 85, confidence: 0.8, linkage: 0.95, importance: 0.9, uniqueness: 1 }),
+    argued('Voters have no incentive to abandon a sincere first choice', 'agree', { score: 70, confidence: 0.7, linkage: 0.85, importance: 0.8, uniqueness: 0.8 }),
+    argued('A broadly preferred centrist can still be eliminated early', 'disagree', { score: 40, confidence: 0.6, linkage: 0.6, importance: 0.5, uniqueness: 1 }),
   ],
   definitions: [
     { term: 'Center squeeze', definition: 'a centrist preferred by most voters can be eliminated early for lacking first-choice votes.' },
@@ -189,9 +183,9 @@ const importanceChild: BeliefHtmlInput = {
     { parentStatement: 'Adopt ranked-choice voting', parentSlug: 'ranked-choice-voting', argumentLabel: 'importance of "RCV eliminates the spoiler effect"' },
   ],
   args: [
-    { label: 'Spoilers have changed presidential outcomes', side: 'agree', importanceScore: 0.9, linkageScore: 0.8, argumentId: null, impactScore: null },
-    { label: 'The spoiler threat suppresses third-party support', side: 'agree', importanceScore: 0.7, linkageScore: 0.75, argumentId: null, impactScore: null },
-    { label: 'Decisive spoilers are rare in practice', side: 'disagree', importanceScore: 0.5, linkageScore: 0.5, argumentId: null, impactScore: null },
+    argued('Spoilers have changed presidential outcomes', 'agree', { score: 60, confidence: 0.7, linkage: 0.8, importance: 0.9, uniqueness: 1 }),
+    argued('The spoiler threat suppresses third-party support', 'agree', { score: 55, confidence: 0.6, linkage: 0.75, importance: 0.7, uniqueness: 0.9 }),
+    argued('Decisive spoilers are rare in practice', 'disagree', { score: 35, confidence: 0.6, linkage: 0.5, importance: 0.5, uniqueness: 1 }),
   ],
 }
 
@@ -210,12 +204,20 @@ const linkagePage = renderLinkageHtml({
   ],
 })
 
+/** The headline score is the table's own net, so the two numbers on the page agree. */
+function netOf(b: BeliefHtmlInput): number {
+  const total = (side: ArgRow['side']) =>
+    b.args.filter((a) => a.side === side).reduce((s, a) => s + Math.abs(a.impactScore ?? 0), 0)
+  return Math.round((total('agree') - total('disagree')) * 10) / 10
+}
+for (const b of [parent, truthChild, importanceChild]) b.netScore = netOf(b)
+
 function indexPage(slugs: { href: string; label: string }[]): string {
   const items = slugs.map((s) => `  <li><a href="${s.href}">${s.label}</a></li>`).join('\n')
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>ISE sample belief pages</title></head>
 <body style="font-family:'Segoe UI', Arial, sans-serif; max-width:760px; margin:24px auto;">
 <h1>ISE sample belief pages</h1>
-<p>Generated from the canonical belief template. Click through to see Truth, Importance, and Linkage links between pages.</p>
+<p>Generated from the canonical belief template. Every score cell is a link to the page that produced it: click a Score to enter that argument's own page, a Linkage to its linkage debate, an Importance to the belief that sources it.</p>
 <ul>
 ${items}
 </ul>
