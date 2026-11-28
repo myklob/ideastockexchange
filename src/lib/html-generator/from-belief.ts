@@ -30,18 +30,20 @@ export function beliefToHtmlInput(
 ): BeliefHtmlInput {
   const scores = computeBeliefScores(belief)
 
+  // Reads the same fields as ArgumentTreesSection, so a generated page and the
+  // live page show the same numbers for the same row.
   const args: ArgRow[] = belief.arguments.map((a) => ({
-    label: a.belief.statement,
+    label: a.claim ?? a.belief.statement,
     side: a.side === 'disagree' ? 'disagree' : 'agree',
     childSlug: a.belief.slug,
-    // Truth column shows the child belief's net score (positivity, -100..+100).
-    truthScore: a.belief.positivity,
+    score: a.argumentScore,
+    confidenceScore: a.confidenceScore ?? null,
+    linkageScore: a.linkageScore,
     importanceScore: a.importanceScore,
     importanceSlug: a.importanceBelief?.slug ?? null,
-    linkageScore: a.linkageScore,
+    uniquenessScore: a.uniquenessScore ?? null,
     argumentId: a.id,
-    // impactScore is 0 by default in the DB; treat a true zero as "pending"
-    // so unscored edges don't render a misleading +0 (Rule 6).
+    // impactScore defaults to 0 in the DB; a true zero renders blank, not "+0" (Rule 6).
     impactScore: a.impactScore === 0 ? null : a.impactScore,
   }))
 
