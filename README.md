@@ -1,3 +1,10 @@
+> [!WARNING]
+> **This branch is retired. Do not open pull requests against `main`.**
+>
+> `master` is the default branch and the only one the site publishes from. Everything that was built here (the belief, linkage, interest, Battlefield and Arena pages) already exists on `master` in a more developed form, backed by the real database. Branch from `master` and target `master`.
+>
+> A copy of this branch is kept at `claude/archive-astro-main`.
+
 # Idea Stock Exchange
 
 > Every political debate starts from scratch. Every rebuttal gets reinvented. Nothing accumulates. The ISE fixes that.
