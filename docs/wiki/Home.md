@@ -18,7 +18,7 @@ The repository carries more than one scoring engine, and they disagree on purpos
 | The Next.js app | [`src/core/scoring/`](https://github.com/myklob/ideastockexchange/blob/master/src/core/scoring/scoring-engine.ts) | Runs inside the app (`/beliefs/[slug]`, `/algorithms/*`, `/leverage`, `/media`). Its numbers never reach the published site. |
 | The page/edge model | [`src/lib/ise-pages/`](https://github.com/myklob/ideastockexchange/blob/master/src/lib/ise-pages/types.ts) | Proposed successor, complete and tested, imported by no route. |
 | The founding workbook's process | [`src/lib/conclusion-score.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/lib/conclusion-score.ts) with SQL and PHP twins | Kept for reference. Unwired. |
-| The AI framework | `src/core/ai/` | Unwired. Two of its files (`main.py`, `services.py`) do not parse. A number a model asserts is the one thing the published engine refuses to carry. |
+| The AI framework | `src/core/ai/` | Unwired. Every file in it parses; the topic-overlap web server that did not was removed. A number a model asserts is the one thing the published engine refuses to carry. |
 
 The running rules are pinned by a **conformance contract**: [`tools/static-site/conformance.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/conformance.py) with `conformance/corpus.json` and `conformance/expected.json`, holding 25 pages, 26 edges, the five constants and the 18 evidence tiers, checked to a tolerance of 1e-9. A port of the engine to any language can be held to the same numbers without reading this repository. A deliberate rule change means regenerating that file and reviewing the diff.
 

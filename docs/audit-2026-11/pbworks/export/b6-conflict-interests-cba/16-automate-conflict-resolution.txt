@@ -1,5 +1,4 @@
 DRIVE FILE: automate conflict resolution.html 1uKeGhLrSYV_ol8x_vQrbaL-ONbgH4wlP 2026-03-12T03:31:45Z
-<!-- page=automate conflict resolution --> <!-- time=1765057333 --> <!-- name=Mike -->
 (Text as returned by read_file_content, tags stripped. An older copy, Drive 1OKAfBn1UoE4CmoQzfVOW7VK04jr8ZLQn dated 2025-12-26, was not used. The reader's text ends inside the Similar Beliefs table.)
 
 Belief: Automating Conflict Resolution: A Smarter Way to Solve Big Problems

@@ -1,5 +1,4 @@
 DRIVE FILE: Book Logical Validity Score.html 1H-X2p9mNrCUxj3vYwJQVPt6Hpe0MAEhn 2026-03-12T02:50:50Z
-<!-- page=Book Logical Validity Score --> <!-- time=1769386972 --> <!-- name=Mike -->
 (Text as returned by read_file_content, tags stripped. The export is the blank Topic Template headed with this title: every cell is a placeholder. Spectrum 1 cells read "[Belief that the topic is ...]" here, not links. The live page (crawl 03) is a method page instead.)
 
 

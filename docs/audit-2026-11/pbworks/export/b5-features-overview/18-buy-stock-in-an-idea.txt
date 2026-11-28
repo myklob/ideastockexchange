@@ -1,5 +1,4 @@
 DRIVE FILE: Buy stock in an idea.html 104Oa9lfK0a2D4Dz9JXPErJds1zaJSI_r 2026-03-12T02:50:51Z
-<!-- page=Buy stock in an idea --> <!-- time=1763386379 --> <!-- name=Mike -->
 (Text as returned by read_file_content, tags stripped. The body is the topic template; apart from the title and the first line of the Definition every cell is a placeholder. Boilerplate identical to 13-debate-reform.txt is abbreviated.)
 
 Home > Topics > Buy stock in an idea > Buy stock in an idea

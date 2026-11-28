@@ -15,6 +15,8 @@ import {
   calculateRecursiveArgumentScore,
   calculateLikelihoodFromTree,
   argumentConfidence,
+  applyArgumentDeduplication,
+  dedupeEstimateArguments,
 } from '@/core/scoring/cba-scoring'
 import type { SchilchtArgument } from '@/core/types/schlicht'
 
@@ -43,15 +45,64 @@ describe('one argument', () => {
     expect(calculateArgumentScore(10, 1, 0)).toBe(0)
   })
 
-  it('does not read a uniqueness score, unlike the engine beside it', () => {
-    // SchilchtArgument declares uniquenessScore ("lower = more redundant") and scoring-engine.ts multiplies
-    // by it. This engine does not, and applyArgumentDeduplication, which is the defence it has instead, is
-    // exported and called by nothing. Pinned so the difference is visible rather than assumed.
+  it('scales by its uniqueness score, as the engine beside it does', () => {
     const plain = calculateRecursiveArgumentScore(arg({ truthScore: 0.8 }))
     const redundant = calculateRecursiveArgumentScore(
       arg({ truthScore: 0.8, uniquenessScore: 0.1 } as Partial<SchilchtArgument>)
     )
-    expect(redundant).toBe(plain)
+    expect(redundant).toBeCloseTo(plain * 0.1, 10)
+  })
+})
+
+describe('argument-level de-duplication', () => {
+  const restated = (id: string, truthScore: number) =>
+    arg({
+      id,
+      claim: 'Universal postal infrastructure already reaches every household nationwide',
+      description: 'Existing delivery routes cover every household',
+      truthScore,
+    })
+
+  it('counts a point made twice as roughly one point, not two', () => {
+    const once = calculateLikelihoodFromTree([restated('a', 0.6)], [arg({ claim: 'Costs rise sharply', truthScore: 0.6 })])
+    const raw = [restated('a', 0.6), restated('b', 0.6)]
+    const { args } = applyArgumentDeduplication(raw)
+    const twiceRaw = calculateLikelihoodFromTree(raw, [arg({ claim: 'Costs rise sharply', truthScore: 0.6 })])
+    const twiceDeduped = calculateLikelihoodFromTree(args, [arg({ claim: 'Costs rise sharply', truthScore: 0.6 })])
+    expect(twiceRaw).toBeGreaterThan(once)
+    expect(twiceDeduped).toBeCloseTo(once, 10)
+  })
+
+  it('discounts the weaker duplicate and leaves the stronger whole', () => {
+    const { args, log } = applyArgumentDeduplication([restated('strong', 0.9), restated('weak', 0.4)])
+    expect(args[0].uniquenessScore).toBeUndefined()
+    expect(args[1].uniquenessScore).toBeLessThan(1)
+    expect(log).toHaveLength(1)
+  })
+
+  it('leaves distinct arguments alone', () => {
+    const distinct = [arg({ id: 'x', claim: 'Rural clinics would close' }), arg({ id: 'y', claim: 'Bond yields respond to deficits' })]
+    const { args, log } = applyArgumentDeduplication(distinct)
+    expect(args).toEqual(distinct)
+    expect(log).toHaveLength(0)
+  })
+
+  it('is stable when run again on its own output', () => {
+    const once = applyArgumentDeduplication([restated('a', 0.9), restated('b', 0.4)]).args
+    const twice = applyArgumentDeduplication(once).args
+    expect(twice.map((a) => a.uniquenessScore)).toEqual(once.map((a) => a.uniquenessScore))
+  })
+
+  it('never compares a con with a pro, at any depth', () => {
+    const parent = arg({ id: 'p', claim: 'Parent claim', subArguments: [restated('s1', 0.7), restated('s2', 0.5)] } as Partial<SchilchtArgument>)
+    const { estimate, log } = dedupeEstimateArguments({
+      proArguments: [restated('pro', 0.7), parent],
+      conArguments: [restated('con', 0.7)],
+    })
+    expect(estimate.conArguments[0].uniquenessScore).toBeUndefined()
+    expect(estimate.proArguments[0].uniquenessScore).toBeUndefined()
+    expect(estimate.proArguments[1].subArguments?.[1].uniquenessScore).toBeLessThan(1)
+    expect(log).toHaveLength(1)
   })
 })
 

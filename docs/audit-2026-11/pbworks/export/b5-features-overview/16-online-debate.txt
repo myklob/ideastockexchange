@@ -1,5 +1,4 @@
 DRIVE FILE: Online Debate.html 1bv7Qj6FQ-C7SfxqcnEoEPWq5cAKHYBfW 2026-03-12T03:27:47Z
-<!-- page=Online Debate --> <!-- time=1161919547 --> <!-- name=myclob --> <!-- role=admin -->
 (Text as returned by read_file_content, tags stripped. Every table is the empty belief template; no row is filled. The reader's text ends inside the Similar Beliefs table.)
 
 Belief: Online Debate
