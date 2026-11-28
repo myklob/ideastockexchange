@@ -1,0 +1,25 @@
+DRIVE FILE: We should organize media to clearly link them to the beliefs they support or oppose.html 1_MaUnukRz95Lsli-om8ApQEfHNjC5mb7 2026-03-12T02:51:24Z
+<!-- page=We should organize media to clearly link them to the beliefs they support or oppose --> <!-- time=1734831350 (2024-12-22) --> <!-- name=Mike -->
+(Text as returned by read_file_content, tags stripped.)
+
+Home > Topics > We should organize media to clearly link them to the beliefs they support or oppose > We should organize media to clearly link them to the beliefs they support or oppose
+
+Topic: We should organize media to clearly link them to the beliefs they support or oppose
+Definition: "We should organize media to clearly link them to the beliefs they support or oppose, promoting better understanding and critical evaluation of diverse perspectives."
+Scope: [What is included in this topic vs. what belongs in related topics].
+
+The rest of the export is the blank Topic Template, word for word the same as the template body saved in
+10-media-quality-score.txt, with these differences: the topic name is "We should organize media to clearly link them
+to the beliefs they support or oppose" wherever that file says "Media Quality Score"; the Spectrum 1 Core Belief cells
+are the template's generic placeholders ([Belief that the topic is fundamentally harmful or false], [Belief that the
+topic has significant flaws or costs], [Belief that the topic is complex or context-dependent], [Belief that the topic
+is generally beneficial], [Belief that the topic is essential or a moral imperative]); and Related Topics holds
+[Link to Parent 1] [Link to Parent 2] | [Link to Child 1] [Link to Child 2] | [Link to Sibling 1] [Link to Sibling 2] |
+[Link to Opposing View 1] [Link to Opposing View 2]. Sections, in order: Topic Metrics; Spectrum 1 The Debate Landscape;
+Spectrum 2 Claim Magnitude (Weak 20%, Moderate 50%, Strong 80%, Extreme 100%) with its Key insight; Spectrum 3 Civic
+Engagement Level (Preference, Active Advocacy, Principled Non-Compliance, Civil Disobedience); Foundational Assumptions;
+Spectrum 4 The Abstraction Ladder; Core Values Conflict; Common Ground and Compromise; The Evidence Ledger ("Quality
+scores based on methodology, sample size, and reproducibility"); Best Objective Criteria; Best Media and Resources
+("Curated resources sorted by positivity score and informational value", columns Title, Medium, Bias/Tone, Positivity,
+Magnitude, Escalation, Key Insight); Related Topics; Contribute ("Contact me to add beliefs, strengthen arguments, link
+new evidence, or propose objective criteria. GitHub for technical implementation and scoring algorithms.").

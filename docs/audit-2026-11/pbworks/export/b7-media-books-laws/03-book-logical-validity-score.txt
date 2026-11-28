@@ -1,0 +1,94 @@
+DRIVE FILE: Book Logical Validity Score.html 1H-X2p9mNrCUxj3vYwJQVPt6Hpe0MAEhn 2026-03-12T02:50:50Z
+<!-- page=Book Logical Validity Score --> <!-- time=1769386972 --> <!-- name=Mike -->
+(Text as returned by read_file_content, tags stripped. The export is the blank Topic Template headed with this title: every cell is a placeholder. Spectrum 1 cells read "[Belief that the topic is ...]" here, not links. The live page (crawl 03) is a method page instead.)
+
+
+Home > Topics > Page Design > Algorithms > Book Logical Validity Score
+Topic: Book Logical Validity Score
+Definition: Home > Page Design > Algorithms > Logical Validity Score > Book Logical Validity Score
+Scope: [What is included in this topic vs. what belongs in related topics].
+Topic Metrics
+Importance: 0-100 | Evidence Depth: Med | Controversy Rating: 0-100
+
+Spectrum 1: The Debate Landscape (Negative <-> Positive)
+Maps the overall direction of a belief toward the topic, from total opposition (-100%) to total support (+100%). This spectrum captures direction only. How extreme the phrasing of the claim is, and how many principles someone is willing to violate to advance it, are separate dimensions measured in Spectrums 2 and 3. By plotting a percentage on each of the three spectrums, we can accurately match and organize beliefs that are saying the same thing.
+Position | Core Belief / Claim | Top Underlying Argument | Belief Score
+-100% (Strongly Oppose) | [Belief that the topic is fundamentally harmful or false] | [Primary reason] | [-XX]
+-50% (Skeptical) | [Belief that the topic has significant flaws or costs] | [Primary reason] | [-XX]
+0% (Neutral/Nuanced) | [Belief that the topic is complex or context-dependent] | [Primary reason] | [0]
++50% (Supportive) | [Belief that the topic is generally beneficial] | [Primary reason] | [+XX]
++100% (Strongly Support) | [Belief that the topic is essential or a moral imperative] | [Primary reason] | [+XX]
+See: Full Positivity Framework | Why We Need This Spectrum
+
+Spectrum 2: Claim Magnitude (Weak <-> Strong)
+This spectrum captures how extreme or absolute the phrasing of a claim is, independent of whether it is true and independent of which direction the claim runs. A weak pro-topic claim and a weak anti-topic claim are both modest assertions - they just point in opposite directions. The Belief Score, calculated dynamically from linked pro and con sub-arguments, separately indicates how well-supported any given claim actually is. Spectrum 2 just identifies the structural magnitude of the assertion so that equivalent claims can be matched and grouped correctly.
+Claim Magnitude | Pro-Topic Example | Anti-Topic Example | Scope
+Weak (20%) Modest Assertion | "Book Logical Validity Score has some advantages, though it has real flaws that need addressing." | "... has some structural inefficiencies that make it less effective than alternatives in certain contexts." | Narrow scope. Leaves room for exceptions and context-dependence.
+Moderate (50%) Standard Assertion | "... when functioning well, produces significantly better outcomes than the available alternatives." | "... is significantly compromised by [specific flaw], producing reliably suboptimal outcomes." | Clear claim without overstating. The level at which most serious academic arguments operate.
+Strong (80%) Broad Assertion | "... is the only approach that provides [key benefit], and any alternative is fundamentally unjust or ineffective." | "... is fundamentally broken and cannot produce good outcomes without changes so drastic it would cease to be recognizable." | Wide scope, absolute framing. Leaves little room for alternatives or incremental improvement.
+Extreme (100%) Maximal Assertion | "... is the pinnacle of human achievement in this domain and any deviation from it, however small, must be resisted by any means necessary." | "... is a total fraud, a permanent mechanism of [harm], that has never served [intended beneficiaries] and never will." | Catastrophic framing with no limiting conditions. The hardest to defend and the easiest to dismiss without engaging the moderate arguments that deserve serious responses.
+Key insight: The strongest arguments on either side typically operate at Moderate (50%) magnitude, not Extreme (100%). Dismissing opposition by attacking only the Extreme (100%) versions is a straw man. The ISE requires engaging with the best version of the opposing argument, not the loudest one.
+See: Why We Need This Spectrum
+
+Spectrum 3: Civic Engagement Level (Passive <-> Active)
+This captures how actively someone is willing to act on their position - not how extreme their belief is (Spectrum 2) or which direction it runs (Spectrum 1). Two people can hold identical beliefs at identical magnitudes and still differ enormously in how much they are willing to sacrifice to advance them. Mapping this dimension separately prevents the ISE from conflating conviction with action, and action with extremism.
+Engagement Level | Pro-Topic: What It Looks Like | Anti-Topic: What It Looks Like | Pro-Topic Example | Anti-Topic Example
+1. Preference (Passive lean) | Would support the topic if convenient. Would not prioritize it over other concerns. | Mildly skeptical. Would prefer alternatives in certain contexts. Would not act on this preference. | [Pro example: typical casual supporter] | [Anti example: typical casual skeptic]
+2. Active Advocacy (Engaged participant) | Votes, donates, signs petitions, argues publicly in favor of the topic. | Votes, donates, lobbies, and argues publicly against the topic or for alternatives. | [...] | [...]
+3. Principled Non-Compliance (Conscientious objector) | Refuses personal participation in what they consider unjust opposition to this topic, even at personal cost. Does not obstruct others. | Refuses to implement or participate in this topic even when required. Does not obstruct others. | [...] | [Anti example: official who resigns rather than implement a policy they consider unjust]
+4. Civil Disobedience (Principled lawbreaking) | Openly breaks specific unjust laws considered obstacles to this topic. Accepts legal consequences and uses prosecution as moral leverage. | Openly defies specific laws or mandates related to this topic. Accepts legal consequences and uses prosecution as moral leverage. | [Pro example: MLK / Gandhi equivalent for this topic's pro side] | [Anti example: conscientious objectors who accepted imprisonment rather than comply]
+Key insight: The three spectrums are fully independent. Plotting a coordinate on each spectrum is what lets the system match beliefs accurately rather than bundling very different positions together. For engagement beyond Level 4, see: Escalation Spectrum.
+Core Values Framework
+
+Foundational Assumptions: What You Must Believe at Each Position
+Your position on Spectrum 1 depends on deeper assumptions about reality, values, and causation. This section maps those dependencies from most general (worldview) to most specific (this topic).
+Key Insight: [State the core assumption that divides the two sides.]
+To Hold Position | You Must Believe These Assumptions (Ordered General to Specific)
+-100% to -50% (Strongly Oppose) | 1. [Most general worldview assumption] 2. [Political/philosophical assumption] 3. [Causal assumption about this domain] 4. [Specific assumption about this topic] 5. [Most specific claim]
+-50% to -20% (Skeptical) | 1. [Worldview] 2. [Values] 3. [Causal beliefs] 4. [Topic-specific]
+-20% to +20% (Nuanced/Mixed) | 1. [Acknowledges complexity] 2. [Both sides have valid points] 3. [Context matters] 4. [Implementation determines outcome]
++20% to +50% (Supportive) | 1. [Worldview] 2. [Values] 3. [Causal beliefs] 4. [Topic-specific]
++50% to +100% (Strongly Support) | 1. [Most general worldview assumption] ... 5. [Most specific claim]
+
+Spectrum 4: The Abstraction Ladder (General <-> Specific)
+Shows how general worldviews cascade down into specific positions on this topic. Two people can agree at the top level and still reach opposite conclusions at the bottom, or disagree at the top and still agree on specific reforms.
+Level | Pro-Topic Assumption Chain | Anti-Topic Assumption Chain
+Most General (Worldview) | Political/Ethical Philosophy | This Topic [+50% to +100%] / [-50% to -100%] | Most Specific (Policy/Action)
+See: General to Specific Framework
+
+Core Values Conflict
+Values Supporting This Topic | Values Opposing This Topic
+Advertised: 1. [Value supporters claim to uphold] 2. [...] Critics say the actual motivation is: 1. [Hidden motivation critics attribute]
+
+Common Ground and Compromise
+What Both Sides Might Agree On: 1. [Shared value or goal] 2. [Shared concern] 3. [Common enemy or problem]
+Possible Compromise Positions: 1. [Solution addressing both sides' concerns] 2. [Incremental approach] 3. [Pilot program or experiment]
+
+The Evidence Ledger
+Weighing the raw data. Quality scores based on methodology, sample size, and reproducibility.
+Supporting Evidence (Pro) | Quality | Weakening Evidence (Con) | Quality
+[Study/Data Title] Source: [Institution/Author] (Year) Finding: [Brief summary] | [95%] (Peer Reviewed) | [Study/Data Title] ... | [80%] (Meta-analysis)
+See: Evidence Scoring Methodology
+
+Best Objective Criteria for Measuring Beliefs on This Topic
+Before arguments about this topic can be scored, users must first agree on what good measurement looks like. This section lists proposed criteria sorted by their community-assigned Objective Criteria Score.
+Proposed Criterion | Criteria Score | Validity | Reliability | Linkage | Importance
+[Criterion 1] [One-line description of what it measures and how] | [92%] | High | High | High | High
+[Criterion 2] [One-line description] | [85%] | High | High | High | Med
+Don't see a criterion that belongs here? Submit a proposal with reasons to support its validity, reliability, linkage, and importance.
+See: Full Objective Criteria Scoring Methodology
+
+Best Media and Resources
+Curated resources sorted by positivity score and informational value.
+Title | Medium | Bias/Tone | Positivity | Magnitude | Escalation | Key Insight
+[Title] | [Book/Doc/Article] | [Academic/Polemic] | [+XX%] | [XX%] | [1-6] | [One sentence summary]
+[Title] | [Book/Doc/Article] | [Critical/Satire] | [-XX%] | [XX%] | [1-6] | [One sentence summary]
+See: Media Framework
+
+Related Topics
+Broader Categories (Parents) | Specific Sub-Issues (Children) | Related Concepts (Siblings) | Opposing / Critical Views
+[Link to Parent 1] [Link to Parent 2] | [Link to Child 1] ... | [Link to Sibling 1] ... | [Link to Opposing View 1] ...
+
+Contribute
+Contact me to add beliefs, strengthen arguments, link new evidence, or propose objective criteria.
+GitHub for technical implementation and scoring algorithms.

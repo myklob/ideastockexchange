@@ -1,0 +1,8 @@
+DRIVE FILE: positive to negative.html 1RoMxhxtajaxvqepHJeZztA7qMzOAk7k8 2026-03-12T03:34:24Z
+(page time stamp 1772205954 = 2026-02-27, name=Mike.) The text the Drive reader returned ends inside the Similar Beliefs table.
+Shape: the current belief template, entirely empty. HTML stripped.
+
+H1: Belief: The Positive-to-Negative Spectrum: Why Every Topic Needs a Full Debate Landscape
+Meta box: Topic: arguments scatter > Belief Equivalency Scores | Topic IDs: Dewey: [Number] | Belief Positivity Towards Topic: [Scale -100% to +100%] | Each section builds a complete analysis from multiple angles. View the full technical documentation on GitHub.
+Argument Trees: "Each reason is a belief with its own page. Scoring is recursive based on truth, linkage, and importance." Top Scoring Reasons to Agree / Disagree (Argument Score | Linkage Score | Impact): two empty rows each; Total Pro: / Total Con:
+Evidence, Objective Criteria, Core Values Conflict, Conflict Resolution Framework, Biases, Media Resources (Books, Articles, Podcasts, Movies, Songs), General to Specific (same paragraph as strong to weak), Similar Beliefs (More Extreme / More Moderate): identical to strong to weak.html, all empty. (text ends inside Similar Beliefs)

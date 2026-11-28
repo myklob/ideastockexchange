@@ -1,0 +1,30 @@
+DRIVE FILE: Problems.html 1oig6lOY5pVwV2F8_buuDNjMKnNu78_wH 2026-03-12T02:51:13Z
+<!-- page=Problems --> <!-- time=1772320223 --> <!-- name=Mike -->
+(Text as returned by read_file_content, tags stripped. Topic-template boilerplate identical to "Debate Reform" (13-debate-reform.txt) is abbreviated; every page-specific cell is kept.)
+
+Home > Topics > Topic Drift > The Problem: Why Online Debate Is Broken
+Topic: The Problem: Why Online Debate Is Broken
+Definition: The current ecosystem of public discourse is not accidentally dysfunctional. It is structurally dysfunctional. The platforms we use to debate ideas were built to maximize engagement, not to find truth. Those are opposite goals. Below are the core failures and the design responses to each.
+Scope: [What is included in this topic vs. what belongs in related topics].
+Topic Metrics: Importance: 0-100 | Evidence Depth: Med | Controversy Rating: 0-100
+
+Spectrum 1: The Debate Landscape (Negative <-> Positive)
+Position | Core Belief / Claim | Top Underlying Argument | Belief Score
+-100% (Strongly Oppose) | One Page Per Belief: keeps arguments from fracturing across threads | [Primary reason] | [-XX]
+-50% (Skeptical) | One Page Per Topic: prevents topic drift and redundant re-litigation | [Primary reason] | [-XX]
+0% (Neutral/Nuanced) | ReasonRank: replaces engagement metrics with evidence quality scoring | [Primary reason] | [0]
++50% (Supportive) | Importance Scores: weights arguments by how much they actually matter | [Primary reason] | [+XX]
++100% (Strongly Support) | Redundancy Scoring: groups synonymous arguments so repetition does not masquerade as consensus | [Primary reason] | [+XX]
+
+Spectrum 2: Claim Magnitude: Weak (20%), Moderate (50%), Strong (80%), Extreme (100%), examples filled with "The Problem: Why Online Debate Is Broken". Key insight (straw man, engage the best version).
+Spectrum 3: Civic Engagement Level: 1. Preference, 2. Active Advocacy, 3. Principled Non-Compliance, 4. Civil Disobedience. Escalation Spectrum link.
+Foundational Assumptions: five bands, placeholders.
+Spectrum 4: The Abstraction Ladder, placeholders.
+Core Values Conflict; Common Ground and Compromise; The Evidence Ledger (Quality based on methodology, sample size, and reproducibility); Best Objective Criteria (sorted by community-assigned Objective Criteria Score); Best Media and Resources (sorted by positivity score; Escalation column): all placeholders.
+
+Related Topics:
+Broader Categories (Parents): Topic Drift; One Page Per Topic; One Page Per Belief
+Specific Sub-Issues (Children): Echo Chambers; Polarization; Topic Overlap Scores
+Related Concepts (Siblings): Redundant Scoring; Scattered and Redundant Arguments; Grouping similar beliefs
+Opposing / Critical Views: One Page Per Belief; One Page Per Topic; ReasonRank
+Contribute: Contact me to add beliefs, strengthen arguments, link new evidence, or propose objective criteria. GitHub for technical implementation and scoring algorithms.
