@@ -1,5 +1,4 @@
 DRIVE FILE: Wikipedia for Debates.html 1gzinwCp_SymdzG06ph1aO1dqcdZNE_w9 2026-03-12T03:31:22Z
-<!-- page=Wikipedia for Debates --> <!-- time=1763920330 --> <!-- name=Mike -->
 (Text as returned by read_file_content, tags stripped. The reader's text ends inside the Similar Beliefs table.)
 
 Belief: The Wikipedia for Debates: Where Conflicts Become Clarity

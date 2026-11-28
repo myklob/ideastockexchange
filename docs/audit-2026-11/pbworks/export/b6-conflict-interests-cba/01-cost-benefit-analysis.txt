@@ -1,5 +1,4 @@
 DRIVE FILE: cost-benefit analysis.html 1PWkIpN4njJ1igvJU_l_Dzk1z-AOmp8gi 2026-03-12T03:33:24Z
-<!-- page=cost-benefit analysis --> <!-- time=1771857499 --> <!-- name=Mike -->
 (Text as returned by read_file_content, tags stripped. Empty table cells omitted. The reader's text ends inside the Similar Beliefs table. The page is the blank belief template headed with this belief.)
 
 Belief: Automated Cost-Benefit Analysis (ACBA)

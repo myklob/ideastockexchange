@@ -1,5 +1,4 @@
 DRIVE FILE: clean slate.html 1EnHABaY6cVmeuw6UTUVoXhQac9cmqTMH 2026-03-12T02:51:28Z
-<!-- page=clean slate --> <!-- time=1772320071 --> <!-- name=Mike -->
 (Text as returned by read_file_content, tags stripped.)
 
 Home > Topics > One Page Per Topic > clean slate
