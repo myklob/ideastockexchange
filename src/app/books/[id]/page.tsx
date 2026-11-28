@@ -32,19 +32,6 @@ export default async function BookAnalysisPage({ params }: { params: Promise<{ i
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="bg-white border-b">
-        <div className="max-w-7xl mx-auto px-4 py-4">
-          <div className="flex justify-between items-center">
-            <h1 className="text-2xl font-bold text-blue-900">Idea Stock Exchange</h1>
-            <nav className="flex gap-6">
-              <Link href="/" className="text-blue-600 hover:text-blue-800">Home</Link>
-              <Link href="/books" className="text-blue-600 hover:text-blue-800">Books</Link>
-              <Link href="/topics" className="text-blue-600 hover:text-blue-800">Topics</Link>
-            </nav>
-          </div>
-        </div>
-      </header>
 
       <div className="max-w-6xl mx-auto px-4 py-12">
         {/* Book Title */}

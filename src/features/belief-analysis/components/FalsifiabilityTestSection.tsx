@@ -61,45 +61,47 @@ export default function FalsifiabilityTestSection({
           row&apos;s Score is the performance of its own pro/con sub-debate: if this evidence
           appeared, would it actually move this belief?
         </p>
-        <table className="w-full border-collapse border border-gray-300 text-sm">
-          <thead>
-            <tr className="bg-gray-100">
-              <th className={`${TH} w-[42%]`}>Evidence That Would Strengthen</th>
-              <th className={`${TH} text-center w-[8%]`}>Score</th>
-              <th className={`${TH} w-[42%]`}>Evidence That Would Weaken</th>
-              <th className={`${TH} text-center w-[8%]`}>Score</th>
-            </tr>
-          </thead>
-          <tbody>
-            {pairs.length > 0 ? (
-              <>
-                {topPairs.map(([s, w], i) => (
-                  <MoverPairRow key={s?.id ?? w?.id ?? i} s={s} w={w} />
-                ))}
-                <ExpandableRows moreCount={restPairs.length} colSpan={4}>
-                  {restPairs.map(([s, w], i) => (
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse border border-gray-300 text-sm">
+            <thead>
+              <tr className="bg-gray-100">
+                <th className={`${TH} w-[42%]`}>Evidence That Would Strengthen</th>
+                <th className={`${TH} text-center w-[8%]`}>Score</th>
+                <th className={`${TH} w-[42%]`}>Evidence That Would Weaken</th>
+                <th className={`${TH} text-center w-[8%]`}>Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              {pairs.length > 0 ? (
+                <>
+                  {topPairs.map(([s, w], i) => (
                     <MoverPairRow key={s?.id ?? w?.id ?? i} s={s} w={w} />
                   ))}
-                </ExpandableRows>
-              </>
-            ) : (
-              <tr>
-                <td className={TD}>{lines(confirm)}</td>
-                <td className={TDC}>&nbsp;</td>
-                <td className={TD}>{lines(falsify ?? legacy)}</td>
-                <td className={TDC}>&nbsp;</td>
+                  <ExpandableRows moreCount={restPairs.length} colSpan={4}>
+                    {restPairs.map(([s, w], i) => (
+                      <MoverPairRow key={s?.id ?? w?.id ?? i} s={s} w={w} />
+                    ))}
+                  </ExpandableRows>
+                </>
+              ) : (
+                <tr>
+                  <td className={TD}>{lines(confirm)}</td>
+                  <td className={TDC}>&nbsp;</td>
+                  <td className={TD}>{lines(falsify ?? legacy)}</td>
+                  <td className={TDC}>&nbsp;</td>
+                </tr>
+              )}
+              <tr className="bg-gray-50">
+                <td className={`${TD} text-xs text-[#555]`} colSpan={4}>
+                  <em>
+                    If no realistic evidence could falsify this belief, say so here and note what that
+                    implies about the strength of the claim.
+                  </em>
+                </td>
               </tr>
-            )}
-            <tr className="bg-gray-50">
-              <td className={`${TD} text-xs text-[#555]`} colSpan={4}>
-                <em>
-                  If no realistic evidence could falsify this belief, say so here and note what that
-                  implies about the strength of the claim.
-                </em>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <div>
@@ -110,42 +112,44 @@ export default function FalsifiabilityTestSection({
           If this belief is true, what should the world show us that it would not show us otherwise?
           Each prediction that comes true or fails feeds back into the belief score above.
         </p>
-        <table className="w-full border-collapse border border-gray-300 text-sm">
-          <thead>
-            <tr className="bg-gray-100">
-              <th className={`${TH} w-[30%]`}>Prediction</th>
-              <th className={`${TH} text-center w-[10%]`}>Follows If&hellip;</th>
-              <th className={`${TH} w-[12%]`}>Timeframe</th>
-              <th className={`${TH} w-[26%]`}>Verification Method</th>
-              <th className={`${TH} text-center w-[14%]`}>Result So Far</th>
-              <th className={`${TH} text-center w-[8%]`}>Score</th>
-            </tr>
-          </thead>
-          <tbody>
-            {(topPredictions.length > 0 ? topPredictions : [null]).map((p, i) => (
-              <tr key={p?.id ?? i}>
-                <td className={TD}>{p?.prediction ?? <span>&nbsp;</span>}</td>
-                <td className={`${TDC} capitalize`}>{p ? (p.followsIf ?? 'true') : <span>&nbsp;</span>}</td>
-                <td className={TD}>{p?.timeframe ?? <span>&nbsp;</span>}</td>
-                <td className={TD}>{p?.verificationMethod ?? <span>&nbsp;</span>}</td>
-                <td className={TDC}>{p?.resultSoFar ?? <span>&nbsp;</span>}</td>
-                <td className={`${TDC} font-mono`}>{formatScore(p?.score) ?? <span>&nbsp;</span>}</td>
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse border border-gray-300 text-sm">
+            <thead>
+              <tr className="bg-gray-100">
+                <th className={`${TH} w-[30%]`}>Prediction</th>
+                <th className={`${TH} text-center w-[10%]`}>Follows If&hellip;</th>
+                <th className={`${TH} w-[12%]`}>Timeframe</th>
+                <th className={`${TH} w-[26%]`}>Verification Method</th>
+                <th className={`${TH} text-center w-[14%]`}>Result So Far</th>
+                <th className={`${TH} text-center w-[8%]`}>Score</th>
               </tr>
-            ))}
-            <ExpandableRows moreCount={restPredictions.length} colSpan={6}>
-              {restPredictions.map(p => (
-                <tr key={p.id}>
-                  <td className={TD}>{p.prediction}</td>
-                  <td className={`${TDC} capitalize`}>{p.followsIf ?? 'true'}</td>
-                  <td className={TD}>{p.timeframe ?? <span>&nbsp;</span>}</td>
-                  <td className={TD}>{p.verificationMethod ?? <span>&nbsp;</span>}</td>
-                  <td className={TDC}>{p.resultSoFar ?? <span>&nbsp;</span>}</td>
-                  <td className={`${TDC} font-mono`}>{formatScore(p.score) ?? <span>&nbsp;</span>}</td>
+            </thead>
+            <tbody>
+              {(topPredictions.length > 0 ? topPredictions : [null]).map((p, i) => (
+                <tr key={p?.id ?? i}>
+                  <td className={TD}>{p?.prediction ?? <span>&nbsp;</span>}</td>
+                  <td className={`${TDC} capitalize`}>{p ? (p.followsIf ?? 'true') : <span>&nbsp;</span>}</td>
+                  <td className={TD}>{p?.timeframe ?? <span>&nbsp;</span>}</td>
+                  <td className={TD}>{p?.verificationMethod ?? <span>&nbsp;</span>}</td>
+                  <td className={TDC}>{p?.resultSoFar ?? <span>&nbsp;</span>}</td>
+                  <td className={`${TDC} font-mono`}>{formatScore(p?.score) ?? <span>&nbsp;</span>}</td>
                 </tr>
               ))}
-            </ExpandableRows>
-          </tbody>
-        </table>
+              <ExpandableRows moreCount={restPredictions.length} colSpan={6}>
+                {restPredictions.map(p => (
+                  <tr key={p.id}>
+                    <td className={TD}>{p.prediction}</td>
+                    <td className={`${TDC} capitalize`}>{p.followsIf ?? 'true'}</td>
+                    <td className={TD}>{p.timeframe ?? <span>&nbsp;</span>}</td>
+                    <td className={TD}>{p.verificationMethod ?? <span>&nbsp;</span>}</td>
+                    <td className={TDC}>{p.resultSoFar ?? <span>&nbsp;</span>}</td>
+                    <td className={`${TDC} font-mono`}>{formatScore(p.score) ?? <span>&nbsp;</span>}</td>
+                  </tr>
+                ))}
+              </ExpandableRows>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
   )

@@ -1,0 +1,74 @@
+DRIVE FILE: Use data to drive collaborative and effective solutions, regardless of their ideological source.html 1tGWyyBJ6oKfc4LUS90yTMhF5-mSZqaDH 2026-03-12T03:30:01Z
+<!-- page=Use data to drive collaborative and effective solutions, regardless of their ideological source --> <!-- time=1772921961 (2026-03-07) --> <!-- name=Mike -->
+(Text as returned by read_file_content, tags stripped. Long argument and evidence cells are abridged to their first sentence or two, marked [...]; every heading, column name, number and system-describing sentence is kept verbatim. The export is a filled Belief Template, not an essay.)
+
+Belief: From Evidence to Action: How the Idea Stock Exchange Transforms Public Debate
+Topic: solving problems > measurable outcomes
+Topic IDs: Dewey: 320.6
+Belief Positivity Towards Topic: +70%
+Each section builds a complete analysis from multiple angles. View the full technical documentation on GitHub.
+
+Argument Trees
+Each reason is a belief with its own page. Scoring is recursive based on truth, linkage, and importance.
+Top Scoring Reasons to Agree | Argument Score | Linkage Score | Impact
+- Policies with measurable outcomes are correctable; policies without them are not. [...] | 90 | 92% | Critical
+- The track record of ideologically-driven policy, across the political spectrum, is substantially worse than evidence-driven alternatives. [...] | 85 | 85% | High
+- Good policy ideas genuinely do come from all parts of the political spectrum, and ideological filtering discards them. [...] | 82 | 85% | High
+- Transparent, evidence-scored arguments make motivated reasoning visible and correctable. When reasoning is explicit, when claims are linked to evidence, evidence has quality scores, and linkage between evidence and conclusions is quantified, motivated reasoning cannot hide. The ReasonRank approach applies this systematically: every argument is traceable to its evidence base, and the quality of that base is publicly visible. This does not eliminate bias, but it makes it auditable. | 80 | 82% | High
+- Voters can only hold officials accountable for outcomes they can measure. [...] See also: Restore the Voter's Voice. | 78 | 80% | High
+Total Pro: (blank)
+Top Scoring Reasons to Disagree | Argument Score | Linkage Score | Impact
+- "Evidence-based" is regularly weaponized as a rhetorical move to privilege certain kinds of knowledge over others. [...] | 75 | 78% | High
+- Most major policy disagreements are fundamentally about values, not facts, and data cannot resolve value disputes. [...] | 72 | 72% | High
+- Expert consensus has been wrong on important questions, sometimes systematically. [...] | 65 | 60% | Medium
+- Measurable outcomes create their own distortions through Goodhart's Law. [...] | 68 | 65% | Medium
+- Data-driven systems can be captured by those who generate and control the data. [...] | 70 | 68% | Medium
+Total Con: (blank)
+
+Evidence
+All claims need evidence to support them, and all evidence is evaluated for its truth, quality and relevance.
+Top Supporting Evidence (ID) | Evidence Score | Linkage Score | Type | Contributing Amount
+- What Works Clearinghouse (U.S. Department of Education) [...] | 88 | 82% | T1 | High
+- RAND Corporation, "Evidence-Based Policing" studies [...] effect sizes of 15-30% [...] | 85 | 80% | T1/T2 | High
+- UK Government's NICE [...] approximately £1.5B annually [...] | 90 | 85% | T1 | Critical
+- Publication bias and replication crisis research [...] approximately 50% of published findings in some fields fail to replicate [...] Open Science Collaboration, Science, 2015. | 85 | 75% | T1 | High
+Top Weakening Evidence (ID) | Evidence Score | Linkage Score | Type | Contributing Amount
+- Industry-sponsored research bias : Cochrane Reviews [...] 2-3x the rate [...] | 85 | 70% | T1 | High
+- Campbell Collaboration systematic review of crime prevention interventions [...] (D.A.R.E., Scared Straight, boot camps) [...] | 80 | 65% | T1 | Medium
+
+Objective Criteria
+If True, Value Supporters | If False, Value Opponents
+- Pre-registration of success metrics before policy implementation: whether specific, measurable outcomes are defined and published before a policy launches, not after. Prevents post-hoc rationalization of failure. Directly testable and binary. | 95
+
+Core Values Conflict
+Supporters & Their Interests: 1. Policy researchers and evaluation professionals [...] 2. Fiscally-minded voters [...] 3. Reform-oriented politicians [...] 4. Citizens frustrated by gridlock [...] 5. Organizations like ISE building platforms whose value depends on evidence-based norms being adopted
+Opponents & Their Interests: 1. Ideological partisans [...] 2. Interest groups whose programs survive on political relationships [...] 3. Community advocates skeptical that quantitative metrics capture what matters [...] 4. Politicians whose brand is ideological clarity [...] 5. Those who benefit from the current opacity of policy reasoning
+Shared Interests: 1. Policies that actually reduce the problems they target 2. Government spending that produces results rather than just activity 3. A policy process that can be explained and defended to constituents 4. Reduction in the most obvious forms of politically-motivated policy failure
+Conflicting Interests: 1. Whose knowledge counts as evidence 2. Who controls the metrics and evaluation processes 3. What happens to value disagreements that evidence cannot resolve 4. Whether evidence-based frameworks entrench technocratic power
+
+Conflict Resolution Framework
+Required to Accept: 1. Empirical evidence is more reliable than ideological reasoning for predicting policy outcomes 2. Measurable outcomes can be defined [...] without fatal Goodhart distortions 3. Political systems can be structured to act on inconvenient evidence 4. The benefits of evidence-based constraints outweigh the costs of reduced democratic flexibility
+Required to Reject: 1. Value disagreements are so fundamental [...] 2. The evidence production and control problem is severe enough [...] 3. Democratic legitimacy requires policy to respond to political will [...] 4. Local and qualitative knowledge is systematically undervalued [...]
+Potential Benefits: 1. Faster discontinuation of ineffective programs 2. More efficient allocation of government resources 3. Reduced space for purely ideological policy justification 4. Improved democratic accountability through measurable commitments 5. Cross-partisan policy adoption when evidence is strong across ideological lines
+Potential Costs: High / Medium-High / Medium / Medium / Medium
+Best Compromise or Solution: 1. How could we address both sides' core interests? 2. What creative solutions haven't been tried? 3. What partial implementations could test ideas?
+Obstacles for Supporters: 1-3 [...] 4. ISE and similar platforms have structural interest in promoting evidence-based norms, worth disclosing explicitly
+Obstacles for Opponents: 1-3 [...] 2. Consistency test: opponents of evidence-based standards rarely apply the same skepticism to evidence supporting their preferred positions
+Biases for Supporters: 1. Scientism 2. Availability 3. In-group bias
+Biases for Opponents: 1. Motivated reasoning 2. Status quo bias 3. Ideological confirmation bias
+
+Media Resources
+Supporting: Books: The Death of Expertise (Nichols, ISBN 978-0190469412); The Cost-Benefit Revolution (Sunstein, 978-0262039840); Moneyball (Lewis, 978-0393324815); Factfulness (Rosling, 978-1250107817). Articles & Organizations: Campbell Collaboration; What Works Clearinghouse; J-PAL. Podcasts: Freakonomics Radio; Rationally Speaking.
+Opposing: Books: The Tyranny of Metrics (Muller, 978-0691174952); Seeing Like a State (Scott, 978-0300078152); The Great Pretense. Articles: Cochrane Reviews on industry bias; Open Science Collaboration replication study (Science, 2015). Films: The Big Short.
+
+General to Specific / Upstream Support & Downstream Dependencies
+To understand any belief well, we must see where it fits in the larger map of ideas. [...]
+Most General (Upstream) Beliefs That Support This: 1. Enlightenment principle: proportion belief to evidence 2. Democratic accountability requires falsifiable commitments 3. Technology can tie conclusion strength to evidence strength 4. Government exists to solve problems, not to express values symbolically
+Most General (Upstream) Beliefs That Oppose This: 1. Democratic legitimacy derives from political will 2. Values pluralism 3. Epistemic humility about expert knowledge itself
+More Specific (Downstream) Beliefs That Support This: 1. Politicians should publish evidence-scored position pages before elections 2. Government programs should require pre-registered outcome metrics as a condition of funding 3. Cost-benefit analysis should be mandatory and public for all major legislation 4. Officials should update positions publicly when evidence changes, and this should be treated as a virtue rather than a flip-flop 5. Evidence quality tiers (T1-T4) should determine how much weight different sources receive in policy arguments
+More Specific (Downstream) Beliefs That Oppose This: 1. Political will [...] legitimately override[s] inconvenient evidence 2. Program survival should depend on political support 3. Ideological clarity is more valuable to voters than empirical nuance
+
+Similar Beliefs (Extreme & Moderate Versions)
+More Extreme: 1. "All policy decisions should be determined by expert consensus and removed from democratic deliberation" 2. "Politicians who ignore strong evidence should face legal liability for resulting harms"
+More Moderate: 1. "Evidence should be one input to policy decisions alongside values, political feasibility, and democratic preferences" 2. "At minimum, major programs should define success metrics before launch and report honestly against them" 3. "Politicians should be expected to explain what evidence would change their position, and be held accountable when they ignore evidence meeting that standard"
+(read_file_content output ends here)

@@ -748,7 +748,11 @@ class TestTheLabelsTypedByAnAuthorSaySo(unittest.TestCase):
 
     def test_the_linkage_definition_names_the_starting_point(self):
         from build_subpages import KINDS
-        self.assertIn('shrunk toward the 0.50 starting point by weight k', KINDS['linkage']['defs'][0])
+        d = KINDS['linkage']['defs'][0]
+        self.assertIn('starting point of 1', d)
+        self.assertNotIn('0.50 starting point', d)
+        from evidence import FACTOR_START
+        self.assertEqual(FACTOR_START['linkage'], 1.0, 'the definition names the start the engine uses')
 
 
 def RS_has(d):

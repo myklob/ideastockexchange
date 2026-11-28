@@ -1,0 +1,15 @@
+DRIVE FILE: General Belief.html 1dlAAHfj2nUkUEDy7AqcSn8zOsVawUyX9 2026-03-12T02:50:58Z
+(page time stamp 1749417518 = 2025-06-08, name=Mike. A December 2025 copy also exists: 1JD9V0uRCprjcI32gotdp47TbEaBM3rc8.)
+Shape: the four-spectrum topic template, identical in its template text to "Redundancy Scoring.html" (03), with these items filled. HTML stripped.
+
+Breadcrumb: Home > Topics > combine similar beliefs > General Belief
+H1: Topic: General Belief
+Definition: The Idea Stock Exchange is built to help people understand ideas better, not just argue over them. To do this well, we need to be able to:   (the sentence ends there)
+Scope: [What is included in this topic vs. what belongs in related topics].
+Topic Metrics: Importance: 0-100 | Evidence Depth: Med | Controversy Rating: 0-100
+Spectrum 1 (Negative <-> Positive) with the generic placeholders ([Belief that the topic is fundamentally harmful or false] ... [Belief that the topic is essential or a moral imperative]); "By plotting a percentage on each of the three spectrums, we can accurately match and organize beliefs that are saying the same thing."
+Spectrum 2 Claim Magnitude ("General Belief" in the example sentences; Weak 20%, Moderate 50%, Strong 80%, Extreme 100%; "so that equivalent claims can be matched and grouped correctly"); Key insight on Moderate (50%).
+Spectrum 3 Civic Engagement Level (levels 1 to 4; "The three spectrums are fully independent ..."; Escalation Spectrum).
+Foundational Assumptions (five bands), Spectrum 4 Abstraction Ladder, Core Values Conflict, Common Ground and Compromise, Evidence Ledger, Best Objective Criteria, Best Media and Resources: placeholders as in 03.
+Related Topics: Parents: combine similar beliefs | Children: (empty) | Siblings: (empty) | Opposing / Critical Views: (empty)
+Contribute: Contact me to add beliefs, strengthen arguments, link new evidence, or propose objective criteria. GitHub.

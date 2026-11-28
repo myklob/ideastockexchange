@@ -43,13 +43,12 @@ Completed TODOs, so `scripts/create-issues.sh` no longer files them.
 
 ### Contributions
 
-#### 3. Issue #252 needs a page
-- **Status**: Owner decision. The issue arrived labelled `contribution` with the claim text and none of the form's
-  fields, so intake could not tell which belief it belongs to (Intake run 43607873198 failed with "the submitted
-  text is empty"). Name the belief page, then edit the issue into the form or file the row by hand. Intake now
-  replies on any issue it cannot read (`intake.py` `tell_the_sender`, pinned by
-  `test_intake.TestTheCommandLine.test_a_post_it_cannot_read_is_answered_on_the_issue`), so this no longer fails
-  silently.
+#### 3. Issue #252 (done)
+- **Status**: Filed 2026-11-28. The text ("a great way of lining up incentives to reward the right thing and encourage
+  the free market, without the government having to run things itself") is not a claim that stands alone (Rule 3),
+  and on every belief it fits it repeats a reason already there. It is recorded as the submitter's agree vote on
+  `single-economy-wide-carbon`, the carbon-pricing reason it restates, in `content/votes.csv`. Intake now replies on
+  any issue it cannot read (`intake.py` `tell_the_sender`), so this no longer fails silently.
 
 ### Issue #8 can be closed
 

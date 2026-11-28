@@ -1,0 +1,20 @@
+DRIVE FILE: Brainstorming Solutions for Better Online Problem-Solving.html 1IoHZ74euCkP56I-yjSKhcPYdaE8LYCg1 2026-03-12T03:23:09Z
+<!-- page=Brainstorming Solutions for Better Online Problem-Solving --> <!-- time=1734829306 --> <!-- name=Mike -->
+(Text as returned by read_file_content, tags stripped. An older copy, Drive 1WsHyTnNt7zqIJU1Sx69hHsk1GThupjMX dated 2025-12-26, was not used. The reader's text ends inside the Similar Beliefs table.)
+
+Belief: Brainstorming Solutions for Better Online Problem-Solving
+Topic: [Category]   Topic IDs: Dewey: [Number]   Belief Positivity Towards Topic: [Scale -100% to +100%]
+
+The body is the blank belief template, word for word the same as 01-cost-benefit-analysis.txt and
+14-inventing-options-for-mutual-gain.txt in this folder: Argument Trees ("Each reason is a belief with its own page.
+Scoring is recursive based on truth, linkage, and importance"; Argument Score / Linkage Score / Impact; Total Pro / Total
+Con), Evidence (Evidence Score / Linkage Score / Type T1 / Contributing Amount), Objective Criteria (If True / If False,
+Advertised / Actual), Core Values Conflict (Supporters & Their Interests / Opponents & Their Interests / Shared Interests /
+Conflicting Interests), Conflict Resolution Framework (Required to Accept / Required to Reject / Potential Benefits:
+Improvements created, Who gains, Positive externalities / Potential Costs: Problems created, Who loses, Negative
+externalities), Best Compromise or Solution (How could we address both sides' core interests? What creative solutions
+haven't been tried? What partial implementations could test ideas?) / Obstacles for Supporters (What prevents
+acknowledging costs? Incentives for extreme positions?) / Obstacles for Opponents (What prevents acknowledging benefits?
+Incentives for extreme positions?), Biases for Supporters / Opponents (Confirmation bias? Motivated reasoning?
+Availability heuristic?), Media Resources (Books, Articles, Podcasts, Movies, Songs), General to Specific (Upstream /
+Downstream), Similar Beliefs (More Extreme / More Moderate). Every cell is empty or holds the template prompts.

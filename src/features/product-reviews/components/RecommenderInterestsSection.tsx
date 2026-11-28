@@ -56,25 +56,27 @@ export default function RecommenderInterestsSection({ interests }: RecommenderIn
         for. The italic rows are candidate hidden interests — scored claims requiring evidence,
         applied with equal suspicion to both sides.
       </p>
-      <table className="w-full border-collapse border border-gray-300 text-sm">
-        <thead>
-          <tr>
-            <th className={`${TH} w-[42%]`}>Those who recommend this product</th>
-            <th className={`${TH} w-[8%] text-center`}>Score</th>
-            <th className={`${TH} w-[42%]`}>Those who recommend alternatives</th>
-            <th className={`${TH} w-[8%] text-center`}>Score</th>
-          </tr>
-        </thead>
-        <tbody>
-          {topPairs.map((pair, i) => row(pair, pair[0]?.id ?? pair[1]?.id ?? i))}
-          <ExpandableRows moreCount={restPairs.length} colSpan={4}>
-            {restPairs.map((pair, i) => row(pair, pair[0]?.id ?? pair[1]?.id ?? i))}
-          </ExpandableRows>
-          {(hiddenPairs.length > 0 ? hiddenPairs : [[null, null] as [RecommenderInterestItem | null, RecommenderInterestItem | null]]).map(
-            (pair, i) => row(pair, `h${pair[0]?.id ?? pair[1]?.id ?? i}`, true),
-          )}
-        </tbody>
-      </table>
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse border border-gray-300 text-sm">
+          <thead>
+            <tr>
+              <th className={`${TH} w-[42%]`}>Those who recommend this product</th>
+              <th className={`${TH} w-[8%] text-center`}>Score</th>
+              <th className={`${TH} w-[42%]`}>Those who recommend alternatives</th>
+              <th className={`${TH} w-[8%] text-center`}>Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            {topPairs.map((pair, i) => row(pair, pair[0]?.id ?? pair[1]?.id ?? i))}
+            <ExpandableRows moreCount={restPairs.length} colSpan={4}>
+              {restPairs.map((pair, i) => row(pair, pair[0]?.id ?? pair[1]?.id ?? i))}
+            </ExpandableRows>
+            {(hiddenPairs.length > 0 ? hiddenPairs : [[null, null] as [RecommenderInterestItem | null, RecommenderInterestItem | null]]).map(
+              (pair, i) => row(pair, `h${pair[0]?.id ?? pair[1]?.id ?? i}`, true),
+            )}
+          </tbody>
+        </table>
+      </div>
     </section>
   )
 }

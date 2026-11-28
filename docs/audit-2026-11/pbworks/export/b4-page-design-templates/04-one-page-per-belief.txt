@@ -1,0 +1,24 @@
+DRIVE FILE: One Page Per Belief.html 1SpAd8aftp1EE6-94h8RNqki33-uv7e6i 2026-03-12T03:27:46Z
+(PBWorks header: page=One Page Per Belief, time=1772917231 = 2026-03-07T21:00:31Z, name=Mike. Text as returned by read_file_content, tags reduced to structure. The reader returned the file cut off inside the Similar Beliefs table.)
+
+The export is the belief template, the same sections, headers and prompts as Colorado Should.html (Drive 1Sf2DI8dunM4T6GYYJBPknKPoKW8X2DBi, saved as 01-colorado-should.txt in this folder), except the lines below.
+
+H1 Belief: The Atomic Unit of Reason: One Page Per Belief
+Header box: Topic (/One Page Per Topic): Linkage Score > Truth Score | Topic IDs: Dewey: [Number] | Belief Positivity Towards Topic: [Scale -100% to +100%] | Each section builds a complete analysis from multiple angles. View the full technical documentation on GitHub.
+
+Argument Trees: Each reason is a belief with its own page. Scoring is recursive based on truth, linkage, and importance.
+  Reasons to Agree table (Argument Score | Linkage Score | Impact), one filled row:
+    "Upstream (Assumptions) More general beliefs that support this one. These are the foundational principles or facts you must accept to hold this belief. Example: To believe "We should cut taxes," you likely hold the upstream belief "Government spending is inefficient.""
+    Total Pro:
+  Reasons to Disagree table, one filled row:
+    "Downstream (Conclusions) More specific beliefs that this one supports. These are the implications. If this belief is true, what else must be true? Example: If "Government spending is inefficient" is true, it supports the downstream belief "We should privatize the postal service.""
+    Total Con:
+
+Evidence, Objective Criteria (If True / If False, Advertised / Actual), Core Values Conflict (Supporters & Their Interests, Opponents & Their Interests, Shared Interests, Conflicting Interests), Conflict Resolution Framework (Required to Accept, Required to Reject, Potential Benefits, Potential Costs; Best Compromise, Obstacles for Supporters, Obstacles for Opponents; Biases for Supporters, Biases for Opponents), Media Resources (Books, Articles, Podcasts, Movies, Songs): as in Colorado Should.
+
+General to Specific / Upstream Support & Downstream Dependencies: same intro and upstream table. Downstream table cells hold:
+  Upstream (Assumptions): More general beliefs that support this one. These are the foundational principles or facts you must accept to hold this belief. Example: To believe "We should cut taxes," you likely hold the upstream belief "Government spending is inefficient."
+  Downstream (Conclusions): More specific beliefs that this one supports. These are the implications. If this belief is true, what else must be true? Example: If "Government spending is inefficient" is true, it supports the downstream belief "We should privatize the postal service."
+
+Similar Beliefs (Extreme & Moderate Versions): More Extreme Versions | More Moderate Versions, 1. 2. | 1. 2.
+[text ends here: the reader returned no more of the file]
