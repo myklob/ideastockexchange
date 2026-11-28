@@ -1,5 +1,4 @@
 DRIVE FILE: Help me.html 1zqfXSqrzFbCaj1nGusHfhcIpcalrS6vs 2026-03-12T03:25:37Z
-<!-- page=Help me --> <!-- time=1766289238 --> <!-- name=Mike -->
 (Text as returned by read_file_content, tags stripped. The reader's text ends inside the Similar Beliefs table.)
 
 Belief: Help me

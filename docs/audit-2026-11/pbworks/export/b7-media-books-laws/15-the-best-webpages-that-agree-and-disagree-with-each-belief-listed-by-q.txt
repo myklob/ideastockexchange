@@ -1,5 +1,4 @@
 DRIVE FILE: The best webpages that agree and disagree with each belief, listed by quality, on the same page.html 1GywYTxMuyeBReWkDaAhFnyrLtw5Nf_u8 2026-03-12T02:50:37Z
-<!-- page=The best webpages that agree and disagree with each belief, listed by quality, on the same page --> <!-- time=1763951908 (2025-11-24) --> <!-- name=Mike -->
 (Text as returned by read_file_content, tags stripped. The whole essay sits inside one h1 in the export; line breaks added at its headings. The read was cut off at the end of the file by the tool, mid-sentence in the template's closing Score line.)
 
 Belief: Ranking Webpages by Argument Quality, Not Ad Revenue

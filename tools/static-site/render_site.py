@@ -370,8 +370,12 @@ def provenance_line(d, up='../'):
     if re.match(r'^https?://', url): parts.append(f'<a href="{esc(url)}" rel="nofollow noopener">read the source</a>')
     if d.get('checked'): parts.append(f'checked {esc(d["checked"])}')
     if d.get('added_by'):
-        who = str(d['added_by']).lstrip('@')
-        parts.append(f'added by <a href="{up}u/{user_slug(who)}.html">@{esc(who)}</a>' + (f' on {esc(d["added"])}' if d.get('added') else ''))
+        who = str(d['added_by']).lstrip('@'); slug = user_slug(who)
+        on = f' on {esc(d["added"])}' if d.get('added') else ''
+        # anonymous, or a login with nothing a file name can hold, has no page of its own to link to
+        if slug == 'anonymous': parts.append('added anonymously' + on)
+        elif slug: parts.append(f'added by <a href="{up}u/{slug}.html">@{esc(who)}</a>' + on)
+        else: parts.append(f'added by @{esc(who)}' + on)
     elif d.get('added'): parts.append(f'added {esc(d["added"])}')
     if not parts: return ''
     text = '; '.join(parts)
@@ -721,6 +725,9 @@ def render_belief(c, pid):
     meta = [f'Topic: <a href="../t/{c.topic_href(tk)}">{esc(c.topics[tk]["name"])}</a>'] if tk else []
     if k == 'belief' and not c.complete(pid):
         meta.append('<span class="dm">draft</span> Still needs: ' + esc(', '.join(PUBLISH.missing(sp))) + ' (listed at the end of the page)')
+    who, when = getattr(c, 'proposer', {}).get(c.key[pid], (None, ''))
+    if who and k == 'belief':
+        meta.append(f'Proposed by <a href="../u/{user_slug(who)}.html">{esc(person_name(c, who))}</a>' + (f' on {esc(when)}' if when else ''))
     meta.append(f'<span class="vnote">{VOTE_HOW} {VOTE_NOTE}</span>')
     # a subject nobody is for or against has no axis, so a position on it means nothing and is not printed
     if sp.get('positivity') is not None and (not tk or c.topic_has_sides(tk)):
@@ -4530,20 +4537,23 @@ def load_people(c, content):
     # anybody for. unclaimed: how many beliefs it names nobody for. All three are counted over the full tables, as
     # the additions are, so the complete-only build credits the same people the full one does; the words are kept
     # because that build shows a draft's words and not its link
-    c.added, c.started, c.proposed, c.unclaimed = {}, {}, set(), 0
-    c.unsigned = []      # rows that carry no contributor's name: the maintainer entered them
+    c.added, c.started, c.proposed, c.unclaimed, c.proposer = {}, {}, set(), 0, {}
+    # rows that carry no contributor's name: the maintainer entered them. A row or a belief recorded as added by
+    # anonymous came from an issue that named nobody, so it is nobody's, not the maintainer's
+    c.unsigned = []
     if content and os.path.isdir(content):
         pages, edges = IT.read_csv(content)
         for e in edges:
             x = IT.parse_extra(e.get('extra'))
             who = user_slug(x.get('added_by'))
             if who and who != 'anonymous': c.added.setdefault(who, []).append((e, x.get('added', '')))
-            else: c.unsigned.append(e)
+            elif not who: c.unsigned.append(e)
         beliefs = {p['key']: p.get('standalone') or p.get('text') or p['key'] for p in pages if p.get('kind') == 'belief'}
         named = {r['key']: r for r in IT.read_proposals(content) if r['key'] in beliefs}
         for key, r in named.items():
             who = user_slug(r['login'])
-            if who and who != 'anonymous': c.started.setdefault(who, []).append((key, r['date'], beliefs[key]))
+            if who and who != 'anonymous':
+                c.started.setdefault(who, []).append((key, r['date'], beliefs[key])); c.proposer[key] = (who, r['date'])
         c.proposed, c.unclaimed = set(named), len(beliefs) - len(named)
     c.voted = {}
     for v in getattr(c, 'vote_rows', []):
@@ -5432,7 +5442,8 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     if os.path.exists(js): shutil.copy(js, os.path.join(outdir, 'contribute.js'))
     # the two tables plus constants, in every export shape: JSON, XML, SQL schema and SQL data
     export_db(c.specs, CONST, os.path.join(outdir, 'data'), stem='ise', const_meanings=CONST_MEANING, beliefs=c.beliefs,
-              topics=c.topics, topic_rows=c.topic_rows, tabs=c.tabs, votes=c.vote_rows)
+              topics=c.topics, topic_rows=c.topic_rows, tabs=c.tabs, votes=c.vote_rows,
+              proposals=IT.read_proposals(content) if os.path.isdir(content) else [])
     if drafts is not None:
         with open(os.path.join(outdir, 'data', 'drafts.json'), 'w') as fh:
             json.dump({'bar': [n for n, _ in PUBLISH.CORE_BAR],

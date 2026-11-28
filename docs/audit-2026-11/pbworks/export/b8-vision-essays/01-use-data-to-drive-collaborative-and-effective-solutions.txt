@@ -1,5 +1,4 @@
 DRIVE FILE: Use data to drive collaborative and effective solutions, regardless of their ideological source.html 1tGWyyBJ6oKfc4LUS90yTMhF5-mSZqaDH 2026-03-12T03:30:01Z
-<!-- page=Use data to drive collaborative and effective solutions, regardless of their ideological source --> <!-- time=1772921961 (2026-03-07) --> <!-- name=Mike -->
 (Text as returned by read_file_content, tags stripped. Long argument and evidence cells are abridged to their first sentence or two, marked [...]; every heading, column name, number and system-describing sentence is kept verbatim. The export is a filled Belief Template, not an essay.)
 
 Belief: From Evidence to Action: How the Idea Stock Exchange Transforms Public Debate
