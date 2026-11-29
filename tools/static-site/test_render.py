@@ -8,7 +8,7 @@ numbers beside it. Copy rots faster than code and nothing else here was watching
 The site builds once for the whole class; on this corpus that is about a second.
 """
 import html as htmlmod
-import json, os, re, shutil, sys, tempfile, unittest
+import atexit, json, os, re, shutil, sys, tempfile, unittest
 
 
 def f2(v): return f'{v:.2f}'
@@ -43,16 +43,15 @@ class TestTheRenderedSite(unittest.TestCase):
             raise unittest.SkipTest(f'openpyxl missing: {e}')
         cls.dir = tempfile.mkdtemp(prefix='ise-render-')
         cls.c, cls.broken = render_site.build(ENTRY, cls.dir)
+        atexit.register(shutil.rmtree, cls.dir, True)
         cls.html = {}
         for pid in cls.c.specs:
             with open(os.path.join(cls.dir, 'p', cls.c.href(pid))) as fh: cls.html[pid] = fh.read()
         for name in ('index.html', 'method.html'):
             with open(os.path.join(cls.dir, name)) as fh: cls.html[name] = fh.read()
 
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(getattr(cls, 'dir', ''), ignore_errors=True)
-
+    # Other classes borrow this build and only rebuild it when it was never made, so it is removed when the
+    # process exits rather than when this class finishes: under pytest's file order the borrowers run after.
     # ------------------------------------------------------------------ links
     def test_no_internal_link_is_broken(self):
         self.assertEqual(self.broken, [], f'{len(self.broken)} broken links, first few: {self.broken[:5]}')

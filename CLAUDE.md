@@ -82,10 +82,11 @@ touching before you change a formula.
   rule, from `docs/automated-cba/SKILL.md`: three factors rather than five, a
   depth attenuation of `0.5^(d-1)` that nothing else has, an unargued
   importance of 1.0 where the static site reads 0.5, and no uniqueness
-  multiplier at all. `applyArgumentDeduplication`, the defence it has instead
-  of that multiplier, is exported and called by nothing: 57 lines, one
-  reference in the whole repository, its own definition. Wiring it in would
-  move published numbers, so it is a decision rather than a fix.
+  multiplier in its own argument score. `recalculateCBA` scores through
+  `scoring-engine.ts`, which does multiply by `uniquenessScore`, after
+  `applyArgumentDeduplication` has lowered that score on the weaker of any two
+  arguments on the same side that say the same thing, so a point made three
+  ways counts about once.
   `tests/unit/core/scoring/cba-scoring.test.ts` pins each of those differences
   so that reconciling the two engines has to be deliberate.
 - **`src/lib/ise-pages/` is a proposed successor, not yet wired.** No route or
@@ -110,14 +111,10 @@ touching before you change a formula.
   `tools/static-site/similarity.py` answers lexically and transparently. A number a
   model asserted is the one thing the published engine refuses to carry, so if any
   of this is ever wired to a page, it needs a page arguing it like every other
-  factor. Nothing imports the scoring half today.
-
-  Two of its files do not parse: `main.py` (line 137, a `FastAPI(...)` call cut off
-  mid-argument and followed by imports) and `services.py` (line 785, a `return`
-  followed by orphaned keyword arguments). Both look like a botched merge rather
-  than unfinished work, both have been in this state since the directory landed,
-  and nothing imports either, which is why nothing noticed. The missing lines are
-  gone, so this is a restore-or-delete decision and not a fix.
+  factor. Nothing imports the scoring half today. Its FastAPI half (`main.py`,
+  `services.py`, `demo.py`, `demo_data.py`) was deleted in November 2026: two of
+  the four did not parse, being two scripts pasted together with lines lost, and
+  all four imported a `database` module the directory never had.
 
 Adding a sixth is the wrong move. If the page/edge model wins, migrate
 `src/core/scoring/` onto it and delete the loser; if it doesn't, delete
@@ -172,32 +169,26 @@ the current one and comparing them on real pages over replacing a rule unseen.
 - **Evidence weight.** The owner prefers an evidence weight with no ceiling, so a body of replicated work can
   outweigh opinion by 15 or 200 times; `tally.py` uses ESIW x ERQ x ERP/100 uncapped for that reason.
 
-### Open decisions, for the owner rather than for a session
+### Decisions taken (November 2026)
 
-Six things are unresolved. Most are calls somebody has to make rather than bugs; the one about files that do
-not parse is a defect whose fix requires knowing what the code was meant to say.
+The owner asked for every open item to be closed rather than left for them. Each was settled against the owner's
+direction above; reopen one only with a comparison on real pages that shows a better rule.
 
-1. **The two engines still disagree about volume.** `src/core/scoring/scoring-engine.ts` scores `A / (A + D)`
-   over argument strengths; `tools/static-site/` scores rows signed and now prints the owner's starting rule
-   beside them. Which one leads the page is to be settled by comparing them on real pages (see above).
-2. **Evidence is filed above the premise it bears on.** Beliefs 1 and 4 cite seven and five findings, argue to
-   0.61 and 0.59, and read 0.50, because their load-bearing premises cite nothing and a conclusion cannot be
-   more settled than a premise it needs. The structural checks say so on the page. Re-filing a finding under
-   the premise it supports changes what the argument says, so it is an editorial act, not a refactor.
-3. **Every cost and benefit is a point estimate.** `mag_low` and `mag_high` exist and are empty, and every
-   belief page says so. Filling them is the owner's estimate to make, not a session's.
-4. **`applyArgumentDeduplication` in `cba-scoring.ts` is exported and called by nothing.** The CBA engine
-   applies impact-level de-duplication in `recalculateCBA` and never the argument-level kind, so a point made
-   three ways in one argument tree counts three times. Wire it in, or delete it and say the defence is
-   impact-level only. Either changes what `/cba` publishes, which is why it is here rather than done.
-5. **`src/core/ai/main.py` and `services.py` do not parse.** Nothing imports either, so nothing fails; the
-   missing lines are gone, so restoring them means writing them. Delete the two files, restore them from
-   whatever they were pasted out of, or leave them and accept that `src/core/ai/` cannot be run as a whole.
-   Any of the three is fine; the current state is the one that reads as working code and is not.
-6. **The load-bearing cap treats "unargued" as 0.50 and lets it cap.** That is conservative and correct as
-   probability, and with the unargued-row rule it is what holds most beliefs at 0.50. The owner's direction on
-   volume points toward counting contributions from the start; changing the argued rule is still a rule change,
-   with a conformance diff to review, and waits on the comparison above.
+1. **Volume and the load-bearing cap.** The argued rule (signed rows, unargued counts zero, the load-bearing cap
+   treating unargued as 0.50) keeps leading every page, and `tally.py`'s count-every-reason rule stays printed
+   beside it, with `compare.html` showing where they part. That is the owner's own method: publish the challenger
+   beside the incumbent and compare on real pages. Switching the leading rule waits on that comparison showing
+   the tally promotes better ideas, and would come with `conformance.py --write` and its diff.
+   `src/core/scoring/scoring-engine.ts` keeps `A / (A + D)`; it serves the app, not the published site.
+2. **Evidence filed above the premise it bears on.** It stays where its contributors filed it. Moving a finding
+   changes what an argument says, and drafted analysis is never rewritten away; the structural checks keep saying
+   on the page that the conclusion is capped by an unsourced premise, which is the honest reading. The fix is a
+   contributor citing evidence under the premise, through intake like any other row.
+3. **Cost and benefit ranges.** `mag_low` and `mag_high` stay empty until somebody files a sourced range. No session
+   estimates one: an invented range is a number with nothing behind it, which the site refuses to print, and every
+   belief page already says the figures are point estimates.
+4. **Argument-level de-duplication in the CBA engine.** Wired in (see above).
+5. **The unparseable `src/core/ai/` files.** Deleted (see above).
 
 ### The static site's modules
 

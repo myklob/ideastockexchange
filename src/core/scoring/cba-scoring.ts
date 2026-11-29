@@ -181,7 +181,8 @@ function semanticOverlap(a: string, b: string): number {
 
 /**
  * Apply argument-level de-duplication within a single argument list.
- * Returns adjusted arguments with redundancyDiscount applied to weaker duplicates.
+ * Returns adjusted arguments with the weaker of each overlapping pair's uniquenessScore lowered, which
+ * scoring-engine.ts multiplies into the argument's impact, so a point made three ways counts about once.
  */
 export function applyArgumentDeduplication(
   args: SchilchtArgument[]
@@ -227,11 +228,11 @@ export function applyArgumentDeduplication(
     }
   }
 
-  // Apply multipliers as redundancyDiscount on each argument
-  const adjustedArgs = args.map((arg, idx) => ({
-    ...arg,
-    redundancyDiscount: multipliers[idx] < 1.0 ? multipliers[idx] : undefined,
-  }))
+  const adjustedArgs = args.map((arg, idx) =>
+    multipliers[idx] < 1.0
+      ? { ...arg, uniquenessScore: Math.min(arg.uniquenessScore ?? 1.0, multipliers[idx]) }
+      : arg
+  )
 
   return { args: adjustedArgs, log }
 }
@@ -396,9 +397,14 @@ export function generateScenarios(items: CBALineItem[]) {
  * ensuring Protocol and CBA use identical scoring logic.
  */
 export function recalculateCBA(cba: CostBenefitAnalysis): CostBenefitAnalysis {
-  // Step 1: Score each estimate's arguments
+  // Step 1: De-duplicate each estimate's arguments on each side, then score them
+  const argumentLog: DeduplicationEntry[] = []
   const updatedItems = cba.items.map((item) => {
-    const updatedEstimates = item.likelihoodBelief.estimates.map((est) => {
+    const updatedEstimates = item.likelihoodBelief.estimates.map((raw) => {
+      const pro = applyArgumentDeduplication(raw.proArguments)
+      const con = applyArgumentDeduplication(raw.conArguments)
+      argumentLog.push(...pro.log, ...con.log)
+      const est = { ...raw, proArguments: pro.args, conArguments: con.args }
       const breakdown = scoreLikelihoodEstimate(est)
       return {
         ...est,
@@ -498,7 +504,7 @@ export function recalculateCBA(cba: CostBenefitAnalysis): CostBenefitAnalysis {
     categoryBreakdown,
     sensitivity,
     scenarios,
-    deduplicationLog: [...(cba.deduplicationLog ?? []), ...deduplicationLog],
+    deduplicationLog: [...(cba.deduplicationLog ?? []), ...argumentLog, ...deduplicationLog],
     updatedAt: new Date().toISOString(),
   }
 }

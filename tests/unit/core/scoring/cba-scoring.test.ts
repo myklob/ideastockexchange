@@ -15,6 +15,7 @@ import {
   calculateRecursiveArgumentScore,
   calculateLikelihoodFromTree,
   argumentConfidence,
+  applyArgumentDeduplication,
 } from '@/core/scoring/cba-scoring'
 import type { SchilchtArgument } from '@/core/types/schlicht'
 
@@ -45,8 +46,8 @@ describe('one argument', () => {
 
   it('does not read a uniqueness score, unlike the engine beside it', () => {
     // SchilchtArgument declares uniquenessScore ("lower = more redundant") and scoring-engine.ts multiplies
-    // by it. This engine does not, and applyArgumentDeduplication, which is the defence it has instead, is
-    // exported and called by nothing. Pinned so the difference is visible rather than assumed.
+    // by it. This function does not; recalculateCBA scores through scoring-engine.ts, after
+    // applyArgumentDeduplication has lowered the weaker duplicate's uniquenessScore.
     const plain = calculateRecursiveArgumentScore(arg({ truthScore: 0.8 }))
     const redundant = calculateRecursiveArgumentScore(
       arg({ truthScore: 0.8, uniquenessScore: 0.1 } as Partial<SchilchtArgument>)
@@ -156,5 +157,26 @@ describe('confidence from the evidence tier', () => {
     for (let i = 1; i < tiers.length; i++) {
       expect(argumentConfidence(tiers[i])).toBeLessThan(argumentConfidence(tiers[i - 1]))
     }
+  })
+})
+
+describe('argument-level de-duplication', () => {
+  it('lowers the uniqueness of the weaker of two arguments that say the same thing', () => {
+    const strong = arg({ id: 's', claim: 'Postal infrastructure already reaches every household address', truthScore: 0.9 })
+    const echo = arg({ id: 'e', claim: 'Postal infrastructure already reaches every household address today', truthScore: 0.6 })
+    const other = arg({ id: 'o', claim: 'Ballots printed locally cost less than mailed packets', truthScore: 0.7 })
+    const { args, log } = applyArgumentDeduplication([strong, echo, other])
+    expect(args[0].uniquenessScore).toBeUndefined()
+    expect(args[1].uniquenessScore).toBeLessThan(0.5)
+    expect(args[2].uniquenessScore).toBeUndefined()
+    expect(log).toHaveLength(1)
+  })
+
+  it('never raises a uniqueness score already argued lower, and is stable when run twice', () => {
+    const a = arg({ id: 'a', claim: 'Postal infrastructure already reaches every household address', truthScore: 0.9 })
+    const b = arg({ id: 'b', claim: 'Postal infrastructure already reaches every household address today', truthScore: 0.6, uniquenessScore: 0.01 })
+    const once = applyArgumentDeduplication([a, b]).args
+    expect(once[1].uniquenessScore).toBe(0.01)
+    expect(applyArgumentDeduplication(once).args).toEqual(once)
   })
 })
