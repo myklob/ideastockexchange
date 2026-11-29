@@ -175,14 +175,15 @@ class TestTheLedgerIsOneTable(unittest.TestCase):
 
 
 def with_outcome(d):
-    """corpus() plus two sourced findings that the prediction came true, and a second prediction nobody has settled."""
+    """corpus() plus two sourced findings posted as reports that the prediction came true (a finding without that tag is
+    evidence about whether it will happen, and settles nothing), and a second prediction nobody has settled."""
     pages, edges = IT.read_csv(d)[:2]
     topics = IT.read_topics(d)
     pages += [dict(key='o1', kind='claim', text='The 2031 heat map shows planted blocks cooler.', parent='p1', etype='statistics', erq='3', erp='100'),
               dict(key='o2', kind='claim', text='The parks department reports the same drop.', parent='p1', etype='record', erq='2', erp='100'),
               dict(key='p2', kind='claim', text='Paved blocks will read hotter by 2040.', parent='a')]
-    edges += [dict(page='p1', section='evidence', side='agree', claim='o1', source='City heat map, 2031'),
-              dict(page='p1', section='evidence', side='agree', claim='o2', source='Parks report, 2031'),
+    edges += [dict(page='p1', section='evidence', side='agree', claim='o1', source='City heat map, 2031', extra='tag: test.came-true'),
+              dict(page='p1', section='evidence', side='agree', claim='o2', source='Parks report, 2031', extra='tag: test.came-true'),
               dict(page='a', section='prediction', side='agree', claim='p2', deadline='By December 31, 2040; the city heat map')]
     IT.write_csv(pages, edges, d, topics=topics)
     return d
