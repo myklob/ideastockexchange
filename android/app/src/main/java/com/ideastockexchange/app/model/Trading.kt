@@ -48,12 +48,16 @@ data class TradeEvent(
 @Serializable
 enum class Action { OPEN, CLOSE }
 
-// Shared price formula. We treat the strength-adjusted (or overall) score as a
-// 0-1 quality signal and scale to dollars. A flat 1c floor keeps the math
-// from blowing up on beliefs whose API record is missing a score.
+// A share costs the belief's quality on a 0-1 scale times $100, floored at 1c.
+// The strength-adjusted score is already 0-1. The overall score runs from
+// -100 to +100, so the fallback rescales it onto 0-1 first; without that a
+// belief at +60 would cost $6,000 a share. Must match priceFromScore in
+// ios/Sources/Game/Trading.swift.
 fun priceFromScore(strengthAdjusted: Double?, overall: Double?): Double? {
-    val raw = strengthAdjusted ?: overall ?: return null
-    return (raw * 100.0).coerceAtLeast(0.01)
+    val quality = strengthAdjusted
+        ?: overall?.let { (it + 100.0) / 200.0 }
+        ?: return null
+    return (quality * 100.0).coerceAtLeast(0.01)
 }
 
 // Mark-to-market value if we closed every open position at `currentPrice` (a

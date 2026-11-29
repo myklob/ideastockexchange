@@ -183,10 +183,9 @@ private struct ScoreBanner: View {
                 HStack(spacing: 12) {
                     if let overall = scores?.overallScore {
                         ScoreChip(label: "Overall",
-                                  value: overall * 100,
+                                  value: overall,
                                   tint: .accentColor,
-                                  sign: "",
-                                  suffix: "%")
+                                  sign: overall > 0 ? "+" : "")
                     }
                     if let strength = scores?.strengthAdjustedScore {
                         ScoreChip(label: "Strength-adj.",
