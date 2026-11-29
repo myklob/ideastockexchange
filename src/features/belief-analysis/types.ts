@@ -595,6 +595,18 @@ export interface InterestValidityDebate {
   /** Maslow band this interest starts from, a prior, not a verdict. e.g. "Safety 70-85". */
   maslowPrior?: string | null
 
+  // ── The three scopes at a glance (one verdict per scope) ──────────────────
+  /** Scope 1 line: where the interest is strong, where it is weak. */
+  scope1Note?: string | null
+  /** Scope 2 verdict against the rival interest: "higher" / "tied" / "lower". */
+  scope2Verdict?: string | null
+  /** Why, e.g. "both open in the Safety band". */
+  scope2Note?: string | null
+  /** Scope 3 verdict in the headline scenario: "wins" / "yields". */
+  scope3Verdict?: string | null
+  /** The deciding scenario fact. */
+  scope3Note?: string | null
+
   // ── Scope 1: Is this interest valid at all? ───────────────────────────────
   /** Reasons it IS valid, each tied to a validity criterion. */
   validReasons?: ValidityReasonItem[]
@@ -648,6 +660,8 @@ export interface InterestComparisonItem {
 
 /** One concrete scenario in the Scope 3 contextual validity debate. */
 export interface InterestScenarioItem {
+  /** Heading for the block, e.g. "the case where this interest wins". */
+  title?: string | null
   /** Describe the specific conflict. */
   scenario: string
   /** The interest it collides with in this scenario. */
