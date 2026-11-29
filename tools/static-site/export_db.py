@@ -23,6 +23,7 @@ Tables
              law, upstream, downstream, similar, person, value, definition, used, dispute, category, impact,
              interest_listing, related.
   vote       key, on_page, login, vote, issue, date         what people said, from content/votes.csv; read by nothing that scores
+  proposal   key, login, date, issue                        who proposed a belief, from content/proposals.csv; read by nothing that scores
   Scores are never stored: they are computed from these tables (score_reference.Model), so nothing typed is a score.
 """
 import json, sys, os, sqlite3, re
@@ -157,6 +158,16 @@ CREATE TABLE IF NOT EXISTS vote (
   issue        INTEGER,
   date         DATE,
   PRIMARY KEY (key, on_page, login)
+);
+
+-- Who proposed a belief, and when. A new belief is the one page a submission adds that no edge points at, so no
+-- edge's attrs can say who added it, and page has no author column on purpose. A belief with no row here was
+-- entered by the maintainer. Nothing reads this into a score.
+CREATE TABLE IF NOT EXISTS proposal (
+  key          VARCHAR(64) PRIMARY KEY,   -- the belief's page key
+  login        VARCHAR(64) NOT NULL,      -- the GitHub login that proposed it; anonymous when the issue named none
+  date         DATE,
+  issue        INTEGER                    -- the issue it was proposed in
 );
 
 CREATE INDEX IF NOT EXISTS edge_claim ON edge(claim_id);
@@ -294,6 +305,7 @@ def build_sqlite(path, data_sql, schema=None):
 TOPIC_COLS = ['key', 'name', 'parent', 'definition', 'scope', 'axis']
 TOPIC_ROW_COLS = ['id', 'topic', 'section', 'category', 'side', 'claim_id', 'text', 'source', 'attrs']
 VOTE_COLS = ['key', 'on_page', 'login', 'vote', 'issue', 'date']
+PROPOSAL_COLS = ['key', 'login', 'date', 'issue']
 
 def topic_tables(topics, topic_rows, tabs):
     """The topics table and a topic's rows in the export's shape: a claim key becomes the page id it names,
@@ -310,14 +322,16 @@ def topic_tables(topics, topic_rows, tabs):
                          'source': e.get('source') or None, 'attrs': parse_extra(e.get('extra')) if e.get('extra') else None})
     return ts, rows
 
-def export(specs, consts, outdir, stem='ise_zoning', const_meanings=None, beliefs=None, topics=None, topic_rows=None, tabs=None, votes=None):
+def export(specs, consts, outdir, stem='ise_zoning', const_meanings=None, beliefs=None, topics=None, topic_rows=None, tabs=None, votes=None, proposals=None):
     pages, edges = normalize(specs, beliefs)
     ts, trows = topic_tables(topics, topic_rows, tabs)
     vs = [{'key': v['key'], 'on_page': v.get('on') or '', 'login': v['login'], 'vote': v['vote'],
            'issue': (int(v['issue']) if str(v.get('issue') or '').isdigit() else None), 'date': v.get('date') or None} for v in (votes or [])]
+    ps = [{'key': r['key'], 'login': r['login'], 'date': r.get('date') or None,
+           'issue': (int(r['issue']) if str(r.get('issue') or '').isdigit() else None)} for r in sorted(proposals or [], key=lambda r: r['key'])]
     constants = [{'name': k, 'value': v, 'meaning': (const_meanings or {}).get(k, '')} for k, v in consts.items()]
     os.makedirs(outdir, exist_ok=True)
-    data = {'constants': constants, 'pages': pages, 'edges': edges, 'topics': ts, 'topic_rows': trows, 'votes': vs}
+    data = {'constants': constants, 'pages': pages, 'edges': edges, 'topics': ts, 'topic_rows': trows, 'votes': vs, 'proposals': ps}
     _write(os.path.join(outdir, stem + '.json'), json.dumps(data, indent=1, ensure_ascii=False))
     # XML
     def el(tag, d, cols):
@@ -327,7 +341,7 @@ def export(specs, consts, outdir, stem='ise_zoning', const_meanings=None, belief
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<ise>', ' <constants>'] + [el('constant', c, ['name', 'value', 'meaning']) for c in constants] + [' </constants>', ' <pages>'] \
         + [el('page', p, PAGE_COLS) for p in pages] + [' </pages>', ' <edges>'] + [el('edge', e, EDGE_COLS) for e in edges] + [' </edges>', ' <topics>'] \
         + [el('topic', t, TOPIC_COLS) for t in ts] + [' </topics>', ' <topic_rows>'] + [el('topic_row', r, TOPIC_ROW_COLS) for r in trows] + [' </topic_rows>', ' <votes>'] \
-        + [el('vote', v, VOTE_COLS) for v in vs] + [' </votes>', '</ise>']
+        + [el('vote', v, VOTE_COLS) for v in vs] + [' </votes>', ' <proposals>'] + [el('proposal', r, PROPOSAL_COLS) for r in ps] + [' </proposals>', '</ise>']
     _write(os.path.join(outdir, stem + '.xml'), '\n'.join(xml))
     # SQL
     _write(os.path.join(outdir, 'schema.sql'), SCHEMA)
@@ -350,6 +364,9 @@ def export(specs, consts, outdir, stem='ise_zoning', const_meanings=None, belief
     for v in vs:
         cols = [c for c in VOTE_COLS if v.get(c) is not None]
         lines.append(f"INSERT INTO vote ({', '.join(cols)}) VALUES ({', '.join(sqlval(v[c]) for c in cols)});")
+    for r in ps:
+        cols = [c for c in PROPOSAL_COLS if r.get(c) is not None]
+        lines.append(f"INSERT INTO proposal ({', '.join(cols)}) VALUES ({', '.join(sqlval(r[c]) for c in cols)});")
     lines.append('COMMIT;')
     data_sql = '\n'.join(lines) + '\n'
     _write(os.path.join(outdir, stem + '_data.sql'), data_sql)

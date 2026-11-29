@@ -440,11 +440,12 @@ class TestContributorsAreCountedInWordsAReaderUses(unittest.TestCase):
             if who: rows[who.group(1)] = dict(zip(heads, [text(x).strip() for x in re.findall(r'<td\b[^>]*>(.*?)</td>', tr, re.S)]))
         return rows
 
-    def built(self, proposals, gate=False):
+    def built(self, proposals, gate=False, anonymous=()):
         """The class's tables plus a third belief, `c`, with nothing under it (what the belief form files when no
         reason is attached), and the given proposals.csv rows (None for no file): (corpus, broken links, output
         folder, {page key: its published numbers}). `a` is given a yardstick, the one part it lacked, so the
-        complete-only build has a belief to publish."""
+        complete-only build has a belief to publish. Each (page, claim) in `anonymous` names a row stamped as added by
+        anonymous, which is how intake records an issue that named nobody."""
         import json
         src, out = tempfile.mkdtemp(prefix='views-started-'), tempfile.mkdtemp(prefix='views-started-out-')
         self.addCleanup(shutil.rmtree, src, True); self.addCleanup(shutil.rmtree, out, True)
@@ -453,6 +454,9 @@ class TestContributorsAreCountedInWordsAReaderUses(unittest.TestCase):
         pages.append(dict(key='c', kind='belief', text='Cities should ban gas leaf blowers.', topic='t'))
         pages.append(dict(key='y1', kind='claim', text='Summer street temperature is a fair yardstick for tree planting.', parent='a'))
         edges.append(dict(page='a', section='criterion', claim='y1'))
+        for e in edges:
+            if (e.get('page'), e.get('claim')) in anonymous:
+                e['extra'] = IT.fmt_extra(dict(IT.parse_extra(e.get('extra')), added_by='anonymous', added='2026-10-04'))
         IT.write_csv(pages, edges, src, topics=IT.read_topics(src))
         if proposals is not None: IT.write_proposals([dict(zip(IT.PROPOSAL_COLS, r)) for r in proposals], src)
         c, broken = self.RS.build(src, out, gate=gate)
@@ -519,6 +523,57 @@ class TestContributorsAreCountedInWordsAReaderUses(unittest.TestCase):
         named = self.built([('a', 'bea', '2026-10-02', '31'), ('b', 'a-famous-expert', '2026-10-02', '32'), ('c', 'anonymous', '2026-10-02', '33')])[3]
         self.assertGreater(len(plain), 5)
         self.assertEqual(plain, named, 'naming who proposed a belief moved a published number')
+
+    def test_a_belief_page_says_who_proposed_it(self):
+        """The belief's own page names its proposer, linked to their page, and says nothing when the table names
+        nobody, names anonymous, or names a page that is not a belief."""
+        c, broken, out, _ = self.built([('c', 'bea', '2026-10-02', '31'), ('b', 'anonymous', '2026-10-03', '32'), ('r1', 'mallory', '2026-10-03', '33')])
+        self.assertEqual(broken, [], 'the proposer link on a belief page points at a page that was not written')
+        def meta(key):
+            with open(os.path.join(out, 'p', c.href(c.tabs[key])), encoding='utf-8') as fh: h = fh.read()
+            m = re.search(r'<p class="meta">(.*?)</p>', h, re.S)
+            self.assertIsNotNone(m, f'{key} has no meta line'); return m.group(1)
+        self.assertIn('Proposed by <a href="../u/bea.html">@bea</a> on 2026-10-02', meta('c'))
+        for key in ('a', 'b', 'r1'): self.assertNotIn('Proposed by', meta(key), f'{key} names no proposer the site credits')
+
+    def test_a_row_added_by_nobody_named_is_credited_to_nobody(self):
+        """A row recorded as added by anonymous came from an issue that named nobody. The maintainer did not enter
+        it, so it is not counted on their line, as a belief proposed by anonymous is not, and nobody gets a page."""
+        before = self.RS.added_counts(self.built(None)[0], 'zed')
+        c, broken, out, _ = self.built(None, anonymous=(('a', 'r1'),))
+        self.assertEqual(broken, [])
+        after = self.RS.added_counts(c, 'zed')
+        self.assertEqual(before['Reasons'] - after['Reasons'], 1, 'a reason added by anonymous is still on the maintainer\'s line')
+        self.assertEqual({k: before[k] for k in ('Evidence', 'Other', 'Beliefs')}, {k: after[k] for k in ('Evidence', 'Other', 'Beliefs')})
+        self.assertEqual(self.RS.added_counts(c, 'ann')['Reasons'], 1)
+        self.assertNotIn('anonymous', self.people(out))
+        self.assertFalse(os.path.exists(os.path.join(out, 'u', 'anonymous.html')))
+        with open(os.path.join(out, 'p', c.href(c.tabs['a'])), encoding='utf-8') as fh:
+            self.assertIn('Added anonymously on 2026-10-04', fh.read(), 'the row does not say it was added anonymously')
+        self.assertEqual(self.RS.provenance_line({'added_by': '?!', 'added': '2026-10-04'}), '<div class="src prov">Added by @?! on 2026-10-04</div>',
+                         'a login with nothing a file name can hold is linked to a page that cannot exist')
+
+    def test_who_proposed_a_belief_rides_along_in_every_export(self):
+        """The JSON, the XML, the SQL and the loaded SQLite database each carry the proposals table as the votes
+        table is carried: every row as stored, sorted by key, and an empty table when nothing has been proposed."""
+        import json, sqlite3
+        _, _, out, _ = self.built([('c', 'bea', '2026-10-02', '31'), ('b', 'anonymous', '2026-10-03', '32')])
+        d = os.path.join(out, 'data')
+        with open(os.path.join(d, 'ise.json'), encoding='utf-8') as fh: j = json.load(fh)
+        self.assertEqual(j['proposals'], [{'key': 'b', 'login': 'anonymous', 'date': '2026-10-03', 'issue': 32},
+                                          {'key': 'c', 'login': 'bea', 'date': '2026-10-02', 'issue': 31}])
+        con = sqlite3.connect(os.path.join(d, 'ise.sqlite'))
+        try: got = con.execute('SELECT key, login, date, issue FROM proposal ORDER BY key').fetchall()
+        finally: con.close()
+        self.assertEqual(got, [('b', 'anonymous', '2026-10-03', 32), ('c', 'bea', '2026-10-02', 31)])
+        with open(os.path.join(d, 'ise.xml'), encoding='utf-8') as fh: xml = fh.read()
+        self.assertEqual(xml.count('<proposal '), 2)
+        self.assertIn('<proposal key="c" login="bea" date="2026-10-02" issue="31"/>', xml)
+        with open(os.path.join(d, 'schema.sql'), encoding='utf-8') as fh: self.assertIn('CREATE TABLE IF NOT EXISTS proposal (', fh.read())
+        with open(os.path.join(d, 'ise_data.sql'), encoding='utf-8') as fh:
+            self.assertEqual(fh.read().count('INSERT INTO proposal '), 2)
+        with open(os.path.join(self.built(None)[2], 'data', 'ise.json'), encoding='utf-8') as fh:
+            self.assertEqual(json.load(fh)['proposals'], [])
 
 
 if __name__ == '__main__':
