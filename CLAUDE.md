@@ -196,7 +196,11 @@ de-duplication and the unparseable `src/core/ai` files were resolved in November
 
 ### The static site's modules
 
-`score_reference.py` is the scorer; `tally.py` the owner's count-every-reason rule printed beside it; `evidence.py` sets where a page starts;
+`score_reference.py` is the scorer; `tally.py` the owner's count-every-reason rule printed beside it; `outcome.py` a third
+reading printed beside both once a belief's prediction has an outcome recorded (the observation is counted first, ahead of the
+evidence that only forecast it; read by no other number). An outcome is a finding on the prediction's page posted as
+`test.came-true` or `test.came-false`, which is what the forms on the predictions page post; any other finding there is a
+forecast of the prediction, and neither `outcome.py` nor the tracker in `predictions.py` counts it as what happened; `evidence.py` sets where a page starts;
 `confidence.py` how much a page's score counts; `sensitivity.py` which single
 input would change the answer; `reasonrank.py` how much of the corpus depends on
 a page; `similarity.py` which claims say the same thing; `integrity.py` the
@@ -292,6 +296,9 @@ Contributor pages count what a person added by what it is (beliefs, reasons, evi
   `<table class="...">` stopped checking anything without failing, and `Publish site` failed from 2026-10-04 until
   they were fixed. `check_assertions.py` catches an assertion that never runs, not one that runs and cannot fail
   (an `assertNotIn` of a tag that no longer exists), so a loop that checks rows should end by asserting it found some.
+- A test run that is killed (a timeout, `pkill`, a usage limit) leaves its built site behind as `/tmp/ise-render-*`, about
+  470 MB each. Forty of them filled the session's disk allowance, and then every tool call failed with no output. Before a
+  long run, clear the stale ones: `find /tmp -maxdepth 1 -name 'ise-render-*' -mmin +120 -exec rm -rf {} +`.
 - The full suite takes about 20 minutes run serially (`test_similarity` and `test_render` are most of it); run the
   modules in parallel. `check_assertions.py` traces the whole suite and takes over 30 minutes: run it in the
   background with a long timeout.
@@ -300,9 +307,10 @@ Contributor pages count what a person added by what it is (beliefs, reasons, evi
   starts; agents see the owner's messages, so a prompt must tell them to ignore any deadline or usage limit they read;
   a usage limit kills every agent in flight, so keep waves small and rebuild results from the run journals
   (`factcheck/verdicts.py`).
-- Fact-checking stays on Opus for all three stages. On the calibration set (`factcheck/calibration/`, scored by
-  `factcheck/calibrate.py`) Sonnet caught 14 of 28 known corrections and the November adversarial pass on Opus
-  caught 26, at about half the cost of the two-pass method that caught all 28.
+- Fact-checking runs on Opus or Fable, never Sonnet, with `agentType: 'fact-checker'` (five tools, a 16,600-token start
+  instead of 80,000). On the calibration set (`factcheck/calibration/`, scored by `factcheck/calibrate.py`) Sonnet caught
+  14 of 28 known corrections; with the small agent, Fable caught 24 of 26 and flagged none of 155 settled rows, Opus 18 of
+  20 with 2 of 141 flagged. The November re-check of the newer rows ran on Fable in batches of six with `ration: 2`.
 
 ### The page/edge model (`src/lib/ise-pages/`)
 
