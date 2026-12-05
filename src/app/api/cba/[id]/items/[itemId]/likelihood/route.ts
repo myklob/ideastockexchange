@@ -3,8 +3,9 @@ import { z } from 'zod'
 import { getCBA, addLikelihoodArgument, addLikelihoodEstimate } from '@/features/cost-benefit-analysis/data/cba-data'
 import { SchilchtArgument } from '@/core/types/schlicht'
 import { LikelihoodEstimate } from '@/core/types/cba'
-import { calculateArgumentImpact, scoreLikelihoodEstimate } from '@/core/scoring/scoring-engine'
+import { calculateArgumentImpact } from '@/core/scoring/scoring-engine'
 
+import { guardPublicWrite } from '@/lib/public-guard'
 const argumentSchema = z.object({
   estimate_id: z
     .string()
@@ -50,13 +51,14 @@ const newEstimateSchema = z.object({
   }),
 })
 
-export async function POST(
-  request: Request,
-  { params }: { params: Promise<{ id: string; itemId: string }> }
-) {
+export async function POST(request: Request,
+  { params }: { params: Promise<{ id: string; itemId: string }> }) {
+  const blocked = guardPublicWrite(request, 'cba-likelihood', 20)
+  if (blocked) return blocked
+
   const { id, itemId } = await params
 
-  const cba = getCBA(id)
+  const cba = await getCBA(id)
   if (!cba) {
     return NextResponse.json(
       { error: 'Cost-benefit analysis not found', id },
@@ -109,7 +111,7 @@ export async function POST(
       },
     }
 
-    const result = addLikelihoodArgument(id, itemId, data.estimate_id, argument)
+    const result = await addLikelihoodArgument(id, itemId, data.estimate_id, argument)
     if (!result.success) {
       return NextResponse.json(
         { error: 'Failed to add argument. Check that the estimate ID is valid.' },
@@ -170,7 +172,7 @@ export async function POST(
       },
     }
 
-    const result = addLikelihoodEstimate(id, itemId, estimate)
+    const result = await addLikelihoodEstimate(id, itemId, estimate)
     if (!result.success) {
       return NextResponse.json(
         { error: 'Failed to add estimate' },

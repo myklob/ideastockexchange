@@ -25,8 +25,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { calculateLinkageFromArguments, applyDepthAttenuation } from '@/core/scoring/scoring-engine'
-import { propagateFromArgumentChange } from '@/lib/propagate-belief-scores'
+import { propagateFromLinkageChange } from '@/lib/propagate-belief-scores'
 
+import { guardPublicWrite } from '@/lib/public-guard'
 // ─── GET ───────────────────────────────────────────────────────────────────
 
 export async function GET(
@@ -54,9 +55,11 @@ export async function GET(
     return NextResponse.json({ error: 'Argument not found' }, { status: 404 })
   }
 
-  // Compute current linkage score from stored LinkageArguments
+  // Compute current linkage score from stored LinkageArguments. Published
+  // rows only: drafts are visible in the response but never counted.
+  const publishedLinkageArgs = arg.linkageArguments.filter(la => la.status === 'published')
   const computedLinkageScore = calculateLinkageFromArguments(
-    arg.linkageArguments.map(la => ({ side: la.side, strength: la.strength }))
+    publishedLinkageArgs.map(la => ({ side: la.side, strength: la.strength }))
   )
 
   // Apply depth attenuation for display purposes
@@ -80,18 +83,19 @@ export async function GET(
       attenuatedScore,
       depthFactor: Math.pow(0.5, arg.depth),
       formula: `(A − D) / (A + D)  →  depth-attenuated × 0.5^${arg.depth}`,
-      proCount: arg.linkageArguments.filter(la => la.side === 'agree').length,
-      conCount: arg.linkageArguments.filter(la => la.side === 'disagree').length,
+      proCount: publishedLinkageArgs.filter(la => la.side === 'agree').length,
+      conCount: publishedLinkageArgs.filter(la => la.side === 'disagree').length,
     },
   })
 }
 
 // ─── POST ──────────────────────────────────────────────────────────────────
 
-export async function POST(
-  req: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
+export async function POST(req: NextRequest,
+  { params }: { params: Promise<{ id: string }> }) {
+  const blocked = guardPublicWrite(req, 'linkage', 20)
+  if (blocked) return blocked
+
   const { id } = await params
   const argumentId = Number(id)
 
@@ -137,22 +141,16 @@ export async function POST(
     },
   })
 
-  // Recompute linkage score and persist it back to the Argument
-  const allLinkageArgs = await prisma.linkageArgument.findMany({
-    where: { argumentId },
-  })
-  const newScore = calculateLinkageFromArguments(
-    allLinkageArgs.map(la => ({ side: la.side, strength: la.strength }))
-  )
-  await prisma.argument.update({
+  // Recompute the linkage score from the full sub-debate and propagate it
+  // upward through the belief graph. This implements "when you strengthen an
+  // underlying fact, the algorithm automatically updates every conclusion
+  // connected to it." propagateFromLinkageChange persists the new linkage too.
+  const propagation = await propagateFromLinkageChange(argumentId)
+  const refreshed = await prisma.argument.findUnique({
     where: { id: argumentId },
-    data: { linkageScore: newScore },
+    select: { linkageScore: true },
   })
-
-  // Propagate the updated linkage score upward through the belief graph.
-  // This implements "when you strengthen an underlying fact, the algorithm
-  // automatically updates every conclusion connected to it."
-  const propagation = await propagateFromArgumentChange(argumentId)
+  const newScore = refreshed?.linkageScore ?? arg.linkageScore
 
   return NextResponse.json(
     {
@@ -170,10 +168,11 @@ export async function POST(
 
 // ─── PATCH ─────────────────────────────────────────────────────────────────
 
-export async function PATCH(
-  _req: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
+export async function PATCH(_req: NextRequest,
+  { params }: { params: Promise<{ id: string }> }) {
+  const blocked = guardPublicWrite(_req, 'linkage', 20)
+  if (blocked) return blocked
+
   const { id } = await params
   const argumentId = Number(id)
 
@@ -183,28 +182,23 @@ export async function PATCH(
 
   const arg = await prisma.argument.findUnique({
     where: { id: argumentId },
-    include: { linkageArguments: true },
+    select: { id: true },
   })
   if (!arg) {
     return NextResponse.json({ error: 'Argument not found' }, { status: 404 })
   }
 
-  const newScore = calculateLinkageFromArguments(
-    arg.linkageArguments.map(la => ({ side: la.side, strength: la.strength }))
-  )
-
-  const updated = await prisma.argument.update({
+  // Recompute the linkage score from the sub-debate and propagate upward.
+  const propagation = await propagateFromLinkageChange(argumentId)
+  const updated = await prisma.argument.findUnique({
     where: { id: argumentId },
-    data: { linkageScore: newScore },
     select: { id: true, linkageScore: true, linkageType: true, depth: true },
   })
-
-  // Propagate the recomputed linkage score upward through the belief graph.
-  const propagation = await propagateFromArgumentChange(argumentId)
+  const newScore = updated?.linkageScore ?? 0
 
   return NextResponse.json({
     updated,
-    attenuatedScore: applyDepthAttenuation(newScore, updated.depth),
+    attenuatedScore: applyDepthAttenuation(newScore, updated?.depth ?? 0),
     propagation: {
       updatedArgumentIds: propagation.updatedArgumentIds,
       updatedBeliefIds: propagation.updatedBeliefIds,

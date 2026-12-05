@@ -1,0 +1,20 @@
+DRIVE FILE: Compromise.html 1Wx3u1pT8cxMX1H7Tbx4rUchepHjiOz5N 2026-03-12T03:23:32Z
+(Text as returned by read_file_content, tags stripped. An older copy, Drive 1odWYL_o4Q3Xhd3cFMKuxjKh1l-xnAkkr dated 2025-12-26, was not used. The reader's text ends inside the Similar Beliefs table.)
+
+Belief: 1. Step One: List Out the Valid Concerns on All Sides
+Topic: [Category]   Topic IDs: Dewey: [Number]   Belief Positivity Towards Topic: [Scale -100% to +100%]
+
+The body is the blank belief template saved as 01-cost-benefit-analysis.txt in this folder (Argument Trees, Evidence, Objective Criteria, Core Values Conflict, Conflict Resolution Framework, Biases, Media Resources, General to Specific, Similar Beliefs), all cells empty or holding the template prompts, with one exception, the Best Compromise or Solution cell:
+
+Best Compromise or Solution:
+- Build the road but include noise barriers
+- Build the road but only after environmental remediation
+- Build a smaller version
+- Build toll lanes so taxpayers aren't charged
+- Build a bike path instead
+- Build transit lines instead
+- Build nothing but upgrade the existing road
+- Build a phased version to measure impact
+- Run a pilot program (ISE favorite)
+Obstacles for Supporters: 1. What prevents acknowledging costs? 2. Incentives for extreme positions?
+Obstacles for Opponents: 1. What prevents acknowledging benefits? 2. Incentives for extreme positions?

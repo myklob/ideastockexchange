@@ -1,0 +1,87 @@
+DRIVE FILE: Importance Score.html 16FDRfcHR6QKqxglv_n8yiVKO4FmOBGCw 2026-03-12T02:31:24Z
+(page=Importance Score; page time stamp 1771704294 = 2026-02-21, name=Mike)
+Breadcrumb: Home > Page Design > Algorithms > Importance Score
+H1: Importance Score: Why "True But Trivial" Kills Debates
+[Text of the export, HTML markup stripped; emoji glyphs dropped. Paragraphs kept verbatim where they make a checkable claim; motivational prose shortened and marked "...".]
+
+## The Problem with Mixing Truth and Importance
+Here's a true statement: "The meeting room has 47 ceiling tiles." Here's another true statement: "The budget proposal will cut healthcare funding for 2 million people." Both are factually accurate. But treating them as equally important would be insane. ...
+The Importance Score solves this by asking a simple question after we've established truth: If this claim is true, how much does it actually matter?
+
+## The Three Questions Every Claim Must Answer
+The Idea Stock Exchange separates evaluation into three independent dimensions because they measure fundamentally different things:
+### 1. Truth: Is This Claim Accurate?
+Does the evidence support it? Is the logic valid? This is what Truth Scores measure. A claim can be perfectly true and still not matter much. ... If we mix truth with importance, false ideas survive just because people care about them.
+### 2. Importance: If True, How Much Does This Matter?
+Some claims affect millions of people or shape major decisions. Others are technically correct but trivial.
+- High importance: "Student loan debt prevents 40% of graduates from buying homes"
+- Low importance: "The standardized test booklet uses 12-point font instead of 11-point"
+...
+### 3. Relevance: Does This Actually Belong Here?
+A claim can be true and important in general but still unrelated to the belief being evaluated.
+Example debate: "We should ban single-use plastics." Relevant: "Plastic pollution kills 100,000 marine animals annually". Irrelevant: "Fossil fuel extraction causes habitat destruction".
+Linkage Scores measure how directly an argument supports or challenges a specific belief, preventing topic drift and tangential arguments.
+
+## Why This Separation Matters
+When you multiply Truth x Importance x Relevance, something powerful happens:
+Table: Claim Type | Truth | Importance | Relevance | Final Impact
+Strong argument: "Vaccine reduces hospitalization by 95%" | 0.95 | 0.95 | 0.95 | 0.86
+True but trivial: "Vaccine vial is 2ml not 1.9ml" | 1.0 | 0.05 | 0.3 | 0.015
+True but irrelevant: "Mercury exists in nature" | 1.0 | 0.6 | 0.1 | 0.06
+False but feels important: "Vaccines cause autism" | 0.05 | 0.95 | 0.9 | 0.04
+Look what just happened. The multiplication automatically filters out:
+- Technically true nitpicks (high truth, low importance kills the score)
+- Topic drift (high truth, low relevance kills the score)
+- Persuasive falsehoods (high importance, low truth kills the score)
+Only claims that are simultaneously true, important, and relevant earn high scores.
+
+## How Importance Gets Scored
+Importance isn't subjective preference. It's measured by concrete criteria:
+### Scale of Impact
+- How many people does this affect? - How severe are the consequences? - Is this reversible or permanent?
+Example: "This policy will increase taxes by 0.01%" versus "This policy will increase taxes by 15%"
+### Decision Relevance
+- Does this change what action we should take? - Or is it background information that doesn't affect the choice?
+### Causal Proximity
+- Is this a root cause or a distant side effect? - Does addressing this point actually solve the problem?
+### Falsifiability and Testability
+- Can we actually verify this matters? - Or is it speculation about hypothetical scenarios?
+
+## What This Prevents
+### The Trivial Truth Trap
+... Importance scoring exposes this tactic. The quibble gets a low importance score, preventing it from derailing the discussion.
+### The False Equivalence Problem
+... Importance scoring forces specificity: Policy A wastes $10M on inefficient administration; Policy B creates $2B in fraud losses ...
+### The Topic Drift Disaster
+... Importance scoring keeps focus. A claim might score 95% importance in a different context but 10% importance in this specific debate.
+
+## How the Three Scores Work Together
+Argument Impact = Truth Score x Importance Score x Linkage Score
+1. Truth filters out inaccurate claims 2. Importance focuses attention where consequences are largest 3. Linkage keeps arguments relevant to the specific question
+... You can't win by flooding the zone with trivial facts. ...
+
+## Real-World Example: Healthcare Debate
+Claim: "We should implement universal healthcare."
+Table: Argument | Truth | Importance | Linkage | Impact
+"30M Americans lack health insurance" | 0.95 | 0.9 | 0.95 | 0.81
+"Universal systems reduce infant mortality" | 0.85 | 0.85 | 0.8 | 0.58
+"Canada's system has wait times for non-urgent care" | 0.9 | 0.6 | 0.7 | 0.38
+"The proposal document has a typo on page 47" | 1.0 | 0.01 | 0.1 | 0.001
+Notice how the system automatically prioritizes arguments by their actual contribution ... You're not ignoring the trivial facts, they're just weighted appropriately.
+
+## Why This Makes Debates Actually Work
+... Importance scoring fixes this by making impact visible and quantified. ...
+
+## Technical Integration
+Importance scores integrate with the broader ReasonRank system:
+- Each argument gets an importance multiplier (0.0 to 1.0)
+- This multiplies with truth and linkage scores
+- The product determines how much the argument affects the parent belief's score
+- Scores can be adjusted as context changes (what's important in one debate might not be in another)
+Links: ReasonRank Algorithm, Truth Scores, Linkage Scores
+
+## Help Us Refine the System
+... Challenge our importance criteria. Propose better frameworks. Find cases where our scoring breaks down. ...
+
+# Related Scores Needed to be Calculated:
+Argument scores from sub-argument scores | Evidence Scores | Book Logical Validity Score | Importance Score | Linkage Score Code | Truth Scores | Media Truth Score | topic overlap scores | Objective criteria scores | Media Genre and Style Scores

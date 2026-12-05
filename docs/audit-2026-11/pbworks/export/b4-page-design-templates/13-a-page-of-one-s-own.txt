@@ -1,0 +1,57 @@
+DRIVE FILE: A page of one's own.html 1CqMKgRKRevdvxKocSOlkxytfF8RWIFZ7 2026-03-12T03:21:12Z
+(PBWorks header: page=A page of one's own, time=1763940305 = 2025-11-23T23:25:05Z, name=Mike. A second March copy, page of one's one.html 1llpFow7sEiVXbK4lpDM_DdjlFcCHD47L, 2026-03-12T03:34:23Z, 10417 bytes, was not read.)
+(Text as returned by read_file_content, HTML tags reduced to structure; wording of every cell kept.)
+
+H1 Belief: A Page of One’s Own
+Header box (right aligned):
+  Topic (link /One Page Per Topic): Y` > Z`
+  Topic IDs: Dewey: [Number]
+  Belief Positivity (link /beliefs grouped and eventually sorted along the the positivity continuum) Towards Topic: [Scale -100% to +100%]
+  Each section builds a complete analysis from multiple angles. View the full technical documentation on GitHub (https://github.com/myklob/ideastockexchange).
+
+H1 Argument Trees (link /Reasons)
+  Each reason is a belief with its own page. Scoring is recursive based on truth (/truth), linkage (/Linkage Scores), and importance (/Importance Score).
+  Table, green header: Top Scoring (/Scoring) Reasons to Agree | Argument Score | Linkage Score (/w/page/159338766/Linkage Scores) | Impact
+    two blank rows; footer row "Total Pro:" | blank
+  Table, red header: Top Scoring Reasons to Disagree | Argument Score | Linkage Score | Impact
+    two blank rows; footer row "Total Con:" | blank
+
+H1 Evidence (link /Evidence)
+  All claims need evidence (/Evidence Scores) to support them, and all evidence is evaluated for its truth, quality and relevance.
+  Table: Top Supporting Evidence (ID) | Evidence Score | Linkage Score | Type | Contributing Amount   (first row Type = T1, otherwise blank)
+  Table: Top Weakening Evidence (ID) | Evidence Score | Linkage Score | Type | Contributing Amount   (first row Type = T1, otherwise blank)
+
+H1 Objective Criteria (link /Objective Criteria)
+  Table: If True, Value Supporters | If False, Value Opponents
+    each cell: Advertised: 1.  Actual: 1.
+
+H1 Core Values (link /Core Values) Conflict
+  Table: Supporters (/Supporters) & Their Interests | Opponents (/Opponents) & Their Interests | Shared Interests | Conflicting Interests
+    cells numbered 1. 2. 3. / 1. 2. 3. / 1. 2. / 1. 2.
+
+H1 Conflict Resolution Framework (link /Conflict Resolution Framework)
+  Table: Required to Accept | Required to Reject | Potential Benefits | Potential Costs
+    Benefits cell: 1. Improvements created: 2. Who gains: 3. Positive externalities:
+    Costs cell: 1. Problems created: 2. Who loses: 3. Negative externalities:
+  Table: Best Compromise or Solution | Obstacles for Supporters | Obstacles for Opponents
+    1. How could we address both sides' core interests? 2. What creative solutions haven't been tried? 3. What partial implementations could test ideas?
+    1. What prevents acknowledging costs? 2. Incentives for extreme positions?
+    1. What prevents acknowledging benefits? 2. Incentives for extreme positions?
+  Table: Biases for Supporters | Biases for Opponents
+    each: 1. Confirmation bias? 2. Motivated reasoning? 3. Availability heuristic?
+
+H1 Media (link /Media) Resources
+  Table: Supporting | Opposing
+    each cell: Books (/Books) 1.  Articles 1.  Podcasts (/Podcasts) 1.  Movies (/Movies) 1.  Songs (/Songs that agree) 1.
+
+H1 General to Specific (link /General to Specific) / Upstream Support & Downstream Dependencies
+  To understand any belief well, we must see where it fits in the larger map of ideas. Most beliefs are part of a chain, from abstract values to specific claims. Organizing them this way helps us avoid repeating debates, trace disagreements to their root, and build more efficient systems for evaluating ideas.
+  Table: Most General (Upstream) Beliefs That Support This | Most General (Upstream) Beliefs That Oppose This
+    1. Broader principles that, if true, would support this belief | 1. Broader principles that, if true, would oppose this belief
+  Table: More Specific (Downstream) Beliefs That Support This | More Specific (Downstream) Beliefs That Oppose This
+    1. More specific claims that depend on this belief being true | 1. More specific claims that depend on this belief being false
+
+H1 Similar Beliefs (Extreme & Moderate Versions)
+  Table: More Extreme Versions | More Moderate Versions
+    1. 2. | 1. 2.
+[The reader returned the file cut off here, inside the Similar Beliefs table.]

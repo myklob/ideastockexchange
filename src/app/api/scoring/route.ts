@@ -5,12 +5,7 @@ import { scoreLikelihoodEstimate } from '@/core/scoring/scoring-engine'
 import {
   calculateConfidenceStabilityScore,
   calculateTruthScoreBreakdown,
-  calculateMediaScores,
-  calculateBeliefEquivalencyScore,
   calculateTopicOverlapScore,
-  aggregateObjectiveCriteriaScores,
-  calculateObjectiveCriteriaScore,
-  inferGenreFromMediaType,
 } from '@/core/scoring/all-scores'
 
 /**
@@ -23,7 +18,7 @@ import {
  */
 export async function GET() {
   const beliefs = getAllSchilchtBeliefs()
-  const cbas = getAllCBAs()
+  const cbas = await getAllCBAs()
 
   const protocolScores = beliefs.map((belief) => {
     const breakdown = getBeliefScoreBreakdown(belief.beliefId)

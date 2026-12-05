@@ -20,6 +20,8 @@ import ContributeSection from '@/features/belief-analysis/components/ContributeS
 import ISEExampleSection from '@/features/belief-analysis/components/ISEExampleSection'
 import StrengthSpectrumBar, { TwoAxisCoordinate } from '@/components/StrengthSpectrumBar'
 
+
+export const dynamic = 'force-dynamic'
 const SLUG = 'set-aside-distractions-for-real-solutions'
 
 export default async function DistractionsBeliefPage() {
@@ -34,20 +36,20 @@ export default async function DistractionsBeliefPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Navigation */}
-      <nav className="bg-white border-b border-[var(--border)] sticky top-0 z-50">
-        <div className="max-w-[960px] mx-auto px-4 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+      <nav className="bg-white border-b border-[var(--border)]">
+        <div className="max-w-[960px] mx-auto px-4 py-3 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
             <Link href="/" className="text-lg font-bold text-[var(--foreground)]">ISE</Link>
             <span className="text-[var(--muted-foreground)]">/</span>
             <Link href="/beliefs" className="text-sm text-[var(--accent)] hover:underline">Beliefs</Link>
             <span className="text-[var(--muted-foreground)]">/</span>
-            <span className="text-sm text-[var(--muted-foreground)] truncate max-w-[300px]">
+            <span className="text-sm text-[var(--muted-foreground)] truncate max-w-[300px] min-w-0">
               Set aside distractions for real solutions
             </span>
           </div>
           <Link
             href={`/api/beliefs/${belief.id}`}
-            className="text-xs font-mono text-[var(--muted-foreground)] hover:text-[var(--accent)] border border-[var(--border)] px-2 py-1 rounded"
+            className="text-xs font-mono text-[var(--muted-foreground)] hover:text-[var(--accent)] border border-[var(--border)] px-2 py-1 rounded shrink-0"
           >
             View JSON
           </Link>
@@ -65,7 +67,7 @@ export default async function DistractionsBeliefPage() {
           <div className="text-right space-y-1">
             <p className="text-sm">
               <Link
-                href="/One%20Page%20Per%20Topic"
+                href="/how-it-works"
                 className="text-[var(--accent)] hover:underline"
               >
                 Topic
@@ -79,7 +81,7 @@ export default async function DistractionsBeliefPage() {
             <p className="text-sm">
               Belief{' '}
               <Link
-                href="/beliefs%20grouped%20and%20eventually%20sorted%20along%20the%20the%20positivity%20continuum"
+                href="/beliefs"
                 className="text-[var(--accent)] hover:underline"
               >
                 Positivity
@@ -138,18 +140,18 @@ export default async function DistractionsBeliefPage() {
           </p>
           <p>
             Distraction isn&apos;t just inefficient here. It&apos;s structurally blocked.{' '}
-            <Link href="/Scoring" className="text-[var(--accent)] hover:underline">
+            <Link href="/algorithms" className="text-[var(--accent)] hover:underline">
               Truth Scores
             </Link>{' '}
             don&apos;t respond to charisma.{' '}
             <Link
-              href="/cost-benefit%20analysis"
+              href="/cba/about"
               className="text-[var(--accent)] hover:underline"
             >
               Cost-Benefit Analysis
             </Link>{' '}
             doesn&apos;t care who&apos;s more entertaining.{' '}
-            <Link href="/ReasonRank" className="text-[var(--accent)] hover:underline">
+            <Link href="/algorithms/reason-rank" className="text-[var(--accent)] hover:underline">
               ReasonRank
             </Link>{' '}
             rewards evidence, not outrage.
@@ -171,16 +173,13 @@ export default async function DistractionsBeliefPage() {
             arguments={belief.arguments}
             totalPro={scores.totalPro}
             totalCon={scores.totalCon}
+            netInterpretation={belief.netInterpretation}
           />
 
           <hr className="border-gray-200" />
 
           {/* 2. Evidence */}
-          <EvidenceSection
-            evidence={belief.evidence}
-            totalSupporting={scores.totalSupportingEvidence}
-            totalWeakening={scores.totalWeakeningEvidence}
-          />
+          <EvidenceSection evidence={belief.evidence} />
 
           <hr className="border-gray-200" />
 
@@ -198,7 +197,7 @@ export default async function DistractionsBeliefPage() {
           <div>
             <h1 className="text-2xl font-bold text-[var(--foreground)] mb-6">
               <Link
-                href="/automate%20conflict%20resolution"
+                href="/how-it-works"
                 className="text-[var(--accent)] hover:underline"
               >
                 Conflict Resolution
@@ -214,7 +213,11 @@ export default async function DistractionsBeliefPage() {
               <AssumptionsSection assumptions={belief.assumptions} />
 
               {/* 7. Cost-Benefit Analysis */}
-              <CostBenefitSection cba={belief.costBenefitAnalysis} />
+              <CostBenefitSection
+                cba={belief.costBenefitAnalysis}
+                impact={belief.impactAnalysis}
+                compromises={belief.compromises}
+              />
 
               {/* 8. Short vs Long-Term Impacts */}
               <ImpactSection impact={belief.impactAnalysis} />
@@ -265,7 +268,7 @@ export default async function DistractionsBeliefPage() {
             <p className="text-lg font-bold">
               Score:{' '}
               <Link
-                href="/Argument%20scores%20from%20sub-argument%20scores"
+                href="/algorithms/reason-rank"
                 className="text-[var(--accent)] hover:underline"
               >
                 {scores.overallScore >= 0 ? '+' : ''}

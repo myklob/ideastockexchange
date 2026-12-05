@@ -8,13 +8,7 @@
  * Route:       /beliefs/set-aside-distractions-for-real-solutions
  */
 
-import { PrismaClient } from '../src/generated/prisma/client'
-import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3'
-
-const adapter = new PrismaBetterSqlite3({
-  url: 'file:./prisma/dev.db',
-})
-const prisma = new PrismaClient({ adapter })
+import { prisma } from '../src/lib/prisma'
 
 async function main() {
   console.log('Seeding "set-aside-distractions" belief...')
@@ -191,66 +185,73 @@ async function main() {
   })
 
   // ── Arguments (reasons for/against main belief) ──────────────────────────
-  await prisma.argument.createMany({
-    data: [
-      {
-        parentBeliefId: mainBelief.id,
-        beliefId: attentionCaptureBelief.id,
-        side: 'agree',
-        linkageScore: 0.82,
-        impactScore: 21.4,
-        importanceScore: 0.9,
-        linkageType: 'STRONG_CAUSAL',
-      },
-      {
-        parentBeliefId: mainBelief.id,
-        beliefId: scandalDisplacesBelief.id,
-        side: 'agree',
-        linkageScore: 0.75,
-        impactScore: 18.6,
-        importanceScore: 0.85,
-        linkageType: 'STRONG_CAUSAL',
-      },
-      {
-        parentBeliefId: mainBelief.id,
-        beliefId: reasonrankImmuneBelief.id,
-        side: 'agree',
-        linkageScore: 0.88,
-        impactScore: 15.9,
-        importanceScore: 0.7,
-        linkageType: 'DEDUCTIVE_PROOF',
-      },
-      {
-        parentBeliefId: mainBelief.id,
-        beliefId: distractionPreventsConsensusBelief.id,
-        side: 'agree',
-        linkageScore: 0.72,
-        impactScore: 19.2,
-        importanceScore: 0.95,
-        linkageType: 'STRONG_CAUSAL',
-      },
-      {
-        parentBeliefId: mainBelief.id,
-        beliefId: scandalsRevealCharacterBelief.id,
-        side: 'disagree',
-        linkageScore: 0.55,
-        impactScore: 11.3,
-        importanceScore: 0.6,
-        linkageType: 'CONTEXTUAL',
-      },
-      {
-        parentBeliefId: mainBelief.id,
-        beliefId: emotionNeededBelief.id,
-        side: 'disagree',
-        linkageScore: 0.48,
-        impactScore: 9.7,
-        importanceScore: 0.55,
-        linkageType: 'CONTEXTUAL',
-      },
-    ],
-  })
+  // Re-running must not double every reason (Argument has no unique edge key).
+  const existingEdges = await prisma.argument.count({ where: { parentBeliefId: mainBelief.id } })
+  if (existingEdges > 0) {
+    console.log('Distraction argument edges already seeded; skipping edge creation.')
+  } else {
+    await prisma.argument.createMany({
+      data: [
+        {
+          parentBeliefId: mainBelief.id,
+          beliefId: attentionCaptureBelief.id,
+          side: 'agree',
+          linkageScore: 0.82,
+          impactScore: 21.4,
+          importanceScore: 0.9,
+          linkageType: 'STRONG_CAUSAL',
+        },
+        {
+          parentBeliefId: mainBelief.id,
+          beliefId: scandalDisplacesBelief.id,
+          side: 'agree',
+          linkageScore: 0.75,
+          impactScore: 18.6,
+          importanceScore: 0.85,
+          linkageType: 'STRONG_CAUSAL',
+        },
+        {
+          parentBeliefId: mainBelief.id,
+          beliefId: reasonrankImmuneBelief.id,
+          side: 'agree',
+          linkageScore: 0.88,
+          impactScore: 15.9,
+          importanceScore: 0.7,
+          linkageType: 'DEDUCTIVE_PROOF',
+        },
+        {
+          parentBeliefId: mainBelief.id,
+          beliefId: distractionPreventsConsensusBelief.id,
+          side: 'agree',
+          linkageScore: 0.72,
+          impactScore: 19.2,
+          importanceScore: 0.95,
+          linkageType: 'STRONG_CAUSAL',
+        },
+        {
+          parentBeliefId: mainBelief.id,
+          beliefId: scandalsRevealCharacterBelief.id,
+          side: 'disagree',
+          linkageScore: 0.55,
+          impactScore: 11.3,
+          importanceScore: 0.6,
+          linkageType: 'CONTEXTUAL',
+        },
+        {
+          parentBeliefId: mainBelief.id,
+          beliefId: emotionNeededBelief.id,
+          side: 'disagree',
+          linkageScore: 0.48,
+          impactScore: 9.7,
+          importanceScore: 0.55,
+          linkageType: 'CONTEXTUAL',
+        },
+      ],
+    })
+  }
 
   // ── Evidence ─────────────────────────────────────────────────────────────
+  if ((await prisma.evidence.count({ where: { beliefId: mainBelief.id } })) === 0) {
   await prisma.evidence.createMany({
     data: [
       {
@@ -335,8 +336,10 @@ async function main() {
       },
     ],
   })
+  }
 
   // ── Objective Criteria ───────────────────────────────────────────────────
+  if ((await prisma.objectiveCriteria.count({ where: { beliefId: mainBelief.id } })) === 0) {
   await prisma.objectiveCriteria.createMany({
     data: [
       {
@@ -377,6 +380,7 @@ async function main() {
       },
     ],
   })
+  }
 
   // ── Values Analysis ──────────────────────────────────────────────────────
   await prisma.valuesAnalysis.upsert({
@@ -413,6 +417,7 @@ async function main() {
   })
 
   // ── Assumptions ──────────────────────────────────────────────────────────
+  if ((await prisma.assumption.count({ where: { beliefId: mainBelief.id } })) === 0) {
   await prisma.assumption.createMany({
     data: [
       {
@@ -459,6 +464,7 @@ async function main() {
       },
     ],
   })
+  }
 
   // ── Cost-Benefit Analysis ────────────────────────────────────────────────
   await prisma.costBenefitAnalysis.upsert({
@@ -493,6 +499,7 @@ async function main() {
   })
 
   // ── Compromise Solutions ─────────────────────────────────────────────────
+  if ((await prisma.compromise.count({ where: { beliefId: mainBelief.id } })) === 0) {
   await prisma.compromise.createMany({
     data: [
       {
@@ -512,8 +519,10 @@ async function main() {
       },
     ],
   })
+  }
 
   // ── Obstacles ────────────────────────────────────────────────────────────
+  if ((await prisma.obstacle.count({ where: { beliefId: mainBelief.id } })) === 0) {
   await prisma.obstacle.createMany({
     data: [
       {
@@ -542,8 +551,10 @@ async function main() {
       },
     ],
   })
+  }
 
   // ── Biases ───────────────────────────────────────────────────────────────
+  if ((await prisma.biasEntry.count({ where: { beliefId: mainBelief.id } })) === 0) {
   await prisma.biasEntry.createMany({
     data: [
       {
@@ -576,8 +587,10 @@ async function main() {
       },
     ],
   })
+  }
 
   // ── Media Resources ──────────────────────────────────────────────────────
+  if ((await prisma.mediaResource.count({ where: { beliefId: mainBelief.id } })) === 0) {
   await prisma.mediaResource.createMany({
     data: [
       {
@@ -649,8 +662,10 @@ async function main() {
       },
     ],
   })
+  }
 
   // ── Legal Entries ────────────────────────────────────────────────────────
+  if ((await prisma.legalEntry.count({ where: { beliefId: mainBelief.id } })) === 0) {
   await prisma.legalEntry.createMany({
     data: [
       {
@@ -676,8 +691,10 @@ async function main() {
       },
     ],
   })
+  }
 
   // ── Belief Mappings ──────────────────────────────────────────────────────
+  if ((await prisma.beliefMapping.count({ where: { OR: [{ parentBeliefId: mainBelief.id }, { childBeliefId: mainBelief.id }] } })) === 0) {
   await prisma.beliefMapping.createMany({
     data: [
       {
@@ -694,8 +711,10 @@ async function main() {
       },
     ],
   })
+  }
 
   // ── Similar Beliefs ──────────────────────────────────────────────────────
+  if ((await prisma.similarBelief.count({ where: { fromBeliefId: mainBelief.id } })) === 0) {
   await prisma.similarBelief.createMany({
     data: [
       {
@@ -712,6 +731,7 @@ async function main() {
       },
     ],
   })
+  }
 
   console.log('Belief seed completed!')
   console.log(`Route: /beliefs/set-aside-distractions-for-real-solutions`)

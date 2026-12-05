@@ -1,0 +1,25 @@
+DRIVE FILE: Brainstorming Interests for Policy Debates.html 1r1OCoknLHIRlwL1umwMlt2ZHTsWwciaN 2026-03-12T02:50:50Z
+(Text as returned by read_file_content, tags stripped. An older copy, Drive 1sTLXtFKzOFKafkllWWchhQt9evdJEsVs dated 2025-12-26, was not used. Page-specific lines verbatim; unfilled topic template boilerplate described below.)
+
+Home > Topics > Topic > ISE Framework > Conflict Resolution > Interest Analysis: Score the "Why" Behind Beliefs
+Topic: Interest Analysis: Score the "Why" Behind Beliefs
+Definition: The Proposal: Stop debating only positions ("what do you want?") and start scoring motivations ("why do you want it?"). For every belief, we generate two scores that make conflict measurable instead of vibes-based:
+Scope: [What is included in this topic vs. what belongs in related topics].
+Topic Metrics: Importance: 0-100 | Evidence Depth: Med | Controversy Rating: 0-100
+
+Spectrum 1: The Debate Landscape (Negative <-> Positive)
+-100%: Evidence strength: Surveys, interviews, public statements ( Evidence tiers ) | [Primary reason] | [-XX]
+-50%: Dynamic updates: Recalculates scores when new evidence / arguments appear | [Primary reason] | [-XX]
+0%: Contextual Relevance (C): Linkage strength to specific belief | [Primary reason] | [0]
++50%: Stakeholder Interest Analysis Framework | [Primary reason] | [+XX]
++100%: Values Framework | [Primary reason] | [+XX]
+
+The rest is the unfilled topic template (Spectrum 2 Claim Magnitude Weak 20% / Moderate 50% / Strong 80% / Extreme 100%
+with examples generated from the title; "Key insight: The strongest arguments on either side typically operate at
+Moderate (50%) magnitude ... The ISE requires engaging with the best version of the opposing argument"; Spectrum 3 Civic
+Engagement Level 1 Preference to 4 Civil Disobedience; Foundational Assumptions by position band; Spectrum 4 Abstraction
+Ladder; Core Values Conflict (Advertised / Critics say the actual motivation is); Common Ground and Compromise; The Evidence
+Ledger (Quality); Best Objective Criteria (Criteria Score, Validity, Reliability, Linkage, Importance); Best Media and
+Resources (Positivity, Magnitude, Escalation); Related Topics (Parents: ISE Framework, Conflict Resolution, Interest
+Analysis; Siblings: Cost-Benefit Analysis Framework, compromise; Opposing: Interest Analysis Implementation Code, values,
+Linkage strength); Contribute). The definition promises "two scores" and stops at the colon without naming them.

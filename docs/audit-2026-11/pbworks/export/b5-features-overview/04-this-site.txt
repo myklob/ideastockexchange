@@ -1,0 +1,18 @@
+DRIVE FILE: This Site.html 1DXlJcl6fqdQJa76uU9JQfxW6SFc9Nzp_ 2026-03-12T02:51:21Z
+(Text as returned by read_file_content, tags stripped.)
+
+Home > Topics > This Site > The Idea Stock Exchange: A New Framework for Evaluating Ideas
+Topic: The Idea Stock Exchange: A New Framework for Evaluating Ideas
+Definition: The digital age has made it easier than ever to share ideas, but this has also led to a fragmented and chaotic landscape of arguments scattered across countless websites, forums, and social media platforms. This lack of organization makes it difficult to weigh competing perspectives and arrive at we [cut off in the export]
+Scope: [What is included in this topic vs. what belongs in related topics].
+Topic Metrics: Importance: 0-100 | Evidence Depth: Med | Controversy Rating: 0-100
+Spectrum 1: The Debate Landscape (Negative <-> Positive). Table Position | Core Belief / Claim | Top Underlying Argument | Belief Score:
+ -100% (Strongly Oppose): [link] Group Goals | [Primary reason] | [-XX]
+ -50% (Skeptical): [link] help Mitt | [Primary reason] | [-XX]
+ 0% (Neutral/Nuanced): [link] State of the States | [Primary reason] | [0]
+ +50% (Supportive): [link] reasons | [Primary reason] | [+XX]
+ +100% (Strongly Support): [link] Kevin | [Primary reason] | [+XX]
+Spectrum 2: Claim Magnitude, Weak (20%) / Moderate (50%) / Strong (80%) / Extreme (100%), examples filled with "The Idea Stock Exchange: A New Framework for Evaluating Ideas has some advantages..." etc.
+Key insight: The strongest arguments on either side typically operate at Moderate (50%) magnitude... attacking only the Extreme (100%) versions is a straw man.
+Spectrum 3: Civic Engagement Level, levels 1 Preference, 2 Active Advocacy, 3 Principled Non-Compliance, 4 Civil Disobedience. For engagement beyond Level 4, see: Escalation Spectrum.
+Foundational Assumptions (five bands), Spectrum 4 Abstraction Ladder, Core Values Conflict (Advertised / Critics say the actual motivation is), Common Ground and Compromise, The Evidence Ledger (Quality based on methodology, sample size, reproducibility), Best Objective Criteria (sorted by community-assigned Objective Criteria Score; Criteria Score, Validity, Reliability, Linkage, Importance; Submit a proposal), Best Media and Resources (sorted by positivity score; Title, Medium, Bias/Tone, Positivity, Magnitude, Escalation, Key Insight), Related Topics (Parents, Children, Siblings, Opposing), Contribute (Contact me; GitHub for technical implementation and scoring algorithms). All placeholder text identical to the blank topic template.

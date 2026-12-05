@@ -1,0 +1,37 @@
+DRIVE FILE: Applying _Getting to Yes_ Principles.html 1TOS4r5bstHM0AAWFJbZ2IaDw7RjzduDP 2026-03-12T02:50:48Z
+PBWorks header: page=Applying "Getting to Yes" Principles; time=1771107199 (2026-02-14); name=Mike
+(Text extracted from the export's HTML by the auditor. The page is the standard topic template; the Definition, the five Spectrum 1 rows and the Related Topics row are page-specific and verbatim; the rest is the template, given by heading, caption and columns. The same template text is written out in full in 11-conflict-resolution-framework-in-the-idea-stock-exchange-understanding.txt.)
+
+Breadcrumb: Home > Topics > Applying "Getting to Yes" Principles > Applying "Getting to Yes" Principles
+
+Topic: Applying "Getting to Yes" Principles
+Definition: The Engineering Goal: The Idea Stock Exchange is not just a debate forum; it is a digital implementation of Principled Negotiation . We use software structure to force users to follow the four pillars of the "Getting to Yes" framework by Fisher and Ury.
+Scope: [What is included in this topic vs. what belongs in related topics].
+Topic Metrics: Importance: 0-100 | Evidence Depth: Med | Controversy Rating: 0-100
+
+Spectrum 1: The Debate Landscape (Negative <-> Positive)  [template caption as in page 11]
+Columns: Position | Core Belief / Claim | Top Underlying Argument | Belief Score
+-100% (Strongly Oppose): "Interest Mapping : Users must tag arguments with underlying motivations (e.g., "Safety," "Profit," "Liberty")." (link /Interests) | [Primary reason] | [-XX]
+-50% (Skeptical): "Standardized Evidence : Claims are measured against external standards (data, precedent, law) rather than opinion." (link /Evidence) | [Primary reason] | [-XX]
+0% (Neutral/Nuanced): "Interests - The database of human motivations." (link /Interests) | [Primary reason] | [0]
++50% (Supportive): "ReasonRank - The scoring engine that acts as the "Objective Criteria."" (link /ReasonRank) | [Primary reason] | [+XX]
++100% (Strongly Support): "Applying "Getting to Yes" Principles - The philosophical framework." | [Primary reason] | [+XX]
+
+Spectrum 2: Claim Magnitude (Weak <-> Strong)  [template, filler examples naming "Applying "Getting to Yes" Principles"; same Key insight on straw men]
+Spectrum 3: Civic Engagement Level (Passive <-> Active)  [template, four levels]
+Foundational Assumptions: What You Must Believe at Each Position  [template placeholders]
+Spectrum 4: The Abstraction Ladder (General <-> Specific)  [template placeholders]
+Core Values Conflict  [template: Advertised values / Critics say the actual motivation is]
+Common Ground and Compromise  [template: What Both Sides Might Agree On | Possible Compromise Positions]
+The Evidence Ledger  [template]
+Best Objective Criteria for Measuring Beliefs on This Topic  [template: Proposed Criterion | Criteria Score | Validity | Reliability | Linkage | Importance]
+Best Media and Resources  [template]
+
+Related Topics
+Broader Categories (Parents): Applying "Getting to Yes" Principles; INTERESTS (Focusing on Interests, Not Positions); Interest Mapping
+Specific Sub-Issues (Children): ReasonRank; Standardized Evidence; Position
+Related Concepts (Siblings): Objective Criteria; Interests Database; Interests
+Opposing / Critical Views: Interests vs. Positions; Interests; Automated Conflict Resolution
+
+Contribute
+Contact me to add beliefs, strengthen arguments, link new evidence, or propose objective criteria. GitHub for technical implementation and scoring algorithms.

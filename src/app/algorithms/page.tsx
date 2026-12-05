@@ -2,211 +2,330 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Algorithms & Scores — Idea Stock Exchange',
+  title: 'The Scoring Algorithms — Idea Stock Exchange',
   description:
-    'Index of every scoring algorithm that powers belief pages on the Idea Stock Exchange — Truth, Linkage, Importance, Evidence, Confidence Stability, Media, Topic Overlap, Equivalency, and the recursive ReasonRank propagation that ties them together.',
+    'Index of every algorithm behind the numbers on a belief page: ReasonRank, linkage, truth, importance, uniqueness, evidence, and more.',
 }
+
+// ─── Sub-components ──────────────────────────────────────────────────────────
 
 function Breadcrumb() {
   return (
     <p className="text-right text-sm italic text-gray-600 mb-6">
       <Link href="/" className="text-blue-700 hover:underline">Home</Link>
       {' > '}
-      <strong>Algorithms &amp; Scores</strong>
+      <strong>Algorithms</strong>
     </p>
   )
 }
 
-function Card({
-  title,
-  href,
-  blurb,
-}: {
-  title: string
-  href: string
-  blurb: React.ReactNode
-}) {
+function FormulaBox({ children }: { children: React.ReactNode }) {
   return (
-    <li className="border border-gray-200 rounded p-4 hover:border-[#3366cc] transition-colors">
-      <Link href={href} className="text-blue-700 hover:underline font-bold text-lg block mb-1">
-        {title}
-      </Link>
-      <p className="text-sm text-gray-700">{blurb}</p>
-    </li>
+    <div className="bg-gray-100 border border-gray-300 px-4 py-3 font-mono text-base my-4 rounded">
+      {children}
+    </div>
   )
 }
 
-function Section({
-  title,
-  intro,
-  children,
-}: {
-  title: string
-  intro: React.ReactNode
-  children: React.ReactNode
-}) {
-  return (
-    <section className="mb-8">
-      <h2 className="text-2xl font-bold mb-2">{title}</h2>
-      <p className="text-sm text-gray-700 mb-4">{intro}</p>
-      <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 list-none p-0">{children}</ul>
-    </section>
-  )
+// ─── Algorithm index data ─────────────────────────────────────────────────────
+
+interface AlgorithmEntry {
+  name: string
+  href: string
+  description: string
 }
+
+interface AlgorithmGroup {
+  heading: string
+  blurb: string
+  entries: AlgorithmEntry[]
+}
+
+const groups: AlgorithmGroup[] = [
+  {
+    heading: 'The Core Pipeline',
+    blurb:
+      'Five multipliers decide how much weight an argument passes up to its conclusion. ReasonRank is the recursion that runs them over the whole tree.',
+    entries: [
+      {
+        name: 'ReasonRank',
+        href: '/algorithms/reason-rank',
+        description:
+          'The master algorithm: how pro and con argument trees recursively roll up into a belief score, PageRank-style.',
+      },
+      {
+        name: 'ReasonRank vs PageRank',
+        href: '/algorithms/reason-rank-vs-pagerank',
+        description:
+          'The direct comparison, plus a worked cascade where every score — truth, linkage, importance, uniqueness, EVS, impact, grounding — is computed live by the engine.',
+      },
+      {
+        name: 'Truth Scores',
+        href: '/algorithms/truth-scores',
+        description:
+          'How well-supported a claim is by its own sub-arguments and evidence — accuracy, independent of relevance.',
+      },
+      {
+        name: 'Linkage Scores',
+        href: '/algorithms/linkage-scores',
+        description:
+          'Whether a true argument actually connects to its conclusion. A multiplier from −1.0 to +1.0, itself debatable.',
+      },
+      {
+        name: 'Importance Score',
+        href: '/algorithms/importance-score',
+        description:
+          'How much a true, relevant argument should move the needle — derived from a dedicated importance sub-debate.',
+      },
+      {
+        name: 'Uniqueness',
+        href: '/algorithms/unique-scores',
+        description:
+          'The redundancy penalty. Making one point five different ways scores as one point, not five.',
+      },
+      {
+        name: 'Decision Leverage',
+        href: '/algorithms/decision-leverage',
+        description:
+          'Which argument is worth settling next: the points of conclusion score still at stake on each edge, and which gap would close it.',
+      },
+      {
+        name: 'Evidence Scores',
+        href: '/algorithms/evidence-scores',
+        description:
+          'Grading raw data by source tier, replication count, replication consistency, and relevance to the conclusion.',
+      },
+      {
+        name: 'Confidence Stability',
+        href: '/algorithms/confidence-stability',
+        description:
+          'How settled a score is: argument depth times one-sidedness, banded as robust, established, developing, or fragile.',
+      },
+    ],
+  },
+  {
+    heading: 'Debate Hygiene',
+    blurb:
+      'Before the multipliers run, these algorithms keep the inputs honest: shared yardsticks, calibrated claim strength, and explicit hidden premises.',
+    entries: [
+      {
+        name: 'Objective Criteria',
+        href: '/algorithms/objective-criteria',
+        description:
+          'Agreeing on the measurement yardstick before the fight, so evidence is weighed by standards set in advance.',
+      },
+      {
+        name: 'Claim Strength (Strong-to-Weak)',
+        href: '/algorithms/strong-to-weak',
+        description:
+          'Burden of proof scales with wording: “always” needs more support than “sometimes.”',
+      },
+      {
+        name: 'Assumptions',
+        href: '/algorithms/assumptions',
+        description:
+          'Surfacing the unstated premises that bridge low-linkage arguments, so each one becomes its own debatable node.',
+      },
+      {
+        name: 'Fallacy Detection',
+        href: '/algorithms/fallacy-detection',
+        description:
+          'Fallacy accusations as scored arguments: a required template, a 60% consensus bar, and a credibility multiplier that punishes tribal calling.',
+      },
+    ],
+  },
+  {
+    heading: 'Deduplication',
+    blurb:
+      'One question, one page. These algorithms stop the same debate from fragmenting across a dozen differently-worded copies.',
+    entries: [
+      {
+        name: 'Belief Equivalency',
+        href: '/algorithms/belief-equivalency',
+        description:
+          'Detecting differently-worded claims that make the same point, so their arguments and scores can be shared.',
+      },
+      {
+        name: 'Combining Similar Beliefs',
+        href: '/algorithms/combine-similar-beliefs',
+        description:
+          'How near-duplicate beliefs get merged once equivalency is established, and what happens to their argument trees.',
+      },
+    ],
+  },
+  {
+    heading: 'Decision Analysis',
+    blurb:
+      'For “should we” questions, scored arguments feed probability-weighted cost-benefit accounting.',
+    entries: [
+      {
+        name: 'CBA Likelihood',
+        href: '/algorithms/cba-likelihood',
+        description:
+          'How competing probability estimates for each predicted cost and benefit are scored, and the winner selected.',
+      },
+    ],
+  },
+  {
+    heading: 'The Narrative Layer',
+    blurb:
+      'Stories make claims too. These scores run the same pipeline over media — books, films, articles, podcasts — so genre never protects a work from evaluation.',
+    entries: [
+      {
+        name: 'Media Truth Score',
+        href: '/algorithms/media-truth-score',
+        description:
+          'A work’s signed score (-1 to +1): the centrality-weighted average of its extracted claims’ truth, starting from a genre prior. Epistemic Impact = truth × reach.',
+      },
+      {
+        name: 'Media Genre & Style',
+        href: '/algorithms/media-genre-style',
+        description:
+          'The eight source genres, from peer-reviewed to social media, and the reliability weight each one carries.',
+      },
+      {
+        name: 'Topic Overlap',
+        href: '/algorithms/topic-overlap',
+        description:
+          'The belief-level uniqueness readout: how little a page’s arguments restate each other, so repetition never counts twice.',
+      },
+    ],
+  },
+]
+
+// ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function AlgorithmsIndexPage() {
   return (
-    <main className="max-w-[960px] mx-auto px-4 py-8 text-[#222] leading-relaxed">
+    <main className="max-w-[900px] mx-auto px-4 py-8 text-[#222]">
       <Breadcrumb />
 
-      <h1 className="text-3xl font-bold mb-3 leading-tight">Algorithms &amp; Scores</h1>
-      <p className="mb-6 text-[1.05rem]">
-        Every score on a belief page is the output of a specific, inspectable algorithm. Nothing
-        is a black box. This index lists each algorithm, what it measures, and how it composes
-        into the single ReasonRank truth score that ranks claims across the platform.
+      <h1 className="text-3xl font-bold mb-4 leading-tight">The Scoring Algorithms</h1>
+
+      <p className="mb-3">
+        Every score on a{' '}
+        <Link href="/beliefs" className="text-blue-700 hover:underline">belief page</Link>{' '}
+        is computed, never hand-assigned. Nobody at the Idea Stock Exchange decides that an
+        argument is worth 72 points. The community contributes arguments, evidence, and votes on
+        specific narrow questions; the algorithms turn those inputs into numbers through formulas
+        anyone can inspect and challenge.
+      </p>
+      <p className="mb-5">
+        Each page below explains one number you will meet on a belief page: what it measures, how
+        it is calculated, and a worked example. Some of these formulas run in the live scoring
+        engine today; others describe elicitation flows (voting interfaces, diagnostic wizards)
+        that are designed but still being wired to real data. Each page says which is which.
       </p>
 
-      <div className="bg-[#eef5ff] border-l-4 border-[#3366cc] px-4 py-4 rounded-r mb-8">
-        <p className="text-sm">
-          <strong>How to read this page.</strong> Fundamental scores measure argument quality
-          directly. Administrative scores prevent gaming, repetition, and source confusion from
-          inflating the fundamental scores. Subsystem-specific scores apply to dedicated features
-          like Cost-Benefit Analysis. The architecture pages at the bottom explain the recursion
-          that ties everything together.
-        </p>
-      </div>
+      <hr className="my-6 border-gray-300" />
 
-      <Section
-        title="Fundamental Scores"
-        intro="The core dimensions of argument quality. Every belief page surfaces these directly."
-      >
-        <Card
-          title="Truth Scores"
-          href="/algorithms/truth-scores"
-          blurb="Combines Logical Validity (do the arguments hold?) with Verification (do the underlying facts check out?). The headline number on every belief page."
-        />
-        <Card
-          title="Logical Validity"
-          href="/algorithms/logical-validity"
-          blurb="Fallacy detection and structural soundness. Penalizes arguments whose form is broken even if the content sounds plausible."
-        />
-        <Card
-          title="Verification"
-          href="/algorithms/verification"
-          blurb="Empirical fact-checking against EVS-weighted evidence. Asks whether the claims can be replicated by independent sources."
-        />
-        <Card
-          title="Linkage Scores"
-          href="/algorithms/linkage-scores"
-          blurb="How well evidence actually supports the conclusion it is offered for. Catches the mountain of true-but-irrelevant arguments."
-        />
-        <Card
-          title="Importance Scores"
-          href="/algorithms/importance-scores"
-          blurb="Decisive, significant, moderate, minor, or negligible. Prevents many small correct points from drowning out a single decisive one."
-        />
-        <Card
-          title="Evidence Scores"
-          href="/algorithms/evidence-scores"
-          blurb="The EVS formula: ESIW × log₂(ERQ + 1) × ECRS × ERP. T1 peer-review through T4 social media."
-        />
-        <Card
-          title="Objective Criteria"
-          href="/algorithms/objective-criteria"
-          blurb="Validity × Reliability × Independence × Linkage of any benchmark proposed as a yardstick for the belief."
-        />
-        <Card
-          title="Confidence Stability"
-          href="/algorithms/confidence-stability"
-          blurb="argFactor × dominanceRatio. Robust, established, developing, or fragile — how much new arguments still move the score."
-        />
-      </Section>
+      {/* ── Core formula ────────────────────────────────────────────────── */}
+      <h2 className="text-2xl font-bold mb-3">The Formula Everything Feeds Into</h2>
+      <p className="mb-3">
+        A belief&apos;s conclusion score is the weighted sum of the reasons to agree minus the
+        weighted sum of the reasons to disagree:
+      </p>
 
-      <Section
-        title="Administrative Scores"
-        intro="Scores that protect the integrity of the fundamental scores. Without them, the same claim repeated many times would inflate a score, and an editorial could carry the weight of a peer-reviewed study."
-      >
-        <Card
-          title="Media Truth"
-          href="/algorithms/media-truth"
-          blurb="Editorializing, sensationalism, and misleading-framing flags applied to media sources cited as evidence."
-        />
-        <Card
-          title="Media Genre & Style"
-          href="/algorithms/media-genre-style"
-          blurb="Maps each source from peer-reviewed at the top to social-media at the bottom, parallel to evidence tiers T1–T4."
-        />
-        <Card
-          title="Topic Overlap"
-          href="/algorithms/topic-overlap"
-          blurb="Token-overlap deduplication that prevents repetition from inflating scores. Also powers the Related Pages module."
-        />
-        <Card
-          title="Belief Equivalency"
-          href="/algorithms/belief-equivalency"
-          blurb="Detects when two differently-worded beliefs are the same underlying claim, so the platform can merge debates instead of running them in parallel."
-        />
-      </Section>
+      <FormulaBox>
+        Conclusion Score = &Sigma;(agree &times; linkage &times; uniqueness) &minus;
+        &Sigma;(disagree &times; linkage &times; uniqueness)
+      </FormulaBox>
 
-      <Section
-        title="Subsystem-Specific Scores"
-        intro="Scores that apply to dedicated features rather than every belief page."
-      >
-        <Card
-          title="Cost-Benefit Likelihood"
-          href="/algorithms/cba-likelihood"
-          blurb="pro_total / (pro_total + con_total) over the argument trees beneath each projected cost or benefit. Drives expected-value calculations."
-        />
-        <Card
-          title="Combine Similar Beliefs"
-          href="/algorithms/combine-similar-beliefs"
-          blurb="The pipeline that unifies near-duplicate beliefs into a single canonical page after equivalency review."
-        />
-      </Section>
+      <p className="mb-3">
+        The live engine computes this one edge at a time. For each argument attached to a belief,{' '}
+        <code className="bg-gray-100 px-1 rounded">computeArgumentImpactScore</code> in{' '}
+        <code className="bg-gray-100 px-1 rounded">src/core/scoring/scoring-engine.ts</code>{' '}
+        produces the term that argument contributes:
+      </p>
 
-      <Section
-        title="Architecture & Composition"
-        intro="How the individual scores combine into the headline ReasonRank number — and how strength, recursion, and PageRank ancestry shape the result."
-      >
-        <Card
-          title="ReasonRank"
-          href="/algorithms/reason-rank"
-          blurb="The umbrella algorithm. PageRank-style recursive propagation, but with two channels (pro and con) that subtract."
-        />
-        <Card
-          title="Sub-Argument Aggregation"
-          href="/algorithms/sub-argument-aggregation"
-          blurb="impactScore = sign × childTruth × |linkage| × importance × 100. The math that lets a child belief's score flow up to its parent."
-        />
-        <Card
-          title="Strong-to-Weak Spectrum"
-          href="/algorithms/strong-to-weak"
-          blurb="Burden-of-proof scaler. Extreme phrasings of a claim must produce proportionally stronger evidence to land the same adjusted score."
-        />
-        <Card
-          title="ReasonRank vs. PageRank"
-          href="/algorithms/reason-rank-vs-pagerank"
-          blurb="A direct side-by-side: where the two algorithms agree, where they diverge, and why the divergences matter for evaluating ideas."
-        />
-      </Section>
+      <FormulaBox>
+        impact = sign &times; truth &times; |linkage| &times; importance &times; uniqueness
+        &times; 100
+      </FormulaBox>
 
-      <hr className="my-8 border-gray-300" />
+      <p className="mb-3">
+        Where <strong>sign</strong> is +1 for a reason to agree and &minus;1 for a reason to
+        disagree, <strong>truth</strong> is the child belief&apos;s own truth score (0&ndash;1),{' '}
+        <strong>|linkage|</strong> is the absolute linkage score (0&ndash;1, so the side alone
+        controls direction), <strong>importance</strong> is the needle-moving weight
+        (0&ndash;1), and <strong>uniqueness</strong> is the redundancy penalty (0&ndash;1,
+        defaulting to 1). The result is scaled by 100 and rounded to one decimal, which is why
+        belief pages show impacts like 18.5 or &minus;12.4.
+      </p>
+      <p className="mb-4">
+        The multiplication is the point. An argument that is true but irrelevant scores zero.
+        Relevant but false scores zero. True, relevant, but a restatement of a point already made
+        scores near zero. Only arguments that clear every filter move the conclusion.
+      </p>
 
-      <div className="bg-[#f9f9f9] border border-gray-200 rounded p-4 text-sm text-gray-700">
-        <p className="mb-2">
-          <strong>For developers.</strong> Every algorithm above is implemented in{' '}
-          <code className="bg-white border border-gray-200 px-1 rounded">src/core/scoring/</code>{' '}
-          and called from{' '}
-          <code className="bg-white border border-gray-200 px-1 rounded">
-            computeBeliefScores()
-          </code>{' '}
-          in <code className="bg-white border border-gray-200 px-1 rounded">
-            src/features/belief-analysis/data/fetch-belief.ts
-          </code>
-          . The explainer pages here are kept in sync with that code so the formulas you read
-          here are the formulas that run.
-        </p>
-      </div>
+      <hr className="my-6 border-gray-300" />
+
+      {/* ── Index ───────────────────────────────────────────────────────── */}
+      <h2 className="text-2xl font-bold mb-4">The Algorithms</h2>
+
+      {groups.map(group => (
+        <div key={group.heading} className="mb-8">
+          <h3 className="text-xl font-bold mb-2">{group.heading}</h3>
+          <p className="mb-3 text-gray-700">{group.blurb}</p>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse border border-gray-300 text-sm">
+              <thead className="bg-gray-100">
+                <tr>
+                  <th className="border border-gray-300 px-3 py-2 text-left w-[30%]">Algorithm</th>
+                  <th className="border border-gray-300 px-3 py-2 text-left">What it explains</th>
+                </tr>
+              </thead>
+              <tbody>
+                {group.entries.map(entry => (
+                  <tr key={entry.href} className="border-b border-gray-200 hover:bg-gray-50">
+                    <td className="border border-gray-300 px-3 py-2 font-semibold">
+                      <Link href={entry.href} className="text-blue-700 hover:underline">
+                        {entry.name}
+                      </Link>
+                    </td>
+                    <td className="border border-gray-300 px-3 py-2">{entry.description}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ))}
+
+      <hr className="my-6 border-gray-300" />
+
+      {/* ── Where to see them ───────────────────────────────────────────── */}
+      <h2 className="text-2xl font-bold mb-3">See Them in Action</h2>
+      <p className="mb-3">
+        The algorithms are not the product; the belief page is. Every number these pages explain
+        appears next to a real argument on a real page, where you can click into it, see the
+        sub-debate behind it, and challenge it.
+      </p>
+      <ul className="list-disc list-inside mb-5 space-y-1 text-sm">
+        <li>
+          <Link href="/beliefs" className="text-blue-700 hover:underline">
+            Browse the beliefs
+          </Link>{' '}
+          &mdash; every score you see traces back to one of the algorithms above.
+        </li>
+        <li>
+          <Link href="/faq" className="text-blue-700 hover:underline">
+            Read the FAQ
+          </Link>{' '}
+          &mdash; common questions about how scoring, voting, and merging work.
+        </li>
+        <li>
+          <a
+            href="https://github.com/myklob/ideastockexchange/blob/master/docs/REASONRANK_EQUATIONS.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-blue-700 hover:underline"
+          >
+            Read the canonical equations
+          </a>{' '}
+          &mdash; the exact math the engine runs, each tied to its implementation.
+        </li>
+      </ul>
     </main>
   )
 }

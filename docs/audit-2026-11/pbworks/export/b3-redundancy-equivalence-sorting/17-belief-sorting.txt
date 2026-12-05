@@ -1,0 +1,15 @@
+DRIVE FILE: Belief Sorting.html 1vt54zJFmcfeIRtOHnj92l_5PHeOZ8HZj 2026-03-12T03:23:03Z
+(page time stamp 1764371137 = 2025-11-28, name=Mike. Identical copy 1-PjZMLRAv2JOiWczhkUjJ5V8I-bong0T; a December 2025 copy 1eWMJzX-mdFKtbVD4No024VcmU7T_N7kL.)
+The text the Drive reader returned ends inside the Similar Beliefs table.
+Shape: the current belief template, empty except one compromise cell. HTML stripped.
+
+H1: Belief: How the ISE Organizes Beliefs: Topics, Synonyms, Strength, and Positivity
+Meta box: Topic: linkage scores > ReasonRank | Topic IDs: Dewey: [Number] | Belief Positivity Towards Topic: [Scale -100% to +100%] | Each section builds a complete analysis from multiple angles. View the full technical documentation on GitHub.
+Argument Trees: "Each reason is a belief with its own page. Scoring is recursive based on truth, linkage, and importance." Top Scoring Reasons to Agree / Disagree (Argument Score | Linkage Score | Impact): empty; Total Pro: / Total Con:
+Evidence: "All claims need evidence to support them, and all evidence is evaluated for its truth, quality and relevance." Supporting / Weakening (ID): Evidence Score | Linkage Score | Type (T1) | Contributing Amount; empty.
+Objective Criteria (If True, Value Supporters / If False, Value Opponents; Advertised / Actual), Core Values Conflict (Supporters & Their Interests | Opponents & Their Interests | Shared | Conflicting): empty.
+Conflict Resolution Framework: Required to Accept | Required to Reject | Potential Benefits | Potential Costs (template prompts).
+Best Compromise or Solution: "Evidence-based solutions addressing both sides' core concerns" (linked to Compromise) | Obstacles for Supporters (What prevents acknowledging costs? Incentives for extreme positions?) | Obstacles for Opponents (What prevents acknowledging benefits? ...)
+Biases for Supporters / Opponents (Confirmation bias? Motivated reasoning? Availability heuristic?). Media Resources (Books, Articles, Podcasts, Movies, Songs): empty.
+General to Specific / Upstream Support & Downstream Dependencies: "... Organizing them this way helps us avoid repeating debates, trace disagreements to their root, and build more efficient systems for evaluating ideas." Upstream support / oppose; Downstream support / oppose.
+Similar Beliefs (Extreme & Moderate Versions): More Extreme | More Moderate: 1. 2. (text ends here)

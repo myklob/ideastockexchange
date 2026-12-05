@@ -456,7 +456,7 @@ export default async function LawPage({ params }: { params: Promise<{ id: string
             Submit a structured proposal with evidence, mechanism, and trade-off analysis.
           </p>
           <Link
-            href={`/proposal/new?lawId=${law.id}`}
+            href="/contribute"
             className="inline-block bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white px-6 py-3 rounded-lg font-medium transition-colors"
           >
             Suggest a Change
@@ -467,11 +467,19 @@ export default async function LawPage({ params }: { params: Promise<{ id: string
   );
 }
 
+interface StakeholderData {
+  group: string;
+  magnitude: string;
+  description: string;
+  size: number;
+  impactType: string;
+}
+
 function StakeholderCard({
   stakeholder,
   type
 }: {
-  stakeholder: any;
+  stakeholder: StakeholderData;
   type: 'winner' | 'loser' | 'silent';
 }) {
   const typeColors = {

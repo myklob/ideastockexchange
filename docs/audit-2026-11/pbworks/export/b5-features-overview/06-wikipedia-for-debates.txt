@@ -1,0 +1,16 @@
+DRIVE FILE: Wikipedia for Debates.html 1gzinwCp_SymdzG06ph1aO1dqcdZNE_w9 2026-03-12T03:31:22Z
+(Text as returned by read_file_content, tags stripped. The reader's text ends inside the Similar Beliefs table.)
+
+Belief: The Wikipedia for Debates: Where Conflicts Become Clarity
+Topic: climate change > education
+Topic IDs: Dewey: [Number] / Belief Positivity Towards Topic: [Scale -100% to +100%]
+Each section builds a complete analysis from multiple angles. View the full technical documentation on GitHub.
+Argument Trees: Each reason is a belief with its own page. Scoring is recursive based on truth, linkage, and importance.
+Tables "Top Scoring Reasons to Agree" / "to Disagree": Argument Score | Linkage Score | Impact; "Total Pro:" / "Total Con:" (rows empty)
+Evidence: All claims need evidence to support them, and all evidence is evaluated for its truth, quality and relevance. Tables Top Supporting / Weakening Evidence (ID): Evidence Score | Linkage Score | Type (T1) | Contributing Amount (rows empty)
+Objective Criteria: If True, Value Supporters (Advertised / Actual) | If False, Value Opponents (Advertised / Actual)
+Core Values Conflict: Supporters & Their Interests | Opponents & Their Interests | Shared Interests | Conflicting Interests
+Conflict Resolution Framework: Required to Accept | Required to Reject | Potential Benefits | Potential Costs; Best Compromise or Solution | Obstacles for Supporters | Obstacles for Opponents; Biases for Supporters | Biases for Opponents
+Media Resources: Supporting | Opposing (Books, Articles, Podcasts, Movies, Songs)
+General to Specific / Upstream Support & Downstream Dependencies (upstream support/oppose; downstream support/oppose)
+Similar Beliefs (Extreme & Moderate Versions): More Extreme Versions | More Moderate Versions [text ends]

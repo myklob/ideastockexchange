@@ -1,11 +1,80 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
+import {
+  computeArgumentImpactScore,
+  calculateEVS,
+  computeEvidenceImpactScore,
+  getEvidenceTypeWeight,
+} from '@/core/scoring/scoring-engine'
+import { uniquenessFromSimilarities } from '@/core/scoring/duplication-scoring'
+import {
+  computeGroundingScore,
+  getGroundingBand,
+} from '@/core/scoring/grounding'
 
 export const metadata: Metadata = {
-  title: 'ReasonRank vs. PageRank — Idea Stock Exchange',
+  title: 'ReasonRank vs PageRank: A Direct Comparison — Idea Stock Exchange',
   description:
-    'A direct comparison of ReasonRank with Google’s PageRank: where the two algorithms agree, where they diverge, and why the divergences matter for evaluating ideas rather than ranking web pages.',
+    'PageRank counts endorsements; ReasonRank counts evidence. A side-by-side comparison, plus a worked example where every score is computed live by the scoring engine: truth, linkage, importance, uniqueness, EVS, impact, and grounding.',
 }
+
+// ─── The worked example, computed by the engine at render time ──────────────
+// The SCENARIO inputs (truth, linkage, importance, similarity, tiers) are
+// illustrative; every DERIVED number below is the output of the same engine
+// functions the live propagation cascade calls. Nothing is hand-typed.
+
+// Argument A: "Solar costs decreased 90%" — first statement of the point.
+const A = { truth: 0.85, linkage: 0.8, importance: 0.9 }
+// Argument B: "Installation is cheaper" — 70% overlap with A.
+const B = { truth: 0.75, linkage: 0.7, importance: 0.6, similarityToA: 0.7 }
+
+const uniquenessA = uniquenessFromSimilarities([])
+const uniquenessB = uniquenessFromSimilarities([B.similarityToA])
+
+const impactA = computeArgumentImpactScore('agree', A.truth, A.linkage, A.importance, uniquenessA)
+const impactB = computeArgumentImpactScore('agree', B.truth, B.linkage, B.importance, uniquenessB)
+const totalBefore = Math.round((impactA + impactB) * 10) / 10
+
+// The study under Argument A: a healthy T1 source, then the retraction.
+const EVIDENCE_LINKAGE = 0.8
+const evsBefore = calculateEVS({
+  sourceIndependenceWeight: getEvidenceTypeWeight('T1'),
+  replicationQuantity: 3,
+  conclusionRelevance: 0.9,
+  replicationPercentage: 1.0,
+})
+const evsAfter = calculateEVS({
+  sourceIndependenceWeight: getEvidenceTypeWeight('T0'),
+  replicationQuantity: 3,
+  conclusionRelevance: 0.9,
+  replicationPercentage: 0.25,
+})
+const evidenceImpactBefore = computeEvidenceImpactScore(evsBefore, EVIDENCE_LINKAGE)
+const evidenceImpactAfter = computeEvidenceImpactScore(evsAfter, EVIDENCE_LINKAGE)
+
+// After the retraction, A's child belief has nothing left under it: its tree
+// score collapses to 0 and the engine recomputes the edge.
+const impactAAfter = computeArgumentImpactScore('agree', 0, A.linkage, A.importance, uniquenessA)
+const totalAfter = Math.round((impactAAfter + impactB) * 10) / 10
+
+// Evidence Grounding: does each node bottom out in evidence?
+const groundChildABefore = computeGroundingScore(
+  [{ tier: 'T1', linkageScore: EVIDENCE_LINKAGE }], [],
+)
+const groundChildAAfter = computeGroundingScore(
+  [{ tier: 'T0', linkageScore: EVIDENCE_LINKAGE }], [],
+)
+const groundChildB = computeGroundingScore([], [])
+const groundConclusionBefore = computeGroundingScore([], [
+  { linkageScore: A.linkage, childGrounding: groundChildABefore },
+  { linkageScore: B.linkage, childGrounding: groundChildB },
+])
+const groundConclusionAfter = computeGroundingScore([], [
+  { linkageScore: A.linkage, childGrounding: groundChildAAfter },
+  { linkageScore: B.linkage, childGrounding: groundChildB },
+])
+
+// ─── Sub-components ─────────────────────────────────────────────────────────
 
 function Breadcrumb() {
   return (
@@ -14,323 +83,561 @@ function Breadcrumb() {
       {' > '}
       <Link href="/algorithms" className="text-blue-700 hover:underline">Algorithms &amp; Scores</Link>
       {' > '}
-      <strong>ReasonRank vs. PageRank</strong>
+      <strong>ReasonRank vs PageRank</strong>
     </p>
   )
 }
 
-function FormulaBox({ children }: { children: React.ReactNode }) {
+function Th({ children }: { children: React.ReactNode }) {
   return (
-    <div className="bg-gray-100 border border-gray-300 px-4 py-3 font-mono text-base my-4 rounded text-center">
+    <th className="border border-gray-300 bg-gray-100 px-3 py-2 text-left align-top">
       {children}
-    </div>
+    </th>
   )
 }
+
+function Td({ children, mono }: { children: React.ReactNode; mono?: boolean }) {
+  return (
+    <td className={`border border-gray-300 px-3 py-2 align-top ${mono ? 'font-mono text-sm' : ''}`}>
+      {children}
+    </td>
+  )
+}
+
+function GroundingChip({ score }: { score: number }) {
+  const band = getGroundingBand(score)
+  return (
+    <span
+      className="inline-block px-2 py-0.5 rounded border border-gray-400 font-mono text-sm"
+      style={{ backgroundColor: band.hexColor }}
+      title={band.descriptor}
+    >
+      {score.toFixed(4)} · {band.label}
+    </span>
+  )
+}
+
+// ─── Page ────────────────────────────────────────────────────────────────────
 
 export default function ReasonRankVsPageRankPage() {
   return (
     <main className="max-w-[900px] mx-auto px-4 py-8 text-[#222] leading-relaxed">
       <Breadcrumb />
 
-      <h1 className="text-3xl font-bold mb-4 leading-tight">
-        ReasonRank vs. PageRank: A Direct Comparison
+      <h1 className="text-3xl font-bold mb-4 leading-tight border-b-2 border-gray-200 pb-3">
+        ReasonRank vs PageRank: A Direct Comparison
       </h1>
 
-      <p className="mb-3 text-[1.05rem]">
-        ReasonRank is consciously modeled on PageRank. Same recursion, same damping factor,
-        same probability interpretation at the top level. The differences are where ranking a
-        web of pages diverges from ranking a web of ideas, and that divergence is the entire
-        reason ReasonRank exists. This page lays the two algorithms side by side so the
-        kinship and the breaks are both visible.
+      <p className="mb-3">
+        <Link href="/algorithms/reason-rank" className="text-blue-700 hover:underline">ReasonRank</Link>{' '}
+        is a network-based scoring algorithm that measures the strength of a belief by the
+        quality of its supporting arguments, not its popularity. Just as PageRank revolutionized
+        the web by treating hyperlinks as votes for importance, ReasonRank treats scored
+        arguments as votes for a belief&apos;s validity.
       </p>
 
-      <hr className="my-6 border-gray-300" />
+      <p className="mb-6">
+        The one-sentence difference: <strong>PageRank counts endorsements; ReasonRank counts
+        evidence.</strong> A hyperlink says &ldquo;people point here.&rdquo; A scored argument
+        says &ldquo;this claim survives scrutiny.&rdquo; Same recursion, better ballots.
+      </p>
 
-      <h2 className="text-2xl font-bold mb-3">The Core Recursions, Side by Side</h2>
+      <hr className="my-8 border-gray-300" />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-        <div className="bg-[#f9f9f9] border border-gray-200 rounded p-4">
-          <p className="font-bold mb-2">PageRank</p>
-          <FormulaBox>
-            PR(A) = (1 &minus; d)/N + d &times; Σ PR(T<sub>i</sub>) / C(T<sub>i</sub>)
-          </FormulaBox>
-          <p className="text-sm text-gray-600 mt-2">
-            Each page&apos;s rank is a damped average of the ranks of pages linking to it,
-            divided by each linking page&apos;s outbound link count.
-          </p>
-        </div>
-        <div className="bg-[#f9f9f9] border border-gray-200 rounded p-4">
-          <p className="font-bold mb-2">ReasonRank</p>
-          <FormulaBox>
-            RR(A) = (1 &minus; d) &times; baseTruth + d &times; f(proSubRank &minus; conSubRank)
-          </FormulaBox>
-          <p className="text-sm text-gray-600 mt-2">
-            Each argument&apos;s rank is a damped combination of its own base truth and the net
-            of its supporting and opposing sub-arguments.
-          </p>
-        </div>
+      {/* ── Problem vs Solution ──────────────────────────────────── */}
+      <h2 className="text-2xl font-bold mb-3">The Problem vs. The Solution</h2>
+
+      <table className="w-full border-collapse mb-8">
+        <thead>
+          <tr>
+            <Th>Current Online Debates</Th>
+            <Th>The ReasonRank Solution</Th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <Td><strong>Volume over Quality:</strong> the most frequent or loudest comments win, not the most truthful.</Td>
+            <Td><strong>Meritocracy of Ideas:</strong> logic and verified evidence determine the score, not likes or post frequency.</Td>
+          </tr>
+          <tr>
+            <Td><strong>Echo Chambers:</strong> algorithms optimize for engagement and outrage, not understanding.</Td>
+            <Td>
+              <strong>Trust Graph:</strong> only sound reasoning moves the needle. The schema
+              contains no engagement columns at all — no clicks, no shares, no dwell time —
+              so there is nothing else to rank by.
+            </Td>
+          </tr>
+          <tr>
+            <Td><strong>Information Amnesia:</strong> debates reset constantly; nothing builds on established conclusions.</Td>
+            <Td>
+              <strong>Institutional Memory:</strong> every topic has{' '}
+              <Link href="/beliefs" className="text-blue-700 hover:underline">one permanent page</Link>{' '}
+              that accumulates analysis instead of restarting it.
+            </Td>
+          </tr>
+        </tbody>
+      </table>
+
+      {/* ── Feature comparison ───────────────────────────────────── */}
+      <h2 className="text-2xl font-bold mb-3">How ReasonRank Compares to PageRank</h2>
+
+      <p className="mb-4">
+        ReasonRank applies graph theory to logic: every claim is a node, every reason is a
+        weighted link.
+      </p>
+
+      <table className="w-full border-collapse mb-8">
+        <thead>
+          <tr>
+            <Th>Feature</Th>
+            <Th>Google PageRank</Th>
+            <Th>ISE ReasonRank</Th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <Td><strong>The Node</strong></Td>
+            <Td>A webpage</Td>
+            <Td>A belief or argument</Td>
+          </tr>
+          <tr>
+            <Td><strong>The Connection</strong></Td>
+            <Td>A hyperlink</Td>
+            <Td>A &ldquo;reason to agree&rdquo; or &ldquo;reason to disagree&rdquo;</Td>
+          </tr>
+          <tr>
+            <Td><strong>The Vote Measures</strong></Td>
+            <Td>Endorsement (someone chose to point here)</Td>
+            <Td>
+              <Link href="/algorithms/evidence-scores" className="text-blue-700 hover:underline">Evidence</Link>{' '}
+              (the claim survives scored scrutiny)
+            </Td>
+          </tr>
+          <tr>
+            <Td><strong>The Weight</strong></Td>
+            <Td>Domain authority (traffic / trust)</Td>
+            <Td>
+              <Link href="/algorithms/truth-scores" className="text-blue-700 hover:underline">Truth score</Link>{' '}
+              (verified evidence and logic)
+            </Td>
+          </tr>
+          <tr>
+            <Td><strong>Propagation</strong></Td>
+            <Td>&ldquo;Link juice&rdquo; flows to important pages</Td>
+            <Td>&ldquo;Logic strength&rdquo; flows to valid conclusions</Td>
+          </tr>
+          <tr>
+            <Td><strong>Ranking Output</strong></Td>
+            <Td>Search results ordered by authority</Td>
+            <Td>
+              Beliefs ordered by the Evidence Grounding Score: whether the argument tree
+              bottoms out in tiered evidence rather than free-floating claims (
+              <Link href="/beliefs?sort=grounding" className="text-blue-700 hover:underline">
+                see the live ranking
+              </Link>
+              )
+            </Td>
+          </tr>
+          <tr>
+            <Td><strong>Spam Filter</strong></Td>
+            <Td>Filters link farms / spam sites</Td>
+            <Td>
+              Two guards:{' '}
+              <Link href="/algorithms/unique-scores" className="text-blue-700 hover:underline">redundancy discounting</Link>{' '}
+              (repeating a point is not a new point), and circular-citation detection (a ring
+              of claims citing each other grounds nothing — the argument-graph equivalent of a
+              link farm)
+            </Td>
+          </tr>
+        </tbody>
+      </table>
+
+      {/* ── The four scoring dimensions ──────────────────────────── */}
+      <h2 className="text-2xl font-bold mb-3">The Four Scoring Dimensions</h2>
+
+      <p className="mb-3">
+        ReasonRank updates the score of any conclusion <strong>C</strong> from four metrics per
+        argument:
+      </p>
+
+      <div className="bg-gray-100 border border-gray-300 px-4 py-3 font-mono text-base my-4 rounded">
+        C = &Sigma; [(A &minus; D) &times; L &times; V &times; U]
       </div>
 
-      <p className="mb-4 text-sm text-gray-600">
-        Both algorithms use damping factor <code className="bg-gray-100 px-1 rounded">d = 0.85</code>.
-        Both compute scores bottom-up via fixed-point iteration. Both interpret the result as
-        a probability under a random-walk model. The structural similarity is deliberate.
+      <ol className="list-decimal pl-6 mb-8 space-y-3">
+        <li>
+          <strong>
+            <Link href="/algorithms/truth-scores" className="text-blue-700 hover:underline">Truth (V)</Link>:
+          </strong>{' '}
+          how logically sound is the argument? Recursive — an argument&apos;s score depends on
+          the scores of its own sub-arguments and{' '}
+          <Link href="/algorithms/evidence-scores" className="text-blue-700 hover:underline">
+            tiered evidence
+          </Link>.
+        </li>
+        <li>
+          <strong>
+            <Link href="/algorithms/linkage-scores" className="text-blue-700 hover:underline">Linkage (L)</Link>:
+          </strong>{' '}
+          does the evidence actually prove the conclusion? Penalizes &ldquo;true but
+          irrelevant&rdquo; claims.
+        </li>
+        <li>
+          <strong>
+            <Link href="/algorithms/importance-score" className="text-blue-700 hover:underline">Importance (A / D)</Link>:
+          </strong>{' '}
+          how much weight should the point carry — a core pillar or a triviality?
+        </li>
+        <li>
+          <strong>
+            <Link href="/algorithms/unique-scores" className="text-blue-700 hover:underline">Uniqueness (U)</Link>:
+          </strong>{' '}
+          is this a new point? Semantically similar arguments are{' '}
+          <Link href="/algorithms/combine-similar-beliefs" className="text-blue-700 hover:underline">
+            grouped
+          </Link>{' '}
+          so a score cannot be inflated by repetition.
+        </li>
+      </ol>
+
+      <hr className="my-8 border-gray-300" />
+
+      {/* ── The live worked example ──────────────────────────────── */}
+      <h2 className="text-2xl font-bold mb-3">Example: The Logic Cascade, Computed Live</h2>
+
+      <p className="mb-3">
+        The scenario inputs below (truth, linkage, importance, overlap, tiers) are
+        illustrative. <strong>Every derived number is computed as this page renders, by the
+        same engine functions the live propagation cascade calls</strong> —{' '}
+        <code className="text-sm bg-gray-100 px-1 rounded">computeArgumentImpactScore</code>,{' '}
+        <code className="text-sm bg-gray-100 px-1 rounded">uniquenessFromSimilarities</code>,{' '}
+        <code className="text-sm bg-gray-100 px-1 rounded">calculateEVS</code>, and{' '}
+        <code className="text-sm bg-gray-100 px-1 rounded">computeGroundingScore</code>. There
+        are no hand-typed scores on this page.
       </p>
 
-      <hr className="my-6 border-gray-300" />
+      <p className="mb-4">
+        <strong>Conclusion:</strong> &ldquo;Solar energy is cost-competitive with fossil
+        fuels&rdquo;
+      </p>
 
-      <h2 className="text-2xl font-bold mb-3">Where They Diverge</h2>
+      <h3 className="text-xl font-bold mb-2">State 1: Both arguments healthy</h3>
 
-      <div className="overflow-x-auto mb-6">
-        <table className="w-full border-collapse border border-gray-300 text-sm">
+      <table className="w-full border-collapse mb-4">
+        <thead>
+          <tr>
+            <Th>Argument (reason to agree)</Th>
+            <Th>Truth V</Th>
+            <Th>Linkage L</Th>
+            <Th>Importance</Th>
+            <Th>Uniqueness U</Th>
+            <Th>Impact</Th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <Td>
+              <strong>A:</strong> &ldquo;Solar costs decreased 90%&rdquo; — first statement of
+              the point
+            </Td>
+            <Td mono>{A.truth.toFixed(2)}</Td>
+            <Td mono>{A.linkage.toFixed(2)}</Td>
+            <Td mono>{A.importance.toFixed(2)}</Td>
+            <Td mono>{uniquenessA.toFixed(2)}</Td>
+            <Td mono><strong>+{impactA.toFixed(1)}</strong></Td>
+          </tr>
+          <tr>
+            <Td>
+              <strong>B:</strong> &ldquo;Installation is cheaper&rdquo; — {Math.round(B.similarityToA * 100)}%
+              overlap with A, so uniqueness = 1 &minus; {B.similarityToA.toFixed(1)}
+            </Td>
+            <Td mono>{B.truth.toFixed(2)}</Td>
+            <Td mono>{B.linkage.toFixed(2)}</Td>
+            <Td mono>{B.importance.toFixed(2)}</Td>
+            <Td mono>{uniquenessB.toFixed(2)}</Td>
+            <Td mono><strong>+{impactB.toFixed(1)}</strong></Td>
+          </tr>
+          <tr>
+            <Td><strong>Conclusion total</strong> (Σ of signed impacts)</Td>
+            <Td>{null}</Td>
+            <Td>{null}</Td>
+            <Td>{null}</Td>
+            <Td>{null}</Td>
+            <Td mono><strong>+{totalBefore.toFixed(1)}</strong></Td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p className="mb-6 text-sm text-gray-600">
+        Impact = truth &times; |linkage| &times; importance &times; uniqueness &times; 100,
+        signed by side and stored to one decimal — exactly what the propagation engine writes
+        to <code className="bg-gray-100 px-1 rounded">Argument.impactScore</code>. B&apos;s
+        redundancy discount means restating A&apos;s point contributes {uniquenessB.toFixed(1)}
+        &times; its weight, not double credit.
+      </p>
+
+      <h3 className="text-xl font-bold mb-2">The evidence under Argument A</h3>
+
+      <table className="w-full border-collapse mb-4">
+        <thead>
+          <tr>
+            <Th>Source</Th>
+            <Th>Tier</Th>
+            <Th>ESIW</Th>
+            <Th>ERQ</Th>
+            <Th>ECRS</Th>
+            <Th>ERP</Th>
+            <Th>EVS</Th>
+            <Th>Evidence impact</Th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <Td>Peer-reviewed cost study (healthy)</Td>
+            <Td mono>T1</Td>
+            <Td mono>{getEvidenceTypeWeight('T1').toFixed(2)}</Td>
+            <Td mono>3</Td>
+            <Td mono>0.90</Td>
+            <Td mono>1.00</Td>
+            <Td mono>{evsBefore.toFixed(4)}</Td>
+            <Td mono>{evidenceImpactBefore.toFixed(2)}</Td>
+          </tr>
+          <tr>
+            <Td>Same study after retraction (data manipulation; replications fail)</Td>
+            <Td mono>T0</Td>
+            <Td mono>{getEvidenceTypeWeight('T0').toFixed(2)}</Td>
+            <Td mono>3</Td>
+            <Td mono>0.90</Td>
+            <Td mono>0.25</Td>
+            <Td mono>{evsAfter.toFixed(4)}</Td>
+            <Td mono>{evidenceImpactAfter.toFixed(2)}</Td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p className="mb-6 text-sm text-gray-600">
+        EVS = ESIW &times; log&#8322;(ERQ + 1) &times; ECRS &times; ERP; evidence impact = EVS
+        &times; linkage &times; 10. The tier is a classification input the community can
+        correct (with a mandatory reason, on a ledger); EVS and impact are engine outputs the
+        API rejects if submitted by hand.
+      </p>
+
+      <h3 className="text-xl font-bold mb-2">State 2: The retraction cascade</h3>
+
+      <blockquote className="border-l-4 border-blue-700 bg-blue-50 px-4 py-3 mb-4">
+        <strong>The power of ReasonRank:</strong> when the study is reclassified T1 &rarr; T0,
+        Argument A&apos;s child belief has nothing left under it — its tree score collapses to
+        0, and the engine recomputes the edge: impact +{impactA.toFixed(1)} &rarr;{' '}
+        {impactAAfter.toFixed(1)}. The conclusion falls from{' '}
+        <strong>+{totalBefore.toFixed(1)}</strong> to <strong>+{totalAfter.toFixed(1)}</strong>{' '}
+        in the same propagation pass, with a score event naming the retraction as the trigger.
+        No manual cleanup, no persistent myth — this is the zombie-argument kill switch.
+      </blockquote>
+
+      <h3 className="text-xl font-bold mb-2">Evidence Grounding: the ranking column</h3>
+
+      <p className="mb-3">
+        Alongside truth, the engine computes whether each node&apos;s tree bottoms out in
+        evidence at all — grounding = raw / (raw + 1), where raw sums tier-weighted evidence
+        plus linkage-weighted child grounding. This, not engagement, is what{' '}
+        <Link href="/beliefs?sort=grounding" className="text-blue-700 hover:underline">
+          ranks the belief index
+        </Link>.
+      </p>
+
+      <table className="w-full border-collapse mb-4">
+        <thead>
+          <tr>
+            <Th>Node</Th>
+            <Th>Grounding before</Th>
+            <Th>Grounding after retraction</Th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <Td>&ldquo;Solar costs decreased 90%&rdquo; (Argument A&apos;s claim)</Td>
+            <Td><GroundingChip score={groundChildABefore} /></Td>
+            <Td><GroundingChip score={groundChildAAfter} /></Td>
+          </tr>
+          <tr>
+            <Td>&ldquo;Installation is cheaper&rdquo; (Argument B&apos;s claim — no sources of its own)</Td>
+            <Td><GroundingChip score={groundChildB} /></Td>
+            <Td><GroundingChip score={groundChildB} /></Td>
+          </tr>
+          <tr>
+            <Td><strong>The conclusion</strong></Td>
+            <Td><GroundingChip score={groundConclusionBefore} /></Td>
+            <Td><GroundingChip score={groundConclusionAfter} /></Td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p className="mb-8 text-sm text-gray-600">
+        Note what the bands say: B survived the cascade, but it is <em>unfounded</em> — it has
+        no evidence of its own, only phrasing. An engagement feed would rank it by how
+        shareable it sounds; the evidence-based ranking keeps it at the bottom until someone
+        links a source.
+      </p>
+
+      <hr className="my-8 border-gray-300" />
+
+      {/* ── Every score in one place ─────────────────────────────── */}
+      <h2 className="text-2xl font-bold mb-3">Every Score the System Needs</h2>
+
+      <p className="mb-4">
+        The complete inventory behind the example above — what each score measures, its range,
+        the engine function that computes it, and where it is stored. Classification inputs
+        (tiers, similarity votes) are community-correctable; every score below is
+        engine-computed and audit-locked.
+      </p>
+
+      <div className="overflow-x-auto mb-8">
+        <table className="w-full border-collapse text-sm">
           <thead>
-            <tr className="bg-gray-100">
-              <th className="border border-gray-300 px-3 py-2 text-left">Property</th>
-              <th className="border border-gray-300 px-3 py-2 text-left">PageRank</th>
-              <th className="border border-gray-300 px-3 py-2 text-left">ReasonRank</th>
+            <tr>
+              <Th>Score</Th>
+              <Th>Range</Th>
+              <Th>Computed by</Th>
+              <Th>Stored at</Th>
+              <Th>Explainer</Th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td className="border border-gray-300 px-3 py-2 font-semibold">Edge polarity</td>
-              <td className="border border-gray-300 px-3 py-2">
-                One channel: a link is a vote &ldquo;for&rdquo; the linked page. There is no
-                way to link to a page in opposition.
-              </td>
-              <td className="border border-gray-300 px-3 py-2">
-                Two channels: every connection is explicitly &ldquo;agree&rdquo; or
-                &ldquo;disagree&rdquo;. Pro and con sums are tracked separately and combined.
-              </td>
+              <Td>Truth (V) — net tree score</Td>
+              <Td mono>0–1</Td>
+              <Td mono>scoreProtocolBelief / computeBeliefScores</Td>
+              <Td mono>Belief.positivity</Td>
+              <Td><Link href="/algorithms/truth-scores" className="text-blue-700 hover:underline">Truth Scores</Link></Td>
             </tr>
             <tr>
-              <td className="border border-gray-300 px-3 py-2 font-semibold">Edge weighting</td>
-              <td className="border border-gray-300 px-3 py-2">
-                One implicit weight: <code className="bg-white px-1 rounded">1 / C(T)</code>{' '}
-                &mdash; one over the source page&apos;s outbound link count.
-              </td>
-              <td className="border border-gray-300 px-3 py-2">
-                Four explicit weights: linkage, importance, uniqueness, and (for media)
-                tier. Each multiplies into rawImpact.
-              </td>
+              <Td>Linkage (L) — relevance of an edge</Td>
+              <Td mono>&minus;1–1</Td>
+              <Td mono>calculateLinkageFromArguments</Td>
+              <Td mono>Argument.linkageScore</Td>
+              <Td><Link href="/algorithms/linkage-scores" className="text-blue-700 hover:underline">Linkage Scores</Link></Td>
             </tr>
             <tr>
-              <td className="border border-gray-300 px-3 py-2 font-semibold">Teleportation term</td>
-              <td className="border border-gray-300 px-3 py-2">
-                Uniform across all nodes: <code className="bg-white px-1 rounded">
-                  (1 − d)/N
-                </code>
-                . Models random teleport.
-              </td>
-              <td className="border border-gray-300 px-3 py-2">
-                Per-node base truth: <code className="bg-white px-1 rounded">
-                  (1 − d) × baseTruth
-                </code>
-                . Models the argument&apos;s standalone plausibility, independent of
-                sub-arguments.
-              </td>
+              <Td>Importance — how much the point matters</Td>
+              <Td mono>0–1</Td>
+              <Td mono>deriveImportanceFromBeliefScore</Td>
+              <Td mono>Argument.importanceScore</Td>
+              <Td><Link href="/algorithms/importance-score" className="text-blue-700 hover:underline">Importance Score</Link></Td>
             </tr>
             <tr>
-              <td className="border border-gray-300 px-3 py-2 font-semibold">Spam resistance</td>
-              <td className="border border-gray-300 px-3 py-2">
-                Vulnerable to link farms; defended via heuristics layered on top of the
-                algorithm.
-              </td>
-              <td className="border border-gray-300 px-3 py-2">
-                Defended at the algorithm level: linkage and importance gate every
-                contribution, uniqueness deflates repetition, fallacy penalties zero out
-                broken arguments.
-              </td>
+              <Td>Uniqueness (U) — redundancy discount</Td>
+              <Td mono>0–1</Td>
+              <Td mono>uniquenessFromSimilarities</Td>
+              <Td mono>Argument.uniquenessScore</Td>
+              <Td><Link href="/algorithms/unique-scores" className="text-blue-700 hover:underline">Uniqueness</Link></Td>
             </tr>
             <tr>
-              <td className="border border-gray-300 px-3 py-2 font-semibold">What &ldquo;wins&rdquo;</td>
-              <td className="border border-gray-300 px-3 py-2">
-                Pages with many high-quality inbound links rise. The semantics of the link is
-                ignored.
-              </td>
-              <td className="border border-gray-300 px-3 py-2">
-                Arguments whose sub-tree of high-quality, on-topic, important supporters
-                outweighs their opponents rise. Semantics of every edge matters.
-              </td>
+              <Td>Impact — signed contribution of an edge</Td>
+              <Td mono>&minus;100–100</Td>
+              <Td mono>computeArgumentImpactScore</Td>
+              <Td mono>Argument.impactScore</Td>
+              <Td><Link href="/algorithms/reason-rank" className="text-blue-700 hover:underline">ReasonRank</Link></Td>
             </tr>
             <tr>
-              <td className="border border-gray-300 px-3 py-2 font-semibold">Truth interpretation</td>
-              <td className="border border-gray-300 px-3 py-2">
-                The score is &ldquo;authority&rdquo; or &ldquo;importance in the link graph&rdquo; &mdash;
-                says nothing about whether the page&apos;s content is true.
-              </td>
-              <td className="border border-gray-300 px-3 py-2">
-                The score is the probability the claim is true given the structured pro/con
-                debate beneath it. Combined with{' '}
-                <Link href="/algorithms/truth-scores" className="text-blue-700 hover:underline">
-                  Logical Validity
-                </Link>{' '}
-                and{' '}
-                <Link href="/algorithms/verification" className="text-blue-700 hover:underline">
-                  Verification
-                </Link>
-                , it directly attempts to measure truth.
-              </td>
+              <Td>Evidence Verification Score (EVS)</Td>
+              <Td mono>&ge;0</Td>
+              <Td mono>calculateEVS</Td>
+              <Td mono>Evidence.evsScore</Td>
+              <Td><Link href="/algorithms/evidence-scores" className="text-blue-700 hover:underline">Evidence Scores</Link></Td>
+            </tr>
+            <tr>
+              <Td>Evidence impact — a source&apos;s pull on its conclusion</Td>
+              <Td mono>0–100</Td>
+              <Td mono>computeEvidenceImpactScore</Td>
+              <Td mono>Evidence.impactScore</Td>
+              <Td><Link href="/algorithms/evidence-scores" className="text-blue-700 hover:underline">Evidence Scores</Link></Td>
+            </tr>
+            <tr>
+              <Td>Evidence Grounding — bottoms out in evidence?</Td>
+              <Td mono>0–1</Td>
+              <Td mono>computeGroundingScore</Td>
+              <Td mono>Belief.groundingScore</Td>
+              <Td><Link href="/beliefs?sort=grounding" className="text-blue-700 hover:underline">Live ranking</Link></Td>
+            </tr>
+            <tr>
+              <Td>Confidence Stability — settled under scrutiny?</Td>
+              <Td mono>0–1</Td>
+              <Td mono>calculateConfidenceStabilityScore</Td>
+              <Td mono>Belief.stabilityScore</Td>
+              <Td><Link href="/algorithms/reason-rank" className="text-blue-700 hover:underline">ReasonRank</Link></Td>
+            </tr>
+            <tr>
+              <Td>Claim Strength — burden of proof scaler</Td>
+              <Td mono>0–1</Td>
+              <Td mono>applyStrengthPenalty</Td>
+              <Td mono>Belief.claimStrength</Td>
+              <Td><Link href="/algorithms/strong-to-weak" className="text-blue-700 hover:underline">Strong to Weak</Link></Td>
+            </tr>
+            <tr>
+              <Td>Similarity — same claim, different words</Td>
+              <Td mono>0–1</Td>
+              <Td mono>mechanicalSimilarity + community vote</Td>
+              <Td mono>EquivalenceCandidate.similarity</Td>
+              <Td><Link href="/algorithms/combine-similar-beliefs" className="text-blue-700 hover:underline">Combine Similar Beliefs</Link></Td>
+            </tr>
+            <tr>
+              <Td>Caller credibility — vote weight from track record</Td>
+              <Td mono>0.3–1.4</Td>
+              <Td mono>callerCredibility (accuracy &times; side balance)</Td>
+              <Td mono>FallacyClaimVote.weight</Td>
+              <Td><Link href="/algorithms/fallacy-detection" className="text-blue-700 hover:underline">Fallacy Detection</Link></Td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <hr className="my-6 border-gray-300" />
+      {/* ── Technical integration ────────────────────────────────── */}
+      <h2 className="text-2xl font-bold mb-3">Technical Integration</h2>
 
-      <h2 className="text-2xl font-bold mb-3">Why the Differences Matter</h2>
-
-      <p className="mb-3">
-        The single-channel link model is exactly right for the web: a link is a citation, an
-        endorsement, a thread the original author found worth following. Negative citations are
-        rare and noisy; treating every link as positive worked well for PageRank because the
-        underlying medium roughly behaves that way.
-      </p>
-
-      <p className="mb-3">
-        Argument graphs do not behave that way. Half the relationships in a debate are
-        oppositions. Forcing them through a single-channel model would either silence the con
-        side entirely (rank everything as if everyone agreed) or pretend disagreement is
-        endorsement (count any reference as a vote for the source). Both are wrong. The
-        two-channel model with explicit subtraction is the minimum fix.
-      </p>
-
-      <p className="mb-4">
-        The four weight multipliers solve the parallel problem on the magnitude side. PageRank
-        treats every link as carrying the same weight, modulated only by the source page&apos;s
-        outbound count. An argument graph is full of edges whose magnitudes legitimately vary by
-        orders of magnitude &mdash; a peripheral citation versus a load-bearing premise. The
-        product of linkage, importance, uniqueness, and tier captures that range explicitly.
-      </p>
-
-      <hr className="my-6 border-gray-300" />
-
-      <h2 className="text-2xl font-bold mb-3">What ReasonRank Inherits Unchanged</h2>
-
-      <ul className="list-disc list-outside ml-6 mb-4 space-y-2">
+      <ul className="list-disc pl-6 mb-8 space-y-2">
         <li>
-          <strong>Bottom-up recursion.</strong> A node&apos;s score is fully determined by its
-          immediate children &mdash; no need to look at distant ancestors. This is what makes
-          incremental updates feasible: if a deep premise changes, its ancestors recompute
-          along the affected path without rescanning the whole graph.
+          <strong>Linkage propagation:</strong> scores flow through the whole graph. Truth and
+          grounding update together, from the same trigger: link a new source and every
+          ancestor rises; retract one and everything resting on it falls.
         </li>
         <li>
-          <strong>Damping factor 0.85.</strong> Same value PageRank settled on after empirical
-          tuning, used here for the same reason: 15% from the node&apos;s own intrinsic signal
-          gives a stable anchor that prevents pathological cycles from dominating the
-          fixed-point.
+          <strong>Evidence grounding:</strong> the walk is recursive, attenuates with distance
+          from the data, treats citation rings as groundless, and saturates — redundant
+          sourcing cannot buy certainty. Grounding, not engagement, is the ranking input.
         </li>
         <li>
-          <strong>Probability interpretation.</strong> Both algorithms produce a value in
-          [0, 1] that represents the &ldquo;probability that a random walker following the
-          graph lands on this node.&rdquo; In ReasonRank the walker follows pro arguments to
-          accumulate support and con arguments to accumulate opposition; the score is the share
-          of the walk that supports.
+          <strong>
+            <Link href="/algorithms/objective-criteria" className="text-blue-700 hover:underline">
+              Objective criteria
+            </Link>
+            :
+          </strong>{' '}
+          measurable standards for evaluation, defined per category before the fight starts.
         </li>
         <li>
-          <strong>No depth penalty.</strong> The recursion treats every level the same. A
-          high-quality deep argument is not penalized for being deep; it just has to clear the
-          quality bar at every level on the way up.
+          <strong>
+            <Link href="/algorithms/fallacy-detection" className="text-blue-700 hover:underline">
+              Bias detection
+            </Link>
+            :
+          </strong>{' '}
+          contributor track records combine accuracy with side balance into a bounded, fully
+          visible multiplier — it scales the weight of a contributor&apos;s evaluations, never
+          the validity of an argument itself.
         </li>
       </ul>
 
-      <hr className="my-6 border-gray-300" />
-
-      <h2 className="text-2xl font-bold mb-3">A Worked Mapping</h2>
-
-      <p className="mb-3">
-        Read this as the same equation rewritten in two domains.
+      <p className="mb-8">
+        See{' '}
+        <Link href="/how-it-works" className="text-blue-700 hover:underline">
+          How It Works
+        </Link>{' '}
+        for the engine end to end, or{' '}
+        <Link href="/contact" className="text-blue-700 hover:underline">
+          get involved
+        </Link>
+        .
       </p>
-
-      <div className="overflow-x-auto mb-4">
-        <table className="w-full border-collapse border border-gray-300 text-sm">
-          <thead>
-            <tr className="bg-gray-100">
-              <th className="border border-gray-300 px-3 py-2 text-left">PageRank concept</th>
-              <th className="border border-gray-300 px-3 py-2 text-left">ReasonRank analog</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td className="border border-gray-300 px-3 py-2">Page</td>
-              <td className="border border-gray-300 px-3 py-2">Argument or belief</td>
-            </tr>
-            <tr>
-              <td className="border border-gray-300 px-3 py-2">Inbound link</td>
-              <td className="border border-gray-300 px-3 py-2">Sub-argument (pro or con)</td>
-            </tr>
-            <tr>
-              <td className="border border-gray-300 px-3 py-2">Outbound link count C(T)</td>
-              <td className="border border-gray-300 px-3 py-2">numSubArgs (used to normalize)</td>
-            </tr>
-            <tr>
-              <td className="border border-gray-300 px-3 py-2">Random teleport (1 − d)/N</td>
-              <td className="border border-gray-300 px-3 py-2">(1 − d) × baseTruth</td>
-            </tr>
-            <tr>
-              <td className="border border-gray-300 px-3 py-2">Link weight 1 / C(T)</td>
-              <td className="border border-gray-300 px-3 py-2">linkage × importance × uniqueness</td>
-            </tr>
-            <tr>
-              <td className="border border-gray-300 px-3 py-2">PR(T) — page&apos;s rank</td>
-              <td className="border border-gray-300 px-3 py-2">RR(child) × side</td>
-            </tr>
-            <tr>
-              <td className="border border-gray-300 px-3 py-2">Σ over inbound links</td>
-              <td className="border border-gray-300 px-3 py-2">proSubRank − conSubRank</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <p className="mb-4 text-sm text-gray-600">
-        The shape is identical. The semantics of every term are different, because what is being
-        ranked is different. A web page is good when many pages link to it; an argument is good
-        when many strong, on-topic, important supporters outweigh strong, on-topic, important
-        challengers. Same recursion, different domain, different content in every multiplier.
-      </p>
-
-      <hr className="my-6 border-gray-300" />
-
-      <h2 className="text-2xl font-bold mb-3">The Architectural Consequence</h2>
-
-      <p className="mb-4">
-        PageRank made information searchable. ReasonRank is an attempt to make argument
-        searchable in the same sense &mdash; not just &ldquo;which page&apos;s authority is
-        highest&rdquo; but &ldquo;which claim&apos;s evidence is strongest, with the math
-        visible and challengeable.&rdquo; That is the gap PageRank cannot fill on its own and
-        the reason a different scoring algorithm is needed for a different problem.
-      </p>
-
-      <hr className="my-6 border-gray-300" />
-
-      <div className="bg-[#eef5ff] border-l-4 border-[#3366cc] px-4 py-4 rounded-r">
-        <p className="font-bold mb-2">Related pages:</p>
-        <ul className="list-disc list-inside space-y-1 text-sm">
-          <li>
-            <Link href="/algorithms/reason-rank" className="text-blue-700 hover:underline">
-              ReasonRank
-            </Link>{' '}
-            &mdash; the umbrella algorithm and how it composes the other scores
-          </li>
-          <li>
-            <Link href="/algorithms/sub-argument-aggregation" className="text-blue-700 hover:underline">
-              Sub-Argument Aggregation
-            </Link>{' '}
-            &mdash; the recursion in detail, with the full edge formula
-          </li>
-          <li>
-            <Link href="/algorithms/strong-to-weak" className="text-blue-700 hover:underline">
-              Strong-to-Weak Spectrum
-            </Link>{' '}
-            &mdash; the second coordinate axis ReasonRank uses that PageRank has no analog for
-          </li>
-          <li>
-            <Link href="/algorithms" className="text-blue-700 hover:underline">
-              Full Algorithms index
-            </Link>
-          </li>
-        </ul>
-      </div>
     </main>
   )
 }

@@ -1,0 +1,25 @@
+DRIVE FILE: automate conflict resolution.html 1uKeGhLrSYV_ol8x_vQrbaL-ONbgH4wlP 2026-03-12T03:31:45Z
+(Text as returned by read_file_content, tags stripped. An older copy, Drive 1OKAfBn1UoE4CmoQzfVOW7VK04jr8ZLQn dated 2025-12-26, was not used. The reader's text ends inside the Similar Beliefs table.)
+
+Belief: Automating Conflict Resolution: A Smarter Way to Solve Big Problems
+Topic: evidence > foundational assumptions   Topic IDs: Dewey: [Number]   Belief Positivity Towards Topic: [Scale -100% to +100%]
+
+Top Scoring Reasons to Agree (Argument Score, Linkage Score, Impact all blank):
+- Separate People from the Problem Focus on the issue, not the person making the argument.
+- Focus on Interests, Not Positions Surface the underlying motivations behind stated positions.
+- Insist on Objective Criteria Evaluate proposals against standards both parties accept before the debate begins.
+- Invent Options for Mutual Gain Explore the solution space before selecting a winner.
+- Develop Your BATNA Know your Best Alternative to a Negotiated Agreement before you negotiate.
+Total Pro: (blank)
+
+Top Scoring Reasons to Disagree (all scores blank):
+- Online debate collapses the two. Who says something determines how it's received. Charismatic speakers win over quiet ones regardless of argument quality. Ad hominem is the default move when logic runs out.
+- Positional bargaining locks both sides into defending a stated stance rather than solving the underlying problem. Two people can share the same fundamental interest (say, a stable economy) and fight bitterly over positions (tariffs vs. free trade) without ever noticing the shared ground.
+- Without agreed standards, whoever controls the framing wins. Goalposts move. "Success" gets redefined after the fact. Arguments about Iraq in 2003 and arguments about Iraq in 2008 used completely different metrics of success, making it impossible to evaluate whether the original case held up.
+- Most debates present two options and declare a winner. This misses most of the actual solution space. Fisher and Ury documented repeatedly that the best negotiated outcomes weren't on the table at the start -- they emerged from creative exploration once shared interests were visible.
+- Without a clear BATNA, negotiators either accept worse deals than they should (because they don't know what they're giving up) or reject better deals than they should (because they overestimate their alternatives). Most public policy debates proceed with no clear accounting of what the status quo actually costs.
+Total Con: (blank)
+
+The rest is the blank belief template, the same as 01-cost-benefit-analysis.txt in this folder (Evidence, Objective
+Criteria, Core Values Conflict, Conflict Resolution Framework, Best Compromise or Solution / Obstacles, Biases, Media
+Resources, General to Specific, Similar Beliefs), every cell empty or holding the template prompts.

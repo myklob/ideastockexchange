@@ -1,0 +1,67 @@
+name: Check the app
+
+# The static site has had its own checks since October (check.yml), but the Next.js app has had none, so
+# every gate on the belief page, the scoring engines and the 689 unit tests has been a thing somebody had
+# to remember to run locally. This is those gates, run on the pull request. It deploys nothing.
+#
+# The order matters: `prisma generate` comes before the typecheck. The generated client is gitignored at
+# src/generated/prisma, so a checkout without it fails the typecheck on every `@/generated/prisma/client`
+# import, which looks like a code problem and is not. A schema change in the same pull request needs the
+# client regenerated against it before tsc can see the new fields at all.
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'prisma/**'
+      - 'scripts/**'
+      - 'examples/ise-zoning/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tsconfig.json'
+      - 'vitest.config.ts'
+      - 'eslint.config.mjs'
+      - 'next.config.ts'
+      - 'prisma.config.ts'
+      - '.github/workflows/app-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      # postinstall already runs set-prisma-provider.mjs and prisma generate; the explicit step below is
+      # what the checks actually depend on, so it stays even though install usually covers it.
+      - run: npm ci
+
+      - name: Generate the Prisma client
+        run: npm run db:generate
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Lint
+        run: npm run lint
+
+      # The integration test under tests/integration builds its own temporary SQLite database and tears it
+      # down, so no DATABASE_URL and no seeded database are needed here.
+      - name: Run the test suite
+        run: npm test
+
+      # The suite above holds the TypeScript page/edge engine to its pinned numbers. This runs the Python
+      # reference those numbers were transcribed from and holds the pins to it, so neither side can move alone.
+      - name: Check the page/edge reference and its pinned numbers agree
+        run: python3 examples/ise-zoning/check_contract.py

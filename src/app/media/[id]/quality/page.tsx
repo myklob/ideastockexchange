@@ -29,7 +29,7 @@ export default async function MediaQualityPage({ params }: MediaQualityPageProps
   return (
     <div className="min-h-screen bg-white">
       {/* Navigation */}
-      <nav className="bg-white border-b border-[var(--border)] sticky top-0 z-50">
+      <nav className="bg-white border-b border-[var(--border)]">
         <div className="max-w-[960px] mx-auto px-4 py-3 flex items-center gap-3">
           <Link href="/" className="text-lg font-bold text-[var(--foreground)]">ISE</Link>
           <span className="text-[var(--muted-foreground)]">/</span>
@@ -81,9 +81,9 @@ export default async function MediaQualityPage({ params }: MediaQualityPageProps
             </h2>
             <p className="text-sm text-[var(--muted-foreground)] mb-4">
               Each reason is itself a belief with its own ISE page. Scoring is recursive based on{' '}
-              <Link href="/truth" className="text-[var(--accent)] hover:underline">truth</Link>,{' '}
-              <Link href="/Linkage%20Scores" className="text-[var(--accent)] hover:underline">linkage</Link>, and{' '}
-              <Link href="/Importance%20Score" className="text-[var(--accent)] hover:underline">importance</Link>.
+              <Link href="/algorithms/truth-scores" className="text-[var(--accent)] hover:underline">truth</Link>,{' '}
+              <Link href="/algorithms/linkage-scores" className="text-[var(--accent)] hover:underline">linkage</Link>, and{' '}
+              <Link href="/algorithms/importance-score" className="text-[var(--accent)] hover:underline">importance</Link>.
             </p>
 
             {/* Pro quality */}

@@ -1,0 +1,24 @@
+DRIVE FILE: Obstacles to Resolution.html 1lwZt6uuGkEo05DRwFQKLCovBCOEZQP-V 2026-03-12T02:51:11Z
+(Text as returned by read_file_content, tags stripped. An older copy, Drive 15sdjkggbvWb8ddj_GKPE6aMk_0GOJURq dated 2025-12-26, was not used. Page-specific lines verbatim; the unfilled topic template boilerplate is described below.)
+
+Home > Topics > Conflict Resolution > interests > Compromise > Obstacles to Resolution
+Topic: Obstacles to Resolution
+Definition: Before any conflict can be solved, the ISE asks one simple question:
+Scope: [What is included in this topic vs. what belongs in related topics].
+Topic Metrics: Importance: 0-100 | Evidence Depth: Med | Controversy Rating: 0-100
+
+Spectrum 1: The Debate Landscape (Negative <-> Positive)
+-100% (Strongly Oppose): Conflict Resolution / Compromise | [Primary reason] | [-XX]
+-50% (Skeptical): Interests | [Primary reason] | [-XX]
+0% (Neutral/Nuanced): Values | [Primary reason] | [0]
++50% (Supportive): Assumptions | [Primary reason] | [+XX]
++100% (Strongly Support): Reasons | [Primary reason] | [+XX]
+
+The rest is the unfilled topic template (Spectrum 2 Claim Magnitude with Weak 20% / Moderate 50% / Strong 80% /
+Extreme 100% examples generated from the title, e.g. "Obstacles to Resolution has some advantages, though it has real
+flaws that need addressing."; Spectrum 3 Civic Engagement Level 1 to 4; Foundational Assumptions; Spectrum 4 The
+Abstraction Ladder; Core Values Conflict (Advertised / Critics say the actual motivation is); Common Ground and
+Compromise (What Both Sides Might Agree On: Shared value or goal, Shared concern, Common enemy or problem; Possible
+Compromise Positions: Solution addressing both sides' concerns, Incremental approach, Pilot program or experiment); The
+Evidence Ledger; Best Objective Criteria; Best Media and Resources; Related Topics; Contribute). The definition stops
+after "asks one simple question:" and never states the question.

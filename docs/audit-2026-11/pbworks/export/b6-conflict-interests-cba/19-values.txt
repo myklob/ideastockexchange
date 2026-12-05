@@ -1,0 +1,23 @@
+DRIVE FILE: Values.html 1GJx7q1zXappn8D64MoZFMTUP4FZ9kmtq 2026-03-12T02:51:22Z
+(Text as returned by read_file_content, tags stripped. An older copy, "values.html" Drive 17lT6PPP0ed4gNxrhz0YRTiNZbi46Bzr5 dated 2025-12-26, was not used. Page-specific lines verbatim; unfilled topic template boilerplate described below.)
+
+Home > Topics > Values > Affirming America's Culture and Values
+Topic: Affirming America's Culture and Values
+Definition: Affirming America's Culture and Values: American values are at the heart of America's historic rise to world leadership. These include, among others, respect for hard work, sacrifice, civility, love of family respect for life, education and love of freedom. To remain a superpower in the world we mus
+Scope: [What is included in this topic vs. what belongs in related topics].
+Topic Metrics: Importance: 0-100 | Evidence Depth: Med | Controversy Rating: 0-100
+
+Spectrum 1: The Debate Landscape (Negative <-> Positive)
+-100%: Governor Romney, UPI, February 26, 2005 | [Primary reason] | [-XX]
+-50%: Governor Romney, Union Leader, March 19, 2006 | [Primary reason] | [-XX]
+0%: "Last year the Massachusetts Supreme Judicial Court struck a blow against the family ... Its ruling meant that our society is supposed to be indifferent about whether children have a mother and a father." | [Primary reason] | [0]
++50%: Governor Romney, Boston Globe, May 18, 2006 | [Primary reason] | [+XX]
++100%: "I am pro-life. I believe that abortion is the wrong choice except in cases of incest, rape, and to save the life of the mother. ... the states, through the democratic process, should determine their own abortion laws and not have them dictated by judicial mandate." | [Primary reason] | [+XX]
+
+The rest is the unfilled topic template, the same as 15-obstacles-to-resolution.txt and
+17-brainstorming-interests-for-policy-debates.txt in this folder (Spectrum 2 Claim Magnitude with title-generated
+examples; Spectrum 3 Civic Engagement Level 1 to 4 and a "Core Values Framework" link to American values; Foundational
+Assumptions; Spectrum 4 Abstraction Ladder; Core Values Conflict: "Values Supporting This Topic" / "Values Opposing This
+Topic", each "Advertised:" and "Critics say the actual motivation is:"; Common Ground and Compromise; The Evidence Ledger;
+Best Objective Criteria; Best Media and Resources; Related Topics with placeholder links; Contribute). The Spectrum 1 rows
+are a candidate's quotes, not positions on the topic, and none is scored.

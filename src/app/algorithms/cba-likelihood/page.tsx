@@ -240,8 +240,8 @@ const ev = calculateExpectedValue(predictedImpact, activeLikelihood)`}
             &mdash; the underlying argument-scoring algorithm
           </li>
           <li>
-            <Link href="/algorithms/sub-argument-aggregation" className="text-blue-700 hover:underline">
-              Sub-Argument Aggregation
+            <Link href="/how-it-works" className="text-blue-700 hover:underline">
+              How sub-argument scores feed upward
             </Link>{' '}
             &mdash; how rawImpact is computed for each argument feeding into pro_total / con_total
           </li>

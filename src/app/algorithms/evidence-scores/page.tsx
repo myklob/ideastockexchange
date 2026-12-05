@@ -4,293 +4,193 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Evidence Scores — Idea Stock Exchange',
   description:
-    'The Evidence Verification Score (EVS) combines source independence, replication count, conclusion relevance, and replication consistency into a single per-evidence weight. Backed by the T1–T4 tier system.',
+    'How the Evidence Verification Score (EVS) weighs source tier, replication, and relevance — and why evidence is not an argument.',
 }
 
-const tiers = [
-  {
-    tier: 'T1',
-    weight: '1.00',
-    color: '#16a34a',
-    label: 'Peer-reviewed / Official',
-    examples: 'Cochrane reviews, government statistical releases, registered clinical trials',
-  },
-  {
-    tier: 'T2',
-    weight: '0.75',
-    color: '#65a30d',
-    label: 'Expert / Institutional',
-    examples: 'Investigative journalism, think-tank reports, working papers',
-  },
-  {
-    tier: 'T3',
-    weight: '0.50',
-    color: '#ca8a04',
-    label: 'Journalism / Surveys',
-    examples: 'Standard news reporting, polling, industry surveys',
-  },
-  {
-    tier: 'T4',
-    weight: '0.25',
-    color: '#dc2626',
-    label: 'Opinion / Anecdote',
-    examples: 'Op-eds, podcasts, blog posts, social-media threads',
-  },
-]
+const container = 'max-w-[960px] mx-auto px-4 py-8 leading-7 text-[#333]'
 
 function Breadcrumb() {
   return (
     <p className="text-right text-sm italic text-gray-600 mb-6">
       <Link href="/" className="text-blue-700 hover:underline">Home</Link>
       {' > '}
-      <Link href="/algorithms" className="text-blue-700 hover:underline">Algorithms &amp; Scores</Link>
+      <Link href="/algorithms" className="text-blue-700 hover:underline">Algorithms</Link>
       {' > '}
       <strong>Evidence Scores</strong>
     </p>
   )
 }
 
-function FormulaBox({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="bg-gray-100 border border-gray-300 px-4 py-3 font-mono text-base my-4 rounded text-center">
-      {children}
-    </div>
-  )
-}
+const TH = 'border border-gray-300 px-3 py-2 text-left font-semibold bg-gray-100'
+const TD = 'border border-gray-300 px-3 py-2 align-top'
 
 export default function EvidenceScoresPage() {
   return (
-    <main className="max-w-[900px] mx-auto px-4 py-8 text-[#222] leading-relaxed">
+    <div className={container}>
       <Breadcrumb />
-
-      <h1 className="text-3xl font-bold mb-4 leading-tight">
-        Evidence Scores: How a Source Earns Its Weight
-      </h1>
-
-      <p className="mb-3 text-[1.05rem]">
-        Not all evidence is equal. A peer-reviewed meta-analysis with five independent
-        replications carries different epistemic weight from a confident tweet, and the system
-        treats them accordingly. The Evidence Verification Score (EVS) is the single number
-        that quantifies the difference, then feeds into{' '}
-        <Link href="/algorithms/verification" className="text-blue-700 hover:underline">
-          Verification
-        </Link>{' '}
-        and the recursive{' '}
-        <Link href="/algorithms/reason-rank" className="text-blue-700 hover:underline">
-          ReasonRank
-        </Link>{' '}
-        propagation.
+      <h1 className="text-3xl font-bold mb-3">Evidence Scores (EVS)</h1>
+      <p className="text-lg text-gray-600 mb-6">
+        Evidence is data that can fail empirically. A reason that can only fail logically is an
+        argument and belongs in the tree — evidence anchors the tree to the world.
       </p>
 
-      <hr className="my-6 border-gray-300" />
-
-      <h2 className="text-2xl font-bold mb-3">The Formula</h2>
-
-      <FormulaBox>
-        EVS = ESIW &times; log<sub>2</sub>(ERQ + 1) &times; ECRS &times; ERP
-      </FormulaBox>
-
-      <ul className="list-disc list-outside ml-6 mb-4 space-y-2">
-        <li>
-          <strong>ESIW</strong> &mdash; Evidence Source Independence Weight. Tier-based weight
-          (T1 = 1.0, T4 = 0.25) reflecting the independence and methodological standards of the
-          source.
-        </li>
-        <li>
-          <strong>ERQ</strong> &mdash; Evidence Replication Quantity. Number of independent
-          replications, including the original. The logarithmic shape means the second
-          replication adds the most signal, the tenth far less.
-        </li>
-        <li>
-          <strong>ECRS</strong> &mdash; Evidence&ndash;Conclusion Relevance Score. How directly
-          the source&apos;s actual finding bears on the conclusion the page is making. A real
-          study cited for a claim it does not make will see this term collapse.
-        </li>
-        <li>
-          <strong>ERP</strong> &mdash; Evidence Replication Percentage. Among the replication
-          attempts, what fraction reproduced the original result. A null replication record
-          drops this term toward zero even when the original was high-tier.
-        </li>
-      </ul>
-
-      <p className="mb-4 text-sm text-gray-600">
-        All four terms are non-negative. EVS = 0 when any term is 0 &mdash; an irrelevant
-        source, a non-replicating finding, an unsourced anecdote with no independence weight,
-        or an evidence item with literally zero replications all collapse to zero contribution.
-      </p>
-
-      <hr className="my-6 border-gray-300" />
-
-      <h2 className="text-2xl font-bold mb-3">The Tier System (ESIW)</h2>
-
-      <div className="space-y-3 mb-6">
-        {tiers.map((t) => (
-          <div
-            key={t.tier}
-            className="border border-gray-200 rounded p-3"
-            style={{ borderLeftWidth: 4, borderLeftColor: t.color }}
-          >
-            <div className="flex items-center gap-3 mb-1">
-              <span
-                className="font-bold text-sm px-2 py-0.5 rounded text-white"
-                style={{ backgroundColor: t.color }}
-              >
-                {t.tier} &middot; {t.label}
-              </span>
-              <span className="text-sm font-mono text-gray-500">weight = {t.weight}</span>
-            </div>
-            <p className="text-sm text-gray-700">{t.examples}</p>
-          </div>
-        ))}
-      </div>
-
-      <p className="text-sm text-gray-600 italic mb-6">
-        Tiers track the institutional process behind the source &mdash; how much filtering,
-        peer review, and editorial scrutiny shaped the published claim &mdash; not the
-        political identity of the publisher. A right-leaning peer-reviewed study and a
-        left-leaning peer-reviewed study sit in the same tier; a right-leaning op-ed and a
-        left-leaning op-ed also sit in the same (much lower) tier.
-      </p>
-
-      <hr className="my-6 border-gray-300" />
-
-      <h2 className="text-2xl font-bold mb-3">Why Logarithmic Replication</h2>
-
-      <p className="mb-3">
-        Replication evidence has decisive returns at first and diminishing returns later.
-        Going from one paper to two replications dramatically increases confidence; going
-        from twenty replications to twenty-one barely registers. The shape{' '}
-        <code className="bg-gray-100 px-1 rounded">log<sub>2</sub>(ERQ + 1)</code> matches that
-        intuition exactly:
-      </p>
-
+      <h2 className="text-xl font-bold mt-8 mb-2">The inputs</h2>
       <div className="overflow-x-auto mb-4">
         <table className="w-full border-collapse border border-gray-300 text-sm">
           <thead>
-            <tr className="bg-gray-100">
-              <th className="border border-gray-300 px-3 py-2">Replications (ERQ)</th>
-              <th className="border border-gray-300 px-3 py-2">log&#8322;(ERQ + 1)</th>
-              <th className="border border-gray-300 px-3 py-2">Marginal gain</th>
+            <tr>
+              <th className={TH}>Input</th>
+              <th className={TH}>What it measures</th>
             </tr>
           </thead>
           <tbody>
-            {[
-              { erq: 0, log: 0,    gain: '–' },
-              { erq: 1, log: 1.00, gain: '+1.00' },
-              { erq: 3, log: 2.00, gain: '+1.00' },
-              { erq: 7, log: 3.00, gain: '+1.00' },
-              { erq: 15, log: 4.00, gain: '+1.00' },
-            ].map((r) => (
-              <tr key={r.erq}>
-                <td className="border border-gray-300 px-3 py-2 text-center font-mono">{r.erq}</td>
-                <td className="border border-gray-300 px-3 py-2 text-center font-mono">
-                  {r.log.toFixed(2)}
-                </td>
-                <td className="border border-gray-300 px-3 py-2 text-center font-mono">
-                  {r.gain}
-                </td>
-              </tr>
-            ))}
+            <tr>
+              <td className={TD}>Source tier weight</td>
+              <td className={TD}>
+                T1 peer-reviewed/official &gt; T2 expert/institutional &gt; T3 journalism/surveys
+                &gt; T4 opinion/anecdote. A submitter&apos;s tier is a <em>claim</em>, recorded as
+                such until verified — the two are displayed separately.
+              </td>
+            </tr>
+            <tr>
+              <td className={TD}>Replication quantity &amp; percentage</td>
+              <td className={TD}>
+                How many independent attempts exist and what share of them reproduced the finding.
+                One dramatic study is weaker than three boring confirmations.
+              </td>
+            </tr>
+            <tr>
+              <td className={TD}>Conclusion relevance</td>
+              <td className={TD}>
+                Whether the data actually bears on this belief — the evidence-side twin of the{' '}
+                <Link href="/algorithms/linkage-scores" className="text-blue-700 hover:underline">
+                  linkage score
+                </Link>
+                . A rock-solid finding about the wrong question scores near zero here.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p className="mb-4">
+        These combine into a per-item EVS in [0, 1]. On the belief page, the evidence dimension
+        is the supporting share of total EVS weight: supporting &divide; (supporting +
+        weakening).
+      </p>
+
+      <h2 className="text-xl font-bold mt-8 mb-2">Falsified evidence collapses what rests on it</h2>
+      <p className="mb-4">
+        The reasoning graph is a dependency graph, not a citation graph. In a citation graph,
+        removing a source leaves the citing page standing; here, evidence that fails —
+        retracted, falsified, misread — should pull the score of every argument anchored to it
+        down with it, and propagation carries that collapse upward through every conclusion
+        that depended on the branch.
+      </p>
+
+      <h2 className="text-xl font-bold mt-8 mb-2">Standing: what is counted, and at what weight</h2>
+      <p className="mb-4">
+        Filing a source is not the same as establishing it, so every evidence row carries a
+        standing, and the standing decides how much of the row&apos;s impact the engine counts:
+      </p>
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse text-sm my-4">
+          <thead className="bg-gray-100">
+            <tr>
+              <th className="border border-gray-300 px-3 py-2 text-left w-[18%]">Standing</th>
+              <th className="border border-gray-300 px-3 py-2 text-left w-[14%]">Counts at</th>
+              <th className="border border-gray-300 px-3 py-2 text-left">Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td className="border border-gray-300 px-3 py-2">Verified</td>
+              <td className="border border-gray-300 px-3 py-2">100%</td>
+              <td className="border border-gray-300 px-3 py-2">Checked and standing.</td>
+            </tr>
+            <tr>
+              <td className="border border-gray-300 px-3 py-2">Unverified</td>
+              <td className="border border-gray-300 px-3 py-2">50%</td>
+              <td className="border border-gray-300 px-3 py-2">
+                Filed but unchecked. New rows are born here and earn the rest.
+              </td>
+            </tr>
+            <tr>
+              <td className="border border-gray-300 px-3 py-2">Disputed</td>
+              <td className="border border-gray-300 px-3 py-2">50%</td>
+              <td className="border border-gray-300 px-3 py-2">
+                Contested on the record while the dispute is open.
+              </td>
+            </tr>
+            <tr>
+              <td className="border border-gray-300 px-3 py-2">Falsified</td>
+              <td className="border border-gray-300 px-3 py-2">0%</td>
+              <td className="border border-gray-300 px-3 py-2">
+                Retracted or refuted, and the collapse above has already propagated.
+              </td>
+            </tr>
+            <tr>
+              <td className="border border-gray-300 px-3 py-2">Unrecorded</td>
+              <td className="border border-gray-300 px-3 py-2">100%</td>
+              <td className="border border-gray-300 px-3 py-2">
+                No standing on the row at all — rows that predate the lifecycle. Counted in full,
+                which is why they carry the largest exposure below.
+              </td>
+            </tr>
           </tbody>
         </table>
       </div>
 
-      <p className="mb-4 text-sm text-gray-600">
-        Each unit of marginal gain takes roughly twice as many replications to achieve as the
-        last. The system rewards initial replication strongly; it does not reward stockpiling
-        redundant ones.
+      <h2 className="text-xl font-bold mt-8 mb-2">Retraction exposure</h2>
+      <p className="mb-4">
+        Standing per row answers &ldquo;is this one checked?&rdquo; Exposure answers the question a
+        reader actually has: <em>how much of this belief&apos;s score is not yet earned?</em> Each
+        belief page reports it under the Evidence Ledger — the points drawn from evidence that
+        rest on standing nobody has established, measured as the distance from where a row counts
+        today to the furthest it could move on standing alone.
+      </p>
+      <div className="bg-gray-100 border border-gray-300 px-4 py-3 font-mono my-4 rounded">
+        exposure(row) = |impact| &times; (how far its weight could still move)
+      </div>
+      <p className="mb-4">
+        An unverified row counted at half its impact can fall to zero or rise to full, so half of
+        it is exposed either way. A row with no standing on record is counted in full and could
+        fall to nothing, so all of it is exposed — the largest kind. Verified and falsified rows
+        are settled and expose nothing. Exposure is a magnitude, not a direction: verifying an
+        unverified supporting study <em>raises</em> the score it sits under. Above half the
+        evidence-derived score, the page says plainly that the verdict should be read as
+        provisional.
+      </p>
+      <p className="mb-4">
+        It is the evidence-side complement to{' '}
+        <Link href="/algorithms/decision-leverage" className="text-blue-700 hover:underline">
+          Decision Leverage
+        </Link>
+        : leverage ranks the arguments worth settling, exposure measures the evidence worth
+        verifying. Neither is a judgment about whether the evidence is any good — that is what
+        tier, replication and relevance above are for.
       </p>
 
-      <hr className="my-6 border-gray-300" />
-
-      <h2 className="text-2xl font-bold mb-3">Worked Example</h2>
-
-      <div className="bg-gray-50 border border-gray-200 rounded p-4 text-sm mb-4">
-        <p className="mb-2">
-          <strong>Source:</strong> A peer-reviewed clinical trial (T1 &rarr; ESIW = 1.0)
-        </p>
-        <p className="mb-2">
-          <strong>Replications:</strong> 4 independent (1 original + 3 replications &rarr; ERQ = 4)
-        </p>
-        <p className="mb-2">
-          <strong>Replication consistency:</strong> 3 of 4 confirmed the result &rarr; ERP = 0.75
-        </p>
-        <p className="mb-2">
-          <strong>Conclusion relevance:</strong> Source addresses the exact claim being made &rarr;
-          ECRS = 0.90
-        </p>
-        <pre className="bg-white border border-gray-200 rounded p-2 text-xs overflow-x-auto mt-3">
-{`EVS = 1.0 × log2(4 + 1) × 0.90 × 0.75
-    = 1.0 × 2.32 × 0.90 × 0.75
-    ≈ 1.57`}
-        </pre>
-      </div>
-
-      <p className="mb-4 text-sm text-gray-600">
-        Compare to a T4 opinion piece (ESIW = 0.25) cited for a tangential point (ECRS = 0.30)
-        with no replications and no consistency record (ERQ = 0, ERP = 0):{' '}
-        <code className="bg-gray-100 px-1 rounded">EVS = 0.25 × log2(1) × 0.30 × 0 = 0</code>.
-        It contributes literally nothing to the verification calculation.
+      <h2 className="text-xl font-bold mt-8 mb-2">Provenance is mandatory</h2>
+      <p className="mb-4">
+        Evidence enters with a source URL, DOI, PMID, or ISBN — no orphan claims. Agent-submitted
+        evidence carries a full audit trail (who retrieved it, when, with what rationale),
+        displayed in the argument&apos;s &ldquo;show the work&rdquo; trace. Provenance is display
+        and audit only; it never feeds a score directly.
       </p>
 
-      <hr className="my-6 border-gray-300" />
-
-      <h2 className="text-2xl font-bold mb-3">Developer Reference</h2>
-
-      <div className="bg-gray-50 border border-gray-200 rounded p-4 text-sm mb-4">
-        <p className="font-bold mb-2">Source</p>
-        <pre className="bg-white border border-gray-200 rounded p-2 text-xs overflow-x-auto">
-{`import { calculateEVS, getEvidenceTypeWeight } from '@/core/scoring'
-
-const evs = calculateEVS({
-  sourceIndependenceWeight: getEvidenceTypeWeight('T1'), // 1.0
-  replicationQuantity: 4,
-  conclusionRelevance: 0.90,
-  replicationPercentage: 0.75,
-})
-// → ≈ 1.57`}
-        </pre>
-      </div>
-
-      <p className="text-sm text-gray-600 mb-4">
-        Implementation:{' '}
-        <code className="bg-gray-100 px-1 rounded">
-          src/core/scoring/scoring-engine.ts → calculateEVS
-        </code>
-        . Tier weights live in the same file in{' '}
-        <code className="bg-gray-100 px-1 rounded">EVIDENCE_TYPE_WEIGHTS</code>.
+      <p className="mb-4">
+        One gap the arithmetic deliberately leaves open: an agent-submitted row whose claimed tier
+        has not been confirmed by the provenance job is being weighted by a tier nobody checked.
+        How much its weight would change is unknown until someone checks, so the page reports the
+        gap and invents no number for it.
       </p>
 
-      <hr className="my-6 border-gray-300" />
-
-      <div className="bg-[#eef5ff] border-l-4 border-[#3366cc] px-4 py-4 rounded-r">
-        <p className="font-bold mb-2">Related pages:</p>
-        <ul className="list-disc list-inside space-y-1 text-sm">
-          <li>
-            <Link href="/algorithms/verification" className="text-blue-700 hover:underline">
-              Verification
-            </Link>{' '}
-            &mdash; how EVS values are aggregated into the empirical truth score
-          </li>
-          <li>
-            <Link href="/algorithms/media-genre-style" className="text-blue-700 hover:underline">
-              Media Genre &amp; Style
-            </Link>{' '}
-            &mdash; the genre classifier that backs the T1&ndash;T4 tier assignment
-          </li>
-          <li>
-            <Link href="/algorithms/linkage-scores" className="text-blue-700 hover:underline">
-              Linkage Scores
-            </Link>{' '}
-            &mdash; the relevance score that gates each evidence item&apos;s contribution
-          </li>
-          <li>
-            <Link href="/algorithms" className="text-blue-700 hover:underline">
-              Full Algorithms index
-            </Link>
-          </li>
-        </ul>
-      </div>
-    </main>
+      <p className="mt-8 text-sm text-gray-600">
+        Related: <Link href="/algorithms/decision-leverage" className="text-blue-700 hover:underline">Decision Leverage</Link> ·{' '}
+        <Link href="/algorithms/truth-scores" className="text-blue-700 hover:underline">Truth Scores</Link> ·{' '}
+        <Link href="/algorithms/linkage-scores" className="text-blue-700 hover:underline">Linkage Scores</Link> ·{' '}
+        <Link href="/algorithms/reason-rank" className="text-blue-700 hover:underline">ReasonRank</Link>
+      </p>
+    </div>
   )
 }

@@ -6,7 +6,7 @@ Project-level guidance for Claude Code working in this repo. Keep this short and
 
 - **TypeScript + Next.js 16** (App Router, RSC by default). React 19. Path alias `@/*` -> `./src/*`.
 - **Prisma 7** with SQLite via `@prisma/adapter-better-sqlite3`. Schema lives in `prisma/schema.prisma`. Generated client lives at `src/generated/prisma/client` (run `npm run db:generate` if `@/generated/prisma/client` errors appear).
-- **Tailwind v4** with PostCSS. Belief pages are constrained to `max-w-[960px]`.
+- **Tailwind v4** with PostCSS. `src/app/globals.css` starts with `@import "tailwindcss"` and an `@theme` block; the v3 `@tailwind` directives silently emit no theme under v4, so never reintroduce them. Belief pages are constrained to `max-w-[960px]`. Site chrome (sticky header, footer) lives in `src/components/site/` and is mounted once in `src/app/layout.tsx`; per-page breadcrumb bars are not sticky.
 - **Vitest** for unit tests under `tests/`. ESLint via `eslint-config-next` flat config.
 - TypeScript is in `strict` mode. Don't introduce `any` to silence errors — fix the type or narrow with a guard.
 
@@ -20,37 +20,356 @@ npx eslint <files>    # lint files you edited (`npm run lint` runs the whole rep
 npm test              # vitest, only when changing scoring / core logic
 ```
 
-The repo has ~50 pre-existing implicit-any errors in routes I didn't touch (notably `src/app/algorithms/belief-equivalency/*`, `src/app/equivalence/*`, several API routes, `src/lib/prisma.ts`'s missing generated client). They are not your fault — verify *only* that your edited files are clean, not that the global typecheck count is zero.
+The global typecheck is currently clean (0 errors) — keep it that way. If `@/generated/prisma/client` import errors appear, run `npm run db:generate` first; that is a missing-artifact problem, not a code problem.
 
 ## The Belief Page Is the Crown Jewel
 
 The single most important thing to get right in this codebase is the belief page (`/beliefs/[slug]`). It is the product. Everything else supports it.
 
-- **Canonical rules:** `docs/BELIEF_PAGE_RULES.md`. Read this before generating, restructuring, or refactoring any belief content. The seven hard rules (no top-of-page summary, definitions go last, arguments are 2-6 word labels, arguments != evidence, no broken links, blank scores until real, symmetric Supporters/Opponents) are non-negotiable.
+- **Canonical rules:** `docs/BELIEF_PAGE_RULES.md`. Read this before generating, restructuring, or refactoring any belief content. The eight hard rules (no top-of-page summary, definitions go last, arguments are atomic propositions, arguments != evidence, no broken links, blank scores until real, symmetric Supporters/Opponents, every table score-ranked with top rows shown and the rest collapsed) are non-negotiable.
+
+Rule 3 changed in the second July 2026 layout update: an argument cell is a complete, atomic proposition ("Postal infrastructure already reaches every zip code"), not a 2-6 word topic fragment ("long-term cost"). Every argument is a belief with its own page, so a cell that cannot headline a page as a claim cannot carry a truth score. The rules doc is authoritative on the current wording.
 - **Canonical template:** `templates/belief-analysis-template.html`. This is the source of truth for the canonical section order. The live page is built around it.
 - **Live implementation:** `src/app/beliefs/[slug]/page.tsx` plus the section components in `src/features/belief-analysis/components/*`.
 - **Types:** `src/features/belief-analysis/types.ts`. New fields on Values/Interests analysis are optional so existing Prisma data still flows; populate via seed scripts as data lands.
 
 If you change the rules doc, update the template and the page. If you change the template or page, update the rules doc. The three must stay in sync.
 
-### Sections that no longer exist as standalones
+### Section layout notes (July 2026 template)
 
-Per the new template (April 2026), the page does NOT have separate `Falsifiability`, `Testable Predictions`, `Media Resources`, or `Short vs Long-Term Impact` sections.
+Falsifiability Test, Testable Predictions, and Media Resources ARE standalone sections
+(reintroduced in the April 2026 redesign; the current components are
+`FalsifiabilityTestSection` and `MediaResourcesSection`). Short vs Long-Term still
+renders as a sub-table inside Cost-Benefit Analysis. Every per-row table carries a
+nullable relationship `score`, sorts by it descending (nulls last), and shows its top
+rows with the rest collapsed — see Rule 8 and `src/features/belief-analysis/lib/ranking.ts`.
 
-- Falsifiability is implicit in Objective Criteria thresholds.
-- Testable predictions, when relevant, render as objective criteria.
-- Visual/video items live in the Visual and Video Evidence sub-table under Evidence Ledger.
-- Short vs Long-Term renders as a sub-table inside Cost-Benefit Analysis.
+Retraction exposure rides in the Evidence Ledger: `src/core/scoring/evidence-exposure.ts`
+turns the verification lifecycle (`VERIFICATION_SCORES`, the single source of those weights)
+into a Standing column plus a readout of how many points rest on unestablished standing.
+Rows with no status are counted in full by the engine, so they carry the largest exposure —
+that is deliberate, not a bug to "fix" by defaulting them to verified.
+
+The Argument Trees render one table per side (`ArgumentTreesSection`): agree left and disagree right only
+at 1200px and up, where the pair breaks out of the 960px column so each side gets the ~540px its seven
+columns need, stacked below that, and as one labelled card per row on phones. An argument cell shows the
+linked belief's `statement`, never `Argument.claim`, the legacy 2-6 word label Rule 3 now forbids.
+
+Decision Leverage (`DecisionLeverageSection`, section 1c, right after the argument trees)
+ranks the belief's argument edges by the conclusion score still at stake on each one:
+`src/core/scoring/decision-leverage.ts` is the pure engine,
+`src/features/belief-analysis/lib/leverage.ts` the DB adapter, `/api/beliefs/[id]/leverage`
+the JSON readout, `/algorithms/decision-leverage` the explainer. It reuses existing scores
+(linkage, importance, uniqueness, grounding) and adds no schema — if you change the impact
+formula in `scoring-engine.ts`, the transmission weight and its test pin must follow.
 
 The legacy `FalsifiabilitySection`, `TestablePredictionsSection`, `MediaSection`, and `ImpactSection` components remain on disk because `/product-reviews/[slug]` and `/beliefs/set-aside-distractions-for-real-solutions` still import them. Don't delete them without migrating those routes.
+
+## Scoring: which engine is which
+
+The repo carries more than one scoring implementation. Know which one you are
+touching before you change a formula.
+
+- **`src/core/scoring/` is what the product runs.** ReasonRank propagation,
+  linkage, importance, evidence (EVS), media truth, decision leverage,
+  retraction exposure. The belief page, `/algorithms/*`, `/leverage` and
+  `/media` all read this. **Default here for any change that affects a page.**
+
+  `calculateTruthScoreBreakdown` in `all-scores.ts` used to average every
+  argument's weight regardless of the side it was filed on, so a well-argued
+  objection raised a belief's logical validity by as much as an equally
+  well-argued reason for it: one strong con took a belief from 0.600 to 0.775.
+  It now takes the pro share of argued weight, which is what the evidence half
+  of the same function and `scoring-engine.ts` both already did. Belief-page
+  truth scores move as a result, in the direction of meaning what they say.
+
+  Not all of it scores the same way. `cba-scoring.ts` implements a different
+  rule, from `docs/automated-cba/SKILL.md`: three factors rather than five, a
+  depth attenuation of `0.5^(d-1)` that nothing else has, an unargued
+  importance of 1.0 where the static site reads 0.5. It does now share the
+  uniqueness multiplier: `recalculateCBA` runs `dedupeEstimateArguments` on every
+  estimate before scoring, so the weaker of two overlapping sibling arguments
+  (same side, any depth) has its `uniquenessScore` lowered to the share it does
+  not repeat, and a point made three ways counts about once. Pro and con are
+  never compared with each other, and impact-level de-duplication still runs
+  separately afterwards. The two published CBAs have no overlapping arguments,
+  so wiring it in moved none of their numbers.
+  `tests/unit/core/scoring/cba-scoring.test.ts` pins each of those differences
+  so that reconciling the two engines has to be deliberate.
+- **`src/lib/ise-pages/` is a proposed successor, not yet wired.** No route or
+  component imports it. It is a complete, tested reference implementation of
+  the page/edge model plus its worked example; treat it as a design under
+  evaluation, not as the engine to build against.
+- **`src/lib/conclusion-score.ts`** (with its SQL and PHP twins) preserves the
+  founding workbook's original process for reference. Also unwired.
+
+- **`tools/static-site/` is the published site and the most developed engine.**
+  It builds `myklob.github.io/ideastockexchange/beliefs/` from two flat sheets. It
+  is the page/edge model in production, plus four things none of the others have:
+  an evidence prior, a sensitivity sweep, ReasonRank as a network walk, and a
+  computed duplicate detector. Read its README before changing any of it, and see
+  the note below on the one rule that matters most.
+
+- **`src/core/ai/` is a fifth, and it is not in the same business.** A Python and
+  TypeScript framework for generating analysis pages with an LLM. It matters here
+  because three of its modules produce numbers: `scorer.py` asks a model for an
+  importance score out of 100, and `overlap_engine.py` and `similarity.py` compute
+  claim overlap from sentence-transformer embeddings, which is the same question
+  `tools/static-site/similarity.py` answers lexically and transparently. A number a
+  model asserted is the one thing the published engine refuses to carry, so if any
+  of this is ever wired to a page, it needs a page arguing it like every other
+  factor. Nothing imports the scoring half today.
+
+  Every Python file in it parses (`python3 -m py_compile src/core/ai/*.py`). The
+  topic-overlap web server that did not (`main.py`, `services.py`, and the
+  `demo.py`/`demo_data.py` scripts that imported them and a `database` module
+  that was never in this directory) was deleted in November 2026: no version in
+  history parsed and the missing lines existed nowhere else. Its models survive in
+  `_archive/legacy-root/`.
+
+Adding a sixth is the wrong move. If the page/edge model wins, migrate
+`src/core/scoring/` onto it and delete the loser; if it doesn't, delete
+`src/lib/ise-pages/`. Leaving both indefinitely is the outcome that costs.
+
+### The rule that keeps being rediscovered (`tools/static-site/`)
+
+A row contributes `sign x (2 x Truth - 1) x Conf x Link x Imp x Uniq`. That is
+deliberate: listing a claim nobody has argued is worth exactly zero, so a score
+cannot be padded. It also means a page with no rows reads 0.50 and contributes
+nothing, so its parent reads 0.50, and **by induction every page of an argument
+graph in which nothing is cited reads exactly 0.50 forever.** Argument about
+argument never touches the world.
+
+The way out is evidence: a page declares `etype`, `erq` and `erp` on the `pages`
+sheet and that sets where its truth starts (`evidence.py`). A page that declares
+nothing starts at 0.50 with weight k, exactly as before.
+`test_engines.py::test_argument_alone_can_never_leave_the_neutral_point` pins
+this. If it ever fails, something has been added that lets a score move without
+evidence, and that needs a reason, not a fix to the test.
+
+That rule governs the truth score, the number a page passes up to its parents. It
+no longer leads the belief page. Compared on every belief (November 2026), the
+argued rule read 0.50 on most of them; where both rules moved off 0.50 they
+pointed the same way about 85 percent of the time, and `tally.py` gave a reading
+on dozens more. So each belief and claim page's heading now leads with
+"Counting every reason" (`tally_badge`) and prints the truth score beside it, and
+the method page (`#compared`) recounts the comparison from the tables on every
+build. `src/core/scoring/scoring-engine.ts` scores `A / (A + D)` over argument
+strengths, which counts volume as `tally.py` does, so the two engines now agree on
+the number each page leads with.
+
+The load-bearing cap applies only to a premise something stands behind: a named
+source, or rows that contribute either way (`Model.caps`). A premise nobody has
+argued sits at 0.50 for want of anything known and caps nothing; one argued to
+0.50, or whose source says the studies split, still caps. Before this, 47 beliefs
+read 0.50 for that reason alone. `test_an_unargued_premise_holds_nothing_down`
+and conformance pages 29 and 30 pin it; `render_site.py`, `integrity.py` and the
+workbook's LB truth column use the same predicate.
+
+### The owner's direction on scoring (October 2026)
+
+The owner answered the scoring questions the wiki audit (`docs/WIKI_AUDIT.md`) raised, and asked not to be
+asked again at this level of detail: know the goals and build toward them. The goal is a score that promotes good
+ideas and demotes bad ones in the real world; whatever rule does that best wins, so prefer publishing a rule beside
+the current one and comparing them on real pages over replacing a rule unseen.
+
+- **Volume.** For belief strength, start from the quantity of truly independent reasons to agree and disagree,
+  rank how valid they are against each other, and let the weight of pro against con decide. Contributions count
+  from the moment they are posted and are argued down from there; a rule under which work counts for nothing until
+  someone proves it tells contributors their effort is wasted. For choices of action the question is different:
+  costs and benefits across every stakeholder with a legitimate interest, the quantity and the quality of
+  interests met, under different assumptions about which interests are valid. `tools/static-site/tally.py` is that
+  rule. It leads every belief page's heading with the argued truth score beside it, and is still read by no other
+  number, so what propagates between pages is unchanged (see above for the comparison that decided it).
+- **Votes.** There are many scores. Track what is popular separately from what stands up to analysis: votes may
+  decide what is promoted and given attention, never what is valid, and the gap between the two is worth showing
+  because it says where people need more time with the argument. The static site already does this.
+- **Fallacies.** Nothing is final. Software may flag a possible fallacy, and the flag is a claim people argue
+  for and against like any other; a flag alone moves no score.
+- **Linkage with no argument.** Start trusting (the static site's 1) and lower it as people show a reason is
+  unrelated or invalid, so contributors stay engaged; a link that is argued well must be able to rise. Any
+  sensible starting guess (the contributor's record, topic relatedness, an AI estimate, or 0.5 where tokens are
+  short) is acceptable.
+- **Evidence weight.** The owner prefers an evidence weight with no ceiling, so a body of replicated work can
+  outweigh opinion by 15 or 200 times; `tally.py` uses ESIW x ERQ x ERP/100 uncapped for that reason.
+
+### Open decisions
+
+No decisions are open. All six that stood here were resolved in November 2026. Argument-level CBA
+de-duplication and the unparseable `src/core/ai` files: see the sections above. Volume and the load-bearing cap:
+as described under "The rule that keeps being rediscovered". The findings on beliefs 1 and 4 now also sit on the
+premises they bear on (the originals kept). Cost and benefit ranges are filled only where a row's own sentence
+states one (two rows); every other magnitude is a single figure, the pages say so, and a range is added the same
+way once a source gives one.
+
+### The static site's modules
+
+`score_reference.py` is the scorer; `tally.py` the owner's count-every-reason rule printed beside it; `outcome.py` a third
+reading printed beside both once a belief's prediction has an outcome recorded (the observation is counted first, ahead of the
+evidence that only forecast it; read by no other number). An outcome is a finding on the prediction's page posted as
+`test.came-true` or `test.came-false`, which is what the forms on the predictions page post; any other finding there is a
+forecast of the prediction, and neither `outcome.py` nor the tracker in `predictions.py` counts it as what happened; `evidence.py` sets where a page starts;
+`confidence.py` how much a page's score counts; `sensitivity.py` which single
+input would change the answer; `reasonrank.py` how much of the corpus depends on
+a page; `similarity.py` which claims say the same thing; `integrity.py` the
+structural faults the graph can show, and a pre-publish cycle check CI runs first; `fallacy.py` flags a
+possible fallacy by a published phrase list, as a question argued on the flagged claim's page that moves no score;
+`standalone.py` holds every claim to standing on its own (the owner's direction, December 2026: a claim cannot say "these rules", open with "It" or say "the belief" for something only its parent page names, because it is read on its own page and can be a row on several), by a published word list the build fails on, with a copy in `contribute.js` for the typing hint and a note from intake; what a word list cannot see (a cost with no "if", "the league" for the WNBA) is fixed by reading, to the same rule, and a prediction's deadline is not copied into its sentence: it stays in the row's `deadline` column, stated once, and the prediction's own page prints that line;
+`method.py` the reader-facing methodology page;
+`sync_content.py` keeps the workbook and the reviewable CSVs in step; `vocab.py` what a post can be (197 kinds, each mapped to
+where intake files it and to AIF, ASPIC+, Walton's schemes and schema.org), behind `vocab.html`, `data/vocab.json`, the JSON-LD
+on every claim page, and intake's `Kind of post` and `Row` fields, which can open a row's linkage, importance or uniqueness
+page. An empty linkage or uniqueness page starts at DEFLINK or DEFUNIQ (`evidence.FACTOR_START`), so opening one moves nothing.
+`outline_names.py`, `outline_read.py`, `outline_print.py` and `outline_file.py` are the Reason Outline, a plain-text post of any
+number of rows (its names, its reader, the printer behind every page's `p/<key>.txt`, and the filer intake's `outline` form
+uses, explained on `outline.html`); a printout reads back to exactly the rows it was printed from, so sending one back adds
+nothing. `factcheck/` re-checks published rows with a Workflow run (`batches.py` cuts the rows not yet judged,
+`factcheck.js` runs one adversarial check, a primary-source second look and a refute check, `verdicts.py` rebuilds every
+verdict from the run journals, `apply.py` files them); `factcheck/judged.json` is the record of every row's verdict, and a
+correction is only ever filed as a sourced reason to disagree, never as an edit. There is no verdict module any more: a
+page prints its numbers and does not tell the reader what to conclude from them. The site is one idea per
+page: `index.html` is a way in (flowing columns of cards: search, the ranked lists, topics once more than one is filed; the cards come first, and what the site is takes two sentences at the foot with a More link to `about.html`), `lists.html`
+says for every ranking what it shows, how it is worked out and why it is tracked, and every card and column that ranks
+links there; in tables, columns hold numbers and short labels and any sentence goes on a line under the row's main text. The reasons
+to agree sit on the left and the reasons to disagree on the right (the owner's direction, November 2026): `two_sided()`
+lays its sides beside each other wherever each can have the 540 pixels the reasons table needs and stacks them below
+that, so that number must stay small enough for two to fit the page; `stacked()` is only for a table with two
+free-flowing columns. `t/<topic>.html` is
+one page per row of the third table `content/topics.csv`, laid out section for section like
+`templates/topic-template.html`; a topic's cells are rows in `edges.csv` with `page` set to the topic key and a
+section from `ise_tables.TOPIC_SECTIONS`, and any cell the topic has no row for is filled from the belief pages
+beneath it or left empty, never invented. A topic's `axis` column says what a positive position
+means, and is typed only for a topic people take a side on as a whole (Taxes, Immigration, a person); a subject
+nobody is for or against (History, Music) leaves it empty, and its page is a directory of sub-topics and the beliefs
+beneath, with no continuum and no position printed on its beliefs; a belief's `hook`, `question` and `ask` columns feed the invitation block; the `criterion` and
+`falsify` edge sections feed Objective Criteria and the Falsifiability Test. All of it rides along
+in the JSON, XML, SQL and SQLite exports (`topic` and `topic_row` tables), but a score still rests
+on `page` and `edge` alone. The full list, the interests, the works cited
+and the what-to-argue-next queue each have a page of their own. **Every belief in the tables is published, however far along it is, and no drafted argument, reason, or
+analysis is ever deleted.** That is the owner's standing rule (quality is ranked, not gated): a belief that meets
+`publish.CORE_BAR` (reasons both ways, evidence, objective criteria, predictions or a falsifiability test, costs and
+benefits, interests) is complete and comes first in every ranking (`Corpus.complete`, `best_beliefs`); every other
+belief is a draft, published with a `draft` mark in lists and on its own meta line, saying what it still needs, and
+listed in `data/drafts.json`. Improve a weak page by adding to it or by ranking it lower, never by removing it or its
+rows. `--complete-only` builds the gated site (complete beliefs and the pages beneath them, a row pointing at a draft
+keeping its words but not its link); CI builds everything. The home page's cards flow in columns so a short card leaves no gap; no card spans the page. People take part
+through GitHub, because there is no server: every belief page carries a form under each table that takes rows plus a
+propose-a-belief form (also on the home and topic pages), each a plain GET to a prefilled GitHub issue form and each
+one line on the page (a link that opens the form as a popover, so no table is followed by a box of empty fields), and
+`contribute.js` checks what is typed against `data/claims_index.json` (written by `build()` from the full tables, drafts
+included) so a duplicate becomes a vote for the claim already there; `intake.py` does the same check on the issue and
+records a vote in `content/votes.csv` or opens a pull request. A proposed belief has no row pointing at it to carry an `added_by`, so intake records who proposed it in `content/proposals.csv` (beside `votes.csv`, never in `pages`, which names no author on purpose), and `contributors.html` counts Beliefs started from it, the maintainer's line taking every belief the table names nobody for; the belief's page names the proposer and the exports carry it as `proposal`. A belief or row recorded as added by `anonymous` counts for nobody. Every login that proposes a belief, adds a row (its `added_by`) or votes gets a page at `u/<login>.html`, and `content/users.csv` with `user_links.csv` give a person a profile; the one marked maintainer (the owner, Mike Laub) is credited in every page footer and citation. No scorer reads any of it. A vote never moves a score: the page shows the counts on the
+heading line after the score badge, and a home card ranks the gap between the vote share and the truth score only once
+anyone has voted. Reader-facing pages use plain words;
+`test_render.py::TestThePagesSpeakPlainly` fails the build on engine words like "corpus" anywhere but the
+method page. `conformance.py` holds the cross-implementation
+contract: a small corpus with its expected numbers, the five constants and
+the eighteen evidence tiers checked in, so a port in any language can be held to
+the same rules without reading this repository's source. Several of its pages exist
+because the contract stated a rule the corpus did not exercise, and the SQL port of
+that same rule passed conformance while returning a truth starting point of 1.40. A
+deliberate rule change means `python3 conformance.py --write` and a reviewed diff.
+CI runs the whole suite before it will publish anything.
+
+### The views (`views.py`, `market.py`)
+
+The same beliefs are published five ways, each a list page for one question, joined by one line at the top of each
+and on every belief page: `all.html` (scores), `costs.html`, `invest.html`, `bets.html`, and `resolve.html` with its
+three parts `motives.html` (interests), `gain.html` (mutual gain) and `factors.html`. **A view prints only what the
+belief page prints.** `views.py` regroups factors the scorer already computed and adds no rule: logical validity and
+verification are the truth rule run on a page's reasons alone and on its checked rows alone; a belief's importance
+is the importance-page rule on the interests it lists; linkage and importance belong to a use of a claim, not to the
+claim. A number with nothing behind it prints grey; a number that does not exist prints blank, never a constant.
+
+A cost or benefit is filed under a category by the words of its unit (`views.RULES`, printed on the method page), and
+a unit the list does not know is Other. Expected values are added only inside one unit. Do not "fix" a column of
+mixed units by converting; the conversion rate is a claim somebody has to argue.
+
+`market.py` is play money and sits behind the same firewall as the app's market layer: scores go to it and nothing
+comes back. A share costs the truth score, so money never moves a price; a bet is a pool on a dated prediction. The
+ledger is `content/stakes.csv`, written by intake from the stake form and absent until the first stake.
+`test_market.py::test_no_scorer_reads_the_ledger` scans the scoring modules for it. If a market-set price is ever
+wanted (the app uses LMSR), print it beside the truth score as a second number; do not replace the price.
+
+Contributor pages count what a person added by what it is (beliefs, reasons, evidence), never "rows".
+
+### Running agent work on the static site (learned in the November 2026 re-check)
+
+- `sync_content.py` takes `--check` or `--to-workbook` and nothing else: with no flag, or an unknown one such as
+  `--help`, it overwrites `content/*.csv` from the workbook and silently undoes CSV edits. After editing the CSVs,
+  run `--to-workbook`, then `--check`.
+- Tests read the live tables, which only grow. Never pin their page count or a similarity score to two decimals;
+  assert a floor or a band. Three such pins broke on content alone.
+- Match rendered HTML by tag and attribute (`<th\b[^>]*>`, `<table\b[^>]*class="scored mini"`), never by a literal
+  opening tag. `ths()` adds `scope="col"` and folding adds an `id` before the class, so tests looking for `<th>` or
+  `<table class="...">` stopped checking anything without failing, and `Publish site` failed from 2026-10-04 until
+  they were fixed. `check_assertions.py` catches an assertion that never runs, not one that runs and cannot fail
+  (an `assertNotIn` of a tag that no longer exists), so a loop that checks rows should end by asserting it found some.
+- A test run that is killed (a timeout, `pkill`, a usage limit) leaves its built site behind as `/tmp/ise-render-*`, about
+  470 MB each. Forty of them filled the session's disk allowance, and then every tool call failed with no output. Before a
+  long run, clear the stale ones: `find /tmp -maxdepth 1 -name 'ise-render-*' -mmin +120 -exec rm -rf {} +`.
+- The full suite takes about 20 minutes run serially (`test_similarity` and `test_render` are most of it); run the
+  modules in parallel. `check_assertions.py` traces the whole suite and takes over 30 minutes: run it in the
+  background with a long timeout.
+- Workflow runs: WebSearch is capped at 200 calls per turn, shared by every agent launched in that turn; agents
+  inherit the session's model unless the script names one; agent types in `.claude/agents/` load when a session
+  starts; agents see the owner's messages, so a prompt must tell them to ignore any deadline or usage limit they read;
+  a usage limit kills every agent in flight, so keep waves small and rebuild results from the run journals
+  (`factcheck/verdicts.py`).
+- Fact-checking runs on Opus or Fable, never Sonnet, with `agentType: 'fact-checker'` (five tools, a 16,600-token start
+  instead of 80,000). On the calibration set (`factcheck/calibration/`, scored by `factcheck/calibrate.py`) Sonnet caught
+  14 of 28 known corrections; with the small agent, Fable caught 24 of 26 and flagged none of 155 settled rows, Opus 18 of
+  20 with 2 of 141 flagged. The November re-check of the newer rows ran on Fable in batches of six with `ration: 2`.
+
+### The page/edge model (`src/lib/ise-pages/`)
+
+One claim per page, one row per edge, and **no stored scores** — every number
+is computed on read from `page` and `edge`. A row scores Truth x Link x Imp x
+Uniq, where each multiplier is itself an argued page (linkage, importance,
+uniqueness) or a labelled constant when no such page exists yet.
+
+- **Worked example:** `examples/ise-zoning/` — the zoning belief argued all the
+  way down (131 pages, 612 edges), plus the SQL schema and a Python reference
+  scorer. `npm run ise:score -- --card 1` prints every page and the belief
+  page's scorecard.
+- **Cross-implementation contract:** `tests/unit/lib/ise-pages.test.ts` pins all
+  131 page scores to values transcribed from the Python reference's output, which
+  catches the TypeScript engine drifting from them. `examples/ise-zoning/check_contract.py`
+  closes the other direction: it runs the reference and compares it with those
+  pinned numbers at all ten decimal places, failing on a value that moved, a page
+  the reference no longer scores, a page pinned that it does not produce, and a
+  typo in the last digit. CI runs it on any change to the engine, the example or
+  the test (`.github/workflows/app-check.yml`), so the three no longer have to be
+  reconciled by hand. Changing a rule still means changing the engine, the
+  reference and those numbers together; the check says so until they agree.
+- **The older process:** `src/lib/conclusion-score.ts`,
+  `sql/conclusion_score_process.sql` and `examples/php-score-retrieval/` keep
+  the founding workbook's process runnable (one point per listed reason,
+  linkage as a ratio of counts). All three share the zoning argument tree as
+  their example set; they must produce identical numbers on it.
 
 ## Conventions
 
 - **Comments:** default to none. Only write a comment when the *why* is non-obvious. Don't restate what the code does. Don't reference task IDs or PR numbers — those rot.
 - **No new top-level docs (*.md, README, etc.) unless explicitly asked.**
+- **Templates are always brought to the current form, never left stale.** `templates/` holds the page
+  templates and `tools/check_templates.py` decides whether each is current, by the ISE page skill's
+  fingerprints: no retired `Argument Score` or `Evidence Score` columns, canonical Magnitude bands of Modest,
+  Moderate, Strong and Total, engagement as a section rather than a continuum, no em dashes, no empty anchors.
+  CI runs it on any change under `templates/`. A template is copied rather than imported, so a stale one
+  breaks nothing and quietly teaches the next dozen pages the wrong shape.
 - **Edit before Write.** Use `Edit` for changes to existing files. `Write` only for new files or full rewrites.
-- **Branch convention:** Claude-driven work goes on `claude/<short-slug>-<id>` branches. Push, but do NOT open a PR unless the user asks for one.
+- **Branch convention:** Claude-driven work goes on `claude/<short-slug>-<id>` branches. **Every session that improves a page, fixes a bug
+  or makes any other change worth keeping opens a pull request against `master` as soon as the work is pushed**, without
+  waiting to be asked (the owner's standing instruction, November 2026), so no progress is left on a branch nobody merges.
+  Before opening it, merge `master` into the branch and resolve conflicts, and run the checks this file lists. Later pushes to
+  the same branch update the same PR. **Merge it yourself once the checks pass** (the owner's instruction, November 2026):
+  merge `master` in first, re-run the checks on the merged tree, and merge with a merge commit. An open PR left for the
+  owner is the outcome to avoid; a PR whose checks fail stays open with a comment saying what failed.
 - **JSX entities:** the lint rule `react/no-unescaped-entities` will flag bare apostrophes/quotes inside JSX text. Use `&apos;`, `&ldquo;`, `&rdquo;`.
+- **Public write routes:** the site has no user accounts, so every keyless `POST`/`PUT`/`PATCH`/`DELETE` under `src/app/api` must start with a guard from `src/lib/public-guard.ts` — `guardPublicWrite` (per-client limiter + `PUBLIC_WRITES_DISABLED`), `requireOperatorSecret` (`CRON_SECRET` bearer; fails closed in production) for recompute/destructive/cron routes, or `guardMarketWrite` for play-money markets. Agent routes under `/api/v1` use `authenticateAgentKey` instead. Never return raw `error.message` to the client.
+- **Scores are never seeded.** Seed scripts write structure only (statements, labels, evidence, relationships); `prisma/seed-propagate.ts` runs last and computes every score. `npm run db:bootstrap` = `prisma db push` + the full seed chain, idempotent.
+- **Deploying:** `docs/DEPLOYMENT.md` is the runbook (Vercel + Postgres; pooled `DATABASE_URL` for the app, `DATABASE_URL_UNPOOLED` for schema ops; `CRON_SECRET` and `DEMO_REVIEW_SECRET` required in production). `/api/health` reports whether the database is reachable and seeded.
 
 ## Debug Logging
 
@@ -66,8 +385,19 @@ Or set `CLAUDE_DEBUG_FILE` before launching. File logging cannot be enabled mid-
 ## Android / PWA
 
 - `public/manifest.webmanifest` makes the web app installable on Android Chrome. Icons live at `public/icons/icon-{192,512}.png` (currently solid-color placeholders generated by `tools/generate-icons.mjs`).
-- The roadmap to a Play Store listing is `docs/ANDROID.md` — TWA wrapper via Google's Bubblewrap CLI. The Android project is *not* committed; it's generated against the deployed manifest.
+- The roadmap to a Play Store listing is `docs/ANDROID.md` — TWA wrapper via Google's Bubblewrap CLI. The Bubblewrap-generated project is *not* committed; it's generated against the deployed manifest.
+- `android/` is a separate, committed, source-only Jetpack Compose app with the same four tabs as `ios/` (Browse, Portfolio, Top 10, Web). See `android/README.md`. It cannot be built in a cloud session (no Android SDK), so treat Kotlin edits the way the iOS section treats Swift ones.
 - `public/.well-known/assetlinks.json` is the Digital Asset Links file Android fetches to verify the TWA. The signing-key SHA-256 placeholder must be filled in after generating the keystore. If a future host strips `.well-known/`, add a rewrite.
+
+## iOS app
+
+- `ios/` holds a SwiftUI shell with four tabs. **Browse** is native: it calls `/api/beliefs` and `/api/beliefs/[id]` to traverse Reasons-to-Agree / Reasons-to-Disagree with each argument's impact, linkage and importance scores, and shows the belief's costs, benefits, risks and likelihoods. **Portfolio** and **Top 10** are the play-money game. **Web** is a `WKWebView` over the deployed site. Deployment target is iOS 17.
+- The play-money game (`ios/Sources/Game/`, `android/.../model/Trading.kt`) starts each player with $10,000 and lets them buy a belief they think is underrated or short one they think is overrated. It lives on the device only (`UserDefaults` on iOS, a JSON file on Android): scores go in as prices and nothing comes back, and nine of the ten leaderboard rows are seeded names until a server leaderboard exists. `priceFromScore` must be the same on both platforms. `strengthAdjustedScore` is 0 to 1 and `overallScore` is -100 to +100, so never multiply the overall score by 100.
+- The `.xcodeproj` is **not** committed; run `xcodegen` from `ios/` to materialize it from `ios/project.yml`. Same philosophy as not committing the Bubblewrap-generated Android project — pbxproj files merge-conflict constantly.
+- Roadmap: `docs/IOS.md` (mirrors `docs/ANDROID.md`). PWA → WKWebView App Store wrapper → optional full SwiftUI rebuild.
+- `public/.well-known/apple-app-site-association` is the Universal Links manifest. The placeholder `TEAMID` must be replaced with a real Apple Team ID before submission. Apple is strict: no `.json` extension, `Content-Type: application/json`, status 200 with no redirect.
+- The native tabs model only the subset of the API needed for argument traversal, the cost-benefit and impact cards, and pricing (`ios/Sources/Native/Models.swift`, mirrored in `android/.../model/Belief.kt`). When new fields land server-side, add them here as needed — don't try to mirror the full Prisma payload.
+- iOS builds require macOS + Xcode 15.4+. The repo is editable on Linux but the build step is not. Don't try to "fix" Swift errors locally without a Mac to verify.
 
 ## Routes Worth Knowing
 
@@ -75,4 +405,13 @@ Or set `CLAUDE_DEBUG_FILE` before launching. File logging cannot be enabled mid-
 - `/beliefs/[slug]` — the canonical belief page (this is the one that matters).
 - `/beliefs/set-aside-distractions-for-real-solutions` — bespoke route, predates the canonical structure. Don't use as a template.
 - `/product-reviews/[slug]` — separate concept that reuses some belief components. Edits to belief sections may affect it; check before refactoring.
-- `/algorithms/strong-to-weak`, `/Linkage Scores`, `/Argument scores from sub-argument scores` — explainer pages linked from the belief page header. If you add a link to a belief page, verify the target exists or use plain text (Rule 5).
+- `/algorithms` — index of every score explainer; subpages include `reason-rank`, `reason-rank-vs-pagerank` (the comparison page with a live engine-computed example), `linkage-scores`, `importance-score`, `truth-scores`, `evidence-scores`, `unique-scores`, `assumptions`, `topic-overlap`, `objective-criteria`, `strong-to-weak`, `belief-equivalency`, `combine-similar-beliefs`, `fallacy-detection`, `decision-leverage`, `media-truth-score`. Belief-page components link these — if you add a link, verify the target exists or use plain text (Rule 5). Wiki-style space-URL routes (`/Linkage Scores` etc.) do NOT exist; never link them.
+- `/leverage` — the work queue: every unsettled argument edge in the corpus ranked by Decision Leverage, the per-belief roll-up, the beliefs resting on one crux, and the evidence rows counted in published scores without being checked (retraction exposure). JSON twin at `/api/leverage`.
+- `/media` — index of tracked media works ranked by signed epistemic impact; `/media/[id]` — a work's claim ledger and computed Media Truth Score (engine: `src/core/scoring/media-truth.ts`, canonical over prose).
+- `/how-it-works` — the Engine of Reason explainer, with a live engine readout.
+- `/arguments/[id]/linkage` — an edge's linkage sub-debate; `/arguments/[id]/score` — the edge's impact-provenance page (factor-by-factor derivation).
+- `/contact` — contact/contribution pointers (target for all former Contact Me links).
+- `/topics` and `/topics/[slug]` — topic hubs: every belief on a topic at its direction/magnitude/specificity address.
+- `/demo` — the public playground: a chat statement resolves to its belief page (`GET /api/v1/conversations/lookup`), a pasted thread is mined into candidate arguments and reviewed into the page through the ingestion firewall (`/api/v1/conversations/demo/*`, keyless but capped).
+- `/conversations` — imported chatroom/forum threads and the candidates mined from them; `src/lib/conversations/*` is the pipeline (extract, match, import, integrate, outline, lookup). The firewall test in `tests/unit/lib/conversations/` forbids score identifiers in those files.
+- `/api/health`, `/robots.txt`, `/sitemap.xml` — public-site plumbing.

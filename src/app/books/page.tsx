@@ -3,7 +3,13 @@ import { prisma } from '@/lib/prisma'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 async function getBooks(): Promise<any[]> {
-  return (prisma as any).book.findMany({
+  // Book/Author/TopicOverlap models were retired from the schema; this legacy
+  // route degrades to an empty state instead of throwing a 500.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const bookModel = (prisma as any).book
+  if (!bookModel) return []
+
+  return bookModel.findMany({
     include: {
       topicOverlaps: true,
       authorProfile: true,
@@ -41,19 +47,6 @@ export default async function BooksPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="bg-white border-b">
-        <div className="max-w-7xl mx-auto px-4 py-4">
-          <div className="flex justify-between items-center">
-            <h1 className="text-2xl font-bold text-blue-900">Idea Stock Exchange</h1>
-            <nav className="flex gap-6">
-              <Link href="/" className="text-blue-600 hover:text-blue-800">Home</Link>
-              <Link href="/books" className="text-blue-600 hover:text-blue-800 font-semibold">Books</Link>
-              <Link href="/topics" className="text-blue-600 hover:text-blue-800">Topics</Link>
-            </nav>
-          </div>
-        </div>
-      </header>
 
       <div className="max-w-7xl mx-auto px-4 py-12">
         <div className="mb-8">
@@ -77,6 +70,7 @@ export default async function BooksPage() {
           </div>
         ) : (
           <div className="space-y-6">
+            {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
             {books.map((book: any) => (
               <Link
                 key={book.id}
@@ -143,6 +137,7 @@ export default async function BooksPage() {
                         <strong>Topic Overlap:</strong>
                       </p>
                       <div className="flex flex-wrap gap-2">
+                        {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
                         {book.topicOverlaps.slice(0, 5).map((topic: any) => (
                           <span
                             key={topic.id}

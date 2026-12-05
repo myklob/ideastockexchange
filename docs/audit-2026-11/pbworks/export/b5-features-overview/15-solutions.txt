@@ -1,0 +1,37 @@
+DRIVE FILE: Solutions.html 1bmr9eGlikhGjzaQLp3uoj09Be9CspRsc 2026-03-12T03:29:00Z
+(Text as returned by read_file_content, tags stripped. Empty template cells shown as "1." as on the page. The reader's text ends inside the Similar Beliefs table.)
+
+Belief: The Standard
+Topic: one canonical home > continuums
+Topic IDs: Dewey: [Number]
+Belief Positivity Towards Topic: [Scale -100% to +100%]
+Each section builds a complete analysis from multiple angles. View the full technical documentation on GitHub.
+
+Argument Trees
+Each reason is a belief with its own page. Scoring is recursive based on truth, linkage, and importance.
+Top Scoring Reasons to Agree | Argument Score | Linkage Score | Impact
+- linkage between arguments and evidence ,
+- grouping similar ways of saying the same thing to reduce redundancy ,
+- identifying the best objective criteria for measuring the strength of beliefs,
+- automating conflict resolution between those who agree and disagree with each argument,
+- automating cost-benefit analysis by
+- continual improvements to the hundreds of algorithms improve and new evidence is evaluated.
+Total Pro:
+Top Scoring Reasons to Disagree | Argument Score | Linkage Score | Impact
+(the same six rows repeated)
+Total Con:
+
+Evidence
+All claims need evidence to support them, and all evidence is evaluated for its truth, quality and relevance.
+Top Supporting Evidence (ID) | Evidence Score | Linkage Score | Type (T1) | Contributing Amount
+Top Weakening Evidence (ID) | Evidence Score | Linkage Score | Type (T1) | Contributing Amount
+
+Objective Criteria: If True, Value Supporters (Advertised: 1. Actual: 1.) | If False, Value Opponents (Advertised: 1. Actual: 1.)
+Core Values Conflict: Supporters & Their Interests | Opponents & Their Interests | Shared Interests | Conflicting Interests
+Conflict Resolution Framework: Required to Accept | Required to Reject | Potential Benefits (Improvements created, Who gains, Positive externalities) | Potential Costs (Problems created, Who loses, Negative externalities)
+Best Compromise or Solution | Obstacles for Supporters | Obstacles for Opponents
+Biases for Supporters | Biases for Opponents (Confirmation bias? Motivated reasoning? Availability heuristic?)
+Media Resources: Supporting | Opposing, each with Books, Articles, Podcasts, Movies, Songs
+General to Specific / Upstream Support & Downstream Dependencies: ... Organizing them this way helps us avoid repeating debates, trace disagreements to their root, and build more efficient systems for evaluating ideas.
+Most General (Upstream) Beliefs That Support / Oppose This; More Specific (Downstream) Beliefs That Support / Oppose This
+Similar Beliefs (Extreme & Moderate Versions): More Extreme Versions | More Moderate Versions

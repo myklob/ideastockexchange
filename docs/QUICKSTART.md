@@ -1,5 +1,10 @@
 # Quick Start Guide
 
+> **Retired.** This guide describes the original Python statement-tracking app. Its models, database and CLI
+> are kept in `_archive/legacy-root/`; its demo, web server and API (`demo.py`, `demo_data.py`, `main.py`,
+> `services.py`) were removed because they no longer parsed and their missing lines could not be recovered.
+> None of the steps below runs as written. For the current site, see the repository README.
+
 Get up and running with Idea Stock Exchange in 5 minutes!
 
 ## Installation

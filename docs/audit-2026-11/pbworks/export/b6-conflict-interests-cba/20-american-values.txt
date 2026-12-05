@@ -1,0 +1,20 @@
+DRIVE FILE: American values.html 15Z9q7w723nDoHlgFmFqCO_ID3TnSfQ_N 2026-03-12T02:50:48Z
+(Text as returned by read_file_content, tags stripped. An older copy, Drive 1RinMMSyfcz7L--rNFZOAE-_-vqj0DqNG dated 2025-12-26, was not used. Page-specific lines verbatim; unfilled topic template boilerplate described below.)
+
+Home > Topics > automates conflict resolution > American Values: Mapping Beliefs Through Value Conflicts
+Topic: American Values: Mapping Beliefs Through Value Conflicts
+Definition: The Idea Stock Exchange doesn't just catalog arguments - it automates conflict resolution between those who agree and disagree with each belief. A critical part of this process is identifying the values and interests that drive each side.
+Scope: [What is included in this topic vs. what belongs in related topics].
+Topic Metrics: Importance: 0-100 | Evidence Depth: Med | Controversy Rating: 0-100
+
+Spectrum 1: The Debate Landscape (Negative <-> Positive): every row (-100%, -50%, 0%, +50%, +100%) reads
+"Linkage strength ( how connected is this value to this belief? )" | [Primary reason] | [score placeholder]
+
+The rest is the unfilled topic template, the same as 15-obstacles-to-resolution.txt and 19-values.txt in this folder
+(Spectrum 2 Claim Magnitude with title-generated examples and the Moderate-not-Extreme key insight; Spectrum 3 Civic
+Engagement Level 1 to 4; Foundational Assumptions; Spectrum 4 Abstraction Ladder; Core Values Conflict: "Values Supporting
+This Topic" / "Values Opposing This Topic", each "Advertised:" and "Critics say the actual motivation is:"; Common Ground and
+Compromise; The Evidence Ledger; Best Objective Criteria; Best Media and Resources).
+Related Topics: Parents: automates conflict resolution, conflict resolution, Freedom. Children: ReasonRank, Freedom,
+Interests Analysis. Siblings: Assumptions Mapping, Cost-Benefit Analysis, "how connected is this value to this belief?"
+(Linkage Scores). Opposing: ReasonRank, Start exploring belief pages, Contact me.

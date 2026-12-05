@@ -242,10 +242,9 @@ export default function MediaGenreStylePage() {
           Used to weight per-source contributions.
         </li>
         <li>
-          <strong>Media Truth Score (0&ndash;1).</strong> The base score for the genre, minus
-          per-source deductions for editorializing, sensationalism, and misleading framing.
-          See{' '}
-          <Link href="/algorithms/media-truth" className="text-blue-700 hover:underline">
+          <strong>Media Truth Score.</strong> Starts from the genre prior and is then driven
+          by the truth of the claims the work actually makes. See{' '}
+          <Link href="/algorithms/media-truth-score" className="text-blue-700 hover:underline">
             Media Truth Scores
           </Link>
           .
@@ -295,7 +294,7 @@ const result = calculateMediaScores(genre)
         <p className="font-bold mb-2">Related pages:</p>
         <ul className="list-disc list-inside space-y-1 text-sm">
           <li>
-            <Link href="/algorithms/media-truth" className="text-blue-700 hover:underline">
+            <Link href="/algorithms/media-truth-score" className="text-blue-700 hover:underline">
               Media Truth Scores
             </Link>{' '}
             &mdash; the per-source flags that adjust the base genre score
@@ -307,10 +306,10 @@ const result = calculateMediaScores(genre)
             &mdash; the parallel T1&ndash;T4 tier system applied to evidence broadly
           </li>
           <li>
-            <Link href="/algorithms/verification" className="text-blue-700 hover:underline">
-              Verification
+            <Link href="/algorithms/truth-scores" className="text-blue-700 hover:underline">
+              Truth Scores
             </Link>{' '}
-            &mdash; where genre-weighted media contributions land in the truth score
+            &mdash; where evidence-weighted contributions land in the belief score
           </li>
           <li>
             <Link href="/algorithms" className="text-blue-700 hover:underline">
