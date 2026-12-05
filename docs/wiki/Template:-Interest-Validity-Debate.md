@@ -39,6 +39,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 > SECTION ORDER:
 >   Breadcrumb
 >   The interest and the ground rules
+>     The three scopes at a glance (one verdict per scope)
 >   The three scores, and which one this page argues
 >   What belongs on the other track: the alibi test
 >   The mirror test: six criteria
@@ -46,6 +47,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   Scope 1: is this interest valid at all?
 >   Scope 2: more or less valid than other interests, in general?
 >   Scope 3: validity inside a specific conflict
+>     Scenario A (where it wins) and Scenario B (where it yields)
 >   Bad motives are scored, not deleted
 >   Where the validity score goes
 >   Objective criteria for this interest's validity
@@ -79,6 +81,12 @@ Opening prior: [the Maslow rung and its band, e.g. Safety, 70 to 85]
 - Arguments set the score, nothing else. Validity traces entirely to the scored reasons below. It is never set by who holds the interest, how many of them there are, how much power they have, or how loudly they assert it. Cross that line and the engine rebuilds "might makes right" inside the machine built to replace it.
 
 - Feasibility is a different track. How hard the need is to satisfy, and what each side can do without a deal, are read elsewhere and multiply into nothing here.
+
+The three scopes at a glance. One verdict per scope, each read from the scope's own section below and never typed here.
+
+| Valid at all? (Scope 1) | Vs [rival interest], in general (Scope 2) | In [specific scenario] (Scope 3) |
+|---|---|---|
+| [Score] out of 100<br>[one line: where it is strong, where it is weak] | [higher / tied / lower]<br>[why, e.g. both open in the Safety band] | [wins / yields]<br>[the deciding scenario fact] |
 
 ---
 
@@ -175,20 +183,33 @@ General ranking: [this interest above / below / tied with the comparison], by [S
 
 ## Scope 3: Validity Within a Specific Conflict or Scenario
 
-The contextual question, and the one a resolution is built on. An interest that is generally valid can rank differently once a concrete scenario sets the facts. A scenario fact (imminence, scale, reversibility, who else is affected) is what flips a general ranking. Copy this block once per scenario.
+The contextual question, and the one a resolution is built on. An interest that is generally valid can rank differently once a concrete scenario sets the facts. A scenario fact (imminence, scale, reversibility, who else is affected) is what flips a general ranking. Use two contrasting blocks, one where the interest wins and one where it yields, so the facts that flip it are visible side by side; copy a block for any further scenario.
+
+### Scenario A: [the case where this interest wins]
 
 | Scenario | Competing interest | Scenario fact that moves the ranking |
 |---|---|---|
-| [the specific conflict, usually a belief page] | [the interest it collides with here, as a need with a subject] | [e.g. the harm is imminent and irreversible] |
-
-The scenario claim, "in this conflict, this interest should outrank [competing interest]," gets its two columns:
+| [the specific conflict, usually a belief page] | [the interest it collides with here, as a need with a subject] | [e.g. the harm is imminent and contained] |
 
 | Reasons it should win here | Reasons it should yield here |
 |---|---|
-| [Score] [reason tied to a scenario fact] | [Score] [reason tied to a scenario fact] |
+| [Score] [reason tied to a scenario fact] (criterion: scope and reversibility) | [Score] [reason tied to a scenario fact] (criterion: asks no loss from others) |
 | [Score] [reason] | [Score] [reason] |
 
-In-scenario ranking: [this interest wins / yields here], which may differ from the general ranking in Scope 2. Note the difference and the scenario facts that caused it. A near-tie here often marks a compromise candidate: a place where a small, achievable change to the scenario facts would flip which interest wins.
+In-scenario ranking: [this interest wins here], above its general ranking in Scope 2, because [the deciding scenario facts].
+
+### Scenario B: [the case where this interest yields]
+
+| Scenario | Competing interest | Scenario fact that moves the ranking |
+|---|---|---|
+| [the contrasting conflict, usually a belief page] | [the interest it collides with here, as a need with a subject] | [e.g. many uninvolved people affected, low individual stakes] |
+
+| Reasons it should win here | Reasons it should yield here |
+|---|---|
+| [Score] [reason tied to a scenario fact] (criterion: unmet and shared) | [Score] [reason tied to a scenario fact] (criterion: scope and reversibility) |
+| [Score] [reason] | [Score] [reason] |
+
+In-scenario ranking: [this interest yields here], the reverse of Scenario A: same interest, different scenario facts. A near-reversal like this marks a compromise candidate: a small, achievable change to the scenario facts would flip which interest wins without denying the underlying need.
 
 ---
 
@@ -243,4 +264,4 @@ The testable yardsticks a neutral party would use to judge this interest's valid
 
 Argue the validity against one of the six criteria, on either side of any table above. Propose a competing interest for Scope 2, written as a need with a subject, with the same suspicion for your own side as for the other. Add a scenario to Scope 3 with the fact that moves the ranking. Add a reading or a measure the need can be checked against. Evidence that the side really holds this motive, or a rival interest that predicts its record better, goes to the alibi test on the interest's own page. Confirm or dispute a cross-side pairing, and propose a solution that satisfies valid interests on both sides. No step asks you to type a score. New pages and corrections: Contact (`/contact`), or open an issue or pull request on [the GitHub repository](https://github.com/myklob/ideastockexchange).
 
-ISE Interest Validity Debate template (2026-10-04), GitHub form · [Who has a stake](https://myklob.github.io/ideastockexchange/beliefs/interests.html) · ~Myclob
+ISE Interest Validity Debate template (2026-10-04; scopes at a glance and Scenario A/B added 2026-11-28), GitHub form · [Who has a stake](https://myklob.github.io/ideastockexchange/beliefs/interests.html) · ~Myclob
