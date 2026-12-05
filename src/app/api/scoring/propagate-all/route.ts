@@ -23,6 +23,7 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { propagateAllBeliefScores } from '@/lib/propagate-belief-scores'
+import { recomputeLeafScores } from '@/lib/recompute-leaf-scores'
 import { requireOperatorSecret } from '@/lib/public-guard'
 
 export const dynamic = 'force-dynamic'
@@ -49,11 +50,14 @@ export async function POST(request: Request) {
   const denied = requireOperatorSecret(request)
   if (denied) return denied
 
+  const leaf = await recomputeLeafScores()
   const result = await propagateAllBeliefScores()
 
   return NextResponse.json({
     success: true,
     summary: {
+      evidenceUpdated: leaf.evidenceUpdated,
+      criteriaUpdated: leaf.criteriaUpdated,
       startBeliefCount: result.startedFrom,
       totalUpdatedArguments: result.updatedArguments,
       totalUpdatedBeliefs: result.updatedBeliefs,

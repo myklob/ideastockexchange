@@ -282,8 +282,8 @@ export default async function MediaDetailPage({ params }: MediaDetailPageProps) 
                   <td className={`px-3 py-2 border border-gray-300 text-center font-semibold ${scoreColor(media.linkageScore)}`}>
                     {media.linkageScore.toFixed(2)}
                   </td>
-                  <td className={`px-3 py-2 border border-gray-300 text-center font-semibold ${scoreColor(media.impactScore)}`}>
-                    {media.impactScore.toFixed(2)}
+                  <td className={`px-3 py-2 border border-gray-300 text-center font-semibold ${media.impactScore != null ? scoreColor(media.impactScore) : ''}`}>
+                    {media.impactScore != null ? media.impactScore.toFixed(2) : ''}
                   </td>
                   <td className="px-3 py-2 border border-gray-300 text-xs text-gray-600">
                     {media.howItArgues || 'Not yet described'}
