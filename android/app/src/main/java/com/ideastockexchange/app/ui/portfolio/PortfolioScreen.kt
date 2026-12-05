@@ -2,237 +2,189 @@ package com.ideastockexchange.app.ui.portfolio
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.ideastockexchange.app.model.Portfolio
-import com.ideastockexchange.app.model.Side
+import com.ideastockexchange.app.BuildConfig
+import com.ideastockexchange.app.data.LoginStore
+import com.ideastockexchange.app.model.Holding
+import com.ideastockexchange.app.model.Market
+import com.ideastockexchange.app.ui.common.CenteredSpinner
+import com.ideastockexchange.app.ui.common.ErrorView
+import com.ideastockexchange.app.ui.common.Stat
+import com.ideastockexchange.app.ui.common.money
+import com.ideastockexchange.app.ui.common.openInBrowser
+import com.ideastockexchange.app.ui.common.shares
+import com.ideastockexchange.app.ui.common.signedMoney
 import com.ideastockexchange.app.ui.theme.ConRed
 import com.ideastockexchange.app.ui.theme.ProGreen
 
 @Composable
-fun PortfolioScreen(viewModel: PortfolioViewModel = viewModel()) {
-    val portfolio by viewModel.portfolioFlow.collectAsState()
-    LaunchedEffect(portfolio.positions.size) { viewModel.refresh() }
-    val ui = viewModel.uiState()
-    var showResetDialog by remember { mutableStateOf(false) }
+fun PortfolioScreen(viewModel: MarketViewModel, onOpenPage: (pageId: Int) -> Unit) {
+    val context = LocalContext.current
+    val store = LoginStore.get(context)
+    val login = store.login
 
-    if (showResetDialog) {
-        AlertDialog(
-            onDismissRequest = { showResetDialog = false },
-            confirmButton = {
-                TextButton(onClick = {
-                    viewModel.resetPortfolio()
-                    showResetDialog = false
-                }) { Text("Reset", color = ConRed) }
-            },
-            dismissButton = {
-                TextButton(onClick = { showResetDialog = false }) { Text("Cancel") }
-            },
-            title = { Text("Reset portfolio?") },
-            text = { Text("All open positions are closed at zero P&L and your cash returns to $${"%.0f".format(Portfolio.STARTING_CASH)}.") },
-        )
+    if (login.isBlank()) {
+        LoginForm(onSave = { store.save(it); viewModel.refresh() })
+        return
     }
 
-    Column(modifier = Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
-        SummaryCard(
-            cash = portfolio.cash,
-            equity = ui.equity,
-            totalPnL = ui.totalPnL,
-            realizedPnL = portfolio.realizedPnL,
-            refreshing = ui.refreshing,
-            onRefresh = { viewModel.refresh() },
-            onReset = { showResetDialog = true },
-        )
+    when (val state = viewModel.state) {
+        is MarketState.Loading -> CenteredSpinner()
+        is MarketState.Error -> ErrorView(state.message) { viewModel.refresh() }
+        is MarketState.Loaded -> {
+            val start = state.accounts?.start ?: Market.START
+            val account = state.accounts?.accounts?.firstOrNull { it.login.equals(login, ignoreCase = true) }
+            val rank = state.accounts?.accounts?.indexOfFirst { it.login.equals(login, ignoreCase = true) }?.takeIf { it >= 0 }?.plus(1)
+            val holdings = state.accounts?.holdings.orEmpty().filter { it.login.equals(login, ignoreCase = true) }
+            val net = account?.net ?: start
 
-        ui.refreshing.let {
-            // no-op; SummaryCard shows the spinner state.
-        }
-
-        viewModel.lastError?.let {
-            Text(
-                "Couldn't refresh: $it",
-                color = ConRed,
-                style = MaterialTheme.typography.labelSmall,
-                modifier = Modifier.padding(vertical = 6.dp),
-            )
-        }
-
-        if (ui.rows.isEmpty()) {
-            EmptyState()
-        } else {
-            LazyColumn(
-                contentPadding = PaddingValues(vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.fillMaxSize(),
+            Column(
+                modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                items(ui.rows, key = { it.position.id }) { row ->
-                    PositionRow(
-                        row = row,
-                        onClose = {
-                            row.markPrice?.let { mark ->
-                                viewModel.closePosition(row.position.id, mark)
-                            }
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f))
+                        .padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("@$login", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                        TextButton(onClick = { store.save("") }) { Text("Change") }
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Stat("Worth today", money(net), Modifier.weight(1f))
+                        Stat("Made or lost", signedMoney(net - start), Modifier.weight(1f), if (net >= start) ProGreen else ConRed)
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Stat("Cash", money(account?.cash ?: start), Modifier.weight(1f))
+                        Stat("Shares, worth today", money(account?.holdingsWorth ?: 0.0), Modifier.weight(1f))
+                    }
+                    if (account != null) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Stat("Made on shares sold", signedMoney(account.realized), Modifier.weight(1f))
+                            Stat("Rank", rank?.let { "#$it" } ?: "", Modifier.weight(1f))
+                        }
+                    }
+                    OutlinedButton(onClick = { viewModel.refresh() }, modifier = Modifier.fillMaxWidth()) { Text("Refresh") }
+                }
+
+                when {
+                    state.accounts == null -> Note("The site has not published its accounts yet, so every account reads as the ${money(start)} it starts with.")
+                    account == null -> Note(
+                        "No stakes filed under @$login yet. Every GitHub account starts with ${money(start)} of play money. " +
+                            "Open any belief in Browse and tap Underrated or Overrated to invest. A stake shows here once the site files it and rebuilds."
+                    )
+                    holdings.isEmpty() -> Note("No shares held right now.")
+                }
+
+                holdings.forEach { h ->
+                    val page = state.site?.page(h.key)
+                    HoldingCard(
+                        holding = h,
+                        title = page?.title ?: h.key,
+                        onOpen = page?.let { p -> { onOpenPage(p.id) } },
+                        onSell = {
+                            openInBrowser(
+                                context,
+                                Market.stakeUrl(BuildConfig.REPO_URL, h.key, Market.Kind.SELL, Market.Side.ofWire(h.side), page?.title, "all"),
+                            )
                         },
                     )
                 }
+                state.accounts?.builtOn?.let { Note("As published on $it.") }
             }
         }
     }
 }
 
 @Composable
-private fun SummaryCard(
-    cash: Double,
-    equity: Double,
-    totalPnL: Double,
-    realizedPnL: Double,
-    refreshing: Boolean,
-    onRefresh: () -> Unit,
-    onReset: () -> Unit,
-) {
+private fun LoginForm(onSave: (String) -> Unit) {
+    var text by rememberSaveable { mutableStateOf("") }
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = 12.dp)
-            .clip(RoundedCornerShape(14.dp))
-            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f))
-            .padding(14.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.fillMaxSize().padding(24.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
     ) {
-        Text("Portfolio", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Stat("Equity", "$${"%.2f".format(equity)}", modifier = Modifier.weight(1f))
-            Stat(
-                label = "P&L",
-                value = "${if (totalPnL >= 0) "+" else "-"}$${"%.2f".format(kotlin.math.abs(totalPnL))}",
-                tint = if (totalPnL >= 0) ProGreen else ConRed,
-                modifier = Modifier.weight(1f),
-            )
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Stat("Cash", "$${"%.2f".format(cash)}", modifier = Modifier.weight(1f))
-            Stat("Realized", "$${"%.2f".format(realizedPnL)}", modifier = Modifier.weight(1f))
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = onRefresh, enabled = !refreshing, modifier = Modifier.weight(1f)) {
-                Text(if (refreshing) "Refreshing…" else "Refresh prices")
-            }
-            OutlinedButton(onClick = onReset, modifier = Modifier.weight(1f)) {
-                Text("Reset")
-            }
-        }
-    }
-}
-
-@Composable
-private fun Stat(label: String, value: String, modifier: Modifier = Modifier, tint: Color? = null) {
-    Column(modifier = modifier) {
-        Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary)
+        Text("Your play-money account", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         Text(
-            value,
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.SemiBold,
-            color = tint ?: MaterialTheme.colorScheme.onSurface,
+            "Every GitHub account starts with ${money(Market.START)} of play money. Stakes are filed as GitHub issues under your login, " +
+                "so the leaderboard ranks real people. Enter the GitHub username you will submit stakes with.",
+            style = MaterialTheme.typography.bodySmall,
         )
+        OutlinedTextField(
+            value = text,
+            onValueChange = { text = it.trim() },
+            label = { Text("GitHub username") },
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii),
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Button(onClick = { onSave(text) }, enabled = text.isNotBlank(), modifier = Modifier.fillMaxWidth()) { Text("Save") }
     }
 }
 
 @Composable
-private fun PositionRow(row: PortfolioRow, onClose: () -> Unit) {
-    val tint = if (row.position.side == Side.LONG) ProGreen else ConRed
+private fun HoldingCard(holding: Holding, title: String, onOpen: (() -> Unit)?, onSell: () -> Unit) {
+    val forSide = Market.Side.ofWire(holding.side) == Market.Side.FOR
+    val tint = if (forSide) ProGreen else ConRed
+    val gain = holding.worth - holding.cost
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
-            .border(1.dp, tint.copy(alpha = 0.30f), RoundedCornerShape(12.dp))
+            .border(1.dp, tint.copy(alpha = 0.3f), RoundedCornerShape(12.dp))
             .background(tint.copy(alpha = 0.06f))
+            .then(if (onOpen != null) Modifier.clickable { onOpen() } else Modifier)
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(
-                if (row.position.side == Side.LONG) "LONG" else "SHORT",
-                style = MaterialTheme.typography.labelSmall,
-                color = tint,
-                fontWeight = FontWeight.Bold,
-            )
-            Text("${row.position.shares} sh", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary)
-        }
-        Text(row.position.statement, style = MaterialTheme.typography.bodyMedium)
-        HorizontalDivider(color = Color(0x14000000))
+        Text(
+            (if (forSide) "FOR" else "AGAINST") + " · ${shares(holding.shares)} shares",
+            style = MaterialTheme.typography.labelSmall,
+            color = tint,
+            fontWeight = FontWeight.Bold,
+        )
+        Text(title, style = MaterialTheme.typography.bodyMedium)
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Stat("Open", "$${"%.2f".format(row.position.openPrice)}", modifier = Modifier.weight(1f))
-            Stat(
-                label = "Mark",
-                value = row.markPrice?.let { "$${"%.2f".format(it)}" } ?: "—",
-                modifier = Modifier.weight(1f),
-            )
-            Stat(
-                label = "P&L",
-                value = if (row.markPrice != null)
-                    "${if (row.unrealizedPnL >= 0) "+" else "-"}$${"%.2f".format(kotlin.math.abs(row.unrealizedPnL))}"
-                else "—",
-                tint = if (row.markPrice == null) null
-                else if (row.unrealizedPnL >= 0) ProGreen else ConRed,
-                modifier = Modifier.weight(1f),
-            )
+            Stat("Paid", money(holding.cost), Modifier.weight(1f))
+            Stat("Worth today", money(holding.worth), Modifier.weight(1f))
+            Stat("Gain", signedMoney(gain), Modifier.weight(1f), if (gain >= 0) ProGreen else ConRed)
         }
-        Button(
-            onClick = onClose,
-            enabled = row.markPrice != null,
-            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Text(if (row.markPrice == null) "Close (waiting for price…)" else "Close at $${"%.2f".format(row.markPrice)}")
-        }
+        OutlinedButton(onClick = onSell, modifier = Modifier.fillMaxWidth()) { Text("Sell all on GitHub") }
     }
 }
 
 @Composable
-private fun EmptyState() {
-    Box(
-        modifier = Modifier.fillMaxSize().padding(24.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("No open positions yet.", style = MaterialTheme.typography.titleSmall)
-            Text(
-                "Browse the ideas and tap Buy on ones you think are underrated, or Short on overrated ones.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.secondary,
-                modifier = Modifier.padding(top = 4.dp),
-            )
-        }
-    }
+private fun Note(text: String) {
+    Text(text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary)
 }

@@ -30,6 +30,7 @@ import { pageGaps } from '@/features/belief-analysis/lib/gaps'
 import { truthShare } from '@/core/scoring/contrast-class'
 import { openContractsForBelief } from '@/lib/markets/belief-pointer'
 import { fetchTopicsForBelief } from '@/features/topics/data/fetch-topics'
+import { prisma } from '@/lib/prisma'
 
 interface BeliefPageProps {
   params: Promise<{ slug: string }>
@@ -44,6 +45,34 @@ function splitList(text: string | null): string[] {
     .filter(Boolean)
 }
 
+const bare = (s: string) => s.replace(/[.\s]+$/, '').toLowerCase()
+
+/** Slugs for the labels that name an existing belief, so only real pages are linked (Rule 5). */
+async function slugsFor(labels: string[]): Promise<Map<string, string>> {
+  if (labels.length === 0) return new Map()
+  const variants = labels.flatMap(l => [l, l.replace(/\.$/, ''), `${l.replace(/\.$/, '')}.`])
+  const rows = await prisma.belief.findMany({ where: { statement: { in: variants } }, select: { statement: true, slug: true } })
+  const byBare = new Map(rows.map(r => [bare(r.statement), r.slug]))
+  return new Map(labels.flatMap(l => (byBare.has(bare(l)) ? [[l, byBare.get(bare(l))!] as const] : [])))
+}
+
+function LabelList({ labels, slugs }: { labels: string[]; slugs: Map<string, string> }) {
+  return (
+    <>
+      {labels.map((l, i) => (
+        <span key={l}>
+          {i > 0 && ' | '}
+          {slugs.has(l) ? (
+            <Link href={`/beliefs/${slugs.get(l)}`} className="text-[var(--accent)] hover:underline">{l}</Link>
+          ) : (
+            l
+          )}
+        </span>
+      ))}
+    </>
+  )
+}
+
 export default async function BeliefAnalysisPage({ params }: BeliefPageProps) {
   const { slug } = await params
   const belief = await fetchBeliefBySlug(decodeURIComponent(slug))
@@ -55,6 +84,7 @@ export default async function BeliefAnalysisPage({ params }: BeliefPageProps) {
   const scores = computeBeliefScores(belief)
   const related = splitList(belief.relatedBeliefs)
   const supports = splitList(belief.supportsBeliefs)
+  const labelSlugs = await slugsFor([...related, ...supports])
   const category = belief.category || 'Uncategorized'
 
   // The conflict-resolution pipeline reads the scored rows sideways; the CBA
@@ -85,30 +115,17 @@ export default async function BeliefAnalysisPage({ params }: BeliefPageProps) {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* App chrome */}
-      <nav className="bg-white border-b border-[var(--border)]">
-        <div className="max-w-[960px] mx-auto px-4 py-3 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
-            <Link href="/" className="text-lg font-bold text-[var(--foreground)]">ISE</Link>
-            <span className="text-[var(--muted-foreground)]">/</span>
-            <Link href="/beliefs" className="text-sm text-[var(--accent)] hover:underline">Beliefs</Link>
-            <span className="text-[var(--muted-foreground)]">/</span>
-            <span className="text-sm text-[var(--muted-foreground)] truncate max-w-[300px] min-w-0">{belief.statement}</span>
-          </div>
-          <Link
-            href={`/api/beliefs/${belief.id}`}
-            className="text-xs font-mono text-[var(--muted-foreground)] hover:text-[var(--accent)] border border-[var(--border)] px-2 py-1 rounded shrink-0"
-          >
-            View JSON
-          </Link>
-        </div>
-      </nav>
-
       <main className="max-w-[960px] mx-auto px-4 py-8 leading-7 text-[#333]">
         {/* Breadcrumb (new template): Home › Topics › Category › This Belief */}
         <p className="text-right text-xs text-[var(--muted-foreground)] mb-2">
+          <Link
+            href={`/api/beliefs/${belief.id}`}
+            className="float-left font-mono hover:text-[var(--accent)] border border-[var(--border)] px-1.5 rounded"
+          >
+            View JSON
+          </Link>
           <Link href="/" className="text-[var(--accent)] hover:underline">Home</Link> ›{' '}
-          <Link href="/beliefs" className="text-[var(--accent)] hover:underline">Topics</Link> ›{' '}
+          <Link href="/topics" className="text-[var(--accent)] hover:underline">Topics</Link> ›{' '}
           {belief.category ? (
             <Link
               href={`/beliefs?category=${encodeURIComponent(belief.category)}`}
@@ -154,7 +171,7 @@ export default async function BeliefAnalysisPage({ params }: BeliefPageProps) {
           {belief.deweyNumber && <> · Dewey {belief.deweyNumber}</>}
           {' '}· Positivity {Math.round(belief.positivity) > 0 ? '+' : ''}{Math.round(belief.positivity)}%
           {related.length > 0 && (
-            <> · Related: {related.join(' | ')}</>
+            <> · Related: <LabelList labels={related} slugs={labelSlugs} /></>
           )}
           {topicHubs.length > 0 && (
             <>
@@ -172,7 +189,7 @@ export default async function BeliefAnalysisPage({ params }: BeliefPageProps) {
         </p>
         {supports.length > 0 && (
           <p className="text-sm mb-6">
-            <strong>🔗 Beliefs this supports:</strong> {supports.join(' | ')}
+            <strong>🔗 Beliefs this supports:</strong> <LabelList labels={supports} slugs={labelSlugs} />
           </p>
         )}
 

@@ -14,7 +14,7 @@ function argLabel(arg: ArgumentWithBelief | null): React.ReactNode {
   const impact = arg.impactScore ? ` · Impact ${Math.abs(arg.impactScore).toFixed(1)}` : ''
   return (
     <>
-      {arg.claim ?? arg.belief.statement}
+      {arg.belief.statement}
       {impact && <span className="text-xs text-[#555]">{impact}</span>}
     </>
   )

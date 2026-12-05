@@ -417,8 +417,8 @@ model Argument {
   linkageScore Float  @default(0.1)
   impactScore  Float  @default(0)
 
-  /// Short 2-6 word argument label shown in the Argument Trees cell (new template).
-  /// When null, the linked belief's statement is used as the label.
+  /// Legacy 2-6 word label. Display surfaces show the linked belief's statement instead (Rule 3);
+  /// it is kept for similarity checks and API payloads that already read it.
   claim        String?
   /// The single most famous supporting quote, shown inline (italic) in the cell.
   famousQuote  String?
