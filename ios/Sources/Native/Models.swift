@@ -4,8 +4,7 @@ import Foundation
 /// native Browse and trading-game tabs consume. Only the fields needed for
 /// traversing reasons to agree / disagree, rendering scores, and pricing
 /// positions are modeled — not the full canonical belief payload (Values,
-/// Interests, etc.). Mirrors `android/.../model/Belief.kt`; when a new field is
-/// needed on either platform, add it here too.
+/// Interests, etc.).
 
 // MARK: - List endpoint
 

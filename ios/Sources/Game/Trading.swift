@@ -5,7 +5,6 @@ import Foundation
 /// `/api/beliefs/[id]` response carries a usable score. Persisted as JSON in
 /// `UserDefaults` under `ISEPortfolio` — see `PortfolioStore.swift`.
 ///
-/// Mirrors `android/.../model/Trading.kt` so the two platforms stay in sync.
 
 enum Side: String, Codable, Hashable {
     case long = "LONG"
@@ -99,8 +98,7 @@ struct Portfolio: Codable, Hashable {
 /// The strength-adjusted score is already 0–1. The overall score runs from
 /// -100 to +100, so the fallback rescales it onto 0–1 first; without that a
 /// belief at +60 would cost $6,000 a share. Returns nil if neither score is
-/// present so the UI can disable trading. Must match `priceFromScore` in
-/// `android/.../model/Trading.kt`.
+/// present so the UI can disable trading.
 func priceFromScore(strengthAdjusted: Double?, overall: Double?) -> Double? {
     let quality: Double
     if let strengthAdjusted {
