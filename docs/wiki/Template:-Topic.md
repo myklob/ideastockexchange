@@ -51,9 +51,16 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 > - Headings are words. No pictures in front of them and no "Key insight" boxes:
 >   a box that reads the same on every topic says nothing about this one.
 > - The built site (tools/static-site/render_site.py, render_topic) follows this
->   template section for section and adds four things a wiki copy cannot carry: the
+>   template section for section and adds five things a wiki copy cannot carry: the
 >   "Positive means" line under Direction, the count of beliefs and pages beneath
->   the topic, a form under every table, and the revision the page was built from.
+>   the topic, a form under every table that takes a row, the fold that shows a
+>   ranked table's top five rows (Rule 8: the Evidence Ledger, Objective Criteria
+>   and Best Media; a fixed-band or tree table has no rank to fold by), and the
+>   revision the page was built from.
+> - The "See:" line under four tables points at this site's own explainer sections.
+>   The Media column of Direction holds the work that moved the band's beliefs most.
+> - A rung row above the branches (Political/Ethical Philosophy, This Topic) prints
+>   only when it has a cell; an arrow row marks each step down.
 >
 > SCHEMA ALIGNMENT (matches the GitHub topic route):
 > - Continuum 3 rows carry a rungType of general (the worldview row),
@@ -88,7 +95,8 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 # Topic: [Topic Name]
 
 Definition: [One sentence naming what the topic covers, written so a reader can tell whether a given belief belongs here.]  
-Scope: [What sits inside this page and what belongs to a neighbouring topic with its own page.]
+Scope: [What sits inside this page and what belongs to a neighbouring topic with its own page.]  
+Dewey: [The Dewey Decimal class the topic files under, when one is typed; the line is left out otherwise.]
 
 Topic Metrics  
 Evidence Depth (`/algorithms/evidence-scores`): [N] findings listed, [N] with a source type named \| Controversy (`/algorithms/reason-rank`): [XX%] of beliefs with scored weight on both sides ([N] of [N] have reasons listed on both sides)
@@ -103,13 +111,15 @@ Which way the belief runs, from total opposition (-100%) to total support (+100%
 
 Positive means: [What a positive position on this topic is for, and what a negative one is for.]
 
-| Position | Core Belief / Claim | Top Underlying Argument | Belief Score |
-|---|---|---|---|
-| -100%<br>(Strongly Oppose) | [The strongest statement of the anti-topic position.] | [The argument that carries the most weight beneath it.] | [-XX] |
-| -50%<br>(Skeptical) | [The hedged version of the anti-topic position.] | [Its strongest supporting argument.] | [-XX] |
-| 0%<br>(Neutral/Nuanced) | [The position that holds the answer depends on the case.] | [What that position rests on.] | [0] |
-| +50%<br>(Supportive) | [The hedged version of the pro-topic position.] | [Its strongest supporting argument.] | [+XX] |
-| +100%<br>(Strongly Support) | [The strongest statement of the pro-topic position.] | [The argument that carries the most weight beneath it.] | [+XX] |
+| Position | Core Belief / Claim | Top Underlying Argument | Media | Belief Score |
+|---|---|---|---|---|
+| -100%<br>(Strongly Oppose) | [The strongest statement of the anti-topic position.] | [The argument that carries the most weight beneath it.] | [The work cited on these beliefs that moved them most, linked to its own page; blank when none is cited.] | [-XX] |
+| -50%<br>(Skeptical) | [The hedged version of the anti-topic position.] | [Its strongest supporting argument.] | [The work cited on these beliefs that moved them most, linked to its own page; blank when none is cited.] | [-XX] |
+| 0%<br>(Neutral/Nuanced) | [The position that holds the answer depends on the case.] | [What that position rests on.] | [The work cited on these beliefs that moved them most, linked to its own page; blank when none is cited.] | [0] |
+| +50%<br>(Supportive) | [The hedged version of the pro-topic position.] | [Its strongest supporting argument.] | [The work cited on these beliefs that moved them most, linked to its own page; blank when none is cited.] | [+XX] |
+| +100%<br>(Strongly Support) | [The strongest statement of the pro-topic position.] | [The argument that carries the most weight beneath it.] | [The work cited on these beliefs that moved them most, linked to its own page; blank when none is cited.] | [+XX] |
+
+See: Full Positivity Framework (`/grouping#direction`)
 
 ## Continuum 2: Claim Strength, How Absolute the Claim Is (Modest ↔ Total (`/algorithms/strong-to-weak`))
 
@@ -129,6 +139,10 @@ The same topic holds claims at every altitude, from a sweeping worldview down to
 | Rung / Branch | Pro-Topic Belief | Anti-Topic Belief |
 |---|---|---|
 | Most General<br>(Worldview) | "[The widest claim the pro side is really making, above this topic.]" | "[The widest claim the anti side is really making, above this topic.]" |
+| ↓ |   |   |
+| Political/Ethical Philosophy<br>(what follows from the worldview) | "[The political principle the pro side draws from its worldview.]" | "[The political principle the anti side draws from its worldview.]" |
+| ↓ |   |   |
+| This Topic<br>(the position on this topic itself) | "[The pro position on this topic, +50% to +100%.]" | "[The anti position on this topic, -50% to -100%.]" |
 | branches into subcategories ↓ |   |   |
 | ├─ Subcategory A<br>[Branch name] | "[The pro belief for this branch.]" | "[The anti belief for this branch.]" |
 | └─ *Specific* | "[A specific pro belief under this branch.]" | "[The specific anti belief that answers it.]" |
@@ -136,15 +150,19 @@ The same topic holds claims at every altitude, from a sweeping worldview down to
 | ├─ Subcategory B<br>[Branch name] | "[The pro belief for this branch.]" | "[The anti belief for this branch.]" |
 | └─ *Specific* | "[A specific pro belief under this branch.]" | "[The specific anti belief that answers it.]" |
 
+See: General to Specific Framework (`/grouping#specificity`)
+
 ## Assumption Stack Behind Each Position (`/algorithms/assumptions`)
 
 Not a fourth axis. Continuum 3 sorts beliefs by altitude; this takes each stance and lists the assumptions a person must accept to hold it, which is how a fight at the bottom gets traced to its real root higher up. Core split: [the one assumption the two sides actually differ on]. See: Assumptions (`/algorithms/assumptions`).
 
 | To Hold Position | You Must Accept These Assumptions (General to Specific) |
 |---|---|
-| -100% to -50%<br>(Strongly Oppose) | 1. Worldview: [The widest thing you must believe.]<br>2. Political/philosophical: [What follows from it.]<br>3. Causal claim: [What you must believe about how the world works.]<br>4. Topic-specific: [What you must believe about this topic in particular.] |
+| -100% to -50%<br>(Strongly Oppose) | 1. Worldview: [The widest thing you must believe.]<br>2. Political/philosophical: [What follows from it.]<br>3. Causal claim: [What you must believe about how the world works.]<br>4. Topic-specific: [What you must believe about this topic in particular.]<br>5. Most specific: [The policy or action that follows.] |
+| -50% to -20%<br>(Skeptical) | 1. Worldview: [The widest thing you must believe.]<br>2. Values: [What you must weigh more heavily.]<br>3. Causal beliefs: [What you must believe about how the world works.]<br>4. Topic-specific: [What you must believe about this topic in particular.] |
 | -20% to +20%<br>(Nuanced/Mixed) | 1. Acknowledges complexity: [What the nuanced position grants to both sides.]<br>2. Both sides have valid points: [Where each is right.]<br>3. Context matters: [Which variable decides the answer.]<br>4. Implementation determines outcome: [What settles it in practice.] |
-| +50% to +100%<br>(Strongly Support) | 1. Worldview: [The widest thing you must believe.]<br>2. Political/philosophical: [What follows from it.]<br>3. Causal claim: [What you must believe about how the world works.]<br>4. Topic-specific: [What you must believe about this topic in particular.] |
+| +20% to +50%<br>(Supportive) | 1. Worldview: [The widest thing you must believe.]<br>2. Values: [What you must weigh more heavily.]<br>3. Causal beliefs: [What you must believe about how the world works.]<br>4. Topic-specific: [What you must believe about this topic in particular.] |
+| +50% to +100%<br>(Strongly Support) | 1. Worldview: [The widest thing you must believe.]<br>2. Political/philosophical: [What follows from it.]<br>3. Causal claim: [What you must believe about how the world works.]<br>4. Topic-specific: [What you must believe about this topic in particular.]<br>5. Most specific: [The policy or action that follows.] |
 
 ## Core Values Conflict
 
@@ -175,12 +193,14 @@ What both sides want, where they differ on values that no evidence settles, and 
 
 ## The Evidence Ledger
 
-A highlight reel of the highest-impact evidence appearing anywhere under this topic, each side sorted by score, highest first. Evidence formally attaches to specific beliefs and is scored on its own study page; this is the cross-topic view. See: Evidence Scoring Methodology (`/algorithms/evidence-scores`).
+A highlight reel of the highest-impact evidence appearing anywhere under this topic, each side sorted by score, highest first. Evidence formally attaches to specific beliefs and is scored on its own study page; this is the cross-topic view.
 
 | Supporting Evidence (Pro) | Truth | Weakening Evidence (Con) | Truth |
 |---|---|---|---|
 | [Finding, with what it measured]<br>[Producer, year] | [XX%]<br>([Source type]) | [Finding, with what it measured]<br>[Producer, year] | [XX%]<br>([Source type]) |
 | [Next highest-scoring supporting finding]<br>[Producer, year] | [XX%]<br>([Source type]) | [Next highest-scoring weakening finding]<br>[Producer, year] | [XX%]<br>([Source type]) |
+
+See: Evidence Scoring Methodology (`/method#starts`)
 
 ## Best Objective Criteria (`/algorithms/objective-criteria`) for This Topic
 
@@ -190,7 +210,8 @@ Agree on the yardstick before measuring. Each proposed criterion is a belief wit
 |---|---|---|---|---|---|
 | [Criterion name]<br>[what a reading of it looks like, with units] | [XX%] | [High/Med/Low] | [High/Med/Low] | [High/Med/Low] | [High/Med/Low] |
 | [Criterion name]<br>[what a reading of it looks like, with units] | [XX%] | [High/Med/Low] | [High/Med/Low] | [High/Med/Low] | [High/Med/Low] |
-| Missing a criterion? Propose one in the form under this table, with reasons for its validity, reliability, linkage, and importance. The community scores it. |   |   |   |   |   |
+
+Rows rank by Criteria Score, highest first, with unscored criteria last. Missing a criterion? Propose one in the form under this table, with reasons for its validity, reliability, linkage, and importance. The community scores it.
 
 ## Best Media and Resources
 
@@ -201,17 +222,19 @@ Every work cited on a belief page under this topic, sorted by how much it moved 
 | *[Title]* ([Author, year]) | [Book/Article/Film] | [Academic/Advocacy/Polemic] | [+XX%] | [XX%] | [0.XX] | [What it argues, in one line] |
 | *[Title]* ([Author, year]) | [Book/Article/Film] | [Academic/Advocacy/Polemic] | [-XX%] | [XX%] | [0.XX] | [What it argues, in one line] |
 
+See: Media Framework (`/method#media`)
+
 ## Related Topics
 
 The Children column is where full subcategories from Continuum 3 go once they outgrow a row and earn their own page.
 
 | Broader (Parents) | Sub-Issues (Children) | Related (Siblings) | Opposing / Critical Views |
 |---|---|---|---|
-| [Parent topic] | [Subcategory A]<br>[Subcategory B] | [Neighbouring topic] | [The topic that argues the other way] |
+| [Parent topic]<br>[A second parent, when the topic sits under two] | [Subcategory A]<br>[Subcategory B] | [Neighbouring topic] | [The topic that argues the other way] |
 
 ## Contribute
 
-Every table above has a form under it that files a row in that table. Submitting opens a prefilled GitHub issue; you need a free account. A check runs first for a claim already saying the same thing, so a duplicate becomes a vote for the claim already here.
+Every table above that takes a row has a form under it that files a row in that table; the Evidence Ledger and Best Media are read from the belief pages beneath the topic, so a finding or a work is added on the belief page it bears on. Submitting opens a prefilled GitHub issue; you need a free account. A check runs first for a claim already saying the same thing, so a duplicate becomes a vote for the claim already here.
 
 [Propose a belief form: one complete sentence someone could agree or disagree with, filed under this topic.]
 
