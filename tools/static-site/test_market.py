@@ -304,6 +304,25 @@ class TestMoneyNeverReachesAScore(unittest.TestCase):
         self.assertIn('<section id="accounts">', h)
         for login in ('u1', 'u2', 'u3'): self.assertIn(f'@{login}', h)
 
+    def test_the_accounts_are_published_as_data_in_the_order_the_page_prints_them(self):
+        with open(os.path.join(self.out_w, 'data', 'accounts.json'), encoding='utf-8') as fh: got = json.load(fh)
+        book = self.RS.book_of(self.cw)
+        self.assertEqual(got['start'], M.START)
+        self.assertEqual([a['login'] for a in got['accounts']], [l for l, _ in sorted(book.accounts.items(), key=lambda kv: (-kv[1]['net'], kv[0]))])
+        u1 = next(a for a in got['accounts'] if a['login'] == 'u1')
+        self.assertAlmostEqual(u1['net'], book.accounts['u1']['net'], places=5)
+        self.assertAlmostEqual(u1['cash'], book.accounts['u1']['cash'], places=5)
+        t = self.cw.truth(self.cw.tabs['a'])
+        held = {(x['login'], x['key'], x['side']): x for x in got['holdings']}
+        self.assertAlmostEqual(held[('u1', 'a', 'agree')]['shares'], 200.0, places=5)
+        self.assertAlmostEqual(held[('u1', 'a', 'agree')]['worth'], 200 * t, places=5)
+        self.assertAlmostEqual(held[('u3', 'merged-away', 'agree')]['worth'], 10.0, places=5)
+        self.assertTrue(got['holdings'], 'the fixture holds shares, so an empty list means nothing was checked')
+
+    def test_with_no_ledger_the_accounts_file_is_published_empty(self):
+        with open(os.path.join(self.out_n, 'data', 'accounts.json'), encoding='utf-8') as fh: got = json.load(fh)
+        self.assertEqual((got['accounts'], got['holdings'], got['start']), ([], [], M.START))
+
     def test_a_belief_page_quotes_its_price_and_takes_a_stake_after_its_arguments(self):
         h = self.page(self.out_w, 'p/a.html'); t = text(h)
         self.assertIn('Shares in this belief', t)

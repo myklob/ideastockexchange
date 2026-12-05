@@ -8,9 +8,9 @@ import Combine
 /// `@Published` `portfolio` makes SwiftUI views reactive: any view holding an
 /// `@ObservedObject` reference re-renders when cash or positions change.
 ///
-/// Mirrors `android/.../data/PortfolioStore.kt` (which uses a JSON file +
-/// coroutine mutex). On iOS, UserDefaults writes are atomic enough for the
-/// volume we're dealing with — a few KB at most.
+/// UserDefaults writes are atomic enough for the volume we're dealing with —
+/// a few KB at most. (The Android app no longer keeps a ledger: it files stakes
+/// with the static site's market. See android/README.md.)
 final class PortfolioStore: ObservableObject {
     static let shared = PortfolioStore()
 
