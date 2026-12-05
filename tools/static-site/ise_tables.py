@@ -65,19 +65,19 @@ SPECIAL = ('linkage', 'importance', 'interest', 'uniqueness', 'equivalence', 'dr
 TOPIC_SECTIONS = {
     'direction':    'category = -100, -50, 0, +50 or +100; side unused',
     'strength':     'category = Modest, Moderate, Strong or Total; side = agree (pro) or disagree (anti)',
-    'rung':         'category = general, or a branch letter (A, B) for a subcategory with extra "branch: name", or A.1 for a specific leaf; side = agree or disagree',
-    'stack':        'category = oppose, mixed or support; extra = "worldview: ... | political: ... | causal: ... | specific: ..."',
+    'rung':         'category = general, political or topic for the rungs above the branches, or a branch letter (A, B) for a subcategory with extra "branch: name", or A.1 for a specific leaf; side = agree or disagree',
+    'stack':        'category = oppose, skeptical, mixed, supportive or support; extra = "worldview: ... | political: ... | causal: ... | specific: ... | action: ..." (action only on the two outer bands); or category = split with text = the one assumption the sides differ on',
     'topic_values': 'side = agree or disagree; extra = "advertised: a; b | critics: c; d"',
     'engagement':   'category = 1, 2, 3 or 4; side = agree or disagree; text = what it looks like; extra = "example: label"',
     'common':       'category = shared, conflict or compromise; text or claim',
     'criteria':     'text = criterion; claim = its page if one exists; extra = "reading: ... | validity: High | reliability: Med | linkage: High | importance: Med"',
     'topic_media':  'claim = the media page; extra = "medium: Book | tone: Academic | positivity: +60 | strength: 50 | escalation: 2 | insight: ..."',
-    'related':      'category = child, sibling or opposing; text = the topic name, or a topic key once that topic has a page (the parent comes from the topics table)',
+    'related':      'category = parent, child, sibling or opposing; text = the topic name, or a topic key once that topic has a page (the first parent comes from the topics table, any further one is a parent row)',
 }
 PAGE_COLS = ['key', 'tab', 'kind', 'text', 'standalone', 'topic', 'parent', 'x', 'y', 'type', 'direction', 'rowkind', 'value',
              'measured_by', 'where_found', 'etype', 'erq', 'erp', 'if_true', 'if_false', 'latest', 'bridge',
              'bottom_line', 'hook', 'question', 'ask', 'positivity', 'strength', 'form']
-TOPIC_COLS = ['key', 'name', 'parent', 'definition', 'scope', 'axis']
+TOPIC_COLS = ['key', 'name', 'parent', 'definition', 'scope', 'axis', 'dewey']
 EDGE_COLS = ['page', 'section', 'side', 'claim', 'text', 'source', 'link', 'imp', 'uniq', 'drives', 'equiv',
              'who', 'bearing', 'pattern', 'category', 'magnitude', 'mag_low', 'mag_high', 'deadline', 'extra']
 # spec field <-> pages column, for the fields that live on a page rather than on a row

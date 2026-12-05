@@ -367,7 +367,7 @@ class Page:
             self.id_cell(LS, r, d); self.text_cell(LS, r, d)
             for col, sk in (('D', 'type'), ('E', 'stated'), ('F', 'lb')): self.inp(f'{col}{r}', self.val(d, sk), align=CENTER)
             self.truth_cell(f'G{r}', LS, r, d)
-            self.f(f'H{r}', f'=IF(AND($C{r}<>"",$A{r}<>"",UPPER($F{r}&"")="Y",ISNUMBER($G{r})),$G{r},1)', fmt='0.00', fill=ENG,
+            self.f(f'H{r}', f'=IF(AND($C{r}<>"",$A{r}<>"",UPPER($F{r}&"")="Y",ISNUMBER($G{r}),$G{r}<>0.5),$G{r},1)', fmt='0.00', fill=ENG,
                    note='LB truth: the component\'s truth when it is marked load-bearing and has its own page; 1 otherwise. Only an argued component can cap the belief: a component nobody has argued reads 0.5 as "no information", not as a 50 percent chance.' if i == 0 else None)
             self.inp(f'I{r}', self.val(d, 'assumes'), merge_to=f'{END}{r}')
         self.note(f'F{hr}', 'Y if the belief cannot survive this component being false: a structural flag about the logical form, not a score. The weakest load-bearing component that has its own page caps the truth score other pages read.')

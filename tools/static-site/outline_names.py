@@ -165,7 +165,7 @@ HOLDS_PAGES = tuple(s for s in PAGE_SECTIONS if s not in WORDS_ONLY)
 # a row's main words (identity, STORED ROWS), as (store, column) cells; every other section's are its text
 MAIN_WORDS = {'definition': (('extra', 'term'), ('extra', 'definition')), 'value': (('extra', 'value'),),
               'dispute': (('edge', 'text'), ('extra', 'what')), 'topic_values': (('extra', 'advertised'),),
-              'stack': tuple(('extra', n) for n in ('worldview', 'political', 'causal', 'specific'))}
+              'stack': tuple(('extra', n) for n in ('worldview', 'political', 'causal', 'specific', 'action'))}
 # where a line's own words go when its row has no page; a stack cell has no words of its own
 WORDS_CELL = {'definition': ('extra', 'definition'), 'value': ('extra', 'value'), 'dispute': ('extra', 'what'),
               'topic_values': ('extra', 'advertised'), 'stack': None}
@@ -427,7 +427,7 @@ def _field_list():
     f('Branch', 'extra', 'branch', ('rung',))
     f('Example', 'extra', 'example', ('engagement',))
     f('Reading', 'extra', 'reading', ('criteria',))
-    for n in ('Worldview', 'Political', 'Causal', 'Specific'): f(n, 'extra', n.lower(), ('stack',))
+    for n in ('Worldview', 'Political', 'Causal', 'Specific', 'Action'): f(n, 'extra', n.lower(), ('stack',))
     f('Critics', 'extra', 'critics', ('topic_values',))
     for n, col in (('Medium', 'medium'), ('Tone', 'tone'), ('Work positivity', 'positivity'), ('Work strength', 'strength'),
                    ('Escalation', 'escalation'), ('Insight', 'insight')):
@@ -449,7 +449,7 @@ def _field_list():
     f('About row', 'page', 'x', _PAGES, 'compare', ref=True)
     f('Under page', 'page', 'y', _PAGES, 'compare', ref=True)
     for n, col in (('Tab', 'tab'), ('Row kind', 'rowkind'), ('Direction', 'direction')): f(n, 'page', col, _PAGES, 'compare')
-    for n, col in (('What it covers', 'definition'), ('Scope', 'scope'), ('Positive means', 'axis')):
+    for n, col in (('What it covers', 'definition'), ('Scope', 'scope'), ('Positive means', 'axis'), ('Dewey', 'dewey')):
         f(n, 'page', col, ('topic',), 'request')
     return out
 
