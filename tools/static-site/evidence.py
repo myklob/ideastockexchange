@@ -12,11 +12,12 @@ scorer on a chain of a thousand claims with confidence forced to 1 and every one
 
 That is not a content problem to be argued away. It is the arithmetic saying something true: reasoning about
 reasoning never touches the world. Something has to come in from outside, and what comes in from outside is
-evidence. The wiki says so directly. Its ReasonRank page starts a claim at a truth score set by what kind of
-evidence it is: meta-analysis 1.0, peer-reviewed study 0.8, anecdote 0.1, refuted evidence 0.0. Those four
-figures are a different list from the sixteen ESIW weights below, which come from the EVS page, and they are
-not what this file implements. The principle is, and it is the one thing the engine was missing: a claim that
-is a cited finding does not start at a coin flip.
+evidence. The wiki says so directly. Its page "ReasonRank: Google's PageRank for Arguments" quotes the owner's
+draft (archived at _archive/wiki-2026-10/repo-drafts/ReasonRank-Google's-PageRank-for-Arguments.md, lines 65 to
+71), which starts a claim at a truth score set by what kind of evidence it is: meta-analysis 1.0, peer-reviewed
+study 0.8, anecdote 0.1, refuted evidence 0.0. Those four figures are a different list from the sixteen ESIW
+weights below, which come from the EVS page, and they are not what this file implements. The principle is, and
+it is the one thing the engine was missing: a claim that is a cited finding does not start at a coin flip.
 
 So a page may declare what it rests on, and that sets where its truth starts:
 
