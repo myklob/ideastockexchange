@@ -41,7 +41,10 @@ export async function recomputeLeafScores(): Promise<LeafRecomputeResult> {
     }
   }
 
+  // A criterion with its own sub-debate takes its quality from that debate's
+  // score (propagation derives it); the dimension formula would overwrite it.
   const criteria = await prisma.objectiveCriteria.findMany({
+    where: { criterionBeliefId: null },
     select: {
       id: true,
       description: true,
