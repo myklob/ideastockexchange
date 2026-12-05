@@ -3271,5 +3271,185 @@ def R_read(text, mode=None):
     return R.read(text, mode)
 
 
+def _small_corpus(pages, edges, topics=None):
+    import ise_tables as IT, render_site as RS
+    d = tempfile.mkdtemp(); IT.write_csv(pages, edges, d, topics=topics)
+    c = RS.Corpus(d, 'x'); c.prov = {'rev': None, 'date': None, 'dirty': False}
+    return c
+
+
+def _plain(h): return re.sub(r'\s+', ' ', htmlmod.unescape(re.sub(r'<[^>]+>', ' ', h)))
+
+
+class TestATopicPageCarriesEveryPartOfTheTopicTemplate(unittest.TestCase):
+    """The Topic Template's parts the site once left out: five assumption bands, the core split, the Media column
+    of Direction, the See lines, the two rungs above the branches, a second parent, a Dewey line, ranked tables
+    folded and the rest not, criteria ranked by score, Sub-topics only on a directory page. Built on a small
+    corpus so each part is exercised whatever the published tables hold."""
+
+    @classmethod
+    def setUpClass(cls):
+        import render_site as RS
+        pages = [dict(key='b', kind='belief', text='Rain is good for crops.', topic='t', positivity=80),
+                 dict(key='r', kind='claim', text='Crops need water.', parent='b'),
+                 dict(key='cr', kind='claim', text='Yield per acre rises in wet years.', parent='b')]
+        edges = [dict(page='b', section='argument', side='agree', claim='r')]
+        for i in range(6):
+            pages.append(dict(key=f'm{i}', kind='media', text=f'Book number {i} about rain', parent='b'))
+            edges.append(dict(page='b', section='media', side='agree', claim=f'm{i}'))
+        edges += [dict(page='t', section='stack', category='skeptical', text='Rain is overrated for most crops.'),
+                  dict(page='t', section='stack', category='split', text='Whether water or soil limits yield.'),
+                  dict(page='t', section='rung', category='general', side='agree', text='Nature provides.'),
+                  dict(page='t', section='rung', category='political', side='agree', text='Farm policy should follow the weather.'),
+                  dict(page='t', section='rung', category='topic', side='disagree', text='Rain matters less than people think.'),
+                  dict(page='t', section='criteria', text='A typed criterion with no page.'),
+                  dict(page='t', section='criteria', claim='cr', text=''),
+                  dict(page='t', section='related', category='parent', text='q')]
+        topics = [dict(key='p', name='Farming', parent='', definition='', scope='', axis='', dewey=''),
+                  dict(key='q', name='Climate', parent='', definition='', scope='', axis='', dewey=''),
+                  dict(key='t', name='Weather', parent='p', definition='', scope='', axis='more rain is better for farming', dewey='551.6'),
+                  dict(key='k', name='Drought', parent='t', definition='', scope='', axis='', dewey='')]
+        cls.c = _small_corpus(pages, edges, topics)
+        cls.h = RS.collapse_tables(RS.render_topic(cls.c, 't', 'x'))
+        cls.t = _plain(cls.h)
+        cls.dir = RS.render_topic(cls.c, 'p', 'x')
+
+    def _between(self, a, b):
+        i = self.t.find(a); j = self.t.find(b, i + 1)
+        self.assertGreater(i, -1, a); self.assertGreater(j, i, b)
+        return self.t[i:j]
+
+    def test_the_assumption_stack_has_five_bands_and_an_empty_one_says_so(self):
+        block = self._between('Assumption Stack Behind Each Position', 'Core Values Conflict')
+        for band in ('-100% to -50%', '-50% to -20%', '-20% to +20%', '+20% to +50%', '+50% to +100%'):
+            self.assertIn(band, block)
+        self.assertIn('Rain is overrated for most crops', block)
+        self.assertIn('Nothing here yet', block)
+
+    def test_the_core_split_closes_the_caption_and_is_absent_without_a_row(self):
+        import render_site as RS
+        self.assertIn('Core split: Whether water or soil limits yield.', self.t)
+        rows = self.c.topic_rows['t']
+        self.c.topic_rows['t'] = [r for r in rows if r.get('category') != 'split']
+        try: self.assertNotIn('Core split', _plain(RS.render_topic(self.c, 't', 'x')))
+        finally: self.c.topic_rows['t'] = rows
+
+    def test_direction_names_the_work_that_moved_the_band_most(self):
+        i = self.h.find('id="direction"'); j = self.h.find('id="claim-strength"')
+        table = self.h[i:j]
+        self.assertRegex(table, r'<th\b[^>]*>Media</th>')
+        row = re.search(r'<tr><td class="band b-p100">.*?</tr>', table, re.S).group(0)
+        self.assertRegex(row, r'<a href="\.\./p/[^"]+">Book number \d about rain</a>')
+        empty = re.search(r'<tr><td class="band b-n100">.*?</tr>', table, re.S).group(0)
+        self.assertNotIn('Book number', empty)
+
+    def test_four_tables_point_at_their_framework(self):
+        for label, target in (('Full Positivity Framework', 'grouping.html#direction'), ('General to Specific Framework', 'grouping.html#specificity'),
+                              ('Evidence Scoring Methodology', 'method.html#starts'), ('Media Framework', 'method.html#media')):
+            self.assertRegex(self.h, r'<p class="see">See: <a href="\.\./' + re.escape(target) + '">' + label + '</a></p>')
+
+    def test_the_rungs_above_the_branches_print_in_order(self):
+        block = self._between('Continuum 3', 'Assumption Stack Behind Each Position')
+        i, j, k = block.find('Most General'), block.find('Political/Ethical Philosophy'), block.find('This Topic')
+        self.assertTrue(-1 < i < j < k, 'the rungs are missing or out of order')
+        self.assertIn('Farm policy should follow the weather', block[j:k])
+        self.assertIn('Rain matters less than people think', block[k:])
+        self.assertLess(k, block.rfind('branches into subcategories'))
+
+    def test_a_second_parent_and_the_dewey_line(self):
+        block = self._between('Related Topics', 'Contribute')
+        self.assertIn('Farming', block); self.assertIn('Climate', block)
+        self.assertIn('Dewey: 551.6', self.t)
+        self.assertNotIn('Dewey', _plain(self.dir))
+
+    def test_only_ranked_tables_fold(self):
+        folded = re.findall(r'<table\b[^>]*id="t[^"]*"[^>]*class="([^"]*)"', self.h)
+        self.assertTrue(folded, 'the six works did not fold')
+        self.assertTrue(all('ranked' in f for f in folded), folded)
+        self.assertIn('Top 5 of 6 rows shown', self.t)
+
+    def test_criteria_rank_scored_rows_first(self):
+        block = self._between('Best Objective Criteria', 'Best Media and Resources')
+        self.assertLess(block.find('Yield per acre rises'), block.find('A typed criterion with no page'))
+
+    def test_sub_topics_are_a_directory_table_and_axis_pages_list_them_in_related(self):
+        self.assertNotRegex(self.h, r'<h2\b[^>]*>Sub-topics</h2>')
+        self.assertIn('Drought', self._between('Related Topics', 'Contribute'))
+        self.assertRegex(self.dir, r'<h2\b[^>]*>Sub-topics</h2>')
+        self.assertRegex(self.dir, r'<h2\b[^>]*id="related"[^>]*>Related Topics</h2>')
+
+    def test_the_contribute_caption_names_the_tables_that_take_no_row(self):
+        self.assertIn('the Evidence Ledger and Best Media are read from the belief pages', self._between('Contribute', 'Built from'))
+
+
+class TestAnEquivalencePageShowsWhatTheTemplateAsks(unittest.TestCase):
+    """The Belief Equivalency template's parts the site can print without a new rule: the wording measure and its
+    reversal flags, the wording that stands in, where the two sit among the other pages, the unfilled assumptions
+    named rather than dropped, the pattern note, the pair and verdict in the JSON; and on a belief page, Similar
+    Beliefs ranked by Equiv with no constant printed where no equivalence page exists."""
+
+    @classmethod
+    def setUpClass(cls):
+        import render_site as RS
+        pages = [dict(key='x', kind='belief', text='Taxes on sugar cut obesity.'),
+                 dict(key='y', kind='belief', text='Taxes on sugar do not cut obesity.'),
+                 dict(key='e', kind='equivalence', text='', parent='x', x='x', y='y'),
+                 dict(key='s1', kind='claim', text='Sugar taxes always cut obesity everywhere.', parent='x'),
+                 dict(key='s2', kind='claim', text='Sugar taxes cut obesity in every country.', parent='x'),
+                 dict(key='e2', kind='equivalence', text='', parent='x', x='x', y='s2'),
+                 dict(key='f', kind='claim', text='A study found lower obesity after the tax.', parent='x')]
+        edges = [dict(page='x', section='similar', side='extreme', claim='s1'),
+                 dict(page='x', section='similar', side='extreme', claim='s2', equiv='e2'),
+                 dict(page='x', section='evidence', side='agree', claim='f')]
+        cls.c = _small_corpus(pages, edges)
+        cls.e = cls.c.tabs['e']
+        cls.h = RS.render_special(cls.c, cls.e); cls.t = _plain(cls.h)
+        cls.b = RS.render_belief(cls.c, cls.c.tabs['x'])
+
+    def test_the_check_table_reads_the_wordings_and_names_who_stands_in(self):
+        self.assertIn('How alike the two wordings read (spelling, not meaning)', self.t)
+        self.assertIn('one says the opposite of the other', self.t)
+        self.assertIn('moves no score', self.t)
+        self.assertIn('Wording that stands in (0.90 or more)', self.t)
+
+    def test_the_network_readout_counts_three_layers_and_moves_nothing(self):
+        i = self.t.find('Where the Two Sit Among the Other Pages')
+        self.assertGreater(i, -1)
+        block = self.t[i:]
+        for layer in ('Pages that read it', 'Pages it reads', 'Findings it cites', 'Only on X', 'Only on Y'):
+            self.assertIn(layer, block)
+        self.assertIn('A study found lower obesity', block)
+        self.assertIn('none of it moves a score', block)
+
+    def test_unfilled_assumptions_are_named_with_their_first_forms(self):
+        i = self.t.find('Not filled in yet'); self.assertGreater(i, -1)
+        self.assertIn('Hidden assumptions and bias risks', self.t[i:])
+        self.assertRegex(self.h, r'<button\b[^>]*popovertarget="add-assumption"[^>]*>Add the first assumption</button>')
+        self.assertRegex(self.h, r'<button\b[^>]*popovertarget="add-bias"[^>]*>Add the first bias</button>')
+
+    def test_the_pattern_note_and_the_three_new_triggers(self):
+        from build_subpages import KINDS
+        for p_ in ('Different evidence', 'Different assumptions', 'Different policy implication'):
+            self.assertIn(p_, KINDS['equivalence']['patterns'][1])
+            self.assertIn(p_ + ':', self.t)
+        self.assertRegex(self.h, r'<p class="fine">Same truth conditions:')
+
+    def test_the_json_carries_the_pair_and_the_verdict(self):
+        import render_site as RS
+        j = RS.page_json(self.c, self.e)
+        self.assertEqual((j['x'], j['y']), ('x', 'y'))
+        self.assertEqual(j['verdict'], RS.equiv_verdict(j['truth']))
+        self.assertNotIn('verdict', RS.page_json(self.c, self.c.tabs['x']))
+
+    def test_similar_beliefs_rank_by_equiv_and_print_no_constant(self):
+        i = self.b.find('Similar Beliefs'); block = self.b[i:self.b.find('</section>', i)]
+        self.assertLess(block.find('in every country'), block.find('always cut obesity everywhere'), 'the row with an equivalence page is not first')
+        row = block[block.find('always cut obesity everywhere'):]
+        row = row[:row.find('</tr>')]
+        self.assertIn('not argued yet', row)
+        self.assertRegex(row, r'<a class="argue" href="\.\./vocab\.html\?page=x&amp;row=s1"')
+        self.assertNotRegex(row, r'<span class="n c"[^>]*>0\.50</span></td><td class="n1">')
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

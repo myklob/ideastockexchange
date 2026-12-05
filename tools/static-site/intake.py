@@ -106,9 +106,9 @@ TEXT_ONLY = ('value', 'dispute', 'definition')          # a row with no page of 
 INTEREST_SECTIONS = ('interest', 'interest_listing')     # rows that point at an interest page
 # the fixed categories of a topic cell, where the cell has them; rung is typed and checked by RUNG
 CATEGORIES = {'direction': ('-100', '-50', '0', '+50', '+100'), 'strength': ('Modest', 'Moderate', 'Strong', 'Total'),
-              'stack': ('oppose', 'mixed', 'support'), 'engagement': ('1', '2', '3', '4'),
-              'common': ('shared', 'conflict', 'compromise'), 'related': ('child', 'sibling', 'opposing')}
-RUNG = re.compile(r'^(general|[A-Z](\.\d+)?)$')
+              'stack': ('oppose', 'skeptical', 'mixed', 'supportive', 'support', 'split'), 'engagement': ('1', '2', '3', '4'),
+              'common': ('shared', 'conflict', 'compromise'), 'related': ('parent', 'child', 'sibling', 'opposing')}
+RUNG = re.compile(r'^(general|political|topic|[A-Z](\.\d+)?)$')
 KEY_WORDS = 5
 KEY_ROOM = 60       # the longest key a post can name ([key] or the page's address), and the longest stored
 # field label as GitHub renders it -> field id, per form; the labels are the contract in the brief
@@ -551,7 +551,7 @@ NOTES = {
     'component': 'Type, whether it is stated, and whether it is load-bearing are left for the maintainer to mark.',
     'dispute': 'The kind of dispute (Empirical, Definitional, Causal, Values) is left for the maintainer; it is filed as an open question.',
     'media': 'The kind of work (Book, Study, Report, Article, Film) is left for the maintainer to type on the new page.',
-    'similar': 'No equivalence page yet: the Equiv column reads the neutral constant until one argues how alike the two are.',
+    'similar': 'No equivalence page yet: the Equiv column says not argued yet until one argues how alike the two are.',
     'upstream': 'Filed as a claim under this page; a broader belief that already has a page should point at that page instead.',
     'downstream': 'Filed as a claim under this page; a narrower belief that already has a page should point at that page instead.',
     'value': 'Neither side\'s ranking is filled in; both are typed by a person.',

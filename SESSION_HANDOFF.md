@@ -1,6 +1,6 @@
 # Session handoff
 
-Written 2026-11-28 at the end of the audit session on branch `claude/gifted-edison-nii1je`. Replace this file at the
+Written 2026-11-28 and updated 2026-12-05 at the end of the audit session (branches `claude/gifted-edison-*`). Replace this file at the
 end of each session rather than appending to it.
 
 ## Shipped and verified
@@ -18,9 +18,16 @@ end of each session rather than appending to it.
 - **The audit** is in `docs/audit-2026-11/`; its README says what is complete and what is not.
 - **To-do lists re-checked against the code:** `docs/ISSUES_ROADMAP.md`, `docs/TAXONOMY_ROADMAP.md`, `FEATURES.md`,
   `scripts/create-issues.sh`.
-- **Wiki drafts corrected** in `docs/wiki/`: Votes Are Shown, Never Scored (new), Truth Score, Quantifying Reason,
-  Argument Scores from Sub-Argument Scores, both ReasonRank pages, EVS, both linkage pages. Nothing is pushed to the live
-  wiki; publishing is a copy of `docs/wiki/*.md` into a clone of the wiki repository and a push, which is the owner's call.
+- **Topic and equivalence pages follow their PBWorks templates** (PR #303): five assumption bands, See: lines, a Media
+  column in Direction, more rungs, folding ranked tables, criteria sorted by score; Similar Beliefs says "not argued
+  yet" instead of printing 0.50, and equivalence pages show wording similarity and network overlap. No score moved on
+  any of 7,141 pages; all 22 test modules passed.
+- **The wiki is published from `docs/wiki/`** by `.github/workflows/wiki.yml` on every merge that changes it (the
+  owner's go-ahead, 2026-11-28). It adds and updates pages and never deletes one. Every Priority 1 and 2 item of the
+  wiki-coverage checklist is written, with Home naming every engine and the sidebar listing every reader page.
+- **The PBWorks audit is complete:** all 17 batches, 1,056 rows, b1 to b7 second-read (`docs/audit-2026-11/pbworks/`).
+- **Issue #252** is filed as the submitter's agree vote on the carbon-pricing reason it restates (PR #288).
+- **Linkage pages** say an unargued link starts at 1, where the engine starts it (PR #290).
 
 ## Added 2026-11-21 and 22 (fact-check branch, merged 2026-11-28)
 
@@ -40,31 +47,23 @@ end of each session rather than appending to it.
   No other state had certified by November 21.
 - **The full assertion audit passes:** all 2,613 assertions run across 830 tests.
 
-## In flight when this was written
-
-Two branches off master, each to be merged by its own PR once its checks pass:
-
-- `claude/gifted-edison-topic-nii1je`: the Topic Template and Belief Equivalency Score work items from
-  `docs/audit-2026-11/templates/`.
-- `claude/gifted-edison-wiki1-nii1je`: nine more wiki drafts (confidence, equivalency, redundancy, media, conflict
-  resolution, interests, costs and benefits, Electronic Democracy, data and downloads, a site tour, every ranked list).
-
-If either branch has no PR, its work did not finish: check it out, review the uncommitted state, and finish it.
-
 ## Not done
 
-- PBWorks batches b8 (vision essays, pages 2 to 14) and b9 (20 method pages only the export holds), and the
-  adversarial second read of batches b1 to b7.
-- Wiki checklist items: Reading a Belief Page, Predictions, Taking Part, The Reason Outline, What a Post Can Be, How
-  Rows Are Fact-Checked, Topic Pages, Guarantees and Conformance, then Home and the sidebar list in
-  `tools/wiki_templates.py` (`WIKI_PAGES`), which names the explanation pages the sidebar carries.
-- Carry a fallacy accusation to near-duplicate claims (issue #8 step 4, `docs/ISSUES_ROADMAP.md` item 2).
+- Carry a fallacy accusation to near-duplicate claims (issue #8 step 4, `docs/ISSUES_ROADMAP.md` item 2), then close
+  issue #8, whose other steps are done or replaced.
 - Make the build's link check cover `_site/index.html` (`.github/workflows/pages.yml` copies it in after the check).
-- Still open from the previous handoff: 1,166 published rows without a fact-check verdict (`factcheck/batches.py`); the
-  `fact-checker` agent type is unmeasured; seven topics have no cell rows of their own; certified 2026 election results
-  are due through December; the Next.js Prisma seed was never audited for placeholder scores.
+- Batches b8 and b9 of the PBWorks audit were not second-read, and the row-by-row re-check of `docs/WIKI_AUDIT.md` did
+  not run (`docs/audit-2026-11/wiki-coverage/` covers the same ground by feature).
+- Wiki checklist Priority 3 (maintainers, references, the unpublished app) in
+  `docs/audit-2026-11/wiki-coverage/inv-summary.md`.
+- Six placeholder `[[...]]` links in the generated `Template:-Media-Analysis.md` and `Template:-Stakeholder-Index.md`
+  point at no wiki page; they come from the HTML templates.
+- Seven topics have no cell rows of their own; certified 2026 election results are due through December; the Next.js
+  Prisma seed was never audited for placeholder scores.
 
 ## Decisions for the owner
 
-The template reports' owner-decision items (listed in `docs/audit-2026-11/README.md`), issue #252's belief, closing issue
-#8, and the six open decisions in `CLAUDE.md`, none of which moved.
+The owner-decision items at the end of each template report in `docs/audit-2026-11/templates/` (Dewey numbers,
+Independence Score and Criteria Type, the values model, retiring T1 to T4 on PBWorks, which equivalence rule is
+published and its verdict bands, what Topic Importance shows, the topic Media sort order and Evidence Ledger label).
+`CLAUDE.md` lists no open decisions.

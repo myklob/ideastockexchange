@@ -15,6 +15,7 @@ on:
       - 'tests/**'
       - 'prisma/**'
       - 'scripts/**'
+      - 'examples/ise-zoning/**'
       - 'package.json'
       - 'package-lock.json'
       - 'tsconfig.json'
@@ -59,3 +60,8 @@ jobs:
       # down, so no DATABASE_URL and no seeded database are needed here.
       - name: Run the test suite
         run: npm test
+
+      # The suite above holds the TypeScript page/edge engine to its pinned numbers. This runs the Python
+      # reference those numbers were transcribed from and holds the pins to it, so neither side can move alone.
+      - name: Check the page/edge reference and its pinned numbers agree
+        run: python3 examples/ise-zoning/check_contract.py

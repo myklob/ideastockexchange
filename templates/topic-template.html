@@ -38,9 +38,16 @@
   - Headings are words. No pictures in front of them and no "Key insight" boxes:
     a box that reads the same on every topic says nothing about this one.
   - The built site (tools/static-site/render_site.py, render_topic) follows this
-    template section for section and adds four things a wiki copy cannot carry: the
+    template section for section and adds five things a wiki copy cannot carry: the
     "Positive means" line under Direction, the count of beliefs and pages beneath
-    the topic, a form under every table, and the revision the page was built from.
+    the topic, a form under every table that takes a row, the fold that shows a
+    ranked table's top five rows (Rule 8: the Evidence Ledger, Objective Criteria
+    and Best Media; a fixed-band or tree table has no rank to fold by), and the
+    revision the page was built from.
+  - The "See:" line under four tables points at this site's own explainer sections.
+    The Media column of Direction holds the work that moved the band's beliefs most.
+  - A rung row above the branches (Political/Ethical Philosophy, This Topic) prints
+    only when it has a cell; an arrow row marks each step down.
 
   SCHEMA ALIGNMENT (matches the GitHub topic route):
   - Continuum 3 rows carry a rungType of general (the worldview row),
@@ -73,7 +80,7 @@
 <h2 style="font-family: 'Segoe UI', 'Lucida Grande', Arial, sans-serif; font-size: 20px; font-weight: bold; text-align: right;"><a style="font-size: 13px;" href="/">Home</a><span style="font-size: 13px;"> &rsaquo; </span><a style="font-size: 13px;" href="/topics">Topics</a><span style="font-size: 13px;"> &rsaquo; </span>[Parent Category, linked to its own topic page]<span style="font-size: 13px;"> &rsaquo; </span><strong style="font-family: inherit; font-style: inherit;">[Topic Name]</strong></h2>
 <div style="font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #333;">
 <h1>Topic: [Topic Name]</h1>
-<p style="font-size: 13px;"><strong>Definition:</strong> [One sentence naming what the topic covers, written so a reader can tell whether a given belief belongs here.]<br /><strong>Scope:</strong> [What sits inside this page and what belongs to a neighbouring topic with its own page.]</p>
+<p style="font-size: 13px;"><strong>Definition:</strong> [One sentence naming what the topic covers, written so a reader can tell whether a given belief belongs here.]<br /><strong>Scope:</strong> [What sits inside this page and what belongs to a neighbouring topic with its own page.]<br /><strong>Dewey:</strong> [The Dewey Decimal class the topic files under, when one is typed; the line is left out otherwise.]</p>
 <div style="border: 1px solid #ccc; padding: 10px; background-color: #f9f9f9;">
 <p style="text-align: center; margin: 0;"><strong>Topic Metrics</strong><br /><a href="/algorithms/evidence-scores">Evidence Depth</a>: <strong>[N] findings listed</strong>, [N] with a source type named | <a href="/algorithms/reason-rank">Controversy</a>: <strong>[XX%]</strong> of beliefs with scored weight on both sides ([N] of [N] have reasons listed on both sides)</p>
 <p style="text-align: center; margin: 6px 0 0 0; font-size: 11px; color: #777;">[N] beliefs and [N] pages beneath them. Every score on this page is read from one of those pages. Where a belief sits under Direction and Claim Strength is typed by its author: it says which way the belief points and how strongly it is worded, not how well it holds up. Importance is left off until something computes it.</p>
@@ -85,7 +92,7 @@
 <table style="border-collapse: collapse; width: 100%; margin-bottom: 2em;" border="1" cellpadding="8">
 <thead>
 <tr style="background-color: #f0f3f6;">
-<th width="12%">Position</th> <th width="55%">Core Belief / Claim</th> <th width="25%">Top Underlying Argument</th> <th width="8%">Belief Score</th>
+<th width="12%">Position</th> <th width="45%">Core Belief / Claim</th> <th width="23%">Top Underlying Argument</th> <th width="12%">Media</th> <th width="8%">Belief Score</th>
 </tr>
 </thead>
 <tbody>
@@ -93,34 +100,40 @@
 <td style="background-color: #ffcccc; text-align: center;"><strong>-100%</strong><br />(Strongly Oppose)</td>
 <td>[The strongest statement of the anti-topic position.]</td>
 <td>[The argument that carries the most weight beneath it.]</td>
+<td>[The work cited on these beliefs that moved them most, linked to its own page; blank when none is cited.]</td>
 <td align="center"><span style="color: #d32f2f; font-weight: bold;">[-XX]</span></td>
 </tr>
 <tr>
 <td style="background-color: #ffe6e6; text-align: center;"><strong>-50%</strong><br />(Skeptical)</td>
 <td>[The hedged version of the anti-topic position.]</td>
 <td>[Its strongest supporting argument.]</td>
+<td>[The work cited on these beliefs that moved them most, linked to its own page; blank when none is cited.]</td>
 <td align="center"><span style="color: #d32f2f; font-weight: bold;">[-XX]</span></td>
 </tr>
 <tr>
 <td style="background-color: #ffffcc; text-align: center;"><strong>0%</strong><br />(Neutral/Nuanced)</td>
 <td>[The position that holds the answer depends on the case.]</td>
 <td>[What that position rests on.]</td>
+<td>[The work cited on these beliefs that moved them most, linked to its own page; blank when none is cited.]</td>
 <td align="center"><strong>[0]</strong></td>
 </tr>
 <tr>
 <td style="background-color: #e6ffe6; text-align: center;"><strong>+50%</strong><br />(Supportive)</td>
 <td>[The hedged version of the pro-topic position.]</td>
 <td>[Its strongest supporting argument.]</td>
+<td>[The work cited on these beliefs that moved them most, linked to its own page; blank when none is cited.]</td>
 <td align="center"><span style="color: #2e7d32; font-weight: bold;">[+XX]</span></td>
 </tr>
 <tr>
 <td style="background-color: #ccffcc; text-align: center;"><strong>+100%</strong><br />(Strongly Support)</td>
 <td>[The strongest statement of the pro-topic position.]</td>
 <td>[The argument that carries the most weight beneath it.]</td>
+<td>[The work cited on these beliefs that moved them most, linked to its own page; blank when none is cited.]</td>
 <td align="center"><span style="color: #2e7d32; font-weight: bold;">[+XX]</span></td>
 </tr>
 </tbody>
 </table>
+<p style="font-size: 12px; text-align: right; color: #666;">See: <a href="/grouping#direction">Full Positivity Framework</a></p>
 <h2 id="claim-strength" style="font-family: 'Segoe UI', 'Lucida Grande', Arial, sans-serif; font-size: 20px; font-weight: bold;">Continuum 2: Claim Strength, How Absolute the Claim Is (<a href="/algorithms/strong-to-weak">Modest &harr; Total</a>)</h2>
 <p style="font-size: 13px;">How absolute the claim is, from a hedged "sometimes" to a flat "always," independent of which way it runs and of whether it is true. Two beliefs match on this axis when they are equally bold. <span style="color: #666;">See: <a href="/algorithms/strong-to-weak">Why We Need This Continuum</a>.</span></p>
 <table style="border-collapse: collapse; width: 100%; margin-bottom: 2em;" border="1" cellpadding="8">
@@ -171,6 +184,22 @@
 <td>"[The widest claim the anti side is really making, above this topic.]"</td>
 </tr>
 <tr>
+<td style="font-size: 12px; color: #666;" colspan="3" align="center">&darr;</td>
+</tr>
+<tr>
+<td style="background-color: #eef3f8;"><strong>Political/Ethical Philosophy</strong><br />(what follows from the worldview)</td>
+<td>"[The political principle the pro side draws from its worldview.]"</td>
+<td>"[The political principle the anti side draws from its worldview.]"</td>
+</tr>
+<tr>
+<td style="font-size: 12px; color: #666;" colspan="3" align="center">&darr;</td>
+</tr>
+<tr>
+<td style="background-color: #eef3f8;"><strong>This Topic</strong><br />(the position on this topic itself)</td>
+<td>"[The pro position on this topic, +50% to +100%.]"</td>
+<td>"[The anti position on this topic, -50% to -100%.]"</td>
+</tr>
+<tr>
 <td style="font-size: 12px; color: #666;" colspan="3" align="center">branches into subcategories &darr;</td>
 </tr>
 <tr>
@@ -200,6 +229,7 @@
 </tr>
 </tbody>
 </table>
+<p style="font-size: 12px; text-align: right; color: #666;">See: <a href="/grouping#specificity">General to Specific Framework</a></p>
 <h2 style="font-family: 'Segoe UI', 'Lucida Grande', Arial, sans-serif; font-size: 20px; font-weight: bold;"><a href="/algorithms/assumptions">Assumption Stack Behind Each Position</a></h2>
 <p style="font-size: 13px;">Not a fourth axis. Continuum 3 sorts beliefs by altitude; this takes each stance and lists the assumptions a person must accept to hold it, which is how a fight at the bottom gets traced to its real root higher up. <strong>Core split:</strong> [the one assumption the two sides actually differ on]. <span style="color: #666;">See: <a href="/algorithms/assumptions">Assumptions</a>.</span></p>
 <table style="border-collapse: collapse; width: 100%; margin-bottom: 2em;" border="1" cellpadding="8">
@@ -211,15 +241,23 @@
 <tbody>
 <tr>
 <td style="background-color: #ffcccc; text-align: center;"><strong>-100% to -50%</strong><br />(Strongly Oppose)</td>
-<td style="font-size: 13px;"><strong>1. Worldview:</strong> [The widest thing you must believe.]<br /><strong>2. Political/philosophical:</strong> [What follows from it.]<br /><strong>3. Causal claim:</strong> [What you must believe about how the world works.]<br /><strong>4. Topic-specific:</strong> [What you must believe about this topic in particular.]</td>
+<td style="font-size: 13px;"><strong>1. Worldview:</strong> [The widest thing you must believe.]<br /><strong>2. Political/philosophical:</strong> [What follows from it.]<br /><strong>3. Causal claim:</strong> [What you must believe about how the world works.]<br /><strong>4. Topic-specific:</strong> [What you must believe about this topic in particular.]<br /><strong>5. Most specific:</strong> [The policy or action that follows.]</td>
+</tr>
+<tr>
+<td style="background-color: #ffe6e6; text-align: center;"><strong>-50% to -20%</strong><br />(Skeptical)</td>
+<td style="font-size: 13px;"><strong>1. Worldview:</strong> [The widest thing you must believe.]<br /><strong>2. Values:</strong> [What you must weigh more heavily.]<br /><strong>3. Causal beliefs:</strong> [What you must believe about how the world works.]<br /><strong>4. Topic-specific:</strong> [What you must believe about this topic in particular.]</td>
 </tr>
 <tr>
 <td style="background-color: #ffffcc; text-align: center;"><strong>-20% to +20%</strong><br />(Nuanced/Mixed)</td>
 <td style="font-size: 13px;"><strong>1. Acknowledges complexity:</strong> [What the nuanced position grants to both sides.]<br /><strong>2. Both sides have valid points:</strong> [Where each is right.]<br /><strong>3. Context matters:</strong> [Which variable decides the answer.]<br /><strong>4. Implementation determines outcome:</strong> [What settles it in practice.]</td>
 </tr>
 <tr>
+<td style="background-color: #e6ffe6; text-align: center;"><strong>+20% to +50%</strong><br />(Supportive)</td>
+<td style="font-size: 13px;"><strong>1. Worldview:</strong> [The widest thing you must believe.]<br /><strong>2. Values:</strong> [What you must weigh more heavily.]<br /><strong>3. Causal beliefs:</strong> [What you must believe about how the world works.]<br /><strong>4. Topic-specific:</strong> [What you must believe about this topic in particular.]</td>
+</tr>
+<tr>
 <td style="background-color: #ccffcc; text-align: center;"><strong>+50% to +100%</strong><br />(Strongly Support)</td>
-<td style="font-size: 13px;"><strong>1. Worldview:</strong> [The widest thing you must believe.]<br /><strong>2. Political/philosophical:</strong> [What follows from it.]<br /><strong>3. Causal claim:</strong> [What you must believe about how the world works.]<br /><strong>4. Topic-specific:</strong> [What you must believe about this topic in particular.]</td>
+<td style="font-size: 13px;"><strong>1. Worldview:</strong> [The widest thing you must believe.]<br /><strong>2. Political/philosophical:</strong> [What follows from it.]<br /><strong>3. Causal claim:</strong> [What you must believe about how the world works.]<br /><strong>4. Topic-specific:</strong> [What you must believe about this topic in particular.]<br /><strong>5. Most specific:</strong> [The policy or action that follows.]</td>
 </tr>
 </tbody>
 </table>
@@ -294,7 +332,7 @@
 </tbody>
 </table>
 <h2 style="font-family: 'Segoe UI', 'Lucida Grande', Arial, sans-serif; font-size: 20px; font-weight: bold;">The Evidence Ledger</h2>
-<p style="font-size: 13px;">A highlight reel of the highest-impact evidence appearing anywhere under this topic, each side sorted by score, highest first. Evidence formally attaches to specific beliefs and is scored on its own study page; this is the cross-topic view. <span style="color: #666;">See: <a href="/algorithms/evidence-scores">Evidence Scoring Methodology</a>.</span></p>
+<p style="font-size: 13px;">A highlight reel of the highest-impact evidence appearing anywhere under this topic, each side sorted by score, highest first. Evidence formally attaches to specific beliefs and is scored on its own study page; this is the cross-topic view.</p>
 <table style="border-collapse: collapse; width: 100%; margin-bottom: 2em;" border="1" cellpadding="8">
 <thead>
 <tr style="background-color: #f0f3f6;">
@@ -316,6 +354,7 @@
 </tr>
 </tbody>
 </table>
+<p style="font-size: 12px; text-align: right; color: #666;">See: <a href="/method#starts">Evidence Scoring Methodology</a></p>
 <h2 style="font-family: 'Segoe UI', 'Lucida Grande', Arial, sans-serif; font-size: 20px; font-weight: bold;"><a href="/algorithms/objective-criteria">Best Objective Criteria</a> for This Topic</h2>
 <p style="font-size: 13px;">Agree on the yardstick before measuring. Each proposed criterion is a belief with its own page, and its Criteria Score is that page&rsquo;s truth. It is also labelled by the author on four dimensions (typed, not scored; nothing reads them): <strong>Validity</strong> (does it capture what we claim?), <strong>Reliability</strong> (do different observers get the same reading?), <strong><a href="/algorithms/linkage-scores">Linkage</a></strong> (how directly it connects to the claim), and <strong><a href="/algorithms/importance-score">Importance</a></strong>. <span style="color: #666;">See: <a href="/algorithms/objective-criteria">Objective Criteria Scoring</a>.</span></p>
 <table style="border-collapse: collapse; width: 100%; margin-bottom: 2em;" border="1" cellpadding="8">
@@ -341,11 +380,9 @@
 <td align="center">[High/Med/Low]</td>
 <td align="center">[High/Med/Low]</td>
 </tr>
-<tr>
-<td style="font-size: 85%; font-style: italic; color: #555;" colspan="6">Missing a criterion? Propose one in the form under this table, with reasons for its validity, reliability, linkage, and importance. The community scores it.</td>
-</tr>
 </tbody>
 </table>
+<p style="font-size: 85%; font-style: italic; color: #555;">Rows rank by Criteria Score, highest first, with unscored criteria last. Missing a criterion? Propose one in the form under this table, with reasons for its validity, reliability, linkage, and importance. The community scores it.</p>
 <h2 style="font-family: 'Segoe UI', 'Lucida Grande', Arial, sans-serif; font-size: 20px; font-weight: bold;">Best Media and Resources</h2>
 <p style="font-size: 13px;">Every work cited on a belief page under this topic, sorted by how much it moved those pages. Quality and impact are argued on the work's own page.</p>
 <table style="border-collapse: collapse; width: 100%; margin-bottom: 2em;" border="1" cellpadding="8">
@@ -375,6 +412,7 @@
 </tr>
 </tbody>
 </table>
+<p style="font-size: 12px; text-align: right; color: #666;">See: <a href="/method#media">Media Framework</a></p>
 <h2 id="related" style="font-family: 'Segoe UI', 'Lucida Grande', Arial, sans-serif; font-size: 20px; font-weight: bold;">Related Topics</h2>
 <p style="font-size: 13px;">The <strong>Children</strong> column is where full subcategories from Continuum 3 go once they outgrow a row and earn their own page.</p>
 <table style="border-collapse: collapse; width: 100%; margin-bottom: 2em;" border="1" cellpadding="10">
@@ -385,7 +423,7 @@
 </thead>
 <tbody>
 <tr style="font-size: 13px;" valign="top">
-<td>[Parent topic]</td>
+<td>[Parent topic]<br />[A second parent, when the topic sits under two]</td>
 <td>[Subcategory A]<br />[Subcategory B]</td>
 <td>[Neighbouring topic]</td>
 <td>[The topic that argues the other way]</td>
@@ -393,7 +431,7 @@
 </tbody>
 </table>
 <h2 style="font-size: 20px;">Contribute</h2>
-<p style="font-size: 13px;">Every table above has a form under it that files a row in that table. Submitting opens a prefilled GitHub issue; you need a free account. A check runs first for a claim already saying the same thing, so a duplicate becomes a vote for the claim already here.</p>
+<p style="font-size: 13px;">Every table above that takes a row has a form under it that files a row in that table; the Evidence Ledger and Best Media are read from the belief pages beneath the topic, so a finding or a work is added on the belief page it bears on. Submitting opens a prefilled GitHub issue; you need a free account. A check runs first for a claim already saying the same thing, so a duplicate becomes a vote for the claim already here.</p>
 <p style="font-size: 13px;">[Propose a belief form: one complete sentence someone could agree or disagree with, filed under this topic.]</p>
 <p style="font-size: 13px;">If you would rather use git, every cell here is a row in the <a href="https://github.com/myklob/ideastockexchange">repository</a>: a belief is a page row with this topic's key, and a cell on this page is an edges row with the topic's key as its page.</p>
 <p style="font-size: 11px; color: #777;">Built from revision [revision], committed [date]. Every number above is computed from the tables in that revision.</p>

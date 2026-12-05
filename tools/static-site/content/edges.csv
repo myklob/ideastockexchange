@@ -366,6 +366,8 @@ removing-holding-removes-influence,argument,disagree,,Every previous financial r
 holdings-ban-can-enacted,argument,agree,,"The House passed a trading ban 232 to 198 in July 2026, the first time either chamber has voted one through.",,,,,,,,,,,,,,,url: https://abc7news.com/post/house-passes-bill-would-ban-members-buying-stock/19562103/ | checked: 2026-11-14
 holdings-ban-can-enacted,argument,agree,,"The Fed, the judiciary and the executive branch all operate under holding or recusal rules today.",,,,,,,,,,,,,,,url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20220218a.htm | checked: 2026-11-14
 holdings-ban-can-enacted,argument,disagree,senate-has-voted-stock-act,"The Senate has not voted, and the STOCK Act precedent is that Congress weakens its own ethics rules after passing them.",,,,,,,,,,,,,,,
+holdings-ban-can-enacted,evidence,agree,federal-reserve-officials-have,,Board of Governors rules announced October 2021 and finalized February 2022,,,,,,,,,,,,,,url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20220218a.htm | checked: 2026-11-08
+holdings-ban-can-enacted,evidence,disagree,78-members-117th-congress,,"Insider, ""Conflicted Congress,"" tally published January 2023",,,,,,,,,,,,,,url: https://ca.news.yahoo.com/77-members-117th-congress-violated-111400969.html | checked: 2026-11-08
 reducing-conflicts-worth-narrower,argument,agree,,The cost falls on a few hundred officials and the benefit is claimed for the public.,,,,,,,,,,,,,,,url: https://www.house.gov/the-house-explained | checked: 2026-11-14
 reducing-conflicts-worth-narrower,argument,disagree,,"Whether it is worth it depends on how large the conflict effect is, which is exactly what is disputed.",,,,,,,,,,,,,,,
 officials-respond-financial-incentives,argument,agree,,This is the assumption behind every conflict-of-interest rule in federal law.,,,,,,,,,,,,,,,
@@ -602,6 +604,7 @@ every-controversial-clemency-decision,argument,disagree,,"A vote that cannot rea
 some-pardons-granted-president,argument,agree,,"Presidents of both parties have pardoned relatives, donors and co-defendants, and the grants are documented.",,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Federal_pardons_in_the_United_States | checked: 2026-11-08
 some-pardons-granted-president,argument,agree,,A federal court described an investigation into an alleged bribery-for-pardon scheme in 2020.,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Abbe_Lowell | checked: 2026-11-08
 some-pardons-granted-president,argument,disagree,,"Motive is inferred from the relationship in every case cited, and no grant has ever been adjudicated as corrupt.",,,,,,,,,,,,,,,
+some-pardons-granted-president,evidence,agree,federal-judge-unsealed-redacted,,"Opinion of Chief Judge Beryl Howell, unsealed December 1, 2020",,,,,,,,,,,,,,url: https://time.com/5916954/justice-department-white-house-pardon-bribery/ | checked: 2026-11-13
 congressional-override-deter-reverse,argument,agree,,The states that gate clemency do see it exercised more procedurally.,,,,,,,,,,,,,,,
 congressional-override-deter-reverse,argument,disagree,,"Pardons of a president's allies are defended by that president's party, which holds well over a third of at least one chamber in every recent Congress.",,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Party_divisions_of_United_States_Congresses | checked: 2026-11-08
 congressional-override-deter-reverse,argument,disagree,,A check that can never be exercised deters only a president who believes it might be.,,,,,,,,,,,,,,,
@@ -609,6 +612,8 @@ override-mechanism-can-enacted,argument,agree,,"The route exists: a constitution
 override-mechanism-can-enacted,argument,agree,,Bipartisan sponsors introduced exactly this mechanism in December 2025.,,,,,,,,,,,,,,,url: https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hjres/BILLSTATUS-119hjres135.xml | checked: 2026-11-08
 override-mechanism-can-enacted,argument,disagree,,"No amendment has been ratified since 1992, and the polling shows 76 percent support among Democrats against 34 percent among Republicans, which is nowhere near three quarters of the states.",,,,,,,,,,,,,,,url: https://yougov.com/en-us/articles/53702-majorities-americans-say-donald-trump-gives-too-many-pardons-want-to-limit-pardon-power-december-5-8-2025-economist-yougov-poll | checked: 2026-11-08
 override-mechanism-can-enacted,argument,disagree,,"Ex parte Garland forecloses the statutory route entirely, so nothing short of an amendment will do.",,,,,,,,,,,,,,,url: https://www.law.cornell.edu/supremecourt/text/71/333 | checked: 2026-11-08
+override-mechanism-can-enacted,evidence,disagree,supreme-court-held-pardon,,"Ex parte Garland, 71 U.S. 333 (1866)",,,,,,,,,,,,,,url: https://www.law.cornell.edu/supremecourt/text/71/333 | checked: 2026-11-13
+override-mechanism-can-enacted,evidence,disagree,proposals-let-congress-nullify,,"H.J.Res.135 (December 2025) and H.J.Res.13 (January 2025), House Judiciary Committee",,,,,,,,,,,,,,
 both-sides-agree-selling,argument,agree,,"Opponents of an override propose exactly this, so it is common ground rather than a concession.",,,,,,,,,,,,,,,
 both-sides-agree-selling,argument,disagree,,Supporters regard publication after the fact as no remedy at all.,,,,,,,,,,,,,,,
 require-pardon-attorney-s,argument,agree,,"The sixty-day window answers the reliance objection, and publication answers the process objection without an amendment.",,,,,,,,,,,,,,,
@@ -7219,7 +7224,7 @@ superhero-movies-have-exhausted,interest,agree,independent-filmmakers-mid-budget
 superhero-movies-have-exhausted,interest,disagree,movie-theater-owners-workers,,,,,,,,,,,,,,,,
 superhero-movies-have-exhausted,interest,disagree,visual-effects-artists-production,,,,,,,,,,,,,,,,
 superhero-movies-have-exhausted,interest,disagree,comic-book-fans-need,,,,,,,,,,,,,,,,
-superhero-movies-have-exhausted,cba,agree,if-studios-stop-expecting,,,,,,,,independent-filmmakers-mid-budget,,,dollars of studio losses avoided a year,100000000,,,,url: https://news.google.com/rss/search?q=Supergirl+loss+%22%24125+million%22 | checked: 2026-11-14
+superhero-movies-have-exhausted,cba,agree,if-studios-stop-expecting,,,,,,,,independent-filmmakers-mid-budget,,,dollars of studio losses avoided a year,100000000,85000000,125000000,,url: https://news.google.com/rss/search?q=Supergirl+loss+%22%24125+million%22 | checked: 2026-11-14
 superhero-movies-have-exhausted,cba,agree,if-industry-treats-superhero,,,,,,,,moviegoers-who-do-follow,,,films a year requiring no prior franchise viewing,,,,,
 superhero-movies-have-exhausted,cba,disagree,if-superhero-production-falls,,,,,,,,visual-effects-artists-production,,,visual effects jobs,,,,,
 superhero-movies-have-exhausted,cba,disagree,if-industry-concludes-audience,,,,,,,,comic-book-fans-need,,,theatrical superhero releases a year,3,,,,
@@ -10322,7 +10327,7 @@ colorado-build-front-range,interest,disagree,low-income-households-front,,,,,,,,
 colorado-build-front-range,interest,disagree,colorado-farmers-miners-manufacturers,,,,,,,,,,,,,,,,
 colorado-build-front-range,cba,agree,denver-fort-collins-ride,,,,,,,,older-adults-students-people,,,dollars saved per Denver to Fort Collins trip versus driving,41,,,,
 colorado-build-front-range,cba,disagree,building-colorado-connector-starter,,,,,,,,sales-tax-payers-front,,,dollars of construction cost,4732000000,,,,url: https://coloradoconnector.com/finance | checked: 2026-11-21
-colorado-build-front-range,cba,disagree,running-fully-built-colorado,,,,,,,,sales-tax-payers-front,,,dollars a year of operating cost,100000000,,,,
+colorado-build-front-range,cba,disagree,running-fully-built-colorado,,,,,,,,sales-tax-payers-front,,,dollars a year of operating cost,100000000,85000000,116000000,,
 colorado-build-front-range,cba,disagree,adding-passenger-trains-bnsf,,,,,,,,colorado-farmers-miners-manufacturers,,,hours of freight delay a year,,,,,url: https://coloradoconnector.com/faq/ | checked: 2026-11-21
 colorado-build-front-range,category,,,dollars a year of operating cost,,,,,,,,,,,,,,,
 colorado-build-front-range,category,,,dollars of construction cost,,,,,,,,,,,,,,,
