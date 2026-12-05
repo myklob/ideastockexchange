@@ -154,6 +154,41 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
              'interest has been argued. A claim used as a reason has no importance of its own: its importance and its linkage belong to each '
              'page it is used on, and are printed beside that page.</p></section>')
 
+    # ---------------------------------------------------------------- a recorded outcome, shown beside the truth score
+    readings = [c.stats(b).get('outcome') for b in c.beliefs]
+    weighing = sum(1 for r in readings if r and r['up'] + r['down'] > 0)
+    news_w, record_w = (2 * EV.prior({'etype': e}, CONST['K'])['p0'] - 1 for e in ('news', 'record'))
+    o.append(sec('Counting what has happened',
+                 'A third reading of belief strength, printed beside the truth score on a belief page once a report of what happened is '
+                 'recorded for one of its predictions. In the truth score a recorded outcome is one more row: a single report passes a small '
+                 'fraction of its weight to the prediction, and the prediction passes less to the belief, where every poll and forecast '
+                 'filed before the event still counts in full. So an election that has been held leaves the page that forecast it where '
+                 'the polls left it. This reading uses the rule probability gives: once what a belief predicted has been observed, the '
+                 'observation is counted first, and evidence that only predicted the answer adds nothing to the part it settles.',
+                 a='outcome'))
+    o.append('<p class="form"><span class="lab">A record of what happened weighs</span> max(0, 2 × Truth − 1) × Linkage, from the finding&rsquo;s own page</p>')
+    o.append('<p class="form"><span class="lab">Toward the belief</span> the strongest of Linkage × happened (a prediction that follows if it is true) and Linkage × did not (one that follows if it is false)</p>')
+    o.append('<p class="form"><span class="lab">Against the belief</span> the same with the two cases swapped</p>')
+    o.append('<p class="form"><span class="lab">Settled</span> toward − against, over all the page&rsquo;s predictions</p>')
+    o.append('<p class="form"><span class="lab">After the outcome</span> settled toward: up + (1 − up) × Truth &nbsp;·&nbsp; settled against: (1 − down) × Truth</p>')
+    o.append('<p class="blurb">Only a finding posted as a report that a prediction came true, or that it did not, is read; the two forms on '
+             '<a href="predictions.html">the predictions page</a> post exactly that. Any other finding on a prediction&rsquo;s page is '
+             'evidence about whether it will happen, and stays with the truth score. A record is a claim with a page like any other, so its '
+             f'kind of source sets where it starts (a news report {f2(news_w)}, an official record {f2(record_w)}, when every report agrees), '
+             'a record argued down settles less, one corroborated settles more, and one argued false settles nothing: a report that was wrong '
+             'does not show the opposite happened. A record that names no kind of source weighs nothing until it does. The strongest record '
+             'and not the sum, because one event recorded under two predictions is still one event; records that disagree cancel as far as '
+             'the weaker one goes, wherever on the page they were posted.</p>')
+    o.append('<p class="blurb">What this leaves out of the truth score&rsquo;s rule, for a record and for the prediction it settles, is '
+             'confidence, importance and uniqueness. Two limits follow, and they are the reason this is shown beside the truth score and not '
+             'in place of it. A prediction&rsquo;s Linkage is the only guard against a familiar mistake: a prediction that follows from the '
+             'belief and came true is counted as if nothing else could have produced it, until its linkage page is argued down, and a row '
+             'nobody has argued reads the starting value in full. Each page says when that is the case. And one Linkage discounts both what '
+             'a prediction&rsquo;s coming true shows and what its failing shows, because the linkage page is the only place either is argued. '
+             f'Nothing else on the site reads this number. Today {count_words(weighing)} belief{"" if weighing == 1 else "s"} '
+             f'{"has" if weighing == 1 else "have"} a recorded outcome that weighs anything. Whether a recorded outcome should lead the '
+             'page, and how far, is to be judged on those cases.</p>')
+
     # ---------------------------------------------------------------- confidence
     ks = sorted((c.conf.of(p) for p in c.specs))
     o.append(sec('Confidence: how much a score has earned the right to count',

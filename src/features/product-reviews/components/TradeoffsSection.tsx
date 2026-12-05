@@ -42,31 +42,33 @@ export default function TradeoffsSection({ tradeoffs, divergenceNote, divergence
   return (
     <section>
       <h2 className="text-xl font-bold mb-2">⚖️ Design Trade-offs</h2>
-      <table className="w-full border-collapse border border-gray-300 text-sm">
-        <thead>
-          <tr>
-            <th className={`${TH} w-[20%]`}>&nbsp;</th>
-            <th className={`${TH} w-[34%]`}>Optimizes for</th>
-            <th className={`${TH} w-[34%]`}>Sacrifices</th>
-            <th className={`${TH} w-[12%] text-center`}>Score</th>
-          </tr>
-        </thead>
-        <tbody>
-          {row('Advertised', 'what the manufacturer says', advertised, false)}
-          {row('Actual', 'what the design choices and evidence show', actual, true)}
-          <tr>
-            <td className={`${TD} bg-[#f0f3f6]`}><strong>Divergence Score</strong></td>
-            <td className={TD} colSpan={2}>
-              {divergenceNote ?? (
-                <span className="text-[var(--muted-foreground)] italic">
-                  How far the advertised optimization differs from the actual one; scored by its own sub-debate.
-                </span>
-              )}
-            </td>
-            <td className={`${TDC} font-mono`}>{formatScore(divergenceScore) ?? <span>&nbsp;</span>}</td>
-          </tr>
-        </tbody>
-      </table>
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse border border-gray-300 text-sm">
+          <thead>
+            <tr>
+              <th className={`${TH} w-[20%]`}>&nbsp;</th>
+              <th className={`${TH} w-[34%]`}>Optimizes for</th>
+              <th className={`${TH} w-[34%]`}>Sacrifices</th>
+              <th className={`${TH} w-[12%] text-center`}>Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            {row('Advertised', 'what the manufacturer says', advertised, false)}
+            {row('Actual', 'what the design choices and evidence show', actual, true)}
+            <tr>
+              <td className={`${TD} bg-[#f0f3f6]`}><strong>Divergence Score</strong></td>
+              <td className={TD} colSpan={2}>
+                {divergenceNote ?? (
+                  <span className="text-[var(--muted-foreground)] italic">
+                    How far the advertised optimization differs from the actual one; scored by its own sub-debate.
+                  </span>
+                )}
+              </td>
+              <td className={`${TDC} font-mono`}>{formatScore(divergenceScore) ?? <span>&nbsp;</span>}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
   )
 }

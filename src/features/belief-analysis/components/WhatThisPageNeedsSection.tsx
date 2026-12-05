@@ -18,26 +18,28 @@ export default function WhatThisPageNeedsSection({ gaps }: WhatThisPageNeedsSect
         Named gaps, updated as they fill. A strong entry in any of these raises the page&apos;s score, and
         none of them require agreeing with the page.
       </p>
-      <table className="w-full border-collapse border border-gray-300 text-sm">
-        <thead>
-          <tr className="bg-[#f0f3f6]">
-            <th className="border border-gray-300 px-3 py-2 w-[8%]">#</th>
-            <th className="border border-gray-300 px-3 py-2 w-[52%] text-left">The gap</th>
-            <th className="border border-gray-300 px-3 py-2 w-[20%] text-left">Where it goes</th>
-            <th className="border border-gray-300 px-3 py-2 w-[20%] text-left">Who is best placed to fill it</th>
-          </tr>
-        </thead>
-        <tbody>
-          {gaps.map((g, i) => (
-            <tr key={g.where + i} className={i % 2 ? 'bg-[#f9f9f9]' : ''}>
-              <td className="border border-gray-300 px-3 py-2 text-center">{i + 1}</td>
-              <td className="border border-gray-300 px-3 py-2">{g.gap}</td>
-              <td className="border border-gray-300 px-3 py-2">{g.where}</td>
-              <td className="border border-gray-300 px-3 py-2">{g.who}</td>
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse border border-gray-300 text-sm">
+          <thead>
+            <tr className="bg-[#f0f3f6]">
+              <th className="border border-gray-300 px-3 py-2 w-[8%]">#</th>
+              <th className="border border-gray-300 px-3 py-2 w-[52%] text-left">The gap</th>
+              <th className="border border-gray-300 px-3 py-2 w-[20%] text-left">Where it goes</th>
+              <th className="border border-gray-300 px-3 py-2 w-[20%] text-left">Who is best placed to fill it</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {gaps.map((g, i) => (
+              <tr key={g.where + i} className={i % 2 ? 'bg-[#f9f9f9]' : ''}>
+                <td className="border border-gray-300 px-3 py-2 text-center">{i + 1}</td>
+                <td className="border border-gray-300 px-3 py-2">{g.gap}</td>
+                <td className="border border-gray-300 px-3 py-2">{g.where}</td>
+                <td className="border border-gray-300 px-3 py-2">{g.who}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </section>
   )
 }

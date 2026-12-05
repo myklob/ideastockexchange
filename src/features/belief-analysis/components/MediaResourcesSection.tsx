@@ -76,36 +76,38 @@ export default function MediaResourcesSection({
         <span>&#128218;</span>
         <Link href="/media" className="text-[var(--accent)] hover:underline">Media Resources</Link>
       </h2>
-      <table className="w-full border-collapse border border-gray-300 text-sm">
-        <thead>
-          <tr>
-            <th className="border border-gray-300 bg-green-100 text-center font-semibold px-3 py-2" colSpan={3}>
-              {leftHeader}
-            </th>
-            <th className="border border-gray-300 bg-red-100 text-center font-semibold px-3 py-2" colSpan={3}>
-              {rightHeader}
-            </th>
-          </tr>
-          <tr className="bg-gray-100 text-xs">
-            <th className={`${TH} w-[30%]`}>Resource (Author, Year)</th>
-            <th className={`${TH} text-center w-[12%]`}>Type</th>
-            <th className={`${TH} text-center w-[8%]`}>Score</th>
-            <th className={`${TH} w-[30%]`}>Resource (Author, Year)</th>
-            <th className={`${TH} text-center w-[12%]`}>Type</th>
-            <th className={`${TH} text-center w-[8%]`}>Score</th>
-          </tr>
-        </thead>
-        <tbody>
-          {topPairs.map(([s, c], i) => (
-            <MediaPairRow key={s?.id ?? c?.id ?? i} s={s} c={c} />
-          ))}
-          <ExpandableRows moreCount={restPairs.length} colSpan={6}>
-            {restPairs.map(([s, c], i) => (
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse border border-gray-300 text-sm">
+          <thead>
+            <tr>
+              <th className="border border-gray-300 bg-green-100 text-center font-semibold px-3 py-2" colSpan={3}>
+                {leftHeader}
+              </th>
+              <th className="border border-gray-300 bg-red-100 text-center font-semibold px-3 py-2" colSpan={3}>
+                {rightHeader}
+              </th>
+            </tr>
+            <tr className="bg-gray-100 text-xs">
+              <th className={`${TH} w-[30%]`}>Resource (Author, Year)</th>
+              <th className={`${TH} text-center w-[12%]`}>Type</th>
+              <th className={`${TH} text-center w-[8%]`}>Score</th>
+              <th className={`${TH} w-[30%]`}>Resource (Author, Year)</th>
+              <th className={`${TH} text-center w-[12%]`}>Type</th>
+              <th className={`${TH} text-center w-[8%]`}>Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            {topPairs.map(([s, c], i) => (
               <MediaPairRow key={s?.id ?? c?.id ?? i} s={s} c={c} />
             ))}
-          </ExpandableRows>
-        </tbody>
-      </table>
+            <ExpandableRows moreCount={restPairs.length} colSpan={6}>
+              {restPairs.map(([s, c], i) => (
+                <MediaPairRow key={s?.id ?? c?.id ?? i} s={s} c={c} />
+              ))}
+            </ExpandableRows>
+          </tbody>
+        </table>
+      </div>
     </section>
   )
 }

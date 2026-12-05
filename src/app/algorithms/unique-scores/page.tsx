@@ -79,8 +79,11 @@ export default function UniqueScoresPage() {
           embedding-based layer as it lands, weighted above the mechanical layer.
         </li>
         <li>
-          <strong>Community equivalence (input slot):</strong> &ldquo;are these the same
-          point?&rdquo; is itself debatable — equivalence sub-debates feed the third layer.
+          <strong>Community equivalence (live today):</strong> &ldquo;are these the same
+          point?&rdquo; is itself debatable. Once a pair the redundancy scan proposed is settled
+          by a 60% weighted vote, the verdict replaces the mechanical estimate for that pair:
+          a grouped restatement counts once (uniqueness 0 against the earlier argument), and a
+          pair kept separate stops discounting each other.
         </li>
       </ul>
       <p className="mb-4">

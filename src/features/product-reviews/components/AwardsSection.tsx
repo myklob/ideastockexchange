@@ -39,22 +39,24 @@ export default function AwardsSection({ awards }: AwardsSectionProps) {
   return (
     <section>
       <h2 className="text-xl font-bold mb-2">🏆 Recognition</h2>
-      <table className="w-full border-collapse border border-gray-300 text-sm">
-        <thead>
-          <tr>
-            <th className={`${TH} w-[42%]`}>Independent recognition (award, certifier, criteria)</th>
-            <th className={`${TH} w-[8%] text-center`}>Score</th>
-            <th className={`${TH} w-[42%]`}>Manufacturer claims (marketing awards, self-selected statistics)</th>
-            <th className={`${TH} w-[8%] text-center`}>Score</th>
-          </tr>
-        </thead>
-        <tbody>
-          {topPairs.map((pair, i) => row(pair, pair[0]?.id ?? pair[1]?.id ?? i))}
-          <ExpandableRows moreCount={restPairs.length} colSpan={4}>
-            {restPairs.map((pair, i) => row(pair, pair[0]?.id ?? pair[1]?.id ?? i))}
-          </ExpandableRows>
-        </tbody>
-      </table>
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse border border-gray-300 text-sm">
+          <thead>
+            <tr>
+              <th className={`${TH} w-[42%]`}>Independent recognition (award, certifier, criteria)</th>
+              <th className={`${TH} w-[8%] text-center`}>Score</th>
+              <th className={`${TH} w-[42%]`}>Manufacturer claims (marketing awards, self-selected statistics)</th>
+              <th className={`${TH} w-[8%] text-center`}>Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            {topPairs.map((pair, i) => row(pair, pair[0]?.id ?? pair[1]?.id ?? i))}
+            <ExpandableRows moreCount={restPairs.length} colSpan={4}>
+              {restPairs.map((pair, i) => row(pair, pair[0]?.id ?? pair[1]?.id ?? i))}
+            </ExpandableRows>
+          </tbody>
+        </table>
+      </div>
     </section>
   )
 }

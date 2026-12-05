@@ -1,0 +1,17 @@
+DRIVE FILE: Automating Arbitration A Framework for Rational Discourse.html 1G_SboxdwyfU0bxHavuwlddGidhIScHXD 2026-03-12T02:50:22Z
+page=Automating Arbitration: A Framework for Rational Discourse; time=1745169033 (2025-04-20); name=Mike
+H1: Belief: Automating Arbitration: A Framework for Rational Discourse. Topic: [Category]. Every table empty. Export cut off at the final Score line.
+[Belief Template body, visible text. Header: Topic: [Category] > [Subcategory]; Topic IDs: Dewey: [Number]; Belief Positivity Towards Topic: [Scale -100% to +100%]; "Each section builds a complete analysis from multiple angles. View the full technical documentation on GitHub."
+Argument Trees: "Each reason is a belief with its own page. Scoring is recursive based on truth, linkage, and importance." Top Scoring Reasons to Agree | Argument Score | Linkage Score | Impact; Total Pro. Same for Reasons to Disagree; Total Con.
+Best Evidence: "Key: T1=Peer-reviewed/Official, T2=Expert/Institutional, T3=Journalism/Surveys, T4=Opinion/Anecdote". Top Supporting Evidence | Evidence Score | Linkage Score | Type | Impact; Total Contributing. Top Weakening Evidence ...; Total Weakening.
+Best Scoring Objective Criteria "For Measuring the Strength of this Belief": Top Objective Criteria | Independence Score | Linkage Score | Criteria Type | Total Score.
+Core Values Conflict: Supporting Values | Opposing Values; Advertised: 1. / Actual: 1. "(What supporters claim vs. what actually motivates them)".
+Conflict Resolution Framework. Interest & Motivations: Supporters | Opponents. Shared and Conflicting Interests. Foundational Assumptions: Required to Accept This Belief | Required to Reject This Belief.
+Cost-Benefit Analysis: Potential Benefits | Likelihood | Potential Costs | Likelihood (Improvements created, Who gains, Positive externalities / Problems created, Who loses, Negative externalities).
+Short vs. Long-Term Impacts: Short-Term (0-2 Years) | Long-Term (5+ Years).
+Best Compromise Solutions. Primary Obstacles to Resolution: Barriers to Supporter Honesty | Barriers to Opposition Honesty. Biases: Affecting Supporters | Affecting Opponents (Confirmation bias, Motivated reasoning, Availability heuristic).
+Media Resources: Supporting | Opposing (Books, Articles, Podcasts, Movies, Songs).
+Legal Framework: Supporting Laws | Contradicting Laws (local, state, federal; international treaties).
+General to Specific Belief Mapping: Most General (Upstream) Support | Oppose; More Specific (Downstream) Support | Oppose.
+Similar Beliefs: More Extreme Versions | More Moderate Versions.
+Contribute: Contact me; GitHub codebase; "Start by exploring how we: Calculate argument scores from sub-arguments; Measure truth and evidence quality; Apply linkage scores to weight relevance; Implement ReasonRank for quality-based sorting." "Score: [To be calculated based on argument scores]"]

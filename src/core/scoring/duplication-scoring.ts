@@ -358,6 +358,54 @@ export function uniquenessFromSimilarities(similarityScores: number[]): number {
   return Math.max(0, Math.min(1, 1 - maxSim))
 }
 
+/** A settled community grouping verdict on one pair of sibling arguments. */
+export type PairVerdict = 'grouped' | 'kept-separate'
+
+export function pairKey(a: number, b: number): string {
+  return a < b ? `${a}:${b}` : `${b}:${a}`
+}
+
+export interface UniquenessSibling {
+  id: number
+  side: string
+  text: string
+}
+
+/**
+ * Uniqueness for every argument under one parent, in arrival order.
+ *
+ * Each argument is compared with the earlier arguments on its own side; the
+ * oldest statement of a point keeps full credit. A settled community verdict
+ * on a pair replaces the mechanical estimate for that pair only: "grouped"
+ * means the later argument restates the earlier one (similarity 1), and
+ * "kept-separate" means the overlap the wording suggests is not real
+ * (similarity 0). Other priors still count, through the maximum.
+ *
+ * @param siblings - Published arguments under one parent, oldest first.
+ * @param verdicts - Settled verdicts keyed by {@link pairKey}.
+ */
+export function siblingUniqueness(
+  siblings: UniquenessSibling[],
+  verdicts: ReadonlyMap<string, PairVerdict> = new Map(),
+): Map<number, number> {
+  const uniqueness = new Map<number, number>()
+  const earlierBySide = new Map<string, UniquenessSibling[]>()
+
+  for (const sibling of siblings) {
+    const earlier = earlierBySide.get(sibling.side) ?? []
+    const similarities = earlier.map(prior => {
+      const verdict = verdicts.get(pairKey(sibling.id, prior.id))
+      if (verdict === 'grouped') return 1
+      if (verdict === 'kept-separate') return 0
+      return mechanicalSimilarity(sibling.text, prior.text)
+    })
+    uniqueness.set(sibling.id, uniquenessFromSimilarities(similarities))
+    earlierBySide.set(sibling.side, [...earlier, sibling])
+  }
+
+  return uniqueness
+}
+
 /**
  * Convert a similarity score directly into a contribution multiplier.
  *

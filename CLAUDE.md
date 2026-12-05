@@ -81,12 +81,14 @@ touching before you change a formula.
   Not all of it scores the same way. `cba-scoring.ts` implements a different
   rule, from `docs/automated-cba/SKILL.md`: three factors rather than five, a
   depth attenuation of `0.5^(d-1)` that nothing else has, an unargued
-  importance of 1.0 where the static site reads 0.5, and no uniqueness
-  multiplier in its own argument score. `recalculateCBA` scores through
-  `scoring-engine.ts`, which does multiply by `uniquenessScore`, after
-  `applyArgumentDeduplication` has lowered that score on the weaker of any two
-  arguments on the same side that say the same thing, so a point made three
-  ways counts about once.
+  importance of 1.0 where the static site reads 0.5. It does now share the
+  uniqueness multiplier: `recalculateCBA` runs `dedupeEstimateArguments` on every
+  estimate before scoring, so the weaker of two overlapping sibling arguments
+  (same side, any depth) has its `uniquenessScore` lowered to the share it does
+  not repeat, and a point made three ways counts about once. Pro and con are
+  never compared with each other, and impact-level de-duplication still runs
+  separately afterwards. The two published CBAs have no overlapping arguments,
+  so wiring it in moved none of their numbers.
   `tests/unit/core/scoring/cba-scoring.test.ts` pins each of those differences
   so that reconciling the two engines has to be deliberate.
 - **`src/lib/ise-pages/` is a proposed successor, not yet wired.** No route or
@@ -111,10 +113,14 @@ touching before you change a formula.
   `tools/static-site/similarity.py` answers lexically and transparently. A number a
   model asserted is the one thing the published engine refuses to carry, so if any
   of this is ever wired to a page, it needs a page arguing it like every other
-  factor. Nothing imports the scoring half today. Its FastAPI half (`main.py`,
-  `services.py`, `demo.py`, `demo_data.py`) was deleted in November 2026: two of
-  the four did not parse, being two scripts pasted together with lines lost, and
-  all four imported a `database` module the directory never had.
+  factor. Nothing imports the scoring half today.
+
+  Every Python file in it parses (`python3 -m py_compile src/core/ai/*.py`). The
+  topic-overlap web server that did not (`main.py`, `services.py`, and the
+  `demo.py`/`demo_data.py` scripts that imported them and a `database` module
+  that was never in this directory) was deleted in November 2026: no version in
+  history parsed and the missing lines existed nowhere else. Its models survive in
+  `_archive/legacy-root/`.
 
 Adding a sixth is the wrong move. If the page/edge model wins, migrate
 `src/core/scoring/` onto it and delete the loser; if it doesn't, delete
@@ -187,12 +193,16 @@ direction above; reopen one only with a comparison on real pages that shows a be
 3. **Cost and benefit ranges.** `mag_low` and `mag_high` stay empty until somebody files a sourced range. No session
    estimates one: an invented range is a number with nothing behind it, which the site refuses to print, and every
    belief page already says the figures are point estimates.
-4. **Argument-level de-duplication in the CBA engine.** Wired in (see above).
-5. **The unparseable `src/core/ai/` files.** Deleted (see above).
+4. **Argument-level CBA de-duplication** and 5. **the unparseable `src/core/ai/` files** were resolved earlier the
+   same month; see the sections above.
 
 ### The static site's modules
 
-`score_reference.py` is the scorer; `tally.py` the owner's count-every-reason rule printed beside it; `evidence.py` sets where a page starts;
+`score_reference.py` is the scorer; `tally.py` the owner's count-every-reason rule printed beside it; `outcome.py` a third
+reading printed beside both once a belief's prediction has an outcome recorded (the observation is counted first, ahead of the
+evidence that only forecast it; read by no other number). An outcome is a finding on the prediction's page posted as
+`test.came-true` or `test.came-false`, which is what the forms on the predictions page post; any other finding there is a
+forecast of the prediction, and neither `outcome.py` nor the tracker in `predictions.py` counts it as what happened; `evidence.py` sets where a page starts;
 `confidence.py` how much a page's score counts; `sensitivity.py` which single
 input would change the answer; `reasonrank.py` how much of the corpus depends on
 a page; `similarity.py` which claims say the same thing; `integrity.py` the
@@ -241,7 +251,7 @@ propose-a-belief form (also on the home and topic pages), each a plain GET to a 
 one line on the page (a link that opens the form as a popover, so no table is followed by a box of empty fields), and
 `contribute.js` checks what is typed against `data/claims_index.json` (written by `build()` from the full tables, drafts
 included) so a duplicate becomes a vote for the claim already there; `intake.py` does the same check on the issue and
-records a vote in `content/votes.csv` or opens a pull request. A proposed belief has no row pointing at it to carry an `added_by`, so intake records who proposed it in `content/proposals.csv` (beside `votes.csv`, never in `pages`, which names no author on purpose), and `contributors.html` counts Beliefs started from it, the maintainer's line taking every belief the table names nobody for. Every login that proposes a belief, adds a row (its `added_by`) or votes gets a page at `u/<login>.html`, and `content/users.csv` with `user_links.csv` give a person a profile; the one marked maintainer (the owner, Mike Laub) is credited in every page footer and citation. No scorer reads any of it. A vote never moves a score: the page shows the counts on the
+records a vote in `content/votes.csv` or opens a pull request. A proposed belief has no row pointing at it to carry an `added_by`, so intake records who proposed it in `content/proposals.csv` (beside `votes.csv`, never in `pages`, which names no author on purpose), and `contributors.html` counts Beliefs started from it, the maintainer's line taking every belief the table names nobody for; the belief's page names the proposer and the exports carry it as `proposal`. A belief or row recorded as added by `anonymous` counts for nobody. Every login that proposes a belief, adds a row (its `added_by`) or votes gets a page at `u/<login>.html`, and `content/users.csv` with `user_links.csv` give a person a profile; the one marked maintainer (the owner, Mike Laub) is credited in every page footer and citation. No scorer reads any of it. A vote never moves a score: the page shows the counts on the
 heading line after the score badge, and a home card ranks the gap between the vote share and the truth score only once
 anyone has voted. Reader-facing pages use plain words;
 `test_render.py::TestThePagesSpeakPlainly` fails the build on engine words like "corpus" anywhere but the
@@ -288,6 +298,9 @@ Contributor pages count what a person added by what it is (beliefs, reasons, evi
   `<table class="...">` stopped checking anything without failing, and `Publish site` failed from 2026-10-04 until
   they were fixed. `check_assertions.py` catches an assertion that never runs, not one that runs and cannot fail
   (an `assertNotIn` of a tag that no longer exists), so a loop that checks rows should end by asserting it found some.
+- A test run that is killed (a timeout, `pkill`, a usage limit) leaves its built site behind as `/tmp/ise-render-*`, about
+  470 MB each. Forty of them filled the session's disk allowance, and then every tool call failed with no output. Before a
+  long run, clear the stale ones: `find /tmp -maxdepth 1 -name 'ise-render-*' -mmin +120 -exec rm -rf {} +`.
 - The full suite takes about 20 minutes run serially (`test_similarity` and `test_render` are most of it); run the
   modules in parallel. `check_assertions.py` traces the whole suite and takes over 30 minutes: run it in the
   background with a long timeout.
@@ -296,9 +309,10 @@ Contributor pages count what a person added by what it is (beliefs, reasons, evi
   starts; agents see the owner's messages, so a prompt must tell them to ignore any deadline or usage limit they read;
   a usage limit kills every agent in flight, so keep waves small and rebuild results from the run journals
   (`factcheck/verdicts.py`).
-- Fact-checking stays on Opus for all three stages. On the calibration set (`factcheck/calibration/`, scored by
-  `factcheck/calibrate.py`) Sonnet caught 14 of 28 known corrections and the November adversarial pass on Opus
-  caught 26, at about half the cost of the two-pass method that caught all 28.
+- Fact-checking runs on Opus or Fable, never Sonnet, with `agentType: 'fact-checker'` (five tools, a 16,600-token start
+  instead of 80,000). On the calibration set (`factcheck/calibration/`, scored by `factcheck/calibrate.py`) Sonnet caught
+  14 of 28 known corrections; with the small agent, Fable caught 24 of 26 and flagged none of 155 settled rows, Opus 18 of
+  20 with 2 of 141 flagged. The November re-check of the newer rows ran on Fable in batches of six with `ration: 2`.
 
 ### The page/edge model (`src/lib/ise-pages/`)
 
@@ -378,7 +392,7 @@ Or set `CLAUDE_DEBUG_FILE` before launching. File logging cannot be enabled mid-
 - `/beliefs/[slug]` — the canonical belief page (this is the one that matters).
 - `/beliefs/set-aside-distractions-for-real-solutions` — bespoke route, predates the canonical structure. Don't use as a template.
 - `/product-reviews/[slug]` — separate concept that reuses some belief components. Edits to belief sections may affect it; check before refactoring.
-- `/algorithms` — index of every score explainer; subpages include `reason-rank`, `linkage-scores`, `importance-score`, `truth-scores`, `evidence-scores`, `unique-scores`, `assumptions`, `topic-overlap`, `objective-criteria`, `strong-to-weak`, `belief-equivalency`, `combine-similar-beliefs`, `fallacy-detection`, `decision-leverage`, `media-truth-score`. Belief-page components link these — if you add a link, verify the target exists or use plain text (Rule 5). Wiki-style space-URL routes (`/Linkage Scores` etc.) do NOT exist; never link them.
+- `/algorithms` — index of every score explainer; subpages include `reason-rank`, `reason-rank-vs-pagerank` (the comparison page with a live engine-computed example), `linkage-scores`, `importance-score`, `truth-scores`, `evidence-scores`, `unique-scores`, `assumptions`, `topic-overlap`, `objective-criteria`, `strong-to-weak`, `belief-equivalency`, `combine-similar-beliefs`, `fallacy-detection`, `decision-leverage`, `media-truth-score`. Belief-page components link these — if you add a link, verify the target exists or use plain text (Rule 5). Wiki-style space-URL routes (`/Linkage Scores` etc.) do NOT exist; never link them.
 - `/leverage` — the work queue: every unsettled argument edge in the corpus ranked by Decision Leverage, the per-belief roll-up, the beliefs resting on one crux, and the evidence rows counted in published scores without being checked (retraction exposure). JSON twin at `/api/leverage`.
 - `/media` — index of tracked media works ranked by signed epistemic impact; `/media/[id]` — a work's claim ledger and computed Media Truth Score (engine: `src/core/scoring/media-truth.ts`, canonical over prose).
 - `/how-it-works` — the Engine of Reason explainer, with a live engine readout.

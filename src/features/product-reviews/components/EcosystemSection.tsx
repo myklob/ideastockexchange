@@ -32,22 +32,24 @@ export default function EcosystemSection({ items }: EcosystemSectionProps) {
   return (
     <section>
       <h2 className="text-xl font-bold mb-2">🧭 Ecosystem and Lock-in</h2>
-      <table className="w-full border-collapse border border-gray-300 text-sm">
-        <thead>
-          <tr>
-            <th className={`${TH} w-[30%]`}>Item</th>
-            <th className={`${TH} w-[24%] text-center`}>Type</th>
-            <th className={`${TH} w-[34%]`}>Cost or commitment</th>
-            <th className={`${TH} w-[12%] text-center`}>Score</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((item, i) => row(item, item?.id ?? i))}
-          <ExpandableRows moreCount={rest.length} colSpan={4}>
-            {rest.map(item => row(item, item.id))}
-          </ExpandableRows>
-        </tbody>
-      </table>
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse border border-gray-300 text-sm">
+          <thead>
+            <tr>
+              <th className={`${TH} w-[30%]`}>Item</th>
+              <th className={`${TH} w-[24%] text-center`}>Type</th>
+              <th className={`${TH} w-[34%]`}>Cost or commitment</th>
+              <th className={`${TH} w-[12%] text-center`}>Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((item, i) => row(item, item?.id ?? i))}
+            <ExpandableRows moreCount={rest.length} colSpan={4}>
+              {rest.map(item => row(item, item.id))}
+            </ExpandableRows>
+          </tbody>
+        </table>
+      </div>
     </section>
   )
 }

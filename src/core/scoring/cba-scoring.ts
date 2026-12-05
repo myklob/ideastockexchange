@@ -94,9 +94,10 @@ export function calculateRecursiveArgumentScore(
   // Truth score in skill is 0-10; existing system stores 0-1. Normalize:
   const truth = arg.truthScore > 1 ? arg.truthScore : arg.truthScore * 10
   const base = calculateArgumentScore(truth, arg.linkageScore, importance)
+  const uniqueness = arg.uniquenessScore ?? 1.0
 
   if (!arg.subArguments || arg.subArguments.length === 0) {
-    return base
+    return base * uniqueness
   }
 
   const subContribution = arg.subArguments.reduce((sum, sub) => {
@@ -104,7 +105,7 @@ export function calculateRecursiveArgumentScore(
     return sum + subScore * depthAttenuation(depth + 1)
   }, 0)
 
-  return base + subContribution
+  return (base + subContribution) * uniqueness
 }
 
 /**
@@ -181,8 +182,9 @@ function semanticOverlap(a: string, b: string): number {
 
 /**
  * Apply argument-level de-duplication within a single argument list.
- * Returns adjusted arguments with the weaker of each overlapping pair's uniquenessScore lowered, which
- * scoring-engine.ts multiplies into the argument's impact, so a point made three ways counts about once.
+ * The weaker of two overlapping siblings has its uniquenessScore lowered to the
+ * share it does not repeat; both scorers multiply by uniquenessScore. Taking the
+ * minimum with any existing value keeps repeated recalculation stable.
  */
 export function applyArgumentDeduplication(
   args: SchilchtArgument[]
@@ -235,6 +237,34 @@ export function applyArgumentDeduplication(
   )
 
   return { args: adjustedArgs, log }
+}
+
+function dedupeTree(
+  args: SchilchtArgument[],
+  log: DeduplicationEntry[]
+): SchilchtArgument[] {
+  const withSubs = args.map((a) =>
+    a.subArguments && a.subArguments.length > 0
+      ? { ...a, subArguments: dedupeTree(a.subArguments, log) }
+      : a
+  )
+  const { args: deduped, log: entries } = applyArgumentDeduplication(withSubs)
+  log.push(...entries)
+  return deduped
+}
+
+/**
+ * Argument-level de-duplication for one likelihood estimate: pro and con lists
+ * are each de-duplicated among their own siblings, at every depth. A con that
+ * restates a pro is opposing it, not repeating it, so the sides are never compared.
+ */
+export function dedupeEstimateArguments<
+  E extends { proArguments: SchilchtArgument[]; conArguments: SchilchtArgument[] }
+>(estimate: E): { estimate: E; log: DeduplicationEntry[] } {
+  const log: DeduplicationEntry[] = []
+  const proArguments = dedupeTree(estimate.proArguments, log)
+  const conArguments = dedupeTree(estimate.conArguments, log)
+  return { estimate: { ...estimate, proArguments, conArguments }, log }
 }
 
 /**
@@ -397,14 +427,13 @@ export function generateScenarios(items: CBALineItem[]) {
  * ensuring Protocol and CBA use identical scoring logic.
  */
 export function recalculateCBA(cba: CostBenefitAnalysis): CostBenefitAnalysis {
-  // Step 1: De-duplicate each estimate's arguments on each side, then score them
-  const argumentLog: DeduplicationEntry[] = []
+  const argumentDedupLog: DeduplicationEntry[] = []
+
+  // Step 1: De-duplicate each estimate's arguments, then score them
   const updatedItems = cba.items.map((item) => {
-    const updatedEstimates = item.likelihoodBelief.estimates.map((raw) => {
-      const pro = applyArgumentDeduplication(raw.proArguments)
-      const con = applyArgumentDeduplication(raw.conArguments)
-      argumentLog.push(...pro.log, ...con.log)
-      const est = { ...raw, proArguments: pro.args, conArguments: con.args }
+    const updatedEstimates = item.likelihoodBelief.estimates.map((rawEst) => {
+      const { estimate: est, log } = dedupeEstimateArguments(rawEst)
+      argumentDedupLog.push(...log)
       const breakdown = scoreLikelihoodEstimate(est)
       return {
         ...est,
@@ -442,8 +471,9 @@ export function recalculateCBA(cba: CostBenefitAnalysis): CostBenefitAnalysis {
     }
   })
 
-  // Step 2: Apply impact-level de-duplication
-  const { items: dedupedItems, log: deduplicationLog } = applyImpactDeduplication(updatedItems)
+  // Step 2: Apply impact-level de-duplication (items, not arguments; the two never compare each other)
+  const { items: dedupedItems, log: impactDedupLog } = applyImpactDeduplication(updatedItems)
+  const deduplicationLog = [...argumentDedupLog, ...impactDedupLog]
 
   // Step 3: Recompute EVs after deduplication adjustments
   const finalItems = dedupedItems.map((item) => ({
@@ -504,7 +534,7 @@ export function recalculateCBA(cba: CostBenefitAnalysis): CostBenefitAnalysis {
     categoryBreakdown,
     sensitivity,
     scenarios,
-    deduplicationLog: [...(cba.deduplicationLog ?? []), ...argumentLog, ...deduplicationLog],
+    deduplicationLog: [...(cba.deduplicationLog ?? []), ...deduplicationLog],
     updatedAt: new Date().toISOString(),
   }
 }

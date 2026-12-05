@@ -1,5 +1,4 @@
 DRIVE FILE: my positions.html 1gOI3ZE4BVCiG973qFgAGCqoRt0EsojQu 2026-03-12T02:51:32Z
-<!-- page=my positions --> <!-- time=1772381647 --> <!-- name=Mike -->
 (Text as returned by read_file_content, tags stripped. Topic template; boilerplate identical to 13-debate-reform.txt is abbreviated, page-specific cells kept.)
 
 Home > Topics > debate > my positions

@@ -17,6 +17,7 @@ from build_subpages import KINDS
 from confidence import Confidence
 import evidence as EV
 import tally as TALLY
+import outcome as OUTCOME
 from sensitivity import Sensitivity, INERT
 from reasonrank import ReasonRank, DAMPING as RR_DAMPING
 from similarity import Similarity
@@ -221,6 +222,7 @@ class Corpus:
             s['npred'] = len(PT) + len(PF)
             s['share'] = (s['pos'] / (s['pos'] + s['neg'])) if s['pos'] + s['neg'] > 0 else None
             s['tally'] = TALLY.tally(rows, self.specs, {'agree': A, 'disagree': D, 'for': EF, 'against': EA, 'pt': PT, 'pf': PF}, EV.prior(sp, K))
+            s['outcome'] = OUTCOME.reading(self, pid) if self.kind(pid) == 'belief' else None
             comps = [(c, self.truth(c['id'])) for c in sp.get('components', []) if str(c.get('lb', '')).upper() == 'Y' and is_page(c.get('id'))]
             s['weakest'] = min((t for _, t in comps), default=None)
             s['weakest_comp'] = min(comps, key=lambda ct: ct[1])[0] if comps else None
@@ -370,8 +372,12 @@ def provenance_line(d, up='../'):
     if re.match(r'^https?://', url): parts.append(f'<a href="{esc(url)}" rel="nofollow noopener">read the source</a>')
     if d.get('checked'): parts.append(f'checked {esc(d["checked"])}')
     if d.get('added_by'):
-        who = str(d['added_by']).lstrip('@')
-        parts.append(f'added by <a href="{up}u/{user_slug(who)}.html">@{esc(who)}</a>' + (f' on {esc(d["added"])}' if d.get('added') else ''))
+        who = str(d['added_by']).lstrip('@'); slug = user_slug(who)
+        on = f' on {esc(d["added"])}' if d.get('added') else ''
+        # anonymous, or a login with nothing a file name can hold, has no page of its own to link to
+        if slug == 'anonymous': parts.append('added anonymously' + on)
+        elif slug: parts.append(f'added by <a href="{up}u/{slug}.html">@{esc(who)}</a>' + on)
+        else: parts.append(f'added by @{esc(who)}' + on)
     elif d.get('added'): parts.append(f'added {esc(d["added"])}')
     if not parts: return ''
     text = '; '.join(parts)
@@ -721,6 +727,9 @@ def render_belief(c, pid):
     meta = [f'Topic: <a href="../t/{c.topic_href(tk)}">{esc(c.topics[tk]["name"])}</a>'] if tk else []
     if k == 'belief' and not c.complete(pid):
         meta.append('<span class="dm">draft</span> Still needs: ' + esc(', '.join(PUBLISH.missing(sp))) + ' (listed at the end of the page)')
+    who, when = getattr(c, 'proposer', {}).get(c.key[pid], (None, ''))
+    if who and k == 'belief':
+        meta.append(f'Proposed by <a href="../u/{user_slug(who)}.html">{esc(person_name(c, who))}</a>' + (f' on {esc(when)}' if when else ''))
     meta.append(f'<span class="vnote">{VOTE_HOW} {VOTE_NOTE}</span>')
     # a subject nobody is for or against has no axis, so a position on it means nothing and is not printed
     if sp.get('positivity') is not None and (not tk or c.topic_has_sides(tk)):
@@ -775,6 +784,36 @@ def render_belief(c, pid):
                      f'{"" if t["reasons_for"] == 1 else "s"} for and {nn(t["reasons_against"])} against, findings weighing '
                      f'{f2(t["findings_for"])} for and {f2(t["findings_against"])} against. A second rule shown beside the truth score '
                      '<a href="../method.html#tally">so the two can be compared</a>: here a reason counts from the moment it is posted.'))
+    oc = s.get('outcome')
+    if oc:
+        n = len(oc['rows'])
+        recorded = f'{n} prediction{"" if n == 1 else "s"} on this page {"has" if n == 1 else "have"} an outcome recorded'
+        compare = ('A reading shown beside the truth score <a href="../method.html#outcome">so the two can be compared</a>: here what was '
+                   'predicted and then observed is counted first, ahead of the evidence that only forecast it.')
+        named = lambda r: H.a(r['page'], strip_period(c.standalone(r['page'])))
+        if oc['up'] + oc['down'] == 0:
+            why = ('the records for and against cancel' if oc['toward'] > 0 else
+                   'a record weighs once its finding names the kind of source it rests on')
+            read.append(('Counting what has happened',
+                         f'{recorded}, but what is recorded weighs nothing yet ({why}), so this reading is the truth score, '
+                         f'{f2(s["truth"])}. ' + compare))
+        else:
+            way = 'toward' if oc['up'] > 0 else 'against'
+            r0, ties = OUTCOME.lead(c, oc, way)
+            net = oc['up'] + oc['down']
+            if oc['toward'] > 0 and oc['against'] > 0:
+                r1, _ = OUTCOME.lead(c, oc, 'against' if way == 'toward' else 'toward')
+                body = (f'The records point both ways. The strongest {way} this belief weighs {f2(oc[way])} ({named(r0)}) and the '
+                        f'strongest the other way weighs {f2(oc["against" if way == "toward" else "toward"])} ({named(r1)}), which '
+                        f'leaves {f2(net)} of the question settled {way} it, and the truth score keeps the other {f2(oc["rest"])}.')
+            else:
+                which = 'The strongest is' if ties == 1 else f'{ties} of them weigh the same; one is'
+                body = (f'{which} {named(r0)}: what is recorded there settles {f2(net)} of the question {way} this belief, and the '
+                        f'truth score keeps the other {f2(oc["rest"])}.')
+            if not r0['argued']:
+                body += (' How far that prediction tells the two sides apart has not been argued on its linkage page, so it is '
+                         'counted in full.')
+            read.append(('Counting what has happened', f'{pct(oc["after"])} for. {recorded[0].upper() + recorded[1:]}. {body} {compare}'))
     tp = VW.truth_parts(c, pid, K)
     read.append(('The two parts of the truth score',
                  f'Logical validity {grey(tp["validity"], tp["argued"])}, what the score would be on the reasons alone. '
@@ -3803,13 +3842,14 @@ def render_compare(c, title):
     return ''.join(o)
 
 
-def outcome_urls(c, pid):
-    """Two prefilled forms on a prediction's own page: a finding that it happened, and a finding that it did not."""
-    key = c.key[pid]
-    def u(side, lead):
-        return f'{NEW_ISSUE}?' + _q([('template', 'contribute.yml'), ('labels', 'contribution'), ('title', 'Evidence: '), ('page', key),
-                                     ('section', 'evidence'), ('side', side), ('text', lead)])
-    return u('agree', 'It happened: '), u('disagree', 'It did not happen: ')
+def outcome_urls(c, pid, belief):
+    """Two prefilled forms for a prediction listed on a belief: a report that it came true, and one that it did not.
+    Each is posted as that kind (vocab test.came-true, test.came-false), which files it on the prediction's own page
+    and marks it as a record of what happened, not one more forecast of it."""
+    def u(tag, side, lead):
+        return f'{NEW_ISSUE}?' + _q([('template', 'contribute.yml'), ('labels', 'contribution'), ('title', 'Evidence: '), ('page', c.key[belief]),
+                                     ('tag', tag), ('row', c.key[pid]), ('section', 'evidence'), ('side', side), ('text', lead)])
+    return u('test.came-true', 'agree', 'It happened: '), u('test.came-false', 'disagree', 'It did not happen: ')
 
 
 def render_predictions(c, title):
@@ -3833,20 +3873,27 @@ def render_predictions(c, title):
             follows = 'follows if the belief is true' if r['side'] == 'true' else 'follows if the belief is false'
             under = (f'<div class="src">On <a href="p/{c.href(r["belief"])}">{esc(c.short(r["belief"], 90))}</a>; {follows}. '
                      f'{esc(r["deadline"]) if r["deadline"] else "No deadline stated."}</div>')
+            st = OUTCOME.settled(c, r['page'])
+            if st:
+                how = ' (<a href="method.html#outcome">how a record is weighed</a>)'
+                if st['net']: under += (f'<div class="src">What is recorded weighs {f2(abs(st["net"]))} toward '
+                                        f'{"it happened" if st["net"] > 0 else "it did not"}{how}.</div>')
+                elif st['happened']: under += f'<div class="src">The records that it happened and that it did not cancel{how}.</div>'
+                else: under += f'<div class="src">What is recorded weighs nothing yet: its finding names no kind of source{how}.</div>'
             cells = []
             for col in cols:
                 if col == 'Due': cells.append(f'<td>{r["due"].isoformat() if r["due"] else ""}</td>')
                 elif col == 'Outcome': cells.append(f'<td>{esc(r["outcome"])}<div class="src">{esc(PRED.record(r))}</div></td>')
                 elif col == 'Truth': cells.append(f'<td>{f2(r["truth"])}</td>')
                 elif col == 'Record it':
-                    yes, no = outcome_urls(c, r['page'])
+                    yes, no = outcome_urls(c, r['page'], r['belief'])
                     cells.append(f'<td class="u"><a href="{esc(yes)}" rel="nofollow">It happened</a><br><a href="{esc(no)}" rel="nofollow">It did not</a></td>')
             h.append(f'<tr><td class="t"><a href="p/{c.href(r["page"])}">{esc(c.standalone(r["page"]))}</a>{under}</td>{"".join(cells)}</tr>')
         return ''.join(h) + '</tbody></table>'
     for key, head, blurb, cols in (
         ('overdue', 'Overdue', 'The date has passed and no outcome is recorded yet. These are the most useful forms on the site to fill in.', ('Due', 'Record it')),
         ('soon', f'Coming due in the next {PRED.SOON} days', 'Worth watching now.', ('Due', 'Record it')),
-        ('resolved', 'Settled', 'An outcome is recorded on the prediction&rsquo;s page. Came true means its truth score has risen to '
+        ('resolved', 'Settled', 'A report of what happened is recorded on the prediction&rsquo;s page. Came true means its truth score has risen to '
          f'{PRED.CAME_TRUE:.2f} or more on that evidence, did not means it has fallen to {1 - PRED.CAME_TRUE:.2f} or less.', ('Outcome', 'Truth')),
         ('later', 'Later', 'Due after the next three months, soonest first.', ('Due', 'Record it')),
         ('undated', 'No date yet', 'A prediction with no date cannot be held to one. Adding a date is a contribution in itself.', ('Record it',)),
@@ -4463,6 +4510,12 @@ def page_json(c, pid):
         out.update(argued_truth=round(s['raw'], 6), belief_score=round(s['belief'], 6),
                    weight_for=round(s['pos'], 6), weight_against=round(s['neg'], 6),
                    counting_every_reason={k: (round(v, 6) if v is not None else None) for k, v in s['tally'].items()},
+                   counting_what_happened=(None if not s.get('outcome') else dict(
+                       {k: round(s['outcome'][k], 6) for k in ('after', 'toward', 'against', 'up', 'down', 'rest')},
+                       predictions=[dict(page=c.key[r['page']], follows_if='true' if r['side'] > 0 else 'false', linkage=round(r['link'], 6),
+                                         linkage_argued=r['argued'], happened=round(r['happened'], 6), did_not=round(r['did_not'], 6),
+                                         settles=round(r['settles'], 6) + 0.0, finding=c.key.get(r['finding']))
+                                    for r in s['outcome']['rows']])),
                    possible_fallacies=[{'row': c.key.get(d['id']) if d.get('id') in c.specs else None, 'side': side, 'fallacy': n, 'words': w}
                                        for d, side, fl in FALLACY.page_flags(c, pid) for n, _, w in fl],
                    capped_by=[d['id'] for d in c.specs[pid].get('components', [])
@@ -4522,20 +4575,23 @@ def load_people(c, content):
     # anybody for. unclaimed: how many beliefs it names nobody for. All three are counted over the full tables, as
     # the additions are, so the complete-only build credits the same people the full one does; the words are kept
     # because that build shows a draft's words and not its link
-    c.added, c.started, c.proposed, c.unclaimed = {}, {}, set(), 0
-    c.unsigned = []      # rows that carry no contributor's name: the maintainer entered them
+    c.added, c.started, c.proposed, c.unclaimed, c.proposer = {}, {}, set(), 0, {}
+    # rows that carry no contributor's name: the maintainer entered them. A row or a belief recorded as added by
+    # anonymous came from an issue that named nobody, so it is nobody's, not the maintainer's
+    c.unsigned = []
     if content and os.path.isdir(content):
         pages, edges = IT.read_csv(content)
         for e in edges:
             x = IT.parse_extra(e.get('extra'))
             who = user_slug(x.get('added_by'))
             if who and who != 'anonymous': c.added.setdefault(who, []).append((e, x.get('added', '')))
-            else: c.unsigned.append(e)
+            elif not who: c.unsigned.append(e)
         beliefs = {p['key']: p.get('standalone') or p.get('text') or p['key'] for p in pages if p.get('kind') == 'belief'}
         named = {r['key']: r for r in IT.read_proposals(content) if r['key'] in beliefs}
         for key, r in named.items():
             who = user_slug(r['login'])
-            if who and who != 'anonymous': c.started.setdefault(who, []).append((key, r['date'], beliefs[key]))
+            if who and who != 'anonymous':
+                c.started.setdefault(who, []).append((key, r['date'], beliefs[key])); c.proposer[key] = (who, r['date'])
         c.proposed, c.unclaimed = set(named), len(beliefs) - len(named)
     c.voted = {}
     for v in getattr(c, 'vote_rows', []):
@@ -5424,7 +5480,8 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     if os.path.exists(js): shutil.copy(js, os.path.join(outdir, 'contribute.js'))
     # the two tables plus constants, in every export shape: JSON, XML, SQL schema and SQL data
     export_db(c.specs, CONST, os.path.join(outdir, 'data'), stem='ise', const_meanings=CONST_MEANING, beliefs=c.beliefs,
-              topics=c.topics, topic_rows=c.topic_rows, tabs=c.tabs, votes=c.vote_rows)
+              topics=c.topics, topic_rows=c.topic_rows, tabs=c.tabs, votes=c.vote_rows,
+              proposals=IT.read_proposals(content) if os.path.isdir(content) else [])
     if drafts is not None:
         with open(os.path.join(outdir, 'data', 'drafts.json'), 'w') as fh:
             json.dump({'bar': [n for n, _ in PUBLISH.CORE_BAR],

@@ -67,17 +67,17 @@ Think of it as a loudspeaker volume knob rather than a filter. The claim says wh
 
 ### The seven components
 
-Confidence is a weighted average of seven structural measurements of a page (code: `STRUCTURAL` and `Confidence.parts` in [`confidence.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/confidence.py), lines 30 to 38 and 62 to 126). The weights sum to 1.00.
+Confidence is a weighted average of seven structural measurements of a page (code: `STRUCTURAL` and `Confidence.parts` in [`confidence.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/confidence.py), lines 30 to 38 and 69 to 134). The weights sum to 1.00.
 
 | Component | Weight | Formula (from the code) | The question it asks | Dropped when |
 |---|---|---|---|---|
 | `grounding` | 0.30 | `max(own, kids)`: `own` is the ESIW tier weight of the page's own declared evidence type (0 when none); `kids` is the mean Confidence of the pages argued or cited beneath it | Is this claim actually established, by the world or by the claims beneath it? | Never |
 | `two_sided` | 0.20 | 1.0 if both sides have at least one argument or evidence row; 0.35 if only one side does; 0.0 if neither | Has anyone argued the other side at all? | The page is an importance page (it has no sides by design) |
-| `scrutiny` | 0.20 | Share of multiplier slots that name a page of their own: `link`, `imp`, `uniq` on every argument, evidence and prediction row, plus the bearing slot (`addresses`) on an importance page's interest listings | Are the multipliers argued, or resting on their starting constants? | Never (reads 0 with no slots) |
+| `scrutiny` | 0.20 | Share of multiplier slots whose page has something argued on it: `link`, `imp`, `uniq` on every argument, evidence and prediction row, plus the bearing slot (`addresses`) on an importance page's interest listings. A slot counts only when its page carries a reason either way or, for a bearing page, an interest listed (`_worked`, lines 62 to 67 and 99 to 102). A slot that names a page nobody has put anything on still reads its starting constant, so it counts as unargued | Are the multipliers argued, or resting on their starting constants? | Never (reads 0 with no slots) |
 | `breadth` | 0.15 | `saturate(rows + predictions, 6)` | How much has been brought to bear? | Never |
 | `depth` | 0.05 | `saturate(d, 3)`, where `d` is the longest chain of argument rows below the page | How far down does the tree go? | Never |
 | `sourcing` | 0.05 | Mean over evidence rows of `0.5 x (cites a source string) + 0.5 x (the cited page names its evidence type)` | Do the findings cite a source and say what kind of source it is? | The page has no evidence rows |
-| `testability` | 0.05 | Share of predictions that are dated and have a linkage page | Are the predictions diagnostic and dated? | The page has no predictions |
+| `testability` | 0.05 | Share of predictions that are dated and whose linkage page has something argued on it (`deadline` set and `_worked(link)`, line 124) | Are the predictions diagnostic and dated? | The page has no predictions |
 
 The saturating curve is `saturate(n, half) = n / (n + half)`, which is 0 at `n = 0`, exactly 0.5 at `n = half`, and creeps toward 1 without ever reaching it. Its docstring says why it exists: it "keeps volume from ever dominating reasoning quality". Six rows get you half of breadth; sixty get you 91 percent of it. A page cannot shout its way to confidence by listing.
 
@@ -87,17 +87,17 @@ Components that do not apply to a page are dropped and the remaining weights ren
 confidence = sum(weight_k x value_k) / sum(weight_k)     over the components that apply
 ```
 
-so no page is punished for a signal its shape cannot carry (code: lines 119 to 121). An importance page, which lists interests rather than arguing two columns, is scored on the other six; a page with no predictions is not marked down for failing to date them. The test `test_an_importance_page_can_reach_full_scrutiny` in [`test_engines.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/test_engines.py) pins the importance-page case.
+so no page is punished for a signal its shape cannot carry (code: lines 127 to 129). An importance page, which lists interests rather than arguing two columns, is scored on the other six; a page with no predictions is not marked down for failing to date them. The test `test_an_importance_page_can_reach_full_scrutiny` in [`test_engines.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/test_engines.py) pins the importance-page case.
 
 Three details a careful reader will want:
 
 - **Grounding is recursive, and that recursion is what makes the measure honest.** A tree of bare assertions scores near zero however many rows it lists, because each assertion's own grounding is near zero, and so is the average of them. Either the world backs a claim (its own source tier) or the claims beneath it are themselves established. A claim needs one of the two, not both, so grounding takes whichever is larger.
-- **Confidence never reads a truth score.** Testability counts whether a prediction's linkage page *exists*, not what it scores, so confidence cannot recurse through the scorer and the two numbers stay independent (code comment at line 115).
+- **Confidence never reads a truth score.** Scrutiny and testability count whether anything has been *put on* a multiplier page (a reason either way, or an interest listed), never what that page scores or which way it argues, so confidence cannot recurse through the scorer and the two numbers stay independent (code comment at lines 122 to 123). An argued-down linkage page and an argued-up one earn the same scrutiny; an empty one earns none, because an empty page reads its starting constant and the slot is still resting on that constant.
 - **Cycles are handled without lying.** If a cycle has to be cut while computing a page, the result depends on which page in the loop was asked first, so it is recomputed every time and never cached; `test_confidence_does_not_depend_on_which_page_is_asked_first` pins that.
 
 ### Bands
 
-The site names four bands, highest floor first (code: `BANDS` and `Confidence.label`, lines 48 and 152 to 155):
+The site names four bands, highest floor first (code: `BANDS` and `Confidence.label`, lines 48 and 160 to 163):
 
 | Confidence | Band on the site |
 |---|---|
@@ -110,11 +110,11 @@ The app uses a different table with different labels for its different number; b
 
 ### Where a reader sees it
 
-Every belief and claim page prints its Confidence with its two weakest components on the heading readout, in the form "Confidence 67%. Weakest parts: depth 25% · grounding 36%" (code: [`render_site.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/render_site.py); that example is the belief worked through below, computed on the current tables). Every row in the Argument Trees and the Evidence Ledger carries a Confidence column, as the [[Template: Belief Analysis]] lays out. A section headed **Not filled in yet** lists the parts of the template nobody has filled in, "each one a reason the confidence above is not higher". The [method page](https://myklob.github.io/ideastockexchange/beliefs/method.html#confidence) prints the seven weights and the range of Confidence across the whole corpus on every build.
+Every belief and claim page prints its Confidence with its two weakest components on the heading readout, in the form "Confidence 69%. Weakest parts: grounding 38% · depth 50%" (code: [`render_site.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/render_site.py), line 781; that example is the belief worked through below, read off the 28 November 2026 build). Every row in the Argument Trees and the Evidence Ledger carries a Confidence column, as the [[Template: Belief Analysis]] lays out. When a page is missing parts of the template, a section headed **Not filled in yet** names them, "each one a reason the confidence above is not higher" (`render_site.py`, line 1087); a complete page has no such section. The [method page](https://myklob.github.io/ideastockexchange/beliefs/method.html#confidence) prints the seven weights and the range of Confidence across the whole corpus on every build.
 
 ## A worked example: one finding, one belief
 
-Take the belief **[Barring members of Congress and the president from owning or trading individual stocks would reduce the use of public office for private gain](https://myklob.github.io/ideastockexchange/beliefs/p/barring-members-congress-president.html)**, filed under the topic [Public office and private gain](https://myklob.github.io/ideastockexchange/beliefs/t/public-office-private-gain.html). The numbers below are a calculation run on the content tables as they stand at commit `782de88` (17 October 2026); the live site may lag by one build.
+Take the belief **[Barring members of Congress and the president from owning or trading individual stocks would reduce the use of public office for private gain](https://myklob.github.io/ideastockexchange/beliefs/p/barring-members-congress-president.html)**, filed under the topic [Public office and private gain](https://myklob.github.io/ideastockexchange/beliefs/t/public-office-private-gain.html). The numbers below are read from a build of the content tables as they stand at commit `3eb69f1` (28 November 2026); the live site may lag by one build.
 
 ### The finding: 131 federal judges
 
@@ -124,24 +124,24 @@ One of the belief's reasons to agree is the finding **[131 federal judges heard 
 |---|---|---|---|---|
 | grounding | 0.90 | Its own tier, `statistics` | 0.30 | 0.270 |
 | two_sided | 1.00 | It has rows on both sides | 0.20 | 0.200 |
-| scrutiny | 0.00 | None of its rows' multipliers has a page of its own | 0.20 | 0.000 |
+| scrutiny | 0.00 | None of its rows' multipliers has a page with anything argued on it | 0.20 | 0.000 |
 | breadth | 0.333 | 3 rows: `3 / (3 + 6)` | 0.15 | 0.050 |
 | depth | 0.00 | No argument chain below it | 0.05 | 0.000 |
 | sourcing | n/a | No evidence rows of its own | (dropped) | |
 | testability | n/a | No predictions | (dropped) | |
 | **Total** | | | **0.90** | **0.520** |
 
-`Confidence = 0.520 / 0.90 = 0.578`. On the belief page the row reads `Link = 0.50` (its linkage page exists and reads 0.50), `Imp = 0.50` (its importance page reads 0.50) and `Uniq = 1` (no uniqueness page, so `DEFUNIQ`). The row contributes
+`Confidence = 0.520 / 0.90 = 0.578`, and the page's heading reads "Confidence 58%. Weakest parts: depth 0% · scrutiny 0%". On the belief page the row reads `Link = 0.99` (its linkage page has been argued and reads 0.987), `Imp = 0.49` (its importance page has been argued and reads 0.494) and `Uniq = 1` (no uniqueness page, so `DEFUNIQ`). The row contributes
 
 ```
-+1 x (2 x 0.95 - 1) x 0.578 x 0.50 x 0.50 x 1 = 0.130
++1 x (2 x 0.95 - 1) x 0.578 x 0.987 x 0.494 x 1 = 0.253
 ```
 
-to the belief. With its Confidence at 1, the same row would pass `0.225`. The gap, 0.095, is what finishing the work behind that finding is worth to this belief; the sensitivity sweep reports exactly that kind of gap as "Moves it if settled" beside "Moves it now" (see [Mechanisms the 2025 page never mentioned](#mechanisms-the-2025-page-never-mentioned)).
+to the belief. With its Confidence at 1, the same row would pass `0.439`. The gap, 0.185, is what finishing the work behind that finding is worth to this belief; the sensitivity sweep reports exactly that kind of gap as "Moves it if settled" beside "Moves it now" (see [Mechanisms the 2025 page never mentioned](#mechanisms-the-2025-page-never-mentioned)).
 
 Its neighbour in the Evidence Ledger, **[78 members of the 117th Congress violated the STOCK Act's disclosure deadlines](https://myklob.github.io/ideastockexchange/beliefs/p/78-members-117th-congress.html)**, is the same kind of finding with two rows instead of three, so breadth reads `2/8 = 0.25` and Confidence `0.564`. One fewer row costs 0.014 of Confidence. Volume counts, a little, and saturates fast.
 
-A cautionary neighbour: **[Trades placed before legislative events earned abnormal returns of about 3 to 5 percent over 2014 to 2021](https://myklob.github.io/ideastockexchange/beliefs/p/trades-placed-before-legislative.html)** is an observational study (ESIW 0.75) that declares two replications splitting 50/50 (`ERQ = 2`, `ERP = 50`). A contested literature establishes nothing, so it starts at exactly 0.50 and contributes 0, even with Confidence 0.514. Confidence says the work has been done; the work found a coin flip. The row's `stake`, the share of its weight still undecided (`stake = Conf x Link x Imp x Uniq x (1 - |2 x Truth - 1|)`, code: `Corpus.row` in [`render_site.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/render_site.py)), is 0.129, the largest in that ledger: the most valuable question left on the page is the one where the evidence disagrees with itself.
+A cautionary neighbour: **[Trades placed before legislative events earned abnormal returns of about 3 to 5 percent over 2014 to 2021](https://myklob.github.io/ideastockexchange/beliefs/p/trades-placed-before-legislative.html)** is an observational study (ESIW 0.75) that declares two replications splitting 50/50 (`ERQ = 2`, `ERP = 50`). A contested literature establishes nothing, so it starts at exactly 0.50 and contributes 0, even with Confidence 0.514. Confidence says the work has been done; the work found a coin flip. The row's `stake`, the share of its weight still undecided (`stake = Conf x Link x Imp x Uniq x (1 - |2 x Truth - 1|)`, code: `Corpus.row` in [`render_site.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/render_site.py), lines 176 to 186), is 0.257, the largest in that ledger, shared with one finding on the other side that also reads 0.50: the most valuable questions left on the page are the ones where the evidence disagrees with itself.
 
 ### What a statistic alone is worth
 
@@ -153,26 +153,26 @@ The belief has 5 reasons to agree, 6 to disagree, 5 findings for, 2 against, and
 
 | Component | Value | Why | Weight | Weight x value |
 |---|---|---|---|---|
-| grounding | 0.3625 | No evidence type of its own (0), so the mean Confidence of the 18 pages argued and cited beneath it | 0.30 | 0.109 |
+| grounding | 0.3831 | No evidence type of its own (0), so the mean Confidence of the 18 pages argued and cited beneath it | 0.30 | 0.115 |
 | two_sided | 1.00 | Both sides argued | 0.20 | 0.200 |
-| scrutiny | 0.6528 | 47 of its 72 link, importance and uniqueness slots name a page | 0.20 | 0.131 |
+| scrutiny | 0.6528 | 47 of its 72 link, importance and uniqueness slots point to a page with something argued on it | 0.20 | 0.131 |
 | breadth | 0.80 | `24 / (24 + 6)` | 0.15 | 0.120 |
-| depth | 0.25 | Its reasons have no argued reasons of their own: `1 / (1 + 3)` | 0.05 | 0.013 |
+| depth | 0.50 | The longest chain of argued reasons below it is three deep: `3 / (3 + 3)` | 0.05 | 0.025 |
 | sourcing | 1.00 | All 7 findings cite a source and name its type | 0.05 | 0.050 |
-| testability | 1.00 | All 6 predictions are dated and have a linkage page | 0.05 | 0.050 |
-| **Total** | | | **1.00** | **0.672** |
+| testability | 1.00 | All 6 predictions are dated and have a linkage page with an argument on it | 0.05 | 0.050 |
+| **Total** | | | **1.00** | **0.690** |
 
-Confidence 0.672: **developing**, and as it happens the highest Confidence of any page in the corpus. Its two weakest parts are depth (0.25) and grounding (0.36). The grounding is low because the eleven reasons beneath it are each an argued page with three unsourced rows and no argued multipliers, which works out at `(0.20 x 1.0 + 0.15 x 0.333) / 0.90 = 0.278` apiece, and one objection has no rows at all and reads 0.
+Confidence 0.690: **developing**, and as it happens the highest Confidence of any page in the corpus. Its two weakest parts are grounding (0.38) and depth (0.50). The grounding is low because most of the eleven reasons beneath it are argued pages with three unsourced rows and no argued multipliers, which works out at `(0.20 x 1.0 + 0.15 x 0.333) / 0.90 = 0.278` apiece; the seven findings, each grounded by its own source tier, pull the mean up to 0.38.
 
-Meanwhile its truth score reads 0.50. It argues to 0.61, and is held at 0.50 by the weakest of its load-bearing components, none of which cites anything yet. That is the clearest picture of the two numbers doing different jobs: **the work behind this page is the most complete in the corpus, and the work has not yet settled the question.** A page can be well-built and undecided. That is not a contradiction; it is a finding.
+Meanwhile its truth score reads 0.50. It argues to 0.68, and is held at 0.50 by two load-bearing components tied at that level, neither of which cites anything yet. That is the clearest picture of the two numbers doing different jobs: **the work behind this page is the most complete in the corpus, and the work has not yet settled the question.** A page can be well-built and undecided. That is not a contradiction; it is a finding.
 
 ### The corpus as a whole
 
-Across all 4,263 pages (calculation, same tables): Confidence runs from 0.00 to 0.67 with a mean of 0.045. 3,621 pages are unstarted, 618 early, 24 developing, and none is established. The 196 beliefs average 0.34: 189 early, 4 developing, 3 unstarted. Claim pages average 0.03. Nobody should read that as failure. It is a ledger of where the work is, and the "What to argue next" queue described below is ordered by exactly that.
+Across all 7,123 pages (same build; the method page prints the range and mean on every build): Confidence runs from 0.00 to 0.69 with a mean of 0.048. 6,041 pages are unstarted, 1,058 early, 24 developing, and none is established. The 245 beliefs average 0.36: 238 early, 4 developing, 3 unstarted. Nobody should read that as failure. It is a ledger of where the work is, and the "What to argue next" queue described below is ordered by exactly that.
 
 ## The app's Confidence Stability Score
 
-The Next.js app computes a different number under the 2025 page's name (code: `calculateConfidenceStabilityScore` in [`all-scores.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/core/scoring/all-scores.ts), lines 486 to 540):
+The Next.js app computes a different number under the 2025 page's name (code: `calculateConfidenceStabilityScore` in [`all-scores.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/core/scoring/all-scores.ts), lines 509 to 540):
 
 ```
 argFactor      = min(1, argumentCount / 10)                        # STABILITY_ARG_THRESHOLD = 10
@@ -180,7 +180,7 @@ dominanceRatio = |proStrength - conStrength| / (proStrength + conStrength)    # 
 stabilityScore = clamp01(argFactor x (0.4 + 0.6 x dominanceRatio))
 ```
 
-`proStrength` and `conStrength` are the sums of `|impactScore|` over the belief's agree and disagree arguments, and `argumentCount` is both sides together (code: lines 870 to 879). The 0.4 floor is there so "a perfectly balanced but heavily argued belief" does not score 0, per the code comment. Bands (code: lines 527 to 531):
+`proStrength` and `conStrength` are the sums of `|impactScore|` over the belief's agree and disagree arguments, and `argumentCount` is both sides together (code: lines 871 to 879). The 0.4 floor is there so "a perfectly balanced but heavily argued belief" does not score 0, per the code comment. Bands (code: lines 528 to 531):
 
 | stabilityScore | Status in the app |
 |---|---|
@@ -242,7 +242,7 @@ Every one of the seven carries **weight zero** and is reported as "no data" rath
 | 5 | **Weekly visitors** | Refused by design | The site has no server and records no traffic. The app's engagement firewall test bans `viewCount`, `views` and `impressions` from scoring modules. |
 | 6 | **Google PageRank** for related searches | Replaced by the project's own PageRank | Nothing reads Google, and Google retired the public metric. [`reasonrank.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/reasonrank.py) runs a damped walk over the argument graph (`DAMPING = 0.85`, `TOLERANCE = 1e-12`, at most `ITERATIONS = 2000`) starting evenly at the beliefs and stepping along rows in proportion to `capacity = Link x Imp x Uniq`. The site: "Nobody's votes or views are counted here, so this says how much rests on a claim, not how many people like it." See [[ReasonRank]]. |
 | 7 | **Time spent** reading/referencing the debate | Refused by design | The site's Most argued list: "Hours spent arguing are not recorded anywhere, so they are not counted; the count of reasons is the part that can be checked." The firewall bans `watchTime` and `readerEngagement`. |
-| 8 | **Engagement frequency** (argument edits, additions, challenges) | Reported, not scored | [`changes.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/changes.py) lists rows added, removed and changed since the previous revision, column by column; rows carry `added_by` and `added` for attribution. No frequency over more than one revision is computed. |
+| 8 | **Engagement frequency** (argument edits, additions, challenges) | Not computed, not scored | Rows carry `added_by` and `added` for attribution (`PROVENANCE`, `tools/static-site/ise_tables.py:101`) and row history is in git. The site used to print a "Changed in this revision" card from a `changes.py` module; it was removed on 22 November 2026 (commit `65ce052`) because readers did not use it. No frequency of edits is computed anywhere. |
 
 The nine evaluation questions, each with its status:
 
@@ -278,7 +278,7 @@ The 2025 page defined stability as consistency over time. Here is everything the
 
 | Record | Engine | What it keeps | Turned into a stability number? |
 |---|---|---|---|
-| [`changes.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/changes.py) `since(content_dir, corpus, rev='HEAD~1')` | Site | Rows added, removed and changed since the previous git revision, column by column; and `score_moves`: `truth_before`, `truth_after`, `delta`, `conf_before`, `conf_after`, `conf_delta` and `crossed` (whether the truth score changed sides of 0.50) for every page that moved more than `1e-9`, sorted by the size of the move. It returns nothing rather than a wrong page when git or the previous revision is unavailable. | No. One revision back only, printed on the site's changes page and a home card. |
+| Row history in git, and the `added` date on each row (`tools/static-site/ise_tables.py:101`) | Site | What every row said at every commit. A `changes.py` module once turned the last commit into a "Changed in this revision" card with each page's truth and Confidence before and after; it was removed on 22 November 2026 (commit `65ce052`). | No. Nothing on the published site reads the history. |
 | `BeliefScoreEvent` ([`schema.prisma`](https://github.com/myklob/ideastockexchange/blob/master/prisma/schema.prisma)) | App | `scoreBefore`, `scoreAfter`, `stabilityBefore`, `stabilityAfter` for every propagation that moved a score, served raw by [`/api/beliefs/[id]/history`](https://github.com/myklob/ideastockexchange/blob/master/src/app/api/beliefs/%5Bid%5D/history/route.ts) | No. |
 | `score variance over time` | Site | Nothing | Listed in `BEHAVIOURAL`, weight zero. |
 
@@ -290,10 +290,10 @@ The 2025 page defined stability as consistency over time. Here is everything the
 |---|---|---|
 | 1. Collect all interaction data. | Not built | The site's inputs are the `page` and `edge` tables (plus `topics.csv` for layout and `votes.csv` for display). There is no interaction data to collect. |
 | 2. Assign **relative weights** to each measure (e.g., reasoning quality > raw vote count). | Built | Site: grounding 0.30, two_sided 0.20, scrutiny 0.20, breadth 0.15, depth 0.05, sourcing 0.05, testability 0.05, every behavioural measure 0. The code comment cites "the wiki's own ordering" for putting reasoning quality above volume. App: a fixed `0.4 + 0.6 x dominanceRatio` blend scaled by `argFactor`, with no per-measure weights. |
-| 3. Compute **BSS**: stability of belief over time. | Replaced | By a snapshot: the site's Confidence (how much work has been done) and the app's Confidence Stability Score (how many arguments and how one-sided). Movement over time is reported, one revision back, by `changes.py`. |
+| 3. Compute **BSS**: stability of belief over time. | Replaced | By a snapshot: the site's Confidence (how much work has been done) and the app's Confidence Stability Score (how many arguments and how one-sided). Movement over time is not reported on the site; it is in git history only (the `changes.py` card that showed one revision back was removed in commit `65ce052`). |
 | 3. Compute **ESS**: stability of the evidence supporting it. | Replaced | Evidence quality sets where a page's truth starts (`p0` and its weight) and enters Confidence through `grounding` and `sourcing`. On the app's belief page the Evidence Ledger instead carries retraction exposure ([`evidence-exposure.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/core/scoring/evidence-exposure.ts)): how many points of the published score rest on evidence whose standing is not yet established. |
 | 4. Calculate **Confidence Stability Score**, using the **standard deviation** of argument scores over time. | Name kept, formula replaced | The app's `stabilityScore = clamp01(min(1, args/10) x (0.4 + 0.6 x dominanceRatio))`. No standard deviation over time exists anywhere. |
-| 4. Adjust for **effort** invested (evaluations, edits, reads, etc.). | Replaced | Effort is measured structurally, as work visible in the tables (both sides argued, multipliers argued on their own pages, breadth, depth, sources cited and classified, dated predictions with linkage pages), never behaviourally. |
+| 4. Adjust for **effort** invested (evaluations, edits, reads, etc.). | Replaced | Effort is measured structurally, as work visible in the tables (both sides argued, multipliers argued on their own pages, breadth, depth, sources cited and classified, dated predictions whose linkage pages have been argued), never behaviourally. |
 | 4. Weigh higher BSS/ESS more heavily. | Not built | There is no BSS, no ESS and no blend of the two. |
 | 5. **Percentile rank** arguments compared to all others. | Partly built, ordinally | No percentile is computed. The site ranks pages by ReasonRank ("rank N of M", `place_of`) and by share of the walk (which sums to 1), and orders beliefs complete-first, then by belief score, rows and Confidence (`best_beliefs`). |
 
@@ -304,7 +304,7 @@ The 2025 page promised to keep improving the ESS and related measures by:
 | 2025 promise | Status | What exists |
 |---|---|---|
 | Gathering **user feedback** | Collected and shown; refused as a score input | Issue forms turn feedback into rows (argued like any other) or votes (shown, never scored). |
-| Tracking **algorithm performance** | Partly built, as accounting | No calibration or outcome tracking. `changes.py` reports which pages moved and which crossed 0.50; [`conformance.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/conformance.py) pins twenty-four pages' expected numbers so any port is held to the same rule, with Confidence as item 2 of the contract; the app writes a `BeliefScoreEvent` whenever a score moves. |
+| Tracking **algorithm performance** | Partly built, as accounting | No calibration or outcome tracking. [`conformance.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/conformance.py) pins the expected numbers of its 28 pages (`data/conformance_expected.json` in the build) so any port is held to the same rule, with Confidence as item 2 of the contract; the app writes a `BeliefScoreEvent` whenever a score moves. |
 | New factor: quality and credibility of sources | Built (the 2025 tense is out of date) | The eighteen-tier ESIW table: `statistics` 0.90, `record` 0.90 (an addition marked as one), `rct` 0.85, `meta` 0.80, `observational` 0.75, `historical` 0.70, `expert_data` 0.65, `expert_claim` 0.60, `anecdote` 0.55, `logic` 0.50, `analogy` 0.45, `norm` 0.40, `intuition` 0.35, `news` 0.30, `survey` 0.25, `eyewitness` 0.20, `visual` 0.15, `artifact` 0.10, and 0.0 for no source named. It sets `p0 = 0.5 + 0.5 x ESIW x (2 x ERP/100 - 1)` with weight `k x 2n / (n + 1)` (capped at `REP_CAP = 2.0`), and in Confidence it is the `own` half of grounding and half of sourcing. It is deliberately not a multiplier on the row, because source quality belongs to the claim, not to where the claim is cited. |
 | New factor: level of expert agreement | Partly built | `ERP`, the share of independent replications that agreed (clamped to 0 to 100, default 100), decides which way the starting point is pushed. Half agreement starts at 0.50 whatever the tier. It is agreement among replications, not among experts. |
 | New factor: degree of evidence scrutiny | Partly built | The site's `scrutiny` component measures whether a row's multipliers are argued, not whether the finding itself has been examined. Decision Leverage's `examination` gap, `1 / sqrt(1 + min(support, opposition))` over sub-arguments plus evidence rows (1 when nothing is attached), is the app's nearest thing. |
@@ -358,7 +358,7 @@ The owner answered the scoring questions in October 2026 (recorded in the reposi
 - **Volume.** Direction: start from the quantity of truly independent reasons to agree and disagree, rank how valid they are, and let pro against con decide; contributions count from the moment they are posted and are argued down from there, because a rule under which work counts for nothing until someone proves it tells contributors their effort is wasted. For choices of action, weigh costs and benefits across every stakeholder with a legitimate interest. **Where Confidence differs:** it is the gate that makes a freshly posted reason count for nothing. A new claim page has Confidence near 0, so its row passes near 0 however strong it is. `tally.py` is the owner's rule with that gate removed, printed beside the argued truth score and read by no other number. The argued rule, Confidence included, is unchanged until the two have been compared.
 - **Votes.** Direction: votes decide attention, never validity; track popular apart from what holds up. **Matches:** see [Votes: shown, never scored](#votes-shown-never-scored).
 - **Fallacies.** Direction: software may flag, nothing is final, and a flag is a claim argued like any other that moves no score alone. **Matches:** Confidence reads no fallacy flag; [`fallacy.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/fallacy.py) files the flag as a question on the claim's page.
-- **Linkage.** Direction: start trusting (the site's 1), fall when argued down, rise when argued well. **Matches for linkage itself** (`DEFLINK = 1`). Note that Confidence takes the opposite starting posture to the owner's linkage rule: it starts at zero trust and rises as work is done. Its `scrutiny` component counts whether a linkage page exists, not what it says, so an argued-down link and an argued-up link earn the same scrutiny.
+- **Linkage.** Direction: start trusting (the site's 1), fall when argued down, rise when argued well. **Matches for linkage itself** (`DEFLINK = 1`). Note that Confidence takes the opposite starting posture to the owner's linkage rule: it starts at zero trust and rises as work is done. Its `scrutiny` component counts whether a linkage page has anything argued on it, not which way it argues, so an argued-down link and an argued-up link earn the same scrutiny, and an empty one earns none.
 - **Evidence weight.** Direction: no ceiling, so a body of replicated work can outweigh opinion by 15 or 200 times. **Where Confidence differs:** grounding reads the ESIW tier, at most 0.90, and replication is capped at `REP_CAP = 2.0` in the starting-point weight. `tally.py` uses `ESIW x ERQ x ERP/100` uncapped for exactly this reason.
 
 ## The original samples
@@ -447,7 +447,7 @@ The audit of this page turned up eight questions that are the owner's to answer,
 
 1. **Which number is the Confidence Stability Score?** Options: (a) port `confidence.py` to TypeScript, fill the app's blank Confidence column from it, make it gate impact as the app's scorecard sentence already claims, and rename the current `stabilityScore` as a separate "dominance" readout; (b) keep both, rename the app's (it measures argument count and one-sidedness, not work done), and remove the unfulfilled column and sentence; (c) make the app's formula canonical and change the site, which moves every published number and the conformance contract.
 2. **Do the behavioural signals stay as proposed inputs?** Options: (a) keep them listed as recorded or recordable, weight zero by design, with the firewall and the votes test as the stated reason (the current state); (b) keep them as a proposed later phase with weights to be assigned, which means removing the firewall and the votes test on purpose; (c) wire some in now. The October 2026 direction on votes points to (a) for votes.
-3. **Does "over time" stay in the definition?** Options: (a) drop it and call Confidence a snapshot of work done, with `changes.py` as the errata sheet; (b) add an eighth component from git history (site) or `BeliefScoreEvent` (app), with weight taken from the seven and a conformance diff; (c) report movement over time only, as `changes.py` already does.
+3. **Does "over time" stay in the definition?** Options: (a) drop it and call Confidence a snapshot of work done, with git history as the errata sheet; (b) add an eighth component from git history (site) or `BeliefScoreEvent` (app), with weight taken from the seven and a conformance diff; (c) report movement over time only, as the removed `changes.py` card once did.
 4. **Should broad consensus (theft, pollution, murder) read as stable without cited evidence?** Options: (a) accept the code's rule: a consensus belief is established once someone files the norm or statistic that establishes it; (b) add a declared-consensus prior, a rule change with a conformance diff; (c) keep the 2025 sentence as an aspiration marked "not how the engine behaves".
 5. **Unargued importance: 0.5 or 1.0?** The site and its contract use `DEFIMP = 0.5`; the app falls back to `importanceScore ?? 1.0` in `scoring-engine.ts` and `cba-scoring.ts`. The same unargued argument counts twice as much in the app.
 6. **One band table or two?** The site: established 0.75, developing 0.45, early 0.15, else unstarted. The app: robust 0.75, established 0.50, developing 0.25, else fragile.

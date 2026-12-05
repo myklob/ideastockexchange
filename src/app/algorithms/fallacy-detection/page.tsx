@@ -141,9 +141,9 @@ export default function FallacyDetectionPage() {
         is attached to one argument and does not yet carry over to a restatement that has not been
         merged. Restatements reach that page through consolidation: the redundancy scan proposes pairs, the community votes
         (<code className="bg-gray-100 px-1 rounded">POST /api/equivalence-candidates/[id]/votes</code>),
-        and 60% agreement groups them while the{' '}
+        and 60% agreement groups them, after which the{' '}
         <Link href="/algorithms/unique-scores" className="text-blue-700 hover:underline">uniqueness discount</Link>{' '}
-        prices whatever overlap remains.
+        counts the restatement once instead of pricing its overlap from wording alone.
       </p>
 
       <p className="mt-8 text-sm text-gray-600">

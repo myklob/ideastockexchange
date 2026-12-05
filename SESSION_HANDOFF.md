@@ -22,6 +22,24 @@ end of each session rather than appending to it.
   Argument Scores from Sub-Argument Scores, both ReasonRank pages, EVS, both linkage pages. Nothing is pushed to the live
   wiki; publishing is a copy of `docs/wiki/*.md` into a clone of the wiki repository and a push, which is the owner's call.
 
+## Added 2026-11-21 and 22 (fact-check branch, merged 2026-11-28)
+
+- **Every published row now has a verdict.** The 1,166 rows on the 49 newer beliefs were checked on Fable 5.2 with the
+  `fact-checker` agent type in 216 batches of six: 811 confirmed against a source read, 322 opinion, 17 unverifiable and
+  16 corrections, each filed as a sourced reason to disagree. `factcheck/judged.json` holds 4,322 verdicts; `batches.py`
+  finds no row without one.
+- **The small agent type is measured and adopted.** Its starting context is about 16,600 tokens, not 80,000. On the
+  calibration batches that survived a full disk, Fable 5.2 caught 24 of 26 known corrections and flagged 0 of 155 settled
+  rows; Opus caught 18 of 20 and flagged 2 of 141. The November two-pass method flagged 24 settled rows. Per agent it cost
+  about 2.5 million input tokens on Opus and 5.4 million on Fable, so the saving is in false alarms (second looks not
+  owed), not in the first check itself.
+- **Counting what has happened** (`outcome.py`): a third reading printed beside the truth score once a prediction has a
+  report of its outcome (`test.came-true` or `test.came-false`). Reviewed by three independent agents; their fixes are in.
+  The House belief reads 0.50 by the truth score and 65% by this reading; the Senate belief 0.45 and 32%.
+- **Senate results** reported by the AP, and South Carolina's certification of November 11, are filed as `news` findings.
+  No other state had certified by November 21.
+- **The full assertion audit passes:** all 2,613 assertions run across 830 tests.
+
 ## In flight when this was written
 
 Two branches off master, each to be merged by its own PR once its checks pass:
