@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { prisma } from '@/lib/prisma'
 import {
   fetchFilteredBeliefs,
   type BeliefFilterParams,
@@ -82,6 +83,20 @@ export async function GET(request: Request) {
 
   const beliefs = await fetchFilteredBeliefs(filters)
 
+  // Published reasons only, matching what the scoring engine counts.
+  const argumentCounts = await prisma.argument.groupBy({
+    by: ['parentBeliefId', 'side'],
+    where: { status: 'published', parentBeliefId: { in: beliefs.map(b => b.id) } },
+    _count: { _all: true },
+  })
+  const reasonCounts = new Map<number, { agree: number; disagree: number }>()
+  for (const row of argumentCounts) {
+    const entry = reasonCounts.get(row.parentBeliefId) ?? { agree: 0, disagree: 0 }
+    if (row.side === 'agree') entry.agree = row._count._all
+    else if (row.side === 'disagree') entry.disagree = row._count._all
+    reasonCounts.set(row.parentBeliefId, entry)
+  }
+
   return NextResponse.json({
     beliefs: beliefs.map(b => ({
       belief_id: String(b.id),
@@ -96,6 +111,7 @@ export async function GET(request: Request) {
       // Engine-computed: how much of this belief's support bottoms out in
       // tiered evidence (0 = unfounded). The evidence-based ranking input.
       grounding_score: b.groundingScore,
+      reason_counts: reasonCounts.get(b.id) ?? { agree: 0, disagree: 0 },
     })),
     count: beliefs.length,
   })

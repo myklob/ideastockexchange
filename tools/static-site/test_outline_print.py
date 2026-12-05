@@ -220,7 +220,7 @@ class TestEveryPageAndTopicPrints(unittest.TestCase):
                      '        Own page: no',
                      '    Importance: [imp-members-regularly-trade-barring-members]',
                      '      At stake: [citizens-need-government-decisions]: Citizens need government decisions made on the merits rather than on what enriches the decider.',
-                     '    + \\The conflict does not require proving intent: owning the stock is what creates it.'):
+                     '    + \\The STOCK Act is the precedent: Congress passed it, then weakened the disclosure provision a year later and left the penalty at $200.'):
             self.assertIn(want, lines)
         self.assertFalse(any(x.strip().startswith(('Tab:', 'Page kind:', 'Parent:', 'Positivity:', 'Strength:')) for x in lines))
         self.assertTrue(lines[lines.index('    Relevance: [argu-members-regularly-trade-barring-members]') - 1].startswith('    Bottom line:'))

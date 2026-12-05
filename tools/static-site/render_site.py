@@ -742,6 +742,9 @@ def render_belief(c, pid):
                     f'score: nothing on this site reads it.">Position on {axis} (typed, not scored): {sp["positivity"]:+d} on a '
                     '-100 to +100 scale</span>')
     if is_page(sp.get('supports')): meta.append('Used on: ' + H.a(sp['supports']))
+    # a prediction read on its own page still has to say by when; the row that makes it holds that line
+    dues = {prediction_deadline(c, u, pid) for u, sec, col in c.uses.get(pid, []) if (sec, col) == ('prediction', 'claim_id')} - {''}
+    if len(dues) == 1: meta.append('By when, and how it is checked: ' + esc(dues.pop()))
     o.append('<p class="meta">' + ' · '.join(meta) + '</p>')
     if c.contextual(pid):
         par = sp.get('supports')
@@ -1348,6 +1351,11 @@ SECTION_NAME = {'argument': 'reasons', 'evidence': 'evidence', 'prediction': 'pr
                 'impact': 'media impact', 'related': 'related pages', 'dispute': 'dispute types', 'category': 'units'}
 
 
+def prediction_deadline(c, page_id, pid):
+    sp = c.specs.get(page_id) or {}
+    return next((d['deadline'] for d in sp.get('pred_true', []) + sp.get('pred_false', []) if d.get('id') == pid and d.get('deadline')), '')
+
+
 def used_on(H, c, pid):
     us = c.uses.get(pid, [])
     if not us: return ''
@@ -1356,7 +1364,10 @@ def used_on(H, c, pid):
         if (page_id, section, col) in seen: continue
         seen.add((page_id, section, col))
         role = {'claim_id': 'a row', 'link_id': 'the linkage of a row', 'imp_id': 'the importance of a row', 'uniq_id': 'the uniqueness of a row', 'drives_id': 'the driver of an interest', 'equiv_id': 'an equivalence', 'who_id': 'who gains or pays', 'bearing_id': 'a bearing'}[col]
-        rows.append(f'<tr><td class="t">{H.a(page_id)}</td><td class="u">{esc(SECTION_NAME.get(section, section))}</td><td class="u">{role}</td><td>{f2(c.truth(page_id))}</td></tr>')
+        # a prediction's deadline is typed on the row that makes it, so its own page prints that line too
+        due = prediction_deadline(c, page_id, pid) if (section, col) == ('prediction', 'claim_id') else ''
+        dl = f'<div class="src">By when, and how it is checked: {esc(due)}</div>' if due else ''
+        rows.append(f'<tr><td class="t">{H.a(page_id)}{dl}</td><td class="u">{esc(SECTION_NAME.get(section, section))}</td><td class="u">{role}</td><td>{f2(c.truth(page_id))}</td></tr>')
     return H.section('Where This Page Is Used', 'Every page that reads this one. One claim, one home, every use visible.') + '<table class="plain"><thead><tr><th>Page</th><th>Table</th><th>As</th><th>Its truth</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></section>'
 
 DISPUTE_NAME = {'Empirical': 'Factual dispute', 'Linkage': 'Linkage dispute', 'Values': 'Values conflict',
@@ -4487,7 +4498,7 @@ textarea.share{display:block;width:100%;max-width:100%;box-sizing:border-box;fon
 .add textarea{min-height:3.4em;resize:vertical}.add textarea:focus-visible,.add input:focus-visible,.add select:focus-visible{outline:2px solid var(--navy2);outline-offset:1px}
 .add button{max-width:100%;font:600 13px/1.3 var(--sans);padding:7px 12px;border:1px solid var(--navy);border-radius:4px;background:var(--navy);color:var(--paper);cursor:pointer}
 .add button:hover{background:var(--navy2);border-color:var(--navy2)}.add button:focus-visible{outline:2px solid var(--navy2);outline-offset:2px}
-.add .dup{margin:8px 0 0;font-size:13px}.add .dup:empty{display:none}.add .dup ul{margin:4px 0 0;padding-left:18px}.add .dup li{margin:3px 0}
+.add .lean{margin:6px 0 0;font-size:13px;color:var(--dis-ink)}.add .lean:empty{display:none}.add .dup{margin:8px 0 0;font-size:13px}.add .dup:empty{display:none}.add .dup ul{margin:4px 0 0;padding-left:18px}.add .dup li{margin:3px 0}
 .add .fine{margin:8px 0 0}.add .est{display:flex;gap:6px}.add .est input{min-width:0;flex:1}.side .add{margin-top:10px}
 .forms{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:12px}.forms .add{margin:0}.forms.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
 .addlink,.add .x{display:none}
@@ -5128,7 +5139,7 @@ OUTLINE_REPLY = (
     '// Filed: 3 new pages and 3 new rows.\n'
     '// Until the pull request is merged, edit the original issue rather than sending this back: its new keys are not on the site yet.\n'
     'Page: [barring-members-congress-president]\n'
-    '  + [members-regularly-trade-industries]: Members regularly trade in the industries their own committees oversee, which puts a private '
+    '  + [members-regularly-trade-industries]: Members of Congress regularly trade stocks in the industries their own committees oversee, which puts a private '
     'financial stake on both sides of decisions they control.\n'
     '  // already on the page: nothing added\n'
     '    - Matters less: [most-trades-small-next-members]: Most trades are small next to members\' total wealth.\n'

@@ -25,7 +25,19 @@ function CriterionRow({ c }: { c: ObjectiveCriteriaItem | null }) {
       <td className={TDC}>{c?.strengthenReading ?? c?.target ?? <span>&nbsp;</span>}</td>
       <td className={TDC}>{c?.weakenReading ?? <span>&nbsp;</span>}</td>
       <td className={TDC}>{c?.currentStatus ?? <span>&nbsp;</span>}</td>
-      <td className={`${TDC} font-mono`}>{formatScore(criterionScore(c)) ?? <span>&nbsp;</span>}</td>
+      <td className={`${TDC} font-mono`}>
+        {formatScore(criterionScore(c)) && c?.criterionBelief ? (
+          <Link
+            href={`/beliefs/${c.criterionBelief.slug}`}
+            className="text-[var(--accent)] hover:underline"
+            title="The sub-debate that produced this quality score"
+          >
+            {formatScore(criterionScore(c))}
+          </Link>
+        ) : (
+          formatScore(criterionScore(c)) ?? <span>&nbsp;</span>
+        )}
+      </td>
     </tr>
   )
 }

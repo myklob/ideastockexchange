@@ -9,6 +9,7 @@ import {
   MAX_RANK,
   TANK_STAT_KEYS,
   TANK_STAT_LABELS,
+  gainXp,
   xpForLevel,
   type TankStatKey,
   type TankStats,
@@ -45,6 +46,7 @@ interface EnemyEntity {
   color: string
   cooldown: number
   contactCooldown: number
+  wander: Vec
   alive: boolean
 }
 
@@ -83,6 +85,14 @@ const ENEMY_SPEED_SCALE = 0.4
 const ENEMY_BULLET_SPEED_SCALE = 0.85
 const ENEMY_DAMAGE_SCALE = 0.6
 const ENEMY_RELOAD_PADDING = 0.6
+const ENEMY_FIRE_RANGE = 480
+// Nothing spawns within firing range of the player, or a fresh run is
+// shot down before the first input.
+const SAFE_SPAWN_RADIUS = ENEMY_FIRE_RANGE + 220
+// Only beliefs near the player hunt it; the rest drift. If all 59 chase,
+// they ring the player inside firing range and no run reaches level 2.
+const ENEMY_AGGRO_RADIUS = 650
+const ENEMY_WANDER_SCALE = 0.25
 
 function clamp(v: number, lo: number, hi: number) {
   return Math.max(lo, Math.min(hi, v))
@@ -96,23 +106,31 @@ function colorForBelief(e: ArenaEnemy): string {
   return `rgb(${r}, ${g}, ${b})`
 }
 
-function spawnEnemy(source: ArenaEnemy): EnemyEntity {
+function spawnPoint(avoid: Vec): Vec {
+  let pos = { x: 0, y: 0 }
+  for (let tries = 0; tries < 50; tries++) {
+    pos = { x: Math.random() * WORLD_SIZE, y: Math.random() * WORLD_SIZE }
+    if (Math.hypot(pos.x - avoid.x, pos.y - avoid.y) >= SAFE_SPAWN_RADIUS) break
+  }
+  return pos
+}
+
+function spawnEnemy(source: ArenaEnemy, avoid: Vec): EnemyEntity {
   const stats = computeTankBaseStats(source.tankInput)
   const maxHp = stats.maxHealth
   const radius = 18 + (clamp(maxHp, 60, 240) - 60) / 180 * 22
+  const heading = Math.random() * Math.PI * 2
   return {
     source,
     stats,
-    pos: {
-      x: Math.random() * WORLD_SIZE,
-      y: Math.random() * WORLD_SIZE,
-    },
+    pos: spawnPoint(avoid),
     hp: maxHp,
     maxHp,
     radius,
     color: colorForBelief(source),
     cooldown: Math.random() * 2,
     contactCooldown: 0,
+    wander: { x: Math.cos(heading), y: Math.sin(heading) },
     alive: true,
   }
 }
@@ -131,17 +149,25 @@ function makePlayer(stats: TankStats): PlayerState {
   }
 }
 
+// Storage can throw (private windows, blocked site data); the game must
+// still run, it just won't remember scores.
 function readNumber(key: string): number {
   if (typeof window === 'undefined') return 0
-  const raw = window.localStorage.getItem(key)
-  if (!raw) return 0
-  const n = Number(raw)
-  return Number.isFinite(n) && n >= 0 ? n : 0
+  try {
+    const n = Number(window.localStorage.getItem(key) ?? 0)
+    return Number.isFinite(n) && n >= 0 ? n : 0
+  } catch {
+    return 0
+  }
 }
 
 function writeNumber(key: string, value: number) {
   if (typeof window === 'undefined') return
-  window.localStorage.setItem(key, String(Math.floor(value)))
+  try {
+    window.localStorage.setItem(key, String(Math.floor(value)))
+  } catch {
+    // ignore: see readNumber
+  }
 }
 
 export default function ArenaGame({ enemies }: Props) {
@@ -172,12 +198,7 @@ export default function ArenaGame({ enemies }: Props) {
     [enemies, championId],
   )
 
-  const ranksRef = useRef(ranks)
   const pausedRef = useRef(paused)
-
-  useEffect(() => {
-    ranksRef.current = ranks
-  }, [ranks])
 
   useEffect(() => {
     pausedRef.current = paused
@@ -223,43 +244,63 @@ export default function ArenaGame({ enemies }: Props) {
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
+    // Every run starts at rank 0 (restart and pickChampion reset the
+    // displayed ranks too). The loop owns these; React state only mirrors
+    // them, so an upgrade takes effect on the frame it is bought.
+    const liveRanks = emptyRanks()
+    pendingUpgradesRef.current = []
     const baseStats = computeTankBaseStats(champion.tankInput)
-    const initialStats = applyTankRanks(baseStats, ranksRef.current)
 
     let running = true
     const keys = new Set<string>()
     const mouse = { x: VIEW_W / 2, y: VIEW_H / 2, down: false }
 
-    const player = makePlayer(initialStats)
+    const player = makePlayer(applyTankRanks(baseStats, liveRanks))
     const enemyPool = enemies.filter(e => e.id !== champion.id)
     let entities: EnemyEntity[] =
-      enemyPool.length > 0 ? enemyPool.map(spawnEnemy) : []
+      enemyPool.map(e => spawnEnemy(e, player.pos))
     let bullets: Bullet[] = []
     let score = 0
-    let runCareer = 0
     let lastKill = ''
     let gameOver = false
-    const recomputePlayerStats = () => {
-      const stats = applyTankRanks(baseStats, ranksRef.current)
+
+    const buyUpgrade = (statKey: TankStatKey) => {
+      if (gameOver || player.upgradePoints <= 0) return
+      if (liveRanks[statKey] >= MAX_RANK) return
+      liveRanks[statKey] += 1
+      player.upgradePoints -= 1
+      const stats = applyTankRanks(baseStats, liveRanks)
       const ratio = player.maxHp > 0 ? player.hp / player.maxHp : 1
       player.maxHp = stats.maxHealth
       player.hp = clamp(stats.maxHealth * ratio, 0, stats.maxHealth)
       player.stats = stats
+      setRanks({ ...liveRanks })
+    }
+
+    // Career and best are saved on every kill, not at death, so a run
+    // that ends by Restart, a champion swap or a closed tab still counts.
+    const killEnemy = (en: EnemyEntity) => {
+      en.alive = false
+      const reward = 1 + en.source.level
+      score += reward
+      lastKill = en.source.name
+      const next = gainXp(player.level, player.xp, reward)
+      player.level = next.level
+      player.xp = next.xp
+      player.upgradePoints += next.levelsGained
+      const career = readNumber(CAREER_SCORE_KEY) + reward
+      writeNumber(CAREER_SCORE_KEY, career)
+      setCareerScore(career)
+      const best = Math.max(readNumber(BEST_SCORE_KEY), score)
+      writeNumber(BEST_SCORE_KEY, best)
+      setBestScore(best)
     }
 
     const onKeyDown = (e: KeyboardEvent) => {
       const k = e.key.toLowerCase()
       keys.add(k)
-      // Upgrade keys 1..8 → spend a point on the corresponding stat.
       const slot = '12345678'.indexOf(k)
-      if (slot >= 0 && player.upgradePoints > 0 && !gameOver) {
-        const statKey = TANK_STAT_KEYS[slot]
-        if ((ranksRef.current[statKey] ?? 0) < MAX_RANK) {
-          player.upgradePoints -= 1
-          setRanks(prev => ({ ...prev, [statKey]: (prev[statKey] ?? 0) + 1 }))
-          recomputePlayerStats()
-        }
-      }
+      if (k.length === 1 && slot >= 0) buyUpgrade(TANK_STAT_KEYS[slot])
       if (k === 'p') setPaused(p => !p)
     }
     const onKeyUp = (e: KeyboardEvent) => {
@@ -293,24 +334,15 @@ export default function ArenaGame({ enemies }: Props) {
 
     const respawnIfEmpty = () => {
       if (entities.filter(e => e.alive).length === 0 && enemyPool.length > 0) {
-        entities = enemyPool.map(spawnEnemy)
+        entities = enemyPool.map(e => spawnEnemy(e, player.pos))
       }
     }
 
     const drainPendingUpgrades = () => {
       const queue = pendingUpgradesRef.current
       if (queue.length === 0) return
-      let applied = false
-      while (queue.length > 0 && player.upgradePoints > 0) {
-        const k = queue.shift()!
-        if ((ranksRef.current[k] ?? 0) >= MAX_RANK) continue
-        player.upgradePoints -= 1
-        setRanks(prev => ({ ...prev, [k]: (prev[k] ?? 0) + 1 }))
-        applied = true
-      }
-      // Drop any leftover unauthorized requests (stat at cap, no points).
-      queue.length = 0
-      if (applied) recomputePlayerStats()
+      pendingUpgradesRef.current = []
+      for (const k of queue) buyUpgrade(k)
     }
 
     const step = (dt: number) => {
@@ -386,20 +418,25 @@ export default function ArenaGame({ enemies }: Props) {
         const speed = en.stats.movementSpeed * ENEMY_SPEED_SCALE
         const ex = dx / dist
         const ey = dy / dist
-        const approach = dist > 280 ? 1 : -0.3
-        en.pos.x = clamp(
-          en.pos.x + ex * speed * approach * dt,
-          en.radius,
-          WORLD_SIZE - en.radius,
-        )
-        en.pos.y = clamp(
-          en.pos.y + ey * speed * approach * dt,
-          en.radius,
-          WORLD_SIZE - en.radius,
-        )
+        let mvx: number
+        let mvy: number
+        if (dist <= ENEMY_AGGRO_RADIUS) {
+          const approach = dist > 280 ? 1 : -0.3
+          mvx = ex * approach
+          mvy = ey * approach
+        } else {
+          mvx = en.wander.x * ENEMY_WANDER_SCALE
+          mvy = en.wander.y * ENEMY_WANDER_SCALE
+        }
+        const nx = en.pos.x + mvx * speed * dt
+        const ny = en.pos.y + mvy * speed * dt
+        if (nx < en.radius || nx > WORLD_SIZE - en.radius) en.wander.x *= -1
+        if (ny < en.radius || ny > WORLD_SIZE - en.radius) en.wander.y *= -1
+        en.pos.x = clamp(nx, en.radius, WORLD_SIZE - en.radius)
+        en.pos.y = clamp(ny, en.radius, WORLD_SIZE - en.radius)
 
         en.cooldown -= dt
-        if (dist < 480 && en.cooldown <= 0) {
+        if (dist < ENEMY_FIRE_RANGE && en.cooldown <= 0) {
           const enemyBulletSpeed = en.stats.bulletSpeed * ENEMY_BULLET_SPEED_SCALE
           bullets.push({
             pos: { x: en.pos.x, y: en.pos.y },
@@ -422,20 +459,7 @@ export default function ArenaGame({ enemies }: Props) {
           en.hp -= player.stats.bodyDamage
           player.hp -= en.stats.bodyDamage * ENEMY_DAMAGE_SCALE
           en.contactCooldown = 0.4
-          if (en.hp <= 0) {
-            en.alive = false
-            const reward = 1 + en.source.level
-            score += reward
-            runCareer += reward
-            player.xp += reward
-            lastKill = en.source.name
-            // Level up loop
-            while (player.xp >= xpForLevel(player.level)) {
-              player.xp -= xpForLevel(player.level)
-              player.level += 1
-              player.upgradePoints += 1
-            }
-          }
+          if (en.hp <= 0) killEnemy(en)
         }
       }
 
@@ -467,19 +491,7 @@ export default function ArenaGame({ enemies }: Props) {
               b.pierceLeft -= 1
               // Damage falloff per pierce so penetration is good but not infinite.
               b.damage *= 0.7
-              if (en.hp <= 0) {
-                en.alive = false
-                const reward = 1 + en.source.level
-                score += reward
-                runCareer += reward
-                player.xp += reward
-                lastKill = en.source.name
-                while (player.xp >= xpForLevel(player.level)) {
-                  player.xp -= xpForLevel(player.level)
-                  player.level += 1
-                  player.upgradePoints += 1
-                }
-              }
+              if (en.hp <= 0) killEnemy(en)
               if (b.pierceLeft <= 0) {
                 consumed = true
                 break
@@ -501,14 +513,6 @@ export default function ArenaGame({ enemies }: Props) {
       if (player.hp <= 0) {
         player.hp = 0
         gameOver = true
-        // End-of-run book-keeping: persist career delta and update best.
-        const careerNew = readNumber(CAREER_SCORE_KEY) + runCareer
-        writeNumber(CAREER_SCORE_KEY, careerNew)
-        setCareerScore(careerNew)
-        const bestNew = Math.max(readNumber(BEST_SCORE_KEY), score)
-        writeNumber(BEST_SCORE_KEY, bestNew)
-        setBestScore(bestNew)
-        runCareer = 0
       }
 
       respawnIfEmpty()
@@ -685,8 +689,8 @@ export default function ArenaGame({ enemies }: Props) {
       canvas.removeEventListener('mouseleave', onMouseUp)
       window.removeEventListener('blur', onBlur)
     }
-    // runId triggers a hard remount on champion change or restart click;
-    // paused/ranks live in refs so toggling them doesn't tear down the loop.
+    // runId remounts on restart or a champion swap; pause lives in a ref so
+    // toggling it doesn't tear the loop down.
   }, [enemies, champion, runId])
 
   if (enemies.length === 0 || !champion) {
@@ -753,14 +757,12 @@ export default function ArenaGame({ enemies }: Props) {
           <div className="text-amber-300">
             Best:{' '}
             <span className="font-semibold tabular-nums">
-              {Math.max(bestScore, hudState.score)}
+              {bestScore}
             </span>
           </div>
           <div className="text-emerald-300">
             Career:{' '}
-            <span className="font-semibold tabular-nums">
-              {careerScore + (hudState.gameOver ? 0 : hudState.score)}
-            </span>
+            <span className="font-semibold tabular-nums">{careerScore}</span>
           </div>
           <div className="mt-1 text-neutral-400">
             Beliefs left: {hudState.enemiesAlive}

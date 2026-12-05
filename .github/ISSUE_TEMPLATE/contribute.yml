@@ -85,7 +85,7 @@ body:
     id: text
     attributes:
       label: The claim
-      description: One complete sentence, atomic, that is true or false on its own. For a value or a definition, the value or the meaning.
+      description: One complete sentence, atomic, that is true or false on its own. It is read on its own page, away from this one, so name what it is about (a ban on officials owning individual stocks) rather than pointing at it (these rules, it, the belief). For a value or a definition, the value or the meaning.
       placeholder: Postal infrastructure already reaches every zip code.
     validations:
       required: true

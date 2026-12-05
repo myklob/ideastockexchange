@@ -268,14 +268,14 @@ class TestTheExamples(unittest.TestCase):
         self.assertEqual(F.apply_votes([dict(votes[0], vote='disagree', issue='3')], f), votes)
 
     def test_8_a_cost_with_an_estimate(self):
-        pages = [dict(key='officials-pay-capital-gains-tax', kind='claim', text='Officials pay capital gains tax on holdings they are forced to sell.',
+        pages = [dict(key='officials-pay-capital-gains-tax', kind='claim', text='Officials pay capital gains tax on holdings they are forced to sell under a ban on owning individual stocks.',
                       parent=BARRING)]
         edges = [dict(page=BARRING, section='cba', side='disagree', claim='officials-pay-capital-gains-tax', who='officials-families-need-same',
                       category='dollars of tax per affected official', magnitude='40000', mag_low='5000', mag_high='250000', extra=STAMP)]
         _, f, _ = self.filed(EX8, pages, edges, notices=[(2, 'N-ESTIMATE')])
         self.assertEqual([x['key'] for x in f.near[2]], ['officials-sell-holdings-schedule'])
-        self.assertAlmostEqual(f.near[2][0]['score'], 0.46, delta=0.04)  # near, and well short of a match, as the tables grow
-        self.assertRegex(' '.join(f.notes[2]), r'near: \[officials-sell-holdings-schedule\] 0\.4\d')
+        self.assertTrue(K.FLAG <= f.near[2][0]['score'] < K.MERGE, f.near[2][0]['score'])  # near, and short of a match
+        self.assertRegex(' '.join(f.notes[2]), r'near: \[officials-sell-holdings-schedule\] 0\.\d\d')
 
     def test_9_a_line_that_says_what_a_claim_on_the_site_already_says(self):
         edges = [dict(page='public-office-usable-private', section='argument', side='agree', claim='members-regularly-trade-industries', extra=STAMP)]
@@ -284,7 +284,7 @@ class TestTheExamples(unittest.TestCase):
         # the score itself moves a point or two as the tables grow, because a word counts for less the more claims use it
         self.assertRegex(' | '.join(f.notes[2]), r'matched \[members-regularly-trade-industries\] \(0\.(8[5-9]|9\d)\): counted as your vote to agree')
         text = F.reply(post, f)
-        self.assertIn('  + [members-regularly-trade-industries]: Members regularly trade in the industries', text)
+        self.assertIn('  + [members-regularly-trade-industries]: Members of Congress regularly trade stocks in the industries', text)
         # had the row already been there, only the vote would be recorded
         _, g, _ = file(EX9.replace('public-office-usable-private', BARRING))
         self.assertEqual((g.stops, g.pages, g.edges, canon(g.votes)), ([], [], [], canon(votes)))
@@ -370,11 +370,11 @@ class TestPrintouts(unittest.TestCase):
             ('a page cell', edit('Question:', 'Question: Would a ban work?'), BARRING, 'Question', base().by_key[BARRING]['question'], 'Would a ban work?'),
         ]
         linkage = printout('argu-members-regularly-trade-barring-members').split('\n')
-        i = at(linkage, '+ Same people, same decisions, same period.')
-        linkage[i] = '  + Same people, same decisions, same time period.'
+        i = at(linkage, '+ The trading in committee-overseen industries and the proposed stock ban concern the same people, the same decisions and the same period.')
+        linkage[i] = '  + The trading in committee-overseen industries and the proposed stock ban concern the same people, the same decisions and the same time period.'
         cases.append(('the words of a row with no page', '\n'.join(linkage), "a reason to agree on [argu-members-regularly-trade-barring-members] "
-                      "that reads 'Same people, same decisions, same period.'", 'the words',
-                      'Same people, same decisions, same period.', 'Same people, same decisions, same time period.'))
+                      f"that reads {'The trading in committee-overseen industries and the proposed stock ban concern the same people, the same decisions and the same period.'[:60]!r}", 'the words',
+                      'The trading in committee-overseen industries and the proposed stock ban concern the same people, the same decisions and the same period.', 'The trading in committee-overseen industries and the proposed stock ban concern the same people, the same decisions and the same time period.'))
         for name, text, about, cell, was, now in cases:
             with self.subTest(name):
                 _, f, t = file(text, mode='strict')
@@ -392,7 +392,7 @@ class TestPrintouts(unittest.TestCase):
     def test_a_post_changes_a_stored_row_only_in_the_two_ways_allowed(self):
         """An empty factor cell is given a newly opened page, and a row with no page is given one; nothing else."""
         posts = [EX3, EX5, EX6,
-                 'Page: [argu-members-regularly-trade-barring-members]\n  + Same people, same decisions, same period.\n'
+                 'Page: [argu-members-regularly-trade-barring-members]\n  + The trading in committee-overseen industries and the proposed stock ban concern the same people, the same decisions and the same period.\n'
                  '    - Committee rosters change every two years.\n    Relevance:\n      - The two periods barely overlap zq.\n',
                  HEAD + '  - [qualified-blind-trust-already-removes]\n    Importance:\n      - Few officials use one zq.\n    Relevance:\n'
                         '      + A trust is what a ban would ask for zq.\n  + [disclosure-has-failed-check]\n'
@@ -420,9 +420,9 @@ BARE = (HEAD + '  - [members-keep-property-rights]\n    Relevance:\n'
         'Page: [barring-president-members-congress]\n  Weaker version: [relatives-president-barred-senate]\n    Sameness:\n'
         '  + Interest: [voters-need-enough-information]\n    Driver:\n'
         'Page: [imp-members-regularly-trade-barring-members]\n  At stake: [citizens-need-government-decisions]\n    Relevance:\n'
-        'Page: [argu-members-regularly-trade-barring-members]\n  + Same people, same decisions, same period.\n    Relevance:\n'
-        'Page: [senators-stock-purchases-beat]\n  + Portfolio-level calendar-time analysis of Senate disclosure filings, published in a '
-        'peer-reviewed finance journal.\n    Own page: no\n    Relevance:\n    Importance:\n'
+        'Page: [argu-members-regularly-trade-barring-members]\n  + The trading in committee-overseen industries and the proposed stock ban concern the same people, the same decisions and the same period.\n    Relevance:\n'
+        'Page: [senators-stock-purchases-beat]\n  + The 1993 to 1998 finding on senators\' stock purchases comes from a portfolio-level calendar-time analysis of Senate '
+        'disclosure filings, published in a peer-reviewed finance journal.\n    Own page: no\n    Relevance:\n    Importance:\n'
         'Page: [large-companies-required-law]\n  + [workers-bear-costs-bad]\n    Relevance:\n')
 
 
@@ -571,7 +571,7 @@ class TestMatches(unittest.TestCase):
     vote to agree with it; a denial of it, a Stronger version that reads like it, a line written with a [key] and a
     printout never vote."""
 
-    TYPED = ('Members regularly trade in the industries their own committees oversee, which puts a private stake on both sides of decisions '
+    TYPED = ('Members of Congress regularly trade stocks in the industries their own committees oversee, which puts a private stake on both sides of decisions '
              'they control.')
     VOTE = [('members-regularly-trade-industries', 'agree', '')]
 
@@ -594,7 +594,7 @@ class TestMatches(unittest.TestCase):
         self.assertEqual([(e['page'], e['claim']) for e in f.edges], [(BARRING, 'rural-voters-trust-rule-can')])
 
     def test_a_denial_is_not_a_vote(self):
-        denial = self.TYPED.replace('Members regularly trade', 'Members do not regularly trade')
+        denial = self.TYPED.replace('regularly trade', 'do not regularly trade')
         _, f, _ = file('Page: [public-office-usable-private]\n  + ' + denial)
         self.assertEqual(f.votes, [])
         self.assertEqual([p['text'] for p in f.pages], [denial])
@@ -797,7 +797,7 @@ class TestWhatAReviewFound(unittest.TestCase):
                     'proposal permits diversified funds and Treasuries.\n', [('Term', 'Individual stock', 'Single stock')]),
             (f'Page: [{TOPIC}]\n  Position (+50): Existing disclosure rules and conflict-of-interest statutes already catch what matters; new bans '
              'mostly deter capable people of ordinary means from serving.\n', [('the category in its brackets', '-50', '+50')]),
-            (HEAD + '  + [members-regularly-trade-industries]\n    Relevance:\n      - Same people, same decisions, same period.\n',
+            (HEAD + '  + [members-regularly-trade-industries]\n    Relevance:\n      - The trading in committee-overseen industries and the proposed stock ban concern the same people, the same decisions and the same period.\n',
              [('the side', 'agree', 'disagree')]),
         ]
         for text, want in cases:
@@ -822,8 +822,8 @@ class TestWhatAReviewFound(unittest.TestCase):
     def test_an_before_a_vowel(self):
         _, f, _ = file(HEAD + '  + [imp-members-regularly-trade-barring-members]\n')
         self.assertIn('is an importance page', f.stops[0].text)
-        _, f, _ = file('Page: [members-regularly-trade-industries]\n  + Committee assignments are public, and so are the transaction reports, so '
-                       'the overlap is observable.\n')
+        _, f, _ = file('Page: [members-regularly-trade-industries]\n  + Committee assignments are public, and so are members\' stock transaction reports, so '
+                       'the overlap between the two is observable.\n')
         self.assertEqual([c['about'][:20] for c in f.corrections], ['a reason to agree on'])
 
     def test_a_stack_cell_is_matched_by_the_layers_it_has(self):
@@ -842,7 +842,7 @@ class TestWhatAReviewFound(unittest.TestCase):
 
     def test_a_new_line_never_takes_the_row_a_printed_line_matches(self):
         page = 'Page: [argu-members-regularly-trade-barring-members]\n'
-        new, printed = '  + Same people, same decisions, same period, same committees.\n', '  + Same people, same decisions, same period.\n    Pattern: Scope fit\n    Own page: no\n'
+        new, printed = '  + Same people, same decisions, same period, same committees.\n', '  + The trading in committee-overseen industries and the proposed stock ban concern the same people, the same decisions and the same period.\n    Pattern: Scope fit\n    Own page: no\n'
         for text in (page + new + printed, page + printed + new):
             _, f, _ = file(text)
             self.assertEqual(([e.get('text') for e in f.edges], [p['text'] for p in f.pages], f.corrections),
@@ -937,9 +937,9 @@ class TestWhatASecondReviewFound(unittest.TestCase):
 
     def test_the_reply_to_a_row_given_a_page_reads_back_before_and_after_the_merge(self):
         page = 'argu-members-regularly-trade-barring-members'
-        for words in ('Same people, same decisions, same period.',
-                      "A holding in an industry a member regulates is the conflict the belief proposes to remove, so the argument is about "
-                      "the belief's own subject matter."):
+        for words in ('The trading in committee-overseen industries and the proposed stock ban concern the same people, the same decisions and the same period.',
+                      "A holding in an industry a member regulates is the conflict that barring members from owning individual stocks proposes "
+                      "to remove, so the argument about committee-overseen trading is about the ban's own subject matter."):
             with self.subTest(words[:20]):
                 text = f'Page: [{page}]\n  + {words}\n    Own page: no\n    - Committee seats change every two years, so the periods differ.\n'
                 post, f, t = file(text)
@@ -1129,8 +1129,8 @@ class TestWhatAThirdReviewFound(unittest.TestCase):
     def test_a_new_line_beside_printed_lines_taken_out_is_a_new_row(self):
         page = 'members-regularly-trade-industries'
         lines = printout(page).split('\n')
-        cut = '\n'.join(lines[:at(lines, '- Overlap between a portfolio')]
-                        + ['  - Overlap between a portfolio and a committee is not evidence of a crime under the law as written.'])
+        cut = '\n'.join(lines[:at(lines, '- Overlap between a member')]
+                        + ["  - Overlap between a member's portfolio and a committee's jurisdiction is not evidence of a crime under the law as written."])
         link = printout('argu-members-regularly-trade-barring-members').split('\n')
         h = at(link, 'Page:')
         office = '===\nreasons: 1\nfrom: if-office-can-used\n===\nPage: [if-office-can-used]\n'
@@ -1253,7 +1253,7 @@ class TestWhatAThirdReviewFound(unittest.TestCase):
 
     def test_a_name_for_a_row_with_no_page_points_at_nothing_until_a_line_gives_it_one(self):
         page = 'argu-members-regularly-trade-barring-members'
-        row = f'Page: [{page}]\n  + [same]: Same people, same decisions, same period.\n'
+        row = f'Page: [{page}]\n  + [same]: The trading in committee-overseen industries and the proposed stock ban concern the same people, the same decisions and the same period.\n'
         other = '  + Committee members see the rules first zq.\n    Repeats [same]: Both rest on the same filings zq.\n'
         _, f, _ = file(row + other, mode='strict')
         self.assertEqual([(m.line, m.code) for m in f.stops], [(4, 'E-NO-PAGE-YET')])
@@ -1305,7 +1305,7 @@ class TestWhatAThirdReviewFound(unittest.TestCase):
 
 class TestWhatAFourthReviewFound(unittest.TestCase):
     LINKAGE = 'argu-members-regularly-trade-barring-members'
-    SAME = 'Same people, same decisions, same period.'
+    SAME = 'The trading in committee-overseen industries and the proposed stock ban concern the same people, the same decisions and the same period.'
 
     def test_a_claim_with_one_word_swapped_for_its_opposite_is_not_the_claim(self):
         _, f, _ = file('Belief: Barring members of Congress and the president from owning or trading individual stocks would expand the use '
@@ -1351,7 +1351,7 @@ class TestWhatAFourthReviewFound(unittest.TestCase):
         self.assertEqual(problems(g), {})
 
     def test_an_edited_line_of_a_deeper_printout_asks_for_a_correction_on_every_page_it_shows(self):
-        for key, old, new in ((BARRING, self.SAME, 'Same people, same decisions, same years.'),
+        for key, old, new in ((BARRING, self.SAME, self.SAME.replace('the same period.', 'the same years.')),
                               (TOPIC, '    Value: Honest government\n', '    Value: Honest governments\n')):
             for depth in (2, 3):
                 printed = printout(key, depth)
@@ -1446,15 +1446,15 @@ Page: [barring-members-congress-president]: Barring members of Congress and the 
 // https://myklob.github.io/ideastockexchange/beliefs/p/barring-members-congress-president.html
   Question: Would barring members of Congress and the president from holding individual stocks reduce the use of office for private gain, or move the money somewhere the rule cannot see?
   // the page's other lines are left out of this example; leaving a line out deletes nothing
-  + [members-regularly-trade-industries]: Members regularly trade in the industries their own committees oversee, which puts a private financial stake on both sides of decisions they control.
+  + [members-regularly-trade-industries]: Members of Congress regularly trade stocks in the industries their own committees oversee, which puts a private financial stake on both sides of decisions they control.
     Bottom line: The overlap is documented; what it causes is the contested part.
     Relevance: [argu-members-regularly-trade-barring-members]
       Bridge: The overlap is the conflict the ban targets, so if it exists the ban has something to remove.
       Bottom line: High linkage: the row and the belief are about the same thing.
-      + A holding in an industry a member regulates is the conflict the belief proposes to remove, so the argument is about the belief's own subject matter.
+      + A holding in an industry a member regulates is the conflict that barring members from owning individual stocks proposes to remove, so the argument about committee-overseen trading is about the ban's own subject matter.
         Pattern: Mechanism
         Own page: no
-      + Same people, same decisions, same period.
+      + The trading in committee-overseen industries and the proposed stock ban concern the same people, the same decisions and the same period.
         Pattern: Scope fit
         Own page: no
       - Owning stock in a regulated industry and being influenced by it are different claims, and only the first is established.
@@ -1465,11 +1465,11 @@ Page: [barring-members-congress-president]: Barring members of Congress and the 
       Bridge: Citizens whose decisions are made by someone holding a stake, and investors on the other side of the trades.
       At stake: [citizens-need-government-decisions]: Citizens need government decisions made on the merits rather than on what enriches the decider.
       At stake: [investors-need-markets-where]: Investors need markets where nobody trades on information the government has not released.
-    + Committee assignments are public and so are transaction reports, so the overlap is directly observable.
+    + Committee assignments are public and so are members' stock transaction reports, so the overlap between the two is directly observable.
       Own page: no
-    + \The conflict does not require proving intent: owning the stock is what creates it.
+    + \A member's conflict of interest does not require proving intent: owning stock in an industry the member's committee oversees is what creates it.
       Own page: no
-    - Overlap between a portfolio and a committee is not evidence that either the trade or the vote moved.
+    - Overlap between a member's portfolio and a committee's jurisdiction is not evidence that either the trade or the vote moved.
       Own page: no
 """
 EX7 = r"""Page: https://myklob.github.io/ideastockexchange/beliefs/t/public-office-private-gain.html
@@ -1480,7 +1480,7 @@ Page: [members-regularly-trade-industries]
   Needs a source: Which filings show the overlap between holdings and committee work?
 """
 EX8 = r"""Page: [barring-members-congress-president]
-  - Cost: Officials pay capital gains tax on holdings they are forced to sell.
+  - Cost: Officials pay capital gains tax on holdings they are forced to sell under a ban on owning individual stocks.
     Estimate: 40000
     Low end: 5000
     High end: 250000

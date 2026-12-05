@@ -8,7 +8,7 @@ numbers beside it. Copy rots faster than code and nothing else here was watching
 The site builds once for the whole class; on this corpus that is about a second.
 """
 import html as htmlmod
-import json, os, re, shutil, sys, tempfile, unittest
+import atexit, json, os, re, shutil, sys, tempfile, unittest
 
 
 def f2(v): return f'{v:.2f}'
@@ -43,19 +43,31 @@ class TestTheRenderedSite(unittest.TestCase):
             raise unittest.SkipTest(f'openpyxl missing: {e}')
         cls.dir = tempfile.mkdtemp(prefix='ise-render-')
         cls.c, cls.broken = render_site.build(ENTRY, cls.dir)
+        atexit.register(shutil.rmtree, cls.dir, True)
         cls.html = {}
         for pid in cls.c.specs:
             with open(os.path.join(cls.dir, 'p', cls.c.href(pid))) as fh: cls.html[pid] = fh.read()
         for name in ('index.html', 'method.html'):
             with open(os.path.join(cls.dir, name)) as fh: cls.html[name] = fh.read()
 
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(getattr(cls, 'dir', ''), ignore_errors=True)
-
+    # Other classes borrow this build and only rebuild it when it was never made, so it is removed when the
+    # process exits rather than when this class finishes: under pytest's file order the borrowers run after.
     # ------------------------------------------------------------------ links
     def test_no_internal_link_is_broken(self):
         self.assertEqual(self.broken, [], f'{len(self.broken)} broken links, first few: {self.broken[:5]}')
+
+    def test_a_prediction_page_says_by_when(self):
+        """A prediction is read on its own page too, and its sentence often carries no date: the deadline is typed
+        once, on the row that makes the prediction, so the page of the claim has to print that line."""
+        seen = 0
+        for sp in self.c.specs.values():
+            for d in sp.get('pred_true', []) + sp.get('pred_false', []):
+                due = re.sub(r'\s+', ' ', d.get('deadline') or '').strip()
+                if not due or d.get('id') not in self.html: continue
+                seen += 1
+                self.assertIn('By when, and how it is checked: ' + due, readable(self.html[d['id']]),
+                              f'{self.c.key[d["id"]]} is a prediction with a deadline its own page does not print')
+        self.assertGreater(seen, 100, 'no prediction with a deadline was looked at')
 
     def test_every_page_offers_the_method(self):
         for key, h in self.html.items():

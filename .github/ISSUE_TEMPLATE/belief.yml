@@ -24,12 +24,12 @@ body:
     id: agree
     attributes:
       label: A reason to agree
-      description: Optional. One complete sentence.
+      description: Optional. One complete sentence that names what it is about, because it gets a page of its own (a ban on officials owning individual stocks, not these rules or it).
   - type: textarea
     id: disagree
     attributes:
       label: A reason to disagree
-      description: Optional. One complete sentence.
+      description: Optional. One complete sentence that names what it is about, because it gets a page of its own (a ban on officials owning individual stocks, not these rules or it).
   - type: input
     id: source
     attributes:

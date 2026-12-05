@@ -35,10 +35,18 @@ export interface BeliefUnitInput {
   mediaCount: number;
   /** Objective criteria attached to this belief */
   criteriaCount: number;
+  /** Distinct users who have voted on this belief's argument edges */
+  contributorCount: number;
+  /** Distinct users who voted or revised a vote on its edges in the last 24 hours */
+  dailyContributorCount: number;
+  /** Distinct users who revised a vote on its edges: people who changed their level of support */
+  supportChangerCount: number;
 }
 
 export interface BeliefUnitStats {
   hp: number;
+  /** The belief's net score (positivity) on a 0-100 scale */
+  strength: number;
   attack: number;
   defense: number;
   speed: number;
@@ -105,21 +113,28 @@ export type PlayerCharacterClass =
  * Compute battlefield-unit stats for a single belief.
  *
  * Mapping rationale:
- *   HP      ← stabilityScore (how much damage the belief can absorb).
- *   Attack  ← claimStrength × log of argument count (bold, well-argued
- *             beliefs deal heavy damage).
- *   Defense ← supporting structure: laws, agreeing arguments, upstream
- *             support. A multiplier applies if the belief stays positive
- *             despite many opposing arguments ("withstood attacks").
- *   Speed   ← total content velocity (arguments + evidence + media).
- *             We don't yet track raw view counts; content is the proxy.
- *   AoE     ← downstream dependency count (how many beliefs lean on this).
+ *   HP       ← stabilityScore (how much damage the belief can absorb).
+ *   Strength ← the belief's overall score (positivity, -100..+100 → 0..100).
+ *   Attack   ← claimStrength × log of argument count (bold, well-argued
+ *              beliefs deal heavy damage).
+ *   Defense  ← supporting structure (laws, agreeing arguments, upstream
+ *              support) plus the people who changed their level of support:
+ *              a belief that survives reconsideration is battle-tested. A
+ *              multiplier applies if it stays positive despite many opposing
+ *              arguments ("withstood attacks").
+ *   Speed    ← contributors, all-time and in the last 24 hours, with content
+ *              volume as the floor. Page views are not counted: with no user
+ *              accounts a view counter is free to inflate.
+ *   AoE      ← downstream dependency count (how many beliefs lean on this).
+ *
+ * These are game stats. Nothing in the scoring engine reads them.
  */
 export function computeBeliefUnitStats(input: BeliefUnitInput): BeliefUnitStats {
   const stability = clamp01(input.stabilityScore);
   const claim = clamp01(input.claimStrength);
 
   const hp = round(stability * 100);
+  const strength = round(clamp((input.positivity + 100) / 2, 0, 100));
 
   const argLog = Math.log2(input.argumentCount + 1);
   const attackRaw = 10 + claim * 50 + argLog * 8 + input.evidenceCount * 0.5;
@@ -132,22 +147,28 @@ export function computeBeliefUnitStats(input: BeliefUnitInput): BeliefUnitStats 
     (10 +
       input.supportingLawsCount * 6 +
       input.agreeArgumentCount * 2 +
-      input.upstreamSupportCount * 3) *
+      input.upstreamSupportCount * 3 +
+      input.supportChangerCount * 5) *
     defenseMultiplier;
   const defense = round(clamp(defenseRaw, 0, 100));
 
   const contentVolume =
     input.argumentCount + input.evidenceCount + input.mediaCount + input.criteriaCount;
-  const speedRaw = 10 + Math.log2(contentVolume + 1) * 12;
+  const speedRaw =
+    10 +
+    Math.log2(contentVolume + 1) * 8 +
+    Math.log2(input.contributorCount + 1) * 6 +
+    Math.min(input.dailyContributorCount, 10) * 3;
   const speed = round(clamp(speedRaw, 0, 100));
 
   const aoe = round(clamp(input.downstreamCount * 12, 0, 100));
 
-  const overall = round((hp + attack + defense + speed + aoe) / 5);
+  const overall = round((hp + strength + attack + defense + speed + aoe) / 6);
   const level = Math.max(1, Math.floor(1 + Math.sqrt(contentVolume / 5)));
 
   return {
     hp,
+    strength,
     attack,
     defense,
     speed,
@@ -251,6 +272,120 @@ function classifyCharacter(s: {
   if (peak === s.research) return 'Scholar';
   if (peak === s.persuasion) return 'Diplomat';
   return 'Sage';
+}
+
+/**
+ * A vote row counts as revised once it was written again more than this long
+ * after it was cast. Prisma sets createdAt and updatedAt a few milliseconds
+ * apart on insert, so equality cannot be the test.
+ */
+export const VOTE_REVISION_THRESHOLD_MS = 1000;
+export const DAY_MS = 24 * 60 * 60 * 1000;
+
+export interface VoteTimestamps {
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export function isRevisedVote(v: VoteTimestamps): boolean {
+  return v.updatedAt.getTime() - v.createdAt.getTime() > VOTE_REVISION_THRESHOLD_MS;
+}
+
+export interface EdgeVoteRow extends VoteTimestamps {
+  /** The belief whose argument edge the vote is on (Argument.parentBeliefId) */
+  beliefId: number;
+  userId: string;
+}
+
+export type BeliefVoteSummary = Pick<
+  BeliefUnitInput,
+  'contributorCount' | 'dailyContributorCount' | 'supportChangerCount'
+>;
+
+export const EMPTY_BELIEF_VOTE_SUMMARY: BeliefVoteSummary = {
+  contributorCount: 0,
+  dailyContributorCount: 0,
+  supportChangerCount: 0,
+};
+
+/**
+ * Roll linkage votes up to per-belief contributor counts. Each count is of
+ * distinct users, so one person voting on ten reasons counts once.
+ */
+export function summarizeEdgeVotes(
+  rows: EdgeVoteRow[],
+  now: Date,
+): Map<number, BeliefVoteSummary> {
+  const since = now.getTime() - DAY_MS;
+  const sets = new Map<number, { all: Set<string>; daily: Set<string>; changed: Set<string> }>();
+
+  for (const r of rows) {
+    let s = sets.get(r.beliefId);
+    if (!s) {
+      s = { all: new Set(), daily: new Set(), changed: new Set() };
+      sets.set(r.beliefId, s);
+    }
+    s.all.add(r.userId);
+    const lastTouched = Math.max(r.createdAt.getTime(), r.updatedAt.getTime());
+    if (lastTouched >= since) s.daily.add(r.userId);
+    if (isRevisedVote(r)) s.changed.add(r.userId);
+  }
+
+  const out = new Map<number, BeliefVoteSummary>();
+  for (const [beliefId, s] of sets) {
+    out.set(beliefId, {
+      contributorCount: s.all.size,
+      dailyContributorCount: s.daily.size,
+      supportChangerCount: s.changed.size,
+    });
+  }
+  return out;
+}
+
+export interface PlayerVoteRow extends VoteTimestamps {
+  argumentId: number;
+  score: number;
+  direction: string | null;
+}
+
+export type PlayerVoteSummary = Pick<
+  PlayerCharacterInput,
+  | 'linkageVoteCount'
+  | 'avgLinkageScore'
+  | 'distinctArgumentsVoted'
+  | 'agreeVotes'
+  | 'disagreeVotes'
+  | 'changedVoteCount'
+>;
+
+/**
+ * Summarize one user's linkage votes. A vote with no recorded direction is
+ * read from its score: 0.5 and above leans agree.
+ */
+export function summarizePlayerVotes(votes: PlayerVoteRow[]): PlayerVoteSummary {
+  const total = votes.length;
+  let scoreSum = 0;
+  let agree = 0;
+  let disagree = 0;
+  let changed = 0;
+  const args = new Set<number>();
+
+  for (const v of votes) {
+    scoreSum += v.score;
+    args.add(v.argumentId);
+    if (v.direction === 'positive' || (v.direction == null && v.score >= 0.5)) agree++;
+    else if (v.direction === 'negative' || (v.direction == null && v.score < 0.5)) disagree++;
+    if (isRevisedVote(v)) changed++;
+  }
+
+  return {
+    linkageVoteCount: total,
+    avgLinkageScore: total > 0 ? scoreSum / total : 0,
+    distinctArgumentsVoted: args.size,
+    agreeVotes: agree,
+    disagreeVotes: disagree,
+    changedVoteCount: changed,
+  };
 }
 
 function clamp(value: number, min: number, max: number): number {

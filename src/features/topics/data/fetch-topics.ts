@@ -1,15 +1,33 @@
 import { prisma } from '@/lib/prisma'
-import type { TopicBeliefRow } from '../lib/dimensions'
+import { toTopicBeliefRow, type TopicBeliefRow } from '../lib/dimensions'
 
 const BELIEF_ROW_SELECT = {
   id: true,
   slug: true,
   statement: true,
   positivity: true,
+  stance: true,
   claimStrength: true,
   specificity: true,
   groundingScore: true,
+  _count: { select: { arguments: true, evidence: true } },
 } as const
+
+interface SelectedBelief {
+  id: number
+  slug: string
+  statement: string
+  positivity: number
+  stance: number | null
+  claimStrength: number
+  specificity: number
+  groundingScore: number
+  _count: { arguments: number; evidence: number }
+}
+
+function rowFromSelected({ _count, ...rest }: SelectedBelief): TopicBeliefRow {
+  return toTopicBeliefRow({ ...rest, argumentCount: _count.arguments, evidenceCount: _count.evidence })
+}
 
 export interface TopicLink {
   slug: string
@@ -23,9 +41,9 @@ export interface TopicSummary {
   question: string | null
   description: string | null
   beliefCount: number
-  /** Direction coverage: the positivity range the topic's beliefs span. */
-  minPositivity: number | null
-  maxPositivity: number | null
+  /** Direction coverage: the range of positions the topic's placed beliefs span. */
+  minDirection: number | null
+  maxDirection: number | null
 }
 
 /**
@@ -59,23 +77,25 @@ export async function fetchAllTopics(): Promise<TopicSummary[]> {
   const topics = await prisma.topic.findMany({
     include: {
       beliefs: {
-        select: { belief: { select: { positivity: true } } },
+        select: { belief: { select: BELIEF_ROW_SELECT } },
       },
     },
     orderBy: { title: 'asc' },
   })
 
   return topics.map(topic => {
-    const positivities = topic.beliefs.map(tb => tb.belief.positivity)
+    const directions = topic.beliefs
+      .map(tb => rowFromSelected(tb.belief).direction)
+      .filter((d): d is number => d !== null)
     return {
       id: topic.id,
       slug: topic.slug,
       title: topic.title,
       question: topic.question,
       description: topic.description,
-      beliefCount: positivities.length,
-      minPositivity: positivities.length ? Math.min(...positivities) : null,
-      maxPositivity: positivities.length ? Math.max(...positivities) : null,
+      beliefCount: topic.beliefs.length,
+      minDirection: directions.length ? Math.min(...directions) : null,
+      maxDirection: directions.length ? Math.max(...directions) : null,
     }
   })
 }
@@ -100,7 +120,7 @@ export async function fetchTopicBySlug(rawSlug: string): Promise<TopicWithBelief
   })
   if (!topic) return null
 
-  const beliefs = topic.beliefs.map(tb => tb.belief)
+  const beliefs = topic.beliefs.map(tb => rowFromSelected(tb.belief))
   const beliefIds = beliefs.map(b => b.id)
   const byId = new Map(beliefs.map(b => [b.id, b]))
 

@@ -1,65 +1,24 @@
 import Link from 'next/link'
-import { prisma } from '@/lib/prisma'
-import {
-  computeBeliefUnitStats,
-  type BeliefUnitInput,
-} from '@/lib/battlefield'
+import { computeBeliefUnitStats } from '@/lib/battlefield'
+import { fetchBeliefUnitRecords } from '@/lib/battlefield-data'
 import ArenaGame, { type ArenaEnemy } from './ArenaGame'
 
 export const dynamic = 'force-dynamic'
 
 async function fetchEnemies(): Promise<ArenaEnemy[]> {
-  const beliefs = await prisma.belief.findMany({
-    select: {
-      id: true,
-      slug: true,
-      statement: true,
-      category: true,
-      subcategory: true,
-      positivity: true,
-      stabilityScore: true,
-      claimStrength: true,
-      arguments: { select: { side: true } },
-      evidence: { select: { id: true } },
-      legalEntries: { select: { side: true } },
-      mediaResources: { select: { id: true } },
-      objectiveCriteria: { select: { id: true } },
-      downstreamMappings: { select: { id: true } },
-      upstreamMappings: { select: { side: true } },
-    },
-    take: 60,
-  })
-
-  return beliefs.map(b => {
-    const agree = b.arguments.filter(a => a.side === 'agree').length
-    const disagree = b.arguments.filter(a => a.side === 'disagree').length
-    const supportingLaws = b.legalEntries.filter(l => l.side === 'supporting').length
-    const upstreamSupport = b.upstreamMappings.filter(m => m.side === 'support').length
-    const input: BeliefUnitInput = {
-      positivity: b.positivity,
-      stabilityScore: b.stabilityScore,
-      claimStrength: b.claimStrength,
-      argumentCount: b.arguments.length,
-      agreeArgumentCount: agree,
-      disagreeArgumentCount: disagree,
-      evidenceCount: b.evidence.length,
-      supportingLawsCount: supportingLaws,
-      downstreamCount: b.downstreamMappings.length,
-      upstreamSupportCount: upstreamSupport,
-      mediaCount: b.mediaResources.length,
-      criteriaCount: b.objectiveCriteria.length,
-    }
-    const stats = computeBeliefUnitStats(input)
+  const records = await fetchBeliefUnitRecords({ take: 60 })
+  return records.map(r => {
+    const stats = computeBeliefUnitStats(r.input)
     return {
-      id: b.id,
-      slug: b.slug,
-      name: b.statement,
-      topic: b.subcategory ?? b.category ?? 'unsorted',
-      positivity: b.positivity,
+      id: r.id,
+      slug: r.slug,
+      name: r.statement,
+      topic: r.subcategory ?? r.category ?? 'unsorted',
+      positivity: r.positivity,
       defense: stats.defense,
       level: stats.level,
       unitClass: stats.unitClass,
-      tankInput: input,
+      tankInput: r.input,
     }
   })
 }
