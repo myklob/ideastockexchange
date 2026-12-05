@@ -6,8 +6,12 @@ Tests the full round-trip:
 """
 
 import os
+import shutil
+import subprocess
 import sys
+import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 # Ensure pipeline package is importable
@@ -22,10 +26,16 @@ from pipeline.generators.sql_generator import SqlGenerator
 from pipeline.generators.php_generator import PhpGenerator
 from pipeline.generators.xml_generator import XmlGenerator
 from pipeline.generators.csv_generator import CsvGenerator
+from pipeline.generators.belief_page_xml import generate_belief_pages, page_ids, short_label
+from pipeline.parsers import get_parser_for_file
+from pipeline.parsers.belief_page_parser import BeliefPageParser
 
 
 SAMPLE_CSV = Path(__file__).parent / "sample_data" / "sample_beliefs.csv"
 TEST_OUTPUT = Path(__file__).parent / "test_output"
+SCHEMAS = Path(__file__).resolve().parents[2] / "src" / "core" / "schemas"
+PAGE_XSD = SCHEMAS / "ise-belief-page.schema.xsd"
+PAGE_EXAMPLE = SCHEMAS / "ise-belief-page.example.xml"
 
 
 class TestBeliefNode(unittest.TestCase):
@@ -316,6 +326,82 @@ class TestXmlGenerator(unittest.TestCase):
         self.assertIn("Supporting", xslt)
         self.assertIn("Weakening", xslt)
         self.assertIn("PropagatedScore", xslt)
+
+
+class TestBeliefPageXml(unittest.TestCase):
+    """ISE Belief Page XML v0.1: one document per belief, and back."""
+
+    def setUp(self):
+        self.tree = CsvParser().parse(str(SAMPLE_CSV))
+        self.pages = generate_belief_pages(self.tree)
+        self.dir = Path(tempfile.mkdtemp())
+        for name, content in self.pages.items():
+            (self.dir / name).write_text(content, encoding="utf-8")
+
+    def tearDown(self):
+        shutil.rmtree(self.dir)
+
+    def test_every_node_gets_a_page_and_every_link_resolves(self):
+        self.assertEqual(len(self.pages), len(self.tree.nodes))
+        links = 0
+        for content in self.pages.values():
+            for reason in ET.fromstring(content).iter():
+                if reason.tag in ("reason-to-agree", "reason-to-disagree"):
+                    self.assertIn(f"{reason.get('page')}.xml", self.pages)
+                    links += 1
+        self.assertEqual(links, sum(1 for n in self.tree.nodes.values() if n.parent_id))
+
+    def test_xml_generator_writes_pages_beside_the_graph(self):
+        files = XmlGenerator(PipelineConfig(output_dir=str(TEST_OUTPUT))).generate(self.tree)
+        self.assertIn("beliefs_all.xml", files)
+        self.assertEqual(sum(1 for f in files if f.startswith("pages/")), len(self.tree.nodes))
+
+    def test_scores_blank_and_unfiled_sections_empty(self):
+        ids = page_ids(self.tree)
+        root = ET.fromstring(self.pages[f"{ids['1']}.xml"])
+        self.assertEqual(root.get("score"), "")
+        self.assertTrue(all(r.get("score") == "" for r in root.iter("reason-to-agree")))
+        self.assertEqual(len(root.find("objective-criteria")), 0)
+        self.assertEqual(len(root.find("assumptions/to-accept")), 0)
+        self.assertGreater(len(root.findall("evidence-ledger/evidence")), 0)
+
+    def test_labels_fit_the_schema(self):
+        self.assertEqual(short_label("Solar activity cycles"), "Solar activity cycles")
+        long = short_label("word " * 30)
+        self.assertLessEqual(len(long), 60)
+        self.assertTrue(long.endswith("\u2026"))
+
+    @unittest.skipUnless(shutil.which("xmllint"), "xmllint not installed")
+    def test_pages_validate_against_the_xsd(self):
+        for name in self.pages:
+            result = subprocess.run(
+                ["xmllint", "--noout", "--schema", str(PAGE_XSD), str(self.dir / name)],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(result.returncode, 0, f"{name}: {result.stderr}")
+
+    def test_round_trip_keeps_statements_sides_and_parents(self):
+        parser = get_parser_for_file(str(self.dir))
+        self.assertIsInstance(parser, BeliefPageParser)
+        back = parser.parse(str(self.dir))
+        ids = page_ids(self.tree)
+        self.assertEqual(len(back.nodes), len(self.tree.nodes))
+        for bid, node in self.tree.nodes.items():
+            twin = back.nodes[ids[bid]]
+            self.assertEqual(twin.statement, node.statement)
+            self.assertEqual(twin.parent_id, ids[node.parent_id] if node.parent_id else None)
+            if node.parent_id:
+                self.assertEqual(twin.side, node.side)
+                self.assertAlmostEqual(twin.linkage_score, node.linkage_score, places=4)
+
+    def test_reads_the_worked_example(self):
+        tree = get_parser_for_file(str(PAGE_EXAMPLE)).parse(str(PAGE_EXAMPLE))
+        self.assertEqual([n.belief_id for n in tree.get_root_nodes()], ["bel-gun-control"])
+        self.assertEqual(len(tree.get_supporting_children("bel-gun-control")), 3)
+        self.assertEqual(len(tree.get_weakening_children("bel-gun-control")), 3)
+        stub = tree.nodes["bel-mass-shooting-frequency"]
+        self.assertEqual(stub.statement, "mass shooting frequency")
+        self.assertEqual((stub.source_url, stub.evidence_type), ("FBI Uniform Crime Report 2023", "T1"))
 
 
 class TestCsvGenerator(unittest.TestCase):
