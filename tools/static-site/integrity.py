@@ -1,6 +1,6 @@
 """Structural checks: the faults in an argument that the shape of the graph can show without reading the prose.
 
-From docs/wiki/Algorithms.md, which specifies fallacy detection by regular expressions over argument text: a
+From _archive/wiki-2026-10/dev-docs/Algorithms.md, which specifies fallacy detection by regular expressions over argument text: a
 pattern list for ad hominem, straw man, slippery slope and seven others, each deducting from a score.
 
 That is not implemented here and the reason is worth writing down. On this corpus, whose whole subject is

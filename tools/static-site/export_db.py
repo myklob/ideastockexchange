@@ -1,4 +1,5 @@
-"""Export the workbook's content in database-ready form: schema.sql, data.sql, JSON and XML.
+"""Export the workbook's content in database-ready form: schema.sql, <stem>_data.sql, a loaded
+<stem>.sqlite, JSON and XML.
 
 The shape is the one score_reference.normalize() produces, so the same two tables feed the SQL, the JSON, the XML
 and the reference scorer. A web front end (PHP, Node, anything) that reads `page` and `edge` and runs the rules in

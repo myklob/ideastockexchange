@@ -1,0 +1,146 @@
+# Maintaining the Site
+
+This page is for whoever keeps the published site running: where its content lives, how the content moves between the workbook and the tables a reviewer reads, what CI checks before anything is published, the repository settings the workflows need, how the page templates and this wiki stay current, and which parts of the repository are retired. To add a reason, a finding or a belief, read [[Taking Part]] instead; nothing here is needed for that.
+
+**Which engine.** Everything here is the **published site**, built by [`tools/static-site/`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/README.md). The unpublished Next.js app has its own checks and setup, on [[The Unpublished App]] and [[Contributing and Setup for Developers]].
+
+## The content: one workbook, and the same tables as text
+
+Everything a reader sees is generated from flat tables. Nothing typed in them is a score.
+
+| Where | What it holds |
+|---|---|
+| `tools/static-site/ISE_Data_Entry.xlsx` | The workbook people type into: a `pages` sheet, an `edges` sheet and a `topics` sheet |
+| `tools/static-site/content/pages.csv`, `edges.csv`, `topics.csv` | The same three tables as text, so a change to an argument shows in git as a change to an argument. On 5 December 2026 they held 7,141 pages, 13,106 edge rows and 104 topics |
+| `content/votes.csv` | One row per vote (page key, login, vote, issue, date, what it is on); shown on the page, never scored |
+| `content/proposals.csv` | Who proposed a belief and when; never scored |
+| `content/users.csv`, `content/user_links.csv` | Profiles for contributor pages; never scored |
+| `content/stakes.csv` | The play-money ledger, written by intake from the stake form and absent until the first stake (`market.py:39`); never scored |
+
+**Neither surface is the master** (`sync_content.py:14`). They are the same tables, and CI fails if they disagree. CI renders the site from the workbook (`.github/workflows/pages.yml:75`), and `render_site.py content/ site/` builds the identical site from the CSVs.
+
+`sync_content.py` keeps them in step (`sync_content.py:3-5`):
+
+```
+python3 tools/static-site/sync_content.py --check         exit non-zero if they disagree, naming each row and column
+python3 tools/static-site/sync_content.py --to-workbook   rewrite the workbook from content/*.csv
+python3 tools/static-site/sync_content.py                 rewrite content/*.csv from the workbook
+```
+
+**The hazard.** Only `--check` and `--to-workbook` are recognised. Run it with no flag, or with anything else such as `--help`, and it overwrites `content/*.csv` from the workbook, silently undoing any edit made to the CSVs (`sync_content.py:40-58`). After editing the CSVs, run `--to-workbook`, then `--check`.
+
+**Nothing is deleted.** Every belief in the tables is published, however far along it is, and no drafted argument, reason or analysis is removed: a weak page is improved by adding to it or by ranking it lower (the owner's standing rule, recorded in CLAUDE.md). A belief that meets the core bar (`CORE_BAR`, `publish.py:13-21`) is complete and comes first in every ranking; every other belief is published as a draft and listed in `data/drafts.json` (`render_site.py:5528-5531`). `--complete-only` builds the gated site of complete beliefs only; CI builds everything. The docstring at the top of `publish.py` (lines 1-8) still says drafts stay off the site; it describes only the `--complete-only` build.
+
+## The table format
+
+[`ise_tables.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/ise_tables.py) is the format. Every page is one row of `pages`; every row of every table on every page is one row of `edges`; pages refer to each other by a short **key**, never a number, so nothing is ever renumbered (`ise_tables.py:3-6`).
+
+| Table | Columns (the lists in code are the authority) |
+|---|---|
+| `pages` | key, tab, kind, text, standalone, topic, parent, x, y, type, direction, rowkind, value, measured_by, where_found, etype, erq, erp, if_true, if_false, latest, bridge, bottom_line, hook, question, ask, positivity, strength, form (`PAGE_COLS`, `ise_tables.py:77-79`) |
+| `edges` | page, section, side, claim, text, source, link, imp, uniq, drives, equiv, who, bearing, pattern, category, magnitude, mag_low, mag_high, deadline, extra (`EDGE_COLS`, `ise_tables.py:81-82`) |
+| `topics` | key, name, parent, definition, scope, axis, dewey (`TOPIC_COLS`, `ise_tables.py:80`) |
+
+The module's docstring (lines 8-12) prints an older, shorter column list; the three lists above are what the code reads and writes.
+
+- **`extra`** carries the long tail as `name: value | name: value`, so the sheet stays narrow (`ise_tables.py:21-22`; parsed by `parse_extra`, line 198). Any row may carry `url`, `checked`, `added_by` and `added` there (`PROVENANCE`, line 101), and a `tag` naming its kind of post (`TAGS`, line 103). No scorer reads who added a row or its tag ([[What a Post Can Be]]).
+- **`link`, `imp`, `uniq`, `drives`, `equiv`** name the pages that argue a row's multipliers. Left empty, the row reads a labelled constant ([[Guarantees and Conformance]]).
+- **A topic's cells** are rows of `edges` whose `page` is the topic's key and whose `section` is one of `TOPIC_SECTIONS` (`ise_tables.py:65-76`), which also says what `category`, `side` and `extra` mean in each ([[Topic Pages]]).
+- **`specs_to_tables` and `tables_to_specs`** (`ise_tables.py:125`, `:214`) turn the engine's page specs into these tables and back. They are inverses; `test_content.py:62-63` checks the workbook and the CSVs read to the same specs. The docstring's mention of `build_from_entry.py` (line 25) names a file that is no longer in the repository.
+
+## Building and checking on your own machine
+
+```
+cd tools/static-site
+python3 render_site.py content/ site/                 the site; prints "broken internal links: 0" or the broken ones
+python3 render_site.py content/ site/ --complete-only the gated site (complete beliefs only)
+python3 integrity.py content/                         refuses a circular argument and names the loop
+python3 conformance.py --check                        the engine against the contract numbers (--print shows them, --write regenerates them)
+python3 -m unittest discover -p 'test_*.py'           the whole suite
+python3 check_assertions.py                           which assertions in the suite never ran
+```
+
+The only dependency is `openpyxl` (`requirements.txt`). A full build of the current tables takes under a minute and writes about 480 MB.
+
+Four lessons the maintainers recorded in CLAUDE.md ("Running agent work on the static site"), each learned when something broke:
+
+- The full suite takes about 20 minutes run one module after another (`test_similarity` and `test_render` are most of it); run the modules in parallel. `check_assertions.py` traces the whole suite under a line tracer, "about four times a plain run" (`check_assertions.py:16`), so run it in the background.
+- The tests read the live tables, which only grow. Never pin a page count or a similarity score to two decimals; assert a floor or a band.
+- Match rendered HTML by tag and attribute, never by a literal opening tag: `ths()` adds `scope="col"` and folding adds an `id`, so a test looking for a bare `<th>` stops checking anything without failing.
+- A loop that checks rows should end by asserting it found some. `check_assertions.py` catches an assertion that never runs, not one that runs and cannot fail.
+
+A rule change is deliberate: change the engine, run `python3 conformance.py --write`, and review the diff to `conformance/expected.json` ([[Guarantees and Conformance]]).
+
+## What CI runs before anything is published
+
+**`pages.yml`, "Publish site"** runs on every push to `master` that touches `tools/static-site/`, `templates/`, the two template tools, the root `index.html` or the workflow itself, and by hand (`pages.yml:3-13`). Its steps, in order:
+
+| Step | Command | Line |
+|---|---|---|
+| Fail if Pages still deploys from a branch | `gh api repos/.../pages` | `pages.yml:36-46` |
+| The workbook and the CSVs agree | `sync_content.py --check` | `pages.yml:48-51` |
+| No circular argument | `integrity.py tools/static-site/content` | `pages.yml:52-55` |
+| The whole test suite | `unittest discover ... -v` | `pages.yml:56-57` |
+| The page templates are current | `tools/check_templates.py` | `pages.yml:58-61` |
+| The wiki copies of the templates match | `tools/wiki_templates.py --check` | `pages.yml:62-63` |
+| Every assertion in the suite ran | `check_assertions.py` | `pages.yml:64-68` |
+| The engine matches the contract, printed in the log | `conformance.py --print --check` | `pages.yml:69-72` |
+| Render, refuse any broken internal link, copy the root `index.html` | `render_site.py ... _site/beliefs`, `grep -q 'broken internal links: 0'` | `pages.yml:73-78` |
+| Deploy to GitHub Pages | `actions/deploy-pages` | `pages.yml:83-93` |
+
+**`check.yml`, "Check a pull request"** runs the same gates on a pull request without deploying, minus the Pages check and `check_assertions.py` (`check.yml:35-50`). It runs when a pull request touches `tools/static-site/`, `templates/`, either template tool or `docs/wiki/` (`check.yml:6-14`). A reader's contribution arrives as a pull request opened by intake, and the owner's rule is to merge it when these checks pass (`check.yml:3-5`).
+
+**`intake.yml`** reads each issue opened from a form on the site and records a vote or opens a pull request ([[Taking Part]]). It needs `actions: write` so that a vote pushed to `master` can start the publish workflow; a push made with the workflow's own token starts no run on its own (`intake.yml:12-13`).
+
+**`wiki.yml`, "Publish wiki"** runs on a push to `master` that touches `docs/wiki/`. It checks the generated template pages, then copies `docs/wiki/*.md` into the wiki repository and pushes. Pages are added and updated, never deleted: a page removed from `docs/wiki/` stays on the wiki until someone removes it there (`wiki.yml:3-6`, `:29-43`).
+
+**The gates are tested too.** `test_gates.py` breaks each of four gates on purpose (a CSV row the workbook lacks, a loop in the content, a changed rule, a link to nothing) and asserts the gate fires (`test_gates.py:41-79`), because "a gate nobody has watched fail is a gate nobody has shown can fail" (`test_gates.py:5-6`).
+
+`app-check.yml` and `bootstrap-database.yml` belong to the Next.js app; see [[The Unpublished App]].
+
+## Repository settings the workflows need
+
+Three settings live outside the repository's files, and each workflow fails with a message naming its fix:
+
+1. **Settings, Actions, General, Workflow permissions: "Allow GitHub Actions to create and approve pull requests."** Without it intake cannot open the pull request for a contribution. The branch is pushed either way, so nothing typed is lost (`intake.yml:59-61`).
+2. **Settings, Pages, Build and deployment: Source set to "GitHub Actions".** The workflow token can read but not change it, so the publish workflow stops with this instruction (`pages.yml:36-46`).
+3. **Settings, Environments, github-pages: the branch policy must allow `master`.** Otherwise the deploy job dies before its first step (`pages.yml:86-87`).
+
+Two things need no setting: intake creates the five labels its forms use on every run (`intake.yml:48-57`), and the wiki already exists, which `wiki.yml` requires (`wiki.yml:6`).
+
+## The page templates, and this wiki
+
+The HTML files under `templates/` are copied, not imported, so a stale one breaks nothing and quietly teaches the next pages the wrong shape. [`tools/check_templates.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/check_templates.py) refuses a template that uses the retired column names Argument Score or Evidence Score, an em dash, an empty anchor or an address that looks like an email; a topic template must carry the four magnitude bands Modest, Moderate, Strong and Total and treat engagement as a section, not a continuum (`check_templates.py:7-15`, `:24-34`).
+
+[`tools/wiki_templates.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/wiki_templates.py) writes this wiki's `Template:` pages, [[Templates]] and the sidebar from that HTML. Do not edit those files by hand: `--check` fails in `check.yml`, `pages.yml` and `wiki.yml` when they differ from what the tool would write. To add a reader page to the sidebar, add its title to `WIKI_PAGES` in `wiki_templates.py` and run `python3 tools/wiki_templates.py`; a file dropped into `docs/wiki/` is published but does not appear in the sidebar until it is listed there.
+
+## Other tools in the folder
+
+| Tool | What it does | Notes |
+|---|---|---|
+| `build_example.py` | Builds the formatted Excel workbook with live formulas, recalculates it in LibreOffice and checks every engine cell against `score_reference.py` (README, "Files") | Run as `python3 build_example.py ISE_Data_Entry.xlsx`. Without an argument it imports `example_gov.py`, which is not in the repository (`build_example.py:13-22`). It needs `soffice` (line 96), which is why it is not a CI step: "the Excel workbook is an output, not an authority" (README, "Where each thing belongs") |
+| `make_artifact.py` | A copy of the built site with the stylesheet inlined into every page, for hosted previews (`make_artifact.py:1-3`) | `python3 make_artifact.py site/ site_artifact/` |
+| `export_db.py` | The tables as `schema.sql`, a data file, a loaded SQLite database, JSON and XML ([[Data and Downloads]]) | The build calls it with the stem `ise`, writing `data/ise_data.sql` (`render_site.py:5602`; `export_db.py:372`). Its docstring (line 1) and the README (line 9) still say `data.sql`. Run alone without an `.xlsx` it imports the missing `example_gov.py` too (`export_db.py:384-386`) |
+| `outline_print.py` | Prints any page or topic as a Reason Outline that reads back to exactly its rows (`outline_print.py:5`) | [[The Reason Outline]] |
+| `score_reference.py`, `fallacy.py` | Each prints its readout for the tables when run on its own | [[Guarantees and Conformance]] |
+| `factcheck/` | The row fact-checking pipeline | [[How Rows Are Fact-Checked]] |
+
+Two module docstrings cite wiki files under names that never existed: `integrity.py:3` names `docs/wiki/Algorithms.md` (the specification it means is `docs/ALGORITHMS.md`), and `similarity.py:3` names `docs/wiki/Equivalency-Score.md` and `docs/wiki/Redundancy-Problem.md` (the pages are [[Equivalency Score:]] and [[The Redundancy Problem]]).
+
+## What is retired
+
+Readers browsing the repository on GitHub meet these before they meet this wiki. None of them describes what runs.
+
+- **`_archive/`** holds every earlier generation of the project: the Python backend (`python-backend/`), two Node and Express back ends (`backend/`, `server/`), the React front ends (`frontend/`, `client/`, `legacy-cra-client/`, `legacy-react-frontend/`), early experiments (`src-experimental-app/`, `-lib/`, `-server/`), old seeds, scripts, templates and workflows. Nothing imports it, and the app's test runner skips it (`vitest.config.ts:8`).
+- **`_archive/wiki-2026-10/`** holds the wiki pages this wiki replaced: `dev-docs/` (a developer wiki for a React, Express and MongoDB stack the project does not have: API Reference, Algorithms, Architecture Overview, Core Concepts, Data Models, Frontend Components, Home, Installation Guide, Scoring System), `pbworks-originals/` (nine of the owner's pages from the old PBworks wiki) and `repo-drafts/` (five earlier drafts). The method page cites three of them by line for rules the site does not run ([method.html#notrun](https://myklob.github.io/ideastockexchange/beliefs/method.html#notrun)): evidence start values by kind, the -1 to +1 truth score and lifecycle multipliers, and the "only the first counts" corroboration rule.
+- **`_archive/wiki-updates/`** is a set of 20 wiki pages whose README calls them "ready to push". They were never pushed and are superseded by `docs/wiki/`.
+- **The root `components/` and `lib/` folders** (a mock trading panel, belief dashboard pieces and fake data, outside the TypeScript project and imported by nothing) were deleted on 2026-11-28 (commit `4eefe64`). **`generated/belief-pages/`** is still there: it is sample output of `npm run html:sample` (`scripts/generate-sample-belief-pages.ts:27`), not a page anyone serves.
+- **Root `FEATURES.md`** documents an "Objective Criteria system" with interactive API docs at `/docs` and CORS between a separate front end and back end, which is the archived Python stack. **Root `ObjectiveCriteriaScoringAlgorithm.md`** points at `/backend/algorithms/scoring.py` (lines 357-360), which survives only as `_archive/python-backend/algorithms/scoring.py`.
+- **`docs/QUICKSTART.md`** says at its top that it is retired. **`docs/CONTRIBUTING.md`** asks bug reporters for their Python version and LLM provider: it was written for the Python topic generator in `src/core/ai/` ([[The AI Framework and Developer CLIs]]), not for the site or the app.
+- **`SESSION_HANDOFF.md`** at the root is a note from the last working session, replaced at the end of each one. **`docs/WIKI_AUDIT.md`** (October 2026) and **`docs/audit-2026-11/`** are audits of this wiki, kept as records.
+
+Whether to mark each of these retired where it sits or move it into `_archive/` is the owner's call; this list records the state of `master` on 5 December 2026.
+
+## Where this lives
+
+`tools/static-site/` (`sync_content.py`, `ise_tables.py`, `publish.py`, `render_site.py`, `check_assertions.py`, `test_gates.py`, `build_example.py`, `make_artifact.py`, `export_db.py`); `.github/workflows/` (`pages.yml`, `check.yml`, `intake.yml`, `wiki.yml`); `tools/check_templates.py`; `tools/wiki_templates.py`; CLAUDE.md ("Running agent work on the static site").
