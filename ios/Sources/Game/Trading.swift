@@ -95,11 +95,20 @@ struct Portfolio: Codable, Hashable {
     }
 }
 
-/// Treat the strength-adjusted score (preferred, 0–1) or the overall score
-/// (-100..100 fallback) as a signal and convert to a per-share dollar price.
-/// A 1¢ floor keeps math sane when a belief's score is missing or negative.
-/// Returns nil if neither score is present so the UI can disable trading.
+/// A share costs the belief's quality on a 0–1 scale times $100, floored at 1¢.
+/// The strength-adjusted score is already 0–1. The overall score runs from
+/// -100 to +100, so the fallback rescales it onto 0–1 first; without that a
+/// belief at +60 would cost $6,000 a share. Returns nil if neither score is
+/// present so the UI can disable trading. Must match `priceFromScore` in
+/// `android/.../model/Trading.kt`.
 func priceFromScore(strengthAdjusted: Double?, overall: Double?) -> Double? {
-    guard let raw = strengthAdjusted ?? overall else { return nil }
-    return max(raw * 100.0, 0.01)
+    let quality: Double
+    if let strengthAdjusted {
+        quality = strengthAdjusted
+    } else if let overall {
+        quality = (overall + 100.0) / 200.0
+    } else {
+        return nil
+    }
+    return max(quality * 100.0, 0.01)
 }

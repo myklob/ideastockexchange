@@ -291,6 +291,29 @@ describe("edge cases", () => {
     expect(scores.get("2")?.score).toBe(2);
   });
 
+  it("matches the SQL and PHP twins on the zoning tree with a back edge", () => {
+    // Closing the ring z1 -> z2 -> z21 -> z1 keeps the back-edge's
+    // one-point count and cuts only the recursion through it. The PHP
+    // demo and both recursive SQL views are verified against this same
+    // vector at both multipliers.
+    const edges: ReasonEdge[] = [
+      ...zoningEdges,
+      { parentId: "z21", childId: "z1", side: "agree" },
+    ];
+    const expected: Record<number, Record<string, number>> = {
+      1: { z1: 13 / 15, z2: 2.2, z21: 23 / 15 },
+      0.7: { z1: 0.5366666667, z2: 1.7686, z21: 1.2613333333 },
+    };
+    for (const [m, want] of Object.entries(expected)) {
+      const scores = computeConclusionScores(zoningNodes, edges, {
+        multiplier: Number(m),
+      });
+      for (const [id, score] of Object.entries(want)) {
+        expect(scores.get(id)?.score, `${id} at m = ${m}`).toBeCloseTo(score, 9);
+      }
+    }
+  });
+
   it("negative linkage lets a true-but-backfiring reason subtract", () => {
     // A reason whose linkage debate concluded it actually undermines the
     // conclusion it was filed under.
