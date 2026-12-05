@@ -1,6 +1,7 @@
 """Computed equivalency: which claims in the corpus are saying the same thing in different words.
 
-From docs/wiki/Equivalency-Score.md and docs/wiki/Redundancy-Problem.md. The wiki splits the equivalency score
+From the wiki's Equivalency Score page (docs/wiki/Equivalency-Score:.md) and the PBWorks Redundancy Problem
+page (_archive/wiki-2026-10/pbworks-originals/Redundancy-Problem.md). The wiki splits the equivalency score
 in two and then blends them:
 
     ES(A,B) = w_ces x CES(A,B) + w_ues x UES(A,B),   w_ces + w_ues = 1

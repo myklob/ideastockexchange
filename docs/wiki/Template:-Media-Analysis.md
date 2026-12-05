@@ -99,8 +99,8 @@ Every story argues for something, usually without saying so. Each row is one cla
 
 | Belief the work advances | How the work carries it | Centrality<br>media linkage (`/algorithms/linkage-scores`), 0 to 1 | Belief truth<br>from its page, −1 to +1 | Epistemic impact<br>truth × centrality × reach | On the belief page? |
 |---|---|---|---|---|---|
-| [[Claim, as a complete sentence]]([belief page URL, /beliefs/the-belief-slug]) | [Argued outright / Shown as admirable or rewarded / Assumed in the premise / Punished in a villain or a failure] | [0 to 1] | [±X] | [±N] | [Cited in its Media Resources table / Missing: add it] |
-| Where in the work: [scene, chapter, lyric, frame or passage that carries the claim]<br>Centrality argued at: [[linkage page for this work and this belief]]([media linkage page URL, /arguments/the-edge-id/linkage]) (reasons the claim is or is not central to the work; a claim carried by the hero's rewarded choices can be more central than one a character states aloud) |   |   |   |   |   |
+| [Claim, as a complete sentence]([belief page URL, /beliefs/the-belief-slug]) | [Argued outright / Shown as admirable or rewarded / Assumed in the premise / Punished in a villain or a failure] | [0 to 1] | [±X] | [±N] | [Cited in its Media Resources table / Missing: add it] |
+| Where in the work: [scene, chapter, lyric, frame or passage that carries the claim]<br>Centrality argued at: [linkage page for this work and this belief]([media linkage page URL, /arguments/the-edge-id/linkage]) (reasons the claim is or is not central to the work; a claim carried by the hero's rewarded choices can be more central than one a character states aloud) |   |   |   |   |   |
 | [Second claim, as a complete sentence, plain text until its page exists] | [How carried] | [0 to 1] | 0 (no page yet) | 0 | [Missing: create the belief page first] |
 
 Media Truth Score = sum of (belief truth × centrality) ÷ sum of centrality, across the rows above. A belief without a page reads 0 and contributes nothing until it has one. How a work carries a claim is a description, not a multiplier; it points the centrality debate at the right evidence. The mechanism, and why the claims a work never states aloud are often the ones it carries hardest, is on the Media Truth Score (`/algorithms/media-truth-score`) page.
@@ -115,7 +115,7 @@ Craft only. Is the work accurate, well reasoned, well made, and built on primary
 
 | Argument | Score | Linkage (`/algorithms/linkage-scores`) | Importance (`/algorithms/importance-score`) | Impact | Argument | Score | Linkage (`/algorithms/linkage-scores`) | Importance (`/algorithms/importance-score`) | Impact |
 |---|---|---|---|---|---|---|---|---|---|
-| ACCURATE<br>[[Its checkable facts hold up: specific claim, in a sentence]]([argument page URL]) | [Score] | [Linkage] | [Importance] | [Impact] | ERRORS OF FACT<br>[[A checkable claim in the work that is wrong, in a sentence]]([argument page URL]) | [Score] | [Linkage] | [Importance] | [Impact] |
+| ACCURATE<br>[Its checkable facts hold up: specific claim, in a sentence]([argument page URL]) | [Score] | [Linkage] | [Importance] | [Impact] | ERRORS OF FACT<br>[A checkable claim in the work that is wrong, in a sentence]([argument page URL]) | [Score] | [Linkage] | [Importance] | [Impact] |
 | WELL REASONED<br>[Its conclusions follow from its evidence: where, and why] | [Score] | [Linkage] | [Importance] | [Impact] | WEAK REASONING<br>[A conclusion that outruns the evidence shown, or a character made incoherent to reach it] | [Score] | [Linkage] | [Importance] | [Impact] |
 | WELL MADE<br>[Clear, crafted, holds attention: the specific choice that earns this] | [Score] | [Linkage] | [Importance] | [Impact] | POORLY MADE<br>[Hard to follow, careless, or padded: where] | [Score] | [Linkage] | [Importance] | [Impact] |
 | PRIMARY SOURCES<br>[Built on original data, documents or testimony: which] | [Score] | [Linkage] | [Importance] | [Impact] | ONE-SIDED<br>[The strongest opposing case it leaves out, linked from the table below] | [Score] | [Linkage] | [Importance] | [Impact] |
@@ -149,7 +149,7 @@ What a work omits shapes belief as much as what it shows. Each row is the best a
 
 | Omitted argument (linked to its page) | Against which belief above | Its score on the belief page | Where the work could have carried it |
 |---|---|---|---|
-| [[The strongest opposing argument, as a complete sentence]]([argument page URL]) | [Belief row it answers] | [Score] | [The scene, chapter or character that could have voiced it, and what the work gave that slot to instead] |
+| [The strongest opposing argument, as a complete sentence]([argument page URL]) | [Belief row it answers] | [Score] | [The scene, chapter or character that could have voiced it, and what the work gave that slot to instead] |
 
 ---
 
@@ -173,7 +173,7 @@ Each belief the work carries serves somebody. Listing them is not an accusation 
 
 | Interest (linked to its page) | Belief above that serves it | How they gain, or what they pay, if the audience believes it |
 |---|---|---|
-| [[Who] need [what]]([interest page URL]) | [Belief row] | [Concrete gain or cost, in the interest's own units] |
+| [Who] need [what]([interest page URL]) | [Belief row] | [Concrete gain or cost, in the interest's own units] |
 
 ---
 

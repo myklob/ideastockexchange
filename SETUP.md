@@ -34,7 +34,7 @@ cp .env.example .env          # DATABASE_URL defaults to file:./prisma/dev.db
 # 3. Generate the Prisma client (custom output: src/generated/prisma)
 npm run db:generate
 
-# 4. Create the SQLite schema (~64 tables)
+# 4. Create the SQLite schema (112 models in prisma/schema.prisma)
 npx prisma db push
 
 # 5. Seed beliefs, the marriage debate topic, and product reviews

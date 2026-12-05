@@ -112,7 +112,7 @@ function toEngineInput(edge: EdgeRow): LeverageEdgeInput {
   const evidence = edge.belief.evidence
   return {
     id: edge.id,
-    label: edge.claim ?? edge.belief.statement,
+    label: edge.belief.statement,
     side: edge.side === 'disagree' ? 'disagree' : 'agree',
     linkageScore: edge.linkageScore,
     importanceScore: edge.importanceScore,
