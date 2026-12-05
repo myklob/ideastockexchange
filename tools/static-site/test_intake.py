@@ -1380,5 +1380,20 @@ class TestTheCommandLine(unittest.TestCase):
         self.assertEqual((K.FLAG, K.MERGE), (similarity.FLAG, similarity.MERGE))
 
 
+class TestATopicCellTakesTheTemplatesCategories(unittest.TestCase):
+    """The Topic Template's five assumption bands, its core split, a second parent and the two rungs above the
+    branches are categories a post may name; the form offers each one, and the check accepts what the form offers."""
+
+    def test_the_check_accepts_every_category_the_form_offers(self):
+        import intake as K, render_site as RS
+        for section in ('stack', 'related'):
+            offered = [k for k, _ in RS.FORMS[section]['cats']]
+            self.assertEqual(sorted(offered), sorted(K.CATEGORIES[section]), section)
+        for band in ('skeptical', 'supportive', 'split'): self.assertIn(band, K.CATEGORIES['stack'])
+        self.assertIn('parent', K.CATEGORIES['related'])
+        for rung in ('general', 'political', 'topic', 'A', 'A.1'): self.assertTrue(K.RUNG.match(rung), rung)
+        self.assertFalse(K.RUNG.match('worldview'))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

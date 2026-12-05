@@ -142,10 +142,24 @@ nothing starts at 0.50 with weight k, exactly as before.
 this. If it ever fails, something has been added that lets a score move without
 evidence, and that needs a reason, not a fix to the test.
 
-Note that `src/core/scoring/scoring-engine.ts` does **not** share this rule. It
-scores `A / (A + D)` over argument strengths, so listing an unargued reason there
-does raise the score. The two engines disagree about whether volume counts, and
-the disagreement is unresolved, not accidental.
+That rule governs the truth score, the number a page passes up to its parents. It
+no longer leads the belief page. Compared on every belief (November 2026), the
+argued rule read 0.50 on most of them; where both rules moved off 0.50 they
+pointed the same way about 85 percent of the time, and `tally.py` gave a reading
+on dozens more. So each belief and claim page's heading now leads with
+"Counting every reason" (`tally_badge`) and prints the truth score beside it, and
+the method page (`#compared`) recounts the comparison from the tables on every
+build. `src/core/scoring/scoring-engine.ts` scores `A / (A + D)` over argument
+strengths, which counts volume as `tally.py` does, so the two engines now agree on
+the number each page leads with.
+
+The load-bearing cap applies only to a premise something stands behind: a named
+source, or rows that contribute either way (`Model.caps`). A premise nobody has
+argued sits at 0.50 for want of anything known and caps nothing; one argued to
+0.50, or whose source says the studies split, still caps. Before this, 47 beliefs
+read 0.50 for that reason alone. `test_an_unargued_premise_holds_nothing_down`
+and conformance pages 29 and 30 pin it; `render_site.py`, `integrity.py` and the
+workbook's LB truth column use the same predicate.
 
 ### The owner's direction on scoring (October 2026)
 
@@ -159,10 +173,9 @@ the current one and comparing them on real pages over replacing a rule unseen.
   from the moment they are posted and are argued down from there; a rule under which work counts for nothing until
   someone proves it tells contributors their effort is wasted. For choices of action the question is different:
   costs and benefits across every stakeholder with a legitimate interest, the quantity and the quality of
-  interests met, under different assumptions about which interests are valid. `tools/static-site/tally.py` is the
-  starting rule, printed on every belief page beside the argued truth score ("Counting every reason until it is
-  argued down") and read by no other number; the argued rule and its pinned test are unchanged until the two have
-  been compared.
+  interests met, under different assumptions about which interests are valid. `tools/static-site/tally.py` is that
+  rule. It leads every belief page's heading with the argued truth score beside it, and is still read by no other
+  number, so what propagates between pages is unchanged (see above for the comparison that decided it).
 - **Votes.** There are many scores. Track what is popular separately from what stands up to analysis: votes may
   decide what is promoted and given attention, never what is valid, and the gap between the two is worth showing
   because it says where people need more time with the argument. The static site already does this.
@@ -175,24 +188,14 @@ the current one and comparing them on real pages over replacing a rule unseen.
 - **Evidence weight.** The owner prefers an evidence weight with no ceiling, so a body of replicated work can
   outweigh opinion by 15 or 200 times; `tally.py` uses ESIW x ERQ x ERP/100 uncapped for that reason.
 
-### Open decisions, for the owner rather than for a session
+### Open decisions
 
-Four things are unresolved, all calls about scoring or content rather than bugs. (Argument-level CBA
-de-duplication and the unparseable `src/core/ai` files were resolved in November 2026; see the sections above.)
-
-1. **The two engines still disagree about volume.** `src/core/scoring/scoring-engine.ts` scores `A / (A + D)`
-   over argument strengths; `tools/static-site/` scores rows signed and now prints the owner's starting rule
-   beside them. Which one leads the page is to be settled by comparing them on real pages (see above).
-2. **Evidence is filed above the premise it bears on.** Beliefs 1 and 4 cite seven and five findings, argue to
-   0.61 and 0.59, and read 0.50, because their load-bearing premises cite nothing and a conclusion cannot be
-   more settled than a premise it needs. The structural checks say so on the page. Re-filing a finding under
-   the premise it supports changes what the argument says, so it is an editorial act, not a refactor.
-3. **Every cost and benefit is a point estimate.** `mag_low` and `mag_high` exist and are empty, and every
-   belief page says so. Filling them is the owner's estimate to make, not a session's.
-4. **The load-bearing cap treats "unargued" as 0.50 and lets it cap.** That is conservative and correct as
-   probability, and with the unargued-row rule it is what holds most beliefs at 0.50. The owner's direction on
-   volume points toward counting contributions from the start; changing the argued rule is still a rule change,
-   with a conformance diff to review, and waits on the comparison above.
+No decisions are open. All six that stood here were resolved in November 2026. Argument-level CBA
+de-duplication and the unparseable `src/core/ai` files: see the sections above. Volume and the load-bearing cap:
+as described under "The rule that keeps being rediscovered". The findings on beliefs 1 and 4 now also sit on the
+premises they bear on (the originals kept). Cost and benefit ranges are filled only where a row's own sentence
+states one (two rows); every other magnitude is a single figure, the pages say so, and a range is added the same
+way once a source gives one.
 
 ### The static site's modules
 
@@ -324,11 +327,15 @@ uniqueness) or a labelled constant when no such page exists yet.
   scorer. `npm run ise:score -- --card 1` prints every page and the belief
   page's scorecard.
 - **Cross-implementation contract:** `tests/unit/lib/ise-pages.test.ts` pins all
-  131 page scores to values transcribed from the Python reference's output. It
-  catches TypeScript drift, but it does not execute the Python, so it cannot
-  catch reference drift — re-run `score_reference.py` by hand and re-transcribe
-  whenever a rule changes. Changing a rule means changing the engine, the
-  reference and those numbers together.
+  131 page scores to values transcribed from the Python reference's output, which
+  catches the TypeScript engine drifting from them. `examples/ise-zoning/check_contract.py`
+  closes the other direction: it runs the reference and compares it with those
+  pinned numbers at all ten decimal places, failing on a value that moved, a page
+  the reference no longer scores, a page pinned that it does not produce, and a
+  typo in the last digit. CI runs it on any change to the engine, the example or
+  the test (`.github/workflows/app-check.yml`), so the three no longer have to be
+  reconciled by hand. Changing a rule still means changing the engine, the
+  reference and those numbers together; the check says so until they agree.
 - **The older process:** `src/lib/conclusion-score.ts`,
   `sql/conclusion_score_process.sql` and `examples/php-score-retrieval/` keep
   the founding workbook's process runnable (one point per listed reason,
