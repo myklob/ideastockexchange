@@ -54,6 +54,9 @@ export interface PropagationResult {
   updatedBeliefIds: number[]
   /** Number of recursive levels traversed */
   depth: number
+  /** Arguments whose impact actually MOVED (beyond rounding noise). Batch
+   *  passes iterate until this reaches zero, settling ordering artifacts. */
+  changedArgumentIds: number[]
 }
 
 // ─── Internal helpers ─────────────────────────────────────────────
@@ -110,6 +113,7 @@ const ARGUMENT_EDGE_SELECT = {
   side: true,
   linkageScore: true,
   importanceScore: true,
+  impactScore: true,
 } as const
 
 interface ArgumentEdge {
@@ -120,6 +124,7 @@ interface ArgumentEdge {
   side: string
   linkageScore: number
   importanceScore: number
+  impactScore: number
 }
 
 /**
@@ -192,6 +197,28 @@ async function siblingUniquenessFor(
 }
 
 /**
+ * Re-derive the quality of every criterion on a belief's page whose quality
+ * is sourced from a dedicated sub-belief ("X is a good measure of Y"): the
+ * recursive part of the criteria layer. totalScore becomes whatever that
+ * sub-debate earns, mapped from its net (−100..+100) onto [0, 1], never a
+ * hand-set constant. Runs before the belief is scored, because evidence
+ * measured by a debated yardstick carries that quality in computeBeliefScores.
+ */
+async function recomputeCriterionScores(beliefId: number): Promise<void> {
+  const rows = await prisma.objectiveCriteria.findMany({
+    where: { beliefId, criterionBeliefId: { not: null } },
+    select: { id: true, totalScore: true, criterionBelief: { select: { positivity: true } } },
+  })
+  for (const row of rows) {
+    if (!row.criterionBelief) continue
+    const derived = deriveImportanceFromBeliefScore(row.criterionBelief.positivity)
+    if (Math.abs(derived - row.totalScore) > SCORE_EVENT_EPSILON) {
+      await prisma.objectiveCriteria.update({ where: { id: row.id }, data: { totalScore: derived } })
+    }
+  }
+}
+
+/**
  * Resolve an argument's effective Importance Score (0–1).
  *
  * When `importanceBeliefId` is set, importance is DERIVED from that belief's
@@ -237,13 +264,13 @@ export async function previewArgumentImpacts(
 
   const truthEdges = await prisma.argument.findMany({
     where: { beliefId },
-    select: { ...ARGUMENT_EDGE_SELECT, impactScore: true },
+    select: ARGUMENT_EDGE_SELECT,
   })
   const importanceEdges = await prisma.argument.findMany({
     where: { importanceBeliefId: beliefId },
-    select: { ...ARGUMENT_EDGE_SELECT, impactScore: true },
+    select: ARGUMENT_EDGE_SELECT,
   })
-  const affected = new Map<number, ArgumentEdge & { impactScore: number }>()
+  const affected = new Map<number, ArgumentEdge>()
   for (const arg of [...truthEdges, ...importanceEdges]) {
     affected.set(arg.id, arg)
   }
@@ -299,7 +326,7 @@ export async function propagateBeliefScores(
   groundingMemo: Map<number, number> = new Map(),
 ): Promise<PropagationResult> {
   if (visited.has(beliefId)) {
-    return { updatedArgumentIds: [], updatedBeliefIds: [], depth }
+    return { updatedArgumentIds: [], updatedBeliefIds: [], depth, changedArgumentIds: [] }
   }
   visited.add(beliefId)
 
@@ -307,9 +334,11 @@ export async function propagateBeliefScores(
     updatedArgumentIds: [],
     updatedBeliefIds: [],
     depth,
+    changedArgumentIds: [],
   }
 
   // ── Step 1: Compute the child belief's current truth score ──────
+  await recomputeCriterionScores(beliefId)
   const childBelief = await fetchBeliefById(beliefId)
   if (!childBelief) return result
 
@@ -365,8 +394,16 @@ export async function propagateBeliefScores(
     affectedArguments.set(arg.id, arg)
   }
 
-  if (affectedArguments.size === 0) {
-    // This belief is not a child of any other belief — propagation stops here.
+  // A belief can also feed another page through a CRITERION edge: it may be
+  // the sub-debate that sources a criterion's quality on some other page.
+  // That page must recompute too (criterion quality, measured evidence, net).
+  const criterionParents = await prisma.objectiveCriteria.findMany({
+    where: { criterionBeliefId: beliefId },
+    select: { beliefId: true },
+  })
+
+  if (affectedArguments.size === 0 && criterionParents.length === 0) {
+    // This belief feeds no other belief — propagation stops here.
     return result
   }
 
@@ -409,8 +446,12 @@ export async function propagateBeliefScores(
     })
 
     result.updatedArgumentIds.push(arg.id)
+    if (Math.abs(newImpactScore - arg.impactScore) > 0.05) {
+      result.changedArgumentIds.push(arg.id)
+    }
     parentBeliefIds.add(arg.parentBeliefId)
   }
+  for (const cp of criterionParents) parentBeliefIds.add(cp.beliefId)
 
   // ── Step 4: Recompute each parent belief's stability score ──────
   // We fetch fresh data for each parent so the updated impactScores are included.
@@ -451,6 +492,7 @@ export async function propagateBeliefScores(
     )
     result.updatedArgumentIds.push(...childResult.updatedArgumentIds)
     result.updatedBeliefIds.push(...childResult.updatedBeliefIds)
+    result.changedArgumentIds.push(...childResult.changedArgumentIds)
     result.depth = Math.max(result.depth, childResult.depth)
   }
 
@@ -485,7 +527,6 @@ export async function propagateAllBeliefScores(): Promise<FullPropagationResult>
     .map((b) => b.id)
     .filter((id) => !usedAsChildSet.has(id))
 
-  const visited = new Set<number>()
   const result: FullPropagationResult = {
     startedFrom: startBeliefIds.length,
     updatedArguments: 0,
@@ -493,23 +534,30 @@ export async function propagateAllBeliefScores(): Promise<FullPropagationResult>
     maxDepth: 0,
   }
 
-  for (const id of startBeliefIds) {
-    if (visited.has(id)) continue
-    const pass = await propagateBeliefScores(id, visited, 0, 'full recompute')
-    result.updatedArguments += pass.updatedArgumentIds.length
-    result.updatedBeliefs += pass.updatedBeliefIds.length
-    result.maxDepth = Math.max(result.maxDepth, pass.depth)
-  }
+  // A single leaf-up sweep can recompute an edge before a sub-debate it
+  // depends on (an importance or criterion sub-belief on another branch) has
+  // itself settled — the visited-set skips the re-entry. Iterate whole sweeps
+  // until no impact moves; each sweep settles at least one more layer.
+  const MAX_PASSES = 4
+  for (let passIndex = 0; passIndex < MAX_PASSES; passIndex++) {
+    const visited = new Set<number>()
+    let changed = 0
+    const sweep = async (id: number) => {
+      if (visited.has(id)) return
+      const pass = await propagateBeliefScores(id, visited, 0, 'full recompute')
+      result.updatedArguments += pass.updatedArgumentIds.length
+      result.updatedBeliefs += pass.updatedBeliefIds.length
+      result.maxDepth = Math.max(result.maxDepth, pass.depth)
+      changed += pass.changedArgumentIds.length
+    }
 
-  // Leaves reach their ancestors through recursion, but a mid-graph belief
-  // whose leaf children carry no arguments of their own can be missed when
-  // every leaf under it was already visited. Sweep any belief not yet visited.
-  for (const { id } of allBeliefIds) {
-    if (visited.has(id)) continue
-    const pass = await propagateBeliefScores(id, visited, 0, 'full recompute')
-    result.updatedArguments += pass.updatedArgumentIds.length
-    result.updatedBeliefs += pass.updatedBeliefIds.length
-    result.maxDepth = Math.max(result.maxDepth, pass.depth)
+    for (const id of startBeliefIds) await sweep(id)
+    // Leaves reach their ancestors through recursion, but a mid-graph belief
+    // whose leaf children carry no arguments of their own can be missed when
+    // every leaf under it was already visited. Sweep any belief not yet visited.
+    for (const { id } of allBeliefIds) await sweep(id)
+
+    if (changed === 0) break
   }
 
   return result
@@ -531,7 +579,7 @@ export async function propagateFromArgumentChange(argumentId: number): Promise<P
   })
 
   if (!arg) {
-    return { updatedArgumentIds: [], updatedBeliefIds: [], depth: 0 }
+    return { updatedArgumentIds: [], updatedBeliefIds: [], depth: 0, changedArgumentIds: [] }
   }
 
   // Propagate from the child belief upward through this argument to all ancestors.
@@ -567,7 +615,7 @@ export async function propagateFromLinkageChange(argumentId: number): Promise<Pr
   })
 
   if (!arg) {
-    return { updatedArgumentIds: [], updatedBeliefIds: [], depth: 0 }
+    return { updatedArgumentIds: [], updatedBeliefIds: [], depth: 0, changedArgumentIds: [] }
   }
 
   // Recompute linkage from the sub-debate and persist it before propagating,

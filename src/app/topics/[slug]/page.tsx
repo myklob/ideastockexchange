@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { fetchTopicBySlug } from '@/features/topics/data/fetch-topics'
 import {
+  boldestClaimTrailsBest,
   getDirectionBand,
   getAbstractionLabel,
   formatSignedScore,
@@ -26,10 +27,12 @@ function StatementLink({ belief }: { belief: TopicBeliefRow }) {
   )
 }
 
+/** Blank until the engine has scored the belief (Rule 6). */
 function ScoreCell({ belief }: { belief: TopicBeliefRow }) {
+  if (belief.score === null) return null
   return (
-    <span className={`font-bold ${belief.positivity >= 0 ? 'text-green-700' : 'text-red-700'}`}>
-      {formatSignedScore(belief.positivity)}
+    <span className={`font-bold ${belief.score >= 0 ? 'text-green-700' : 'text-red-700'}`}>
+      {formatSignedScore(belief.score)}
     </span>
   )
 }
@@ -46,19 +49,8 @@ export default async function TopicPage({ params, searchParams }: TopicPageProps
   const byStrength = sortTopicBeliefs(topic.beliefs, 'strength')
   const byAbstraction = sortTopicBeliefs(topic.beliefs, 'abstraction')
   const masterRows = sortTopicBeliefs(topic.beliefs, masterSort, masterDir)
-
-  // |positivity| rather than the signed value: on a negative-direction topic
-  // the strongest-supported claim is the most negative one. Only meaningful
-  // when magnitude actually varies — with all claims equally bold there is
-  // no "boldest claim" to point at.
-  const strengths = topic.beliefs.map(b => b.claimStrength)
-  const maxStrength = Math.max(...strengths)
-  const boldestBestSupport = Math.max(
-    ...topic.beliefs.filter(b => b.claimStrength === maxStrength).map(b => Math.abs(b.positivity)),
-  )
-  const boldestNotBest =
-    maxStrength > Math.min(...strengths) &&
-    boldestBestSupport < Math.max(...topic.beliefs.map(b => Math.abs(b.positivity)))
+  const boldestNotBest = boldestClaimTrailsBest(topic.beliefs)
+  const unscoredCount = topic.beliefs.filter(b => b.score === null).length
 
   return (
     <div className="min-h-screen bg-white">
@@ -118,11 +110,19 @@ export default async function TopicPage({ params, searchParams }: TopicPageProps
             )}
           </div>
           <p className="text-xs text-[var(--muted-foreground)] mt-3">
-            One page for this topic: every belief below is a coordinate on three dimensions —{' '}
-            <strong>direction</strong> (negative ↔ positive), <strong>magnitude</strong> (weak ↔
-            extreme phrasing), and <strong>abstraction</strong> (general ↔ specific). Scores are
-            engine-computed from the arguments and evidence on each belief&apos;s own page; when a
-            number looks wrong, the fix is a better argument, not an edit.
+            One page for this topic: every belief below is a coordinate on three dimensions of its
+            wording, <strong>direction</strong> (negative ↔ positive), <strong>claim
+            strength</strong> (modest ↔ total), and <strong>abstraction</strong> (general ↔
+            specific). The <strong>score</strong> is a different thing: how well the claim is
+            supported, computed by the engine from the arguments and evidence on the belief&apos;s
+            own page (+100 fully supported, −100 fully refuted). When a number looks wrong, the fix
+            is a better argument, not an edit.
+            {unscoredCount > 0 && (
+              <>
+                {' '}A score cell stays blank until its belief has an argument or a piece of
+                evidence ({unscoredCount} of {topic.beliefs.length} are blank now).
+              </>
+            )}
           </p>
         </header>
 
@@ -156,7 +156,7 @@ export default async function TopicPage({ params, searchParams }: TopicPageProps
                   </thead>
                   <tbody>
                     {byDirection.map(belief => {
-                      const band = getDirectionBand(belief.positivity)
+                      const band = getDirectionBand(belief.direction)
                       return (
                         <tr key={belief.id} className="hover:bg-gray-50">
                           <td className={`px-4 py-2 border-b font-medium whitespace-nowrap ${band.className}`}>
@@ -279,7 +279,7 @@ export default async function TopicPage({ params, searchParams }: TopicPageProps
                     <option value="score">Score (best-supported first)</option>
                     <option value="grounding">Evidence grounding</option>
                     <option value="direction">Direction (negative → positive)</option>
-                    <option value="magnitude">Magnitude (weak → extreme)</option>
+                    <option value="strength">Claim strength (modest → total)</option>
                     <option value="abstraction">Abstraction (general → specific)</option>
                   </select>
                 </label>
@@ -312,7 +312,7 @@ export default async function TopicPage({ params, searchParams }: TopicPageProps
                   </thead>
                   <tbody>
                     {masterRows.map(belief => {
-                      const direction = getDirectionBand(belief.positivity)
+                      const direction = getDirectionBand(belief.direction)
                       const strength = getStrengthBand(belief.claimStrength)
                       const grounding = getGroundingBand(belief.groundingScore)
                       return (

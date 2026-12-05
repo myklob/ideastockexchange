@@ -150,6 +150,21 @@ export function xpForLevel(level: number): number {
   return Math.ceil(5 * Math.pow(1.5, Math.max(0, level - 1)));
 }
 
+/** Add XP and roll over every level it pays for; one upgrade point per level. */
+export function gainXp(
+  level: number,
+  xp: number,
+  gained: number,
+): { level: number; xp: number; levelsGained: number } {
+  let nextLevel = level;
+  let nextXp = xp + Math.max(0, gained);
+  while (nextXp >= xpForLevel(nextLevel)) {
+    nextXp -= xpForLevel(nextLevel);
+    nextLevel += 1;
+  }
+  return { level: nextLevel, xp: nextXp, levelsGained: nextLevel - level };
+}
+
 function clamp(value: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, value));
 }

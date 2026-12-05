@@ -4,6 +4,7 @@ import {
   applyTankRanks,
   emptyRanks,
   xpForLevel,
+  gainXp,
   deriveSpecificity,
   MAX_RANK,
 } from '../../../src/lib/arena-tank'
@@ -22,6 +23,9 @@ const baseInput = (): BeliefUnitInput => ({
   upstreamSupportCount: 0,
   mediaCount: 0,
   criteriaCount: 0,
+  contributorCount: 0,
+  dailyContributorCount: 0,
+  supportChangerCount: 0,
 })
 
 describe('computeTankBaseStats', () => {
@@ -119,5 +123,20 @@ describe('xpForLevel', () => {
 
   it('starts at 5 XP for the first level-up', () => {
     expect(xpForLevel(1)).toBe(5)
+  })
+})
+
+describe('gainXp', () => {
+  it('keeps XP below the bar without levelling', () => {
+    expect(gainXp(1, 0, 4)).toEqual({ level: 1, xp: 4, levelsGained: 0 })
+  })
+
+  it('rolls one kill over several levels and carries the remainder', () => {
+    // L1->2 costs 5, L2->3 costs 8: 14 XP buys two levels with 1 left over.
+    expect(gainXp(1, 0, 14)).toEqual({ level: 3, xp: 1, levelsGained: 2 })
+  })
+
+  it('ignores negative gains', () => {
+    expect(gainXp(2, 3, -10)).toEqual({ level: 2, xp: 3, levelsGained: 0 })
   })
 })

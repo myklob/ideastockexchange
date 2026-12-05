@@ -2,9 +2,12 @@
  * Seed the topic hubs (One Page Per Topic): the four worked examples from the
  * vision doc, two parent topics for the topic-level abstraction ladder, one
  * belief shared across topics, and one equivalency edge so the Grouped
- * Duplicates section renders. Scores are illustrative placeholders on beliefs
- * with no argument tree; the engine pass (seed-propagate) only rewrites
- * beliefs that have arguments, so these coordinates survive the full chain.
+ * Duplicates section renders.
+ *
+ * Structure only: each belief's three coordinates (stance, claimStrength,
+ * specificity) are properties of its wording. No score is seeded. These
+ * beliefs have no arguments or evidence yet, so their topic-page score cells
+ * stay blank until somebody argues them (Rule 6).
  */
 import { prisma } from '../src/lib/prisma'
 
@@ -13,7 +16,8 @@ interface BeliefSeed {
   statement: string
   category: string
   subcategory?: string
-  positivity: number
+  /** Direction on the topic spectrum, -100..+100. */
+  stance: number
   claimStrength: number
   specificity: number
 }
@@ -39,7 +43,7 @@ const TOPICS: TopicSeed[] = [
         statement: 'Social media destroys mental health',
         category: 'Technology',
         subcategory: 'Social Media',
-        positivity: -75,
+        stance: -75,
         claimStrength: 0.8,
         specificity: 0.3,
       },
@@ -48,7 +52,7 @@ const TOPICS: TopicSeed[] = [
         statement: 'Social media has significant downsides',
         category: 'Technology',
         subcategory: 'Social Media',
-        positivity: -45,
+        stance: -45,
         claimStrength: 0.5,
         specificity: 0.3,
       },
@@ -57,7 +61,7 @@ const TOPICS: TopicSeed[] = [
         statement: 'Social media has both benefits and costs',
         category: 'Technology',
         subcategory: 'Social Media',
-        positivity: 0,
+        stance: 0,
         claimStrength: 0.2,
         specificity: 0.3,
       },
@@ -66,7 +70,7 @@ const TOPICS: TopicSeed[] = [
         statement: 'Social media enables valuable connections',
         category: 'Technology',
         subcategory: 'Social Media',
-        positivity: 38,
+        stance: 38,
         claimStrength: 0.5,
         specificity: 0.4,
       },
@@ -75,7 +79,7 @@ const TOPICS: TopicSeed[] = [
         statement: 'Social media is essential for modern democracy',
         category: 'Technology',
         subcategory: 'Social Media',
-        positivity: 72,
+        stance: 72,
         claimStrength: 1.0,
         specificity: 0.35,
       },
@@ -86,14 +90,14 @@ const TOPICS: TopicSeed[] = [
     title: 'Electric Cars and Climate Change',
     question: 'How much do electric cars help the climate?',
     description:
-      'Same topic, bolder phrasing: magnitude measures a claim’s structural reach, and the boldest claim doesn’t automatically score highest.',
+      'Same topic, bolder phrasing: claim strength measures a claim’s structural reach, and the boldest claim doesn’t automatically score highest.',
     beliefs: [
       {
         slug: 'electric-cars-some-environmental-benefits',
         statement: 'Electric cars have some environmental benefits',
         category: 'Environment',
         subcategory: 'Transportation',
-        positivity: 42,
+        stance: 42,
         claimStrength: 0.2,
         specificity: 0.35,
       },
@@ -102,7 +106,7 @@ const TOPICS: TopicSeed[] = [
         statement: 'Electric cars significantly reduce emissions',
         category: 'Environment',
         subcategory: 'Transportation',
-        positivity: 68,
+        stance: 68,
         claimStrength: 0.5,
         specificity: 0.4,
       },
@@ -111,7 +115,7 @@ const TOPICS: TopicSeed[] = [
         statement: 'Electric cars are essential for solving climate change',
         category: 'Environment',
         subcategory: 'Transportation',
-        positivity: 35,
+        stance: 35,
         claimStrength: 1.0,
         specificity: 0.4,
       },
@@ -129,7 +133,7 @@ const TOPICS: TopicSeed[] = [
         statement: 'Strong democratic institutions benefit society',
         category: 'Politics',
         subcategory: 'Government Reform',
-        positivity: 78,
+        stance: 78,
         claimStrength: 0.5,
         specificity: 0.05,
       },
@@ -138,7 +142,7 @@ const TOPICS: TopicSeed[] = [
         statement: 'Term limits improve democratic institutions',
         category: 'Politics',
         subcategory: 'Government Reform',
-        positivity: 45,
+        stance: 45,
         claimStrength: 0.5,
         specificity: 0.35,
       },
@@ -147,7 +151,7 @@ const TOPICS: TopicSeed[] = [
         statement: 'Congressional term limits would reduce corruption',
         category: 'Politics',
         subcategory: 'Government Reform',
-        positivity: 32,
+        stance: 32,
         claimStrength: 0.5,
         specificity: 0.6,
       },
@@ -156,7 +160,7 @@ const TOPICS: TopicSeed[] = [
         statement: '12-year term limits for Congress would reduce lobbying influence',
         category: 'Politics',
         subcategory: 'Government Reform',
-        positivity: 18,
+        stance: 18,
         claimStrength: 0.5,
         specificity: 0.9,
       },
@@ -167,14 +171,14 @@ const TOPICS: TopicSeed[] = [
     title: "Trump's Intelligence",
     question: 'How intelligent is Donald Trump?',
     description:
-      'Combined navigation: statements about the same attribute of the same entity merge onto one page, sorted by magnitude and scored by evidence quality.',
+      'Combined navigation: statements about the same attribute of the same entity merge onto one page, sorted by claim strength and scored by evidence quality.',
     beliefs: [
       {
         slug: 'politicians-arent-very-smart',
         statement: "Politicians aren't very smart",
         category: 'Politics',
         subcategory: 'Political Leadership',
-        positivity: -25,
+        stance: -25,
         claimStrength: 0.5,
         specificity: 0.1,
       },
@@ -183,7 +187,7 @@ const TOPICS: TopicSeed[] = [
         statement: "Trump isn't very smart",
         category: 'Politics',
         subcategory: 'Political Leadership',
-        positivity: -30,
+        stance: -30,
         claimStrength: 0.5,
         specificity: 0.6,
       },
@@ -192,7 +196,7 @@ const TOPICS: TopicSeed[] = [
         statement: 'Trump is extremely stupid',
         category: 'Politics',
         subcategory: 'Political Leadership',
-        positivity: -45,
+        stance: -45,
         claimStrength: 0.8,
         specificity: 0.65,
       },
@@ -201,7 +205,7 @@ const TOPICS: TopicSeed[] = [
         statement: 'Trump is the dumbest president ever',
         category: 'Politics',
         subcategory: 'Political Leadership',
-        positivity: -52,
+        stance: -52,
         claimStrength: 1.0,
         specificity: 0.9,
       },
@@ -264,17 +268,20 @@ async function main() {
     topicIdBySlug.set(topicSeed.slug, topic.id)
 
     for (const beliefSeed of topicSeed.beliefs) {
-      // Placeholder coordinates only on create: once a belief exists, the
-      // engine (or a richer seed) owns its scores.
+      // Unscored, positivity holds editorial valence (see hasScoredContent in
+      // src/lib/propagate-belief-scores.ts), which is the same placement as
+      // stance; it is set only on create so a re-run never overwrites an
+      // engine score. Stance is editorial and refreshed every run.
       const belief = await prisma.belief.upsert({
         where: { slug: beliefSeed.slug },
-        update: {},
+        update: { stance: beliefSeed.stance },
         create: {
           slug: beliefSeed.slug,
           statement: beliefSeed.statement,
           category: beliefSeed.category,
           subcategory: beliefSeed.subcategory ?? null,
-          positivity: beliefSeed.positivity,
+          stance: beliefSeed.stance,
+          positivity: beliefSeed.stance,
           claimStrength: beliefSeed.claimStrength,
           specificity: beliefSeed.specificity,
         },
@@ -318,7 +325,7 @@ async function main() {
   }
 
   // "Trump is extremely stupid" and "Trump is the dumbest president ever" are
-  // magnitude variants of the same underlying claim — the Grouped Duplicates
+  // claim-strength variants of the same underlying claim — the Grouped Duplicates
   // demo on the trump-capability page.
   const fromId = beliefIdBySlug.get('trump-is-extremely-stupid')
   const toId = beliefIdBySlug.get('trump-dumbest-president-ever')
