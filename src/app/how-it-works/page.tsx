@@ -45,7 +45,7 @@ async function liveExample(): Promise<LiveExample | null> {
       slug: belief.slug,
       statement: belief.statement,
       net: belief.positivity,
-      topClaim: top.claim ?? top.belief.statement,
+      topClaim: top.belief.statement,
       topImpact: top.impactScore,
     }
   } catch {
