@@ -50,6 +50,11 @@ into a Standing column plus a readout of how many points rest on unestablished s
 Rows with no status are counted in full by the engine, so they carry the largest exposure —
 that is deliberate, not a bug to "fix" by defaulting them to verified.
 
+The Argument Trees render one table per side (`ArgumentTreesSection`): agree left and disagree right only
+at 1200px and up, where the pair breaks out of the 960px column so each side gets the ~540px its seven
+columns need, stacked below that, and as one labelled card per row on phones. An argument cell shows the
+linked belief's `statement`, never `Argument.claim`, the legacy 2-6 word label Rule 3 now forbids.
+
 Decision Leverage (`DecisionLeverageSection`, section 1c, right after the argument trees)
 ranks the belief's argument edges by the conclusion score still at stake on each one:
 `src/core/scoring/decision-leverage.ts` is the pure engine,

@@ -17,9 +17,11 @@ export function SiteHeader() {
   const path = usePathname() ?? '/'
 
   return (
-    <header className="border-b border-[var(--border)] bg-[var(--background)] sticky top-0 z-50">
-      <div className="max-w-[var(--container-max)] mx-auto px-4 sm:px-6 flex items-center gap-6 h-14">
-        <Link href="/" className="flex items-center gap-2.5 no-underline shrink-0">
+    // On phones the links get a full-width row of their own under the logo, and the header scrolls
+    // away with the page rather than pinning two rows over a small screen.
+    <header className="border-b border-[var(--border)] bg-[var(--background)] md:sticky md:top-0 z-50">
+      <div className="max-w-[var(--container-max)] mx-auto px-4 sm:px-6 flex flex-wrap md:flex-nowrap items-center gap-x-6">
+        <Link href="/" className="flex items-center gap-2.5 no-underline shrink-0 h-14">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/ise-logo-mark.svg" alt="" aria-hidden="true" width={28} height={28} className="rounded-md" />
           <span className="font-bold text-base text-[var(--foreground)] tracking-tight whitespace-nowrap">
@@ -27,7 +29,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav aria-label="Site" className="flex gap-1 flex-1 min-w-0 overflow-x-auto">
+        <nav aria-label="Site" className="flex gap-1 flex-1 min-w-0 overflow-x-auto max-md:basis-full max-md:-mx-4 max-md:px-2 max-md:border-t max-md:border-[var(--border)]">
           {NAV.map((n) => {
             const active = n.href === '/' ? path === '/' : path.startsWith(n.href)
             return (
