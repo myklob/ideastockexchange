@@ -686,52 +686,6 @@ export default function Home() {
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-[var(--border)] mt-24">
-        <div className="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div>
-              <h3 className="font-bold mb-4">Idea Stock Exchange</h3>
-              <p className="text-sm text-[var(--muted-foreground)]">
-                Computational Epistemology Platform. Making confidence inspectable.
-              </p>
-            </div>
-            <div>
-              <h3 className="font-bold mb-4">Resources</h3>
-              <ul className="space-y-2 text-sm">
-                <li><Link href="/problems" className="text-[var(--muted-foreground)] hover:text-[var(--accent)]">The Problem</Link></li>
-                <li><Link href="/solutions" className="text-[var(--muted-foreground)] hover:text-[var(--accent)]">Solutions</Link></li>
-                <li><Link href="/contribute" className="text-[var(--muted-foreground)] hover:text-[var(--accent)]">Contribute</Link></li>
-                <li><Link href="/leverage" className="text-[var(--muted-foreground)] hover:text-[var(--accent)]">Work Queue</Link></li>
-                <li><Link href="/search" className="text-[var(--muted-foreground)] hover:text-[var(--accent)]">Search</Link></li>
-                <li><Link href="/how-it-works" className="text-[var(--muted-foreground)] hover:text-[var(--accent)]">How It Works</Link></li>
-                <li><Link href="/demo" className="text-[var(--muted-foreground)] hover:text-[var(--accent)]">Live Demo: Chat to Belief Page</Link></li>
-                <li><Link href="/protocol" className="text-[var(--muted-foreground)] hover:text-[var(--accent)]">Schlicht Protocol</Link></li>
-                <li><Link href="/product-reviews" className="text-[var(--muted-foreground)] hover:text-[var(--accent)]">Product Reviews</Link></li>
-                <li><Link href="/cba" className="text-[var(--muted-foreground)] hover:text-[var(--accent)]">Cost-Benefit Analysis</Link></li>
-                                <li><Link href="/markets" className="text-[var(--muted-foreground)] hover:text-[var(--accent)]">Prediction Markets</Link></li>
-                <li><Link href="/prediction-markets-comparison" className="text-[var(--muted-foreground)] hover:text-[var(--accent)]">Idea Stock Exchange vs Polymarket</Link></li>
-                <li><Link href="/faq" className="text-[var(--muted-foreground)] hover:text-[var(--accent)]">FAQ &amp; Criticisms</Link></li>
-                <li><a href="https://github.com/myklob/ideastockexchange/wiki" className="text-[var(--muted-foreground)] hover:text-[var(--accent)]" target="_blank" rel="noopener noreferrer">Framework Wiki</a></li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-bold mb-4">Framework</h3>
-              <ul className="space-y-2 text-sm">
-                <li><Link href="/algorithms/truth-scores" className="text-[var(--muted-foreground)] hover:text-[var(--accent)]">Truth</Link></li>
-                <li><a href="https://github.com/myklob/ideastockexchange/wiki" className="text-[var(--muted-foreground)] hover:text-[var(--accent)]" target="_blank" rel="noopener noreferrer">Interests</a></li>
-                <li><Link href="/algorithms/evidence-scores" className="text-[var(--muted-foreground)] hover:text-[var(--accent)]">Evidence</Link></li>
-                <li><Link href="/algorithms/assumptions" className="text-[var(--muted-foreground)] hover:text-[var(--accent)]">Assumptions</Link></li>
-                <li><Link href="/algorithms/strong-to-weak" className="text-[var(--muted-foreground)] hover:text-[var(--accent)]">Strong-to-Weak Spectrum</Link></li>
-                <li><Link href="/algorithms" className="text-[var(--muted-foreground)] hover:text-[var(--accent)]">All Scoring Algorithms</Link></li>
-              </ul>
-            </div>
-          </div>
-          <div className="mt-8 pt-8 border-t border-[var(--border)] text-center text-sm text-[var(--muted-foreground)]">
-            <p>No ideological ownership. Good ideas win by surviving reality.</p>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
