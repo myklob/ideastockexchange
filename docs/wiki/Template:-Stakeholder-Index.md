@@ -83,8 +83,8 @@ Ranked by how many beliefs list one of the group's needs, then by how many needs
 
 | # | Group | Kind | Beliefs | Needs | Best argued need (highest Validity) |
 |---|---|---|---|---|---|
-| 1 | [[Group name]](#g-group-one)<br>[one line: who they are] | [e.g. residents, officials, a trade, an agency] | [N] | [N] | [need, as who needs what] ([Score]) |
-| 2 | [[Group name]](#g-group-two)<br>[one line] | [kind] | [N] | [N] | [need] ([Score]) |
+| 1 | [Group name](#g-group-one)<br>[one line: who they are] | [e.g. residents, officials, a trade, an agency] | [N] | [N] | [need, as who needs what] ([Score]) |
+| 2 | [Group name](#g-group-two)<br>[one line] | [kind] | [N] | [N] | [need] ([Score]) |
 | 3 | [Group name]<br>[one line] | [kind] | [N] | [N] | [need] ([Score]) |
 
 Kind is a label for finding a group, never a ranking. A government and a household with the same stake sit where their stake puts them.
