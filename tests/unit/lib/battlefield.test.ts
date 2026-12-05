@@ -9,6 +9,9 @@ import { describe, it, expect } from 'vitest'
 import {
   computeBeliefUnitStats,
   computePlayerStats,
+  summarizeEdgeVotes,
+  summarizePlayerVotes,
+  DAY_MS,
   type BeliefUnitInput,
   type PlayerCharacterInput,
 } from '../../../src/lib/battlefield'
@@ -26,6 +29,9 @@ const baseUnit = (): BeliefUnitInput => ({
   upstreamSupportCount: 0,
   mediaCount: 0,
   criteriaCount: 0,
+  contributorCount: 0,
+  dailyContributorCount: 0,
+  supportChangerCount: 0,
 })
 
 const basePlayer = (): PlayerCharacterInput => ({
@@ -65,9 +71,12 @@ describe('computeBeliefUnitStats', () => {
       mediaCount: 100,
       criteriaCount: 100,
       positivity: 100,
+      contributorCount: 10_000,
+      dailyContributorCount: 5_000,
+      supportChangerCount: 5_000,
     }
     const stats = computeBeliefUnitStats(huge)
-    for (const key of ['hp', 'attack', 'defense', 'speed', 'aoe', 'overall'] as const) {
+    for (const key of ['hp', 'strength', 'attack', 'defense', 'speed', 'aoe', 'overall'] as const) {
       expect(stats[key]).toBeGreaterThanOrEqual(0)
       expect(stats[key]).toBeLessThanOrEqual(100)
     }
@@ -119,6 +128,115 @@ describe('computeBeliefUnitStats', () => {
   it('a belief with many downstream dependencies is classified Beacon', () => {
     const stats = computeBeliefUnitStats({ ...baseUnit(), downstreamCount: 9 })
     expect(stats.unitClass).toBe('Beacon')
+  })
+
+  it('strength maps the belief score from -100..+100 onto 0..100', () => {
+    expect(computeBeliefUnitStats({ ...baseUnit(), positivity: -100 }).strength).toBe(0)
+    expect(computeBeliefUnitStats({ ...baseUnit(), positivity: 0 }).strength).toBe(50)
+    expect(computeBeliefUnitStats({ ...baseUnit(), positivity: 60 }).strength).toBe(80)
+    expect(computeBeliefUnitStats({ ...baseUnit(), positivity: 100 }).strength).toBe(100)
+  })
+
+  it('a higher-scoring belief has more overall power, all else equal', () => {
+    const weak = computeBeliefUnitStats({ ...baseUnit(), positivity: -50 })
+    const strong = computeBeliefUnitStats({ ...baseUnit(), positivity: 50 })
+    expect(strong.overall).toBeGreaterThan(weak.overall)
+  })
+
+  it('speed rises with contributors, and faster with contributors active today', () => {
+    const none = computeBeliefUnitStats({ ...baseUnit(), argumentCount: 4 })
+    const allTime = computeBeliefUnitStats({ ...baseUnit(), argumentCount: 4, contributorCount: 8 })
+    const today = computeBeliefUnitStats({
+      ...baseUnit(),
+      argumentCount: 4,
+      contributorCount: 8,
+      dailyContributorCount: 5,
+    })
+    expect(allTime.speed).toBeGreaterThan(none.speed)
+    expect(today.speed).toBeGreaterThan(allTime.speed)
+  })
+
+  it('defense rises with the number of people who changed their level of support', () => {
+    const base = { ...baseUnit(), argumentCount: 3, agreeArgumentCount: 3 }
+    const steady = computeBeliefUnitStats(base)
+    const reconsidered = computeBeliefUnitStats({ ...base, supportChangerCount: 4 })
+    expect(reconsidered.defense).toBeGreaterThan(steady.defense)
+  })
+
+  it('a belief whose only activity is people changing their support has left Recruit', () => {
+    const stats = computeBeliefUnitStats({ ...baseUnit(), supportChangerCount: 4 })
+    expect(stats.unitClass).not.toBe('Recruit')
+  })
+})
+
+describe('summarizeEdgeVotes', () => {
+  const now = new Date('2026-11-28T12:00:00Z')
+  const at = (msAgo: number) => new Date(now.getTime() - msAgo)
+
+  it('counts distinct users per belief, not votes', () => {
+    const summary = summarizeEdgeVotes(
+      [
+        { beliefId: 1, userId: 'a', createdAt: at(DAY_MS * 3), updatedAt: at(DAY_MS * 3) },
+        { beliefId: 1, userId: 'a', createdAt: at(DAY_MS * 3), updatedAt: at(DAY_MS * 3) },
+        { beliefId: 1, userId: 'b', createdAt: at(DAY_MS * 3), updatedAt: at(DAY_MS * 3) },
+        { beliefId: 2, userId: 'a', createdAt: at(DAY_MS * 3), updatedAt: at(DAY_MS * 3) },
+      ],
+      now,
+    )
+    expect(summary.get(1)?.contributorCount).toBe(2)
+    expect(summary.get(2)?.contributorCount).toBe(1)
+    expect(summary.has(3)).toBe(false)
+  })
+
+  it('counts a contributor as daily when a vote was cast or revised in the last 24 hours', () => {
+    const summary = summarizeEdgeVotes(
+      [
+        { beliefId: 1, userId: 'old', createdAt: at(DAY_MS * 5), updatedAt: at(DAY_MS * 5) },
+        { beliefId: 1, userId: 'new', createdAt: at(1000 * 60), updatedAt: at(1000 * 60) },
+        { beliefId: 1, userId: 'revised', createdAt: at(DAY_MS * 5), updatedAt: at(1000 * 60) },
+      ],
+      now,
+    )
+    expect(summary.get(1)?.dailyContributorCount).toBe(2)
+  })
+
+  it('counts a support changer only when a vote was written again after it was cast', () => {
+    const cast = at(DAY_MS * 2)
+    const summary = summarizeEdgeVotes(
+      [
+        { beliefId: 1, userId: 'insert-jitter', createdAt: cast, updatedAt: new Date(cast.getTime() + 5) },
+        { beliefId: 1, userId: 'changed', createdAt: cast, updatedAt: at(DAY_MS) },
+      ],
+      now,
+    )
+    expect(summary.get(1)?.supportChangerCount).toBe(1)
+  })
+})
+
+describe('summarizePlayerVotes', () => {
+  const t = new Date('2026-11-01T00:00:00Z')
+  const later = new Date('2026-11-02T00:00:00Z')
+
+  it('returns zeros for a player with no votes', () => {
+    const s = summarizePlayerVotes([])
+    expect(s.linkageVoteCount).toBe(0)
+    expect(s.avgLinkageScore).toBe(0)
+    expect(s.changedVoteCount).toBe(0)
+  })
+
+  it('reads direction when recorded and the score when not', () => {
+    const s = summarizePlayerVotes([
+      { argumentId: 1, score: 0.2, direction: 'positive', createdAt: t, updatedAt: t },
+      { argumentId: 2, score: 0.8, direction: null, createdAt: t, updatedAt: t },
+      { argumentId: 3, score: 0.1, direction: null, createdAt: t, updatedAt: later },
+      { argumentId: 3, score: 0.9, direction: 'negative', createdAt: t, updatedAt: t },
+    ])
+    expect(s.linkageVoteCount).toBe(4)
+    expect(s.distinctArgumentsVoted).toBe(3)
+    expect(s.agreeVotes).toBe(2)
+    expect(s.disagreeVotes).toBe(2)
+    expect(s.changedVoteCount).toBe(1)
+    expect(s.avgLinkageScore).toBeCloseTo(0.5)
   })
 })
 

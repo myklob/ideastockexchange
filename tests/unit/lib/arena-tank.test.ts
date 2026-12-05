@@ -22,6 +22,9 @@ const baseInput = (): BeliefUnitInput => ({
   upstreamSupportCount: 0,
   mediaCount: 0,
   criteriaCount: 0,
+  contributorCount: 0,
+  dailyContributorCount: 0,
+  supportChangerCount: 0,
 })
 
 describe('computeTankBaseStats', () => {
