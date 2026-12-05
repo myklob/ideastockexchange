@@ -1,10 +1,6 @@
 import Link from 'next/link'
-import { prisma } from '@/lib/prisma'
-import {
-  computeBeliefUnitStats,
-  type BeliefUnitInput,
-  type BeliefUnitStats,
-} from '@/lib/battlefield'
+import { computeBeliefUnitStats, type BeliefUnitStats } from '@/lib/battlefield'
+import { fetchBeliefUnitRecords } from '@/lib/battlefield-data'
 
 export const dynamic = 'force-dynamic'
 
@@ -25,55 +21,16 @@ interface Battle {
 }
 
 async function fetchUnits(): Promise<UnitRow[]> {
-  const beliefs = await prisma.belief.findMany({
-    select: {
-      id: true,
-      slug: true,
-      statement: true,
-      category: true,
-      subcategory: true,
-      positivity: true,
-      stabilityScore: true,
-      claimStrength: true,
-      arguments: { select: { side: true } },
-      evidence: { select: { id: true } },
-      legalEntries: { select: { side: true } },
-      mediaResources: { select: { id: true } },
-      objectiveCriteria: { select: { id: true } },
-      downstreamMappings: { select: { id: true } },
-      upstreamMappings: { select: { side: true } },
-    },
-  })
-
-  return beliefs.map(b => {
-    const agree = b.arguments.filter(a => a.side === 'agree').length
-    const disagree = b.arguments.filter(a => a.side === 'disagree').length
-    const supportingLaws = b.legalEntries.filter(l => l.side === 'supporting').length
-    const upstreamSupport = b.upstreamMappings.filter(m => m.side === 'support').length
-    const input: BeliefUnitInput = {
-      positivity: b.positivity,
-      stabilityScore: b.stabilityScore,
-      claimStrength: b.claimStrength,
-      argumentCount: b.arguments.length,
-      agreeArgumentCount: agree,
-      disagreeArgumentCount: disagree,
-      evidenceCount: b.evidence.length,
-      supportingLawsCount: supportingLaws,
-      downstreamCount: b.downstreamMappings.length,
-      upstreamSupportCount: upstreamSupport,
-      mediaCount: b.mediaResources.length,
-      criteriaCount: b.objectiveCriteria.length,
-    }
-    return {
-      id: b.id,
-      slug: b.slug,
-      name: b.statement,
-      category: b.category,
-      subcategory: b.subcategory,
-      positivity: b.positivity,
-      stats: computeBeliefUnitStats(input),
-    }
-  })
+  const records = await fetchBeliefUnitRecords()
+  return records.map(r => ({
+    id: r.id,
+    slug: r.slug,
+    name: r.statement,
+    category: r.category,
+    subcategory: r.subcategory,
+    positivity: r.positivity,
+    stats: computeBeliefUnitStats(r.input),
+  }))
 }
 
 /**
@@ -201,6 +158,7 @@ function FighterCard({
       </div>
       <div className="space-y-1">
         <StatBar label="HP" value={unit.stats.hp} side={side} />
+        <StatBar label="STR" value={unit.stats.strength} side={side} />
         <StatBar label="ATK" value={unit.stats.attack} side={side} />
         <StatBar label="DEF" value={unit.stats.defense} side={side} />
         <StatBar label="SPD" value={unit.stats.speed} side={side} />
@@ -279,8 +237,15 @@ export default async function BattlefieldPage() {
           Each topic is an arena. Beliefs from the same topic with opposite
           stances fight head-to-head &mdash; e.g. &ldquo;Trump is a genius&rdquo;
           vs &ldquo;Trump is a moron.&rdquo; Stats come from the argument
-          ledger; the higher overall power wins the round. Want to play it as
-          a real game?{' '}
+          ledger: strength is the belief&apos;s score, speed counts the people
+          voting on its reasons (today and all-time), and defense grows with
+          every person who has reconsidered and changed their level of
+          support. The higher overall power wins the round. The same
+          numbers feed{' '}
+          <Link href="/api/battlefield/units" className="underline">
+            /api/battlefield/units
+          </Link>{' '}
+          for any game engine. Want to play it as a real game?{' '}
           <Link href="/arena" className="font-medium underline">
             Enter the Arena &rarr;
           </Link>{' '}
