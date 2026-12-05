@@ -769,8 +769,8 @@ export interface MediaItem {
   qualityScore: number
   /** Linkage Score (0-1): how central the linked belief is to this media's core argument. */
   linkageScore: number
-  /** Impact Score (0-1): how much this media moves the needle on the linked belief. */
-  impactScore: number
+  /** Impact Score (0-1): how much this media moves the needle on the linked belief. Null until scored. */
+  impactScore: number | null
   /** Estimated audience size (copies sold, box office, streams, citations). */
   reach: number
   /** Directness of Advocacy (0-100): how explicitly the media argues for its beliefs. */

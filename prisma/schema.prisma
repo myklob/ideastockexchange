@@ -1402,7 +1402,9 @@ model MediaResource {
   linkageScore Float @default(0.5)
 
   /// Impact Score (0-1): how much this media moves the needle on the linked belief.
-  impactScore Float @default(0.5)
+  /// Null until scored, so an unscored work renders blank rather than as a
+  /// default posing as a computed number (Rule 6).
+  impactScore Float?
 
   /// Reach: estimated audience size (copies sold, box office, streams, citations).
   reach Int @default(0)

@@ -30,6 +30,12 @@ const SCORE_RANKED_BY_ID = [
   { id: 'asc' as const },
 ]
 
+/** Media rows rank by their impact on this belief; unscored works sink. */
+const MEDIA_IMPACT_RANKED = [
+  { impactScore: { sort: 'desc' as const, nulls: 'last' as const } },
+  { id: 'asc' as const },
+]
+
 /** Cost/benefit rows rank by Expected Value = Magnitude × Likelihood. */
 const EXPECTED_VALUE_RANKED = [
   { expectedValue: { sort: 'desc' as const, nulls: 'last' as const } },
@@ -124,7 +130,7 @@ const BELIEF_INCLUDE = {
         orderBy: { impactScore: 'desc' as const },
       },
     },
-    orderBy: { impactScore: 'desc' as const },
+    orderBy: MEDIA_IMPACT_RANKED,
   },
   legalEntries: { orderBy: SCORE_RANKED_BY_ID },
   upstreamMappings: {
