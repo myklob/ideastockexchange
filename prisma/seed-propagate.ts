@@ -8,9 +8,15 @@
  * dev database starts with live scores, not bracketed illustrations.
  */
 import { propagateAllBeliefScores } from '../src/lib/propagate-belief-scores'
+import { recomputeLeafScores } from '../src/lib/recompute-leaf-scores'
 import { prisma } from '../src/lib/prisma'
 
 async function main() {
+  const leaf = await recomputeLeafScores()
+  console.log(
+    `Leaf pass complete: ${leaf.evidenceUpdated} evidence EVS and ` +
+      `${leaf.criteriaUpdated} objective-criteria totals rewritten from their formulas.`,
+  )
   const result = await propagateAllBeliefScores()
   console.log(
     `Engine pass complete: ${result.updatedArguments} argument edges and ` +
