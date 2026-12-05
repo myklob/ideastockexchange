@@ -139,9 +139,9 @@ function ConfirmedFallacyNotes({ notes }: { notes: ConfirmedFallacyNote[] | unde
   )
 }
 
-/** The argument cell: claim label, inline famous quote (italic), then ~Author link. */
+// Rule 3: the cell is the proposition that heads the argument's own page, never the short `claim` label.
 function ArgumentCell({ arg }: { arg: ArgumentWithBelief }) {
-  const label = arg.claim ?? arg.belief.statement
+  const label = arg.belief.statement
   return (
     <>
       <Link href={`/beliefs/${arg.belief.slug}`} className="text-[var(--accent)] hover:underline">
@@ -168,24 +168,20 @@ function ArgumentCell({ arg }: { arg: ArgumentWithBelief }) {
   )
 }
 
-function HalfRow({ arg }: { arg: ArgumentWithBelief | undefined }) {
-  if (!arg) {
-    return (
-      <>
-        <td className="border border-gray-300 px-3 py-2">&nbsp;</td>
-        <td className="border border-gray-300 px-2 py-2 text-center">&nbsp;</td>
-        <td className="border border-gray-300 px-2 py-2 text-center">&nbsp;</td>
-        <td className="border border-gray-300 px-2 py-2 text-center">&nbsp;</td>
-        <td className="border border-gray-300 px-2 py-2 text-center">&nbsp;</td>
-        <td className="border border-gray-300 px-2 py-2 text-center">&nbsp;</td>
-        <td className="border border-gray-300 px-2 py-2 text-center">&nbsp;</td>
-      </>
-    )
-  }
+// Below the sm breakpoint each row becomes a card: the argument across the top, then the six
+// factors in a three-column grid, each labelled from its data-label since the header row is hidden.
+const CELL = 'border border-gray-300 px-2 py-2 align-top max-sm:border-0'
+const NUM =
+  `${CELL} text-center font-mono text-xs max-sm:text-left max-sm:before:block max-sm:before:font-sans ` +
+  'max-sm:before:text-[10px] max-sm:before:uppercase max-sm:before:tracking-wide max-sm:before:text-gray-500 ' +
+  'max-sm:before:content-[attr(data-label)]'
+const ROW = 'max-sm:grid max-sm:grid-cols-3 max-sm:border max-sm:border-gray-300 max-sm:mb-2 max-sm:bg-white'
+
+function ArgumentRow({ arg }: { arg: ArgumentWithBelief }) {
   return (
-    <>
-      <td className="border border-gray-300 px-3 py-2 align-top"><ArgumentCell arg={arg} /></td>
-      <td className="border border-gray-300 px-2 py-2 text-center align-top font-mono text-xs">
+    <tr className={ROW}>
+      <td className={`${CELL} px-3 max-sm:col-span-3 max-sm:border-b max-sm:border-gray-200`}><ArgumentCell arg={arg} /></td>
+      <td data-label="Score" className={NUM}>
         {/* Every score is a doorway (Rule 6 keeps unscored cells blank, so a
             blank is never a link). The Score is the child belief's own tree
             score; clicking it drops into the sub-debate that produced it. */}
@@ -201,12 +197,12 @@ function HalfRow({ arg }: { arg: ArgumentWithBelief | undefined }) {
           ''
         )}
       </td>
-      <td className="border border-gray-300 px-2 py-2 text-center align-top font-mono text-xs">
+      <td data-label="Confidence" className={NUM}>
         {/* Confidence: how much of the work behind the argument's page has been
             done. Blank until the engine computes it. */}
         {ratioCell(arg.confidenceScore)}
       </td>
-      <td className="border border-gray-300 px-2 py-2 text-center align-top font-mono text-xs">
+      <td data-label="Linkage" className={NUM}>
         {/* The linkage value links to the edge's own page: the debate about
             whether this argument actually bears on this belief. */}
         {linkCell(arg) ? (
@@ -221,7 +217,7 @@ function HalfRow({ arg }: { arg: ArgumentWithBelief | undefined }) {
           ''
         )}
       </td>
-      <td className="border border-gray-300 px-2 py-2 text-center align-top font-mono text-xs">
+      <td data-label="Importance" className={NUM}>
         {/* Importance links to the sub-belief that sources it, when one exists. */}
         {impCell(arg) && arg.importanceBelief ? (
           <Link
@@ -235,12 +231,12 @@ function HalfRow({ arg }: { arg: ArgumentWithBelief | undefined }) {
           impCell(arg)
         )}
       </td>
-      <td className="border border-gray-300 px-2 py-2 text-center align-top font-mono text-xs">
+      <td data-label="Uniqueness" className={NUM}>
         {/* Uniqueness: whether this row makes a point no other row has made.
             Blank until the engine computes it. */}
         {ratioCell(arg.uniquenessScore)}
       </td>
-      <td className="border border-gray-300 px-2 py-2 text-center align-top font-mono text-xs font-semibold">
+      <td data-label="Impact" className={`${NUM} font-semibold`}>
         {/* Impact links to the score-provenance page: the full derivation of
             this edge's contribution, factor by factor. */}
         {impactCell(arg) ? (
@@ -255,7 +251,65 @@ function HalfRow({ arg }: { arg: ArgumentWithBelief | undefined }) {
           ''
         )}
       </td>
-    </>
+    </tr>
+  )
+}
+
+const HEAD = 'border border-gray-300 px-2 py-1.5'
+
+function SideTable({ side, args, total }: { side: 'agree' | 'disagree'; args: ArgumentWithBelief[]; total: number }) {
+  const agree = side === 'agree'
+  const top = args.slice(0, TABLE_TOP_LIMIT)
+  const rest = args.slice(TABLE_TOP_LIMIT)
+  return (
+    <div className="min-w-0">
+      <h3 className={`border border-gray-300 border-b-0 text-center font-semibold text-sm px-3 py-2 ${agree ? 'bg-green-100' : 'bg-red-100'}`}>
+        {agree ? '✅ Reasons to Agree' : '❌ Reasons to Disagree'}
+      </h3>
+      <div className="overflow-x-auto max-sm:overflow-visible">
+        <table className="w-full border-collapse border border-gray-300 text-sm max-sm:block max-sm:border-0">
+          <thead className="max-sm:hidden">
+            {/* Spelled-out headers: no abbreviated column names. */}
+            <tr className="bg-gray-100 text-xs">
+              <th className={`${HEAD} text-left w-[34%]`}>Argument</th>
+              <th className={HEAD}>Score</th>
+              <th className={HEAD}>Confidence</th>
+              <th className={HEAD}>
+                <Link href="/algorithms/linkage-scores" className="text-[var(--accent)] hover:underline">Linkage</Link>
+              </th>
+              <th className={HEAD}>
+                <Link href="/algorithms/importance-score" className="text-[var(--accent)] hover:underline">Importance</Link>
+              </th>
+              <th className={HEAD}>
+                <Link href="/algorithms/unique-scores" className="text-[var(--accent)] hover:underline">Uniqueness</Link>
+              </th>
+              <th className={HEAD}>Impact</th>
+            </tr>
+          </thead>
+          <tbody className="max-sm:block">
+            {args.length === 0 && (
+              <tr className={ROW}>
+                <td colSpan={7} className={`${CELL} px-3 italic text-[var(--muted-foreground)] max-sm:col-span-3`}>
+                  None yet.
+                </td>
+              </tr>
+            )}
+            {top.map(a => <ArgumentRow key={a.id} arg={a} />)}
+            <ExpandableRows moreCount={rest.length} colSpan={7} rowClassName={ROW} cellClassName="max-sm:col-span-3">
+              {rest.map(a => <ArgumentRow key={a.id} arg={a} />)}
+            </ExpandableRows>
+            <tr className={`bg-gray-100 italic text-[#666] ${ROW}`}>
+              <td className={`${CELL} px-3 text-right font-semibold max-sm:col-span-2 max-sm:text-left`} colSpan={6}>
+                {agree ? 'Pro Total:' : 'Con Total:'}
+              </td>
+              <td className={`${CELL} text-center font-mono ${agree ? 'text-green-700' : 'text-red-700'}`}>
+                {total > 0 ? `${agree ? '+' : '-'}${total.toFixed(1)}` : ''}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   )
 }
 
@@ -273,10 +327,6 @@ export default function ArgumentTreesSection({
   )
   const proArgs = args.filter(a => a.side === 'agree').sort(byImpactMagnitude)
   const conArgs = args.filter(a => a.side === 'disagree').sort(byImpactMagnitude)
-  const rowCount = Math.max(proArgs.length, conArgs.length, 1)
-  const rows = Array.from({ length: rowCount }, (_, i) => i)
-  const topRows = rows.slice(0, TABLE_TOP_LIMIT)
-  const restRows = rows.slice(TABLE_TOP_LIMIT)
 
   const net = totalPro - totalCon
   const netLabel = `${net >= 0 ? '+' : ''}${net.toFixed(1)}`
@@ -320,74 +370,12 @@ export default function ArgumentTreesSection({
         argument cell. A fallacy accusation that has not been confirmed changes nothing.
       </p>
 
-      <div className="overflow-x-auto">
-        <table className="w-full border-collapse border border-gray-300 text-sm">
-          <thead>
-            <tr>
-              <th className="border border-gray-300 bg-green-100 text-center font-semibold px-3 py-2" colSpan={7}>
-                ✅ Reasons to Agree
-              </th>
-              <th className="border border-gray-300 bg-red-100 text-center font-semibold px-3 py-2" colSpan={7}>
-                ❌ Reasons to Disagree
-              </th>
-            </tr>
-            {/* Spelled-out headers: no abbreviated column names. */}
-            <tr className="bg-gray-100 text-xs">
-              <th className="border border-gray-300 px-2 py-1.5 text-left w-[20%]">Argument</th>
-              <th className="border border-gray-300 px-2 py-1.5 w-[5%]">Score</th>
-              <th className="border border-gray-300 px-2 py-1.5 w-[5%]">Confidence</th>
-              <th className="border border-gray-300 px-2 py-1.5 w-[5%]">
-                <Link href="/algorithms/linkage-scores" className="text-[var(--accent)] hover:underline">Linkage</Link>
-              </th>
-              <th className="border border-gray-300 px-2 py-1.5 w-[5%]">
-                <Link href="/algorithms/importance-score" className="text-[var(--accent)] hover:underline">Importance</Link>
-              </th>
-              <th className="border border-gray-300 px-2 py-1.5 w-[5%]">
-                <Link href="/algorithms/unique-scores" className="text-[var(--accent)] hover:underline">Uniqueness</Link>
-              </th>
-              <th className="border border-gray-300 px-2 py-1.5 w-[5%]">Impact</th>
-              <th className="border border-gray-300 px-2 py-1.5 text-left w-[20%]">Argument</th>
-              <th className="border border-gray-300 px-2 py-1.5 w-[5%]">Score</th>
-              <th className="border border-gray-300 px-2 py-1.5 w-[5%]">Confidence</th>
-              <th className="border border-gray-300 px-2 py-1.5 w-[5%]">
-                <Link href="/algorithms/linkage-scores" className="text-[var(--accent)] hover:underline">Linkage</Link>
-              </th>
-              <th className="border border-gray-300 px-2 py-1.5 w-[5%]">
-                <Link href="/algorithms/importance-score" className="text-[var(--accent)] hover:underline">Importance</Link>
-              </th>
-              <th className="border border-gray-300 px-2 py-1.5 w-[5%]">
-                <Link href="/algorithms/unique-scores" className="text-[var(--accent)] hover:underline">Uniqueness</Link>
-              </th>
-              <th className="border border-gray-300 px-2 py-1.5 w-[5%]">Impact</th>
-            </tr>
-          </thead>
-          <tbody>
-            {topRows.map(i => (
-              <tr key={i}>
-                <HalfRow arg={proArgs[i]} />
-                <HalfRow arg={conArgs[i]} />
-              </tr>
-            ))}
-            <ExpandableRows moreCount={restRows.length} colSpan={14}>
-              {restRows.map(i => (
-                <tr key={i}>
-                  <HalfRow arg={proArgs[i]} />
-                  <HalfRow arg={conArgs[i]} />
-                </tr>
-              ))}
-            </ExpandableRows>
-            <tr className="bg-gray-100 italic text-[#666]">
-              <td className="border border-gray-300 px-3 py-2 text-right font-semibold" colSpan={6}>Pro Total:</td>
-              <td className="border border-gray-300 px-2 py-2 text-center font-mono text-green-700">
-                {totalPro > 0 ? `+${totalPro.toFixed(1)}` : ''}
-              </td>
-              <td className="border border-gray-300 px-3 py-2 text-right font-semibold" colSpan={6}>Con Total:</td>
-              <td className="border border-gray-300 px-2 py-2 text-center font-mono text-red-700">
-                {totalCon > 0 ? `-${totalCon.toFixed(1)}` : ''}
-              </td>
-            </tr>
-          </tbody>
-        </table>
+      {/* Agree on the left, disagree on the right, but only where each side gets the ~540px its
+          seven columns need: on wide screens the pair breaks out of the 960px reading column,
+          and below that the sides stack, agree first. */}
+      <div className="grid gap-6 min-[1200px]:grid-cols-2 min-[1200px]:relative min-[1200px]:left-1/2 min-[1200px]:w-[min(1240px,calc(100vw-3rem))] min-[1200px]:-translate-x-1/2">
+        <SideTable side="agree" args={proArgs} total={totalPro} />
+        <SideTable side="disagree" args={conArgs} total={totalCon} />
       </div>
 
       <p className="text-sm mt-4 p-2 bg-gray-100 border border-gray-300">
