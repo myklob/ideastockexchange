@@ -24,6 +24,8 @@ const DB_PATH = path.resolve(__dirname, 'tmp-propagation.test.db')
 let prisma: any
 let propagateBeliefScores: any
 let propagateFromLinkageChange: any
+let propagateFromArgumentChange: any
+let previewArgumentImpacts: any
 /* eslint-enable @typescript-eslint/no-explicit-any */
 
 // Seeded ids, filled during setup.
@@ -53,9 +55,12 @@ beforeAll(async () => {
 
   // Dynamic imports AFTER DATABASE_URL is set so the singleton binds correctly.
   ;({ prisma } = await import('@/lib/prisma'))
-  ;({ propagateBeliefScores, propagateFromLinkageChange } = await import(
-    '@/lib/propagate-belief-scores'
-  ))
+  ;({
+    propagateBeliefScores,
+    propagateFromLinkageChange,
+    propagateFromArgumentChange,
+    previewArgumentImpacts,
+  } = await import('@/lib/propagate-belief-scores'))
 
   const belief = (statement: string, slug: string) =>
     prisma.belief.create({ data: { slug, statement } })
@@ -270,6 +275,66 @@ describe('Uniqueness edge: restatements are discounted at scoring time', () => {
     })
     expect(novel.uniquenessScore).toBeGreaterThan(0.7)
   }, 20_000)
+
+  it('a grouped community verdict makes a paraphrase the wording missed count once', async () => {
+    const paraChild = await prisma.belief.create({
+      data: { slug: 'rcv-paraphrase', statement: 'Instant-runoff ballots stop third candidates splitting votes' },
+    })
+    const para = await prisma.argument.create({
+      data: {
+        parentBeliefId: gpId,
+        beliefId: paraChild.id,
+        side: 'agree',
+        claim: 'Instant-runoff ballots stop third candidates splitting votes',
+        linkageScore: 0.8,
+        importanceScore: 1.0,
+        impactScore: 0,
+      },
+    })
+    await propagateFromArgumentChange(para.id)
+    const before = await prisma.argument.findUnique({ where: { id: para.id } })
+    expect(before.uniquenessScore).toBeGreaterThan(0.7)
+    expect(Math.abs(before.impactScore)).toBeGreaterThan(0)
+
+    await prisma.equivalenceCandidate.create({
+      data: { argumentId: para.id, existingArgumentId: mainArgId, similarity: 0.55, status: 'grouped' },
+    })
+    await propagateFromArgumentChange(para.id)
+
+    const after = await prisma.argument.findUnique({ where: { id: para.id } })
+    const original = await prisma.argument.findUnique({ where: { id: mainArgId } })
+    expect(after.uniquenessScore).toBe(0)
+    expect(after.impactScore).toBe(0)
+    expect(original.uniquenessScore).toBeCloseTo(1.0, 5)
+  }, 20_000)
+
+  it('a kept-separate verdict lifts the mechanical discount on that pair', async () => {
+    const dup = await prisma.argument.findFirst({
+      where: { parentBeliefId: gpId, belief: { slug: 'rcv-truth-dup' } },
+    })
+    expect(dup.uniquenessScore).toBeLessThan(0.5)
+
+    await prisma.equivalenceCandidate.create({
+      data: { argumentId: dup.id, existingArgumentId: mainArgId, similarity: 0.9, status: 'kept-separate' },
+    })
+    await propagateFromArgumentChange(dup.id)
+
+    const after = await prisma.argument.findUnique({ where: { id: dup.id } })
+    expect(after.uniquenessScore).toBeCloseTo(1.0, 5)
+  }, 20_000)
+
+  it('an open candidate changes nothing', async () => {
+    const novel = await prisma.argument.findFirst({
+      where: { parentBeliefId: gpId, belief: { slug: 'rcv-novel' } },
+    })
+    const before = novel.uniquenessScore
+    await prisma.equivalenceCandidate.create({
+      data: { argumentId: novel.id, existingArgumentId: mainArgId, similarity: 0.6 },
+    })
+    await propagateFromArgumentChange(novel.id)
+    const after = await prisma.argument.findUnique({ where: { id: novel.id } })
+    expect(after.uniquenessScore).toBeCloseTo(before, 10)
+  }, 20_000)
 })
 
 describe('Cycle safety', () => {
@@ -289,5 +354,21 @@ describe('Cycle safety', () => {
     const result = await propagateBeliefScores(a.id)
     expect(result).toHaveProperty('updatedBeliefIds')
     expect(Array.isArray(result.updatedArgumentIds)).toBe(true)
+  }, 20_000)
+})
+
+describe('Dry-run preview parity', () => {
+  it('previewArgumentImpacts projects exactly what propagateBeliefScores then writes', async () => {
+    const preview = await previewArgumentImpacts(truthChildId)
+    expect(preview.length).toBeGreaterThan(0)
+
+    await propagateBeliefScores(truthChildId)
+
+    for (const p of preview) {
+      const arg = await prisma.argument.findUnique({ where: { id: p.argumentId } })
+      expect(arg.impactScore).toBeCloseTo(p.projectedImpactScore, 5)
+      expect(arg.importanceScore).toBeCloseTo(p.effectiveImportance, 5)
+      expect(arg.uniquenessScore).toBeCloseTo(p.uniqueness, 5)
+    }
   }, 20_000)
 })

@@ -1,0 +1,38 @@
+DRIVE FILE: similar ways of saying the same thing.html 1QmKYDQwrhNWRHjl-gEDGS4PqDpC5Y27Q 2026-03-12T03:34:55Z
+(page time stamp 1771803906 = 2026-02-22)
+H1: Belief: The Redundancy Problem: Why Volume Is Not Votes
+Topic: One Page Per Topic > One Page Per Belief
+[Text of the export, HTML markup stripped; empty table cells shown as blank; emoji glyphs dropped. Belief template body follows.]
+Topic IDs: Dewey: [Number]
+Belief Positivity Towards Topic: [Scale -100% to +100%]
+Each section builds a complete analysis from multiple angles. View the full technical documentation on GitHub.
+# Argument Trees
+Each reason is a belief with its own page. Scoring is recursive based on truth, linkage, and importance.
+Table: Top Scoring Reasons to Agree | Argument Score | Linkage Score | Impact
+(two empty rows)
+Total Pro:
+Table: Top Scoring Reasons to Disagree | Argument Score | Linkage Score | Impact
+(two empty rows)
+Total Con:
+# Evidence
+All claims need evidence to support them, and all evidence is evaluated for its truth, quality and relevance.
+Table: Top Supporting Evidence (ID) | Evidence Score | Linkage Score | Type | Contributing Amount   (row: T1)
+Table: Top Weakening Evidence (ID) | Evidence Score | Linkage Score | Type | Contributing Amount   (row: T1)
+# Objective Criteria
+Table: If True - Value Supporters | If False - Value Opponents
+If True: Endless loops | If False: Cumulative learning
+# Core Values Conflict
+Table: Supporters & Their Interests | Opponents & Their Interests | Shared Interests | Conflicting Interests (1. 2. 3.)
+# Conflict Resolution Framework
+Table: Required to Accept | Required to Reject | Potential Benefits (1. Improvements created: 2. Who gains: 3. Positive externalities:) | Potential Costs (1. Problems created: 2. Who loses: 3. Negative externalities:)
+Table: Best Compromise or Solution (1. How could we address both sides' core interests? 2. What creative solutions haven't been tried? 3. What partial implementations could test ideas?) | Obstacles for Supporters (1. What prevents acknowledging costs? 2. Incentives for extreme positions?) | Obstacles for Opponents (1. What prevents acknowledging benefits? 2. Incentives for extreme positions?)
+Table: Biases for Supporters | Biases for Opponents (1. Confirmation bias? 2. Motivated reasoning? 3. Availability heuristic?)
+# Media Resources
+Table: Supporting | Opposing; each: Books 1. / Articles 1. / Podcasts 1. / Movies 1. / Songs 1.
+# General to Specific / Upstream Support & Downstream Dependencies
+To understand any belief well, we must see where it fits in the larger map of ideas. Most beliefs are part of a chain, from abstract values to specific claims. Organizing them this way helps us avoid repeating debates, trace disagreements to their root, and build more efficient systems for evaluating ideas.
+Table: Most General (Upstream) Beliefs That Support This (1. Broader principles that, if true, would support this belief) | Most General (Upstream) Beliefs That Oppose This (1. Broader principles that, if true, would oppose this belief)
+Table: More Specific (Downstream) Beliefs That Support This (1. More specific claims that depend on this belief being true) | More Specific (Downstream) Beliefs That Oppose This (1. More specific claims that depend on this belief being false)
+# Similar Beliefs (Extreme & Moderate Versions)
+Table: More Extreme Versions (1. 2.) | More Moderate Versions (1. 2.)
+[export text ends here, mid-table, as returned by Drive]

@@ -40,11 +40,11 @@ export default function DefinitionsSection({ definitions }: DefinitionsSectionPr
           impeccable. Both layers are required.
         </p>
         <p>
-          <strong>Evidence Tiers.</strong> T1 = peer-reviewed / official data.
-          T2 = expert analysis / institutional reports. T3 = investigative journalism / surveys.
-          T4 = opinion / anecdotal. Tier is set by the underlying source, not the format — a
-          meme visualizing a T1 study is T1. A pundit asserting a claim is T4 at best, and is
-          an argument, not evidence.
+          <strong>Evidence Tiers.</strong> Tier 1 = peer-reviewed / official data.
+          Tier 2 = expert analysis / institutional reports. Tier 3 = investigative journalism /
+          surveys. Tier 4 = opinion / anecdotal. Tier is set by the underlying source, not the
+          format — a meme visualizing a Tier 1 study is Tier 1. A pundit asserting a claim is
+          Tier 4 at best, and is an argument, not evidence.
         </p>
         <p>
           <strong>Scoring Concepts.</strong>{' '}
@@ -58,46 +58,51 @@ export default function DefinitionsSection({ definitions }: DefinitionsSectionPr
           sorts by quality, not volume or recency.
         </p>
       </div>
-      <p className="text-sm text-[var(--muted-foreground)] mb-2">Page-specific terminology:</p>
-      <table className="w-full border-collapse text-sm" style={{ borderColor: '#cccccc' }}>
-        <thead>
-          <tr>
-            <th className="border border-gray-300 px-3 py-2 text-center bg-gray-50 w-[26%]">Term</th>
-            <th className="border border-gray-300 px-3 py-2 text-center bg-gray-50 w-[66%]">Definition Used in This Analysis</th>
-            <th className="border border-gray-300 px-3 py-2 text-center bg-gray-50 w-[8%]">Score</th>
-          </tr>
-        </thead>
-        <tbody>
-          {definitions.length > 0 ? (
-            (() => {
-              const { top, rest } = rankByScore(definitions, d => d.score)
-              const row = (def: DefinitionItem) => (
-                <tr key={def.id}>
-                  <td className="border border-gray-300 px-3 py-2 font-medium">{def.term}</td>
-                  <td className="border border-gray-300 px-3 py-2">{def.definition}</td>
-                  <td className="border border-gray-300 px-3 py-2 text-center font-mono">
-                    {formatScore(def.score) ?? <span>&nbsp;</span>}
-                  </td>
-                </tr>
-              )
-              return (
-                <>
-                  {top.map(row)}
-                  <ExpandableRows moreCount={rest.length} colSpan={3}>
-                    {rest.map(row)}
-                  </ExpandableRows>
-                </>
-              )
-            })()
-          ) : (
+      <p className="text-sm text-[var(--muted-foreground)] mb-2">
+        Key terms used in this analysis, defined operationally (how would you measure it?), not
+        philosophically:
+      </p>
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse text-sm" style={{ borderColor: '#cccccc' }}>
+          <thead>
             <tr>
-              <td className="border border-gray-300 px-3 py-2 text-[var(--muted-foreground)] italic" colSpan={3}>
-                No page-specific definitions yet. Contribute to clarify the terms this page uses.
-              </td>
+              <th className="border border-gray-300 px-3 py-2 text-center bg-gray-50 w-[26%]">Term</th>
+              <th className="border border-gray-300 px-3 py-2 text-center bg-gray-50 w-[66%]">Definition Used in This Analysis</th>
+              <th className="border border-gray-300 px-3 py-2 text-center bg-gray-50 w-[8%]">Score</th>
             </tr>
-          )}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {definitions.length > 0 ? (
+              (() => {
+                const { top, rest } = rankByScore(definitions, d => d.score)
+                const row = (def: DefinitionItem) => (
+                  <tr key={def.id}>
+                    <td className="border border-gray-300 px-3 py-2 font-medium">{def.term}</td>
+                    <td className="border border-gray-300 px-3 py-2">{def.definition}</td>
+                    <td className="border border-gray-300 px-3 py-2 text-center font-mono">
+                      {formatScore(def.score) ?? <span>&nbsp;</span>}
+                    </td>
+                  </tr>
+                )
+                return (
+                  <>
+                    {top.map(row)}
+                    <ExpandableRows moreCount={rest.length} colSpan={3}>
+                      {rest.map(row)}
+                    </ExpandableRows>
+                  </>
+                )
+              })()
+            ) : (
+              <tr>
+                <td className="border border-gray-300 px-3 py-2 text-[var(--muted-foreground)] italic" colSpan={3}>
+                  No page-specific definitions yet. Contribute to clarify the terms this page uses.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
     </section>
   )
 }

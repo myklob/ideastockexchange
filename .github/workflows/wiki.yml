@@ -1,0 +1,43 @@
+name: Publish wiki
+
+# docs/wiki/ holds every page of the GitHub wiki as reviewed Markdown (file name = page name). A merge to master that
+# changes it copies the folder into the wiki repository and pushes. Pages are added and updated, never deleted: a page
+# removed from docs/wiki/ stays on the wiki until someone removes it there, so a bad merge cannot wipe the wiki.
+# The wiki must already exist (one page created by hand in the Wiki tab); it does.
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'docs/wiki/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wiki
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check the generated template pages match the HTML
+        run: python3 tools/wiki_templates.py --check
+      - name: Copy docs/wiki into the wiki and push
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.wiki.git" wiki
+          cp docs/wiki/*.md wiki/
+          cd wiki
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then echo 'wiki already matches docs/wiki'; exit 0; fi
+          git commit -m "Publish docs/wiki from ${GITHUB_SHA::7}"
+          git push origin HEAD

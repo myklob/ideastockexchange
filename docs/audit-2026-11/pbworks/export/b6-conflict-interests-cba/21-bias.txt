@@ -1,0 +1,20 @@
+DRIVE FILE: bias.html 15WlkAQkcbK58Qx0GdM7KRepBAXE5cpl9 2026-03-12T03:31:50Z
+(Text as returned by read_file_content, tags stripped. An older copy, Drive 1oQ-QyYQRnIfBPAI8xY-N052UxxgdkSFd dated 2025-12-26, was not used. The reader's text ends inside the Similar Beliefs table.)
+
+Belief: Cognitive Biases in the ISE: How We Identify, Score, and Integrate Them
+Topic: values > interests   Topic IDs: Dewey: [Number]   Belief Positivity Towards Topic: [Scale -100% to +100%]
+Each section builds a complete analysis from multiple angles. View the full technical documentation on GitHub.
+
+The body is the blank belief template, word for word the same as 18-brainstorming-solutions-for-better-online-problem-solving.txt
+in this folder: Argument Trees (empty rows, Argument Score / Linkage Score / Impact, Total Pro / Total Con), Evidence
+(Evidence Score / Linkage Score / Type T1 / Contributing Amount), Objective Criteria (Advertised / Actual), Core Values
+Conflict (Supporters & Their Interests / Opponents & Their Interests / Shared Interests / Conflicting Interests), Conflict
+Resolution Framework (Required to Accept / Required to Reject / Potential Benefits / Potential Costs), Best Compromise or
+Solution / Obstacles for Supporters / Obstacles for Opponents, and:
+Biases for Supporters: 1. Confirmation bias? 2. Motivated reasoning? 3. Availability heuristic?
+Biases for Opponents: 1. Confirmation bias? 2. Motivated reasoning? 3. Availability heuristic?
+then Media Resources, General to Specific, Similar Beliefs. Every cell is empty or holds the template prompts.
+
+NOTE: the live page (crawled copy) is a different, much fuller page ("Cognitive Bias in the ISE": five signal sources,
+a Bias Library, DSS = confidence x confidence on 0-100, "A Bias Accusation Is Itself an Argument"). None of that is in
+the export; per the brief only the export is audited.

@@ -1,0 +1,56 @@
+DRIVE FILE: Books.html 15kTC4sHetTLlC-t_cZ-3YOOGHT1_RN8S 2026-03-12T03:23:07Z
+(Text as returned by read_file_content, tags stripped. Empty table cells omitted. The page is the blank Belief Template headed with this title. The reader's text ends inside the Similar Beliefs table.)
+
+Belief: Book Analysis Examples
+Topic: Objective Criteria > Linkage Scores
+Topic IDs: Dewey: [Number]
+Belief Positivity Towards Topic: [Scale -100% to +100%]
+Each section builds a complete analysis from multiple angles. View the full technical documentation on GitHub.
+
+Argument Trees
+Each reason is a belief with its own page. Scoring is recursive based on truth, linkage, and importance.
+Top Scoring Reasons to Agree | Argument Score | Linkage Score | Impact
+[Reason 1 - linked to full argument page] / [Reason 2] / [Reason 3]
+Total Pro:
+Top Scoring Reasons to Disagree | Argument Score | Linkage Score | Impact
+[##] / [+V_TOTAL]
+Total Con:
+
+Evidence
+All claims need evidence to support them, and all evidence is evaluated for its truth, quality and relevance.
+Top Supporting Evidence (ID) | Evidence Score | Linkage Score | Type | Contributing Amount
+1. [Evidence description] | [Score] | | [%] | [T1-T4]   (rows 2 and 3 the same)
+Top Weakening Evidence (ID) | Evidence Score | Linkage Score | Type | Contributing Amount
+1. [Evidence description] | [Score] | | [%] | [T1-T4]   (row 2 the same)
+
+Objective Criteria
+If True - Value Supporters | If False - Value Opponents
+[Criterion 1, e.g., "Intellectual growth potential"] | [##]
+
+Core Values Conflict
+Supporters & Their Interests | Opponents & Their Interests | Shared Interests | Conflicting Interests
+1. [Interest/motivation 1] 2. [Interest/motivation 2] | 1. [Interest/motivation 1] 2. [Interest/motivation 2] | 1. [Shared interest 1] 2. [Shared interest 2] | 1. [Conflicting interest 1] 2. [Conflicting interest 2]
+
+Conflict Resolution Framework
+Required to Accept | Required to Reject | Potential Benefits | Potential Costs
+1. [Assumption 1] 2. [Assumption 2] | 1. [Assumption 1] 2. [Assumption 2] | 1. [Benefit 1] 2. [Benefit 2] 3. [Benefit 3] | 1. [Cost 1] 2. [Cost 2] 3. [Cost 3]
+Best Compromise or Solution | Obstacles for Supporters | Obstacles for Opponents
+1. How could we address both sides' core interests? 2. What creative solutions haven't been tried? 3. What partial implementations could test ideas? | [What prevents supporters from acknowledging weaknesses?] | [What prevents opponents from acknowledging strengths?]
+Biases for Supporters | Biases for Opponents
+1. [Bias 1, e.g., Confirmation bias] 2. [Bias 2, e.g., Halo effect] 3. [Bias 3, e.g., Status quo bias] | 1. [Bias 1, e.g., Availability heuristic] 2. [Bias 2, e.g., Contrast effect] 3. [Bias 3, e.g., Reactance bias]
+
+Media Resources
+Supporting | Opposing
+Books 1. Articles 1. Podcasts 1. Movies 1. Songs 1. | Books 1. Articles 1. Podcasts 1. Movies 1. Songs 1.
+
+General to Specific / Upstream Support & Downstream Dependencies
+To understand any belief well, we must see where it fits in the larger map of ideas. Most beliefs are part of a chain - from abstract values to specific claims. Organizing them this way helps us avoid repeating debates, trace disagreements to their root, and build more efficient systems for evaluating ideas.
+Most General (Upstream) Beliefs That Support This | Most General (Upstream) Beliefs That Oppose This
+1. Broader principles that, if true, would support this belief | 1. Broader principles that, if true, would oppose this belief
+More Specific (Downstream) Beliefs That Support This | More Specific (Downstream) Beliefs That Oppose This
+1. More specific claims that depend on this belief being true | 1. More specific claims that depend on this belief being false
+
+Similar Beliefs (Extreme & Moderate Versions)
+More Extreme Versions | More Moderate Versions
+1. 2. | 1. 2.
+(The reader's text ends here.)

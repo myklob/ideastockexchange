@@ -8,16 +8,6 @@ export default async function DebateTopicsListPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <header className="bg-white border-b">
-        <div className="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
-          <h1 className="text-2xl font-bold text-blue-900">Idea Stock Exchange</h1>
-          <nav className="flex gap-6 text-sm">
-            <Link href="/" className="text-blue-600 hover:text-blue-800">Home</Link>
-            <Link href="/debate-topics" className="text-blue-600 hover:text-blue-800 font-semibold">Debate Topics</Link>
-            <Link href="/beliefs" className="text-blue-600 hover:text-blue-800">Beliefs</Link>
-          </nav>
-        </div>
-      </header>
 
       <div className="max-w-5xl mx-auto px-4 py-10">
         <div className="flex items-start justify-between mb-8">

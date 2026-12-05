@@ -1,0 +1,17 @@
+DRIVE FILE: my positions.html 1gOI3ZE4BVCiG973qFgAGCqoRt0EsojQu 2026-03-12T02:51:32Z
+(Text as returned by read_file_content, tags stripped. Topic template; boilerplate identical to 13-debate-reform.txt is abbreviated, page-specific cells kept.)
+
+Home > Topics > debate > my positions
+Topic: my positions
+Definition: We will never fix our country until we fix the underlying infrastructure of how we debate .
+Scope: [What is included in this topic vs. what belongs in related topics].
+Topic Metrics: Importance: 0-100 | Evidence Depth: Med | Controversy Rating: 0-100
+Spectrum 1: The Debate Landscape: five placeholder bands ([Belief that the topic is fundamentally harmful or false] ... [Belief that the topic is essential or a moral imperative]).
+Spectrum 2: Claim Magnitude (Weak 20%, Moderate 50%, Strong 80%, Extreme 100%), examples filled with "my positions". Key insight (straw man).
+Spectrum 3: Civic Engagement Level 1 to 4. Foundational Assumptions (five bands). Spectrum 4: Abstraction Ladder. Core Values Conflict. Common Ground and Compromise. The Evidence Ledger. Best Objective Criteria. Best Media and Resources: all placeholders.
+Related Topics:
+Broader Categories (Parents): debate (links to Online Debate); persuasive essay; propaganda
+Specific Sub-Issues (Children): advertising; Republicans; Democrats
+Related Concepts (Siblings): Fox News; arguments (scattered and redundant arguments); evidence (Evidence Scoring)
+Opposing / Critical Views: templates; conflict resolution (automate conflict resolution); cost-benefit analysis
+Contribute: Contact me to add beliefs, strengthen arguments, link new evidence, or propose objective criteria. GitHub for technical implementation and scoring algorithms.

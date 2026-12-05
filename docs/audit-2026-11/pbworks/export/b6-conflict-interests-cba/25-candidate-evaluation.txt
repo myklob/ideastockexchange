@@ -1,0 +1,13 @@
+DRIVE FILE: Candidate Evaluation.html 1DHKRU0_Kr_w7j3cy879Y1S1Bewmxhcwb 2026-03-12T03:23:15Z
+(Text as returned by read_file_content, tags stripped. The reader's text ends inside the Similar Beliefs table.)
+
+Belief: Candidate Evaluation Template
+Topic: Cost-Benefit Analysis > Conflict Resolution mapping   Topic IDs: Dewey: [Number]   Belief Positivity Towards Topic: [Scale -100% to +100%]
+Each section builds a complete analysis from multiple angles. View the full technical documentation on GitHub.
+
+The body is the blank belief template, word for word the same as 18-brainstorming-solutions-for-better-online-problem-solving.txt
+and 21-bias.txt in this folder (Argument Trees, Evidence, Objective Criteria, Core Values Conflict, Conflict Resolution
+Framework with Required to Accept / Required to Reject / Potential Benefits / Potential Costs, Best Compromise or Solution /
+Obstacles for Supporters / Obstacles for Opponents, Biases for Supporters / Opponents, Media Resources, General to
+Specific, Similar Beliefs). Every cell is empty or holds the template prompts. Nothing on the page is specific to
+evaluating a candidate beyond the title and the Topic line.

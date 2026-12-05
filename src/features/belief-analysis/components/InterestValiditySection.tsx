@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import type {
   InterestValidityDebate,
   ValidityReasonItem,
@@ -142,9 +141,72 @@ function ComparisonTable({ rows }: { rows: InterestComparisonItem[] }) {
   )
 }
 
+const SCENARIO_LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
+
+function SummaryScorecard({ debate }: { debate: InterestValidityDebate }) {
+  const placeholder = (text: string) => (
+    <span className="text-[var(--muted-foreground)] italic">{text}</span>
+  )
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full border-collapse border border-gray-300 text-sm">
+        <thead>
+          <tr className="bg-gray-100">
+            <th className="px-3 py-2 text-center font-semibold w-1/3">Valid at all? (Scope 1)</th>
+            <th className="px-3 py-2 text-center font-semibold w-1/3">Vs rival interest, in general (Scope 2)</th>
+            <th className="px-3 py-2 text-center font-semibold w-1/3">In a specific scenario (Scope 3)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr className="text-center">
+            <td className="px-3 py-3 align-top bg-green-50">
+              <div className="text-lg font-bold">
+                {debate.validityScore != null ? (
+                  <span className="font-mono">{debate.validityScore}/100</span>
+                ) : (
+                  placeholder('[pending]')
+                )}
+              </div>
+              <div className="text-xs text-[var(--muted-foreground)] mt-1">
+                {debate.scope1Note ?? placeholder('[where it is strong, where it is weak]')}
+              </div>
+            </td>
+            <td className="px-3 py-3 align-top bg-yellow-50">
+              <div className="text-lg font-bold">
+                {debate.scope2Verdict ?? placeholder('[higher / tied / lower]')}
+              </div>
+              <div className="text-xs text-[var(--muted-foreground)] mt-1">
+                {debate.scope2Note ?? placeholder('[why, e.g. both open in the Safety band]')}
+              </div>
+            </td>
+            <td className="px-3 py-3 align-top bg-red-50">
+              <div className="text-lg font-bold">
+                {debate.scope3Verdict ?? placeholder('[wins / yields]')}
+              </div>
+              <div className="text-xs text-[var(--muted-foreground)] mt-1">
+                {debate.scope3Note ?? placeholder('[the deciding scenario fact]')}
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 function ScenarioBlock({ scenario, index }: { scenario: InterestScenarioItem | null; index: number }) {
+  const letter = SCENARIO_LETTERS[index] ?? String(index + 1)
+  const defaultTitle = index === 0
+    ? 'the case where this interest wins'
+    : 'the case where this interest yields'
   return (
     <div className="border border-gray-200 rounded p-4 space-y-3">
+      <h5 className="text-sm font-semibold">
+        Scenario {letter}:{' '}
+        {scenario?.title ?? (
+          <span className="font-normal text-[var(--muted-foreground)] italic">[{defaultTitle}]</span>
+        )}
+      </h5>
       <div className="overflow-x-auto">
         <table className="w-full border-collapse border border-gray-300 text-sm">
           <thead>
@@ -168,7 +230,11 @@ function ScenarioBlock({ scenario, index }: { scenario: InterestScenarioItem | n
               </td>
               <td className="px-3 py-2 align-top">
                 {scenario?.scenarioFact ?? (
-                  <span className="text-[var(--muted-foreground)] italic">[e.g. the harm is imminent and irreversible]</span>
+                  <span className="text-[var(--muted-foreground)] italic">
+                    {index === 0
+                      ? '[e.g. the harm is imminent and contained]'
+                      : '[e.g. many uninvolved people affected, low individual stakes]'}
+                  </span>
                 )}
               </td>
             </tr>
@@ -176,10 +242,6 @@ function ScenarioBlock({ scenario, index }: { scenario: InterestScenarioItem | n
         </table>
       </div>
 
-      <p className="text-sm">
-        The scenario claim, &ldquo;in this conflict, this interest should outrank the competing
-        interest,&rdquo; gets its two columns:
-      </p>
       <TwoColumnReasons
         leftTitle="Reasons it should win here"
         rightTitle="Reasons it should yield here"
@@ -191,15 +253,16 @@ function ScenarioBlock({ scenario, index }: { scenario: InterestScenarioItem | n
         <strong>In-scenario ranking:</strong>{' '}
         {scenario?.inScenarioRanking ?? (
           <span className="text-[var(--muted-foreground)] italic">
-            [this interest wins / yields here] — may differ from the general ranking; note why the
-            scenario facts caused it
+            {index === 0
+              ? '[this interest wins here], above its general ranking, because [the deciding scenario facts]'
+              : '[this interest yields here], the reverse of Scenario A: same interest, different scenario facts'}
           </span>
         )}
       </p>
-      {index === 0 && (
+      {index === 1 && (
         <p className="text-xs text-[var(--muted-foreground)]">
-          A near-tie here often marks a compromise candidate: a place where a small, achievable
-          change to the scenario facts would flip which interest wins.
+          A near-reversal like this marks a compromise candidate: a small, achievable change to the
+          scenario facts would flip which interest wins without denying the underlying need.
         </p>
       )}
     </div>
@@ -208,7 +271,7 @@ function ScenarioBlock({ scenario, index }: { scenario: InterestScenarioItem | n
 
 function DebateBlock({ debate }: { debate: InterestValidityDebate }) {
   const scenarios: Array<InterestScenarioItem | null> =
-    debate.scenarios && debate.scenarios.length > 0 ? debate.scenarios : [null]
+    debate.scenarios && debate.scenarios.length > 0 ? debate.scenarios : [null, null]
   const objectiveCriteria = debate.objectiveCriteria ?? []
 
   return (
@@ -225,12 +288,14 @@ function DebateBlock({ debate }: { debate: InterestValidityDebate }) {
           )}
         </p>
         <ul className="text-xs text-[var(--muted-foreground)] list-disc list-inside mt-2 space-y-1">
-          <li><strong>Default:</strong> treat the interest as valid until an argument lowers it. The burden is on the challenge.</li>
+          <li><strong>Maslow sets the opening price; the arguments do the trading:</strong> the interest starts at its rung&apos;s band and the reasons below move it up or down.</li>
           <li><strong>Both sides are rational:</strong> assume each side holds its interest for reasons tied to a real need.</li>
-          <li><strong>Arguments set the score:</strong> validity traces entirely to the scored reasons below, never to who holds the interest or how loudly they assert it.</li>
-          <li><strong>Maslow is a prior, not a verdict:</strong> the reasons below can move the starting band up or down.</li>
+          <li><strong>Arguments set the score:</strong> validity traces entirely to the scored reasons below, never to who holds the interest, how many of them there are, or how loudly they assert it.</li>
+          <li><strong>Feasibility is a different track:</strong> how hard the need is to satisfy multiplies into nothing here.</li>
         </ul>
       </div>
+
+      <SummaryScorecard debate={debate} />
 
       {/* Scope 1 */}
       <div>
@@ -329,8 +394,7 @@ export default function InterestValiditySection({ debates }: InterestValiditySec
         When an interest&apos;s validity is itself the fight, it gets its own pro/con tree at three
         scopes — valid at all, more or less valid than other interests in general, and valid within a
         specific conflict. Validity is set by the scored reasons, nothing else. See the{' '}
-        <Link href="/Interests" className="text-[var(--accent)] hover:underline">Interest</Link>{' '}
-        two-score model.
+        Interest two-score model.
       </p>
       <div className="space-y-8">
         {data.map((debate, i) => (

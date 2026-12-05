@@ -23,26 +23,31 @@ const base: BeliefHtmlInput = {
   netScore: 41,
   args: [
     {
-      label: 'eliminates spoiler effect',
+      label: 'RCV eliminates the spoiler effect',
       side: 'agree',
       childSlug: 'rcv-eliminates-spoiler-effect',
-      truthScore: 72,
+      score: 72,
+      confidenceScore: 0.8,
+      linkageScore: 0.9,
       importanceScore: 0.75,
       importanceSlug: 'spoiler-effect-major-problem',
-      linkageScore: 0.9,
+      uniquenessScore: 1,
       argumentId: 1,
-      impactScore: 48.6,
+      impactScore: 38.9,
     },
     {
-      label: 'voter confusion',
+      label: 'Ranking confuses a meaningful share of voters',
       side: 'disagree',
       childSlug: null,
-      truthScore: null,
-      importanceScore: 0.4,
+      score: 20,
+      confidenceScore: 0.5,
       linkageScore: 0.45,
+      importanceScore: 0.4,
+      uniquenessScore: 1,
       argumentId: null,
-      impactScore: null,
+      impactScore: 1.8,
     },
+    { label: 'Ranked ballots reduce negative campaigning', side: 'agree' },
   ],
   definitions: [{ term: 'Spoiler effect', definition: 'a minor candidate flips the outcome.' }],
 }
@@ -66,29 +71,39 @@ describe('renderBeliefHtml', () => {
     expect(head).not.toMatch(/background|summary|overview/i)
   })
 
-  it('links the Truth cell to the child belief page', () => {
-    expect(html).toContain('href="belief_rcv-eliminates-spoiler-effect.html"')
-    expect(html).toContain('>+72</a>')
+  it('links the Score cell to the argument page that produced it', () => {
+    expect(html).toMatch(/<a\b[^>]*href="belief_rcv-eliminates-spoiler-effect\.html"[^>]*>\+72<\/a>/)
   })
 
   it('links the Importance cell to the importance sub-belief page', () => {
-    expect(html).toContain('href="belief_spoiler-effect-major-problem.html"')
-    expect(html).toContain('>75%</a>')
+    expect(html).toMatch(/<a\b[^>]*href="belief_spoiler-effect-major-problem\.html"[^>]*>0\.8<\/a>/)
   })
 
   it('links the Linkage cell to the argument linkage page', () => {
-    expect(html).toContain('href="linkage_1.html"')
-    expect(html).toContain('>90%</a>')
+    expect(html).toMatch(/<a\b[^>]*href="linkage_1\.html"[^>]*>90%<\/a>/)
+  })
+
+  it('shows Confidence and Uniqueness as plain ratios', () => {
+    expect(html).toMatch(/<td\b[^>]*>0\.80<\/td>/)
+    expect(html).toMatch(/<td\b[^>]*>1\.00<\/td>/)
   })
 
   it('renders plain text (not a link) when a score page is absent (Rule 5)', () => {
-    // "voter confusion" has importance 0.4 but no importance page -> plain 40%.
-    expect(html).toContain('>40%</td>')
-    expect(html).not.toContain('linkage_2.html')
+    // The confusion row has no importance page and no argument id.
+    expect(html).toMatch(/<td\b[^>]*>0\.4<\/td>/)
+    expect(html).toMatch(/<td\b[^>]*>45%<\/td>/)
   })
 
-  it('uses [pending] for unpopulated scores, never +0 (Rule 6)', () => {
-    expect(html).toContain('[pending]')
+  it('keeps the Impact plain text on disk, where no score-provenance page exists (Rule 5)', () => {
+    expect(html).toMatch(/<td\b[^>]*>\+38\.9<\/td>/)
+    expect(html).not.toContain('/score')
+  })
+
+  it('leaves every score cell of an unargued row blank, never +0 (Rule 6)', () => {
+    const row = html.slice(html.indexOf('Ranked ballots reduce negative campaigning'))
+    const cells = row.slice(0, row.indexOf('</tr>')).match(/<td\b[^>]*>([^<]*)<\/td>/g) ?? []
+    expect(cells.length).toBeGreaterThanOrEqual(6)
+    for (const c of cells.slice(0, 6)) expect(c).toMatch(/>(&nbsp;)?<\/td>$/)
     expect(html).not.toContain('>+0<')
   })
 
@@ -101,10 +116,35 @@ describe('renderBeliefHtml', () => {
     expect(html).not.toContain('—')
   })
 
-  it('renders Truth, Importance, and Linkage column headers', () => {
-    expect(html).toContain('>Truth<')
-    expect(html).toContain('>Importance<')
-    expect(html).toContain('>Linkage<')
+  it('renders the live page column set on both sides, side by side', () => {
+    const header = html.slice(html.indexOf('Reasons to Agree'), html.indexOf('</thead>'))
+    expect(header.indexOf('Reasons to Agree')).toBeLessThan(header.indexOf('Reasons to Disagree'))
+    for (const col of ['Argument', 'Score', 'Confidence', 'Linkage', 'Importance', 'Uniqueness', 'Impact']) {
+      expect(header.match(new RegExp(`<th\\b[^>]*>${col}</th>`, 'g'))?.length).toBe(2)
+    }
+    expect(html).not.toMatch(/Argument Score|Evidence Score/)
+  })
+
+  it('shows the top five rows per side and folds the rest (Rule 8)', () => {
+    const many = renderBeliefHtml({
+      ...base,
+      args: Array.from({ length: 7 }, (_, i) => ({
+        label: `Reason number ${i + 1} holds`,
+        side: 'agree' as const,
+        impactScore: 70 - i,
+      })),
+    })
+    const fold = many.indexOf('<details')
+    expect(many).toContain('Show 2 more (already counted in the totals)')
+    expect(many.indexOf('Reason number 5 holds')).toBeLessThan(fold)
+    expect(many.indexOf('Reason number 6 holds')).toBeGreaterThan(fold)
+  })
+
+  it('totals each side and reports the net, share and margin', () => {
+    expect(html).toContain('+38.9')
+    expect(html).toContain('-1.8')
+    expect(html).toContain('Net Belief Score: +37.1.')
+    expect(html).toContain('<strong>96%</strong>')
   })
 
   it('renders a Supports backlink when provided', () => {
@@ -113,7 +153,7 @@ describe('renderBeliefHtml', () => {
       slug: 'rcv-eliminates-spoiler-effect',
       statement: 'RCV eliminates the spoiler effect',
       supports: [
-        { parentStatement: 'Adopt ranked-choice voting', parentSlug: 'ranked-choice-voting', argumentLabel: 'eliminates spoiler effect' },
+        { parentStatement: 'Adopt ranked-choice voting', parentSlug: 'ranked-choice-voting', argumentLabel: 'RCV eliminates the spoiler effect' },
       ],
     })
     expect(child).toContain('Supports:')
@@ -124,13 +164,84 @@ describe('renderBeliefHtml', () => {
     const routed = renderBeliefHtml({ ...base, linkMode: 'route' })
     expect(routed).toContain('href="/beliefs/rcv-eliminates-spoiler-effect"')
     expect(routed).toContain('href="/arguments/1/linkage"')
+    expect(routed).toContain('href="/arguments/1/score"')
+    expect(routed).toContain('href="/algorithms/unique-scores"')
+  })
+
+  it('links the algorithm explainers only where they exist (Rule 5)', () => {
+    expect(html).not.toContain('/algorithms/')
+  })
+
+  it('ranks argument rows by impact, strongest first, unscored last (Rule 8)', () => {
+    const ranked = renderBeliefHtml({
+      ...base,
+      args: [
+        { label: 'Unscored claim', side: 'agree', impactScore: null },
+        { label: 'Weak claim', side: 'agree', impactScore: 10 },
+        { label: 'Strong claim', side: 'agree', impactScore: 80 },
+      ],
+    })
+    const strong = ranked.indexOf('Strong claim')
+    const weak = ranked.indexOf('Weak claim')
+    const unscored = ranked.indexOf('Unscored claim')
+    expect(strong).toBeGreaterThan(-1)
+    expect(strong).toBeLessThan(weak)
+    expect(weak).toBeLessThan(unscored)
+  })
+
+  it('renders the full canonical section set in order, definitions last', () => {
+    const full = renderBeliefHtml({
+      ...base,
+      evidence: [{ tier: 'T1', source: 'Maine 2018 results', stance: 'Supports', bearsOn: 'RCV eliminates the spoiler effect' }],
+      objectiveCriteria: [{ criterion: 'majority winner rate', currentStatus: 'plurality common', threshold: '95%+' }],
+      values: {
+        priorityRankings: [{ value: 'Fairness', supportersRank: '#1', opponentsRank: '#3', gap: '2' }],
+        motivation: { supportersAdvertised: ['fairer outcomes'], opponentsAdvertised: ['simplicity'] },
+      },
+      interests: { sharedVsConflicting: [{ shared: 'trust', conflicting: 'who benefits', why: 'marginal seats' }] },
+      assumptions: { accept: ['voters can rank'], reject: ['plurality is fine'] },
+      costBenefit: { benefits: ['fewer spoilers'], costs: ['new equipment'], shortTerm: ['rollout cost'], longTerm: ['competitive races'] },
+      resolution: { compromises: ['pilot locally'], obstacles: ['incumbents'], supporterBiases: ['optimism'], opponentBiases: ['status quo'] },
+      mapping: { upstreamSupport: ['systems matter'], downstreamSupport: ['RCV for primaries'], moreExtreme: ['abolish plurality'] },
+      legal: { supporting: ['Maine 2016'], contradicting: ['state bans'] },
+    })
+
+    const order = [
+      'Argument Trees',
+      'Evidence Ledger',
+      'Values Conflict Analysis',
+      'Interests and Motivations',
+      'Foundational Assumptions',
+      'Objective Criteria',
+      'Cost-Benefit Analysis',
+      'Resolution',
+      'Belief Mapping',
+      'Legal Framework',
+      'Definitions and Scoring Concepts',
+    ]
+    const positions = order.map((s) => full.indexOf(s))
+    positions.forEach((p) => expect(p).toBeGreaterThan(-1))
+    const sorted = [...positions].sort((a, b) => a - b)
+    expect(positions).toEqual(sorted)
+  })
+
+  it('mirrors Supporters and Opponents structure in symmetric sections (Rule 7)', () => {
+    const full = renderBeliefHtml({
+      ...base,
+      assumptions: { accept: ['a1', 'a2'], reject: ['r1', 'r2'] },
+      legal: { supporting: ['s1'], contradicting: ['c1'] },
+    })
+    expect(full).toContain('Required to Accept This Belief')
+    expect(full).toContain('Required to Reject This Belief')
+    expect(full).toContain('Supporting Laws')
+    expect(full).toContain('Contradicting Laws')
   })
 })
 
 describe('renderLinkageHtml', () => {
   const html = renderLinkageHtml({
     argumentId: 1,
-    argumentLabel: 'eliminates spoiler effect',
+    argumentLabel: 'RCV eliminates the spoiler effect',
     parentStatement: 'Adopt ranked-choice voting',
     parentSlug: 'ranked-choice-voting',
     childStatement: 'RCV eliminates the spoiler effect',

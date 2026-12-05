@@ -1,0 +1,102 @@
+DRIVE FILE: Getting to Yes.html 1vPogZDwtRt9RxZfpxgrfl7_73Pv8AwKF 2026-03-12T02:31:05Z
+PBWorks header: page=Getting to Yes; time=1767330242 (2026-01-02); name=Mike
+(Text extracted from the export's HTML by the auditor; tables flattened to one line per row. A second Drive copy, getting-to-yes.html 13IJrGz_hccDc3CA4QV0XKKEI196JuEWU, 2026-03-08, was not used.)
+
+Home > Topics > Book Analysis > Getting to Yes
+
+Getting to Yes by Roger Fisher and William Ury is a Great Book
+Current Status: Foundational / Transformative Potential (Very High Confidence)
+
+Overall Score Summary
+Metric | Score (0-100) | Notes
+Logical Validity | 95 | Core concepts (BATNA, separate people from problem) are logically sound and empirically verified in game theory.
+Work Quality | 90 | Clear, actionable, systematic breakdown enables algorithmic implementation.
+Belief Impact (R0) | 9.2 | Used in almost every law and business school globally; blueprint for international diplomacy.
+Total Impact Score: | 75,208 | Foundational text for Conflict Resolution and ISE methodology.
+
+Best Evidence
+Top Supporting Evidence | Evidence Score | Linkage Score | Type | Contributing Amount
+1. Commercial and academic impact: 15+ million copies sold, translated into 35+ languages, taught in virtually every major law and business school. | 98 | 85% | T1 | +8,415
+2. Harvard Negotiation Project: Systematic research program documenting effectiveness across thousands of real-world negotiations. | 96 | 90% | T1 | +8,640
+3. Successful applications: Documented use in Camp David Accords, international trade agreements, and labor disputes, demonstrating scalability. | 94 | 88% | T2 | +8,275
+4. Algorithmic structure: The book explicitly breaks down processes (separate people/problems, focus on interests, objective criteria) that map directly to computational logic. | 90 | 92% | T2 | +8,280
+Total Supporting Points: +33,610
+Top Weakening Evidence | Evidence Score | Linkage Score | Type | Weakening Amount
+1. Failed high-profile applications: Israeli-Palestinian conflict showing limits when power imbalances/bad faith actors present. | 72 | 65% | T3 | -4,680
+2. Cultural limitations: Studies show collectivist cultures find direct interest-identification inappropriate (face-saving issues). | 68 | 60% | T1 | -4,080
+3. Automation difficulty: No fully automated negotiation systems exist yet despite 40 years of availability. | 64 | 58% | T2 | -3,715
+Total Weakening Points: -12,475
+
+Best Objective Criteria
+Criteria for Measuring Media Strength | Independence Score | Linkage Score | Criteria Type | Total Score
+1. Practical applicability and real-world impact | 92 | 95% | Value | 87.4
+2. Algorithmic clarity and systematic methodology | 88 | 90% | Quality | 79.2
+3. Scalability potential (individual to international) | 86 | 88% | Impact | 75.7
+4. Evidence base and empirical validation | 84 | 85% | Truth | 71.4
+
+Argument Trees
+Top Reasons to Agree the Book is Great | Argument Score | Linkage Score | Strengthening Amount
+Automation potential: If we can automate these processes, given the billions online, we are likely to find individuals from each disputing group willing to advance conflict resolution, potentially resolving every conflict. | 94 | 95% | +89.3
+AI implementation: If AI uses these processes, it can automate finding objective criteria and focusing on interests, showing solutions with the least likely costs and the most benefits. | 92 | 92% | +84.6
+Algorithmic foundation: The book breaks down dispute settlement processes into steps that can create algorithms, procedures, or page design templates for beneficial online interaction. | 90 | 90% | +81.0
+Positional Bargaining is inefficient: Arguing over positions ($100 vs $50) entrenches ego; arguing over interests (Why do you need the money?) solves problems. | 95 | 100% | +95.0
+BATNA (Best Alternative to Negotiated Agreement): Knowing your walk-away point is the only true source of leverage. | 98 | 100% | +98.0
+Total Pro Argument Points: +447.9
+Reasons to Disagree (and Rebuttals) | Argument Score | Linkage Score | Weakening Amount | ISE Rebuttal / Correction
+Power Imbalance: "Assumes equal power; fails when one side has leverage." | 40 | 50% | -20.0 | Incorrect. The book explicitly teaches BATNA for this exact reason. You don't need "equal power" to negotiate; you need a strong alternative. Improving your BATNA is how you deal with leverage.
+Cultural Assumptions: "Reflects Western norms; doesn't translate to other cultures." | 20 | 20% | -4.0 | False Distinction. Every culture faces the same binary choice: resolve conflict through reason (talking) or force (fighting). The requirement for objective criteria is universal, not "Western."
+Good Faith Requirement: "Vulnerable to bad actors who fake cooperation." | 50 | 40% | -20.0 | Nirvana Fallacy. We don't need perfection; we need a system better than the alternative. We can use AI to map the interests of bad-faith actors even without their cooperation.
+Automation Complexity: "Too complex/emotional to be automated." | 30 | 30% | -9.0 | Invalid Argument. "Hard" does not mean "Wrong." Complexity is why we must automate it. This is the only framework structured enough (Interests/Criteria) to be digitized.
+Zero-Sum Games: "Objective criteria can't fix genuine scarcity." | 40 | 40% | -16.0 | Logic Error. Even in zero-sum disputes, minimizing transaction costs (war/strikes) maximizes the remaining value. No other system handles zero-sum better.
+Total Con Argument Points: -69.0
+
+Internal Analysis: Major Claims & Validity
+Audit of specific claims made within the text, weighted by centrality.
+Claim / Quote / Argument | Location | Centrality | Validity | Notes (Fallacies, Contradictions, Evidence)
+Principled negotiation is superior to positional bargaining | Core Thesis | 1.0 | 85% | Supported by research showing better outcomes, though vulnerable to bad faith actors
+Separate people from problems | Ch. 2 | 0.9 | 92% | Strong psychological research base; reduces defensive reactions and enables problem-focused discussion
+Focus on interests, not positions | Ch. 3 | 1.0 | 88% | Highly effective when parties cooperate; reveals underlying needs positions obscure. Algorithmic: can be systematized
+Invent options for mutual gain | Ch. 4 | 0.8 | 90% | Brainstorming research validates expanding pie before dividing; directly automatable process
+Insist on using objective criteria | Ch. 5 | 0.95 | 86% | Effective framework, though "objective" criteria often still require judgment calls; foundational for ISE implementation
+Know your BATNA (Best Alternative To Negotiated Agreement) | Ch. 6 | 0.9 | 94% | Provides measurable decision point; prevents accepting worse deals than alternatives; highly quantifiable
+
+Predictions & Reality Check
+If the book made verifiable predictions, how did they turn out?
+Prediction Made | Target Date | Actual Outcome | Accuracy Score
+Principled negotiation will become standard practice in business and diplomacy | 1981-Present | Partially validated - widely taught and used in law/business, but positional bargaining still dominant in politics | 72%
+Focusing on interests rather than positions leads to better outcomes | 1981-Present | Strongly validated by negotiation research; meta-analyses show consistent improvement | 88%
+Systematic processes can be taught and learned (not just innate talent) | 1981-Present | Validated - negotiation training programs show measurable skill improvement | 90%
+
+Interests & Motivations
+Supporters: Believers in win-win solutions; Technologists seeing AI potential; Professionals needing repeatable frameworks
+Opponents: Beneficiaries of power imbalances; Cultural relativists; Realists who see zero-sum conflicts
+
+9. Topic Overlap: What Does This Book Address?
+Sorted by confidence of association (High to Low)
+ISE Topic | Centrality | Support Level | Key Evidence from Work
+Conflict Resolution | 100% | Defining Text | Establishes the vocabulary of the field (BATNA, ZOPA)
+Interests vs. Positions | 100% | +95% (Core) | Positions are what people say they want; interests are why they want it
+Objective Criteria | 95% | +90% (Pro) | Replace arbitrary power with fair standards both parties can accept
+Automation of Negotiation | 90% | +85% (Pro) | Algorithmic structure enables templates, procedures, and AI implementation
+Crowdsourced Conflict Resolution | 85% | +80% (Pro) | With billions online, can find willing participants from each disputing group
+Win-Win vs. Zero-Sum | 92% | +88% (Pro Win-Win) | Inventing options for mutual gain expands pie before dividing it
+
+Integration with Idea Stock Exchange Framework
+Algorithmic Foundation: The book's structured breakdown of negotiation processes provides templates for:
+- Creating page designs that guide users through interest identification before position-taking
+- Developing AI coaches that ask "What's your underlying concern?" rather than "What's your demand?"
+- Building option generators that combine interests from both sides to invent new possibilities
+- Establishing criteria databases of objective standards for evaluating options
+- Implementing benefit-cost calculators that analyze proposed solutions for mutual gains
+Scalability: With billions of people online, these automated processes could find willing conflict resolvers from each disputing group, potentially addressing conflicts at unprecedented scale. The book breaks down the process of the US settling disputes and uses that process to create algorithms, procedures, and simple page design templates that facilitate beneficial interactions between those who agree and disagree with a portion of a dispute.
+
+How This Analysis Works
+The Literary Combat Report: This framework scores books based on quality, truth scores, and influence. Truth scores are calculated claim-by-claim based on logical validity and the centrality (importance) of that claim to the work. We use ReasonRank to automate conflict resolution between differing viewpoints.
+Evidence Types: T1 = Peer-reviewed/Official, T2 = Expert/Institutional, T3 = Journalism/Surveys, T4 = Opinion/Anecdote
+Centrality Weights: Core Thesis (1.0), Major Support (0.7), Examples (0.4), Footnotes (0.1)
+Framework Integration: Evidence Scoring - Linkage Scores - Truth Evaluation - Reason Trees - Stakeholder Analysis - Assumptions
+
+Other Examples: Hamlet; A Farwell to Arms; 5 People You Meet in Heaven; Deschooling_Society; David's Sling; A Connecticut Yankee in King Arthur's Court; Pastwatch: The Redemption of Christopher Columbus; Getting to Yes; Rationality; Factfulness; Enlightenment Now; Think Again; Circe; Thinking, Fast and Slow; Island in the Sea of Time
+
+The ISE doesn't want you to trust our scores. We want you to challenge them.
+Challenge a Claim | Submit Evidence | Evidence Leaderboard

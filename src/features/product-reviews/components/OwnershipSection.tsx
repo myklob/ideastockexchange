@@ -76,44 +76,48 @@ export default function OwnershipSection({ costs, values }: OwnershipSectionProp
 
       <div>
         <h3 className="text-base font-semibold mb-2">Total cost of ownership</h3>
-        <table className="w-full border-collapse border border-gray-300 text-sm">
-          <thead>
-            <tr>
-              <th className={`${TH} w-[30%]`}>Cost item</th>
-              <th className={`${TH} w-[18%]`}>Estimate (with units)</th>
-              <th className={`${TH} w-[20%] text-center`}>Type</th>
-              <th className={`${TH} w-[20%]`}>Evidence (source + tier)</th>
-              <th className={`${TH} w-[12%] text-center`}>Score</th>
-            </tr>
-          </thead>
-          <tbody>
-            {(rankedCosts.top.length > 0 ? rankedCosts.top : [null]).map((c, i) => costRow(c, c?.id ?? i))}
-            <ExpandableRows moreCount={rankedCosts.rest.length} colSpan={5}>
-              {rankedCosts.rest.map(c => costRow(c, c.id))}
-            </ExpandableRows>
-          </tbody>
-        </table>
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse border border-gray-300 text-sm">
+            <thead>
+              <tr>
+                <th className={`${TH} w-[30%]`}>Cost item</th>
+                <th className={`${TH} w-[18%]`}>Estimate (with units)</th>
+                <th className={`${TH} w-[20%] text-center`}>Type</th>
+                <th className={`${TH} w-[20%]`}>Evidence (source + tier)</th>
+                <th className={`${TH} w-[12%] text-center`}>Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(rankedCosts.top.length > 0 ? rankedCosts.top : [null]).map((c, i) => costRow(c, c?.id ?? i))}
+              <ExpandableRows moreCount={rankedCosts.rest.length} colSpan={5}>
+                {rankedCosts.rest.map(c => costRow(c, c.id))}
+              </ExpandableRows>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <div>
         <h3 className="text-base font-semibold mb-2">Total value delivered</h3>
-        <table className="w-full border-collapse border border-gray-300 text-sm">
-          <thead>
-            <tr>
-              <th className={`${TH} w-[30%]`}>Value item</th>
-              <th className={`${TH} w-[18%]`}>Measure (with units)</th>
-              <th className={`${TH} w-[20%] text-center`}>Timeframe</th>
-              <th className={`${TH} w-[20%]`}>Evidence (source + tier)</th>
-              <th className={`${TH} w-[12%] text-center`}>Score</th>
-            </tr>
-          </thead>
-          <tbody>
-            {(rankedValues.top.length > 0 ? rankedValues.top : [null]).map((v, i) => valueRow(v, v?.id ?? i))}
-            <ExpandableRows moreCount={rankedValues.rest.length} colSpan={5}>
-              {rankedValues.rest.map(v => valueRow(v, v.id))}
-            </ExpandableRows>
-          </tbody>
-        </table>
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse border border-gray-300 text-sm">
+            <thead>
+              <tr>
+                <th className={`${TH} w-[30%]`}>Value item</th>
+                <th className={`${TH} w-[18%]`}>Measure (with units)</th>
+                <th className={`${TH} w-[20%] text-center`}>Timeframe</th>
+                <th className={`${TH} w-[20%]`}>Evidence (source + tier)</th>
+                <th className={`${TH} w-[12%] text-center`}>Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(rankedValues.top.length > 0 ? rankedValues.top : [null]).map((v, i) => valueRow(v, v?.id ?? i))}
+              <ExpandableRows moreCount={rankedValues.rest.length} colSpan={5}>
+                {rankedValues.rest.map(v => valueRow(v, v.id))}
+              </ExpandableRows>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
   )

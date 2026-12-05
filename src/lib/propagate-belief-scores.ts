@@ -36,8 +36,9 @@ import {
   calculateLinkageFromArguments,
 } from '@/core/scoring/scoring-engine'
 import {
-  mechanicalSimilarity,
-  uniquenessFromSimilarities,
+  siblingUniqueness,
+  pairKey,
+  type PairVerdict,
 } from '@/core/scoring/duplication-scoring'
 import { persistBeliefGrounding } from '@/lib/grounding'
 
@@ -145,6 +146,9 @@ async function truthScoreFor(beliefId: number, cache: Map<number, number>): Prom
  * each later restatement is discounted by its similarity to what already
  * stands (uniqueness = 1 − max similarity, per duplication-scoring). This is
  * the "stored, not scored" redundancy scan finally applied at scoring time.
+ *
+ * A pair the community has settled (EquivalenceCandidate "grouped" or
+ * "kept-separate") uses that verdict instead of the mechanical estimate.
  */
 async function siblingUniquenessFor(
   parentBeliefId: number,
@@ -164,16 +168,24 @@ async function siblingUniquenessFor(
     },
   })
 
-  const uniqueness = new Map<number, number>()
-  const earlierTextsBySide = new Map<string, string[]>()
-
-  for (const sibling of siblings) {
-    const text = sibling.claim ?? sibling.belief.statement
-    const earlier = earlierTextsBySide.get(sibling.side) ?? []
-    const similarities = earlier.map((prior) => mechanicalSimilarity(text, prior))
-    uniqueness.set(sibling.id, uniquenessFromSimilarities(similarities))
-    earlierTextsBySide.set(sibling.side, [...earlier, text])
+  const ids = siblings.map((s) => s.id)
+  const settled = await prisma.equivalenceCandidate.findMany({
+    where: {
+      status: { in: ['grouped', 'kept-separate'] },
+      argumentId: { in: ids },
+      existingArgumentId: { in: ids },
+    },
+    select: { argumentId: true, existingArgumentId: true, status: true },
+  })
+  const verdicts = new Map<string, PairVerdict>()
+  for (const c of settled) {
+    verdicts.set(pairKey(c.argumentId, c.existingArgumentId), c.status as PairVerdict)
   }
+
+  const uniqueness = siblingUniqueness(
+    siblings.map((s) => ({ id: s.id, side: s.side, text: s.claim ?? s.belief.statement })),
+    verdicts,
+  )
 
   cache.set(parentBeliefId, uniqueness)
   return uniqueness
@@ -198,6 +210,68 @@ async function resolveEffectiveImportance(arg: {
 
   const { overallScore } = computeBeliefScores(importanceBelief)
   return deriveImportanceFromBeliefScore(overallScore)
+}
+
+export interface ArgumentImpactPreview {
+  argumentId: number
+  parentBeliefId: number
+  side: string
+  linkageScore: number
+  effectiveImportance: number
+  uniqueness: number
+  currentImpactScore: number
+  projectedImpactScore: number
+}
+
+/**
+ * Dry-run twin of the per-argument recompute inside propagateBeliefScores:
+ * the same truth, effective-importance, and sibling-uniqueness inputs, with
+ * no writes. The GET propagate route serves this, so the preview cannot
+ * drift from what POST applies.
+ */
+export async function previewArgumentImpacts(
+  beliefId: number,
+): Promise<ArgumentImpactPreview[]> {
+  const truthScoreCache = new Map<number, number>()
+  const uniquenessCache = new Map<number, Map<number, number>>()
+
+  const truthEdges = await prisma.argument.findMany({
+    where: { beliefId },
+    select: { ...ARGUMENT_EDGE_SELECT, impactScore: true },
+  })
+  const importanceEdges = await prisma.argument.findMany({
+    where: { importanceBeliefId: beliefId },
+    select: { ...ARGUMENT_EDGE_SELECT, impactScore: true },
+  })
+  const affected = new Map<number, ArgumentEdge & { impactScore: number }>()
+  for (const arg of [...truthEdges, ...importanceEdges]) {
+    affected.set(arg.id, arg)
+  }
+
+  const previews: ArgumentImpactPreview[] = []
+  for (const arg of affected.values()) {
+    const truth = await truthScoreFor(arg.beliefId, truthScoreCache)
+    const importance = await resolveEffectiveImportance(arg)
+    const siblingUniqueness = await siblingUniquenessFor(arg.parentBeliefId, uniquenessCache)
+    const uniqueness = siblingUniqueness.get(arg.id) ?? 1
+    previews.push({
+      argumentId: arg.id,
+      parentBeliefId: arg.parentBeliefId,
+      side: arg.side,
+      linkageScore: arg.linkageScore,
+      effectiveImportance: importance,
+      uniqueness,
+      currentImpactScore: arg.impactScore,
+      projectedImpactScore: computeArgumentImpactScore(
+        arg.side,
+        truth,
+        arg.linkageScore,
+        importance,
+        uniqueness,
+      ),
+    })
+  }
+  return previews
 }
 
 /**

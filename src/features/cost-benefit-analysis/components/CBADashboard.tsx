@@ -76,8 +76,8 @@ export default function CBADashboard({ initialCBA }: CBADashboardProps) {
     <div className="max-w-[1400px] mx-auto p-5">
       {/* Header */}
       <header className="mb-5">
-        <div className="flex items-start justify-between gap-4 mb-2">
-          <div>
+        <div className="flex flex-wrap items-start justify-between gap-4 mb-2">
+          <div className="min-w-0">
             <h1 className="text-2xl font-bold text-[var(--foreground)] leading-tight">
               {cba.title}
             </h1>
@@ -85,7 +85,7 @@ export default function CBADashboard({ initialCBA }: CBADashboardProps) {
               {cba.description}
             </p>
           </div>
-          <div className="flex items-center gap-2 flex-shrink-0">
+          <div className="flex flex-wrap items-center gap-2">
             {/* Verdict badge */}
             {cba.verdict && (
               <span

@@ -1,0 +1,43 @@
+DRIVE FILE: Objective criteria scores.html 1m-OJofYimpmEsHU0lPuTAJyYc-FqaktH 2026-03-12T02:51:11Z
+(page=Objective criteria scores; page time stamp 1772334461 = 2026-03-01, name=Mike)
+Breadcrumb: Home > Topics > Page Design > Algorithms > Objective Criteria: Agreeing on the Yardstick Before the Fight
+H1: Topic: Objective Criteria: Agreeing on the Yardstick Before the Fight
+[Text of the export, HTML markup stripped; emoji glyphs dropped. Bracketed text is the template's own placeholder. The export is the topic template; sections marked (template) are word-for-word as in 03-strength-of-linkages.txt with the topic name substituted.]
+Definition: Home > Page Design > Algorithms > Objective Criteria
+Scope: [What is included in this topic vs. what belongs in related topics].
+Topic Metrics: Importance: 0-100 | Evidence Depth: Med | Controversy Rating: 0-100
+
+## Spectrum 1: The Debate Landscape (Negative <-> Positive)  (template intro)
+Table: Position | Core Belief / Claim | Top Underlying Argument | Belief Score
+-100% (Strongly Oppose) | Low reliability: " Candidate seems smart" (subjective, varies by observer) [link: Candidate Evaluation] | [Primary reason] | [-XX]
+-50% (Skeptical) | Low reliability: " Candidate seems smart" (subjective, varies by observer) [link: Candidate Evaluation] | [Primary reason] | [-XX]
+0% (Neutral/Nuanced) | Low reliability: " Candidate seems smart" (subjective, varies by observer) [link: Candidate Evaluation] | [Primary reason] | [0]
++50% (Supportive) | Credible findings of misconduct: Adjudicated ethics violations, confirmed criminal conduct, or sustained formal investigations. Applied equally to all Candidates . [link: Candidate Evaluation] | [Primary reason] | [+XX]
++100% (Strongly Support) | Credible findings of misconduct: Adjudicated ethics violations, confirmed criminal conduct, or sustained formal investigations. Applied equally to all Candidates . [link: Candidate Evaluation] | [Primary reason] | [+XX]
+
+## Spectrum 2: Claim Magnitude (Weak <-> Strong)  (template; examples worded about "Objective Criteria: Agreeing on the Yardstick Before the Fight")
+## Spectrum 3: Civic Engagement Level (Passive <-> Active)  (template)
+## Foundational Assumptions: What You Must Believe at Each Position  (template)
+## Spectrum 4: The Abstraction Ladder (General <-> Specific)  (template)
+## Core Values Conflict  (template)
+## Common Ground and Compromise  (template)
+## The Evidence Ledger  (template: "Weighing the raw data. Quality scores based on methodology, sample size, and reproducibility." Supporting Evidence (Pro) | Quality | Weakening Evidence (Con) | Quality)
+
+## Best Objective Criteria for Measuring Beliefs on This Topic
+Before arguments about this topic can be scored, users must first agree on what good measurement looks like. This section lists proposed criteria sorted by their community-assigned Objective Criteria Score.
+Table: Proposed Criterion | Criteria Score | Validity | Reliability | Linkage | Importance
+[Criterion 1] [One-line description of what it measures and how] | [92%] | High | High | High | High
+[Criterion 2] [One-line description] | [85%] | High | High | High | Med
+Don't see a criterion that belongs here? Submit a proposal with reasons to support its validity, reliability, linkage, and importance.
+See: Full Objective Criteria Scoring Methodology
+
+## Best Media and Resources  (template)
+
+## Related Topics
+Broader Categories (Parents): Economy; Candidate; Candidate
+Specific Sub-Issues (Children): Climate Change; Values; Conflict Resolution
+Related Concepts (Siblings): Democracy; Elected Officials; Candidates
+Opposing / Critical Views: Vehicles; Career; Marriage
+
+## Contribute
+Contact me to add beliefs, strengthen arguments, link new evidence, or propose objective criteria. GitHub for technical implementation and scoring algorithms.

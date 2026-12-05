@@ -1,0 +1,17 @@
+DRIVE FILE: DebateQuestions.html 122uL6B9qYfjzSFzOHVBUElT_LggYLGkQ 2026-03-12T02:50:54Z
+(Text as returned by read_file_content, tags stripped. Topic template; boilerplate identical to 13-debate-reform.txt is abbreviated, page-specific cells kept.)
+
+Home > Topics > DebateQuestions > DebateQuestions
+Topic: DebateQuestions
+Definition: (empty)
+Scope: [What is included in this topic vs. what belongs in related topics].
+Topic Metrics: Importance: 0-100 | Evidence Depth: Med | Controversy Rating: 0-100
+Spectrum 1: The Debate Landscape
+Position | Core Belief / Claim | Top Underlying Argument | Belief Score
+-100% (Strongly Oppose) | What do you dislike most about America ? | [Primary reason] | [-XX]
+-50% (Skeptical) | When you said that being a pro-life president entails more than just appointing strict constructionist judges, was that directed at Giuliani ? | [Primary reason] | [-XX]
+0% (Neutral/Nuanced) | Would it be good for America to have Bill Clinton back living in the White House ? | [Primary reason] | [0]
++50% (Supportive) | Should Congress have acted in the Terri Schiavo case ? | [Primary reason] | [+XX]
++100% (Strongly Support) | What do you say to bishops who deny Communion to elected officials who support abortion rights ? | [Primary reason] | [+XX]
+Spectrum 2: Claim Magnitude, examples filled with "DebateQuestions". Spectrum 3; Foundational Assumptions; Spectrum 4; Core Values Conflict; Common Ground and Compromise; The Evidence Ledger; Best Objective Criteria; Best Media and Resources; Related Topics ([Link to Parent 1] ...): all placeholders.
+Contribute: Contact me to add beliefs, strengthen arguments, link new evidence, or propose objective criteria. GitHub for technical implementation and scoring algorithms.

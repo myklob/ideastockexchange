@@ -1,0 +1,14 @@
+DRIVE FILE: clean slate.html 1EnHABaY6cVmeuw6UTUVoXhQac9cmqTMH 2026-03-12T02:51:28Z
+(Text as returned by read_file_content, tags stripped.)
+
+Home > Topics > One Page Per Topic > clean slate
+Topic: clean slate
+Definition: The Clean Slate Problem: Why We Keep Arguing Like We Have Amnesia
+Scope: [What is included in this topic vs. what belongs in related topics].
+Topic Metrics: Importance: 0-100 | Evidence Depth: Med | Controversy Rating: 0-100
+Spectrum 1: The Debate Landscape. Table Position | Core Belief / Claim | Top Underlying Argument | Belief Score:
+ -100% (Strongly Oppose) and -50% (Skeptical), both linking Argument scores from sub-argument scores: "Argument Scores from Sub-Argument Scores means that when a foundational assumption gets debunked, every argument that depended on it weakens automatically. No manual updating across a thousand threads. Zombie ideas lose structural integrity by design, not by hope."
+ 0% (Neutral/Nuanced) and +50% (Supportive), both linking topic_overlap_scores: "Topic Overlap Scores identify when two differently-worded arguments are making the same underlying claim and merge them. A thousand people asserting the same point registers as one argument with strong support, not a thousand separate entries inflating the score through repetition. Repetition is not confirmation, and the system treats them differently."
+ +100% (Strongly Support), linking ReasonRank: "ReasonRank surfaces the strongest arguments on both sides first, so someone arriving at a topic for the first time immediately encounters the best available reasoning, not whatever happened to go viral that morning."
+ (Top Underlying Argument [Primary reason]; Belief Score [-XX] .. [+XX] placeholders)
+Spectrum 2 Claim Magnitude ("clean slate has some advantages..."), Key insight (straw man), Spectrum 3 engagement 1 to 4, Escalation Spectrum link, Foundational Assumptions (five bands), Spectrum 4 Abstraction Ladder, Core Values Conflict, Common Ground and Compromise, Evidence Ledger, Best Objective Criteria, Best Media and Resources, Related Topics, Contribute (Contact me; GitHub). All placeholder text identical to the blank topic template.

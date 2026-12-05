@@ -1,0 +1,56 @@
+DRIVE FILE: Truth.html 1_HysL_27QfCAzSkfLCNcH4DZxbgnEnjX 2026-03-12T02:51:22Z
+(page=Truth; page time stamp 1762181945 = 2025-11-03. No March 2026 file titled "truth.html" exists; this is the March copy of the same page.)
+Breadcrumb: Home > Topics > Logical Validity Scores > Truth Scoring: Measuring Belief Credibility
+H1: Topic: Truth Scoring: Measuring Belief Credibility
+[Text of the export, HTML markup stripped; emoji glyphs dropped. Bracketed text is the template's own placeholder.]
+Definition: Core Principle: Truth scores measure how well beliefs are supported by logic and evidence, not whether they're "absolutely true," but how credible they are given current reasoning and data.
+Scope: [What is included in this topic vs. what belongs in related topics].
+Topic Metrics: Importance: 0-100 | Evidence Depth: Med | Controversy Rating (links to ReasonRank): 0-100
+## Spectrum 1: The Debate Landscape (Negative <-> Positive)
+Maps the overall direction of a belief toward the topic, from total opposition (-100%) to total support (+100%). This spectrum captures direction only. How extreme the phrasing of the claim is, and how many principles someone is willing to violate to advance it, are separate dimensions measured in Spectrums 2 and 3. By plotting a percentage on each of the three spectrums, we can accurately match and organize beliefs that are saying the same thing.
+Table: Position | Core Belief / Claim | Top Underlying Argument | Belief Score
+  -100% (Strongly Oppose): Changes propagate through the entire argument network
+  -50% (Skeptical): Beliefs are proportioned to evidence (completing Hume's project )
+  0% (Neutral/Nuanced): Evidence Scores - verification measurement
+  +50% (Supportive): Linkage Scores - connection strength
+  +100% (Strongly Support): Collective Intelligence - group reasoning
+  (Top Underlying Argument and Belief Score cells are placeholders: [Primary reason], [-XX], [0], [+XX])
+See: Full Positivity Framework | Why We Need This Spectrum
+## Spectrum 2: Claim Magnitude (Weak <-> Strong)
+This spectrum captures how extreme or absolute the phrasing of a claim is, independent of whether it is true and independent of which direction the claim runs. A weak pro-topic claim and a weak anti-topic claim are both modest assertions, they just point in opposite directions. The Belief Score, calculated dynamically from linked pro and con sub-arguments, separately indicates how well-supported any given claim actually is. Spectrum 2 just identifies the structural magnitude of the assertion so that equivalent claims can be matched and grouped correctly.
+Table: Claim Magnitude | Pro-Topic Example | Anti-Topic Example | Scope
+  Weak (20%) Modest Assertion | "... has some advantages, though it has real flaws that need addressing." | "... has some structural inefficiencies ..." | Narrow scope. Leaves room for exceptions and context-dependence.
+  Moderate (50%) Standard Assertion | "..., when functioning well, produces significantly better outcomes than the available alternatives." | "... is significantly compromised by [specific flaw] ..." | Clear claim without overstating. The level at which most serious academic arguments operate.
+  Strong (80%) Broad Assertion | "... is the only approach that provides [key benefit] ..." | "... is fundamentally broken ..." | Wide scope, absolute framing.
+  Extreme (100%) Maximal Assertion | "... the pinnacle of human achievement ..." | "... a total fraud ..." | Catastrophic framing with no limiting conditions.
+Key insight: The strongest arguments on either side typically operate at Moderate (50%) magnitude, not Extreme (100%). Dismissing opposition by attacking only the Extreme (100%) versions is a straw man. The ISE requires engaging with the best version of the opposing argument, not the loudest one.
+## Spectrum 3: Civic Engagement Level (Passive <-> Active)
+This captures how actively someone is willing to act on their position, not how extreme their belief is (Spectrum 2) or which direction it runs (Spectrum 1). ... Mapping this dimension separately prevents the ISE from conflating conviction with action, and action with extremism.
+Table: Engagement Level | Pro-Topic: What It Looks Like | Anti-Topic: What It Looks Like | Pro-Topic Example | Anti-Topic Example
+  1. Preference (Passive lean) | 2. Active Advocacy (Engaged participant) | 3. Principled Non-Compliance (Conscientious objector) | 4. Civil Disobedience (Principled lawbreaking)
+Key insight: The three spectrums are fully independent. Plotting a coordinate on each spectrum is what lets the system match beliefs accurately rather than bundling very different positions together. For engagement beyond Level 4, see: Escalation Spectrum.
+## Foundational Assumptions: What You Must Believe at Each Position
+Your position on Spectrum 1 depends on deeper assumptions about reality, values, and causation. This section maps those dependencies from most general (worldview) to most specific (this topic).
+Table: To Hold Position (-100% to -50%, -50% to -20%, -20% to +20%, +20% to +50%, +50% to +100%) | You Must Believe These Assumptions (Ordered General to Specific)
+## Spectrum 4: The Abstraction Ladder (General <-> Specific)
+Shows how general worldviews cascade down into specific positions on this topic.
+Table: Level (Most General (Worldview), Political/Ethical Philosophy, This Topic, Most Specific (Policy/Action)) | Pro-Topic Assumption Chain | Anti-Topic Assumption Chain
+## Core Values Conflict
+Table: Values Supporting This Topic | Values Opposing This Topic. Each: Advertised: 1. 2. / Critics say the actual motivation is: 1.
+## Common Ground and Compromise
+Table: What Both Sides Might Agree On | Possible Compromise Positions
+## The Evidence Ledger
+Weighing the raw data. Quality scores based on methodology, sample size, and reproducibility.
+Table: Supporting Evidence (Pro) | Quality | Weakening Evidence (Con) | Quality   (e.g. [95%] (Peer Reviewed), [80%] (Meta-analysis))
+## Best Objective Criteria for Measuring Beliefs on This Topic
+Before arguments about this topic can be scored, users must first agree on what good measurement looks like. This section lists proposed criteria sorted by their community-assigned Objective Criteria Score.
+Table: Proposed Criterion | Criteria Score | Validity | Reliability | Linkage | Importance
+Don't see a criterion that belongs here? Submit a proposal with reasons to support its validity, reliability, linkage, and importance.
+## Best Media and Resources
+Curated resources sorted by positivity score and informational value.
+Table: Title | Medium | Bias/Tone | Positivity | Magnitude | Escalation | Key Insight
+## Related Topics
+Table: Broader Categories (Parents) | Specific Sub-Issues (Children) | Related Concepts (Siblings) | Opposing / Critical Views
+  (placeholder links)
+## Contribute
+Contact me to add beliefs, strengthen arguments, link new evidence, or propose objective criteria. GitHub for technical implementation and scoring algorithms.

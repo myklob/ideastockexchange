@@ -1,0 +1,19 @@
+DRIVE FILE: Myclob.html 1CGrYpU39Sd_uphmShllMgw-KuJqLo_Pf 2026-03-12T03:27:24Z
+(Text as returned by read_file_content, tags stripped. Every table is the empty belief template; no row is filled. The reader's text ends inside the Similar Beliefs table.)
+
+Belief: About the Idea Stock Exchange
+Topic: propaganda > advertising
+Topic IDs: Dewey: [Number]
+Belief Positivity Towards Topic: [Scale -100% to +100%]
+Each section builds a complete analysis from multiple angles. View the full technical documentation on GitHub.
+Argument Trees: Each reason is a belief with its own page. Scoring is recursive based on truth, linkage, and importance.
+Top Scoring Reasons to Agree | Argument Score | Linkage Score | Impact (empty) Total Pro:
+Top Scoring Reasons to Disagree | Argument Score | Linkage Score | Impact (empty) Total Con:
+Evidence: All claims need evidence to support them, and all evidence is evaluated for its truth, quality and relevance.
+Top Supporting / Weakening Evidence (ID) | Evidence Score | Linkage Score | Type (T1) | Contributing Amount (empty)
+Objective Criteria: If True, Value Supporters (Advertised, Actual) | If False, Value Opponents (Advertised, Actual)
+Core Values Conflict: Supporters & Their Interests | Opponents & Their Interests | Shared Interests | Conflicting Interests
+Conflict Resolution Framework: Required to Accept | Required to Reject | Potential Benefits | Potential Costs; Best Compromise or Solution | Obstacles for Supporters | Obstacles for Opponents; Biases for Supporters | Biases for Opponents
+Media Resources: Supporting | Opposing (Books, Articles, Podcasts, Movies, Songs)
+General to Specific / Upstream Support & Downstream Dependencies (upstream and downstream, support and oppose)
+Similar Beliefs (Extreme & Moderate Versions)

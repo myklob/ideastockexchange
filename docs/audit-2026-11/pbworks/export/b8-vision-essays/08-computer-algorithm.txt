@@ -1,0 +1,9 @@
+DRIVE FILE: computer algorithm.html 1BQKqUXUzIZ8uBTz8aHOUurvxKWEoezmt 2026-03-12T03:33:23Z
+page=computer algorithm; time=1762123246; name=Mike. [Visible text, markup removed; this is the Belief Template with only four reason titles filled.]
+Belief: computer algorithm
+Topic: [Category] | Topic IDs: Dewey: [Number] | Belief Positivity Towards Topic: [Scale -100% to +100%]
+Argument Trees. Each reason is a belief with its own page. Scoring is recursive based on truth, linkage, and importance. Columns: Argument Score | Linkage Score | Impact.
+Reasons to Agree (titles only, no text, no scores): Leverage Links for Organization: | Weighted Influence for Stronger Arguments: | Structured Evaluation: | Encouraging Better Debate:
+Reasons to Disagree: empty.
+Evidence: "All claims need evidence to support them, and all evidence is evaluated for its truth, quality and relevance." Empty rows with Type T1.
+Objective Criteria, Core Values Conflict, Conflict Resolution Framework (prompts: How could we address both sides' core interests? What creative solutions haven't been tried? What partial implementations could test ideas? What prevents acknowledging costs/benefits? Incentives for extreme positions?), Biases (Confirmation bias? Motivated reasoning? Availability heuristic?), Media Resources, General to Specific, Similar Beliefs: template prompts only (export text ends inside Similar Beliefs).

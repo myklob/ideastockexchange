@@ -2,10 +2,13 @@
  * Community grouping votes on an EquivalenceCandidate pair — the "this is
  * the same as [existing claim]" flow. The redundancy scan proposes pairs;
  * the community decides. 60% weighted agreement groups the pair
- * (status "grouped"), 60% disagreement keeps it separate. Grouping is a
- * community verdict recorded for the engine and reviewers: the uniqueness
- * discount already prices the overlap, and a grouped verdict is the signal
- * to merge the pages (see /algorithms/combine-similar-beliefs).
+ * (status "grouped"), 60% disagreement keeps it separate.
+ *
+ * A settled verdict replaces the mechanical similarity estimate for that
+ * pair in the uniqueness factor: a grouped restatement counts once (the
+ * later argument's uniqueness against the earlier one becomes 0), and a
+ * pair kept separate stops discounting each other. Either change triggers
+ * score propagation, so the verdict honors the epoch graph freeze.
  *
  * POST body: { userId: string, agree: boolean, reasoning?: string }
  *   agree = "same claim, group them"; disagree = "genuinely different".
@@ -16,6 +19,9 @@ import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { resolveConsensus, CONSENSUS_THRESHOLD, CONSENSUS_QUORUM } from '@/lib/consensus'
 import { similarityBand } from '@/lib/agent-ingest/similarity'
+import { isGraphFrozen, GRAPH_FREEZE_MESSAGE } from '@/lib/markets/epoch'
+import { propagateFromArgumentChange } from '@/lib/propagate-belief-scores'
+import { guardPublicWrite } from '@/lib/public-guard'
 
 const OUTCOME_TO_STATUS = {
   upheld: 'grouped',
@@ -74,14 +80,19 @@ export async function GET(
   })
 }
 
-export async function POST(
-  request: Request,
-  { params }: { params: Promise<{ id: string }> },
-) {
+export async function POST(request: Request,
+  { params }: { params: Promise<{ id: string }> },) {
+  const blocked = guardPublicWrite(request, 'grouping-votes', 30)
+  if (blocked) return blocked
+
   const { id } = await params
   const candidateId = Number(id)
   if (!Number.isInteger(candidateId)) {
     return NextResponse.json({ error: 'Invalid candidate id.' }, { status: 400 })
+  }
+
+  if (isGraphFrozen(new Date())) {
+    return NextResponse.json({ error: GRAPH_FREEZE_MESSAGE }, { status: 423 })
   }
 
   let body: { userId?: string; agree?: boolean; reasoning?: string; weight?: unknown }
@@ -102,7 +113,7 @@ export async function POST(
 
   const candidate = await prisma.equivalenceCandidate.findUnique({
     where: { id: candidateId },
-    select: { id: true, status: true },
+    select: { id: true, status: true, argumentId: true, existingArgumentId: true },
   })
   if (!candidate) return NextResponse.json({ error: 'Candidate not found.' }, { status: 404 })
 
@@ -165,16 +176,32 @@ export async function POST(
     return { consensus, newStatus }
   })
 
+  // The verdict changed the pair's uniqueness. Recompute from both edges; the
+  // later one is the edge whose uniqueness moves, and either may be later.
+  const statusChanged = result.newStatus !== candidate.status
+  const updatedArgumentIds = new Set<number>()
+  const updatedBeliefIds = new Set<number>()
+  if (statusChanged) {
+    for (const argumentId of [candidate.argumentId, candidate.existingArgumentId]) {
+      const pass = await propagateFromArgumentChange(argumentId)
+      pass.updatedArgumentIds.forEach(a => updatedArgumentIds.add(a))
+      pass.updatedBeliefIds.forEach(b => updatedBeliefIds.add(b))
+    }
+  }
+
   return NextResponse.json({
     candidateId,
     status: result.newStatus,
     agreeShare: result.consensus.agreeShare,
     voteCount: result.consensus.voteCount,
+    propagation: statusChanged
+      ? { updatedArgumentIds: [...updatedArgumentIds], updatedBeliefIds: [...updatedBeliefIds] }
+      : null,
     note:
       result.newStatus === 'grouped'
-        ? 'Grouped: the community agreed these are the same claim. One page per claim — the merge flow consolidates their analyses.'
+        ? 'Grouped: the community agreed these are the same claim, so the later restatement now counts once (uniqueness 0 against the earlier one) and scores propagated.'
         : result.newStatus === 'kept-separate'
-          ? 'Kept separate: the community found a real difference between the claims.'
+          ? 'Kept separate: the community found a real difference, so these two no longer discount each other and scores propagated.'
           : `Open: needs ${CONSENSUS_QUORUM}+ votes and ${CONSENSUS_THRESHOLD * 100}% weighted agreement either way.`,
   })
 }

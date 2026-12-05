@@ -176,41 +176,43 @@ function RephrasingsTable({
   return (
     <div className="mb-6">
       <h3 className="text-base font-semibold mb-2">{title}</h3>
-      <table className="w-full border-collapse border border-gray-300 text-sm">
-        <thead>
-          <tr>
-            <th className={`${TH} w-[6%]`}>#</th>
-            <th className={`${TH} w-[54%]`}>Rephrasing</th>
-            <th className={`${TH} w-[14%]`}>{equivalencyHeader}</th>
-            <th className={`${TH} w-[14%]`}>{linkageHeader}</th>
-            <th className={`${TH} w-[12%]`}>Drift</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td className={TD}>0</td>
-            <td className={TD}><strong>{canonicalText}</strong></td>
-            <td className={`${TD} font-mono`}>1.00</td>
-            <td className={`${TD} font-mono`}>{canonicalLinkage != null ? canonicalLinkage.toFixed(2) : <span>&nbsp;</span>}</td>
-            <td className={TD}>—</td>
-          </tr>
-          {body.map((row, i) => (
-            <tr key={row?.id ?? `p${i}`} className={i % 2 === 0 ? 'bg-gray-50' : ''}>
-              <td className={TD}>{i + 1}</td>
-              <td className={TD}>
-                {row ? (
-                  row.text
-                ) : (
-                  <span className="text-[var(--muted-foreground)] italic">[{REPHRASING_PLACEHOLDERS[i]}]</span>
-                )}
-              </td>
-              <td className={`${TD} font-mono`}>{row?.equivalencyScore != null ? row.equivalencyScore.toFixed(2) : <span>&nbsp;</span>}</td>
-              <td className={`${TD} font-mono`}>{row?.linkageScore != null ? row.linkageScore.toFixed(2) : <span>&nbsp;</span>}</td>
-              <td className={`${TD} font-mono`}>{(row && drift(row, canonicalLinkage)) ?? <span>&nbsp;</span>}</td>
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse border border-gray-300 text-sm">
+          <thead>
+            <tr>
+              <th className={`${TH} w-[6%]`}>#</th>
+              <th className={`${TH} w-[54%]`}>Rephrasing</th>
+              <th className={`${TH} w-[14%]`}>{equivalencyHeader}</th>
+              <th className={`${TH} w-[14%]`}>{linkageHeader}</th>
+              <th className={`${TH} w-[12%]`}>Drift</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            <tr>
+              <td className={TD}>0</td>
+              <td className={TD}><strong>{canonicalText}</strong></td>
+              <td className={`${TD} font-mono`}>1.00</td>
+              <td className={`${TD} font-mono`}>{canonicalLinkage != null ? canonicalLinkage.toFixed(2) : <span>&nbsp;</span>}</td>
+              <td className={TD}>—</td>
+            </tr>
+            {body.map((row, i) => (
+              <tr key={row?.id ?? `p${i}`} className={i % 2 === 0 ? 'bg-gray-50' : ''}>
+                <td className={TD}>{i + 1}</td>
+                <td className={TD}>
+                  {row ? (
+                    row.text
+                  ) : (
+                    <span className="text-[var(--muted-foreground)] italic">[{REPHRASING_PLACEHOLDERS[i]}]</span>
+                  )}
+                </td>
+                <td className={`${TD} font-mono`}>{row?.equivalencyScore != null ? row.equivalencyScore.toFixed(2) : <span>&nbsp;</span>}</td>
+                <td className={`${TD} font-mono`}>{row?.linkageScore != null ? row.linkageScore.toFixed(2) : <span>&nbsp;</span>}</td>
+                <td className={`${TD} font-mono`}>{(row && drift(row, canonicalLinkage)) ?? <span>&nbsp;</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   )
 }
@@ -236,30 +238,19 @@ function CrossGraphTable({ header, caption, columnHeader, rows }: {
     <div className="mb-6">
       <h3 className="text-base font-semibold mb-1">{header}</h3>
       <p className="text-xs text-[var(--muted-foreground)] italic mb-2">{caption}</p>
-      <table className="w-full border-collapse border border-gray-300 text-sm">
-        <thead>
-          <tr>
-            <th className={`${TH} w-[62%]`}>{columnHeader}</th>
-            <th className={`${TH} w-[19%] text-center`}>Linkage Score</th>
-            <th className={`${TH} w-[19%] text-center`}>Argument Score of that linkage</th>
-          </tr>
-        </thead>
-        <tbody>
-          {top.length > 0 ? (
-            <>
-              {top.map(r => (
-                <tr key={r.id}>
-                  <td className={TD}>
-                    <Link href={`/arguments/${r.id}/linkage`} className="text-[var(--accent)] hover:underline">
-                      {r.statement}
-                    </Link>
-                  </td>
-                  <td className={`${TDC} font-mono`}>{r.linkageScore ? r.linkageScore.toFixed(2) : ''}</td>
-                  <td className={`${TDC} font-mono`}>{formatScore(r.argumentScore) ?? <span>&nbsp;</span>}</td>
-                </tr>
-              ))}
-              <ExpandableRows moreCount={rest.length} colSpan={3}>
-                {rest.map(r => (
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse border border-gray-300 text-sm">
+          <thead>
+            <tr>
+              <th className={`${TH} w-[62%]`}>{columnHeader}</th>
+              <th className={`${TH} w-[19%] text-center`}>Linkage Score</th>
+              <th className={`${TH} w-[19%] text-center`}>Argument Score of that linkage</th>
+            </tr>
+          </thead>
+          <tbody>
+            {top.length > 0 ? (
+              <>
+                {top.map(r => (
                   <tr key={r.id}>
                     <td className={TD}>
                       <Link href={`/arguments/${r.id}/linkage`} className="text-[var(--accent)] hover:underline">
@@ -270,17 +261,30 @@ function CrossGraphTable({ header, caption, columnHeader, rows }: {
                     <td className={`${TDC} font-mono`}>{formatScore(r.argumentScore) ?? <span>&nbsp;</span>}</td>
                   </tr>
                 ))}
-              </ExpandableRows>
-            </>
-          ) : (
-            <tr>
-              <td className={`${TD} text-[var(--muted-foreground)] italic`}>None yet</td>
-              <td className={TDC}>&nbsp;</td>
-              <td className={TDC}>&nbsp;</td>
-            </tr>
-          )}
-        </tbody>
-      </table>
+                <ExpandableRows moreCount={rest.length} colSpan={3}>
+                  {rest.map(r => (
+                    <tr key={r.id}>
+                      <td className={TD}>
+                        <Link href={`/arguments/${r.id}/linkage`} className="text-[var(--accent)] hover:underline">
+                          {r.statement}
+                        </Link>
+                      </td>
+                      <td className={`${TDC} font-mono`}>{r.linkageScore ? r.linkageScore.toFixed(2) : ''}</td>
+                      <td className={`${TDC} font-mono`}>{formatScore(r.argumentScore) ?? <span>&nbsp;</span>}</td>
+                    </tr>
+                  ))}
+                </ExpandableRows>
+              </>
+            ) : (
+              <tr>
+                <td className={`${TD} text-[var(--muted-foreground)] italic`}>None yet</td>
+                <td className={TDC}>&nbsp;</td>
+                <td className={TDC}>&nbsp;</td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
     </div>
   )
 }
@@ -315,22 +319,24 @@ function TwoSidedScoredTable({ leftHeader, rightHeader, left, right }: {
   )
 
   return (
-    <table className="w-full border-collapse border border-gray-300 text-sm">
-      <thead>
-        <tr>
-          <th className={`${TH} w-[42%]`}>{leftHeader}</th>
-          <th className={`${TH} w-[8%] text-center`}>Score</th>
-          <th className={`${TH} w-[42%]`}>{rightHeader}</th>
-          <th className={`${TH} w-[8%] text-center`}>Score</th>
-        </tr>
-      </thead>
-      <tbody>
-        {topPairs.map((pair, i) => row(pair, pair[0]?.id ?? pair[1]?.id ?? i))}
-        <ExpandableRows moreCount={restPairs.length} colSpan={4}>
-          {restPairs.map((pair, i) => row(pair, pair[0]?.id ?? pair[1]?.id ?? i))}
-        </ExpandableRows>
-      </tbody>
-    </table>
+    <div className="overflow-x-auto">
+      <table className="w-full border-collapse border border-gray-300 text-sm">
+        <thead>
+          <tr>
+            <th className={`${TH} w-[42%]`}>{leftHeader}</th>
+            <th className={`${TH} w-[8%] text-center`}>Score</th>
+            <th className={`${TH} w-[42%]`}>{rightHeader}</th>
+            <th className={`${TH} w-[8%] text-center`}>Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          {topPairs.map((pair, i) => row(pair, pair[0]?.id ?? pair[1]?.id ?? i))}
+          <ExpandableRows moreCount={restPairs.length} colSpan={4}>
+            {restPairs.map((pair, i) => row(pair, pair[0]?.id ?? pair[1]?.id ?? i))}
+          </ExpandableRows>
+        </tbody>
+      </table>
+    </div>
   )
 }
 
@@ -465,7 +471,7 @@ export default async function LinkagePage({ params }: PageProps) {
   return (
     <div className="min-h-screen bg-white">
       {/* ── Nav ─────────────────────────────────────────────────── */}
-      <nav className="bg-white border-b border-gray-200 sticky top-0 z-50">
+      <nav className="bg-white border-b border-gray-200">
         <div className="max-w-[960px] mx-auto px-4 py-3 flex items-center gap-2 text-sm">
           <Link href="/" className="font-bold text-[var(--foreground)]">ISE</Link>
           <span className="text-gray-400">/</span>
@@ -654,74 +660,76 @@ export default async function LinkagePage({ params }: PageProps) {
             pass through these five steps. This forces transparency: a linkage score is only as
             defensible as the check that produced it.
           </p>
-          <table className="w-full border-collapse border border-gray-300 text-sm">
-            <thead>
-              <tr>
-                <th className={`${TH} w-[6%]`}>Step</th>
-                <th className={`${TH} w-[30%]`}>Question</th>
-                <th className={`${TH} w-[64%]`}>Answer for THIS placement</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className={`${TDC} font-bold`}>1</td>
-                <td className={TD}>Exact wording of the parent claim Y</td>
-                <td className={TD}>{check?.parentWording ?? arg.parentBelief.statement}</td>
-              </tr>
-              <tr className="bg-gray-50">
-                <td className={`${TDC} font-bold`}>2</td>
-                <td className={TD}>Exact wording of the evidence or argument X</td>
-                <td className={TD}>{check?.sourceWording ?? arg.belief.statement}</td>
-              </tr>
-              <tr>
-                <td className={`${TDC} font-bold`}>3</td>
-                <td className={TD}>How X {directionVerbs} Y, in one sentence</td>
-                <td className={TD}>
-                  {check?.mechanismSentence ?? (
-                    <span className="text-[var(--muted-foreground)] italic">
-                      If you cannot write this sentence cleanly, X probably doesn&apos;t {directionVerb} Y.
-                    </span>
-                  )}
-                </td>
-              </tr>
-              <tr className="bg-gray-50">
-                <td className={`${TDC} font-bold`}>4</td>
-                <td className={TD}>Provisional linkage estimate (0–1), bracketed</td>
-                <td className={TD}>
-                  {check?.provisionalEstimate != null ? (
-                    <>
-                      <span className="font-mono">[{check.provisionalEstimate.toFixed(2)}]</span>
-                      {check.dominantFactor && <>, dominant factor: {check.dominantFactor}</>}.{' '}
-                    </>
-                  ) : (
-                    <span className="text-[var(--muted-foreground)] italic">[Estimate], dominant factor: [relevance / network strength / contextual fit / uniqueness]. </span>
-                  )}
-                  <span className="text-xs text-[#555]">
-                    This is the author&apos;s placement-time bracket; the computed score from the
-                    linkage argument tree above supersedes it (audit lock).
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td className={`${TDC} font-bold`}>5</td>
-                <td className={TD}>Flag if the estimate is below 0.7 (working heuristic)</td>
-                <td className={TD}>
-                  {check?.provisionalEstimate != null && (
-                    flagged ? (
-                      <strong className="text-red-700">Flagged. </strong>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse border border-gray-300 text-sm">
+              <thead>
+                <tr>
+                  <th className={`${TH} w-[6%]`}>Step</th>
+                  <th className={`${TH} w-[30%]`}>Question</th>
+                  <th className={`${TH} w-[64%]`}>Answer for THIS placement</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td className={`${TDC} font-bold`}>1</td>
+                  <td className={TD}>Exact wording of the parent claim Y</td>
+                  <td className={TD}>{check?.parentWording ?? arg.parentBelief.statement}</td>
+                </tr>
+                <tr className="bg-gray-50">
+                  <td className={`${TDC} font-bold`}>2</td>
+                  <td className={TD}>Exact wording of the evidence or argument X</td>
+                  <td className={TD}>{check?.sourceWording ?? arg.belief.statement}</td>
+                </tr>
+                <tr>
+                  <td className={`${TDC} font-bold`}>3</td>
+                  <td className={TD}>How X {directionVerbs} Y, in one sentence</td>
+                  <td className={TD}>
+                    {check?.mechanismSentence ?? (
+                      <span className="text-[var(--muted-foreground)] italic">
+                        If you cannot write this sentence cleanly, X probably doesn&apos;t {directionVerb} Y.
+                      </span>
+                    )}
+                  </td>
+                </tr>
+                <tr className="bg-gray-50">
+                  <td className={`${TDC} font-bold`}>4</td>
+                  <td className={TD}>Provisional linkage estimate (0–1), bracketed</td>
+                  <td className={TD}>
+                    {check?.provisionalEstimate != null ? (
+                      <>
+                        <span className="font-mono">[{check.provisionalEstimate.toFixed(2)}]</span>
+                        {check.dominantFactor && <>, dominant factor: {check.dominantFactor}</>}.{' '}
+                      </>
                     ) : (
-                      <strong className="text-green-700">Not flagged. </strong>
-                    )
-                  )}
-                  {check?.flagNote ?? (
-                    <span className="text-[var(--muted-foreground)] italic">
-                      If flagged, the action is to find better evidence rather than reach with what is at hand.
+                      <span className="text-[var(--muted-foreground)] italic">[Estimate], dominant factor: [relevance / network strength / contextual fit / uniqueness]. </span>
+                    )}
+                    <span className="text-xs text-[#555]">
+                      This is the author&apos;s placement-time bracket; the computed score from the
+                      linkage argument tree above supersedes it (audit lock).
                     </span>
-                  )}
-                </td>
-              </tr>
-            </tbody>
-          </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td className={`${TDC} font-bold`}>5</td>
+                  <td className={TD}>Flag if the estimate is below 0.7 (working heuristic)</td>
+                  <td className={TD}>
+                    {check?.provisionalEstimate != null && (
+                      flagged ? (
+                        <strong className="text-red-700">Flagged. </strong>
+                      ) : (
+                        <strong className="text-green-700">Not flagged. </strong>
+                      )
+                    )}
+                    {check?.flagNote ?? (
+                      <span className="text-[var(--muted-foreground)] italic">
+                        If flagged, the action is to find better evidence rather than reach with what is at hand.
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
         {/* ── 🔍 Failure Mode Worked Examples ──────────────────────── */}
