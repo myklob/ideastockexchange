@@ -90,7 +90,7 @@ const TOPICS: TopicSeed[] = [
     title: 'Electric Cars and Climate Change',
     question: 'How much do electric cars help the climate?',
     description:
-      'Same topic, bolder phrasing: magnitude measures a claim’s structural reach, and the boldest claim doesn’t automatically score highest.',
+      'Same topic, bolder phrasing: claim strength measures a claim’s structural reach, and the boldest claim doesn’t automatically score highest.',
     beliefs: [
       {
         slug: 'electric-cars-some-environmental-benefits',
@@ -171,7 +171,7 @@ const TOPICS: TopicSeed[] = [
     title: "Trump's Intelligence",
     question: 'How intelligent is Donald Trump?',
     description:
-      'Combined navigation: statements about the same attribute of the same entity merge onto one page, sorted by magnitude and scored by evidence quality.',
+      'Combined navigation: statements about the same attribute of the same entity merge onto one page, sorted by claim strength and scored by evidence quality.',
     beliefs: [
       {
         slug: 'politicians-arent-very-smart',
@@ -325,7 +325,7 @@ async function main() {
   }
 
   // "Trump is extremely stupid" and "Trump is the dumbest president ever" are
-  // magnitude variants of the same underlying claim — the Grouped Duplicates
+  // claim-strength variants of the same underlying claim — the Grouped Duplicates
   // demo on the trump-capability page.
   const fromId = beliefIdBySlug.get('trump-is-extremely-stupid')
   const toId = beliefIdBySlug.get('trump-dumbest-president-ever')
