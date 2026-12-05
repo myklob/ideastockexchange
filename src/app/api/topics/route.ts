@@ -5,7 +5,7 @@ import { fetchAllTopics } from '@/features/topics/data/fetch-topics'
  * GET /api/topics
  *
  * The topic-hub index (One Page Per Topic): every topic with its belief count
- * and the positivity range its beliefs span.
+ * and the range of positions (direction, -100..+100) its placed beliefs span.
  */
 export async function GET() {
   const topics = await fetchAllTopics()
@@ -17,9 +17,9 @@ export async function GET() {
       question: t.question,
       description: t.description,
       belief_count: t.beliefCount,
-      positivity_range:
-        t.minPositivity !== null && t.maxPositivity !== null
-          ? { min: t.minPositivity, max: t.maxPositivity }
+      direction_range:
+        t.minDirection !== null && t.maxDirection !== null
+          ? { min: t.minDirection, max: t.maxDirection }
           : null,
     })),
   })

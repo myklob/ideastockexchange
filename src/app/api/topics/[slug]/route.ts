@@ -13,12 +13,16 @@ import {
  * on the three dimensions (direction / magnitude / abstraction) plus the
  * engine-computed score and evidence grounding.
  *
+ * `direction` is the claim's position on the topic spectrum (-100..+100), null
+ * when nobody has placed it. `score` is how well supported the claim is
+ * (+100 supported, -100 refuted), null until the belief has an argument or a
+ * piece of evidence; it is never a position.
+ *
  * Query params:
  *   sortBy  — 'direction' | 'strength' | 'abstraction' | 'score' | 'grounding' ('magnitude' accepted as a legacy alias)
- *             (default 'score': best-supported first, ranked by |score| so a
- *             strongly supported negative claim outranks a weakly supported
- *             positive one; the signed value is the direction axis)
+ *             (default 'score': best-supported first)
  *   sortDir — 'asc' | 'desc' (default: the dimension's natural reading order)
+ *   Rows with a null value on the sorted axis come last in either order.
  */
 export async function GET(
   request: Request,
@@ -52,10 +56,10 @@ export async function GET(
       belief_id: b.id,
       slug: b.slug,
       statement: b.statement,
-      direction: b.positivity,
+      direction: b.direction,
       magnitude: b.claimStrength,
       abstraction: b.specificity,
-      score: b.positivity,
+      score: b.score,
       grounding: b.groundingScore,
     })),
     grouped_duplicates: topic.similarPairs.map(p => ({
