@@ -24,12 +24,18 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   Header (the question as the title, the equivalence score on the heading line, Used on)
 >   The two beliefs (Belief X and Belief Y, each with its truth score)
 >   1. Equivalence Arguments (two stacked tables, # / Reason (pattern) / Truth / Confidence / Linkage /
->      Importance / Uniqueness / Score; a totals line; a Pattern note)
+>      Importance / Uniqueness / Score; a totals line; a Pattern note under it)
 >   2. Check Table (exact X, exact Y, what separates them (typed), the computed score, the verdict with the
->      0.90 merge line, the bottom line (typed))
+>      0.90 merge line, how alike the two wordings read by spelling with the reversed-word and swapped-word
+>      flags (moves no score), the wording that stands in for each at 0.90 or more, the bottom line (typed))
 >   3. Hidden assumptions and bias risks (when either has rows: required for the two to be the same / to
->      differ; biases toward merging / splitting)
->   4. Definitions, Where This Page Is Used, Scoring Engine, Contribute
+>      differ; biases toward merging / splitting). With no row in any of the four, the part is named under
+>      Not filled in yet with the forms for its first rows, never dropped.
+>   4. Where the Two Sit Among the Other Pages (Layer / Belief X / Belief Y / Shared for the pages that read
+>      each, the pages each reads and the findings each cites; then Shared / Only on X / Only on Y for their
+>      reasons and findings). Counted from the tables; moves no score.
+>   5. Definitions, Where This Page Is Used, Scoring Engine, Contribute
+> The per-page JSON carries x, y (the two page keys) and verdict beside the score.
 >
 > The seventeen-step weighted scorecard further down is a SOFTWARE DESIGN, kept for reference. The built site
 > does not run it: none of its weights (overlap 0.25 / 0.35 / 0.20 / 0.20, final 0.40 / 0.40 / 0.20, verdict
@@ -45,7 +51,7 @@ Used on: [The belief page whose Similar Beliefs or Ways of Saying the Same Thing
 
 # ⚖️ Equivalence Arguments
 
-One page per belief. Reasons here are about whether the two claims have the same truth conditions, never about whether either is true. Each reason is a claim with its own page, scored by the same row rule as every page, so a reason nobody has argued reads exactly 0. The four rows per side are starter patterns; rows enter and rank by their own scores.
+One page per belief. Reasons here are about whether the two claims have the same truth conditions, never about whether either is true. Each reason is a claim with its own page, scored by the same row rule as every page, so a reason nobody has argued reads exactly 0. The rows below are starter patterns; rows enter and rank by their own scores.
 
 ### ✅ Reasons to agree that X and Y are the same claim
 
@@ -64,8 +70,11 @@ One page per belief. Reasons here are about whether the two claims have the same
 | 2 | Different mechanism: X and Y claim the same result by different routes, so different evidence settles each: [name the routes]. |   |   |   |   |   |   |
 | 3 | One-way implication: X implies Y but Y does not imply X: [show the case that separates them]. |   |   |   |   |   |   |
 | 4 | Different magnitude: X and Y differ in how much they claim, so an objection that sinks one leaves the other standing: [name it]. |   |   |   |   |   |   |
+| 5 | Different evidence: a finding would settle one and leave the other open: [name the finding]. |   |   |   |   |   |   |
+| 6 | Different assumptions: one rests on a premise the other does not need: [name the premise]. |   |   |   |   |   |   |
+| 7 | Different policy implication: holding one calls for a different action than holding the other: [name the two actions]. |   |   |   |   |   |   |
 
-Total agree [Agree_Total] · total disagree [Disagree_Total] · equivalence score [Equivalence_Score]. The score is this page’s truth: the agree share of the scored weight, shrunk toward the 0.50 starting point by weight k. Pattern: Same truth conditions: any world where one holds, the other holds. Same evidence settles both: no finding could split them. Interchangeable in arguments: swapping them changes no argument tree. Same scope: same people, place, time. Different scope, mechanism or magnitude: a nameable difference. One-way implication: X implies Y but not back.
+Total agree [Agree_Total] · total disagree [Disagree_Total] · equivalence score [Equivalence_Score]. The score is this page’s truth: the agree share of the scored weight, shrunk toward the 0.50 starting point by weight k. Pattern: Same truth conditions: any world where one holds, the other holds. Same evidence settles both: no finding could split them. Interchangeable in arguments: swapping them changes no argument tree. Same scope: same people, place, time. Different scope, mechanism or magnitude: a nameable difference. One-way implication: X implies Y but not back. Different evidence: a finding would settle one and leave the other open. Different assumptions: one rests on a premise the other does not need. Different policy implication: holding one calls for a different action than holding the other.
 
 # ✅ Check Table
 
@@ -76,7 +85,9 @@ Total agree [Agree_Total] · total disagree [Disagree_Total] · equivalence scor
 | 3 | What separates them, in one sentence (typed) | [The single difference that would make a reader keep both pages, or "nothing".] |
 | 4 | Computed equivalence score | [Score], read from the two tables above, never typed |
 | 5 | Verdict | [Merge candidate (0.90 or more) / Overlapping: keep both, name the difference on each page (0.50 to 0.90) / Distinct claims: keep both pages, cross-link (below 0.50)] |
-| 6 | Bottom line, typed by the author after the tables above | [Optional. One sentence.] |
+| 6 | How alike the two wordings read (spelling, not meaning) | [0.00 to 1.00, the measure the possible-duplicate list uses, with a flag when one says the opposite of the other or swaps one word for another. Moves no score.] |
+| 7 | Wording that stands in (0.90 or more) | [For X and for Y, the shortest wording whose equivalence scores 0.90 or more, or its own wording when none does.] |
+| 8 | Bottom line, typed by the author after the tables above | [Optional. One sentence.] |
 
 The merge line is 0.90. At or above it the two pages are one claim: the shorter wording may stand in for the other where space is short, and the pages are merge candidates. Between 0.50 and 0.90 both pages stay and each names the difference. Below 0.50 they are distinct claims, cross-linked. Only the one-sentence bridge and the bottom line are typed; everything else is read from the pages it names.
 
@@ -89,6 +100,20 @@ The merge line is 0.90. At or above it the two pages are one claim: the shorter 
 | Biases toward merging | Score | Biases toward splitting | Score |
 |---|---|---|---|
 |   |   |   |   |
+
+## Where the Two Sit Among the Other Pages
+
+Counted from the tables: two claims that are read by the same pages, read the same pages and cite the same findings behave as one claim. Shown, not counted: none of it moves a score.
+
+| Layer | Belief X | Belief Y | Shared |
+|---|---|---|---|
+| Pages that read it | [N] | [N] | [XX%, or "nothing listed"] |
+| Pages it reads | [N] | [N] | [XX%, or "nothing listed"] |
+| Findings it cites | [N] | [N] | [XX%, or "nothing listed"] |
+
+| Shared | Only on X | Only on Y |
+|---|---|---|
+| [Reasons and findings both pages carry, each linked] | [Only on X] | [Only on Y] |
 
 ## Definitions
 

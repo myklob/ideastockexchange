@@ -263,7 +263,7 @@ READS.update(component=('claim',), interest_listing=('claim', 'bearing'))
 # that row edited (W6): an edit of a word or two in a sentence reads 0.87 and up, a new sentence beside a printed one
 # taken out 0.70 to 0.81; a cell of one to three words edited reads 0.75 and up ('Prudent' for 'Prudence', 0.80)
 EDITED, EDITED_SHORT = 0.85, 0.75
-LAYERS = ('worldview', 'political', 'causal', 'specific')
+LAYERS = ('worldview', 'political', 'causal', 'specific', 'action')
 SIGN = {'agree': '+', 'disagree': '-'}
 VOTED, WOULD_VOTE = 'counted as your vote to agree', 'would count as your vote to agree once nothing in the post stops'
 COUNTS, WOULD_COUNT = 'counts as your vote to agree with it.', 'would count as your vote to agree with it once nothing in the post stops.'

@@ -243,10 +243,9 @@ private fun ScoreBanner(scores: BeliefScores) {
             scores.overallScore?.let {
                 ScoreChip(
                     label = "Overall",
-                    value = it * 100,
+                    value = it,
                     tint = MaterialTheme.colorScheme.primary,
-                    sign = "",
-                    suffix = "%",
+                    sign = if (it > 0) "+" else "",
                     modifier = Modifier.weight(1f),
                 )
             }

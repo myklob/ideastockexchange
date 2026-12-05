@@ -195,6 +195,17 @@ class Model:
         pos, neg = [v for v in vals if v > 0], [v for v in vals if v < 0]
         return (math.fsum(pos) if pos else 0), (-math.fsum(neg) if neg else 0)
 
+    def caps(self, pid, _seen=()):
+        """Whether a load-bearing premise holds its conclusion down. Only once something stands behind it: a
+        premise nobody has argued, that cites nothing, sits at the coin flip because nothing is known about it,
+        not because it was argued to be a coin flip, and the owner's direction is that contributions count from
+        the moment they are posted and are argued down from there. A premise argued to exactly 0.50, or one whose
+        source says the literature is split, still caps."""
+        r = self.evaluate(pid, _seen)
+        if r['truth'] != 0.5: return True
+        if self.basis(pid).get('classified'): return True
+        return (r.get('pos', r['pro']) or 0) + (r.get('neg', r['con']) or 0) > 0
+
     def _reads(self, pid):
         """Every page whose truth _evaluate(pid) reads, as it reads them. A pinned page is read without being
         evaluated, so it is left out."""
@@ -266,7 +277,8 @@ class Model:
         supp, weak = self._split(evid)
         pos, neg = self._split(args + evid + preds)
         raw = self._share(pos, neg, pid)
-        lb = [self.truth(e['claim_id'], _seen) for e in self.rows(pid, 'component') if is_page(e.get('claim_id')) and str(e.get('attrs', {}).get('lb', '')).upper() == 'Y']
+        lb = [self.truth(e['claim_id'], _seen) for e in self.rows(pid, 'component') if is_page(e.get('claim_id')) and str(e.get('attrs', {}).get('lb', '')).upper() == 'Y'
+              and self.caps(e['claim_id'], _seen)]
         truth = min(raw, min(lb)) if lb else raw
         out.update(pro=pro, con=con, supp=supp, weak=weak, pred=math.fsum(preds) if preds else 0, belief=pos - neg, truth=truth, raw=raw, pos=pos, neg=neg)
         if pid in self.pinned_truth: out['truth'] = self.pinned_truth[pid]

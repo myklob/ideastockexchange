@@ -44,12 +44,41 @@ class TestEvidenceAsAPrior(unittest.TestCase):
         """The reason this file exists. A row contributes (2 x Truth - 1), so a leaf at 0.50 contributes nothing,
         so its parent reads 0.50, and by induction every page of any unsourced graph reads exactly 0.50 forever.
         Reasoning about reasoning never touches the world. If this test ever fails, something has been added
-        that lets a score move without evidence, and it needs a reason."""
+        that lets a score move without evidence, and it needs a reason.
+
+        This pins the argued truth score, which is what a page passes to the pages above it. The owner's
+        count-every-reason rule (tally.py) now leads each belief page's heading and does count an unargued reason,
+        but no score reads it, so this fixed point still holds for every number that propagates."""
         for n in (2, 5, 40):
             m = chain(n)
             for pid in range(1, n + 1):
                 self.assertEqual(m.truth(pid), 0.5, f'unsourced chain of {n}, page {pid}')
                 self.assertEqual(m.evaluate(pid)['belief'], 0.0)
+
+    def _capped(self, premise):
+        """A claim with one established reason for it and one load-bearing premise, page 3."""
+        pages = [{'id': 1, 'kind': 'belief', 'text': 'b'}, {'id': 2, 'kind': 'claim', 'text': 'r', 'etype': 'statistics'},
+                 dict({'id': 3, 'kind': 'claim', 'text': 'p'}, **premise)]
+        edges = [{'id': 1, 'page_id': 1, 'section': 'argument', 'side': 'agree', 'position': 1, 'claim_id': 2},
+                 {'id': 2, 'page_id': 1, 'section': 'component', 'side': None, 'position': 1, 'claim_id': 3, 'attrs': {'lb': 'Y'}}]
+        m = Model(pages, CONSTS, edges=edges); m.conf = lambda pid: 1.0
+        return m
+
+    def test_an_unargued_premise_holds_nothing_down(self):
+        """The owner's direction (October 2026): contributions count from the moment they are posted and are argued
+        down from there. A necessary premise nobody has argued sits at 0.50 because nothing is known about it, so
+        it must not hold the conclusion at 0.50; under the old rule it did, and 47 beliefs read 0.50 for that alone."""
+        m = self._capped({})
+        self.assertFalse(m.caps(3))
+        self.assertGreater(m.truth(1), 0.5)
+        self.assertEqual(m.truth(1), m.evaluate(1)['raw'])
+
+    def test_a_premise_with_something_behind_it_still_caps(self):
+        for premise in ({'etype': 'observational', 'erq': 2, 'erp': 50}, {'etype': 'statistics', 'erq': 3, 'erp': 0}):
+            m = self._capped(premise)
+            self.assertTrue(m.caps(3), premise)
+            self.assertAlmostEqual(m.truth(1), min(m.evaluate(1)['raw'], m.truth(3)), msg=premise)
+            self.assertLess(m.truth(1), m.evaluate(1)['raw'], premise)
 
     def test_one_observation_at_the_bottom_moves_the_whole_chain(self):
         m = chain(4, {'etype': 'statistics'})

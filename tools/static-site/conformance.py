@@ -50,10 +50,13 @@ THE CONTRACT, in full, for anyone writing a port.
      of every sum (POS, NEG, pro, con, supp, weak, pred), though each row's own contribution is still printed.
      Largest rather than first, so the order rows are stored in changes nothing (page 26).
   5. Argued truth = (POS + w x p0) / (POS + NEG + w). Belief score = POS - NEG.
-  6. Truth = min(argued truth, the smallest truth among component rows whose attrs.lb is "Y" and which name a
-     page). Uncapped when there are none. It is a minimum and not a replacement, so a premise better
-     established than the conclusion leaves the conclusion where its rows put it (page 23), and a premise
-     stated in words with no page yet caps nothing rather than capping at zero (page 24).
+  6. Truth = min(argued truth, the smallest truth among component rows whose attrs.lb is "Y", which name a
+     page, and which something stands behind). Uncapped when there are none. It is a minimum and not a
+     replacement, so a premise better established than the conclusion leaves the conclusion where its rows put
+     it (page 23), and a premise stated in words with no page yet caps nothing rather than capping at zero
+     (page 24). A premise stands behind nothing when its truth is exactly 0.5, its source type names no tier,
+     and its rows contribute nothing either way (POS + NEG = 0): it is at the coin flip for want of anything
+     known, so it caps nothing (page 29). One at 0.5 because its source is split still caps (page 30).
   7. An importance page instead reads max over its interest_listing rows of Truth(claim_id) x Bears, where Bears
      is the truth of bearing_id or DEFLINK. With no rows listed it reads its own starting point (page 22).
   8. A media page computes quality from its argument rows by rule 5 and impact from its impact rows the same way.
@@ -124,6 +127,10 @@ def build_corpus():
         # move the row before anyone argues there, so the empty page reads DEFLINK, as no page does.
         dict(id=27, kind='linkage', x_id=2, y_id=28, type='Argument', direction='Supports'),
         dict(id=28, kind='claim', text='A claim whose one reason has a linkage page nobody has argued on'),
+        # rule 6, the premise that caps nothing because nothing stands behind it, and the one that caps because
+        # its source says the literature is split, which is something known
+        dict(id=29, kind='claim', text='A claim whose necessary premise has a page nobody has argued on'),
+        dict(id=30, kind='claim', text='A claim whose necessary premise is a finding half the replications agree with'),
     ]
     E, n = [], 0
     def e(page_id, section, side, position, **kw):
@@ -173,6 +180,13 @@ def build_corpus():
     e(26, 'argument', 'agree', 2, claim_id=2)
     e(26, 'evidence', 'agree', 1, claim_id=2)
     e(28, 'argument', 'agree', 1, claim_id=2, link_id=27)
+    # rule 6, "and which something stands behind". Page 5 cites nothing and has no rows, so it sits at 0.50 for
+    # want of anything known, and page 29 reads what its reason gives it. A port that caps on every page reads 0.50.
+    e(29, 'argument', 'agree', 1, claim_id=2)
+    e(29, 'component', None, 1, claim_id=5, attrs={'lb': 'Y', 'type': 'Causal'})
+    # Page 4 also reads 0.50, but because its source is split, so it caps. A port that skips every 0.50 reads high.
+    e(30, 'argument', 'agree', 1, claim_id=2)
+    e(30, 'component', None, 1, claim_id=4, attrs={'lb': 'Y', 'type': 'Causal'})
     consts = [dict(name=k, value=v) for k, v in CONSTS.items()]
     tiers = [dict(etype=k, weight=w, meaning=m) for k, (w, _rank, m) in sorted(EV.ESIW.items())]
     return {'constants': consts, 'tiers': tiers, 'pages': P, 'edges': E}
