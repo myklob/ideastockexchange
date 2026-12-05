@@ -7,16 +7,16 @@ plugins {
     id("org.jetbrains.kotlin.plugin.serialization")
 }
 
-// The deployed base URL the app talks to. Override per-build by setting
-// ISE_BASE_URL in local.properties (or as a -P flag), the same way the iOS
-// project reads ISEWebURL from Info.plist.
+// The published site the app reads: the static site's pages and JSON exports
+// (tools/static-site). Override with ise.base.url in local.properties or
+// -PiseBaseUrl=... to point at a local build of the site.
 val baseUrl: String = run {
     val local = rootProject.file("local.properties")
     val props = Properties()
     if (local.exists()) local.inputStream().use { props.load(it) }
     val fromProp = (project.findProperty("iseBaseUrl") as String?)
         ?: props.getProperty("ise.base.url")
-    fromProp ?: "https://ideastockexchange.com"
+    fromProp ?: "https://myklob.github.io/ideastockexchange/beliefs/"
 }
 
 android {
@@ -27,10 +27,12 @@ android {
         applicationId = "com.ideastockexchange.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
 
         buildConfigField("String", "BASE_URL", "\"$baseUrl\"")
+        // Stakes are filed through this repository's stake form (.github/ISSUE_TEMPLATE/stake.yml).
+        buildConfigField("String", "REPO_URL", "\"https://github.com/myklob/ideastockexchange\"")
     }
 
     buildTypes {
@@ -52,6 +54,14 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+    }
+
+    testOptions {
+        unitTests.all { test ->
+            // Set ISE_EXPORT_DIR to a folder holding pages_index.json, ise.json and accounts.json downloaded from the
+            // site to also decode the live exports (SiteExportTest); without it that test is skipped.
+            test.systemProperty("ise.export.dir", System.getenv("ISE_EXPORT_DIR") ?: "")
+        }
     }
 
     packaging {
@@ -80,4 +90,6 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
+
+    testImplementation("junit:junit:4.13.2")
 }

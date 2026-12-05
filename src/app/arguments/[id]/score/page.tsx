@@ -75,7 +75,7 @@ export default async function ArgumentScorePage({ params }: PageProps) {
   const overlaps = earlier
     .map((s) => ({
       id: s.id,
-      label: s.claim ?? s.belief.statement,
+      label: s.belief.statement,
       slug: s.belief.slug,
       similarity: mechanicalSimilarity(ownText, s.claim ?? s.belief.statement),
     }))
@@ -98,7 +98,7 @@ export default async function ArgumentScorePage({ params }: PageProps) {
       : null
   const drifted = recomputed != null && Math.abs(recomputed - argument.impactScore) > 0.05
 
-  const label = argument.claim ?? argument.belief.statement
+  const label = argument.belief.statement
 
   return (
     <div className="max-w-[960px] mx-auto px-4 py-8">

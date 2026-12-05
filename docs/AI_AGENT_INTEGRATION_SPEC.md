@@ -30,8 +30,8 @@ monthly epoch boundary, while the snapshot locks the closing price.
    draft counter-arguments (status `draft`) that enter the tree and get scored
    like anything else. No score is ever docked because a detector fired.
 3. **Ingestion never writes scores.** Every score field an agent submits is
-   rejected. All score columns stay null (rendered as bracketed placeholders)
-   until the engine computes them. This is the audit lock applied to robots.
+   rejected. All score columns stay null (rendered blank, Rule 6) until the
+   engine computes them. This is the audit lock applied to robots.
 4. **Linkage gates everything, so linkage is never defaulted.** Every placement
    requires a completed Five-Step Linkage Check. No check, no placement.
 5. **Votes and sentiment never touch the graph.** The agent forum is a lobby.
