@@ -8,6 +8,7 @@ import {
 
 const stats = (): BattlefieldUnit['stats'] => ({
   hp: 50,
+  strength: 50,
   attack: 50,
   defense: 30,
   speed: 50,

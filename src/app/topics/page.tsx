@@ -57,9 +57,9 @@ export default async function TopicsIndexPage() {
                       {topic.beliefCount}
                     </div>
                     <div>{topic.beliefCount === 1 ? 'belief' : 'beliefs'}</div>
-                    {topic.minPositivity !== null && topic.maxPositivity !== null && (
+                    {topic.minDirection !== null && topic.maxDirection !== null && (
                       <div className="mt-1 font-mono">
-                        {formatSignedScore(topic.minPositivity)} … {formatSignedScore(topic.maxPositivity)}
+                        {formatSignedScore(topic.minDirection)} … {formatSignedScore(topic.maxDirection)}
                       </div>
                     )}
                   </div>

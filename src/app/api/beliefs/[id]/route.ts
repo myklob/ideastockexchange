@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { prisma } from '@/lib/prisma'
 import { fetchBeliefById, computeBeliefScores } from '@/features/belief-analysis/data/fetch-belief'
 import { toSpectrumCoordinates } from '@/features/belief-analysis/spectrum-coordinates'
 
@@ -33,9 +34,24 @@ export async function GET(
     },
   }))
 
+  // Published reasons only, matching what the scoring engine counts.
+  const sideCounts = await prisma.argument.groupBy({
+    by: ['side'],
+    where: { parentBeliefId: belief.id, status: 'published' },
+    _count: { _all: true },
+  })
+  const countFor = (side: string) => sideCounts.find(r => r.side === side)?._count._all ?? 0
+  const reasonCounts = {
+    agree: countFor('agree'),
+    disagree: countFor('disagree'),
+    supporting_evidence: belief.evidence.filter(e => e.side === 'supporting').length,
+    weakening_evidence: belief.evidence.filter(e => e.side === 'weakening').length,
+  }
+
   return NextResponse.json({
     belief,
     scores,
+    reason_counts: reasonCounts,
     spec: {
       belief_id: String(belief.id),
       canonical_text: belief.statement,

@@ -310,6 +310,7 @@ async function main() {
   }
 
   // Create evidence
+  if ((await prisma.evidence.count({ where: { beliefId: mainBelief.id } })) === 0) {
   await prisma.evidence.createMany({
     data: [
       {
@@ -384,6 +385,7 @@ async function main() {
       },
     ],
   })
+  }
 
   // Name what each evidence item bears on (the ledger's Bears On column): a
   // specific argument edge on this belief, identified in the UI by its opening
@@ -472,6 +474,7 @@ async function main() {
   }
 
   // Create objective criteria
+  if ((await prisma.objectiveCriteria.count({ where: { beliefId: mainBelief.id } })) === 0) {
   await prisma.objectiveCriteria.createMany({
     data: [
       {
@@ -500,6 +503,7 @@ async function main() {
       },
     ],
   })
+  }
 
   // Create values analysis
   await prisma.valuesAnalysis.upsert({
@@ -528,6 +532,7 @@ async function main() {
   })
 
   // Create assumptions
+  if ((await prisma.assumption.count({ where: { beliefId: mainBelief.id } })) === 0) {
   await prisma.assumption.createMany({
     data: [
       { beliefId: mainBelief.id, side: 'accept', statement: 'Technological unemployment will accelerate and create structural joblessness', strength: 'CRITICAL' },
@@ -538,6 +543,7 @@ async function main() {
       { beliefId: mainBelief.id, side: 'reject', statement: 'Work incentives are primarily driven by financial necessity', strength: 'MODERATE' },
     ],
   })
+  }
 
   // Create cost-benefit analysis
   await prisma.costBenefitAnalysis.upsert({
@@ -583,6 +589,7 @@ async function main() {
   })
 
   // Create compromises
+  if ((await prisma.compromise.count({ where: { beliefId: mainBelief.id } })) === 0) {
   await prisma.compromise.createMany({
     data: [
       { beliefId: mainBelief.id, description: 'Implement a smaller UBI ($500/month) supplementing existing programs rather than replacing them' },
@@ -590,8 +597,10 @@ async function main() {
       { beliefId: mainBelief.id, description: 'Fund UBI through a combination of carbon tax, VAT, and automation tax rather than income tax alone' },
     ],
   })
+  }
 
   // Create obstacles
+  if ((await prisma.obstacle.count({ where: { beliefId: mainBelief.id } })) === 0) {
   await prisma.obstacle.createMany({
     data: [
       { beliefId: mainBelief.id, side: 'supporter', description: 'Difficulty acknowledging that some recipients may reduce work effort significantly' },
@@ -600,8 +609,10 @@ async function main() {
       { beliefId: mainBelief.id, side: 'opposition', description: 'Incentive to defend status quo due to vested interests in existing system' },
     ],
   })
+  }
 
   // Create biases
+  if ((await prisma.biasEntry.count({ where: { beliefId: mainBelief.id } })) === 0) {
   await prisma.biasEntry.createMany({
     data: [
       { beliefId: mainBelief.id, side: 'supporter', biasType: 'CONFIRMATION_BIAS', description: 'Selectively citing positive UBI pilot results while ignoring mixed findings' },
@@ -610,8 +621,10 @@ async function main() {
       { beliefId: mainBelief.id, side: 'opponent', biasType: 'STATUS_QUO_BIAS', description: 'Preferring current system despite its demonstrated failures, simply because it exists' },
     ],
   })
+  }
 
   // Create media resources
+  if ((await prisma.mediaResource.count({ where: { beliefId: mainBelief.id } })) === 0) {
   await prisma.mediaResource.createMany({
     data: [
       { beliefId: mainBelief.id, side: 'supporting', mediaType: 'book', title: 'Utopia for Realists', author: 'Rutger Bregman' },
@@ -623,6 +636,7 @@ async function main() {
       { beliefId: mainBelief.id, side: 'opposing', mediaType: 'podcast', title: 'EconTalk: The Costs of Universal Basic Income' },
     ],
   })
+  }
 
   // Genre priors and reach per work (updateMany keyed on title so re-runs are
   // idempotent). The genre prior is where each work's Media Truth Score
@@ -677,6 +691,7 @@ async function main() {
   }
 
   // Create legal entries
+  if ((await prisma.legalEntry.count({ where: { beliefId: mainBelief.id } })) === 0) {
   await prisma.legalEntry.createMany({
     data: [
       { beliefId: mainBelief.id, side: 'supporting', description: 'Alaska Permanent Fund Dividend Act (1982) - precedent for universal cash payments', jurisdiction: 'state' },
@@ -685,10 +700,12 @@ async function main() {
       { beliefId: mainBelief.id, side: 'contradicting', description: 'Various state laws requiring work-search for unemployment benefits', jurisdiction: 'state' },
     ],
   })
+  }
 
   // Create belief mappings (upstream = more general, downstream = more specific).
   // Upstream: foundational principles you must accept to hold mainBelief.
   // Downstream: implementation choices that follow if mainBelief is true.
+  if ((await prisma.beliefMapping.count({ where: { OR: [{ parentBeliefId: mainBelief.id }, { childBeliefId: mainBelief.id }] } })) === 0) {
   await prisma.beliefMapping.createMany({
     data: [
       // Upstream
@@ -699,14 +716,17 @@ async function main() {
       { parentBeliefId: mainBelief.id, childBeliefId: ubiAmountBelief.id, direction: 'downstream', side: 'support' },
     ],
   })
+  }
 
   // Create similar beliefs
+  if ((await prisma.similarBelief.count({ where: { fromBeliefId: mainBelief.id } })) === 0) {
   await prisma.similarBelief.createMany({
     data: [
       { fromBeliefId: mainBelief.id, toBeliefId: extremeBelief.id, variant: 'extreme' },
       { fromBeliefId: mainBelief.id, toBeliefId: moderateBelief.id, variant: 'moderate' },
     ],
   })
+  }
 
   // ── New-template enrichment for the flagship belief ──────────────────────
   // Argument cells: claim label, famous quote inline, submitter, and the

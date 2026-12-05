@@ -10,3 +10,5 @@ Topic hubs: the "One Page Per Topic" surface. Each topic groups every belief tha
 ## Data Model
 
 `Topic` ↔ `TopicBelief` ↔ `Belief` (a belief can appear on many topic pages; its dimension coordinates live on `Belief` so they are identical everywhere), plus `TopicRelation` parent/child edges for the topic-level abstraction ladder. Seeded by `prisma/seed-topics.ts`.
+
+Direction and score are different numbers. Direction is `Belief.stance`, the claim's placement on the topic spectrum, which nothing computes. Score is `Belief.positivity` once the belief has arguments or evidence; its sign means supported vs refuted. Until then `positivity` holds editorial valence, so `toTopicBeliefRow` reads it as a fallback direction and leaves the score blank (Rule 6).
