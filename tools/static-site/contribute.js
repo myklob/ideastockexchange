@@ -232,6 +232,78 @@
     }
   }
 
+  /* standalone.py, word for word: the words in a claim that point at something the claim does not name. A claim is
+     read on its own page, away from the page it was typed under, so the hint is there while it is being typed. */
+  var OPENERS = ['it', 'its', 'they', 'their', 'them', 'this', 'that', 'these', 'those', 'he', 'she', 'his', 'her', 'such'];
+  var EMPTY_IT = ['is', 'was', 'takes', 'took', 'remains', 'seems'], MODALS = ['will', 'would', 'may', 'might', 'could', 'should', 'must'];
+  var SAYS_WHICH = ['who', 'whom', 'whose', 'that', 'which', 'with', 'without', 'in', 'of', 'at', 'on', 'from', 'under'];
+  var LINKS = ['is', 'are', 'was', 'were', 'be', 'been', 'has', 'have', 'had', 'would', 'will', 'could', 'can', 'may', 'might', 'should', 'must', 'does', 'do',
+    'did', 'and', 'or', 'but', 'as', 'than', 'to', 'by', 'so', 'because', 'while', 'when', 'if', 'of', 'in', 'on', 'at', 'for', 'from', 'with', 'that', 'which', 'who'];
+  var STOPS = ['the', 'a', 'an', 'not', 'no', 'very', 'more', 'most', 'less', 'same', 'other', 'two', 'three', 'new', 'old', 'first', 'last', 'many', 'few', 'all', 'some'];
+  var REACH = 3, IT_REACH = 4, PAIRS = {'"': '"', '“': '”', "'": "'’", '‘': "'’"};
+  function has(list, w) { return list.indexOf(w) >= 0; }
+  function alpha(c) { return c.toLowerCase() !== c.toUpperCase(); }
+  function unquoted(text) {
+    text = String(text || '');
+    var out = '', i = 0, n = text.length;
+    while (i < n) {
+      var ch = text.charAt(i), single = ch === "'" || ch === '‘';
+      var before = i === 0 || !(alpha(text.charAt(i - 1)) || /[0-9]/.test(text.charAt(i - 1)));
+      if (PAIRS.hasOwnProperty(ch) && (!single || (before && i + 1 < n && !/\s/.test(text.charAt(i + 1))))) {
+        var j = i + 1;
+        while (j < n && !(PAIRS[ch].indexOf(text.charAt(j)) >= 0 && (!single || j + 1 >= n || !alpha(text.charAt(j + 1))))) j++;
+        if (j < n) { out += ' Quoted '; i = j + 1; continue; }
+      }
+      out += ch; i++;
+    }
+    return out;
+  }
+  function stemOf(word) {
+    var w = word.toLowerCase().replace(/’/g, "'"), ends = [['ies', 'y'], ['es', ''], ['s', '']];
+    if (w.slice(-2) === "'s") w = w.slice(0, -2);
+    w = w.replace(/^'+|'+$/g, '');
+    for (var i = 0; i < ends.length; i++) {
+      var cut = w.length - ends[i][0].length;
+      if (cut >= 3 && w.slice(cut) === ends[i][0]) return w.slice(0, cut) + ends[i][1];
+    }
+    return w;
+  }
+  function pointers(text) {
+    var plain = unquoted(text), found = plain.match(/[A-Za-z][A-Za-z'’-]*/g) || [], low = [], stems = [], out = [], i, m;
+    for (i = 0; i < found.length; i++) { low.push(found[i].toLowerCase().replace(/’/g, "'")); stems.push(stemOf(found[i])); }
+    function at(k) { return k >= 0 && k < low.length ? low[k] : ''; }
+    function named(k) {
+      for (var j = k + 1; j < Math.min(k + 1 + REACH, low.length); j++) {
+        if (has(LINKS, low[j])) return false;
+        if (!has(STOPS, low[j]) && stems[j].length > 2 && has(stems.slice(0, k), stems[j])) return true;
+      }
+      return false;
+    }
+    function emptyIt() {
+      var verb = has(MODALS, at(1)) && at(2) === 'be' ? 2 : has(EMPTY_IT, at(1)) ? 1 : 0;
+      for (var j = verb + 1; verb && j < verb + 1 + IT_REACH; j++) if (at(j) === 'that' || at(j) === 'to') return true;
+      return false;
+    }
+    for (i = 0; i < low.length; i++) {
+      var w = low[i], next = stemOf(at(i + 1)), two = found.slice(i, i + 2).join(' ');
+      if (i === 0 && has(OPENERS, w)) {
+        if (!(w === 'it' && emptyIt()) && !((w === 'those' || w === 'such') && has(SAYS_WHICH, at(1))) && !(w === 'this' && next === 'century')) out.push(two);
+      } else if (w === 'this' || w === 'these') {
+        if (next !== 'century' && !named(i)) out.push(two);
+      } else if (w === 'the' && next === 'belief') {
+        if (at(i + 2) !== 'that' && at(i + 2) !== 'in' && !has(stems.slice(0, i), 'belief')) out.push(two);
+      }
+    }
+    if ((m = plain.match(/\bat issue\b/i))) out.push(m[0]);
+    if ((m = plain.match(/\bin question\b/i))) out.push(m[0]);
+    return out;
+  }
+  function showWording(note, text) {
+    var said = pointers(text);
+    note.textContent = said.length ? '"' + said.join('", "') + '" ' + (said.length === 1 ? 'points' : 'point') + ' at something this sentence does not name. ' +
+      'A claim is read on its own page, so say what it is: "a ban on officials owning individual stocks", not "these rules".' : '';
+  }
+
   function showMatches(form, matches) {
     var dup = form.querySelector('.dup'), button = form.querySelector('button[type=submit]');
     var repo = form.getAttribute('data-repo'), site = (form.getAttribute('data-index') || '').replace(/data\/[^\/]*$/, '');
@@ -281,7 +353,10 @@
     copy.addEventListener('click', function () { while (status.firstChild) status.removeChild(status.firstChild); copyText(form, status); });
     button.parentNode.insertBefore(copy, button.nextSibling);
     copy.parentNode.insertBefore(status, copy.nextSibling);
+    var wording = el('p', '', {'class': 'lean', role: 'status'});
+    text.parentNode.insertBefore(wording, text.nextSibling);
     text.addEventListener('input', function () {
+      showWording(wording, text.value);
       if (timer) clearTimeout(timer);
       timer = setTimeout(function () {
         loadIndex(form.getAttribute('data-index'), function (model) {
@@ -323,7 +398,7 @@
   }
 
   var api = {FLAG: FLAG, MERGE: MERGE, words: words, grams: grams, idf: idf, score: score, build: build, negated: negated,
-    nearest: nearest, voteUrl: voteUrl, voteTitle: voteTitle, issueUrl: issueUrl, wire: wire, openForm: openForm, INTEREST_SECTIONS: INTEREST_SECTIONS};
+    nearest: nearest, voteUrl: voteUrl, voteTitle: voteTitle, issueUrl: issueUrl, wire: wire, openForm: openForm, pointers: pointers, INTEREST_SECTIONS: INTEREST_SECTIONS};
   if (typeof module !== 'undefined') module.exports = api;
   if (root) {
     root.ISEContribute = api;

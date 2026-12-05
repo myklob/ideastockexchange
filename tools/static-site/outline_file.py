@@ -210,6 +210,7 @@ import ise_tables as IT
 import intake as K
 import outline_names as N
 import outline_print as OP
+import standalone as ST
 import outline_read as R
 import vocab as V
 from similarity import FLAG, MERGE, STOP as _STOP, NEGATION, opposite, reverses as _reverses, substitutes as _substitutes, words as _words, grams as _grams, wjaccard
@@ -475,6 +476,8 @@ class _Filer:
         self.out.pages.append(page); self.new_keys.add(page['key'])
         if words is not None and page.get('text'): self.made.setdefault((_group(page['kind']), _wf(words)), page['key'])
         self.note(n, note or f'new page [{page["key"]}] ({page["kind"]})')
+        said = ST.why(page.get('text')) if page.get('kind') in ST.KINDS else None
+        if said: self.note(n, f'wording: {said} The build does not pass until the sentence names it.')
 
     def add_row(self, e, n):
         idx = len(self.t.edges)

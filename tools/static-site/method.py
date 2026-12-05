@@ -16,6 +16,7 @@ from reasonrank import DAMPING
 from similarity import FLAG, MERGE, NGRAM
 import integrity as IG
 import fallacy as FALLACY
+import standalone as SA
 import views as VW
 import market as MARKET
 import predictions as PRED
@@ -358,6 +359,23 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
         o.append(f'<tr><td class="t"><strong>{esc(name)}</strong></td><td class="u">{esc(what)}</td><td class="u">{shown}</td><td>{fcount.get(name, 0)}</td></tr>')
     o.append('</tbody></table>')
     o.append('<p class="blurb">The two serious ones are also refused outright: before anything is published, a check over the two tables looks for a claim that supports itself, because a loop can hold any value at all and stay consistent, so there is no number to publish. <strong>Fallacy detection is not done.</strong> The wiki specifies pattern-matching the prose for ten named fallacies, each deducting from a score. On a site whose subject is often officials acting on their own interests, a matcher looking for &ldquo;attacking the person rather than the argument&rdquo; would fire on the central legitimate argument on page after page, and a score moved by a pattern match has no page anyone can argue with. A fallacy is argued instead, as a reason to disagree on the linkage page of the row it infects.</p></section>')
+
+    sa_claims = sum(1 for p in c.rows[0] if p.get('kind') in SA.KINDS)
+    sa_rows = SA.row_pointers(c.rows[0], c.rows[1])[1]
+    def said(words): return ', '.join(f'&ldquo;{esc(w)}&rdquo;' for w in words)
+    o.append('<p class="blurb" id="standalone"><strong>Every claim stands on its own.</strong> A claim has a page of its own and can be a row on several '
+             'pages, so it is read without the page it was first written under: as a heading, in search, in a list, under a second belief. Before '
+             'anything is published, a check reads every claim and every row that carries its own words, and the build stops on one that points at '
+             f'something it does not name. What stops it: a claim that opens with {said(w.capitalize() for w in SA.OPENERS)} (an opening &ldquo;It&rdquo; '
+             'that stands for nothing, as in &ldquo;It is not fair that&rdquo;, is let through, and so are &ldquo;Those&rdquo; and &ldquo;Such&rdquo; when the next '
+             f'word says which); {said(SA.NEAR)} before a noun the same claim has not already named; &ldquo;the belief&rdquo; with nothing after it to say '
+             f'which; and {said(SA.PHRASES)}. Words inside quotation marks are somebody else&rsquo;s and are not read. So &ldquo;Two thirds of households '
+             'hold the kind of assets these rules restrict&rdquo; is refused, and &ldquo;Two thirds of households hold the kind of assets that a ban on '
+             'officials owning individual stocks restricts&rdquo; is published. A word list cannot see a claim that uses none of these words and still '
+             'leans on its parent (a cost with no &ldquo;if&rdquo;, or &ldquo;the league&rdquo; for the WNBA); those are found by reading, and the rule for '
+             f'the reader is the same. Read on this build: {sa_claims:,} claims and {sa_rows:,} rows with their own words, none refused. The same '
+             'check runs in the contribution forms as a claim is typed, and a post that fails it is still filed, with a note saying which words to '
+             'replace.</p>')
 
     # ---------------------------------------------------------------- the wiki rules not run
     o.append(sec('Rules in the wiki this site does not run', 'The project’s wiki and docs/ALGORITHMS.md describe more scoring rules than this site runs. Each one below is named with where it is written down and what runs in its place, so nobody reads a number here as the output of a rule that was never applied.', a='notrun'))

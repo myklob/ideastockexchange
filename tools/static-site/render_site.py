@@ -4487,7 +4487,7 @@ textarea.share{display:block;width:100%;max-width:100%;box-sizing:border-box;fon
 .add textarea{min-height:3.4em;resize:vertical}.add textarea:focus-visible,.add input:focus-visible,.add select:focus-visible{outline:2px solid var(--navy2);outline-offset:1px}
 .add button{max-width:100%;font:600 13px/1.3 var(--sans);padding:7px 12px;border:1px solid var(--navy);border-radius:4px;background:var(--navy);color:var(--paper);cursor:pointer}
 .add button:hover{background:var(--navy2);border-color:var(--navy2)}.add button:focus-visible{outline:2px solid var(--navy2);outline-offset:2px}
-.add .dup{margin:8px 0 0;font-size:13px}.add .dup:empty{display:none}.add .dup ul{margin:4px 0 0;padding-left:18px}.add .dup li{margin:3px 0}
+.add .lean{margin:6px 0 0;font-size:13px;color:var(--dis-ink)}.add .lean:empty{display:none}.add .dup{margin:8px 0 0;font-size:13px}.add .dup:empty{display:none}.add .dup ul{margin:4px 0 0;padding-left:18px}.add .dup li{margin:3px 0}
 .add .fine{margin:8px 0 0}.add .est{display:flex;gap:6px}.add .est input{min-width:0;flex:1}.side .add{margin-top:10px}
 .forms{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:12px}.forms .add{margin:0}.forms.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
 .addlink,.add .x{display:none}
@@ -5128,7 +5128,7 @@ OUTLINE_REPLY = (
     '// Filed: 3 new pages and 3 new rows.\n'
     '// Until the pull request is merged, edit the original issue rather than sending this back: its new keys are not on the site yet.\n'
     'Page: [barring-members-congress-president]\n'
-    '  + [members-regularly-trade-industries]: Members regularly trade in the industries their own committees oversee, which puts a private '
+    '  + [members-regularly-trade-industries]: Members of Congress regularly trade stocks in the industries their own committees oversee, which puts a private '
     'financial stake on both sides of decisions they control.\n'
     '  // already on the page: nothing added\n'
     '    - Matters less: [most-trades-small-next-members]: Most trades are small next to members\' total wealth.\n'

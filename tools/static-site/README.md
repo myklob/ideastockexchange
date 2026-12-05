@@ -68,6 +68,7 @@ finding, and that needs a reason, not a fix to the test.
       is never counted as a vote for the other
     A vote moves nothing                               test_render   test_no_vote_moves_any_score
     A fallacy flag moves nothing                       test_fallacy  test_a_flag_moves_no_score
+    A claim stands on its own                          test_standalone  test_no_claim_in_the_tables_points_outside_itself
     A computed similarity moves nothing                test_similarity  test_it_changes_no_score
     The second strength rule moves nothing else        test_tally    test_it_moves_no_other_number
     Play money moves nothing                           test_market   test_no_stake_moves_any_score, test_no_scorer_reads_the_ledger
@@ -94,6 +95,11 @@ discount and is meant to be.
                          alike but say opposite things (a denial, a comparison turned round, one word swapped: 'expand' for
                          'reduce'), which no path ever merges into a vote for the other
     integrity.py         faults the shape of the graph shows: circularity, question-begging, a page listed twice
+    standalone.py        words that point outside the claim they are in ("these rules", an opening "It", "the belief"): a
+                         claim is read on its own page and can be a row on several, so it names what it is about. A short
+                         published word list, like fallacy.py; the build fails on a claim that trips it, the forms show the
+                         same hint while typing (contribute.js carries a copy the tests hold to this one), and intake files
+                         such a post with a note saying which words to replace
     views.py             what each view of the beliefs reads off the tables: the two parts of a truth score (logical
                          validity and verification, each the truth rule run on part of a page's rows), a belief's
                          importance, linkage per use, the category a cost or benefit is filed under by its unit, the
