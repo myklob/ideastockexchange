@@ -70,8 +70,11 @@ BAD argument cells:
 - Too fragmentary to be a proposition: "long-term cost", "voter confusion"
 - Embeds the evidence: "The EITC, which requires earned income, raised single mothers' employment by 6 to 10 percent after the 1993 expansion..."
 - Chains reasoning: "RCV eliminates the spoiler effect: voters can rank their genuine first choice without wasting their vote on a non-viable candidate"
+- Points outside itself: "Two thirds of households hold the kind of assets these rules restrict" (which rules?), "It reports trades late" (what does?), "would weaken the belief" (which belief?), "The league will redesign its marketing" (which league?)
 
 Test: If the cell contains a percentage, a citation, the word "because," or more than one clause, it's wrong. If it couldn't headline its own belief page as a claim, it's too fragmentary. State the single proposition and stop.
+
+**Each argument stands on its own, with its context written in.** A claim has a page of its own and can be a row on several pages, so it is read without the page it was first written under: as a heading, in search, in a list, under a second belief. Name what the claim is about ("a ban on officials owning individual stocks", not "these rules"; "the USA Basketball selection committee", not "the committee"), and give a consequence its condition ("If Hollywood studios relied less on sequels and remakes, fans of film franchises would get fewer new installments", not "Fans of film franchises would get fewer new installments"). Naming the subject is context, not evidence or a second clause, and does not break the atomic rule. On the static site the build enforces the part a word list can see (`tools/static-site/standalone.py`: an opening "It", "They" or "This", a "this" or "these" whose noun the claim has not named, "the belief", "at issue", "in question"); the contribution forms show the same hint while a claim is typed, and intake files a post that fails it with a note saying which words to replace. The part a word list cannot see takes a reader, and the rule for the reader is the same.
 
 ---
 

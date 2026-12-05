@@ -83,6 +83,7 @@ import ise_tables as IT
 from integrity import cycles_in_tables
 from similarity import FLAG, MERGE, words, grams, idf, wjaccard, opposite, reverses, substitutes
 import vocab as V
+import standalone as ST
 
 CONTENT = os.path.join(HERE, 'content')
 WORKBOOK = os.path.join(HERE, 'ISE_Data_Entry.xlsx')
@@ -386,7 +387,12 @@ def factor_page(tables, cell, e, other=None):
     as parent. The forms and Reason Outline both open pages here, so a page reads the same whichever way it came.
     Returns (key, page); the key is reserved in tables.keys."""
     by = tables.by_key
-    def words(k, n): return IT.slug((by.get(k) or {}).get('text') or (k or '').replace('-', ' '), n)
+    def words(k, n):
+        # from the key, which is the claim's first words as first written: a claim's factor pages keep their names
+        # when its sentence is improved. A key too short to name anything (r1) falls back on the sentence.
+        own = IT.slug((k or '').replace('-', ' '), n)
+        text = (by.get(k) or {}).get('text')
+        return own if len(own.split('-')) >= n or not text else IT.slug(text, n)
     def belief_above(k):
         seen = set()
         while k in by and k not in seen:
@@ -609,7 +615,22 @@ def rows_for(sub, tables):
         if f['source']: notes.append('Source given: ' + f['source'])
     else:
         raise IntakeError('a vote adds no rows')
+    if not (form == 'contribution' and edges and edges[0]['page'] not in tables.by_key): notes += wording_notes(pages, edges)
     return pages, edges, notes
+
+
+WORDING = 'Wording: '
+
+def wording_notes(pages, edges):
+    """One note for each claim just typed that points outside itself (standalone.py). The post is still filed: the
+    note says which words to replace, and the build's own check holds the pull request until they are."""
+    typed = [p['text'] for p in pages if p.get('text')]
+    typed += [e['text'] for e in edges if e.get('text') and not e.get('claim') and e.get('section') in TEXT_ONLY and e.get('section') not in ST.LABELS]
+    out = []
+    for text in typed:
+        said = ST.why(text)
+        if said: out.append(f'{WORDING}in "{text}", {said} The build does not pass until the sentence names it; edit the wording in this pull request.')
+    return out
 
 
 def place_existing(sub, tables, hit):
@@ -1263,6 +1284,7 @@ def process(event, content=CONTENT, run=subprocess_runner, matcher=None, root=RO
     if near and hit is None:
         comment.append('Some claims already on the site read alike; the pull request lists them so the maintainer can decide whether yours is one of them:')
         comment += [f'- {r["score"]:.2f} [{r["text"]}]({page_link(r["key"])})' for r in near]
+    comment += [x for x in notes if x.startswith(WORDING)]
     git.comment(n, '\n'.join(comment))
     return {'did': 'placed' if hit is not None else 'pr', 'key': hit['key'] if hit else None, 'pages': pages, 'edges': edges, 'near': near, 'url': url, 'notes': notes}
 

@@ -309,7 +309,7 @@ class TestItIsPlainScript(unittest.TestCase):
         self.assertNotIn('\u2014', src)
         for token in ('=>', 'const ', 'let ', '`', 'class '):
             self.assertNotIn(token, src, f'{token!r} is not ES5')
-        self.assertLessEqual(src.count('\n'), 340)
+        self.assertLessEqual(src.count('\n'), 420)
         for word in ('Copy as text', 'add it here as well', 'open it and vote'):
             self.assertIn(word, src, f'the script lost {word!r}')
         self.assertIn("voteUrl(repo, c.key, 'disagree', null, c.text)", src, 'a match offers no disagree link')
