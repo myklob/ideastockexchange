@@ -320,3 +320,59 @@ pre code {
 .ise-badge--t2 { background: #dbeafe; color: var(--tier-t2); border-color: #93c5fd; }
 .ise-badge--t3 { background: #fed7aa; color: var(--tier-t3); border-color: #fdba74; }
 .ise-badge--t4 { background: var(--muted); color: var(--tier-t4); border-color: var(--border); }
+
+
+/* Phones: a table PhoneTables has labelled (data-stack) shows each row as a card, every cell
+   under its column heading, instead of a sideways-scrolling grid of very narrow columns. The
+   column-heading row is hidden; group headings above it (Supporting / Weakening) stay. */
+@media (max-width: 639px) {
+  table[data-stack],
+  table[data-stack] > tbody,
+  table[data-stack] > tbody > tr,
+  table[data-stack] > tbody > tr > td,
+  table[data-stack] > tbody > tr > th,
+  table[data-stack] > thead,
+  table[data-stack] > thead > tr,
+  table[data-stack] > thead > tr > th {
+    display: block;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+  table[data-stack] { border: 0 !important; }
+  table[data-stack] > thead > tr:last-child { display: none; }
+  table[data-stack] > tbody > tr {
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+    padding: 0.25rem 0;
+  }
+  table[data-stack] > tbody > tr > td,
+  table[data-stack] > tbody > tr > th {
+    border: 0 !important;
+    text-align: left !important;
+    padding: 0.25rem 0.75rem !important;
+  }
+  table[data-stack] td[data-label]:not([data-label=""])::before,
+  table[data-stack] th[data-label]:not([data-label=""])::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 500;
+    font-style: normal;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #6b7280;
+  }
+  table[data-stack="paired"] > thead { display: none; }
+  table[data-stack="paired"] [data-empty] { display: none !important; }
+  table[data-stack="paired"] td[data-group] {
+    border-top: 1px solid #e5e7eb !important;
+    margin-top: 0.25rem;
+  }
+  table[data-stack="paired"] > tbody > tr > td[data-group]:first-child { border-top: 0 !important; margin-top: 0; }
+  table[data-stack="paired"] td[data-group][data-label]::before {
+    content: attr(data-group) "\A" attr(data-label);
+    white-space: pre-line;
+  }
+}
