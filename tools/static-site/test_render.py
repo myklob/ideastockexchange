@@ -56,6 +56,19 @@ class TestTheRenderedSite(unittest.TestCase):
     def test_no_internal_link_is_broken(self):
         self.assertEqual(self.broken, [], f'{len(self.broken)} broken links, first few: {self.broken[:5]}')
 
+    def test_a_prediction_page_says_by_when(self):
+        """A prediction is read on its own page too, and its sentence often carries no date: the deadline is typed
+        once, on the row that makes the prediction, so the page of the claim has to print that line."""
+        seen = 0
+        for sp in self.c.specs.values():
+            for d in sp.get('pred_true', []) + sp.get('pred_false', []):
+                due = re.sub(r'\s+', ' ', d.get('deadline') or '').strip()
+                if not due or d.get('id') not in self.html: continue
+                seen += 1
+                self.assertIn('By when, and how it is checked: ' + due, readable(self.html[d['id']]),
+                              f'{self.c.key[d["id"]]} is a prediction with a deadline its own page does not print')
+        self.assertGreater(seen, 100, 'no prediction with a deadline was looked at')
+
     def test_every_page_offers_the_method(self):
         for key, h in self.html.items():
             if key == 'method.html': continue
