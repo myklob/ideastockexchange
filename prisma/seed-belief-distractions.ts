@@ -251,6 +251,7 @@ async function main() {
   }
 
   // ── Evidence ─────────────────────────────────────────────────────────────
+  if ((await prisma.evidence.count({ where: { beliefId: mainBelief.id } })) === 0) {
   await prisma.evidence.createMany({
     data: [
       {
@@ -335,8 +336,10 @@ async function main() {
       },
     ],
   })
+  }
 
   // ── Objective Criteria ───────────────────────────────────────────────────
+  if ((await prisma.objectiveCriteria.count({ where: { beliefId: mainBelief.id } })) === 0) {
   await prisma.objectiveCriteria.createMany({
     data: [
       {
@@ -377,6 +380,7 @@ async function main() {
       },
     ],
   })
+  }
 
   // ── Values Analysis ──────────────────────────────────────────────────────
   await prisma.valuesAnalysis.upsert({
@@ -413,6 +417,7 @@ async function main() {
   })
 
   // ── Assumptions ──────────────────────────────────────────────────────────
+  if ((await prisma.assumption.count({ where: { beliefId: mainBelief.id } })) === 0) {
   await prisma.assumption.createMany({
     data: [
       {
@@ -459,6 +464,7 @@ async function main() {
       },
     ],
   })
+  }
 
   // ── Cost-Benefit Analysis ────────────────────────────────────────────────
   await prisma.costBenefitAnalysis.upsert({
@@ -493,6 +499,7 @@ async function main() {
   })
 
   // ── Compromise Solutions ─────────────────────────────────────────────────
+  if ((await prisma.compromise.count({ where: { beliefId: mainBelief.id } })) === 0) {
   await prisma.compromise.createMany({
     data: [
       {
@@ -512,8 +519,10 @@ async function main() {
       },
     ],
   })
+  }
 
   // ── Obstacles ────────────────────────────────────────────────────────────
+  if ((await prisma.obstacle.count({ where: { beliefId: mainBelief.id } })) === 0) {
   await prisma.obstacle.createMany({
     data: [
       {
@@ -542,8 +551,10 @@ async function main() {
       },
     ],
   })
+  }
 
   // ── Biases ───────────────────────────────────────────────────────────────
+  if ((await prisma.biasEntry.count({ where: { beliefId: mainBelief.id } })) === 0) {
   await prisma.biasEntry.createMany({
     data: [
       {
@@ -576,8 +587,10 @@ async function main() {
       },
     ],
   })
+  }
 
   // ── Media Resources ──────────────────────────────────────────────────────
+  if ((await prisma.mediaResource.count({ where: { beliefId: mainBelief.id } })) === 0) {
   await prisma.mediaResource.createMany({
     data: [
       {
@@ -649,8 +662,10 @@ async function main() {
       },
     ],
   })
+  }
 
   // ── Legal Entries ────────────────────────────────────────────────────────
+  if ((await prisma.legalEntry.count({ where: { beliefId: mainBelief.id } })) === 0) {
   await prisma.legalEntry.createMany({
     data: [
       {
@@ -676,8 +691,10 @@ async function main() {
       },
     ],
   })
+  }
 
   // ── Belief Mappings ──────────────────────────────────────────────────────
+  if ((await prisma.beliefMapping.count({ where: { OR: [{ parentBeliefId: mainBelief.id }, { childBeliefId: mainBelief.id }] } })) === 0) {
   await prisma.beliefMapping.createMany({
     data: [
       {
@@ -694,8 +711,10 @@ async function main() {
       },
     ],
   })
+  }
 
   // ── Similar Beliefs ──────────────────────────────────────────────────────
+  if ((await prisma.similarBelief.count({ where: { fromBeliefId: mainBelief.id } })) === 0) {
   await prisma.similarBelief.createMany({
     data: [
       {
@@ -712,6 +731,7 @@ async function main() {
       },
     ],
   })
+  }
 
   console.log('Belief seed completed!')
   console.log(`Route: /beliefs/set-aside-distractions-for-real-solutions`)
