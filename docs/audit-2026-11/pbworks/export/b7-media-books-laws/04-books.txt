@@ -1,5 +1,4 @@
 DRIVE FILE: Books.html 15kTC4sHetTLlC-t_cZ-3YOOGHT1_RN8S 2026-03-12T03:23:07Z
-<!-- page=Books --> <!-- time=1767569934 --> <!-- name=Mike -->
 (Text as returned by read_file_content, tags stripped. Empty table cells omitted. The page is the blank Belief Template headed with this title. The reader's text ends inside the Similar Beliefs table.)
 
 Belief: Book Analysis Examples

@@ -1,5 +1,4 @@
 DRIVE FILE: book.html 1xSWEdm5UnKP0qL8KGolbzdXV2QiV-jPM 2026-03-12T03:31:53Z
-<!-- page=book --> <!-- time=1745165609 --> <!-- name=Mike -->
 (Text as returned by read_file_content, tags stripped. Empty table cells omitted. The page is the Belief Template headed with this title, with five reason rows typed and no scores. The reader's text ends inside the Similar Beliefs table.)
 
 Belief: Beyond Ratings: A Combat Report for Ideas

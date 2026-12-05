@@ -1,5 +1,4 @@
 DRIVE FILE: DebateQuestions.html 122uL6B9qYfjzSFzOHVBUElT_LggYLGkQ 2026-03-12T02:50:54Z
-<!-- page=DebateQuestions --> <!-- time=1771187814 --> <!-- name=Mike -->
 (Text as returned by read_file_content, tags stripped. Topic template; boilerplate identical to 13-debate-reform.txt is abbreviated, page-specific cells kept.)
 
 Home > Topics > DebateQuestions > DebateQuestions

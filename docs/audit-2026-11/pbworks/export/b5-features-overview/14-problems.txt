@@ -1,5 +1,4 @@
 DRIVE FILE: Problems.html 1oig6lOY5pVwV2F8_buuDNjMKnNu78_wH 2026-03-12T02:51:13Z
-<!-- page=Problems --> <!-- time=1772320223 --> <!-- name=Mike -->
 (Text as returned by read_file_content, tags stripped. Topic-template boilerplate identical to "Debate Reform" (13-debate-reform.txt) is abbreviated; every page-specific cell is kept.)
 
 Home > Topics > Topic Drift > The Problem: Why Online Debate Is Broken

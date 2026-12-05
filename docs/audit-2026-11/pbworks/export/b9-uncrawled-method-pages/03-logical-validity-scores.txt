@@ -1,0 +1,8 @@
+DRIVE FILE: Logical Validity.html 1y-qGyvDUfaDpwGgzjPqqcm3QoluIHVzL 2026-03-12T03:26:57Z
+NOTE: no export titled 'Logical Validity Scores.html'; nearest is this page.
+page=Logical Validity; time=1769386942 (2026-01-26); name=Mike
+H1: Belief: The Logical Validity Score. Topic line: 'Help us refine the system. > View the Algorithm Code'.
+Reasons to Agree rows: Books; Movies; Articles; Podcasts; Social Media (scores empty).
+Reasons to Disagree rows: 'Extended arguments with cited evidence; nonfiction vs. fiction with implicit arguments'; 'Visual rhetoric; "based on true story" claims; documentaries vs. narrative films with embedded arguments'; 'Journalism standards; op-ed vs. reporting; academic papers with methodology evaluation'; 'Conversational claims; interview dynamics; long-form argument development'; 'Viral claims; meme arguments; thread decomposition'.
+Evidence: 'All claims need evidence to support them, and all evidence is evaluated for its truth, quality and relevance.' Top Supporting/Weakening Evidence (ID) | Evidence Score | Linkage Score | Type | Contributing Amount.
+Objective Criteria: If True, Value Supporters | If False, Value Opponents (Advertised/Actual). Core Values Conflict: Supporters & Their Interests | Opponents & Their Interests | Shared Interests | Conflicting Interests. Conflict Resolution Framework: Required to Accept | Required to Reject | Potential Benefits | Potential Costs; Best Compromise | Obstacles; Biases. Media Resources (Books, Articles, Podcasts, Movies, Songs). General to Specific / Upstream & Downstream. Similar Beliefs (Extreme & Moderate) [export cut off here].
