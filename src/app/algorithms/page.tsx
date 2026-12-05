@@ -95,6 +95,12 @@ const groups: AlgorithmGroup[] = [
         description:
           'Grading raw data by source tier, replication count, replication consistency, and relevance to the conclusion.',
       },
+      {
+        name: 'Confidence Stability',
+        href: '/algorithms/confidence-stability',
+        description:
+          'How settled a score is: argument depth times one-sidedness, banded as robust, established, developing, or fragile.',
+      },
     ],
   },
   {
@@ -154,7 +160,7 @@ const groups: AlgorithmGroup[] = [
     entries: [
       {
         name: 'CBA Likelihood',
-        href: '/cba/about',
+        href: '/algorithms/cba-likelihood',
         description:
           'How competing probability estimates for each predicted cost and benefit are scored, and the winner selected.',
       },
@@ -170,6 +176,18 @@ const groups: AlgorithmGroup[] = [
         href: '/algorithms/media-truth-score',
         description:
           'A work’s signed score (-1 to +1): the centrality-weighted average of its extracted claims’ truth, starting from a genre prior. Epistemic Impact = truth × reach.',
+      },
+      {
+        name: 'Media Genre & Style',
+        href: '/algorithms/media-genre-style',
+        description:
+          'The eight source genres, from peer-reviewed to social media, and the reliability weight each one carries.',
+      },
+      {
+        name: 'Topic Overlap',
+        href: '/algorithms/topic-overlap',
+        description:
+          'The belief-level uniqueness readout: how little a page’s arguments restate each other, so repetition never counts twice.',
       },
     ],
   },
