@@ -129,6 +129,6 @@ If none of those bite, stay on the wrapper. The two-codebase tax of going fully 
 
 ## Trading game (Step 2.5)
 
-The native tabs preload the user with $10,000 of fake money and let them buy long ("underrated") or short ("overrated") any belief that has an `overallScore` or `strengthAdjustedScore` on file. Per-share price is `max(score × 100, $0.01)` — the same formula as the Android client (`android/.../model/Trading.kt`), so a player on either platform sees the same prices.
+The native tabs preload the user with $10,000 of fake money and let them buy long ("underrated") or short ("overrated") any belief that has an `overallScore` or `strengthAdjustedScore` on file. Per-share price is `max(quality × 100, $0.01)`, where quality is the `strengthAdjustedScore` (already 0 to 1) or, when that is missing, the `overallScore` rescaled from its -100 to +100 range onto 0 to 1. It is the same formula as the Android client (`android/.../model/Trading.kt`), so a player on either platform sees the same prices.
 
 State lives in `UserDefaults` under `ISEPortfolio.v1` and survives reinstall only if the user backs the device up. There is **no server-side persistence** yet — the leaderboard's nine non-user rows are static seed data, ranked alongside the user's live net worth. Swap `Game/Leaderboard.swift` out for an HTTP fetch when a real `/api/leaderboard` endpoint exists.

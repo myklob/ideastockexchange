@@ -6,7 +6,7 @@ The plan is incremental. Each step is reversible and testable on its own.
 |------|-------------------|------|--------|
 | 1. Installable PWA | Chrome on Android shows "Install app". Full-screen launch, home-screen icon. | ~2 hours | ✅ Done — see `public/manifest.webmanifest` and the metadata in `src/app/layout.tsx`. |
 | 2. TWA wrapper for Play Store | Real Play Store listing. The "app" is a 100-line Android shell that opens your URL with no browser chrome. Update the web app, the shell auto-updates with it. | 1–2 days | 🟡 Scaffold ready (this doc + `public/.well-known/assetlinks.json`); waits on a deployed URL. |
-| 2b. Native Browse shell (Compose) | Two-tab app: native pro/con browser over `/api/beliefs` + WebView fallback. Same reviewer-friendly split as the iOS app. | 1–2 days | ✅ Source-only project at `android/` (mirrors `ios/`). See `android/README.md`. |
+| 2b. Native Browse shell (Compose) | Four-tab app: native pro/con browser over `/api/beliefs`, the play-money Portfolio and Top 10 tabs, and a WebView fallback. Same reviewer-friendly split as the iOS app. | 1–2 days | ✅ Source-only project at `android/` (mirrors `ios/`). See `android/README.md`. |
 | 3. React Native rebuild | Native UI/perf, share scoring engine via a workspace package. Dual maintenance. | 3–6 months | ⏸ Don't start until path 2 is shipped and you have usage data. |
 
 ## Step 2 in detail: Trusted Web Activity via Bubblewrap

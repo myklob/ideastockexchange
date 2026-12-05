@@ -28,9 +28,10 @@ on top.
 
 ### Trading model
 
-- **Price** = `max(0.01, score × 100)` where `score` is the belief's
-  `strengthAdjustedScore` (preferred) or `overallScore`, both 0–1 from the
-  API. Beliefs without a score are not tradeable.
+- **Price** = `max(0.01, quality × 100)` where `quality` is the belief's
+  `strengthAdjustedScore` (preferred, already 0–1) or, when that is missing,
+  its `overallScore` rescaled from -100..+100 onto 0–1. Beliefs without a
+  score are not tradeable.
 - **Long**: buy `n` shares at price `p`. Cash decreases by `n × p`. P&L =
   `n × (mark − p)`.
 - **Short**: collateral `n × p` is held. P&L = `n × (p − mark)`. Closing a
