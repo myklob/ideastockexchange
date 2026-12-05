@@ -166,6 +166,17 @@ class TestIntakeSaysSo(unittest.TestCase):
         with open(os.path.join(HERE, 'outline_file.py'), encoding='utf-8') as fh: src = fh.read()
         self.assertIn('ST.why(page.get(', src)
 
+    def test_the_reason_outline_says_so_on_the_line_that_was_typed(self):
+        import outline_read as R, outline_file as F
+        t = K.Tables(CONTENT)
+        belief = next(p['key'] for p in t.pages if p.get('kind') == 'belief')
+        post = f'Page: [{belief}]\n  + These zorblat rules cost quixotic money nobody has counted.\n'
+        f = F.file(R.read(post), t, K.Matcher(CONTENT), login='someone', date='2026-12-05', issue=1)
+        self.assertEqual(len(f.pages), 1, 'the post was not filed')
+        said = [x for notes in f.notes.values() for x in notes if x.startswith('wording: ')]
+        self.assertEqual(len(said), 1)
+        self.assertIn('"These zorblat" points', said[0])
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

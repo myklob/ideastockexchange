@@ -484,6 +484,9 @@ class _Filer:
         self.t.edges.append(e); self.out.edges.append(e)
         self.added.setdefault(e['page'], []).append(idx)
         self.used.add(idx); self.row_line[idx] = n.line_no
+        if e.get('text') and not e.get('claim') and e.get('page') in self.t.by_key and e.get('section') not in ST.LABELS:
+            said = ST.why(e['text'])
+            if said: self.note(n, f'wording: {said} The build does not pass until the sentence names it.')
         return idx
 
     def matched(self, n):

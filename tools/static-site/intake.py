@@ -387,8 +387,12 @@ def factor_page(tables, cell, e, other=None):
     as parent. The forms and Reason Outline both open pages here, so a page reads the same whichever way it came.
     Returns (key, page); the key is reserved in tables.keys."""
     by = tables.by_key
-    # from the key, not the wording: a claim's factor pages keep their names when its sentence is improved
-    def words(k, n): return IT.slug((k or '').replace('-', ' '), n)
+    def words(k, n):
+        # from the key, which is the claim's first words as first written: a claim's factor pages keep their names
+        # when its sentence is improved. A key too short to name anything (r1) falls back on the sentence.
+        own = IT.slug((k or '').replace('-', ' '), n)
+        text = (by.get(k) or {}).get('text')
+        return own if len(own.split('-')) >= n or not text else IT.slug(text, n)
     def belief_above(k):
         seen = set()
         while k in by and k not in seen:
