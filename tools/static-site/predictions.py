@@ -23,6 +23,8 @@ MONTHS = {m: i for i, m in enumerate(('january', 'february', 'march', 'april', '
 SOON = 90          # days ahead that count as coming due
 CAME_TRUE = 0.55   # a recorded outcome above this truth reads as came true; below 1 - this, as did not
 _FULL = re.compile(r'\b(' + '|'.join(MONTHS) + r')\.?\s+(\d{1,2}),?\s+(20\d\d)\b', re.I)
+_DAY_FIRST = re.compile(r'\b(\d{1,2})\s+(' + '|'.join(MONTHS) + r')\.?,?\s+(20\d\d)\b', re.I)
+_ISO = re.compile(r'\b(20\d\d)-(\d\d)-(\d\d)\b')
 _MONTH = re.compile(r'\b(' + '|'.join(MONTHS) + r')\.?\s+(20\d\d)\b', re.I)
 _YEAR = re.compile(r'\b(20\d\d)\b')
 _QUARTER = re.compile(r'\b(?:Q([1-4])|(first|second|third|fourth) quarter of)\s*(20\d\d)\b', re.I)
@@ -38,13 +40,14 @@ _END = re.compile(r'\b(?:end|close) of (20\d\d)\b', re.I)
 _PAREN = re.compile(r'\([^()]*\)')
 _CUE = re.compile(r'\b(?:as (?:of|at)|checked|after)\b', re.I)   # the next date says when it was written or when a window opens
 _BREAK = re.compile(r'[,;()]|\.\s')
+_BY = re.compile(r'\s+by\s+(?:the\s+)?(?:mid-|early\s+|late\s+)?', re.I)   # "checked by June 2027": the date is the deadline
 # a date these words lead straight into is where a window opens ("since January 2025", "from the 2030 season")
 _OPENS = re.compile(r'\b(?:after|since|from|following)\s+(?:the\s+)?$', re.I)
 
 
 def due_date(deadline):
-    """The latest date a deadline allows, read from its words: a full date as written, a month or quarter to its last
-    day, "the end of" a year or a bare year to 31 December. Deadlines are written "By <when>; checked against <how>",
+    """The latest date a deadline allows, read from its words: a full date as written (December 31, 2027, 31 December
+    2027 or 2027-12-31), a month or quarter to its last day, "the end of" a year or a bare year to 31 December. Deadlines are written "By <when>; checked against <how>",
     so the date is read from the clause before the first semicolon, and only from the whole text when that clause
     names none. Within the clause a day, month, quarter or "end of" a year is read before a bare year, and of those
     the first mentioned wins.
@@ -54,7 +57,8 @@ def due_date(deadline):
     passed over when the rest of the clause names a later year, so "The 2034 final (dates not yet set as of October
     2026)" falls due in 2034 and "published after October 24, 2026, and no later than December 31, 2027" on the
     second date. When the rest of the clause names no later year it is read like any other date, so "After the
-    awards in 2030" and "The final (July 21, 2030)" keep the dates they state.
+    awards in 2030" and "The final (July 21, 2030)" keep the dates they state. "Checked by June 2027" names a
+    deadline, not a source, so its date is never passed over.
 
     A date that "after", "since", "from" or "following" leads straight into is where a window opens. When the first
     clause names no other, the deadline is looked for past the semicolon before that date is settled for, so "Since
@@ -74,13 +78,18 @@ def _first(t, closing=False):
     """The date a text falls due on, by the rules due_date states. With `closing`, a date that only opens a window
     is not a candidate, and None is returned when the text names no other."""
     exact = [(m.start(), m.end(), _dt.date(int(m.group(1)), 12, 31)) for m in _END.finditer(t)]
-    for m in _FULL.finditer(t):
-        try: exact.append((m.start(), m.end(), _dt.date(int(m.group(3)), MONTHS[m.group(1).lower()], int(m.group(2)))))
-        except ValueError: pass
-    taken = [m.span() for m in _FULL.finditer(t)]
+    taken = []
+    for rx, ymd in ((_FULL, lambda m: (m.group(3), MONTHS[m.group(1).lower()], m.group(2))),
+                    (_DAY_FIRST, lambda m: (m.group(3), MONTHS[m.group(2).lower()], m.group(1))),
+                    (_ISO, lambda m: (m.group(1), m.group(2), m.group(3)))):
+        for m in rx.finditer(t):
+            if any(a <= m.start() < b for a, b in taken): continue
+            try: exact.append((m.start(), m.end(), _dt.date(*map(int, ymd(m)))))
+            except ValueError: continue
+            taken.append(m.span())
     inside = lambda s, spans: any(a <= s < b for a, b in spans)
     for m in _MONTH.finditer(t):
-        if not inside(m.start(), taken): exact.append((m.start(), m.end(), _last_day(int(m.group(2)), MONTHS[m.group(1).lower()])))
+        if not any(a <= m.start() < b or a < m.end() <= b for a, b in taken): exact.append((m.start(), m.end(), _last_day(int(m.group(2)), MONTHS[m.group(1).lower()])))
     for m in _QUARTER.finditer(t):
         q = int(m.group(1)) if m.group(1) else ('first', 'second', 'third', 'fourth').index(m.group(2).lower()) + 1
         exact.append((m.start(), m.end(), _last_day(int(m.group(3)), q * 3)))
@@ -92,7 +101,7 @@ def _first(t, closing=False):
     asides = [m.span() for m in _PAREN.finditer(t)]
     for m in _CUE.finditer(t):
         nxt = min((d for d in exact + years if d[0] >= m.end()), default=None)
-        if nxt and not _BREAK.search(t, m.end(), nxt[0]): asides.append((m.start(), nxt[1]))
+        if nxt and not _BREAK.search(t, m.end(), nxt[0]) and not _BY.fullmatch(t, m.end(), nxt[0]): asides.append((m.start(), nxt[1]))
     aside = lambda d: inside(d[0], asides)
     named = [d[2].year for d in exact + years if not aside(d)]
     for group in (exact, years):

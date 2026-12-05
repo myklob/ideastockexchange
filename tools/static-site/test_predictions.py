@@ -42,6 +42,25 @@ class TestDeadlines(unittest.TestCase):
                            ('Within a year; the 2028 survey', D(2028, 12, 31))]:
             self.assertEqual(P.due_date(text), want, text)
 
+    def test_a_date_written_day_first_or_as_digits_is_read_as_written(self):
+        """Seven live deadlines were read to the end of their month or year: six written day first, one as digits."""
+        for text, want in [('By 1 January 2030; checked against WHO Disease Outbreak News', D(2030, 1, 1)),
+                           ('By 15 July 2027; checked against the Copernicus monthly climate bulletins', D(2027, 7, 15)),
+                           ('By 2028-06-30; checked against the career totals on messivsronaldo.app', D(2028, 6, 30)),
+                           ('By June 30, 2028; the FY 2027-28 Long Bill', D(2028, 6, 30)),
+                           ('By 31 June 2028; no such day', D(2028, 6, 30)),
+                           ('By 2031-02-30; no such day', D(2031, 12, 31))]:
+            self.assertEqual(P.due_date(text), want, text)
+
+    def test_checked_by_a_date_names_the_deadline(self):
+        self.assertEqual(P.due_date('Checked by June 2027 against the 2028 report'), D(2027, 6, 30))
+        self.assertEqual(P.due_date('Checked by mid-June 2027; the 2028 report'), D(2027, 6, 30))
+        self.assertEqual(P.due_date('By 2034, checked against the October 2026 baseline'), D(2034, 12, 31))
+
+    def test_a_release_named_for_its_data_month_falls_due_when_it_is_published(self):
+        self.assertEqual(P.due_date('By February 2027, when the BLS publishes its January 2027 CPI release; checked in the BLS '
+                                    'CPI news release.'), D(2027, 2, 28))
+
     def test_an_aside_or_the_start_of_a_window_is_not_the_deadline(self):
         """Three live deadlines were read a year or eight early, and their predictions listed as overdue: the date
         was taken from words in parentheses, from the day a window opened, or from the name of a report."""

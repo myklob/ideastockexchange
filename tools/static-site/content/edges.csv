@@ -9091,7 +9091,7 @@ u-s-inflation-measured,evidence,disagree,36-august-january-spans,,"U.S. Bureau o
 u-s-inflation-measured,evidence,disagree,only-8-42-calendar,,"U.S. Bureau of Labor Statistics, CPI for All Urban Consumers, U.S. city average, all items (series CUUR0000SA0), 1983 to 2025, computed from published index levels",,,,,,,,,,,,,,url: https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0 | checked: 2026-11-08
 u-s-inflation-measured,evidence,disagree,october-2-2026-cleveland,,"Federal Reserve Bank of Cleveland, Inflation Nowcasting, updated October 2, 2026",,,,,,,,,,,,,,url: https://www.clevelandfed.org/-/media/files/webcharts/inflationnowcasting/nowcast_year.json?sc_lang=en | checked: 2026-11-08
 u-s-inflation-measured,evidence,disagree,energy-information-administration-forecasts,,"U.S. Energy Information Administration, Short-Term Energy Outlook, September 9, 2026; and U.S. All Grades All Formulations Retail Gasoline Prices, monthly series, 2026",,,,,,,,,,,,,,url: https://www.eia.gov/outlooks/steo/archives/sep26.pdf | checked: 2026-11-08
-u-s-inflation-measured,prediction,disagree,u-s-cpi-u-2,,,,,,,,,,,,,,,By the BLS January 2027 CPI release in February 2027; checked in the BLS CPI news release.,
+u-s-inflation-measured,prediction,disagree,u-s-cpi-u-2,,,,,,,,,,,,,,,"By February 2027, when the BLS publishes its January 2027 CPI release; checked in the BLS CPI news release.",
 u-s-inflation-measured,prediction,disagree,tanker-traffic-through-strait,,,,,,,,,,,,,,,"By January 15, 2027; checked against International Energy Agency or EIA reporting on Strait of Hormuz oil flows.",
 u-s-inflation-measured,falsify,disagree,core-u-s-cpi,,,,,,,,,,,,,,,,
 u-s-inflation-measured,assumption,disagree,oil-prices-will-stay,,,,,,,,,,,,,,,,
