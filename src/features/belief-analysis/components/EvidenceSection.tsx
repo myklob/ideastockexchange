@@ -152,6 +152,17 @@ function EvidenceHalf({ item }: { item: EvidenceItem | undefined }) {
         ) : (
           findingLabel(item)
         )}
+        {item.criterion && (
+          <span
+            className="block text-[10px] text-[var(--muted-foreground)]"
+            title="The yardstick that measured this evidence; a debated yardstick's quality weighs it"
+          >
+            via {item.criterion.description}
+            {item.criterion.criterionBeliefId != null && (
+              <span className="font-mono"> (quality {item.criterion.totalScore.toFixed(2)})</span>
+            )}
+          </span>
+        )}
       </td>
       <td className="border border-gray-300 px-2 py-2 align-top text-xs">
         <BearsOnCell item={item} />

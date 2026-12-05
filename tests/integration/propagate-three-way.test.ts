@@ -337,6 +337,73 @@ describe('Uniqueness edge: restatements are discounted at scoring time', () => {
   }, 20_000)
 })
 
+describe('Criterion edge: yardsticks are scored sub-debates that weigh evidence', () => {
+  let pageId: number
+  let criterionId: number
+  let criterionBeliefId: number
+
+  it('derives a criterion quality from its sub-debate and weighs measured evidence by it', async () => {
+    const page = await prisma.belief.create({ data: { slug: 'yardstick-page', statement: 'Yardstick page' } })
+    pageId = page.id
+    const criterionBelief = await prisma.belief.create({
+      data: { slug: 'sentiment-is-a-good-measure', statement: 'Survey sentiment is a good measure here' },
+    })
+    criterionBeliefId = criterionBelief.id
+    const reason = await prisma.belief.create({
+      data: { slug: 'sentiment-measures-perception', statement: 'Sentiment measures perception, not outcomes' },
+    })
+    // Sub-debate argued down: pro 7.5, con 30 → net −60 → quality 0.2.
+    await prisma.argument.create({
+      data: { parentBeliefId: criterionBelief.id, beliefId: reason.id, side: 'disagree', linkageScore: 0.8, impactScore: -30 },
+    })
+    await prisma.argument.create({
+      data: { parentBeliefId: criterionBelief.id, beliefId: reason.id, side: 'agree', claim: 'cheap at scale', linkageScore: 0.5, impactScore: 7.5 },
+    })
+    const criterion = await prisma.objectiveCriteria.create({
+      data: { beliefId: page.id, description: 'Survey sentiment', criterionBeliefId: criterionBelief.id, totalScore: 0.9 },
+    })
+    criterionId = criterion.id
+
+    // Two equal evidence rows on opposite sides; only the supporting one is
+    // measured by the weak yardstick, so the page must net negative.
+    for (const side of ['supporting', 'weakening']) {
+      await prisma.evidence.create({
+        data: {
+          beliefId: page.id,
+          side,
+          description: `${side} poll`,
+          impactScore: 40,
+          verificationStatus: 'VERIFIED',
+          criterionId: side === 'supporting' ? criterion.id : null,
+        },
+      })
+    }
+
+    await propagateBeliefScores(criterionBeliefId)
+
+    const fresh = await prisma.objectiveCriteria.findUnique({ where: { id: criterionId } })
+    expect(fresh.totalScore).toBeCloseTo(0.2, 2)
+    const freshPage = await prisma.belief.findUnique({ where: { id: pageId } })
+    // supporting 40 × 0.2 = 8 vs weakening 40 → (8 − 40) / 48 × 100 ≈ −66.7
+    expect(freshPage.positivity).toBeCloseTo(-66.7, 0)
+  }, 20_000)
+
+  it('re-arguing the yardstick re-weighs the evidence and the page that uses it', async () => {
+    const support = await prisma.belief.create({
+      data: { slug: 'sentiment-tracks-outcomes', statement: 'Sentiment tracks measured outcomes here' },
+    })
+    await prisma.argument.create({
+      data: { parentBeliefId: criterionBeliefId, beliefId: support.id, side: 'agree', linkageScore: 0.9, impactScore: 60 },
+    })
+    await propagateBeliefScores(criterionBeliefId)
+
+    const fresh = await prisma.objectiveCriteria.findUnique({ where: { id: criterionId } })
+    expect(fresh.totalScore).toBeGreaterThan(0.2)
+    const freshPage = await prisma.belief.findUnique({ where: { id: pageId } })
+    expect(freshPage.positivity).toBeGreaterThan(-66.7)
+  }, 20_000)
+})
+
 describe('Cycle safety', () => {
   it('terminates when beliefs reference each other in a cycle', async () => {
     const a = await prisma.belief.create({ data: { slug: 'cycle-a', statement: 'Belief A' } })

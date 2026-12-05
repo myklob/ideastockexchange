@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/prisma'
-import type { BeliefWithRelations, BeliefScores } from '../types'
+import type { BeliefWithRelations, BeliefScores, EvidenceItem } from '../types'
 import {
   calculateTruthScoreBreakdown,
   calculateConfidenceStabilityScore,
@@ -111,11 +111,17 @@ const BELIEF_INCLUDE = {
           belief: { select: { slug: true, statement: true } },
         },
       },
+      criterion: {
+        select: { id: true, description: true, totalScore: true, criterionBeliefId: true },
+      },
     },
     orderBy: { impactScore: 'desc' as const },
   },
   peopleOnRecord: { orderBy: { sortOrder: 'asc' as const } },
-  objectiveCriteria: { orderBy: { totalScore: 'desc' as const } },
+  objectiveCriteria: {
+    include: { criterionBelief: { select: { id: true, slug: true, statement: true } } },
+    orderBy: { totalScore: 'desc' as const },
+  },
   valuesAnalysis: true,
   interestsAnalysis: true,
   assumptions: { orderBy: SCORE_RANKED_BY_ID },
@@ -346,6 +352,23 @@ function verificationWeight(status: string | null | undefined): number {
   return 1
 }
 
+/**
+ * The yardstick factor: evidence measured by a criterion whose quality is
+ * sourced from a scored sub-debate carries that quality (0–1), so data from a
+ * weak yardstick is filtered and data from a strong one carries. A criterion
+ * with only hand-set dimension scores weighs nothing — a constant nobody
+ * argued is not allowed to move a score.
+ */
+function criterionWeight(criterion: EvidenceItem['criterion']): number {
+  if (!criterion || criterion.criterionBeliefId == null) return 1
+  return Math.max(0, Math.min(1, criterion.totalScore))
+}
+
+/** Combined standing × yardstick weight for one evidence row. */
+function evidenceWeight(e: EvidenceItem): number {
+  return verificationWeight(e.verificationStatus) * criterionWeight(e.criterion)
+}
+
 export function computeBeliefScores(belief: BeliefWithRelations): BeliefScores {
   const proArgs = belief.arguments.filter(a => a.side === 'agree')
   const conArgs = belief.arguments.filter(a => a.side === 'disagree')
@@ -358,9 +381,9 @@ export function computeBeliefScores(belief: BeliefWithRelations): BeliefScores {
   const weakeningEvidence = belief.evidence.filter(e => e.side === 'weakening')
 
   const totalSupportingEvidence = supportingEvidence.reduce(
-    (sum, e) => sum + Math.abs(e.impactScore) * verificationWeight(e.verificationStatus), 0)
+    (sum, e) => sum + Math.abs(e.impactScore) * evidenceWeight(e), 0)
   const totalWeakeningEvidence = weakeningEvidence.reduce(
-    (sum, e) => sum + Math.abs(e.impactScore) * verificationWeight(e.verificationStatus), 0)
+    (sum, e) => sum + Math.abs(e.impactScore) * evidenceWeight(e), 0)
 
   const totalPositive = totalPro + totalSupportingEvidence
   const totalNegative = totalCon + totalWeakeningEvidence
@@ -379,7 +402,7 @@ export function computeBeliefScores(belief: BeliefWithRelations): BeliefScores {
     })
     return {
       side: ev.side,
-      evsScore: computedEVS * verificationWeight(ev.verificationStatus),
+      evsScore: computedEVS * evidenceWeight(ev),
       linkageScore: ev.linkageScore,
     }
   })
