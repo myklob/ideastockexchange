@@ -2,8 +2,11 @@
  * Structured fallacy claims against an argument edge.
  *
  * GET  /api/arguments/[id]/fallacy-claims
- *   The argument's claims with their consensus state, plus the accusation
- *   template (what filing requires) so a client can render the form.
+ *   The argument's claims with their consensus state and Logical Fallacy
+ *   Score (weighted likelihood with a 95% interval), automated flags from
+ *   resemblance to arguments already flagged elsewhere (invitations to file,
+ *   never verdicts), plus the accusation template so a client can render
+ *   the form.
  *
  * POST /api/arguments/[id]/fallacy-claims
  *   File an accusation. You can't just yell "FALLACY!": every template field
@@ -25,6 +28,8 @@ import {
   type FallacyEvidenceLink,
 } from '@/lib/fallacy/claims'
 import { resolveConsensus, CONSENSUS_THRESHOLD, CONSENSUS_QUORUM } from '@/lib/consensus'
+import { fallacyLikelihood } from '@/lib/fallacy/likelihood'
+import { similarFallacyFlags, SIMILAR_FALLACY_THRESHOLD } from '@/lib/fallacy/similar-flags'
 
 import { guardPublicWrite } from '@/lib/public-guard'
 interface PostBody extends Partial<FallacyClaimInput> {
@@ -46,12 +51,39 @@ export async function GET(
     select: {
       id: true,
       side: true,
+      claim: true,
       parentBelief: { select: { slug: true, statement: true } },
       belief: { select: { slug: true, statement: true } },
       fallacyClaims: { include: { votes: true }, orderBy: { createdAt: 'asc' } },
     },
   })
   if (!argument) return NextResponse.json({ error: 'Argument not found.' }, { status: 404 })
+
+  const flaggedElsewhere = await prisma.fallacyClaim.findMany({
+    where: { status: { not: 'rejected' }, argumentId: { not: argumentId } },
+    select: {
+      id: true,
+      fallacyType: true,
+      status: true,
+      argument: { select: { id: true, claim: true, belief: { select: { statement: true } } } },
+    },
+    orderBy: { createdAt: 'desc' },
+    take: 500,
+  })
+  const similarFlags = similarFallacyFlags(
+    {
+      argumentId,
+      text: argument.claim ?? argument.belief.statement,
+      existingFallacyTypes: argument.fallacyClaims.map(c => c.fallacyType),
+    },
+    flaggedElsewhere.map(c => ({
+      argumentId: c.argument.id,
+      text: c.argument.claim ?? c.argument.belief.statement,
+      claimId: c.id,
+      fallacyType: c.fallacyType,
+      status: c.status,
+    })),
+  )
 
   return NextResponse.json({
     argument: {
@@ -61,9 +93,8 @@ export async function GET(
       childBelief: argument.belief,
     },
     claims: argument.fallacyClaims.map(claim => {
-      const consensus = resolveConsensus(
-        claim.votes.map(v => ({ agree: v.agree, weight: v.weight })),
-      )
+      const weightedVotes = claim.votes.map(v => ({ agree: v.agree, weight: v.weight }))
+      const consensus = resolveConsensus(weightedVotes)
       return {
         id: claim.id,
         fallacyType: claim.fallacyType,
@@ -82,8 +113,16 @@ export async function GET(
           threshold: CONSENSUS_THRESHOLD,
           quorum: CONSENSUS_QUORUM,
         },
+        logicalFallacyScore: fallacyLikelihood(weightedVotes),
       }
     }),
+    similarFlags: {
+      threshold: SIMILAR_FALLACY_THRESHOLD,
+      flags: similarFlags,
+      note:
+        'Automated flags from resemblance to arguments already flagged elsewhere. ' +
+        'A flag is an invitation to file a structured claim; it moves no score.',
+    },
     template: {
       requiredFields: [
         'fallacyType',
