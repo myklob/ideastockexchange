@@ -58,8 +58,8 @@ CLASSIFY WHAT THE CLAIM SAYS, NOT THE INSTRUMENT THAT PRODUCED IT. "58 percent o
 is a published statistic and close to certain. "Americans believe X" inferred from the same poll is survey
 evidence and much weaker. The tier belongs to the sentence on the page.
 
-WHERE THE CATEGORIES COME FROM. The sixteen rows of ESIW below are the wiki's table, in its order, with its
-weights. Two notes an auditor should have:
+WHERE THE CATEGORIES COME FROM. The eighteen rows of ESIW below are the wiki's sixteen-row table, in its order,
+with its weights, plus two. Two notes an auditor should have:
   - The wiki gives rank 2 as "Formal Scientific Studies - RCTs, Meta-analyses" with the band "0.85-0.80". That
     is one band over two things, so the split here (RCT 0.85, meta-analysis 0.80) follows the order they are
     listed in. Read the other way round it would be 0.80 / 0.85.
