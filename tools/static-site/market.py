@@ -162,6 +162,7 @@ class Book:
             if p['shares'] <= 0: continue
             t = truth_of(key)
             worth = p['shares'] * price(t, side) if t is not None else p['cost']
+            p['worth'] = worth
             h = self.holdings.setdefault(key, {s: dict(paid=0.0, shares=0.0, worth=0.0, people=set()) for s in SIDES})[side]
             h['paid'] += p['cost']; h['shares'] += p['shares']; h['worth'] += worth; h['people'].add(login)
             self.accounts[login]['holdings_cost'] += p['cost']; self.accounts[login]['holdings_worth'] += worth
@@ -215,6 +216,19 @@ class Book:
         inv = sum(h[s]['paid'] for h in self.holdings.values() for s in SIDES)
         bet = sum(p['agree'] + p['disagree'] for p in self.pools.values())
         return dict(invested=inv, bet=bet, accounts=len(self.accounts), pages=len(self.holdings), pools=len(self.pools))
+
+
+def as_json(book, built_from=None, built_on=None):
+    """The accounts table on the investing page, as data: every account by what it is worth today, and what each
+    one holds. Published as data/accounts.json so a reader that is not a browser (the Android app's leaderboard
+    and portfolio) prints the figures this file added up instead of adding them up again."""
+    r2 = lambda v: round(v, 6)
+    accounts = [dict(login=login, cash=r2(a['cash']), holdings_cost=r2(a['holdings_cost']), holdings_worth=r2(a['holdings_worth']),
+                     realized=r2(a['realized']), at_stake=r2(a['at_stake']), won_lost=r2(a['won'] - a['lost']), net=r2(a['net']))
+                for login, a in sorted(book.accounts.items(), key=lambda kv: (-kv[1]['net'], kv[0]))]
+    holdings = [dict(login=login, key=key, side=side, shares=r2(p['shares']), cost=r2(p['cost']), worth=r2(p['worth']))
+                for (login, key, side), p in sorted(book.positions.items()) if p['shares'] > 0]
+    return dict(built_from=built_from, built_on=built_on, start=START, accounts=accounts, holdings=holdings)
 
 
 def payout_per_dollar(pool, side):
