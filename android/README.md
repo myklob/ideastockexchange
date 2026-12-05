@@ -1,147 +1,108 @@
-# Idea Stock Exchange — Android app
+# Idea Stock Exchange: Android app
 
-Native Android shell that mirrors `ios/`: a Jetpack Compose four-tab app over
-the deployed Idea Stock Exchange API, with a built-in fake-money trading game
-on top.
+A Jetpack Compose app over the published site,
+[myklob.github.io/ideastockexchange/beliefs](https://myklob.github.io/ideastockexchange/beliefs/),
+with the site's play-money market in it. It reads the static site's JSON exports
+(`tools/static-site`) and prints only numbers the site computed; it has no scoring
+engine and no ledger of its own.
 
-- **Browse** — native list/detail that traverses *Reasons to Agree* and
-  *Reasons to Disagree* via `/api/beliefs` and `/api/beliefs/[id]`. Each
-  argument shows its impact, linkage, and importance scores; tapping it
-  navigates into the child belief so the user can recursively walk the reason
-  graph. The detail screen also surfaces the Cost-Benefit Analysis (benefits,
-  costs, and their likelihoods) and any Impact / Risks fields. From any
-  loaded belief the user can **Buy (Long)** or **Short** at the current
-  market price (derived from the strength-adjusted or overall score).
-- **Portfolio** — every player starts with **$10,000** of fake cash. This
-  tab shows current equity, realized + unrealized P&L, cash on hand, every
-  open position marked-to-market against the latest API score, and a close
-  button per position. There's a "Reset" affordance to wipe state and start
-  fresh. Persisted on-device as JSON in `filesDir/portfolio.json`.
-- **Top 10** — leaderboard ranked by net worth (cash + open-position
-  mark-to-market). The current player's row is computed live; the other nine
-  slots come from a static seed of fictional traders so a fresh install has
-  someone to play against. When a real backend leaderboard endpoint exists
-  we'll swap the seed list for an HTTP fetch.
-- **Web** — `WebView` over the deployed site for everything the native tab
-  doesn't yet cover (Values & Interests Analysis, Evidence Ledger, Definitions,
-  etc.).
+- **Browse**: every belief, searchable together with every claim on the site. A page
+  leads, as the site's heading does, with *Counting every reason* (the share of the
+  weight for) and prints the truth score and confidence beside it, then its
+  tables in the site's order: reasons to agree and disagree, evidence for and against,
+  benefits and costs (each with its magnitude, its unit, who it falls on, and its
+  likelihood, which is the truth score of the claim that it happens), short- and
+  long-term effects, what follows if the belief is true or false, and the evidence that
+  would strengthen or weaken it. A row shows the truth score of the claim it names and
+  its linkage and importance when those have pages of their own; a factor nobody has
+  argued is left blank. Tap a row to open that claim's page and keep going down.
+- **Play money**: every GitHub account starts with $10,000. On any page, *Underrated*
+  invests for it at its truth score and *Overrated* invests against it at one minus the
+  truth score (`market.py`: a share costs what the argument is worth, so money never moves
+  a price). The app opens the site's stake form on GitHub with the stake filled in; the
+  player presses Submit, `intake.yml` files it into `content/stakes.csv`, and the next
+  build publishes it.
+- **Portfolio**: the player's account as the site adds it up, read from
+  `data/accounts.json`: cash, shares and what they are worth today, money made or lost,
+  rank, and a Sell button per holding (again through the stake form).
+- **Top 10**: the ten accounts worth the most today, from the same file. Only real
+  accounts appear; until somebody stakes, the board says so.
+- **Web**: the site itself in a `WebView`.
 
-### Trading model
+## What it reads
 
-- **Price** = `max(0.01, quality × 100)` where `quality` is the belief's
-  `strengthAdjustedScore` (preferred, already 0–1) or, when that is missing,
-  its `overallScore` rescaled from -100..+100 onto 0–1. Beliefs without a
-  score are not tradeable.
-- **Long**: buy `n` shares at price `p`. Cash decreases by `n × p`. P&L =
-  `n × (mark − p)`.
-- **Short**: collateral `n × p` is held. P&L = `n × (p − mark)`. Closing a
-  short returns `n × (2p − mark)` — collateral plus the price decline.
-- The portfolio file is rewritten atomically (temp + rename) on every trade,
-  so a crash mid-write can't corrupt state.
+| File | What for |
+|---|---|
+| `data/pages_index.json` | every page's key, words, kind, truth score and confidence |
+| `data/ise.json` | the rows: which claim sits in which table of which page, with its linkage, importance, magnitude, unit and source |
+| `p/<key>.json` | one page's count of reasons for and against |
+| `data/accounts.json` | every play-money account and holding, best first (`market.as_json`) |
 
-The split exists for the same reason as iOS: Google's Play Store reviewers
-sometimes flag pure WebView wrappers under "Repetitive Content" / Minimum
-Functionality. The native Browse tab gives reviewers something native to look
-at, and seeds the path toward a fully native build later.
+The two large files are about 10 MB of JSON, roughly 2 MB gzipped on the wire, loaded
+once per launch.
 
-For the Trusted Web Activity (TWA) path — which is a separate, simpler way to
-ship the existing PWA into the Play Store — see `docs/ANDROID.md`. This
-project is the step beyond that.
+## Build
 
-## Quick start
-
-Prerequisites:
-
-- **Android Studio Iguana 2023.2.1** or newer (it ships AGP 8.5+ and the K2
-  Compose compiler plugin used here).
-- **JDK 17** (Android Studio bundles it; on the CLI: `brew install openjdk@17`
-  on macOS, `apt install openjdk-17-jdk` on Debian).
-- **Android SDK platform 35** + build-tools 35.0.0 (Android Studio's SDK
-  Manager will install these on first sync).
+Prerequisites: JDK 17 or newer, Gradle 8.7 or newer (8.14 is what CI uses), and the
+Android SDK with platform 35 and build-tools 35.0.0. Android Studio Iguana or newer
+brings all three.
 
 ```bash
 cd android
-# Open this directory in Android Studio. It will:
-#   1. Download Gradle and the Android Gradle Plugin
-#   2. Pull AndroidX, Compose, kotlinx.serialization
-#   3. Build a debug APK to a connected device or emulator (Shift+F10)
-
-# Or from the CLI, after Android Studio has populated `local.properties`
-# with sdk.dir:
-./gradlew :app:assembleDebug
+echo "sdk.dir=$ANDROID_HOME" > local.properties    # Android Studio writes this for you
+gradle :app:assembleDebug :app:testDebugUnitTest
 ```
 
-The APK lands at `app/build/outputs/apk/debug/app-debug.apk`.
+The APK lands at `app/build/outputs/apk/debug/app-debug.apk`. The unit tests check the
+market arithmetic and the stake link against `market.py` and `render_site.stake_url`, and
+the page tables against a small fixture. Set `ISE_EXPORT_DIR` to a folder holding the
+site's `pages_index.json` and `ise.json` to also decode the live exports.
+
+`.github/workflows/android.yml` runs the same build and tests on any pull request that
+touches `android/`.
 
 ## Configuration
 
-The base URL the app talks to defaults to `https://ideastockexchange.com`.
-Override it in `android/local.properties` (gitignored):
+`BuildConfig.BASE_URL` defaults to the published site. To point the app at a local
+build of the site, set it in `android/local.properties` (gitignored):
 
 ```
-ise.base.url=https://staging.ideastockexchange.com
+ise.base.url=http://10.0.2.2:8000/
 ```
 
-Or pass `-PiseBaseUrl=...` to a Gradle invocation. The chosen value flows into
-`BuildConfig.BASE_URL`, which both the Browse tab's API client and the Web
-tab's WebView consume — same pattern as `ISEWebURL` in
-`ios/Resources/Info.plist`.
+or pass `-PiseBaseUrl=...` to Gradle. Cleartext is allowed only for `10.0.2.2` and
+`localhost` (`res/xml/network_security_config.xml`).
+
+The domain `ideastockexchange.com`, which earlier versions of this app and the iOS app
+defaulted to, no longer serves this project: as of December 2026 it is an unrelated
+content site, and its `/api/*` paths redirect to its blog posts. No public deployment of
+the Next.js app under `src/` is named anywhere in this repository, so the static site
+is the one live source to read.
 
 ## Layout
 
 ```
-android/
-├── settings.gradle.kts            # Project + repositories
-├── build.gradle.kts               # Plugin versions
-├── gradle.properties
-└── app/
-    ├── build.gradle.kts           # Application module — versions, deps, BuildConfig
-    ├── proguard-rules.pro
-    └── src/main/
-        ├── AndroidManifest.xml
-        ├── java/com/ideastockexchange/app/
-        │   ├── MainActivity.kt    # 4-tab shell + Compose nav graph
-        │   ├── api/IseApi.kt      # HttpURLConnection-based JSON client
-        │   ├── data/
-        │   │   ├── PortfolioStore.kt  # Atomic-write JSON store, $10k seed
-        │   │   └── Leaderboard.kt     # Top-10 builder + 9 mock seed traders
-        │   ├── model/
-        │   │   ├── Belief.kt      # @Serializable mirrors of the API shapes
-        │   │   └── Trading.kt     # Portfolio, Position, Side, pricing helpers
-        │   └── ui/
-        │       ├── theme/Theme.kt
-        │       ├── list/          # Browseable list of beliefs
-        │       ├── detail/        # Pro/con + scores + CBA + impact + Trade bar
-        │       ├── trade/         # Buy / Short confirmation dialog
-        │       ├── portfolio/     # Equity, positions, P&L, close
-        │       ├── leaderboard/   # Top 10 with rank badges
-        │       └── web/WebScreen.kt
-        └── res/
-            ├── values/{strings,colors,themes}.xml
-            ├── xml/network_security_config.xml
-            └── mipmap-*           # Launcher icons (copied from public/icons/)
+android/app/src/
+├── main/java/com/ideastockexchange/app/
+│   ├── MainActivity.kt          # four tabs and the page navigation
+│   ├── api/SiteApi.kt           # fetches and decodes the site's exports
+│   ├── data/
+│   │   ├── Site.kt              # the index and rows, joined into a page's tables
+│   │   └── Repositories.kt      # shared caches, and the player's GitHub login
+│   ├── model/
+│   │   ├── Site.kt              # @Serializable mirrors of the exports
+│   │   └── Market.kt            # prices and the stake-form link
+│   └── ui/
+│       ├── list/                # beliefs and search
+│       ├── detail/              # a page, its tables, and the stake dialog
+│       ├── portfolio/           # the player's account
+│       ├── leaderboard/         # Top 10
+│       └── web/                 # the site in a WebView
+└── test/java/com/ideastockexchange/app/   # JVM unit tests
 ```
 
-## Why no committed `.gradle` / wrapper?
+## Why no committed Gradle wrapper?
 
-The Android Studio sync regenerates `.gradle/`, `local.properties`, and the
-Gradle wrapper on first open. Committing them creates merge conflicts on every
-SDK or AGP bump. Mirror of the iOS approach (`ios/.gitignore` keeps the
-generated `.xcodeproj` out) and the TWA approach in `docs/ANDROID.md` (the
-Bubblewrap-generated Android Studio project is not committed either).
-
-If you need a CLI wrapper (e.g. for CI), run once after the first sync:
-
-```bash
-./gradlew wrapper --gradle-version 8.9 --distribution-type bin
-```
-
-…and commit `gradle/`, `gradlew`, `gradlew.bat`. They're listed in
-`.gitignore` by default; remove the entries if you want to keep them.
-
-## Building without Android Studio
-
-You can do a debug build on Linux with just `openjdk-17` and the command-line
-Android SDK if you want to. The first `./gradlew :app:assembleDebug` will
-download Gradle and AGP per the version pins in `build.gradle.kts` /
-`app/build.gradle.kts`.
+Android Studio regenerates `.gradle/`, `local.properties` and the wrapper on first
+sync, and committing them conflicts on every SDK or AGP bump (the same reason `ios/`
+does not commit its `.xcodeproj`). CI installs Gradle with `gradle/actions/setup-gradle`.

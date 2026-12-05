@@ -2,6 +2,7 @@
 
 > **Status: Founder's proposal, not ratified spec.**
 > This document describes a v2 derivatives-market layer over the existing epistemic machinery. It overlaps with, and in several places conflicts with, `ObjectiveCriteriaScoringAlgorithm.md`, `docs/ARCHITECTURE.md`, and `prisma/schema.prisma`. Before implementing any section, consult `docs/BLUEPRINT_RECONCILIATION.md`, which maps each proposal onto what already exists and flags the open decisions (market maker, database, score range, argument taxonomy).
+> Much of the market layer described here has since been built (`docs/MARKET_LAYER_SPEC.md`). For what the team builds next, start with `docs/TEAM_INSTRUCTIONS.md`.
 
 **Audience:** Founding engineering and science team (backend, mobile, ML, quant, product)
 **Purpose:** Build a derivatives market where the underlying asset is the logical strength of a belief, computed from a recursive argument graph

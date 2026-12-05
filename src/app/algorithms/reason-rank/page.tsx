@@ -154,6 +154,7 @@ export default function ReasonRankPage() {
 
         <ScoreItem
           name="Confidence Stability Scores"
+          href="/algorithms/confidence-stability"
         >
           track how settled a score is as new arguments arrive. A high score that has been
           stable under sustained scrutiny means something different from one that bounces
@@ -175,7 +176,12 @@ export default function ReasonRankPage() {
           name="Media Truth Scores"
           href="/algorithms/media-truth-score"
         >
-          and <strong>Media Genre and Style Scores</strong>{' '}
+          and{' '}
+          <strong>
+            <Link href="/algorithms/media-genre-style" className="text-blue-700 hover:underline">
+              Media Genre and Style Scores
+            </Link>
+          </strong>{' '}
           flag when a source is editorializing, sensationalizing, or misleading, even when the
           underlying facts are technically accurate. Genre carries information about
           reliability that raw fact-checking misses.
@@ -204,7 +210,7 @@ export default function ReasonRankPage() {
       <ul className="list-disc list-outside ml-6 mb-6">
         <ScoreItem
           name="Cost or Benefit Likelihood Scores"
-          href="/cba/about"
+          href="/algorithms/cba-likelihood"
         >
           apply to the{' '}
           <Link href="/cba/about" className="text-blue-700 hover:underline">

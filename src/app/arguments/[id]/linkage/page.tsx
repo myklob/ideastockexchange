@@ -437,7 +437,7 @@ export default async function LinkagePage({ params }: PageProps) {
     ? 'Evidence-to-Conclusion (ECLS)'
     : 'Argument-to-Conclusion (ACLS)'
 
-  const xLabel = arg.claim ?? arg.belief.statement
+  const xLabel = arg.belief.statement
 
   const linkagePairs = pairBySide(proArgs, conArgs)
   const topLinkagePairs = linkagePairs.slice(0, TABLE_TOP_LIMIT)
@@ -807,7 +807,7 @@ export default async function LinkagePage({ params }: PageProps) {
             columnHeader="Other X (argument or evidence supporting or weakening Y)"
             rows={otherXs.map(a => ({
               id: a.id,
-              statement: a.claim ?? a.belief.statement,
+              statement: a.belief.statement,
               slug: a.belief.slug,
               linkageScore: a.linkageScore,
               argumentScore: a.argumentScore,
