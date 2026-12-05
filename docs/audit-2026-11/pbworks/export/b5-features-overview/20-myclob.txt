@@ -1,5 +1,4 @@
 DRIVE FILE: Myclob.html 1CGrYpU39Sd_uphmShllMgw-KuJqLo_Pf 2026-03-12T03:27:24Z
-<!-- page=Myclob --> <!-- time=1772464979 --> <!-- name=Mike -->
 (Text as returned by read_file_content, tags stripped. Every table is the empty belief template; no row is filled. The reader's text ends inside the Similar Beliefs table.)
 
 Belief: About the Idea Stock Exchange

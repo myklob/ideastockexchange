@@ -1,0 +1,11 @@
+DRIVE FILE: Product Review Template.html 1QeKs0FRDqf5HFL_SIzgitMHbE-XVy-mu 2026-03-12T03:28:08Z
+page=Product Review Template; time=1770599372 (2026-02-09); name=Mike
+H1: Belief: You should Buy This Product:. Topic: argument scores > Category.
+Reasons to Agree: 1. [Each reason links to its own belief page with full analysis]; 2. [Superior performance on [specific criterion]]; 3. [Better value for money]; 4. [Higher reliability/durability]; 5. [Better customer satisfaction scores]. Columns Argument Score | Linkage Score | Impact; Total Pro.
+Reasons to Disagree: 1. [Each reason links...]; 2. [Inferior performance...]; 3. [Worse value for money]; 4. [Lower reliability/durability]; 5. [Worse customer satisfaction scores]; Total Con.
+Evidence: 'All claims need evidence...' Top Supporting/Weakening Evidence (ID) | Evidence Score | Linkage Score | Type | Contributing Amount.
+Objective Criteria: If True / If False: 1. [What measurable standards define excellence in this product category?]
+Core Values Conflict: Supporters & Their Interests 1. [Brand loyalists, specific user segments] | Opponents 1. [Competitors' customers, different priorities] | Shared | Conflicting.
+Conflict Resolution Framework: Required to Accept [What priorities must you have?] | Required to Reject | Potential Benefits: Initial: [Purchase price] | Potential Costs: Performance: [How it performs on key criteria]. Best Compromise; Obstacles for Supporters: 1. Brand loyalty ignoring better value; Obstacles for Opponents: 1. Focus only on upfront cost, ignore TCO. Biases for Supporters: 1. Post-purchase rationalization; for Opponents: 1. Buyer's remorse.
+Media Resources: Supporting: Video Reviews; Opposing: Forums/Subreddits.
+General to Specific / Upstream & Downstream. Similar Beliefs (Extreme & Moderate) [export cut off].

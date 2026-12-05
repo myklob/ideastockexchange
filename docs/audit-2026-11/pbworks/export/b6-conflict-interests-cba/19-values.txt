@@ -1,5 +1,4 @@
 DRIVE FILE: Values.html 1GJx7q1zXappn8D64MoZFMTUP4FZ9kmtq 2026-03-12T02:51:22Z
-<!-- page=Values --> <!-- time=1329417466 --> <!-- name=Mike -->
 (Text as returned by read_file_content, tags stripped. An older copy, "values.html" Drive 17lT6PPP0ed4gNxrhz0YRTiNZbi46Bzr5 dated 2025-12-26, was not used. Page-specific lines verbatim; unfilled topic template boilerplate described below.)
 
 Home > Topics > Values > Affirming America's Culture and Values

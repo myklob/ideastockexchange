@@ -1,5 +1,4 @@
 DRIVE FILE: Idea Stock Exchange.html 1K5elndXJZx9zJUMAMVe37hoDUm8WgdCh 2026-03-12T02:51:01Z
-<!-- page=Idea Stock Exchange --> <!-- time=1734820013 --> <!-- name=Mike -->
 (Text as returned by read_file_content, tags stripped. Other Drive files found by the same search and not used: "The Idea Stock Exchange.html", "The Idea Stock Exchange (ISE) A Blueprint for Better Decision-Making.html".)
 
 Home > Topics > Idea Stock Exchange > Good Idea Promoting Algorithms

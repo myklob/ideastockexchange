@@ -1,5 +1,4 @@
 DRIVE FILE: Colaborative Debate.html 17CQP21ChnMK_5InN5NVNm-pt3HWGXj1I 2026-03-12T03:23:26Z
-<!-- page=Colaborative Debate --> <!-- time=1747359843 --> <!-- name=Mike -->
 (Text as returned by read_file_content, tags stripped. Every table is the empty belief template; no row is filled. The reader's text ends inside the Similar Beliefs table.)
 
 Belief: Colaborative Debate

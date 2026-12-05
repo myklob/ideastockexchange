@@ -477,7 +477,7 @@ Each work has its own page where its quality and its influence are argued separa
 
 # 🔄 Similar Beliefs (`/algorithms/combine-similar-beliefs`)
 
-Equiv is the truth score of an equivalence page: how close each version sits to this belief. High-equivalency pairs are merge candidates; see combining similar beliefs (`/algorithms/combine-similar-beliefs`). Same-strength paraphrases (equivalency near 100%) go here in prose, not in the table: equivalent phrasings of this belief include [Phrasing 1] and [Phrasing 2], all merge candidates.
+Equiv is the truth score of an equivalence page: how close each version sits to this belief, and rows rank by it. A version with no equivalence page gets no number: its Equiv cell says not argued yet. High-equivalency pairs are merge candidates; see combining similar beliefs (`/algorithms/combine-similar-beliefs`). Same-strength paraphrases (equivalency near 100%) go here in prose, not in the table: equivalent phrasings of this belief include [Phrasing 1] and [Phrasing 2], all merge candidates.
 
 | More Extreme Versions | Equiv | More Moderate Versions | Equiv |
 |---|---|---|---|

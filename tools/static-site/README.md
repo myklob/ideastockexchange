@@ -21,7 +21,7 @@ every table on every page). Nothing typed in it is a score. Everything else here
                           claim nobody has argued contributes exactly 0
     page start          = p0 = 0.5 + 0.5 x ESIW x (2 x ERP/100 - 1),  w = k x 2 x ERQ / (ERQ + 1)
     page truth (argued) = (POS + w x p0) / (POS + NEG + w), k = 1
-    page truth          = min(argued, weakest load-bearing component that has its own page)
+    page truth          = min(argued, weakest load-bearing component that has its own page and something behind it)
     cost or benefit     = expected value = magnitude x the claim's truth, with the range magnitude_low to
                           magnitude_high carried through where one is stated; the worst case is every benefit
                           low and every cost high
@@ -52,6 +52,7 @@ finding, and that needs a reason, not a fix to the test.
 
     A reason nobody has argued adds exactly 0          test_engines  test_argument_alone_can_never_leave_the_neutral_point
     Only evidence moves a page off its start           test_engines  (the same test)
+    A premise nobody has argued holds nothing down     test_engines  test_an_unargued_premise_holds_nothing_down
     Truth stays in 0 to 1; a row adds at most 1        test_scoring  test_every_truth_in_range, test_contribution_is_bounded_by_one_in_magnitude
     No number is NaN or infinite                       test_invariants  TestNoNumberIsUndefined
     A circular argument is refused, not scored         test_engines  test_a_cycle_is_refused_by_name_rather_than_by_running_out_of_stack
@@ -72,6 +73,7 @@ finding, and that needs a reason, not a fix to the test.
     Play money moves nothing                           test_market   test_no_stake_moves_any_score, test_no_scorer_reads_the_ledger
     A view prints only what the belief page prints     test_views    test_the_parts_never_reach_the_scorer and the page tests
     Costs in different units are never added           test_views    test_two_units_in_one_category_print_no_total
+    The outcome reading moves nothing else             test_outcome  test_it_moves_no_other_number
     Every port gives the same numbers                  conformance.py, run in CI
 
 Two things the list does not promise, on purpose. Two different claims that say nearly the same thing still count
@@ -116,7 +118,8 @@ discount and is meant to be.
     outline_file.py      files a read outline against the tables, all or nothing, and writes the reply that prints it back
     content/votes.csv    the fourth table, one row per (page key, on, GitHub login), latest wins; shown on the page, never scored
     content/proposals.csv  who proposed a belief and when, one row per belief (key, login, date, issue); written by
-                         intake, counted on contributors.html as Beliefs started; never scored
+                         intake, counted on contributors.html as Beliefs started, named on the belief's page,
+                         exported as the proposal table; never scored
     content/stakes.csv   the play-money ledger, one row per stake (page key, login, invest or bet, side, amount, the
                          price paid, issue, date); written by intake from the stake form, absent until the first
                          stake, published as data/stakes.csv; shown on invest.html and bets.html, never scored
@@ -286,7 +289,9 @@ worked on, beliefs started, reasons, evidence, other additions), not rows. A bel
 `content/proposals.csv` names for it, which intake writes when the belief is proposed, so a belief proposed with no
 reason attached is credited to its proposer and no longer to the maintainer (`render_site.added_counts`). The `pages`
 table still carries no `added_by`, on purpose. A belief the table names nobody for is counted on the maintainer's
-line, so one typed straight into the tables on somebody else's behalf needs a row there. See How people take part.
+line, so one typed straight into the tables on somebody else's behalf needs a row there. A belief or a row recorded
+as added by `anonymous` is counted for nobody, and the row says it was added anonymously rather than linking a page
+that does not exist. See How people take part.
 
 ## Scale
 
@@ -376,10 +381,12 @@ pull request as the belief, whether it came through the belief form or a `Belief
 counts among the beliefs they worked on. A belief the table names nobody for is
 counted on the maintainer's line, which is the site's rule for everything that carries no other name; a belief typed
 straight into the tables on somebody else's behalf therefore needs a row in `proposals.csv`, or it reads as the
-maintainer's. A belief recorded as proposed by `anonymous` is credited to nobody. The table sits beside `votes.csv`
-and outside `pages` and `edges` on purpose: a column of either that named a person is a column a scorer could read,
-and `test_invariants.py::TestWhoAddedARowMovesNothing` refuses one. It is not in the workbook, `sync_content.py` does
-not check it, a Reason Outline printout does not print it, and the JSON, XML and SQL exports do not carry it yet.
+maintainer's. A belief recorded as proposed by `anonymous` is credited to nobody. The belief's own page says who
+proposed it ("Proposed by @login on date", linked to their page), and the JSON, XML, SQL and SQLite exports carry the
+table as `proposal`, as they carry `vote`. The table sits beside `votes.csv` and outside `pages` and `edges` on
+purpose: a column of either that named a person is a column a scorer could read, and
+`test_invariants.py::TestWhoAddedARowMovesNothing` refuses one. It is not in the workbook, `sync_content.py` does not
+check it, and a Reason Outline printout does not print it.
 
 Above the first form a page says once what happens next, where to get an account, and the git
 path. With `contribute.js` (copied beside the pages by `render_site.build`), what a reader types is scored as

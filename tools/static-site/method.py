@@ -61,7 +61,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
     o.append(f'<p class="form"><span class="lab">Truth, argued</span> (POS + w × p₀) / (POS + NEG + w), k = {CONST["K"]}</p>')
     o.append('<h3 class="sub">And then the conclusion cannot outrun its premises</h3>')
     o.append('<p class="blurb">What a page&rsquo;s rows argue is not the last word on it. A page may list components it needs to be true, and mark some of them load-bearing: a premise the claim does not survive without. A conclusion cannot be more settled than something it needs, so the published truth is the smaller of what the rows argue and the weakest of those premises.</p>')
-    o.append('<p class="form"><span class="lab">Truth, published</span> min(Truth argued, the smallest truth among load-bearing components that have a page of their own)</p>')
+    o.append('<p class="form"><span class="lab">Truth, published</span> min(Truth argued, the smallest truth among load-bearing components that have a page of their own and something behind it)</p>')
     # Counted from this build, never typed: a sentence that names a number goes stale the day a row is added.
     held = [b for b in sorted(c.beliefs) if c.stats(b)['weakest'] is not None and c.stats(b)['weakest'] < c.stats(b)['raw'] - 1e-9]
     if held:
@@ -70,10 +70,14 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
         at = f'read {next(iter(reads))}' if len(reads) == 1 else 'read lower than their rows argue'
         why = (f'In this build that rule is why {count_words(len(held))} belief{"s" if len(held) != 1 else ""} {at} while citing '
                f'{cited} finding{"s" if cited != 1 else ""} between them. Their rows argue as high as {f2(max(c.stats(b)["raw"] for b in held))}; '
-               'each is held down by a necessary premise nobody has argued, which sits at 0.50 because nothing beneath it is established either way.')
+               'each is held down by a necessary premise that has been argued or sourced and reads lower than the belief&rsquo;s own rows.')
     else:
         why = 'In this build no belief is held below what its rows argue.'
     o.append('<p class="blurb">It is a minimum and not a replacement, so a premise better established than the conclusion leaves the conclusion where its rows put it, and a premise stated in words that nobody has opened a page for caps nothing rather than capping at zero. '
+             'A premise with a page caps only once something stands behind it, a source named on its page or a reason argued for or against it. '
+             'One nobody has argued sits at an even split because nothing is known about it, not because anyone showed it to be a coin flip, '
+             'and a contribution counts from the moment it is posted and is argued down from there, so it holds nothing down. '
+             'A premise argued to an even split, or whose source says the studies are split, still caps. '
              + why + ' That is the rule working, and it is also the thing to check first when a number looks wrong: each belief page says in words what is holding it and names the premise.</p>')
     o.append('<p class="blurb">Which components are load-bearing is typed by the author (the load-bearing flag on the Logical Anatomy table), not argued. The wiki&rsquo;s Necessity Score, an argued number for how much a conclusion needs each premise, is not computed, so this one typed flag decides which premise can cap a page.</p>')
     o.append('<p class="blurb">ERP is the share of independent replications that agreed and decides which way a claim is pushed; ESIW is the source type and decides how far it can be pushed; ERQ is how many replications there are and decides how much arguing it takes to shift. A page that names none of them reads p₀ = 0.50 and w = k, which is the neutral vote the rule always had, so citing nothing is not a penalty and is worth nothing. The weight is capped at twice k, so no pile of citations puts a claim beyond argument: at k = 1 a handful of argued objections pulls the best-sourced claim back under the line.</p>')
@@ -120,7 +124,22 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
              'zeroes a row with no work behind it. Nothing else on the site reads this number: it is shown so that whether volume '
              f'should count can be judged on real pages. Today it moves {moved} of the {len(shares)} beliefs with anything listed '
              'away from an even split. Which choices to act on is a different question, answered by costs and benefits across the '
-             'interests at stake, in each page&rsquo;s cost-benefit section. <a href="compare.html">The beliefs where the two rules disagree most</a>.</p></section>')
+             'interests at stake, in each page&rsquo;s cost-benefit section. <a href="compare.html">The beliefs where the two rules disagree most</a>.</p>')
+    pairs = [(c.stats(b)['truth'], c.stats(b)['tally']['share']) for b in c.beliefs if c.stats(b)['tally']['share'] is not None]
+    off = lambda v: abs(v - 0.5) > 0.005
+    flat = sum(1 for t, _ in pairs if not off(t))
+    both = [(t, v) for t, v in pairs if off(t) and off(v)]
+    same = sum(1 for t, v in both if (t > 0.5) == (v > 0.5))
+    only = sum(1 for t, v in pairs if not off(t) and off(v))
+    held = sum(1 for b in c.beliefs if c.stats(b).get('raw') is not None and c.stats(b)['raw'] - c.stats(b)['truth'] > 0.005)
+    o.append('<p class="blurb" id="compared"><b>How the two compare, and why this one leads.</b> '
+             f'Of the {len(pairs)} beliefs with anything listed, the truth score reads an even split on {flat}. '
+             f'Where both rules move away from an even split ({len(both)} beliefs), they point the same way on {same}. '
+             f'On {only} more, counting every reason gives a reading where the truth score has none yet. '
+             'Because the two agree where both can speak, and counting every reason can also speak where the truth score cannot, it '
+             'leads each belief page, with the truth score printed beside it. It still feeds no other number: what a page passes up to '
+             'the pages above it is its truth score, so a claim nobody has argued still adds nothing to its parent.</p>')
+    o.append('</section>')
 
     # ---------------------------------------------------------------- the two parts of a truth score
     K = CONST['K']
@@ -153,6 +172,41 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
              f'benefits carry. In this build, {listed} of the {len(imps)} beliefs list an interest, and on {worked} of them the leading '
              'interest has been argued. A claim used as a reason has no importance of its own: its importance and its linkage belong to each '
              'page it is used on, and are printed beside that page.</p></section>')
+
+    # ---------------------------------------------------------------- a recorded outcome, shown beside the truth score
+    readings = [c.stats(b).get('outcome') for b in c.beliefs]
+    weighing = sum(1 for r in readings if r and r['up'] + r['down'] > 0)
+    news_w, record_w = (2 * EV.prior({'etype': e}, CONST['K'])['p0'] - 1 for e in ('news', 'record'))
+    o.append(sec('Counting what has happened',
+                 'A third reading of belief strength, printed beside the truth score on a belief page once a report of what happened is '
+                 'recorded for one of its predictions. In the truth score a recorded outcome is one more row: a single report passes a small '
+                 'fraction of its weight to the prediction, and the prediction passes less to the belief, where every poll and forecast '
+                 'filed before the event still counts in full. So an election that has been held leaves the page that forecast it where '
+                 'the polls left it. This reading uses the rule probability gives: once what a belief predicted has been observed, the '
+                 'observation is counted first, and evidence that only predicted the answer adds nothing to the part it settles.',
+                 a='outcome'))
+    o.append('<p class="form"><span class="lab">A record of what happened weighs</span> max(0, 2 × Truth − 1) × Linkage, from the finding&rsquo;s own page</p>')
+    o.append('<p class="form"><span class="lab">Toward the belief</span> the strongest of Linkage × happened (a prediction that follows if it is true) and Linkage × did not (one that follows if it is false)</p>')
+    o.append('<p class="form"><span class="lab">Against the belief</span> the same with the two cases swapped</p>')
+    o.append('<p class="form"><span class="lab">Settled</span> toward − against, over all the page&rsquo;s predictions</p>')
+    o.append('<p class="form"><span class="lab">After the outcome</span> settled toward: up + (1 − up) × Truth &nbsp;·&nbsp; settled against: (1 − down) × Truth</p>')
+    o.append('<p class="blurb">Only a finding posted as a report that a prediction came true, or that it did not, is read; the two forms on '
+             '<a href="predictions.html">the predictions page</a> post exactly that. Any other finding on a prediction&rsquo;s page is '
+             'evidence about whether it will happen, and stays with the truth score. A record is a claim with a page like any other, so its '
+             f'kind of source sets where it starts (a news report {f2(news_w)}, an official record {f2(record_w)}, when every report agrees), '
+             'a record argued down settles less, one corroborated settles more, and one argued false settles nothing: a report that was wrong '
+             'does not show the opposite happened. A record that names no kind of source weighs nothing until it does. The strongest record '
+             'and not the sum, because one event recorded under two predictions is still one event; records that disagree cancel as far as '
+             'the weaker one goes, wherever on the page they were posted.</p>')
+    o.append('<p class="blurb">What this leaves out of the truth score&rsquo;s rule, for a record and for the prediction it settles, is '
+             'confidence, importance and uniqueness. Two limits follow, and they are the reason this is shown beside the truth score and not '
+             'in place of it. A prediction&rsquo;s Linkage is the only guard against a familiar mistake: a prediction that follows from the '
+             'belief and came true is counted as if nothing else could have produced it, until its linkage page is argued down, and a row '
+             'nobody has argued reads the starting value in full. Each page says when that is the case. And one Linkage discounts both what '
+             'a prediction&rsquo;s coming true shows and what its failing shows, because the linkage page is the only place either is argued. '
+             f'Nothing else on the site reads this number. Today {count_words(weighing)} belief{"" if weighing == 1 else "s"} '
+             f'{"has" if weighing == 1 else "have"} a recorded outcome that weighs anything. Whether a recorded outcome should lead the '
+             'page, and how far, is to be judged on those cases.</p>')
 
     # ---------------------------------------------------------------- confidence
     ks = sorted((c.conf.of(p) for p in c.specs))
@@ -311,7 +365,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
     for rule, where, instead in [
         ('Conclusion score divided by depth and by the number of arguments', 'ALGORITHMS.md 1', 'No division by depth or by count. A row passes its page&rsquo;s truth, gated by that page&rsquo;s confidence, and a page&rsquo;s truth is a share of argued weight around its starting point.'),
         ('Evidence quality from four ratings (internal validity, statistical soundness, replicability, bias resistance)', 'ALGORITHMS.md 2', 'Source type, number of replications and the share that agreed set where a finding&rsquo;s page starts; nothing else.'),
-        ('Evidence start values by kind (meta-analysis 1.0, peer-reviewed 0.8, anecdote 0.1)', 'wiki: ReasonRank', 'The sixteen evidence tiers above, which keep every starting point between 0.05 and 0.95.'),
+        ('Evidence start values by kind (meta-analysis 1.0, peer-reviewed 0.8, anecdote 0.1)', 'wiki: ReasonRank', 'The eighteen evidence tiers above, which keep every starting point between 0.05 and 0.95.'),
         ('Truth score on a scale from &minus;1 to +1, built from logical validity, evidence quality and verification', 'ALGORITHMS.md 5; wiki: Truth Score', 'Truth runs from 0 to 1 by the argued-truth rule. The &minus;1 to +1 scale appears only inside a row, as 2 × Truth &minus; 1.'),
         ('Logical validity from weighted fallacy deductions', 'ALGORITHMS.md 8; wiki: Truth Score', 'Not computed. The structural checks above name faults, and possible fallacies are flagged by wording and argued on the flagged claim&rsquo;s page; neither moves a score.'),
         ('Topic overlap and TopicRank', 'ALGORITHMS.md 6', 'Each belief is filed under one topic by an author; topic lists are ordered by counts of reasons.'),

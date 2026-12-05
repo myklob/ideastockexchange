@@ -295,6 +295,16 @@
    "id": 28,
    "kind": "claim",
    "text": "A claim whose one reason has a linkage page nobody has argued on"
+  },
+  {
+   "id": 29,
+   "kind": "claim",
+   "text": "A claim whose necessary premise has a page nobody has argued on"
+  },
+  {
+   "id": 30,
+   "kind": "claim",
+   "text": "A claim whose necessary premise is a finding half the replications agree with"
   }
  ],
  "edges": [
@@ -564,6 +574,46 @@
    "position": 1,
    "claim_id": 2,
    "link_id": 27
+  },
+  {
+   "id": 31,
+   "page_id": 29,
+   "section": "argument",
+   "side": "agree",
+   "position": 1,
+   "claim_id": 2
+  },
+  {
+   "id": 32,
+   "page_id": 29,
+   "section": "component",
+   "side": null,
+   "position": 1,
+   "claim_id": 5,
+   "attrs": {
+    "lb": "Y",
+    "type": "Causal"
+   }
+  },
+  {
+   "id": 33,
+   "page_id": 30,
+   "section": "argument",
+   "side": "agree",
+   "position": 1,
+   "claim_id": 2
+  },
+  {
+   "id": 34,
+   "page_id": 30,
+   "section": "component",
+   "side": null,
+   "position": 1,
+   "claim_id": 4,
+   "attrs": {
+    "lb": "Y",
+    "type": "Causal"
+   }
   }
  ]
 }

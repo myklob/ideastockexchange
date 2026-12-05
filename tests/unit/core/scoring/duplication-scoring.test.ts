@@ -18,6 +18,9 @@
 
 import { describe, it, expect } from 'vitest'
 import {
+  siblingUniqueness,
+  pairKey,
+  type PairVerdict,
   normalizeClaim,
   jaccardSimilarity,
   mechanicalSimilarity,
@@ -521,5 +524,44 @@ describe('corroborationBoost', () => {
     const delta10 = corroborationBoost(buildSources(10)) - corroborationBoost(buildSources(9))
 
     expect(delta10).toBeLessThan(delta1)
+  })
+})
+
+describe('siblingUniqueness (community verdicts override the mechanical estimate)', () => {
+  const original = { id: 1, side: 'agree', text: 'RCV eliminates the spoiler effect' }
+  const paraphrase = { id: 2, side: 'agree', text: 'Instant-runoff ballots stop third candidates splitting votes' }
+  const restatement = { id: 3, side: 'agree', text: 'RCV eliminates the spoiler effect entirely' }
+
+  it('without verdicts, matches the mechanical rule and keeps the original whole', () => {
+    const u = siblingUniqueness([original, paraphrase, restatement])
+    expect(u.get(1)).toBe(1)
+    expect(u.get(2)).toBeGreaterThan(0.7)
+    expect(u.get(3)).toBeLessThan(0.5)
+  })
+
+  it('a grouped pair counts once: the later argument drops to zero', () => {
+    const verdicts = new Map<string, PairVerdict>([[pairKey(2, 1), 'grouped']])
+    const u = siblingUniqueness([original, paraphrase], verdicts)
+    expect(u.get(1)).toBe(1)
+    expect(u.get(2)).toBe(0)
+  })
+
+  it('a pair kept separate stops discounting, but other priors still count', () => {
+    const verdicts = new Map<string, PairVerdict>([[pairKey(1, 3), 'kept-separate']])
+    expect(siblingUniqueness([original, restatement], verdicts).get(3)).toBe(1)
+
+    const twin = { id: 4, side: 'agree', text: 'RCV eliminates the spoiler effect' }
+    const u = siblingUniqueness([original, twin, restatement], verdicts)
+    expect(u.get(3)).toBeLessThan(0.5)
+  })
+
+  it('never compares across sides, whatever the verdict says', () => {
+    const con = { id: 5, side: 'disagree', text: 'RCV eliminates the spoiler effect' }
+    const verdicts = new Map<string, PairVerdict>([[pairKey(1, 5), 'grouped']])
+    expect(siblingUniqueness([original, con], verdicts).get(5)).toBe(1)
+  })
+
+  it('pairKey is order-independent', () => {
+    expect(pairKey(7, 3)).toBe(pairKey(3, 7))
   })
 })

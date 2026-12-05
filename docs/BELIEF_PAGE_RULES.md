@@ -447,8 +447,11 @@ feed it. Renders nothing when no open contract exists.
 10. **General to Specific Belief Mapping** (Upstream and Downstream, each
     `Support / Score / Oppose / Score`)
 11. **Similar Beliefs** (`More Extreme / Equiv / More Moderate / Equiv`, Equiv the truth
-    of an equivalence page). Same-strength paraphrases (equivalency near 100%) render
-    as prose merge candidates above the table, not as table rows.
+    of an equivalence page). Rows rank by Equiv, highest first, with unargued rows last.
+    A row with no equivalence page prints no number: its Equiv cell says "not argued yet"
+    and links the post that would open one (Rule 6). Same-strength paraphrases
+    (equivalency near 100%) render as prose merge candidates above the table, not as
+    table rows.
 11a. **Ways of Saying the Same Thing** *(built site; renders only when an equivalence page
     connects this belief to another wording)*: `Wording / Characters / Equiv / Verdict`; the
     shortest wording whose equivalence scores at least 0.90 stands in where space is short.
