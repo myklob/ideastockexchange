@@ -21,7 +21,7 @@ every table on every page). Nothing typed in it is a score. Everything else here
                           claim nobody has argued contributes exactly 0
     page start          = p0 = 0.5 + 0.5 x ESIW x (2 x ERP/100 - 1),  w = k x 2 x ERQ / (ERQ + 1)
     page truth (argued) = (POS + w x p0) / (POS + NEG + w), k = 1
-    page truth          = min(argued, weakest load-bearing component that has its own page)
+    page truth          = min(argued, weakest load-bearing component that has its own page and something behind it)
     cost or benefit     = expected value = magnitude x the claim's truth, with the range magnitude_low to
                           magnitude_high carried through where one is stated; the worst case is every benefit
                           low and every cost high
@@ -52,6 +52,7 @@ finding, and that needs a reason, not a fix to the test.
 
     A reason nobody has argued adds exactly 0          test_engines  test_argument_alone_can_never_leave_the_neutral_point
     Only evidence moves a page off its start           test_engines  (the same test)
+    A premise nobody has argued holds nothing down     test_engines  test_an_unargued_premise_holds_nothing_down
     Truth stays in 0 to 1; a row adds at most 1        test_scoring  test_every_truth_in_range, test_contribution_is_bounded_by_one_in_magnitude
     No number is NaN or infinite                       test_invariants  TestNoNumberIsUndefined
     A circular argument is refused, not scored         test_engines  test_a_cycle_is_refused_by_name_rather_than_by_running_out_of_stack
