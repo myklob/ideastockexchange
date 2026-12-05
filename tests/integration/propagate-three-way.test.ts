@@ -402,6 +402,14 @@ describe('Criterion edge: yardsticks are scored sub-debates that weigh evidence'
     const freshPage = await prisma.belief.findUnique({ where: { id: pageId } })
     expect(freshPage.positivity).toBeGreaterThan(-66.7)
   }, 20_000)
+
+  it('the leaf pass leaves a debated criterion at its derived quality', async () => {
+    const before = await prisma.objectiveCriteria.findUnique({ where: { id: criterionId } })
+    const { recomputeLeafScores } = await import('@/lib/recompute-leaf-scores')
+    await recomputeLeafScores()
+    const after = await prisma.objectiveCriteria.findUnique({ where: { id: criterionId } })
+    expect(after.totalScore).toBe(before.totalScore)
+  }, 20_000)
 })
 
 describe('Cycle safety', () => {
