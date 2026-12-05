@@ -184,7 +184,11 @@ model Belief {
   category    String?
   subcategory String?
   deweyNumber String?
-  positivity  Float    @default(0) // -100 to +100
+  /// -100 to +100. Editorial valence until the belief has arguments or
+  /// evidence of its own; from then on the engine's overallScore, whose sign
+  /// means supported vs refuted, not which side of a topic the claim takes.
+  /// The side lives in `stance`.
+  positivity  Float    @default(0)
 
   /// Confidence Stability Score (0-1): how settled the overall belief score is under scrutiny.
   /// A belief that has been stable across many arguments scores near 1.0.
@@ -222,6 +226,13 @@ model Belief {
   /// supporting its general parent — specificity lets the system represent that
   /// distinction explicitly. See "Three Spectrums" on /One Page Per Belief.
   specificity Float @default(0.5)
+
+  /// Direction (-100..+100): where the claim's wording sits on its topic's
+  /// position spectrum, negative to positive. A coordinate of the phrasing,
+  /// like claimStrength and specificity: editorial, and never written by
+  /// propagation, so it survives the engine replacing positivity with a
+  /// support score. Null when nobody has placed the claim.
+  stance Float?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

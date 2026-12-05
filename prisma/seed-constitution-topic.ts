@@ -185,15 +185,18 @@ const DEMO_THREAD_TITLE = 'Do you actually have to accept election results if yo
 async function main() {
   const idBySlug = new Map<string, number>()
   for (const seed of BELIEFS) {
+    // The literal is the claim's placement on the topic spectrum. Stance keeps
+    // it after propagation replaces positivity with a support score.
     const belief = await prisma.belief.upsert({
       where: { slug: seed.slug },
-      update: {},
+      update: { stance: seed.positivity },
       create: {
         slug: seed.slug,
         statement: seed.statement,
         category: CATEGORY,
         subcategory: SUBCATEGORY,
         positivity: seed.positivity,
+        stance: seed.positivity,
         claimStrength: seed.claimStrength,
         specificity: seed.specificity,
       },
