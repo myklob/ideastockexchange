@@ -352,6 +352,15 @@ export interface EvidenceItem {
    * Optional so existing fixtures keep flowing.
    */
   verificationStatus?: string | null
+  /** The yardstick that measured this row. When its quality is sourced from a
+   *  scored sub-debate, that quality weighs this row's contribution.
+   *  Optional so existing fixtures keep flowing. */
+  criterion?: {
+    id: number
+    description: string
+    totalScore: number
+    criterionBeliefId: number | null
+  } | null
   /** Submitting agent's tier assertion (agent-ingested rows only). */
   tierClaim?: string | null
   /** Tier confirmed by the provenance job or a human; null while unconfirmed. */
@@ -393,6 +402,9 @@ export interface ObjectiveCriteriaItem {
   linkageScore: number
   criteriaType: string | null
   totalScore: number
+  /** The dedicated quality sub-belief, when quality is derived from a debate.
+   *  Optional so existing fixtures keep flowing. */
+  criterionBelief?: { id: number; slug: string; statement: string } | null
   /** How the criterion is measured (new template column). */
   howToMeasure?: string | null
   /**

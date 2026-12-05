@@ -185,6 +185,28 @@ async function siblingUniquenessFor(
 }
 
 /**
+ * Re-derive the quality of every criterion on a belief's page whose quality
+ * is sourced from a dedicated sub-belief ("X is a good measure of Y"): the
+ * recursive part of the criteria layer. totalScore becomes whatever that
+ * sub-debate earns, mapped from its net (−100..+100) onto [0, 1], never a
+ * hand-set constant. Runs before the belief is scored, because evidence
+ * measured by a debated yardstick carries that quality in computeBeliefScores.
+ */
+async function recomputeCriterionScores(beliefId: number): Promise<void> {
+  const rows = await prisma.objectiveCriteria.findMany({
+    where: { beliefId, criterionBeliefId: { not: null } },
+    select: { id: true, totalScore: true, criterionBelief: { select: { positivity: true } } },
+  })
+  for (const row of rows) {
+    if (!row.criterionBelief) continue
+    const derived = deriveImportanceFromBeliefScore(row.criterionBelief.positivity)
+    if (Math.abs(derived - row.totalScore) > SCORE_EVENT_EPSILON) {
+      await prisma.objectiveCriteria.update({ where: { id: row.id }, data: { totalScore: derived } })
+    }
+  }
+}
+
+/**
  * Resolve an argument's effective Importance Score (0–1).
  *
  * When `importanceBeliefId` is set, importance is DERIVED from that belief's
@@ -304,6 +326,7 @@ export async function propagateBeliefScores(
   }
 
   // ── Step 1: Compute the child belief's current truth score ──────
+  await recomputeCriterionScores(beliefId)
   const childBelief = await fetchBeliefById(beliefId)
   if (!childBelief) return result
 
@@ -359,8 +382,16 @@ export async function propagateBeliefScores(
     affectedArguments.set(arg.id, arg)
   }
 
-  if (affectedArguments.size === 0) {
-    // This belief is not a child of any other belief — propagation stops here.
+  // A belief can also feed another page through a CRITERION edge: it may be
+  // the sub-debate that sources a criterion's quality on some other page.
+  // That page must recompute too (criterion quality, measured evidence, net).
+  const criterionParents = await prisma.objectiveCriteria.findMany({
+    where: { criterionBeliefId: beliefId },
+    select: { beliefId: true },
+  })
+
+  if (affectedArguments.size === 0 && criterionParents.length === 0) {
+    // This belief feeds no other belief — propagation stops here.
     return result
   }
 
@@ -408,6 +439,7 @@ export async function propagateBeliefScores(
     }
     parentBeliefIds.add(arg.parentBeliefId)
   }
+  for (const cp of criterionParents) parentBeliefIds.add(cp.beliefId)
 
   // ── Step 4: Recompute each parent belief's stability score ──────
   // We fetch fresh data for each parent so the updated impactScores are included.
