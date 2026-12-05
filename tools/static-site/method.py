@@ -375,7 +375,8 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
              'leans on its parent (a cost with no &ldquo;if&rdquo;, or &ldquo;the league&rdquo; for the WNBA); those are found by reading, and the rule for '
              f'the reader is the same. Read on this build: {sa_claims:,} claims and {sa_rows:,} rows with their own words, none refused. The same '
              'check runs in the contribution forms as a claim is typed, and a post that fails it is still filed, with a note saying which words to '
-             'replace.</p>')
+             'replace. One thing a claim is allowed to leave to its row: a prediction&rsquo;s deadline is typed in the row&rsquo;s own column, so that '
+             'it is stated once, and the prediction&rsquo;s own page prints that line under its heading.</p>')
 
     # ---------------------------------------------------------------- the wiki rules not run
     o.append(sec('Rules in the wiki this site does not run', 'The project’s wiki and docs/ALGORITHMS.md describe more scoring rules than this site runs. Each one below is named with where it is written down and what runs in its place, so nobody reads a number here as the output of a rule that was never applied.', a='notrun'))

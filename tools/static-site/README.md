@@ -99,7 +99,8 @@ discount and is meant to be.
                          claim is read on its own page and can be a row on several, so it names what it is about. A short
                          published word list, like fallacy.py; the build fails on a claim that trips it, the forms show the
                          same hint while typing (contribute.js carries a copy the tests hold to this one), and intake files
-                         such a post with a note saying which words to replace
+                         such a post with a note saying which words to replace. A prediction's deadline stays in the
+                         row's own column, stated once; render_site prints it on the prediction's own page
     views.py             what each view of the beliefs reads off the tables: the two parts of a truth score (logical
                          validity and verification, each the truth rule run on part of a page's rows), a belief's
                          importance, linkage per use, the category a cost or benefit is filed under by its unit, the
