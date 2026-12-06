@@ -207,7 +207,7 @@ Because the strongest source weighs 0.90, `p0` stays in [0.05, 0.95], and replic
 
 The test is one question: *if this argument were true, how much would it force the conclusion?* "The sky is blue" is true and irrelevant to a carbon tax, so its row should carry nothing however true it is.
 
-- *Published site.* Every row has a `link` factor. It is the truth score of that row's linkage page, scored by the same argued rule as any page, or `DEFLINK = 1` when nobody has opened one. That matches the owner's direction: start trusting, fall when argued down, rise when argued well. Readers can mark "Bears on this: yes / no"; that vote is shown and never scored.
+- *Published site.* Every row has a `link` factor. It is the truth score of that row's linkage page, scored by the same argued rule as any page, or `DEFLINK = 1` when nobody has opened one. That matches the owner's direction: start trusting, fall when argued down, rise when argued well. Readers can mark "Relevant: yes / no"; that vote is shown and never scored.
 - *Next.js app* (`scoring-engine.ts`). Linkage comes from, in order, a linkage debate, community votes, then a stored field. The debate scores `(A − D) / (A + D)` on −1 to +1, 0.0 with no arguments, so a link can actively contradict. Bands: −0.5 or below CONTRADICTION, under 0.05 in size IRRELEVANT, under 0.35 ANECDOTAL, under 0.65 CONTEXTUAL, under 0.95 STRONG_CAUSAL, otherwise DEDUCTIVE_PROOF. Decision Leverage also reports each edge's transmission weight, `|linkage| × importance × uniqueness × 0.5^depth`.
 - *The wiki's own formula*, the agree share of argued strength on [0, 1] with 0.0 when there are no reasons to agree, is not run as written; the published site shrinks the same share toward the page's starting point.
 
