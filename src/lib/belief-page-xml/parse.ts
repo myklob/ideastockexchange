@@ -6,6 +6,7 @@ import {
   STANCES,
   TIERS,
   type BeliefPage,
+  type ClaimRow,
   type Labelled,
   type Ranked,
   type Reason,
@@ -39,6 +40,15 @@ const LIST_ELEMENTS = new Set([
   'bias',
   'related-belief',
   'definition',
+  'effect',
+  'unit',
+  'component',
+  'test',
+  'prediction',
+  'dispute',
+  'law',
+  'media',
+  'person',
 ])
 
 const parser = new XMLParser({
@@ -120,6 +130,20 @@ function labelled(n: Node, name: string): Labelled[] {
   return items(n, name).map((x, i) => {
     const where = `<${name}> #${i + 1}`
     return { id: required(x, 'id', where), label: required(x, 'label', where) }
+  })
+}
+
+function claimRows(n: Node, name: string): ClaimRow[] {
+  return items(n, name).map((x, i) => {
+    const where = `<${name}> #${i + 1}`
+    return {
+      id: required(x, 'id', where),
+      label: required(x, 'label', where),
+      page: attr(x, 'page'),
+      stance: oneOf([...STANCES, ''] as const, attr(x, 'stance'), `${where} stance`),
+      deadline: attr(x, 'deadline'),
+      type: attr(x, 'type'),
+    }
   })
 }
 
@@ -258,6 +282,9 @@ export function parseBeliefPageXml(xml: string): BeliefPage {
     costBenefit: {
       benefits: labelled(child(cba, 'benefits'), 'benefit'),
       costs: labelled(child(cba, 'costs'), 'cost'),
+      shortTerm: claimRows(child(cba, 'short-term'), 'effect'),
+      longTerm: claimRows(child(cba, 'long-term'), 'effect'),
+      units: items(child(cba, 'units'), 'unit').map((u, i) => required(u, 'label', `<unit> #${i + 1}`)),
     },
     resolution: {
       compromises: labelled(child(resolution, 'compromises'), 'compromise'),
@@ -276,5 +303,26 @@ export function parseBeliefPageXml(xml: string): BeliefPage {
       const where = `<definition> #${i + 1}`
       return { term: required(d, 'term', where), value: required(d, 'value', where) }
     }),
+    components: items(child(b, 'components'), 'component').map((c, i) => {
+      const where = `<component> #${i + 1}`
+      return {
+        id: required(c, 'id', where),
+        label: required(c, 'label', where),
+        page: attr(c, 'page'),
+        type: attr(c, 'type'),
+        stated: attr(c, 'stated'),
+        loadBearing: attr(c, 'load-bearing'),
+        assumes: attr(c, 'assumes'),
+      }
+    }),
+    falsifiability: claimRows(child(b, 'falsifiability'), 'test'),
+    predictions: claimRows(child(b, 'testable-predictions'), 'prediction'),
+    disputes: items(child(b, 'disputes'), 'dispute').map((d, i) => {
+      const where = `<dispute> #${i + 1}`
+      return { id: required(d, 'id', where), type: required(d, 'type', where), what: attr(d, 'what') }
+    }),
+    legal: claimRows(child(b, 'legal-framework'), 'law'),
+    media: claimRows(child(b, 'media-resources'), 'media'),
+    people: claimRows(child(b, 'people'), 'person'),
   }
 }

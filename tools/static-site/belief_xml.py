@@ -10,9 +10,8 @@ tables stay the source: this reads them and writes XML, and nothing reads the XM
 No score is written. The site computes every number on read from `page` and `edge`, so a score frozen into
 a file would only go stale; `score`, `linkage` and `importance` stay blank, as the schema asks.
 
-The schema has no home for predictions, falsifiability tests, media, people, components, disputes, the
-category network, short and long-term effects or law; rows in those sections are counted in the report and
-not written. A value's `why` and a cost or benefit's unit are dropped for the same reason.
+Every section a belief or claim page carries has a home in the schema. A row in a section added later
+would be counted in the report as dropped, and a test fails on that, so the schema has to follow.
 """
 import os
 import re
@@ -36,7 +35,10 @@ TIER = {
 }
 
 CARRIED = {'argument', 'evidence', 'value', 'interest', 'shared_interest', 'motive', 'assumption', 'criterion',
-           'cba', 'compromise', 'obstacle', 'bias', 'upstream', 'downstream', 'similar', 'definition'}
+           'cba', 'compromise', 'obstacle', 'bias', 'upstream', 'downstream', 'similar', 'definition',
+           'short_term', 'long_term', 'category', 'component', 'falsify', 'prediction', 'dispute', 'law', 'media',
+           'person'}
+STANCE = {'agree': 'supports', 'disagree': 'weakens'}
 
 
 def page_id(key):
@@ -109,6 +111,9 @@ class Converter:
             else:
                 self.dropped[r.get('section', '')] += 1
         n = Counter()
+        by_section = defaultdict(list)
+        for r in rows:
+            by_section[r.get('section', '')].append(r)
 
         def nid(prefix, letter=''):
             n[(prefix, letter)] += 1
@@ -127,6 +132,31 @@ class Converter:
         def labelled(section, side, tag, prefix, letter=''):
             return [_el(tag, [('id', nid(prefix, letter)), ('label', self.text(r))], 3)
                     for r in by[(section, side)] if self.text(r)]
+
+        def claim_rows(section, tag, prefix, depth):
+            out = []
+            for r in by_section[section]:
+                pairs = [('id', nid(prefix)), ('label', self.text(r)),
+                         ('page', page_id(r['claim']) if r.get('claim') in self.pages else ''),
+                         ('stance', STANCE.get(r.get('side', ''), ''))]
+                if r.get('deadline'): pairs.append(('deadline', r['deadline']))
+                kind = IT.parse_extra(r.get('extra')).get('type')
+                if kind: pairs.append(('type', kind))
+                out.append(_el(tag, pairs, depth))
+            return out
+
+        components = []
+        for r in by_section['component']:
+            x = IT.parse_extra(r.get('extra'))
+            components.append(_el('component', [
+                ('id', nid('comp')), ('label', self.text(r)),
+                ('page', page_id(r['claim']) if r.get('claim') in self.pages else ''),
+                ('type', x.get('type', '')), ('stated', x.get('stated', '')), ('load-bearing', x.get('lb', '')),
+                ('assumes', x.get('assumes', ''))], 2))
+
+        disputes = [_el('dispute', [('id', nid('disp')), ('type', r.get('text', '')),
+                                    ('what', IT.parse_extra(r.get('extra')).get('what', ''))], 2)
+                    for r in by_section['dispute'] if r.get('text')]
 
         def related(section, side, stance):
             return [_el('related-belief', [('ref', page_id(r['claim'])), ('stance', stance)], 3)
@@ -209,6 +239,9 @@ class Converter:
             _el('cost-benefit', [], 1, [
                 _el('benefits', [], 2, labelled('cba', 'agree', 'benefit', 'cba-b')),
                 _el('costs', [], 2, labelled('cba', 'disagree', 'cost', 'cba-c')),
+                _el('short-term', [], 2, claim_rows('short_term', 'effect', 'eff', 3)),
+                _el('long-term', [], 2, claim_rows('long_term', 'effect', 'eff', 3)),
+                _el('units', [], 2, [_el('unit', [('label', r['text'])], 3) for r in by_section['category'] if r.get('text')]),
             ]),
             _el('resolution', [], 1, [
                 _el('compromises', [], 2, labelled('compromise', '', 'compromise', 'res')),
@@ -225,6 +258,13 @@ class Converter:
                 _el('similar', [], 2, related('similar', 'extreme', 'more-extreme') + related('similar', 'moderate', 'more-moderate')),
             ]),
             _el('definitions', [], 1, definitions),
+            _el('components', [], 1, components),
+            _el('falsifiability', [], 1, claim_rows('falsify', 'test', 'fals', 2)),
+            _el('testable-predictions', [], 1, claim_rows('prediction', 'prediction', 'pred', 2)),
+            _el('disputes', [], 1, disputes),
+            _el('legal-framework', [], 1, claim_rows('law', 'law', 'law', 2)),
+            _el('media-resources', [], 1, claim_rows('media', 'media', 'med', 2)),
+            _el('people', [], 1, claim_rows('person', 'person', 'per', 2)),
         ]
         root = [('id', pid), ('statement', p.get('text', '')), ('topic-category', category),
                 ('topic-subcategory', subcategory), ('score', '')]

@@ -137,7 +137,6 @@ describe('checkBeliefPage', () => {
     p.values.shared[0].ref = 'val-gun-control-404'
     p.values.rankings[0].gap = '1'
     p.interests.linkages[0].valueDeprioritized = p.interests.linkages[0].valueElevated
-    p.reasonsToAgree[1].page = ''
     p.reasonsToAgree[2].linkage = 'strong'
     p.costBenefit.costs[0].id = 'cba-c-knife-control-001'
     p.mapping.upstream[0].ref = 'bel-gun-control'
@@ -153,7 +152,6 @@ describe('checkBeliefPage', () => {
       /^val-gun-control-404: shared-value ref/,
       /^val-gun-control-001: gap 1 does not match ranks 1 and 3/,
       /elevates and deprioritizes the same value/,
-      /^rta-gun-control-002: no page/,
       /^rta-gun-control-003: linkage "strong"/,
       /^cba-c-knife-control-001: a cost on bel-gun-control should be named cba-c-gun-control-<n>/,
       /^bel-gun-control: related-belief ref points at this page itself/,

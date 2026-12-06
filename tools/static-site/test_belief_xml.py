@@ -64,10 +64,16 @@ class TheLiveTables(unittest.TestCase):
             written['interest'] += len(doc.findall('interests-analysis/interest-rankings/interest'))
             written['assumption'] += len(doc.findall('assumptions/*/assumption'))
             written['criterion'] += len(doc.findall('objective-criteria/criterion'))
+            written['prediction'] += len(doc.findall('testable-predictions/prediction'))
+            written['falsify'] += len(doc.findall('falsifiability/test'))
+            written['media'] += len(doc.findall('media-resources/media'))
+            written['person'] += len(doc.findall('people/person'))
+            written['component'] += len(doc.findall('components/component'))
+            written['law'] += len(doc.findall('legal-framework/law'))
         for section, count in written.items():
             self.assertEqual(count, rows[section], section)
         self.assertGreater(written['evidence'], 0)
-        self.assertFalse(set(self.report['dropped']) & BX.CARRIED)
+        self.assertEqual(self.report['dropped'], {}, 'a section the schema has no home for: extend the schema')
 
     def test_evidence_bears_on_its_own_page(self):
         n = 0
@@ -107,7 +113,7 @@ class TheMapping(unittest.TestCase):
             {'page': 'tax-carbon', 'section': 'motive', 'side': 'agree', 'extra': 'advertised: Climate | actual: Revenue'},
             {'page': 'tax-carbon', 'section': 'similar', 'side': 'moderate', 'claim': 'taxes-cut-use'},
             {'page': 'tax-carbon', 'section': 'definition', 'extra': 'term: Carbon tax | definition: A levy per ton.'},
-            {'page': 'tax-carbon', 'section': 'prediction', 'side': 'agree', 'claim': 'taxes-cut-use'},
+            {'page': 'tax-carbon', 'section': 'prediction', 'side': 'agree', 'claim': 'taxes-cut-use', 'deadline': 'By 2030'},
         ]
         self.topics = [{'key': 'climate', 'name': 'Climate'}, {'key': 'carbon', 'name': 'Carbon pricing', 'parent': 'climate'}]
         self.doc = ET.fromstring(BX.Converter(self.pages, self.edges, self.topics).render('tax-carbon'))
@@ -148,10 +154,15 @@ class TheMapping(unittest.TestCase):
         self.assertEqual(self.one('belief-mapping/similar/related-belief').get('stance'), 'more-moderate')
         self.assertEqual(self.one('definitions/definition').get('term'), 'Carbon tax')
 
+    def test_a_prediction_keeps_its_side_and_deadline(self):
+        pred = self.one('testable-predictions/prediction')
+        self.assertEqual((pred.get('id'), pred.get('stance'), pred.get('deadline'), pred.get('page')),
+                         ('pred-tax-carbon-001', 'supports', 'By 2030', 'bel-taxes-cut-use'))
+
     def test_a_section_the_schema_lacks_is_counted_not_written(self):
-        conv = BX.Converter(self.pages, self.edges, self.topics)
+        conv = BX.Converter(self.pages, self.edges + [{'page': 'tax-carbon', 'section': 'brand_new', 'text': 'x'}], self.topics)
         conv.render('tax-carbon')
-        self.assertEqual(conv.dropped, Counter({'prediction': 1}))
+        self.assertEqual(conv.dropped, Counter({'brand_new': 1}))
 
 
 if __name__ == '__main__':

@@ -21,6 +21,14 @@
     cba-c = cost-benefit cost
     res   = resolution / compromise
     bias  = cognitive bias
+    comp  = component (a premise the belief rests on)
+    fals  = falsifiability test
+    pred  = testable prediction
+    eff   = short or long-term effect
+    disp  = dispute type
+    law   = legal framework entry
+    med   = media resource
+    per   = person on the record
 
   Relationship types (expressed via attributes):
     bears-on     = evidence -> argument it supports/weakens
@@ -51,7 +59,7 @@
       </xs:documentation>
     </xs:annotation>
     <xs:restriction base="xs:string">
-      <xs:pattern value="(bel|rta|rtd|ev|val|int|asm|crit|cba-b|cba-c|res|bias)-[a-z0-9]+(-[a-z0-9]+)*" />
+      <xs:pattern value="(bel|rta|rtd|ev|val|int|asm|crit|cba-b|cba-c|eff|res|bias|comp|fals|pred|disp|law|med|per)-[a-z0-9]+(-[a-z0-9]+)*" />
     </xs:restriction>
   </xs:simpleType>
 
@@ -133,6 +141,13 @@
         <xs:element name="biases" type="biasesType" />
         <xs:element name="belief-mapping" type="beliefMappingType" />
         <xs:element name="definitions" type="definitionsType" />
+        <xs:element name="components" type="componentsType" minOccurs="0" />
+        <xs:element name="falsifiability" type="falsifiabilityType" minOccurs="0" />
+        <xs:element name="testable-predictions" type="predictionsType" minOccurs="0" />
+        <xs:element name="disputes" type="disputesType" minOccurs="0" />
+        <xs:element name="legal-framework" type="legalType" minOccurs="0" />
+        <xs:element name="media-resources" type="mediaType" minOccurs="0" />
+        <xs:element name="people" type="peopleType" minOccurs="0" />
       </xs:all>
       <xs:attribute name="id" type="idType" use="required" />
       <xs:attribute name="statement" type="xs:string" use="required" />
@@ -438,6 +453,32 @@
           </xs:sequence>
         </xs:complexType>
       </xs:element>
+      <xs:element name="short-term" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="effect" type="claimRowType" minOccurs="0" maxOccurs="unbounded" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="long-term" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="effect" type="claimRowType" minOccurs="0" maxOccurs="unbounded" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- the units costs and benefits are counted in, for the net by unit -->
+      <xs:element name="units" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="unit" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:attribute name="label" type="xs:string" use="required" />
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
     </xs:sequence>
   </xs:complexType>
 
@@ -538,6 +579,88 @@
           <xs:attribute name="value" type="xs:string" use="required" />
         </xs:complexType>
       </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- ===== SECTIONS ADDED FOR THE CANONICAL TEMPLATE ===== -->
+  <!--
+    Each row is a claim with its own page, like a reason. stance says which way
+    the row cuts for this belief: a prediction whose coming true supports it, a
+    test that would weaken it, a law or work or person on one side or the other.
+  -->
+
+  <xs:complexType name="claimRowType">
+    <xs:attribute name="id" type="idType" use="required" />
+    <xs:attribute name="label" type="xs:string" use="required" />
+    <xs:attribute name="page" type="xs:string" />
+    <xs:attribute name="stance" type="optionalStanceType" />
+    <xs:attribute name="deadline" type="xs:string" />
+    <xs:attribute name="type" type="xs:string" />
+  </xs:complexType>
+
+  <xs:simpleType name="optionalStanceType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="supports" />
+      <xs:enumeration value="weakens" />
+      <xs:enumeration value="" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="componentsType">
+    <xs:sequence>
+      <xs:element name="component" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:attribute name="id" type="idType" use="required" />
+          <xs:attribute name="label" type="xs:string" use="required" />
+          <xs:attribute name="page" type="xs:string" />
+          <xs:attribute name="type" type="xs:string" />
+          <xs:attribute name="stated" type="xs:string" />
+          <xs:attribute name="load-bearing" type="xs:string" />
+          <xs:attribute name="assumes" type="xs:string" />
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="falsifiabilityType">
+    <xs:sequence>
+      <xs:element name="test" type="claimRowType" minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="predictionsType">
+    <xs:sequence>
+      <xs:element name="prediction" type="claimRowType" minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="disputesType">
+    <xs:sequence>
+      <xs:element name="dispute" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:attribute name="id" type="idType" use="required" />
+          <xs:attribute name="type" type="xs:string" use="required" />
+          <xs:attribute name="what" type="xs:string" />
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="legalType">
+    <xs:sequence>
+      <xs:element name="law" type="claimRowType" minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="mediaType">
+    <xs:sequence>
+      <xs:element name="media" type="claimRowType" minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="peopleType">
+    <xs:sequence>
+      <xs:element name="person" type="claimRowType" minOccurs="0" maxOccurs="unbounded" />
     </xs:sequence>
   </xs:complexType>
 
