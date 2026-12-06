@@ -1725,17 +1725,26 @@ class TestATopicPageHoldsWhatTheTemplateSays(unittest.TestCase):
         self.assertIn('Add what engagement looks like', block, f'topic {k}: an empty section lost its form')
 
     def test_the_metrics_count_the_rows_the_page_shows(self):
-        """Evidence Depth counts the findings the topic's Evidence Ledger lists, so the two cannot disagree; a
-        metric with no computation behind it is left off, and each metric links to where it is defined."""
+        """Evidence Depth counts the findings the topic's Evidence Ledger lists, so the two cannot disagree;
+        Importance is the one the beliefs beneath compute (grey while nothing behind it is argued, blank when none lists
+        an interest), never a typed or constant number; and each metric links to where it is defined."""
+        import render_site as RS
+        checked = 0
         for k in self._filled():
             h = self.pages[k]
             beliefs = self.corpus.topic_beliefs(k)
             n = sum(len(self.corpus.specs[b]['evid']['for']) + len(self.corpus.specs[b]['evid']['against']) for b in beliefs)
             m = re.search(r'<div class="metrics">.*?</div>', h, re.S).group(0)
             self.assertIn(f'{n} finding{"" if n == 1 else "s"} listed', self._text(m), f'topic {k}: Evidence Depth disagrees with its ledger')
-            self.assertNotIn('Importance', m, f'topic {k}: a metric nothing computes is printed')
+            ti = RS.topic_importance(self.corpus, beliefs)
+            shown = re.search(r'<a href="\.\./method\.html#importance">Importance</a>: (.*?)</p>', m, re.S)
+            self.assertIsNotNone(shown, f'topic {k}: no Importance on the metrics line')
+            if ti: self.assertTrue(shown.group(1).startswith(f'<strong>{RS.grey(ti[0], ti[1])}</strong>'), f'topic {k}: Importance is not the one computed')
+            else: self.assertNotRegex(self._text(shown.group(1)), r'\d', f'topic {k}: a blank Importance prints a number')
             self.assertNotIn('method.html#formula', m)
             self.assertIn('lists.html#topics', m)
+            checked += 1
+        self.assertGreater(checked, 0)
 
     def test_a_topic_page_carries_no_boilerplate_that_reads_the_same_everywhere(self):
         """Headings are words, the Key insight boxes are gone, the producer of a finding is printed once, and
@@ -3394,6 +3403,70 @@ class TestATopicPageCarriesEveryPartOfTheTopicTemplate(unittest.TestCase):
     def test_the_contribute_caption_names_the_tables_that_take_no_row(self):
         self.assertIn('the Evidence Ledger and Best Media are read from the belief pages', self._between('Contribute', 'Built from'))
 
+    def test_what_this_page_does_follows_the_analysis(self):
+        """Rule 1: any "what this is" text comes after the analysis, so the callout sits after Best Media and before
+        Related Topics, not between the metrics and Direction."""
+        i = self.h.find('<div class="callout"><strong>What this page does.')
+        self.assertGreater(i, -1)
+        self.assertGreater(i, self.h.find('<h2 class="th">Best Media and Resources</h2>'))
+        self.assertGreater(i, self.h.find('id="direction"'))
+        self.assertLess(i, self.h.find('id="related"'))
+
+    def test_a_belief_page_names_its_topics_dewey_class_only_when_typed(self):
+        import render_site as RS
+        meta = lambda: re.search(r'<p class="meta">.*?</p>', RS.render_belief(self.c, self.c.tabs['b']), re.S).group(0)
+        self.assertIn('Dewey 551.6', meta())
+        was = self.c.topics['t']['dewey']
+        self.c.topics['t']['dewey'] = ''
+        try: self.assertNotIn('Dewey', meta())
+        finally: self.c.topics['t']['dewey'] = was
+
+    def test_importance_is_blank_when_no_belief_beneath_lists_an_interest(self):
+        line = re.search(r'<div class="metrics">.*?</div>', self.h, re.S).group(0)
+        self.assertRegex(line, r'<a href="\.\./method\.html#importance">Importance</a>: <span class="empty">no belief here lists an interest yet</span>')
+        self.assertNotRegex(_plain(line), r'Importance: \d')
+
+
+class TestTopicImportanceIsComputedNeverTyped(unittest.TestCase):
+    """A topic's Importance is the highest importance among the beliefs filed under it, each read the way views.py reads
+    a belief's (the most valid interest it lists), grey while nothing behind it is argued. Nothing reads it."""
+
+    def corpus(self, grounded):
+        import render_site as RS
+        i2 = dict(key='i2', kind='interest', text='Gardeners need water in dry summers.')
+        if grounded: i2.update(etype='statistics', erq=3, erp=100)
+        pages = [dict(key='b1', kind='belief', text='Rain is good for crops.', topic='t', positivity=80),
+                 dict(key='b2', kind='belief', text='Wet summers raise vegetable yields.', topic='t', positivity=60),
+                 dict(key='b3', kind='belief', text='Irrigation beats waiting for rain.', topic='t', positivity=-40),
+                 dict(key='i1', kind='interest', text='Farmers need a dependable harvest.'), i2]
+        edges = [dict(page='b1', section='interest', side='agree', claim='i1'),
+                 dict(page='b2', section='interest', side='disagree', claim='i2')]
+        topics = [dict(key='t', name='Weather', parent='', definition='', scope='', axis='more rain is better for farming', dewey='')]
+        c = _small_corpus(pages, edges, topics)
+        return c, RS.render_topic(c, 't', 'x')
+
+    def test_the_highest_importance_beneath_prints_on_the_metrics_line(self):
+        import render_site as RS, views as VW
+        c, h = self.corpus(grounded=True)
+        line = re.search(r'<div class="metrics">.*?</div>', h, re.S).group(0)
+        top = max((VW.importance(c, b) for b in c.topic_beliefs('t') if VW.importance(c, b)), key=lambda im: im['value'])
+        self.assertGreater(top['value'], 0.5)
+        self.assertTrue(top['argued'])
+        self.assertRegex(line, r'Importance</a>: <strong>' + re.escape(RS.f2(top['value'])) + r'</strong>, from <a href="\.\./p/[^"]+">Wet summers raise')
+        self.assertEqual(RS.topic_importance(c, c.topic_beliefs('t'))[2], c.tabs['b2'])
+
+    def test_it_is_grey_while_nothing_behind_it_is_argued(self):
+        c, h = self.corpus(grounded=False)
+        line = re.search(r'<div class="metrics">.*?</div>', h, re.S).group(0)
+        self.assertRegex(line, r'Importance</a>: <strong><span class="g">0\.50</span></strong>')
+
+    def test_it_moves_no_other_number(self):
+        a, _ = self.corpus(grounded=True)
+        for key in ('b1', 'b2', 'b3'):
+            pid = a.tabs[key]
+            self.assertAlmostEqual(a.truth(pid), 0.5, places=12)
+            self.assertAlmostEqual(a.stats(pid)['belief'], 0.0, places=12)
+
 
 class TestAnEquivalencePageShowsWhatTheTemplateAsks(unittest.TestCase):
     """The Belief Equivalency template's parts the site can print without a new rule: the wording measure and its
@@ -3453,6 +3526,43 @@ class TestAnEquivalencePageShowsWhatTheTemplateAsks(unittest.TestCase):
         self.assertEqual((j['x'], j['y']), ('x', 'y'))
         self.assertEqual(j['verdict'], RS.equiv_verdict(j['truth']))
         self.assertNotIn('verdict', RS.page_json(self.c, self.c.tabs['x']))
+        self.assertEqual(j['scorecard_rule'], {'value': None, 'inputs_not_filled_in': ['synonym', 'overlap', 'balance', 'penalties'], 'used': False})
+
+    def test_the_scorecard_rule_is_printed_beside_the_argued_score_and_not_used(self):
+        row = re.search(r'<tr><td class="rk">\d+</td><td class="lab">Scorecard rule[^<]*</td><td class="u">(.*?)</td></tr>', self.h, re.S)
+        self.assertIsNotNone(row, 'no scorecard row in the check table')
+        self.assertIn('0.40 x synonym + 0.40 x overlap + 0.20 x balance, minus penalties', self.t)
+        self.assertIn('inputs not filled in', row.group(1))
+        self.assertIn('Printed for comparison; not used', row.group(1))
+        self.assertIn('the argument balance has nothing argued here to read yet', row.group(1))
+        self.assertNotRegex(_plain(row.group(1)).split(':')[0], r'\d')
+        import render_site as RS
+        c = _small_corpus([dict(key='x', kind='belief', text='Taxes on sugar cut obesity.'),
+                           dict(key='y', kind='belief', text='Sugar taxes reduce obesity.'),
+                           dict(key='e', kind='equivalence', text='', parent='x', x='x', y='y'),
+                           dict(key='a', kind='claim', text='Both claims are settled by the same obesity counts.', parent='e',
+                                etype='statistics', erq=3, erp=100)],
+                          [dict(page='e', section='argument', side='agree', claim='a')])
+        r = RS.scorecard_rule(c, c.tabs['e'])
+        self.assertAlmostEqual(r['inputs']['balance'], 1.0)
+        self.assertIsNone(r['value'])
+        self.assertEqual(r['missing'], ['synonym', 'overlap', 'penalties'])
+        self.assertIn('inputs not filled in', RS.scorecard_cell(c, c.tabs['e']))
+        self.assertIn('the argument balance reads 1.00', RS.scorecard_cell(c, c.tabs['e']))
+
+    def test_the_verdict_reads_the_four_bands_everywhere(self):
+        import render_site as RS, build_subpages as BS
+        bands = [(0.95, 'Merge candidate: the arguments should live on one page'), (0.90, 'Merge candidate: the arguments should live on one page'),
+                 (0.80, 'Merge with a note naming the difference'), (0.75, 'Merge with a note naming the difference'),
+                 (0.60, 'Overlapping: keep both pages and name the difference on each'), (0.50, 'Overlapping: keep both pages and name the difference on each'),
+                 (0.49, 'Distinct claims: keep both and cross-link'), (0.0, 'Distinct claims: keep both and cross-link')]
+        for t, words in bands: self.assertEqual(RS.equiv_verdict(t), words, t)
+        formula = BS.equiv_verdict_formula()
+        self.assertEqual([formula.find(w) > -1 for _, w in BS.EQUIV_BANDS], [True] * 4)
+        self.assertIn(BS.equiv_verdict_formula(), BS.KINDS['equivalence']['readout'])
+        self.assertIn('Verdict ' + RS.equiv_verdict(self.c.truth(self.e)), self.t)
+        i = self.b.find('Ways of Saying the Same Thing'); self.assertGreater(i, -1)
+        self.assertIn(RS.equiv_verdict(self.c.truth(self.c.tabs['e2'])), self.b[i:self.b.find('</section>', i)])
 
     def test_similar_beliefs_rank_by_equiv_and_print_no_constant(self):
         i = self.b.find('Similar Beliefs'); block = self.b[i:self.b.find('</section>', i)]

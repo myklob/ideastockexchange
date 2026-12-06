@@ -13,7 +13,7 @@ from ise_tables import read_source, read_topics, tables_to_specs, entry_keys, is
 import ise_tables as IT
 from score_reference import Model, normalize
 from build_pages import CONSTS, WIKI
-from build_subpages import KINDS
+from build_subpages import KINDS, EQUIV_BANDS
 from confidence import Confidence
 import evidence as EV
 import tally as TALLY
@@ -42,7 +42,7 @@ def has(d):
 CONST = {k: v for k, _, v, _ in CONSTS}
 CONST_MEANING = {k: m for k, _, _, m in CONSTS}
 K, UNARG, DEFLINK, DEFIMP, DEFUNIQ = CONST['K'], CONST['UNARG'], CONST['DEFLINK'], CONST['DEFIMP'], CONST['DEFUNIQ']
-EQUIV_MERGE = 0.9   # the score at which the site already calls two claims a merge candidate
+EQUIV_MERGE = EQUIV_BANDS[0][0]   # the score at which two claims are a merge candidate, and a wording may stand in
 # A blank cell in a column of numbers reads as a zero. Where a number genuinely cannot be computed, say which.
 UNPRICED = '<span class="c" title="No magnitude typed for this row, so no expected value">not priced</span>'
 MIXED = '<span class="c" title="The rows under this interest are in more than one unit, so they do not add">mixed units</span>'
@@ -729,6 +729,7 @@ def render_belief(c, pid):
     o.append(f'<p class="kind">{esc(KINDNAME[k])}</p><h1>{esc(c.standalone(pid))} {tally_badge(s.get("tally"))}{score_badge(s["truth"])} {vote_links(c, pid, detail=True)}</h1>')
     tk = c.topic_of(pid)
     meta = [f'Topic: <a href="../t/{c.topic_href(tk)}">{esc(c.topics[tk]["name"])}</a>'] if tk else []
+    if tk and dewey(c.topics[tk]): meta.append(f'Dewey {esc(dewey(c.topics[tk]))}')
     if k == 'belief' and not c.complete(pid):
         meta.append('<span class="dm">draft</span> Still needs: ' + esc(', '.join(PUBLISH.missing(sp))) + ' (listed at the end of the page)')
     who, when = getattr(c, 'proposer', {}).get(c.key[pid], (None, ''))
@@ -1251,35 +1252,43 @@ def checks_section(H, c, pid):
     """What the shape of the argument shows. No finding here moves a score; each one names something to look at."""
     fs = c.integ.of(pid)
     flagged = FALLACY.page_flags(c, pid)
-    if not fs and not flagged: return ''
+    carried = FALLACY.carried(c, pid)
+    if not fs and not flagged and not carried: return ''
     out = [H.section('Structural Checks',
                      'Faults the shape of the argument can show without reading a word of it: a claim used to '
                      'support itself, a conclusion listed among its own premises, the same page counted twice. '
-                     'Below them, reasons whose wording suggests a named fallacy. None of these changes a score. A '
+                     'Below them, reasons whose wording suggests a named fallacy'
+                     + (', and claims that read the same as this one with an accusation filed against them' if carried else '')
+                     + '. None of these changes a score. A '
                      'flag is a question, not a verdict: the same words that mark a personal attack also open an '
                      'honest argument about a conflict of interest, so each flag says which words set it off and '
                      'opens a form on the flagged claim&rsquo;s own page to argue that it is, or is not, the fallacy. '
-                     '<a href="../method.html#checks">The phrases that raise a flag</a>.')]
+                     '<a href="../method.html#checks">The phrases that raise a flag</a>.', raw=True)]
     if fs:
         out.append('<table class="plain"><thead><tr><th>Finding</th><th>How serious</th><th>What it means</th></tr></thead><tbody>')
         for sev, title, why in fs:
             out.append(f'<tr><td class="t"><strong>{esc(title)}</strong></td><td class="u">{esc(sev)}</td><td class="u">{esc(why)}</td></tr>')
         out.append('</tbody></table>')
-    if flagged:
-        out.append('<table class="plain"><thead><tr><th>Reason</th><th>Possible fallacy</th><th>Argue it</th></tr></thead><tbody>')
+    def argue_it(key, name, what):
+        is_it = f'{NEW_ISSUE}?' + _q([('template', 'contribute.yml'), ('labels', 'contribution'), ('title', f'Reason to disagree: it is {name.lower()}'),
+                                       ('page', key), ('section', 'argument'), ('side', 'disagree'), ('text', f'This is {name.lower()}: it {what}, because ')])
+        is_not = f'{NEW_ISSUE}?' + _q([('template', 'contribute.yml'), ('labels', 'contribution'), ('title', f'Reason to agree: it is not {name.lower()}'),
+                                        ('page', key), ('section', 'argument'), ('side', 'agree'), ('text', f'This is not {name.lower()}, because ')])
+        return f'<a href="{esc(is_it)}" rel="nofollow">It is</a> · <a href="{esc(is_not)}" rel="nofollow">It is not</a>'
+    if flagged or carried:
+        out.append(f'<table class="plain"><thead><tr><th>{"Reason or claim" if carried else "Reason"}</th><th>Possible fallacy</th><th>Argue it</th></tr></thead><tbody>')
         for d, side, fl in flagged:
             key = c.key.get(d['id']) if d.get('id') in c.specs else ''
             for name, what, words in fl:
-                if key:
-                    is_it = f'{NEW_ISSUE}?' + _q([('template', 'contribute.yml'), ('labels', 'contribution'), ('title', f'Reason to disagree: it is {name.lower()}'),
-                                                   ('page', key), ('section', 'argument'), ('side', 'disagree'), ('text', f'This is {name.lower()}: it {what}, because ')])
-                    is_not = f'{NEW_ISSUE}?' + _q([('template', 'contribute.yml'), ('labels', 'contribution'), ('title', f'Reason to agree: it is not {name.lower()}'),
-                                                    ('page', key), ('section', 'argument'), ('side', 'agree'), ('text', f'This is not {name.lower()}, because ')])
-                    argue = f'<a href="{esc(is_it)}" rel="nofollow">It is</a> · <a href="{esc(is_not)}" rel="nofollow">It is not</a>'
-                else:
-                    argue = 'give the reason a page of its own first'
+                argue = argue_it(key, name, what) if key else 'give the reason a page of its own first'
                 out.append(f'<tr><td class="t">{H.rowtext(d)}<br><span class="u">{"reason to agree" if side == "agree" else "reason to disagree"}; the words “{esc(words)}”</span></td>'
                            f'<td class="u"><strong>{esc(name)}?</strong> It {esc(what)}.</td><td class="u">{argue}</td></tr>')
+        # an accusation filed against a claim that reads the same as this one, asked here as a question
+        for other, on, name, what, alike in carried:
+            filed = H.a(on, f'its {KINDNAME[c.kind(on)].lower()} page') if on != other else 'its own page'
+            out.append(f'<tr><td class="t">This claim<br><span class="u">reads the same as {H.a(other, c.brief(other)[0])} (wording alike {f2(alike)}), '
+                       f'which has an accusation filed against it on {filed}</span></td>'
+                       f'<td class="u"><strong>{esc(name)}?</strong> It {esc(what)}.</td><td class="u">{argue_it(c.key[pid], name, what)}</td></tr>')
         out.append('</tbody></table>')
     return ''.join(out) + '</section>'
 
@@ -1334,7 +1343,7 @@ def wordings(H, c, pid):
         if q is None: score, verdict = '<span class="c">this page</span>', 'the wording argued on this page'
         else:
             score = H.num(t, q)
-            verdict = 'same claim: may stand in for this page' if t >= EQUIV_MERGE else ('overlapping claim: keep both, name the difference' if t >= 0.5 else 'distinct claim')
+            verdict = equiv_verdict(t) + ('; its wording may stand in for this page' if t >= EQUIV_MERGE else '')
         mark = ' <span class="lab">most succinct</span>' if (o == best and o != pid) else (' <span class="lab">used</span>' if o == best else '')
         out.append(f'<tr><td class="t">{H.a(o, text)}{mark}</td><td>{len(text)}</td><td>{score}</td><td class="u">{verdict}</td></tr>')
     note = ('No equivalent scores ' + f2(EQUIV_MERGE) + ' yet, so this page\'s own wording is used wherever space is short. Argue an equivalence page up to that line and the shortest wording that clears it takes over.'
@@ -1451,7 +1460,36 @@ def work_beliefs(c, mp):
 
 def equiv_verdict(t):
     """What an equivalence score says to do with the two pages, on the bands the site uses everywhere."""
-    return 'Merge candidate' if t >= 0.9 else 'Distinct claims: keep both pages, cross-link' if t < 0.5 else 'Overlapping: keep both, name the difference on each page'
+    return next(words for cut, words in EQUIV_BANDS if t >= cut)
+
+
+SCORECARD = (('synonym', 0.40), ('overlap', 0.40), ('balance', 0.20))
+
+
+def scorecard_rule(c, pid):
+    """The PBWorks scorecard's equivalence rule, 0.40 x synonym + 0.40 x overlap + 0.20 x balance minus penalties,
+    worked out only from inputs the tables hold and printed beside the argued score so the two can be compared on
+    real pages. Nothing reads it. Synonym agreement (dictionaries and embedding models), the overlap of subject,
+    predicate, context and mechanism, and the non-equivalence penalties have no column in the tables, so they are
+    None and the rule gives no number. The network readout below is not used for overlap: it counts the pages the two
+    share, which is the scorecard's shared-evidence and network steps, not its overlap of meaning. The balance is the
+    page's own agree share of the weight argued on it, None while nothing is argued."""
+    s = c.stats(pid)
+    argued = s['pro'] + s['con']
+    inputs = {'synonym': None, 'overlap': None, 'balance': s['pro'] / argued if argued > 1e-9 else None, 'penalties': None}
+    missing = [k for k, v in inputs.items() if v is None]
+    value = None if missing else min(1.0, max(0.0, sum(w * inputs[k] for k, w in SCORECARD) - inputs['penalties']))
+    return dict(inputs=inputs, missing=missing, value=value)
+
+
+def scorecard_cell(c, pid):
+    r = scorecard_rule(c, pid)
+    if r['value'] is not None: return f2(r['value']) + '. Printed for comparison; not used.'
+    b = r['inputs']['balance']
+    have = (f'the argument balance reads {f2(b)}, the agree share of the weight argued here' if b is not None
+            else 'the argument balance has nothing argued here to read yet')
+    return ('<span class="empty">inputs not filled in</span>: synonym agreement, overlap of meaning and the penalties have no input in '
+            f'the tables yet; {have}. Printed for comparison; not used: the score this page publishes is the computed equivalence score.')
 
 
 def wording_alike(c, x, y):
@@ -1578,6 +1616,7 @@ def render_special(c, pid):
     elif k == 'equivalence':
         checks = [('Exact wording of X', esc(c.text(x)) if is_page(x) else ''), ('Exact wording of Y', esc(c.text(y)) if is_page(y) else ''), ('What separates them', esc(sp.get('bridge') or '')),
                   ('Computed equivalence score', f2(t)), ('Verdict', equiv_verdict(t)),
+                  ('Scorecard rule, printed for comparison and not used: 0.40 x synonym + 0.40 x overlap + 0.20 x balance, minus penalties', scorecard_cell(c, pid)),
                   ('How alike the two wordings read (spelling, not meaning)', wording_alike(c, x, y)),
                   ('Wording that stands in (' + f2(EQUIV_MERGE) + ' or more)', '<br>'.join(
                       f'{n}: ' + (H.a(c.brief(p)[1], c.brief(p)[0]) if c.brief(p)[1] != p else 'its own wording, as no equivalent scores that high')
@@ -2381,6 +2420,26 @@ def _extra(d):
     from ise_tables import parse_extra
     return parse_extra(d.get('extra')) if d.get('extra') else {}
 
+def dewey(t):
+    """A topic's Dewey class as typed, or '' when the column is empty. A whole number read back from the workbook as a
+    float prints without its trailing .0."""
+    v = (t or {}).get('dewey')
+    if v in (None, ''): return ''
+    if isinstance(v, float) and v.is_integer(): v = int(v)
+    return str(v).strip()
+
+
+def topic_importance(c, beliefs):
+    """The highest importance among these beliefs, each by the rule views.py uses for a belief (the most valid interest
+    it lists), as (value, argued, the belief it comes from), or None when none of them lists an interest. Printed on
+    the topic page and read by no other number."""
+    got = [(VW.importance(c, b), b) for b in beliefs]
+    got = [(im, b) for im, b in got if im]
+    if not got: return None
+    im, b = max(got, key=lambda x: (x[0]['value'], bool(x[0]['argued']), -x[1]))
+    return im['value'], bool(im['argued']), b
+
+
 def render_topic(c, tkey, title):
     """One page per topic, in the layout of templates/topic-template.html, section for section. A cell is
     filled from the topic's own rows where the author typed one, from the belief pages beneath the topic where
@@ -2408,7 +2467,7 @@ def render_topic(c, tkey, title):
     o.append(f'<h1>Topic: {esc(t["name"])}</h1>')
     o.append('<p class="meta">' + (f'<strong>Definition:</strong> {esc(t["definition"])}<br>' if t.get('definition') else '')
              + (f'<strong>Scope:</strong> {esc(t["scope"])}' if t.get('scope') else '')
-             + (f'<br><strong>Dewey:</strong> {esc(str(t["dewey"]))}' if t.get('dewey') else '') + '</p>')
+             + (f'<br><strong>Dewey:</strong> {esc(dewey(t))}' if dewey(t) else '') + '</p>')
     kids = c.topic_children(tkey)
     def see(what):
         label, target = SEE[what]
@@ -2495,7 +2554,6 @@ def render_topic(c, tkey, title):
         o.append(stamp(c, H.up)); o.append(contribute_script(H.up)); o.append(FOOT)
         return ''.join(o)
     # ---- topic metrics: the ones that can be computed, each counted from the same rows the tables below show.
-    # Importance has no computation behind it yet, so it is left off rather than printed as a blank.
     ef, ea = [], []
     for b in beliefs:
         sp_, st_ = c.specs[b], c.stats(b)
@@ -2505,21 +2563,19 @@ def render_topic(c, tkey, title):
     weighed = [b for b in beliefs if min(c.stats(b)['pos'], c.stats(b)['neg']) > 1e-9]
     both = [b for b in beliefs if c.specs[b]['args']['agree'] and c.specs[b]['args']['disagree']]
     contro = f'{round(100 * len(weighed) / len(beliefs))}%' if beliefs else 'no beliefs yet'
+    ti = topic_importance(c, beliefs)
+    imp = (f'<strong>{grey(ti[0], ti[1])}</strong>, from {H.a(ti[2], c.brief(ti[2])[0])}' if ti
+           else '<span class="empty">no belief here lists an interest yet</span>')
     o.append('<div class="metrics"><p><strong>Topic Metrics</strong><br>'
              f'<a href="../lists.html#topics">Evidence Depth</a>: <strong>{len(listed)} finding{"" if len(listed) == 1 else "s"} listed</strong>, '
              f'{typed_src} with a source type named | '
              f'<a href="../lists.html#topics">Controversy</a>: <strong>{contro}</strong> of beliefs with scored weight on both sides '
-             f'({len(both)} of {len(beliefs)} have reasons listed on both sides)</p>'
+             f'({len(both)} of {len(beliefs)} have reasons listed on both sides) | '
+             f'<a href="../method.html#importance">Importance</a>: {imp}</p>'
              f'<p class="fine">{len(beliefs)} beliefs and {len(pages) - len(beliefs)} pages beneath them. Every score on this page is read from one '
-             'of those pages. What an author typed is labelled where it appears: where a belief sits under Direction and Claim Strength '
+             'of those pages. Importance is the highest importance among the beliefs here, each the validity of the most valid interest it '
+             'lists, and it is grey while nothing behind it is argued. What an author typed is labelled where it appears: where a belief sits under Direction and Claim Strength '
              '(which way it points and how strongly it is worded, not how well it holds up), and the four labels on each criterion.</p></div>')
-    o.append('<div class="callout"><strong>What this page does.</strong> It gives every belief about this topic one fixed address, '
-             'so the thousand ways of saying the same thing collapse into a single entry. Then the real reasons to agree or disagree '
-             'can be counted and weighed by evidence instead of by how often they get repeated. The address has three parts, one '
-             'per table below: <a href="#direction">Direction</a> (which way it runs), <a href="#claim-strength">Claim Strength</a> '
-             '(how absolute), and <a href="#specificity">Specificity</a> (where it sits on the general-to-specific tree). The address '
-             'places a claim; it merges nothing by itself. Two claims worded nearly alike are flagged as a <a href="../grouping.html">possible '
-             'duplicate</a> for someone to argue, and only an argued uniqueness or equivalence page changes how they count.</div>')
 
     # ---- continuum 1: direction
     o.append('<h2 id="direction" class="th">Continuum 1: Direction (Oppose &harr; Support)</h2>')
@@ -2750,6 +2806,15 @@ def render_topic(c, tkey, title):
 
     # ---- best media and resources
     media_section(beliefs)
+
+    # ---- what this page does: after the analysis, as Rule 1 puts any "what this is" text
+    o.append('<div class="callout"><strong>What this page does.</strong> It gives every belief about this topic one fixed address, '
+             'so the thousand ways of saying the same thing collapse into a single entry. Then the real reasons to agree or disagree '
+             'can be counted and weighed by evidence instead of by how often they get repeated. The address has three parts, one '
+             'per table above: <a href="#direction">Direction</a> (which way it runs), <a href="#claim-strength">Claim Strength</a> '
+             '(how absolute), and <a href="#specificity">Specificity</a> (where it sits on the general-to-specific tree). The address '
+             'places a claim; it merges nothing by itself. Two claims worded nearly alike are flagged as a <a href="../grouping.html">possible '
+             'duplicate</a> for someone to argue, and only an argued uniqueness or equivalence page changes how they count.</div>')
 
     # ---- related topics
     related_section(True)
@@ -4619,7 +4684,10 @@ def page_json(c, pid):
     }
     if k == 'equivalence':
         x, y = c.specs[pid].get('x'), c.specs[pid].get('y')
-        out.update(x=c.key.get(x) if is_page(x) else None, y=c.key.get(y) if is_page(y) else None, verdict=equiv_verdict(s['truth']))
+        sc = scorecard_rule(c, pid)
+        out.update(x=c.key.get(x) if is_page(x) else None, y=c.key.get(y) if is_page(y) else None, verdict=equiv_verdict(s['truth']),
+                   scorecard_rule={'value': None if sc['value'] is None else round(sc['value'], 6), 'inputs_not_filled_in': sc['missing'],
+                                   'used': False})
     tp = VW.truth_parts(c, pid, K)
     out['truth_parts'] = {'logical_validity': round(tp['validity'], 6), 'verification': round(tp['verification'], 6),
                           'argued': tp['argued'], 'verified': tp['verified']}
@@ -4638,6 +4706,7 @@ def page_json(c, pid):
                                     for r in s['outcome']['rows']])),
                    possible_fallacies=[{'row': c.key.get(d['id']) if d.get('id') in c.specs else None, 'side': side, 'fallacy': n, 'words': w}
                                        for d, side, fl in FALLACY.page_flags(c, pid) for n, _, w in fl],
+                   carried_fallacies=[{'reads_like': c.key[o], 'filed_on': c.key[on], 'fallacy': n} for o, on, n, _, _ in FALLACY.carried(c, pid)],
                    capped_by=[d['id'] for d in c.specs[pid].get('components', [])
                               if str(d.get('lb', '')).upper() == 'Y' and is_page(d.get('id')) and c.model.caps(d['id'])
                               and s['weakest'] is not None and abs(c.truth(d['id']) - s['weakest']) < 1e-9]
@@ -4914,6 +4983,12 @@ def render_grouping(c, title):
              f'and against. Once such a page reads {EQUIV_MERGE:.2f} or more, the shortest wording stands in for the page wherever space '
              f'is short, and the page lists every wording under Ways of Saying the Same Thing. Nothing else changes: an equivalence page '
              f'moves no score.</p>')
+    o.append('<p>The verdict an equivalence page names reads its score on four bands: '
+             + '; '.join((f'{f2(cut)} or more' if i == 0 else f'{f2(cut)} to {f2(EQUIV_BANDS[i - 1][0])}' if cut else f'below {f2(EQUIV_BANDS[i - 1][0])}')
+                         + f', {words[0].lower() + words[1:]}' for i, (cut, words) in enumerate(EQUIV_BANDS))
+             + '. Each equivalence page also prints the scorecard rule (0.40 x synonym agreement + 0.40 x overlap + 0.20 x argument balance, '
+               'minus penalties) beside its argued score so the two can be compared. Until the tables hold its inputs it reads &ldquo;inputs '
+               'not filled in&rdquo;, and nothing reads it.</p>')
     if eq:
         argued = [p for p in eq if abs(c.truth(p) - 0.5) > 0.005]
         o.append(f'<p class="tot">{len(eq)} equivalence page{"s" if len(eq) != 1 else ""} today, '

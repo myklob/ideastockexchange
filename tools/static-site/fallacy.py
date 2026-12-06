@@ -14,6 +14,11 @@ that set it off, and links two prefilled forms on the flagged claim's own page: 
 the fallacy, and a reason to agree saying it is not. What the argument there concludes moves the claim's truth
 score through the ordinary rules; the flag never does.
 
+An accusation somebody has filed (a row of the fallacy family in vocab.py) is carried the same way to every claim
+similarity.py finds to read the same, as one more question on that claim's page with the same two forms. It is a
+prompt to argue, not a verdict passed on: two claims that read alike can differ in exactly the step the accusation
+is about, and the carried question moves nothing.
+
     python3 fallacy.py content/      prints every flag in the tables, most common pattern first
 """
 import os, re, sys
@@ -66,6 +71,53 @@ def page_flags(c, pid):
             f = flags(c.text(d['id']) if d.get('id') in c.specs else d.get('text') or '')
             if f: out.append((d, side, f))
     return out
+
+
+def _named():
+    import vocab as V
+    return {f'fallacy.{key}': (label, what) for key, label, what, _ in V.FALLACIES}
+
+
+def accusations(c):
+    """Every fallacy accusation filed in the tables, by the claim it accuses: {claim page: [(the accusation's row,
+    the page it is filed on, name, what it is)]}. An accusation is a row whose kind of post is in the fallacy family
+    (vocab.py). Filed on a row's linkage page it accuses that row's claim (the page's X) of a faulty step; filed on a
+    claim's own page it accuses what the claim asserts. Reads tags and keys, never a score."""
+    named, out = _named(), {}
+    for pid, sp in c.specs.items():
+        k = c.kind(pid)
+        if k == 'linkage': accused = sp.get('x')
+        elif k in ('belief', 'claim'): accused = pid
+        else: continue
+        if accused not in c.specs: continue
+        for side in ('agree', 'disagree'):
+            for d in (sp.get('args') or {}).get(side, []):
+                if d.get('tag') in named:
+                    out.setdefault(accused, []).append((d, pid) + named[d['tag']])
+    return out
+
+
+def carried(c, pid):
+    """Accusations filed against a claim that reads the same as this one, as [(that claim, the page the accusation is
+    filed on, name, what it is, how alike the two read)]. Reads the same means a pair similarity.py flags, leaving out
+    a pair in which one denies or reverses the other (similarity.opposite and reverses): an accusation against a claim
+    says nothing about its opposite. A pair that swaps one word for a near synonym is kept, since that is most of what
+    a near duplicate is. Shown as a question on this page, like any flag; it moves no score. Built once per corpus,
+    and not at all while nothing in the tables is accused."""
+    idx = getattr(c, '_fallacy_carried', None)
+    if idx is None:
+        import similarity as SIM
+        idx, acc = {}, accusations(c)
+        if acc:
+            for r in c.sim.pairs():
+                if r['opposite']: continue
+                a, b = r['a'], r['b']
+                if SIM.reverses(c.text(a), c.text(b)): continue
+                for here, there in ((a, b), (b, a)):
+                    for d, on, name, what in acc.get(there, []):
+                        idx.setdefault(here, []).append((there, on, name, what, r['ces']))
+        c._fallacy_carried = idx
+    return idx.get(pid, [])
 
 
 if __name__ == '__main__':
