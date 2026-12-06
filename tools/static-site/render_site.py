@@ -801,7 +801,7 @@ def render_belief(c, pid):
     inc = [p for p in kids if not c.stats(p)['complete']]
     if kids:
         cov += f' This page reads {len(kids)} other page{"s" if len(kids) != 1 else ""}.'
-        cov += (f' {len(inc)} of them are one-sided or empty: ' + '; '.join(H.a(p, c.brief(p)[0]) for p in inc) + '.') if inc else ' All of them have both sides argued.'
+        cov += (f' {len(inc)} of them are one-sided or empty: ' + '; '.join(H.a(p, strip_period(c.brief(p)[0])) for p in inc) + '.') if inc else ' All of them have both sides argued.'
     else:
         cov += ' This page reads no other page, so nothing beneath it can move it.'
     kp = c.conf.parts(pid); kv = kp['confidence']
@@ -1088,7 +1088,7 @@ def render_belief(c, pid):
             return ''.join(out) + '</tbody></table>', best
         low = [d for d in items if is_page(d.get('id')) and c.truth(d['id']) < 0.5]
         out.append('</tbody></table><p class="tot"><strong>Pretextual or low validity</strong> (argued below 0.50, kept and scored rather than deleted): '
-                   + (', '.join(H.a(d['id']) for d in low) if low else 'none yet') + '.</p>')
+                   + (', '.join(H.a(d['id'], strip_period(c.text(d['id']))) for d in low) if low else 'none yet') + '.</p>')
         return ''.join(out), best
     lt, lb = int_table(sp.get('int_sup', [])); rt, rb = int_table(sp.get('int_opp', []))
     o.append('<h3 class="sub">Interests of each side</h3>' + two_sided(H, c, 'Interests of supporters', 'Interests of opponents', lt, rt) + add_form(H.up, 'interest', 'agree', key))
