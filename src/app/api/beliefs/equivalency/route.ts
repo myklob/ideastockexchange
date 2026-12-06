@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { calculateBeliefEquivalencyScore } from '@/core/scoring/all-scores'
+import { EQUIVALENCE_BANDS, equivalenceBand } from '@/core/scoring/equivalence-bands'
 
 import { clientKey, rateLimit } from '@/lib/public-guard'
 /**
@@ -9,7 +10,8 @@ import { clientKey, rateLimit } from '@/lib/public-guard'
  *
  * The score determines whether two differently-worded beliefs are making
  * the same underlying claim and should be merged into a single canonical
- * page, linked as near-identical variants, or treated as distinct.
+ * page, merged with a note naming the difference, kept apart with the difference named, or treated as
+ * distinct (the 90/75/50 bands in src/core/scoring/equivalence-bands.ts).
  *
  * Body:
  *   statementA     {string}  First belief statement
@@ -22,8 +24,8 @@ import { clientKey, rateLimit } from '@/lib/public-guard'
  *   equivalencyScore    {number}  Blended 0–1 score
  *   mechanicalSimilarity {number} Layer 1 token-overlap score
  *   isMechanicalEquivalent {bool} true when mechanicalSimilarity ≥ 0.85
- *   relationship        {string}  "identical" | "near-identical" | "overlapping"
- *                                 | "related" | "distinct"
+ *   relationship        {string}  "identical" | "near-identical" | "overlapping" | "distinct"
+ *                                 (the bands in src/core/scoring/equivalence-bands.ts)
  *   recommendation      {string}  Human-readable action to take
  *   thresholds          {object}  Reference table of all score bands
  */
@@ -83,29 +85,13 @@ export async function POST(req: NextRequest) {
     relationship: result.relationship,
     recommendation,
     layersUsed: semantic !== null ? ['mechanical', 'semantic'] : ['mechanical'],
-    thresholds: {
-      identical: '≥ 0.90 — merge into one canonical page',
-      nearIdentical: '0.70–0.89 — link pages; keep separate but cross-reference',
-      overlapping: '0.45–0.69 — show on spectrum as stronger/weaker variants',
-      related: '0.20–0.44 — related topic; separate pages',
-      distinct: '< 0.20 — different beliefs; no merging',
-    },
+    thresholds: Object.fromEntries(EQUIVALENCE_BANDS.map(b => [b.relationship, `${b.range}: ${b.advice}`])),
   })
 }
 
 function getRecommendation(relationship: string): string {
-  switch (relationship) {
-    case 'identical':
-      return 'Merge into one canonical page. Route all variants to the better-argued version.'
-    case 'near-identical':
-      return 'Link the pages and cross-reference their argument trees. Keep separate but surface both.'
-    case 'overlapping':
-      return 'Display as related beliefs on the spectrum — weaker or stronger versions of each other.'
-    case 'related':
-      return 'Show as related beliefs. Separate argument trees; no merging.'
-    default:
-      return 'Treat as distinct beliefs. Separate pages with no equivalency link.'
-  }
+  const band = EQUIVALENCE_BANDS.find(b => b.relationship === relationship)
+  return (band ?? equivalenceBand(0)).advice
 }
 
 /**
@@ -131,12 +117,6 @@ export async function GET() {
         'Semantic similarity: cosine distance of sentence embeddings (supplied externally)',
       blending: 'score = 0.4 × Layer1 + 0.6 × Layer2 (when Layer 2 available)',
     },
-    scoreTable: {
-      '≥ 0.90': 'identical — merge',
-      '0.70–0.89': 'near-identical — link',
-      '0.45–0.69': 'overlapping — spectrum',
-      '0.20–0.44': 'related',
-      '< 0.20': 'distinct',
-    },
+    scoreTable: Object.fromEntries(EQUIVALENCE_BANDS.map(b => [b.range, `${b.relationship}: ${b.label}`])),
   })
 }

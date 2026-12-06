@@ -1,16 +1,21 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { prisma } from '@/lib/prisma'
+import { equivalenceBand } from '@/core/scoring/equivalence-bands'
 
 interface EquivalencePageProps {
   params: Promise<{ slug: string }>
 }
 
+const BAND_COLOR = {
+  identical: 'text-green-700 bg-green-50',
+  'near-identical': 'text-blue-700 bg-blue-50',
+  overlapping: 'text-yellow-700 bg-yellow-50',
+  distinct: 'text-red-700 bg-red-50',
+} as const
+
 function scoreColor(score: number): string {
-  if (score >= 0.9) return 'text-green-700 bg-green-50'
-  if (score >= 0.75) return 'text-blue-700 bg-blue-50'
-  if (score >= 0.5) return 'text-yellow-700 bg-yellow-50'
-  return 'text-red-700 bg-red-50'
+  return BAND_COLOR[equivalenceBand(score).relationship]
 }
 
 function verdictLabel(verdict: string): string {
