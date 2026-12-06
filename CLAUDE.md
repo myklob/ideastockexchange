@@ -249,12 +249,17 @@ columns at all: `factor_line()` prints Truth, Confidence, Linkage, Importance an
 with the score at its end (the owner's proposal, December 2026), shrunk to T, C, L, I, U with the word as hover text only
 where two tables share a screen with a pointer, and `test_every_row_multiplies_out_to_the_score_it_prints` checks that every
 row can be multiplied out. Everything for a claim sits on the left and everything against it on the right, in every
-section (the owner's direction, November 2026 for the reasons, December 2026 for every pair): `two_sided()` lays its sides
-beside each other wherever each can have 540 pixels and stacks them below that, so that number must stay small enough for
-two to fit the page and above the 450 a prediction's factor line needs in letters. It is the only layout for a pair, and a
-side holds one column of sentences, so a row its table does not score by the row rule (a cost or benefit, an interest, a
-work) carries its figures on a line under its text too (`figure_line()`), with what the table ranks by at its end.
-`test_everything_for_sits_left_and_everything_against_right` fails on a pair laid out any other way. `t/<topic>.html` is
+section (the owner's direction, November 2026 for the reasons, December 2026 for every pair): every pair of tables goes
+through `two_sided()`, which lays its sides beside each other wherever each can have 540 pixels and stacks them below that,
+so that number must stay small enough for two to fit the page and above the 450 a prediction's factor line needs in
+letters. A criterion's two readings share a smaller grid of their own (`readings()`), strengthen on the left, and a topic
+page pairs its columns in one table, the pro column first. A side is half the page, so the tables with a row of figures
+(reasons, findings, predictions, costs and benefits, interests, works) print them on a line under each row's text
+(`factor_line()`, `figure_line()`), ending with what the table ranks by, and a short table keeps one narrow Its truth
+column; a figure of several words (a range) may wrap at its spaces, so a long one cannot push a table past a phone's
+screen. `test_everything_for_sits_left_and_everything_against_right` reads each row's side from the tables and fails when a
+row filed for a claim is not in the left side of its section's pair, under that side's heading, or a row filed against it
+is not in the right. `t/<topic>.html` is
 one page per row of the third table `content/topics.csv`, laid out section for section like
 `templates/topic-template.html`; a topic's cells are rows in `edges.csv` with `page` set to the topic key and a
 section from `ise_tables.TOPIC_SECTIONS`, and any cell the topic has no row for is filled from the belief pages

@@ -1904,8 +1904,9 @@ class TestNoTableIsWiderThanWhatHoldsIt(unittest.TestCase):
 
     Column count is the wrong measure, because the scored tables constrain every numeric cell to 3.7em and
     nowrap, so eight of those fit where three sentences do not. What overflows is free-flowing text, which is
-    the `t` and `u` cells. One of those fits in half a page. Two do not, so a side puts its numbers and labels
-    on a line under each row's text (factor_line, figure_line) rather than in columns of their own.
+    the `t` and `u` cells. One of those fits in half a page. Two do not, so the tables with a row of figures
+    (reasons, findings, predictions, costs and benefits, interests, works) print them on a line under each
+    row's text (factor_line, figure_line), and a short table keeps one narrow column of its truth.
     """
 
     @classmethod
@@ -1973,12 +1974,57 @@ class TestNoTableIsWiderThanWhatHoldsIt(unittest.TestCase):
                 if i >= 0 and f'<div class="sides"><div class="side agree"><h3>{left}</h3>' in h[i:h.find('</section>', i)]:
                     found.add(section)
         self.assertEqual(found, {'Evidence Ledger', 'What Acting On This Would Cost and Gain', 'Interests, Not Positions', 'Media Resources'},
-                         'a section that used to be too wide for two sides was not found side by side')
+                         'a section that used to be too wide for two sides was not found as a pair with its side for on the left')
+
+    # Every pair on a belief or claim page: the section of the tables its rows are filed under, where the pair
+    # starts on the page, and the headings of the side for and the side against.
+    PAIRS = {
+        'argument': ('<span>Argument Trees</span>', 'Reasons to agree', 'Reasons to disagree'),
+        'evidence': ('<span>Evidence Ledger</span>', 'Supporting', 'Weakening'),
+        'falsify': ('<span>Falsifiability Test</span>', 'Evidence that would strengthen', 'Evidence that would weaken'),
+        'prediction': ('<span>Testable Predictions</span>', 'Follows if the belief is true', 'Follows if the belief is false'),
+        'assumption': ('<span>Logical Anatomy</span>', 'Required to accept the belief', 'Required to reject the belief'),
+        'cba': ('<span>What Acting On This Would Cost and Gain</span>', 'Benefits', 'Costs and risks'),
+        'interest': ('<h3 class="sub">Interests of each side</h3>', 'Interests of supporters', 'Interests of opponents'),
+        'motive': ('<h3 class="sub">Advertised versus actual motivations</h3>', 'Supporters', 'Opponents'),
+        'obstacle': ('<h3 class="sub">Obstacles to resolution</h3>', 'For supporters', 'For opponents'),
+        'bias': ('<h3 class="sub">Cognitive biases</h3>', 'Affecting supporters', 'Affecting opponents'),
+        'media': ('<span>Media Resources</span>', 'Supporting', 'Weakening'),
+        'law': ('<span>Legal Framework</span>', 'Supporting', 'Complicating'),
+        'upstream': ('<h3 class="sub">Upstream</h3>', 'Supports the belief', 'Opposes the belief'),
+        'downstream': ('<h3 class="sub">Downstream</h3>', 'Supports the belief', 'Opposes the belief'),
+        'person': ('<span>People on the Record</span>', 'On record agreeing', 'On record disagreeing'),
+    }
+
+    @staticmethod
+    def _div(h, k):
+        """The div that opens at h[k], whole, found by balancing div tags."""
+        depth = 0
+        for m in re.finditer(r'<(/?)div\b[^>]*>', h[k:]):
+            depth += -1 if m.group(1) else 1
+            if depth == 0: return h[k:k + m.end()]
+        return None
+
+    def _pair(self, h, start):
+        """The two sides of the first two-sided grid after `start` and inside its section, or None."""
+        i = h.find(start)
+        if i < 0: return None
+        j, end = h.find('<div class="sides">', i), h.find('</section>', i)
+        if j < 0 or 0 <= end < j: return None
+        k = j + len('<div class="sides">')
+        left = self._div(h, k)
+        right = self._div(h, k + len(left)) if left else None
+        return (left, right) if left and right else None
 
     def test_everything_for_sits_left_and_everything_against_right(self):
         """The owner's direction: the side for a claim on the left and the side against it on the right, in every
         section. A grid lays its children out in the order they are written, so each pair is one `.sides` grid with
-        the side for written first. The grid stacks the two only where a screen cannot give each 540 pixels."""
+        the side for written first; the grid stacks the two only where a screen cannot give each 540 pixels.
+
+        Counting the side markup alone could not tell which side a page wrote first, because two_sided() calls
+        whatever it is handed first the side for: costs written under Benefits passed. So every row the tables file
+        for a claim must print in the left side of its section's pair, under that side's heading, and every row
+        filed against it in the right."""
         pairs = 0
         for pid, h in self.html.items():
             name = pid if isinstance(pid, str) else self.c.key[pid]
@@ -1988,6 +2034,61 @@ class TestNoTableIsWiderThanWhatHoldsIt(unittest.TestCase):
             self.assertEqual(h.count('<div class="side disagree">'), n, f'{name} has a side for with no side against beside it')
             pairs += n
         self.assertGreater(pairs, 0, 'no pair was found on the site, so nothing here was checked')
+        import render_site as RS
+        found = dict.fromkeys(self.PAIRS, 0)
+        for e in self.c.norm_edges:
+            pid, sec, side = e['page_id'], e['section'], e.get('side')
+            if sec not in self.PAIRS or side not in ('agree', 'disagree') or not RS.is_page(e.get('claim_id')): continue
+            if self.c.kind(pid) not in ('belief', 'claim'): continue
+            start, for_head, against_head = self.PAIRS[sec]
+            where = f'{self.c.key[pid]} ({sec})'
+            pair = self._pair(self.html[pid], start)
+            self.assertIsNotNone(pair, f'{where} files rows on a side but prints no two-sided pair for them')
+            left, right = pair
+            self.assertTrue(left.startswith(f'<div class="side agree"><h3>{for_head}</h3>'), f'{where} does not head its left side {for_head}')
+            self.assertTrue(right.startswith(f'<div class="side disagree"><h3>{against_head}</h3>'), f'{where} does not head its right side {against_head}')
+            row = f'<td class="t"><a href="{self.c.href(e["claim_id"])}"'
+            self.assertIn(row, left if side == 'agree' else right,
+                          f'{where}: {self.c.key[e["claim_id"]]} is filed {side} but is not a row of the '
+                          f'{"left" if side == "agree" else "right"} side')
+            found[sec] += 1
+        for sec in ('argument', 'evidence', 'cba', 'interest', 'media'):
+            self.assertGreater(found[sec], 0, f'no row of the {sec} pair was read, so its sides were not checked')
+
+    def test_a_criterions_two_readings_put_strengthen_on_the_left(self):
+        """The same direction inside a criterion's cell: the reading that would strengthen the belief beside the one
+        that would weaken it, strengthen first, in a grid of their own narrow enough for both to fit the cell."""
+        import render_site as RS
+        rule = re.search(r'\n\.reads\{([^}]*)\}', RS.CSS)
+        self.assertTrue(rule and 'display:grid' in rule.group(1) and re.search(r'repeat\(auto-fit,minmax\(min\(100%,\d+px\),1fr\)\)', rule.group(1)),
+                        'the readings are no longer a grid that puts the two beside each other where they fit')
+        grids = 0
+        for pid, h in self.html.items():
+            if isinstance(pid, str): continue
+            for m in re.finditer(r'<div class="reads">', h):
+                inner = self._div(h, m.start())[len('<div class="reads">'):-len('</div>')]
+                halves, k = [], 0
+                while k < len(inner):
+                    d = self._div(inner, k); halves.append(d); k += len(d)
+                where = self.c.key[pid]
+                self.assertEqual(len(halves), 2, f'{where}: a criterion\'s readings are not two halves')
+                self.assertTrue(halves[0] == '<div></div>' or halves[0].startswith('<div class="src side-agree">A reading that would strengthen'),
+                                f'{where}: the left half of a criterion\'s readings is not the one that would strengthen the belief')
+                self.assertTrue(halves[1] == '<div></div>' or halves[1].startswith('<div class="src side-disagree">A reading that would weaken'),
+                                f'{where}: the right half of a criterion\'s readings is not the one that would weaken it')
+                self.assertNotEqual(halves, ['<div></div>', '<div></div>'], f'{where}: a criterion prints an empty pair of readings')
+                grids += 1
+        self.assertGreater(grids, 0, 'no criterion\'s readings were found, so nothing here was checked')
+
+    def test_a_long_figure_wraps_rather_than_pushing_its_table_past_the_screen(self):
+        """A figure line keeps each label beside its number, but a figure of several words (a range, or an expected
+        value followed by its range) may break at its spaces. Kept on one line, "Expected value 50,000,000
+        (42,500,000 to 58,000,000)" was 311 pixels wide, wider than a side on a 360-pixel phone, and pushed its
+        table and the page sideways. The line still breaks between whole figures first, so nothing moves where
+        each fits."""
+        import render_site as RS
+        self.assertIn('.fx .f{white-space:nowrap}', RS.CSS, 'a label may break away from its number')
+        self.assertIn('.fx .f .n,.fx .f .u{white-space:normal}', RS.CSS, 'a figure of several words cannot break, so a long range runs past a phone\'s screen')
 
     def test_two_sides_fit_beside_each_other_on_a_full_width_page(self):
         """The reasons to agree go on the left and the reasons to disagree on the right. The stylesheet once asked
@@ -2007,6 +2108,18 @@ class TestNoTableIsWiderThanWhatHoldsIt(unittest.TestCase):
         room = int(page.group(1)) - 2 * int(page.group(2))
         self.assertLessEqual(2 * each + gap, room, f'two sides need {2 * each + gap}px and a page holds {room}px, so they can never sit side by side')
         self.assertGreaterEqual(each, 450, f'a side may be as narrow as {each}px, and a prediction\'s factor line needs 450')
+        # A media rule that forces one column must stop short of the window where two sides first fit, or it stacks
+        # pairs that have the room to sit side by side.
+        window = 2 * each + gap + 2 * int(page.group(2))
+        forced = []
+        for m in re.finditer(r'@media \(max-width:(\d+)px\)\{', RS.CSS):
+            depth, k = 1, m.end()
+            while depth and k < len(RS.CSS):
+                depth += {'{': 1, '}': -1}.get(RS.CSS[k], 0); k += 1
+            if re.search(r'[{}]\.sides\{grid-template-columns:1fr', '{' + RS.CSS[m.end():k]): forced.append(int(m.group(1)))
+        self.assertTrue(forced, 'the stylesheet no longer says where a pair goes to one column, where this test reads it')
+        for w in forced:
+            self.assertLess(w, window, f'pairs are forced into one column up to {w}px, but two sides fit from {window}px')
 
     def test_the_reasons_to_agree_come_first_so_they_sit_on_the_left(self):
         """A grid lays its children out in the order they are written, so the left column is whichever side the
@@ -2997,7 +3110,7 @@ class TestTheGroupingMethodIsPublished(unittest.TestCase):
 
 class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
     """The belief-page audit, read off the published build: every table ranks its own side strongest first, every
-    factor of the row rule is a column, a page carries one meaning of complete, zero has one spelling, headers say
+    factor of the row rule is on the row, a page carries one meaning of complete, zero has one spelling, headers say
     what they are, and the invitation sends a reader who disagrees to the disagreeing column."""
 
     @classmethod
@@ -3066,7 +3179,7 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
         return self._num(m.group(1)) if m else None
 
     def test_costs_and_benefits_rank_by_expected_value_with_unpriced_rows_last(self):
-        checked = 0
+        checked = ordered = 0
         for b in self.beliefs:
             for t in self._side_tables(self.html[b], 'What Acting On This Would Cost and Gain')[:2]:
                 col = [self._line_figure(row, 'Expected value') for row in re.findall(r'<td class="t">(.*?)</td>', t, re.S)]
@@ -3074,23 +3187,88 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
                 priced = [v for v in col if v is not None]
                 self.assertEqual(priced, sorted(priced, reverse=True), f'{self.c.key[b]}: costs or benefits out of order: {col}')
                 self.assertEqual(col[:len(priced)], priced, f'{self.c.key[b]}: an unpriced row sits above a priced one')
-                checked += 1
+                checked += 1; ordered += len(set(priced)) > 1
         self.assertGreater(checked, 0)
+        # An expected value the line stops marking as the rank key reads as unpriced, and a side of unpriced rows
+        # has no order to check, so the test would pass with every side upside down.
+        self.assertGreater(ordered, 0, 'no side had two different expected values to compare, so no order was checked')
 
     def test_each_sides_interests_rank_strongest_first(self):
         """Rule 8. The interests used to print in the order they were typed, so the rows folded past the fifth were
-        whichever came last rather than the weakest."""
-        checked = rows = 0
-        for b in self.beliefs:
-            h = self.html[b]
-            i = h.find('<h3>Interests of supporters</h3>')
+        whichever came last rather than the weakest. The printed scores are rounded to two places, and most of the
+        rows the sort moves print the same 0.25 as the row they pass, so the order is checked against the exact
+        Validity x Drives of each interest, with a tie keeping the order typed."""
+        import render_site as RS
+        sides = moved = 0
+        for pid, h in self.html.items():
+            if isinstance(pid, str) or self.c.kind(pid) not in ('belief', 'claim'): continue
+            i = h.find('<h3 class="sub">Interests of each side</h3>')
             if i < 0: continue
-            for t in re.findall(r'<table\b[^>]*class="scored flat"[^>]*>.*?</table>', h[i:h.find('</section>', i)], re.S)[:2]:
-                col = [v for v in self._scores(t) if v is not None]
-                self.assertEqual(col, sorted(col, reverse=True), f'{self.c.key[b]}: a side\'s interests are not strongest first: {col}')
-                checked += 1; rows += len(col)
-        self.assertGreater(checked, 0)
-        self.assertGreater(rows, checked, 'the interest tables were found but no score was read off their rows')
+            tables = re.findall(r'<table\b[^>]*class="scored flat"[^>]*>.*?</table>', h[i:h.find('</section>', i)], re.S)[:2]
+            sp = self.c.specs[pid]
+            for typed, t in zip((sp.get('int_sup', []), sp.get('int_opp', [])), tables):
+                rows = [d for d in typed if RS.is_page(d.get('id'))]
+                want = [self.c.href(d['id']) for d in sorted(rows, key=lambda d: -self.c.truth(d['id']) * self.c.pg(d.get('drives'), RS.UNARG))]
+                got = re.findall(r'<td class="t"><a href="([^"]+)"', t)
+                self.assertEqual(got, want, f'{self.c.key[pid]}: a side\'s interests are not strongest first, ties in the order typed')
+                sides += 1; moved += want != [self.c.href(d['id']) for d in rows]
+        self.assertGreater(sides, 0, 'no interest table was found, so nothing here was checked')
+        self.assertGreater(moved, 0, 'no side\'s interests were typed out of order, so this could not tell a sorted side from an unsorted one')
+
+    @staticmethod
+    def _figures(cell):
+        """The words of a row's line in order, and the first number after each (None where it prints a word, such
+        as "unpriced" or "none stated", instead)."""
+        m = re.search(r'<div class="fx">(.*?)</div>', cell, re.S)
+        if not m: return [], {}
+        words, vals = [], {}
+        for part in m.group(1).split('<span class="f">')[1:]:
+            w = re.search(r'<span class="w">(.*?)</span>', part, re.S)
+            word = htmlmod.unescape(re.sub(r'<[^>]+>', '', w.group(1))).strip() if w else None
+            words.append(word)
+            rest = htmlmod.unescape(re.sub(r'<[^>]+>', ' ', part[w.end():] if w else part)).split()
+            try: vals[word] = float(rest[0].replace(',', '').replace('+', ''))
+            except (IndexError, ValueError): vals[word] = None
+        return words, vals
+
+    def test_every_cost_interest_and_work_prints_its_figures_in_order(self):
+        """These rows lost their number columns to fit half a page, so each figure is now one item on a line, where
+        one can drop out without leaving a hole that anybody would notice. Every line must carry its figures in
+        order, and the figure it ends with must come out of the others: Expected value = Estimate x Likelihood,
+        Score = Validity x Drives, and Score = (2 x Quality - 1) x Bears x Influence x Importance. Each figure is
+        rounded where it prints, so the check allows for that at both ends."""
+        from itertools import product
+        def half(v): return 0.5 if abs(v) >= 100 else 0.005       # how far money() or f2() can round
+        def fits(f, ins, got):
+            reach = [f(*x) for x in product(*[(v - half(v), v + half(v)) for v in ins])]
+            return min(reach) - half(got) <= got <= max(reach) + half(got)
+        LINES = {
+            'What Acting On This Would Cost and Gain': ((['Estimate', 'Range', 'Likelihood', 'Expected value'], ['Estimate', 'Likelihood', 'Expected value']),
+                                                        lambda v: (lambda m, t: m * t, (v['Estimate'], v['Likelihood']), v['Expected value'])),
+            'Interests, Not Positions': ((['Validity', 'Drives', 'Score'],),
+                                         lambda v: (lambda a, b: a * b, (v['Validity'], v['Drives']), v['Score'])),
+            'Media Resources': ((['Type', 'Bears', 'Quality', 'Influence', 'Importance', 'Score'], ['Bears', 'Quality', 'Influence', 'Importance', 'Score']),
+                                lambda v: (lambda q, b, i, m: (2 * q - 1) * b * i * m, (v['Quality'], v['Bears'], v['Influence'], v['Importance']), v['Score'])),
+        }
+        rows, worked = {sec: 0 for sec in LINES}, {sec: 0 for sec in LINES}
+        for pid, h in self.html.items():
+            if isinstance(pid, str) or self.c.kind(pid) not in ('belief', 'claim'): continue
+            for sec, (orders, rule) in LINES.items():
+                for t in self._side_tables(h, sec)[:2]:
+                    for cell in re.findall(r'<td class="t">(.*?)</td>', t, re.S):
+                        if 'class="empty"' in cell: continue
+                        words, v = self._figures(cell)
+                        self.assertIn(words, [list(o) for o in orders], f'{self.c.key[pid]} {sec}: a row\'s line reads {words}')
+                        rows[sec] += 1
+                        f, ins, got = rule(v)
+                        if got is None or None in ins:
+                            self.assertTrue(got is None and sec == 'What Acting On This Would Cost and Gain' and v['Estimate'] is None,
+                                            f'{self.c.key[pid]} {sec}: a figure the line ends with is missing: {v}')
+                            continue
+                        self.assertTrue(fits(f, ins, got), f'{self.c.key[pid]} {sec}: {v} does not come out to {got}')
+                        worked[sec] += 1
+        for sec in LINES:
+            self.assertGreater(worked[sec], 0, f'no row of {sec} was worked out, so its lines were not checked')
 
     def test_every_factor_of_the_row_rule_is_on_the_row(self):
         """The evidence and prediction scores multiply by uniqueness, so a reader who cannot see it cannot check

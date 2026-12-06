@@ -697,12 +697,14 @@ def sensitivity_section(H, c, pid):
     return ''.join(out)
 
 def two_sided(H, c, left_title, right_title, left_html, right_html):
-    """Every pair on a page, the first side on the left and the second on the right, so wherever a pair is for and
-    against, for is on the left (the owner's direction). They stack only where a screen cannot give each 540 pixels.
+    """Every pair of tables on a page, the first side on the left and the second on the right, so wherever a pair is
+    for and against, for is on the left (the owner's direction). They stack only where a screen cannot give each 540
+    pixels.
 
-    A side is half the page, so a table in it holds one column of sentences and nothing else: two of them do not
-    fit and scroll sideways, which hides a column behind a gesture nobody makes. Its numbers go on a line under
-    each row's text (factor_line, figure_line) instead of in columns of their own."""
+    A side is half the page, so a table in it cannot carry a row of figures beside its sentences: those columns do
+    not fit and scroll sideways, which hides a column behind a gesture nobody makes. The tables with a row of figures
+    (reasons, findings, predictions, costs and benefits, interests, works) print them on a line under each row's text
+    (factor_line, figure_line); a short table keeps one narrow column of its truth."""
     return f'<div class="sides"><div class="side agree"><h3>{esc(left_title)}</h3>{left_html}</div><div class="side disagree"><h3>{esc(right_title)}</h3>{right_html}</div></div>'
 
 def figure_line(lead, result):
@@ -4654,7 +4656,7 @@ td.sc{font-weight:600}.patl{display:block;font:600 10.5px/1.3 var(--sans);letter
 .n{font-variant-numeric:tabular-nums}.n.c,.c{color:var(--const);border:none;cursor:help}.typed{color:var(--ink)}.src{font-size:12px;color:var(--mute);font-family:var(--sans);margin-top:2px}
 .empty{color:var(--mute);font-style:italic}
 .fx{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 14px;margin:4px 0 0;font:12px/1.5 var(--sans);color:var(--mute);font-variant-numeric:tabular-nums}
-.fx .f{white-space:nowrap}.fx .k{display:none;border:0;text-decoration:none;cursor:help;font-weight:600}
+.fx .f{white-space:nowrap}.fx .f .n,.fx .f .u{white-space:normal}.fx .k{display:none;border:0;text-decoration:none;cursor:help;font-weight:600}
 .fx .n{color:var(--ink2)}.fx .n.c{color:var(--const)}.fx a.n{color:var(--navy);border-bottom-color:color-mix(in srgb,var(--navy) 35%,transparent)}
 .fx .r{display:flex;gap:0 14px;margin-left:auto}.fx .sc{font-size:13px;font-weight:600;color:var(--ink)}
 .sides>.side{container:side/inline-size}
