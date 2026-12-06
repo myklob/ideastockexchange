@@ -39,23 +39,48 @@ def weight(row, strength=0.0):
     return row['truth'] * row['link'] * row['imp'] * row['uniq'] * (1.0 + strength)
 
 
+SIDES = ((('agree', 'pt'), 'for'), (('disagree', 'pf'), 'against'))
+
+
+def row_weights(rows, specs, ids):
+    """What each listed reason, prediction and finding weighs under this rule, section by section, as (weight,
+    counted). A claim page listed more than once on a side counts once, at its heaviest (the first of equals), as the
+    truth score's rule does; the others are listed with counted False and add nothing to the share."""
+    out = {k: [] for k in rows}
+    for reason_keys, finding_key in SIDES:
+        heaviest = {}
+        for k in reason_keys + (finding_key,):
+            for i, (r, d) in enumerate(zip(rows.get(k, []), ids.get(k, []))):
+                wt = weight(r, finding_strength(specs.get(d.get('id')))) if k == finding_key else weight(r)
+                out.setdefault(k, []).append([wt, True])
+                cid = d.get('id')
+                if not (isinstance(cid, int) and cid >= 1): continue
+                if cid not in heaviest: heaviest[cid] = (k, i)
+                elif wt > out[heaviest[cid][0]][heaviest[cid][1]][0]:
+                    out[heaviest[cid][0]][heaviest[cid][1]][1] = False; heaviest[cid] = (k, i)
+                else: out[k][i][1] = False
+    return {k: [tuple(x) for x in v] for k, v in out.items()}
+
+
 def tally(rows, specs, ids, basis=None):
     """rows: the Corpus.stats rows dict ('agree', 'disagree', 'for', 'against', 'pt', 'pf'); ids: the same keys
     mapping to the row specs, so a finding's own page can be read for its source; basis: the page's evidence.prior,
     defaulting to the neutral start (0.5 with weight 1). Returns the counts, the weights and the share for, or a
     share of None when nothing is listed on either side."""
     basis = basis or {'p0': 0.5, 'weight': 1.0}
+    rw = row_weights(rows, specs, ids)
     def side(reason_keys, finding_key):
-        # a claim page listed more than once on a side counts once, at its heaviest, as the truth score's rule does
+        # the order rows are summed in moves the last bit of a total, so it is kept fixed: rows with no page first,
+        # then each claim page, at its heaviest, where it first appears
         best, loose = {}, []
         for k in reason_keys + (finding_key,):
-            for r, d in zip(rows.get(k, []), ids.get(k, [])):
-                wt = weight(r, finding_strength(specs.get(d.get('id')))) if k == finding_key else weight(r)
+            for (wt, counted), r, d in zip(rw.get(k, []), rows.get(k, []), ids.get(k, [])):
                 item = (wt, r['uniq'] if k in ('agree', 'disagree') else 0.0, k == finding_key)
                 cid = d.get('id')
                 if not (isinstance(cid, int) and cid >= 1): loose.append(item)
-                elif cid not in best or wt > best[cid][0]: best[cid] = item
-        kept = loose + list(best.values())
+                elif cid not in best: best[cid] = item if counted else None
+                elif counted: best[cid] = item
+        kept = loose + [v for v in best.values() if v is not None]
         return (sum(n for _, n, _ in kept), sum(w for w, _, f in kept if not f), sum(w for w, _, f in kept if f))
     n_for, w_for, f_for = side(('agree', 'pt'), 'for')
     n_against, w_against, f_against = side(('disagree', 'pf'), 'against')

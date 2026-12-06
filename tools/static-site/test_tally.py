@@ -95,6 +95,23 @@ class TestCountingEveryReason(unittest.TestCase):
         self.assertAlmostEqual(T.weight(r), 0.2)
         self.assertAlmostEqual(T.weight(r, strength=9.0), 2.0)
 
+    def test_a_claim_listed_twice_on_a_side_counts_once_where_it_weighs_most(self):
+        """The truth score counts a claim page once per side, and so does this rule, at its heaviest. Each listing
+        prints its own weight on the page, so the one not counted is marked and the side still adds up."""
+        pages = [dict(key='b', kind='belief', text='Cities should plant more trees.', topic='t'),
+                 dict(key='r', kind='claim', text='Street trees cut summer surface temperatures in cities.', parent='b',
+                      etype='observational', erq='3', erp='100'),
+                 dict(key='q', kind='claim', text='Shaded streets are used more by people walking.', parent='b')]
+        edges = [dict(page='b', section='argument', side='agree', claim='r'),
+                 dict(page='b', section='evidence', side='agree', claim='r'),
+                 dict(page='b', section='argument', side='agree', claim='q')]
+        c, s = self.stats(pages, edges)
+        (reason, other), (finding,) = s['rows']['agree'], s['rows']['for']
+        self.assertGreater(finding['weight'], reason['weight'], 'the finding was meant to be the heavier listing')
+        self.assertEqual((reason['counted'], finding['counted'], other['counted']), (False, True, True))
+        self.assertAlmostEqual(other['weight'] + finding['weight'], s['tally']['weight_for'])
+        self.assertEqual(s['tally']['reasons_for'], 1.0, 'the reason not counted still counted as an independent reason')
+
 
 
 class TestTheComparisonPage(unittest.TestCase):

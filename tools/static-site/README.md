@@ -78,6 +78,8 @@ finding, and that needs a reason, not a fix to the test.
     A computed similarity moves nothing                test_similarity  test_it_changes_no_score
     The second strength rule moves nothing else        test_tally    test_it_moves_no_other_number
     Which rule leads a page moves no other number      test_score_rules  test_no_scorer_reads_which_rule_leads_a_page
+    The weights under a belief's reasons, findings     test_render   test_the_weights_under_the_reasons_add_up_to_the_score
+      and predictions add up to its Score
     Play money moves nothing                           test_market   test_no_stake_moves_any_score, test_no_scorer_reads_the_ledger
     A view prints only what the belief page prints     test_views    test_the_parts_never_reach_the_scorer and the page tests
     Costs in different units are never added           test_views    test_two_units_in_one_category_print_no_total

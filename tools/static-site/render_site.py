@@ -224,7 +224,11 @@ class Corpus:
             s['nagree'], s['ndis'], s['nsupp'], s['nweak'] = len(A), len(D), len(EF), len(EA)
             s['npred'] = len(PT) + len(PF)
             s['share'] = (s['pos'] / (s['pos'] + s['neg'])) if s['pos'] + s['neg'] > 0 else None
-            s['tally'] = TALLY.tally(rows, self.specs, {'agree': A, 'disagree': D, 'for': EF, 'against': EA, 'pt': PT, 'pf': PF}, EV.prior(sp, K))
+            ids = {'agree': A, 'disagree': D, 'for': EF, 'against': EA, 'pt': PT, 'pf': PF}
+            s['tally'] = TALLY.tally(rows, self.specs, ids, EV.prior(sp, K))
+            # what each one weighs in the Score, for its own line: the same numbers the share above is summed from
+            for sec, ws in TALLY.row_weights(rows, self.specs, ids).items():
+                for r, (w, counted) in zip(rows[sec], ws): r['weight'], r['counted'] = w, counted
             s['outcome'] = OUTCOME.reading(self, pid) if self.kind(pid) == 'belief' else None
             comps = [(c, self.truth(c['id'])) for c in sp.get('components', []) if str(c.get('lb', '')).upper() == 'Y' and is_page(c.get('id')) and self.model.caps(c['id'])]
             s['weakest'] = min((t for _, t in comps), default=None)
@@ -566,6 +570,15 @@ def side_order(side_rows):
     weakest objection first."""
     return sorted(range(len(side_rows)), key=lambda i: -side_rows[i]['score'] * side_rows[i].get('sign', 1))
 
+def counted_weight(r):
+    """What a reason, finding or prediction adds to its side of a Score that counts every reason: its weight, or
+    nothing when the same claim is listed again on that side and counts where it weighs most."""
+    return r['weight'] if r['counted'] else 0.0
+
+def weight_order(side_rows):
+    """Rule 8 for a page whose Score counts every reason: heaviest first on each side, ties in the order filed."""
+    return sorted(range(len(side_rows)), key=lambda i: -counted_weight(side_rows[i]))
+
 def conf_cell(H, c, d):
     """The confidence of the page a row reads. It is a factor in every score, so it has to be on the row: a
     reader who cannot multiply the row out cannot check it."""
@@ -576,6 +589,10 @@ def conf_cell(H, c, d):
 
 # The five numbers a row's score is made of, in the order the rule multiplies them, and the letter each shrinks to.
 FACTORS = (('T', 'Truth'), ('C', 'Confidence'), ('L', 'Linkage'), ('I', 'Importance'), ('U', 'Uniqueness'))
+# The four a reason weighs by when its page counts every reason. Confidence is not one of them: that rule counts a
+# reason from the moment it is posted, before anybody has done the work on it.
+COUNT_FACTORS = (('T', 'Truth'), ('L', 'Linkage'), ('I', 'Importance'), ('U', 'Uniqueness'))
+STRENGTH = ('S', 'Strength')
 
 def fact(word, value, letter=None):
     """One labelled number on the line under a row's text. With a letter, the word gives way to it where two tables
@@ -584,46 +601,72 @@ def fact(word, value, letter=None):
     k = f'<abbr class="k" title="{esc(word)}" aria-hidden="true">{esc(letter)}</abbr>' if letter else ''
     return f'<span class="f">{k}<span class="w">{esc(word)}</span> {value}</span>'
 
-def factor_line(H, c, d, r, results, lead=''):
+def factor_line(H, c, d, r, results, lead='', counting=False, strength=''):
     """The numbers a row's score is made of, on one line under its text, and what they come to at the end of it.
+    With `counting`, the numbers it weighs by in a Score that counts every reason (a finding's Strength last), so
+    the weights printed under a page's reasons add up to the Score on its heading.
 
     They used to be six columns, which took 330 of the 540 pixels a side gets and left the claim 210: a reason of
     thirty words wrapped to eight lines, and every number cell beside it was one line of figures over seven of
     nothing. On the line, the claim has the width of its side and the row is as tall as what it says."""
-    vals = (H.num(r['truth'], d.get('id'), const_label=f'Unargued: no page yet, reads {UNARG}, which contributes 0'),
-            conf_cell(H, c, d),
-            H.num(r['link'], d.get('link'), const_label=f'No linkage page yet: presumed relevant, reads {DEFLINK}'),
+    truth = H.num(r['truth'], d.get('id'), const_label=f'Unargued: no page yet, reads {UNARG}' + ('' if counting else ', which contributes 0'))
+    rest = (H.num(r['link'], d.get('link'), const_label=f'No linkage page yet: presumed relevant, reads {DEFLINK}'),
             H.num(r['imp'], d.get('imp'), const_label=f'No importance page yet: the neutral start, reads {DEFIMP}'),
             H.num(r['uniq'], d.get('uniq'), const_label=f'No uniqueness page yet: presumed distinct, reads {DEFUNIQ}'))
-    return ('<div class="fx">' + lead + ''.join(fact(word, v, letter) for (letter, word), v in zip(FACTORS, vals))
+    names, vals = (COUNT_FACTORS, (truth,) + rest) if counting else (FACTORS, (truth, conf_cell(H, c, d)) + rest)
+    if strength: names, vals = names + (STRENGTH,), vals + (strength,)
+    return ('<div class="fx">' + lead + ''.join(fact(word, v, letter) for (letter, word), v in zip(names, vals))
             + f'<span class="r">{results}</span></div>')
 
 def score_fact(v, word='Score'):
     """What a row comes to: the number its table is ranked by."""
     return fact(word, f'<b class="sc">{sf(v)}</b>')
 
+def weighs_fact(r):
+    """What a reason, finding or prediction weighs in a Score that counts every reason: the number its table is
+    ranked by, and the one the Score's own working adds up."""
+    return fact('Weighs', f'<b class="sc">{f2(counted_weight(r))}</b>')
+
+def strength_cell(sp):
+    """A finding's Strength, 1 + ESIW x ERQ x ERP/100: how many times what a reason with the same four numbers weighs
+    it carries, by the kind of source it rests on, its replications and the share of them that agree."""
+    st = TALLY.finding_strength(sp)
+    e = EV.classify(sp)
+    why = (f'1 + {e["esiw"]:g} for the kind of source x {e["erq"]:g} replication{"" if e["erq"] == 1 else "s"} x {e["erp"]:g}% '
+           'agreeing: it weighs this many times what a reason does, with no ceiling' if e['key'] else
+           'No kind of source is named yet, so it weighs what a reason does')
+    return f'<span class="n{"" if e["key"] else " c"}" title="{esc(why)}">{f2(1 + st)}</span>'
+
+def recount_note(r):
+    """Under a reason the Score does not count because the same claim is listed again on its side."""
+    return ('<div class="src">Listed again on this page, so counted once, where it weighs most.</div>'
+            if not r.get('counted', True) else '')
+
 NOTHING = '<tr><td class="u empty" colspan="2">%s</td></tr>'
 
-def scored_table(H, c, side_rows, specs_rows, headers, key_label, votes=False):
+def scored_table(H, c, side_rows, specs_rows, headers, key_label, votes=False, counting=False):
     """One side of a two-sided scored table: rank, then the claim with its five factors and its score on a line
-    under it. Sorted by score. With `votes`, a row that is a page carries its vote links under that line, the way
-    the heading line does."""
-    order = side_order(side_rows)
+    under it. Sorted by score. With `counting`, the four numbers it weighs by and its weight instead, sorted by
+    that. With `votes`, a row that is a page carries its vote links under that line, the way the heading line does."""
+    order = weight_order(side_rows) if counting else side_order(side_rows)
     out = ['<table class="scored flat"><tbody>']
     for rank, i in enumerate(order, 1):
         d, r = specs_rows[i], side_rows[i]
         vl = row_votes(c, d['id'], d, H.pid) if votes and is_page(d.get('id')) else ''
-        out.append(f'<tr><td class="rk">{rank}</td><td class="t">{H.rowtext(d)}{repeat_note(r)}'
-                   f'{factor_line(H, c, d, r, score_fact(r["score"]))}{vl}</td></tr>')
+        line = (factor_line(H, c, d, r, weighs_fact(r), counting=True) if counting else
+                factor_line(H, c, d, r, score_fact(r['score'])))
+        out.append(f'<tr><td class="rk">{rank}</td><td class="t">{H.rowtext(d)}{recount_note(r) if counting else repeat_note(r)}'
+                   f'{line}{vl}</td></tr>')
     if not specs_rows: out.append(NOTHING % 'Nothing here yet.')
     out.append('</tbody></table>')
     return ''.join(out)
 
-def evidence_table(H, c, side_rows, specs_rows, bears=None, votes=False):
+def evidence_table(H, c, side_rows, specs_rows, bears=None, votes=False, counting=False):
     """An evidence row scores like any other row. "Starts at" is where the finding's own page begins before
     anyone argues with it, set by what it cites: source type, replications and how many of them agreed. EVS is
-    the wiki's own unbounded measure of evidentiary strength: shown on the page for comparison, and read by no score."""
-    order = side_order(side_rows)
+    the wiki's own unbounded measure of evidentiary strength: shown on the page for comparison, and read by no score.
+    With `counting`, it weighs what a reason does times its Strength, and the table is sorted by that weight."""
+    order = weight_order(side_rows) if counting else side_order(side_rows)
     out = ['<table class="scored flat"><tbody>']
     for rank, i in enumerate(order, 1):
         d, r = specs_rows[i], side_rows[i]
@@ -637,8 +680,12 @@ def evidence_table(H, c, side_rows, specs_rows, bears=None, votes=False):
         # Starts at figure; the same sentence under every row was the loudest thing in a draft's ledger
         rests = f'<div class="src">Rests on: {esc(EV.label(sp).split(", starts at")[0])}</div>' if b['grounded'] else ''
         vl = row_votes(c, d['id'], d, home, H.pid) if votes and is_page(d.get('id')) else ''
-        line = factor_line(H, c, d, r, score_fact(r['score']) + f'<span class="f"><abbr title="{EVS_TITLE}">EVS</abbr> {f2(r["evs"])}</span>', lead=fact('Starts at', p0))
-        out.append(f'<tr><td class="rk">{rank}</td><td class="t">{H.rowtext(d)}{rests}{on}{repeat_note(r)}{line}{vl}</td></tr>')
+        evs = f'<span class="f"><abbr title="{EVS_TITLE}">EVS</abbr> {f2(r["evs"])}</span>'
+        if counting:
+            line = factor_line(H, c, d, r, weighs_fact(r) + evs, lead=fact('Starts at', p0), counting=True, strength=strength_cell(sp))
+        else:
+            line = factor_line(H, c, d, r, score_fact(r['score']) + evs, lead=fact('Starts at', p0))
+        out.append(f'<tr><td class="rk">{rank}</td><td class="t">{H.rowtext(d)}{rests}{on}{recount_note(r) if counting else repeat_note(r)}{line}{vl}</td></tr>')
     if not specs_rows: out.append(NOTHING % 'Nothing here yet.')
     return ''.join(out) + '</tbody></table>'
 
@@ -753,6 +800,11 @@ def no_weight(s, kind=None):
 
 def render_belief(c, pid):
     H = Html(c); H.pid = pid; sp = c.specs[pid]; s = c.stats(pid); k = c.kind(pid)
+    # The lines under the reasons, findings and predictions print the inputs of the rule the heading's Score is
+    # counted by, so they add up to that Score; under the truth score's rule every reason nobody had argued read 0
+    # beneath a belief whose Score read 56%.
+    counting = SR.rule_for(debate_of(c, pid)['id'])['id'] == 'count'
+    weigh = lambda sec: sum(counted_weight(r) for r in s['rows'][sec])
     o = [head(c, pid, c.short(pid, 80, full=True), json_ld(c, pid))]
     o.append(f'<p class="kind">{esc(KINDNAME[k])}</p><h1>{esc(c.standalone(pid))} {score_button(c, pid)} {vote_links(c, pid, detail=True)}</h1>')
     tk = c.topic_of(pid)
@@ -807,9 +859,10 @@ def render_belief(c, pid):
         cov += ' This page reads no other page, so nothing beneath it can move it.'
     kp = c.conf.parts(pid); kv = kp['confidence']
     weak_first = sorted(kp['components'].items(), key=lambda x: x[1])[:2]
-    read = [('Agree share of scored weight', ((pct(s["share"]) + ' of all the scored weight (reasons, findings and predictions) sits on the agree side, '
-                                               'before the starting point and the load-bearing cap')
-                                              if s["share"] is not None else 'no scored weight either way') + cap)]
+    read = [('Agree share of the truth score’s weight',
+             ((pct(s["share"]) + ' of the weight the truth score counts (reasons, findings and predictions) sits on the agree side, '
+               'before the starting point and the load-bearing cap')
+              if s["share"] is not None else 'nothing the truth score counts carries weight either way') + cap)]
     # the Score first, worked through by the rule for this kind of debate, then the truth score, which is what the page
     # passes up, so the two are read side by side and neither is a stranger to the other
     rule = SR.rule_for(debate_of(c, pid)['id'])
@@ -864,14 +917,17 @@ def render_belief(c, pid):
     read.append(('Relied on', rank_note(c, pid)))
     for side, lab in (('agree', 'Strongest reason for'), ('disagree', 'Strongest reason against')):
         pairs = list(zip(sp['args'][side], s['rows'][side]))
-        if pairs:
+        if pairs and counting:
+            d, r = max(pairs, key=lambda x: counted_weight(x[1]))
+            read.append((lab, H.rowtext(d) + f' <span class="tn" title="What it weighs in the Score">weighs {f2(counted_weight(r))}</span>'))
+        elif pairs:
             d, r = max(pairs, key=lambda x: abs(x[1]['score']))
             read.append((lab, H.rowtext(d) + f' <span class="tn" title="Contribution to this page">{sf(r["score"])}</span>'))
     sw = c.sens.of(pid)
     if sw['rows']:
         r0 = sw['rows'][0]
         read.append(('What would move this most', f'Settling {H.a(r0["page"], c.short(r0["page"], 70))}: {f2(r0["lo"])} if false, {f2(r0["hi"])} if true'))
-    if s["mover"]: read.append(('Prediction with the most at stake', esc(s["mover"]) + f' ({f2(s["movval"])} points at stake)'))
+    if s["mover"]: read.append(('Prediction with the most at stake', esc(s["mover"]) + f' ({f2(s["movval"])} of the truth score at stake)'))
     if s['cba']['ben'] or s['cba']['cos']:
         rg = s['ev_range']
         note = ''
@@ -913,13 +969,19 @@ def render_belief(c, pid):
     # should meet this page's best work first. What is missing is listed once, at the end, as work to do.
     todo = []
     # ---- arguments
-    o.append(H.section('Argument Trees', 'Each reason is a claim with its own page. The line under it holds the five numbers its score is made of, in the order the rule multiplies them: Truth, Confidence, Linkage, Importance and Uniqueness, shortened to T, C, L, I and U where two tables share the screen (point at a letter to see its word). Score = sign x (2 x Truth - 1) x Confidence x Linkage x Importance x Uniqueness, so any reason can be multiplied out and checked. A reason argued false scores negative and counts against the side it is filed on; a reason nobody has argued yet scores exactly 0, and so does one whose own page has no work behind it.', ('How arguments are scored', WIKI['reasons']), anchor='reasons'))
+    if counting:
+        o.append(H.section('Argument Trees', 'Each reason is a claim with its own page. The line under it holds the four numbers it weighs by, in the order they multiply: Truth, Linkage, Importance and Uniqueness, shortened to T, L, I and U where two tables share the screen (point at a letter to see its word). Weighs = Truth x Linkage x Importance x Uniqueness, so any reason can be multiplied out and checked, and the Score on the heading adds up what each side weighs. A reason counts from the moment it is posted, at the truth its own page gives it: argued false, it weighs next to nothing, and shown to repeat another reason, it adds only what is new. The truth score, which is what this page passes up, counts a reason only once somebody has argued it; a click on the Score shows both.', ('How arguments are scored', WIKI['reasons']), anchor='reasons'))
+    else:
+        o.append(H.section('Argument Trees', 'Each reason is a claim with its own page. The line under it holds the five numbers its score is made of, in the order the rule multiplies them: Truth, Confidence, Linkage, Importance and Uniqueness, shortened to T, C, L, I and U where two tables share the screen (point at a letter to see its word). Score = sign x (2 x Truth - 1) x Confidence x Linkage x Importance x Uniqueness, so any reason can be multiplied out and checked. A reason argued false scores negative and counts against the side it is filed on; a reason nobody has argued yet scores exactly 0, and so does one whose own page has no work behind it.', ('How arguments are scored', WIKI['reasons']), anchor='reasons'))
     key = c.key[pid]
     o.append(take_part(H.up, 'belief' if k == 'belief' else 'claim', key))
     o.append(two_sided(H, c, 'Reasons to agree', 'Reasons to disagree',
-                       scored_table(H, c, s['rows']['agree'], sp['args']['agree'], None, 'Argument', votes=True) + add_form(H.up, 'argument', 'agree', key),
-                       scored_table(H, c, s['rows']['disagree'], sp['args']['disagree'], None, 'Argument', votes=True) + add_form(H.up, 'argument', 'disagree', key)))
-    o.append(f'<p class="tot">Weight for {f2(s["pro"])} · weight against {f2(s["con"])} · net {sf(s["pro"] - s["con"])}</p></section>')
+                       scored_table(H, c, s['rows']['agree'], sp['args']['agree'], None, 'Argument', votes=True, counting=counting) + add_form(H.up, 'argument', 'agree', key),
+                       scored_table(H, c, s['rows']['disagree'], sp['args']['disagree'], None, 'Argument', votes=True, counting=counting) + add_form(H.up, 'argument', 'disagree', key)))
+    if counting:
+        o.append(f'<p class="tot">Reasons for weigh {f2(weigh("agree"))} · reasons against weigh {f2(weigh("disagree"))}</p></section>')
+    else:
+        o.append(f'<p class="tot">Weight for {f2(s["pro"])} · weight against {f2(s["con"])} · net {sf(s["pro"] - s["con"])}</p></section>')
     dup = [r for r in c.sim.by_parent().get(pid, ()) if not r['uniq']]
     if dup:
         more = f' and {len(dup) - 4} further pair{"s" if len(dup) - 4 != 1 else ""} on this page' if len(dup) > 4 else ''
@@ -933,11 +995,19 @@ def render_belief(c, pid):
     # ---- evidence
     LF, LA, LRF, LRA, LBF, LBA = ledger_with_reasons(H, c, pid, s)
     if LF or LA:
-      o.append(H.section('Evidence Ledger', 'Findings that can fail empirically. Each has its own page where its accuracy is argued; the source is shown under it. Bears on says which claim the finding is filed under: this belief, or one of its reasons, in which case it reaches this page through that reason\'s truth score and is counted there. “Starts at” is where a finding\'s page begins before anyone argues with it, set by what kind of source it is, how many independent replications exist and how many of them agreed. A finding nobody has classified starts at 0.50, and at 0.50 it contributes nothing however often it is listed. A finding counts as sign x (2 x Truth - 1) x Confidence x Linkage x Importance x Uniqueness, the same rule as the reasons; EVS is the wiki\'s measure of evidence strength, shown and read by nothing.', ('How evidence is scored', WIKI['evidence'])))
+      if counting:
+        o.append(H.section('Evidence Ledger', 'Findings that can fail empirically. Each has its own page where its accuracy is argued; the source is shown under it. Bears on says which claim the finding is filed under: this belief, or one of its reasons, in which case it counts on that reason\'s page and reaches this one through that reason\'s truth. “Starts at” is where a finding\'s page begins before anyone argues with it, set by what kind of source it is, how many independent replications exist and how many of them agreed; a finding nobody has classified starts at 0.50. A finding weighs what a reason does times its Strength, 1 + ESIW x ERQ x ERP/100, which grows with the kind of source, its replications and the share of them that agree, with no ceiling: Weighs = Truth x Linkage x Importance x Uniqueness x Strength. EVS is the wiki\'s measure of evidence strength, shown and read by nothing.', ('How evidence is scored', WIKI['evidence'])))
+      else:
+        o.append(H.section('Evidence Ledger', 'Findings that can fail empirically. Each has its own page where its accuracy is argued; the source is shown under it. Bears on says which claim the finding is filed under: this belief, or one of its reasons, in which case it reaches this page through that reason\'s truth score and is counted there. “Starts at” is where a finding\'s page begins before anyone argues with it, set by what kind of source it is, how many independent replications exist and how many of them agreed. A finding nobody has classified starts at 0.50, and at 0.50 it contributes nothing however often it is listed. A finding counts as sign x (2 x Truth - 1) x Confidence x Linkage x Importance x Uniqueness, the same rule as the reasons; EVS is the wiki\'s measure of evidence strength, shown and read by nothing.', ('How evidence is scored', WIKI['evidence'])))
       o.append(two_sided(H, c, 'Supporting', 'Weakening',
-                         evidence_table(H, c, LRF, LF, LBF, votes=True),
-                         evidence_table(H, c, LRA, LA, LBA, votes=True)))
-      o.append(f'<p class="tot">Weight for {f2(s["supp"])} · weight against {f2(s["weak"])} · net {sf(s["supp"] - s["weak"])}</p>')
+                         evidence_table(H, c, LRF, LF, LBF, votes=True, counting=counting),
+                         evidence_table(H, c, LRA, LA, LBA, votes=True, counting=counting)))
+      if counting:
+        under = len(LF) + len(LA) - len(sp['evid']['for']) - len(sp['evid']['against'])
+        o.append(f'<p class="tot">Findings filed on this {"belief" if k == "belief" else "claim"} weigh {f2(weigh("for"))} for and '
+                 f'{f2(weigh("against"))} against' + ('; one filed under a reason counts on that reason&rsquo;s page' if under else '') + '</p>')
+      else:
+        o.append(f'<p class="tot">Weight for {f2(s["supp"])} · weight against {f2(s["weak"])} · net {sf(s["supp"] - s["weak"])}</p>')
       o.append(f'<p class="tot">Evidence Verification Score {f2(s["evs"])} · supporting {f2(s["evs_for"])} · weakening {f2(s["evs_against"])}. {s["evs_note"]} '
                'EVS is the wiki&rsquo;s unbounded sum of ESIW x Link x ERQ x ERP/100, shown for comparison and read by no score '
                '(<a href="../method.html#evs">how</a>). Starts at = 0.5 + 0.5 x ESIW x (2 x ERP/100 - 1), with weight '
@@ -962,12 +1032,18 @@ def render_belief(c, pid):
     # ---- predictions
     def pred_table(specs_rows, side_rows):
         out = ['<table class="scored flat pred"><tbody>']
-        order = sorted(side_order(side_rows), key=lambda i: (-side_rows[i]['score'] * side_rows[i].get('sign', 1), -side_rows[i]['stake']))
+        if counting:
+            order = weight_order(side_rows)
+        else:
+            order = sorted(side_order(side_rows), key=lambda i: (-side_rows[i]['score'] * side_rows[i].get('sign', 1), -side_rows[i]['stake']))
         for d, r in ((specs_rows[i], side_rows[i]) for i in order):
             dl = f'<div class="src">By when, and how it is checked: {esc(d["deadline"])}</div>' if d.get('deadline') else '<div class="src">No deadline or method stated yet.</div>'
             vl = row_votes(c, d['id'], d, H.pid) if is_page(d.get('id')) else ''
-            line = factor_line(H, c, d, r, score_fact(r['score'], 'Contribution') + fact('At stake', f2(r['stake'])))
-            out.append(f'<tr><td class="t">{H.rowtext(d)}{dl}{repeat_note(r)}{line}{vl}</td></tr>')
+            if counting:
+                line = factor_line(H, c, d, r, weighs_fact(r), counting=True)
+            else:
+                line = factor_line(H, c, d, r, score_fact(r['score'], 'Contribution') + fact('At stake', f2(r['stake'])))
+            out.append(f'<tr><td class="t">{H.rowtext(d)}{dl}{recount_note(r) if counting else repeat_note(r)}{line}{vl}</td></tr>')
         if not specs_rows: out.append(NOTHING % 'Nothing here yet.')
         return ''.join(out) + '</tbody></table>'
     # ---- falsifiability: the evidence that would strengthen or weaken, as a bet, before any of it exists
@@ -977,12 +1053,19 @@ def render_belief(c, pid):
       o.append(add_form(H.up, 'falsify', 'agree', key) + '</section>')
     else: todo.append(('Falsifiability Test', 'nothing named that would strengthen or weaken this ' + ('belief' if k == 'belief' else 'claim') + ' if it turned up'))
     if sp.get('pred_true') or sp.get('pred_false'):
-      o.append(H.section('Testable Predictions', 'If this belief is true, what should the world show that it would not show otherwise; if false, what instead? Truth is the prediction\'s own page: pending at 0.50, and moving as it comes true or fails. A pending prediction contributes nothing yet; At stake is what it would contribute once settled. A prediction counts as sign x (2 x Truth - 1) x Confidence x Linkage x Importance x Uniqueness, the same rule as the reasons.', ('Evidence and predictions', WIKI['evidence']), anchor='predictions'))
+      diag = f'{pct(s["falsif"])} of predictions are dated and have a linkage reading of 0.50 or more' if s["falsif"] is not None else 'no predictions'
+      if counting:
+        o.append(H.section('Testable Predictions', 'If this belief is true, what should the world show that it would not show otherwise; if false, what instead? Truth is the prediction\'s own page: pending at 0.50, and moving as it comes true or fails. A prediction weighs what a reason does, Weighs = Truth x Linkage x Importance x Uniqueness: pending, half what it will weigh if it comes true, and next to nothing once it fails.', ('Evidence and predictions', WIKI['evidence']), anchor='predictions'))
+      else:
+        o.append(H.section('Testable Predictions', 'If this belief is true, what should the world show that it would not show otherwise; if false, what instead? Truth is the prediction\'s own page: pending at 0.50, and moving as it comes true or fails. A pending prediction contributes nothing yet; At stake is what it would contribute once settled. A prediction counts as sign x (2 x Truth - 1) x Confidence x Linkage x Importance x Uniqueness, the same rule as the reasons.', ('Evidence and predictions', WIKI['evidence']), anchor='predictions'))
       o.append(two_sided(H, c, 'Follows if the belief is true', 'Follows if the belief is false', pred_table(sp.get('pred_true', []), s['rows']['pt']), pred_table(sp.get('pred_false', []), s['rows']['pf'])))
-      o.append(f'<p class="tot">Prediction contribution {sf(s["pred"])} · points at stake {f2(s["stake"])} · '
-               + (f'{pct(s["falsif"])} of predictions are dated and have a linkage reading of 0.50 or more' if s["falsif"] is not None else 'no predictions')
-               + '. At stake for a prediction = Confidence x Linkage x Importance x Uniqueness x (1 - |2 x Truth - 1|): what it would add once settled, '
-               'largest while it is pending at 0.50.</p>' + add_form(H.up, 'prediction', 'agree', key) + '</section>')
+      if counting:
+        o.append(f'<p class="tot">Predictions for weigh {f2(weigh("pt"))} · predictions against weigh {f2(weigh("pf"))} · {diag}.</p>'
+                 + add_form(H.up, 'prediction', 'agree', key) + '</section>')
+      else:
+        o.append(f'<p class="tot">Prediction contribution {sf(s["pred"])} · points at stake {f2(s["stake"])} · {diag}'
+                 '. At stake for a prediction = Confidence x Linkage x Importance x Uniqueness x (1 - |2 x Truth - 1|): what it would add once settled, '
+                 'largest while it is pending at 0.50.</p>' + add_form(H.up, 'prediction', 'agree', key) + '</section>')
     else: todo.append(('Testable Predictions', 'nothing stated that we should observe if this ' + ('belief' if k == 'belief' else 'claim') + ' is true or false'))
     # ---- anatomy
     if [d for d in sp.get('components', []) if has(d)]:
@@ -1998,7 +2081,8 @@ def score_here(H, c, pid):
                    f'{nn(t["reasons_against"])} against. ')
         found = lambda f: f' (findings {f2(f)} of it)' if f > 0.005 else ''
         return (reasons + f'Everything for weighs {f2(t["weight_for"])}{found(t["findings_for"])}, everything against '
-                f'{f2(t["weight_against"])}{found(t["findings_against"])}. It starts at {p0} with weight {w}, {start_why(sp)}: '
+                f'{f2(t["weight_against"])}{found(t["findings_against"])}, each the sum of the weights printed under the reasons, '
+                f'findings and predictions filed on it. It starts at {p0} with weight {w}, {start_why(sp)}: '
                 f'({f2(t["weight_for"])} + {w} × {p0}) ÷ ({f2(t["weight_for"])} + {f2(t["weight_against"])} + {w}) = {pct(t["share"])}.')
     if rule == 'importance':
         if not s.get('interests'):
@@ -2033,8 +2117,7 @@ def score_panel(H, c, pid):
         cap = (f' It is held there by the weakest premise it needs, {rowref(H, c, s["weakest_comp"])}.'
                if s.get('weakest') is not None and s['weakest'] < s['raw'] - 1e-9 else '')
         o.append(f'<p><span class="lab">Truth score</span> {f2(s["truth"])}. What this page passes up to any page that lists it as a '
-                 'reason. It counts a reason only once somebody has argued it, so a reason nobody has argued adds nothing, and each '
-                 f'reason&rsquo;s own line ends with what it adds by that rule.{cap} '
+                 f'reason. It counts a reason only once somebody has argued it, so a reason nobody has argued adds nothing to it.{cap} '
                  f'<a href="{up}method.html#compared">How the two compare</a>.</p>')
     if d['id'] == 'policy' and k in ('belief', 'claim'):
         if s['cba']['ben'] or s['cba']['cos']:

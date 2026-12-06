@@ -205,6 +205,10 @@ anything, a row's position always traces to its score.
 - The same goes for a topic page's tables: Best Media ranks by how much each work moved
   the pages that cite it (its score), never by positivity, and the Evidence Ledger by the
   finding's score (decided 2026-12-05).
+- On the published static site a belief or claim page's reasons, findings and predictions
+  rank by what each weighs in the Score the page leads with, the figure its line ends with,
+  heaviest first and ties in the order filed (December 2026), so the order of a table and
+  the Score above it are worked out by the same rule.
 
 ### Presentation conventions (Rule 8 corollary)
 
@@ -213,7 +217,8 @@ anything, a row's position always traces to its score.
   factor line: where a row's factors ride on a line under the claim instead of in
   columns (the published static site, and the linkage and equivalence templates,
   December 2026), they may shrink to their
-  initials (T, C, L, I, U) only where two tables share a screen that has a pointer,
+  initials (T, L, I, U and a finding's S, or T, C, L, I, U on a page whose Score is its
+  truth score) only where two tables share a screen that has a pointer,
   each initial carrying its word as hover text, with the word still on the page for a
   screen reader and printed in full on a touch screen. Six columns of numbers beside a
   half-width claim wrapped a thirty-word reason to eight lines and left every number
@@ -328,10 +333,17 @@ feed it. Renders nothing when no open contract exists.
    complete atomic proposition), the single most famous supporting quote inline
    (italic, small), then the submitter as `~Name`; community-confirmed fallacy
    claims render an inline note naming the factor they dent (Rule 4). The published
-   static site prints the same factors as a line under each argument rather than as
-   columns: `Truth / Confidence / Linkage / Importance / Uniqueness`, in the order the
-   rule multiplies them, then the row's Score at the end of the line (the Rule 8
-   corollary says when they may shrink to initials). **Every score
+   static site prints its factors as a line under each argument rather than as columns,
+   and they are the inputs of the rule its heading's Score is counted by, so the reasons
+   beneath a Score add up to it: on a belief or claim page, counted by every reason,
+   `Truth / Linkage / Importance / Uniqueness`, in the order they multiply, then what the
+   reason `Weighs` at the end of the line; the line under each side gives what that side's
+   reasons weigh, and the Score's working adds them to the findings and predictions. A line
+   by the truth score's rule read 0 under every reason nobody had argued, beneath a belief
+   whose Score read 56% (December 2026). A page whose Score is its truth score (linkage,
+   uniqueness, equivalence, driver and interest pages) keeps that rule's line, `Truth /
+   Confidence / Linkage / Importance / Uniqueness` with the row's Score at its end (the
+   Rule 8 corollary says when either may shrink to initials). **Every score
    cell is a doorway** (a blank cell is never a link, per Rule 6): Score opens the
    child belief's own page, Linkage opens the edge's linkage debate, Importance
    opens the importance sub-belief when one sources it, and Impact opens the
@@ -413,10 +425,11 @@ feed it. Renders nothing when no open contract exists.
    lifecycle in its tables, so every row there is the Unrecorded case and counts in
    full; its ledger prints no Standing column rather than a column that reads
    Unrecorded on every row. Under each finding a Bears on line names its target, then it
-   carries the factor line `Starts at / Truth / Confidence / Linkage / Importance /
-   Uniqueness`, with `Score` and `EVS` at its end, every factor of the row rule shown so
-   the row can be multiplied out. Testable Predictions carries the same factor line,
-   Uniqueness included, ending in Contribution and At Stake.
+   carries the factor line `Starts at / Truth / Linkage / Importance / Uniqueness /
+   Strength`, with `Weighs` and `EVS` at its end, every factor of the Score's rule shown so
+   the row can be multiplied out: a finding weighs what a reason does times its Strength,
+   `1 + ESIW x ERQ x ERP/100`, with no ceiling. Testable Predictions carries a reason's
+   line, Uniqueness included, ending in `Weighs`.
 3. **Objective Criteria** (`Criterion / Score / Validity / Reliability / Linkage / Importance /
    Latest Reading`, with how it is measured, the Reading That Would Strengthen and the Reading That
    Would Weaken printed under the criterion; the published static site sets those two readings side by

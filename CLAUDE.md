@@ -251,10 +251,15 @@ page: `index.html` is a way in (flowing columns of cards: search, the ranked lis
 says for every ranking what it shows, how it is worked out and why it is tracked, and every card and column that ranks
 links there; in tables, columns hold numbers and short labels and any sentence goes on a line under the row's main text. A row
 the row rule scores (reasons, findings, predictions, and the reasons on linkage, interest and media pages) has no number
-columns at all: `factor_line()` prints Truth, Confidence, Linkage, Importance and Uniqueness on one line under the claim
-with the score at its end (the owner's proposal, December 2026), shrunk to T, C, L, I, U with the word as hover text only
-where two tables share a screen with a pointer, and `test_every_row_multiplies_out_to_the_score_it_prints` checks that every
-row can be multiplied out. Everything for a claim sits on the left and everything against it on the right, in every
+columns at all: `factor_line()` prints its factors on one line under the claim with what they come to at its end (the
+owner's proposal, December 2026), and they are the inputs of the rule the page's Score is counted by, so the reasons beneath
+a Score add up to it. On a belief or claim page, whose Score counts every reason, that is Truth, Linkage, Importance and
+Uniqueness (a finding's Strength last) ending in what the row Weighs, and each table ranks by it
+(`test_the_weights_under_the_reasons_add_up_to_the_score`); with the truth score's line there, every reason nobody had
+argued read 0 under a belief whose Score read 56%. A linkage, interest or media page keeps Truth, Confidence, Linkage,
+Importance and Uniqueness ending in the row's score. The factors shrink to their initials with the word as hover text only
+where two tables share a screen with a pointer, and `test_every_row_multiplies_out_to_the_weight_it_prints` checks that
+every row can be multiplied out. Everything for a claim sits on the left and everything against it on the right, in every
 section (the owner's direction, November 2026 for the reasons, December 2026 for every pair): every pair of tables goes
 through `two_sided()`, which lays its sides beside each other wherever each can have 540 pixels and stacks them below that,
 so that number must stay small enough for two to fit the page and above the 450 a prediction's factor line needs in
