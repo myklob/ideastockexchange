@@ -37,7 +37,7 @@ jobs:
       - name: Refuse a circular argument
         run: python3 tools/static-site/integrity.py tools/static-site/content
       - name: Run the test suite
-        run: python3 -m unittest discover -s tools/static-site -p 'test_*.py'
+        run: python3 tools/static-site/run_tests.py
       - name: Check the page templates are the current ones
         run: python3 tools/check_templates.py
       - name: Check the wiki copies of the templates match the HTML
