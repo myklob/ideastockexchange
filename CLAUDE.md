@@ -127,6 +127,12 @@ touching before you change a formula.
   history parsed and the missing lines existed nowhere else. Its models survive in
   `_archive/legacy-root/`.
 
+- **`src/lib/markets/page-engine.ts` is the static site's engine in TypeScript, not another rule.** It
+  ports `score_reference.py`, `evidence.py` and `confidence.py` for market settlement and is held to
+  `conformance.py` (`tests/unit/lib/markets/page-engine.test.ts`; CI runs it when `conformance/` changes). A
+  deliberate rule change on the site (`conformance.py --write`) must be followed here, or page-keyed
+  contracts stop settling: `published-corpus.ts` refuses a snapshot the site's own number disagrees with.
+
 Adding a sixth is the wrong move. If the page/edge model wins, migrate
 `src/core/scoring/` onto it and delete the loser; if it doesn't, delete
 `src/lib/ise-pages/`. Leaving both indefinitely is the outcome that costs.

@@ -7,16 +7,23 @@
  *   - given the archive and the version, any third party reruns this file
  *     and reproduces the score to the decimal. No hidden parameters.
  *
- * This module is pure — no database, no clock. The current version is the
- * provisional engine: importance-weighted argument impact with the
- * claim-strength burden penalty (the same math the belief scorecard uses).
- * When the full ReasonRank engine lands it becomes the next version;
- * existing snapshots keep referencing this one.
+ * This module is pure — no database, no clock. Two versions run side by side:
+ * contracts on a published belief page settle on the site's own engine
+ * (PAGE_ENGINE_VERSION, page-engine.ts); contracts on an app belief settle on
+ * the provisional engine below, importance-weighted argument impact with the
+ * claim-strength burden penalty. Existing snapshots keep their own version.
  */
 
 import { applyStrengthPenalty } from '@/core/scoring/claim-strength'
+import { truthFromArchive, type PageArchive } from './page-engine'
 
+/** Contracts on app beliefs (beliefId). */
 export const SCORING_ALGORITHM_VERSION = 'reasonrank-provisional-v0.1'
+/**
+ * Contracts on published belief pages (pageKey): the site's own argued truth score, by the port in
+ * page-engine.ts. MINOR bumps may not move any listed belief's settled score by more than 0.005.
+ */
+export const PAGE_ENGINE_VERSION = 'ise-argued-truth-v1.0'
 
 export interface GraphArgumentInput {
   side: string // "agree" | "disagree"
@@ -73,7 +80,12 @@ export function archiveToJson(inputs: GraphInputs): string {
   return JSON.stringify(inputs)
 }
 
-/** Re-run the archived inputs: the reproducibility path for settled epochs. */
-export function recomputeFromArchive(graphArchive: string): number {
-  return computeTruthScore(JSON.parse(graphArchive) as GraphInputs)
+/**
+ * Re-run the archived inputs: the reproducibility path for settled epochs. The version recorded on the
+ * snapshot picks the rule; an unknown version is refused rather than scored by whichever rule is current.
+ */
+export function recomputeFromArchive(graphArchive: string, algorithmVersion = SCORING_ALGORITHM_VERSION): number {
+  if (algorithmVersion === PAGE_ENGINE_VERSION) return truthFromArchive(JSON.parse(graphArchive) as PageArchive)
+  if (algorithmVersion === SCORING_ALGORITHM_VERSION) return computeTruthScore(JSON.parse(graphArchive) as GraphInputs)
+  throw new Error(`no engine for algorithm version "${algorithmVersion}"`)
 }

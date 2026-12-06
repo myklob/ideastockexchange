@@ -23,6 +23,13 @@ import { matchOrder, type RestingOrder } from './matching'
 import { epochBoundary, isFutureEpoch, isValidEpochLabel } from './epoch'
 import { extractGraphInputs, computeTruthScore } from './engine'
 import { forecastYesProbability } from './forecast'
+import {
+  cachedPublishedCorpus,
+  isBeliefPage,
+  livePageScore,
+  loadPublishedCorpus,
+  pageStatement,
+} from './published-corpus'
 
 type Tx = Prisma.TransactionClient
 type Db = Tx | typeof prisma
@@ -64,11 +71,31 @@ export async function currentProvisionalScore(db: Db, beliefId: number): Promise
   return computeTruthScore(extractGraphInputs(belief))
 }
 
+/**
+ * The live score a contract's subject reads now, by the engine its contract settles on: the page engine
+ * for a published page, the provisional engine for an app belief. Display and forecasts only. With
+ * cachedOnly a page contract reads null rather than downloading the corpus, so a trade never waits on it.
+ */
+export async function currentContractScore(
+  db: Db,
+  contract: Pick<MarketContract, 'beliefId' | 'pageKey'>,
+  opts: { cachedOnly?: boolean } = {},
+): Promise<number | null> {
+  if (contract.pageKey !== null) {
+    const pub = opts.cachedOnly ? cachedPublishedCorpus() : await loadPublishedCorpus()
+    return pub ? livePageScore(pub, contract.pageKey) : null
+  }
+  if (contract.beliefId !== null) return currentProvisionalScore(db, contract.beliefId)
+  return null
+}
+
 // ─── Contract creation ────────────────────────────────────────────────────
 
 export interface CreateContractParams {
   contractType?: ContractType
   beliefSlug?: string
+  /** A belief page on the published site, by its key. Exclusive with beliefSlug. */
+  pageKey?: string
   thresholdValue?: number
   direction: 'ABOVE' | 'BELOW'
   resolutionEpoch: string
@@ -93,10 +120,21 @@ export async function createContract(params: CreateContractParams) {
   }
 
   let beliefId: number | null = null
+  let pageKey: string | null = null
+  let statement: string | null = null
   if (contractType === 'PLATFORM_FAILURE') {
-    if (params.beliefSlug) throw new MarketError('PLATFORM_FAILURE contracts take no belief')
+    if (params.beliefSlug || params.pageKey) throw new MarketError('PLATFORM_FAILURE contracts take no belief')
+  } else if (params.beliefSlug && params.pageKey) {
+    throw new MarketError('Give beliefSlug or pageKey, not both')
+  } else if (params.pageKey) {
+    const pub = await loadPublishedCorpus()
+    if (!isBeliefPage(pub, params.pageKey)) {
+      throw new MarketError(`No belief page "${params.pageKey}" on the published site`, 404)
+    }
+    pageKey = params.pageKey
+    statement = pageStatement(pub, params.pageKey)
   } else {
-    if (!params.beliefSlug) throw new MarketError(`${contractType} contracts require beliefSlug`)
+    if (!params.beliefSlug) throw new MarketError(`${contractType} contracts require beliefSlug or pageKey`)
     const belief = await prisma.belief.findUnique({ where: { slug: params.beliefSlug } })
     if (!belief) throw new MarketError(`No belief with slug "${params.beliefSlug}"`, 404)
     beliefId = belief.id
@@ -119,6 +157,8 @@ export async function createContract(params: CreateContractParams) {
     data: {
       contractType,
       beliefId,
+      pageKey,
+      pageStatement: statement,
       thresholdValue: threshold,
       direction: params.direction,
       resolutionEpoch: params.resolutionEpoch,
@@ -178,11 +218,17 @@ export async function quoteContract(db: Db, contract: MarketContract): Promise<C
   }
 }
 
-/** Forecast YES probability from the current provisional score — the other
+/** Forecast YES probability from the subject's current score — the other
  *  half of the divergence display. Null for meta and platform contracts. */
-export async function forecastForContract(db: Db, contract: MarketContract, now = new Date()): Promise<number | null> {
-  if (contract.contractType !== 'SCORE' || contract.beliefId === null) return null
-  const score = await currentProvisionalScore(db, contract.beliefId)
+export async function forecastForContract(
+  db: Db,
+  contract: MarketContract,
+  now = new Date(),
+  opts: { cachedOnly?: boolean } = {},
+): Promise<number | null> {
+  if (contract.contractType !== 'SCORE') return null
+  const score = await currentContractScore(db, contract, opts)
+  if (score === null) return null
   const days = (epochBoundary(contract.resolutionEpoch).getTime() - now.getTime()) / 86_400_000
   return forecastYesProbability({
     currentScore: score,
@@ -195,7 +241,7 @@ export async function forecastForContract(db: Db, contract: MarketContract, now 
 async function recordTick(tx: Tx, contract: MarketContract, priceYesNow: number, now = new Date()) {
   let forecastYes: number | null = null
   try {
-    forecastYes = await forecastForContract(tx, contract, now)
+    forecastYes = await forecastForContract(tx, contract, now, { cachedOnly: true })
   } catch {
     forecastYes = null
   }

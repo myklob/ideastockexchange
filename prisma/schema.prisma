@@ -2774,9 +2774,12 @@ model ArgumentCandidate {
 /// stores the exact scoring inputs so any third party can rerun the versioned
 /// algorithm and reproduce `truthScore` to the decimal.
 model EpochSnapshot {
-  id       String @id @default(cuid())
-  beliefId Int
-  belief   Belief @relation(fields: [beliefId], references: [id])
+  id       String  @id @default(cuid())
+  /// Exactly one of beliefId (an app belief) and pageKey (a belief page on the
+  /// published site, by its key) names what was scored.
+  beliefId Int?
+  belief   Belief? @relation(fields: [beliefId], references: [id], onDelete: Restrict)
+  pageKey  String?
 
   /// Epoch label, "YYYY-MM". The snapshot captures the graph at that month's
   /// final boundary (23:59:59 on the last day, UTC).
@@ -2793,6 +2796,7 @@ model EpochSnapshot {
   createdAt DateTime @default(now())
 
   @@unique([beliefId, epoch])
+  @@unique([pageKey, epoch])
   @@index([epoch])
 }
 
@@ -2806,6 +2810,12 @@ model MarketContract {
   id       String  @id @default(cuid())
   beliefId Int?
   belief   Belief? @relation(fields: [beliefId], references: [id])
+  /// A belief page on the published site, by its key. Settles on the page
+  /// engine (the site's own scorer); beliefId contracts settle on the
+  /// provisional engine. At most one of the two is set.
+  pageKey  String?
+  /// The page's statement as published when the contract opened, for display.
+  pageStatement String?
 
   /// "SCORE" | "ALGORITHM_DELTA" | "PLATFORM_FAILURE"
   contractType String @default("SCORE")
@@ -2852,6 +2862,7 @@ model MarketContract {
   flags      ManipulationFlag[]
 
   @@index([beliefId])
+  @@index([pageKey])
   @@index([resolutionEpoch])
   @@index([status])
 }

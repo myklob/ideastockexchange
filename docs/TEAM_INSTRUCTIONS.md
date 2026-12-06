@@ -146,6 +146,13 @@ adopt it only if section 9's tests say it tracks truth better. (`src/core/scorin
 
 ### 5.2 Job one: put the real engine behind settlement
 
+**Status (December 2026): done for contracts on published pages.** `src/lib/markets/page-engine.ts` is the
+port; it passes `conformance.py` and reproduces all 7,141 published pages bit for bit. Contracts take a
+`pageKey`, snapshot as `ise-argued-truth-v1.0` with a per-page archive, and refuse to settle when the port
+and the site disagree. Still open: pinning a snapshot to the last site build before the boundary (it reads
+the build current when the job runs), and the cutoff in decision 4.4. See `docs/MARKET_LAYER_SPEC.md`.
+The steps below are kept as the record of what was required.
+
 1. Define the snapshot input as the published site's two tables (`pages`, `edges`) restricted to the subgraph
    reachable from the belief, plus the constants and evidence tiers. That is the graph archive.
 2. Make the settlement engine a version of `score_reference.py`'s rule. Either call the Python reference in the
