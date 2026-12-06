@@ -61,6 +61,14 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   The Media column of Direction holds the work that moved the band's beliefs most.
 > - A rung row above the branches (Political/Ethical Philosophy, This Topic) prints
 >   only when it has a cell; an arrow row marks each step down.
+> - Topic Metrics carries Importance, computed and never typed: the highest importance
+>   among the beliefs filed under the topic, each read as the validity of the most valid
+>   interest the belief lists (the importance-page rule). Grey while nothing behind it is
+>   argued; blank when no belief here lists an interest. No other number reads it.
+> - Decided 2026-12-05 and kept as drawn here: the Abstraction Ladder (Continuum 3) comes
+>   before the Assumption Stack; Best Media ranks by how much each work moved the pages
+>   (its score, Rule 8), not by positivity; the Evidence Ledger's score column is Truth,
+>   the finding page's truth, not "Quality".
 >
 > SCHEMA ALIGNMENT (matches the GitHub topic route):
 > - Continuum 3 rows carry a rungType of general (the worldview row),
@@ -75,8 +83,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   finding's truth with its source type under it. The producer is printed once.
 >
 > SECTION ORDER:
->   Header (breadcrumb / Topic name / Definition + Scope / Topic Metrics)
->   What This Page Does
+>   Header (breadcrumb / Topic name / Definition + Scope + Dewey / Topic Metrics)
 >   Continuum 1: Direction (Oppose <-> Support)
 >   Continuum 2: Claim Strength (Modest <-> Total)
 >   Continuum 3: General to Specific, with Branching Subcategories
@@ -87,6 +94,8 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   The Evidence Ledger
 >   Best Objective Criteria
 >   Best Media and Resources
+>   What This Page Does (after the analysis, as Rule 1 of docs/BELIEF_PAGE_RULES.md puts any
+>     "what this is" text)
 >   Related Topics
 >   Contribute
 
@@ -99,11 +108,9 @@ Scope: [What sits inside this page and what belongs to a neighbouring topic with
 Dewey: [The Dewey Decimal class the topic files under, when one is typed; the line is left out otherwise.]
 
 Topic Metrics  
-Evidence Depth (`/algorithms/evidence-scores`): [N] findings listed, [N] with a source type named \| Controversy (`/algorithms/reason-rank`): [XX%] of beliefs with scored weight on both sides ([N] of [N] have reasons listed on both sides)
+Evidence Depth (`/algorithms/evidence-scores`): [N] findings listed, [N] with a source type named \| Controversy (`/algorithms/reason-rank`): [XX%] of beliefs with scored weight on both sides ([N] of [N] have reasons listed on both sides) \| Importance (`/algorithms/importance-score`): [0.XX], from [the belief it comes from, linked]
 
-[N] beliefs and [N] pages beneath them. Every score on this page is read from one of those pages. Where a belief sits under Direction and Claim Strength is typed by its author: it says which way the belief points and how strongly it is worded, not how well it holds up. Importance is left off until something computes it.
-
-What this page does. It gives every belief about this topic one fixed address, so the thousand ways of saying the same thing collapse into a single entry and the real reasons to agree or disagree can be counted and weighed by evidence instead of by how often they get repeated. The address has three parts, one per table below: [Direction](#direction) (which way it runs), [Claim Strength](#claim-strength) (how absolute), and [Specificity](#specificity) (where it sits on the general-to-specific tree). Same address means the same claim, so it merges; nearly the same address is flagged as a possible duplicate for someone to argue. Full logic lives on One Page Per Topic (`/topics`).
+[N] beliefs and [N] pages beneath them. Every score on this page is read from one of those pages. Where a belief sits under Direction and Claim Strength is typed by its author: it says which way the belief points and how strongly it is worded, not how well it holds up. Importance is the highest importance among the beliefs here, each the validity of the most valid interest it lists; it is grey while nothing behind it is argued, and blank, never a constant, when no belief here lists an interest.
 
 ## Continuum 1: Direction (Oppose ↔ Support)
 
@@ -223,6 +230,8 @@ Every work cited on a belief page under this topic, sorted by how much it moved 
 | *[Title]* ([Author, year]) | [Book/Article/Film] | [Academic/Advocacy/Polemic] | [-XX%] | [XX%] | [0.XX] | [What it argues, in one line] |
 
 See: Media Framework (`/method#media`)
+
+What this page does. It gives every belief about this topic one fixed address, so the thousand ways of saying the same thing collapse into a single entry and the real reasons to agree or disagree can be counted and weighed by evidence instead of by how often they get repeated. The address has three parts, one per table above: [Direction](#direction) (which way it runs), [Claim Strength](#claim-strength) (how absolute), and [Specificity](#specificity) (where it sits on the general-to-specific tree). Same address means the same claim, so it merges; nearly the same address is flagged as a possible duplicate for someone to argue. Full logic lives on One Page Per Topic (`/topics`).
 
 ## Related Topics
 

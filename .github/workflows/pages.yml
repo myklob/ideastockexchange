@@ -8,6 +8,7 @@ on:
       - 'templates/**'
       - 'tools/check_templates.py'
       - 'tools/wiki_templates.py'
+      - 'tools/check_front_page.py'
       - 'index.html'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
@@ -76,6 +77,10 @@ jobs:
           grep -q 'broken internal links: 0' render.log
           cp index.html _site/index.html
           touch _site/.nojekyll
+      - name: Check every link on the front page reaches the site
+        # The broken-link count above covers beliefs/ only; the front page is copied in after it, so a link there
+        # to a file the build no longer writes would otherwise publish.
+        run: python3 tools/check_front_page.py _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

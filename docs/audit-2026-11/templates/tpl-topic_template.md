@@ -200,7 +200,7 @@ analysis tables are topic tables. Where it adds something a topic page could car
   "Media". It would show the highest-impact media page cited for or against the band's beliefs (`media_for` or
   `media_against`, as `media_section` collects them), linked, or nothing. Add the header at 2311 and the same column to
   `topic-template.html`.
-- [ ] **Decide what Importance shows in Topic Metrics** (owner decision) (checked). The template asks for a 0-100 number,
+- [x] **Decide what Importance shows in Topic Metrics** (decided 2026-12-05) (checked). Computed, never typed: the highest importance among the beliefs filed under the topic, grey while nothing behind it is argued and blank when none lists an interest, read by no other number (implemented: `topic_importance` and the metrics line in `render_topic`, one sentence on method.html#importance, `topic-template.html`). The template asks for a 0-100 number,
   and Rule 6 forbids printing one that nothing computes. Choose between printing "Importance: not computed yet" (which
   Rule 6 permits as "[pending]") and defining a computation, such as the ReasonRank weight of the topic's beliefs. The
   second would add a published number.
@@ -239,18 +239,18 @@ analysis tables are topic tables. Where it adds something a topic page could car
   `ev_cell` prints each finding's typed `source` line, with its year where the author typed one: 338 of 364 findings
   carry a source line and 294 a year. Add the source on the 26 findings that lack one and the year on the 44 more that
   lack it, in `content/edges.csv`, then run `sync_content.py --to-workbook` and `--check`. No code change.
-- [ ] **Add a Dewey field** (work; it comes from the related export only) (checked). Add `dewey` to `TOPIC_COLS`
+- [x] **Add a Dewey field** (work; it comes from the related export only) (checked; done in PR #303 and confirmed 2026-12-05: `dewey` is in `TOPIC_COLS` and prints on the Definition line when typed, and belief pages now print it on their meta line too). Add `dewey` to `TOPIC_COLS`
   (ise_tables.py:77) and print it in the metrics line at 2288 when typed.
-- [ ] **Decide the Media sort order** (owner decision) (checked). The template and the live page both say to sort by
+- [x] **Decide the Media sort order** (decided 2026-12-05) (checked). Rank by score (Rule 8), as the site does; no code change, the template already says "sorted by how much it moved those pages", and the rules doc's Topic Pages part now says so. The template and the live page both say to sort by
   positivity. Rule 8 says to rank by score. The site sorts by impact (2217). Either change the template or keep the
   Rule 8 order.
-- [ ] **Decide the Evidence Ledger's score label** (owner decision) (checked). The template and live page say "Quality".
+- [x] **Decide the Evidence Ledger's score label** (decided 2026-12-05) (checked). It keeps Truth, the finding page's truth score, as the site and `topic-template.html` already print; no code change, and the rules doc's Topic Pages part now says so. The template and live page say "Quality".
   The site prints "Truth", the finding page's truth. Relabelling it "Quality" would change what the published number
   claims.
-- [ ] **Decide where "What this page does" goes** (owner decision) (checked). The live page and `topic-template.html`
+- [x] **Decide where "What this page does" goes** (decided 2026-12-05) (checked). After the analysis, as Rule 1 asks: it now prints after Best Media and above Related Topics (implemented: `render_topic` and `topic-template.html`); the Next.js "What This Page Is For" is not moved in this pass. The live page and `topic-template.html`
   put it above Direction. Rule 1 puts any "what this is" text after the analysis. If moved, it would print under
   Contribute (render_site.py:2296). The same question covers Next.js's "What This Page Is For" (`page.tsx`:81).
-- [ ] **Decide the ladder's order** (owner decision) (checked). The Topic_Template puts the Abstraction Ladder after
+- [x] **Decide the ladder's order** (decided 2026-12-05) (checked). The Abstraction Ladder stays before the Assumption Stack, as the site and `topic-template.html` already have it; no code change, and the rules doc's Topic Pages part now says so. The Topic_Template puts the Abstraction Ladder after
   Foundational Assumptions. The live page, `topic-template.html` and the site put it before. Pick one and change the
   other two to match.
 - [ ] **Put the Next.js Evidence Ledger back in template order** (work) (checked). In `src/app/debate-topics/[slug]/page.tsx`,

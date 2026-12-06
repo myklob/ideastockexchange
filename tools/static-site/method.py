@@ -172,7 +172,9 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
              'nothing argued on it. It says whether what is at stake deserves weight, not how much is at stake: size is what the costs and '
              f'benefits carry. In this build, {listed} of the {len(imps)} beliefs list an interest, and on {worked} of them the leading '
              'interest has been argued. A claim used as a reason has no importance of its own: its importance and its linkage belong to each '
-             'page it is used on, and are printed beside that page.</p></section>')
+             'page it is used on, and are printed beside that page. A topic&rsquo;s importance, on its page&rsquo;s metrics line, is the '
+             'highest of these among the beliefs filed directly under the topic, grey while the interest behind it has nothing argued and '
+             'blank when none of those beliefs lists an interest; no other number reads it.</p></section>')
 
     # ---------------------------------------------------------------- a recorded outcome, shown beside the truth score
     readings = [c.stats(b).get('outcome') for b in c.beliefs]

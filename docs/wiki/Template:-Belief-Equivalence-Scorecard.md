@@ -18,16 +18,19 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 > reasons to agree that X and Y are the same claim, reasons to disagree, and a score computed from them by the
 > same row rule as every page (sign x (2 x Truth - 1) x Confidence x Linkage x Importance x Uniqueness), starting
 > at 0.50. Reasons here are about whether the two claims have the same truth conditions, never about whether
-> either is true. A score of 0.90 or more marks a merge candidate; below that both pages stay.
+> either is true. The verdict reads four bands (decided 2026-12-05): 0.90 or more, merge candidate; 0.75 to 0.90,
+> merge with a note naming the difference; 0.50 to 0.75, overlapping, both pages stay and each names the difference;
+> below 0.50, distinct claims, cross-linked.
 >
 > SECTION ORDER (built site):
 >   Header (the question as the title, the equivalence score on the heading line, Used on)
 >   The two beliefs (Belief X and Belief Y, each with its truth score)
 >   1. Equivalence Arguments (two stacked tables, # / Reason (pattern) / Truth / Confidence / Linkage /
 >      Importance / Uniqueness / Score; a totals line; a Pattern note under it)
->   2. Check Table (exact X, exact Y, what separates them (typed), the computed score, the verdict with the
->      0.90 merge line, how alike the two wordings read by spelling with the reversed-word and swapped-word
->      flags (moves no score), the wording that stands in for each at 0.90 or more, the bottom line (typed))
+>   2. Check Table (exact X, exact Y, what separates them (typed), the computed score, the verdict on the four
+>      bands, the scorecard rule printed for comparison and not used, how alike the two wordings read by spelling
+>      with the reversed-word and swapped-word flags (moves no score), the wording that stands in for each at 0.90
+>      or more, the bottom line (typed))
 >   3. Hidden assumptions and bias risks (when either has rows: required for the two to be the same / to
 >      differ; biases toward merging / splitting). With no row in any of the four, the part is named under
 >      Not filled in yet with the forms for its first rows, never dropped.
@@ -35,11 +38,17 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >      each, the pages each reads and the findings each cites; then Shared / Only on X / Only on Y for their
 >      reasons and findings). Counted from the tables; moves no score.
 >   5. Definitions, Where This Page Is Used, Scoring Engine, Contribute
-> The per-page JSON carries x, y (the two page keys) and verdict beside the score.
+> The per-page JSON carries x, y (the two page keys), verdict, and scorecard_rule (its value, null while any
+> input is missing, and the inputs not filled in) beside the score.
 >
-> The seventeen-step weighted scorecard further down is a SOFTWARE DESIGN, kept for reference. The built site
-> does not run it: none of its weights (overlap 0.25 / 0.35 / 0.20 / 0.20, final 0.40 / 0.40 / 0.20, verdict
-> bands 90 / 75 / 50) feeds any published number.
+> The seventeen-step weighted scorecard further down is a SOFTWARE DESIGN, kept for reference. Its verdict bands
+> (90 / 75 / 50) are the site's bands. Its final rule, 0.40 x synonym + 0.40 x overlap + 0.20 x argument balance
+> minus penalties, is printed in the check table beside the argued score so the two can be compared on real pages,
+> and nothing reads it (the owner's direction: publish a rule beside the current one, never replace it unseen). It
+> is computed only from inputs the tables hold: the balance is the page's agree share of argued weight, and
+> synonym agreement, overlap (0.25 / 0.35 / 0.20 / 0.20 over subject, predicate, context and mechanism) and the
+> penalties have no input yet, so the row reads "inputs not filled in". The network readout is not used as the
+> overlap: it counts shared pages, which is the scorecard's Steps 11 and 14, not its overlap of meaning.
 
 The belief: [X] makes the same claim as: [Y] [Equivalence_Score]
 
@@ -84,12 +93,13 @@ Total agree [Agree_Total] · total disagree [Disagree_Total] · equivalence scor
 | 2 | Exact wording of Y, read from its page | [Verbatim. No paraphrase.] |
 | 3 | What separates them, in one sentence (typed) | [The single difference that would make a reader keep both pages, or "nothing".] |
 | 4 | Computed equivalence score | [Score], read from the two tables above, never typed |
-| 5 | Verdict | [Merge candidate (0.90 or more) / Overlapping: keep both, name the difference on each page (0.50 to 0.90) / Distinct claims: keep both pages, cross-link (below 0.50)] |
-| 6 | How alike the two wordings read (spelling, not meaning) | [0.00 to 1.00, the measure the possible-duplicate list uses, with a flag when one says the opposite of the other or swaps one word for another. Moves no score.] |
-| 7 | Wording that stands in (0.90 or more) | [For X and for Y, the shortest wording whose equivalence scores 0.90 or more, or its own wording when none does.] |
-| 8 | Bottom line, typed by the author after the tables above | [Optional. One sentence.] |
+| 5 | Verdict | [Merge candidate: the arguments should live on one page (0.90 or more) / Merge with a note naming the difference (0.75 to 0.90) / Overlapping: keep both pages and name the difference on each (0.50 to 0.75) / Distinct claims: keep both and cross-link (below 0.50)] |
+| 6 | Scorecard rule, printed for comparison and not used: 0.40 x synonym + 0.40 x overlap + 0.20 x balance, minus penalties | [The rule's value when every input is in the tables; until then "inputs not filled in", naming the missing inputs and the argument balance when anything is argued here] |
+| 7 | How alike the two wordings read (spelling, not meaning) | [0.00 to 1.00, the measure the possible-duplicate list uses, with a flag when one says the opposite of the other or swaps one word for another. Moves no score.] |
+| 8 | Wording that stands in (0.90 or more) | [For X and for Y, the shortest wording whose equivalence scores 0.90 or more, or its own wording when none does.] |
+| 9 | Bottom line, typed by the author after the tables above | [Optional. One sentence.] |
 
-The merge line is 0.90. At or above it the two pages are one claim: the shorter wording may stand in for the other where space is short, and the pages are merge candidates. Between 0.50 and 0.90 both pages stay and each names the difference. Below 0.50 they are distinct claims, cross-linked. Only the one-sentence bridge and the bottom line are typed; everything else is read from the pages it names.
+The merge line is 0.90. At or above it the two pages are one claim: the shorter wording may stand in for the other where space is short, and the pages are merge candidates. From 0.75 to 0.90 they may merge with a note naming the difference. From 0.50 to 0.75 both pages stay and each names the difference. Below 0.50 they are distinct claims, cross-linked. A verdict is advice; nothing is merged or deleted. Only the one-sentence bridge and the bottom line are typed; everything else is read from the pages it names.
 
 ## Hidden Assumptions and Bias Risks
 

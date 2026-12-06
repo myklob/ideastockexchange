@@ -24,6 +24,23 @@ GUARD = '=IF(OR($D$4="",$D$5=""),"(type the tab numbers of the two pages this pa
 TYPES_MEDIA = 'Book,Study,Article,Report,Film,Podcast,Video,Other'
 VALUES = 'Fairness,Accountability,Rule of law,Liberty,Security,Opportunity,Free enterprise,Community,Stability,Privacy,Health,Sustainability,Status'
 
+# What an equivalence score says to do with the two pages, highest band first. These are the owner's bands from the
+# PBWorks scorecard, and every place the site names a verdict reads them: the equivalence page, Ways of Saying the
+# Same Thing, the per-page JSON and the workbook. A verdict is advice to the people who file pages; nothing merges.
+EQUIV_BANDS = ((0.90, 'Merge candidate: the arguments should live on one page'),
+               (0.75, 'Merge with a note naming the difference'),
+               (0.50, 'Overlapping: keep both pages and name the difference on each'),
+               (0.0, 'Distinct claims: keep both and cross-link'))
+
+
+def equiv_verdict_formula(ref='@TRUTH@'):
+    """The same bands as a spreadsheet formula, for the workbook's equivalence pages."""
+    out = f'"{EQUIV_BANDS[-1][1]}"'
+    for cut, words in reversed(EQUIV_BANDS[:-1]):
+        out = f'IF({ref}>={cut:.2f},"{words}",{out})'
+    return out
+
+
 def _defs_linkage():
     return ['Linkage score: this page\'s truth score, the agree share of the scored weight here, shrunk by weight k toward its starting point of 1, so a link nobody has argued counts in full until someone argues it down. Y\'s page reads it as the Link multiplier on X\'s row. The wiki\'s (A - D) / (A + D) form is 2 x this score - 1, once enough is argued here that the starting point no longer matters.',
             'The Type field changes the question. Prediction asks "if it were observed" (diagnosticity: a result both sides expect scores low). Interest makes this a bearing page: whether the row really speaks to an interest listed on its importance page. Media asks whether a work supports the conclusion at all.',
@@ -85,7 +102,7 @@ KINDS = {
  'equivalence': dict(
   label='Equivalence', xlabel='Belief X', ylabel='Belief Y', ykey='y', fields=[],
   question=GUARD + f'"The belief: "&{QX}&{NL}&"makes the same claim as: "&{QY})',
-  readout='="Equivalence "&TEXT(@TRUTH@,"0.00")&" on 0 to 1.   "&IF(@TRUTH@>=0.9,"Merge candidate: the arguments should live on one page.",IF(@TRUTH@<0.5,"Distinct claims: keep both pages and cross-link them.","Overlapping claims: keep both pages and name the difference on each."))',
+  readout='="Equivalence "&TEXT(@TRUTH@,"0.00")&" on 0 to 1.   "&' + equiv_verdict_formula() + '&"."',
   section='Equivalence Arguments', wiki=('One page per belief', WIKI['one_page']),
   blurb='One page per belief. Reasons here are about whether the two claims have the same truth conditions, never about whether either is true.',
   agree='Reasons to agree that X and Y are the same claim', disagree='Reasons to disagree (X and Y differ)',
@@ -318,7 +335,7 @@ class SubPage(Page):
                 ('Exact wording of Y, read from its page', '=IF($D$5="","",$D$5)', None),
                 ('What separates them, in one sentence (blank if nothing does)', None, sp.get('bridge')),
                 ('Computed equivalence score', '=TEXT(@TRUTH@,"0.00")', None),
-                ('Verdict', '=IF(@TRUTH@>=0.9,"Merge candidate",IF(@TRUTH@<0.5,"Distinct claims: keep both pages, cross-link","Overlapping: keep both, name the difference on each page"))', None)])
+                ('Verdict', '=' + equiv_verdict_formula(), None)])
         elif k == 'driver':
             self.check_table('Validity and claim strength, kept apart', [
                 ('The interest, read from its page', '=IF($D$4="","",$D$4)', None),
