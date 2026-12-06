@@ -1,0 +1,41 @@
+name: Check every assertion runs
+
+# check_assertions.py traces the whole suite and names any assertion that never executes: an assertion in a loop
+# over an empty collection, or in a branch the corpus never reaches, passes and verifies nothing (two were live
+# when it was added). It took 55 to 85 minutes of every publish, so a merge landed before most publishes finished
+# and the live site fell hours behind master. It runs here instead: on every push to master that changes a test or
+# the checker, every night, and on demand. A red run means a test has stopped checking what it says; the site
+# keeps publishing while that is fixed.
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'tools/static-site/test_*.py'
+      - 'tools/static-site/check_assertions.py'
+      - '.github/workflows/assertions.yml'
+  schedule:
+    - cron: '23 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: assertions
+  cancel-in-progress: true
+
+jobs:
+  assertions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: pip install -r tools/static-site/requirements.txt
+      - name: Check the suite actually checked something
+        run: python3 tools/static-site/check_assertions.py

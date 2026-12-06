@@ -329,9 +329,13 @@ Contributor pages count what a person added by what it is (beliefs, reasons, evi
 - A test run that is killed (a timeout, `pkill`, a usage limit) leaves its built site behind as `/tmp/ise-render-*`, about
   470 MB each. Forty of them filled the session's disk allowance, and then every tool call failed with no output. Before a
   long run, clear the stale ones: `find /tmp -maxdepth 1 -name 'ise-render-*' -mmin +120 -exec rm -rf {} +`.
-- The full suite takes about 20 minutes run serially (`test_similarity` and `test_render` are most of it); run the
-  modules in parallel. `check_assertions.py` traces the whole suite and takes over 30 minutes: run it in the
-  background with a long timeout.
+- The full suite takes about 20 minutes run serially (`test_similarity` and `test_render` are most of it). Run it with
+  `python3 tools/static-site/run_tests.py`, which runs every module at once and the two slowest one class per process
+  (about 8 minutes on four cores) and checks the split modules ran every test they hold; CI uses it too.
+  `check_assertions.py` traces the whole suite and takes close to an hour on CI, so it is not a publish step: it runs
+  in `.github/workflows/assertions.yml` on every push to master that changes a test or the checker, nightly, and on
+  demand. Locally, run it in the background with a long timeout. A publish now takes about ten minutes, not 70 to 106,
+  so it finishes before the next merge usually lands.
 - Workflow runs: WebSearch is capped at 200 calls per turn, shared by every agent launched in that turn; agents
   inherit the session's model unless the script names one; agent types in `.claude/agents/` load when a session
   starts; agents see the owner's messages, so a prompt must tell them to ignore any deadline or usage limit they read;
