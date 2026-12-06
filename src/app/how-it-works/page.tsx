@@ -205,7 +205,7 @@ export default async function HowItWorksPage() {
 
       <h2 className="text-2xl font-bold mb-3">
         4. The Ranking:{' '}
-        <Link href="/algorithms/reason-rank" className="text-blue-700 hover:underline">ReasonRank</Link>
+        <Link href="/algorithms/reason-rank" className="text-blue-700 underline">ReasonRank</Link>
       </h2>
       <p className="mb-4">
         How do we know which side is winning? Not by counting upvotes, because a vote measures
