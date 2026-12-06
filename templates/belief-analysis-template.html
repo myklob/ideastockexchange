@@ -49,7 +49,10 @@
     Breadcrumb (Home › Topics › Category › This Belief)
     Header (Belief / invitation block / metadata: Topic > Subcategory · Position on
         the topic axis (typed, not scored) · Used on: the page this belief is a row
-        on). The heading line's single truth score is the only number above the
+        on · Kind of claim: empirical, causal, predictive, comparative, definitional,
+        value, policy or legal, which sets the questions the page has to answer
+        (templates/claim-<kind>-template.html; read from the claim, never scored)).
+        The heading line's single truth score is the only number above the
         arguments.
     1.  Argument Trees (scored two-sided table: Argument / Score / Confidence /
         Linkage / Importance / Uniqueness / Impact, spelled out, no abbreviations;
@@ -160,7 +163,7 @@
 <p style="margin: 0 0 10px 0; font-size: 13px;">[PROMISE: one or two sentences on why this is not a feed. One belief, both sides, ranked by how well arguments hold up rather than how often they are repeated, permanent, and open to revision by anyone with a better argument.]</p>
 <p style="margin: 0; font-size: 13px; padding: 8px 10px; background-color: #fff; border-left: 3px solid #0055a4;"><strong>If you disagree, this page has a column for you.</strong> [ASK: name one specific slot a newcomer can fill in five minutes: an empty con row, a missing counterexample, an unproposed criterion. Never "what do you think?"]</p>
 </div>
-<p style="text-align: right; font-size: 11px; color: #999; margin: 0 0 12px 0;">Topic: [Category] &gt; [Subcategory] &middot; Position on the topic axis (typed, not scored): [-100 to +100] &middot; Used on: [The page this belief is a row on]</p>
+<p style="text-align: right; font-size: 11px; color: #999; margin: 0 0 12px 0;">Topic: [Category] &gt; [Subcategory] &middot; Position on the topic axis (typed, not scored): [-100 to +100] &middot; Used on: [The page this belief is a row on] &middot; Kind of claim: [Kind_Of_Claim: empirical, causal, predictive, comparative, definitional, value, policy or legal]</p>
 <p>&nbsp;</p>
 <h1>🔍 <a href="/algorithms/reason-rank">Argument Trees</a></h1>
 <p style="font-size: 13px;">Each argument is a belief with its own page, and its Score is that page&rsquo;s truth score. A row contributes <strong>sign &times; (2 &times; Truth &minus; 1) &times; Confidence &times; <a href="/algorithms/linkage-scores">Linkage</a> &times; <a href="/algorithms/importance-score">Importance</a> &times; <a href="/algorithms/unique-scores">Uniqueness</a></strong>, and that is the Impact column. A reason nobody has argued sits at Truth 0.50, so it reads exactly 0: listing a claim is worth nothing until it is argued. Confidence is how much of the work behind the argument&rsquo;s page has been done; Uniqueness is whether this row makes a point no other row has made. Pro and con impacts sum to the Net Belief Score. A true-but-irrelevant argument scores high on truth and near zero on linkage, so it contributes nothing. Confirmed fallacy claims feed these factors too: a community-confirmed fallacy damages exactly the factor its type targets (relevance fallacies hit Linkage, formal fallacies hit the validity component of the Truth Score, evidence fallacies hit Evidence Quality) and is noted inline in the argument cell. A fallacy accusation that has not been confirmed changes nothing.</p>

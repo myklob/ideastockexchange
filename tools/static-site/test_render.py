@@ -1769,7 +1769,7 @@ class TestThePagesSpeakPlainly(unittest.TestCase):
         cls.corpus = cls.parent.c
         cls.pages = dict(cls.parent.html)
         del cls.pages['method.html']
-        for name in ('all', 'next', 'interests', 'media', 'topics', 'outline', 'vocab', 'costs', 'invest', 'bets', 'resolve',
+        for name in ('all', 'next', 'interests', 'media', 'topics', 'outline', 'vocab', 'types', 'costs', 'invest', 'bets', 'resolve',
                      'motives', 'gain', 'factors', 'contributors'):
             with open(os.path.join(cls.parent.dir, name + '.html')) as fh: cls.pages[name + '.html'] = fh.read()
         for k in cls.corpus.topics:

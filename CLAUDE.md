@@ -220,6 +220,13 @@ possible fallacy by a published phrase list, as a question argued on the flagged
 where intake files it and to AIF, ASPIC+, Walton's schemes and schema.org), behind `vocab.html`, `data/vocab.json`, the JSON-LD
 on every claim page, and intake's `Kind of post` and `Row` fields, which can open a row's linkage, importance or uniqueness
 page. An empty linkage or uniqueness page starts at DEFLINK or DEFUNIQ (`evidence.FACTOR_START`), so opening one moves nothing.
+`claim_types.py` is what a claim can be (the owner's question, December 2026: "x causes y" can be true or not, and separately
+good or not, and important for given things or not): eight kinds of claim and the four pages behind a row, each with the
+questions its page answers and the kind of claim that answers each, so whether a cause is real is never answered by whether its
+effect is good. It writes `templates/claim-<kind>-template.html` and the importance and uniqueness templates (`--write`;
+`--check` in the tests), `types.html` and `data/claim_types.json`, and reads each claim page's kind for the line under its
+heading: a Type typed on the component row wins, then how a row uses the page, then its wording by a published rule list.
+No scorer reads it (`test_claim_types.py::test_the_kind_moves_no_score`).
 `outline_names.py`, `outline_read.py`, `outline_print.py` and `outline_file.py` are the Reason Outline, a plain-text post of any
 number of rows (its names, its reader, the printer behind every page's `p/<key>.txt`, and the filer intake's `outline` form
 uses, explained on `outline.html`); a printout reads back to exactly the rows it was printed from, so sending one back adds

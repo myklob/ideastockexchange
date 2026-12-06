@@ -38,15 +38,26 @@
 
 *Page template*
 - [[Template: Belief Analysis]]
+- [[Template: Empirical Claim]]
+- [[Template: Causal Claim]]
+- [[Template: Predictive Claim]]
+- [[Template: Comparative Claim]]
+- [[Template: Definitional Claim]]
+- [[Template: Value Claim]]
+- [[Template: Policy Claim]]
+- [[Template: Legal Claim]]
 - [[Template: Topic]]
 - [[Template: Media Analysis]]
 - [[Template: Linkage Evaluation]]
+- [[Template: Importance Evaluation]]
+- [[Template: Uniqueness Evaluation]]
 - [[Template: Interest Validity Debate]]
 - [[Template: Stakeholder Profile]]
 
 *Index template*
 - [[Template: Media Index]]
 - [[Template: Stakeholder Index]]
+- [[Template: Claim Types Index]]
 
 *Special analysis*
 - [[Template: Belief Equivalence Scorecard]]

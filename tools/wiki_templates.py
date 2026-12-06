@@ -31,6 +31,38 @@ CATALOGUE = [
      'people on the record, what the page needs, what the numbers are made of. The source of truth for section order.',
      'tools/static-site/render_site.py (a belief page on the built site); src/app/beliefs/[slug]/page.tsx with src/features/belief-analysis/components/*',
      SITE + 'p/barring-members-congress-president.html'),
+    ('claim-empirical-template.html', 'Empirical Claim', 'Page template',
+     'Something observed or recorded: a count, a measurement, a finding, what someone said. Its questions ask who reported it and how they knew, what was counted and how, whether it holds again, and whether it is still current; its chain ends at what it cites.',
+     'tools/static-site/claim_types.py (writes this template); render_site.py names each claim page\'s kind on its meta line',
+     SITE + 'p/78-members-117th-congress.html'),
+    ('claim-causal-template.html', 'Causal Claim', 'Page template',
+     '"Doing X would cause Y." Kept apart on purpose: whether it is true (is Y happening, by what route, compared with what, could something else explain it, does X remove Y or move it out of sight, would X be carried out), whether the effect is good (a value claim), how much it matters and for what (the needs it serves or harms, trust in government or progress among them), and what else follows. Carries the worked example of the stock-ban page.',
+     'tools/static-site/claim_types.py (writes this template); render_site.py names each claim page\'s kind on its meta line',
+     SITE + 'p/barring-members-congress-president.html'),
+    ('claim-predictive-template.html', 'Predictive Claim', 'Page template',
+     'Something will happen by a date. Fixed in advance: the test, the deadline (stated once, in the row\'s deadline cell), what usually happens, and what would tell the outcome apart from chance; afterwards the outcome settles it.',
+     'tools/static-site/claim_types.py (writes this template); render_site.py names each claim page\'s kind on its meta line',
+     SITE + 'p/public-trust-congress-five.html'),
+    ('claim-comparative-template.html', 'Comparative Claim', 'Page template',
+     'Two cases side by side: an analogy, a precedent, a comparison of places or times. Its questions ask in what respect the cases are alike, whether they differ in a way that matters, and whether both are measured the same way.',
+     'tools/static-site/claim_types.py (writes this template); render_site.py names each claim page\'s kind on its meta line',
+     SITE + 'p/federal-reserve-barred-its.html'),
+    ('claim-definitional-template.html', 'Definitional Claim', 'Page template',
+     'What a word means or what counts as what. Settled by criteria both sides accept before the case is judged, then a check of the case against each one; the edge cases and the purpose of the definition are argued too.',
+     'tools/static-site/claim_types.py (writes this template); render_site.py names each claim page\'s kind on its meta line',
+     SITE + 'p/coda-best-picture-winner.html'),
+    ('claim-value-template.html', 'Value Claim', 'Page template',
+     'Something is good, bad, fair or worth its cost. Its questions ask whose needs it serves and harms, whether it actually meets each need, whether each need should be honoured (the mirror test), and what it gives up that someone ranks higher.',
+     'tools/static-site/claim_types.py (writes this template); render_site.py names each claim page\'s kind on its meta line',
+     SITE + 'p/reducing-conflicts-worth-narrower.html'),
+    ('claim-policy-template.html', 'Policy Claim', 'Page template',
+     'Someone should do something. The stock issues of policy debate: a real problem, a cause the rules already in place will not fix, a remedy that works, a way to adopt it, costs worth paying, no better way to the same end, no right or law it crosses, and the power to do it.',
+     'tools/static-site/claim_types.py (writes this template); render_site.py names each claim page\'s kind on its meta line',
+     SITE + 'p/senior-executive-branch-officials.html'),
+    ('claim-legal-template.html', 'Legal Claim', 'Page template',
+     'What a law allows, requires or forbids: which law governs, what its text says, how courts and agencies have read it, whether the case fits, whether an exception applies, and whether the law itself is valid.',
+     'tools/static-site/claim_types.py (writes this template); render_site.py names each claim page\'s kind on its meta line',
+     SITE + 'p/criminal-conflict-interest-statute.html'),
     ('topic-template.html', 'Topic', 'Page template',
      'One topic: the three continua that give every belief a fixed address (direction, claim strength, general to specific), the assumption stack, '
      'the core values conflict, the engagement landscape, common ground, the evidence ledger, objective criteria, media, related topics. '
@@ -46,6 +78,17 @@ CATALOGUE = [
      'One linkage: "If X were true, it would necessarily strengthen Y", argued pro and con. Its truth score is the Linkage factor of the row it '
      'belongs to; a row with no linkage page is presumed relevant (Linkage 1) until this page says otherwise.',
      'tools/static-site/build_pages.py (the linkage page a row opens); src/app/arguments/[id]/linkage',
+     ''),
+    ('importance-evaluation-template.html', 'Importance Evaluation', 'Page template',
+     'One importance page: how much a row matters to the claim above it, read as the most valid need the row bears on (Validity x Bears), '
+     'each need argued on its own page and each bearing on another. Lists the further questions (size, reach, how long it lasts, how '
+     'central it is) and says plainly that the engine reads only the listed needs today.',
+     'tools/static-site/claim_types.py (writes this template); score_reference.py scores the page from its interest rows',
+     ''),
+    ('uniqueness-evaluation-template.html', 'Uniqueness Evaluation', 'Page template',
+     'One uniqueness page: how much of a row is not already said by another row on the same side, by the same evidence, the same cause or '
+     'the same route to the conclusion, so a point made three ways counts about once.',
+     'tools/static-site/claim_types.py (writes this template); similarity.py proposes the overlapping pairs',
      ''),
     ('interest-validity-debate-template.html', 'Interest Validity Debate', 'Page template',
      'One interest, as a need with a subject: whether it is valid at all, more or less valid than other interests, and valid within a given '
@@ -85,6 +128,12 @@ CATALOGUE = [
      'and the rule that power never counts.',
      'tools/static-site/render_site.py (the interests page)',
      ''),
+    ('claim-types-index.html', 'Claim Types Index', 'Index template',
+     'Every kind of claim on one page: the question each answers, what settles it, the kinds of claim its own questions are answered by, and '
+     'the template for each. Opens with the three questions any claim can be asked (is it true, is its effect good, how much does it '
+     'matter and for what), each argued on its own page so none can stand in for another, and says how a page\'s kind is read.',
+     'tools/static-site/claim_types.py (writes it, and the published page types.html through render_site.py)',
+     SITE + 'types.html'),
     ('why_pro_con_media_per_belief.html', 'Why Pro and Con Media per Belief', 'Explainer',
      'Why every belief lists the works for it and against it side by side: the influence gap, the danger of low directness, the scoring '
      'dimensions for media.',
@@ -340,8 +389,8 @@ def index_page():
          'Every page template of the Idea Stock Exchange, in one place. Each is a self-contained wiki page generated from the HTML file under '
          '`templates/` in the repository, which is the copy the code follows and the copy `tools/check_templates.py` keeps current. To change a '
          'template, change the HTML; this index and every page under it are regenerated by `tools/wiki_templates.py`, and CI refuses a stale copy.', '',
-         'A page is organised by kind. A **page template** is the shape of one kind of page on the site (a belief, a topic, a work, a linkage, an '
-         'interest, a stakeholder). An **index template** lists pages of one kind. A **special analysis** is a belief page specialised to one '
+         'A page is organised by kind. A **page template** is the shape of one kind of page on the site (a belief, a claim of each kind, a topic, '
+         'a work, a linkage, an importance or uniqueness page, an interest, a stakeholder). An **index template** lists pages of one kind. A **special analysis** is a belief page specialised to one '
          'recurring question. An **explainer** argues for a part of the layout. A **retired** template stays only so old links do not break, and '
          'says where its content went.', '']
     for kind in KINDS:
@@ -352,10 +401,10 @@ def index_page():
             o.append(f'| [[Template: {title}]] | {purpose} | [`{fn}`]({SOURCE_URL}{fn}) |')
         o.append('')
     o += ['## Kinds of page with no template yet', '',
-          'The page/edge model gives every row its own page. Four kinds have no template file: a **claim** page (a reason or finding argued on '
-          'its own), an **importance** page ("X is the most important issue for determining the strength of Y"), a **uniqueness** page (how much '
-          'of a row is already said by another), and a **driver** page. Each is a belief page in the small; `tools/static-site/build_pages.py` '
-          'builds their claims by formula. A template for each belongs here once written.', '']
+          'The page/edge model gives every row its own page. One kind still has no template file: a **driver** page. It is a belief page in '
+          'the small, and `tools/static-site/build_pages.py` builds its claim by formula; a template belongs here once written. Claim, '
+          'importance and uniqueness pages have theirs, generated from `tools/static-site/claim_types.py`: one template for each kind of '
+          'claim, listed with what each kind has to show on [[Template: Claim Types Index]].', '']
     return '\n'.join(o)
 
 
