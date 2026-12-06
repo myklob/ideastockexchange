@@ -111,6 +111,8 @@ WIKI_PAGES = [
     'Assumptions', 'Confidence Stability Scores', 'Likelihood of Costs and Benefits',
     'Likely Interests of Those Who Agree and Disagree', 'Automated Conflict Resolution Platform', 'Media',
     'Belief Web Navigation', 'Electronic Democracy', 'Evidence‐based policy',
+    'Contributing and Setup for Developers', 'Maintaining the Site', 'The Unpublished App', 'Reference Implementations',
+    'The AI Framework and Developer CLIs',
 ]
 
 CURRENCY = ('`tools/check_templates.py` refuses a template that uses the retired column names Argument Score or Evidence Score (the current '
@@ -122,6 +124,19 @@ CURRENCY = ('`tools/check_templates.py` refuses a template that uses the retired
 def wiki_file(title):
     """The file name the GitHub wiki gives a page title: spaces to hyphens, everything else kept."""
     return title.replace(' ', '-') + '.md'
+
+
+WIKILINK = re.compile(r'\[\[(.+?)\]\]')
+
+
+def unlink_placeholders(md, exists):
+    """GitHub's wiki reads [[...]] as a link to the page of that name ([[text|Page]] links Page). A template link whose
+    text is a bracketed placeholder, <a href="...">[Claim, as a complete sentence]</a>, comes out as [[...]] and would
+    render as a link to a page that does not exist, so it is kept as the single-bracket placeholder it is. A [[...]]
+    naming a page the wiki has is left alone."""
+    def fix(m):
+        return m.group(0) if exists(m.group(1).split('|')[-1].strip()) else '[' + m.group(1) + ']'
+    return WIKILINK.sub(fix, md)
 
 
 class Renderer(HTMLParser):
@@ -383,7 +398,9 @@ def generate():
         out[wiki_file('Template: ' + e[1])] = page(e)
     out['Templates.md'] = index_page()
     out['_Sidebar.md'] = sidebar()
-    return out
+    # the sidebar lists real pages by name, so a missing one there is a mistake to see, not a placeholder to soften
+    exists = lambda title: wiki_file(title) in out or os.path.exists(os.path.join(WIKI, wiki_file(title)))
+    return {name: text if name == '_Sidebar.md' else unlink_placeholders(text, exists) for name, text in out.items()}
 
 
 def main(argv):
