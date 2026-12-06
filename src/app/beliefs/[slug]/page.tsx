@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { fetchBeliefBySlug, computeBeliefScores } from '@/features/belief-analysis/data/fetch-belief'
@@ -71,6 +72,16 @@ function LabelList({ labels, slugs }: { labels: string[]; slugs: Map<string, str
       ))}
     </>
   )
+}
+
+export async function generateMetadata({ params }: BeliefPageProps): Promise<Metadata> {
+  const { slug } = await params
+  const b = await prisma.belief.findUnique({ where: { slug: decodeURIComponent(slug) }, select: { statement: true } })
+  if (!b) return { title: 'Belief not found — Idea Stock Exchange' }
+  return {
+    title: `${b.statement} — Idea Stock Exchange`,
+    description: `Reasons to agree and disagree with "${b.statement}", each scored by the argument beneath it.`,
+  }
 }
 
 export default async function BeliefAnalysisPage({ params }: BeliefPageProps) {

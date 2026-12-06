@@ -1,4 +1,10 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
+
+export const metadata: Metadata = {
+  title: 'Why We Need the Best Pro/Con Media for Every Belief — Idea Stock Exchange',
+  description: 'Why every belief page should list the strongest books, films and articles on each side.',
+}
 
 export default function WhyProConMediaPage() {
   return (

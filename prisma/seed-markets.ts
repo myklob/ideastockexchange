@@ -3,7 +3,10 @@
  * porting the old static demo list (src/lib/markets/contracts.ts) onto live
  * LMSR markets with future resolution epochs. Also seeds one of each
  * formerly-deferred contract type: an ALGORITHM_DELTA meta-market and a
- * PLATFORM_FAILURE short. Idempotent per (belief, type, epoch, threshold).
+ * PLATFORM_FAILURE short. Idempotent: a featured market is skipped while an
+ * OPEN contract with the same belief, type, threshold and direction exists for
+ * any epoch. The epochs move with the calendar, so keying on them made every
+ * run in a new month seed the whole set again.
  */
 
 import { prisma } from '../src/lib/prisma'
@@ -43,7 +46,7 @@ async function main() {
         contractType: 'SCORE',
         thresholdValue: featured.threshold,
         direction: featured.direction,
-        resolutionEpoch,
+        status: 'OPEN',
       },
     })
     if (existing) continue
@@ -69,7 +72,7 @@ async function main() {
     'Universal Basic Income should be implemented in developed nations',
   )
   const meta = await prisma.marketContract.findFirst({
-    where: { contractType: 'ALGORITHM_DELTA', beliefId: ubi.id, resolutionEpoch: quarter },
+    where: { contractType: 'ALGORITHM_DELTA', beliefId: ubi.id, status: 'OPEN' },
   })
   if (!meta) {
     await prisma.marketContract.create({
@@ -86,7 +89,7 @@ async function main() {
 
   // Shorting the platform: YES iff the snapshot job misses its 72h grace window.
   const short = await prisma.marketContract.findFirst({
-    where: { contractType: 'PLATFORM_FAILURE', resolutionEpoch: near },
+    where: { contractType: 'PLATFORM_FAILURE', status: 'OPEN' },
   })
   if (!short) {
     await prisma.marketContract.create({

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 /**
  * Linkage Page — scores one linkage: whether X (an argument or piece of
  * evidence) supports or weakens Y (the claim it was placed under). Never
@@ -376,6 +377,22 @@ const FAILURE_MODE_PATTERNS = [
 ]
 
 // ─── Page ──────────────────────────────────────────────────────────────────
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { id } = await params
+  const argumentId = Number(id)
+  const a = Number.isInteger(argumentId)
+    ? await prisma.argument.findUnique({
+        where: { id: argumentId },
+        select: { belief: { select: { statement: true } }, parentBelief: { select: { statement: true } } },
+      })
+    : null
+  if (!a) return { title: 'Argument not found — Idea Stock Exchange' }
+  return {
+    title: `Linkage: ${a.belief.statement} → ${a.parentBelief.statement} — Idea Stock Exchange`,
+    description: `Whether "${a.belief.statement}" bears on "${a.parentBelief.statement}", argued as its own debate.`,
+  }
+}
 
 export default async function LinkagePage({ params }: PageProps) {
   const { id } = await params

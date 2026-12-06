@@ -3,6 +3,7 @@ import type { SimilarBeliefItem } from '../types'
 import SectionHeading from './SectionHeading'
 import { formatScore, pairBySide, rankByScore, TABLE_TOP_LIMIT } from '../lib/ranking'
 import ExpandableRows from './ExpandableRows'
+import { MERGE_THRESHOLD } from '@/core/scoring/equivalence-bands'
 
 interface SimilarBeliefsSectionProps {
   similarTo: SimilarBeliefItem[]
@@ -20,8 +21,8 @@ function equivalency(item: SimilarBeliefItem | null): number | null {
   return item.equivalencyScore
 }
 
-/** Same-strength paraphrases (equivalency near 100%) go in prose, not the table. */
-const PARAPHRASE_THRESHOLD = 0.95
+/** Same-strength paraphrases (the merge band, 0.90 or more) go in prose, not the table. */
+const PARAPHRASE_THRESHOLD = MERGE_THRESHOLD
 
 export default function SimilarBeliefsSection({ similarTo, similarFrom, currentBeliefId }: SimilarBeliefsSectionProps) {
   const allSimilar = [...similarTo, ...similarFrom]

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import {
   fetchAllMedia,
@@ -23,6 +24,11 @@ function signedScoreColor(score: number): string {
   if (score >= 0.2) return 'text-green-700'
   if (score > -0.2) return 'text-orange-600'
   return 'text-red-700'
+}
+
+export const metadata: Metadata = {
+  title: 'Media Index — Idea Stock Exchange',
+  description: 'Books, films and songs ranked by how well their claims hold up.',
 }
 
 export default async function MediaIndexPage() {

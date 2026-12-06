@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { prisma } from '@/lib/prisma'
 
@@ -41,6 +42,11 @@ function getScoreLabel(score: number): string {
 }
 
 export const dynamic = 'force-dynamic'
+
+export const metadata: Metadata = {
+  title: 'Completed Evidence Analyses — Idea Stock Exchange',
+  description: 'Books and long works analysed claim by claim.',
+}
 
 export default async function BooksPage() {
   const books = await getBooks()

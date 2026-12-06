@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { getSchilchtBelief } from '@/features/epistemology/data/schlicht-data'
@@ -5,6 +6,13 @@ import ProtocolDashboard from '@/features/epistemology/components/ProtocolDashbo
 
 interface ProtocolPageProps {
   params: Promise<{ id: string }>
+}
+
+export async function generateMetadata({ params }: ProtocolPageProps): Promise<Metadata> {
+  const { id } = await params
+  const belief = getSchilchtBelief(id)
+  if (!belief) return { title: 'Belief not found — Idea Stock Exchange' }
+  return { title: `${belief.statement} — Schlicht Protocol — Idea Stock Exchange` }
 }
 
 export default async function ProtocolPage({ params }: ProtocolPageProps) {

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 /**
  * Score Provenance Page — the derivation of one argument edge's Impact,
  * factor by factor. Every Impact value on a belief page links here.
@@ -33,6 +34,22 @@ const TDC = 'border border-gray-300 px-3 py-2 align-top text-center font-mono te
 function fmt(v: number | null | undefined, digits = 2): string {
   if (v == null) return ''
   return v.toFixed(digits)
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { id } = await params
+  const argumentId = Number(id)
+  const a = Number.isInteger(argumentId)
+    ? await prisma.argument.findUnique({
+        where: { id: argumentId },
+        select: { belief: { select: { statement: true } }, parentBelief: { select: { statement: true } } },
+      })
+    : null
+  if (!a) return { title: 'Argument not found — Idea Stock Exchange' }
+  return {
+    title: `Impact: ${a.belief.statement} → ${a.parentBelief.statement} — Idea Stock Exchange`,
+    description: `How much "${a.belief.statement}" moves "${a.parentBelief.statement}", derived factor by factor.`,
+  }
 }
 
 export default async function ArgumentScorePage({ params }: PageProps) {

@@ -1,5 +1,11 @@
+import type { Metadata } from 'next'
 import Link from 'next/link';
 import { exampleLaws } from '@/features/legal-framework/data/example-laws';
+
+export const metadata: Metadata = {
+  title: 'Idea Stock Exchange: the architecture of reason',
+  description: 'One page per belief, with every reason to agree and disagree ranked by the arguments and evidence beneath it.',
+}
 
 export default function Home() {
   return (

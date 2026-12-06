@@ -16,6 +16,9 @@ on:
       - 'prisma/**'
       - 'scripts/**'
       - 'examples/ise-zoning/**'
+      # A deliberate rule change on the static site rewrites these files; the settlement engine's port
+      # (src/lib/markets/page-engine.ts) is tested against them and has to follow.
+      - 'tools/static-site/conformance/**'
       - 'package.json'
       - 'package-lock.json'
       - 'tsconfig.json'

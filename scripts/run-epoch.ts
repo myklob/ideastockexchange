@@ -25,6 +25,7 @@ async function main() {
   console.log(`Running epoch ${epoch}...`)
   const summary = await runEpoch(epoch)
   console.log(`  Snapshots: ${summary.snapshotsCreated} created, ${summary.snapshotsExisting} already existed`)
+  for (const r of summary.snapshotsRefused) console.log(`  No snapshot for page ${r.pageKey}: ${r.reason}`)
   console.log(`  Contracts settled: ${summary.contractsSettled}`)
   console.log(`  Payouts: $${summary.payoutsTotal.toFixed(2)}`)
   console.log(`  Manipulation flags: ${summary.flagsCreated}`)

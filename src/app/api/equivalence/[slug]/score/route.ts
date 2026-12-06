@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 
 import { requireOperatorSecret } from '@/lib/public-guard'
+import { equivalenceBand } from '@/core/scoring/equivalence-bands'
 /**
  * Compute the final equivalence score from stored component scores.
  *
@@ -45,16 +46,7 @@ function computeEquivalenceScore(analysis: {
 
   const finalEquivalenceScore = Math.max(0, Math.min(1, raw))
 
-  let verdict: string
-  if (finalEquivalenceScore >= 0.90) {
-    verdict = 'merge'
-  } else if (finalEquivalenceScore >= 0.75) {
-    verdict = 'merge_with_note'
-  } else if (finalEquivalenceScore >= 0.50) {
-    verdict = 'link'
-  } else {
-    verdict = 'separate'
-  }
+  const verdict: string = equivalenceBand(finalEquivalenceScore).verdict
 
   return { overlapScore, finalEquivalenceScore, verdict }
 }

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import type { EquivalenceRelationship } from '@/core/scoring/equivalence-bands'
 
 // ─── Types ─────────────────────────────────────────────────────────────────
 
@@ -10,7 +11,7 @@ interface EquivalencyResult {
   equivalencyScore: number
   mechanicalSimilarity: number
   isMechanicalEquivalent: boolean
-  relationship: 'identical' | 'near-identical' | 'overlapping' | 'related' | 'distinct'
+  relationship: EquivalenceRelationship
   recommendation: string
   layersUsed: string[]
 }
@@ -26,13 +27,13 @@ const RELATIONSHIP_CONFIG: Record<
   { label: string; bar: string; badge: string; text: string }
 > = {
   identical: {
-    label: 'Identical',
+    label: 'Merge candidate',
     bar: 'bg-emerald-500',
     badge: 'bg-emerald-100 text-emerald-800 border-emerald-300',
     text: 'text-emerald-700',
   },
   'near-identical': {
-    label: 'Near-Identical',
+    label: 'Merge with a note',
     bar: 'bg-blue-500',
     badge: 'bg-blue-100 text-blue-800 border-blue-300',
     text: 'text-blue-700',
@@ -42,12 +43,6 @@ const RELATIONSHIP_CONFIG: Record<
     bar: 'bg-yellow-500',
     badge: 'bg-yellow-100 text-yellow-800 border-yellow-300',
     text: 'text-yellow-700',
-  },
-  related: {
-    label: 'Related',
-    bar: 'bg-orange-400',
-    badge: 'bg-orange-100 text-orange-800 border-orange-300',
-    text: 'text-orange-700',
   },
   distinct: {
     label: 'Distinct',
