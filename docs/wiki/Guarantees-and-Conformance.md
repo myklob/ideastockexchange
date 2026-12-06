@@ -98,7 +98,7 @@ Both files are published beside the site, so a port can run the contract without
 
 ## The other gates
 
-Four commands stand between a bad change and the live site, and `test_gates.py` breaks the thing each gate is for to check the gate says so usefully (README, "The gates"): `sync_content.py --check` (the workbook and the CSVs agree, printing the row, the column and both versions), `integrity.py content` (no circular argument, naming the loop), `conformance.py --check` (printing the number it expected), and the internal link count the render prints (naming the link it could not resolve). `check_assertions.py` then fails the build if any assertion in the suite never ran, because "a check that can only pass is not a check."
+Four commands stand between a bad change and the live site, and `test_gates.py` breaks the thing each gate is for to check the gate says so usefully (README, "The gates"): `sync_content.py --check` (the workbook and the CSVs agree, printing the row, the column and both versions), `integrity.py content` (no circular argument, naming the loop), `conformance.py --check` (printing the number it expected), and the internal link count the render prints (naming the link it could not resolve). `check_assertions.py` fails its own workflow (`assertions.yml`, on every change to a test and nightly) if any assertion in the suite never ran, because "a check that can only pass is not a check."
 
 ## Other contracts in the repository
 

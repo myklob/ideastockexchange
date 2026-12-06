@@ -9,7 +9,7 @@ every table on every page). Nothing typed in it is a score. Everything else here
     python3 export_db.py  ISE_Data_Entry.xlsx db/      schema.sql, data.sql, a loaded ise.sqlite, JSON and XML
     python3 conformance.py                             check the engine against the expected numbers
     python3 check_assertions.py                        which assertions in the suite never ran
-    python3 -m unittest discover -p 'test_*.py'        the whole suite; CI runs this before it publishes anything
+    python3 run_tests.py                               the whole suite, every module at once; CI runs this before it publishes anything
     python3 build_example.py ISE_Data_Entry.xlsx       the formatted Excel workbook (LibreOffice for the recalc step)
 
 ## The rules
@@ -117,7 +117,8 @@ discount and is meant to be.
                          prints (EVS, kind of dispute, costs and benefits, structural checks), the wiki rules the
                          engine does not run, and what the tool cannot do; every count on it is read from the build
     conformance.py       the cross-implementation contract: conformance/corpus.json and conformance/expected.json
-    check_assertions.py  which assertions in the suite never ran; CI fails if any of them does not
+    check_assertions.py  which assertions in the suite never ran; its own workflow fails if any of them does not
+    run_tests.py         the whole suite in parallel (one process per module, per class for the two slowest), as CI runs it
     sync_content.py      keeps ISE_Data_Entry.xlsx and content/*.csv in step; --check runs in CI
     contribute.js        the browser side of taking part: the duplicate check as a reader types, and the prefilled issue URLs
     intake.py            the GitHub Action side: parses a submitted issue form, re-checks for duplicates, records a vote or opens a PR
@@ -548,7 +549,9 @@ failed two tests, which is how a mutation sweep run against copies scored a mean
 It says how many tests passed. It does not say how much was checked, and the difference is not academic here.
 An assertion inside a loop over a collection that turns out to be empty, or in a branch this corpus never
 reaches, reads in the file exactly like one that can fail and verifies nothing. `check_assertions.py` runs the
-suite under a line tracer and fails the build if any assertion did not execute. CI runs it before publishing.
+suite under a line tracer and fails if any assertion did not execute. It takes close to an hour on CI, which
+made it most of every publish, so it runs in its own workflow (`assertions.yml`): on every push to master that
+changes a test or the checker, nightly, and on demand. A red run there means a test stopped checking what it says.
 
 Two were live the first time it ran, and both were in checks written to catch real defects. The sensitivity
 suite asserted that no input is ever reported as flipping a page whose range does not straddle the line; every

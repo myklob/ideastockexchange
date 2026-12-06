@@ -56,7 +56,7 @@ python3 render_site.py content/ site/                 the site; prints "broken i
 python3 render_site.py content/ site/ --complete-only the gated site (complete beliefs only)
 python3 integrity.py content/                         refuses a circular argument and names the loop
 python3 conformance.py --check                        the engine against the contract numbers (--print shows them, --write regenerates them)
-python3 -m unittest discover -p 'test_*.py'           the whole suite
+python3 run_tests.py                                  the whole suite, every module at once
 python3 check_assertions.py                           which assertions in the suite never ran
 ```
 
@@ -64,7 +64,7 @@ The only dependency is `openpyxl` (`requirements.txt`). A full build of the curr
 
 Four lessons the maintainers recorded in CLAUDE.md ("Running agent work on the static site"), each learned when something broke:
 
-- The full suite takes about 20 minutes run one module after another (`test_similarity` and `test_render` are most of it); run the modules in parallel. `check_assertions.py` traces the whole suite under a line tracer, "about four times a plain run" (`check_assertions.py:16`), so run it in the background.
+- The full suite takes about 20 minutes run one module after another (`test_similarity` and `test_render` are most of it). `run_tests.py` runs every module at once, and the two slowest one class per process, so it takes as long as its slowest piece: about 8 minutes on a four-core machine. `check_assertions.py` traces the whole suite under a line tracer, "about four times a plain run" (`check_assertions.py:16`), so run it in the background.
 - The tests read the live tables, which only grow. Never pin a page count or a similarity score to two decimals; assert a floor or a band.
 - Match rendered HTML by tag and attribute, never by a literal opening tag: `ths()` adds `scope="col"` and folding adds an `id`, so a test looking for a bare `<th>` stops checking anything without failing.
 - A loop that checks rows should end by asserting it found some. `check_assertions.py` catches an assertion that never runs, not one that runs and cannot fail.
@@ -77,18 +77,20 @@ A rule change is deliberate: change the engine, run `python3 conformance.py --wr
 
 | Step | Command | Line |
 |---|---|---|
-| Fail if Pages still deploys from a branch | `gh api repos/.../pages` | `pages.yml:36-46` |
-| The workbook and the CSVs agree | `sync_content.py --check` | `pages.yml:48-51` |
-| No circular argument | `integrity.py tools/static-site/content` | `pages.yml:52-55` |
-| The whole test suite | `unittest discover ... -v` | `pages.yml:56-57` |
-| The page templates are current | `tools/check_templates.py` | `pages.yml:58-61` |
-| The wiki copies of the templates match | `tools/wiki_templates.py --check` | `pages.yml:62-63` |
-| Every assertion in the suite ran | `check_assertions.py` | `pages.yml:64-68` |
-| The engine matches the contract, printed in the log | `conformance.py --print --check` | `pages.yml:69-72` |
-| Render, refuse any broken internal link, copy the root `index.html` | `render_site.py ... _site/beliefs`, `grep -q 'broken internal links: 0'` | `pages.yml:73-78` |
-| Deploy to GitHub Pages | `actions/deploy-pages` | `pages.yml:83-93` |
+| Fail if Pages still deploys from a branch | `gh api repos/.../pages` | `pages.yml:43-53` |
+| The workbook and the CSVs agree | `sync_content.py --check` | `pages.yml:55-58` |
+| No circular argument | `integrity.py tools/static-site/content` | `pages.yml:59-62` |
+| The whole test suite, every module at once | `run_tests.py` | `pages.yml:63-66` |
+| The page templates are current | `tools/check_templates.py` | `pages.yml:67-70` |
+| The wiki copies of the templates match | `tools/wiki_templates.py --check` | `pages.yml:71-72` |
+| The engine matches the contract, printed in the log | `conformance.py --print --check` | `pages.yml:73-76` |
+| Render, refuse any broken internal link, copy the root `index.html` | `render_site.py ... _site/beliefs`, `grep -q 'broken internal links: 0'` | `pages.yml:77-82` |
+| Every link on the front page reaches the site | `tools/check_front_page.py _site` | `pages.yml:83-86` |
+| Deploy to GitHub Pages | `actions/deploy-pages` | `pages.yml:91-101` |
 
-**`check.yml`, "Check a pull request"** runs the same gates on a pull request without deploying, minus the Pages check and `check_assertions.py` (`check.yml:35-50`). It runs when a pull request touches `tools/static-site/`, `templates/`, either template tool or `docs/wiki/` (`check.yml:6-14`). A reader's contribution arrives as a pull request opened by intake, and the owner's rule is to merge it when these checks pass (`check.yml:3-5`).
+**`check.yml`, "Check a pull request"** runs the same gates on a pull request without deploying, minus the Pages check (`check.yml:35-50`).
+
+**`assertions.yml`, "Check every assertion runs"** runs `check_assertions.py`, which fails if any assertion in the suite never executed. It took 55 to 85 minutes of every publish, so a merge usually landed before a publish finished and the live site fell hours behind master; it now runs on every push to `master` that changes a test or the checker, nightly, and on demand, and a red run there means a test stopped checking what it says. It runs when a pull request touches `tools/static-site/`, `templates/`, either template tool or `docs/wiki/` (`check.yml:6-14`). A reader's contribution arrives as a pull request opened by intake, and the owner's rule is to merge it when these checks pass (`check.yml:3-5`).
 
 **`intake.yml`** reads each issue opened from a form on the site and records a vote or opens a pull request ([[Taking Part]]). It needs `actions: write` so that a vote pushed to `master` can start the publish workflow; a push made with the workflow's own token starts no run on its own (`intake.yml:12-13`).
 
