@@ -208,7 +208,14 @@ anything, a row's position always traces to its score.
 ### Presentation conventions (Rule 8 corollary)
 
 - **Spell words out.** No abbreviated column headers ("Linkage" and "Importance",
-  never "Link" / "Imp") and no cryptic placeholder tokens.
+  never "Link" / "Imp") and no cryptic placeholder tokens. One exception, for the
+  factor line: where a row's factors ride on a line under the claim instead of in
+  columns (the published static site, December 2026), they may shrink to their
+  initials (T, C, L, I, U) only where two tables share a screen that has a pointer,
+  each initial carrying its word as hover text, with the word still on the page for a
+  screen reader and printed in full on a touch screen. Six columns of numbers beside a
+  half-width claim wrapped a thirty-word reason to eight lines and left every number
+  cell mostly empty; the line keeps every factor and gives the claim the width.
 - **Underscored [Bracketed_Tokens]** in the wiki template are machine-replaceable
   substitution slots: keep the underscores so a script can find them, but keep
   every word readable.
@@ -291,7 +298,11 @@ feed it. Renders nothing when no open contract exists.
    (Rule 4). Each argument cell is the claim (a
    complete atomic proposition), the single most famous supporting quote inline
    (italic, small), then the submitter as `~Name`; community-confirmed fallacy
-   claims render an inline note naming the factor they dent (Rule 4). **Every score
+   claims render an inline note naming the factor they dent (Rule 4). The published
+   static site prints the same factors as a line under each argument rather than as
+   columns: `Truth / Confidence / Linkage / Importance / Uniqueness`, in the order the
+   rule multiplies them, then the row's Score at the end of the line (the Rule 8
+   corollary says when they may shrink to initials). **Every score
    cell is a doorway** (a blank cell is never a link, per Rule 6): Score opens the
    child belief's own page, Linkage opens the edge's linkage debate, Importance
    opens the importance sub-belief when one sources it, and Impact opens the
@@ -372,10 +383,11 @@ feed it. Renders nothing when no open contract exists.
    **Standing is software only.** The published static site has no verification
    lifecycle in its tables, so every row there is the Unrecorded case and counts in
    full; its ledger prints no Standing column rather than a column that reads
-   Unrecorded on every row, and its columns are `Finding / Bears on / Starts at / Truth /
-   Confidence / Linkage / Importance / Uniqueness / Score / EVS`, every factor of the row
-   rule shown so the row can be multiplied out. Testable Predictions carries the same
-   factor columns, Uniqueness included.
+   Unrecorded on every row. Under each finding a Bears on line names its target, then it
+   carries the factor line `Starts at / Truth / Confidence / Linkage / Importance /
+   Uniqueness`, with `Score` and `EVS` at its end, every factor of the row rule shown so
+   the row can be multiplied out. Testable Predictions carries the same factor line,
+   Uniqueness included, ending in Contribution and At Stake.
 3. **Objective Criteria** (`Criterion / Score / Validity / Reliability / Linkage / Importance /
    Latest Reading`, with how it is measured, the Reading That Would Strengthen and the Reading That
    Would Weaken printed under the criterion), each criterion is itself a belief with its own page,
@@ -604,7 +616,7 @@ Before outputting any ISE belief page, verify:
 - [ ] What Would Change the Answer follows Decision Leverage when anything sits beneath the page (template; the React page waits on an engine), ranked by Move, with the not-shown and sweep-depth line
 - [ ] Argument cells are complete atomic propositions with the famous quote inline and `~Name` submitter, no citations, percentages, or study names; confirmed fallacies noted inline
 - [ ] Argument Trees and Evidence Ledger each render as a single two-sided table with Pro/Con (or Supporting/Weakening) halves
-- [ ] Column headers are spelled out (Linkage, Importance, Confidence, Uniqueness, Standing, Source type), no abbreviations
+- [ ] Column headers are spelled out (Linkage, Importance, Confidence, Uniqueness, Standing, Source type), no abbreviations; a factor line shrinks to initials only where each carries its word as hover text and for screen readers
 - [ ] All evidence lives in the Evidence Ledger as Finding (Producer, Year) with one of the eighteen Source types named and a Bears On target (an argument's opening words or "this belief")
 - [ ] Every evidence row shows its Standing, and the retraction-exposure line appears whenever points are at risk
 - [ ] Every table sorts by its rank key descending (Impact / Expected Value / Gap / Equiv / Score), unscored rows sink to the bottom, and the software shows the top five rows

@@ -1952,9 +1952,10 @@ class TestNoTableIsWiderThanWhatHoldsIt(unittest.TestCase):
         every two-sided section on the site stacked on every screen, and nothing failed, because a grid that never
         forms a second column is still a valid grid.
 
-        The floor is the other half of the same number. Measured in a browser over every page, the eight-column
-        reasons table cannot be laid out narrower than 534 pixels, so a side offered less than that scrolls
-        sideways, which is the fault the 720 was written to stop."""
+        The floor is the other half of the same number. The factors used to be six columns, and that table could
+        not be laid out narrower than 534 pixels. They now ride on a line under each row, so the floor is what the
+        widest of those lines needs to stay on one line in letters beside its rank: measured in a browser over the
+        longest pages, 346 pixels for a reason and 450 for a prediction, whose line also carries At stake."""
         import render_site as RS
         side = re.search(r'\.sides\{display:grid;grid-template-columns:repeat\(auto-fit,minmax\(min\(100%,(\d+)px\),1fr\)\);gap:(\d+)px\}', RS.CSS)
         page = re.search(r'\nmain\{max-width:(\d+)px;[^}]*padding-inline:(\d+)px\}', RS.CSS)
@@ -1962,7 +1963,7 @@ class TestNoTableIsWiderThanWhatHoldsIt(unittest.TestCase):
         each, gap = int(side.group(1)), int(side.group(2))
         room = int(page.group(1)) - 2 * int(page.group(2))
         self.assertLessEqual(2 * each + gap, room, f'two sides need {2 * each + gap}px and a page holds {room}px, so they can never sit side by side')
-        self.assertGreaterEqual(each, 534, f'a side may be as narrow as {each}px, and the reasons table needs 534')
+        self.assertGreaterEqual(each, 450, f'a side may be as narrow as {each}px, and a prediction\'s factor line needs 450')
 
     def test_the_reasons_to_agree_come_first_so_they_sit_on_the_left(self):
         """A grid lays its children out in the order they are written, so the left column is whichever side the
@@ -2068,8 +2069,10 @@ class TestTheBeliefPageFollowsTheTemplate(unittest.TestCase):
         seen = 0
         for pid, h in self.html.items():
             if isinstance(pid, str) or '<span>Evidence Ledger</span>' not in h: continue
-            self.assertIn('<th scope="col">Bears on</th>', h, f'{self.c.key[pid]}: no Bears on column')
-            seen += 1
+            i = h.find('<span>Evidence Ledger</span>')
+            for row in re.findall(r'<td class="t">(.*?)</td>', h[i:h.find('</section>', i)], re.S):
+                self.assertIn('<div class="src">Bears on: ', row, f'{self.c.key[pid]}: a finding does not say what it bears on')
+                seen += 1
         self.assertGreater(seen, 0)
 
     def test_predictions_and_falsifiability_are_separate_sections(self):
@@ -2186,13 +2189,20 @@ class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
         forms = [f for f in RS.BELIEF_FORMS if f in filled]
         self.assertEqual(forms, sorted(forms, key=lambda f: self.a.find(f'id="add-{f}"')), 'BELIEF_FORMS is not in the page order')
 
-    def test_the_factor_headers_are_spelled_out(self):
-        """Rule 8 corollary: never Link or Imp. The reasons and the predictions both carry the four words."""
-        for title in ('Argument Trees', 'Testable Predictions'):
-            block = self._section(self.a, title)
-            heads = [htmlmod.unescape(re.sub(r'<[^>]+>', '', h)).replace('\xad', '') for h in re.findall(r'<th\b[^>]*class="fold"[^>]*>.*?</th>', block)]
-            self.assertEqual(heads[:4], ['Confidence', 'Linkage', 'Importance', 'Uniqueness'], f'{title}: {heads}')
-            self.assertNotRegex(block, r'<abbr\b[^>]*>(Conf|Link|Imp|Uniq)</abbr>', f'{title} still abbreviates a factor')
+    def test_the_factors_on_a_row_are_spelled_out(self):
+        """Rule 8 corollary: never Link or Imp. The five factors ride on a line under each reason and prediction,
+        in the order the rule multiplies them. Where two tables share a screen with a pointer they shorten to their
+        initials, so each initial carries its word as the text a pointer shows, and the word stays on the page for a
+        screen reader and for a touch screen, which has nothing to point with."""
+        import render_site as RS
+        for title, ends in (('Argument Trees', ['Score']), ('Testable Predictions', ['Contribution', 'At stake'])):
+            lines = re.findall(r'<div class="fx">(.*?)</div>', self._section(self.a, title), re.S)
+            self.assertTrue(lines, f'{title}: no row carries its factor line')
+            for line in lines:
+                self.assertEqual(re.findall(r'<span class="w">([^<]+)</span>', line), [w for _, w in RS.FACTORS] + ends, f'{title}: {line}')
+                keys = re.findall(r'<abbr class="k" title="([^"]+)" aria-hidden="true">([^<]+)</abbr>', line)
+                self.assertEqual(keys, [(w, k) for k, w in RS.FACTORS], f'{title}: an initial does not carry its word: {keys}')
+            self.assertNotRegex(self._section(self.a, title), r'<abbr\b[^>]*>(Conf|Link|Imp|Uniq)</abbr>', f'{title} still abbreviates a factor')
 
     def test_the_how_to_read_box_follows_the_numbers(self):
         block = self._section(self.a, 'What the numbers are made of')
@@ -2212,7 +2222,8 @@ class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
         for h in (self.a, self.b):
             self.assertIn('No criterion that fails', self._section(h, 'Structural Checks'))
         self.assertIn('A criterion that looks relevant and fails', self._section(self.b, 'What this page needs right now'))
-        self.assertIn('id="criteria"', open(os.path.join(self.out, 'method.html')).read())
+        with open(os.path.join(self.out, 'method.html'), encoding='utf-8') as fh:
+            self.assertIn('id="criteria"', fh.read())
         self.assertIn('href="../method.html#criteria"', self._section(self.a, 'Objective Criteria'))
 
     def test_the_not_filled_in_list_is_never_folded(self):
@@ -2966,7 +2977,23 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
         i = h.find(f'<span>{section}</span>')
         if i < 0: return []
         block = h[i:h.find('</section>', i)]
-        return re.findall(r'<table\b[^>]*class="scored(?: pred)?"[^>]*>.*?</table>', block, re.S)
+        return re.findall(r'<table\b[^>]*class="scored(?: flat)?(?: pred)?"[^>]*>.*?</table>', block, re.S)
+
+    @staticmethod
+    def _facts(line):
+        """A row's factor line as {word: number}: Truth, Confidence, Linkage, Importance, Uniqueness, then the
+        score and whatever the table adds (Starts at, EVS, At stake)."""
+        line = re.sub(r'<abbr class="k"[^>]*>[^<]*</abbr>', '', line)
+        out = {}
+        for part in line.split('<span class="f">')[1:]:
+            text = htmlmod.unescape(re.sub(r'<[^>]+>', '', part)).strip()
+            word, _, value = text.rpartition(' ')
+            try: out[word] = float(value.replace('+', ''))
+            except ValueError: pass
+        return out
+
+    def _scores(self, table):
+        return [self._num(x) for x in re.findall(r'<b class="sc">([^<]+)</b>', table)]
 
     def _column(self, table, name):
         heads = [htmlmod.unescape(re.sub(r'<[^>]+>', '', x)).replace('\xad', '').strip() for x in re.findall(r'<th[^>]*>(.*?)</th>', table, re.S)]
@@ -2985,16 +3012,17 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
         rows = [dict(score=-0.0, sign=-1), dict(score=-0.25, sign=-1), dict(score=-0.13, sign=-1)]
         self.assertEqual(RS.side_order(rows), [1, 2, 0])
         self.assertEqual(RS.side_order([dict(score=0.1, sign=1), dict(score=0.3, sign=1)]), [1, 0])
-        checked = 0
+        checked = rows = 0
         for b in self.beliefs:
             for sec in ('Argument Trees', 'Evidence Ledger'):
                 tables = self._side_tables(self.html[b], sec)
                 if len(tables) < 2: continue
                 for t, sign in ((tables[0], 1), (tables[1], -1)):
-                    col = [v for v in (self._column(t, 'Score') or []) if v is not None]
+                    col = [v for v in self._scores(t) if v is not None]
                     self.assertEqual(col, sorted(col, key=lambda v: -sign * v), f'{self.c.key[b]} {sec}: a side is not strongest first: {col}')
-                    checked += 1
+                    checked += 1; rows += len(col)
         self.assertGreater(checked, 0)
+        self.assertGreater(rows, checked, 'the sides were found but no score was read off their rows')
 
     def test_costs_and_benefits_rank_by_expected_value_with_unpriced_rows_last(self):
         checked = 0
@@ -3008,17 +3036,50 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
                 checked += 1
         self.assertGreater(checked, 0)
 
-    def test_every_factor_of_the_row_rule_is_a_column(self):
+    def test_every_factor_of_the_row_rule_is_on_the_row(self):
         """The evidence and prediction scores multiply by uniqueness, so a reader who cannot see it cannot check
         the row."""
-        ev = pr = 0
+        import render_site as RS
+        seen = {}
         for b in self.beliefs:
-            for t in self._side_tables(self.html[b], 'Evidence Ledger'):
-                self.assertIn('<th scope="col">Uniqueness</th>', t, f'{self.c.key[b]}: the ledger has no Uniqueness column'); ev += 1
-            for t in self._side_tables(self.html[b], 'Testable Predictions'):
-                heads = [htmlmod.unescape(re.sub(r'<[^>]+>', '', x)).replace('\xad', '') for x in re.findall(r'<th\b[^>]*>(.*?)</th>', t, re.S)]
-                self.assertIn('Uniqueness', heads, f'{self.c.key[b]}: predictions have no Uniqueness column'); pr += 1
-        self.assertGreater(ev, 0); self.assertGreater(pr, 0)
+            for sec in ('Argument Trees', 'Evidence Ledger', 'Testable Predictions'):
+                for t in self._side_tables(self.html[b], sec):
+                    for row in re.findall(r'<td class="t">(.*?)</td>', t, re.S):
+                        if 'class="empty"' in row: continue
+                        facts = self._facts(re.search(r'<div class="fx">(.*?)</div>', row, re.S).group(1))
+                        for _, word in RS.FACTORS: self.assertIn(word, facts, f'{self.c.key[b]} {sec}: a row does not show its {word}')
+                        seen[sec] = seen.get(sec, 0) + 1
+        for sec in ('Argument Trees', 'Evidence Ledger', 'Testable Predictions'): self.assertGreater(seen.get(sec, 0), 0, f'no row of {sec} was read')
+
+    def test_every_row_multiplies_out_to_the_score_it_prints(self):
+        """The point of printing every factor is that a reader can multiply a row out and get its score. Each
+        factor is printed to two places, so the check takes every factor at both ends of its rounding and asks
+        whether the score printed lies between the least and the most the row could come to. A finding filed under
+        one of this page's reasons is scored on that reason's page, where its side can be the other way round, so
+        for those only the size is checked; a row listed twice is counted once and prints 0, so it is left out."""
+        from itertools import product
+        rows = 0
+        for pid, h in self.html.items():
+            if isinstance(pid, str) or self.c.kind(pid) not in ('belief', 'claim'): continue
+            for sec in ('Argument Trees', 'Evidence Ledger', 'Testable Predictions'):
+                i = h.find(f'<span>{sec}</span>')
+                if i < 0: continue
+                block = h[i:h.find('</section>', i)]
+                against = block.find('<div class="side disagree">')
+                for m in re.finditer(r'<td class="t">(.*?)</td>', block, re.S):
+                    cell = m.group(1)
+                    line = re.search(r'<div class="fx">(.*?)</div>', cell, re.S)
+                    if not line or 'Listed again on this page' in cell: continue
+                    f = self._facts(line.group(1))
+                    got = f.get('Score', f.get('Contribution'))
+                    ends = [(v - 0.005, v + 0.005) for v in (f['Truth'], f['Confidence'], f['Linkage'], f['Importance'], f['Uniqueness'])]
+                    reach = [(2 * t - 1) * k * l * im * u for t, k, l, im, u in product(*ends)]
+                    lo, hi = min(reach), max(reach)
+                    signs = (1, -1) if 'counted there' in cell else ((-1,) if 0 <= against < m.start() else (1,))
+                    fits = any(min(s * lo, s * hi) - 0.005 <= got <= max(s * lo, s * hi) + 0.005 for s in signs)
+                    self.assertTrue(fits, f'{self.c.key[pid]} {sec}: {f} does not multiply out to {got}')
+                    rows += 1
+        self.assertGreater(rows, 1000, 'too few rows were multiplied out for this check to mean anything')
 
     def test_a_page_carries_one_meaning_of_complete(self):
         """A draft says what it still needs on its meta line; the Scoring Engine must not say yes to a second,
