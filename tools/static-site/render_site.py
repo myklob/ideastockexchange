@@ -635,7 +635,7 @@ def evidence_table(H, c, side_rows, specs_rows, bears=None, votes=False):
         # a finding with no source type says so once, in the totals line under the table, and in the title of its
         # Starts at figure; the same sentence under every row was the loudest thing in a draft's ledger
         rests = f'<div class="src">Rests on: {esc(EV.label(sp).split(", starts at")[0])}</div>' if b['grounded'] else ''
-        vl = row_votes(c, d['id'], d, home) if votes and is_page(d.get('id')) else ''
+        vl = row_votes(c, d['id'], d, home, H.pid) if votes and is_page(d.get('id')) else ''
         line = factor_line(H, c, d, r, score_fact(r['score']) + f'<span class="f"><abbr title="{EVS_TITLE}">EVS</abbr> {f2(r["evs"])}</span>', lead=fact('Starts at', p0))
         out.append(f'<tr><td class="rk">{rank}</td><td class="t">{H.rowtext(d)}{rests}{on}{repeat_note(r)}{line}{vl}</td></tr>')
     if not specs_rows: out.append(NOTHING % 'Nothing here yet.')
@@ -1749,7 +1749,7 @@ def render_media(c, pid):
         o.append(f'<table class="scored"><thead><tr>{rk}<th>Belief the work backs</th><th>Bears</th><th>Centrality</th><th>Belief&apos;s truth</th><th>Carried truth</th></tr></thead><tbody>')
         for (u, side, d, cen, ct, w), r in zip(rows, ranks):
             num = '' if tied else f'<td class="rk">{r}</td>'
-            o.append(f'<tr>{num}<td class="t">{H.a(u, c.standalone(u))}{relevance_links(c, pid, u, "Bears on it:")}</td>'
+            o.append(f'<tr>{num}<td class="t">{H.a(u, c.standalone(u))}{relevance_links(c, pid, u)}</td>'
                      f'<td class="{"ag" if side == "supports" else "di"}">{side}</td><td>{H.num(cen, d.get("link"))}</td><td>{H.num(c.truth(u), u)}</td><td class="sc">{sf(ct)}</td></tr>')
         o.append('</tbody></table>')
         acc = work_accuracy(c, pid)
@@ -2168,16 +2168,17 @@ def vote_links(c, pid, words=('Agree', 'Disagree'), lead=None, detail=False,
     return ''.join(out)
 
 
-def relevance_links(c, x, y, lead='Relevant:', detail=False):
+def relevance_links(c, x, y, lead='Relevant:', detail=False, here=None):
     """Thumbs up and down on whether the claim `x` is relevant to the page `y`: one vote per person on the pair,
     kept apart from votes on whether `x` is true. The same pair, with the same counts, is on every row that files
-    `x` under `y` and on the heading of the linkage page that argues it. The hover text names `y`, because it is
-    not always the page being read: a finding in a belief's ledger can be filed under one of its reasons, and a
-    linkage page's heading asks about the conclusion it names."""
+    `x` under `y`, on the heading of the linkage page that argues it and on the work's page when `x` is a work.
+    The hover text says "this page" only when `y` is the page being read (`here`) and names `y` otherwise: a
+    finding in a belief's ledger can be filed under one of its reasons, and a linkage page's heading asks about
+    the conclusion it names."""
     kx, ky = c.key[x], c.key[y]; n = getattr(c, 'relevance', {}).get((kx, ky)) or {'agree': 0, 'disagree': 0}
-    to = clip(strip_period(c.standalone(y)), 70)
+    to = 'this page' if y == here else f'“{clip(strip_period(c.standalone(y)), 70)}”'
     out = ['<span class="votes rel">' + (f'<span class="vl">{esc(lead)}</span> ' if lead else '')]
-    for v, w, t in (('agree', 'yes', f'Yes, it is relevant to “{to}”'), ('disagree', 'no', f'No, it is not relevant to “{to}”')):
+    for v, w, t in (('agree', 'yes', f'Yes, it is relevant to {to}'), ('disagree', 'no', f'No, it is not relevant to {to}')):
         out.append(thumb(vote_url(kx, v, ky, c.standalone(x), c.standalone(y)), v, w, t, n[v]) + ' ')
     if detail and n['agree'] + n['disagree']:
         out.append(f'<a class="vn" href="{esc(votes_search(kx))}" rel="nofollow">who voted</a>')
@@ -2185,19 +2186,19 @@ def relevance_links(c, x, y, lead='Relevant:', detail=False):
     return ''.join(out)
 
 
-def row_votes(c, pid, d, on):
+def row_votes(c, pid, d, on, here=None):
     """A row's thumbs: on whether its claim `pid` is true and, under them, on the row as an argument. The first
     pair is labelled when the others follow it, so each pair says which question it answers."""
-    edge = edge_vote_links(c, d, on)
+    edge = edge_vote_links(c, d, on, on if here is None else here)
     return '<div class="acts">' + vote_links(c, pid, lead='True:' if edge else None) + edge + '</div>'
 
 
-def edge_vote_links(c, d, on=None):
+def edge_vote_links(c, d, on=None, here=None):
     """A reader can vote on an argument as an argument, not only on whether its claim is true: yes or no to
     whether it bears on the page it is filed on (`on`), and, when the row has an importance page, yes or no to
     whether it matters here, which is a vote on that page. No vote moves a score."""
     out = []
-    if on is not None and is_page(d.get('id')) and d['id'] != on: out.append(relevance_links(c, d['id'], on))
+    if on is not None and is_page(d.get('id')) and d['id'] != on: out.append(relevance_links(c, d['id'], on, here=here))
     if is_page(d.get('imp')): out.append(vote_links(c, d['imp'], ('yes', 'no'), 'Matters here:',
                                                     tips=('Yes, it matters here', 'No, it does not matter here')))
     if on is not None and is_page(d.get('id')) and d['id'] != on and d['id'] in c.key:

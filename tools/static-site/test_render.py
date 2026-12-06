@@ -1313,6 +1313,17 @@ class TestTheHomePageIsAWayInAndNotADump(unittest.TestCase):
         self.assertGreater(w.find('<span>Beliefs This Work Carries</span>'), 0, 'the work page does not say which beliefs it carries')
         self.assertLess(w.find('<span>Beliefs This Work Carries</span>'), w.find('<span>Quality Arguments</span>'), 'the work page argues quality before saying what the work bears on')
         self.assertIn('What it shows:', w)
+        seen = 0
+        for p in (q for q in self.corpus.specs if self.corpus.kind(q) == 'media'):
+            with open(os.path.join(self.parent.dir, 'p', self.corpus.href(p))) as fh: wp = fh.read()
+            sec = wp[wp.find('<span>Beliefs This Work Carries</span>'):wp.find('<span>Quality Arguments</span>')]
+            if 'class="votes rel"' not in sec: continue
+            # each row asks whether the work is relevant to the belief on that row, which is not the page being read
+            self.assertIn('<span class="vl">Relevant:</span>', sec)
+            self.assertIn('title="Yes, it is relevant to “', sec)
+            self.assertNotIn('relevant to this page', sec, f'{self.corpus.key[p]}: a vote about a belief says this page')
+            seen += 1
+        self.assertGreater(seen, 0, 'no work page lists a belief it carries, so its vote was not checked')
 
     def test_it_does_not_list_every_page(self):
         """One idea per page. The full list has its own page and a search box; the home page is not it."""
@@ -2474,7 +2485,9 @@ class TestPeopleCanTakePart(unittest.TestCase):
                     ik = self.c.key[d['imp']]
                     self.assertIn(f'page={ik}&amp;vote=agree" rel="nofollow"><span class="sr">yes</span>', h, f'{here}: no vote on whether {k} matters here')
                     imps += 1
-            if rows > before: self.assertIn('<span class="vl">Relevant:</span>', h)
+            if rows > before:
+                self.assertIn('<span class="vl">Relevant:</span>', h)
+                self.assertIn('title="Yes, it is relevant to this page (', h, f'{here}: a row filed here does not say so')
         self.assertGreater(rows, 0)
         self.assertGreater(imps, 0, 'no argument row has an importance page, so that half was not checked')
 
@@ -2522,6 +2535,8 @@ class TestPeopleCanTakePart(unittest.TestCase):
                 x, y = self.c.key[sp['x']], self.c.key[sp['y']]
                 for v, w in (('agree', 'yes'), ('disagree', 'no')):
                     self.assertIn(f'page={x}&amp;vote={v}&amp;on={y}" rel="nofollow"><span class="sr">{w}</span>', h1, f'{key} has no {w} vote on whether {x} bears on {y}')
+                self.assertIn('Is it relevant to that conclusion?', h1)
+                self.assertIn('title="Yes, it is relevant to “', h1, f'{key}: the heading vote does not name the conclusion it is about')
             else:
                 for v in ('agree', 'disagree'):
                     self.assertIn(f'page={key}&amp;vote={v}" rel="nofollow"><span class="sr">{v.capitalize()}</span>', h1, f'{key} ({k}) has no {v} vote on its heading line')
@@ -2743,11 +2758,11 @@ class TestVotesAreShownAndNeverCounted(unittest.TestCase):
         self.assertIn('page=e2&amp;vote=agree&amp;on=r2"', h)
         self.assertNotIn('page=e2&amp;vote=agree&amp;on=a"', h)
         self.assertIn('page=e1&amp;vote=agree&amp;on=a"', h)
-        # the hover says which page the vote is about, since "this page" would name a for e2
-        for k, on in (('e2', 'Trees cost money to water and prune'), ('e1', 'Cities should plant more trees')):
+        # the hover names the page the vote is about when it is not the page being read
+        for k, on in (('e2', '“Trees cost money to water and prune”'), ('e1', 'this page')):
             m = re.search(rf'<a class="vote up" title="([^"]*)" href="[^"]*page={k}&amp;vote=agree&amp;on=', h)
             self.assertTrue(m, f'no relevance thumb for {k}')
-            self.assertTrue(m.group(1).startswith(f'Yes, it is relevant to “{on}” ('), m.group(1))
+            self.assertTrue(m.group(1).startswith(f'Yes, it is relevant to {on} ('), m.group(1))
 
     def test_a_row_shows_where_its_source_is_and_who_added_it(self):
         """The address and the day it was checked sit under the finding in the Evidence Ledger, with who added
