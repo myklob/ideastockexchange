@@ -5671,6 +5671,8 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
         json.dump(outline_spec(c.prov.get('rev')), fh, indent=1, ensure_ascii=False)
     # the play-money ledger as it was read, so the investing and betting pages can be recomputed from it
     MARKET.write(os.path.join(outdir, 'data'), c.stakes)
+    with open(os.path.join(outdir, 'data', 'accounts.json'), 'w', encoding='utf-8') as fh:
+        json.dump(MARKET.as_json(book_of(c), c.prov.get('rev'), c.prov.get('date')), fh, indent=1, ensure_ascii=False)
     js = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'contribute.js')
     if os.path.exists(js): shutil.copy(js, os.path.join(outdir, 'contribute.js'))
     # the two tables plus constants, in every export shape: JSON, XML, SQL schema and SQL data

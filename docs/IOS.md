@@ -122,7 +122,7 @@ If none of those bite, stay on the wrapper. The two-codebase tax of going fully 
 - `ios/Sources/App/` — `@main` entry, root TabView with four tabs: **Browse** (native), **Portfolio**, **Top 10**, **Web** (WKWebView).
 - `ios/Sources/Web/WebViewScreen.swift` — `UIViewRepresentable` over `WKWebView`. Reads `ISEWebURL` from `Info.plist`.
 - `ios/Sources/Native/` — native Browse: list of beliefs, detail view that splits arguments into "Reasons to Agree" / "Reasons to Disagree" with each argument's impact / linkage / importance scores, plus cost-benefit and impact cards and Buy / Short trade buttons.
-- `ios/Sources/Game/` — on-device trading game: `Portfolio` model, `PortfolioStore` (UserDefaults-backed), seed-trader leaderboard, `TradeSheet` modal, and the Portfolio + Top 10 tab views. Mirrors `android/.../ui/portfolio` and `android/.../ui/leaderboard`.
+- `ios/Sources/Game/` — on-device trading game: `Portfolio` model, `PortfolioStore` (UserDefaults-backed), seed-trader leaderboard, `TradeSheet` modal, and the Portfolio + Top 10 tab views. (The Android app has since moved to the static site's own market and real accounts; see `android/README.md`.)
 - `ios/Resources/Info.plist` — bundle config, deployed URL key, App Transport Security defaults.
 - `ios/Resources/Assets.xcassets/` — app icon and accent color slots (placeholders).
 - `public/.well-known/apple-app-site-association` — Universal Links manifest. Fill in `TEAMID` before shipping.

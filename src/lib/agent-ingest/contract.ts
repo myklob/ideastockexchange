@@ -6,15 +6,15 @@
 /** Rendered on every surface an agent can read (Rule: never let stored
  *  structure be mistaken for computed judgment). */
 export const HONESTY_LINE =
-  'All numerical scores in this system are bracketed placeholders until the ' +
-  'live ReasonRank engine computes them. Stored structure is not computed judgment.'
+  'Every number in this system is computed by the ReasonRank engine from the stored ' +
+  'structure; nothing submitted sets a score, and a score with nothing computed behind it stays blank.'
 
 /** Returned whenever a payload carries a score field. Deliberate developer
  *  education: agents learn the audit lock by being quoted it. */
 export const AUDIT_LOCK_MESSAGE =
   'Audit lock: ingestion never writes scores. Every score field an agent ' +
-  'submits is rejected; all score columns stay null (rendered as bracketed ' +
-  'placeholders) until the ReasonRank engine computes them. The only numeric ' +
+  'submits is rejected; all score columns stay null (rendered blank) until the ' +
+  'ReasonRank engine computes them. The only numeric ' +
   'estimate accepted at placement time is fiveStepCheck.provisionalEstimate, ' +
   'stored as the author bracket the engine will supersede.'
 

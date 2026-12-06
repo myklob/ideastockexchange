@@ -40,7 +40,7 @@ function ArgumentLink({ arg }: { arg: ArgumentWithBelief | null }) {
   if (!arg) return <span className="text-[var(--muted-foreground)] italic">[pending]</span>
   return (
     <Link href={`/beliefs/${arg.belief.slug}`} className="text-[var(--accent)] hover:underline">
-      {arg.claim ?? arg.belief.statement}
+      {arg.belief.statement}
     </Link>
   )
 }

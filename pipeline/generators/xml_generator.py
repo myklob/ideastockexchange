@@ -4,6 +4,10 @@ XML/XSLT Generator for HTML Rendering.
 Generates XML files that represent the full argument tree for a specific topic.
 Includes an XSLT stylesheet that transforms the XML into the standardized
 ISE HTML format (two-column Pro/Con table).
+
+Also writes every belief as its own ISE Belief Page XML v0.1 document under
+pages/ (see belief_page_xml.py), the per-page source of truth that
+scripts/belief-xml-to-html.ts renders.
 """
 
 from __future__ import annotations
@@ -12,6 +16,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape as _escape
 
 from pipeline.config import PipelineConfig
+from pipeline.generators.belief_page_xml import generate_belief_pages
 from pipeline.models.belief_node import ArgumentTree, BeliefNode
 
 
@@ -55,6 +60,9 @@ class XmlGenerator:
         # Generate an empty equivalence analysis template XML
         files["equivalence_template.xml"] = self._generate_equivalence_template_xml()
 
+        for name, content in generate_belief_pages(tree).items():
+            files[f"pages/{name}"] = content
+
         return files
 
     def write(self, tree: ArgumentTree):
@@ -65,6 +73,7 @@ class XmlGenerator:
 
         for filename, content in files.items():
             filepath = out_dir / filename
+            filepath.parent.mkdir(parents=True, exist_ok=True)
             filepath.write_text(content, encoding="utf-8")
 
     def _generate_belief_xml(self, root: BeliefNode, tree: ArgumentTree) -> str:

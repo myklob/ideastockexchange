@@ -107,7 +107,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
               {results.args.map(a => (
                 <li key={a.id}>
                   <Link href={`/beliefs/${a.belief.slug}`} className="text-blue-700 hover:underline">
-                    {a.claim ?? a.belief.statement}
+                    {a.belief.statement}
                   </Link>{' '}
                   <span className="text-sm text-gray-500">
                     ({a.side === 'agree' ? 'supports' : 'opposes'}{' '}
