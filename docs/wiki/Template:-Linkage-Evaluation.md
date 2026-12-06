@@ -57,8 +57,8 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   box / score-type-direction line / X and Y links / contribution / scope
 >   note / when-a-page-is-warranted note)
 >   1. Linkage Arguments (two stacked tables, "Reasons to agree/disagree that X
->      bears on Y", each # / Reason (pattern) / Truth / Confidence / Linkage /
->      Importance / Uniqueness / Score; a Pattern note under them; four starter
+>      bears on Y", each # / Reason (pattern), its Truth / Confidence / Linkage /
+>      Importance / Uniqueness / Score on a line under it; a Pattern note under them; four starter
 >      patterns per side)
 >   2. Equivalent Rephrasings (software only; X table + Y table: equivalency,
 >      linkage under phrasing, signed drift)
@@ -98,29 +98,29 @@ Claim Y: [link to Y's page once it exists], [Y full statement]
 Contribution to Y: [X argument score] × [linkage score] = [computed from sub-argument scores (`/algorithms/reason-rank`)]  
 Scope note: [Optional. Use only when this linkage is easily confused with a different one between similar X and Y.]
 
-A dedicated page like this exists because the connection is contested or load-bearing; routine linkages live as rows on the belief page, and every Linkage cell there links to its linkage page. Every bracketed number is a placeholder until ReasonRank (`/algorithms/reason-rank`) computes live scores; every table ranks by its score column, and the software shows each table's top five rows and collapses the rest.
+A dedicated page like this exists because the connection is contested or load-bearing; routine linkages live as rows on the belief page, and every Linkage cell there links to its linkage page. Every bracketed number is a placeholder until ReasonRank (`/algorithms/reason-rank`) computes live scores; every table ranks by its score, and the software shows each table's top five rows and collapses the rest.
 
 # 🔗 Linkage Arguments
 
-Every reason below is about whether X supports Y, not about whether X or Y is true. A claim that X is false belongs on X's page; a claim that Y is false belongs on Y's page. Each cell must read as a complete statement that makes sense on its own. The four rows per side are starter patterns; rows enter and rank by their own scores.
+Every reason below is about whether X supports Y, not about whether X or Y is true. A claim that X is false belongs on X's page; a claim that Y is false belongs on Y's page. Each cell must read as a complete statement that makes sense on its own. The four rows per side are starter patterns; rows enter and rank by their own scores. Each reason’s factors sit on a line under it, in the order the row rule multiplies them, with its Score at the end; each is blank until computed.
 
 ### ✅ Reasons to agree that X [supports / weakens] Y
 
-| # | Reason to agree (pattern) | Truth | Confidence | Linkage | Importance | Uniqueness | Score |
-|---|---|---|---|---|---|---|---|
-| 1 | Mechanism: X leads to Y through a named pathway: [state the causal or logical mechanism in 1-3 sentences]. The bridge is direct, with few steps in between. |   |   |   |   |   |   |
-| 2 | Necessity: There is no realistic way for X to be true without Y moving: [explain why every route from X ends at Y]. |   |   |   |   |   |   |
-| 3 | Scope fit: X and Y cover the same people, place, and time, so nothing has to be stretched: [show the match]. |   |   |   |   |   |   |
-| 4 | Monotonicity: More X consistently means more Y: [the relationship holds across the whole range and never flips]. |   |   |   |   |   |   |
+| # | Reason to agree (pattern) |
+|---|---|
+| 1 | Mechanism: X leads to Y through a named pathway: [state the causal or logical mechanism in 1-3 sentences]. The bridge is direct, with few steps in between.<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
+| 2 | Necessity: There is no realistic way for X to be true without Y moving: [explain why every route from X ends at Y].<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
+| 3 | Scope fit: X and Y cover the same people, place, and time, so nothing has to be stretched: [show the match].<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
+| 4 | Monotonicity: More X consistently means more Y: [the relationship holds across the whole range and never flips].<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
 
 ### ❌ Reasons to disagree that X [supports / weakens] Y
 
-| # | Reason to disagree (pattern) | Truth | Confidence | Linkage | Importance | Uniqueness | Score |
-|---|---|---|---|---|---|---|---|
-| 1 | Missing step: X only reaches Y if [hidden assumption] is also true. Without that step, X doesn't get there. |   |   |   |   |   |   |
-| 2 | True but irrelevant: X can be completely true and Y doesn't budge: [why X has nothing to do with Y]. The most common linkage failure. |   |   |   |   |   |   |
-| 3 | Scope mismatch: X is about a different population, scale, or time than Y. Stretching it across that gap requires an assumption nobody has stated. |   |   |   |   |   |   |
-| 4 | Wrong parent: X really supports a different claim than Y: [name the claim it actually supports]. It sounds like it fits here, but it doesn't. |   |   |   |   |   |   |
+| # | Reason to disagree (pattern) |
+|---|---|
+| 1 | Missing step: X only reaches Y if [hidden assumption] is also true. Without that step, X doesn't get there.<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
+| 2 | True but irrelevant: X can be completely true and Y doesn't budge: [why X has nothing to do with Y]. The most common linkage failure.<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
+| 3 | Scope mismatch: X is about a different population, scale, or time than Y. Stretching it across that gap requires an assumption nobody has stated.<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
+| 4 | Wrong parent: X really supports a different claim than Y: [name the claim it actually supports]. It sounds like it fits here, but it doesn't.<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
 
 Pattern: the bold lead-in names the shape of each reason. Mechanism: X leads to Y through a named pathway with few steps. Necessity: no realistic way for X to be true without Y moving. Scope fit: same people, place and time. Monotonicity: more X means more Y across the whole range. Missing step: X reaches Y only if a hidden assumption holds. True but irrelevant: X can be true and Y does not budge. Scope mismatch: X is about a different population, scale or time. Wrong parent: X really supports a different claim than Y.
 
