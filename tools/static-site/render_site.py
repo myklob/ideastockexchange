@@ -1050,13 +1050,13 @@ def render_belief(c, pid):
             return ''.join(out) + '</tbody></table>', best
         low = [d for d in items if is_page(d.get('id')) and c.truth(d['id']) < 0.5]
         out.append('</tbody></table><p class="tot"><strong>Pretextual or low validity</strong> (argued below 0.50, kept rather than deleted): '
-                   + (', '.join(H.a(d['id']) for d in low) if low else 'none yet') + '.</p>')
+                   + ('; '.join(H.a(d['id'], strip_period(c.text(d['id']))) for d in low) if low else 'none yet') + '.</p>')
         return ''.join(out), best
     lt, lb = int_table(sp.get('int_sup', [])); rt, rb = int_table(sp.get('int_opp', []))
     o.append('<h3 class="sub">Interests of each side</h3>' + stacked(H, c, 'Interests of supporters', 'Interests of opponents', lt, rt) + add_form(H.up, 'interest', 'agree', key))
     if lb and rb:
         a, b = lb[1], rb[1]
-        o.append(f'<p class="pair"><span class="lab">Primary conflict pair (the highest Validity x Drives on each side)</span> {H.a(lb[0]["id"])} ({f2(lb[2])} x {f2(lb[3])}) against {H.a(rb[0]["id"])} ({f2(rb[2])} x {f2(rb[3])}). {pct(a / (a + b)) if a + b else ""} of the paired weight sits on the supporting side.</p>')
+        o.append(f'<p class="pair"><span class="lab">Primary conflict pair (the highest Validity x Drives on each side)</span> {H.a(lb[0]["id"], strip_period(c.text(lb[0]["id"])))} ({f2(lb[2])} x {f2(lb[3])}) against {H.a(rb[0]["id"], strip_period(c.text(rb[0]["id"])))} ({f2(rb[2])} x {f2(rb[3])}). {pct(a / (a + b)) if a + b else ""} of the paired weight sits on the supporting side.</p>')
     if sp.get('shared'):
         present.add('shared_interest')
         o.append('<h3 class="sub">Shared interests</h3>' + simple_rows(H, c, sp['shared'], extra=lambda d: esc(d.get('direction') or ''), votes=True, head='Shared interest', extra_head='A direction both could take') + add_form(H.up, 'shared_interest', 'agree', key))
