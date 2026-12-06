@@ -68,6 +68,9 @@ finding, and that needs a reason, not a fix to the test.
       is never counted as a vote for the other
     A vote moves nothing                               test_render   test_no_vote_moves_any_score
     A fallacy flag moves nothing                       test_fallacy  test_a_flag_moves_no_score
+    An accusation carried to a near duplicate moves    test_fallacy  test_a_carried_accusation_moves_no_score
+      nothing
+    A topic's importance moves nothing else            test_render   TestTopicImportanceIsComputedNeverTyped
     A page's kind of claim moves nothing               test_claim_types  test_the_kind_moves_no_score
     Whether a cause is real is never answered by       test_claim_types  test_whether_a_cause_is_real_is_never_answered_by_...
       whether its effect is good

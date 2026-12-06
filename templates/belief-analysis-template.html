@@ -47,13 +47,14 @@
 
   CANONICAL SECTION ORDER:
     Breadcrumb (Home › Topics › Category › This Belief)
-    Header (Belief / invitation block / metadata: Topic > Subcategory · Position on
-        the topic axis (typed, not scored) · Used on: the page this belief is a row
-        on · Kind of claim: empirical, causal, predictive, comparative, definitional,
-        value, policy or legal, which sets the questions the page has to answer
-        (templates/claim-<kind>-template.html; read from the claim, never scored)).
-        The heading line's single truth score is the only number above the
-        arguments.
+    Header (Belief / invitation block / metadata: Topic > Subcategory · Dewey N,
+        only when the topic's dewey column is typed · Kind of claim: empirical,
+        causal, predictive, comparative, definitional, value, policy or legal,
+        which sets the questions the page has to answer
+        (templates/claim-<kind>-template.html; read from the claim, never scored)
+        · Position on the topic axis (typed, not scored) · Used on: the page this
+        belief is a row on). The heading line's single truth score is the only
+        number above the arguments. No "Sections:" jump list (Rule 2).
     1.  Argument Trees (scored two-sided table: Argument / Score / Confidence /
         Linkage / Importance / Uniqueness / Impact, spelled out, no abbreviations;
         Pro+Con totals, Net Belief Score line). A row contributes
@@ -118,11 +119,12 @@
     10. General to Specific Belief Mapping (Upstream / Downstream, each
         Support+Score / Oppose+Score)
     11. Similar Beliefs (More Extreme+Equiv / More Moderate+Equiv, scored by
-        equivalency; near-100% paraphrases go in prose as merge candidates,
-        not in the table)
+        equivalency; paraphrases scoring 0.90 or more go in prose as merge
+        candidates, not in the table)
     11a. Ways of Saying the Same Thing (built site; Wording / Characters /
         Equiv / Verdict; the shortest wording whose equivalence holds stands in
-        where space is short)
+        where space is short; every verdict reads the four bands 0.90 / 0.75 /
+        0.50: merge candidate, merge with a note, overlapping, distinct)
     11b. Where This Belief Is Used (what-links-here; the static site calls it
         Where This Page Is Used)
     11c. Score History (software only; the accumulation ledger)
@@ -163,7 +165,7 @@
 <p style="margin: 0 0 10px 0; font-size: 13px;">[PROMISE: one or two sentences on why this is not a feed. One belief, both sides, ranked by how well arguments hold up rather than how often they are repeated, permanent, and open to revision by anyone with a better argument.]</p>
 <p style="margin: 0; font-size: 13px; padding: 8px 10px; background-color: #fff; border-left: 3px solid #0055a4;"><strong>If you disagree, this page has a column for you.</strong> [ASK: name one specific slot a newcomer can fill in five minutes: an empty con row, a missing counterexample, an unproposed criterion. Never "what do you think?"]</p>
 </div>
-<p style="text-align: right; font-size: 11px; color: #999; margin: 0 0 12px 0;">Topic: [Category] &gt; [Subcategory] &middot; Position on the topic axis (typed, not scored): [-100 to +100] &middot; Used on: [The page this belief is a row on] &middot; Kind of claim: [Kind_Of_Claim: empirical, causal, predictive, comparative, definitional, value, policy or legal]</p>
+<p style="text-align: right; font-size: 11px; color: #999; margin: 0 0 12px 0;">Topic: [Category] &gt; [Subcategory] &middot; Dewey [Dewey_Number, only when the topic has one typed; leave the item out otherwise] &middot; Kind of claim: [Kind_Of_Claim: empirical, causal, predictive, comparative, definitional, value, policy or legal] &middot; Position on the topic axis (typed, not scored): [-100 to +100] &middot; Used on: [The page this belief is a row on]</p>
 <p>&nbsp;</p>
 <h1>🔍 <a href="/algorithms/reason-rank">Argument Trees</a></h1>
 <p style="font-size: 13px;">Each argument is a belief with its own page, and its Score is that page&rsquo;s truth score. A row contributes <strong>sign &times; (2 &times; Truth &minus; 1) &times; Confidence &times; <a href="/algorithms/linkage-scores">Linkage</a> &times; <a href="/algorithms/importance-score">Importance</a> &times; <a href="/algorithms/unique-scores">Uniqueness</a></strong>, and that is the Impact column. A reason nobody has argued sits at Truth 0.50, so it reads exactly 0: listing a claim is worth nothing until it is argued. Confidence is how much of the work behind the argument&rsquo;s page has been done; Uniqueness is whether this row makes a point no other row has made. Pro and con impacts sum to the Net Belief Score. A true-but-irrelevant argument scores high on truth and near zero on linkage, so it contributes nothing. Confirmed fallacy claims feed these factors too: a community-confirmed fallacy damages exactly the factor its type targets (relevance fallacies hit Linkage, formal fallacies hit the validity component of the Truth Score, evidence fallacies hit Evidence Quality) and is noted inline in the argument cell. A fallacy accusation that has not been confirmed changes nothing.</p>
@@ -843,7 +845,7 @@
 </table>
 <br />
 <h1>🔄 <a href="/algorithms/combine-similar-beliefs">Similar Beliefs</a></h1>
-<p style="font-size: 13px;">Equiv is the truth score of an equivalence page: how close each version sits to this belief, and rows rank by it. A version with no equivalence page gets no number: its Equiv cell says not argued yet. High-equivalency pairs are merge candidates; see <a href="/algorithms/combine-similar-beliefs">combining similar beliefs</a>. Same-strength paraphrases (equivalency near 100%) go here in prose, not in the table: equivalent phrasings of this belief include [Phrasing 1] and [Phrasing 2], all merge candidates.</p>
+<p style="font-size: 13px;">Equiv is the truth score of an equivalence page: how close each version sits to this belief, and rows rank by it. A version with no equivalence page gets no number: its Equiv cell says not argued yet. High-equivalency pairs are merge candidates; see <a href="/algorithms/combine-similar-beliefs">combining similar beliefs</a>. Same-strength paraphrases (equivalency 0.90 or more) go here in prose, not in the table: equivalent phrasings of this belief include [Phrasing 1] and [Phrasing 2], all merge candidates.</p>
 <table style="border-collapse: collapse; border-color: #ccc;" border="1" cellspacing="0" cellpadding="8" width="100%">
 <thead>
 <tr style="background-color: #f0f3f6;">
@@ -868,7 +870,7 @@
 <tr style="background-color: #f0f3f6;"><th width="56%">Wording</th> <th width="10%">Characters</th> <th width="10%">Equiv</th> <th width="24%">Verdict</th></tr>
 </thead>
 <tbody>
-<tr><td>[A wording of this claim, linked to its own page]</td><td align="center">[N]</td><td align="center">&nbsp;</td><td>[Same claim: may stand in for this page / Overlapping claim: keep both, name the difference / Distinct claim]</td></tr>
+<tr><td>[A wording of this claim, linked to its own page]</td><td align="center">[N]</td><td align="center">&nbsp;</td><td>[Merge candidate: the arguments should live on one page (0.90 or more; its wording may stand in for this page) / Merge with a note naming the difference (0.75 to 0.90) / Overlapping: keep both pages and name the difference on each (0.50 to 0.75) / Distinct claims: keep both and cross-link (below 0.50)]</td></tr>
 </tbody>
 </table>
 <p style="font-size: 13px; padding: 8px; background-color: #f0f3f6; border: 1px solid #ccc;">Equiv is the truth score of the equivalence page that says the wording makes the same claim as this one. The shortest wording whose equivalence scores at least 0.90 stands in for this page where space is short.</p>

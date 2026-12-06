@@ -102,7 +102,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
     o.append('</tbody></table>')
     o.append('<p class="tot">The sixteen ranked rows are the wiki’s own table with its weights and its order. Two readings an auditor should have: the wiki gives one band, 0.85 to 0.80, for randomised trials and meta-analyses together, split here in the order it lists them; and the wiki has no row for a primary official record, so one was added and marked, because calling a Supreme Court holding a historical trend would be wrong. Classify what the sentence on the page asserts, not the instrument that produced it: “58 percent told a pollster X” is a published statistic, while “Americans believe X” inferred from the same poll is survey evidence and much weaker.</p>')
     o.append('<p class="form" id="evs"><span class="lab">EVS, shown and read by no score</span> the sum over a page&rsquo;s findings of ESIW × Link × ERQ × ERP/100</p>')
-    o.append('<p class="blurb">Every Evidence Ledger also prints the wiki&rsquo;s Evidence Verification Score, in the EVS column and as a total under the table. It is the wiki&rsquo;s own unbounded sum, with the row&rsquo;s linkage reading standing in for the wiki&rsquo;s relevance factor. It is shown for comparison and nothing reads it: no truth score, confidence or ranking on this site uses it. Unbounded is the point of showing it, because it tells apart a page resting on a body of replicated work (an EVS of 30) from one resting on a single uncorroborated claim (0.4), which a score capped between 0 and 1 cannot show. It is also why it is not used: an unbounded sum grows with every finding listed, and a score that grows with listing is the padding this site exists to stop.</p></section>')
+    o.append('<p class="blurb">Every Evidence Ledger also prints the wiki&rsquo;s Evidence Verification Score, at the end of each finding&rsquo;s line and as a total under the table. It is the wiki&rsquo;s own unbounded sum, with the row&rsquo;s linkage reading standing in for the wiki&rsquo;s relevance factor. It is shown for comparison and nothing reads it: no truth score, confidence or ranking on this site uses it. Unbounded is the point of showing it, because it tells apart a page resting on a body of replicated work (an EVS of 30) from one resting on a single uncorroborated claim (0.4), which a score capped between 0 and 1 cannot show. It is also why it is not used: an unbounded sum grows with every finding listed, and a score that grows with listing is the padding this site exists to stop.</p></section>')
 
     # ---------------------------------------------------------------- the owner's starting rule, shown beside the truth score
     shares = [c.stats(b)['tally']['share'] for b in c.beliefs if c.stats(b)['tally']['share'] is not None]
@@ -172,7 +172,9 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
              'nothing argued on it. It says whether what is at stake deserves weight, not how much is at stake: size is what the costs and '
              f'benefits carry. In this build, {listed} of the {len(imps)} beliefs list an interest, and on {worked} of them the leading '
              'interest has been argued. A claim used as a reason has no importance of its own: its importance and its linkage belong to each '
-             'page it is used on, and are printed beside that page.</p></section>')
+             'page it is used on, and are printed beside that page. A topic&rsquo;s importance, on its page&rsquo;s metrics line, is the '
+             'highest of these among the beliefs filed directly under the topic, grey while the interest behind it has nothing argued and '
+             'blank when none of those beliefs lists an interest; no other number reads it.</p></section>')
 
     # ---------------------------------------------------------------- a recorded outcome, shown beside the truth score
     readings = [c.stats(b).get('outcome') for b in c.beliefs]
@@ -379,25 +381,32 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
              'it is stated once, and the prediction&rsquo;s own page prints that line under its heading.</p>')
 
     # ---------------------------------------------------------------- the wiki rules not run
-    o.append(sec('Rules in the wiki this site does not run', 'The project’s wiki and docs/ALGORITHMS.md describe more scoring rules than this site runs. Each one below is named with where it is written down and what runs in its place, so nobody reads a number here as the output of a rule that was never applied.', a='notrun'))
+    o.append(sec('Rules in the wiki this site does not run', 'The project’s wiki, the earlier wiki pages archived in the repository, and docs/ALGORITHMS.md describe more scoring rules than this site runs. Each one below is named with a link to where it is written down and what runs in its place, so nobody reads a number here as the output of a rule that was never applied.', a='notrun'))
     o.append('<table class="plain"><thead><tr><th>Rule in the wiki</th><th>Where it is written</th><th>What runs here instead</th></tr></thead><tbody>')
+    repo = 'https://github.com/myklob/ideastockexchange'
+    alg = lambda n: f'<a href="{repo}/blob/master/docs/ALGORITHMS.md">ALGORITHMS.md</a> {n}'
+    wiki = lambda title: f'wiki: <a href="{repo}/wiki/{title.replace(" ", "-").replace(chr(39), "%27")}">{title}</a>'
+    archived = lambda path, lines, title, lead='archived wiki: ': (f'{lead}<a href="{repo}/blob/master/_archive/wiki-2026-10/{path.replace(chr(39), "%27")}#L{lines[0]}-L{lines[1]}">'
+                                                                  f'{title}</a>, lines {lines[0]} to {lines[1]}')
     for rule, where, instead in [
-        ('Conclusion score divided by depth and by the number of arguments', 'ALGORITHMS.md 1', 'No division by depth or by count. A row passes its page&rsquo;s truth, gated by that page&rsquo;s confidence, and a page&rsquo;s truth is a share of argued weight around its starting point.'),
-        ('Evidence quality from four ratings (internal validity, statistical soundness, replicability, bias resistance)', 'ALGORITHMS.md 2', 'Source type, number of replications and the share that agreed set where a finding&rsquo;s page starts; nothing else.'),
-        ('Evidence start values by kind (meta-analysis 1.0, peer-reviewed 0.8, anecdote 0.1)', 'wiki: ReasonRank', 'The eighteen evidence tiers above, which keep every starting point between 0.05 and 0.95.'),
-        ('Truth score on a scale from &minus;1 to +1, built from logical validity, evidence quality and verification', 'ALGORITHMS.md 5; wiki: Truth Score', 'Truth runs from 0 to 1 by the argued-truth rule. The &minus;1 to +1 scale appears only inside a row, as 2 × Truth &minus; 1.'),
-        ('Logical validity from weighted fallacy deductions', 'ALGORITHMS.md 8; wiki: Truth Score', 'Not computed. The structural checks above name faults, and possible fallacies are flagged by wording and argued on the flagged claim&rsquo;s page; neither moves a score.'),
-        ('Topic overlap and TopicRank', 'ALGORITHMS.md 6', 'Each belief is filed under one topic by an author; topic lists are ordered by counts of reasons.'),
-        ('ReasonRank restarting evenly across every argument', 'ALGORITHMS.md 7', 'The walk restarts at the beliefs only and steps in proportion to Link × Imp × Uniq.'),
-        ('Importance from scope, magnitude, reversibility and urgency', 'ALGORITHMS.md 9', 'An importance page: the largest validity × bears among the interests it lists.'),
-        ('Uniqueness computed as one minus the highest similarity', 'ALGORITHMS.md 10; wiki: Equivalency Score', 'Presumed distinct until a uniqueness page is argued; the similarity is flagged and never scored.'),
-        ('Equivalency as a blend of a computed and an argued half', 'wiki: Equivalency Score', 'The argued equivalence page alone; the computed half carries weight zero.'),
-        ('Lifecycle multipliers (active 1.0, weakened 0.7, conditional 0.8, outdated 0.3, refuted 0.1)', 'wiki: Scoring System', 'None. A row argued false scores below zero through 2 × Truth &minus; 1.'),
-        ('Only the first of several rows making one point counts, plus a corroboration boost', 'wiki: Redundancy Problem', 'Neither. Each row has a uniqueness factor, and replications of a finding are rewarded up to twice k and no more.'),
-        ('Linkage as the agree share of all argued strength', 'wiki: Evidence to Conclusion Relevance Score', 'The agree share of the scored weight on the linkage page, shrunk toward its starting point: (POS + w × p₀) / (POS + NEG + w), the argued-truth rule, which on a linkage page that cites nothing has p₀ = DEFLINK (1.00) and w = k: an empty linkage page reads what no linkage page reads, so opening one to question a row moves nothing until somebody argues there.'),
-        ('Likelihood as the winning estimate among competing ones, with a status and an interval', 'ALGORITHMS.md 11; wiki: Likelihood of Cost and Benefits', 'The truth score of the cost or benefit&rsquo;s own page.'),
-        ('A necessity score argued for each assumption', 'wiki: Assumptions', 'A typed load-bearing flag.'),
-        ('Behavioural confidence signals (votes, visitors, dwell time and four more)', 'wiki: Confidence and Stability Scores', 'Weight zero, as the confidence section says; votes are shown and never scored.'),
+        ('Conclusion score divided by depth and by the number of arguments', alg(1), 'No division by depth or by count. A row passes its page&rsquo;s truth, gated by that page&rsquo;s confidence, and a page&rsquo;s truth is a share of argued weight around its starting point.'),
+        ('Evidence quality from four ratings (internal validity, statistical soundness, replicability, bias resistance)', alg(2), 'Source type, number of replications and the share that agreed set where a finding&rsquo;s page starts; nothing else.'),
+        ('Evidence start values by kind (meta-analysis 1.0, peer-reviewed 0.8, anecdote 0.1)', wiki("ReasonRank: Google's PageRank for Arguments") + ', which quotes the '
+         + archived("repo-drafts/ReasonRank-Google's-PageRank-for-Arguments.md", (65, 71), 'owner&rsquo;s archived draft', lead=''), 'The eighteen evidence tiers above, which keep every starting point between 0.05 and 0.95.'),
+        ('Truth score on a scale from &minus;1 to +1, built from logical validity, evidence quality and verification', alg(5) + '; ' + archived('dev-docs/Scoring-System.md', (460, 469), 'Scoring System'), 'Truth runs from 0 to 1 by the argued-truth rule. The &minus;1 to +1 scale appears only inside a row, as 2 × Truth &minus; 1.'),
+        ('Logical validity from weighted fallacy deductions', alg(8) + '; ' + wiki('Truth Score'), 'Not computed. The structural checks above name faults, and possible fallacies are flagged by wording and argued on the flagged claim&rsquo;s page; neither moves a score.'),
+        ('Topic overlap and TopicRank', alg(6), 'Each belief is filed under one topic by an author; topic lists are ordered by counts of reasons.'),
+        ('ReasonRank restarting evenly across every argument', alg(7), 'The walk restarts at the beliefs only and steps in proportion to Link × Imp × Uniq.'),
+        ('Importance from scope, magnitude, reversibility and urgency', alg(9), 'An importance page: the largest validity × bears among the interests it lists.'),
+        ('Uniqueness computed as one minus the highest similarity', alg(10) + '; ' + wiki("ReasonRank: Google's PageRank for Arguments") + ' (its sample code)', 'Presumed distinct until a uniqueness page is argued; the similarity is flagged and never scored.'),
+        ('Equivalency as a blend of a computed and an argued half', wiki('Equivalency Score:'), 'The argued equivalence page alone; the computed half carries weight zero.'),
+        ('Lifecycle multipliers (active 1.0, weakened 0.7, conditional 0.8, outdated 0.3, refuted 0.1)', archived('dev-docs/Scoring-System.md', (81, 87), 'Scoring System'), 'None. A row argued false scores below zero through 2 × Truth &minus; 1.'),
+        ('Only the first of several rows making one point counts, plus a corroboration boost', wiki('The Redundancy Problem') + '; '
+         + archived('pbworks-originals/Redundancy-Problem.md', (138, 146), 'Redundancy Problem'), 'Neither. Each row has a uniqueness factor, and replications of a finding are rewarded up to twice k and no more.'),
+        ('Linkage as the agree share of all argued strength', wiki('Evidence to Conclusion Relevance Score'), 'The agree share of the scored weight on the linkage page, shrunk toward its starting point: (POS + w × p₀) / (POS + NEG + w), the argued-truth rule, which on a linkage page that cites nothing has p₀ = DEFLINK (1.00) and w = k: an empty linkage page reads what no linkage page reads, so opening one to question a row moves nothing until somebody argues there.'),
+        ('Likelihood as the winning estimate among competing ones, with a status and an interval', alg(11) + '; ' + wiki('Likelihood of Costs and Benefits'), 'The truth score of the cost or benefit&rsquo;s own page.'),
+        ('A necessity score argued for each assumption', wiki('Assumptions'), 'A typed load-bearing flag.'),
+        ('Behavioural confidence signals (votes, visitors, dwell time and four more)', wiki('Confidence Stability Scores'), 'Weight zero, as the confidence section says; votes are shown and never scored.'),
     ]:
         o.append(f'<tr><td class="t">{rule}</td><td class="u">{where}</td><td class="u">{instead}</td></tr>')
     o.append('</tbody></table></section>')

@@ -107,7 +107,7 @@ class TestEveryTestInThisDirectoryActuallyRuns(unittest.TestCase):
         import glob, re
         bad = []
         for path in sorted(glob.glob(os.path.join(HERE, 'test_*.py'))):
-            src = open(path, encoding='utf-8').read()
+            with open(path, encoding='utf-8') as fh: src = fh.read()
             m = re.search(r"^if __name__ == '__main__':", src, re.M)
             if not m: continue
             hidden = re.findall(r'^class (\w+)', src[m.end():], re.M)

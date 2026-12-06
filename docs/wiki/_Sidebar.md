@@ -33,6 +33,11 @@
 - [[Belief Web Navigation]]
 - [[Electronic Democracy]]
 - [[Evidence‐based policy]]
+- [[Contributing and Setup for Developers]]
+- [[Maintaining the Site]]
+- [[The Unpublished App]]
+- [[Reference Implementations]]
+- [[The AI Framework and Developer CLIs]]
 
 **[[Templates]]**
 

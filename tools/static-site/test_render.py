@@ -1725,17 +1725,26 @@ class TestATopicPageHoldsWhatTheTemplateSays(unittest.TestCase):
         self.assertIn('Add what engagement looks like', block, f'topic {k}: an empty section lost its form')
 
     def test_the_metrics_count_the_rows_the_page_shows(self):
-        """Evidence Depth counts the findings the topic's Evidence Ledger lists, so the two cannot disagree; a
-        metric with no computation behind it is left off, and each metric links to where it is defined."""
+        """Evidence Depth counts the findings the topic's Evidence Ledger lists, so the two cannot disagree;
+        Importance is the one the beliefs beneath compute (grey while nothing behind it is argued, blank when none lists
+        an interest), never a typed or constant number; and each metric links to where it is defined."""
+        import render_site as RS
+        checked = 0
         for k in self._filled():
             h = self.pages[k]
             beliefs = self.corpus.topic_beliefs(k)
             n = sum(len(self.corpus.specs[b]['evid']['for']) + len(self.corpus.specs[b]['evid']['against']) for b in beliefs)
             m = re.search(r'<div class="metrics">.*?</div>', h, re.S).group(0)
             self.assertIn(f'{n} finding{"" if n == 1 else "s"} listed', self._text(m), f'topic {k}: Evidence Depth disagrees with its ledger')
-            self.assertNotIn('Importance', m, f'topic {k}: a metric nothing computes is printed')
+            ti = RS.topic_importance(self.corpus, beliefs)
+            shown = re.search(r'<a href="\.\./method\.html#importance">Importance</a>: (.*?)</p>', m, re.S)
+            self.assertIsNotNone(shown, f'topic {k}: no Importance on the metrics line')
+            if ti: self.assertTrue(shown.group(1).startswith(f'<strong>{RS.grey(ti[0], ti[1])}</strong>'), f'topic {k}: Importance is not the one computed')
+            else: self.assertNotRegex(self._text(shown.group(1)), r'\d', f'topic {k}: a blank Importance prints a number')
             self.assertNotIn('method.html#formula', m)
             self.assertIn('lists.html#topics', m)
+            checked += 1
+        self.assertGreater(checked, 0)
 
     def test_a_topic_page_carries_no_boilerplate_that_reads_the_same_everywhere(self):
         """Headings are words, the Key insight boxes are gone, the producer of a finding is printed once, and
@@ -1943,9 +1952,10 @@ class TestNoTableIsWiderThanWhatHoldsIt(unittest.TestCase):
         every two-sided section on the site stacked on every screen, and nothing failed, because a grid that never
         forms a second column is still a valid grid.
 
-        The floor is the other half of the same number. Measured in a browser over every page, the eight-column
-        reasons table cannot be laid out narrower than 534 pixels, so a side offered less than that scrolls
-        sideways, which is the fault the 720 was written to stop."""
+        The floor is the other half of the same number. The factors used to be six columns, and that table could
+        not be laid out narrower than 534 pixels. They now ride on a line under each row, so the floor is what the
+        widest of those lines needs to stay on one line in letters beside its rank: measured in a browser over the
+        longest pages, 346 pixels for a reason and 450 for a prediction, whose line also carries At stake."""
         import render_site as RS
         side = re.search(r'\.sides\{display:grid;grid-template-columns:repeat\(auto-fit,minmax\(min\(100%,(\d+)px\),1fr\)\);gap:(\d+)px\}', RS.CSS)
         page = re.search(r'\nmain\{max-width:(\d+)px;[^}]*padding-inline:(\d+)px\}', RS.CSS)
@@ -1953,7 +1963,7 @@ class TestNoTableIsWiderThanWhatHoldsIt(unittest.TestCase):
         each, gap = int(side.group(1)), int(side.group(2))
         room = int(page.group(1)) - 2 * int(page.group(2))
         self.assertLessEqual(2 * each + gap, room, f'two sides need {2 * each + gap}px and a page holds {room}px, so they can never sit side by side')
-        self.assertGreaterEqual(each, 534, f'a side may be as narrow as {each}px, and the reasons table needs 534')
+        self.assertGreaterEqual(each, 450, f'a side may be as narrow as {each}px, and a prediction\'s factor line needs 450')
 
     def test_the_reasons_to_agree_come_first_so_they_sit_on_the_left(self):
         """A grid lays its children out in the order they are written, so the left column is whichever side the
@@ -2059,8 +2069,10 @@ class TestTheBeliefPageFollowsTheTemplate(unittest.TestCase):
         seen = 0
         for pid, h in self.html.items():
             if isinstance(pid, str) or '<span>Evidence Ledger</span>' not in h: continue
-            self.assertIn('<th scope="col">Bears on</th>', h, f'{self.c.key[pid]}: no Bears on column')
-            seen += 1
+            i = h.find('<span>Evidence Ledger</span>')
+            for row in re.findall(r'<td class="t">(.*?)</td>', h[i:h.find('</section>', i)], re.S):
+                self.assertIn('<div class="src">Bears on: ', row, f'{self.c.key[pid]}: a finding does not say what it bears on')
+                seen += 1
         self.assertGreater(seen, 0)
 
     def test_predictions_and_falsifiability_are_separate_sections(self):
@@ -2177,13 +2189,20 @@ class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
         forms = [f for f in RS.BELIEF_FORMS if f in filled]
         self.assertEqual(forms, sorted(forms, key=lambda f: self.a.find(f'id="add-{f}"')), 'BELIEF_FORMS is not in the page order')
 
-    def test_the_factor_headers_are_spelled_out(self):
-        """Rule 8 corollary: never Link or Imp. The reasons and the predictions both carry the four words."""
-        for title in ('Argument Trees', 'Testable Predictions'):
-            block = self._section(self.a, title)
-            heads = [htmlmod.unescape(re.sub(r'<[^>]+>', '', h)).replace('\xad', '') for h in re.findall(r'<th\b[^>]*class="fold"[^>]*>.*?</th>', block)]
-            self.assertEqual(heads[:4], ['Confidence', 'Linkage', 'Importance', 'Uniqueness'], f'{title}: {heads}')
-            self.assertNotRegex(block, r'<abbr\b[^>]*>(Conf|Link|Imp|Uniq)</abbr>', f'{title} still abbreviates a factor')
+    def test_the_factors_on_a_row_are_spelled_out(self):
+        """Rule 8 corollary: never Link or Imp. The five factors ride on a line under each reason and prediction,
+        in the order the rule multiplies them. Where two tables share a screen with a pointer they shorten to their
+        initials, so each initial carries its word as the text a pointer shows, and the word stays on the page for a
+        screen reader and for a touch screen, which has nothing to point with."""
+        import render_site as RS
+        for title, ends in (('Argument Trees', ['Score']), ('Testable Predictions', ['Contribution', 'At stake'])):
+            lines = re.findall(r'<div class="fx">(.*?)</div>', self._section(self.a, title), re.S)
+            self.assertTrue(lines, f'{title}: no row carries its factor line')
+            for line in lines:
+                self.assertEqual(re.findall(r'<span class="w">([^<]+)</span>', line), [w for _, w in RS.FACTORS] + ends, f'{title}: {line}')
+                keys = re.findall(r'<abbr class="k" title="([^"]+)" aria-hidden="true">([^<]+)</abbr>', line)
+                self.assertEqual(keys, [(w, k) for k, w in RS.FACTORS], f'{title}: an initial does not carry its word: {keys}')
+            self.assertNotRegex(self._section(self.a, title), r'<abbr\b[^>]*>(Conf|Link|Imp|Uniq)</abbr>', f'{title} still abbreviates a factor')
 
     def test_the_how_to_read_box_follows_the_numbers(self):
         block = self._section(self.a, 'What the numbers are made of')
@@ -2203,7 +2222,8 @@ class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
         for h in (self.a, self.b):
             self.assertIn('No criterion that fails', self._section(h, 'Structural Checks'))
         self.assertIn('A criterion that looks relevant and fails', self._section(self.b, 'What this page needs right now'))
-        self.assertIn('id="criteria"', open(os.path.join(self.out, 'method.html')).read())
+        with open(os.path.join(self.out, 'method.html'), encoding='utf-8') as fh:
+            self.assertIn('id="criteria"', fh.read())
         self.assertIn('href="../method.html#criteria"', self._section(self.a, 'Objective Criteria'))
 
     def test_the_not_filled_in_list_is_never_folded(self):
@@ -2957,7 +2977,23 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
         i = h.find(f'<span>{section}</span>')
         if i < 0: return []
         block = h[i:h.find('</section>', i)]
-        return re.findall(r'<table\b[^>]*class="scored(?: pred)?"[^>]*>.*?</table>', block, re.S)
+        return re.findall(r'<table\b[^>]*class="scored(?: flat)?(?: pred)?"[^>]*>.*?</table>', block, re.S)
+
+    @staticmethod
+    def _facts(line):
+        """A row's factor line as {word: number}: Truth, Confidence, Linkage, Importance, Uniqueness, then the
+        score and whatever the table adds (Starts at, EVS, At stake)."""
+        line = re.sub(r'<abbr class="k"[^>]*>[^<]*</abbr>', '', line)
+        out = {}
+        for part in line.split('<span class="f">')[1:]:
+            text = htmlmod.unescape(re.sub(r'<[^>]+>', '', part)).strip()
+            word, _, value = text.rpartition(' ')
+            try: out[word] = float(value.replace('+', ''))
+            except ValueError: pass
+        return out
+
+    def _scores(self, table):
+        return [self._num(x) for x in re.findall(r'<b class="sc">([^<]+)</b>', table)]
 
     def _column(self, table, name):
         heads = [htmlmod.unescape(re.sub(r'<[^>]+>', '', x)).replace('\xad', '').strip() for x in re.findall(r'<th[^>]*>(.*?)</th>', table, re.S)]
@@ -2976,16 +3012,17 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
         rows = [dict(score=-0.0, sign=-1), dict(score=-0.25, sign=-1), dict(score=-0.13, sign=-1)]
         self.assertEqual(RS.side_order(rows), [1, 2, 0])
         self.assertEqual(RS.side_order([dict(score=0.1, sign=1), dict(score=0.3, sign=1)]), [1, 0])
-        checked = 0
+        checked = rows = 0
         for b in self.beliefs:
             for sec in ('Argument Trees', 'Evidence Ledger'):
                 tables = self._side_tables(self.html[b], sec)
                 if len(tables) < 2: continue
                 for t, sign in ((tables[0], 1), (tables[1], -1)):
-                    col = [v for v in (self._column(t, 'Score') or []) if v is not None]
+                    col = [v for v in self._scores(t) if v is not None]
                     self.assertEqual(col, sorted(col, key=lambda v: -sign * v), f'{self.c.key[b]} {sec}: a side is not strongest first: {col}')
-                    checked += 1
+                    checked += 1; rows += len(col)
         self.assertGreater(checked, 0)
+        self.assertGreater(rows, checked, 'the sides were found but no score was read off their rows')
 
     def test_costs_and_benefits_rank_by_expected_value_with_unpriced_rows_last(self):
         checked = 0
@@ -2999,17 +3036,50 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
                 checked += 1
         self.assertGreater(checked, 0)
 
-    def test_every_factor_of_the_row_rule_is_a_column(self):
+    def test_every_factor_of_the_row_rule_is_on_the_row(self):
         """The evidence and prediction scores multiply by uniqueness, so a reader who cannot see it cannot check
         the row."""
-        ev = pr = 0
+        import render_site as RS
+        seen = {}
         for b in self.beliefs:
-            for t in self._side_tables(self.html[b], 'Evidence Ledger'):
-                self.assertIn('<th scope="col">Uniqueness</th>', t, f'{self.c.key[b]}: the ledger has no Uniqueness column'); ev += 1
-            for t in self._side_tables(self.html[b], 'Testable Predictions'):
-                heads = [htmlmod.unescape(re.sub(r'<[^>]+>', '', x)).replace('\xad', '') for x in re.findall(r'<th\b[^>]*>(.*?)</th>', t, re.S)]
-                self.assertIn('Uniqueness', heads, f'{self.c.key[b]}: predictions have no Uniqueness column'); pr += 1
-        self.assertGreater(ev, 0); self.assertGreater(pr, 0)
+            for sec in ('Argument Trees', 'Evidence Ledger', 'Testable Predictions'):
+                for t in self._side_tables(self.html[b], sec):
+                    for row in re.findall(r'<td class="t">(.*?)</td>', t, re.S):
+                        if 'class="empty"' in row: continue
+                        facts = self._facts(re.search(r'<div class="fx">(.*?)</div>', row, re.S).group(1))
+                        for _, word in RS.FACTORS: self.assertIn(word, facts, f'{self.c.key[b]} {sec}: a row does not show its {word}')
+                        seen[sec] = seen.get(sec, 0) + 1
+        for sec in ('Argument Trees', 'Evidence Ledger', 'Testable Predictions'): self.assertGreater(seen.get(sec, 0), 0, f'no row of {sec} was read')
+
+    def test_every_row_multiplies_out_to_the_score_it_prints(self):
+        """The point of printing every factor is that a reader can multiply a row out and get its score. Each
+        factor is printed to two places, so the check takes every factor at both ends of its rounding and asks
+        whether the score printed lies between the least and the most the row could come to. A finding filed under
+        one of this page's reasons is scored on that reason's page, where its side can be the other way round, so
+        for those only the size is checked; a row listed twice is counted once and prints 0, so it is left out."""
+        from itertools import product
+        rows = 0
+        for pid, h in self.html.items():
+            if isinstance(pid, str) or self.c.kind(pid) not in ('belief', 'claim'): continue
+            for sec in ('Argument Trees', 'Evidence Ledger', 'Testable Predictions'):
+                i = h.find(f'<span>{sec}</span>')
+                if i < 0: continue
+                block = h[i:h.find('</section>', i)]
+                against = block.find('<div class="side disagree">')
+                for m in re.finditer(r'<td class="t">(.*?)</td>', block, re.S):
+                    cell = m.group(1)
+                    line = re.search(r'<div class="fx">(.*?)</div>', cell, re.S)
+                    if not line or 'Listed again on this page' in cell: continue
+                    f = self._facts(line.group(1))
+                    got = f.get('Score', f.get('Contribution'))
+                    ends = [(v - 0.005, v + 0.005) for v in (f['Truth'], f['Confidence'], f['Linkage'], f['Importance'], f['Uniqueness'])]
+                    reach = [(2 * t - 1) * k * l * im * u for t, k, l, im, u in product(*ends)]
+                    lo, hi = min(reach), max(reach)
+                    signs = (1, -1) if 'counted there' in cell else ((-1,) if 0 <= against < m.start() else (1,))
+                    fits = any(min(s * lo, s * hi) - 0.005 <= got <= max(s * lo, s * hi) + 0.005 for s in signs)
+                    self.assertTrue(fits, f'{self.c.key[pid]} {sec}: {f} does not multiply out to {got}')
+                    rows += 1
+        self.assertGreater(rows, 1000, 'too few rows were multiplied out for this check to mean anything')
 
     def test_a_page_carries_one_meaning_of_complete(self):
         """A draft says what it still needs on its meta line; the Scoring Engine must not say yes to a second,
@@ -3394,6 +3464,70 @@ class TestATopicPageCarriesEveryPartOfTheTopicTemplate(unittest.TestCase):
     def test_the_contribute_caption_names_the_tables_that_take_no_row(self):
         self.assertIn('the Evidence Ledger and Best Media are read from the belief pages', self._between('Contribute', 'Built from'))
 
+    def test_what_this_page_does_follows_the_analysis(self):
+        """Rule 1: any "what this is" text comes after the analysis, so the callout sits after Best Media and before
+        Related Topics, not between the metrics and Direction."""
+        i = self.h.find('<div class="callout"><strong>What this page does.')
+        self.assertGreater(i, -1)
+        self.assertGreater(i, self.h.find('<h2 class="th">Best Media and Resources</h2>'))
+        self.assertGreater(i, self.h.find('id="direction"'))
+        self.assertLess(i, self.h.find('id="related"'))
+
+    def test_a_belief_page_names_its_topics_dewey_class_only_when_typed(self):
+        import render_site as RS
+        meta = lambda: re.search(r'<p class="meta">.*?</p>', RS.render_belief(self.c, self.c.tabs['b']), re.S).group(0)
+        self.assertIn('Dewey 551.6', meta())
+        was = self.c.topics['t']['dewey']
+        self.c.topics['t']['dewey'] = ''
+        try: self.assertNotIn('Dewey', meta())
+        finally: self.c.topics['t']['dewey'] = was
+
+    def test_importance_is_blank_when_no_belief_beneath_lists_an_interest(self):
+        line = re.search(r'<div class="metrics">.*?</div>', self.h, re.S).group(0)
+        self.assertRegex(line, r'<a href="\.\./method\.html#importance">Importance</a>: <span class="empty">no belief here lists an interest yet</span>')
+        self.assertNotRegex(_plain(line), r'Importance: \d')
+
+
+class TestTopicImportanceIsComputedNeverTyped(unittest.TestCase):
+    """A topic's Importance is the highest importance among the beliefs filed under it, each read the way views.py reads
+    a belief's (the most valid interest it lists), grey while nothing behind it is argued. Nothing reads it."""
+
+    def corpus(self, grounded):
+        import render_site as RS
+        i2 = dict(key='i2', kind='interest', text='Gardeners need water in dry summers.')
+        if grounded: i2.update(etype='statistics', erq=3, erp=100)
+        pages = [dict(key='b1', kind='belief', text='Rain is good for crops.', topic='t', positivity=80),
+                 dict(key='b2', kind='belief', text='Wet summers raise vegetable yields.', topic='t', positivity=60),
+                 dict(key='b3', kind='belief', text='Irrigation beats waiting for rain.', topic='t', positivity=-40),
+                 dict(key='i1', kind='interest', text='Farmers need a dependable harvest.'), i2]
+        edges = [dict(page='b1', section='interest', side='agree', claim='i1'),
+                 dict(page='b2', section='interest', side='disagree', claim='i2')]
+        topics = [dict(key='t', name='Weather', parent='', definition='', scope='', axis='more rain is better for farming', dewey='')]
+        c = _small_corpus(pages, edges, topics)
+        return c, RS.render_topic(c, 't', 'x')
+
+    def test_the_highest_importance_beneath_prints_on_the_metrics_line(self):
+        import render_site as RS, views as VW
+        c, h = self.corpus(grounded=True)
+        line = re.search(r'<div class="metrics">.*?</div>', h, re.S).group(0)
+        top = max((VW.importance(c, b) for b in c.topic_beliefs('t') if VW.importance(c, b)), key=lambda im: im['value'])
+        self.assertGreater(top['value'], 0.5)
+        self.assertTrue(top['argued'])
+        self.assertRegex(line, r'Importance</a>: <strong>' + re.escape(RS.f2(top['value'])) + r'</strong>, from <a href="\.\./p/[^"]+">Wet summers raise')
+        self.assertEqual(RS.topic_importance(c, c.topic_beliefs('t'))[2], c.tabs['b2'])
+
+    def test_it_is_grey_while_nothing_behind_it_is_argued(self):
+        c, h = self.corpus(grounded=False)
+        line = re.search(r'<div class="metrics">.*?</div>', h, re.S).group(0)
+        self.assertRegex(line, r'Importance</a>: <strong><span class="g">0\.50</span></strong>')
+
+    def test_it_moves_no_other_number(self):
+        a, _ = self.corpus(grounded=True)
+        for key in ('b1', 'b2', 'b3'):
+            pid = a.tabs[key]
+            self.assertAlmostEqual(a.truth(pid), 0.5, places=12)
+            self.assertAlmostEqual(a.stats(pid)['belief'], 0.0, places=12)
+
 
 class TestAnEquivalencePageShowsWhatTheTemplateAsks(unittest.TestCase):
     """The Belief Equivalency template's parts the site can print without a new rule: the wording measure and its
@@ -3453,6 +3587,43 @@ class TestAnEquivalencePageShowsWhatTheTemplateAsks(unittest.TestCase):
         self.assertEqual((j['x'], j['y']), ('x', 'y'))
         self.assertEqual(j['verdict'], RS.equiv_verdict(j['truth']))
         self.assertNotIn('verdict', RS.page_json(self.c, self.c.tabs['x']))
+        self.assertEqual(j['scorecard_rule'], {'value': None, 'inputs_not_filled_in': ['synonym', 'overlap', 'balance', 'penalties'], 'used': False})
+
+    def test_the_scorecard_rule_is_printed_beside_the_argued_score_and_not_used(self):
+        row = re.search(r'<tr><td class="rk">\d+</td><td class="lab">Scorecard rule[^<]*</td><td class="u">(.*?)</td></tr>', self.h, re.S)
+        self.assertIsNotNone(row, 'no scorecard row in the check table')
+        self.assertIn('0.40 x synonym + 0.40 x overlap + 0.20 x balance, minus penalties', self.t)
+        self.assertIn('inputs not filled in', row.group(1))
+        self.assertIn('Printed for comparison; not used', row.group(1))
+        self.assertIn('the argument balance has nothing argued here to read yet', row.group(1))
+        self.assertNotRegex(_plain(row.group(1)).split(':')[0], r'\d')
+        import render_site as RS
+        c = _small_corpus([dict(key='x', kind='belief', text='Taxes on sugar cut obesity.'),
+                           dict(key='y', kind='belief', text='Sugar taxes reduce obesity.'),
+                           dict(key='e', kind='equivalence', text='', parent='x', x='x', y='y'),
+                           dict(key='a', kind='claim', text='Both claims are settled by the same obesity counts.', parent='e',
+                                etype='statistics', erq=3, erp=100)],
+                          [dict(page='e', section='argument', side='agree', claim='a')])
+        r = RS.scorecard_rule(c, c.tabs['e'])
+        self.assertAlmostEqual(r['inputs']['balance'], 1.0)
+        self.assertIsNone(r['value'])
+        self.assertEqual(r['missing'], ['synonym', 'overlap', 'penalties'])
+        self.assertIn('inputs not filled in', RS.scorecard_cell(c, c.tabs['e']))
+        self.assertIn('the argument balance reads 1.00', RS.scorecard_cell(c, c.tabs['e']))
+
+    def test_the_verdict_reads_the_four_bands_everywhere(self):
+        import render_site as RS, build_subpages as BS
+        bands = [(0.95, 'Merge candidate: the arguments should live on one page'), (0.90, 'Merge candidate: the arguments should live on one page'),
+                 (0.80, 'Merge with a note naming the difference'), (0.75, 'Merge with a note naming the difference'),
+                 (0.60, 'Overlapping: keep both pages and name the difference on each'), (0.50, 'Overlapping: keep both pages and name the difference on each'),
+                 (0.49, 'Distinct claims: keep both and cross-link'), (0.0, 'Distinct claims: keep both and cross-link')]
+        for t, words in bands: self.assertEqual(RS.equiv_verdict(t), words, t)
+        formula = BS.equiv_verdict_formula()
+        self.assertEqual([formula.find(w) > -1 for _, w in BS.EQUIV_BANDS], [True] * 4)
+        self.assertIn(BS.equiv_verdict_formula(), BS.KINDS['equivalence']['readout'])
+        self.assertIn('Verdict ' + RS.equiv_verdict(self.c.truth(self.e)), self.t)
+        i = self.b.find('Ways of Saying the Same Thing'); self.assertGreater(i, -1)
+        self.assertIn(RS.equiv_verdict(self.c.truth(self.c.tabs['e2'])), self.b[i:self.b.find('</section>', i)])
 
     def test_similar_beliefs_rank_by_equiv_and_print_no_constant(self):
         i = self.b.find('Similar Beliefs'); block = self.b[i:self.b.find('</section>', i)]
