@@ -211,7 +211,8 @@ anything, a row's position always traces to its score.
 - **Spell words out.** No abbreviated column headers ("Linkage" and "Importance",
   never "Link" / "Imp") and no cryptic placeholder tokens. One exception, for the
   factor line: where a row's factors ride on a line under the claim instead of in
-  columns (the published static site, December 2026), they may shrink to their
+  columns (the published static site, and the linkage and equivalence templates,
+  December 2026), they may shrink to their
   initials (T, C, L, I, U) only where two tables share a screen that has a pointer,
   each initial carrying its word as hover text, with the word still on the page for a
   screen reader and printed in full on a touch screen. Six columns of numbers beside a
