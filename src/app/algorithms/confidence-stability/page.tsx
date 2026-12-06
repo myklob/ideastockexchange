@@ -11,28 +11,28 @@ const statuses = [
   {
     label: 'Robust',
     threshold: '≥ 0.75',
-    color: '#16a34a',
+    color: '#15803d',
     description:
       'Many arguments, with one side clearly dominant. New entries rarely shift the headline number. Treat the score as stable enough to act on.',
   },
   {
     label: 'Established',
     threshold: '0.50 – 0.74',
-    color: '#65a30d',
+    color: '#4d7c0f',
     description:
       'Well-argued and leaning, but the gap between sides is not yet decisive. New entries can shift the score, though the direction is unlikely to flip.',
   },
   {
     label: 'Developing',
     threshold: '0.25 – 0.49',
-    color: '#ca8a04',
+    color: '#a16207',
     description:
       'Either the page is sparsely argued, or the two sides are close enough that small changes move the score noticeably.',
   },
   {
     label: 'Fragile',
     threshold: '< 0.25',
-    color: '#dc2626',
+    color: '#b91c1c',
     description:
       'Few arguments and a near-balanced score. The headline number is currently noise; one or two strong contributions could change it entirely.',
   },

@@ -75,7 +75,7 @@ export default async function ProductReviewsPage() {
 
                 <div className="grid gap-4 md:grid-cols-2">
                   {categoryReviews.map((review) => {
-                    const scoreColor = review.overallScore >= 20 ? 'text-green-600' :
+                    const scoreColor = review.overallScore >= 20 ? 'text-green-700' :
                       review.overallScore >= 0 ? 'text-lime-600' :
                       review.overallScore >= -20 ? 'text-yellow-600' :
                       'text-red-700'

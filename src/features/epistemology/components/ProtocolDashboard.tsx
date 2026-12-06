@@ -283,7 +283,7 @@ export default function ProtocolDashboard({
               <div className="text-lg font-bold text-green-800">
                 +{breakdown.proArgumentStrength.toFixed(2)}
               </div>
-              <div className="text-xs text-green-600">{breakdown.proArgumentCount} arguments</div>
+              <div className="text-xs text-green-700">{breakdown.proArgumentCount} arguments</div>
             </div>
             <div className="bg-red-50 border border-red-200 rounded p-3">
               <div className="text-xs text-red-700 font-medium">Con Argument Strength</div>
