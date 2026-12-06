@@ -38,6 +38,7 @@ export {
   getEvidenceTypeWeight,      // Evidence tier weights
 } from './scoring-engine'
 import { mechanicalSimilarity } from './duplication-scoring'
+import { equivalenceBand, type EquivalenceRelationship } from './equivalence-bands'
 
 // ─── Score interfaces ─────────────────────────────────────────────────────
 
@@ -169,7 +170,7 @@ export interface BeliefEquivalencyResult {
   /** Whether the mechanical check alone is enough to flag these as equivalent. */
   isMechanicalEquivalent: boolean
   /** Label describing the equivalency relationship. */
-  relationship: 'identical' | 'near-identical' | 'overlapping' | 'related' | 'distinct'
+  relationship: EquivalenceRelationship
 }
 
 // ─── Media Genre Types ─────────────────────────────────────────────────────
@@ -716,12 +717,7 @@ export function calculateBeliefEquivalencyScore(
     equivalencyScore = mechanicalSim
   }
 
-  let relationship: BeliefEquivalencyResult['relationship']
-  if (equivalencyScore >= 0.90) relationship = 'identical'
-  else if (equivalencyScore >= 0.70) relationship = 'near-identical'
-  else if (equivalencyScore >= 0.45) relationship = 'overlapping'
-  else if (equivalencyScore >= 0.20) relationship = 'related'
-  else relationship = 'distinct'
+  const relationship = equivalenceBand(equivalencyScore).relationship
 
   return {
     equivalencyScore,

@@ -50,26 +50,26 @@ function MetaDebateBox({ children }: { children: React.ReactNode }) {
 
 const bands = [
   {
-    score: '~100%',
+    score: '90% or more',
     meaning:
-      'Identical claims in different words. Merge into one page; the better-argued version becomes canonical.',
+      'Merge candidate: the same claim in different words. The arguments should live on one page; the better-argued version becomes canonical.',
     rowClass: 'bg-emerald-50',
   },
   {
-    score: '~70–90%',
+    score: '75% to 89%',
     meaning:
-      'Substantially overlapping but with a meaningful difference in scope or specificity. Link the pages; keep them separate but cross-reference their arguments.',
+      'Merge with a note naming the difference: the claims overlap almost entirely, with a small difference in scope or strength worth stating.',
     rowClass: '',
   },
   {
-    score: '~40–70%',
+    score: '50% to 74%',
     meaning:
-      'Same topic, different claim. Show as related beliefs on the spectrum — weaker or stronger versions of each other.',
+      'Overlapping: keep both pages and name the difference on each. Often a stronger or weaker version of the same belief.',
     rowClass: '',
   },
   {
-    score: 'Below ~40%',
-    meaning: 'Different beliefs. Separate pages. No merging.',
+    score: 'Below 50%',
+    meaning: 'Distinct claims: keep both pages and cross-link them.',
     rowClass: 'bg-gray-50',
   },
 ]
