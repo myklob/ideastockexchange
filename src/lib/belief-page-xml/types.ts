@@ -8,7 +8,7 @@
  */
 
 export const STANCES = ['supports', 'weakens'] as const
-export const TIERS = ['T1', 'T2', 'T3', 'T4'] as const
+export const TIERS = ['T1', 'T2', 'T3', 'T4', ''] as const
 export const CONFIDENCES = ['high', 'med', 'low', ''] as const
 export const SIDES = ['supporters', 'opponents'] as const
 export const BELIEF_RELATIONS = ['support', 'oppose', 'more-extreme', 'more-moderate'] as const
@@ -34,7 +34,7 @@ export interface Evidence {
   tier: Tier
   source: string
   stance: Stance
-  /** Id of the reason on this page that the evidence bears on. */
+  /** Id of the reason on this page it bears on, or the page's own id when it bears on the belief. */
   bearsOn: string
   linkage: string
   format: string
@@ -62,7 +62,10 @@ export interface Value extends Ranked {
   crossContext: CrossContext[]
 }
 
-export type Interest = Ranked
+export interface Interest extends Ranked {
+  /** Whose interest it is, when the page says. */
+  side: Side | ''
+}
 
 export interface SharedValue {
   ref: string

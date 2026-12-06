@@ -8,7 +8,6 @@ export interface PageProblem {
 
 export const ID_PATTERN = /^(bel|rta|rtd|ev|val|int|asm|crit|cba-b|cba-c|res|bias)-[a-z0-9]+(-[a-z0-9]+)*$/
 const PAGE_REF = /^bel-[a-z0-9]+(-[a-z0-9]+)*$/
-const LABEL_MAX = 60
 
 /** The page's slug: bel-gun-control -> gun-control. */
 export function pageSlug(pageId: string): string {
@@ -55,7 +54,6 @@ export function checkBeliefPage(p: BeliefPage): PageProblem[] {
       own(r.id, prefix, what)
       reasonIds.add(r.id)
       if (!r.label.trim()) say(r.id, 'label is blank')
-      if (r.label.length > LABEL_MAX) say(r.id, `label is ${r.label.length} characters; the schema allows ${LABEL_MAX}`)
       if (!r.page) say(r.id, 'no page: every reason is a belief with its own page')
       pageRef(r.id, 'page', r.page)
       numeric(r.id, 'score', r.score)
@@ -67,7 +65,9 @@ export function checkBeliefPage(p: BeliefPage): PageProblem[] {
   for (const e of p.evidence) {
     own(e.id, 'ev', 'evidence item')
     numeric(e.id, 'linkage', e.linkage)
-    if (!reasonIds.has(e.bearsOn)) say(e.id, `bears-on "${e.bearsOn}" is not a reason on this page`)
+    if (e.bearsOn !== p.id && !reasonIds.has(e.bearsOn)) {
+      say(e.id, `bears-on "${e.bearsOn}" is neither a reason on this page nor the page itself`)
+    }
   }
 
   const valueIds = new Set(p.values.rankings.map((v) => v.id))

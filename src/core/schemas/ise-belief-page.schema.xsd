@@ -70,6 +70,7 @@
         T3 = investigative journalism / surveys
         T4 = opinion / anecdotal
         Tier reflects the underlying source, not the format.
+        Blank when no source type has been named.
       </xs:documentation>
     </xs:annotation>
     <xs:restriction base="xs:string">
@@ -77,6 +78,7 @@
       <xs:enumeration value="T2" />
       <xs:enumeration value="T3" />
       <xs:enumeration value="T4" />
+      <xs:enumeration value="" />
     </xs:restriction>
   </xs:simpleType>
 
@@ -144,7 +146,7 @@
 
   <!-- ===== ARGUMENT TREES ===== -->
   <!--
-    RULE 3: Labels are 2-6 words. Not sentences. Not paragraphs.
+    RULE 3: A label is one complete, atomic proposition. Not a topic fragment, not a paragraph.
     RULE 4: No evidence here. No citations, percentages, or study names.
     Test: if the label has "because", a percentage, or more than one clause, it's wrong.
   -->
@@ -174,19 +176,16 @@
   <xs:complexType name="argumentType" mixed="true">
     <xs:sequence />
     <xs:attribute name="id" type="idType" use="required" />
-    <xs:attribute name="label" use="required">
+    <xs:attribute name="label" type="xs:string" use="required">
       <xs:annotation>
         <xs:documentation>
-          2-6 word label ONLY. The column context implies the stance.
-          GOOD: "spoiler effect", "long-term cost", "ballot exhaustion"
-          BAD: "RCV eliminates the spoiler effect by letting voters rank..."
+          The reason as a complete, atomic proposition (Rule 3, docs/BELIEF_PAGE_RULES.md):
+          every reason is a belief with its own page, so the label must be able to
+          headline that page as a claim. No evidence, citations or second clause here.
+          GOOD: "RCV eliminates the spoiler effect"
+          BAD: "spoiler effect" (a topic, not a claim)
         </xs:documentation>
       </xs:annotation>
-      <xs:simpleType>
-        <xs:restriction base="xs:string">
-          <xs:maxLength value="60" />
-        </xs:restriction>
-      </xs:simpleType>
     </xs:attribute>
     <xs:attribute name="page" type="xs:string" />
     <xs:attribute name="score" type="xs:string" />
@@ -207,7 +206,7 @@
           <xs:attribute name="stance" type="stanceType" use="required" />
           <xs:attribute name="bears-on" type="xs:string" use="required">
             <xs:annotation>
-              <xs:documentation>ID of the argument this evidence bears on</xs:documentation>
+              <xs:documentation>ID of the reason on this page that the evidence bears on, or the page's own id when it bears on the belief as a whole</xs:documentation>
             </xs:annotation>
           </xs:attribute>
           <xs:attribute name="linkage" type="xs:string" />
@@ -311,6 +310,7 @@
               <xs:complexType>
                 <xs:attribute name="id" type="idType" use="required" />
                 <xs:attribute name="label" type="xs:string" use="required" />
+                <xs:attribute name="side" type="sideType" />
                 <xs:attribute name="supporter-rank" type="rankType" />
                 <xs:attribute name="opponent-rank" type="rankType" />
                 <xs:attribute name="gap" type="xs:string" />

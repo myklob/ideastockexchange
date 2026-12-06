@@ -86,6 +86,34 @@ describe('serializeBeliefPage', () => {
   })
 })
 
+describe('what the published site needs from the format', () => {
+  const page = () => {
+    const p = emptyBeliefPage('bel-tax-carbon', 'We should tax carbon.', 'Climate')
+    p.reasonsToAgree.push({
+      id: 'rta-tax-carbon-001',
+      label: 'Taxing a good reduces how much of it people buy, which is the mechanism a carbon tax relies on.',
+      page: 'bel-taxes-cut-use',
+      score: '',
+      linkage: '',
+      importance: '',
+    })
+    p.evidence.push({ id: 'ev-tax-carbon-001', tier: '', source: '', stance: 'supports', bearsOn: 'bel-tax-carbon', linkage: '', format: '', description: 'A finding with no source type named.' })
+    p.interests.rankings.push({ id: 'int-tax-carbon-001', label: 'Households want cheap energy.', side: 'opponents', supporterRank: '', opponentRank: '', gap: '', selfReportedPct: '', confidence: '', source: '' })
+    return p
+  }
+
+  it('evidence on the belief as a whole, a blank tier, an interest with a side, a full-sentence reason', () => {
+    const p = page()
+    expect(checkBeliefPage(p)).toEqual([])
+    expect(parseBeliefPageXml(serializeBeliefPage(p))).toEqual(p)
+    expect(beliefPageToHtmlInput(p).evidence?.[0].bearsOn).toBe('')
+  })
+
+  it.runIf(hasXmllint)('and the XSD accepts all four', () => {
+    expect(xsdValid(serializeBeliefPage(page()))).toBe(true)
+  })
+})
+
 describe('parseBeliefPageXml rejects what the schema forbids', () => {
   const bad = (from: string, to: string) => () => parseBeliefPageXml(EXAMPLE.replace(from, to))
 
@@ -119,7 +147,7 @@ describe('checkBeliefPage', () => {
   it('reports each broken reference, misnamed id and inconsistent number', () => {
     const found = broken()
     const expectations = [
-      /^ev-gun-control-001: bears-on "rta-gun-control-099"/,
+      /^ev-gun-control-001: bears-on "rta-gun-control-099" is neither/,
       /^rta-gun-control-001: duplicate id/,
       /^rta-gun-control-001: a reason to disagree on bel-gun-control should be named rtd-gun-control-<n>/,
       /^val-gun-control-404: shared-value ref/,

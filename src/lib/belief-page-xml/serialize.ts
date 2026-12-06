@@ -139,7 +139,16 @@ export function serializeBeliefPage(p: BeliefPage): string {
       ]),
     ]),
     el('interests-analysis', [], 1, [
-      el('interest-rankings', [], 2, p.interests.rankings.map((x) => el('interest', rankedAttrs(x), 3))),
+      el(
+        'interest-rankings',
+        [],
+        2,
+        p.interests.rankings.map((x) => {
+          const attrs = rankedAttrs(x)
+          if (x.side) attrs.splice(2, 0, ['side', x.side])
+          return el('interest', attrs, 3)
+        }),
+      ),
       el('shared-interests', [], 2, p.interests.shared.map((s) => el('shared', [['label', s]], 3))),
       el(
         'conflicting-interests',

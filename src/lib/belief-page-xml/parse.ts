@@ -220,9 +220,10 @@ export function parseBeliefPageXml(xml: string): BeliefPage {
       opponents: motivation('opponents'),
     },
     interests: {
-      rankings: items(child(ia, 'interest-rankings'), 'interest').map((x, i) =>
-        ranked(x, `<interest> #${i + 1}`),
-      ),
+      rankings: items(child(ia, 'interest-rankings'), 'interest').map((x, i) => {
+        const where = `<interest> #${i + 1}`
+        return { ...ranked(x, where), side: oneOf([...SIDES, ''] as const, attr(x, 'side'), `${where} side`) }
+      }),
       shared: items(child(ia, 'shared-interests'), 'shared').map((s, i) =>
         required(s, 'label', `<shared> #${i + 1}`),
       ),

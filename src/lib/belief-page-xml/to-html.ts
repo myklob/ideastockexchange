@@ -54,7 +54,7 @@ export function beliefPageToHtmlInput(p: BeliefPage, opts: ToHtmlOptions = {}): 
     tier: e.tier,
     source: e.description ? `${e.source}: ${e.description}` : e.source,
     stance: e.stance === 'supports' ? 'Supports' : 'Weakens',
-    bearsOn: argText.get(e.bearsOn) ?? e.bearsOn,
+    bearsOn: e.bearsOn === p.id ? '' : (argText.get(e.bearsOn) ?? e.bearsOn),
     linkage: blankToNull(e.linkage),
   }))
 
