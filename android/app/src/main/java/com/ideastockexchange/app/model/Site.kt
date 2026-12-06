@@ -69,6 +69,16 @@ data class PageScores(
     val confidence: Double? = null,
     val complete: Boolean? = null,
     @SerialName("counting_every_reason") val tally: Tally? = null,
+    val score: PageScore? = null,
+)
+
+/** The one number a page's heading leads with and the rule for its kind of debate that produced it (score_rules.py). */
+@Serializable
+data class PageScore(
+    val value: Double? = null,
+    val debate: String? = null,
+    val rule: String? = null,
+    @SerialName("rule_name") val ruleName: String? = null,
 )
 
 @Serializable

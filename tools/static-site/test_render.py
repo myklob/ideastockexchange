@@ -370,10 +370,10 @@ class TestTheCaveatsReachThePage(unittest.TestCase):
         for pid in priced:
             rg = self.c.stats(pid)['ev_range']
             h = self.html[pid]
-            want = ('state a single figure with no range' if rg['no_range'] else 'Every priced row states a range')
+            want = ('state a single figure with no range' if rg['no_range'] else 'Every priced cost and benefit states a range')
             self.assertIn(want, h, f'{self.c.key[pid]} does not disclose its range coverage')
             if rg['no_range']:
-                self.assertIn(f'{rg["no_range"]} of the {rg["priced"]} priced rows', h)
+                self.assertIn(f'{rg["no_range"]} of the {rg["priced"]} priced costs and benefits', h)
 
     def test_no_page_presents_a_band_that_runs_backwards(self):
         for pid in self.c.specs:
@@ -396,7 +396,7 @@ class TestTheCaveatsReachThePage(unittest.TestCase):
                 if rg['no_range']:
                     seen['flagged'] += 1
                     self.assertTrue(check, c.key[pid])
-                    self.assertIn(f'{rg["no_range"]} of {rg["priced"]} priced rows', check[0])
+                    self.assertIn(f'{rg["no_range"]} of {rg["priced"]} priced costs and benefits', check[0])
                 else:
                     seen['silent'] += 1
                     self.assertFalse(check, c.key[pid])
@@ -731,7 +731,7 @@ class TestTheLabelsTypedByAnAuthorSaySo(unittest.TestCase):
             self.assertIn('<dt>Bottom line (typed by the author)</dt>', h)
             s = self.c.stats(p)
             if s['pos'] + s['neg'] == 0:
-                self.assertIn('Every row on this page scores 0', readable(h)); flagged += 1
+                self.assertIn('Everything listed on this page scores 0', readable(h)); flagged += 1
         self.assertGreater(flagged, 0, 'no bottom line sits on a page where nothing scores, so the flag is untested')
 
     def test_a_bottom_line_in_a_check_table_is_flagged_where_nothing_scores(self):
@@ -745,9 +745,9 @@ class TestTheLabelsTypedByAnAuthorSaySo(unittest.TestCase):
             self.assertIn('Bottom line, typed by the author after the tables above', t, p)
             s = self.c.stats(p)
             if (s.get('pos', s.get('pro')) or 0) + (s.get('neg', s.get('con')) or 0) == 0:
-                self.assertIn('Every row on this page scores 0', t, p); flagged += 1
+                self.assertIn('Everything listed on this page scores 0', t, p); flagged += 1
             else:
-                self.assertNotIn('Every row on this page scores 0', t, p)
+                self.assertNotIn('Everything listed on this page scores 0', t, p)
         self.assertGreater(flagged, 0, 'no typed bottom line sits on a page where nothing scores, so the flag is untested')
 
     def test_labels_are_not_presented_as_scores(self):
@@ -915,20 +915,28 @@ class TestTheClaimComesBeforeTheCommentary(unittest.TestCase):
             checked += 1
         self.assertGreater(checked, 0, 'no belief pages were checked')
 
-    def test_the_truth_score_shares_the_heading_line_and_nothing_else_leads(self):
-        """The one number a reader meets before the arguments is the truth score, on the same line as the
-        claim it scores, so there is no working out which number a heading is about. Confidence comes after
-        the arguments, next to what it is made of. The vote links share the line, and when votes exist their
-        counts do too; a count of people is not a score, and the line says so in those words (see
-        TestVotesAreShownAndNeverCounted)."""
+    def test_the_score_shares_the_heading_line_and_nothing_else_leads(self):
+        """The one number a reader meets before the arguments is the page's Score, on the same line as the claim
+        it scores and named in one word, so there is no working out which number a heading is about (the owner,
+        December 2026: two numbers with two labels there read as garble). Confidence comes after the arguments,
+        next to what it is made of. The vote links share the line, and when votes exist their counts do too; a
+        count of people is not a score, and the line says so in those words (see TestVotesAreShownAndNeverCounted)."""
+        import render_site as RS
+        checked = 0
         for pid, h in self.html.items():
             if isinstance(pid, str) or self.c.kind(pid) != 'belief': continue
             m = re.search(r'<h1>(.*?)</h1>', h, re.S)
-            self.assertIsNotNone(m); self.assertIn('class="hs"', m.group(1), f'{self.c.key[pid]} has no score on its heading line')
-            self.assertIn(f2(self.c.truth(pid)), re.sub(r'<[^>]+>', '', m.group(1)))
+            self.assertIsNotNone(m)
+            self.assertEqual(m.group(1).count('class="hs"'), 1, f'{self.c.key[pid]} has no score, or more than one, on its heading line')
+            words = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', m.group(1)))
+            self.assertIn(f'Score {RS.pct(RS.score_value(self.c, pid))}', words)
+            for gone in ('Counting every reason', 'Truth score', '% for'):
+                self.assertNotIn(gone, words, f'{self.c.key[pid]} heading still reads "{gone}"')
             t = self._text(h)
             self.assertGreater(t.find('Confidence'), t.find('Reasons to agree'),
                                f'{self.c.key[pid]} announces its confidence before its arguments')
+            checked += 1
+        self.assertGreater(checked, 100, 'no belief pages were checked')
 
     def test_the_readout_is_still_on_the_page(self):
         """Trimmed, not deleted: every line of it restates a number a reader may want to check."""
@@ -1867,7 +1875,7 @@ class TestAClaimHasTwoWordings(unittest.TestCase):
         for pid in self._contextual():
             h1 = re.search(r'<h1>(.*?)</h1>', self.html[pid], re.S)
             self.assertIsNotNone(h1, f'{self.c.key[pid]} has no h1')
-            heading = re.sub(r'<span class="hs".*?</span>', '', h1.group(1))   # the score shares the line
+            heading = re.sub(r'<button[^>]*class="hs".*?</button>', '', h1.group(1))   # the score shares the line
             heading = heading.split('<span class="votes">')[0]   # so do the vote links, at the end of it
             self.assertEqual(strip(heading).strip(), self.c.standalone(pid),
                              f'{self.c.key[pid]} headlines its in-context wording, which does not stand alone')
@@ -2194,7 +2202,7 @@ class TestTheBeliefPageFollowsTheTemplate(unittest.TestCase):
         folded = 0
         for pid, h in self.html.items():
             if isinstance(pid, str): continue
-            for m in re.finditer(r'<input type="checkbox" class="xt" id="(x\d+)"[^>]*><label class="xl" for="\1">Top 5 of (\d+) rows shown', h):
+            for m in re.finditer(r'<input type="checkbox" class="xt" id="(x\d+)"[^>]*><label class="xl" for="\1">Top 5 of (\d+) shown', h):
                 n = int(m.group(2)); folded += 1
                 # the toggle sits under the table it folds, so that table is the one that ends where it starts
                 table = h[h.rfind('<table', 0, m.start()):m.start()]
@@ -2545,6 +2553,8 @@ class TestPeopleCanTakePart(unittest.TestCase):
             for tag, text in re.findall(r'(<button\b[^>]*\bpopovertarget="[^"]+"[^>]*>)([^<]*)</button>', h):
                 fid = re.search(r'\bpopovertarget="([^"]+)"', tag).group(1)
                 self.assertIn('type="button"', tag, f'{key} {fid}: the button that opens the form would submit it')
+                # the Score's panel is one per page, not one per form, and closes with a button of its own
+                if fid == 'score-how': continue
                 self.assertIn('class="addlink"', tag, f'{key} {fid}: a second button per form is on every page of the site')
                 links.setdefault(fid, []).append(text)
             self.assertGreaterEqual(len(forms), len(self.SECTIONS), f'{key} lost a form')
@@ -3775,7 +3785,7 @@ class TestATopicPageCarriesEveryPartOfTheTopicTemplate(unittest.TestCase):
         folded = re.findall(r'<table\b[^>]*id="t[^"]*"[^>]*class="([^"]*)"', self.h)
         self.assertTrue(folded, 'the six works did not fold')
         self.assertTrue(all('ranked' in f for f in folded), folded)
-        self.assertIn('Top 5 of 6 rows shown', self.t)
+        self.assertIn('Top 5 of 6 shown', self.t)
 
     def test_criteria_rank_scored_rows_first(self):
         block = self._between('Best Objective Criteria', 'Best Media and Resources')

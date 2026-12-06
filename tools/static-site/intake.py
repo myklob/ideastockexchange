@@ -441,14 +441,14 @@ def aim(sub, tables):
     t = V.BY_ID[tag]
     target, section = t['target'], t['section']
     if not section:
-        raise IntakeError(f'a {t["label"].lower()} is not a row on a page; {SITE}vocab.html#{tag} says where it goes')
+        raise IntakeError(f'a {t["label"].lower()} is not listed on a page; {SITE}vocab.html#{tag} says where it goes')
     f['section'] = section
     if t['side'] in SIDES: f['side'] = t['side']
     if target == 'page': return []
     row, page = (f.get('row') or '').strip(), f['page']
-    if not row: raise IntakeError(f'a {V.BY_ID[tag]["label"].lower()} is about one row, so the Row field needs the key of that row\'s claim')
+    if not row: raise IntakeError(f'a {V.BY_ID[tag]["label"].lower()} is about one belief listed on the page, so the Row field needs the key of that belief')
     on = [e for e in tables.edges if e.get('page') == page and e.get('claim') == row]
-    if not on: raise IntakeError(f'`{row}` is not a row on `{page}`')
+    if not on: raise IntakeError(f'`{row}` is not listed on `{page}`')
     if target == 'claim':
         f['page'] = row
         return []

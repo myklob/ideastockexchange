@@ -119,9 +119,9 @@ export default async function BeliefAnalysisPage({ params }: BeliefPageProps) {
   // What the page needs, read off its own tables: the invitation's slot and the
   // "What This Page Needs Right Now" table both come from this one list.
   const gaps = pageGaps(belief.arguments, belief.evidence, belief.objectiveCriteria)
-  // The heading line's single truth score: the only number above the arguments.
-  // Blank until arguments are scored (Rule 6); what it is made of is read out
-  // after What This Page Needs Right Now.
+  // The heading line's single Score: the only number above the arguments, linked
+  // to the rule that produced it. Blank until arguments are scored (Rule 6); what
+  // it is made of is read out after What This Page Needs Right Now.
   const headlineTruth = truthShare(scores.totalPro, scores.totalCon)
 
   return (
@@ -152,7 +152,7 @@ export default async function BeliefAnalysisPage({ params }: BeliefPageProps) {
 
         {/*
           Header per the canonical template (docs/BELIEF_PAGE_RULES.md):
-            Belief statement, with its single truth score on the heading line (the only
+            Belief statement, with its single Score on the heading line (the only
             number above the arguments) → invitation block (hook, question, promise, one
             named slot; not a summary, Rule 2) → metadata line (Topic / Dewey / Positivity /
             Related) → "Beliefs this supports" → Argument Trees. The readout of what the
@@ -161,12 +161,13 @@ export default async function BeliefAnalysisPage({ params }: BeliefPageProps) {
         <h1 className="text-2xl font-bold text-[var(--foreground)] mb-2 leading-tight">
           Belief: {belief.statement}
           {headlineTruth != null && (
-            <span
-              className="ml-3 text-base font-normal text-[#555] whitespace-nowrap"
-              title="The pro share of argued weight on this page. What it is made of is read out after What This Page Needs Right Now."
+            <Link
+              href="/algorithms/truth-scores"
+              className="ml-3 text-base font-normal text-[#555] whitespace-nowrap hover:text-[var(--accent)]"
+              title="How this score is worked out: the pro share of argued weight on this page. What it is made of is read out after What This Page Needs Right Now."
             >
-              Truth score {Math.round(headlineTruth * 100)}%
-            </span>
+              Score {Math.round(headlineTruth * 100)}%
+            </Link>
           )}
         </h1>
         <InvitationBlock hook={belief.hook} question={belief.question} ask={belief.ask} gaps={gaps} />

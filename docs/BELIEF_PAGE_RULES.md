@@ -26,7 +26,7 @@ Definitions, scoring concept explanations, and terminology glossaries live at th
 
 **How to apply:** If a page has a Definitions section, Scoring Concepts section, or anything labeled "What this is": it goes AFTER arguments, evidence, values, interests, assumptions, CBA, resolution, and belief mapping. It is the last *analysis* section; only People on the Record (history, not analysis), What This Page Needs Right Now, What the numbers are made of (the readout), Add to This Page, the Contribute footer, and Related Topics may follow it. The published static site (`tools/static-site/`) names a few of these differently and adds three that are lists or derivations rather than analysis: Related Beliefs (the other beliefs filed under the same topic, its Related Topics), Not filled in yet (the parts nobody has filled, each with its first-row form), Structural Checks (faults the shape of the argument shows, none of which moves a score) and Scoring Engine (every computed value and how it was worked out). Those four may follow Definitions too; Ways of Saying the Same Thing and Where This Page Is Used come before it. Definitions are operational (how would you measure it?), not philosophical. The same holds on a topic page: its "What this page does" callout comes after the analysis, below Best Media and above Related Topics and Contribute, never between the metrics and the first continuum.
 
-The readout sits at the back for the same reason the definitions do. The single truth score on the heading line is the only number above the arguments; no other score and no verdict is announced before them, and what the numbers are made of is read out only after the reader has seen what they rest on.
+The readout sits at the back for the same reason the definitions do. The single Score on the heading line is the only number above the arguments; no other score and no verdict is announced before them, and what the numbers are made of is read out only after the reader has seen what they rest on.
 
 ---
 
@@ -47,7 +47,7 @@ and it invites the reader who disagrees; a block that starts explaining is a sum
 - No prose intro before the Argument Trees section.
 - No callout boxes with historical context or framing.
 - No "Sections:" jump list or table of contents under the heading. It is one more thing between the reader and the arguments, and Rule 5 already rules out the anchor links it would need on PBworks (decided 2026-12-05).
-- Belief statement (its single truth score on the heading line) → invitation block → Topic metadata → Argument Trees. Nothing else before the decomposition: the truth score on the heading line is the only number above the arguments, and the readout of what the numbers are made of comes after What This Page Needs Right Now.
+- Belief statement (its single Score on the heading line) → invitation block → Topic metadata → Argument Trees. Nothing else before the decomposition: the Score on the heading line is the only number above the arguments, and the readout of what the numbers are made of comes after What This Page Needs Right Now.
 - If the user explicitly asks for a summary, ask them to clarify why. The answer is almost always "move straight to the arguments."
 
 ---
@@ -277,7 +277,7 @@ sensitivity sweep) after Decision Leverage, replaces the four evidence tiers wit
 engine's eighteen **Source types**, gives People on the Record a **Source** column,
 marks Prevalence as typed with source, and moves the Scorecard to the back
 as **What the numbers are made of**, after What This Page Needs Right Now, so that the
-heading line's single truth score is the only number above the arguments. The October
+heading line's single Score is the only number above the arguments. The October
 2026 update brings the template and these rules to the shapes the published static site
 builds: Objective Criteria with four typed labels, predictions split by which way they
 follow, a Range column and Net by Category (since November 2026 Totals for Each
@@ -290,8 +290,15 @@ React page (`/beliefs/[slug]`) still renders the earlier shapes of sections 3, 4
 `templates/belief-analysis-template.html`.
 
 Breadcrumb (`Home › Topics › Category › This Belief`), then the header: Belief
-statement, with the page's single truth score on the heading line (the only number
-above the arguments; blank until computed) → metadata line (Topic > Subcategory /
+statement, with the page's single Score on the heading line (the only number
+above the arguments; blank until computed). It is named in one word, Score, and a click
+on it opens the rule that scores this kind of debate, worked through with the page's own
+numbers: a belief or claim counts every reason, finding and prediction from the moment it
+is posted; a linkage, uniqueness or interest page counts a reason once it is argued; an
+importance page takes the most valid need at stake. The
+truth score, what the page passes up to the pages that use it, is printed in that panel
+and in the readout, never as a second number on the heading line (the owner's direction,
+December 2026) → metadata line (Topic > Subcategory /
 Dewey N, the topic's Dewey Decimal class, only when the topic's `dewey` column is typed and
 never a placeholder / Kind of claim, which sets the questions the page has to answer (built
 site: linked to `types.html` with how it was read; never scored) / Position on the topic axis
@@ -557,7 +564,7 @@ feed it. Renders nothing when no open contract exists.
     agreeing with the page.
 14. **What the numbers are made of**: the readout, formerly the Scorecard. It sits
     here, after the arguments and after What This Page Needs Right Now, because no
-    score or verdict is announced before the arguments; the single truth score on
+    score or verdict is announced before the arguments; the single Score on
     the heading line is the only number above them. It is a readout of the scored
     content above, not a prose summary:
     `Net Belief Score (Pro vs. Con)` / `Bottom line (typed by the author)` (one sentence
@@ -633,7 +640,7 @@ topic. The rules above apply to it as written; these are the places where it nee
 
 Before outputting any ISE belief page, verify:
 
-- [ ] No summary or background section at the top, and no readout before the arguments: the heading line's single truth score is the only number above them
+- [ ] No summary or background section at the top, and no readout before the arguments: the heading line's single Score is the only number above them
 - [ ] Breadcrumb reads Home › Topics › Category › This Belief
 - [ ] Header has the metadata line (Topic > Subcategory / Dewey N only when typed / Kind of claim / Position on the topic axis, typed / Used on); the Net Belief Score appears in What the numbers are made of, not the metadata line
 - [ ] No "Sections:" jump list or table of contents above Argument Trees

@@ -640,7 +640,7 @@ def read(text, uses=()):
 
 def describe(kind, how, words):
     """The reason a page's kind is what it is, in words a reader can check."""
-    if how == 'typed': return f'typed on the component row that uses it ({words})'
+    if how == 'typed': return f'typed where a belief lists it as a premise ({words})'
     if how == 'used': return f'it is used as {words}'
     if how == 'wording': return f'read from its wording (“{words}”)'
     return 'nothing in its wording reads as another kind'

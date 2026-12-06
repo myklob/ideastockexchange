@@ -1,0 +1,79 @@
+"""The Score: which rule each kind of debate is scored by.
+
+Every page's heading prints one number, its Score, and a click on it opens the rule that scores the kind of debate the
+page holds, worked through with the page's own numbers (the owner's direction, December 2026: "Score, and if you click
+on it it can show the appropriate algorithm for this type of debate (different debates will have different
+algorithms)"). This file is that choice and nothing else. The rules themselves live where they always did: counting
+every reason in tally.py, counting a reason once it is argued in score_reference.py, the most valid need at stake in
+score_reference.py's importance branch.
+
+A kind of debate is a kind of claim from claim_types.py for a belief or a claim, and the page's own kind for a page that
+argues a factor of a reason (linkage, importance, uniqueness, equivalence, driver) or an interest. Giving a kind of debate
+a rule of its own is a line in DEBATE_RULE, and, if the rule is new, an entry in SCORE_RULES with a branch in
+render_site.score_value and render_site.score_here; the heading, the panel, the readout, the method page's table and the
+page's JSON all read these tables.
+
+A rule here chooses only which number a page leads with. What a page passes up to the pages that use it as a reason is
+its truth score, whatever its Score, so nothing in this file moves any other number, and no scorer imports it.
+"""
+import claim_types as CT
+
+SCORE_RULES = {
+    'count': dict(name='Counting every reason', href='method.html#tally',
+                  says='Every reason, finding and prediction filed for or against it counts from the moment it is posted. Each '
+                       'weighs how true it has been shown to be, times how far it bears on this claim, how much it matters here, '
+                       'and how much of it is a new point. A finding weighs more again, by the strength of its evidence, with no '
+                       'ceiling. A reason loses weight only when somebody argues it down.',
+                  formula='Score = (weight for + w × start) ÷ (weight for + weight against + w)'),
+    'argued': dict(name='Counting a reason once it is argued', href='method.html#formula',
+                   says='Each reason adds two times its truth minus one, times how much work is behind it and how far it bears, '
+                        'matters and is new, so a reason nobody has argued adds nothing. The score sits where it starts until '
+                        'somebody argues it up or down.',
+                   formula='Score = (reasons to agree + w × start) ÷ (reasons to agree + reasons to disagree + w)'),
+    'importance': dict(name='The most valid need at stake', href='method.html#importance-page',
+                       says='Each need the reason speaks to scores how valid the need is, argued on its own page, times how far the '
+                            'reason bears on it. The Score is the largest of those, not their sum: one need that matters makes a reason '
+                            'important, and five it barely touches do not.',
+                       formula='Score = the largest Validity × Bears among the needs listed'),
+}
+
+# Every kind of claim (claim_types.KINDS) and every kind of page that argues a factor of a reason, with the rule that
+# scores it.
+DEBATE_RULE = {'empirical': 'count', 'causal': 'count', 'predictive': 'count', 'comparative': 'count',
+               'definitional': 'count', 'value': 'count', 'policy': 'count', 'legal': 'count',
+               'linkage': 'argued', 'uniqueness': 'argued', 'equivalence': 'argued', 'driver': 'argued',
+               'interest': 'argued', 'importance': 'importance'}
+# The question each factor page asks, in a reader's words. claim_types words them for whoever fills in a template, so
+# they speak of rows there; a reader on the page meets a reason.
+FACTOR_DEBATES = {
+    'linkage': dict(name='Linkage', asks='Does the reason bear on the claim it is filed under?',
+                    settles='Whether the step from the reason to the claim holds: a route from one to the other, the right scope, no '
+                            'missing step, the right side. Never whether either one is true; each has its own page for that.'),
+    'importance': dict(name='Importance', asks='How much does the reason matter here?',
+                       settles='The needs it bears on: how valid each need is, argued on the need&apos;s own page, and how far the '
+                               'reason bears on it.'),
+    'uniqueness': dict(name='Uniqueness', asks='Is the reason a new point?',
+                       settles='Whether it rests on the same evidence, the same cause or the same route to the conclusion as another '
+                               'reason on the same page.'),
+    'equivalence': dict(name='Equivalence', asks='Do the two wordings say the same thing?',
+                        settles='Whether the two claims are true in exactly the same cases, argued without asking whether either one is true.'),
+    'driver': dict(name='Driver', asks='Is this need really why the side holds its position?',
+                   settles='What the side does, and what predicts that it holds the position, never whether the need deserves to be honoured.'),
+}
+
+
+def debate(kid):
+    """A kind of debate in a reader's words: its name, its question, what settles it, and the address of the page that
+    lists what that kind has to show ('' where there is none)."""
+    d = FACTOR_DEBATES.get(kid) or CT.BY_ID[kid]
+    return dict(id=kid, name=d['name'], asks=d['asks'], settles=d['settles'], href=f'types.html#{kid}' if kid in CT.BY_ID else '')
+
+
+def rule_for(kid):
+    """The rule a kind of debate is scored by, as its SCORE_RULES entry with its id."""
+    return dict(SCORE_RULES[DEBATE_RULE[kid]], id=DEBATE_RULE[kid])
+
+
+def kinds():
+    """Every kind of debate: the kinds of claim in claim_types' order, then the pages that argue a factor or a need."""
+    return list(CT.CLAIMS) + [k for k in DEBATE_RULE if k not in CT.CLAIMS]

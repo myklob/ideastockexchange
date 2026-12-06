@@ -213,7 +213,7 @@ class TestTheReadingReachesThePages(unittest.TestCase):
 
     def block(self, c):
         h = RS.render_belief(c, c.tabs['b'])
-        tally, i = h.find('Counting every reason until it is argued down'), h.find('<dt>Counting what has happened')
+        tally, i = h.find('<dt>Score</dt>'), h.find('<dt>Counting what has happened')
         self.assertGreater(tally, 0, 'the second reading is no longer printed, so there is nothing to sit beside')
         self.assertGreater(i, tally)
         return h[i:h.find('</dd>', i)]

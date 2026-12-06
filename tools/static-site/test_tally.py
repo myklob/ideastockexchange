@@ -115,17 +115,27 @@ class TestTheComparisonPage(unittest.TestCase):
 
 
 class TestTheSecondRuleSaysWhereItStarts(unittest.TestCase):
+    """The Score of a belief is this rule, and the readout works it through from where the page starts, which is
+    where the truth score starts too."""
+
+    def score_line(self, h):
+        i = h.find('<dt>Score</dt>')
+        self.assertGreater(i, 0, 'the readout does not lead with the Score')
+        return h[i:h.find('</dd>', i)]
+
     def test_a_page_with_a_source_type_names_its_starting_point(self):
         pages, edges = belief(('argument', 'agree'))
         pages[0].update(etype='statistics', erq='1', erp='100')
         c = corpus(pages, edges)
-        h = RS.render_belief(c, c.tabs['b'])
-        self.assertIn('starting where the truth score starts, at 0.95', h)
-        self.assertNotIn('even split', h[h.find('Counting every reason'):h.find('Counting every reason') + 400])
+        line = self.score_line(RS.render_belief(c, c.tabs['b']))
+        self.assertIn('It starts at 0.95 with weight', line)
+        self.assertIn('because of what it rests on', line)
+        self.assertNotIn('coin flip', line)
 
     def test_a_page_with_none_starts_from_an_even_split(self):
         c = corpus(*belief(('argument', 'agree')))
-        self.assertIn('starting from the same even split as the truth score', RS.render_belief(c, c.tabs['b']))
+        self.assertIn('It starts at 0.50 with weight 1.00, a coin flip, because no source is recorded for it',
+                      self.score_line(RS.render_belief(c, c.tabs['b'])))
 
 
 if __name__ == '__main__':

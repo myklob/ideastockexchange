@@ -157,10 +157,13 @@ That rule governs the truth score, the number a page passes up to its parents. I
 no longer leads the belief page. Compared on every belief (November 2026), the
 argued rule read 0.50 on most of them; where both rules moved off 0.50 they
 pointed the same way about 85 percent of the time, and `tally.py` gave a reading
-on dozens more. So each belief and claim page's heading now leads with
-"Counting every reason" (`tally_badge`) and prints the truth score beside it, and
-the method page (`#compared`) recounts the comparison from the tables on every
-build. `src/core/scoring/scoring-engine.ts` scores `A / (A + D)` over argument
+on dozens more. So each belief and claim page's heading now leads with one number,
+Score, counted by that rule (the owner's direction, December 2026: "Score, and if you
+click on it it can show the appropriate algorithm for this type of debate").
+`score_rules.py` says which rule scores which kind of debate; `render_site.score_button`
+prints the number and `score_panel` the popover it opens, which works the rule through
+with the page's own numbers and prints the truth score beside it. The method page
+(`#score`, `#compared`) lists the rules and recounts the comparison on every build. `src/core/scoring/scoring-engine.ts` scores `A / (A + D)` over argument
 strengths, which counts volume as `tally.py` does, so the two engines now agree on
 the number each page leads with.
 
@@ -226,6 +229,9 @@ possible fallacy by a published phrase list, as a question argued on the flagged
 where intake files it and to AIF, ASPIC+, Walton's schemes and schema.org), behind `vocab.html`, `data/vocab.json`, the JSON-LD
 on every claim page, and intake's `Kind of post` and `Row` fields, which can open a row's linkage, importance or uniqueness
 page. An empty linkage or uniqueness page starts at DEFLINK or DEFUNIQ (`evidence.FACTOR_START`), so opening one moves nothing.
+`score_rules.py` is which rule each kind of debate leads with (a belief or claim of any kind counts every reason; a linkage,
+uniqueness, equivalence, driver or interest page counts a reason once it is argued; an importance page takes the most valid
+need at stake); it chooses the heading's number and nothing else, and no scorer imports it.
 `claim_types.py` is what a claim can be (the owner's question, December 2026: "x causes y" can be true or not, and separately
 good or not, and important for given things or not): eight kinds of claim and the four pages behind a row, each with the
 questions its page answers and the kind of claim that answers each, so whether a cause is real is never answered by whether its
@@ -316,7 +322,11 @@ ledger is `content/stakes.csv`, written by intake from the stake form and absent
 `test_market.py::test_no_scorer_reads_the_ledger` scans the scoring modules for it. If a market-set price is ever
 wanted (the app uses LMSR), print it beside the truth score as a second number; do not replace the price.
 
-Contributor pages count what a person added by what it is (beliefs, reasons, evidence), never "rows".
+Contributor pages count what a person added by what it is (beliefs, reasons, evidence), never "rows". The same holds for
+every page a reader argues on (the owner's direction, December 2026: a row "is, to them, a belief"): the link under a reason
+reads "argue about this belief", and `test_score_rules.py::test_a_reader_never_meets_the_word_row` holds every kind of
+page to it. The method page, `types.html`, `outline.html` and the tables' own files keep the word where they document how
+pages are stored.
 
 ### Running agent work on the static site (learned in the November 2026 re-check)
 
