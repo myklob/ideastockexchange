@@ -97,7 +97,7 @@ Total agree [Agree_Total] · total disagree [Disagree_Total] · equivalence scor
 | 6 | Scorecard rule, printed for comparison and not used: 0.40 x synonym + 0.40 x overlap + 0.20 x balance, minus penalties | [The rule's value when every input is in the tables; until then "inputs not filled in", naming the missing inputs and the argument balance when anything is argued here] |
 | 7 | How alike the two wordings read (spelling, not meaning) | [0.00 to 1.00, the measure the possible-duplicate list uses, with a flag when one says the opposite of the other or swaps one word for another. Moves no score.] |
 | 8 | Wording that stands in (0.90 or more) | [For X and for Y, the shortest wording whose equivalence scores 0.90 or more, or its own wording when none does.] |
-| 9 | Bottom line, typed by the author after the tables above | [Optional. One sentence.] |
+| 9 | Bottom line, typed by the author after the tables above | [Optional. One sentence. Where every row on the page scores 0, the page says so beside it.] |
 
 The merge line is 0.90. At or above it the two pages are one claim: the shorter wording may stand in for the other where space is short, and the pages are merge candidates. From 0.75 to 0.90 they may merge with a note naming the difference. From 0.50 to 0.75 both pages stay and each names the difference. Below 0.50 they are distinct claims, cross-linked. A verdict is advice; nothing is merged or deleted. Only the one-sentence bridge and the bottom line are typed; everything else is read from the pages it names.
 

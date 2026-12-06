@@ -172,18 +172,59 @@ class TestTheWorkedExample(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.c = RS.Corpus(CONTENT, 'x')
+        cls.c = RS.Corpus(CONTENT, 'x'); cls.c.prov = {'rev': None, 'date': None, 'dirty': False}
 
     def test_every_row_the_example_names_is_a_row_of_the_page(self):
         ex = CT.EXAMPLE
         pid = self.c.tabs[ex['page']]
         rows = {self.c.key[q] for q in self.c.reads.get(pid, set()) if q in self.c.key}
         named = ([r for rs in ex['answers'].values() for r in rs] + [e[0] for e in ex['elsewhere']] + [ex['split'][0]]
-                 + [r for _, rs in ex['beside'] for r in rs])
+                 + [r for _, rs in ex['beside'] for r in rs] + [r for r, _, _ in ex['on_linkage'].values()])
         self.assertGreater(len(named), 40)
         self.assertEqual([r for r in named if r not in rows], [])
         qids = {q.id for q in CT.questions(ex['kind'])}
-        self.assertTrue(set(ex['answers']) <= qids and set(ex['open']) <= qids)
+        self.assertTrue(set(ex['answers']) <= qids and set(ex['open']) <= qids and set(ex['on_linkage']) <= qids)
+        self.assertFalse(set(ex['open']) & set(ex['on_linkage']), 'a question cannot be both open and asked')
+
+    def test_a_question_asked_on_a_linkage_page_is_asked_there(self):
+        """The example says some questions are asked on a row's linkage page. That page has to be the row's linkage page
+        on the example page, and a row on it has to be tagged with the post the template names for the question."""
+        c, ex = self.c, CT.EXAMPLE
+        posts = {q.id: q.post for q in CT.questions(ex['kind'])}
+        page = c.tabs[ex['page']]
+        for qid, (row, linkage, _) in ex['on_linkage'].items():
+            uses = [e for e in c.norm_edges if e['page_id'] == page and e.get('claim_id') == c.tabs[row]]
+            self.assertTrue(uses, f'{qid}: {row} is not a row of the page')
+            self.assertEqual({e.get('link_id') for e in uses}, {c.tabs[linkage]}, f'{qid}: {linkage} is not the linkage page of {row}')
+            tagged = [e for e in c.norm_edges if e['page_id'] == c.tabs[linkage] and (e.get('attrs') or {}).get('tag') == posts[qid]]
+            self.assertTrue(tagged, f'{qid}: nothing on {linkage} is tagged {posts[qid]}')
+
+    def test_a_misfiled_row_is_argued_down_here_and_filed_where_its_question_is_asked(self):
+        """Each row the example calls misfiled stays on the page with a linkage page of its own, and is also a row of a
+        page of the kind its question belongs to, in the section that kind's template files that question in."""
+        c, ex = self.c, CT.EXAMPLE
+        where = {'cba': ('cba', 'disagree'), 'disagree': ('argument', 'disagree'), 'agree': ('argument', 'agree')}
+        page = c.tabs[ex['page']]
+        for row, belongs, qid, _, (_, there) in ex['elsewhere']:
+            here = [e for e in c.norm_edges if e['page_id'] == page and e.get('claim_id') == c.tabs[row]]
+            self.assertTrue(here and all(e.get('link_id') in c.specs for e in here), f'{row}: no linkage page on the example page')
+            self.assertEqual(RS.claim_kind(c, c.tabs[there])[0], belongs, f'{there} does not read as {belongs}')
+            section, side = where[next(q.files for q in CT.BY_ID[belongs]['truth'] if q.id == qid)]
+            filed = [e for e in c.norm_edges if e['page_id'] == c.tabs[there] and e.get('claim_id') == c.tabs[row]
+                     and e['section'] == section and e.get('side') == side]
+            self.assertTrue(filed, f'{row}: not filed as {section} {side} on {there}')
+
+    def test_the_example_reads_as_sentences(self):
+        """A linked row's words carry no closing period, so the sentence around the link supplies it: on the published
+        page and in the template alike, no doubled period, no period before a colon, no row run into the next sentence."""
+        ex = CT.EXAMPLE
+        template = CT.template_files(CT.table_texts())[CT.BY_ID[ex['kind']]['template']]
+        for name, h in (('types.html', RS.render_types(self.c, 'x')), ('the causal template', template)):
+            i = h.index('Rows that answer a question this kind does not ask')
+            part = h[h.rindex('<table', 0, i):h.index('Rows beside the questions', i)]
+            self.assertNotRegex(re.sub(r'<[^>]+>', '', part), r'\.\s*[.:]', name)
+            for r in [e[0] for e in ex['elsewhere']] + [ex['split'][0]]:
+                self.assertRegex(part, rf'p/{re.escape(r)}\.html">[^<]*[^.<]</a>\. [A-Z]', f'{name}: {r}')
 
     def test_the_example_page_reads_as_the_kind_it_illustrates(self):
         self.assertEqual(RS.claim_kind(self.c, self.c.tabs[CT.EXAMPLE['page']])[0], CT.EXAMPLE['kind'])

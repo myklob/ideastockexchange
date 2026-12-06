@@ -55,6 +55,26 @@ def fresh():
     return t
 
 
+# The spec's example 3, and the posts below that open a relevance page for the reason on property rights, were written
+# when it had none. It has had one since December 2026, arguing that the reason bears on whether to ban rather than on
+# whether a ban works, so each of those tests takes it away again in its own copy of the tables.
+# test_a_factor_page_is_opened_as_the_stored_ones_were checks that the stored page is the one the filer would open.
+PROPERTY = 'argu-members-keep-property-barring-members'
+
+
+def without(t, key):
+    """t with the factor page key taken away, as before it was opened: the page, its rows, and every cell naming it.
+    For a page whose rows have no pages of their own, as PROPERTY's do not."""
+    t.pages = [p for p in t.pages if p['key'] != key]
+    t.edges = [e for e in t.edges if e.get('page') != key]
+    for e in t.edges:
+        for cell in FACTOR_CELLS:
+            if e.get(cell) == key: e[cell] = ''
+    t.by_key = {p['key']: p for p in t.pages}
+    t.keys.discard(key)
+    return t
+
+
 def file(text, tables=None, mode=None):
     tables = fresh() if tables is None else tables
     post = R.read(text, mode)
@@ -127,10 +147,12 @@ class TestTheRoundTrip(unittest.TestCase):
 
 
 class TestTheExamples(unittest.TestCase):
-    """Every example in the spec files to exactly the rows it lists. The stored data has not moved under any of them."""
+    """Every example in the spec files to exactly the rows it lists. The stored data has moved under one of them:
+    example 3 opens the relevance page of the reason on property rights, which is stored now, so it files against a
+    copy of the tables with that page taken away (PROPERTY)."""
 
-    def filed(self, text, pages, edges, changed=(), votes=(), notices=None, mode=None):
-        post, f, t = file(text, mode=mode)
+    def filed(self, text, pages, edges, changed=(), votes=(), notices=None, mode=None, tables=None):
+        post, f, t = file(text, tables, mode=mode)
         self.assertEqual(f.stops, [])
         self.assertTrue(f.filed)
         self.assertEqual(canon(f.pages), canon(pages))
@@ -191,7 +213,8 @@ class TestTheExamples(unittest.TestCase):
                  dict(page='property-rights-already-limited-many', section='argument', side='disagree', claim='judges-limits-set-own-courts',
                       link='argu-judges-limits-set-property-rights', extra=STAMP),
                  dict(page='argu-judges-limits-set-property-rights', section='argument', side='disagree', claim='who-sets-limit-says-nothing', extra=STAMP)]
-        _, f, t = self.filed(EX3, pages, edges, changed=[{'link': 'argu-members-keep-property-barring-members'}])
+        _, f, t = self.filed(EX3, pages, edges, changed=[{'link': 'argu-members-keep-property-barring-members'}],
+                             tables=without(fresh(), PROPERTY))
         row = next(e for e in t.edges if e.get('page') == BARRING and e.get('claim') == 'members-keep-property-rights')
         self.assertEqual(row['link'], 'argu-members-keep-property-barring-members')
         self.assertIn('opened [argu-members-keep-property-barring-members], the relevance page of this row (its Linkage page)', f.notes[3])
@@ -295,7 +318,8 @@ class TestPrintouts(unittest.TestCase):
     out, and a line edited becomes a correction request."""
 
     def test_a_line_added_adds_exactly_its_rows(self):
-        lines = printout(BARRING).split('\n')
+        # printed and filed without PROPERTY, so that the Relevance: heading added under the reason on property rights is new
+        lines = printout(BARRING, tables=without(fresh(), PROPERTY)).split('\n')
         def add(after, new):
             i = at(lines, after)
             j = end_of(lines, i)
@@ -326,14 +350,14 @@ class TestPrintouts(unittest.TestCase):
         ]
         for name, text, pages, edges, changed in cases:
             with self.subTest(name):
-                _, f, _ = file(text, mode='strict')
+                _, f, _ = file(text, without(fresh(), PROPERTY), mode='strict')
                 self.assertEqual(f.stops, [])
                 self.assertEqual(canon(f.pages), canon(pages))
                 self.assertEqual(canon(f.edges), canon(edges))
                 self.assertEqual([{k: v for k, v in a.items() if b.get(k) != v} for b, a in f.changed], changed)
                 self.assertEqual((f.votes, f.corrections, f.requests), ([], [], []))
         # a vote added under a row is a vote and nothing else
-        _, f, _ = file(add('+ [disclosure-has-failed-check]', ['    Vote: disagree']), mode='strict')
+        _, f, _ = file(add('+ [disclosure-has-failed-check]', ['    Vote: disagree']), without(fresh(), PROPERTY), mode='strict')
         self.assertEqual((f.stops, f.pages, f.edges, f.changed, f.corrections), ([], [], [], [], []))
         self.assertEqual([(v['key'], v['vote'], v['on']) for v in f.votes], [('disclosure-has-failed-check', 'disagree', '')])
 
@@ -397,9 +421,9 @@ class TestPrintouts(unittest.TestCase):
                  HEAD + '  - [qualified-blind-trust-already-removes]\n    Importance:\n      - Few officials use one zq.\n    Relevance:\n'
                         '      + A trust is what a ban would ask for zq.\n  + [disclosure-has-failed-check]\n'
                         '    Uniqueness vs [members-regularly-trade-industries]:\n      + Filing late and trading are two faults zq.\n']
-        seen = 0
+        seen, stored = 0, without(fresh(), PROPERTY).edges
         for text in posts:
-            _, f, t = file(text)
+            _, f, t = file(text, without(fresh(), PROPERTY))
             self.assertEqual(f.stops, [])
             for before, after in f.changed:
                 seen += 1
@@ -409,7 +433,7 @@ class TestPrintouts(unittest.TestCase):
                     self.assertFalse(before.get(k))
                     self.assertIn(after[k], {p['key'] for p in f.pages})
                     if k == 'claim': self.assertEqual(t.by_key[after[k]]['text'], before['text'])
-                    else: self.assertFalse(any(e['page'] == after[k] for e in base().edges))
+                    else: self.assertFalse(any(e['page'] == after[k] for e in stored))
         self.assertEqual(seen, 4)
 
 
@@ -435,6 +459,7 @@ class TestOpeningAFactorPage(unittest.TestCase):
         d = tempfile.mkdtemp(prefix='outline-file-')
         try:
             for name in ('pages.csv', 'edges.csv', 'topics.csv'): shutil.copy(os.path.join(K.CONTENT, name), d)
+            without(K.Tables(d), PROPERTY).write()
             def numbers():
                 c = render_site.Corpus(d, 'outline-file')
                 return {k: (c.model.evaluate(t)['truth'], c.model.evaluate(t)['belief'], c.conf.of(t), c.rank.of(t), c.sens.of(t)['n'])
@@ -456,7 +481,7 @@ class TestOpeningAFactorPage(unittest.TestCase):
             out.append(line)
             if line.rstrip().endswith(':') and line.startswith('    ') and 'Own page' not in line:
                 out.append(f'      + A reason under the heading, number {i} zq.')
-        _, f, _ = file('\n'.join(out), mode='strict')
+        _, f, _ = file('\n'.join(out), without(fresh(), PROPERTY), mode='strict')
         self.assertEqual(f.stops, [])
         kinds = sorted(p['kind'] for p in f.pages if p['kind'] not in ('claim', 'belief'))
         self.assertEqual(kinds, ['driver', 'equivalence', 'importance', 'importance', 'linkage', 'linkage', 'linkage', 'linkage', 'linkage',
@@ -481,14 +506,17 @@ class TestOpeningAFactorPage(unittest.TestCase):
                 self.assertEqual(key, fp['key'])
                 for c in ('kind', 'parent', 'x', 'y', 'type', 'direction', 'rowkind'):
                     self.assertEqual(page.get(c) or '', fp.get(c) or '', (fp['key'], c))
-        self.assertEqual(n, 98)
+        # a floor, not a count: the tables only grow
+        self.assertGreaterEqual(n, 99)
 
 
 class TestStops(unittest.TestCase):
     """Each stop in the spec's errors list that needs the tables, for its input. The spec writes most inputs without
     the page they sit under; here each has its Page: line, so its line numbers are one more than the spec's. One key
     differs from the spec's: [ziobrowski-cheng-boyd-ziobrowski] is now a row on the page (a work), so the line that
-    Repeats a page that is not a row names [nine-events-which-who] instead."""
+    Repeats a page that is not a row names [nine-events-which-who] instead. And the row E-ATTACH needs, one with no
+    relevance page of its own, is [qualified-blind-trust-already-removes]: the spec's [members-keep-property-rights]
+    has had one since December 2026."""
 
     def stop(self, text, code, message, mode=None):
         post, f, t = file(text, mode=mode)
@@ -502,6 +530,7 @@ class TestStops(unittest.TestCase):
     def test_the_spec_errors_that_need_the_tables(self):
         self.assertTrue(any(e['claim'] == 'ziobrowski-cheng-boyd-ziobrowski' for e in base().edges if e['page'] == BARRING))
         self.assertFalse(any(e.get('claim') == 'nine-events-which-who' for e in base().edges if e['page'] == BARRING))
+        self.assertFalse(any(e.get('link') for e in base().edges if e['page'] == BARRING and e.get('claim') == 'qualified-blind-trust-already-removes'))
         cases = [
             (HEAD + '  + [members-regularly-trade-industry]', 'E-UNKNOWN-KEY',
              'Line 2: there is no page [members-regularly-trade-industry]. Nearest: [members-regularly-trade-industries]. To make a new page with this '
@@ -511,7 +540,7 @@ class TestStops(unittest.TestCase):
             (HEAD + '  + [timing]: Members buy shares just before their committees act.\n    Repeats [picks]: Both rows rest on the same trading records.\n'
                     "  + [picks]: Senators' stock picks beat the market in the 1990s.", 'E-NAME-EARLY',
              'Line 3: [picks] is used before line 4 defines it. Define a name before you point back at it.'),
-            (HEAD + '  - [members-keep-property-rights]\n    Relevance: [argu-disclosure-has-failed-barring-members]', 'E-ATTACH',
+            (HEAD + '  - [qualified-blind-trust-already-removes]\n    Relevance: [argu-disclosure-has-failed-barring-members]', 'E-ATTACH',
              'Line 3: [argu-disclosure-has-failed-barring-members] is the relevance page of another row. Each row gets its own relevance page: leave the '
              'name out and an empty one is opened for this row.'),
             (HEAD + '  Matters less: Most trades are small.', 'E-NEEDS-ROW', 'Line 2: Matters less: is about one row. Put it under the row it is about.'),
@@ -637,8 +666,8 @@ class TestMatches(unittest.TestCase):
 class TestWhereALineLands(unittest.TestCase):
     """nesting_and_targets: the place decides the page, the label decides the section, the side and the tag."""
 
-    def lands(self, text):
-        _, f, _ = file(text)
+    def lands(self, text, tables=None):
+        _, f, _ = file(text, tables)
         self.assertEqual(f.stops, [])
         return [(e['page'], e['section'], e.get('side', ''), IT.parse_extra(e['extra']).get('tag')) for e in f.edges], f
 
@@ -656,7 +685,7 @@ class TestWhereALineLands(unittest.TestCase):
     def test_at_stake_and_the_undercut(self):
         rows, f = self.lands(HEAD + '  - [members-keep-property-rights]\n    At stake: Retirees need a pension that is safe from politics.\n'
                                     '    _ Owning a stock is lawful everywhere else.\n'
-                                    '  At stake: Taxpayers need officials who cannot be bought.\n')
+                                    '  At stake: Taxpayers need officials who cannot be bought.\n', without(fresh(), PROPERTY))
         self.assertEqual(rows, [('imp-members-keep-property-barring-members', 'interest_listing', '', None),
                                 ('argu-members-keep-property-barring-members', 'argument', 'disagree', None),
                                 (BARRING, 'interest_listing', '', None)])
@@ -782,11 +811,11 @@ class TestWhatAReviewFound(unittest.TestCase):
     def test_the_reply_to_a_post_that_stopped_files_once_the_stop_is_fixed(self):
         text = (HEAD + '  - [members-keep-property-rights]\n    Relevance:\n      - Property rights are already limited for many public jobs, '
                        'such as judges and Federal Reserve officials.\n  + Sorce: x\n')
-        post, f, _ = file(text)
+        post, f, _ = file(text, without(fresh(), PROPERTY))
         self.assertFalse(f.filed)
         rep = F.reply(post, f)
         self.assertIn('\n    Relevance:\n', rep)
-        _, g, _ = file('\n'.join(x for x in rep.split('\n') if 'Sorce' not in x))
+        _, g, _ = file('\n'.join(x for x in rep.split('\n') if 'Sorce' not in x), without(fresh(), PROPERTY))
         self.assertEqual((g.stops, len(g.pages), len(g.edges), len(g.changed)), ([], 2, 1, 1))
 
     def test_a_correction_names_the_cell_that_changed_and_only_that(self):

@@ -727,6 +727,15 @@ def simple_rows(H, c, items, extra=None, votes=False, head='Claim', extra_head='
 
 VIEWS_HERE = '<!--views-->'
 
+# The one sentence on a page an author typed rather than the engine computed is kept, never deleted, and flagged where
+# the tables beside it carry no weight at all, so it cannot pass for a result of them. Whether any row moves the page is
+# asked as score_reference.Model.caps asks it. An importance page is scored from its interest listings, which neither
+# total counts, so it is never flagged.
+def no_weight(s, kind=None):
+    if kind == 'importance' or (s.get('pos', s.get('pro')) or 0) + (s.get('neg', s.get('con')) or 0) > 0: return ''
+    return (' <span class="u">Every row on this page scores 0, so nothing in the tables above points either way; '
+            'this sentence is the author&rsquo;s and is not a result of them.</span>')
+
 def render_belief(c, pid):
     H = Html(c); H.pid = pid; sp = c.specs[pid]; s = c.stats(pid); k = c.kind(pid)
     o = [head(c, pid, c.short(pid, 80, full=True), json_ld(c, pid))]
@@ -883,11 +892,7 @@ def render_belief(c, pid):
                  + f'. Buy shares: {stake_links(c, pid, "invest", ("for", "against"))}.{sell_links(c, pid, held)} {PLAY_NOTE} '
                  '<a href="../invest.html">Every belief, by what a share costs</a>.'))
     if (sp.get('bottom_line') or '').strip():
-        # The one sentence on the page an author typed rather than the engine computed. Kept, never deleted, and
-        # flagged where the tables beside it carry no weight at all, so it cannot pass for a result of them.
-        flag = (' <span class="u">Every row on this page scores 0, so nothing in the tables above points either way; '
-                'this sentence is the author&rsquo;s and is not a result of them.</span>') if s['pos'] + s['neg'] == 0 else ''
-        read.append(('Bottom line (typed by the author)', f'<span class="bl">{esc(sp["bottom_line"])}</span>{flag}'))
+        read.append(('Bottom line (typed by the author)', f'<span class="bl">{esc(sp["bottom_line"])}</span>{no_weight(s)}'))
 
     # No score is announced above the arguments. The truth score sits on the heading line; confidence and the
     # weights appear where they come from: under each table, and in the derivation at the end. A number a
@@ -1633,7 +1638,7 @@ def render_special(c, pid):
     elif k == 'media':
         checks = [('The work', esc(c.text(pid))), ('Type', esc(sp.get('typ') or '')), ('What it claims about the belief', esc(sp.get('bridge') or '')),
                   ('Computed quality', f'{f2(t)} from {s["nagree"]} reason(s) to agree and {s["ndis"]} to disagree'), ('Computed impact', f'{f2(s["impact"])} from {s["niagree"]} reason(s) to agree and {s["nidis"]} to disagree')]
-    if bl: checks = checks + [('Bottom line, typed by the author after the tables above', esc(bl))]
+    if bl: checks = checks + [('Bottom line, typed by the author after the tables above', esc(bl) + no_weight(s, k))]
     o.append(H.section('Check table', ('The five steps' if len(checks) <= 6 else 'The checks') + ', answered from the pages above. Only the one-sentence bridge and the bottom line are typed.'))
     o.append('<table class="plain check"><tbody>' + ''.join(f'<tr><td class="rk">{i}</td><td class="lab">{esc(lab)}</td><td class="u">{val}</td></tr>' for i, (lab, val) in enumerate(checks, 1)) + '</tbody></table></section>')
     if any(sp.get(k_) for k_ in ('assume_hold', 'assume_fail', 'bias_up', 'bias_down')):
@@ -5156,8 +5161,8 @@ def render_types(c, title):
         kind, how, _ = claim_kind(c, pid)
         kinds.setdefault(kind, []).append(pid)
         ways[(kind, how)] = ways.get((kind, how), 0) + 1
-    def link(pid): return f'<a href="p/{c.href(pid)}">{esc(strip_period(c.standalone(pid)))}</a>'
-    def by_key(key): return link(c.tabs[key]) if key in c.tabs else esc(key)
+    def link(pid, words=None): return f'<a href="p/{c.href(pid)}">{esc(words or strip_period(c.standalone(pid)))}</a>'
+    def by_key(key, words=None): return link(c.tabs[key], words) if key in c.tabs else esc(words or key)
     def kind_a(kid): return f'<a href="#{kid}">{esc(CT.BY_ID[kid]["name"])}</a>'
     def qtable(qs, n0):
         rows = []
@@ -5215,6 +5220,7 @@ def render_types(c, title):
                  + ''.join(f'<tr><td class="t"><strong>{esc(a)}</strong></td><td>{cell}</td></tr>' for a, cell in qs) + '</tbody></table>')
         o.append('<p><strong>Rows that answer a question this kind does not ask.</strong> Each is a question for the row&apos;s linkage '
                  'page, not a verdict:</p><ul>' + ''.join(f'<li>{m}</li>' for m in mis) + '</ul>')
+        o.append(f'<p class="fine">{CT.LINKAGE_NOTE}</p>')
         o.append(f'<p><strong>A row that joins two questions.</strong> {joined}</p>')
         o.append(f'<p><strong>Rows beside the questions.</strong> {CT.BESIDE_LEAD}</p><ul>' + ''.join(f'<li>{b}</li>' for b in beside) + '</ul>')
         placed = {r for rs in ex['answers'].values() for r in rs} | {e[0] for e in ex['elsewhere']} | {ex['split'][0]} | {r for _, rs in ex['beside'] for r in rs}
