@@ -1313,6 +1313,17 @@ class TestTheHomePageIsAWayInAndNotADump(unittest.TestCase):
         self.assertGreater(w.find('<span>Beliefs This Work Carries</span>'), 0, 'the work page does not say which beliefs it carries')
         self.assertLess(w.find('<span>Beliefs This Work Carries</span>'), w.find('<span>Quality Arguments</span>'), 'the work page argues quality before saying what the work bears on')
         self.assertIn('What it shows:', w)
+        seen = 0
+        for p in (q for q in self.corpus.specs if self.corpus.kind(q) == 'media'):
+            with open(os.path.join(self.parent.dir, 'p', self.corpus.href(p))) as fh: wp = fh.read()
+            sec = wp[wp.find('<span>Beliefs This Work Carries</span>'):wp.find('<span>Quality Arguments</span>')]
+            if 'class="votes rel"' not in sec: continue
+            # each row asks whether the work is relevant to the belief on that row, which is not the page being read
+            self.assertIn('<span class="vl">Relevant:</span>', sec)
+            self.assertIn('title="Yes, this work is relevant to “', sec, f'{self.corpus.key[p]}: the hover does not say the work is what is relevant')
+            self.assertNotIn('relevant to this page', sec, f'{self.corpus.key[p]}: a vote about a belief says this page')
+            seen += 1
+        self.assertGreater(seen, 0, 'no work page lists a belief it carries, so its vote was not checked')
 
     def test_it_does_not_list_every_page(self):
         """One idea per page. The full list has its own page and a search box; the home page is not it."""
@@ -2616,7 +2627,9 @@ class TestPeopleCanTakePart(unittest.TestCase):
                     ik = self.c.key[d['imp']]
                     self.assertIn(f'page={ik}&amp;vote=agree" rel="nofollow"><span class="sr">yes</span>', h, f'{here}: no vote on whether {k} matters here')
                     imps += 1
-            if rows > before: self.assertIn('<span class="vl">Bears on this:</span>', h)
+            if rows > before:
+                self.assertIn('<span class="vl">Relevant:</span>', h)
+                self.assertIn('title="Yes, it is relevant to this page (', h, f'{here}: a row filed here does not say so')
         self.assertGreater(rows, 0)
         self.assertGreater(imps, 0, 'no argument row has an importance page, so that half was not checked')
 
@@ -2664,6 +2677,8 @@ class TestPeopleCanTakePart(unittest.TestCase):
                 x, y = self.c.key[sp['x']], self.c.key[sp['y']]
                 for v, w in (('agree', 'yes'), ('disagree', 'no')):
                     self.assertIn(f'page={x}&amp;vote={v}&amp;on={y}" rel="nofollow"><span class="sr">{w}</span>', h1, f'{key} has no {w} vote on whether {x} bears on {y}')
+                self.assertIn('Is it relevant to that conclusion?', h1)
+                self.assertIn('title="Yes, it is relevant to “', h1, f'{key}: the heading vote does not name the conclusion it is about')
             else:
                 for v in ('agree', 'disagree'):
                     self.assertIn(f'page={key}&amp;vote={v}" rel="nofollow"><span class="sr">{v.capitalize()}</span>', h1, f'{key} ({k}) has no {v} vote on its heading line')
@@ -2871,7 +2886,7 @@ class TestVotesAreShownAndNeverCounted(unittest.TestCase):
     def test_a_vote_on_whether_a_row_bears_on_its_page_is_counted_apart_and_shown_on_that_row(self):
         self.assertEqual(self.cv.relevance, {('r1', 'a'): {'agree': 0, 'disagree': 1}})
         h = self._page(self.out_v, 'p/a.html')
-        i = h.find('<span class="vl">Bears on this:</span>'); self.assertGreater(i, 0)
+        i = h.find('<span class="vl">Relevant:</span>'); self.assertGreater(i, 0)
         self.assertIn('page=r1&amp;vote=agree&amp;on=a" rel="nofollow"><span class="sr">yes</span>', h)
         self.assertIn((0, 1), thumbs(h, 'votes rel'))
         self.assertNotIn((0, 1), thumbs(self._page(self.out_v, 'p/r1.html'), 'votes rel'), 'the count of a vote about page a is shown on r1 itself')
@@ -2885,6 +2900,11 @@ class TestVotesAreShownAndNeverCounted(unittest.TestCase):
         self.assertIn('page=e2&amp;vote=agree&amp;on=r2"', h)
         self.assertNotIn('page=e2&amp;vote=agree&amp;on=a"', h)
         self.assertIn('page=e1&amp;vote=agree&amp;on=a"', h)
+        # the hover names the page the vote is about when it is not the page being read
+        for k, on in (('e2', '“Trees cost money to water and prune”'), ('e1', 'this page')):
+            m = re.search(rf'<a class="vote up" title="([^"]*)" href="[^"]*page={k}&amp;vote=agree&amp;on=', h)
+            self.assertTrue(m, f'no relevance thumb for {k}')
+            self.assertTrue(m.group(1).startswith(f'Yes, it is relevant to {on} ('), m.group(1))
 
     def test_a_row_shows_where_its_source_is_and_who_added_it(self):
         """The address and the day it was checked sit under the finding in the Evidence Ledger, with who added
@@ -3031,6 +3051,11 @@ class TestEveryContributorHasAPage(unittest.TestCase):
         self.assertIn('What @ann added', self.read(out, 'u/ann.html'))
         self.assertNotIn('Rows added', self.read(out, 'u/ann.html') + people, 'a reader adds a reason or a finding, not a row')
         self.assertIn('Votes cast', self.read(out, 'u/u1.html'))
+        # u4 voted on whether r1 is relevant to a, agree and then disagree: the page names a, which the vote is about
+        u4 = self.read(out, 'u/u4.html')
+        self.assertIn('not relevant to <a href="../p/a.html">“Cities should plant more trees”</a>', u4)
+        self.assertNotIn('page above', u4)
+        self.assertRegex(u4, r'<th\b[^>]*>Vote</th><th\b[^>]*>Date</th>')
         self.assertEqual(self.v.broken_v, [], 'a contributor link points at a page that was not written')
 
     def test_the_list_counts_up_and_down_votes_apart(self):
