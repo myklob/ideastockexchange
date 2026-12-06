@@ -42,7 +42,7 @@ or superseded and are under Completed TODOs.
   claim, linked, with the usual forms to argue that it is or is not the fallacy, and the per-page JSON lists it as
   `carried_fallacies`. It moves no score: `test_fallacy.py::test_a_carried_accusation_moves_no_score` checks every
   page of a corpus with and without the accusation. No live claim has an accusation filed yet, so the tests build one.
-  The app does not carry accusations; its explainer says what its code does.
+  The app carries flags by resemblance on its own (`src/lib/fallacy/similar-flags.ts`), also moving no score.
 - **Labels**: `enhancement`, `fallacy`
 
 ### Contributions
