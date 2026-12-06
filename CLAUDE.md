@@ -248,10 +248,13 @@ the row rule scores (reasons, findings, predictions, and the reasons on linkage,
 columns at all: `factor_line()` prints Truth, Confidence, Linkage, Importance and Uniqueness on one line under the claim
 with the score at its end (the owner's proposal, December 2026), shrunk to T, C, L, I, U with the word as hover text only
 where two tables share a screen with a pointer, and `test_every_row_multiplies_out_to_the_score_it_prints` checks that every
-row can be multiplied out. The reasons to agree sit on the left and the reasons to disagree on the right (the owner's
-direction, November 2026): `two_sided()` lays its sides beside each other wherever each can have 540 pixels and stacks them
-below that, so that number must stay small enough for two to fit the page and above the 450 a prediction's factor line
-needs in letters; `stacked()` is only for a table with two free-flowing columns. `t/<topic>.html` is
+row can be multiplied out. Everything for a claim sits on the left and everything against it on the right, in every
+section (the owner's direction, November 2026 for the reasons, December 2026 for every pair): `two_sided()` lays its sides
+beside each other wherever each can have 540 pixels and stacks them below that, so that number must stay small enough for
+two to fit the page and above the 450 a prediction's factor line needs in letters. It is the only layout for a pair, and a
+side holds one column of sentences, so a row its table does not score by the row rule (a cost or benefit, an interest, a
+work) carries its figures on a line under its text too (`figure_line()`), with what the table ranks by at its end.
+`test_everything_for_sits_left_and_everything_against_right` fails on a pair laid out any other way. `t/<topic>.html` is
 one page per row of the third table `content/topics.csv`, laid out section for section like
 `templates/topic-template.html`; a topic's cells are rows in `edges.csv` with `page` set to the topic key and a
 section from `ise_tables.TOPIC_SECTIONS`, and any cell the topic has no row for is filled from the belief pages
