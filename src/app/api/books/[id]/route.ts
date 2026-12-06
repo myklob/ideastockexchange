@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 
 import { requireOperatorSecret } from '@/lib/public-guard'
+import { booksRetired, BOOKS_RETIRED_MESSAGE } from '@/features/books/services/book-service'
 // Note: These routes depend on the Book model which requires PostgreSQL schema.
 // Using 'any' cast for now until schema is fully migrated.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -11,6 +12,7 @@ export async function GET(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  if (booksRetired()) return NextResponse.json({ error: 'Book not found' }, { status: 404 })
   try {
     const { id } = await params
     const book = await db.book.findUnique({
@@ -42,6 +44,7 @@ export async function PUT(request: Request,
   { params }: { params: Promise<{ id: string }> }) {
   const denied = requireOperatorSecret(request)
   if (denied) return denied
+  if (booksRetired()) return NextResponse.json({ error: BOOKS_RETIRED_MESSAGE }, { status: 410 })
 
   try {
     const { id } = await params
@@ -75,6 +78,7 @@ export async function DELETE(request: Request,
   { params }: { params: Promise<{ id: string }> }) {
   const denied = requireOperatorSecret(request)
   if (denied) return denied
+  if (booksRetired()) return NextResponse.json({ error: BOOKS_RETIRED_MESSAGE }, { status: 410 })
 
   try {
     const { id } = await params

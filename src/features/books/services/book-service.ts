@@ -12,10 +12,19 @@ import {
 } from './book-scoring'
 import { BookAnalysisReport } from '../types'
 
+/** The Book models were retired from the schema; works are MediaResource rows now (/media). */
+export function booksRetired(): boolean {
+  return !prisma.book
+}
+
+export const BOOKS_RETIRED_MESSAGE =
+  'Book analyses were retired from the schema. Books and other works are tracked as media works at /media.'
+
 /**
  * Get comprehensive book analysis report
  */
 export async function getBookAnalysisReport(bookId: string): Promise<BookAnalysisReport | null> {
+  if (booksRetired()) return null
   const book = await prisma.book.findUnique({
     where: { id: bookId },
     include: {
@@ -196,6 +205,7 @@ export async function updateAuthorTruthEquity(authorId: string): Promise<number>
  * Get all books with their analysis scores
  */
 export async function getAllBooksWithScores() {
+  if (booksRetired()) return []
   return prisma.book.findMany({
     include: {
       topicOverlaps: true,
@@ -218,6 +228,7 @@ export async function getAllBooksWithScores() {
  * Get books by topic overlap
  */
 export async function getBooksByTopic(topicName: string, minOverlap: number = 50) {
+  if (booksRetired()) return []
   return prisma.book.findMany({
     where: {
       topicOverlaps: {
