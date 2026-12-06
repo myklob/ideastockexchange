@@ -2474,7 +2474,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
                     ik = self.c.key[d['imp']]
                     self.assertIn(f'page={ik}&amp;vote=agree" rel="nofollow"><span class="sr">yes</span>', h, f'{here}: no vote on whether {k} matters here')
                     imps += 1
-            if rows > before: self.assertIn('<span class="vl">Bears on this:</span>', h)
+            if rows > before: self.assertIn('<span class="vl">Relevant:</span>', h)
         self.assertGreater(rows, 0)
         self.assertGreater(imps, 0, 'no argument row has an importance page, so that half was not checked')
 
@@ -2729,7 +2729,7 @@ class TestVotesAreShownAndNeverCounted(unittest.TestCase):
     def test_a_vote_on_whether_a_row_bears_on_its_page_is_counted_apart_and_shown_on_that_row(self):
         self.assertEqual(self.cv.relevance, {('r1', 'a'): {'agree': 0, 'disagree': 1}})
         h = self._page(self.out_v, 'p/a.html')
-        i = h.find('<span class="vl">Bears on this:</span>'); self.assertGreater(i, 0)
+        i = h.find('<span class="vl">Relevant:</span>'); self.assertGreater(i, 0)
         self.assertIn('page=r1&amp;vote=agree&amp;on=a" rel="nofollow"><span class="sr">yes</span>', h)
         self.assertIn((0, 1), thumbs(h, 'votes rel'))
         self.assertNotIn((0, 1), thumbs(self._page(self.out_v, 'p/r1.html'), 'votes rel'), 'the count of a vote about page a is shown on r1 itself')
@@ -2743,6 +2743,11 @@ class TestVotesAreShownAndNeverCounted(unittest.TestCase):
         self.assertIn('page=e2&amp;vote=agree&amp;on=r2"', h)
         self.assertNotIn('page=e2&amp;vote=agree&amp;on=a"', h)
         self.assertIn('page=e1&amp;vote=agree&amp;on=a"', h)
+        # the hover says which page the vote is about, since "this page" would name a for e2
+        for k, on in (('e2', 'Trees cost money to water and prune'), ('e1', 'Cities should plant more trees')):
+            m = re.search(rf'<a class="vote up" title="([^"]*)" href="[^"]*page={k}&amp;vote=agree&amp;on=', h)
+            self.assertTrue(m, f'no relevance thumb for {k}')
+            self.assertTrue(m.group(1).startswith(f'Yes, it is relevant to “{on}” ('), m.group(1))
 
     def test_a_row_shows_where_its_source_is_and_who_added_it(self):
         """The address and the day it was checked sit under the finding in the Evidence Ledger, with who added

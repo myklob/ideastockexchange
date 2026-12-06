@@ -19,9 +19,9 @@ There are two questions a vote can answer, and they are stored apart so that one
 | Thumbs labelled | Where you see them | What the vote says | How it is stored |
 |---|---|---|---|
 | Agree / Disagree, or **True:** on a row | the heading line of every claim page, and beside every row's claim | this claim is true, or it is not | `on` left empty |
-| **Bears on this:** yes / no | under a row, on the page the row is filed on | this reason bears on this page, or it does not. A vote on the argument as an argument, not on whether its claim is true | `on` set to the page the row sits on |
+| **Relevant:** yes / no | under a row, on the page the row is filed on | this reason bears on this page, or it does not. A vote on the argument as an argument, not on whether its claim is true | `on` set to the page the row sits on |
 
-A third pair, **Matters here:** yes / no, appears on a row that has its own importance page. It is the first kind of vote, cast on that importance page's claim (`edge_vote_links`, [`render_site.py:1949`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/render_site.py)). In the current build it shows on 4 pages; "Bears on this" shows on 414.
+A third pair, **Matters here:** yes / no, appears on a row that has its own importance page. It is the first kind of vote, cast on that importance page's claim (`edge_vote_links`, [`render_site.py:1949`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/render_site.py)). In the current build it shows on 4 pages; "Relevant" shows on 414.
 
 Where this lives: `vote_links`, `relevance_links` and `edge_vote_links` ([`render_site.py:1908`, `:1928`, `:1949`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/render_site.py)); the `on` field in [`.github/ISSUE_TEMPLATE/vote.yml`](https://github.com/myklob/ideastockexchange/blob/master/.github/ISSUE_TEMPLATE/vote.yml).
 
@@ -105,7 +105,7 @@ These live pages make votes, duplicate attempts or "collective judgment" an inpu
 | [[Confidence Stability Scores]] | votes, visitors and duplicate submission attempts feed stability | those signals sit at weight 0, reported as "no data" |
 | [[Media]] | readers vote on media relevance and accuracy | a vote on a work is a vote on a claim, shown and never scored |
 | [[Evidence Verification Score (EVS)]] | evidence quality is "debated with voting" | a finding's standing comes from its declared source tier and what is argued on its page |
-| [[Evidence to Conclusion Relevance Score]] | relevance "reflects collective judgment" | relevance is the truth of an argued linkage page, or 1 when nobody has opened one; a "Bears on this" vote is shown only |
+| [[Evidence to Conclusion Relevance Score]] | relevance "reflects collective judgment" | relevance is the truth of an argued linkage page, or 1 when nobody has opened one; a "Relevant" vote is shown only |
 | [[Home]] (the live version) | linkage "reflects collective judgment" | as above |
 
 ## Proposed, not built

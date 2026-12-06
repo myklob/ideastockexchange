@@ -435,8 +435,8 @@ A vote never moves a score. `render_site.py` reads `votes.csv` when it is presen
 `sync_content.py` does not check it) and shows a vote as a thumb up and a thumb down, each with its count, zero
 included. The heading line carries them after the labelled score badge ("Truth score 0.50"), with a "who voted"
 link to the issues that recorded them, and every row that is a page (a reason, a finding, a prediction, a
-criterion, a cost, an interest, a law, a person) carries its own pair. A reason or finding also carries "Bears on
-this:" thumbs, a vote on the argument as an argument rather than on its claim: it is stored as a vote on the claim
+criterion, a cost, an interest, a law, a person) carries its own pair. A reason or finding also carries "Relevant:"
+thumbs, a vote on the argument as an argument rather than on its claim: it is stored as a vote on the claim
 with `on` set to the page the row sits on, counted apart from the votes on whether the claim is true, and the
 linkage page for that row (when there is one) takes the same vote on its heading with the same counts. A row with
 an importance page also carries "Matters here:" thumbs, a vote on that page; a row with either labels its first

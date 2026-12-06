@@ -1548,7 +1548,7 @@ def render_special(c, pid):
         # on that row ask; the heading takes the same vote with the same counts rather than a second tally of it
         lx, ly = sp.get('x'), sp.get('y')
         rel = k == 'linkage' and is_page(lx) and is_page(ly) and (sp.get('typ') or '') != 'Interest'
-        vl = relevance_links(c, lx, ly, 'Does it bear on that page?', detail=True) if rel else vote_links(c, pid, detail=True)
+        vl = relevance_links(c, lx, ly, 'Is it relevant to that conclusion?', detail=True) if rel else vote_links(c, pid, detail=True)
         a, b = c.question(pid); o.append(f'<h1 class="q"><span>{esc(a)} </span><span>{esc(b)} {score_badge(s["truth"])} {vl}</span></h1>')
     fields = []
     for lab, key in (('Type', 'typ'), ('Direction', 'direction'), ('This row is a', 'rowkind'), ('Value', 'value')):
@@ -2168,13 +2168,16 @@ def vote_links(c, pid, words=('Agree', 'Disagree'), lead=None, detail=False,
     return ''.join(out)
 
 
-def relevance_links(c, x, y, lead='Bears on this:', detail=False):
-    """Thumbs up and down on whether the claim `x` bears on the page `y`: one vote per person on the pair, kept
-    apart from votes on whether `x` is true. The same pair, with the same counts, is on every row that files `x`
-    under `y` and on the heading of the linkage page that argues it."""
+def relevance_links(c, x, y, lead='Relevant:', detail=False):
+    """Thumbs up and down on whether the claim `x` is relevant to the page `y`: one vote per person on the pair,
+    kept apart from votes on whether `x` is true. The same pair, with the same counts, is on every row that files
+    `x` under `y` and on the heading of the linkage page that argues it. The hover text names `y`, because it is
+    not always the page being read: a finding in a belief's ledger can be filed under one of its reasons, and a
+    linkage page's heading asks about the conclusion it names."""
     kx, ky = c.key[x], c.key[y]; n = getattr(c, 'relevance', {}).get((kx, ky)) or {'agree': 0, 'disagree': 0}
+    to = clip(strip_period(c.standalone(y)), 70)
     out = ['<span class="votes rel">' + (f'<span class="vl">{esc(lead)}</span> ' if lead else '')]
-    for v, w, t in (('agree', 'yes', 'Yes, it bears on this page'), ('disagree', 'no', 'No, it does not bear on this page')):
+    for v, w, t in (('agree', 'yes', f'Yes, it is relevant to “{to}”'), ('disagree', 'no', f'No, it is not relevant to “{to}”')):
         out.append(thumb(vote_url(kx, v, ky, c.standalone(x), c.standalone(y)), v, w, t, n[v]) + ' ')
     if detail and n['agree'] + n['disagree']:
         out.append(f'<a class="vn" href="{esc(votes_search(kx))}" rel="nofollow">who voted</a>')
