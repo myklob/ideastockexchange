@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 /**
  * Product Review Page — the consumer-market sibling of the belief page. This
  * IS a belief page for one product claim, and the title carries a scope:
@@ -35,6 +36,13 @@ import MediaResourcesSection from '@/features/belief-analysis/components/MediaRe
 
 interface ProductReviewPageProps {
   params: Promise<{ slug: string }>
+}
+
+export async function generateMetadata({ params }: ProductReviewPageProps): Promise<Metadata> {
+  const { slug } = await params
+  const review = await fetchProductReviewBySlug(decodeURIComponent(slug))
+  if (!review) return { title: 'Review not found — Idea Stock Exchange' }
+  return { title: `${review.productName} — Product Review — Idea Stock Exchange`, description: review.claim }
 }
 
 export default async function ProductReviewPage({ params }: ProductReviewPageProps) {

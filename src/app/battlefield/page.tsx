@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { computeBeliefUnitStats, type BeliefUnitStats } from '@/lib/battlefield'
 import { fetchBeliefUnitRecords } from '@/lib/battlefield-data'
@@ -223,6 +224,11 @@ function BattleCard({ battle }: { battle: Battle & { extras: UnitRow[] } }) {
       )}
     </article>
   )
+}
+
+export const metadata: Metadata = {
+  title: 'The Battlefield of Ideas — Idea Stock Exchange',
+  description: 'Same-topic beliefs paired off, scored by the arguments behind them.',
 }
 
 export default async function BattlefieldPage() {

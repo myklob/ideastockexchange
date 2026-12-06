@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import {
   fetchFilteredBeliefs,
@@ -97,6 +98,11 @@ function specificityLabel(specificity: number): string {
   if (specificity < 0.33) return 'General'
   if (specificity < 0.66) return 'Case-Level'
   return 'Specific'
+}
+
+export const metadata: Metadata = {
+  title: 'All Beliefs — Idea Stock Exchange',
+  description: 'Every belief page, filtered and sorted by valence, specificity, intensity and evidence grounding.',
 }
 
 export default async function BeliefsIndexPage({ searchParams }: BeliefsIndexProps) {

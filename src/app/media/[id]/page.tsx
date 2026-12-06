@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import {
@@ -28,6 +29,17 @@ function signedScoreColor(score: number): string {
 
 interface MediaDetailPageProps {
   params: Promise<{ id: string }>
+}
+
+export async function generateMetadata({ params }: MediaDetailPageProps): Promise<Metadata> {
+  const { id } = await params
+  const mediaId = parseInt(id, 10)
+  const media = isNaN(mediaId) ? null : await fetchMediaById(mediaId)
+  if (!media) return { title: 'Media not found — Idea Stock Exchange' }
+  return {
+    title: `${media.title} — Idea Stock Exchange`,
+    description: `The claims "${media.title}" makes, each checked against its belief page.`,
+  }
 }
 
 export default async function MediaDetailPage({ params }: MediaDetailPageProps) {

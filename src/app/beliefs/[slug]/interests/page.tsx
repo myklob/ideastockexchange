@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 /**
  * Interests and Motivation Dashboard — answers four questions, in order:
  *
@@ -118,6 +119,16 @@ function InterestTable({ rows, promotedRows, headerClass }: {
       </table>
     </div>
   )
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params
+  const b = await prisma.belief.findUnique({ where: { slug: decodeURIComponent(slug) }, select: { statement: true } })
+  if (!b) return { title: 'Belief not found — Idea Stock Exchange' }
+  return {
+    title: `Interests: ${b.statement} — Idea Stock Exchange`,
+    description: `The interests and values that drive each side of "${b.statement}".`,
+  }
 }
 
 export default async function InterestsDashboardPage({ params }: PageProps) {

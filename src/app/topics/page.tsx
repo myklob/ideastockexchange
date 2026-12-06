@@ -1,8 +1,14 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { fetchAllTopics } from '@/features/topics/data/fetch-topics'
 import { formatSignedScore } from '@/features/topics/lib/dimensions'
 
 export const dynamic = 'force-dynamic'
+
+export const metadata: Metadata = {
+  title: 'Topics — Idea Stock Exchange',
+  description: 'One page per topic: every belief about it by direction, strength and specificity.',
+}
 
 export default async function TopicsIndexPage() {
   const topics = await fetchAllTopics()

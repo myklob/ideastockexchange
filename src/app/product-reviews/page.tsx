@@ -1,8 +1,14 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { fetchAllProductReviews } from '@/features/product-reviews/data/fetch-product-reviews'
 
 
 export const dynamic = 'force-dynamic'
+export const metadata: Metadata = {
+  title: 'Product Reviews — Idea Stock Exchange',
+  description: 'Product claims treated as testable beliefs, scored by argument trees and evidence quality.',
+}
+
 export default async function ProductReviewsPage() {
   const reviews = await fetchAllProductReviews()
 

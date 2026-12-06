@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { getCBA } from '@/features/cost-benefit-analysis/data/cba-data'
@@ -5,6 +6,13 @@ import CBADashboard from '@/features/cost-benefit-analysis/components/CBADashboa
 
 interface CBAPageProps {
   params: Promise<{ id: string }>
+}
+
+export async function generateMetadata({ params }: CBAPageProps): Promise<Metadata> {
+  const { id } = await params
+  const cba = await getCBA(id)
+  if (!cba) return { title: 'Analysis not found — Idea Stock Exchange' }
+  return { title: `${cba.title} — Cost-Benefit Analysis — Idea Stock Exchange`, description: cba.description ?? undefined }
 }
 
 export default async function CBAPage({ params }: CBAPageProps) {
