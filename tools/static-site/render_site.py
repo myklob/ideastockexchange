@@ -25,6 +25,7 @@ import similarity as SIM
 from integrity import Integrity
 import integrity as INTEGRITY
 import fallacy as FALLACY
+import claim_types as CT
 import predictions as PRED
 import method
 import publish as PUBLISH
@@ -733,6 +734,7 @@ def render_belief(c, pid):
     tk = c.topic_of(pid)
     meta = [f'Topic: <a href="../t/{c.topic_href(tk)}">{esc(c.topics[tk]["name"])}</a>'] if tk else []
     if tk and dewey(c.topics[tk]): meta.append(f'Dewey {esc(dewey(c.topics[tk]))}')
+    meta.append(kind_line(c, pid))
     if k == 'belief' and not c.complete(pid):
         meta.append('<span class="dm">draft</span> Still needs: ' + esc(', '.join(PUBLISH.missing(sp))) + ' (listed at the end of the page)')
     who, when = getattr(c, 'proposer', {}).get(c.key[pid], (None, ''))
@@ -1905,6 +1907,28 @@ def tally_badge(t, up='../'):
     if not t or t.get('share') is None: return ''
     return (f'<span class="hs" title="Every reason counts from the moment it is posted, weighed by how well it has been argued">'
             f'<a class="hl" href="{up}method.html#tally">Counting every reason</a> <b>{pct(t["share"])} for</b></span> ')
+
+def claim_kind(c, pid):
+    """What kind of claim a page makes (claim_types.py), as (kind, how, words): the Type typed on a component row that
+    uses it wins, then what the rows that use it are (a prediction, a finding, a law), then its own wording. The kind
+    says which questions the page has to answer and which template it follows; no score reads it."""
+    memo = c.__dict__.setdefault('_claim_kinds', {})
+    if pid in memo: return memo[pid]
+    uses = []
+    for page, sec, col in c.uses.get(pid, []):
+        if col != 'claim_id': continue
+        typ = ''
+        if sec == 'component':
+            typ = next((str(d.get('type') or '') for d in c.specs.get(page, {}).get('components', []) if d.get('id') == pid), '')
+        uses.append((sec, typ))
+    memo[pid] = CT.read(c.standalone(pid), uses)
+    return memo[pid]
+
+def kind_line(c, pid, up='../'):
+    """The meta-line item naming a page's kind of claim, linked to what that kind has to answer and saying how it was read."""
+    kind, how, words = claim_kind(c, pid)
+    return (f'Kind of claim: <a href="{up}types.html#{kind}">{esc(CT.BY_ID[kind]["name"])}</a>, '
+            f'{esc(CT.describe(kind, how, words))}')
 
 def score_badge(v, up='../'):
     """The truth score, on the same line as the claim it belongs to and named in words, so a reader never has to
@@ -4692,6 +4716,9 @@ def page_json(c, pid):
                  f'{c.key[pid]}, truth {f2(c.truth(pid))}, confidence {pct(c.conf.of(pid))}, '
                  f'revision {(getattr(c, "prov", {}) or {}).get("rev", "unknown")}.'),
     }
+    if k in ('belief', 'claim'):
+        ck, how, words = claim_kind(c, pid)
+        out['claim_kind'] = {'kind': ck, 'read': how, 'from': words}
     if k == 'equivalence':
         x, y = c.specs[pid].get('x'), c.specs[pid].get('y')
         sc = scorecard_rule(c, pid)
@@ -5115,6 +5142,114 @@ def vocab_post_url(t):
     return NEW_ISSUE + '?' + urlencode(q)
 
 
+# How each way of reading a page's kind is said in a count on the kinds page.
+HOW_SAID = {'typed': 'typed on a component row that uses them', 'used': 'by how a row uses them', 'wording': 'by their wording',
+            'default': 'with nothing in their wording to say otherwise'}
+
+def render_types(c, title):
+    """What each kind of claim has to show (claim_types.py): the questions a page of each kind is held to, each answered
+    by a claim of a known kind, so the questions recurse until they reach what was observed or what people need; then
+    how a page's kind is read, and how many pages here read as each kind and which way. No score reads any of it."""
+    kinds, ways = {}, {}
+    for pid in c.specs:
+        if c.kind(pid) not in ('belief', 'claim'): continue
+        kind, how, _ = claim_kind(c, pid)
+        kinds.setdefault(kind, []).append(pid)
+        ways[(kind, how)] = ways.get((kind, how), 0) + 1
+    def link(pid): return f'<a href="p/{c.href(pid)}">{esc(strip_period(c.standalone(pid)))}</a>'
+    def by_key(key): return link(c.tabs[key]) if key in c.tabs else esc(key)
+    def kind_a(kid): return f'<a href="#{kid}">{esc(CT.BY_ID[kid]["name"])}</a>'
+    def qtable(qs, n0):
+        rows = []
+        for i, q in enumerate(qs, n0):
+            post = f'<br /><a href="vocab.html#{q.post}"><code>{q.post}</code></a>' if q.post else ''
+            rows.append(f'<tr><td>{i}</td><td class="t"><strong>{esc(q.ask)}</strong><div class="u">{q.why}</div></td>'
+                        f'<td>{esc(q.slot)}</td><td>{kind_a(q.kind) if q.kind else "a date, not a claim"}</td>'
+                        f'<td>{CT.WHERE[q.files]}{post}</td></tr>')
+        return ('<table class="vocab types"><thead><tr><th>#</th><th>Question, and why it is asked</th><th>The claim that answers it</th>'
+                '<th>Its kind</th><th>Filed in</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table>')
+    o = [root_head('What each kind of claim has to show', [('Home', 'index.html'), ('Method', 'method.html'), ('Kinds of claim', '')],
+                   main_class='index')]
+    o.append('<p class="kind">Idea Stock Exchange</p><h1>What each kind of claim has to show</h1>')
+    o.append('<p class="lede">Every claim answers one of a few questions, and each kind of claim fails in its own fixed ways. Each kind '
+             'below is that list of ways: questions, each answered by a claim of a known kind, which has questions of its own. Every '
+             'chain of them ends at something observed or at something people need. A claim about the world whose chain never reaches '
+             'anything observed keeps a truth score of 0.50, however long the argument above it grows.</p>')
+    o.append(f'<p>{CT.THREE}</p>')
+    o.append('<p>' + ' · '.join(kind_a(k) for k in CT.CLAIMS + CT.FACTORS) + ' · <a href="#row">Once it is used as a reason</a> · '
+             '<a href="#example">Worked example</a> · <a href="#reading">How a page&apos;s kind is read</a> · <a href="#programs">For programs</a></p>')
+    for k in CT.KINDS:
+        kid = k['id']
+        o.append(f'<section id="{kid}"><h2><span>{esc(k["name"])}: {esc(k["asks"])}</span></h2>')
+        o.append(f'<p>{k["says"]} Written as: {esc(k["forms"][0])}. What settles it: {k["settles"]} '
+                 f'Where its chain ends: {CT.ends_text(k)}. Once argued, it moves {CT.MOVES[k["moves"]]}.</p>')
+        if kid in CT.CLAIMS:
+            pids = kinds.get(kid, [])
+            how = ', '.join(f'{ways[(kid, h)]} {HOW_SAID[h]}' for h in ('typed', 'used', 'wording', 'default') if ways.get((kid, h)))
+            top = sorted(pids, key=lambda p: (-c.rank.of(p), c.key[p]))[:3]
+            o.append(f'<p>{len(pids)} page{"s" if len(pids) != 1 else ""} here read as {k["name"].lower()}'
+                     + (f' ({how})' if how else '') + ('. The most relied on: ' + '; '.join(link(p) for p in top) if top else '') + '.</p>')
+        else:
+            n = sum(1 for p in c.specs if c.kind(p) == kid)
+            o.append(f'<p>{n} {k["name"].lower()} page{"s" if n != 1 else ""} here.</p>')
+        o.append(qtable(k['truth'], 1) + f'<p class="fine">{CT.lead_text(kid)}</p>')
+        if k['beyond']:
+            o.append(f'<h3>{esc(k["beyond_title"])}</h3>' + qtable(k['beyond'], len(k['truth']) + 1) + f'<p class="fine">{CT.BEYOND_LEAD}</p>')
+        notes = [f'The template for writing a page of this kind: <a href="{CT.SOURCE}{k["template"]}">{k["template"]}</a>.']
+        if k['schemes']:
+            notes.append('Its questions include the critical questions of the argumentation schemes '
+                         + ', '.join(f'<a href="vocab.html#scheme.{x}">{esc(x.replace("-", " "))}</a>' for x in k['schemes'])
+                         + ' (Walton, Reed and Macagno, 2008).')
+        if kid == CT.EXAMPLE['kind']: notes.append('<a href="#example">A published page of this kind, its rows sorted under these questions.</a>')
+        o.append('<p class="fine">' + ' '.join(notes) + '</p></section>')
+    o.append('<section id="row"><h2><span>Once it is used as a reason</span></h2><p class="blurb">Every claim can be a row on other pages, '
+             'and there it is asked three more things. The answers belong to the use, not to the claim, so they live on the row&apos;s own '
+             'pages, and the same claim can weigh a great deal under one belief and nothing under another.</p>' + qtable(CT.AS_A_ROW, 1) + '</section>')
+    ex = CT.EXAMPLE; ep = c.tabs.get(ex['page'])
+    if ep is not None:
+        qs, mis, joined, beside = CT.example_data(by_key)
+        o.append(f'<section id="example"><h2><span>Worked example</span></h2><p>{link(ep)}, a causal claim, with its rows '
+                 f'sorted under the questions a causal claim has to answer. The sorting was typed by hand on {CT.DATE} to show how the '
+                 'questions read a real page; it moves nothing.</p>')
+        o.append('<table class="vocab"><thead><tr><th>Question</th><th>Rows on the page that answer it</th></tr></thead><tbody>'
+                 + ''.join(f'<tr><td class="t"><strong>{esc(a)}</strong></td><td>{cell}</td></tr>' for a, cell in qs) + '</tbody></table>')
+        o.append('<p><strong>Rows that answer a question this kind does not ask.</strong> Each is a question for the row&apos;s linkage '
+                 'page, not a verdict:</p><ul>' + ''.join(f'<li>{m}</li>' for m in mis) + '</ul>')
+        o.append(f'<p><strong>A row that joins two questions.</strong> {joined}</p>')
+        o.append(f'<p><strong>Rows beside the questions.</strong> {CT.BESIDE_LEAD}</p><ul>' + ''.join(f'<li>{b}</li>' for b in beside) + '</ul>')
+        placed = {r for rs in ex['answers'].values() for r in rs} | {e[0] for e in ex['elsewhere']} | {ex['split'][0]} | {r for _, rs in ex['beside'] for r in rs}
+        later = []
+        for e in c.norm_edges:
+            q = e.get('claim_id')
+            if e['page_id'] == ep and q in c.key and c.key[q] not in placed and q not in later: later.append(q)
+        if later:
+            o.append('<p class="fine">Rows added to the page since the sorting was typed, not yet sorted: ' + '; '.join(link(q) for q in later) + '.</p>')
+        o.append('</section>')
+    o.append('<section id="reading"><h2><span>How a page&apos;s kind is read</span></h2><p>Each claim page names its kind on '
+             'the line under its heading and says how it was read, so a reader can check it. The kind moves no score: it says which '
+             'questions the page is held to, and nothing that computes a number reads it.</p>')
+    named = ', '.join(t.capitalize() for t, kk in CT.TYPED.items() if kk)
+    used = '; '.join(f'{esc(w)} ({esc(CT.BY_ID[kk]["name"].lower())})' for _, kk, w in CT.USED_AS)
+    o.append(f'<p><strong>1. The Type typed on a component row that uses the page.</strong> {esc(named)} is the page&apos;s kind as typed; '
+             'Normative is narrowed by the wording to policy, definitional or value.</p>')
+    o.append(f'<p><strong>2. How a row uses it.</strong> The section a row sits in says what the page is used as: {used}.</p>')
+    o.append('<p><strong>3. Its wording.</strong> The first rule below whose words appear in the claim decides. A quotation does not count, '
+             'and neither does a principle the claim only names (&ldquo;rests on the principle that office should not be usable for '
+             'private gain&rdquo; is a claim about statutes).</p>')
+    o.append('<table class="vocab"><thead><tr><th>Kind</th><th>What the words mean</th><th>For example</th></tr></thead><tbody>'
+             + ''.join(f'<tr><td>{kind_a(kk)}</td><td>{esc(w)}</td><td>{esc(smp)}</td></tr>' for kk, w, smp, _ in CT.RULES) + '</tbody></table>')
+    o.append(f'<p><strong>4. Otherwise</strong> a page is taken to be {esc(CT.BY_ID[CT.DEFAULT]["name"].lower())}: something is or was the '
+             'case.</p>')
+    tot = {h: sum(n for (kk, hh), n in ways.items() if hh == h) for h in ('typed', 'used', 'wording', 'default')}
+    o.append('<p>Read here, page by page: ' + ', '.join(f'{tot[h]} {HOW_SAID[h]}' for h in tot if tot[h]) + '. The wording rules are a '
+             'short list of phrases, not a reading of the sentence, so some pages read wrongly. Where one does, type its kind on the '
+             'component row that uses it, or reword the claim so it says one thing; a sentence that reads as two kinds is two claims.</p></section>')
+    o.append('<section id="programs"><h2><span>For programs</span></h2><p>The same lists as data, with the exact phrase patterns the wording '
+             'rules use: <a href="data/claim_types.json">data/claim_types.json</a>. Each page&apos;s own kind, and how it was read, is in '
+             'its <code>p/&lt;key&gt;.json</code> as <code>claim_kind</code>.</p></section>')
+    o.append(stamp(c) + FOOT)
+    return ''.join(o)
+
 def render_vocab(c, title):
     """Every kind of post, where it is filed and what it can move, with the names the published standards for
     exchanging arguments give the same thing. Opened from a row's "argue about this row" link, it fills in the
@@ -5126,6 +5261,9 @@ def render_vocab(c, title):
              'posts add up instead of piling up: the site knows where each one goes and which number it can move, and a program anywhere '
              'reads it the same way. Naming the kind moves nothing by itself. A post counts once its claim is argued, exactly like '
              'every other row.</p>')
+    o.append('<p>Claims come in kinds too, and each kind has its own questions to answer: whether a cause is real is asked differently '
+             'from whether a number was counted right or whether a rule is fair. <a href="types.html">What each kind of claim has to show</a> '
+             'lists them, and the last column of each list names the post that answers each question.</p>')
     o.append('<p class="take" id="row" hidden></p>')
     o.append('<p>' + ' · '.join(f'<a href="#{f}">{esc(q)}</a>' for f, q, _ in V.FAMILIES) + ' · <a href="#programs">For programs and AI assistants</a></p>')
     by = {}
@@ -5651,6 +5789,7 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     with open(os.path.join(outdir, 'contributors.html'), 'w') as fh: fh.write(blurbs_below(ths(render_contributors(c, title))))
     with open(os.path.join(outdir, 'grouping.html'), 'w') as fh: fh.write(blurbs_below(ths(render_grouping(c, title))))
     with open(os.path.join(outdir, 'vocab.html'), 'w') as fh: fh.write(blurbs_below(ths(render_vocab(c, title))))
+    with open(os.path.join(outdir, 'types.html'), 'w') as fh: fh.write(blurbs_below(ths(render_types(c, title))))
     with open(os.path.join(outdir, 'outline.html'), 'w') as fh: fh.write(blurbs_below(ths(render_outline(c, title))))
     os.makedirs(os.path.join(outdir, 't'))
     for tkey in c.topics:
@@ -5675,6 +5814,8 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     import vocab as V
     with open(os.path.join(outdir, 'data', 'vocab.json'), 'w', encoding='utf-8') as fh:
         json.dump(V.as_json(c.prov.get('rev')), fh, indent=1, ensure_ascii=False)
+    with open(os.path.join(outdir, 'data', 'claim_types.json'), 'w', encoding='utf-8') as fh:
+        json.dump(CT.as_json(c.prov.get('rev')), fh, indent=1, ensure_ascii=False)
     with open(os.path.join(outdir, 'data', 'ise-context.jsonld'), 'w', encoding='utf-8') as fh:
         json.dump({'@context': V.CONTEXT}, fh, indent=1, ensure_ascii=False)
     with open(os.path.join(outdir, 'data', 'outline-spec.json'), 'w', encoding='utf-8') as fh:

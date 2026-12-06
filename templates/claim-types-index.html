@@ -1,0 +1,59 @@
+<!-- page=Claim Types Index -->
+<!-- content-type=text/html -->
+<!--
+  ===== ISE CLAIM TYPES INDEX (2026-12-06, generated) =====
+  Every kind of claim, the question it answers, what settles it, and the kinds of claim its own
+  questions are answered by. Read it as a map of the recursion: a causal claim's questions are
+  answered by empirical, causal, comparative and predictive claims; whether its effect is good by a
+  value claim; and how much the effect matters by an importance page, which rests on interests.
+
+  GENERATED from tools/static-site/claim_types.py, like the template for each kind.
+
+  SECTION ORDER:
+    Breadcrumb
+    Heading
+    Three questions, three pages
+    The kinds of claim
+    The pages behind a row
+    How a page's kind is read
+    Version line
+-->
+<div style="font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #333;">
+<p style="display: none;">AUTHORING RULES (hidden text; leave in place, readers never see this). Pick the kind before writing the page, from what the claim asks, not from the topic. A claim that seems to be two kinds is two claims. Then copy that kind&apos;s template and answer its questions with rows.</p>
+<p style="text-align: right; font-size: .9em; color: #666;"><em><a href="https://myklob.github.io/ideastockexchange/beliefs/index.html">Home</a> &rsaquo; <strong>Claim types</strong></em></p>
+<h1>Claim Types: What Each Kind of Claim Has to Show</h1>
+<p>Every claim answers one of a few questions, and each kind of claim fails in its own fixed ways. The template for a kind is that list of ways, each answered by a claim of a known kind, so building a page from its template builds the pages beneath it too.</p>
+<h2 style="font-size: 20px;">Three Questions, Three Pages</h2>
+<p>Take &ldquo;Barring members of Congress and the president from owning or trading individual stocks would reduce the use of public office for private gain.&rdquo; It is a causal claim, and three different things can be asked of it. Is it true? That is its own page, and only causal questions move it: is the private gain happening, would a ban remove it or move it into a spouse&apos;s account, would it be enforced. Is less private gain good, and for whom? That is a value claim, argued once on its own page (&ldquo;Public office should not be usable for private gain&rdquo;) and inherited by every claim that produces the same effect. How much does it matter, and for what? Trust in government, transparency, freedom from corruption and progress each enter as a need someone has, its validity argued on that need&apos;s own page and how far the change bears on it argued on another; where the claim is used as a reason under another belief, the same question is that row&apos;s importance page. A claim can be true, bad and trivial at once. Kept on three pages, none of the three can stand in for another.</p>
+<h2 style="font-size: 20px;">The Kinds of Claim</h2>
+<table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+<thead>
+<tr style="background-color: #f0f3f6;"><th style="width: 14%;">Kind</th><th style="width: 18%;">The question it answers</th><th style="width: 34%;">What settles it</th><th style="width: 22%;">Its questions are answered by</th><th style="width: 12%;">Template</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Empirical</strong><br /><span style="font-size: .85em; color: #666;">[Something that can be observed] is (or was) [so]</span></td><td>Is it so?</td><td>An observation or a record from a named source that someone else can check. The kind of source sets where the page starts; replications move it from there.</td><td>Definitional, Empirical</td><td><a href="https://github.com/myklob/ideastockexchange/blob/master/templates/claim-empirical-template.html">claim-empirical-template.html</a></td></tr>
+<tr><td><strong>Causal</strong><br /><span style="font-size: .85em; color: #666;">[Doing X] would [raise / lower / produce] [Y]</span></td><td>What does it lead to?</td><td>A route from cause to effect, plus a comparison with what happens without the cause: a control group, a natural experiment, or a comparable place or time that did not get it.</td><td>Causal, Comparative, Definitional, Empirical, Interest, Policy, Predictive, Value</td><td><a href="https://github.com/myklob/ideastockexchange/blob/master/templates/claim-causal-template.html">claim-causal-template.html</a></td></tr>
+<tr><td><strong>Predictive</strong><br /><span style="font-size: .85em; color: #666;">[Observable event] will happen by [date], as [source] reports it</span></td><td>What will happen?</td><td>Waiting for the deadline, against a test fixed in advance. Until then reasons forecast it; afterwards the outcome settles it.</td><td>Causal, Definitional, Empirical, Linkage</td><td><a href="https://github.com/myklob/ideastockexchange/blob/master/templates/claim-predictive-template.html">claim-predictive-template.html</a></td></tr>
+<tr><td><strong>Comparative</strong><br /><span style="font-size: .85em; color: #666;">[A] is like [B] in [the respect that matters]</span></td><td>How does it compare?</td><td>Naming the respect, establishing the facts of each case, and measuring both the same way.</td><td>Comparative, Definitional, Empirical</td><td><a href="https://github.com/myklob/ideastockexchange/blob/master/templates/claim-comparative-template.html">claim-comparative-template.html</a></td></tr>
+<tr><td><strong>Definitional</strong><br /><span style="font-size: .85em; color: #666;">[Term] means [meaning]</span></td><td>What counts as what?</td><td>Criteria both sides accept before the case is judged, then a check of the case against each one.</td><td>Definitional, Empirical, Value</td><td><a href="https://github.com/myklob/ideastockexchange/blob/master/templates/claim-definitional-template.html">claim-definitional-template.html</a></td></tr>
+<tr><td><strong>Value</strong><br /><span style="font-size: .85em; color: #666;">[State of affairs] is good for [whom]</span></td><td>Is it good, and how much does it matter?</td><td>The needs it serves and the needs it harms, and whether each need passes the mirror test: would the side accept the same need honoured for its opponents, and what happens if everyone pursues it?</td><td>Causal, Interest, Value</td><td><a href="https://github.com/myklob/ideastockexchange/blob/master/templates/claim-value-template.html">claim-value-template.html</a></td></tr>
+<tr><td><strong>Policy</strong><br /><span style="font-size: .85em; color: #666;">[Who] should [do what]</span></td><td>What should be done?</td><td>What policy debaters call the stock issues: a real problem, a cause the rules already in place will not fix, a remedy that works, side effects worth paying for, and no better way to the same end.</td><td>Causal, Comparative, Empirical, Legal, Predictive, Value</td><td><a href="https://github.com/myklob/ideastockexchange/blob/master/templates/claim-policy-template.html">claim-policy-template.html</a></td></tr>
+<tr><td><strong>Legal</strong><br /><span style="font-size: .85em; color: #666;">[Act] is [lawful / required / forbidden] under [law, jurisdiction]</span></td><td>What does the law say?</td><td>The text, how courts and agencies have read it, and which jurisdiction governs.</td><td>Definitional, Empirical, Legal, Policy</td><td><a href="https://github.com/myklob/ideastockexchange/blob/master/templates/claim-legal-template.html">claim-legal-template.html</a></td></tr>
+</tbody>
+</table>
+<h2 style="font-size: 20px;">The Pages Behind a Row</h2>
+<table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+<thead>
+<tr style="background-color: #f0f3f6;"><th style="width: 14%;">Kind</th><th style="width: 18%;">The question it answers</th><th style="width: 34%;">What settles it</th><th style="width: 22%;">Its questions are answered by</th><th style="width: 12%;">Template</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Linkage</strong><br /><span style="font-size: .85em; color: #666;">If [row] were true, it would [strengthen / weaken] [the claim above]</span></td><td>Does it bear on the claim above it?</td><td>Whether the step from the row to the claim holds: a route, the right scope, no missing step, the right side.</td><td>Causal, Definitional, Value</td><td><a href="https://github.com/myklob/ideastockexchange/blob/master/templates/linkage-evaluation-template.html">linkage-evaluation-template.html</a></td></tr>
+<tr><td><strong>Importance</strong><br /><span style="font-size: .85em; color: #666;">[Row] matters to [the claim above] because it bears on [what a group needs]</span></td><td>How much does it matter here?</td><td>The most valid need the row bears on, Validity x Bears, where Validity is argued on the need&apos;s own page and Bears on a page of its own.</td><td>Causal, Empirical, Interest, Predictive, Value</td><td><a href="https://github.com/myklob/ideastockexchange/blob/master/templates/importance-evaluation-template.html">importance-evaluation-template.html</a></td></tr>
+<tr><td><strong>Uniqueness</strong><br /><span style="font-size: .85em; color: #666;">[Row] says something [other row] does not</span></td><td>Is it a new point?</td><td>Whether two rows rest on the same evidence, the same cause or the same route to the conclusion.</td><td>Causal, Comparative, Definitional</td><td><a href="https://github.com/myklob/ideastockexchange/blob/master/templates/uniqueness-evaluation-template.html">uniqueness-evaluation-template.html</a></td></tr>
+<tr><td><strong>Interest</strong><br /><span style="font-size: .85em; color: #666;">[Group] needs [what]</span></td><td>Who needs what, and should it be honoured?</td><td>Two questions that never borrow from each other: whether the need is really why a side holds its position, settled by its record, and whether it should be honoured, settled by the mirror test.</td><td>Empirical, Interest, Value</td><td><a href="https://github.com/myklob/ideastockexchange/blob/master/templates/interest-validity-debate-template.html">interest-validity-debate-template.html</a></td></tr>
+</tbody>
+</table>
+<h2 style="font-size: 20px;">How a Page&apos;s Kind Is Read</h2>
+<p>In this order: the Type typed on a component row that uses the page (Empirical, Causal, Definitional, Legal; Normative is narrowed by wording to policy, definitional or value); then how it is used (a prediction row is predictive, an evidence row empirical, a law row legal, a cost or benefit causal); otherwise its wording, by a short list of phrases printed on <a href="https://myklob.github.io/ideastockexchange/beliefs/types.html#reading">the published page</a> with the words each one read. The kind moves no score.</p>
+<p style="font-size: .85em; color: #666; text-align: right;">ISE Claim Types index (2026-12-06), generated from claim_types.py &middot; <a href="https://myklob.github.io/ideastockexchange/beliefs/types.html">The published page</a> &middot; ~Myclob</p>
+</div>

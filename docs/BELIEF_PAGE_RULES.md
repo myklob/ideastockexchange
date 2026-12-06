@@ -10,6 +10,7 @@ This document is referenced by:
 - `src/core/scoring/evidence-exposure.ts`: the retraction-exposure readout under the Evidence Ledger
 - `src/features/belief-analysis/components/ScorecardSection.tsx`: the readout, What the numbers are made of (section 14)
 - `tools/static-site/score_reference.py`, `evidence.py` and `sensitivity.py`: the published engine's row rule, the eighteen source types, and the What Would Change the Answer sweep
+- `tools/static-site/claim_types.py`: the kinds of claim, the questions a page of each kind answers, and the claim templates written from them
 - `templates/belief-analysis-template.html`: the PBworks / wiki template
 - Any skill, generator, or prompt that produces ISE belief pages
 
@@ -232,6 +233,18 @@ anything, a row's position always traces to its score.
 
 ---
 
+### Kinds of claim (Rule 3 and Rule 4 corollary)
+
+Every argument is a belief with a page of its own (Rule 3), and what that page has to show depends on what kind of claim it makes. "Barring members of Congress and the president from owning or trading individual stocks would reduce the use of public office for private gain" is a causal claim. It is true only if the change happens, through a route somebody can name, with everything else held still. Whether that change is good, whose interests it serves and how much each matters, and whether to act on it are three more questions, each answered on a page of its own, and none of them moves the causal claim's truth. A claim can be true and unimportant, or important and false; a page that lets one stand in for the other has stopped measuring either.
+
+`tools/static-site/claim_types.py` defines eight kinds of claim (empirical, causal, predictive, comparative, definitional, value, policy, legal) and the four pages behind a row (linkage, importance, uniqueness, interest). For each it lists the questions a page of that kind answers and the kind of claim that answers each question, so every chain of sub-claims ends at something observed or at an interest somebody holds. The templates `templates/claim-<kind>-template.html`, `templates/importance-evaluation-template.html` and `templates/uniqueness-evaluation-template.html` are written from that file (`python3 tools/static-site/claim_types.py --write`; `--check` fails when one differs), and the built site publishes the same lists as `types.html` and `data/claim_types.json`.
+
+**How to apply:**
+
+- Truth, goodness and importance stay on separate pages. A question that moves the truth of a claim about the world (empirical, causal, predictive, comparative) is answered by claims about the world, never by a value, a policy, an interest or an importance page. `tools/static-site/test_claim_types.py` pins this.
+- On the built site every belief and claim page's meta line names its kind, links that kind's questions on `types.html`, and says how the kind was read: from the Type typed on the component row that uses the page, from how a row uses it (a finding, a prediction, a law), or from its wording by the published rule list on `types.html#reading`. Wording is matched, not understood, so a misread kind is corrected by typing the component's Type or by rewording the claim. The kind is a reading aid: no score reads it. The React page does not show it yet.
+- A row filed under a question it does not answer is a linkage problem, not a deletion. Argue it down on its linkage page and file it on the page whose question it answers.
+
 ### Agent provenance traces (Rule 6 corollary)
 
 Arguments submitted through the agent ingestion API (`/api/v1/ingest`) carry an
@@ -273,8 +286,10 @@ Breadcrumb (`Home › Topics › Category › This Belief`), then the header: Be
 statement, with the page's single truth score on the heading line (the only number
 above the arguments; blank until computed) → metadata line (Topic > Subcategory /
 Dewey N, the topic's Dewey Decimal class, only when the topic's `dewey` column is typed and
-never a placeholder / Position on the topic axis (typed, not scored) / Used on: the page this
-belief is a row on; the Net Belief Score lives in What the numbers are made of, not here).
+never a placeholder / Kind of claim, which sets the questions the page has to answer (built
+site: linked to `types.html` with how it was read; never scored) / Position on the topic axis
+(typed, not scored) / Used on: the page this belief is a row on; the Net Belief Score lives in
+What the numbers are made of, not here).
 No summary or background (Rule 2).
 When an open prediction-market contract exists on this belief's score, a one-line
 **market pointer** follows the header (an affordance, not a summary): it links the
@@ -603,8 +618,9 @@ Before outputting any ISE belief page, verify:
 
 - [ ] No summary or background section at the top, and no readout before the arguments: the heading line's single truth score is the only number above them
 - [ ] Breadcrumb reads Home › Topics › Category › This Belief
-- [ ] Header has the metadata line (Topic > Subcategory / Dewey N only when typed / Position on the topic axis, typed / Used on); the Net Belief Score appears in What the numbers are made of, not the metadata line
+- [ ] Header has the metadata line (Topic > Subcategory / Dewey N only when typed / Kind of claim / Position on the topic axis, typed / Used on); the Net Belief Score appears in What the numbers are made of, not the metadata line
 - [ ] No "Sections:" jump list or table of contents above Argument Trees
+- [ ] The claim's kind is known, its template's truth questions are answered by claims of the kinds that template names, and whether the claim is good or important is argued on separate pages, never among its truth questions
 - [ ] Belief is stated in positive form so the page headlines the supported claim
 - [ ] The invitation block sits directly under the H1: hook, question, promise, and "If you disagree, this page has a column for you" naming one specific slot; it explains nothing about the topic
 - [ ] Objective Criteria has at least one deliberately failing criterion scored low with its reasons, and every Strengthen/Weaken pair differs
