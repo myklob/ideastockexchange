@@ -116,6 +116,9 @@ discount and is meant to be.
     method.py            the reader-facing methodology page: every rule the contract enumerates, every number a page
                          prints (EVS, kind of dispute, costs and benefits, structural checks), the wiki rules the
                          engine does not run, and what the tool cannot do; every count on it is read from the build
+    reading.py           the guide page, reading.html: every section of a belief or claim page, what it shows and how to
+                         read it, in page order. A belief page keeps at most a line under each table and links each
+                         section's heading here; each part links to its exact rule on method.html
     conformance.py       the cross-implementation contract: conformance/corpus.json and conformance/expected.json
     check_assertions.py  which assertions in the suite never ran; CI fails if any of them does not
     sync_content.py      keeps ISE_Data_Entry.xlsx and content/*.csv in step; --check runs in CI

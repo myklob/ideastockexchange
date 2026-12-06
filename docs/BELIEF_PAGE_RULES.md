@@ -217,6 +217,22 @@ anything, a row's position always traces to its score.
   screen reader and printed in full on a touch screen. Six columns of numbers beside a
   half-width claim wrapped a thirty-word reason to eight lines and left every number
   cell mostly empty; the line keeps every factor and gives the claim the width.
+- **One line under a table; the full account is one link away** (the owner's direction,
+  December 2026, for the published static site). A caption says only what the layout
+  cannot say for itself: a formula (the row rule, At Stake, Expected Value), that a column
+  is typed by an author and read by nothing, or a disclosure such as votes never moving a
+  score. Anything longer, what a section is for, how to read each column, why a rule is
+  what it is, goes on the guide page `reading.html` (`tools/static-site/reading.py`), one
+  part per section in the order the page prints them, and each section's heading links to
+  its part ("How to read this"). Column headings whose names do not say what they measure
+  (the What Would Change the Answer columns, Validity and Drives) and the phrases in What
+  Would Change the Answer's last column carry their meaning as hover text. Each part of
+  the guide links to the exact rule on `method.html`. The explanations had grown to about a
+  quarter of a belief page, the same paragraphs on every one of thousands of pages; they
+  were moved to the guide, not deleted. `test_render.py::TestTheGuideCarriesTheExplanations`
+  holds every caption on a belief or claim page to 30 words and checks that every heading
+  links a part of the guide that exists. The wiki template and the React page still print
+  their longer captions.
 - **Underscored [Bracketed_Tokens]** in the wiki template are machine-replaceable
   substitution slots: keep the underscores so a script can find them, but keep
   every word readable.
@@ -309,8 +325,7 @@ feed it. Renders nothing when no open contract exists.
    Disagree), each side with `Argument / Score / Confidence / Linkage / Importance /
    Uniqueness / Impact` (spelled out, no abbreviated headers). The caption prints the
    row rule, `sign x (2 x Truth - 1) x Confidence x Linkage x Importance x Uniqueness`,
-   and says that a reason nobody has argued sits at Truth 0.50 and reads exactly 0
-   (Rule 4). Each argument cell is the claim (a
+   and says that a reason nobody has argued reads exactly 0 (Rule 4). Each argument cell is the claim (a
    complete atomic proposition), the single most famous supporting quote inline
    (italic, small), then the submitter as `~Name`; community-confirmed fallacy
    claims render an inline note naming the factor they dent (Rule 4). The published
@@ -426,9 +441,9 @@ feed it. Renders nothing when no open contract exists.
    predictions that are dated with a linkage reading of 0.50 or more.
 5. **Logical Anatomy & Foundational Assumptions**: the belief's logical form
    (ANDs/ORs), the Component Claims table (`Component Claim / Type / Stated? /
-   Load Bearing (typed) / Truth / What it silently assumes`), whose footnote says the
-   load-bearing flag is typed, not argued, and that the product of load-bearing truths
-   is shown for comparison and read by nothing; then Assumptions by Side
+   Load Bearing (typed) / Truth / What it silently assumes`), whose heading marks the
+   load-bearing flag as typed, not argued, and whose footnote says the product of
+   load-bearing truths is read by nothing; then Assumptions by Side
    (`Required to Accept / Score / Required to Reject / Score`)
 6. **Cost-Benefit Analysis** (the built site's heading is **What Acting On This Would Cost and
    Gain**, chosen in a later plain-words pass and kept, decided 2026-12-05): Benefits table and Costs
@@ -553,7 +568,8 @@ feed it. Renders nothing when no open contract exists.
     readout** (each dimension links to its `/algorithms/*` explainer; null dimensions
     render blank per Rule 6). Cells marked auto-derived are computed from the tables
     above, never hand-picked. Followed by the "How to read this page" box explaining
-    score-ranked tables and naming the rank key (Rule 8).
+    score-ranked tables and naming the rank key (Rule 8). On the built site that box is
+    the guide page's (`reading.html#numbers`), which the section heading links to.
 14b. **Add to This Page**: the participation block. On the built site every
     table above carries a form that takes rows (a reason to agree or disagree, a
     finding, a prediction, a criterion, a cost or benefit, an interest) and the
@@ -562,7 +578,10 @@ feed it. Renders nothing when no open contract exists.
     anyone has voted. As a reader types, claims already on the site that say the
     same thing are shown, and a near-identical one turns the submit button into
     a vote for the claim already here. A vote is shown as what people think,
-    next to what the analysis says, and never moves a score.
+    next to what the analysis says, and never moves a score. On the built site the
+    page says so in one clause on its heading line, and the note above the first form
+    says what a form does and the account it needs and links the guide page for what
+    happens after the button and the ways in without a form or an account.
 14c. **Structural Checks** *(built site; renders only when one fires)*: `Finding / How
     serious / What it means`, the ten faults the shape of the argument can show (circular
     support, assumes its own conclusion, the same page listed twice, rows that may be the
@@ -628,7 +647,8 @@ Before outputting any ISE belief page, verify:
 - [ ] What the numbers are made of sits after What This Page Needs Right Now and shows Net Belief Score (Pro vs. Con), Bottom line, the auto-derived Strongest pro/con and top score-mover, and How a row counts; auto-derived cells computed from the tables above, never hand-picked
 - [ ] Definitions section is the last analysis section; only People on the Record, What This Page Needs Right Now, What the numbers are made of, Add to This Page, Contribute, and Related Topics follow
 - [ ] Add to This Page sits after What the numbers are made of: a form per table, Agree/Disagree links after the score, and the sentence that a vote is shown and never counted
-- [ ] Argument Trees and Evidence Ledger carry Confidence and Uniqueness columns, and the caption prints sign x (2 x Truth - 1) x Confidence x Linkage x Importance x Uniqueness with the sentence that a reason nobody has argued reads exactly 0
+- [ ] Argument Trees and Evidence Ledger carry Confidence and Uniqueness columns; the Argument Trees caption prints sign x (2 x Truth - 1) x Confidence x Linkage x Importance x Uniqueness with the sentence that a reason nobody has argued reads exactly 0, and the Evidence Ledger's says a finding counts by the same rule
+- [ ] On the built site every caption is one line and every section heading links its part of `reading.html`
 - [ ] What Would Change the Answer follows Decision Leverage when anything sits beneath the page (template; the React page waits on an engine), ranked by Move, with the not-shown and sweep-depth line
 - [ ] Argument cells are complete atomic propositions with the famous quote inline and `~Name` submitter, no citations, percentages, or study names; confirmed fallacies noted inline
 - [ ] Argument Trees and Evidence Ledger each render as a single two-sided table with Pro/Con (or Supporting/Weakening) halves
