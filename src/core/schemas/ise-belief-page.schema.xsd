@@ -1,0 +1,544 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ISE Belief Page XML Schema Definition v0.1
+
+  This schema defines the structure for all ISE belief data.
+  Every element that can be scored or linked gets a unique ID.
+  Relationships between elements are explicit typed attributes.
+
+  ID FORMAT: [type]-[belief-slug]-[sequential-number]
+
+  Node types and their prefixes:
+    bel   = belief (top-level claim)
+    rta   = reason to agree
+    rtd   = reason to disagree
+    ev    = evidence item
+    val   = value
+    int   = interest
+    asm   = assumption
+    crit  = objective criterion
+    cba-b = cost-benefit benefit
+    cba-c = cost-benefit cost
+    res   = resolution / compromise
+    bias  = cognitive bias
+
+  Relationship types (expressed via attributes):
+    bears-on     = evidence -> argument it supports/weakens
+    ref          = pointer to another node by ID
+    page         = link to that node's own belief page
+    interest-ref = interest that drives a value ranking
+    other-topic  = belief page where cross-context consistency is checked
+
+  Score attributes are ALWAYS blank until computed from sub-arguments.
+  Never assign a score to a placeholder.
+
+  Every list may be empty. A section with nothing filed yet is written as its
+  empty wrapper, never filled with a placeholder row to satisfy the schema.
+-->
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <!-- ===== SHARED ATTRIBUTE TYPES ===== -->
+
+  <xs:simpleType name="idType">
+    <xs:annotation>
+      <xs:documentation>
+        Format: [type-prefix]-[belief-slug]-[sequence]
+        Example: rta-gun-control-003
+        The belief itself has no sequence (bel-gun-control), and a sequence may
+        carry a letter that names its sub-list (asm-gun-control-a01 accept,
+        asm-gun-control-r01 reject, bias-gun-control-s01 supporters).
+      </xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:pattern value="(bel|rta|rtd|ev|val|int|asm|crit|cba-b|cba-c|res|bias)-[a-z0-9]+(-[a-z0-9]+)*" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="stanceType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="supports" />
+      <xs:enumeration value="weakens" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="tierType">
+    <xs:annotation>
+      <xs:documentation>
+        T1 = peer-reviewed / official data
+        T2 = expert analysis / institutional reports
+        T3 = investigative journalism / surveys
+        T4 = opinion / anecdotal
+        Tier reflects the underlying source, not the format.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="T1" />
+      <xs:enumeration value="T2" />
+      <xs:enumeration value="T3" />
+      <xs:enumeration value="T4" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="confidenceType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="high" />
+      <xs:enumeration value="med" />
+      <xs:enumeration value="low" />
+      <xs:enumeration value="" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="rankType">
+    <xs:annotation>
+      <xs:documentation>Priority rank on this topic. 1 = highest priority.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-9]*" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="sideType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="supporters" />
+      <xs:enumeration value="opponents" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="beliefRelationType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="support" />
+      <xs:enumeration value="oppose" />
+      <xs:enumeration value="more-extreme" />
+      <xs:enumeration value="more-moderate" />
+    </xs:restriction>
+  </xs:simpleType>
+
+
+  <!-- ===== ROOT ELEMENT: BELIEF ===== -->
+
+  <xs:element name="belief">
+    <xs:complexType>
+      <xs:all>
+        <xs:element name="argument-trees" type="argumentTreesType" />
+        <xs:element name="evidence-ledger" type="evidenceLedgerType" />
+        <xs:element name="values-analysis" type="valuesAnalysisType" />
+        <xs:element name="interests-analysis" type="interestsAnalysisType" />
+        <xs:element name="assumptions" type="assumptionsType" />
+        <xs:element name="objective-criteria" type="objectiveCriteriaType" />
+        <xs:element name="cost-benefit" type="costBenefitType" />
+        <xs:element name="resolution" type="resolutionType" />
+        <xs:element name="biases" type="biasesType" />
+        <xs:element name="belief-mapping" type="beliefMappingType" />
+        <xs:element name="definitions" type="definitionsType" />
+      </xs:all>
+      <xs:attribute name="id" type="idType" use="required" />
+      <xs:attribute name="statement" type="xs:string" use="required" />
+      <xs:attribute name="topic-category" type="xs:string" use="required" />
+      <xs:attribute name="topic-subcategory" type="xs:string" />
+      <xs:attribute name="score" type="xs:string" />
+      <xs:attribute name="last-updated" type="xs:date" />
+    </xs:complexType>
+  </xs:element>
+
+
+  <!-- ===== ARGUMENT TREES ===== -->
+  <!--
+    RULE 3: Labels are 2-6 words. Not sentences. Not paragraphs.
+    RULE 4: No evidence here. No citations, percentages, or study names.
+    Test: if the label has "because", a percentage, or more than one clause, it's wrong.
+  -->
+
+  <xs:complexType name="argumentTreesType">
+    <xs:sequence>
+      <xs:element name="reasons-to-agree">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="reason-to-agree" type="argumentType" minOccurs="0" maxOccurs="unbounded" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="reasons-to-disagree">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="reason-to-disagree" type="argumentType" minOccurs="0" maxOccurs="unbounded" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- mixed only so a reason may hold whitespace and comments, as the example's
+       first reason does; sub-arguments live on the reason's own page, and the
+       validator rejects any text written here. -->
+  <xs:complexType name="argumentType" mixed="true">
+    <xs:sequence />
+    <xs:attribute name="id" type="idType" use="required" />
+    <xs:attribute name="label" use="required">
+      <xs:annotation>
+        <xs:documentation>
+          2-6 word label ONLY. The column context implies the stance.
+          GOOD: "spoiler effect", "long-term cost", "ballot exhaustion"
+          BAD: "RCV eliminates the spoiler effect by letting voters rank..."
+        </xs:documentation>
+      </xs:annotation>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:maxLength value="60" />
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+    <xs:attribute name="page" type="xs:string" />
+    <xs:attribute name="score" type="xs:string" />
+    <xs:attribute name="linkage" type="xs:string" />
+    <xs:attribute name="importance" type="xs:string" />
+  </xs:complexType>
+
+
+  <!-- ===== EVIDENCE LEDGER ===== -->
+
+  <xs:complexType name="evidenceLedgerType">
+    <xs:sequence>
+      <xs:element name="evidence" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:attribute name="id" type="idType" use="required" />
+          <xs:attribute name="tier" type="tierType" use="required" />
+          <xs:attribute name="source" type="xs:string" use="required" />
+          <xs:attribute name="stance" type="stanceType" use="required" />
+          <xs:attribute name="bears-on" type="xs:string" use="required">
+            <xs:annotation>
+              <xs:documentation>ID of the argument this evidence bears on</xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
+          <xs:attribute name="linkage" type="xs:string" />
+          <xs:attribute name="format" type="xs:string" />
+          <xs:attribute name="description" type="xs:string" />
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+
+  <!-- ===== VALUES ANALYSIS ===== -->
+  <!--
+    Most value conflicts are priority ranking conflicts.
+    Both sides hold the same values but rank them differently.
+
+    VALUE vs INTEREST test:
+      Value = applies across many topics regardless of who benefits
+      Interest = shifts based on who is affected
+      "Economic freedom" = value. "Lower taxes on my bracket" = interest.
+  -->
+
+  <xs:complexType name="valuesAnalysisType">
+    <xs:sequence>
+      <xs:element name="value-rankings">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="value" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="cross-context" minOccurs="0" maxOccurs="unbounded">
+                    <xs:complexType>
+                      <xs:attribute name="side" type="sideType" use="required" />
+                      <xs:attribute name="other-topic" type="xs:string" use="required" />
+                      <xs:attribute name="note" type="xs:string" />
+                    </xs:complexType>
+                  </xs:element>
+                </xs:sequence>
+                <xs:attribute name="id" type="idType" use="required" />
+                <xs:attribute name="label" type="xs:string" use="required" />
+                <xs:attribute name="supporter-rank" type="rankType" />
+                <xs:attribute name="opponent-rank" type="rankType" />
+                <xs:attribute name="gap" type="xs:string" />
+                <xs:attribute name="self-reported-pct" type="xs:string" />
+                <xs:attribute name="confidence" type="confidenceType" />
+                <xs:attribute name="source" type="xs:string" />
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="shared-values">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="shared-value" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:attribute name="ref" type="xs:string" use="required" />
+                <xs:attribute name="supporter-context" type="xs:string" />
+                <xs:attribute name="opponent-context" type="xs:string" />
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="advertised-vs-actual">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="supporters">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="advertised" type="xs:string" />
+                  <xs:element name="actual" type="xs:string" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="opponents">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="advertised" type="xs:string" />
+                  <xs:element name="actual" type="xs:string" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+
+  <!-- ===== INTERESTS ANALYSIS ===== -->
+
+  <xs:complexType name="interestsAnalysisType">
+    <xs:sequence>
+      <xs:element name="interest-rankings">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="interest" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:attribute name="id" type="idType" use="required" />
+                <xs:attribute name="label" type="xs:string" use="required" />
+                <xs:attribute name="supporter-rank" type="rankType" />
+                <xs:attribute name="opponent-rank" type="rankType" />
+                <xs:attribute name="gap" type="xs:string" />
+                <xs:attribute name="self-reported-pct" type="xs:string" />
+                <xs:attribute name="confidence" type="confidenceType" />
+                <xs:attribute name="source" type="xs:string" />
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="shared-interests">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="shared" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:attribute name="label" type="xs:string" use="required" />
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="conflicting-interests">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="conflicting" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:attribute name="label" type="xs:string" use="required" />
+                <xs:attribute name="reason" type="xs:string" />
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <!-- The causal chain: interest drives value ranking -->
+      <xs:element name="interest-value-linkage">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="linkage" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:attribute name="interest-ref" type="xs:string" use="required" />
+                <xs:attribute name="side" type="sideType" use="required" />
+                <xs:attribute name="value-elevated" type="xs:string" use="required" />
+                <xs:attribute name="value-deprioritized" type="xs:string" use="required" />
+                <xs:attribute name="confidence" type="confidenceType" />
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+
+  <!-- ===== REMAINING SECTIONS ===== -->
+
+  <xs:complexType name="assumptionsType">
+    <xs:sequence>
+      <xs:element name="to-accept">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="assumption" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:attribute name="id" type="idType" use="required" />
+                <xs:attribute name="label" type="xs:string" use="required" />
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="to-reject">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="assumption" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:attribute name="id" type="idType" use="required" />
+                <xs:attribute name="label" type="xs:string" use="required" />
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="objectiveCriteriaType">
+    <xs:sequence>
+      <xs:element name="criterion" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:attribute name="id" type="idType" use="required" />
+          <xs:attribute name="label" type="xs:string" use="required" />
+          <xs:attribute name="current-status" type="xs:string" />
+          <xs:attribute name="threshold" type="xs:string" />
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="costBenefitType">
+    <xs:sequence>
+      <xs:element name="benefits">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="benefit" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:attribute name="id" type="idType" use="required" />
+                <xs:attribute name="label" type="xs:string" use="required" />
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="costs">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="cost" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:attribute name="id" type="idType" use="required" />
+                <xs:attribute name="label" type="xs:string" use="required" />
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="resolutionType">
+    <xs:sequence>
+      <xs:element name="compromises">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="compromise" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:attribute name="id" type="idType" use="required" />
+                <xs:attribute name="label" type="xs:string" use="required" />
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="obstacles">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="obstacle" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:attribute name="id" type="idType" use="required" />
+                <xs:attribute name="label" type="xs:string" use="required" />
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="biasesType">
+    <xs:sequence>
+      <xs:element name="affecting-supporters">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="bias" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:attribute name="id" type="idType" use="required" />
+                <xs:attribute name="label" type="xs:string" use="required" />
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="affecting-opponents">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="bias" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:attribute name="id" type="idType" use="required" />
+                <xs:attribute name="label" type="xs:string" use="required" />
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="beliefMappingType">
+    <xs:sequence>
+      <xs:element name="upstream">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="related-belief" type="relatedBeliefType" minOccurs="0" maxOccurs="unbounded" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="downstream">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="related-belief" type="relatedBeliefType" minOccurs="0" maxOccurs="unbounded" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="similar">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="related-belief" type="relatedBeliefType" minOccurs="0" maxOccurs="unbounded" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="relatedBeliefType">
+    <xs:attribute name="ref" type="xs:string" use="required" />
+    <xs:attribute name="stance" type="beliefRelationType" use="required" />
+  </xs:complexType>
+
+  <xs:complexType name="definitionsType">
+    <xs:sequence>
+      <xs:element name="definition" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:attribute name="term" type="xs:string" use="required" />
+          <xs:attribute name="value" type="xs:string" use="required" />
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>

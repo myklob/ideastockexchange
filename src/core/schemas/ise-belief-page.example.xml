@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ISE Belief Schema v0.1
+
+  This is the canonical data format for an Idea Stock Exchange belief page.
+  HTML is generated FROM this. This file is the source of truth.
+
+  Design principles:
+    - Every scorable node gets a unique ID (belief, argument, evidence, value, interest)
+    - Relationships between nodes are explicit typed attributes, not implied by layout
+    - Tags are self-documenting: <reason-to-agree> not <td>
+    - Scores are attributes, never content (blank until computed)
+    - The same XML renders to PBworks HTML, Blogspot HTML, React components, or API JSON
+
+  ID format: [type]-[belief-slug]-[sequential]
+    Types: bel (belief), rta (reason to agree), rtd (reason to disagree),
+           ev (evidence), val (value), int (interest), asm (assumption),
+           crit (criterion), cba-b (cost-benefit benefit), cba-c (cost-benefit cost),
+           res (resolution), bias (bias)
+    Example: rta-gun-control-003 = 3rd reason to agree on the gun control belief page
+-->
+
+<!-- ============================================================
+     EXAMPLE: A fully structured belief page in ISE XML
+     Topic: Gun Control
+     ============================================================ -->
+
+<belief id="bel-gun-control"
+        statement="The United States should enact stricter federal gun control legislation"
+        topic-category="Policy"
+        topic-subcategory="Public Safety"
+        score=""
+        last-updated="2026-04-18">
+
+  <!-- ===== ARGUMENT TREES ===== -->
+  <!-- Each argument is a 2-6 word label. That's it. No sentences, no evidence, no citations. -->
+  <!-- The label implies context from its parent: <reasons-to-agree> means the stance is pro. -->
+
+  <argument-trees>
+    <reasons-to-agree>
+      <!-- Each reason links to its own belief page where it gets full sub-argument treatment -->
+      <reason-to-agree id="rta-gun-control-001"
+                        label="mass shooting frequency"
+                        page="bel-mass-shooting-frequency"
+                        score=""
+                        linkage=""
+                        importance="">
+        <!-- Sub-arguments would live on that reason's own belief page, not here -->
+      </reason-to-agree>
+
+      <reason-to-agree id="rta-gun-control-002"
+                        label="international comparison"
+                        page="bel-international-gun-comparison"
+                        score=""
+                        linkage=""
+                        importance="" />
+
+      <reason-to-agree id="rta-gun-control-003"
+                        label="public health framing"
+                        page="bel-guns-public-health"
+                        score=""
+                        linkage=""
+                        importance="" />
+    </reasons-to-agree>
+
+    <reasons-to-disagree>
+      <reason-to-disagree id="rtd-gun-control-001"
+                           label="constitutional right"
+                           page="bel-second-amendment-individual"
+                           score=""
+                           linkage=""
+                           importance="" />
+
+      <reason-to-disagree id="rtd-gun-control-002"
+                           label="enforcement impracticality"
+                           page="bel-gun-enforcement-practicality"
+                           score=""
+                           linkage=""
+                           importance="" />
+
+      <reason-to-disagree id="rtd-gun-control-003"
+                           label="self-defense necessity"
+                           page="bel-self-defense-right"
+                           score=""
+                           linkage=""
+                           importance="" />
+    </reasons-to-disagree>
+  </argument-trees>
+
+
+  <!-- ===== EVIDENCE LEDGER ===== -->
+  <!-- Evidence is empirical data. Each item links to the argument it bears on via bears-on. -->
+  <!-- Tier is set by source quality, not format. A meme of a T1 study = T1. -->
+
+  <evidence-ledger>
+    <evidence id="ev-gun-control-001"
+              tier="T1"
+              source="FBI Uniform Crime Report 2023"
+              stance="supports"
+              bears-on="rta-gun-control-001"
+              linkage=""
+              format="data"
+              description="Federal firearm homicide statistics by weapon type and year" />
+
+    <evidence id="ev-gun-control-002"
+              tier="T1"
+              source="Lancet 2016 cross-national study"
+              stance="supports"
+              bears-on="rta-gun-control-002"
+              linkage=""
+              format="study"
+              description="Gun ownership rates vs. firearm death rates across 195 countries" />
+
+    <evidence id="ev-gun-control-003"
+              tier="T2"
+              source="RAND Corporation 2020 policy review"
+              stance="weakens"
+              bears-on="rta-gun-control-001"
+              linkage=""
+              format="report"
+              description="Limited evidence that assault weapon bans reduce mass shootings" />
+
+    <evidence id="ev-gun-control-004"
+              tier="T3"
+              source="Pew Research Center 2023 survey"
+              stance="supports"
+              bears-on="rtd-gun-control-003"
+              linkage=""
+              format="survey"
+              description="67% of gun owners cite protection as primary reason for ownership" />
+  </evidence-ledger>
+
+
+  <!-- ===== VALUES CONFLICT ANALYSIS ===== -->
+  <!--
+    Core insight: most value conflicts are priority ranking conflicts.
+    Both sides hold the same values but rank them differently on THIS topic.
+
+    Each value gets:
+      - supporter-rank / opponent-rank: priority on this topic (1 = highest)
+      - self-reported-pct: what % of each side says this motivates them
+      - confidence: high / med / low
+      - source: self-reported or observer-attributed
+      - cross-context-ref: another belief page where the deprioritizing side champions this value
+  -->
+
+  <values-analysis>
+    <value-rankings>
+      <value id="val-gun-control-001"
+             label="public safety"
+             supporter-rank="1"
+             opponent-rank="3"
+             gap="2"
+             self-reported-pct="72% of supporters"
+             confidence="high"
+             source="Pew 2023">
+        <!-- Cross-context: Where do opponents champion this value? -->
+        <cross-context side="opponents"
+                       other-topic="bel-immigration-enforcement"
+                       note="Opponents rank public safety #1 on immigration. Interest in gun ownership shifts the ranking here." />
+      </value>
+
+      <value id="val-gun-control-002"
+             label="individual liberty"
+             supporter-rank="3"
+             opponent-rank="1"
+             gap="2"
+             self-reported-pct="68% of opponents"
+             confidence="high"
+             source="Gallup 2022">
+        <cross-context side="supporters"
+                       other-topic="bel-reproductive-rights"
+                       note="Supporters rank individual liberty #1 on reproductive rights. Interest in reduced gun violence shifts the ranking here." />
+      </value>
+
+      <value id="val-gun-control-003"
+             label="rule of law"
+             supporter-rank="2"
+             opponent-rank="2"
+             gap="0"
+             self-reported-pct="54% both sides"
+             confidence="med"
+             source="observer-attributed" />
+    </value-rankings>
+
+    <shared-values>
+      <!-- Values both sides hold but rank differently on this topic -->
+      <shared-value ref="val-gun-control-001"
+                    supporter-context="Safety means reducing access to weapons that enable mass casualties"
+                    opponent-context="Safety means individual capacity for self-defense" />
+      <shared-value ref="val-gun-control-002"
+                    supporter-context="Liberty matters but does not extend to instruments of mass harm"
+                    opponent-context="Liberty specifically includes the right to bear arms" />
+    </shared-values>
+
+    <advertised-vs-actual>
+      <supporters>
+        <advertised>public safety, child welfare, evidence-based policy</advertised>
+        <actual>urban/suburban safety concerns, cultural alignment, institutional trust</actual>
+      </supporters>
+      <opponents>
+        <advertised>constitutional rights, self-reliance, government overreach prevention</advertised>
+        <actual>gun ownership identity, rural self-sufficiency needs, distrust of enforcement</actual>
+      </opponents>
+    </advertised-vs-actual>
+  </values-analysis>
+
+
+  <!-- ===== INTERESTS AND MOTIVATIONS ===== -->
+  <!--
+    Interests are concrete material stakes. Values are abstract principles.
+    Test: if it applies across many topics regardless of who benefits, it's a value.
+    If it shifts based on who's affected, it's an interest.
+
+    Interests DRIVE value rankings. That causal relationship is explicit here.
+  -->
+
+  <interests-analysis>
+    <interest-rankings>
+      <interest id="int-gun-control-001"
+                label="personal safety from gun violence"
+                supporter-rank="1"
+                opponent-rank="3"
+                gap="2"
+                self-reported-pct=""
+                confidence="high"
+                source="observer-attributed" />
+
+      <interest id="int-gun-control-002"
+                label="gun ownership and self-defense capacity"
+                supporter-rank="3"
+                opponent-rank="1"
+                gap="2"
+                self-reported-pct=""
+                confidence="high"
+                source="observer-attributed" />
+
+      <interest id="int-gun-control-003"
+                label="community safety infrastructure"
+                supporter-rank="2"
+                opponent-rank="2"
+                gap="0"
+                self-reported-pct=""
+                confidence="med"
+                source="observer-attributed" />
+    </interest-rankings>
+
+    <shared-interests>
+      <shared label="reduced violent crime" />
+      <shared label="safe communities for families" />
+      <shared label="effective law enforcement" />
+    </shared-interests>
+
+    <conflicting-interests>
+      <conflicting label="gun industry economics vs. healthcare costs of gun violence"
+                   reason="Direct material stakes on opposite sides" />
+      <conflicting label="rural self-sufficiency vs. urban density risk"
+                   reason="Same weapon, different risk profile by population density" />
+    </conflicting-interests>
+
+    <!-- The causal chain: interest → value elevated → value deprioritized -->
+    <interest-value-linkage>
+      <linkage interest-ref="int-gun-control-002"
+               side="opponents"
+               value-elevated="val-gun-control-002"
+               value-deprioritized="val-gun-control-001"
+               confidence="high" />
+      <linkage interest-ref="int-gun-control-001"
+               side="supporters"
+               value-elevated="val-gun-control-001"
+               value-deprioritized="val-gun-control-002"
+               confidence="high" />
+    </interest-value-linkage>
+  </interests-analysis>
+
+
+  <!-- ===== FOUNDATIONAL ASSUMPTIONS ===== -->
+  <assumptions>
+    <to-accept>
+      <assumption id="asm-gun-control-a01" label="regulation reduces access effectively" />
+      <assumption id="asm-gun-control-a02" label="reduced access reduces violence" />
+      <assumption id="asm-gun-control-a03" label="government can be trusted with enforcement" />
+    </to-accept>
+    <to-reject>
+      <assumption id="asm-gun-control-r01" label="criminals ignore regulations" />
+      <assumption id="asm-gun-control-r02" label="armed populace deters tyranny" />
+      <assumption id="asm-gun-control-r03" label="enforcement creates black markets" />
+    </to-reject>
+  </assumptions>
+
+
+  <!-- ===== OBJECTIVE CRITERIA ===== -->
+  <objective-criteria>
+    <criterion id="crit-gun-control-001"
+               label="firearm homicide rate per 100k"
+               current-status=""
+               threshold="" />
+    <criterion id="crit-gun-control-002"
+               label="mass shooting frequency and casualties"
+               current-status=""
+               threshold="" />
+    <criterion id="crit-gun-control-003"
+               label="defensive gun use frequency"
+               current-status=""
+               threshold="" />
+  </objective-criteria>
+
+
+  <!-- ===== COST-BENEFIT ANALYSIS ===== -->
+  <cost-benefit>
+    <benefits>
+      <benefit id="cba-b-gun-control-001" label="reduced firearm deaths" />
+      <benefit id="cba-b-gun-control-002" label="lower healthcare costs" />
+      <benefit id="cba-b-gun-control-003" label="reduced mass casualty events" />
+    </benefits>
+    <costs>
+      <cost id="cba-c-gun-control-001" label="enforcement infrastructure cost" />
+      <cost id="cba-c-gun-control-002" label="reduced self-defense capacity" />
+      <cost id="cba-c-gun-control-003" label="black market growth" />
+    </costs>
+  </cost-benefit>
+
+
+  <!-- ===== RESOLUTION ===== -->
+  <resolution>
+    <compromises>
+      <compromise id="res-gun-control-001" label="universal background checks" />
+      <compromise id="res-gun-control-002" label="red flag laws with due process" />
+    </compromises>
+    <obstacles>
+      <obstacle id="res-gun-control-o01" label="NRA political influence" />
+      <obstacle id="res-gun-control-o02" label="constitutional amendment difficulty" />
+    </obstacles>
+  </resolution>
+
+
+  <!-- ===== BIASES ===== -->
+  <biases>
+    <affecting-supporters>
+      <bias id="bias-gun-control-s01" label="availability heuristic from media coverage" />
+      <bias id="bias-gun-control-s02" label="urban-centric risk assessment" />
+    </affecting-supporters>
+    <affecting-opponents>
+      <bias id="bias-gun-control-o01" label="status quo bias toward current ownership" />
+      <bias id="bias-gun-control-o02" label="identity-protective cognition" />
+    </affecting-opponents>
+  </biases>
+
+
+  <!-- ===== BELIEF MAPPING ===== -->
+  <belief-mapping>
+    <upstream>
+      <related-belief ref="bel-government-regulation-role" stance="support" />
+      <related-belief ref="bel-individual-vs-collective-rights" stance="oppose" />
+    </upstream>
+    <downstream>
+      <related-belief ref="bel-assault-weapons-ban" stance="support" />
+      <related-belief ref="bel-concealed-carry-reciprocity" stance="oppose" />
+    </downstream>
+    <similar>
+      <related-belief ref="bel-knife-control" stance="more-extreme" />
+      <related-belief ref="bel-background-checks-only" stance="more-moderate" />
+    </similar>
+  </belief-mapping>
+
+
+  <!-- ===== DEFINITIONS ===== LAST, never first -->
+  <definitions>
+    <definition term="argument" value="A logical claim scored by validity and linkage. Not evidence." />
+    <definition term="evidence" value="Empirical data scored by source tier. Not an argument." />
+    <definition term="value" value="Abstract principle held across many topics. Test: applies regardless of who benefits." />
+    <definition term="interest" value="Concrete material stake tied to a specific context. Test: shifts based on who is affected." />
+    <definition term="linkage" value="How strongly an argument connects to the parent belief it claims to support or weaken." />
+    <definition term="cross-context consistency" value="Whether a side ranks a value the same across different topics. Inconsistency suggests interest-driven ranking." />
+  </definitions>
+
+</belief>
