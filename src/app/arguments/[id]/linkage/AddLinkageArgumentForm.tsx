@@ -99,7 +99,7 @@ export default function AddLinkageArgumentForm({ argumentId }: Props) {
           Connection strength: <strong className="font-mono">{strength.toFixed(2)}</strong>
         </label>
         <div className="flex items-center gap-2">
-          <span className="text-xs text-gray-400">Weak (0.1)</span>
+          <span className="text-xs text-gray-500">Weak (0.1)</span>
           <input
             type="range"
             min={0.1}
@@ -107,9 +107,10 @@ export default function AddLinkageArgumentForm({ argumentId }: Props) {
             step={0.05}
             value={strength}
             onChange={e => setStrength(Number(e.target.value))}
+            aria-label="Connection strength"
             className="flex-1"
           />
-          <span className="text-xs text-gray-400">Proof (1.0)</span>
+          <span className="text-xs text-gray-500">Proof (1.0)</span>
         </div>
         <p className="text-xs text-gray-500 mt-1">
           How strong is this particular argument for or against the link? (This is not the linkage
@@ -117,7 +118,7 @@ export default function AddLinkageArgumentForm({ argumentId }: Props) {
         </p>
       </div>
 
-      {error && <p className="text-sm text-red-600 mb-3">{error}</p>}
+      {error && <p className="text-sm text-red-700 mb-3">{error}</p>}
 
       <button
         type="submit"

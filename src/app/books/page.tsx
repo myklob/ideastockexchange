@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { prisma } from '@/lib/prisma'
 
@@ -28,7 +29,7 @@ async function getBooks(): Promise<any[]> {
 
 function getScoreColor(score: number): string {
   if (score >= 80) return 'text-green-700 bg-green-50'
-  if (score >= 60) return 'text-yellow-700 bg-yellow-50'
+  if (score >= 60) return 'text-yellow-800 bg-yellow-50'
   return 'text-red-700 bg-red-50'
 }
 
@@ -41,6 +42,11 @@ function getScoreLabel(score: number): string {
 }
 
 export const dynamic = 'force-dynamic'
+
+export const metadata: Metadata = {
+  title: 'Completed Evidence Analyses — Idea Stock Exchange',
+  description: 'Books and long works analysed claim by claim.',
+}
 
 export default async function BooksPage() {
   const books = await getBooks()

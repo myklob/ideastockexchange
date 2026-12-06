@@ -57,9 +57,9 @@ const faqs: FAQ[] = [
         </ol>
         <p>You&apos;re already doing this mental math every time you weigh a decision. We&apos;re just making the process visible and verifiable.</p>
         <p><strong>I built the first working version in a spreadsheet in 2005.</strong> No advanced programming. No complex algorithms. Just counting and multiplication.</p>
-        <p>For those who want more sophistication, we can implement <Link href="/algorithms/reason-rank" className="text-blue-600 hover:underline">ReasonRank</Link> (based on Google&apos;s PageRank, whose patent has expired). Remember: PageRank itself started with two graduate students and computers in a broom closet. If they could revolutionize how we find information with basic tools, we can revolutionize how we evaluate it.</p>
+        <p>For those who want more sophistication, we can implement <Link href="/algorithms/reason-rank" className="text-blue-700 hover:underline">ReasonRank</Link> (based on Google&apos;s PageRank, whose patent has expired). Remember: PageRank itself started with two graduate students and computers in a broom closet. If they could revolutionize how we find information with basic tools, we can revolutionize how we evaluate it.</p>
         <p>We start simple. A template that puts reasons to agree and disagree on the same page and links arguments to evidence is easy to use and immediately beneficial. Once the code works well at this basic level, we add more sophisticated features. The system evolves from simple to complex as we prove each layer works.</p>
-        <p className="text-sm text-gray-600">Learn more: <Link href="/algorithms/truth-scores" className="text-blue-600 hover:underline">Truth Scores</Link>, <Link href="/algorithms/linkage-scores" className="text-blue-600 hover:underline">Linkage Scores</Link>, <Link href="/algorithms/evidence-scores" className="text-blue-600 hover:underline">Evidence Scores</Link>, <Link href="/algorithms/reason-rank" className="text-blue-600 hover:underline">ReasonRank</Link></p>
+        <p className="text-sm text-gray-600">Learn more: <Link href="/algorithms/truth-scores" className="text-blue-700 hover:underline">Truth Scores</Link>, <Link href="/algorithms/linkage-scores" className="text-blue-700 hover:underline">Linkage Scores</Link>, <Link href="/algorithms/evidence-scores" className="text-blue-700 hover:underline">Evidence Scores</Link>, <Link href="/algorithms/reason-rank" className="text-blue-700 hover:underline">ReasonRank</Link></p>
       </div>
     ),
   },
@@ -76,7 +76,7 @@ const faqs: FAQ[] = [
         <p>If you disagree with the score, you disagree with the arguments that produced it. Post your counter-argument. If it&apos;s well-evidenced and tightly linked to the conclusion, the score shifts. If it&apos;s weak, it doesn&apos;t. Either way, your reasoning is visible and the math is visible and nobody gets to quietly squash you because they don&apos;t like where you&apos;re pointing.</p>
         <p>This is the same move courts make. No individual decides a verdict. The process does. A juror doesn&apos;t trust the judge to be right. The juror trusts the <em>adversarial structure</em> (prosecution, defense, evidence rules, cross-examination) to produce a better answer than any individual could.</p>
         <p>&quot;Trust the structure, not the people running it&quot; is not a new idea. The American Founders built an entire government on that premise. The Idea Stock Exchange is that idea applied to the arguments themselves.</p>
-        <p className="text-sm text-gray-600">Learn more: <Link href="/algorithms/truth-scores" className="text-blue-600 hover:underline">Truth Scores</Link>, <Link href="/algorithms/reason-rank" className="text-blue-600 hover:underline">ReasonRank</Link></p>
+        <p className="text-sm text-gray-600">Learn more: <Link href="/algorithms/truth-scores" className="text-blue-700 hover:underline">Truth Scores</Link>, <Link href="/algorithms/reason-rank" className="text-blue-700 hover:underline">ReasonRank</Link></p>
       </div>
     ),
   },
@@ -130,7 +130,7 @@ const faqs: FAQ[] = [
         </div>
         <h3 className="font-semibold text-lg">The legal system analogy</h3>
         <p>Courts don&apos;t decide cases by counting how many supporters each side brings to the courthouse. They decide by evaluating the arguments and evidence presented in front of the judge. A mob outside the building doesn&apos;t change the verdict. The Idea Stock Exchange works the same way. The jury is the argument structure itself, and the structure is auditable by anyone with a browser.</p>
-        <p className="text-sm text-gray-600">Learn more: <Link href="/algorithms/evidence-scores" className="text-blue-600 hover:underline">Evidence Scores</Link>, <Link href="/algorithms/linkage-scores" className="text-blue-600 hover:underline">Linkage Scores</Link>, <Link href="/algorithms/combine-similar-beliefs" className="text-blue-600 hover:underline">Grouping Similar Arguments</Link></p>
+        <p className="text-sm text-gray-600">Learn more: <Link href="/algorithms/evidence-scores" className="text-blue-700 hover:underline">Evidence Scores</Link>, <Link href="/algorithms/linkage-scores" className="text-blue-700 hover:underline">Linkage Scores</Link>, <Link href="/algorithms/combine-similar-beliefs" className="text-blue-700 hover:underline">Grouping Similar Arguments</Link></p>
       </div>
     ),
   },
@@ -152,7 +152,7 @@ const faqs: FAQ[] = [
         <p><strong>Only if your fallacy claim wins its own sub-debate does it affect the target argument&apos;s logical validity score.</strong> Accusation alone does nothing. Only winning does.</p>
         <p>And here&apos;s the kicker: the system tracks whether your fallacy accusations tend to land. Cross-partisan calibration watches for the classic tribal pattern: finding fallacies exclusively in arguments you disagree with. If you only ever spot slippery slopes when conservatives argue and only ever spot ad hominems when liberals argue, and the community consistently rejects your claims, your accusations get weighted down as tribal pattern-matching rather than honest analysis. If you consistently identify real fallacies on <em>both</em> sides of the aisle and the community agrees with you, your future accusations carry more weight.</p>
         <p>Short version: <strong>you cannot tag-and-kill. You can only argue-and-maybe-win.</strong></p>
-        <p className="text-sm text-gray-600">Learn more: <Link href="/algorithms/fallacy-detection" className="text-blue-600 hover:underline">Fallacy Detection as Structured Argument</Link></p>
+        <p className="text-sm text-gray-600">Learn more: <Link href="/algorithms/fallacy-detection" className="text-blue-700 hover:underline">Fallacy Detection as Structured Argument</Link></p>
       </div>
     ),
   },
@@ -296,7 +296,7 @@ const faqs: FAQ[] = [
           The best version combines expert knowledge with public transparency and participation.
         </blockquote>
         <p>Balance, not either/or.</p>
-        <p className="text-sm text-gray-600">Learn more: <Link href="/algorithms/objective-criteria" className="text-blue-600 hover:underline">Objective Criteria</Link></p>
+        <p className="text-sm text-gray-600">Learn more: <Link href="/algorithms/objective-criteria" className="text-blue-700 hover:underline">Objective Criteria</Link></p>
       </div>
     ),
   },
@@ -392,7 +392,7 @@ const faqs: FAQ[] = [
         <h3 className="font-semibold text-lg">Why this is better than ignoring values</h3>
         <p>Every existing platform pretends political disagreements are factual disagreements. They aren&apos;t. Most political fights are values fights wearing empirical clothes. By separating the two and making the value-stack explicit, the Idea Stock Exchange does something no other system does: it tells you honestly when a disagreement is empirical (and therefore resolvable by evidence) and when it&apos;s value-based (and therefore not).</p>
         <p>That honesty is the point. Pretending to score morality would be dishonest. Hiding that values are doing the work would be worse. Making it visible is the only option that respects the reader.</p>
-        <p className="text-sm text-gray-600">Learn more: <Link href="/algorithms/assumptions" className="text-blue-600 hover:underline">Assumptions</Link></p>
+        <p className="text-sm text-gray-600">Learn more: <Link href="/algorithms/assumptions" className="text-blue-700 hover:underline">Assumptions</Link></p>
       </div>
     ),
   },
@@ -503,7 +503,7 @@ function FAQItem({ faq, isOpen, onToggle }: {
         aria-expanded={isOpen}
       >
         <span className="font-semibold text-gray-900">{faq.question}</span>
-        <span className="text-gray-400 text-xl flex-shrink-0 mt-0.5">
+        <span className="text-gray-500 text-xl flex-shrink-0 mt-0.5">
           {isOpen ? '−' : '+'}
         </span>
       </button>
@@ -542,7 +542,7 @@ export default function FAQPage() {
   return (
     <div className="min-h-screen bg-gray-50">
 
-      <main className="max-w-5xl mx-auto px-4 py-10">
+      <div className="max-w-5xl mx-auto px-4 py-10">
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-gray-900 mb-3">
             Frequently Asked Questions and Criticisms
@@ -569,7 +569,7 @@ export default function FAQPage() {
                             document.getElementById(faq.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                           }, 50);
                         }}
-                        className="text-blue-600 hover:text-blue-800 hover:underline text-left"
+                        className="text-blue-700 hover:text-blue-800 hover:underline text-left"
                       >
                         {faq.question}
                       </button>
@@ -642,26 +642,26 @@ export default function FAQPage() {
             <div>
               <p className="font-medium text-gray-700 mb-2">Core Framework</p>
               <ul className="space-y-1">
-                <li><Link href="/debate-topics" className="text-blue-600 hover:underline">One Page Per Topic</Link></li>
-                <li><Link href="/algorithms/truth-scores" className="text-blue-600 hover:underline">Truth Scores</Link></li>
-                <li><Link href="/algorithms/reason-rank" className="text-blue-600 hover:underline">ReasonRank</Link></li>
-                <li><Link href="/algorithms/evidence-scores" className="text-blue-600 hover:underline">Evidence Scores</Link></li>
-                <li><Link href="/algorithms/linkage-scores" className="text-blue-600 hover:underline">Linkage Scores</Link></li>
-                <li><Link href="/algorithms/objective-criteria" className="text-blue-600 hover:underline">Objective Criteria</Link></li>
+                <li><Link href="/debate-topics" className="text-blue-700 hover:underline">One Page Per Topic</Link></li>
+                <li><Link href="/algorithms/truth-scores" className="text-blue-700 hover:underline">Truth Scores</Link></li>
+                <li><Link href="/algorithms/reason-rank" className="text-blue-700 hover:underline">ReasonRank</Link></li>
+                <li><Link href="/algorithms/evidence-scores" className="text-blue-700 hover:underline">Evidence Scores</Link></li>
+                <li><Link href="/algorithms/linkage-scores" className="text-blue-700 hover:underline">Linkage Scores</Link></li>
+                <li><Link href="/algorithms/objective-criteria" className="text-blue-700 hover:underline">Objective Criteria</Link></li>
               </ul>
             </div>
             <div>
               <p className="font-medium text-gray-700 mb-2">Related</p>
               <ul className="space-y-1">
-                <li><Link href="/beliefs" className="text-blue-600 hover:underline">Beliefs</Link></li>
-                <li><Link href="/algorithms/reason-rank" className="text-blue-600 hover:underline">Argument scoring</Link></li>
-                <li><Link href="/algorithms/assumptions" className="text-blue-600 hover:underline">Assumptions</Link></li>
-                <li><a href="https://github.com/myklob/ideastockexchange" className="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">View the Vision on GitHub</a></li>
+                <li><Link href="/beliefs" className="text-blue-700 hover:underline">Beliefs</Link></li>
+                <li><Link href="/algorithms/reason-rank" className="text-blue-700 hover:underline">Argument scoring</Link></li>
+                <li><Link href="/algorithms/assumptions" className="text-blue-700 hover:underline">Assumptions</Link></li>
+                <li><a href="https://github.com/myklob/ideastockexchange" className="text-blue-700 hover:underline" target="_blank" rel="noopener noreferrer">View the Vision on GitHub</a></li>
               </ul>
             </div>
           </div>
         </div>
-      </main>
+      </div>
 
     </div>
   );

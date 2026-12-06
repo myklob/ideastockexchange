@@ -1,8 +1,14 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { fetchAllProductReviews } from '@/features/product-reviews/data/fetch-product-reviews'
 
 
 export const dynamic = 'force-dynamic'
+export const metadata: Metadata = {
+  title: 'Product Reviews — Idea Stock Exchange',
+  description: 'Product claims treated as testable beliefs, scored by argument trees and evidence quality.',
+}
+
 export default async function ProductReviewsPage() {
   const reviews = await fetchAllProductReviews()
 
@@ -33,7 +39,7 @@ export default async function ProductReviewsPage() {
         </div>
       </nav>
 
-      <main className="max-w-[960px] mx-auto px-4 py-8">
+      <div className="max-w-[960px] mx-auto px-4 py-8">
         <h1 className="text-3xl font-bold text-[var(--foreground)] mb-2">
           Product Reviews
         </h1>
@@ -69,10 +75,10 @@ export default async function ProductReviewsPage() {
 
                 <div className="grid gap-4 md:grid-cols-2">
                   {categoryReviews.map((review) => {
-                    const scoreColor = review.overallScore >= 20 ? 'text-green-600' :
+                    const scoreColor = review.overallScore >= 20 ? 'text-green-700' :
                       review.overallScore >= 0 ? 'text-lime-600' :
                       review.overallScore >= -20 ? 'text-yellow-600' :
-                      'text-red-600'
+                      'text-red-700'
 
                     return (
                       <Link
@@ -110,7 +116,7 @@ export default async function ProductReviewsPage() {
             ))}
           </div>
         )}
-      </main>
+      </div>
     </div>
   )
 }

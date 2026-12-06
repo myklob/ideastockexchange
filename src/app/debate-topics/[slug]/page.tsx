@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getDebateTopic } from '@/features/debate-topics/db';
@@ -21,6 +22,13 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params
+  const topic = await getDebateTopic(slug)
+  if (!topic) return { title: 'Topic not found — Idea Stock Exchange' }
+  return { title: `${topic.title} — Debate Topic — Idea Stock Exchange`, description: topic.definition ?? undefined }
+}
+
 export default async function DebateTopicPage({ params }: Props) {
   const { slug } = await params;
   const topic = await getDebateTopic(slug);
@@ -38,7 +46,7 @@ export default async function DebateTopicPage({ params }: Props) {
 
         {/* Breadcrumb + Title */}
         <div className="text-right text-sm mb-4 text-gray-600 italic">
-          <Link href="/debate-topics" className="text-blue-600 hover:underline">Topics</Link>
+          <Link href="/debate-topics" className="text-blue-700 underline">Topics</Link>
           {categoryPath.map((cat, i) => (
             <span key={i}>
               <span className="mx-1">&gt;</span>
@@ -72,9 +80,9 @@ export default async function DebateTopicPage({ params }: Props) {
           <strong>Audit lock.</strong> Every numeric score on this page is computed from linked argument
           and evidence nodes. Nothing here is hand-entered. If a score looks wrong, fix the underlying
           node, not the display. See{' '}
-          <Link href="/algorithms/truth-scores" className="text-blue-600 hover:underline">Truth</Link>{' '}
+          <Link href="/algorithms/truth-scores" className="text-blue-700 underline">Truth</Link>{' '}
           and{' '}
-          <Link href="/algorithms/reason-rank" className="text-blue-600 hover:underline">ReasonRank</Link>.
+          <Link href="/algorithms/reason-rank" className="text-blue-700 underline">ReasonRank</Link>.
         </div>
 
         {/* What This Page Is For */}
@@ -84,8 +92,8 @@ export default async function DebateTopicPage({ params }: Props) {
           evidence quality, linked to the claims they support or undermine, and updated automatically when
           new data arrives. The rebuttal to any bad argument on this page is always one click away. A
           permanent home the debate returns to is the structural answer to{' '}
-          <Link href="/problems/topic-drift" className="text-blue-600 hover:underline">topic drift</Link>.
-          See <Link href="/beliefs" className="text-blue-600 hover:underline">One Page Per Belief</Link>{' '}
+          <Link href="/problems/topic-drift" className="text-blue-700 hover:underline">topic drift</Link>.
+          See <Link href="/beliefs" className="text-blue-700 hover:underline">One Page Per Belief</Link>{' '}
           for the single-claim version of this design.
         </p>
 
@@ -189,11 +197,11 @@ export default async function DebateTopicPage({ params }: Props) {
         <div>
           <h2 className="text-xl font-bold mb-2">Contribute</h2>
           <p className="mb-3">
-            <Link href="/contact" className="text-blue-600 hover:underline">Contact us</Link>{' '}
+            <Link href="/contact" className="text-blue-700 hover:underline">Contact us</Link>{' '}
             to add beliefs, strengthen arguments, or link new evidence.{' '}
             <a
               href="https://github.com/myklob/ideastockexchange"
-              className="text-blue-600 hover:underline"
+              className="text-blue-700 hover:underline"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -203,10 +211,10 @@ export default async function DebateTopicPage({ params }: Props) {
           </p>
           <p className="text-xs text-gray-600">
             <strong>Related design pages:</strong>{' '}
-            <Link href="/beliefs" className="text-blue-600 hover:underline">One Page Per Belief</Link>,{' '}
-            <Link href="/algorithms/unique-scores" className="text-blue-600 hover:underline">Duplication Scores</Link>,{' '}
-            <Link href="/algorithms/combine-similar-beliefs" className="text-blue-600 hover:underline">Grouping Similar Phrasings</Link>,{' '}
-            <Link href="/algorithms/topic-overlap" className="text-blue-600 hover:underline">Grouping by Sub-Topic</Link>.
+            <Link href="/beliefs" className="text-blue-700 hover:underline">One Page Per Belief</Link>,{' '}
+            <Link href="/algorithms/unique-scores" className="text-blue-700 hover:underline">Duplication Scores</Link>,{' '}
+            <Link href="/algorithms/combine-similar-beliefs" className="text-blue-700 hover:underline">Grouping Similar Phrasings</Link>,{' '}
+            <Link href="/algorithms/topic-overlap" className="text-blue-700 hover:underline">Grouping by Sub-Topic</Link>.
           </p>
         </div>
 

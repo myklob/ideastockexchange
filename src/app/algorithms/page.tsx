@@ -197,7 +197,7 @@ const groups: AlgorithmGroup[] = [
 
 export default function AlgorithmsIndexPage() {
   return (
-    <main className="max-w-[900px] mx-auto px-4 py-8 text-[#222]">
+    <div className="max-w-[900px] mx-auto px-4 py-8 text-[#222]">
       <Breadcrumb />
 
       <h1 className="text-3xl font-bold mb-4 leading-tight">The Scoring Algorithms</h1>
@@ -326,6 +326,6 @@ export default function AlgorithmsIndexPage() {
           &mdash; the exact math the engine runs, each tied to its implementation.
         </li>
       </ul>
-    </main>
+    </div>
   )
 }

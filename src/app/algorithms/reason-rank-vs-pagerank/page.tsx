@@ -121,7 +121,7 @@ function GroundingChip({ score }: { score: number }) {
 
 export default function ReasonRankVsPageRankPage() {
   return (
-    <main className="max-w-[900px] mx-auto px-4 py-8 text-[#222] leading-relaxed">
+    <div className="max-w-[900px] mx-auto px-4 py-8 text-[#222] leading-relaxed">
       <Breadcrumb />
 
       <h1 className="text-3xl font-bold mb-4 leading-tight border-b-2 border-gray-200 pb-3">
@@ -638,6 +638,6 @@ export default function ReasonRankVsPageRankPage() {
         </Link>
         .
       </p>
-    </main>
+    </div>
   )
 }

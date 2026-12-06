@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { fetchTopicBySlug } from '@/features/topics/data/fetch-topics'
@@ -37,6 +38,16 @@ function ScoreCell({ belief }: { belief: TopicBeliefRow }) {
   )
 }
 
+export async function generateMetadata({ params }: TopicPageProps): Promise<Metadata> {
+  const { slug } = await params
+  const topic = await fetchTopicBySlug(slug)
+  if (!topic) return { title: 'Topic not found — Idea Stock Exchange' }
+  return {
+    title: `${topic.title} — Idea Stock Exchange`,
+    description: topic.question ?? `Every belief about ${topic.title}, by direction, strength and specificity.`,
+  }
+}
+
 export default async function TopicPage({ params, searchParams }: TopicPageProps) {
   const [{ slug }, sp] = await Promise.all([params, searchParams])
   const topic = await fetchTopicBySlug(slug)
@@ -64,7 +75,7 @@ export default async function TopicPage({ params, searchParams }: TopicPageProps
         </div>
       </nav>
 
-      <main className="max-w-[960px] mx-auto px-4 py-8">
+      <div className="max-w-[960px] mx-auto px-4 py-8">
         <header className="mb-8">
           <h1 className="text-2xl font-bold text-[var(--foreground)] mb-2">{topic.title}</h1>
           {topic.question && (
@@ -378,7 +389,7 @@ export default async function TopicPage({ params, searchParams }: TopicPageProps
             )}
           </>
         )}
-      </main>
+      </div>
     </div>
   )
 }

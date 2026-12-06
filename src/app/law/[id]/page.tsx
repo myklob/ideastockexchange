@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { exampleLaws } from '@/features/legal-framework/data/example-laws';
@@ -9,6 +10,16 @@ export async function generateStaticParams() {
   return exampleLaws.map((law) => ({
     id: law.id,
   }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params
+  const law = exampleLaws.find((l) => l.id === id)
+  if (!law) return { title: 'Law not found — Idea Stock Exchange' }
+  return {
+    title: `${law.officialTitle} — Idea Stock Exchange`,
+    description: `What ${law.officialTitle} says, what it does, and the evidence on whether it works.`,
+  }
 }
 
 export default async function LawPage({ params }: { params: Promise<{ id: string }> }) {
@@ -55,7 +66,7 @@ export default async function LawPage({ params }: { params: Promise<{ id: string
       </header>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+      <div className="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 space-y-8">
         {/* Plain-English Decode */}
         <DiagnosticSection title="Plain-English Decode">
           <SubSection title="What This Law Actually Does">
@@ -462,7 +473,7 @@ export default async function LawPage({ params }: { params: Promise<{ id: string
             Suggest a Change
           </Link>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

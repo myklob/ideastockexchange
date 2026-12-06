@@ -29,10 +29,9 @@ export default function LinkageIndicator({
     return (
       <span
         className={`inline-flex items-center gap-1 text-[10px] font-mono px-1.5 py-0.5 rounded border ${borderColor} ${bgColor}`}
-        style={{ opacity: Math.max(0.4, opacity) }}
         title={`Linkage: ${(score * 100).toFixed(0)}% — ${label}`}
       >
-        <span>{icon}</span>
+        <span style={{ opacity: Math.max(0.4, opacity) }}>{icon}</span>
         <span className={color}>{(score * 100).toFixed(0)}%</span>
       </span>
     )
@@ -41,10 +40,9 @@ export default function LinkageIndicator({
   return (
     <div
       className={`flex items-center gap-2 px-3 py-1.5 rounded border ${borderColor} ${bgColor} transition-all`}
-      style={{ opacity: Math.max(0.5, opacity) }}
     >
-      {/* Chain link icon */}
-      <span className="text-base" title={label}>{icon}</span>
+      {/* Weak links fade their icon and bar, never the text, which has to stay readable. */}
+      <span className="text-base" title={label} style={{ opacity: Math.max(0.5, opacity) }}>{icon}</span>
 
       {/* Score */}
       <div className="flex flex-col">
@@ -57,7 +55,7 @@ export default function LinkageIndicator({
       </div>
 
       {/* Strength bar */}
-      <div className="flex-1 h-1.5 bg-gray-200 rounded-full overflow-hidden ml-2">
+      <div className="flex-1 h-1.5 bg-gray-200 rounded-full overflow-hidden ml-2" style={{ opacity: Math.max(0.5, opacity) }}>
         <div
           className={`h-full rounded-full transition-all ${getBarColor(score)}`}
           style={{ width: `${abs * 100}%` }}
@@ -104,7 +102,7 @@ function getLinkageVisuals(score: number, classification?: LinkageClassification
   // Weak / Anecdotal (0.05-0.35)
   if (abs < 0.35 || classification === 'ANECDOTAL') {
     return {
-      color: 'text-orange-600',
+      color: 'text-orange-700',
       bgColor: 'bg-orange-50',
       borderColor: 'border-orange-200',
       icon: '\u{1F517}', // link

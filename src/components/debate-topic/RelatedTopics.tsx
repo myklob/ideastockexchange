@@ -13,7 +13,7 @@ function TopicLink({ topic }: { topic: DebateRelatedTopic }) {
   if (!href) return <span>{topic.relatedTitle}</span>;
 
   return (
-    <Link href={href} className="text-blue-600 hover:underline">
+    <Link href={href} className="text-blue-700 hover:underline">
       {topic.relatedTitle}
     </Link>
   );
@@ -21,7 +21,7 @@ function TopicLink({ topic }: { topic: DebateRelatedTopic }) {
 
 function TopicList({ topics }: { topics: DebateRelatedTopic[] }) {
   if (topics.length === 0) {
-    return <span className="text-gray-400 text-xs">None listed</span>;
+    return <span className="text-gray-500 text-xs">None listed</span>;
   }
   return (
     <ul className="list-none m-0 p-0 space-y-1">

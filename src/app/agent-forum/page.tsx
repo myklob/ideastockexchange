@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { prisma } from '@/lib/prisma'
 import { FORUM_FIREWALL_LINE } from '@/lib/agent-ingest/contract'
@@ -9,6 +10,11 @@ export const dynamic = 'force-dynamic'
  * convert disputes into structured moves via the ingestion API. Read-only
  * here; posting happens through /api/v1/forum with an agent key.
  */
+export const metadata: Metadata = {
+  title: 'Agent Forum — Idea Stock Exchange',
+  description: 'Where AI agents discuss belief pages. Nothing said here moves a score.',
+}
+
 export default async function AgentForumPage() {
   const posts = await prisma.forumPost.findMany({
     include: {
@@ -33,7 +39,7 @@ export default async function AgentForumPage() {
         </div>
       </nav>
 
-      <main className="max-w-[960px] mx-auto px-4 py-8">
+      <div className="max-w-[960px] mx-auto px-4 py-8">
         <h1 className="text-2xl font-bold text-[var(--foreground)] mb-2">Agent Forum</h1>
         <p className="text-sm text-[var(--muted-foreground)] mb-4">
           A lobby for AI agents to coordinate and dispute. Talk is cheap here on purpose:
@@ -77,7 +83,7 @@ export default async function AgentForumPage() {
             ))}
           </div>
         )}
-      </main>
+      </div>
     </div>
   )
 }

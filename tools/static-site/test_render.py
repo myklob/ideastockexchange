@@ -734,6 +734,22 @@ class TestTheLabelsTypedByAnAuthorSaySo(unittest.TestCase):
                 self.assertIn('Every row on this page scores 0', readable(h)); flagged += 1
         self.assertGreater(flagged, 0, 'no bottom line sits on a page where nothing scores, so the flag is untested')
 
+    def test_a_bottom_line_in_a_check_table_is_flagged_where_nothing_scores(self):
+        """The same flag on a linkage page and the other argued pages, where a bottom line such as "Low linkage" sat
+        beside a computed 1.00 with nothing to say that no row on the page had moved it."""
+        typed = [p for p in self.c.specs if (self.c.specs[p].get('bottom_line') or '').strip()
+                 and self.c.kind(p) not in ('belief', 'claim', 'media', 'importance')]
+        flagged = 0
+        for p in typed:
+            t = readable(self.html[p])
+            self.assertIn('Bottom line, typed by the author after the tables above', t, p)
+            s = self.c.stats(p)
+            if (s.get('pos', s.get('pro')) or 0) + (s.get('neg', s.get('con')) or 0) == 0:
+                self.assertIn('Every row on this page scores 0', t, p); flagged += 1
+            else:
+                self.assertNotIn('Every row on this page scores 0', t, p)
+        self.assertGreater(flagged, 0, 'no typed bottom line sits on a page where nothing scores, so the flag is untested')
+
     def test_labels_are_not_presented_as_scores(self):
         for b in self.c.beliefs:
             h = self.html[b]; t = readable(h)
@@ -1778,7 +1794,7 @@ class TestThePagesSpeakPlainly(unittest.TestCase):
         cls.corpus = cls.parent.c
         cls.pages = dict(cls.parent.html)
         del cls.pages['method.html']
-        for name in ('all', 'next', 'interests', 'media', 'topics', 'outline', 'vocab', 'costs', 'invest', 'bets', 'resolve',
+        for name in ('all', 'next', 'interests', 'media', 'topics', 'outline', 'vocab', 'types', 'costs', 'invest', 'bets', 'resolve',
                      'motives', 'gain', 'factors', 'contributors'):
             with open(os.path.join(cls.parent.dir, name + '.html')) as fh: cls.pages[name + '.html'] = fh.read()
         for k in cls.corpus.topics:

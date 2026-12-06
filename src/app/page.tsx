@@ -1,5 +1,11 @@
+import type { Metadata } from 'next'
 import Link from 'next/link';
 import { exampleLaws } from '@/features/legal-framework/data/example-laws';
+
+export const metadata: Metadata = {
+  title: 'Idea Stock Exchange: the architecture of reason',
+  description: 'One page per belief, with every reason to agree and disagree ranked by the arguments and evidence beneath it.',
+}
 
 export default function Home() {
   return (
@@ -55,7 +61,7 @@ export default function Home() {
       </section>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
         {/* Core Concept */}
         <section className="mb-16">
           <h2 className="text-3xl font-bold mb-6 tracking-tight">
@@ -684,7 +690,7 @@ export default function Home() {
             </Link>
           </div>
         </section>
-      </main>
+      </div>
 
     </div>
   );
@@ -736,7 +742,7 @@ function ProposalRequirement({ number, title, description }: { number: string; t
         {number}
       </span>
       <div>
-        <h4 className="font-semibold">{title}</h4>
+        <h3 className="font-semibold">{title}</h3>
         <p className="text-[var(--muted-foreground)]">{description}</p>
       </div>
     </li>

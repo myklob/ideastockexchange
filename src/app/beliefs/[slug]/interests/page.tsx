@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 /**
  * Interests and Motivation Dashboard — answers four questions, in order:
  *
@@ -120,6 +121,16 @@ function InterestTable({ rows, promotedRows, headerClass }: {
   )
 }
 
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params
+  const b = await prisma.belief.findUnique({ where: { slug: decodeURIComponent(slug) }, select: { statement: true } })
+  if (!b) return { title: 'Belief not found — Idea Stock Exchange' }
+  return {
+    title: `Interests: ${b.statement} — Idea Stock Exchange`,
+    description: `The interests and values that drive each side of "${b.statement}".`,
+  }
+}
+
 export default async function InterestsDashboardPage({ params }: PageProps) {
   const { slug } = await params
   const belief = await prisma.belief.findUnique({
@@ -185,18 +196,18 @@ export default async function InterestsDashboardPage({ params }: PageProps) {
       <nav className="bg-white border-b border-gray-200">
         <div className="max-w-[960px] mx-auto px-4 py-3 flex items-center gap-2 text-sm">
           <Link href="/" className="font-bold text-[var(--foreground)]">ISE</Link>
-          <span className="text-gray-400">/</span>
+          <span className="text-gray-500">/</span>
           <Link href="/beliefs" className="text-blue-700 hover:underline">Beliefs</Link>
-          <span className="text-gray-400">/</span>
+          <span className="text-gray-500">/</span>
           <Link href={`/beliefs/${belief.slug}`} className="text-blue-700 hover:underline truncate max-w-[280px]">
             {belief.statement}
           </Link>
-          <span className="text-gray-400">/</span>
+          <span className="text-gray-500">/</span>
           <span className="text-gray-500">Interests and Motivation</span>
         </div>
       </nav>
 
-      <main className="max-w-[960px] mx-auto px-4 py-8 leading-7 text-[#333]">
+      <div className="max-w-[960px] mx-auto px-4 py-8 leading-7 text-[#333]">
         <h1 className="text-2xl font-bold leading-tight mb-4">
           What actually drives each side of &ldquo;{belief.statement}&rdquo; — and which solutions
           satisfy the valid interests of both?
@@ -338,7 +349,7 @@ export default async function InterestsDashboardPage({ params }: PageProps) {
             <table className="w-full border-collapse border border-gray-300 text-sm mb-5">
               <thead>
                 <tr>
-                  <th className={`${TH} w-1/4`}>&nbsp;</th>
+                  <th className={`${TH} w-1/4`}><span className="sr-only">Motivation</span></th>
                   <th className={`${TH} w-[37%]`}>Supporters</th>
                   <th className={`${TH} w-[38%]`}>Opponents</th>
                 </tr>
@@ -571,7 +582,7 @@ export default async function InterestsDashboardPage({ params }: PageProps) {
             </Link>.
           </p>
         </section>
-      </main>
+      </div>
     </div>
   )
 }

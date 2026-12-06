@@ -1,6 +1,12 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getAllCBAs } from '@/features/cost-benefit-analysis/data/cba-data'
 import { formatDollars } from '@/core/scoring/cba-scoring'
+
+export const metadata: Metadata = {
+  title: 'Cost-Benefit Analysis — Idea Stock Exchange',
+  description: 'Crowd-sourced cost-benefit analyses in which every likelihood is argued, not asserted.',
+}
 
 export default async function CBAListPage() {
   const cbas = await getAllCBAs()

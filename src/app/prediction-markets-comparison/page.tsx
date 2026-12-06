@@ -27,7 +27,7 @@ function Callout({ children }: { children: React.ReactNode }) {
 
 function CodeBlock({ children }: { children: React.ReactNode }) {
   return (
-    <pre className="bg-gray-100 border border-gray-300 rounded p-4 overflow-x-auto text-sm font-mono my-4 whitespace-pre">
+    <pre tabIndex={0} className="bg-gray-100 border border-gray-300 rounded p-4 overflow-x-auto text-sm font-mono my-4 whitespace-pre">
       {children}
     </pre>
   );
@@ -43,7 +43,7 @@ function InlineCode({ children }: { children: React.ReactNode }) {
 
 export default function PredictionMarketsComparisonPage() {
   return (
-    <main className="max-w-[960px] mx-auto px-4 py-8 text-[#222]">
+    <div className="max-w-[960px] mx-auto px-4 py-8 text-[#222]">
       <Breadcrumb />
 
       <h1 className="text-3xl font-bold mb-3 leading-tight">
@@ -547,6 +547,6 @@ export default function PredictionMarketsComparisonPage() {
           prediction markets
         </li>
       </ul>
-    </main>
+    </div>
   );
 }

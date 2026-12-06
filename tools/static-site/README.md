@@ -71,6 +71,9 @@ finding, and that needs a reason, not a fix to the test.
     An accusation carried to a near duplicate moves    test_fallacy  test_a_carried_accusation_moves_no_score
       nothing
     A topic's importance moves nothing else            test_render   TestTopicImportanceIsComputedNeverTyped
+    A page's kind of claim moves nothing               test_claim_types  test_the_kind_moves_no_score
+    Whether a cause is real is never answered by       test_claim_types  test_whether_a_cause_is_real_is_never_answered_by_...
+      whether its effect is good
     A claim stands on its own                          test_standalone  test_no_claim_in_the_tables_points_outside_itself
     A computed similarity moves nothing                test_similarity  test_it_changes_no_score
     The second strength rule moves nothing else        test_tally    test_it_moves_no_other_number
@@ -121,6 +124,13 @@ discount and is meant to be.
     vocab.py             what a post can be: 197 kinds in 14 families, each with where it files, what it can move once argued,
                          and its names in AIF, ASPIC+, Walton's schemes (65 critical questions) and schema.org; vocab.html,
                          data/vocab.json, and the JSON-LD context every claim page's structured data uses
+    claim_types.py       what a claim can be: eight kinds (empirical, causal, predictive, comparative, definitional, value,
+                         policy, legal) and the four pages behind a row (linkage, importance, uniqueness, interest), each
+                         with the questions its page answers and the kind of claim that answers each, so every chain ends
+                         at something observed or an interest somebody holds; writes templates/claim-<kind>-template.html
+                         and the importance and uniqueness templates (--write, --check), types.html and
+                         data/claim_types.json, and reads each claim page's kind for the line under its heading (a Type
+                         typed on its component row, else how a row uses it, else its wording); nothing that scores reads it
     outline_names.py     the Reason Outline's closed lists: the labels (each naming a kind from vocab.py or a place), the
                          sign words, the factor headings and the details; data/outline-spec.json is these lists as data
     outline_read.py      reads an outline into a tree of lines, every stop and notice at once, with nothing looked up

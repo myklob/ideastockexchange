@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { fetchBeliefBySlug, computeBeliefScores } from '@/features/belief-analysis/data/fetch-belief'
@@ -23,6 +24,11 @@ import StrengthSpectrumBar, { TwoAxisCoordinate } from '@/components/StrengthSpe
 
 export const dynamic = 'force-dynamic'
 const SLUG = 'set-aside-distractions-for-real-solutions'
+
+export const metadata: Metadata = {
+  title: 'To reach real solutions, set aside the distractions — Idea Stock Exchange',
+  description: 'Reasons to agree and disagree that scandals, polarization and media noise keep us from real solutions.',
+}
 
 export default async function DistractionsBeliefPage() {
   const belief = await fetchBeliefBySlug(SLUG)
@@ -56,7 +62,7 @@ export default async function DistractionsBeliefPage() {
         </div>
       </nav>
 
-      <main className="max-w-[960px] mx-auto px-4 py-8">
+      <div className="max-w-[960px] mx-auto px-4 py-8">
         {/* Header */}
         <h1 className="text-2xl font-bold text-[var(--foreground)] mb-4 leading-tight">
           Belief: {belief.statement}
@@ -301,7 +307,7 @@ export default async function DistractionsBeliefPage() {
             </p>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   )
 }

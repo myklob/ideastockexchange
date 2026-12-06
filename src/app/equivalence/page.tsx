@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { prisma } from '@/lib/prisma'
 
@@ -8,6 +9,11 @@ const VERDICT_LABELS: Record<string, { label: string; color: string }> = {
   merge_with_note: { label: 'MERGE WITH NOTE', color: 'bg-orange-100 text-orange-800 border-orange-300' },
   link:            { label: 'LINK ONLY',       color: 'bg-yellow-100 text-yellow-800 border-yellow-300' },
   separate:        { label: 'SEPARATE',        color: 'bg-green-100 text-green-800 border-green-300' },
+}
+
+export const metadata: Metadata = {
+  title: 'Belief Equivalence — Idea Stock Exchange',
+  description: 'Which differently worded beliefs say the same thing, and how sure we are.',
 }
 
 export default async function EquivalenceListPage() {
@@ -36,7 +42,7 @@ export default async function EquivalenceListPage() {
         </div>
       </nav>
 
-      <main className="max-w-[960px] mx-auto px-4 py-8">
+      <div className="max-w-[960px] mx-auto px-4 py-8">
         <div className="flex items-center justify-between mb-6">
           <h1 className="text-2xl font-bold text-[var(--foreground)]">
             ⚖️ Belief Equivalence Analyses
@@ -104,7 +110,7 @@ export default async function EquivalenceListPage() {
             })}
           </div>
         )}
-      </main>
+      </div>
     </div>
   )
 }

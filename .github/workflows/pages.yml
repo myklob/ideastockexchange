@@ -18,9 +18,12 @@ permissions:
   pages: write
   id-token: write
 
+# One publish at a time, and one waiting: a newer push replaces the waiting run and never cancels the running one.
+# A publish takes over an hour, so with cancelling on, merges closer together than that cancelled every publish but
+# the last, and the live site did not update until master went quiet for an hour.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:

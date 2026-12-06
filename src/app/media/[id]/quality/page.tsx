@@ -1,15 +1,27 @@
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { fetchMediaById, getMediaTypeLabel, getMediaTypeEmoji } from '@/features/media/fetch-media'
 
 function scoreColor(score: number): string {
   if (score >= 0.7) return 'text-green-700'
-  if (score >= 0.4) return 'text-orange-600'
+  if (score >= 0.4) return 'text-orange-700'
   return 'text-red-700'
 }
 
 interface MediaQualityPageProps {
   params: Promise<{ id: string }>
+}
+
+export async function generateMetadata({ params }: MediaQualityPageProps): Promise<Metadata> {
+  const { id } = await params
+  const mediaId = parseInt(id, 10)
+  const media = isNaN(mediaId) ? null : await fetchMediaById(mediaId)
+  if (!media) return { title: 'Media not found — Idea Stock Exchange' }
+  return {
+    title: `Quality: ${media.title} — Idea Stock Exchange`,
+    description: `How "${media.title}" is rated on quality, separately from whether its claims hold up.`,
+  }
 }
 
 export default async function MediaQualityPage({ params }: MediaQualityPageProps) {
@@ -41,7 +53,7 @@ export default async function MediaQualityPage({ params }: MediaQualityPageProps
         </div>
       </nav>
 
-      <main className="max-w-[960px] mx-auto px-4 py-8">
+      <div className="max-w-[960px] mx-auto px-4 py-8">
         <h1 className="text-2xl font-bold text-[var(--foreground)] mb-4 leading-tight">
           Quality Analysis: &ldquo;{media.title} is a great {typeLabel}&rdquo;
         </h1>
@@ -201,7 +213,7 @@ export default async function MediaQualityPage({ params }: MediaQualityPageProps
             <li><Link href="/media/why-pro-con-media" className="text-[var(--accent)] hover:underline">Why We Track Pro/Con Media Per Belief</Link></li>
           </ul>
         </div>
-      </main>
+      </div>
     </div>
   )
 }

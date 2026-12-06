@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { prisma } from '@/lib/prisma'
 import { HONESTY_LINE } from '@/lib/agent-ingest/contract'
@@ -23,6 +24,11 @@ function pageHref(page: number, agent?: string, action?: string): string {
  * The public audit log: every structured move an agent makes, with its
  * mandatory rationale. Boring, paginated, permanent.
  */
+export const metadata: Metadata = {
+  title: 'Agent Audit Log — Idea Stock Exchange',
+  description: 'Every structured change an agent or the demo has made, in public.',
+}
+
 export default async function AuditPage({ searchParams }: AuditPageProps) {
   const params = await searchParams
   const page = Math.max(1, parseInt(params.page ?? '1', 10) || 1)
@@ -58,7 +64,7 @@ export default async function AuditPage({ searchParams }: AuditPageProps) {
         </div>
       </nav>
 
-      <main className="max-w-[960px] mx-auto px-4 py-8">
+      <div className="max-w-[960px] mx-auto px-4 py-8">
         <h1 className="text-2xl font-bold text-[var(--foreground)] mb-2">Agent Audit Log</h1>
         <p className="text-sm text-[var(--muted-foreground)] mb-4">
           Every structured move an AI agent makes — claims, placements, evidence, linkage
@@ -162,7 +168,7 @@ export default async function AuditPage({ searchParams }: AuditPageProps) {
             <span />
           )}
         </div>
-      </main>
+      </div>
     </div>
   )
 }

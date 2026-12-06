@@ -61,10 +61,13 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 > CANONICAL SECTION ORDER:
 >   Breadcrumb (Home › Topics › Category › This Belief)
 >   Header (Belief / invitation block / metadata: Topic > Subcategory · Dewey N,
->       only when the topic's dewey column is typed · Position on the topic axis
->       (typed, not scored) · Used on: the page this belief is a row on). The
->       heading line's single truth score is the only number above the arguments.
->       No "Sections:" jump list (Rule 2).
+>       only when the topic's dewey column is typed · Kind of claim: empirical,
+>       causal, predictive, comparative, definitional, value, policy or legal,
+>       which sets the questions the page has to answer
+>       (templates/claim-<kind>-template.html; read from the claim, never scored)
+>       · Position on the topic axis (typed, not scored) · Used on: the page this
+>       belief is a row on). The heading line's single truth score is the only
+>       number above the arguments. No "Sections:" jump list (Rule 2).
 >   1.  Argument Trees (scored two-sided table: Argument / Score / Confidence /
 >       Linkage / Importance / Uniqueness / Impact, spelled out, no abbreviations;
 >       Pro+Con totals, Net Belief Score line). A row contributes
@@ -180,7 +183,7 @@ The truth score on the heading line is the only number above the arguments; what
 
 If you disagree, this page has a column for you. [ASK: name one specific slot a newcomer can fill in five minutes: an empty con row, a missing counterexample, an unproposed criterion. Never "what do you think?"]
 
-Topic: [Category] > [Subcategory] · Dewey [Dewey_Number, only when the topic has one typed; leave the item out otherwise] · Position on the topic axis (typed, not scored): [-100 to +100] · Used on: [The page this belief is a row on]
+Topic: [Category] > [Subcategory] · Dewey [Dewey_Number, only when the topic has one typed; leave the item out otherwise] · Kind of claim: [Kind_Of_Claim: empirical, causal, predictive, comparative, definitional, value, policy or legal] · Position on the topic axis (typed, not scored): [-100 to +100] · Used on: [The page this belief is a row on]
 
 # 🔍 Argument Trees (`/algorithms/reason-rank`)
 

@@ -16,7 +16,7 @@ export default function ExternalReferences({ external }: Props) {
       {external.wikipediaUrl && (
         <>
           🌐 <strong>Wikipedia:</strong>{' '}
-          <a href={external.wikipediaUrl} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+          <a href={external.wikipediaUrl} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
             {external.wikipediaUrl}
           </a>
           <br />
@@ -32,7 +32,7 @@ export default function ExternalReferences({ external }: Props) {
         <>
           🗂️ <strong>Library of Congress:</strong>{' '}
           {external.locUrl ? (
-            <a href={external.locUrl} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+            <a href={external.locUrl} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
               {external.locSubjectHeading}
             </a>
           ) : (
@@ -44,7 +44,7 @@ export default function ExternalReferences({ external }: Props) {
       {external.stanfordUrl && (
         <>
           📖 <strong>Stanford Encyclopedia of Philosophy:</strong>{' '}
-          <a href={external.stanfordUrl} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+          <a href={external.stanfordUrl} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
             {external.stanfordUrl.split('/entries/')[1]?.replace(/\//g, '') || 'Entry'}
           </a>
         </>

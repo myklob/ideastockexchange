@@ -66,14 +66,14 @@ const carbonTaxRows = [
     argument: '"Many economists support market-based environmental policies."',
     truth: 0.80,
     linkage: '+0.20',
-    linkageClass: 'text-orange-600',
+    linkageClass: 'text-orange-700',
     why: <><strong>Weak Support:</strong> Appeals to authority without showing the mechanism.</>,
   },
   {
     argument: '"Carbon has atomic number 6."',
     truth: 1.00,
     linkage: '0.00',
-    linkageClass: 'text-red-600',
+    linkageClass: 'text-red-700',
     why: <><strong>Irrelevant:</strong> Perfectly true, completely unrelated to policy effectiveness.</>,
   },
 ]
@@ -82,7 +82,7 @@ const carbonTaxRows = [
 
 export default function LinkageScoresPage() {
   return (
-    <main className="max-w-[900px] mx-auto px-4 py-8 text-[#222]">
+    <div className="max-w-[900px] mx-auto px-4 py-8 text-[#222]">
       <Breadcrumb />
 
       {/* ── Title ─────────────────────────────────────────────── */}
@@ -541,6 +541,6 @@ export default function LinkageScoresPage() {
         </Link>{' '}
         to help test the linkage calculator or propose improvements to the scoring algorithms.
       </p>
-    </main>
+    </div>
   )
 }

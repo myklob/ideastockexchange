@@ -79,7 +79,7 @@ const ctaCards: Array<{
 
 export default function CombineSimilarBeliefsPage() {
   return (
-    <main className="max-w-[960px] mx-auto px-4 py-8 text-[#222]">
+    <div className="max-w-[960px] mx-auto px-4 py-8 text-[#222]">
       <Breadcrumb />
 
       <h1 className="text-3xl font-bold mb-2 leading-tight">
@@ -334,6 +334,6 @@ export default function CombineSimilarBeliefsPage() {
           </li>
         </ul>
       </div>
-    </main>
+    </div>
   )
 }

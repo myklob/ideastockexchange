@@ -1,8 +1,14 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { fetchAllTopics } from '@/features/topics/data/fetch-topics'
 import { formatSignedScore } from '@/features/topics/lib/dimensions'
 
 export const dynamic = 'force-dynamic'
+
+export const metadata: Metadata = {
+  title: 'Topics — Idea Stock Exchange',
+  description: 'One page per topic: every belief about it by direction, strength and specificity.',
+}
 
 export default async function TopicsIndexPage() {
   const topics = await fetchAllTopics()
@@ -17,7 +23,7 @@ export default async function TopicsIndexPage() {
         </div>
       </nav>
 
-      <main className="max-w-[960px] mx-auto px-4 py-8">
+      <div className="max-w-[960px] mx-auto px-4 py-8">
         <h1 className="text-2xl font-bold text-[var(--foreground)] mb-2">One Page Per Topic</h1>
         <p className="text-sm text-[var(--muted-foreground)] mb-6">
           Every topic gets one page where all beliefs about it converge, organized across three
@@ -68,7 +74,7 @@ export default async function TopicsIndexPage() {
             ))}
           </div>
         )}
-      </main>
+      </div>
     </div>
   )
 }

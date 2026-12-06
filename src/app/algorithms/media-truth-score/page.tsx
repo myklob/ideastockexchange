@@ -48,7 +48,7 @@ const TDC = 'border border-gray-300 px-3 py-2 align-top text-center'
 /** Signed -1..+1 scale: positive green, balanced orange, negative red. */
 function signedScoreColor(score: number): string {
   if (score >= 0.2) return 'text-green-700'
-  if (score > -0.2) return 'text-orange-600'
+  if (score > -0.2) return 'text-orange-700'
   return 'text-red-700'
 }
 

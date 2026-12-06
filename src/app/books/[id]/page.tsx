@@ -36,7 +36,7 @@ export default async function BookAnalysisPage({ params }: { params: Promise<{ i
       <div className="max-w-6xl mx-auto px-4 py-12">
         {/* Book Title */}
         <div className="mb-8">
-          <Link href="/books" className="text-blue-600 hover:text-blue-800 mb-4 inline-block">
+          <Link href="/books" className="text-blue-700 hover:text-blue-800 mb-4 inline-block">
             ← Back to all books
           </Link>
           <h1 className="text-4xl font-bold text-gray-900 mb-2">{report.book.title}</h1>

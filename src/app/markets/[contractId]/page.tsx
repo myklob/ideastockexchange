@@ -2,7 +2,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { prisma } from '@/lib/prisma'
-import { quoteContract, forecastForContract, currentProvisionalScore } from '@/lib/markets/service'
+import { quoteContract, forecastForContract, currentContractScore } from '@/lib/markets/service'
+import { publishedPageUrl } from '@/lib/markets/published-corpus'
 import { epochBoundary } from '@/lib/markets/epoch'
 import MarketTrade from './MarketTrade'
 
@@ -18,10 +19,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     where: { id: contractId },
     include: { belief: { select: { statement: true } } },
   })
-  if (!contract) return { title: 'Market not found' }
-  return {
-    title: `${contract.belief?.statement ?? contract.contractType} — Market — Idea Stock Exchange`,
-  }
+  if (!contract) return { title: 'Market not found — Idea Stock Exchange' }
+  const statement = contract.belief?.statement ?? contract.pageStatement ?? contract.pageKey ?? ''
+  const question =
+    contract.contractType === 'PLATFORM_FAILURE'
+      ? `Will the snapshot job miss the ${contract.resolutionEpoch} epoch?`
+      : contract.contractType === 'ALGORITHM_DELTA'
+        ? `Will an algorithm change ${contract.direction === 'ABOVE' ? 'raise' : 'lower'} the score of "${statement}" in ${contract.resolutionEpoch}?`
+        : `${statement}: ${contract.direction === 'ABOVE' ? 'above' : 'below'} ${(contract.thresholdValue * 100).toFixed(0)}% at ${contract.resolutionEpoch}?`
+  return { title: `${question} — Market — Idea Stock Exchange` }
 }
 
 export default async function MarketDetailPage({ params }: PageProps) {
@@ -37,8 +43,13 @@ export default async function MarketDetailPage({ params }: PageProps) {
 
   const quote = await quoteContract(prisma, contract)
   const forecastYes = await forecastForContract(prisma, contract)
-  const provisionalScore =
-    contract.beliefId !== null ? await currentProvisionalScore(prisma, contract.beliefId) : null
+  const currentScore = await currentContractScore(prisma, contract)
+  const subject = contract.belief?.statement ?? contract.pageStatement ?? contract.pageKey ?? ''
+  const subjectHref = contract.belief
+    ? `/beliefs/${contract.belief.slug}`
+    : contract.pageKey !== null
+      ? publishedPageUrl(contract.pageKey)
+      : null
   const divergence = forecastYes === null ? null : quote.priceYes - forecastYes
 
   const ticks = await prisma.priceTick.findMany({
@@ -58,11 +69,11 @@ export default async function MarketDetailPage({ params }: PageProps) {
     contract.contractType === 'PLATFORM_FAILURE'
       ? 'The snapshot job misses its epoch (platform failure)'
       : contract.contractType === 'ALGORITHM_DELTA'
-        ? `An algorithm change ${contract.direction === 'ABOVE' ? 'raises' : 'lowers'} the score of: ${contract.belief?.statement}`
-        : contract.belief?.statement ?? ''
+        ? `An algorithm change ${contract.direction === 'ABOVE' ? 'raises' : 'lowers'} the score of: ${subject}`
+        : subject
 
   return (
-    <main className="max-w-[960px] mx-auto px-4 py-8 text-[#222]">
+    <div className="max-w-[960px] mx-auto px-4 py-8 text-[#222]">
       <p className="text-right text-sm italic text-gray-600 mb-6">
         <Link href="/" className="text-blue-700 hover:underline">Home</Link>
         {' > '}
@@ -83,10 +94,10 @@ export default async function MarketDetailPage({ params }: PageProps) {
 
       <h1 className="text-2xl font-bold mb-2 leading-tight">{headline}</h1>
 
-      {contract.contractType === 'SCORE' && contract.belief && (
+      {contract.contractType === 'SCORE' && subjectHref !== null && (
         <p className="text-sm text-gray-600 mb-4">
           YES wins if the{' '}
-          <Link href={`/beliefs/${contract.belief.slug}`} className="text-blue-700 hover:underline">
+          <Link href={subjectHref} className="text-blue-700 hover:underline">
             belief page
           </Link>
           &apos;s snapshot score is {contract.direction === 'ABOVE' ? 'above' : 'below'}{' '}
@@ -116,9 +127,11 @@ export default async function MarketDetailPage({ params }: PageProps) {
         </div>
         <div className="border border-gray-200 rounded p-3">
           <div className="text-2xl font-bold">
-            {provisionalScore === null ? '—' : `${(provisionalScore * 100).toFixed(0)}%`}
+            {currentScore === null ? '—' : `${(currentScore * 100).toFixed(0)}%`}
           </div>
-          <div className="text-xs text-gray-500">provisional engine score</div>
+          <div className="text-xs text-gray-500">
+            {contract.pageKey !== null ? 'site engine score' : 'provisional engine score'}
+          </div>
         </div>
         <div className="border border-gray-200 rounded p-3">
           <div className="text-2xl font-bold">
@@ -160,7 +173,7 @@ export default async function MarketDetailPage({ params }: PageProps) {
                 <tbody>
                   {openOrders.map(order => (
                     <tr key={order.id} className="text-center">
-                      <td className={`border border-gray-300 px-2 py-1 ${order.side === 'BUY' ? 'text-green-700' : 'text-red-600'}`}>
+                      <td className={`border border-gray-300 px-2 py-1 ${order.side === 'BUY' ? 'text-green-700' : 'text-red-700'}`}>
                         {order.side}
                       </td>
                       <td className="border border-gray-300 px-2 py-1">{order.outcome}</td>
@@ -237,6 +250,6 @@ export default async function MarketDetailPage({ params }: PageProps) {
           up in the next snapshot. Trading never moves the score; the firewall only flows one way.
         </p>
       </div>
-    </main>
+    </div>
   )
 }

@@ -6,7 +6,7 @@ Project-level guidance for Claude Code working in this repo. Keep this short and
 
 - **TypeScript + Next.js 16** (App Router, RSC by default). React 19. Path alias `@/*` -> `./src/*`.
 - **Prisma 7** with SQLite via `@prisma/adapter-better-sqlite3`. Schema lives in `prisma/schema.prisma`. Generated client lives at `src/generated/prisma/client` (run `npm run db:generate` if `@/generated/prisma/client` errors appear).
-- **Tailwind v4** with PostCSS. `src/app/globals.css` starts with `@import "tailwindcss"` and an `@theme` block; the v3 `@tailwind` directives silently emit no theme under v4, so never reintroduce them. Belief pages are constrained to `max-w-[960px]`. Site chrome (sticky header, footer) lives in `src/components/site/` and is mounted once in `src/app/layout.tsx`; per-page breadcrumb bars are not sticky. On phones every table of three or more columns shows as labelled cards: `src/components/site/PhoneTables.tsx` copies each table's last header row onto its cells as `data-label` and marks it `data-stack` (`"paired"` when a group row above names two sides), and the `@media (max-width: 639px)` block at the end of `globals.css` does the rest. Opt a table out with `data-stack="off"`; a table whose cells already carry `data-label` is left alone.
+- **Tailwind v4** with PostCSS. `src/app/globals.css` starts with `@import "tailwindcss"` and an `@theme` block; the v3 `@tailwind` directives silently emit no theme under v4, so never reintroduce them. Belief pages are constrained to `max-w-[960px]`. Site chrome (sticky header, footer) lives in `src/components/site/` and is mounted once in `src/app/layout.tsx`; per-page breadcrumb bars are not sticky. On phones every table of three or more columns shows as labelled cards: `src/components/site/PhoneTables.tsx` copies each table's last header row onto its cells as `data-label` and marks it `data-stack` (`"paired"` when a group row above names two sides), and the `@media (max-width: 639px)` block at the end of `globals.css` does the rest. Opt a table out with `data-stack="off"`; a table whose cells already carry `data-label` is left alone. The layout's content wrapper is the page's only `<main>` (with a skip link), so a page or component opens a `<div>`, never its own `<main>`, and site-wide headings start at `<h2>` below the page's `<h1>`. Text colours must pass 4.5:1 on the background they sit on (an axe-core run over one page of every route type is clean at 1280px and 390px): use the `--muted-foreground`, `--success`, `--warning` and `--destructive` tokens or Tailwind's 700/800 shades for coloured text, not 400 to 600. Links inside running text in `<main>` are underlined by a rule at the end of `globals.css`.
 - **Vitest** for unit tests under `tests/`. ESLint via `eslint-config-next` flat config.
 - TypeScript is in `strict` mode. Don't introduce `any` to silence errors — fix the type or narrow with a guard.
 
@@ -127,6 +127,12 @@ touching before you change a formula.
   history parsed and the missing lines existed nowhere else. Its models survive in
   `_archive/legacy-root/`.
 
+- **`src/lib/markets/page-engine.ts` is the static site's engine in TypeScript, not another rule.** It
+  ports `score_reference.py`, `evidence.py` and `confidence.py` for market settlement and is held to
+  `conformance.py` (`tests/unit/lib/markets/page-engine.test.ts`; CI runs it when `conformance/` changes). A
+  deliberate rule change on the site (`conformance.py --write`) must be followed here, or page-keyed
+  contracts stop settling: `published-corpus.ts` refuses a snapshot the site's own number disagrees with.
+
 Adding a sixth is the wrong move. If the page/edge model wins, migrate
 `src/core/scoring/` onto it and delete the loser; if it doesn't, delete
 `src/lib/ise-pages/`. Leaving both indefinitely is the outcome that costs.
@@ -220,6 +226,13 @@ possible fallacy by a published phrase list, as a question argued on the flagged
 where intake files it and to AIF, ASPIC+, Walton's schemes and schema.org), behind `vocab.html`, `data/vocab.json`, the JSON-LD
 on every claim page, and intake's `Kind of post` and `Row` fields, which can open a row's linkage, importance or uniqueness
 page. An empty linkage or uniqueness page starts at DEFLINK or DEFUNIQ (`evidence.FACTOR_START`), so opening one moves nothing.
+`claim_types.py` is what a claim can be (the owner's question, December 2026: "x causes y" can be true or not, and separately
+good or not, and important for given things or not): eight kinds of claim and the four pages behind a row, each with the
+questions its page answers and the kind of claim that answers each, so whether a cause is real is never answered by whether its
+effect is good. It writes `templates/claim-<kind>-template.html` and the importance and uniqueness templates (`--write`;
+`--check` in the tests), `types.html` and `data/claim_types.json`, and reads each claim page's kind for the line under its
+heading: a Type typed on the component row wins, then how a row uses the page, then its wording by a published rule list.
+No scorer reads it (`test_claim_types.py::test_the_kind_moves_no_score`).
 `outline_names.py`, `outline_read.py`, `outline_print.py` and `outline_file.py` are the Reason Outline, a plain-text post of any
 number of rows (its names, its reader, the printer behind every page's `p/<key>.txt`, and the filer intake's `outline` form
 uses, explained on `outline.html`); a printout reads back to exactly the rows it was printed from, so sending one back adds

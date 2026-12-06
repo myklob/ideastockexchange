@@ -165,7 +165,7 @@ Every placement of evidence under a claim, or argument under a parent argument, 
 | 3 | How X bears on Y, in one sentence (typed) | [If you cannot write this sentence cleanly, X probably doesn't bear on Y.] |
 | 4 | Computed linkage score | [Score] from [N] reason(s) to agree and [M] to disagree. Computed from the tables above, never typed (audit lock). In the software an author may first enter a bracketed placement-time estimate and its dominant factor; the computed score supersedes it. |
 | 5 | Flag if below 0.7 (a working rule of thumb) | [Flagged / Not flagged]. [If flagged: the action is to find better evidence for Y, not to reach with X.] |
-| 6 | Bottom line, typed by the author after the tables above | [Optional. One sentence; the one cell here that is a judgement rather than a reading.] |
+| 6 | Bottom line, typed by the author after the tables above | [Optional. One sentence; the one cell here that is a judgement rather than a reading. Where every row on the page scores 0, the page says so beside it.] |
 
 # 🔍 Failure Mode Worked Examples (software only)
 

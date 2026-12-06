@@ -11,28 +11,28 @@ const statuses = [
   {
     label: 'Robust',
     threshold: '≥ 0.75',
-    color: '#16a34a',
+    color: '#15803d',
     description:
       'Many arguments, with one side clearly dominant. New entries rarely shift the headline number. Treat the score as stable enough to act on.',
   },
   {
     label: 'Established',
     threshold: '0.50 – 0.74',
-    color: '#65a30d',
+    color: '#4d7c0f',
     description:
       'Well-argued and leaning, but the gap between sides is not yet decisive. New entries can shift the score, though the direction is unlikely to flip.',
   },
   {
     label: 'Developing',
     threshold: '0.25 – 0.49',
-    color: '#ca8a04',
+    color: '#a16207',
     description:
       'Either the page is sparsely argued, or the two sides are close enough that small changes move the score noticeably.',
   },
   {
     label: 'Fragile',
     threshold: '< 0.25',
-    color: '#dc2626',
+    color: '#b91c1c',
     description:
       'Few arguments and a near-balanced score. The headline number is currently noise; one or two strong contributions could change it entirely.',
   },
@@ -60,7 +60,7 @@ function FormulaBox({ children }: { children: React.ReactNode }) {
 
 export default function ConfidenceStabilityPage() {
   return (
-    <main className="max-w-[900px] mx-auto px-4 py-8 text-[#222] leading-relaxed">
+    <div className="max-w-[900px] mx-auto px-4 py-8 text-[#222] leading-relaxed">
       <Breadcrumb />
 
       <h1 className="text-3xl font-bold mb-4 leading-tight">
@@ -256,7 +256,7 @@ export default function ConfidenceStabilityPage() {
 
       <div className="bg-gray-50 border border-gray-200 rounded p-4 text-sm mb-4">
         <p className="font-bold mb-2">Source</p>
-        <pre className="bg-white border border-gray-200 rounded p-2 text-xs overflow-x-auto">
+        <pre tabIndex={0} className="bg-white border border-gray-200 rounded p-2 text-xs overflow-x-auto">
 {`import { calculateConfidenceStabilityScore } from '@/core/scoring'
 
 const result = calculateConfidenceStabilityScore(proStrength, conStrength, argCount)
@@ -298,6 +298,6 @@ const result = calculateConfidenceStabilityScore(proStrength, conStrength, argCo
           </li>
         </ul>
       </div>
-    </main>
+    </div>
   )
 }

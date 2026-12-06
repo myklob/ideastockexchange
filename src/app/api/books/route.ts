@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
-import { getAllBooksWithScores } from '@/features/books/services/book-service'
+import { getAllBooksWithScores, booksRetired, BOOKS_RETIRED_MESSAGE } from '@/features/books/services/book-service'
 
 import { guardPublicWrite } from '@/lib/public-guard'
 export async function GET() {
@@ -16,6 +16,7 @@ export async function GET() {
 export async function POST(request: Request) {
   const blocked = guardPublicWrite(request, 'books', 10)
   if (blocked) return blocked
+  if (booksRetired()) return NextResponse.json({ error: BOOKS_RETIRED_MESSAGE }, { status: 410 })
 
   try {
     const body = await request.json()

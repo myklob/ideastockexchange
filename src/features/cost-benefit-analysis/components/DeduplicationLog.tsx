@@ -31,7 +31,7 @@ export default function DeduplicationLog({ log }: DeduplicationLogProps) {
             {discounts > 0 && `${discounts} discounted`}
           </span>
         </div>
-        <span className="text-gray-400 text-xs">{expanded ? '▲' : '▼'}</span>
+        <span className="text-gray-500 text-xs">{expanded ? '▲' : '▼'}</span>
       </button>
 
       {expanded && (

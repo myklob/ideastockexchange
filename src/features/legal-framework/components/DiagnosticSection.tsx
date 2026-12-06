@@ -33,10 +33,10 @@ export function SubSection({ title, children }: { title: string; children: React
 
 export function InfoBox({ label, value }: { label: string; value: string | ReactNode }) {
   return (
-    <div className="mb-3">
+    <dl className="mb-3">
       <dt className="text-sm font-medium text-[var(--muted-foreground)] mb-1">{label}</dt>
       <dd className="text-base">{value}</dd>
-    </div>
+    </dl>
   );
 }
 

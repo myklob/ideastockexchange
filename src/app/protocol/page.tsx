@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getAllSchilchtBeliefs } from '@/features/epistemology/data/schlicht-data'
 
@@ -27,6 +28,11 @@ function getVolatilityLabel(vol: string): string {
     default:
       return 'Unknown'
   }
+}
+
+export const metadata: Metadata = {
+  title: 'Schlicht Protocol — Idea Stock Exchange',
+  description: 'Belief dashboards audited by adversarial AI agents.',
 }
 
 export default function ProtocolListPage() {

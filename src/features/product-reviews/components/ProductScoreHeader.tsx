@@ -23,10 +23,10 @@ export default function ProductScoreHeader({
   categorySubtype,
   scores,
 }: ProductScoreHeaderProps) {
-  const scoreColor = scores.overallScore >= 20 ? '#22c55e' :
-    scores.overallScore >= 0 ? '#84cc16' :
-    scores.overallScore >= -20 ? '#eab308' :
-    '#ef4444'
+  const scoreColor = scores.overallScore >= 20 ? '#166534' :
+    scores.overallScore >= 0 ? '#3f6212' :
+    scores.overallScore >= -20 ? '#854d0e' :
+    '#b91c1c'
 
   // THE TITLE MUST CARRY A SCOPE: bare "best" fails the costability test
   // (compared to what, measured in what, for whom).

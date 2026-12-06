@@ -1,16 +1,21 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { prisma } from '@/lib/prisma'
+import { equivalenceBand } from '@/core/scoring/equivalence-bands'
 
 interface EquivalencePageProps {
   params: Promise<{ slug: string }>
 }
 
+const BAND_COLOR = {
+  identical: 'text-green-700 bg-green-50',
+  'near-identical': 'text-blue-700 bg-blue-50',
+  overlapping: 'text-yellow-800 bg-yellow-50',
+  distinct: 'text-red-700 bg-red-50',
+} as const
+
 function scoreColor(score: number): string {
-  if (score >= 0.9) return 'text-green-700 bg-green-50'
-  if (score >= 0.75) return 'text-blue-700 bg-blue-50'
-  if (score >= 0.5) return 'text-yellow-700 bg-yellow-50'
-  return 'text-red-700 bg-red-50'
+  return BAND_COLOR[equivalenceBand(score).relationship]
 }
 
 function verdictLabel(verdict: string): string {
@@ -54,7 +59,7 @@ export default async function EquivalencePage({ params }: EquivalencePageProps) 
         </div>
       </nav>
 
-      <main className="max-w-[960px] mx-auto px-4 py-8 space-y-10">
+      <div className="max-w-[960px] mx-auto px-4 py-8 space-y-10">
         {/* Header */}
         <div>
           <h1 className="text-2xl font-bold mb-1">Belief Equivalence Scorecard</h1>
@@ -452,7 +457,7 @@ export default async function EquivalencePage({ params }: EquivalencePageProps) 
         {/* Machine-Readable Output */}
         <section>
           <h2 className="text-xl font-bold mb-3">17. Machine-Readable Output</h2>
-          <pre className="bg-gray-50 border border-gray-200 rounded p-4 text-xs overflow-auto max-h-80">
+          <pre tabIndex={0} className="bg-gray-50 border border-gray-200 rounded p-4 text-xs overflow-auto max-h-80">
             {JSON.stringify({
               equivalence_analysis: {
                 version: '1.0',
@@ -484,7 +489,7 @@ export default async function EquivalencePage({ params }: EquivalencePageProps) 
           {' · '}
           <a href={`/api/equivalence/${analysis.slug}`} className="text-[var(--accent)] hover:underline">View JSON</a>
         </div>
-      </main>
+      </div>
     </div>
   )
 }

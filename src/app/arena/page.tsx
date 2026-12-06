@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { computeBeliefUnitStats } from '@/lib/battlefield'
 import { fetchBeliefUnitRecords } from '@/lib/battlefield-data'
@@ -21,6 +22,11 @@ async function fetchEnemies(): Promise<ArenaEnemy[]> {
       tankInput: r.input,
     }
   })
+}
+
+export const metadata: Metadata = {
+  title: 'Idea Arena — Idea Stock Exchange',
+  description: 'Beliefs on the same topic matched against each other.',
 }
 
 export default async function ArenaPage() {
@@ -56,7 +62,7 @@ export default async function ArenaPage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-4">
+      <div className="mx-auto max-w-7xl px-4 py-4">
         <ArenaGame enemies={enemies} />
 
         <section className="mt-6 grid gap-4 text-sm text-neutral-300 md:grid-cols-3">
@@ -102,7 +108,7 @@ export default async function ArenaPage() {
             </p>
           </div>
         </section>
-      </main>
+      </div>
     </div>
   )
 }

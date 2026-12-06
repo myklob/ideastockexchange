@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { prisma } from '@/lib/prisma'
 import { CONVERSATION_FIREWALL_LINE } from '@/lib/conversations/contract'
@@ -19,6 +20,11 @@ const STATUS_STYLES: Record<string, string> = {
  * imports arrive via POST /api/v1/conversations, review moves via
  * POST /api/v1/conversations/[id]/integrate.
  */
+export const metadata: Metadata = {
+  title: 'Conversations — Idea Stock Exchange',
+  description: 'Chatroom and forum threads plugged into the permanent belief pages they argue about.',
+}
+
 export default async function ConversationsPage() {
   const threads = await prisma.conversationThread.findMany({
     include: {
@@ -45,7 +51,7 @@ export default async function ConversationsPage() {
         </div>
       </nav>
 
-      <main className="max-w-[960px] mx-auto px-4 py-8">
+      <div className="max-w-[960px] mx-auto px-4 py-8">
         <h1 className="text-2xl font-bold text-[var(--foreground)] mb-2">Conversation Integration</h1>
         <p className="text-sm text-[var(--muted-foreground)] mb-4">
           Chatrooms and web forums reset discussion to zero: every thread repeats arguments made a
@@ -125,7 +131,7 @@ export default async function ConversationsPage() {
             ))}
           </div>
         )}
-      </main>
+      </div>
     </div>
   )
 }

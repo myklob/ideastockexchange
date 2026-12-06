@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import type { EquivalenceRelationship } from '@/core/scoring/equivalence-bands'
 
 // ─── Types ─────────────────────────────────────────────────────────────────
 
@@ -10,7 +11,7 @@ interface EquivalencyResult {
   equivalencyScore: number
   mechanicalSimilarity: number
   isMechanicalEquivalent: boolean
-  relationship: 'identical' | 'near-identical' | 'overlapping' | 'related' | 'distinct'
+  relationship: EquivalenceRelationship
   recommendation: string
   layersUsed: string[]
 }
@@ -26,13 +27,13 @@ const RELATIONSHIP_CONFIG: Record<
   { label: string; bar: string; badge: string; text: string }
 > = {
   identical: {
-    label: 'Identical',
+    label: 'Merge candidate',
     bar: 'bg-emerald-500',
     badge: 'bg-emerald-100 text-emerald-800 border-emerald-300',
     text: 'text-emerald-700',
   },
   'near-identical': {
-    label: 'Near-Identical',
+    label: 'Merge with a note',
     bar: 'bg-blue-500',
     badge: 'bg-blue-100 text-blue-800 border-blue-300',
     text: 'text-blue-700',
@@ -41,13 +42,7 @@ const RELATIONSHIP_CONFIG: Record<
     label: 'Overlapping',
     bar: 'bg-yellow-500',
     badge: 'bg-yellow-100 text-yellow-800 border-yellow-300',
-    text: 'text-yellow-700',
-  },
-  related: {
-    label: 'Related',
-    bar: 'bg-orange-400',
-    badge: 'bg-orange-100 text-orange-800 border-orange-300',
-    text: 'text-orange-700',
+    text: 'text-yellow-800',
   },
   distinct: {
     label: 'Distinct',
@@ -187,7 +182,7 @@ export default function EquivalencyCalculator() {
 
       {/* Error */}
       {error && (
-        <p className="mt-3 text-sm text-red-600 border border-red-200 bg-red-50 rounded px-3 py-2">
+        <p className="mt-3 text-sm text-red-700 border border-red-200 bg-red-50 rounded px-3 py-2">
           Error: {error}
         </p>
       )}
@@ -207,7 +202,7 @@ export default function EquivalencyCalculator() {
                 style={{ width: pct(result.equivalencyScore) }}
               />
             </div>
-            <div className="flex justify-between text-xs text-gray-400 mt-1">
+            <div className="flex justify-between text-xs text-gray-500 mt-1">
               <span>0% Distinct</span>
               <span>100% Identical</span>
             </div>
@@ -234,7 +229,7 @@ export default function EquivalencyCalculator() {
             <summary className="cursor-pointer text-gray-500 hover:text-gray-700">
               Show raw breakdown
             </summary>
-            <pre className="mt-2 bg-gray-50 border border-gray-200 rounded p-3 text-xs overflow-x-auto">
+            <pre tabIndex={0} className="mt-2 bg-gray-50 border border-gray-200 rounded p-3 text-xs overflow-x-auto">
               {JSON.stringify(
                 {
                   equivalencyScore: result.equivalencyScore.toFixed(4),

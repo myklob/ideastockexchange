@@ -15,11 +15,11 @@ function getAgentColor(name: string): string {
   const lower = name.toLowerCase()
   if (lower.includes('logic')) return 'text-purple-600'
   if (lower.includes('evidence') || lower.includes('scholar'))
-    return 'text-orange-600'
-  if (lower.includes('red')) return 'text-red-600'
+    return 'text-orange-700'
+  if (lower.includes('red')) return 'text-red-700'
   if (lower.includes('compress')) return 'text-gray-600'
-  if (lower.includes('calibration')) return 'text-blue-600'
-  if (lower.includes('base')) return 'text-teal-600'
+  if (lower.includes('calibration')) return 'text-blue-700'
+  if (lower.includes('base')) return 'text-teal-700'
   if (lower.includes('system')) return 'text-indigo-600'
   if (lower.includes('human')) return 'text-emerald-600'
   return 'text-[var(--accent)]'
@@ -54,7 +54,7 @@ export default function ProtocolLog({
       </div>
 
       {/* Log entries */}
-      <div className="max-h-[500px] overflow-y-auto">
+      <div className="max-h-[500px] overflow-y-auto" tabIndex={0} role="log" aria-label="Protocol log">
         {entries.map((entry) => (
           <div
             key={entry.id}

@@ -16,8 +16,11 @@ import { createPrivateKey, createPublicKey, generateKeyPairSync, sign, verify, t
 
 export interface SnapshotAttestationPayload {
   snapshotId: string
-  beliefId: number
-  beliefSlug: string
+  /** Null for a snapshot of a published page, which is named by pageKey instead. */
+  beliefId: number | null
+  beliefSlug: string | null
+  /** Present only on a published page's snapshot, so belief attestations encode exactly as before. */
+  pageKey?: string
   epoch: string
   truthScore: number
   algorithmVersion: string
