@@ -28,14 +28,17 @@ function contractHeadline(contract: {
   direction: string
   thresholdValue: number
   belief: { statement: string } | null
+  pageStatement: string | null
+  pageKey: string | null
 }): string {
+  const subject = contract.belief?.statement ?? contract.pageStatement ?? contract.pageKey ?? ''
   if (contract.contractType === 'PLATFORM_FAILURE') {
     return 'The snapshot job misses its epoch (platform failure)'
   }
   if (contract.contractType === 'ALGORITHM_DELTA') {
-    return `An algorithm change ${contract.direction === 'ABOVE' ? 'raises' : 'lowers'} the score of: ${contract.belief?.statement ?? ''}`
+    return `An algorithm change ${contract.direction === 'ABOVE' ? 'raises' : 'lowers'} the score of: ${subject}`
   }
-  return contract.belief?.statement ?? ''
+  return subject
 }
 
 export default async function MarketsIndexPage() {

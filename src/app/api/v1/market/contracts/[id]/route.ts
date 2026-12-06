@@ -1,6 +1,7 @@
 import { prisma } from '@/lib/prisma'
 import { marketJson, marketErrorResponse } from '@/lib/markets/api'
-import { quoteContract, forecastForContract, currentProvisionalScore } from '@/lib/markets/service'
+import { quoteContract, forecastForContract, currentContractScore } from '@/lib/markets/service'
+import { PAGE_ENGINE_VERSION, SCORING_ALGORITHM_VERSION } from '@/lib/markets/engine'
 
 export async function GET(
   _request: Request,
@@ -23,12 +24,12 @@ export async function GET(
   try {
     const quote = await quoteContract(prisma, contract)
     const forecastYes = await forecastForContract(prisma, contract)
-    const provisionalScore =
-      contract.beliefId !== null ? await currentProvisionalScore(prisma, contract.beliefId) : null
+    const currentScore = await currentContractScore(prisma, contract)
     return marketJson({
       contract,
       quote,
-      provisionalScore,
+      currentScore,
+      algorithmVersion: contract.pageKey !== null ? PAGE_ENGINE_VERSION : SCORING_ALGORITHM_VERSION,
       forecastYes,
       divergence: forecastYes === null ? null : quote.priceYes - forecastYes,
     })

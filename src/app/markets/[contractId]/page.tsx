@@ -2,7 +2,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { prisma } from '@/lib/prisma'
-import { quoteContract, forecastForContract, currentProvisionalScore } from '@/lib/markets/service'
+import { quoteContract, forecastForContract, currentContractScore } from '@/lib/markets/service'
+import { publishedPageUrl } from '@/lib/markets/published-corpus'
 import { epochBoundary } from '@/lib/markets/epoch'
 import MarketTrade from './MarketTrade'
 
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     include: { belief: { select: { statement: true } } },
   })
   if (!contract) return { title: 'Market not found — Idea Stock Exchange' }
-  const statement = contract.belief?.statement ?? ''
+  const statement = contract.belief?.statement ?? contract.pageStatement ?? contract.pageKey ?? ''
   const question =
     contract.contractType === 'PLATFORM_FAILURE'
       ? `Will the snapshot job miss the ${contract.resolutionEpoch} epoch?`
@@ -42,8 +43,13 @@ export default async function MarketDetailPage({ params }: PageProps) {
 
   const quote = await quoteContract(prisma, contract)
   const forecastYes = await forecastForContract(prisma, contract)
-  const provisionalScore =
-    contract.beliefId !== null ? await currentProvisionalScore(prisma, contract.beliefId) : null
+  const currentScore = await currentContractScore(prisma, contract)
+  const subject = contract.belief?.statement ?? contract.pageStatement ?? contract.pageKey ?? ''
+  const subjectHref = contract.belief
+    ? `/beliefs/${contract.belief.slug}`
+    : contract.pageKey !== null
+      ? publishedPageUrl(contract.pageKey)
+      : null
   const divergence = forecastYes === null ? null : quote.priceYes - forecastYes
 
   const ticks = await prisma.priceTick.findMany({
@@ -63,8 +69,8 @@ export default async function MarketDetailPage({ params }: PageProps) {
     contract.contractType === 'PLATFORM_FAILURE'
       ? 'The snapshot job misses its epoch (platform failure)'
       : contract.contractType === 'ALGORITHM_DELTA'
-        ? `An algorithm change ${contract.direction === 'ABOVE' ? 'raises' : 'lowers'} the score of: ${contract.belief?.statement}`
-        : contract.belief?.statement ?? ''
+        ? `An algorithm change ${contract.direction === 'ABOVE' ? 'raises' : 'lowers'} the score of: ${subject}`
+        : subject
 
   return (
     <main className="max-w-[960px] mx-auto px-4 py-8 text-[#222]">
@@ -88,10 +94,10 @@ export default async function MarketDetailPage({ params }: PageProps) {
 
       <h1 className="text-2xl font-bold mb-2 leading-tight">{headline}</h1>
 
-      {contract.contractType === 'SCORE' && contract.belief && (
+      {contract.contractType === 'SCORE' && subjectHref !== null && (
         <p className="text-sm text-gray-600 mb-4">
           YES wins if the{' '}
-          <Link href={`/beliefs/${contract.belief.slug}`} className="text-blue-700 hover:underline">
+          <Link href={subjectHref} className="text-blue-700 hover:underline">
             belief page
           </Link>
           &apos;s snapshot score is {contract.direction === 'ABOVE' ? 'above' : 'below'}{' '}
@@ -121,9 +127,11 @@ export default async function MarketDetailPage({ params }: PageProps) {
         </div>
         <div className="border border-gray-200 rounded p-3">
           <div className="text-2xl font-bold">
-            {provisionalScore === null ? '—' : `${(provisionalScore * 100).toFixed(0)}%`}
+            {currentScore === null ? '—' : `${(currentScore * 100).toFixed(0)}%`}
           </div>
-          <div className="text-xs text-gray-500">provisional engine score</div>
+          <div className="text-xs text-gray-500">
+            {contract.pageKey !== null ? 'site engine score' : 'provisional engine score'}
+          </div>
         </div>
         <div className="border border-gray-200 rounded p-3">
           <div className="text-2xl font-bold">

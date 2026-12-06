@@ -8,8 +8,15 @@
 import { prisma } from '@/lib/prisma'
 import type { Prisma, MarketContract } from '@/generated/prisma/client'
 import { epochBoundary, previousEpoch, SNAPSHOT_GRACE_MS } from './epoch'
-import { extractGraphInputs, computeTruthScore, archiveToJson, SCORING_ALGORITHM_VERSION } from './engine'
+import {
+  extractGraphInputs,
+  computeTruthScore,
+  archiveToJson,
+  SCORING_ALGORITHM_VERSION,
+  PAGE_ENGINE_VERSION,
+} from './engine'
 import { MarketError } from './service'
+import { loadPublishedCorpus, pageSnapshot, type PublishedCorpus } from './published-corpus'
 
 type Tx = Prisma.TransactionClient
 
@@ -22,6 +29,8 @@ export interface EpochRunSummary {
   epoch: string
   snapshotsCreated: number
   snapshotsExisting: number
+  /** Published pages that got no snapshot this run, and why; their contracts stay unsettled. */
+  snapshotsRefused: { pageKey: string; reason: string }[]
   contractsSettled: number
   payoutsTotal: number
   flagsCreated: number
@@ -30,11 +39,71 @@ export interface EpochRunSummary {
 }
 
 /**
- * Write immutable snapshots for every belief referenced by a live contract.
- * Idempotent: existing (beliefId, epoch) rows are never touched — a snapshot
- * is written once and referenced forever.
+ * Write immutable snapshots for every belief and published page referenced by
+ * a live contract. Idempotent: an existing (beliefId, epoch) or (pageKey,
+ * epoch) row is never touched — a snapshot is written once and referenced
+ * forever. A page the published site cannot vouch for (missing, or scored
+ * differently by the site than by the port) gets no snapshot, so its
+ * contracts stay unsettled; the reason is returned rather than swallowed.
  */
-export async function snapshotEpoch(epoch: string): Promise<{ created: number; existing: number }> {
+export async function snapshotEpoch(
+  epoch: string,
+  loadCorpus: () => Promise<PublishedCorpus> = () => loadPublishedCorpus({ fresh: true }),
+): Promise<{ created: number; existing: number; refused: { pageKey: string; reason: string }[] }> {
+  const beliefs = await snapshotBeliefs(epoch)
+  const pages = await snapshotPages(epoch, loadCorpus)
+  return {
+    created: beliefs.created + pages.created,
+    existing: beliefs.existing + pages.existing,
+    refused: pages.refused,
+  }
+}
+
+async function snapshotPages(epoch: string, loadCorpus: () => Promise<PublishedCorpus>) {
+  const live = await prisma.marketContract.findMany({
+    where: { status: { in: ['OPEN', 'FROZEN'] }, pageKey: { not: null } },
+    select: { pageKey: true },
+    distinct: ['pageKey'],
+  })
+  let created = 0
+  let existing = 0
+  const refused: { pageKey: string; reason: string }[] = []
+  const todo: string[] = []
+  for (const { pageKey } of live) {
+    if (pageKey === null) continue
+    const already = await prisma.epochSnapshot.findUnique({ where: { pageKey_epoch: { pageKey, epoch } } })
+    if (already) existing++
+    else todo.push(pageKey)
+  }
+  if (todo.length === 0) return { created, existing, refused }
+  let pub: PublishedCorpus
+  try {
+    pub = await loadCorpus()
+  } catch (e) {
+    const reason = e instanceof Error ? e.message : String(e)
+    return { created, existing, refused: todo.map(pageKey => ({ pageKey, reason })) }
+  }
+  for (const pageKey of todo) {
+    try {
+      const { truthScore, archive } = pageSnapshot(pub, pageKey)
+      await prisma.epochSnapshot.create({
+        data: {
+          pageKey,
+          epoch,
+          truthScore,
+          algorithmVersion: PAGE_ENGINE_VERSION,
+          graphArchive: JSON.stringify(archive),
+        },
+      })
+      created++
+    } catch (e) {
+      refused.push({ pageKey, reason: e instanceof Error ? e.message : String(e) })
+    }
+  }
+  return { created, existing, refused }
+}
+
+async function snapshotBeliefs(epoch: string): Promise<{ created: number; existing: number }> {
   const liveContracts = await prisma.marketContract.findMany({
     where: { status: { in: ['OPEN', 'FROZEN'] }, beliefId: { not: null } },
     select: { beliefId: true },
@@ -71,6 +140,17 @@ export async function snapshotEpoch(epoch: string): Promise<{ created: number; e
   return { created, existing }
 }
 
+/** The snapshot a contract settles against: its published page's, or its app belief's. */
+function snapshotFor(contract: Pick<MarketContract, 'beliefId' | 'pageKey'>, epoch: string) {
+  if (contract.pageKey !== null) {
+    return prisma.epochSnapshot.findUnique({ where: { pageKey_epoch: { pageKey: contract.pageKey, epoch } } })
+  }
+  if (contract.beliefId !== null) {
+    return prisma.epochSnapshot.findUnique({ where: { beliefId_epoch: { beliefId: contract.beliefId, epoch } } })
+  }
+  return Promise.resolve(null)
+}
+
 /** Strict-inequality convention: equality resolves NO. */
 export function resolveScoreOutcome(finalScore: number, threshold: number, direction: string): 'YES' | 'NO' {
   if (direction === 'ABOVE') return finalScore > threshold ? 'YES' : 'NO'
@@ -83,10 +163,7 @@ async function resolveOutcome(
   now: Date,
 ): Promise<{ outcome: 'YES' | 'NO'; finalScore: number | null } | null> {
   if (contract.contractType === 'SCORE') {
-    if (contract.beliefId === null) return null
-    const snapshot = await prisma.epochSnapshot.findUnique({
-      where: { beliefId_epoch: { beliefId: contract.beliefId, epoch } },
-    })
+    const snapshot = await snapshotFor(contract, epoch)
     if (!snapshot) return null // cannot settle without the snapshot
     return {
       outcome: resolveScoreOutcome(snapshot.truthScore, contract.thresholdValue, contract.direction),
@@ -98,14 +175,9 @@ async function resolveOutcome(
     // "Will next month's algorithm raise (ABOVE) / lower (BELOW) the score of X?"
     // YES requires BOTH a version change and the score moving in direction.
     // Without a prior-epoch baseline the contract resolves NO.
-    if (contract.beliefId === null) return null
     const [prev, curr] = await Promise.all([
-      prisma.epochSnapshot.findUnique({
-        where: { beliefId_epoch: { beliefId: contract.beliefId, epoch: previousEpoch(epoch) } },
-      }),
-      prisma.epochSnapshot.findUnique({
-        where: { beliefId_epoch: { beliefId: contract.beliefId, epoch } },
-      }),
+      snapshotFor(contract, previousEpoch(epoch)),
+      snapshotFor(contract, epoch),
     ])
     if (!curr) return null
     if (!prev) return { outcome: 'NO', finalScore: curr.truthScore }
@@ -318,12 +390,16 @@ async function settleLoans(): Promise<{ repaid: number; defaulted: number }> {
  * pay winners, run the monitors, square the margin book. Idempotent per
  * epoch — settled contracts and existing snapshots are skipped.
  */
-export async function runEpoch(epoch: string, now = new Date()): Promise<EpochRunSummary> {
+export async function runEpoch(
+  epoch: string,
+  now = new Date(),
+  loadCorpus?: () => Promise<PublishedCorpus>,
+): Promise<EpochRunSummary> {
   if (now.getTime() < epochBoundary(epoch).getTime()) {
     throw new MarketError(`Epoch ${epoch} has not reached its boundary yet`, 409)
   }
 
-  const snapshots = await snapshotEpoch(epoch)
+  const snapshots = await snapshotEpoch(epoch, loadCorpus)
 
   const due = await prisma.marketContract.findMany({
     where: { resolutionEpoch: epoch, status: { in: ['OPEN', 'FROZEN'] } },
@@ -365,6 +441,7 @@ export async function runEpoch(epoch: string, now = new Date()): Promise<EpochRu
     epoch,
     snapshotsCreated: snapshots.created,
     snapshotsExisting: snapshots.existing,
+    snapshotsRefused: snapshots.refused,
     contractsSettled,
     payoutsTotal,
     flagsCreated,
