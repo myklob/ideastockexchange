@@ -62,7 +62,7 @@ export default async function ArenaPage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-4">
+      <div className="mx-auto max-w-7xl px-4 py-4">
         <ArenaGame enemies={enemies} />
 
         <section className="mt-6 grid gap-4 text-sm text-neutral-300 md:grid-cols-3">
@@ -108,7 +108,7 @@ export default async function ArenaPage() {
             </p>
           </div>
         </section>
-      </main>
+      </div>
     </div>
   )
 }

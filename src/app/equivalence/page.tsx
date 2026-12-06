@@ -42,7 +42,7 @@ export default async function EquivalenceListPage() {
         </div>
       </nav>
 
-      <main className="max-w-[960px] mx-auto px-4 py-8">
+      <div className="max-w-[960px] mx-auto px-4 py-8">
         <div className="flex items-center justify-between mb-6">
           <h1 className="text-2xl font-bold text-[var(--foreground)]">
             ⚖️ Belief Equivalence Analyses
@@ -110,7 +110,7 @@ export default async function EquivalenceListPage() {
             })}
           </div>
         )}
-      </main>
+      </div>
     </div>
   )
 }

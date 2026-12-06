@@ -133,7 +133,7 @@ export default function ScorecardSection({
               <td className={LABEL}>Strongest pro / con</td>
               <td className={TD}>
                 <ArgumentLink arg={bestPro} /> · <ArgumentLink arg={bestCon} />{' '}
-                <span className="text-[11px] text-[#999]">
+                <span className="text-[11px] text-[#666]">
                   (auto-derived: the top-ranked row from each side of the Argument Trees)
                 </span>
               </td>
@@ -146,7 +146,7 @@ export default function ScorecardSection({
                     The single piece of evidence that would most change the verdict; see the Falsifiability Test above.
                   </span>
                 )}{' '}
-                <span className="text-[11px] text-[#999]">
+                <span className="text-[11px] text-[#666]">
                   (auto-derived: the top-scoring row of the Falsifiability Test above)
                 </span>
               </td>

@@ -75,7 +75,7 @@ export default async function TopicPage({ params, searchParams }: TopicPageProps
         </div>
       </nav>
 
-      <main className="max-w-[960px] mx-auto px-4 py-8">
+      <div className="max-w-[960px] mx-auto px-4 py-8">
         <header className="mb-8">
           <h1 className="text-2xl font-bold text-[var(--foreground)] mb-2">{topic.title}</h1>
           {topic.question && (
@@ -389,7 +389,7 @@ export default async function TopicPage({ params, searchParams }: TopicPageProps
             )}
           </>
         )}
-      </main>
+      </div>
     </div>
   )
 }

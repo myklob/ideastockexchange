@@ -33,7 +33,7 @@ function formatReach(reach: number): string {
 
 function scoreColor(score: number): string {
   if (score >= 0.7) return 'text-green-700'
-  if (score >= 0.4) return 'text-orange-600'
+  if (score >= 0.4) return 'text-orange-700'
   return 'text-red-700'
 }
 

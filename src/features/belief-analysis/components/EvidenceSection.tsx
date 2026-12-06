@@ -73,7 +73,7 @@ function impactCell(item: EvidenceItem): string {
 
 const STANDING_STYLES: Record<StandingKey, string> = {
   verified: 'text-green-700',
-  unverified: 'text-yellow-700',
+  unverified: 'text-yellow-800',
   disputed: 'text-orange-700',
   falsified: 'text-red-700 line-through',
   unrecorded: 'text-gray-500',

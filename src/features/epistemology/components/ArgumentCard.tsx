@@ -53,9 +53,9 @@ export default function ArgumentCard({ argument, parentClaim, onAssumptionSubmit
     >
       {/* Header */}
       <div className="flex justify-between items-start gap-2 mb-2">
-        <h4 className="font-semibold text-[var(--foreground)]">
+        <h3 className="font-semibold text-[var(--foreground)]">
           {argument.claim}
-        </h4>
+        </h3>
         <div className="flex items-center gap-1.5 flex-shrink-0">
           <LinkageIndicator
             score={resolvedLinkage}

@@ -151,7 +151,7 @@ export default function CandidateEvaluationPage() {
         </div>
       </nav>
 
-      <main className="max-w-[960px] mx-auto px-4 py-8 space-y-12">
+      <div className="max-w-[960px] mx-auto px-4 py-8 space-y-12">
 
         {/* ── hero ───────────────────────────────────────────────────────────── */}
         <header>
@@ -318,7 +318,7 @@ export default function CandidateEvaluationPage() {
                       <td className="px-3 py-2 text-center font-mono">{c.importance}%</td>
                       <td className="px-3 py-2 text-center font-mono">{c.linkage}%</td>
                       <td className="px-3 py-2 text-center text-[var(--muted-foreground)]">{c.type}</td>
-                      <td className={`px-3 py-2 text-center font-bold font-mono ${isLow ? 'text-orange-600' : 'text-green-700'}`}>
+                      <td className={`px-3 py-2 text-center font-bold font-mono ${isLow ? 'text-orange-700' : 'text-green-700'}`}>
                         {weight}%
                       </td>
                     </tr>
@@ -714,7 +714,7 @@ export default function CandidateEvaluationPage() {
           </div>
         </section>
 
-      </main>
+      </div>
     </div>
   )
 }

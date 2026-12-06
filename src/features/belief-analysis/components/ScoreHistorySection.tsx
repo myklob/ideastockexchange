@@ -18,7 +18,7 @@ function formatWhen(date: Date): string {
 function delta(before: number, after: number): { text: string; className: string } {
   const d = after - before
   const text = `${d >= 0 ? '+' : '−'}${Math.abs(d).toFixed(1)}`
-  return { text, className: d >= 0 ? 'text-green-700' : 'text-red-600' }
+  return { text, className: d >= 0 ? 'text-green-700' : 'text-red-700' }
 }
 
 function EventRow({ event }: { event: ScoreEventItem }) {

@@ -62,7 +62,7 @@ export default async function DistractionsBeliefPage() {
         </div>
       </nav>
 
-      <main className="max-w-[960px] mx-auto px-4 py-8">
+      <div className="max-w-[960px] mx-auto px-4 py-8">
         {/* Header */}
         <h1 className="text-2xl font-bold text-[var(--foreground)] mb-4 leading-tight">
           Belief: {belief.statement}
@@ -307,7 +307,7 @@ export default async function DistractionsBeliefPage() {
             </p>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   )
 }

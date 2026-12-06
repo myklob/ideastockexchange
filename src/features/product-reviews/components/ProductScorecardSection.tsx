@@ -53,28 +53,28 @@ export default function ProductScorecardSection({ review }: ProductScorecardSect
               <td className={LABEL}>Strongest reason to agree</td>
               <td className={TD}>
                 {argLabel(bestPro)}{' '}
-                <span className="text-[11px] text-[#999]">(auto-derived: top pro row in Argument Trees)</span>
+                <span className="text-[11px] text-[#666]">(auto-derived: top pro row in Argument Trees)</span>
               </td>
             </tr>
             <tr>
               <td className={LABEL}>Strongest reason to disagree</td>
               <td className={TD}>
                 {argLabel(bestCon)}{' '}
-                <span className="text-[11px] text-[#999]">(auto-derived: top con row in Argument Trees)</span>
+                <span className="text-[11px] text-[#666]">(auto-derived: top con row in Argument Trees)</span>
               </td>
             </tr>
             <tr className="bg-gray-50">
               <td className={LABEL}>Best for</td>
               <td className={TD}>
                 {ideal?.description ?? <span className="text-[var(--muted-foreground)] italic">[pending]</span>}{' '}
-                <span className="text-[11px] text-[#999]">(auto-derived: top row of Who Should Buy This)</span>
+                <span className="text-[11px] text-[#666]">(auto-derived: top row of Who Should Buy This)</span>
               </td>
             </tr>
             <tr>
               <td className={LABEL}>Not for</td>
               <td className={TD}>
                 {notIdeal?.description ?? <span className="text-[var(--muted-foreground)] italic">[pending]</span>}{' '}
-                <span className="text-[11px] text-[#999]">(auto-derived: top &ldquo;not ideal&rdquo; row of Who Should Buy This)</span>
+                <span className="text-[11px] text-[#666]">(auto-derived: top &ldquo;not ideal&rdquo; row of Who Should Buy This)</span>
               </td>
             </tr>
             <tr className="bg-gray-50">

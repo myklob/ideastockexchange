@@ -283,21 +283,21 @@ export default function ProtocolDashboard({
               <div className="text-lg font-bold text-green-800">
                 +{breakdown.proArgumentStrength.toFixed(2)}
               </div>
-              <div className="text-xs text-green-600">{breakdown.proArgumentCount} arguments</div>
+              <div className="text-xs text-green-700">{breakdown.proArgumentCount} arguments</div>
             </div>
             <div className="bg-red-50 border border-red-200 rounded p-3">
               <div className="text-xs text-red-700 font-medium">Con Argument Strength</div>
               <div className="text-lg font-bold text-red-800">
                 -{breakdown.conArgumentStrength.toFixed(2)}
               </div>
-              <div className="text-xs text-red-600">{breakdown.conArgumentCount} arguments</div>
+              <div className="text-xs text-red-700">{breakdown.conArgumentCount} arguments</div>
             </div>
             <div className="bg-blue-50 border border-blue-200 rounded p-3">
               <div className="text-xs text-blue-700 font-medium">Evidence Score</div>
               <div className="text-lg font-bold text-blue-800">
                 +{breakdown.supportingEvidenceScore.toFixed(2)}
               </div>
-              <div className="text-xs text-blue-600">{breakdown.evidenceCount} sources</div>
+              <div className="text-xs text-blue-700">{breakdown.evidenceCount} sources</div>
             </div>
             <div className="bg-purple-50 border border-purple-200 rounded p-3">
               <div className="text-xs text-purple-700 font-medium">Avg Linkage</div>
@@ -338,27 +338,27 @@ export default function ProtocolDashboard({
                   }`}>
                     {ab.side === 'pro' ? '+' : '-'}{ab.rawImpact.toFixed(2)}
                   </span>
-                  <span className="text-gray-400">=</span>
+                  <span className="text-gray-500">=</span>
                   <span className="text-gray-600">
                     RR:{(ab.reasonRank * 100).toFixed(0)}%
                     {ab.fallacyPenalty > 0 && (
                       <span className="text-red-500 ml-1">(-{(ab.fallacyPenalty * 100).toFixed(0)}% fallacy)</span>
                     )}
                   </span>
-                  <span className="text-gray-400">×</span>
+                  <span className="text-gray-500">×</span>
                   <span className="text-gray-600">L:{(ab.linkageScore * 100).toFixed(0)}%</span>
-                  <span className="text-gray-400">×</span>
+                  <span className="text-gray-500">×</span>
                   <span className="text-gray-600">I:{(ab.importanceWeight * 100).toFixed(0)}%</span>
                   {ab.uniquenessScore < 1 && (
                     <>
-                      <span className="text-gray-400">×</span>
+                      <span className="text-gray-500">×</span>
                       <span className="text-amber-600">U:{(ab.uniquenessScore * 100).toFixed(0)}%</span>
                     </>
                   )}
                   {ab.subArgumentCount > 0 && (
                     <span className="text-purple-500 text-[9px]">[{ab.subArgumentCount} subs]</span>
                   )}
-                  <span className="text-gray-400">→</span>
+                  <span className="text-gray-500">→</span>
                   <span className="text-gray-800 truncate flex-1">{ab.claim}</span>
                 </div>
               ))}
@@ -385,13 +385,13 @@ export default function ProtocolDashboard({
       {/* Main grid: Content + Sidebar */}
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_350px] gap-5">
         {/* Main content */}
-        <main className="flex flex-col gap-6">
+        <div className="flex flex-col gap-6">
           {/* Pro arguments */}
           <section>
             <div className="flex justify-between items-center border-b-2 border-[var(--border)] pb-1 mb-4">
-              <span className="text-sm uppercase tracking-wider font-semibold text-green-700">
+              <h2 className="text-sm uppercase tracking-wider font-semibold text-green-700">
                 Verified Support Tree
-              </span>
+              </h2>
               <span className="text-xs text-[var(--muted-foreground)] font-mono">
                 Net Strength: +{proNetStrength.toFixed(1)}
               </span>
@@ -416,9 +416,9 @@ export default function ProtocolDashboard({
           {/* Con arguments */}
           <section>
             <div className="flex justify-between items-center border-b-2 border-[var(--border)] pb-1 mb-4">
-              <span className="text-sm uppercase tracking-wider font-semibold text-red-700">
+              <h2 className="text-sm uppercase tracking-wider font-semibold text-red-700">
                 Active Counter-Arguments
-              </span>
+              </h2>
               <span className="text-xs text-[var(--muted-foreground)] font-mono">
                 Net Weakness: -{conNetStrength.toFixed(1)}
               </span>
@@ -506,7 +506,7 @@ export default function ProtocolDashboard({
               </table>
             </div>
           </section>
-        </main>
+        </div>
 
         {/* Sidebar */}
         <aside>

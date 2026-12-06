@@ -78,7 +78,7 @@ export default function ClaimStrength({ topicTitle, claimStrengthLevels }: Props
         whether it&apos;s true? A modest pro claim and a modest anti claim are both hedged assertions. The
         Belief Score, computed elsewhere, tells you how well-supported a claim is. This dimension just
         identifies its structural reach so equivalent claims can be matched and grouped. See{' '}
-        <Link href="/algorithms/strong-to-weak" className="text-blue-600 hover:underline">
+        <Link href="/algorithms/strong-to-weak" className="text-blue-700 hover:underline">
           the strength spectrum
         </Link>.
       </p>

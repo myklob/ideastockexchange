@@ -20,7 +20,7 @@ export default function WhyProConMediaPage() {
         </div>
       </nav>
 
-      <main className="max-w-[960px] mx-auto px-4 py-8">
+      <div className="max-w-[960px] mx-auto px-4 py-8">
         <h1 className="text-2xl font-bold text-[var(--foreground)] mb-4 leading-tight">
           Why We Need to Identify the Best Pro/Con Media for Every Belief
         </h1>
@@ -80,14 +80,14 @@ export default function WhyProConMediaPage() {
                 <tr>
                   <td className="px-3 py-2 border border-gray-300">&#x1F4F0; Investigative article</td>
                   <td className="px-3 py-2 border border-gray-300 text-center">2M</td>
-                  <td className="px-3 py-2 border border-gray-300 text-center text-orange-600 font-semibold">0.65</td>
+                  <td className="px-3 py-2 border border-gray-300 text-center text-orange-700 font-semibold">0.65</td>
                   <td className="px-3 py-2 border border-gray-300 text-center">1.3M</td>
                   <td className="px-3 py-2 border border-gray-300 text-center">60%</td>
                 </tr>
                 <tr className="bg-red-50">
                   <td className="px-3 py-2 border border-gray-300 font-bold">&#x1F3AC; Blockbuster film</td>
                   <td className="px-3 py-2 border border-gray-300 text-center font-bold">50M</td>
-                  <td className="px-3 py-2 border border-gray-300 text-center text-orange-600 font-semibold">0.40</td>
+                  <td className="px-3 py-2 border border-gray-300 text-center text-orange-700 font-semibold">0.40</td>
                   <td className="px-3 py-2 border border-gray-300 text-center font-bold text-red-700">20M</td>
                   <td className="px-3 py-2 border border-gray-300 text-center">5%</td>
                 </tr>
@@ -294,7 +294,7 @@ export default function WhyProConMediaPage() {
             <li><Link href="/beliefs" className="text-[var(--accent)] hover:underline">All Beliefs</Link> &mdash; Every belief analyzed by ISE</li>
           </ul>
         </div>
-      </main>
+      </div>
     </div>
   )
 }

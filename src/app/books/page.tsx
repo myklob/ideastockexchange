@@ -29,7 +29,7 @@ async function getBooks(): Promise<any[]> {
 
 function getScoreColor(score: number): string {
   if (score >= 80) return 'text-green-700 bg-green-50'
-  if (score >= 60) return 'text-yellow-700 bg-yellow-50'
+  if (score >= 60) return 'text-yellow-800 bg-yellow-50'
   return 'text-red-700 bg-red-50'
 }
 

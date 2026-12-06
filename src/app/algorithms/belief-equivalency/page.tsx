@@ -78,7 +78,7 @@ const bands = [
 
 export default function BeliefEquivalencyPage() {
   return (
-    <main className="max-w-[900px] mx-auto px-4 py-8 text-[#222]">
+    <div className="max-w-[900px] mx-auto px-4 py-8 text-[#222]">
       <Breadcrumb />
 
       {/* ── Title ─────────────────────────────────────────────── */}
@@ -350,7 +350,7 @@ export default function BeliefEquivalencyPage() {
           </code>
           . You can hit this endpoint directly:
         </p>
-        <pre className="bg-white border border-gray-200 rounded p-3 text-xs overflow-x-auto">
+        <pre tabIndex={0} className="bg-white border border-gray-200 rounded p-3 text-xs overflow-x-auto">
           {`curl -X POST /api/beliefs/equivalency \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -367,6 +367,6 @@ export default function BeliefEquivalencyPage() {
           returns full endpoint documentation.
         </p>
       </div>
-    </main>
+    </div>
   )
 }

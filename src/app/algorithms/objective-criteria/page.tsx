@@ -81,8 +81,8 @@ const climateRows = [
 function scoreBadgeClass(score: number) {
   if (score >= 80) return 'text-green-700 font-bold'
   if (score >= 60) return 'text-blue-700 font-bold'
-  if (score >= 40) return 'text-orange-600 font-bold'
-  return 'text-red-600 font-bold'
+  if (score >= 40) return 'text-orange-700 font-bold'
+  return 'text-red-700 font-bold'
 }
 
 // ─── Real-world examples callout panels ──────────────────────────────────────
@@ -193,7 +193,7 @@ const examplePanels = [
 
 export default function ObjectiveCriteriaPage() {
   return (
-    <main className="max-w-[900px] mx-auto px-4 py-8 text-[#222]">
+    <div className="max-w-[900px] mx-auto px-4 py-8 text-[#222]">
       <Breadcrumb />
 
       {/* ── Title ───────────────────────────────────────────────────────── */}
@@ -413,7 +413,7 @@ export default function ObjectiveCriteriaPage() {
                       <li key={i}><span className="text-green-700">✅</span> {p}</li>
                     ))}
                     {row.cons.map((c, i) => (
-                      <li key={i}><span className="text-red-600">❌</span> {c}</li>
+                      <li key={i}><span className="text-red-700">❌</span> {c}</li>
                     ))}
                   </ul>
                 </td>
@@ -681,6 +681,6 @@ export default function ObjectiveCriteriaPage() {
         to propose new criteria for a contested topic, or to challenge existing criteria that are
         scoring too high.
       </p>
-    </main>
+    </div>
   )
 }

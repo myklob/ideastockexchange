@@ -56,13 +56,13 @@ export default function CivicEscalation({ escalationLevels }: Props) {
                   {LEVEL_SUBLABELS[row.level] && (
                     <>
                       <br />
-                      <span className="text-xs font-normal text-gray-600">{LEVEL_SUBLABELS[row.level]}</span>
+                      <span className="text-xs font-normal text-gray-800">{LEVEL_SUBLABELS[row.level]}</span>
                     </>
                   )}
                 </td>
                 <td className="border border-gray-300 px-3 py-2 text-gray-700">{row.description}</td>
                 <td className="border border-gray-300 px-3 py-2 text-gray-700">{row.example}</td>
-                <td className="border border-gray-300 px-3 py-2 text-gray-600 text-xs">{row.principles}</td>
+                <td className="border border-gray-300 px-3 py-2 text-gray-800 text-xs">{row.principles}</td>
               </tr>
             ))}
           </tbody>

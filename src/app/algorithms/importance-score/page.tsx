@@ -89,7 +89,7 @@ const naziRows = [
     linkage: '0.30',
     importance: '0.05',
     impact: '+1.4',
-    impactClass: 'text-orange-600',
+    impactClass: 'text-orange-700',
   },
 ]
 
@@ -97,7 +97,7 @@ const naziRows = [
 
 export default function ImportanceScorePage() {
   return (
-    <main className="max-w-[900px] mx-auto px-4 py-8 text-[#222]">
+    <div className="max-w-[900px] mx-auto px-4 py-8 text-[#222]">
       <Breadcrumb />
 
       {/* ── Title ───────────────────────────────────────────────────────── */}
@@ -453,6 +453,6 @@ export default function ImportanceScorePage() {
         </Link>
         .
       </p>
-    </main>
+    </div>
   )
 }

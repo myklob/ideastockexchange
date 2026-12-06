@@ -126,7 +126,7 @@ export default async function BeliefAnalysisPage({ params }: BeliefPageProps) {
 
   return (
     <div className="min-h-screen bg-white">
-      <main className="max-w-[960px] mx-auto px-4 py-8 leading-7 text-[#333]">
+      <div className="max-w-[960px] mx-auto px-4 py-8 leading-7 text-[#333]">
         {/* Breadcrumb (new template): Home › Topics › Category › This Belief */}
         <p className="text-right text-xs text-[var(--muted-foreground)] mb-2">
           <Link
@@ -394,7 +394,7 @@ export default async function BeliefAnalysisPage({ params }: BeliefPageProps) {
             currentBeliefId={belief.id}
           />
         </div>
-      </main>
+      </div>
     </div>
   )
 }

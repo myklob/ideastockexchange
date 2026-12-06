@@ -61,7 +61,7 @@ function EstimateCard({
             {estimate.label}
           </span>
           {estimate.isActive && (
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-600 bg-blue-100 px-2 py-0.5 rounded-full">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full">
               Active Winner
             </span>
           )}
@@ -73,7 +73,7 @@ function EstimateCard({
           <span className="text-xs text-[var(--muted-foreground)]">
             {totalArgs} arg{totalArgs !== 1 ? 's' : ''}
           </span>
-          <span className="text-gray-400">{expanded ? '\u25B2' : '\u25BC'}</span>
+          <span className="text-gray-500">{expanded ? '\u25B2' : '\u25BC'}</span>
         </div>
       </button>
 

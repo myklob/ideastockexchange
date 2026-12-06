@@ -53,7 +53,7 @@ function NewDebateTopicForm() {
     <div className="min-h-screen bg-gray-50">
       <header className="bg-white border-b">
         <div className="max-w-3xl mx-auto px-4 py-4 flex items-center gap-4">
-          <Link href="/debate-topics" className="text-blue-600 hover:underline text-sm">
+          <Link href="/debate-topics" className="text-blue-700 hover:underline text-sm">
             ← Debate Topics
           </Link>
           <h1 className="text-xl font-bold text-gray-900">Create Debate Topic Page</h1>
@@ -112,7 +112,7 @@ function NewDebateTopicForm() {
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   Category Path{' '}
-                  <span className="text-gray-400 font-normal">(optional, comma-separated)</span>
+                  <span className="text-gray-500 font-normal">(optional, comma-separated)</span>
                 </label>
                 <input
                   type="text"
@@ -122,7 +122,7 @@ function NewDebateTopicForm() {
                   className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-blue-500"
                   disabled={loading}
                 />
-                <p className="text-xs text-gray-400 mt-1">
+                <p className="text-xs text-gray-500 mt-1">
                   Breadcrumb categories for this topic, from broad to specific.
                 </p>
               </div>
@@ -162,7 +162,7 @@ function NewDebateTopicForm() {
             </p>
 
             <div className="bg-gray-900 text-green-400 rounded p-4 text-xs font-mono overflow-x-auto">
-              <div className="text-gray-400 mb-2"># Create a topic via POST</div>
+              <div className="text-gray-500 mb-2"># Create a topic via POST</div>
               <div>curl -X POST /api/debate-topics \</div>
               <div className="ml-2">-H &apos;Content-Type: application/json&apos; \</div>
               <div className="ml-2">-d &apos;&#123;</div>
@@ -183,7 +183,7 @@ function NewDebateTopicForm() {
               <div className="ml-4">&quot;relatedTopics&quot;: [...]</div>
               <div className="ml-2">&#125;&apos;</div>
               <br />
-              <div className="text-gray-400 mb-2"># Or AI-generate via POST</div>
+              <div className="text-gray-500 mb-2"># Or AI-generate via POST</div>
               <div>curl -X POST /api/debate-topics/generate \</div>
               <div className="ml-2">-H &apos;Content-Type: application/json&apos; \</div>
               <div className="ml-2">-d &apos;&#123;&quot;topicName&quot;: &quot;Universal Basic Income&quot;&#125;&apos;</div>

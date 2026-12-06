@@ -60,7 +60,7 @@ export default async function DemoPage() {
         </div>
       </nav>
 
-      <main className="max-w-[960px] mx-auto px-4 py-8">
+      <div className="max-w-[960px] mx-auto px-4 py-8">
         <h1 className="text-2xl font-bold text-[var(--foreground)] mb-2">
           From a chat message to a permanent belief page
         </h1>
@@ -119,7 +119,7 @@ export default async function DemoPage() {
             <Link href="/contribute" className="text-[var(--accent)] hover:underline">Contribute</Link>.
           </p>
         </section>
-      </main>
+      </div>
     </div>
   )
 }

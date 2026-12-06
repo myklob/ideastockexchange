@@ -66,7 +66,7 @@ export default async function LawPage({ params }: { params: Promise<{ id: string
       </header>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+      <div className="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 space-y-8">
         {/* Plain-English Decode */}
         <DiagnosticSection title="Plain-English Decode">
           <SubSection title="What This Law Actually Does">
@@ -473,7 +473,7 @@ export default async function LawPage({ params }: { params: Promise<{ id: string
             Suggest a Change
           </Link>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

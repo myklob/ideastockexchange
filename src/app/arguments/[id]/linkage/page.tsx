@@ -491,14 +491,14 @@ export default async function LinkagePage({ params }: PageProps) {
       <nav className="bg-white border-b border-gray-200">
         <div className="max-w-[960px] mx-auto px-4 py-3 flex items-center gap-2 text-sm">
           <Link href="/" className="font-bold text-[var(--foreground)]">ISE</Link>
-          <span className="text-gray-400">/</span>
+          <span className="text-gray-500">/</span>
           <Link href="/algorithms/linkage-scores" className="text-blue-700 hover:underline">Linkage Scores</Link>
-          <span className="text-gray-400">/</span>
+          <span className="text-gray-500">/</span>
           <span className="text-gray-500 truncate max-w-[340px]">This Linkage</span>
         </div>
       </nav>
 
-      <main className="max-w-[960px] mx-auto px-4 py-8 leading-7 text-[#333]">
+      <div className="max-w-[960px] mx-auto px-4 py-8 leading-7 text-[#333]">
         {/* The title IS the linkage question, in full words — never arrow
             notation. Asked at full strength; the score answers by degree. */}
         <h1 className="text-2xl font-bold leading-tight mb-4">
@@ -559,7 +559,7 @@ export default async function LinkagePage({ params }: PageProps) {
           )}
         </div>
 
-        <p className="text-xs text-[#777] mb-8">
+        <p className="text-xs text-[#666] mb-8">
           A dedicated page like this exists because the connection is contested or load-bearing;
           routine linkages live as rows on the belief page, and every Linkage cell there links to
           its linkage page. Every score is computed by{' '}
@@ -607,7 +607,7 @@ export default async function LinkagePage({ params }: PageProps) {
                   </>
                 ) : (
                   <tr>
-                    <td colSpan={4} className="px-3 py-4 text-center text-gray-400 italic border border-gray-300">
+                    <td colSpan={4} className="px-3 py-4 text-center text-gray-500 italic border border-gray-300">
                       No linkage arguments yet. Add the first one below.
                     </td>
                   </tr>
@@ -934,7 +934,7 @@ export default async function LinkagePage({ params }: PageProps) {
           </p>
           <AddLinkageArgumentForm argumentId={argumentId} />
         </section>
-      </main>
+      </div>
     </div>
   )
 }

@@ -22,7 +22,7 @@ export default function MarketPointer({ contracts }: MarketPointerProps) {
       {contracts.map((c, i) => (
         <span key={c.id}>
           {i > 0 && ' · '}
-          <Link href={`/markets/${c.id}`} className="text-[var(--accent)] hover:underline">
+          <Link href={`/markets/${c.id}`} className="text-[var(--accent)] underline">
             {c.contractType === 'SCORE' ? (
               <>settles {c.direction.toLowerCase()} {c.thresholdValue} at {c.resolutionEpoch}</>
             ) : (

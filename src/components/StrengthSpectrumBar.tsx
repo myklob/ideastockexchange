@@ -70,12 +70,12 @@ export default function StrengthSpectrumBar({
       {showAdjusted && adjustedScore !== undefined && rawScore !== undefined && (
         <div className="flex items-center gap-3 text-xs mt-1">
           <span className="text-gray-500">Raw score: <strong>{(rawScore * 100).toFixed(0)}%</strong></span>
-          <span className="text-gray-400">→</span>
+          <span className="text-gray-500">→</span>
           <span className="text-gray-700">
             Strength-adjusted:{' '}
             <strong className={
               adjustedScore >= 0.75 ? 'text-green-700' :
-              adjustedScore >= 0.55 ? 'text-yellow-700' :
+              adjustedScore >= 0.55 ? 'text-yellow-800' :
               adjustedScore >= 0.30 ? 'text-orange-700' :
               'text-red-700'
             }>
@@ -84,7 +84,7 @@ export default function StrengthSpectrumBar({
           </span>
           <Link
             href="/algorithms/strong-to-weak"
-            className="text-blue-600 hover:underline ml-auto"
+            className="text-blue-700 hover:underline ml-auto"
           >
             How this works →
           </Link>
@@ -221,7 +221,7 @@ export function TwoAxisCoordinate({ positivity, claimStrength, statement }: TwoA
       <span className={`font-semibold ${valenceColor}`}>
         {valenceLabel} ({positivity >= 0 ? '+' : ''}{positivity.toFixed(0)}%)
       </span>
-      <span className="text-gray-400">×</span>
+      <span className="text-gray-500">×</span>
       <span
         className="font-semibold px-1 rounded text-xs"
         style={{ backgroundColor: band.hexColor }}
@@ -231,7 +231,7 @@ export function TwoAxisCoordinate({ positivity, claimStrength, statement }: TwoA
       {statement && (
         <Link
           href="/algorithms/strong-to-weak"
-          className="text-blue-600 hover:underline"
+          className="text-blue-700 hover:underline"
           title="Learn about the strong-to-weak spectrum"
         >
           ?

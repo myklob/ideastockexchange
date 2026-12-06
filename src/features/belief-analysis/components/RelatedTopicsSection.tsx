@@ -35,7 +35,7 @@ export default function RelatedTopicsSection({
           {category}
         </Link>{' '}
         / related beliefs{' '}
-        <span className="text-[11px] text-[#999]">
+        <span className="text-[11px] text-[#666]">
           (the sibling beliefs in this cluster; the current page appears as plain text, unlinked)
         </span>
         :

@@ -171,7 +171,7 @@ export default function MarketTrade({ contractId, pricingMode, priceYes, feeRate
       </div>
 
       {message && <p className="mt-3 text-sm text-green-700">{message}</p>}
-      {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
+      {error && <p className="mt-3 text-sm text-red-700">{error}</p>}
 
       <p className="mt-3 text-xs text-gray-500">
         Play money. New usernames start with $10,000; winning shares pay $1.00 at settlement.

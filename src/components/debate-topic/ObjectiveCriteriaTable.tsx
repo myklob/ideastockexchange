@@ -7,7 +7,7 @@ interface Props {
 function scoreColor(score: number): string {
   if (score >= 80) return 'text-green-700';
   if (score >= 50) return 'text-orange-500';
-  return 'text-red-600';
+  return 'text-red-700';
 }
 
 type QLevel = 'High' | 'Med' | 'Low';
@@ -15,7 +15,7 @@ function qualityBadge(level: QLevel): React.ReactNode {
   const colors: Record<QLevel, string> = {
     High: 'text-green-700 font-semibold',
     Med: 'text-orange-500 font-semibold',
-    Low: 'text-red-600 font-semibold',
+    Low: 'text-red-700 font-semibold',
   };
   return <span className={colors[level] ?? 'font-semibold'}>{level}</span>;
 }
@@ -35,7 +35,7 @@ export default function ObjectiveCriteriaTable({ criteria }: Props) {
         (how directly it connects to the claim), and <strong>Importance</strong>. Arguments that connect to
         high-scoring criteria carry more weight.{' '}
         <span className="text-gray-500">
-          See: <a href="/algorithms/objective-criteria" className="text-blue-600 hover:underline">Objective Criteria Scoring</a>.
+          See: <a href="/algorithms/objective-criteria" className="text-blue-700 hover:underline">Objective Criteria Scoring</a>.
         </span>
       </p>
 
@@ -56,7 +56,7 @@ export default function ObjectiveCriteriaTable({ criteria }: Props) {
               <tr key={c.id ?? c.name} className="border-b border-gray-200 hover:bg-gray-50">
                 <td className="border border-gray-300 px-3 py-2">
                   {c.url ? (
-                    <a href={c.url} className="font-medium text-blue-600 hover:underline">{c.name}</a>
+                    <a href={c.url} className="font-medium text-blue-700 hover:underline">{c.name}</a>
                   ) : (
                     <span className="font-medium">{c.name}</span>
                   )}
@@ -83,7 +83,7 @@ export default function ObjectiveCriteriaTable({ criteria }: Props) {
             <tr className="bg-gray-50">
               <td colSpan={6} className="px-3 py-2 text-xs text-gray-500 italic">
                 Missing a criterion?{' '}
-                <a href="/contact" className="text-blue-600 hover:underline">Submit a proposal</a>{' '}
+                <a href="/contact" className="text-blue-700 hover:underline">Submit a proposal</a>{' '}
                 with reasons for its validity, reliability, linkage, and importance. The community scores it.
               </td>
             </tr>

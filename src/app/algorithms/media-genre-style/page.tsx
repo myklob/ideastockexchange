@@ -12,7 +12,7 @@ const genres = [
     type: 'peer_reviewed',
     tier: 'T1',
     weight: 1.00,
-    color: '#16a34a',
+    color: '#15803d',
     description:
       'Academic peer-reviewed source — high methodological standards, independent scrutiny.',
     examples: 'Cochrane reviews, journal articles, systematic reviews, meta-analyses.',
@@ -21,7 +21,7 @@ const genres = [
     type: 'institutional',
     tier: 'T1',
     weight: 1.00,
-    color: '#16a34a',
+    color: '#15803d',
     description:
       'Official institutional report — authoritative, but may reflect institutional bias.',
     examples: 'BLS releases, IPCC reports, regulatory filings, central-bank publications.',
@@ -30,7 +30,7 @@ const genres = [
     type: 'investigative',
     tier: 'T2',
     weight: 0.75,
-    color: '#65a30d',
+    color: '#4d7c0f',
     description:
       'Investigative journalism — fact-checked, sourced reporting with editorial oversight.',
     examples: 'ProPublica, Reuters investigations, long-form magazine reporting.',
@@ -39,7 +39,7 @@ const genres = [
     type: 'news_report',
     tier: 'T2',
     weight: 0.75,
-    color: '#65a30d',
+    color: '#4d7c0f',
     description:
       'Standard news report — subject to editorial standards, but constrained by news cycle.',
     examples: 'Wire-service stories, daily newspaper reporting.',
@@ -48,7 +48,7 @@ const genres = [
     type: 'editorial',
     tier: 'T3',
     weight: 0.50,
-    color: '#ca8a04',
+    color: '#a16207',
     description:
       'Editorial or house opinion — represents a specific viewpoint, not neutral reporting.',
     examples: 'Newspaper editorial board pieces, journal house views.',
@@ -57,7 +57,7 @@ const genres = [
     type: 'opinion',
     tier: 'T4',
     weight: 0.25,
-    color: '#dc2626',
+    color: '#b91c1c',
     description:
       'Opinion or commentary — reflects the author’s perspective, not verified analysis.',
     examples: 'Op-eds, columns, podcasts, blog posts.',
@@ -66,7 +66,7 @@ const genres = [
     type: 'social_media',
     tier: 'T4',
     weight: 0.25,
-    color: '#dc2626',
+    color: '#b91c1c',
     description:
       'Social media post — no editorial filter, highly susceptible to misinformation.',
     examples: 'Tweets, threads, LinkedIn posts, Substack notes.',
@@ -75,7 +75,7 @@ const genres = [
     type: 'unknown',
     tier: 'T3',
     weight: 0.50,
-    color: '#9ca3af',
+    color: '#6b7280',
     description:
       'Source genre unclassified — treat with standard caution.',
     examples: 'Unattributed snippets, sources whose nature has not yet been verified.',
@@ -116,7 +116,7 @@ function Breadcrumb() {
 
 export default function MediaGenreStylePage() {
   return (
-    <main className="max-w-[900px] mx-auto px-4 py-8 text-[#222] leading-relaxed">
+    <div className="max-w-[900px] mx-auto px-4 py-8 text-[#222] leading-relaxed">
       <Breadcrumb />
 
       <h1 className="text-3xl font-bold mb-4 leading-tight">
@@ -264,7 +264,7 @@ export default function MediaGenreStylePage() {
 
       <div className="bg-gray-50 border border-gray-200 rounded p-4 text-sm mb-4">
         <p className="font-bold mb-2">Source</p>
-        <pre className="bg-white border border-gray-200 rounded p-2 text-xs overflow-x-auto">
+        <pre tabIndex={0} className="bg-white border border-gray-200 rounded p-2 text-xs overflow-x-auto">
 {`import {
   calculateMediaScores,
   inferGenreFromMediaType,
@@ -318,6 +318,6 @@ const result = calculateMediaScores(genre)
           </li>
         </ul>
       </div>
-    </main>
+    </div>
   )
 }

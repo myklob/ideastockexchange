@@ -133,7 +133,7 @@ export default async function BeliefsIndexPage({ searchParams }: BeliefsIndexPro
         </div>
       </nav>
 
-      <main className="max-w-[960px] mx-auto px-4 py-8">
+      <div className="max-w-[960px] mx-auto px-4 py-8">
         <h1 className="text-2xl font-bold text-[var(--foreground)] mb-2">Belief Analysis Pages</h1>
         <p className="text-sm text-[var(--muted-foreground)] mb-6">
           Every belief is a coordinate on three spectrums:{' '}
@@ -284,7 +284,7 @@ export default async function BeliefsIndexPage({ searchParams }: BeliefsIndexPro
             })}
           </div>
         )}
-      </main>
+      </div>
     </div>
   )
 }
