@@ -67,7 +67,7 @@ export default async function BatchPage({ params }: BatchPageProps) {
         </div>
       </nav>
 
-      <main className="max-w-[960px] mx-auto px-4 py-8">
+      <div className="max-w-[960px] mx-auto px-4 py-8">
         <h1 className="text-2xl font-bold text-[var(--foreground)] mb-2">{batch.title}</h1>
         <div className="flex flex-wrap gap-3 text-sm text-[var(--muted-foreground)] mb-4">
           <span>
@@ -186,7 +186,7 @@ export default async function BatchPage({ params }: BatchPageProps) {
         <p className="text-xs text-[var(--muted-foreground)] mt-6">
           Full move-by-move record on the <Link href="/audit" className="text-[var(--accent)] hover:underline">audit log</Link>.
         </p>
-      </main>
+      </div>
     </div>
   )
 }

@@ -29,7 +29,7 @@ function FormulaBox({ children }: { children: React.ReactNode }) {
 
 export default function CbaLikelihoodPage() {
   return (
-    <main className="max-w-[900px] mx-auto px-4 py-8 text-[#222] leading-relaxed">
+    <div className="max-w-[900px] mx-auto px-4 py-8 text-[#222] leading-relaxed">
       <Breadcrumb />
 
       <h1 className="text-3xl font-bold mb-4 leading-tight">
@@ -187,7 +187,7 @@ export default function CbaLikelihoodPage() {
 
       <div className="bg-gray-50 border border-gray-200 rounded p-4 text-sm mb-4">
         <p className="font-bold mb-2">Per-estimate score</p>
-        <pre className="bg-white border border-gray-200 rounded p-2 text-xs overflow-x-auto">
+        <pre tabIndex={0} className="bg-white border border-gray-200 rounded p-2 text-xs overflow-x-auto">
 {`import { calculateReasonRankScore } from '@/core/scoring'
 
 const score = calculateReasonRankScore(estimate)
@@ -198,7 +198,7 @@ const score = calculateReasonRankScore(estimate)
 
       <div className="bg-gray-50 border border-gray-200 rounded p-4 text-sm mb-4">
         <p className="font-bold mb-2">Active likelihood selection</p>
-        <pre className="bg-white border border-gray-200 rounded p-2 text-xs overflow-x-auto">
+        <pre tabIndex={0} className="bg-white border border-gray-200 rounded p-2 text-xs overflow-x-auto">
 {`import { determineActiveLikelihood } from '@/core/scoring'
 
 const { activeProbability, activeEstimateId, status } =
@@ -209,7 +209,7 @@ const { activeProbability, activeEstimateId, status } =
 
       <div className="bg-gray-50 border border-gray-200 rounded p-4 text-sm mb-4">
         <p className="font-bold mb-2">Expected value composition</p>
-        <pre className="bg-white border border-gray-200 rounded p-2 text-xs overflow-x-auto">
+        <pre tabIndex={0} className="bg-white border border-gray-200 rounded p-2 text-xs overflow-x-auto">
 {`import { calculateExpectedValue } from '@/core/scoring'
 
 const ev = calculateExpectedValue(predictedImpact, activeLikelihood)`}
@@ -257,6 +257,6 @@ const ev = calculateExpectedValue(predictedImpact, activeLikelihood)`}
           </li>
         </ul>
       </div>
-    </main>
+    </div>
   )
 }

@@ -15,14 +15,14 @@ import {
 export const dynamic = 'force-dynamic'
 function scoreColor(score: number): string {
   if (score >= 0.7) return 'text-green-700'
-  if (score >= 0.4) return 'text-orange-600'
+  if (score >= 0.4) return 'text-orange-700'
   return 'text-red-700'
 }
 
 /** Signed -1..+1 scale: positive green, balanced orange, negative red. */
 function signedScoreColor(score: number): string {
   if (score >= 0.2) return 'text-green-700'
-  if (score > -0.2) return 'text-orange-600'
+  if (score > -0.2) return 'text-orange-700'
   return 'text-red-700'
 }
 
@@ -68,7 +68,7 @@ export default async function MediaIndexPage() {
         </div>
       </nav>
 
-      <main className="max-w-[960px] mx-auto px-4 py-8">
+      <div className="max-w-[960px] mx-auto px-4 py-8">
         <h1 className="text-2xl font-bold text-[var(--foreground)] mb-4 leading-tight">
           Media Index: Best Books, Movies, Songs, and More by Topic
         </h1>
@@ -234,7 +234,7 @@ export default async function MediaIndexPage() {
             <li><Link href="/beliefs" className="text-[var(--accent)] hover:underline">All Beliefs</Link></li>
           </ul>
         </div>
-      </main>
+      </div>
     </div>
   )
 }

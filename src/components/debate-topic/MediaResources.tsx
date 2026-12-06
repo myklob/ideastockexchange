@@ -22,7 +22,7 @@ export default function MediaResources({ mediaResources }: Props) {
         belief coordinates from sections 1 and 3, applied to what the source argues. The Escalation column
         applies section 4&apos;s ladder to the content itself: what level of action does this source
         advocate? A book can call for civil disobedience regardless of what any reader does. See{' '}
-        <Link href="/media" className="text-blue-600 hover:underline">Media Framework</Link>.
+        <Link href="/media" className="text-blue-700 hover:underline">Media Framework</Link>.
       </p>
       <div className="overflow-x-auto">
         <table className="w-full border-collapse border border-gray-300 text-sm">
@@ -42,7 +42,7 @@ export default function MediaResources({ mediaResources }: Props) {
               <tr key={i} className="hover:bg-gray-50">
                 <td className="border border-gray-300 px-3 py-2">
                   {m.url ? (
-                    <a href={m.url} className="text-blue-600 hover:underline">{m.title}</a>
+                    <a href={m.url} className="text-blue-700 hover:underline">{m.title}</a>
                   ) : (
                     m.title
                   )}

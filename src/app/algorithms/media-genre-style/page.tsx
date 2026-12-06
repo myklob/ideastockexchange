@@ -116,7 +116,7 @@ function Breadcrumb() {
 
 export default function MediaGenreStylePage() {
   return (
-    <main className="max-w-[900px] mx-auto px-4 py-8 text-[#222] leading-relaxed">
+    <div className="max-w-[900px] mx-auto px-4 py-8 text-[#222] leading-relaxed">
       <Breadcrumb />
 
       <h1 className="text-3xl font-bold mb-4 leading-tight">
@@ -264,7 +264,7 @@ export default function MediaGenreStylePage() {
 
       <div className="bg-gray-50 border border-gray-200 rounded p-4 text-sm mb-4">
         <p className="font-bold mb-2">Source</p>
-        <pre className="bg-white border border-gray-200 rounded p-2 text-xs overflow-x-auto">
+        <pre tabIndex={0} className="bg-white border border-gray-200 rounded p-2 text-xs overflow-x-auto">
 {`import {
   calculateMediaScores,
   inferGenreFromMediaType,
@@ -318,6 +318,6 @@ const result = calculateMediaScores(genre)
           </li>
         </ul>
       </div>
-    </main>
+    </div>
   )
 }

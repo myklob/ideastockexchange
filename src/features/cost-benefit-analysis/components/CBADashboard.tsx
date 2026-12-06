@@ -193,7 +193,7 @@ export default function CBADashboard({ initialCBA }: CBADashboardProps) {
       {/* Main grid */}
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-5">
         {/* Line items */}
-        <main className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4">
           {/* Benefits section */}
           {(filter === 'all' || filter === 'benefit') && benefits.length > 0 && (
             <section>
@@ -319,7 +319,7 @@ export default function CBADashboard({ initialCBA }: CBADashboardProps) {
               </div>
             </div>
           </section>
-        </main>
+        </div>
 
         {/* Sidebar: Protocol log */}
         <aside>

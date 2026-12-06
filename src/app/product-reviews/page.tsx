@@ -39,7 +39,7 @@ export default async function ProductReviewsPage() {
         </div>
       </nav>
 
-      <main className="max-w-[960px] mx-auto px-4 py-8">
+      <div className="max-w-[960px] mx-auto px-4 py-8">
         <h1 className="text-3xl font-bold text-[var(--foreground)] mb-2">
           Product Reviews
         </h1>
@@ -78,7 +78,7 @@ export default async function ProductReviewsPage() {
                     const scoreColor = review.overallScore >= 20 ? 'text-green-600' :
                       review.overallScore >= 0 ? 'text-lime-600' :
                       review.overallScore >= -20 ? 'text-yellow-600' :
-                      'text-red-600'
+                      'text-red-700'
 
                     return (
                       <Link
@@ -116,7 +116,7 @@ export default async function ProductReviewsPage() {
             ))}
           </div>
         )}
-      </main>
+      </div>
     </div>
   )
 }

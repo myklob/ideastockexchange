@@ -120,7 +120,7 @@ export default function SuggestEvidenceForm({ beliefSlug }: SuggestEvidenceFormP
           className="w-full border border-gray-300 rounded px-3 py-1.5"
         />
       </div>
-      {error && <p className="text-red-600">{error}</p>}
+      {error && <p className="text-red-700">{error}</p>}
       <div className="flex gap-3">
         <button
           type="submit"

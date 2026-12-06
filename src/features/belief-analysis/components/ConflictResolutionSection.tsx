@@ -129,7 +129,7 @@ function InterestTable({ entries, headerClass }: { entries: InterestEntryItem[];
             </th>
             <th className={`${TH} text-center w-[12%]`}>Prevalence (typed, with source)</th>
             <th className={`${TH} text-center w-[12%]`}>
-              <Link href="/algorithms/linkage-scores" className="text-[var(--accent)] hover:underline">Linkage Confidence</Link>
+              <Link href="/algorithms/linkage-scores" className="text-blue-800 hover:underline">Linkage Confidence</Link>
             </th>
             <th className={`${TH} text-center w-[12%]`}>Validity</th>
             <th className={`${TH} w-[18%]`}>Evidence Basis</th>
@@ -259,7 +259,7 @@ function AdvertisedVsActual({ values }: { values: ValuesAnalysisData | null }) {
       <table className="w-full border-collapse border border-gray-300 text-sm">
         <thead>
           <tr className="bg-gray-100">
-            <th className={`${TH} w-[25%]`}>&nbsp;</th>
+            <th className={`${TH} w-[25%]`}><span className="sr-only">Motivation</span></th>
             <th className={`${TH} w-[37%]`}>Supporters</th>
             <th className={`${TH} w-[38%]`}>Opponents</th>
           </tr>

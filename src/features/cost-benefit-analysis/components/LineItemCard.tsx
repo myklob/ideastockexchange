@@ -61,7 +61,7 @@ export default function LineItemCard({ item, cbaId }: LineItemCardProps) {
               {likelihoodStatus}
             </span>
           </div>
-          <span className="text-gray-400 flex-shrink-0">{expanded ? '\u25B2' : '\u25BC'}</span>
+          <span className="text-gray-500 flex-shrink-0">{expanded ? '\u25B2' : '\u25BC'}</span>
         </div>
 
         <h3 className="font-semibold text-[var(--foreground)] mb-2">{item.title}</h3>

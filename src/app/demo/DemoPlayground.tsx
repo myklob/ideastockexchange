@@ -320,6 +320,7 @@ export default function DemoPlayground({ beliefs, sampleTranscript }: DemoPlaygr
           <input
             type="text"
             className={`${input} mt-0 flex-1`}
+            aria-label="What someone said in chat"
             maxLength={500}
             value={statement}
             onChange={e => setStatement(e.target.value)}
@@ -489,11 +490,12 @@ export default function DemoPlayground({ beliefs, sampleTranscript }: DemoPlaygr
                         <input
                           type="text"
                           className={`${input} mt-0 md:col-span-3`}
+                          aria-label="How it bears on the page's claim"
                           placeholder="How it bears on the page's claim (the linkage mechanism; auto-drafted and flagged if blank)"
                           value={d.mechanism}
                           onChange={e => setDecision(c.id, { mechanism: e.target.value })}
                         />
-                        <select className={`${input} mt-0`} value={d.direction} onChange={e => setDecision(c.id, { direction: e.target.value as 'pro' | 'con' })}>
+                        <select aria-label="Side" className={`${input} mt-0`} value={d.direction} onChange={e => setDecision(c.id, { direction: e.target.value as 'pro' | 'con' })}>
                           <option value="pro">pro</option>
                           <option value="con">con</option>
                         </select>

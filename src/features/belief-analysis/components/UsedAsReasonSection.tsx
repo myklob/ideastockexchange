@@ -30,12 +30,12 @@ function UsageRow({ item }: { item: UsedInArgumentItem }) {
         {item.side === 'agree' ? (
           <span className="text-green-700">supports</span>
         ) : (
-          <span className="text-red-600">opposes</span>
+          <span className="text-red-700">opposes</span>
         )}
       </td>
       <td className={`${TDC} font-mono`}>
         {item.impactScore ? (
-          <span className={item.impactScore >= 0 ? 'text-green-700' : 'text-red-600'}>
+          <span className={item.impactScore >= 0 ? 'text-green-700' : 'text-red-700'}>
             {item.impactScore >= 0 ? '+' : ''}
             {formatScore(item.impactScore)}
           </span>

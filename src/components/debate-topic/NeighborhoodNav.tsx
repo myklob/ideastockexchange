@@ -18,7 +18,7 @@ function TopicLinks({ topics }: { topics: DebateRelatedTopic[] }) {
           <span key={i}>
             {i > 0 && ', '}
             {href ? (
-              <Link href={href} className="text-blue-600 hover:underline">
+              <Link href={href} className="text-blue-700 hover:underline">
                 {t.relatedTitle}
               </Link>
             ) : (
@@ -43,7 +43,7 @@ export default function NeighborhoodNav({ relatedTopics }: Props) {
       <p className="mb-1.5">
         <strong>Navigate, don&apos;t drift.</strong> Every move away from this exact question is
         explicit — a coordinate shift on this page or a link to another page, never a tangent. See{' '}
-        <Link href="/problems/topic-drift" className="text-blue-600 hover:underline">Topic Drift</Link>.
+        <Link href="/problems/topic-drift" className="text-blue-700 hover:underline">Topic Drift</Link>.
       </p>
       <ul className="list-none m-0 p-0 space-y-0.5 text-gray-700">
         <li>
@@ -51,7 +51,7 @@ export default function NeighborhoodNav({ relatedTopics }: Props) {
           {parents.length > 0 ? (
             <TopicLinks topics={parents} />
           ) : (
-            <span className="text-gray-400">no parent topics yet</span>
+            <span className="text-gray-500">no parent topics yet</span>
           )}
         </li>
         <li>
@@ -59,18 +59,18 @@ export default function NeighborhoodNav({ relatedTopics }: Props) {
           {children.length > 0 ? (
             <TopicLinks topics={children} />
           ) : (
-            <span className="text-gray-400">no child topics yet</span>
+            <span className="text-gray-500">no child topics yet</span>
           )}
         </li>
         <li>
           <span className="inline-block w-32 text-gray-500">Other direction</span>
-          <a href="#direction" className="text-blue-600 hover:underline">
+          <a href="#direction" className="text-blue-700 hover:underline">
             the full position spectrum (section 1)
           </a>
         </li>
         <li>
           <span className="inline-block w-32 text-gray-500">Bolder / hedged</span>
-          <a href="#magnitude" className="text-blue-600 hover:underline">
+          <a href="#magnitude" className="text-blue-700 hover:underline">
             the same claim at other magnitudes (section 3)
           </a>
         </li>

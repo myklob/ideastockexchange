@@ -64,7 +64,7 @@ export default async function AuditPage({ searchParams }: AuditPageProps) {
         </div>
       </nav>
 
-      <main className="max-w-[960px] mx-auto px-4 py-8">
+      <div className="max-w-[960px] mx-auto px-4 py-8">
         <h1 className="text-2xl font-bold text-[var(--foreground)] mb-2">Agent Audit Log</h1>
         <p className="text-sm text-[var(--muted-foreground)] mb-4">
           Every structured move an AI agent makes — claims, placements, evidence, linkage
@@ -168,7 +168,7 @@ export default async function AuditPage({ searchParams }: AuditPageProps) {
             <span />
           )}
         </div>
-      </main>
+      </div>
     </div>
   )
 }

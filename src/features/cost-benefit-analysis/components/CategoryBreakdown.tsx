@@ -35,9 +35,9 @@ export default function CategoryBreakdown({ cba }: CategoryBreakdownProps) {
 
   return (
     <div className="bg-white border border-[var(--border)] rounded-lg p-5">
-      <h3 className="text-xs uppercase tracking-wider font-semibold text-[var(--foreground)] mb-4">
+      <h2 className="text-xs uppercase tracking-wider font-semibold text-[var(--foreground)] mb-4">
         Category Breakdown
-      </h3>
+      </h2>
       <div className="space-y-4">
         {breakdown.map((cat) => {
           const hasData = cat.benefitsEv !== 0 || cat.costsEv !== 0

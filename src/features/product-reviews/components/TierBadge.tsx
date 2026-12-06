@@ -1,6 +1,6 @@
 const TIER_STYLES: Record<number, string> = {
   1: 'bg-[#1e7e34]',
-  2: 'bg-[#b8860b]',
+  2: 'bg-[#8b6508]',
   3: 'bg-[#7f8c8d]',
   4: 'bg-[#a0522d]',
 }

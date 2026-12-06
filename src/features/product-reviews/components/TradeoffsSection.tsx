@@ -46,7 +46,7 @@ export default function TradeoffsSection({ tradeoffs, divergenceNote, divergence
         <table className="w-full border-collapse border border-gray-300 text-sm">
           <thead>
             <tr>
-              <th className={`${TH} w-[20%]`}>&nbsp;</th>
+              <th className={`${TH} w-[20%]`}><span className="sr-only">Account</span></th>
               <th className={`${TH} w-[34%]`}>Optimizes for</th>
               <th className={`${TH} w-[34%]`}>Sacrifices</th>
               <th className={`${TH} w-[12%] text-center`}>Score</th>

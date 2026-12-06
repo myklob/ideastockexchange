@@ -36,7 +36,7 @@ export function AssumptionCard({ assumption }: { assumption: Assumption }) {
 
       {assumption.evidence.length > 0 && (
         <div>
-          <h4 className="font-semibold mb-3">Evidence</h4>
+          <h3 className="font-semibold mb-3">Evidence</h3>
           {assumption.evidence.map((evidence) => (
             <EvidenceCard key={evidence.id} evidence={evidence} />
           ))}

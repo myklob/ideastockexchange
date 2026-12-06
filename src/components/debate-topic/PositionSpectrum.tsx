@@ -15,7 +15,7 @@ function rowBg(score: number): string {
 }
 
 function scoreColor(score: number): string {
-  return score < 0 ? 'text-red-600' : score === 0 ? 'text-gray-700' : 'text-green-700';
+  return score < 0 ? 'text-red-800' : score === 0 ? 'text-gray-700' : 'text-green-800';
 }
 
 export default function PositionSpectrum({ positions, falsifiedEvidenceIds }: Props) {
@@ -48,7 +48,7 @@ export default function PositionSpectrum({ positions, falsifiedEvidenceIds }: Pr
                 </td>
                 <td className="border border-gray-300 px-3 py-2">
                   {pos.mediaUrl ? (
-                    <a href={pos.mediaUrl} className="text-blue-600 hover:underline">{pos.coreBelief}</a>
+                    <a href={pos.mediaUrl} className="text-blue-700 hover:underline">{pos.coreBelief}</a>
                   ) : (
                     pos.coreBelief
                   )}
@@ -62,17 +62,17 @@ export default function PositionSpectrum({ positions, falsifiedEvidenceIds }: Pr
                     falsifiedEvidenceIds?.has(pos.evidenceId) ? (
                       <a
                         href={`#evidence-${pos.evidenceId}`}
-                        className="text-gray-400 line-through hover:underline"
+                        className="text-gray-500 line-through hover:underline"
                       >
                         ledger (falsified)
                       </a>
                     ) : (
-                      <a href={`#evidence-${pos.evidenceId}`} className="text-blue-600 hover:underline">
+                      <a href={`#evidence-${pos.evidenceId}`} className="text-blue-700 hover:underline">
                         ledger
                       </a>
                     )
                   ) : (
-                    <span className="text-gray-400">—</span>
+                    <span className="text-gray-500">—</span>
                   )}
                 </td>
               </tr>

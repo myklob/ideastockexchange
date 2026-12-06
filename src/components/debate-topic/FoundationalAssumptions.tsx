@@ -19,7 +19,7 @@ export default function FoundationalAssumptions({ assumptions, keyInsight }: Pro
     <div className="mb-8">
       <h2 className="text-xl font-bold mb-1">
         5.{' '}
-        <Link href="/algorithms/assumptions" className="text-blue-600 hover:underline">
+        <Link href="/algorithms/assumptions" className="text-blue-700 hover:underline">
           Foundational Assumptions
         </Link>{' '}
         at Each Position

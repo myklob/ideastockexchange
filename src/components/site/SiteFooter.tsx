@@ -36,7 +36,7 @@ const LINK = 'text-[13px] text-[var(--muted-foreground)] no-underline hover:text
 function FooterLinks({ heading, links }: { heading: string; links: { href: string; label: string }[] }) {
   return (
     <div>
-      <h4 className="m-0 text-sm font-bold text-[var(--foreground)]">{heading}</h4>
+      <h2 className="m-0 text-sm font-bold text-[var(--foreground)]">{heading}</h2>
       <ul className="list-none p-0 mt-3 flex flex-col gap-2">
         {links.map((l) => (
           <li key={l.href}>
@@ -57,7 +57,7 @@ export function SiteFooter() {
     <footer className="border-t border-[var(--border)] mt-16 bg-[var(--background)]">
       <div className="max-w-[var(--container-max)] mx-auto px-4 sm:px-6 py-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <h4 className="m-0 text-sm font-bold text-[var(--foreground)]">Idea Stock Exchange</h4>
+          <p className="m-0 text-sm font-bold text-[var(--foreground)]">Idea Stock Exchange</p>
           <p className="text-[13px] text-[var(--muted-foreground)] mt-2 leading-relaxed">
             Computational Epistemology Platform. Making confidence inspectable.
           </p>

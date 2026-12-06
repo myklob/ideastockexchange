@@ -29,7 +29,7 @@ export default async function CategoryRankingsPage() {
         </div>
       </nav>
 
-      <main className="max-w-[960px] mx-auto px-4 py-8">
+      <div className="max-w-[960px] mx-auto px-4 py-8">
         <h1 className="text-3xl font-bold text-[var(--foreground)] mb-2">
           Best Product by Category
         </h1>
@@ -81,9 +81,9 @@ export default async function CategoryRankingsPage() {
                           <span className="font-medium">{bestProduct.performanceSummary.sameCount}</span> same
                         </span>
                         <span>
-                          <span className="text-red-600 font-medium">{bestProduct.performanceSummary.worseCount}</span> worse
+                          <span className="text-red-700 font-medium">{bestProduct.performanceSummary.worseCount}</span> worse
                         </span>
-                        <span className="text-gray-400">|</span>
+                        <span className="text-gray-500">|</span>
                         <span>Avg Evidence Tier: {bestProduct.performanceSummary.avgEvidenceTier.toFixed(1)}</span>
                       </div>
                     </div>
@@ -108,7 +108,7 @@ export default async function CategoryRankingsPage() {
                             const scoreColor = product.overallScore >= 20 ? 'text-green-600' :
                               product.overallScore >= 0 ? 'text-lime-600' :
                               product.overallScore >= -20 ? 'text-yellow-600' :
-                              'text-red-600'
+                              'text-red-700'
 
                             return (
                               <tr key={product.id} className="border-t border-gray-200">
@@ -132,7 +132,7 @@ export default async function CategoryRankingsPage() {
                                   {' / '}
                                   <span>{product.performanceSummary.sameCount}</span>
                                   {' / '}
-                                  <span className="text-red-600">{product.performanceSummary.worseCount}</span>
+                                  <span className="text-red-700">{product.performanceSummary.worseCount}</span>
                                 </td>
                                 <td className="px-4 py-3 text-right">
                                   {product.performanceSummary.avgEvidenceTier.toFixed(1)}
@@ -149,7 +149,7 @@ export default async function CategoryRankingsPage() {
             })}
           </div>
         )}
-      </main>
+      </div>
     </div>
   )
 }

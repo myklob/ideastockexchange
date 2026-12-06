@@ -61,7 +61,7 @@ export default async function SpectatePage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-4">
+      <div className="mx-auto max-w-7xl px-4 py-4">
         {fighters.length < 2 ? (
           <div className="rounded border border-neutral-800 bg-neutral-900 p-6 text-center text-sm text-neutral-400">
             Need at least two beliefs sharing a topic before the arena can spawn a fight.
@@ -72,7 +72,7 @@ export default async function SpectatePage() {
             groups={groups.map(g => ({ topic: g.topic, slugs: g.units.map(u => u.slug) }))}
           />
         )}
-      </main>
+      </div>
     </div>
   )
 }

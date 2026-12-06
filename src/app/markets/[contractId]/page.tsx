@@ -67,7 +67,7 @@ export default async function MarketDetailPage({ params }: PageProps) {
         : contract.belief?.statement ?? ''
 
   return (
-    <main className="max-w-[960px] mx-auto px-4 py-8 text-[#222]">
+    <div className="max-w-[960px] mx-auto px-4 py-8 text-[#222]">
       <p className="text-right text-sm italic text-gray-600 mb-6">
         <Link href="/" className="text-blue-700 hover:underline">Home</Link>
         {' > '}
@@ -165,7 +165,7 @@ export default async function MarketDetailPage({ params }: PageProps) {
                 <tbody>
                   {openOrders.map(order => (
                     <tr key={order.id} className="text-center">
-                      <td className={`border border-gray-300 px-2 py-1 ${order.side === 'BUY' ? 'text-green-700' : 'text-red-600'}`}>
+                      <td className={`border border-gray-300 px-2 py-1 ${order.side === 'BUY' ? 'text-green-700' : 'text-red-700'}`}>
                         {order.side}
                       </td>
                       <td className="border border-gray-300 px-2 py-1">{order.outcome}</td>
@@ -242,6 +242,6 @@ export default async function MarketDetailPage({ params }: PageProps) {
           up in the next snapshot. Trading never moves the score; the firewall only flows one way.
         </p>
       </div>
-    </main>
+    </div>
   )
 }

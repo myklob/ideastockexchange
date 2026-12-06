@@ -69,7 +69,7 @@ const transmissionRows = [
 
 export default function StrongToWeakPage() {
   return (
-    <main className="max-w-[900px] mx-auto px-4 py-8 text-[#222]">
+    <div className="max-w-[900px] mx-auto px-4 py-8 text-[#222]">
       <Breadcrumb />
 
       {/* ── Title ─────────────────────────────────────────────────── */}
@@ -443,7 +443,7 @@ export default function StrongToWeakPage() {
 
       <div className="bg-gray-50 border border-gray-200 rounded p-4 text-sm mb-4">
         <p className="font-bold mb-2">Database field</p>
-        <pre className="bg-white border border-gray-200 rounded p-2 text-xs overflow-x-auto">
+        <pre tabIndex={0} className="bg-white border border-gray-200 rounded p-2 text-xs overflow-x-auto">
           {`model Belief {
   // ...
   claimStrength Float @default(0.5)
@@ -454,7 +454,7 @@ export default function StrongToWeakPage() {
 
       <div className="bg-gray-50 border border-gray-200 rounded p-4 text-sm mb-4">
         <p className="font-bold mb-2">Core scoring function</p>
-        <pre className="bg-white border border-gray-200 rounded p-2 text-xs overflow-x-auto">
+        <pre tabIndex={0} className="bg-white border border-gray-200 rounded p-2 text-xs overflow-x-auto">
           {`import { applyStrengthPenalty } from '@/core/scoring/claim-strength'
 
 // Apply burden-of-proof scaler
@@ -465,7 +465,7 @@ const adjustedScore = applyStrengthPenalty(rawScore, claimStrength)
 
       <div className="bg-gray-50 border border-gray-200 rounded p-4 text-sm">
         <p className="font-bold mb-2">Linkage strength transmission</p>
-        <pre className="bg-white border border-gray-200 rounded p-2 text-xs overflow-x-auto">
+        <pre tabIndex={0} className="bg-white border border-gray-200 rounded p-2 text-xs overflow-x-auto">
           {`import { strengthLinkageTransmission } from '@/core/scoring/claim-strength'
 
 // Does evidence for a weak claim (s=0.2) support a strong claim (s=0.8)?
@@ -512,6 +512,6 @@ const linkage = strengthLinkageTransmission(0.2, 0.8)
           </li>
         </ul>
       </div>
-    </main>
+    </div>
   )
 }

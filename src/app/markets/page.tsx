@@ -54,7 +54,7 @@ export default async function MarketsIndexPage() {
   }
 
   return (
-    <main className="max-w-[960px] mx-auto px-4 py-8 text-[#222]">
+    <div className="max-w-[960px] mx-auto px-4 py-8 text-[#222]">
       <p className="text-right text-sm italic text-gray-600 mb-6">
         <Link href="/" className="text-blue-700 hover:underline">Home</Link>
         {' > '}
@@ -129,7 +129,7 @@ export default async function MarketsIndexPage() {
                             {' '}Engine forecast:{' '}
                             <span className="font-mono">{(forecastYes * 100).toFixed(0)}%</span>
                             {divergence !== null && Math.abs(divergence) >= 0.05 && (
-                              <span className={divergence > 0 ? 'text-red-600' : 'text-green-700'}>
+                              <span className={divergence > 0 ? 'text-red-700' : 'text-green-700'}>
                                 {' '}(divergence {divergence > 0 ? '+' : ''}
                                 {(divergence * 100).toFixed(0)}pts — the arbitrage lives here)
                               </span>
@@ -143,7 +143,7 @@ export default async function MarketsIndexPage() {
                   <div className="flex-shrink-0 text-right min-w-[120px]">
                     <div className="text-2xl font-bold text-green-700 leading-none">{yesPct}&cent;</div>
                     <div className="text-xs text-gray-500 mb-2">YES price</div>
-                    <div className="text-sm text-red-600">{noPct}&cent; NO</div>
+                    <div className="text-sm text-red-700">{noPct}&cent; NO</div>
                   </div>
                 </div>
 
@@ -162,6 +162,6 @@ export default async function MarketsIndexPage() {
           <code className="text-xs">/api/v1/oracle/snapshot</code>.
         </p>
       </div>
-    </main>
+    </div>
   )
 }

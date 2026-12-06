@@ -87,7 +87,7 @@ export default async function ProductReviewPage({ params }: ProductReviewPagePro
         </div>
       </nav>
 
-      <main className="max-w-[960px] mx-auto px-4 py-8 leading-7 text-[#333]">
+      <div className="max-w-[960px] mx-auto px-4 py-8 leading-7 text-[#333]">
         {/* Header: scoped title, net belief score, category, price segment */}
         <ProductScoreHeader
           productName={review.productName}
@@ -209,7 +209,7 @@ export default async function ProductReviewPage({ params }: ProductReviewPagePro
             </a>
           </p>
         </div>
-      </main>
+      </div>
     </div>
   )
 }

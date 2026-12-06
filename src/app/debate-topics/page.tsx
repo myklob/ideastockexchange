@@ -75,7 +75,7 @@ export default async function DebateTopicsListPage() {
                     {topic.categoryPath.join(' › ')}
                   </p>
                 )}
-                <p className="text-xs text-gray-400">
+                <p className="text-xs text-gray-500">
                   Added {new Date(topic.createdAt).toLocaleDateString()}
                 </p>
               </Link>
