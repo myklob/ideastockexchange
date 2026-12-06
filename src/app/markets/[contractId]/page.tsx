@@ -18,10 +18,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     where: { id: contractId },
     include: { belief: { select: { statement: true } } },
   })
-  if (!contract) return { title: 'Market not found' }
-  return {
-    title: `${contract.belief?.statement ?? contract.contractType} — Market — Idea Stock Exchange`,
-  }
+  if (!contract) return { title: 'Market not found — Idea Stock Exchange' }
+  const statement = contract.belief?.statement ?? ''
+  const question =
+    contract.contractType === 'PLATFORM_FAILURE'
+      ? `Will the snapshot job miss the ${contract.resolutionEpoch} epoch?`
+      : contract.contractType === 'ALGORITHM_DELTA'
+        ? `Will an algorithm change ${contract.direction === 'ABOVE' ? 'raise' : 'lower'} the score of "${statement}" in ${contract.resolutionEpoch}?`
+        : `${statement}: ${contract.direction === 'ABOVE' ? 'above' : 'below'} ${(contract.thresholdValue * 100).toFixed(0)}% at ${contract.resolutionEpoch}?`
+  return { title: `${question} — Market — Idea Stock Exchange` }
 }
 
 export default async function MarketDetailPage({ params }: PageProps) {

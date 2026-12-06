@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getDebateTopic } from '@/features/debate-topics/db';
@@ -19,6 +20,13 @@ export const dynamic = 'force-dynamic';
 
 interface Props {
   params: Promise<{ slug: string }>;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params
+  const topic = await getDebateTopic(slug)
+  if (!topic) return { title: 'Topic not found — Idea Stock Exchange' }
+  return { title: `${topic.title} — Debate Topic — Idea Stock Exchange`, description: topic.definition ?? undefined }
 }
 
 export default async function DebateTopicPage({ params }: Props) {

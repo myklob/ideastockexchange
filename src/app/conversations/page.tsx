@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { prisma } from '@/lib/prisma'
 import { CONVERSATION_FIREWALL_LINE } from '@/lib/conversations/contract'
@@ -19,6 +20,11 @@ const STATUS_STYLES: Record<string, string> = {
  * imports arrive via POST /api/v1/conversations, review moves via
  * POST /api/v1/conversations/[id]/integrate.
  */
+export const metadata: Metadata = {
+  title: 'Conversations — Idea Stock Exchange',
+  description: 'Chatroom and forum threads plugged into the permanent belief pages they argue about.',
+}
+
 export default async function ConversationsPage() {
   const threads = await prisma.conversationThread.findMany({
     include: {

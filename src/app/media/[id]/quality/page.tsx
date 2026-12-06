@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { fetchMediaById, getMediaTypeLabel, getMediaTypeEmoji } from '@/features/media/fetch-media'
@@ -10,6 +11,17 @@ function scoreColor(score: number): string {
 
 interface MediaQualityPageProps {
   params: Promise<{ id: string }>
+}
+
+export async function generateMetadata({ params }: MediaQualityPageProps): Promise<Metadata> {
+  const { id } = await params
+  const mediaId = parseInt(id, 10)
+  const media = isNaN(mediaId) ? null : await fetchMediaById(mediaId)
+  if (!media) return { title: 'Media not found — Idea Stock Exchange' }
+  return {
+    title: `Quality: ${media.title} — Idea Stock Exchange`,
+    description: `How "${media.title}" is rated on quality, separately from whether its claims hold up.`,
+  }
 }
 
 export default async function MediaQualityPage({ params }: MediaQualityPageProps) {

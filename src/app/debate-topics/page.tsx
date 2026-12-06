@@ -1,7 +1,13 @@
+import type { Metadata } from 'next'
 import Link from 'next/link';
 import { listDebateTopics } from '@/features/debate-topics/db';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: 'Debate Topics — Idea Stock Exchange',
+  description: 'One structured page per debate topic: the spectrum of positions, assumptions, evidence and criteria.',
+}
 
 export default async function DebateTopicsListPage() {
   const topics = await listDebateTopics();

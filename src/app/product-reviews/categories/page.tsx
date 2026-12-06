@@ -1,9 +1,15 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { fetchAllProductReviewsFull } from '@/features/product-reviews/data/fetch-product-reviews'
 import { rankProductsInCategory } from '@/core/scoring/product-review-scoring'
 
 
 export const dynamic = 'force-dynamic'
+export const metadata: Metadata = {
+  title: 'Best Product by Category — Idea Stock Exchange',
+  description: 'Products ranked within each category by the arguments and evidence behind them.',
+}
+
 export default async function CategoryRankingsPage() {
   const reviews = await fetchAllProductReviewsFull()
   const rankings = rankProductsInCategory(reviews)
