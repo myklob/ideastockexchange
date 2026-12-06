@@ -19,9 +19,9 @@ There are two questions a vote can answer, and they are stored apart so that one
 | Thumbs labelled | Where you see them | What the vote says | How it is stored |
 |---|---|---|---|
 | Agree / Disagree, or **True:** on a row | the heading line of every claim page, and beside every row's claim | this claim is true, or it is not | `on` left empty |
-| **Relevant:** yes / no | under a row, on the page the row is filed on | this reason bears on this page, or it does not. A vote on the argument as an argument, not on whether its claim is true | `on` set to the page the row sits on |
+| **Relevant:** yes / no | under a reason, finding, prediction or work, on the page it is filed under; beside each belief on a work's page; and on the heading of the row's linkage page, as "Is it relevant to that conclusion?" | this claim is relevant to the page it is filed under, or it is not (on a work's page, the work is relevant to the belief on that row). A vote on the argument as an argument, not on whether its claim is true. The hover says "this page" when that page is the one being read and names it otherwise | `on` set to the page the claim is filed under (on a work's page, the belief on that row) |
 
-A third pair, **Matters here:** yes / no, appears on a row that has its own importance page. It is the first kind of vote, cast on that importance page's claim (`edge_vote_links`, [`render_site.py:1949`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/render_site.py)). In the current build it shows on 4 pages; "Relevant" shows on 414.
+A third pair, **Matters here:** yes / no, appears on a row that has its own importance page. It is the first kind of vote, cast on that importance page's claim (`edge_vote_links`, [`render_site.py:1949`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/render_site.py)). In the December 2026 build it shows on 4 pages; "Relevant" shows on 788, 361 of them work pages.
 
 Where this lives: `vote_links`, `relevance_links` and `edge_vote_links` ([`render_site.py:1908`, `:1928`, `:1949`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/render_site.py)); the `on` field in [`.github/ISSUE_TEMPLATE/vote.yml`](https://github.com/myklob/ideastockexchange/blob/master/.github/ISSUE_TEMPLATE/vote.yml).
 

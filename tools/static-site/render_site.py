@@ -1749,7 +1749,7 @@ def render_media(c, pid):
         o.append(f'<table class="scored"><thead><tr>{rk}<th>Belief the work backs</th><th>Bears</th><th>Centrality</th><th>Belief&apos;s truth</th><th>Carried truth</th></tr></thead><tbody>')
         for (u, side, d, cen, ct, w), r in zip(rows, ranks):
             num = '' if tied else f'<td class="rk">{r}</td>'
-            o.append(f'<tr>{num}<td class="t">{H.a(u, c.standalone(u))}{relevance_links(c, pid, u)}</td>'
+            o.append(f'<tr>{num}<td class="t">{H.a(u, c.standalone(u))}{relevance_links(c, pid, u, who='this work')}</td>'
                      f'<td class="{"ag" if side == "supports" else "di"}">{side}</td><td>{H.num(cen, d.get("link"))}</td><td>{H.num(c.truth(u), u)}</td><td class="sc">{sf(ct)}</td></tr>')
         o.append('</tbody></table>')
         acc = work_accuracy(c, pid)
@@ -2168,17 +2168,18 @@ def vote_links(c, pid, words=('Agree', 'Disagree'), lead=None, detail=False,
     return ''.join(out)
 
 
-def relevance_links(c, x, y, lead='Relevant:', detail=False, here=None):
+def relevance_links(c, x, y, lead='Relevant:', detail=False, here=None, who='it'):
     """Thumbs up and down on whether the claim `x` is relevant to the page `y`: one vote per person on the pair,
     kept apart from votes on whether `x` is true. The same pair, with the same counts, is on every row that files
     `x` under `y`, on the heading of the linkage page that argues it and on the work's page when `x` is a work.
     The hover text says "this page" only when `y` is the page being read (`here`) and names `y` otherwise: a
     finding in a belief's ledger can be filed under one of its reasons, and a linkage page's heading asks about
-    the conclusion it names."""
+    the conclusion it names. `who` is what the hover calls `x`: a work's page passes "this work", because there
+    the row's text is the belief and "it" would read as the belief."""
     kx, ky = c.key[x], c.key[y]; n = getattr(c, 'relevance', {}).get((kx, ky)) or {'agree': 0, 'disagree': 0}
     to = 'this page' if y == here else f'“{clip(strip_period(c.standalone(y)), 70)}”'
     out = ['<span class="votes rel">' + (f'<span class="vl">{esc(lead)}</span> ' if lead else '')]
-    for v, w, t in (('agree', 'yes', f'Yes, it is relevant to {to}'), ('disagree', 'no', f'No, it is not relevant to {to}')):
+    for v, w, t in (('agree', 'yes', f'Yes, {who} is relevant to {to}'), ('disagree', 'no', f'No, {who} is not relevant to {to}')):
         out.append(thumb(vote_url(kx, v, ky, c.standalone(x), c.standalone(y)), v, w, t, n[v]) + ' ')
     if detail and n['agree'] + n['disagree']:
         out.append(f'<a class="vn" href="{esc(votes_search(kx))}" rel="nofollow">who voted</a>')
@@ -4954,10 +4955,15 @@ def render_user(c, login, title):
         o.append('</tbody></table></section>')
     votes = c.voted.get(login, [])
     if votes:
-        o.append(f'<section><h2><span>Votes cast</span></h2><table class="plain"><thead><tr><th>Claim</th><th>Vote</th><th>On</th></tr></thead><tbody>')
+        o.append(f'<section><h2><span>Votes cast</span></h2><table class="plain"><thead><tr><th>Claim</th><th>Vote</th><th>Date</th></tr></thead><tbody>')
         for v in sorted(votes, key=lambda v: v.get('date', ''), reverse=True):
             k = v.get('key'); claim = f'<a href="../p/{c.href(c.tabs[k])}">{esc(c.standalone(c.tabs[k]))}</a>' if k in getattr(c, 'tabs', {}) else esc(k or '')
-            what = esc(v.get('vote', '')) + (' that it bears on the page above' if v.get('on') else '')
+            on = v.get('on')
+            if on:
+                to = (f'<a href="../p/{c.href(c.tabs[on])}">“{esc(clip(strip_period(c.standalone(c.tabs[on])), 70))}”</a>'
+                      if on in getattr(c, 'tabs', {}) else f'“{esc(on)}”')
+                what = f'{"relevant" if v.get("vote") == "agree" else "not relevant"} to {to}'
+            else: what = esc(v.get('vote', ''))
             o.append(f'<tr><td class="t">{claim}</td><td class="u">{what}</td><td class="u">{esc(v.get("date", ""))}</td></tr>')
         o.append('</tbody></table></section>')
     if not (began or rows or votes or login == c.maintainer):

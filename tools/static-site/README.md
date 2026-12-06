@@ -435,10 +435,12 @@ A vote never moves a score. `render_site.py` reads `votes.csv` when it is presen
 `sync_content.py` does not check it) and shows a vote as a thumb up and a thumb down, each with its count, zero
 included. The heading line carries them after the labelled score badge ("Truth score 0.50"), with a "who voted"
 link to the issues that recorded them, and every row that is a page (a reason, a finding, a prediction, a
-criterion, a cost, an interest, a law, a person) carries its own pair. A reason or finding also carries "Relevant:"
-thumbs, a vote on the argument as an argument rather than on its claim: it is stored as a vote on the claim
-with `on` set to the page the row sits on, counted apart from the votes on whether the claim is true, and the
-linkage page for that row (when there is one) takes the same vote on its heading with the same counts. A row with
+criterion, a cost, an interest, a law, a person) carries its own pair. A reason, finding, prediction or work also
+carries "Relevant:" thumbs, a vote on the argument as an argument rather than on its claim: it is stored as a vote on
+the claim with `on` set to the page the row sits on, counted apart from the votes on whether the claim is true, and
+the linkage page for that row (when there is one) takes the same vote on its heading with the same counts. A work's
+page carries the pair beside each belief the work carries, as a vote on whether the work is relevant to it. The
+hover says "this page" when the vote is about the page being read and names the page otherwise. A row with
 an importance page also carries "Matters here:" thumbs, a vote on that page; a row with either labels its first
 pair "True:". A thumb opens `vote.yml` prefilled, under a title that repeats the thumb and names the claim in words
 (`vote_title`, mirrored in `contribute.js`); the form says at its top that nothing needs filling in. Keep every

@@ -1320,7 +1320,7 @@ class TestTheHomePageIsAWayInAndNotADump(unittest.TestCase):
             if 'class="votes rel"' not in sec: continue
             # each row asks whether the work is relevant to the belief on that row, which is not the page being read
             self.assertIn('<span class="vl">Relevant:</span>', sec)
-            self.assertIn('title="Yes, it is relevant to “', sec)
+            self.assertIn('title="Yes, this work is relevant to “', sec, f'{self.corpus.key[p]}: the hover does not say the work is what is relevant')
             self.assertNotIn('relevant to this page', sec, f'{self.corpus.key[p]}: a vote about a belief says this page')
             seen += 1
         self.assertGreater(seen, 0, 'no work page lists a belief it carries, so its vote was not checked')
@@ -2909,6 +2909,11 @@ class TestEveryContributorHasAPage(unittest.TestCase):
         self.assertIn('What @ann added', self.read(out, 'u/ann.html'))
         self.assertNotIn('Rows added', self.read(out, 'u/ann.html') + people, 'a reader adds a reason or a finding, not a row')
         self.assertIn('Votes cast', self.read(out, 'u/u1.html'))
+        # u4 voted on whether r1 is relevant to a, agree and then disagree: the page names a, which the vote is about
+        u4 = self.read(out, 'u/u4.html')
+        self.assertIn('not relevant to <a href="../p/a.html">“Cities should plant more trees”</a>', u4)
+        self.assertNotIn('page above', u4)
+        self.assertRegex(u4, r'<th\b[^>]*>Vote</th><th\b[^>]*>Date</th>')
         self.assertEqual(self.v.broken_v, [], 'a contributor link points at a page that was not written')
 
     def test_the_list_counts_up_and_down_votes_apart(self):
