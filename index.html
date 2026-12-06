@@ -31,6 +31,8 @@
       }
       a { color: var(--accent); text-decoration: none; }
       a:hover { text-decoration: underline; }
+      p a, li a, td a, .callout a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 2px; }
+      p a:hover, li a:hover, td a:hover, .callout a:hover { text-decoration-color: var(--accent); }
       .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
       header.hero {
         padding: 72px 0 56px;
@@ -239,6 +241,7 @@
         <p class="deck">Alongside them: <a href="beliefs/method.html">the method</a>, every rule on one page including twelve things the tool cannot do &middot; and the data behind all of it as <a href="beliefs/data/ise.json">JSON</a>, <a href="beliefs/data/ise_data.sql">SQL</a> and a loaded <a href="beliefs/data/ise.sqlite">SQLite database</a>.</p>
       </header>
 
+      <main>
       <section id="pillars">
         <h2>The three pillars</h2>
         <div class="pillars">
@@ -610,6 +613,7 @@
           <li><strong>Everyone:</strong> star the repo. Submit a new belief as a <a href="https://github.com/myklob/ideastockexchange/issues">GitHub issue</a>. Join the discussion in <a href="https://github.com/myklob/ideastockexchange/discussions">GitHub Discussions</a>.</li>
         </ul>
       </section>
+      </main>
 
       <footer>
         <p>This project is maintained by Mike Laub.</p>
