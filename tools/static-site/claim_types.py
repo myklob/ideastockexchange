@@ -795,12 +795,12 @@ def example_data(link):
     mis = []
     for r, belongs, qid, why, (filed_as, page) in EXAMPLE['elsewhere']:
         ask = next(q.ask for q in BY_ID[belongs]['truth'] if q.id == qid)
-        mis.append(f'{link(r)} {why} It answers the {BY_ID[belongs]["name"].lower()} question &ldquo;{_e(ask)}&rdquo; It stays on this '
+        mis.append(f'{link(r)}. {why} It answers the {BY_ID[belongs]["name"].lower()} question &ldquo;{_e(ask)}&rdquo; It stays on this '
                    'page, as every row does, and its linkage page argues that it bears on whether to ban, not on whether a ban works. '
                    f'It is also filed where that question is asked, as {filed_as} on {link(page)}.')
     r, why = EXAMPLE['split']
     beside = [f'{_e(label)}: ' + '; '.join(link(x) for x in rows) for label, rows in EXAMPLE['beside']]
-    return qs, mis, f'{link(r)} {why}', beside
+    return qs, mis, f'{link(r)}. {why}', beside
 
 
 # Said once under the misfiled rows, in the template and on the published page alike.
@@ -827,6 +827,13 @@ THREE = ('Take &ldquo;Barring members of Congress and the president from owning 
 def _e(s):
     """Plain text (a question, a slot, a form) made safe for HTML. The why, settles and says fields are HTML already."""
     return html.escape(s, quote=False)
+
+
+def _bare(t):
+    """A claim's words without their closing period, the way the published page links them (render_site.strip_period,
+    which imports this module, so the rule is repeated here), so the sentence around a link supplies its own."""
+    t = (t or '').strip()
+    return t[:-1] if t.endswith('.') and not (len(t) > 1 and t[-2].isupper()) else t
 
 
 TABLE = '<table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">'
@@ -965,7 +972,7 @@ def template_html(kid, pages=None):
 def example_html(pages, n):
     """The worked example: the causal page the owner pointed at, its rows sorted under the questions."""
     key = EXAMPLE['page']
-    def link(r, words=None): return f'<a href="{SITE}p/{r}.html">{_e(words or pages.get(r) or r)}</a>'
+    def link(r, words=None): return f'<a href="{SITE}p/{r}.html">{_e(words or _bare(pages.get(r) or r))}</a>'
     qs, mis, joined, beside = example_data(link)
     o = [f'<h2 style="font-size: 20px;">{n}. Worked Example: {_e(pages.get(key, key))}</h2>',
          f'<p>A published page of this kind, {link(key)}, with each of its rows sorted under the question it answers. The sorting '

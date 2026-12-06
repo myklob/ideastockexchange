@@ -172,7 +172,7 @@ class TestTheWorkedExample(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.c = RS.Corpus(CONTENT, 'x')
+        cls.c = RS.Corpus(CONTENT, 'x'); cls.c.prov = {'rev': None, 'date': None, 'dirty': False}
 
     def test_every_row_the_example_names_is_a_row_of_the_page(self):
         ex = CT.EXAMPLE
@@ -213,6 +213,18 @@ class TestTheWorkedExample(unittest.TestCase):
             filed = [e for e in c.norm_edges if e['page_id'] == c.tabs[there] and e.get('claim_id') == c.tabs[row]
                      and e['section'] == section and e.get('side') == side]
             self.assertTrue(filed, f'{row}: not filed as {section} {side} on {there}')
+
+    def test_the_example_reads_as_sentences(self):
+        """A linked row's words carry no closing period, so the sentence around the link supplies it: on the published
+        page and in the template alike, no doubled period, no period before a colon, no row run into the next sentence."""
+        ex = CT.EXAMPLE
+        template = CT.template_files(CT.table_texts())[CT.BY_ID[ex['kind']]['template']]
+        for name, h in (('types.html', RS.render_types(self.c, 'x')), ('the causal template', template)):
+            i = h.index('Rows that answer a question this kind does not ask')
+            part = h[h.rindex('<table', 0, i):h.index('Rows beside the questions', i)]
+            self.assertNotRegex(re.sub(r'<[^>]+>', '', part), r'\.\s*[.:]', name)
+            for r in [e[0] for e in ex['elsewhere']] + [ex['split'][0]]:
+                self.assertRegex(part, rf'p/{re.escape(r)}\.html">[^<]*[^.<]</a>\. [A-Z]', f'{name}: {r}')
 
     def test_the_example_page_reads_as_the_kind_it_illustrates(self):
         self.assertEqual(RS.claim_kind(self.c, self.c.tabs[CT.EXAMPLE['page']])[0], CT.EXAMPLE['kind'])
