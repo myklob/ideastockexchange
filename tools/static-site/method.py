@@ -139,7 +139,9 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
     o.append('<p class="form"><span class="lab">Share for</span> (weight for + w × p0) / (weight for + weight against + w), the same starting vote as the truth score</p>')
     o.append('<p class="blurb">On a belief or claim page each reason, finding and prediction prints these factors on the line under it, '
              'ending with what it weighs (a finding&rsquo;s evidence strength is its Strength, 1 + ESIW × ERQ × ERP/100), and the '
-             'weights on each side add up to what the Score&rsquo;s working says that side weighs. '
+             'weights on each side add up to what the Score&rsquo;s working says that side weighs. A claim listed more than once on '
+             'one side counts once, where it weighs most, and its other listings weigh 0, as the truth score counts it once at its '
+             'strongest reading. '
              'Every factor is read from a page or a labelled starting value, as everywhere else on this site, so a reason argued '
              'false weighs almost nothing and a reason a uniqueness page shows repeats another adds almost nothing. What it leaves out '
              'of the truth score&rsquo;s rule is the (2 × Truth − 1) that makes an unargued reason worth 0 and the confidence that '

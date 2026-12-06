@@ -6,7 +6,7 @@ pinned in a dozen files under a dozen names. The older ones stay where they are;
 pinned, and the README's list points at every one of them. A failure here means a change has let a score move for
 a reason that is not an argument or a finding, and that needs a reason, not a fix to the test.
 """
-import math, os, random, shutil, sys, tempfile, unittest
+import math, os, random, re, shutil, sys, tempfile, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -65,11 +65,18 @@ class TestARepeatedClaimCountsOnce(unittest.TestCase):
             for a, b in zip(one, self.belief(rows)): self.assertAlmostEqual(a, b, places=12, msg=f'{rows} weighs more than one listing')
 
     def test_the_repeat_prints_zero_and_says_why(self):
+        """Both rules count the claim once: the truth score at its strongest reading, the Score where it weighs most.
+        A belief page prints the Score's weights, so each repeat there weighs 0 and says why."""
         c = corpus_of(*trees(['argument'] * 3)); b = c.tabs['b']
-        rows = c.stats(b)['rows']['agree']
+        s = c.stats(b); rows = s['rows']['agree']
         self.assertEqual(sum(1 for r in rows if r.get('repeat')), 2)
-        self.assertAlmostEqual(sum(r['score'] for r in rows), c.stats(b)['belief'], places=12, msg='the rows on the page do not add up to its total')
-        self.assertIn('counted once, at its strongest reading', RS.render_belief(c, b))
+        self.assertAlmostEqual(sum(r['score'] for r in rows), s['belief'], places=12, msg='the rows on the page do not add up to its total')
+        self.assertEqual([r['counted'] for r in rows].count(False), 2)
+        self.assertAlmostEqual(sum(RS.counted_weight(r) for r in rows), s['tally']['weight_for'], places=12,
+                               msg='the weights printed under the reasons do not add up to the Score')
+        h = RS.render_belief(c, b)
+        self.assertEqual(len(re.findall(r'Weighs</span>\s*<b\b[^>]*>0\.00</b>', h)), 2, 'a repeat does not print 0')
+        self.assertEqual(h.count('counted once, where it weighs most'), 2, 'a repeat does not say why it weighs 0')
 
     def test_the_conformance_page_for_it_reads_the_strongest_row_only(self):
         data = CF.build_corpus(); got = CF.compute(data)
