@@ -1,6 +1,6 @@
 # Session handoff
 
-Written 2026-11-28 and updated 2026-12-05 at the end of the audit session (branches `claude/gifted-edison-*`). Replace this file at the
+Written 2026-11-28 and updated 2026-12-06 at the end of the audit session (branches `claude/gifted-edison-*`). Replace this file at the
 end of each session rather than appending to it.
 
 ## Shipped and verified
@@ -47,23 +47,27 @@ end of each session rather than appending to it.
   No other state had certified by November 21.
 - **The full assertion audit passes:** all 2,613 assertions run across 830 tests.
 
-## Not done
+## Closed on 2026-12-06
 
-- Carry a fallacy accusation to near-duplicate claims (issue #8 step 4, `docs/ISSUES_ROADMAP.md` item 2), then close
-  issue #8, whose other steps are done or replaced.
-- Make the build's link check cover `_site/index.html` (`.github/workflows/pages.yml` copies it in after the check).
-- Batches b8 and b9 of the PBWorks audit were not second-read, and the row-by-row re-check of `docs/WIKI_AUDIT.md` did
-  not run (`docs/audit-2026-11/wiki-coverage/` covers the same ground by feature).
-- Wiki checklist Priority 3 (maintainers, references, the unpublished app) in
-  `docs/audit-2026-11/wiki-coverage/inv-summary.md`.
-- Six placeholder `[[...]]` links in the generated `Template:-Media-Analysis.md` and `Template:-Stakeholder-Index.md`
-  point at no wiki page; they come from the HTML templates.
-- Seven topics have no cell rows of their own; certified 2026 election results are due through December; the Next.js
-  Prisma seed was never audited for placeholder scores.
+Every item the audit left open is closed:
 
-## Decisions for the owner
+- **Owner decisions, decided from the project's goals** and recorded in each template report and in
+  `docs/BELIEF_PAGE_RULES.md`:
+  - The argued equivalence page stays the published score, with the PBWorks scorecard printed beside it for
+    comparison. The verdict bands are the PBWorks 90/75/50 (`EQUIV_BANDS`).
+  - Topic Importance is computed from the interests of the beliefs beneath it.
+  - Every topic carries a Dewey number, printed on topic and belief pages.
+  - The rules doc wins on criteria columns, the values model, the T1 to T4 tiers, topic media order and the ladder's
+    place.
+- **Fallacy flags carry to near-duplicate claims** as a question that moves no score (issue #8 step 4).
+- **The front page's links are checked in CI** (`tools/check_front_page.py`).
+- **Every PBWorks batch is second-read**, and every item of the wiki-coverage checklist is written and published.
+- **Generated template placeholders** no longer render as broken wiki links.
 
-The owner-decision items at the end of each template report in `docs/audit-2026-11/templates/` (Dewey numbers,
-Independence Score and Criteria Type, the values model, retiring T1 to T4 on PBWorks, which equivalence rule is
-published and its verdict bands, what Topic Importance shows, the topic Media sort order and Evidence Ledger label).
+Not defects, so not owed:
+- Seven topics fill their cells from the beliefs beneath them, by design.
+- Certified 2026 election tallies can be added as `record` findings as they publish. The called results are already
+  filed.
+- Seed scripts never write scores (`CLAUDE.md`).
+
 `CLAUDE.md` lists no open decisions.

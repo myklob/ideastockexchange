@@ -102,7 +102,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
     o.append('</tbody></table>')
     o.append('<p class="tot">The sixteen ranked rows are the wiki’s own table with its weights and its order. Two readings an auditor should have: the wiki gives one band, 0.85 to 0.80, for randomised trials and meta-analyses together, split here in the order it lists them; and the wiki has no row for a primary official record, so one was added and marked, because calling a Supreme Court holding a historical trend would be wrong. Classify what the sentence on the page asserts, not the instrument that produced it: “58 percent told a pollster X” is a published statistic, while “Americans believe X” inferred from the same poll is survey evidence and much weaker.</p>')
     o.append('<p class="form" id="evs"><span class="lab">EVS, shown and read by no score</span> the sum over a page&rsquo;s findings of ESIW × Link × ERQ × ERP/100</p>')
-    o.append('<p class="blurb">Every Evidence Ledger also prints the wiki&rsquo;s Evidence Verification Score, in the EVS column and as a total under the table. It is the wiki&rsquo;s own unbounded sum, with the row&rsquo;s linkage reading standing in for the wiki&rsquo;s relevance factor. It is shown for comparison and nothing reads it: no truth score, confidence or ranking on this site uses it. Unbounded is the point of showing it, because it tells apart a page resting on a body of replicated work (an EVS of 30) from one resting on a single uncorroborated claim (0.4), which a score capped between 0 and 1 cannot show. It is also why it is not used: an unbounded sum grows with every finding listed, and a score that grows with listing is the padding this site exists to stop.</p></section>')
+    o.append('<p class="blurb">Every Evidence Ledger also prints the wiki&rsquo;s Evidence Verification Score, at the end of each finding&rsquo;s line and as a total under the table. It is the wiki&rsquo;s own unbounded sum, with the row&rsquo;s linkage reading standing in for the wiki&rsquo;s relevance factor. It is shown for comparison and nothing reads it: no truth score, confidence or ranking on this site uses it. Unbounded is the point of showing it, because it tells apart a page resting on a body of replicated work (an EVS of 30) from one resting on a single uncorroborated claim (0.4), which a score capped between 0 and 1 cannot show. It is also why it is not used: an unbounded sum grows with every finding listed, and a score that grows with listing is the padding this site exists to stop.</p></section>')
 
     # ---------------------------------------------------------------- the owner's starting rule, shown beside the truth score
     shares = [c.stats(b)['tally']['share'] for b in c.beliefs if c.stats(b)['tally']['share'] is not None]
@@ -172,7 +172,9 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
              'nothing argued on it. It says whether what is at stake deserves weight, not how much is at stake: size is what the costs and '
              f'benefits carry. In this build, {listed} of the {len(imps)} beliefs list an interest, and on {worked} of them the leading '
              'interest has been argued. A claim used as a reason has no importance of its own: its importance and its linkage belong to each '
-             'page it is used on, and are printed beside that page.</p></section>')
+             'page it is used on, and are printed beside that page. A topic&rsquo;s importance, on its page&rsquo;s metrics line, is the '
+             'highest of these among the beliefs filed directly under the topic, grey while the interest behind it has nothing argued and '
+             'blank when none of those beliefs lists an interest; no other number reads it.</p></section>')
 
     # ---------------------------------------------------------------- a recorded outcome, shown beside the truth score
     readings = [c.stats(b).get('outcome') for b in c.beliefs]

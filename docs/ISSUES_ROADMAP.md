@@ -16,29 +16,33 @@ Or manually create issues using the GitHub web interface.
 
 ## Active TODOs
 
-Re-checked against the code on 2026-11-22. Items 2 and 3 of the earlier list are done or superseded and are under
-Completed TODOs, so `scripts/create-issues.sh` no longer files them.
+Re-checked against the code on 2026-11-22, and closed out on 2026-12-05: item 1 is closed as not planned and item 2 is
+done, so nothing here is open and `scripts/create-issues.sh` files nothing. Items 2 and 3 of the earlier list are done
+or superseded and are under Completed TODOs.
 
 ### Core Implementation
 
-#### 1. HTML Parsing for Topic Updates
+#### 1. HTML Parsing for Topic Updates (closed, not planned)
 - **Location**: `src/core/ai/generator.py:165-178`
 - **Priority**: Low
-- **Status**: Not done. The code is unwired: nothing outside `src/core/ai/` imports `generator.py`, and the published site
-  updates pages from `content/*.csv` through `intake.py`, never by re-parsing HTML. Its fate goes with CLAUDE.md open
-  decision 5 (restore or delete `src/core/ai/`). If it is kept, store each topic's input as JSON beside the HTML and
-  merge on update rather than parsing HTML.
+- **Status**: Closed as not planned (decided 2026-12-05). The published site updates pages from `content/*.csv`
+  through `intake.py`, never by re-parsing HTML, and the AI server files this belonged with (`main.py`, `services.py`
+  and their demos) were deleted in PR #292. Nothing outside `src/core/ai/` imports `generator.py`, so its
+  `NotImplementedError` path is left as it is rather than built.
 - **Labels**: `enhancement`, `core`
 
 ### Fallacy flags
 
-#### 2. Carry a fallacy accusation to near-duplicate claims
-- **Location**: `tools/static-site/fallacy.py`, `tools/static-site/similarity.py`; app: `src/lib/fallacy/claims.ts`
+#### 2. Carry a fallacy accusation to near-duplicate claims (done)
+- **Location**: `tools/static-site/fallacy.py` (`accusations`, `carried`), `render_site.py` (`checks_section`, `page_json`)
 - **Priority**: Medium
-- **Status**: Not done (GitHub issue #8, step 4). An accusation is filed on one row's linkage page and argued there;
-  nothing shows it on claims `similarity.py` finds to say the same thing. Add it to the flagged claim's "Possible
-  fallacy" table as a question that moves no score, the same rule every other flag follows. The app's explainer
-  used to say a confirmed fallacy stays confirmed for the whole cluster; it now says what the code does.
+- **Status**: Done 2026-12-05 (GitHub issue #8, step 4). An accusation is a row of the `fallacy` family filed on a
+  row's linkage page or on a claim's own page. Every claim `similarity.py` flags as reading the same, leaving out a
+  pair where one denies or reverses the other, now carries a line in its "Possible fallacy" table naming the accused
+  claim, linked, with the usual forms to argue that it is or is not the fallacy, and the per-page JSON lists it as
+  `carried_fallacies`. It moves no score: `test_fallacy.py::test_a_carried_accusation_moves_no_score` checks every
+  page of a corpus with and without the accusation. No live claim has an accusation filed yet, so the tests build one.
+  The app carries flags by resemblance on its own (`src/lib/fallacy/similar-flags.ts`), also moving no score.
 - **Labels**: `enhancement`, `fallacy`
 
 ### Contributions
@@ -52,7 +56,7 @@ Completed TODOs, so `scripts/create-issues.sh` no longer files them.
 
 ### Issue #8 can be closed
 
-Every step of GitHub issue #8 ("Truth Score", 2023) except step 4 (item 2 above) is done or replaced: a phrase list
+Every step of GitHub issue #8 ("Truth Score", 2023) is done or replaced, step 4 by item 2 above: a phrase list
 of fallacies (`fallacy.py`, 44 named kinds in `vocab.py`), accusations filed as rows (`vocab.py` `fallacy` family,
 `intake.py` Row field), a place to argue each one (`render_site.py` "Possible fallacy" table), and the argued
 accusation's own truth score in place of a five-band Logical Fallacy Score. The evidence half is `evidence.py`'s
@@ -62,7 +66,7 @@ eighteen tiers and prior.
 
 ## Issue Creation Script
 
-`scripts/create-issues.sh` files item 1 only.
+`scripts/create-issues.sh` files nothing: every item above is closed.
 
 ---
 

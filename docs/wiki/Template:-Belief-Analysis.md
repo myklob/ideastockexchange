@@ -60,10 +60,11 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >
 > CANONICAL SECTION ORDER:
 >   Breadcrumb (Home › Topics › Category › This Belief)
->   Header (Belief / invitation block / metadata: Topic > Subcategory · Position on
->       the topic axis (typed, not scored) · Used on: the page this belief is a row
->       on). The heading line's single truth score is the only number above the
->       arguments.
+>   Header (Belief / invitation block / metadata: Topic > Subcategory · Dewey N,
+>       only when the topic's dewey column is typed · Position on the topic axis
+>       (typed, not scored) · Used on: the page this belief is a row on). The
+>       heading line's single truth score is the only number above the arguments.
+>       No "Sections:" jump list (Rule 2).
 >   1.  Argument Trees (scored two-sided table: Argument / Score / Confidence /
 >       Linkage / Importance / Uniqueness / Impact, spelled out, no abbreviations;
 >       Pro+Con totals, Net Belief Score line). A row contributes
@@ -128,11 +129,12 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   10. General to Specific Belief Mapping (Upstream / Downstream, each
 >       Support+Score / Oppose+Score)
 >   11. Similar Beliefs (More Extreme+Equiv / More Moderate+Equiv, scored by
->       equivalency; near-100% paraphrases go in prose as merge candidates,
->       not in the table)
+>       equivalency; paraphrases scoring 0.90 or more go in prose as merge
+>       candidates, not in the table)
 >   11a. Ways of Saying the Same Thing (built site; Wording / Characters /
 >       Equiv / Verdict; the shortest wording whose equivalence holds stands in
->       where space is short)
+>       where space is short; every verdict reads the four bands 0.90 / 0.75 /
+>       0.50: merge candidate, merge with a note, overlapping, distinct)
 >   11b. Where This Belief Is Used (what-links-here; the static site calls it
 >       Where This Page Is Used)
 >   11c. Score History (software only; the accumulation ledger)
@@ -178,7 +180,7 @@ The truth score on the heading line is the only number above the arguments; what
 
 If you disagree, this page has a column for you. [ASK: name one specific slot a newcomer can fill in five minutes: an empty con row, a missing counterexample, an unproposed criterion. Never "what do you think?"]
 
-Topic: [Category] > [Subcategory] · Position on the topic axis (typed, not scored): [-100 to +100] · Used on: [The page this belief is a row on]
+Topic: [Category] > [Subcategory] · Dewey [Dewey_Number, only when the topic has one typed; leave the item out otherwise] · Position on the topic axis (typed, not scored): [-100 to +100] · Used on: [The page this belief is a row on]
 
 # 🔍 Argument Trees (`/algorithms/reason-rank`)
 
@@ -481,7 +483,7 @@ Each work has its own page where its quality and its influence are argued separa
 
 # 🔄 Similar Beliefs (`/algorithms/combine-similar-beliefs`)
 
-Equiv is the truth score of an equivalence page: how close each version sits to this belief, and rows rank by it. A version with no equivalence page gets no number: its Equiv cell says not argued yet. High-equivalency pairs are merge candidates; see combining similar beliefs (`/algorithms/combine-similar-beliefs`). Same-strength paraphrases (equivalency near 100%) go here in prose, not in the table: equivalent phrasings of this belief include [Phrasing 1] and [Phrasing 2], all merge candidates.
+Equiv is the truth score of an equivalence page: how close each version sits to this belief, and rows rank by it. A version with no equivalence page gets no number: its Equiv cell says not argued yet. High-equivalency pairs are merge candidates; see combining similar beliefs (`/algorithms/combine-similar-beliefs`). Same-strength paraphrases (equivalency 0.90 or more) go here in prose, not in the table: equivalent phrasings of this belief include [Phrasing 1] and [Phrasing 2], all merge candidates.
 
 | More Extreme Versions | Equiv | More Moderate Versions | Equiv |
 |---|---|---|---|
@@ -496,7 +498,7 @@ Equiv is the truth score of an equivalence page: how close each version sits to 
 
 | Wording | Characters | Equiv | Verdict |
 |---|---|---|---|
-| [A wording of this claim, linked to its own page] | [N] |   | [Same claim: may stand in for this page / Overlapping claim: keep both, name the difference / Distinct claim] |
+| [A wording of this claim, linked to its own page] | [N] |   | [Merge candidate: the arguments should live on one page (0.90 or more; its wording may stand in for this page) / Merge with a note naming the difference (0.75 to 0.90) / Overlapping: keep both pages and name the difference on each (0.50 to 0.75) / Distinct claims: keep both and cross-link (below 0.50)] |
 
 Equiv is the truth score of the equivalence page that says the wording makes the same claim as this one. The shortest wording whose equivalence scores at least 0.90 stands in for this page where space is short.
 

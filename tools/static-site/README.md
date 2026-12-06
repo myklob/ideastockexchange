@@ -68,6 +68,9 @@ finding, and that needs a reason, not a fix to the test.
       is never counted as a vote for the other
     A vote moves nothing                               test_render   test_no_vote_moves_any_score
     A fallacy flag moves nothing                       test_fallacy  test_a_flag_moves_no_score
+    An accusation carried to a near duplicate moves    test_fallacy  test_a_carried_accusation_moves_no_score
+      nothing
+    A topic's importance moves nothing else            test_render   TestTopicImportanceIsComputedNeverTyped
     A claim stands on its own                          test_standalone  test_no_claim_in_the_tables_points_outside_itself
     A computed similarity moves nothing                test_similarity  test_it_changes_no_score
     The second strength rule moves nothing else        test_tally    test_it_moves_no_other_number
