@@ -99,7 +99,7 @@ Why the popularity factors were refused, on the site's own stated reasoning (cod
 
 ### What the published site computes: the row on a belief page
 
-Each belief page has a **Media Resources** section with two tables, **Supporting** and **Weakening**, each work on its own row with columns Work, Type, Bears, Quality, Influence, Importance and Score (code: `media_table` in `render_site.py`):
+Each belief page has a **Media Resources** section with two tables, **Supporting** on the left and **Weakening** on the right (one above the other, Supporting first, in a window narrower than about 1,136 pixels), each work on its own row with one line under it giving its Type (when typed), Bears, Quality, Influence and Importance, with its Score at the end (code: `media_table` in `render_site.py`):
 
 ```
 Score = (2 × Quality - 1) × Bears × Influence × Importance
