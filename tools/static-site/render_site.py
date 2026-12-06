@@ -5156,8 +5156,8 @@ def render_types(c, title):
         kind, how, _ = claim_kind(c, pid)
         kinds.setdefault(kind, []).append(pid)
         ways[(kind, how)] = ways.get((kind, how), 0) + 1
-    def link(pid): return f'<a href="p/{c.href(pid)}">{esc(strip_period(c.standalone(pid)))}</a>'
-    def by_key(key): return link(c.tabs[key]) if key in c.tabs else esc(key)
+    def link(pid, words=None): return f'<a href="p/{c.href(pid)}">{esc(words or strip_period(c.standalone(pid)))}</a>'
+    def by_key(key, words=None): return link(c.tabs[key], words) if key in c.tabs else esc(words or key)
     def kind_a(kid): return f'<a href="#{kid}">{esc(CT.BY_ID[kid]["name"])}</a>'
     def qtable(qs, n0):
         rows = []
@@ -5215,6 +5215,7 @@ def render_types(c, title):
                  + ''.join(f'<tr><td class="t"><strong>{esc(a)}</strong></td><td>{cell}</td></tr>' for a, cell in qs) + '</tbody></table>')
         o.append('<p><strong>Rows that answer a question this kind does not ask.</strong> Each is a question for the row&apos;s linkage '
                  'page, not a verdict:</p><ul>' + ''.join(f'<li>{m}</li>' for m in mis) + '</ul>')
+        o.append(f'<p class="fine">{CT.LINKAGE_NOTE}</p>')
         o.append(f'<p><strong>A row that joins two questions.</strong> {joined}</p>')
         o.append(f'<p><strong>Rows beside the questions.</strong> {CT.BESIDE_LEAD}</p><ul>' + ''.join(f'<li>{b}</li>' for b in beside) + '</ul>')
         placed = {r for rs in ex['answers'].values() for r in rs} | {e[0] for e in ex['elsewhere']} | {ex['split'][0]} | {r for _, rs in ex['beside'] for r in rs}

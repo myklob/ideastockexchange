@@ -7,7 +7,7 @@ barring-members-congress-president,argument,agree,trading-closed-briefing-almost
 barring-members-congress-president,argument,disagree,best-identified-studies-actual,,,argu-best-identified-studies-barring-members,imp-best-identified-studies-barring-members,,,,,,,,,,,,url: https://www.mit.edu/~jhainm/Paper/Eggmueller_CapitolLosses.pdf | checked: 2026-11-08
 barring-members-congress-president,argument,disagree,ban-official-leaves-conflict,,,argu-ban-official-leaves-barring-members,imp-ban-official-leaves-barring-members,,,,,,,,,,,,
 barring-members-congress-president,argument,disagree,forced-divestiture-imposes-real,,,argu-forced-divestiture-imposes-barring-members,imp-forced-divestiture-imposes-barring-members,,,,,,,,,,,,
-barring-members-congress-president,argument,disagree,members-keep-property-rights,,,,imp-members-keep-property-barring-members,,,,,,,,,,,,
+barring-members-congress-president,argument,disagree,members-keep-property-rights,,,argu-members-keep-property-barring-members,imp-members-keep-property-barring-members,,,,,,,,,,,,
 barring-members-congress-president,argument,disagree,congress-will-enforce-ban,,,argu-congress-will-enforce-barring-members,imp-congress-will-enforce-barring-members,uniq-congress-will-enforce-ban-official,,,,,,,,,,,
 barring-members-congress-president,evidence,agree,senators-stock-purchases-beat,,"Ziobrowski, Cheng, Boyd and Ziobrowski, Journal of Financial and Quantitative Analysis (2004)",evid-senators-stock-purchases-barring-members,imp-senators-stock-purchases-barring-members,,,,,,,,,,,,url: https://ideas.repec.org/a/cup/jfinqa/v39y2004i04p661-676_00.html | checked: 2026-11-08
 barring-members-congress-president,evidence,agree,trades-placed-before-legislative,,"Zhou, Li, Michelson and Mollica, Journal of Business Ethics (2025)",evid-trades-placed-before-barring-members,imp-trades-placed-before-barring-members,,,,,,,,,,,,
@@ -13106,3 +13106,15 @@ elon-musk-said-starship,argument,disagree,elon-musk-said-september-2026,,space.c
 starship-upper-stage-has,argument,disagree,ship-42-launched-starship-flight,,cbsnews.com,,,,,,,,,,,,,,url: https://www.cbsnews.com/news/spacex-catch-starship-rocket/ | checked: 2026-11-21 | tag: truth.premise-false
 who-declared-nine-public,argument,disagree,who-s-director-general-determined,,who.int,,,,,,,,,,,,,,url: https://www.who.int/groups/h1n1-ihr-emergency-committee | checked: 2026-11-21 | tag: challenge.misquoted
 officials-financial-holdings-currently,evidence,agree,politicians-personal-wealth-interests,,"Tahoun and van Lent, Review of Finance 23(1), 37-74 (2019)",,,,,,,,,,,,,,url: https://doi.org/10.1093/rof/rfy015 | checked: 2026-12-05
+members-congress-president-barred,component,,barring-members-congress-president,,,,,,,,,,,,,,,,type: Causal | stated: N | lb: Y | tag: meaning.component
+members-congress-president-barred,argument,agree,disclosure-has-failed-check,,,,,,,,,,,,,,,,tag: truth.reason-for
+members-congress-president-barred,argument,agree,trading-closed-briefing-almost,,,,,,,,,,,,,,,,tag: truth.reason-for
+members-congress-president-barred,argument,disagree,members-keep-property-rights,,,,,,,,,,,,,,,,tag: truth.reason-against
+members-congress-president-barred,argument,disagree,qualified-blind-trust-already-removes,,,,,,,,,,,,,,,,tag: truth.reason-against
+members-congress-president-barred,cba,disagree,forced-divestiture-imposes-real,,,,,,,,country-needs-capable-people,,,,,,,,tag: cba.cost
+barring-members-congress-president,downstream,agree,members-congress-president-barred,,,,,,,,,,,,,,,,tag: truth.downstream
+argu-members-keep-property-barring-members,argument,agree,,"If a court struck down a stock ban as an unconstitutional restriction on property, the ban would reduce nothing, so a property-rights objection can bear on whether a ban works.",,,,,,,,,Mechanism,,,,,,tag: link.relevant
+argu-members-keep-property-barring-members,argument,disagree,,"Whether a ban on owning individual stocks restricts officials' property rights bears on whether to adopt the ban, not on whether the ban would reduce the use of public office for private gain.",,,,,,,,,Wrong parent,,,,,,tag: link.irrelevant
+argu-members-keep-property-barring-members,argument,disagree,,A rule can restrict a lawful activity and still do exactly what it claims.,,,,,,,,,True but irrelevant,,,,,,tag: link.irrelevant
+pred-jurisdiction-adopts-holdings-barring-members,argument,disagree,,"If a scandal brings a stock ban together with other ethics reforms and closer press scrutiny, a fall in conflicted votes after the ban cannot be credited to the ban alone.",,,,,,,,,Missing step,,,,,,tag: link.other-explanation
+pred-jurisdiction-adopts-holdings-barring-members,argument,disagree,,"If legislatures where conflicted trading is already falling are the ones that pass stock bans, a before-and-after comparison will credit the bans with a decline that began before them.",,,,,,,,,Missing step,,,,,,tag: link.other-explanation

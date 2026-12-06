@@ -678,16 +678,29 @@ EXAMPLE = dict(
                  'rule-becomes-unremarkable-judicial'],
         'else': ['officials-sell-holdings-schedule', 'mid-career-professionals-savings', 'officeholders-lose-income-currently',
                  'officials-get-one-rule', 'share-incoming-members-whose'],
-        'decide': ['bar-individual-stocks-sector', 'members-congress-barred-owning', 'members-congress-required-place'],
+        'decide': ['members-congress-president-barred', 'bar-individual-stocks-sector', 'members-congress-barred-owning',
+                   'members-congress-required-place'],
     },
-    # What a causal page should not hold, and where each belongs. Each is a question for the row's linkage page, not a
-    # verdict: the reason to disagree there is drafted below, and nothing moves until somebody argues it.
+    # What a causal page should not hold, and where each belongs: (row, kind it belongs to, that kind's question, what it
+    # is, (how it is filed there, the page)). Each stays on the causal page, as every row does; its linkage page there
+    # argues it down, and it is filed again on the page that asks its question.
     elsewhere=[
         ('forced-divestiture-imposes-real', 'policy', 'costs',
-         'A cost of the ban, filed as a reason a ban would not reduce the use of office for private gain.'),
+         'A cost of the ban, filed as a reason a ban would not reduce the use of office for private gain.',
+         ('a cost', 'members-congress-president-barred')),
         ('members-keep-property-rights', 'policy', 'limits',
-         'A right the ban restricts, filed as a reason a ban would not reduce the use of office for private gain.'),
+         'A right the ban restricts, filed as a reason a ban would not reduce the use of office for private gain.',
+         ('a reason to disagree', 'members-congress-president-barred')),
     ],
+    # Questions asked on a row's linkage page rather than by a row of the page: (the row, its linkage page, what is asked).
+    on_linkage={
+        'third': ('jurisdiction-adopts-holdings-ban', 'pred-jurisdiction-adopts-holdings-barring-members',
+                  'whether a scandal that brings a ban brings other reforms with it, so that the comparison would credit the ban '
+                  'for the reform.'),
+        'direction': ('jurisdiction-adopts-holdings-ban', 'pred-jurisdiction-adopts-holdings-barring-members',
+                      'whether the legislatures that pass bans are the ones where conflicted trading was already falling, so that '
+                      'the comparison would credit the ban with a decline that began before it.'),
+    },
     # The page's other sections: who argues it and why, where its findings come from, what else is claimed beside it.
     # None of them answers whether the claim is true, and the scorer reads none of them.
     beside=[
@@ -701,15 +714,12 @@ EXAMPLE = dict(
     ],
     # Open on that page: a question with no row, and a sentence that says what a first row would have to claim.
     open={
-        'together': 'No finding compares conflicted votes or trading profits where a holdings ban applies with where it does not.',
-        'third': 'Nothing yet asks whether a third thing, such as a wave of reform after a scandal, both brings a ban and cuts '
-                 'trading on its own, which would let the comparison in the jurisdiction prediction credit the ban for the reform.',
-        'direction': 'Nothing yet asks whether legislatures that already trade little are the ones that pass bans, which would run '
-                     'the arrow from less private gain to the ban rather than the other way.',
-        'scope': 'Nothing yet separates the president, who is not bound by the criminal conflict statute either, from members of Congress.',
-        'decide': 'The rows above are the compromise and the same idea at other strengths. No page states the policy this causal '
-                  'claim is the remedy for: that members of Congress and the president should be barred from owning or trading '
-                  'individual stocks. Its costs and rights questions are filed here instead.',
+        'together': 'No study yet compares conflicted votes or trading profits where a holdings ban applies with where it does not. '
+                    'The Federal Reserve&apos;s 2022 ban is one place a ban applies, filed under the next question as a sign that a '
+                    'ban can work in practice, but no row reports conflicts there before and after it.',
+        'scope': 'Nothing yet separates the president, who like members of Congress is not bound by the criminal conflict statute, '
+                 'from members of Congress. A row needs a president&apos;s own holdings and trades, as disclosed on the Office of '
+                 'Government Ethics forms 278e and 278-T, not the record of members of Congress.',
     },
     split=('holdings-ban-can-enacted',
            'One component joins two claims: that a ban can be enacted, which is the policy&apos;s question, and that it can be '
@@ -732,9 +742,11 @@ def as_json(version=None):
                        'used': [{'section': s, 'kind': k, 'as': w} for s, k, w in USED_AS],
                        'rules': [{'kind': k, 'means': w, 'for_example': html.unescape(e), 'phrases': list(p)} for k, w, e, p in RULES],
                        'default': DEFAULT},
-           'example': {k: v for k, v in EXAMPLE.items() if k not in ('elsewhere', 'split', 'open', 'beside')}}
+           'example': {k: v for k, v in EXAMPLE.items() if k not in ('elsewhere', 'split', 'open', 'beside', 'on_linkage')}}
     out['example']['beside'] = [{'section': label, 'rows': rows} for label, rows in EXAMPLE['beside']]
-    out['example']['elsewhere'] = [{'row': r, 'belongs_to': k, 'question': qid, 'why': html.unescape(w)} for r, k, qid, w in EXAMPLE['elsewhere']]
+    out['example']['elsewhere'] = [{'row': r, 'belongs_to': k, 'question': qid, 'why': html.unescape(w), 'also_filed_as': fa, 'also_on': pg}
+                                   for r, k, qid, w, (fa, pg) in EXAMPLE['elsewhere']]
+    out['example']['on_linkage'] = {qid: {'row': r, 'linkage_page': lp, 'asks': html.unescape(w)} for qid, (r, lp, w) in EXAMPLE['on_linkage'].items()}
     out['example']['open'] = {k: html.unescape(v) for k, v in EXAMPLE['open'].items()}
     out['example']['split'] = {'row': EXAMPLE['split'][0], 'why': html.unescape(EXAMPLE['split'][1])}
     return out
@@ -766,27 +778,34 @@ def lead_text(kid):
 
 
 def example_data(link):
-    """The worked example's parts, each row written by link(key), so the template (linking to the live site) and the
-    published page (linking beside itself) say the same thing: [(question, cell)], [misfiled row], joined row, [beside]."""
+    """The worked example's parts, each row written by link(key), or link(key, words) for a page with no sentence of its
+    own to show, so the template (linking to the live site) and the published page (linking beside itself) say the same
+    thing: [(question, cell)], [misfiled row], joined row, [beside]."""
     k = BY_ID[EXAMPLE['kind']]
     qs = []
     for x in k['truth'] + k['beyond']:
         rows = EXAMPLE['answers'].get(x.id, [])
         cell = '<br />'.join(link(r) for r in rows)
-        if x.id in EXAMPLE['open'] or not rows:
+        if x.id in EXAMPLE['on_linkage']:
+            row, page, what = EXAMPLE['on_linkage'][x.id]
+            cell += ('<br />' if rows else '') + f'Asked on {link(page, "the linkage page")} of {link(row)}: {what}'
+        elif x.id in EXAMPLE['open'] or not rows:
             cell += ('<br />' if rows else '') + f'<em>{"Still open" if rows else "Open"}.</em> {EXAMPLE["open"].get(x.id, "No row answers it yet.")}'
         qs.append((x.ask, cell))
     mis = []
-    for r, belongs, qid, why in EXAMPLE['elsewhere']:
+    for r, belongs, qid, why, (filed_as, page) in EXAMPLE['elsewhere']:
         ask = next(q.ask for q in BY_ID[belongs]['truth'] if q.id == qid)
-        mis.append(f'{link(r)} {why} It answers the {BY_ID[belongs]["name"].lower()} question &ldquo;{_e(ask)}&rdquo; On {DATE} it '
-                   'added close to nothing to the page, because it had been argued barely or not at all. Argued true, it would count '
-                   'against whether a ban works; the template&apos;s answer is that it bears on whether to ban, not on whether a ban '
-                   'works, and the place to argue that is the row&apos;s linkage page.')
+        mis.append(f'{link(r)} {why} It answers the {BY_ID[belongs]["name"].lower()} question &ldquo;{_e(ask)}&rdquo; It stays on this '
+                   'page, as every row does, and its linkage page argues that it bears on whether to ban, not on whether a ban works. '
+                   f'It is also filed where that question is asked, as {filed_as} on {link(page)}.')
     r, why = EXAMPLE['split']
     beside = [f'{_e(label)}: ' + '; '.join(link(x) for x in rows) for label, rows in EXAMPLE['beside']]
     return qs, mis, f'{link(r)} {why}', beside
 
+
+# Said once under the misfiled rows, in the template and on the published page alike.
+LINKAGE_NOTE = ('Those linkage arguments, and the two asked on the jurisdiction prediction above, are written as text rather than as '
+                'claims with pages of their own, so each row&apos;s Linkage still reads 1 until one of them is given a page and argued.')
 
 # The opening of the index template and of the published page: one claim, three questions, three pages.
 THREE = ('Take &ldquo;Barring members of Congress and the president from owning or trading individual stocks would reduce the use of '
@@ -946,7 +965,7 @@ def template_html(kid, pages=None):
 def example_html(pages, n):
     """The worked example: the causal page the owner pointed at, its rows sorted under the questions."""
     key = EXAMPLE['page']
-    def link(r): return f'<a href="{SITE}p/{r}.html">{_e(pages.get(r, r))}</a>'
+    def link(r, words=None): return f'<a href="{SITE}p/{r}.html">{_e(words or pages.get(r) or r)}</a>'
     qs, mis, joined, beside = example_data(link)
     o = [f'<h2 style="font-size: 20px;">{n}. Worked Example: {_e(pages.get(key, key))}</h2>',
          f'<p>A published page of this kind, {link(key)}, with each of its rows sorted under the question it answers. The sorting '
@@ -956,6 +975,7 @@ def example_html(pages, n):
     o += ['</tbody>', '</table>']
     o.append('<p><strong>Rows that answer a question this kind does not ask.</strong> Each is a question for the row&apos;s linkage page, '
              'not a verdict:</p><ul>' + ''.join(f'<li>{m}</li>' for m in mis) + '</ul>')
+    o.append(f'<p>{LINKAGE_NOTE}</p>')
     o.append(f'<p><strong>A row that joins two questions.</strong> {joined}</p>')
     o.append('<p><strong>Rows beside the questions.</strong> ' + BESIDE_LEAD + '</p><ul>' + ''.join(f'<li>{b}</li>' for b in beside) + '</ul>')
     return o
