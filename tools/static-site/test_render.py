@@ -2005,15 +2005,17 @@ class TestNoTableIsWiderThanWhatHoldsIt(unittest.TestCase):
             if depth == 0: return h[k:k + m.end()]
         return None
 
-    def _pair(self, h, start):
+    @staticmethod
+    def _pair(h, start):
         """The two sides of the first two-sided grid after `start` and inside its section, or None."""
+        div = TestNoTableIsWiderThanWhatHoldsIt._div
         i = h.find(start)
         if i < 0: return None
         j, end = h.find('<div class="sides">', i), h.find('</section>', i)
         if j < 0 or 0 <= end < j: return None
         k = j + len('<div class="sides">')
-        left = self._div(h, k)
-        right = self._div(h, k + len(left)) if left else None
+        left = div(h, k)
+        right = div(h, k + len(left)) if left else None
         return (left, right) if left and right else None
 
     def test_everything_for_sits_left_and_everything_against_right(self):
@@ -3377,6 +3379,52 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
                 i = h.find(f'<span>{sec}</span>')
                 if i >= 0: self.assertLess(i, d, f'{self.c.key[b]}: {sec} follows Definitions')
 
+
+class TestTheWorksRankAndTheirLinesAddUp(unittest.TestCase):
+    """Nobody has argued a work's quality on the live tables yet, so every work there scores (2 x 0.50 - 1) x ... = 0
+    whatever its other figures, and neither the order of Media Resources nor a figure misprinted on a work's line
+    can fail a test read off them. Three works whose sources set where their quality starts, typed weakest first,
+    can: the stronger supporting work must come first, and each line must multiply out to a score that is not 0."""
+
+    @classmethod
+    def setUpClass(cls):
+        import tempfile
+        import ise_tables as IT, render_site as RS
+        pages = [dict(key='a', kind='belief', text='Cities should plant more trees.', topic='t'),
+                 dict(key='w1', kind='media', text='A city heat survey, 2019', parent='a', type='Report', etype='statistics', erp='75'),
+                 dict(key='w2', kind='media', text='A national street-tree census, 2021', parent='a', type='Study', etype='statistics', erp='100'),
+                 dict(key='w3', kind='media', text='A column against street trees', parent='a', type='Article', etype='statistics', erp='0')]
+        edges = [dict(page='a', section='media', side='agree', claim='w1'), dict(page='a', section='media', side='agree', claim='w2'),
+                 dict(page='a', section='media', side='disagree', claim='w3')]
+        topics = [dict(key='t', name='Cities', parent='', definition='', scope='', axis='')]
+        cls.src, cls.out = tempfile.mkdtemp(prefix='ise-works-'), tempfile.mkdtemp(prefix='ise-works-out-')
+        atexit.register(shutil.rmtree, cls.src, True); atexit.register(shutil.rmtree, cls.out, True)
+        IT.write_csv(pages, edges, cls.src, topics=topics)
+        cls.c, _ = RS.build(cls.src, cls.out)
+        with open(os.path.join(cls.out, 'p', cls.c.href(cls.c.tabs['a']))) as fh: h = fh.read()
+        cls.pair = TestNoTableIsWiderThanWhatHoldsIt._pair(h, '<span>Media Resources</span>')
+
+    def test_the_stronger_work_comes_first_on_its_side(self):
+        self.assertIsNotNone(self.pair, 'the works are not printed as a pair')
+        left, right = self.pair
+        self.assertEqual(re.findall(r'<td class="t"><a href="([^".]+)\.html"', left), ['w2', 'w1'],
+                         'the supporting works are not strongest first: the census starts at 0.95 and the survey at 0.725')
+        self.assertEqual(re.findall(r'<td class="t"><a href="([^".]+)\.html"', right), ['w3'])
+
+    def test_each_works_line_multiplies_out_to_its_score(self):
+        from itertools import product
+        self.assertIsNotNone(self.pair, 'the works are not printed as a pair')
+        rows = 0
+        for side in self.pair:
+            for cell in re.findall(r'<td class="t">(.*?)</td>', side, re.S):
+                words, v = TestTheBeliefPageReadsInPlainOrder._figures(cell)
+                self.assertEqual(words, ['Type', 'Bears', 'Quality', 'Influence', 'Importance', 'Score'])
+                ends = [(x - 0.005, x + 0.005) for x in (v['Quality'], v['Bears'], v['Influence'], v['Importance'])]
+                reach = [(2 * q - 1) * b * i * m for q, b, i, m in product(*ends)]
+                self.assertNotEqual(v['Score'], 0, 'a work whose quality its source sets scores 0, so this check cannot fail')
+                self.assertTrue(min(reach) - 0.005 <= v['Score'] <= max(reach) + 0.005, f'{v} does not multiply out to {v["Score"]}')
+                rows += 1
+        self.assertEqual(rows, 3)
 
 
 class TestEveryPageIsAReasonOutline(unittest.TestCase):
