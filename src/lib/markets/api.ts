@@ -1,14 +1,15 @@
 import { NextResponse } from 'next/server'
 import { MarketError } from './service'
-import { SCORING_ALGORITHM_VERSION } from './engine'
+import { PAGE_ENGINE_VERSION, SCORING_ALGORITHM_VERSION } from './engine'
 
 /**
  * Every market response that mentions a score says which engine produced it.
- * Settlement runs the provisional versioned engine; nothing here is the crowd
- * writing scores — prices predict what the engine will publish, never feed it.
+ * Settlement runs a versioned engine; nothing here is the crowd writing
+ * scores — prices predict what the engine will publish, never feed it.
  */
 export const MARKET_SCORE_NOTICE =
-  `Scores and forecasts come from the versioned provisional engine (${SCORING_ALGORITHM_VERSION}). ` +
+  `Contracts on a published belief page settle on the site's own engine (${PAGE_ENGINE_VERSION}); ` +
+  `contracts on an app belief settle on the provisional engine (${SCORING_ALGORITHM_VERSION}). ` +
   'Market prices predict future engine output; they never feed back into scoring.'
 
 export function marketJson(data: Record<string, unknown>, init?: ResponseInit) {

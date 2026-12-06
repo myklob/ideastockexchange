@@ -32,6 +32,33 @@ Enforced in code, not vibes:
 
 ## The engine and epoch snapshots
 
+A contract names its subject one of two ways, and the subject decides the engine:
+
+- **`pageKey`: a belief page on the published site.** Settles on
+  `ise-argued-truth-v1.0`, the site's own argued truth score.
+  `src/lib/markets/page-engine.ts` ports `tools/static-site/score_reference.py`,
+  `evidence.py` and `confidence.py` and is held to
+  `tools/static-site/conformance.py` (`tests/unit/lib/markets/page-engine.test.ts`);
+  on the published corpus it reproduces every page's truth and confidence
+  bit for bit. `src/lib/markets/published-corpus.ts` reads the site's
+  `data/ise.json` and `data/pages_index.json` (override the location with
+  `ISE_PUBLISHED_DATA_URL`), refuses a pair from different builds, and
+  refuses to snapshot a page when the port and the site's published number
+  disagree: that is an unannounced rule change, and settlement waits. The
+  snapshot's `graphArchive` is only the subgraph the page's score reads (a
+  few KB), stamped with the site build it came from; scoring the archive
+  gives exactly the full-corpus number. Refused pages are listed in the
+  epoch run's `snapshotsRefused`.
+- **`beliefId`: an app belief.** Settles on the provisional engine below.
+
+`recomputeFromArchive(archive, algorithmVersion)` picks the rule by the
+version recorded on the snapshot and refuses a version it has no engine for.
+
+**Known gap:** a page snapshot reads the site build current when the epoch
+job runs (00:10 UTC), not the build current at the boundary. The archive
+records which build it was. Pinning to the last build before the boundary
+is open work.
+
 - `src/lib/markets/engine.ts` — the versioned scoring function
   (`SCORING_ALGORITHM_VERSION`, currently `reasonrank-provisional-v0.1`):
   importance-weighted pro share of argument impact with the claim-strength
@@ -72,7 +99,9 @@ Enforced in code, not vibes:
   (`SNAPSHOT_GRACE_MS`). A settlement run inside the window proves the
   platform showed up.
 
-Creation: `POST /api/v1/market/contracts` or `service.createContract`.
+Creation: `POST /api/v1/market/contracts` or `service.createContract`, with
+`beliefSlug` (an app belief) or `pageKey` (a belief page on the published
+site; the page's statement is recorded on the contract for display).
 Resolution epochs must be strictly future at creation.
 
 ## Pricing: the hybrid approach
@@ -138,6 +167,7 @@ the 1st).
 ## External infrastructure (one-way export)
 
 - **Oracle attestations**: `GET /api/v1/oracle/snapshot?belief_id={id}&epoch={YYYY-MM}`
+  or `?page_key={key}&epoch={YYYY-MM}`
   returns the immutable snapshot signed with Ed25519 over a canonical
   encoding (`src/lib/markets/oracle.ts`). Set `ORACLE_PRIVATE_KEY_PEM`
   (PKCS8) in production; without it a per-process dev key is used and the
@@ -179,7 +209,7 @@ absent.
 | Schema | `prisma/schema.prisma` ("Prediction Market Layer" section) |
 | LMSR math | `src/lib/markets/lmsr.ts` |
 | Epochs + freeze | `src/lib/markets/epoch.ts` |
-| Snapshot engine | `src/lib/markets/engine.ts` |
+| Snapshot engine | `src/lib/markets/engine.ts` (versions), `page-engine.ts` (the site's engine), `published-corpus.ts` |
 | Forecast model | `src/lib/markets/forecast.ts` |
 | Order matching | `src/lib/markets/matching.ts` |
 | Trading/margin/bundles | `src/lib/markets/service.ts` |
