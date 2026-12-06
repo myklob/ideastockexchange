@@ -2213,7 +2213,8 @@ class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
         for h in (self.a, self.b):
             self.assertIn('No criterion that fails', self._section(h, 'Structural Checks'))
         self.assertIn('A criterion that looks relevant and fails', self._section(self.b, 'What this page needs right now'))
-        self.assertIn('id="criteria"', open(os.path.join(self.out, 'method.html')).read())
+        with open(os.path.join(self.out, 'method.html'), encoding='utf-8') as fh:
+            self.assertIn('id="criteria"', fh.read())
         self.assertIn('href="../method.html#criteria"', self._section(self.a, 'Objective Criteria'))
 
     def test_the_not_filled_in_list_is_never_folded(self):
