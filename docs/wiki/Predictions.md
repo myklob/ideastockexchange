@@ -18,7 +18,7 @@ A prediction row counts by the same rule as every other row:
 
 Truth is the prediction's own page. While nothing is filed there it sits at 0.50, so the row contributes exactly nothing to the truth score.
 
-The **At stake** column says what a pending prediction would add once it is settled: Conf x Link x Imp x Uniq x (1 - |2 x Truth - 1|) (`render_site.py:960`). The line under the tables gives the prediction contribution, the points at stake, and the share of predictions that are dated and have a linkage reading of 0.50 or more. The belief page's readout names the **Prediction with the most at stake**.
+The **At stake** figure, at the end of the line of figures under each prediction, says what a pending prediction would add once it is settled: Conf x Link x Imp x Uniq x (1 - |2 x Truth - 1|) (`render_site.py:960`). The line under the tables gives the prediction contribution, the points at stake, and the share of predictions that are dated and have a linkage reading of 0.50 or more. The belief page's readout names the **Prediction with the most at stake**.
 
 ## The track record page
 
