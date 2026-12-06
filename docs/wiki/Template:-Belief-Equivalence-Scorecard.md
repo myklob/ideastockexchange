@@ -25,8 +25,8 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 > SECTION ORDER (built site):
 >   Header (the question as the title, the equivalence score on the heading line, Used on)
 >   The two beliefs (Belief X and Belief Y, each with its truth score)
->   1. Equivalence Arguments (two stacked tables, # / Reason (pattern) / Truth / Confidence / Linkage /
->      Importance / Uniqueness / Score; a totals line; a Pattern note under it)
+>   1. Equivalence Arguments (two stacked tables, # / Reason (pattern), its Truth / Confidence / Linkage /
+>      Importance / Uniqueness / Score on a line under it; a totals line; a Pattern note under it)
 >   2. Check Table (exact X, exact Y, what separates them (typed), the computed score, the verdict on the four
 >      bands, the scorecard rule printed for comparison and not used, how alike the two wordings read by spelling
 >      with the reversed-word and swapped-word flags (moves no score), the wording that stands in for each at 0.90
@@ -60,28 +60,28 @@ Used on: [The belief page whose Similar Beliefs or Ways of Saying the Same Thing
 
 # ⚖️ Equivalence Arguments
 
-One page per belief. Reasons here are about whether the two claims have the same truth conditions, never about whether either is true. Each reason is a claim with its own page, scored by the same row rule as every page, so a reason nobody has argued reads exactly 0. The rows below are starter patterns; rows enter and rank by their own scores.
+One page per belief. Reasons here are about whether the two claims have the same truth conditions, never about whether either is true. Each reason is a claim with its own page, scored by the same row rule as every page, so a reason nobody has argued reads exactly 0. The rows below are starter patterns; rows enter and rank by their own scores. Each reason’s factors sit on a line under it, in the order the row rule multiplies them, with its Score at the end; each is blank until computed.
 
 ### ✅ Reasons to agree that X and Y are the same claim
 
-| # | Reason (pattern) | Truth | Confidence | Linkage | Importance | Uniqueness | Score |
-|---|---|---|---|---|---|---|---|
-| 1 | Same truth conditions: in any world where X holds, Y holds, and the other way round: [show it]. |   |   |   |   |   |   |
-| 2 | Same evidence settles both: no finding could support one and weaken the other: [name the evidence both turn on]. |   |   |   |   |   |   |
-| 3 | Interchangeable in arguments: swapping one for the other changes no argument tree: [show an argument that reads the same with either]. |   |   |   |   |   |   |
-| 4 | Same scope: same people, place and time: [show the match]. |   |   |   |   |   |   |
+| # | Reason (pattern) |
+|---|---|
+| 1 | Same truth conditions: in any world where X holds, Y holds, and the other way round: [show it].<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
+| 2 | Same evidence settles both: no finding could support one and weaken the other: [name the evidence both turn on].<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
+| 3 | Interchangeable in arguments: swapping one for the other changes no argument tree: [show an argument that reads the same with either].<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
+| 4 | Same scope: same people, place and time: [show the match].<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
 
 ### ❌ Reasons to disagree (X and Y differ)
 
-| # | Reason (pattern) | Truth | Confidence | Linkage | Importance | Uniqueness | Score |
-|---|---|---|---|---|---|---|---|
-| 1 | Different scope: X and Y cover different people, places, times or assets: [name the difference]. |   |   |   |   |   |   |
-| 2 | Different mechanism: X and Y claim the same result by different routes, so different evidence settles each: [name the routes]. |   |   |   |   |   |   |
-| 3 | One-way implication: X implies Y but Y does not imply X: [show the case that separates them]. |   |   |   |   |   |   |
-| 4 | Different magnitude: X and Y differ in how much they claim, so an objection that sinks one leaves the other standing: [name it]. |   |   |   |   |   |   |
-| 5 | Different evidence: a finding would settle one and leave the other open: [name the finding]. |   |   |   |   |   |   |
-| 6 | Different assumptions: one rests on a premise the other does not need: [name the premise]. |   |   |   |   |   |   |
-| 7 | Different policy implication: holding one calls for a different action than holding the other: [name the two actions]. |   |   |   |   |   |   |
+| # | Reason (pattern) |
+|---|---|
+| 1 | Different scope: X and Y cover different people, places, times or assets: [name the difference].<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
+| 2 | Different mechanism: X and Y claim the same result by different routes, so different evidence settles each: [name the routes].<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
+| 3 | One-way implication: X implies Y but Y does not imply X: [show the case that separates them].<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
+| 4 | Different magnitude: X and Y differ in how much they claim, so an objection that sinks one leaves the other standing: [name it].<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
+| 5 | Different evidence: a finding would settle one and leave the other open: [name the finding].<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
+| 6 | Different assumptions: one rests on a premise the other does not need: [name the premise].<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
+| 7 | Different policy implication: holding one calls for a different action than holding the other: [name the two actions].<br>Truth · Confidence · Linkage · Importance · Uniqueness · Score |
 
 Total agree [Agree_Total] · total disagree [Disagree_Total] · equivalence score [Equivalence_Score]. The score is this page’s truth: the agree share of the scored weight, shrunk toward the 0.50 starting point by weight k. Pattern: Same truth conditions: any world where one holds, the other holds. Same evidence settles both: no finding could split them. Interchangeable in arguments: swapping them changes no argument tree. Same scope: same people, place, time. Different scope, mechanism or magnitude: a nameable difference. One-way implication: X implies Y but not back. Different evidence: a finding would settle one and leave the other open. Different assumptions: one rests on a premise the other does not need. Different policy implication: holding one calls for a different action than holding the other.
 
