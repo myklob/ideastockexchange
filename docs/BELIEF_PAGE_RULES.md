@@ -211,12 +211,19 @@ anything, a row's position always traces to its score.
 - **Spell words out.** No abbreviated column headers ("Linkage" and "Importance",
   never "Link" / "Imp") and no cryptic placeholder tokens. One exception, for the
   factor line: where a row's factors ride on a line under the claim instead of in
-  columns (the published static site, December 2026), they may shrink to their
+  columns (the published static site, and the linkage and equivalence templates,
+  December 2026), they may shrink to their
   initials (T, C, L, I, U) only where two tables share a screen that has a pointer,
   each initial carrying its word as hover text, with the word still on the page for a
   screen reader and printed in full on a touch screen. Six columns of numbers beside a
   half-width claim wrapped a thirty-word reason to eight lines and left every number
   cell mostly empty; the line keeps every factor and gives the claim the width.
+- **For on the left, against on the right.** On the published static site every pair of
+  tables sits side by side, the side for the claim on the left and the side against it on
+  the right, wherever each side can have 540 pixels, and the side for above the side
+  against below that (the owner's direction, December 2026). A side is half the page, so
+  the costs and benefits, the interests and the works print their figures on a line under
+  each row, as the reasons and findings do, ending with what the table ranks by.
 - **Underscored [Bracketed_Tokens]** in the wiki template are machine-replaceable
   substitution slots: keep the underscores so a script can find them, but keep
   every word readable.
@@ -405,7 +412,8 @@ feed it. Renders nothing when no open contract exists.
    Uniqueness included, ending in Contribution and At Stake.
 3. **Objective Criteria** (`Criterion / Score / Validity / Reliability / Linkage / Importance /
    Latest Reading`, with how it is measured, the Reading That Would Strengthen and the Reading That
-   Would Weaken printed under the criterion), each criterion is itself a belief with its own page,
+   Would Weaken printed under the criterion; the published static site sets those two readings side by
+   side, strengthen on the left), each criterion is itself a belief with its own page,
    and Score is that page's truth. Validity, Reliability, Linkage and Importance are labels typed by
    the author, not computed, and nothing reads them; the page says so. The Reading That Would Strengthen
    and the Reading That Would Weaken must differ from each other: a criterion both sides expect to come
@@ -436,7 +444,11 @@ feed it. Renders nothing when no open contract exists.
    `Claim (links to its own page; who gains or pays under it) / Category (Units) /
    Magnitude / Range / Likelihood / Expected Value`, ranked by Expected Value with
    subtotals only within a category. Magnitude and Range are typed; Likelihood is the
-   claim page's truth; a row with no range is marked. On the built site **Net by
+   claim page's truth; a row with no range is marked. The published static site puts
+   Benefits on the left and Costs and Risks on the right, prints the units and category
+   under the claim, and prints the figures as a line under it rather than as columns:
+   `Estimate` (the magnitude), `Range` (or "none stated") and `Likelihood`, with `Expected
+   value` at its end. On the built site **Net by
    Category** (`Units / Benefit Expected Value / Cost Expected Value / Net`) and **Who
    Gains, Who Pays** (`Interest / Benefit Expected Value / Cost Expected Value / Net /
    Units`) follow, both computed. Then **Short vs. Long-Term Impacts** (`Short-Term /
@@ -465,7 +477,10 @@ feed it. Renders nothing when no open contract exists.
      driver page, whether this need is really why the side holds its position (Linkage
      Accuracy in the interest scoring methodology); Score = Validity x Drives. Prevalence
      is typed by a person, not computed, so it carries its source in a parenthetical, and
-     a typed number without a source stays blank (Rule 6).
+     a typed number without a source stays blank (Rule 6). The published static site puts
+     the supporters' interests on the left and the opponents' on the right, each side
+     strongest first by Score, prints the value under the interest as "Value it serves",
+     and prints `Validity` and `Drives` as a line under it, with `Score` at its end.
    - 7c. Likely Interests of Opponents (same columns, symmetric)
    - 7d. Shared and Conflicting Interests: Shared Interests table (`Shared Interest /
      Validity / Compromise direction / Score`) + the **Primary Conflict Pair** line,
@@ -487,7 +502,9 @@ feed it. Renders nothing when no open contract exists.
 8. **Media Resources** (two-sided: `Work (Author, Year) / Type / Bears / Quality / Influence /
    Importance / Score`, Score = (2 x Quality - 1) x Bears x Influence x Importance). The rows
    are **shown, not counted**: the belief score is arguments, evidence and predictions only,
-   because a book is a container for reasons rather than a reason.
+   because a book is a container for reasons rather than a reason. The published static site
+   puts Supporting on the left and Weakening on the right and prints `Type`, `Bears`,
+   `Quality`, `Influence` and `Importance` as a line under each work, with `Score` at its end.
 9. **Legal Framework** (`Supporting / Score / Complicating / Score`)
 10. **General to Specific Belief Mapping** (Upstream and Downstream, each
     `Support / Score / Oppose / Score`)
