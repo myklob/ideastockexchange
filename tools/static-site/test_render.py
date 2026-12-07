@@ -1988,7 +1988,8 @@ class TestNoTableIsWiderThanWhatHoldsIt(unittest.TestCase):
                          'a section that used to be too wide for two sides was not found as a pair with its side for on the left')
 
     # Every pair on a belief or claim page: the section of the tables its rows are filed under, where the pair
-    # starts on the page, and the headings of the side for and the side against.
+    # starts on the page, and the headings of the side for and the side against. Upstream and Downstream are matched
+    # by how their headings begin, because each heading goes on to say what the list is.
     PAIRS = {
         'argument': ('<span>Argument Trees</span>', 'Reasons to agree', 'Reasons to disagree'),
         'evidence': ('<span>Evidence Ledger</span>', 'Supporting', 'Weakening'),
@@ -2002,8 +2003,8 @@ class TestNoTableIsWiderThanWhatHoldsIt(unittest.TestCase):
         'bias': ('<h3 class="sub">Cognitive biases</h3>', 'Affecting supporters', 'Affecting opponents'),
         'media': ('<span>Media Resources</span>', 'Supporting', 'Weakening'),
         'law': ('<span>Legal Framework</span>', 'Supporting', 'Complicating'),
-        'upstream': ('<h3 class="sub">Upstream</h3>', 'Supports the belief', 'Opposes the belief'),
-        'downstream': ('<h3 class="sub">Downstream</h3>', 'Supports the belief', 'Opposes the belief'),
+        'upstream': ('<h3 class="sub">Upstream', 'Supports the belief', 'Opposes the belief'),
+        'downstream': ('<h3 class="sub">Downstream', 'Supports the belief', 'Opposes the belief'),
         'person': ('<span>People on the Record</span>', 'On record agreeing', 'On record disagreeing'),
     }
 
