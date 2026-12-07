@@ -53,7 +53,7 @@ class TestEveryKindLandsSomewhere(unittest.TestCase):
 
     def test_the_form_has_the_two_fields_intake_reads(self):
         with open(os.path.join(HERE, '..', '..', '.github', 'ISSUE_TEMPLATE', 'contribute.yml')) as fh: form = fh.read()
-        for label in ('Kind of post', 'Row'):
+        for label in ('Kind of post', 'Belief listed on the page'):
             self.assertIn(f'label: {label}', form)
             self.assertIn(label, K.FIELDS['contribution'])
 
@@ -106,7 +106,8 @@ class TestThePageAndTheData(unittest.TestCase):
         self.assertEqual(d['@type'], ['Claim', 'Belief'])
         self.assertAlmostEqual(d['truthScore'], self.c.truth(self.c.tabs['b']), places=6)
         self.assertEqual([(r['section'], r['side'], r.get('tag')) for r in d['rows']], [('argument', 'agree', 'truth.reason-for')])
-        self.assertIn('argue about this row', h)
+        self.assertIn('argue about this belief', h)
+        self.assertNotIn('about this row', h)
 
 
 if __name__ == '__main__':

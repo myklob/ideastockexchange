@@ -20,6 +20,7 @@ import standalone as SA
 import views as VW
 import market as MARKET
 import predictions as PRED
+import score_rules as SR
 
 NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
 
@@ -37,6 +38,22 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
     o.append('<p class="meta">Generated from the same modules the pages run, so it cannot describe a rule the site is not using.</p>')
 
     sec = lambda t, b=None, w=None, a=None: H.section(t, b, w, anchor=a)
+
+    # ---------------------------------------------------------------- the Score on every heading
+    o.append(sec('The Score, and the rule behind it',
+                 'Every page leads with one number, its Score, and clicking it opens the rule that scores the kind of debate the page '
+                 'holds, worked through with that page\'s own numbers. Different kinds of debate are scored by different rules; '
+                 'this table is the whole list, read from the same table the pages use.', a='score'))
+    o.append('<table class="plain"><thead><tr><th>Kind of debate</th><th>The question</th><th>Its Score is worked out by</th></tr></thead><tbody>')
+    for kid in SR.kinds():
+        d, r = SR.debate(kid), SR.rule_for(kid)
+        name = f'<a href="{d["href"]}">{esc(d["name"])}</a>' if d['href'] else esc(d['name'])
+        o.append(f'<tr><td class="t">{name}</td><td class="u">{esc(d["asks"])}</td><td class="u"><a href="{r["href"]}">{esc(r["name"])}</a></td></tr>')
+    o.append('</tbody></table>')
+    o.append('<p class="blurb">A rule chooses only which number a page leads with. What a page passes up to the pages that list it as a '
+             'reason is its truth score, whatever its Score, so a claim nobody has argued still adds nothing to the page above it. '
+             'A page about a book, study or film leads with no score: what it is worth is argued in its quality and influence '
+             'tables, and whether what it backs is true is read from the pages of the beliefs it backs.</p></section>')
 
     # ---------------------------------------------------------------- the row
     o.append(sec('The one formula', 'Every scored row on every page, whether it is an argument, a cited finding or a prediction, contributes this and nothing else.', a='formula'))
@@ -84,7 +101,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
     o.append('<p class="blurb">ERP is the share of independent replications that agreed and decides which way a claim is pushed; ESIW is the source type and decides how far it can be pushed; ERQ is how many replications there are and decides how much arguing it takes to shift. A page that names none of them reads p₀ = 0.50 and w = k, which is the neutral vote the rule always had, so citing nothing is not a penalty and is worth nothing. The weight is capped at twice k, so no pile of citations puts a claim beyond argument: at k = 1 a handful of argued objections pulls the best-sourced claim back under the line.</p>')
     o.append('<h3 class="sub">Two kinds of page score themselves differently</h3>')
     o.append('<p class="blurb">A linkage, uniqueness, equivalence or driver page is argued like any other claim and scores by the rules above. Two are not.</p>')
-    o.append('<p class="form"><span class="lab">Importance page</span> max over the interests it lists of Truth(the interest) × Bears(how much the row speaks to it)</p>')
+    o.append('<p class="form" id="importance-page"><span class="lab">Importance page</span> max over the interests it lists of Truth(the interest) × Bears(how much the row speaks to it)</p>')
     o.append('<p class="blurb">A maximum and not a sum, because a reason that speaks to one interest that matters is important; listing five interests it barely touches is not five times as important. Bears is itself an argued page where one exists, and the labelled constant for relevance where none does. An importance page with nothing listed under it reads its own starting point, which is 0.50 unless it cites something.</p>')
     o.append('<p class="form" id="media"><span class="lab">Media page</span> quality from its own argument rows, influence from its Influence Arguments rows, each by the argued-truth rule above</p>')
     o.append('<p class="blurb">Quality is craft: is the work accurate in its checkable facts, well reasoned, well made, built on primary sources. Influence is effect: is it cited, did it change minds on record, does a decision trace to it. Both start at 0.50 and stay there until somebody argues them. Neither says whether what the work backs is true; that is read from the belief pages that cite it, as each belief&rsquo;s truth on a scale from &minus;1 to +1 (turned around where the work argues against the belief), averaged with the Bears linkage page as the weight. A work&rsquo;s row on a belief page scores (2 &times; Quality &minus; 1) &times; Bears &times; Influence &times; Imp and is shown, not counted: the belief&rsquo;s score is its reasons, findings and predictions, because a book is a container for reasons rather than a reason. The yardsticks the list of best works ranks by, and what each one means, are on <a href="lists.html#works">the lists page</a>.</p>')
@@ -104,13 +121,14 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
     o.append('<p class="form" id="evs"><span class="lab">EVS, shown and read by no score</span> the sum over a page&rsquo;s findings of ESIW × Link × ERQ × ERP/100</p>')
     o.append('<p class="blurb">Every Evidence Ledger also prints the wiki&rsquo;s Evidence Verification Score, at the end of each finding&rsquo;s line and as a total under the table. It is the wiki&rsquo;s own unbounded sum, with the row&rsquo;s linkage reading standing in for the wiki&rsquo;s relevance factor. It is shown for comparison and nothing reads it: no truth score, confidence or ranking on this site uses it. Unbounded is the point of showing it, because it tells apart a page resting on a body of replicated work (an EVS of 30) from one resting on a single uncorroborated claim (0.4), which a score capped between 0 and 1 cannot show. It is also why it is not used: an unbounded sum grows with every finding listed, and a score that grows with listing is the padding this site exists to stop.</p></section>')
 
-    # ---------------------------------------------------------------- the owner's starting rule, shown beside the truth score
+    # ---------------------------------------------------------------- the owner's starting rule, the Score of a belief or claim
     shares = [c.stats(b)['tally']['share'] for b in c.beliefs if c.stats(b)['tally']['share'] is not None]
     moved = sum(1 for v in shares if abs(v - 0.5) > 0.005)
     o.append(sec('Counting every reason until it is argued down',
-                 'A second rule for belief strength, printed beside the truth score on every belief page so the two can be compared. '
+                 'The rule for belief strength, and the Score of every belief and claim page; the truth score is printed beside it, '
+                 'in the panel the Score opens and in the readout, so the two can be compared. '
                  'The truth score above counts a reason only once it has been argued: a reason nobody has argued is worth exactly 0, '
-                 'which is why most pages read 0.50. This rule starts where the project&rsquo;s owner says belief strength should '
+                 'which is why most pages read 0.50. This rule starts where the project\'s owner says belief strength should '
                  'start: count the truly independent reasons to agree and disagree, weigh how valid they are against each other, and '
                  'let the weight of one side against the other decide. A reason counts from the moment it is posted and is argued '
                  'down or up from there, and evidence can outweigh any argument with no ceiling. No vote enters it.',
@@ -119,11 +137,16 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
     o.append('<p class="form"><span class="lab">A finding weighs</span> the same × (1 + ESIW × ERQ × ERP/100), its evidence strength, unbounded</p>')
     o.append('<p class="form"><span class="lab">Independent reasons on a side</span> the sum of Uniqueness over its reasons</p>')
     o.append('<p class="form"><span class="lab">Share for</span> (weight for + w × p0) / (weight for + weight against + w), the same starting vote as the truth score</p>')
-    o.append('<p class="blurb">Every factor is read from a page or a labelled starting value, as everywhere else on this site, so a reason argued '
+    o.append('<p class="blurb">On a belief or claim page each reason, finding and prediction prints these factors on the line under it, '
+             'ending with what it weighs (a finding&rsquo;s evidence strength is its Strength, 1 + ESIW × ERQ × ERP/100), and the '
+             'weights on each side add up to what the Score&rsquo;s working says that side weighs. A claim listed more than once on '
+             'one side counts once, where it weighs most, and its other listings weigh 0, as the truth score counts it once at its '
+             'strongest reading. '
+             'Every factor is read from a page or a labelled starting value, as everywhere else on this site, so a reason argued '
              'false weighs almost nothing and a reason a uniqueness page shows repeats another adds almost nothing. What it leaves out '
              'of the truth score&rsquo;s rule is the (2 × Truth − 1) that makes an unargued reason worth 0 and the confidence that '
-             'zeroes a row with no work behind it. Nothing else on the site reads this number: it is shown so that whether volume '
-             f'should count can be judged on real pages. Today it moves {moved} of the {len(shares)} beliefs with anything listed '
+             'zeroes a reason with no work behind it. Nothing else on the site reads this number: what a page passes up is its truth '
+             f'score, so whether volume should count can still be judged on real pages. Today it moves {moved} of the {len(shares)} beliefs with anything listed '
              'away from an even split. Which choices to act on is a different question, answered by costs and benefits across the '
              'interests at stake, in each page&rsquo;s cost-benefit section. <a href="compare.html">The beliefs where the two rules disagree most</a>.</p>')
     pairs = [(c.stats(b)['truth'], c.stats(b)['tally']['share']) for b in c.beliefs if c.stats(b)['tally']['share'] is not None]
@@ -138,7 +161,8 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
              f'Where both rules move away from an even split ({len(both)} beliefs), they point the same way on {same}. '
              f'On {only} more, counting every reason gives a reading where the truth score has none yet. '
              'Because the two agree where both can speak, and counting every reason can also speak where the truth score cannot, it '
-             'leads each belief page, with the truth score printed beside it. It still feeds no other number: what a page passes up to '
+             'is the Score each belief and claim page leads with, and the truth score is printed beside it once the Score is opened. '
+             'It still feeds no other number: what a page passes up to '
              'the pages above it is its truth score, so a claim nobody has argued still adds nothing to its parent.</p>')
     o.append('</section>')
 
@@ -149,7 +173,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
     both = sum(1 for t in parts.values() if t['argued'] and t['verified'])
     o.append(sec('The two parts of a truth score',
                  'A truth score holds two different kinds of support, and the list of every page prints them apart. Neither is a second '
-                 'rule: each is the truth rule above, run on some of the page&rsquo;s rows instead of all of them.', a='parts'))
+                 'rule: each is the truth rule above, run on some of the page\'s rows instead of all of them.', a='parts'))
     o.append('<p class="form"><span class="lab">Logical validity</span> (weight of the reasons for + 0.5 × k) / (weight of the reasons for and against + k)</p>')
     o.append('<p class="form"><span class="lab">Verification</span> (weight of the findings and predictions for + w × p₀) / (weight of the findings and predictions for and against + w)</p>')
     o.append('<p class="blurb">Logical validity is what the page would score on its reasons alone, so it starts from an even split: the source '

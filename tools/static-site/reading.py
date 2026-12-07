@@ -17,6 +17,7 @@ from build_subpages import EQUIV_BANDS
 PAGE = 'reading.html'
 LINK_TEXT = 'How to read this'
 ROW_RULE = 'sign x (2 x Truth - 1) x Confidence x Linkage x Importance x Uniqueness'
+COUNT_RULE = 'Truth x Linkage x Importance x Uniqueness'
 STAKE_RULE = 'Confidence x Linkage x Importance x Uniqueness x (1 - |2 x Truth - 1|)'
 MERGE = EQUIV_BANDS[0][0]
 
@@ -81,34 +82,38 @@ def sections(min_voters=3):
                 + '</tbody></table>')
     return [
         ('ranked', 'How every table is ranked', [
-            'No row is placed by hand where a number can place it. The tables of reasons, findings, predictions, interests, '
-            'and books and studies put the strongest row first by its Score, and costs and benefits rank by Expected value, '
-            'with the rows nobody has priced last. Similar Beliefs puts the wording argued most equivalent first, and Ways '
-            'of Saying the Same Thing the shortest wording first; the other short tables list their rows in the order they '
-            'were added.',
-            'A table longer than five rows shows its top five and folds the rest under a Show all box, except Not filled in '
-            'yet, the Structural Checks and the Scoring Engine, which always show every row. A factor nobody has argued '
+            'Nothing in a table is placed by hand where a number can place it. Reasons, findings and predictions put the '
+            'heaviest first on each side, by what each weighs, a tie keeping the order it was filed in. Interests, and books '
+            'and studies, put the strongest first by their Score, and costs and benefits rank by Expected value, with any '
+            'nobody has priced last. Similar Beliefs puts the wording argued most equivalent first, and Ways of Saying the '
+            'Same Thing the shortest wording first; the other short tables list what they hold in the order it was added.',
+            'A table of more than five shows its top five and folds the rest under a Show all box, except Not filled in '
+            'yet, the Structural Checks and the Scoring Engine, which always show everything. A factor nobody has argued '
             'reads the labelled starting value it is scored at, and a cell nobody has typed stays blank or says what is '
             'missing (not yet read, unpriced, none stated).',
         ], None),
         ('heading', 'The heading and the box under it', [
-            'The claim is the page&rsquo;s heading, and the scores on its line are the only scores printed above the '
-            'reasons. <strong>Counting every reason</strong> is the share of the weight on the side for the claim when a '
-            'reason counts from the moment it is posted and is argued down from there. <strong>Truth score</strong> counts '
-            'a reason only once it has been argued: 1 means the case filed is all for the claim, 0 that it is all against '
-            'it, and 0.50 that it is evenly balanced or nothing filed yet moves it. The two are printed side by side so they '
-            'can be compared.',
+            'The claim is the page&rsquo;s heading, and its <strong>Score</strong>, on the same line, is the only number '
+            'printed above the reasons. On a belief or claim page the Score counts every reason, finding and prediction '
+            'from the moment it is posted, each by what it weighs, and a reason loses weight only when somebody argues it '
+            'down. It rises toward 100% as the weight for the claim outgrows the weight against it, falls toward 0% the '
+            'other way, and with nothing filed reads where the page starts.',
+            'A click on the Score opens how it is worked out: the kind of debate the page holds, the rule that scores that '
+            'kind, the rule worked through with this page&rsquo;s own numbers, and the <strong>truth score</strong> beside '
+            'it. The truth score is what this page passes up to any page that lists it as a reason, and it counts a reason '
+            'only once somebody has argued it, so a reason nobody has argued adds nothing to it.',
             'The thumbs are votes. Thumbs up to agree, thumbs down to disagree; each opens a filled-in vote on GitHub. Votes '
             'are shown as what people think, next to what the analysis says, and never move a score. A claim nobody has '
             f'argued is worth nothing however many people like it. Once {WORDS[min_voters] if min_voters < len(WORDS) else min_voters} people have voted, the share that agrees '
             'is printed beside the truth score with the gap between them: a wide gap says where people need more time '
             'with the argument.',
             'The line under the heading files the page: its topic, the topic&rsquo;s Dewey class where one is typed, and '
-            'the <a href="types.html">kind of claim</a> it makes, which sets the questions the page has to answer. The '
-            'kind is the Type typed on the component row that uses the claim, where one is typed, and otherwise read from '
-            'how the claim is used and worded; it is never scored. A position on the topic axis is typed by the author to '
-            'place the claim on the topic page&rsquo;s scale of -100 to +100; it is a label that places the claim on the '
-            'topic page, and no score reads it. Used on names the page this claim is a row on.',
+            'the <a href="types.html">kind of claim</a> it makes, which sets the questions the page has to answer and the '
+            'kind of debate its Score is counted for. The kind is the Type an author typed where the claim is listed as a '
+            'component of another, where there is one, and otherwise read from how the claim is used and worded; it is '
+            'never scored. A position on the topic axis is typed by the author to place the claim on the topic '
+            'page&rsquo;s scale of -100 to +100; it is a label that places the claim on the topic page, and no score reads '
+            'it. Used on names the page that lists this claim.',
             'On a belief page, the five ways link the parts of the page that answer each question a belief raises (its '
             'scores, its costs and benefits, a share in it, its bets, the conflict behind it) and the lists that ask the '
             'same question of every belief.',
@@ -120,68 +125,73 @@ def sections(min_voters=3):
             'Every table ends with an Add link that opens a short form. Submitting it opens a prefilled GitHub issue; you '
             'need a free account (<a href="https://github.com/signup" rel="nofollow">sign up</a>). As you type, claims '
             'already on the site that say the same thing are shown, and a duplicate becomes a vote for the one already here.',
-            'To question one row (whether it bears on the claim, how much it matters, whether it repeats another, or a '
-            'mistake in its reasoning), use the <em>argue about this row</em> link beside it; '
-            '<a href="vocab.html">every kind of post</a> is listed with what it can move.',
+            'To question one of the beliefs listed under a table (whether it bears on this claim, how much it matters here, '
+            'whether it repeats another, or a mistake in its reasoning), use the <em>argue about this belief</em> link '
+            'under it; <a href="vocab.html">every kind of post</a> is listed with what it can move.',
             'What happens next: a check runs for a claim already saying the same thing, then your submission either counts '
-            'as your vote for that claim or opens a pull request with your rows for the maintainer to merge.',
-            'If you would rather use git, every cell here is a row in the '
+            'as your vote for that claim or opens a pull request with your post for the maintainer to merge.',
+            'If you would rather use git, everything here is stored in the '
             '<a href="https://github.com/myklob/ideastockexchange">repository</a>. Without an account, the Copy as text '
             'button in any form puts your submission on the clipboard so you can send it another way. With scripts turned '
             'off, each form still opens GitHub with the page and its table filled in; the check for a claim already on the '
             'site and the Copy as text button need scripts.',
-            'Every page can also be copied as a Reason Outline, plain text that prints its rows: copy it, add your own lines '
+            'Every page can also be copied as a Reason Outline, plain text that prints everything listed on it: copy it, add your own lines '
             'under the ones they are about, and post it back with the outline form '
             '(<a href="outline.html">how to write one</a>).',
         ], None),
         ('reasons', 'Argument Trees', [
             'Reasons to agree sit on the left and reasons to disagree on the right (one above the other on a narrow '
-            'screen), each ranked strongest first. Each reason is a claim with its own page, linked from its words.',
-            'The line under each reason holds the five numbers its score is made of, in the order the rule multiplies them: '
-            'Truth, Confidence, Linkage, Importance and Uniqueness, shortened to T, C, L, I and U where two tables share the '
-            'screen (point at a letter to see its word). Truth is the reason&rsquo;s own truth score. Confidence is how '
-            'much of the work behind that page has been done. Linkage is whether the reason, if true, would bear on this '
-            'claim. Importance is how much the most valid interest it speaks to matters. Uniqueness is whether it makes a '
-            'point no other row already makes. Each number links to the page that argues it; a grey number is a starting '
-            f'value nobody has argued yet (Linkage {n(C["DEFLINK"])}, Importance {n(C["DEFIMP"])}, Uniqueness '
-            f'{n(C["DEFUNIQ"])}).',
-            f'Score = {ROW_RULE}, so any row can be multiplied out and checked. A reason argued false scores negative and '
-            'counts against the side it is filed on; a reason nobody has argued yet scores exactly 0, and so does one whose '
-            'own page has no work behind it. Listing a claim is worth nothing until somebody argues it.',
-            'Under a row, True asks whether its claim is true, Relevant whether it is relevant to the claim it is filed '
-            'under, and Matters here whether it matters here. The Relevant thumbs say this page when the row is filed '
+            'screen), each side heaviest first. Each reason is a claim with its own page, linked from its words.',
+            'The line under each reason holds the four numbers it weighs by, in the order they multiply: Truth, Linkage, '
+            'Importance and Uniqueness, shortened to T, L, I and U where two tables share the screen (point at a letter, or '
+            'its number, to see its word). Truth is the reason&rsquo;s own truth score. Linkage is whether the reason, if '
+            'true, would bear on this claim. Importance is how much the most valid interest it speaks to matters. '
+            'Uniqueness is whether it makes a point no other reason here already makes. Each number links to the page that '
+            'argues it; a grey number is a starting value nobody has argued yet (Truth '
+            f'{n(C["UNARG"])}, Linkage {n(C["DEFLINK"])}, Importance {n(C["DEFIMP"])}, Uniqueness {n(C["DEFUNIQ"])}).',
+            f'Weighs = {COUNT_RULE}, so any reason can be multiplied out and checked, and the Score on the heading adds up '
+            'what each side weighs. A reason counts from the moment it is posted, at the truth its own page gives it: argued '
+            'false, it weighs next to nothing, and shown to repeat another reason, it adds only what is new. A claim listed '
+            'twice on one side is counted once, where it weighs most, and the other listing says so. The truth score, which '
+            'is what this page passes up, counts a reason only once somebody has argued it; a click on the Score shows both.',
+            'Under each reason, True asks whether its claim is true, Relevant whether it bears on the claim it is filed '
+            'under, and Matters here whether it matters here. The Relevant thumbs say this page when the reason is filed '
             'here and name the claim when it is not: a finding can be filed under one of the reasons. Each is a vote, and '
-            'no vote moves a score. The line under the tables adds up the '
-            'weight on each side and the net. A Wording overlap line names rows that read alike; it is a flag for somebody '
-            'to argue on a uniqueness page, and it moves nothing until they do.',
-        ], ('the one formula', 'method.html#formula')),
+            'no vote moves a score. The line under the tables gives what the reasons on each side weigh. A Wording overlap '
+            'line names reasons that read alike; it is a flag for somebody to argue on a uniqueness page, and it moves '
+            'nothing until they do.',
+        ], ('counting every reason', 'method.html#tally')),
         ('change', 'What Would Change the Answer', [
             'Every claim beneath this page held at false and then at true, one at a time, with the whole graph recomputed '
             'each time. If false and If true are where this page&rsquo;s truth score lands. Move is how far from 0.50 the '
             'farther of the two lands, 0.50 being the line a truth score crosses when the conclusion changes sides. If '
             'settled is the same with the input&rsquo;s confidence held at 1, as if the work behind it were finished. The '
-            'rows are ranked by the larger of the two.',
+            'inputs are ranked by the larger of the two.',
             'On a page that reads 0.50, Move is how far one input can move the page, and the gap between Move and If '
             'settled is the value of doing the work behind it. On a page off 0.50, both include the distance the page '
             'already sits from the line, so what an input moves there is the gap between If false and If true.',
             'This is one input at a time and finds single points of failure; it does not test several inputs moving '
             'together, which is how correlated assumptions actually fail. The Not shown line counts the inputs that move '
-            'the page less than any row shown, and any that sit deeper than the sweep looks.',
+            'the page less than any input shown, and any that sit deeper than the sweep looks.',
             'What it does here says what holding an input false or true does to this page:',
             verdicts,
         ], ('what would change the answer', 'method.html#sensitivity')),
         ('evidence', 'Evidence Ledger', [
-            'Findings that can fail empirically, supporting on the left and weakening on the right. Each has its own page where its '
-            'accuracy is argued; the source is shown under it.',
+            'Findings that can fail empirically, supporting on the left and weakening on the right, each side heaviest '
+            'first. Each has its own page where its accuracy is argued; the source is shown under it.',
             'Bears on says which claim the finding is filed under: this belief, or one of its reasons, in which case it '
-            'reaches this page through that reason&rsquo;s truth score and is counted there. Rests on names the kind of '
-            'source the finding is and its replications.',
+            'counts on that reason&rsquo;s page and reaches this one through that reason&rsquo;s truth. Rests on names the '
+            'kind of source the finding is and its replications.',
             '&ldquo;Starts at&rdquo; is where a finding&rsquo;s page begins before anyone argues with it, set by what kind '
             'of source it is, how many independent replications exist and how many of them agreed; point at a Starts at '
-            'figure for its own numbers. A finding nobody has classified starts at 0.50, and at 0.50 it contributes nothing '
-            'however often it is listed. Starts at = 0.5 + 0.5 x ESIW x (2 x ERP/100 - 1), with weight k x 2 x ERQ / '
-            f'(ERQ + 1), k = {n(C["K"])}.',
-            f'A row counts as {ROW_RULE}, the same rule as the reasons. EVS, at the end of each line and totalled under the '
+            'figure for its own numbers. A finding nobody has classified starts at 0.50. Starts at = 0.5 + 0.5 x ESIW x '
+            f'(2 x ERP/100 - 1), with weight k x 2 x ERQ / (ERQ + 1), k = {n(C["K"])}.',
+            'A finding weighs what a reason does times its Strength, 1 + ESIW x ERQ x ERP/100, which grows with the kind of '
+            'source, its replications and the share of them that agree, with no ceiling: Weighs = '
+            f'{COUNT_RULE} x Strength. Point at a Strength figure for how it is made up. The line under the tables gives '
+            'what the findings filed on this page weigh for and against; one filed under a reason counts on that '
+            'reason&rsquo;s page.',
+            'EVS, at the end of each line and totalled under the '
             'table, is the wiki&rsquo;s Evidence Verification Score, the unbounded sum of ESIW x Link x ERQ x ERP/100: '
             'shown for comparison and read by no score (<a href="method.html#evs">why</a>). The total also says how many '
             'findings have no source type or replication count recorded; a finding with no replication count counts as one '
@@ -202,17 +212,18 @@ def sections(min_voters=3):
         ('falsify', 'Falsifiability Test', [
             'Evidence rarely proves or disproves anything outright; it strengthens or weakens. These are the strongest '
             'realistic score-movers in each direction, stated like a bet: what result, from what kind of source, by when. '
-            'Where a row has its own page, Its truth is that page&rsquo;s truth score: if this evidence appeared, would it '
+            'Where a result has its own page, Its truth is that page&rsquo;s truth score: if this evidence appeared, would it '
             'actually move this belief?',
         ], None),
         ('predictions', 'Testable Predictions', [
             'If this belief is true, what should the world show that it would not show otherwise; if false, what instead? '
             'Under each prediction is by when, and how it is checked. Truth is the prediction&rsquo;s own page: pending at '
             '0.50, and moving as it comes true or fails.',
-            f'A row counts as {ROW_RULE}, the same rule as the reasons, so a pending prediction contributes nothing yet. At '
-            f'stake for a row = {STAKE_RULE}: what it would add once settled, largest while it is pending at 0.50. The line '
-            'under the tables adds up the contribution and the points at stake, and gives the share of predictions that '
-            'are dated and have a linkage reading of 0.50 or more.',
+            f'A prediction weighs what a reason does, Weighs = {COUNT_RULE}: pending, half what it will weigh if it comes '
+            'true, and next to nothing once it fails. The line under the tables gives what the predictions for and against '
+            'weigh, and the share of predictions that are dated and have a linkage reading of 0.50 or more.',
+            'Prediction with the most at stake, in What the numbers are made of, is the pending prediction whose settling '
+            f'would add most to the truth score: At stake = {STAKE_RULE}, largest while it is pending at 0.50.',
             'An outcome is recorded on <a href="predictions.html">the predictions page</a>: a report that a prediction came '
             'true, or that it did not.',
         ], ('counting what has happened', 'method.html#outcome')),
@@ -223,21 +234,21 @@ def sections(min_voters=3):
             'The truth score other pages read cannot exceed the weakest load-bearing component that has its own page and '
             'has been argued or sourced: a conclusion cannot be more settled than something it needs. Which components are '
             'load-bearing is typed by the author, not argued (the Load bearing (typed) column); the wiki&rsquo;s Necessity '
-            'Score is not computed. The line under the table gives the weakest load-bearing component, what the rows argue, '
-            'the truth score that results, and the product of load-bearing truths, which is shown for comparison and read '
-            'by nothing.',
+            'Score is not computed. The line under the table gives the weakest load-bearing component, the argued truth '
+            '(what the reasons, findings and predictions argue before the cap), the truth score that results, and the '
+            'product of load-bearing truths, which is shown for comparison and read by nothing.',
             'Required to accept and Required to reject list the assumptions each side needs, each with its truth beside it.',
         ], ('the load-bearing cap', 'method.html#starts')),
         ('costs', 'What Acting On This Would Cost and Gain', [
             'Not the cost of the belief being true, but of doing what it implies: who gains, who pays, in what units, and '
             'how likely. Every cost and benefit is a claim with its own page, so Likelihood is that page&rsquo;s truth '
             'score, and Expected value is the estimate times Likelihood. The estimate and its range are typed by the author, '
-            'in the row&rsquo;s own units; a row that states one figure and no range is marked, because a single number is '
-            'not an estimate a decision can be checked against.',
-            'Each row is filed under a category by the unit it is counted in (<a href="method.html#categories">the '
-            'list of units</a>). Counts always add; expected values are added only when the rows share a unit, so a '
-            'category priced in two units prints no total. Net by unit adds up the rows within each unit, and Who gains, '
-            'who pays adds them by the interest each row names. Short-term against long-term lists the effects expected '
+            'in its own units; one that states a single figure and no range is marked, because a single number is not an '
+            'estimate a decision can be checked against.',
+            'Each is filed under a category by the unit it is counted in (<a href="method.html#categories">the list of '
+            'units</a>). Counts always add; expected values are added only when they share a unit, so a category priced in '
+            'two units prints no total. Net by unit adds up the costs and benefits within each unit, and Who gains, who '
+            'pays adds them by the interest each names. Short-term against long-term lists the effects expected '
             'within two years and from five years on, each a claim with its own truth.',
         ], ('costs and benefits', 'method.html#cba')),
         ('interests', 'Interests, Not Positions', [
@@ -268,9 +279,9 @@ def sections(min_voters=3):
         ], ('kind of dispute', 'method.html#dispute')),
         ('media', 'Media Resources', [
             'Each work has its own page where its quality and its influence are argued separately; whether it bears on this '
-            'belief is a linkage page. Score = (2 x Quality - 1) x Bears x Influence x Importance, signed like every other '
-            'row, so a work nobody has argued scores exactly 0.',
-            'These rows are shown, not counted: the belief score is arguments, evidence and predictions only, because a book '
+            'belief is a linkage page. Score = (2 x Quality - 1) x Bears x Influence x Importance, signed like every '
+            'reason, so a work nobody has argued scores exactly 0.',
+            'These works are shown, not counted: the belief score is arguments, evidence and predictions only, because a book '
             'is a container for reasons rather than a reason.',
         ], ('media pages', 'method.html#media')),
         ('law', 'Legal Framework', [
@@ -279,22 +290,22 @@ def sections(min_voters=3):
         ], None),
         ('general', 'General to Specific', [
             'Upstream: the broader principles this belief inherits from. Downstream: the narrower beliefs that inherit from '
-            'it. Each is split by whether it supports or opposes this belief.',
+            'it. Each is split by whether it supports or opposes this belief, and none of them moves its score.',
         ], None),
         ('similar', 'Similar Beliefs', [
             'More extreme and more moderate wordings of the same idea. Equiv is the truth score of an equivalence page, the '
             'page that argues whether two wordings make the same claim. Near 1 means a merge candidate, not a new page. A '
-            'row nobody has opened an equivalence page for says not argued yet, with a link to argue it.',
+            'wording nobody has opened an equivalence page for says not argued yet, with a link to argue it.',
         ], ('equivalence pages and their four bands', 'grouping.html#wordings')),
         ('wordings', 'Ways of Saying the Same Thing', [
-            'Each row is a claim with its own page; Equiv is the truth score of the equivalence page that says it makes the '
+            'Each wording is a claim with its own page; Equiv is the truth score of the equivalence page that says it makes the '
             'same claim as this one, and Verdict reads it on four bands. Shorter is better only once the equivalence holds: '
             f'the shortest wording whose equivalence scores at least {MERGE:.2f} stands in for this page in breadcrumbs and '
             'index columns. Until one does, the page&rsquo;s own wording is used wherever space is short; argue an '
             'equivalence page up to that line and the shortest wording that clears it takes over.',
         ], ('equivalence pages and their four bands', 'grouping.html#wordings')),
         ('used', 'Where This Page Is Used', [
-            'Every page that reads this one, which table it sits in, and as what: a row, the linkage of a row, its '
+            'Every page that reads this one, which table it sits in, and as what: a reason, the linkage of a reason, its '
             'importance, and so on. One claim, one home, every use visible.',
         ], None),
         ('definitions', 'Definitions', [
@@ -308,7 +319,7 @@ def sections(min_voters=3):
         ('todo', 'Not filled in yet', [
             'Parts of the template nobody has filled in here. They are named rather than shown, because an empty table is '
             'not a finding. Of the parts that can be listed here, only the Evidence Ledger and Testable Predictions feed '
-            'the confidence score; the rest are parts of the page nobody has done yet. A part that takes rows has an Add '
+            'the confidence score; the rest are parts of the page nobody has done yet. A part that takes entries has an Add '
             'link for its first one.',
         ], None),
         ('needs', 'What this page needs right now', [
@@ -322,17 +333,19 @@ def sections(min_voters=3):
             '<strong>What this rests on</strong> appears where the page itself cites a source: what kind of source it is, '
             'how many independent replications it has and how many of them agreed, all typed by the author, and the '
             'starting point and weight they give the page (<a href="method.html#starts">the rule</a>).',
-            '<strong>Counting every reason until it is argued down</strong> is the rule that leads the heading, shown '
-            'beside the truth score. It leads the page because a reason counts from the moment it is posted; the truth '
-            'score counts a reason only once it has been argued (<a href="method.html#compared">how the two compare</a>). '
-            'It starts where the truth score starts, and counts the independent reasons each way (two reasons a uniqueness '
-            'page shows say the same thing count as one) and the weight of the findings.',
-            '<strong>Agree share of scored weight</strong> is the share of all the scored weight (reasons, findings and '
-            'predictions) on the agree side, before the starting point and the load-bearing cap. Where the cap holds the '
-            'page down, the line says what the rows argue and names the component holding it.',
+            '<strong>Score</strong> is the number on the heading, by the rule for this kind of debate, worked through with '
+            'this page&rsquo;s own numbers: the independent reasons for and against (two that a uniqueness page shows say '
+            'the same thing count as one), what everything for and against weighs, findings included, and where the page '
+            'starts and with what weight. <strong>Truth score</strong> is what this page passes up to any page that lists '
+            'it as a reason; it counts a reason only once somebody has argued it, so a reason nobody has argued adds '
+            'nothing to it (<a href="method.html#compared">how the two compare</a>).',
+            '<strong>Agree share of the truth score&rsquo;s weight</strong> is the share of the weight the truth score '
+            'counts (reasons, findings and predictions) on the agree side, before the starting point and the load-bearing '
+            'cap. Where the cap holds the page down, the line says what the page argues to and names the component '
+            'holding it.',
             '<strong>The two parts of the truth score.</strong> Logical validity is what the score would be on the reasons '
             'alone. Verification is what it would be on what has been checked against the world alone: the source the page '
-            'rests on, its findings and its predictions. The truth score counts all of those rows together; where a '
+            'rests on, its findings and its predictions. The truth score counts all of those together; where a '
             'load-bearing component that has been argued or sourced is weaker, the score is held at it, and the line says '
             'so. A grey number is a starting point nothing stands behind yet (<a href="method.html#parts">the rule</a>).',
             '<strong>Importance</strong> is how valid the most valid interest listed on the page is, on either side '
@@ -340,13 +353,15 @@ def sections(min_voters=3):
             'the score has been done, with its two weakest parts (<a href="method.html#confidence">the rule</a>). '
             '<strong>Relied on</strong> is how much of the site depends on this page, as its share of a walk from the '
             'beliefs to the pages they read (<a href="method.html#reasonrank">the rule</a>).',
-            '<strong>Strongest reason for</strong> and <strong>against</strong> are the top-ranked rows on each side of the '
-            'Argument Trees. <strong>What would move this most</strong> is the top input of What Would Change the Answer. '
+            '<strong>Strongest reason for</strong> and <strong>against</strong> are the reasons each side of the Argument '
+            'Trees puts first, with what each weighs. <strong>What would move this most</strong> is the top input of What '
+            'Would Change the Answer. '
             '<strong>Prediction with the most at stake</strong> is the pending prediction that would add most once settled. '
             '<strong>Net expected value</strong> is the expected value of the benefits less that of the costs, within each '
-            'unit, with how many priced rows state a single figure and no range. <strong>Kind of dispute</strong> is '
-            'computed from the tables (<a href="method.html#dispute">the rule</a>). <strong>Coverage</strong> counts the '
-            'scored rows still resting on a starting value for linkage, importance or uniqueness, and names the pages '
+            'unit, with how many priced costs and benefits state a single figure and no range. <strong>Kind of '
+            'dispute</strong> is computed from the tables (<a href="method.html#dispute">the rule</a>). '
+            '<strong>Coverage</strong> counts the reasons, findings and predictions still resting on a starting value for '
+            'linkage, importance or uniqueness, and names the pages '
             'beneath this one that are one-sided or empty.',
             '<strong>Shares</strong>: one share for costs the truth score in play dollars, and one against costs the rest '
             'of the dollar. Play money, shown beside the analysis and never read by it: no amount invested or bet moves a '
@@ -354,11 +369,11 @@ def sections(min_voters=3):
             'belief page once a prediction has an outcome recorded: what was predicted and then observed is counted first, ahead of the '
             'evidence that only forecast it (<a href="method.html#outcome">the rule</a>).',
             '<strong>Bottom line (typed by the author)</strong> is the one sentence on the page that is not computed. Where '
-            'every row on the page scores 0, it says so, so it cannot pass for a result of the tables.',
+            'everything listed on the page scores 0, it says so, so it cannot pass for a result of the tables.',
             'How the tables above are ranked is <a href="#ranked">at the top of this page</a>.',
         ], None),
         ('share', 'Share this argument', [
-            'On a belief page. An argument settles nothing on a page nobody reads. The box holds the claim, both scores and the two strongest '
+            'On a belief page. An argument settles nothing on a page nobody reads. The box holds the claim, its Score and the two strongest '
             'reasons on each side as plain text: paste it into a reply wherever the question is being fought over, or share '
             'the page itself. Both sides go with it, so nobody is handed half the case.',
         ], None),
@@ -385,7 +400,7 @@ def sections(min_voters=3):
             'Contribute names the maintainer to contact, with a link to open an issue for anything an Add link does not take. The '
             'full code and its documentation are on GitHub, for anyone who wants to check how a number is worked out, help '
             'build the site, or adapt it for their own use. Related Beliefs, on a belief page, lists the other beliefs '
-            'filed under the same topic, with this page listed unlinked.',
+            'filed under the same topic, each with its Score, and this page listed unlinked.',
         ], None),
     ]
 

@@ -182,7 +182,7 @@ class TestTheFlow(unittest.TestCase):
     # ---------------------------------------------------------------- a kind of post
     def tagged(self, tag, row='r1', text='Cool streets in one summer do not show trees pay for themselves.', side='agree', **kw):
         body = contribute(side=side, text=text, **kw)
-        body['issue']['body'] += f'\n\n### Kind of post\n\n{tag}\n\n### Row\n\n{row}'
+        body['issue']['body'] += f'\n\n### Kind of post\n\n{tag}\n\n### Belief listed on the page\n\n{row}'
         return self.go(body)
 
     def test_a_relevance_challenge_opens_the_rows_linkage_page_and_files_there(self):
@@ -241,11 +241,19 @@ class TestTheFlow(unittest.TestCase):
         lk = next(e for e in edges if e['page'] == 'a' and e['claim'] == 'r1')['link']
         self.assertEqual({e['side'] for e in edges if e['page'] == lk}, {'disagree'})
 
+    def test_a_post_filed_before_the_row_field_was_renamed_still_reads(self):
+        """The form's field was labelled Row until December 2026. An issue filed then, or a post copied as text from
+        an older page, carries that heading, and it must still name the belief the post is about."""
+        body = contribute(side='agree', text='Cool streets in one summer do not show trees pay for themselves.')
+        body['issue']['body'] += '\n\n### Kind of post\n\nlink.irrelevant\n\n### Row\n\nr1'
+        self.assertEqual(K.submission(body['issue'])['fields']['row'], 'r1')
+        self.assertEqual(self.go(body)['did'], 'pr')
+
     def test_an_unknown_kind_or_a_missing_row_is_refused_with_the_reason(self):
         with self.assertRaisesRegex(K.IntakeError, 'not a kind of post'): self.tagged('link.nonsense')
-        with self.assertRaisesRegex(K.IntakeError, 'Row field'): self.tagged('link.irrelevant', row=NONE)
-        with self.assertRaisesRegex(K.IntakeError, 'not a row on'): self.tagged('link.irrelevant', row='s1')
-        with self.assertRaisesRegex(K.IntakeError, 'not a row on a page'): self.tagged('house.vote')
+        with self.assertRaisesRegex(K.IntakeError, 'put that belief\'s key under "Belief listed on the page"'): self.tagged('link.irrelevant', row=NONE)
+        with self.assertRaisesRegex(K.IntakeError, 'not listed on'): self.tagged('link.irrelevant', row='s1')
+        with self.assertRaisesRegex(K.IntakeError, 'not listed on a page'): self.tagged('house.vote')
 
     # ---------------------------------------------------------------- duplicates
     def test_the_measure_puts_an_exact_duplicate_first_at_or_above_merge(self):

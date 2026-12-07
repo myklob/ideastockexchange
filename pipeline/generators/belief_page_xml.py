@@ -19,7 +19,6 @@ from xml.sax.saxutils import quoteattr
 
 from pipeline.models.belief_node import ArgumentTree, BeliefNode
 
-LABEL_MAX = 60
 SLUG_WORDS = 8
 SLUG_MAX = 60
 TIERS = {"T1", "T2", "T3", "T4"}
@@ -79,15 +78,6 @@ def slugify(text: str) -> str:
     return slug or "belief"
 
 
-def short_label(statement: str) -> str:
-    """The reason's label. The full claim is the statement on its own page."""
-    text = " ".join(statement.split())
-    if len(text) <= LABEL_MAX:
-        return text
-    cut = text[: LABEL_MAX - 1].rsplit(" ", 1)[0]
-    return f"{cut}…"
-
-
 def page_ids(tree: ArgumentTree) -> dict[str, str]:
     """belief_id -> unique bel-<slug> page id, stable in tree order."""
     taken: set[str] = set()
@@ -129,7 +119,7 @@ def render_page(node: BeliefNode, tree: ArgumentTree, ids: dict[str, str]) -> st
             f"      <{tag}"
             + _attrs([
                 ("id", rid),
-                ("label", short_label(child.statement)),
+                ("label", " ".join(child.statement.split())),
                 ("page", ids[child.belief_id]),
                 ("score", ""),
                 ("linkage", _num(child.linkage_score)),
