@@ -78,6 +78,9 @@ finding, and that needs a reason, not a fix to the test.
     A claim stands on its own                          test_standalone  test_no_claim_in_the_tables_points_outside_itself
     A computed similarity moves nothing                test_similarity  test_it_changes_no_score
     The second strength rule moves nothing else        test_tally    test_it_moves_no_other_number
+    Which rule leads a page moves no other number      test_score_rules  test_no_scorer_reads_which_rule_leads_a_page
+    The weights under a belief's reasons, findings     test_render   test_the_weights_under_the_reasons_add_up_to_the_score
+      and predictions add up to its Score
     Play money moves nothing                           test_market   test_no_stake_moves_any_score, test_no_scorer_reads_the_ledger
     A view prints only what the belief page prints     test_views    test_the_parts_never_reach_the_scorer and the page tests
     Costs in different units are never added           test_views    test_two_units_in_one_category_print_no_total
@@ -133,6 +136,10 @@ discount and is meant to be.
                          and the importance and uniqueness templates (--write, --check), types.html and
                          data/claim_types.json, and reads each claim page's kind for the line under its heading (a Type
                          typed on its component row, else how a row uses it, else its wording); nothing that scores reads it
+    score_rules.py       which rule scores each kind of debate, for the one number every heading leads with (Score) and the
+                         panel it opens: counting every reason for a belief or claim of any kind, counting a reason once it
+                         is argued for a linkage, uniqueness, equivalence, driver or interest page, the most valid need at
+                         stake for an importance page; what a page passes up is still its truth score, and no scorer reads it
     outline_names.py     the Reason Outline's closed lists: the labels (each naming a kind from vocab.py or a place), the
                          sign words, the factor headings and the details; data/outline-spec.json is these lists as data
     outline_read.py      reads an outline into a tree of lines, every stop and notice at once, with nothing looked up
@@ -429,13 +436,13 @@ A post can name its kind (`Kind of post`, an id from `vocab.py` such as `link.ir
 the row it is about (`Row`, the row's claim key). The kind decides the section and side, and where it lands: the page,
 the row's own claim page, or the row's linkage, importance, uniqueness or equivalence page, which intake opens when the
 row has none (`intake.aim`). The kind rides on the new row as `tag` in its `extra` cell and nothing scores it. Every
-reason and finding row carries an "argue about this row" link to `vocab.html?page=...&row=...`, which names the row and
+reason and finding row carries an "argue about this belief" link to `vocab.html?page=...&row=...`, which names the row and
 fills both into every "post one" link. `vocab.html` also says that the repository is MIT-licensed for anyone who wants
 to run a copy with a rule of their own over the same tables, and points an AI assistant at the brief on `outline.html`.
 
 A vote never moves a score. `render_site.py` reads `votes.csv` when it is present (it is not in the workbook and
 `sync_content.py` does not check it) and shows a vote as a thumb up and a thumb down, each with its count, zero
-included. The heading line carries them after the labelled score badge ("Truth score 0.50"), with a "who voted"
+included. The heading line carries them after the Score ("Score 56%", a button that opens the rule scoring the page), with a "who voted"
 link to the issues that recorded them, and every row that is a page (a reason, a finding, a prediction, a
 criterion, a cost, an interest, a law, a person) carries its own pair. A reason, finding, prediction or work also
 carries "Relevant:" thumbs, a vote on the argument as an argument rather than on its claim: it is stored as a vote on
