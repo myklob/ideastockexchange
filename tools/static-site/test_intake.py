@@ -118,6 +118,15 @@ class TestReadingTheForm(unittest.TestCase):
         self.assertEqual(sub['form'], 'contribution')
         self.assertEqual((sub['fields']['url'], sub['fields']['date'], sub['fields']['category']), ('', '', ''))
 
+    def test_an_issue_filed_before_a_label_was_renamed_still_parses(self):
+        """The form's Row field is now Listed belief; an issue that still carries the old heading reads the same."""
+        new, old = contribute(text='Anything.'), contribute(text='Anything.')
+        new['issue']['body'] += '\n\n### Kind of post\n\nlink.irrelevant\n\n### Listed belief\n\nr1'
+        old['issue']['body'] += '\n\n### Kind of post\n\nlink.irrelevant\n\n### Row\n\nr1'
+        a, b = K.submission(new['issue']), K.submission(old['issue'])
+        self.assertEqual((a['fields']['tag'], a['fields']['row']), ('link.irrelevant', 'r1'))
+        self.assertEqual(a['fields'], b['fields'])
+
     def test_a_belief_form_parses_and_no_response_reads_as_empty(self):
         body = BELIEF.format(text='Cities should ban leaf blowers.', topic='Cities', agree='They are loud.', disagree=NONE, source=NONE)
         sub = K.submission(event(body, 'belief')['issue'])
@@ -182,7 +191,7 @@ class TestTheFlow(unittest.TestCase):
     # ---------------------------------------------------------------- a kind of post
     def tagged(self, tag, row='r1', text='Cool streets in one summer do not show trees pay for themselves.', side='agree', **kw):
         body = contribute(side=side, text=text, **kw)
-        body['issue']['body'] += f'\n\n### Kind of post\n\n{tag}\n\n### Row\n\n{row}'
+        body['issue']['body'] += f'\n\n### Kind of post\n\n{tag}\n\n### Listed belief\n\n{row}'
         return self.go(body)
 
     def test_a_relevance_challenge_opens_the_rows_linkage_page_and_files_there(self):
@@ -243,7 +252,7 @@ class TestTheFlow(unittest.TestCase):
 
     def test_an_unknown_kind_or_a_missing_row_is_refused_with_the_reason(self):
         with self.assertRaisesRegex(K.IntakeError, 'not a kind of post'): self.tagged('link.nonsense')
-        with self.assertRaisesRegex(K.IntakeError, 'Row field'): self.tagged('link.irrelevant', row=NONE)
+        with self.assertRaisesRegex(K.IntakeError, 'Listed belief field'): self.tagged('link.irrelevant', row=NONE)
         with self.assertRaisesRegex(K.IntakeError, 'not listed on'): self.tagged('link.irrelevant', row='s1')
         with self.assertRaisesRegex(K.IntakeError, 'not listed on a page'): self.tagged('house.vote')
 

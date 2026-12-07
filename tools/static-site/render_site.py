@@ -470,6 +470,7 @@ def sf(v):
     # a value that rounds to zero prints as +0.00 whichever side of zero it came from: zero has one spelling
     return '' if v is None else ('+0.00' if abs(v) < 0.005 else f'{v:+.2f}')
 def pct(v): return '' if v is None else f'{round(v * 100):d}%'
+def pct1(v): return '' if v is None else f'{v * 100:.1f}%'
 def money(v): return '' if v is None else (f'{v:,.0f}' if abs(v) >= 100 else f'{v:,.2f}')
 def smoney(v): return '' if v is None else ('+' if v >= 0 else '-') + money(abs(v))
 def share_pct(v):
@@ -875,13 +876,13 @@ def render_belief(c, pid):
     if oc:
         n = len(oc['rows'])
         recorded = f'{n} prediction{"" if n == 1 else "s"} on this page {"has" if n == 1 else "have"} an outcome recorded'
-        compare = ('A reading shown beside the truth score <a href="../method.html#outcome">so the two can be compared</a>: here what was '
-                   'predicted and then observed is counted first, ahead of the evidence that only forecast it.')
+        compare = ('The truth score, with what was predicted and then observed counted first, ahead of the evidence that only forecast '
+                   'it, as the Score counts it (<a href="../method.html#outcome">how</a>).')
         named = lambda r: H.a(r['page'], strip_period(c.standalone(r['page'])))
         if oc['up'] + oc['down'] == 0:
             why = ('the records for and against cancel' if oc['toward'] > 0 else
                    'a record weighs once its finding names the kind of source it rests on')
-            read.append(('Counting what has happened',
+            read.append(('Truth score, counting what has happened first',
                          f'{recorded}, but what is recorded weighs nothing yet ({why}), so this reading is the truth score, '
                          f'{f2(s["truth"])}. ' + compare))
         else:
@@ -900,7 +901,7 @@ def render_belief(c, pid):
             if not r0['argued']:
                 body += (' How far that prediction tells the two sides apart has not been argued on its linkage page, so it is '
                          'counted in full.')
-            read.append(('Counting what has happened', f'{pct(oc["after"])} for. {recorded[0].upper() + recorded[1:]}. {body} {compare}'))
+            read.append(('Truth score, counting what has happened first', f'{pct(oc["after"])} for. {recorded[0].upper() + recorded[1:]}. {body} {compare}'))
     tp = VW.truth_parts(c, pid, K)
     read.append(('The two parts of the truth score',
                  f'Logical validity {grey(tp["validity"], tp["argued"])}, what the score would be on the reasons alone. '
@@ -1017,8 +1018,8 @@ def render_belief(c, pid):
     # ---- objective criteria: the yardstick named before the reading
     crit = [d for d in sp.get('criteria', []) if has(d)]
     if crit:
-      o.append(H.section('Objective Criteria', 'Pick the yardstick before you look at the reading. Each criterion is itself a claim with its own page, and a good one is one where supporters and opponents predict different readings; a criterion both sides expect to come out the same way tests nothing. Validity: does it measure what is claimed? Reliability: would two observers get the same reading? Linkage: how directly does the reading bear on this belief? Importance: how much does the conclusion move once the reading is in? These four labels are typed by the author, not computed, and nothing reads them; Score is the criterion page\'s own truth. The Latest Reading column is the open invitation: it stays blank until somebody fills it with a sourced number.', ('Objective criteria', WIKI['criteria'])))
-      o.append('<table class="plain"><thead><tr><th>Proposed criterion, and the reading each side predicts</th><th>Score</th><th>Validity</th><th>Reliability</th><th>Linkage</th><th>Importance</th><th>Latest reading</th></tr></thead><tbody>')
+      o.append(H.section('Objective Criteria', 'Pick the yardstick before you look at the reading. Each criterion is itself a claim with its own page, and a good one is one where supporters and opponents predict different readings; a criterion both sides expect to come out the same way tests nothing. Validity: does it measure what is claimed? Reliability: would two observers get the same reading? Linkage: how directly does the reading bear on this belief? Importance: how much does the conclusion move once the reading is in? These four labels are typed by the author, not computed, and nothing reads them; Truth is the criterion page\'s own truth score. The Latest Reading column is the open invitation: it stays blank until somebody fills it with a sourced number.', ('Objective criteria', WIKI['criteria'])))
+      o.append('<table class="plain"><thead><tr><th>Proposed criterion, and the reading each side predicts</th><th>Truth</th><th>Validity</th><th>Reliability</th><th>Linkage</th><th>Importance</th><th>Latest reading</th></tr></thead><tbody>')
       for d in crit:
         score = H.num(c.truth(d['id']), d['id']) if is_page(d.get('id')) else ''
         low = (d.get('validity') or '').lower() == 'low' or (d.get('linkage') or '').lower() == 'low'
@@ -1055,7 +1056,7 @@ def render_belief(c, pid):
     if sp.get('pred_true') or sp.get('pred_false'):
       diag = f'{pct(s["falsif"])} of predictions are dated and have a linkage reading of 0.50 or more' if s["falsif"] is not None else 'no predictions'
       if counting:
-        o.append(H.section('Testable Predictions', 'If this belief is true, what should the world show that it would not show otherwise; if false, what instead? Truth is the prediction\'s own page: pending at 0.50, and moving as it comes true or fails. A prediction weighs what a reason does, Weighs = Truth x Linkage x Importance x Uniqueness: pending, half what it will weigh if it comes true, and next to nothing once it fails.', ('Evidence and predictions', WIKI['evidence']), anchor='predictions'))
+        o.append(H.section('Testable Predictions', 'If this belief is true, what should the world show that it would not show otherwise; if false, what instead? Truth is the prediction\'s own page: pending at 0.50, and moving as it is argued. A prediction weighs what a reason does, Weighs = Truth x Linkage x Importance x Uniqueness.' + (' Once a report that it came true, or that it did not, is recorded on its page, what happened counts first in the Score, ahead of every reason, and the reasons count only for the part of the question it leaves open.' if k == 'belief' else ''), ('Evidence and predictions', WIKI['evidence']), anchor='predictions'))
       else:
         o.append(H.section('Testable Predictions', 'If this belief is true, what should the world show that it would not show otherwise; if false, what instead? Truth is the prediction\'s own page: pending at 0.50, and moving as it comes true or fails. A pending prediction contributes nothing yet; At stake is what it would contribute once settled. A prediction counts as sign x (2 x Truth - 1) x Confidence x Linkage x Importance x Uniqueness, the same rule as the reasons.', ('Evidence and predictions', WIKI['evidence']), anchor='predictions'))
       o.append(two_sided(H, c, 'Follows if the belief is true', 'Follows if the belief is false', pred_table(sp.get('pred_true', []), s['rows']['pt']), pred_table(sp.get('pred_false', []), s['rows']['pf'])))
@@ -1135,7 +1136,7 @@ def render_belief(c, pid):
     else: todo.append(('What Acting On This Would Cost and Gain', 'no costs or benefits priced yet'))
     # ---- interests and conflict
     mark = len(o)
-    o.append(H.section('Interests, Not Positions', 'Positions are what people say they want; interests are why. Each interest is a need with a subject (who needs what), and that one sentence is argued two ways that never borrow from each other. Validity asks whether the need should be honored, and is settled on the interest\'s own page by the mirror test: would the side accept the same need honored for its opponents, and what happens if everyone pursues it? Who holds the need, how many of them there are and how much power they have never count. Drives asks whether this need is really why the side holds its position, and is settled by the side\'s record, not its rhetoric (the scoring methodology calls it Linkage Accuracy). Score = Validity x Drives. A motive that is real and illegitimate stays in the table with its low validity: it is scored, not deleted, and the same suspicion applies to both sides.', ('Conflict resolution framework', WIKI['conflict']), anchor='interests'))
+    o.append(H.section('Interests, Not Positions', 'Positions are what people say they want; interests are why. Each interest is a need with a subject (who needs what), and that one sentence is argued two ways that never borrow from each other. Validity asks whether the need should be honored, and is settled on the interest\'s own page by the mirror test: would the side accept the same need honored for its opponents, and what happens if everyone pursues it? Who holds the need, how many of them there are and how much power they have never count. Drives asks whether this need is really why the side holds its position, and is settled by the side\'s record, not its rhetoric (the scoring methodology calls it Linkage Accuracy). Weighs = Validity x Drives. A motive that is real and illegitimate stays in the table with its low validity: it is scored, not deleted, and the same suspicion applies to both sides.', ('Conflict resolution framework', WIKI['conflict']), anchor='interests'))
     present = set()
     if sp.get('values'):
         present.add('value')
@@ -1158,7 +1159,7 @@ def render_belief(c, pid):
             if (d.get('prevalence') or '').strip() and (d.get('prevalence_source') or '').strip():
                 mb += f'<div class="src">Prevalence (typed): {esc(d["prevalence"])} ({esc(d["prevalence_source"])})</div>'
             line = figure_line(fact('Validity', H.num(v, d['id'])) + fact('Drives', H.num(dr, d.get('drives'), const_label='No driver page yet, reads 0.5')),
-                               fact('Score', f'<b class="sc">{f2(v * dr)}</b>'))
+                               fact('Weighs', f'<b class="sc">{f2(v * dr)}</b>'))
             rows.append((v * dr, f'<tr><td class="t">{H.a(d["id"])}{mb}{line}{vote_links(c, d["id"])}</td></tr>'))
             if best is None or v * dr > best[1]: best = (d, v * dr, v, dr)
         # Rule 8: strongest first, so the rows folded past the fifth are the weakest; a tie keeps the order typed
@@ -1217,17 +1218,21 @@ def render_belief(c, pid):
             typ = c.specs[mp].get('typ') if mp else d.get('type')
             bears = c.pg(d.get('link'), DEFLINK); q = c.truth(mp) if mp else UNARG; im = (c.stats(mp)['impact'] if mp else UNARG) or UNARG; imp = c.pg(d.get('imp'), DEFIMP)
             vl = row_votes(c, mp, d, H.pid) if mp else ''
-            sc = (2 * q - 1) * bears * im * imp
+            sc = (q if counting else 2 * q - 1) * bears * im * imp
             bears_f = ('<span class="f"><span class="w"><abbr title="Bears on this belief: the linkage of the work to it">Bears</abbr></span> '
                        f'{H.num(bears, d.get("link"))}</span>')
             line = figure_line((fact('Type', esc(typ)) if typ else '') + bears_f + fact('Quality', H.num(q, mp))
-                               + fact('Influence', H.num(im, mp)) + fact('Importance', H.num(imp, d.get('imp'))), score_fact(sc))
+                               + fact('Influence', H.num(im, mp)) + fact('Importance', H.num(imp, d.get('imp'))),
+                               fact('Weighs', f'<b class="sc">{f2(sc)}</b>') if counting else score_fact(sc))
             rows_.append((sc, f'<tr><td class="t">{H.rowtext(d)}{line}{vl}</td></tr>'))
         out = ['<table class="scored flat"><tbody>'] + [r_ for _, r_ in sorted(rows_, key=lambda x: -x[0])]
         if not items: out.append(NOTHING % 'Nothing here yet.')
         return ''.join(out) + '</tbody></table>'
     mark = len(o)
-    o.append(H.section('Media Resources', 'Each work has its own page where its quality and its influence are argued separately; whether it bears on this belief is a linkage page. Score = (2 x Quality - 1) x Bears x Influence x Importance, signed like every reason, so a work nobody has argued scores exactly 0. These works are shown, not counted: the belief score above is arguments, evidence and predictions only, because a book is a container for reasons rather than a reason.', ('How media is scored', WIKI['media'])))
+    o.append(H.section('Media Resources', 'Each work has its own page where its quality and its influence are argued separately; whether it bears on this belief is a linkage page. '
+                       + ('Weighs = Quality x Bears x Influence x Importance, the way a reason weighs, and each side ranks its works by it. These works are shown, not counted: the Score above counts reasons, findings and predictions only, because a book is a container for reasons rather than a reason.'
+                          if counting else 'Score = (2 x Quality - 1) x Bears x Influence x Importance, signed like every reason, so a work nobody has argued scores exactly 0. These works are shown, not counted: the belief score above is arguments, evidence and predictions only, because a book is a container for reasons rather than a reason.'),
+                       ('How media is scored', WIKI['media'])))
     o.append(two_sided(H, c, 'Supporting', 'Weakening', media_table(sp.get('media_for', [])), media_table(sp.get('media_against', []))) + add_form(H.up, 'media', 'agree', key) + '</section>')
     if not (sp.get('media_for') or sp.get('media_against')):
         del o[mark:]; todo.append(('Media Resources', 'no books, studies or films weighed'))
@@ -1263,7 +1268,7 @@ def render_belief(c, pid):
         o.append(H.section('Definitions', 'Terms the debate turns on, defined operationally.'))
         # blank, not 0.50, for a definition no page argues (Rule 6)
         dscore = lambda d: H.num(c.truth(d['id']), d['id']) if is_page(d.get('id')) else ''
-        o.append('<table class="plain"><thead><tr><th>Term</th><th>What it means here</th><th>Score</th></tr></thead><tbody>' + ''.join(f'<tr><td class="t"><strong>{esc(d.get("term"))}</strong></td><td class="u">{esc(d.get("definition"))}</td><td class="n1">{dscore(d)}</td></tr>' for d in sp['definitions']) + '</tbody></table>' + add_form(H.up, 'definition', 'agree', key) + '</section>')
+        o.append('<table class="plain"><thead><tr><th>Term</th><th>What it means here</th><th>Truth</th></tr></thead><tbody>' + ''.join(f'<tr><td class="t"><strong>{esc(d.get("term"))}</strong></td><td class="u">{esc(d.get("definition"))}</td><td class="n1">{dscore(d)}</td></tr>' for d in sp['definitions']) + '</tbody></table>' + add_form(H.up, 'definition', 'agree', key) + '</section>')
     else: todo.append(('Definitions', 'no term the debate turns on defined yet'))
     if sp.get('people_for') or sp.get('people_against'):
         o.append(H.section('People on the Record', 'Who holds a belief never changes its score. These names carry history, not weight.'))
@@ -2049,8 +2054,34 @@ def score_value(c, pid):
     if SR.rule_for(d['id'])['id'] == 'count':
         # with nothing filed either way the rule reads where the page starts: (0 + w x start) / (0 + 0 + w)
         share = s['tally']['share']
-        return share if share is not None else EV.prior(c.specs[pid], K)['p0']
+        share = share if share is not None else EV.prior(c.specs[pid], K)['p0']
+        oc = settled_outcome(s)
+        return oc['up'] + oc['rest'] * share if oc else share
     return s['truth']
+
+def settled_outcome(s):
+    """A belief's recorded outcome (outcome.reading) when it settles any part of the question, else None. What a belief
+    predicted and was then observed counts first in its Score, and its reasons count for the part it leaves open."""
+    oc = s.get('outcome')
+    return oc if oc and oc['up'] + oc['down'] > 0 else None
+
+def outcome_step(H, c, pid):
+    """The Score's working once something the belief predicted has been observed: how much of the question what is
+    recorded settles, which way, and the reasons' share of the rest. '' when nothing recorded settles anything. The count
+    is printed to a tenth of a percent here and where score_here states it, because a whole percent multiplied out can
+    round to a different whole percent than the Score printed (0.70 x 45% is 31.5%; the Score was 31%)."""
+    s = c.stats(pid); oc = settled_outcome(s)
+    if not oc: return ''
+    share = s['tally']['share'] if s['tally']['share'] is not None else EV.prior(c.specs[pid], K)['p0']
+    way = 'toward' if oc['up'] > 0 else 'against'
+    if oc['toward'] > 0 and oc['against'] > 0:
+        what = f'the records of what happened point both ways and leave {f2(oc["up"] + oc["down"])} of the question settled'
+    else:
+        r0, _ = OUTCOME.lead(c, oc, way)
+        what = f'what is recorded on {H.a(r0["page"], strip_period(c.standalone(r0["page"])))} settles {f2(oc["up"] + oc["down"])} of the question'
+    step = (f'{f2(oc["up"])} + {f2(oc["rest"])} × {pct1(share)}' if oc['up'] > 0 else f'{f2(oc["rest"])} × {pct1(share)}')
+    return (f' What has happened counts first: {what} {"for" if way == "toward" else "against"} this belief, so the reasons count for '
+            f'the other {f2(oc["rest"])}: {step} = {pct(score_value(c, pid))}.')
 
 def score_button(c, pid):
     """The Score on the heading line: one number, named in one word, that opens the rule behind it."""
@@ -2083,7 +2114,8 @@ def score_here(H, c, pid):
         return (reasons + f'Everything for weighs {f2(t["weight_for"])}{found(t["findings_for"])}, everything against '
                 f'{f2(t["weight_against"])}{found(t["findings_against"])}, each the sum of the weights printed under the reasons, '
                 f'findings and predictions filed on it. It starts at {p0} with weight {w}, {start_why(sp)}: '
-                f'({f2(t["weight_for"])} + {w} × {p0}) ÷ ({f2(t["weight_for"])} + {f2(t["weight_against"])} + {w}) = {pct(t["share"])}.')
+                f'({f2(t["weight_for"])} + {w} × {p0}) ÷ ({f2(t["weight_for"])} + {f2(t["weight_against"])} + {w}) = {(pct1 if settled_outcome(s) else pct)(t["share"])}.'
+                + outcome_step(H, c, pid))
     if rule == 'importance':
         if not s.get('interests'):
             return f'No need is listed yet, so its Score is where it starts, {pct(s["truth"])}.'
@@ -2128,10 +2160,6 @@ def score_panel(H, c, pid):
         where = '#costs' if (s['cba']['ben'] or s['cba']['cos']) else '#add-cba'
         o.append('<p><span class="lab">Costs and benefits</span> Whether acting on it is worth what it costs is weighed apart from '
                  f'the Score, across everyone with a stake: {net} (<a href="{where}">What Acting On This Would Cost and Gain</a>).</p>')
-    oc = s.get('outcome')
-    if oc and oc['up'] + oc['down'] > 0:
-        o.append(f'<p><span class="lab">What has happened</span> {pct(oc["after"])} for, once what its predictions said would happen '
-                 f'is counted first (<a href="{up}method.html#outcome">how</a>).</p>')
     more = '<a href="#numbers">Every number on this page</a> · ' if k in ('belief', 'claim') else '<a href="#engine">Every number on this page</a> · '
     o.append(f'<p class="more">{more}<a href="{up}method.html#score">Which rule scores which kind of debate</a></p></div>')
     return ''.join(o)
@@ -5550,8 +5578,8 @@ def render_vocab(c, title):
 
 
 # The chooser: opened as vocab.html?page=KEY&row=KEY from the "argue about this belief" link under a reason, it names the
-# belief and adds the page and the belief to every "post one" link, so the form opens with both filled in. The form's
-# field is still called Row (intake reads it by that name); a reader never has to type it.
+# belief and adds the page and the belief to every "post one" link, so the form opens with both filled in, under
+# Listed belief; a reader never has to type it.
 VOCAB_JS = ("<script>(function(){var q=new URLSearchParams(location.search),pg=q.get('page'),row=q.get('row');if(!pg)return;"
             "[].forEach.call(document.querySelectorAll('a.post'),function(a){var u=new URL(a.href);u.searchParams.set('page',pg);"
             "if(row&&a.getAttribute('data-target')!=='page')u.searchParams.set('row',row);a.href=u.toString()});"

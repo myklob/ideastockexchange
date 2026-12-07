@@ -53,7 +53,7 @@ class TestEveryKindLandsSomewhere(unittest.TestCase):
 
     def test_the_form_has_the_two_fields_intake_reads(self):
         with open(os.path.join(HERE, '..', '..', '.github', 'ISSUE_TEMPLATE', 'contribute.yml')) as fh: form = fh.read()
-        for label in ('Kind of post', 'Row'):
+        for label in ('Kind of post', 'Listed belief'):
             self.assertIn(f'label: {label}', form)
             self.assertIn(label, K.FIELDS['contribution'])
 

@@ -83,7 +83,8 @@ finding, and that needs a reason, not a fix to the test.
     Play money moves nothing                           test_market   test_no_stake_moves_any_score, test_no_scorer_reads_the_ledger
     A view prints only what the belief page prints     test_views    test_the_parts_never_reach_the_scorer and the page tests
     Costs in different units are never added           test_views    test_two_units_in_one_category_print_no_total
-    The outcome reading moves nothing else             test_outcome  test_it_moves_no_other_number
+    A recorded outcome moves a belief's Score and      test_outcome  test_it_moves_the_score_of_a_belief_and_no_other_number_on_any_page
+      no other number
     Every port gives the same numbers                  conformance.py, run in CI
 
 Two things the list does not promise, on purpose. Two different claims that say nearly the same thing still count

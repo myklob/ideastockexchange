@@ -434,7 +434,8 @@ feed it. Renders nothing when no open contract exists.
    Latest Reading`, with how it is measured, the Reading That Would Strengthen and the Reading That
    Would Weaken printed under the criterion; the published static site sets those two readings side by
    side, strengthen on the left), each criterion is itself a belief with its own page,
-   and Score is that page's truth. Validity, Reliability, Linkage and Importance are labels typed by
+   and Score is that page's truth. The published static site heads that column Truth, because a page's
+   one Score is the number on its heading. Validity, Reliability, Linkage and Importance are labels typed by
    the author, not computed, and nothing reads them; the page says so. The Reading That Would Strengthen
    and the Reading That Would Weaken must differ from each other: a criterion both sides expect to come
    out the same way tests nothing. Every page includes at least one **deliberately failing criterion**,
@@ -499,8 +500,9 @@ feed it. Renders nothing when no open contract exists.
      is typed by a person, not computed, so it carries its source in a parenthetical, and
      a typed number without a source stays blank (Rule 6). The published static site puts
      the supporters' interests on the left and the opponents' on the right, each side
-     strongest first by Score, prints the value under the interest as "Value it serves",
-     and prints `Validity` and `Drives` as a line under it, with `Score` at its end.
+     strongest first by Validity x Drives, prints the value under the interest as "Value it
+     serves", and prints `Validity` and `Drives` as a line under it, with `Weighs` (their
+     product) at its end: not Score, because a page's one Score is the number on its heading.
    - 7c. Likely Interests of Opponents (same columns, symmetric)
    - 7d. Shared and Conflicting Interests: Shared Interests table (`Shared Interest /
      Validity / Compromise direction / Score`) + the **Primary Conflict Pair** line,
@@ -524,7 +526,9 @@ feed it. Renders nothing when no open contract exists.
    are **shown, not counted**: the belief score is arguments, evidence and predictions only,
    because a book is a container for reasons rather than a reason. The published static site
    puts Supporting on the left and Weakening on the right and prints `Type`, `Bears`,
-   `Quality`, `Influence` and `Importance` as a line under each work, with `Score` at its end.
+   `Quality`, `Influence` and `Importance` as a line under each work, with `Weighs` at its end.
+   On a belief or claim page, whose Score counts every reason, a work weighs the way a reason
+   does, Quality x Bears x Influence x Importance, and each side ranks its works by it.
 9. **Legal Framework** (`Supporting / Score / Complicating / Score`)
 10. **General to Specific Belief Mapping** (Upstream and Downstream, each
     `Support / Score / Oppose / Score`)
@@ -559,7 +563,8 @@ feed it. Renders nothing when no open contract exists.
     here is hand-entered, so history rows are never authored (Rule 6 by
     construction). Also served by `GET /api/beliefs/[id]/history`.
 12. **Definitions** (`Term / Definition / Score`, defined operationally (how would
-    you measure it?), not philosophically), last analysis section (Rule 1)
+    you measure it?), not philosophically), last analysis section (Rule 1). The published
+    static site heads the last column Truth, the definition page's truth score, for the same reason
 12b. **People on the Record** *(renders only when notable positions are on
     record)*: recorded public positions, preserved for tracing the debate
     (`On record agreeing / Source / On record disagreeing / Source`). The **Source**

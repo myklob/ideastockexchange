@@ -2417,9 +2417,11 @@ class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
         self.assertFalse([r for r in rows if 'xtra' in r], 'a draft hides part of what it still needs')
         self.assertNotRegex(block, r'<input\b[^>]*class="xt"')
 
-    def test_definitions_carry_a_score_column_left_blank_without_a_page(self):
+    def test_definitions_carry_a_truth_column_left_blank_without_a_page(self):
+        """The column is the truth score of the definition's own page; the page's one Score is on its heading."""
         block = self._section(self.a, 'Definitions')
-        self.assertRegex(block, r'<th\b[^>]*>Score</th>')
+        self.assertRegex(block, r'<th\b[^>]*>Truth</th>')
+        self.assertNotRegex(block, r'<th\b[^>]*>Score</th>')
         self.assertRegex(block, r'<td class="n1"></td>', 'a definition no page argues shows a number')
 
     def test_the_interest_rows_the_rules_doc_names(self):
@@ -3303,7 +3305,8 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
         """These rows lost their number columns to fit half a page, so each figure is now one item on a line, where
         one can drop out without leaving a hole that anybody would notice. Every line must carry its figures in
         order, and the figure it ends with must come out of the others: Expected value = Estimate x Likelihood,
-        Score = Validity x Drives, and Score = (2 x Quality - 1) x Bears x Influence x Importance. Each figure is
+        Weighs = Validity x Drives, and Weighs = Quality x Bears x Influence x Importance, the way a reason weighs on a
+        page whose Score counts every reason. None of them is called Score: the heading's is the page's one. Each figure is
         rounded where it prints, so the check allows for that at both ends."""
         from itertools import product
         def half(v): return 0.5 if abs(v) >= 100 else 0.005       # how far money() or f2() can round
@@ -3313,10 +3316,10 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
         LINES = {
             'What Acting On This Would Cost and Gain': ((['Estimate', 'Range', 'Likelihood', 'Expected value'], ['Estimate', 'Likelihood', 'Expected value']),
                                                         lambda v: (lambda m, t: m * t, (v['Estimate'], v['Likelihood']), v['Expected value'])),
-            'Interests, Not Positions': ((['Validity', 'Drives', 'Score'],),
-                                         lambda v: (lambda a, b: a * b, (v['Validity'], v['Drives']), v['Score'])),
-            'Media Resources': ((['Type', 'Bears', 'Quality', 'Influence', 'Importance', 'Score'], ['Bears', 'Quality', 'Influence', 'Importance', 'Score']),
-                                lambda v: (lambda q, b, i, m: (2 * q - 1) * b * i * m, (v['Quality'], v['Bears'], v['Influence'], v['Importance']), v['Score'])),
+            'Interests, Not Positions': ((['Validity', 'Drives', 'Weighs'],),
+                                         lambda v: (lambda a, b: a * b, (v['Validity'], v['Drives']), v['Weighs'])),
+            'Media Resources': ((['Type', 'Bears', 'Quality', 'Influence', 'Importance', 'Weighs'], ['Bears', 'Quality', 'Influence', 'Importance', 'Weighs']),
+                                lambda v: (lambda q, b, i, m: q * b * i * m, (v['Quality'], v['Bears'], v['Influence'], v['Importance']), v['Weighs'])),
         }
         rows, worked = {sec: 0 for sec in LINES}, {sec: 0 for sec in LINES}
         for pid, h in self.html.items():
@@ -3468,10 +3471,10 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
 
 
 class TestTheWorksRankAndTheirLinesAddUp(unittest.TestCase):
-    """Nobody has argued a work's quality on the live tables yet, so every work there scores (2 x 0.50 - 1) x ... = 0
-    whatever its other figures, and neither the order of Media Resources nor a figure misprinted on a work's line
-    can fail a test read off them. Three works whose sources set where their quality starts, typed weakest first,
-    can: the stronger supporting work must come first, and each line must multiply out to a score that is not 0."""
+    """Nobody has argued a work's quality on the live tables yet, so every work there starts at the same 0.50 and the
+    order of Media Resources rests on its other figures alone. Three works whose sources set where their quality
+    starts, typed weakest first, put quality to the test: the stronger supporting work must come first, and each line
+    must multiply out to a weight that is not 0, since a weight of 0 multiplies out to anything."""
 
     @classmethod
     def setUpClass(cls):
@@ -3480,7 +3483,7 @@ class TestTheWorksRankAndTheirLinesAddUp(unittest.TestCase):
         pages = [dict(key='a', kind='belief', text='Cities should plant more trees.', topic='t'),
                  dict(key='w1', kind='media', text='A city heat survey, 2019', parent='a', type='Report', etype='statistics', erp='75'),
                  dict(key='w2', kind='media', text='A national street-tree census, 2021', parent='a', type='Study', etype='statistics', erp='100'),
-                 dict(key='w3', kind='media', text='A column against street trees', parent='a', type='Article', etype='statistics', erp='0')]
+                 dict(key='w3', kind='media', text='A column against street trees', parent='a', type='Article', etype='statistics', erp='25')]
         edges = [dict(page='a', section='media', side='agree', claim='w1'), dict(page='a', section='media', side='agree', claim='w2'),
                  dict(page='a', section='media', side='disagree', claim='w3')]
         topics = [dict(key='t', name='Cities', parent='', definition='', scope='', axis='')]
@@ -3498,18 +3501,18 @@ class TestTheWorksRankAndTheirLinesAddUp(unittest.TestCase):
                          'the supporting works are not strongest first: the census starts at 0.95 and the survey at 0.725')
         self.assertEqual(re.findall(r'<td class="t"><a href="([^".]+)\.html"', right), ['w3'])
 
-    def test_each_works_line_multiplies_out_to_its_score(self):
+    def test_each_works_line_multiplies_out_to_what_it_weighs(self):
         from itertools import product
         self.assertIsNotNone(self.pair, 'the works are not printed as a pair')
         rows = 0
         for side in self.pair:
             for cell in re.findall(r'<td class="t">(.*?)</td>', side, re.S):
                 words, v = TestTheBeliefPageReadsInPlainOrder._figures(cell)
-                self.assertEqual(words, ['Type', 'Bears', 'Quality', 'Influence', 'Importance', 'Score'])
+                self.assertEqual(words, ['Type', 'Bears', 'Quality', 'Influence', 'Importance', 'Weighs'])
                 ends = [(x - 0.005, x + 0.005) for x in (v['Quality'], v['Bears'], v['Influence'], v['Importance'])]
-                reach = [(2 * q - 1) * b * i * m for q, b, i, m in product(*ends)]
-                self.assertNotEqual(v['Score'], 0, 'a work whose quality its source sets scores 0, so this check cannot fail')
-                self.assertTrue(min(reach) - 0.005 <= v['Score'] <= max(reach) + 0.005, f'{v} does not multiply out to {v["Score"]}')
+                reach = [q * b * i * m for q, b, i, m in product(*ends)]
+                self.assertNotEqual(v['Weighs'], 0, 'a work that weighs 0 multiplies out to anything, so this check cannot fail')
+                self.assertTrue(min(reach) - 0.005 <= v['Weighs'] <= max(reach) + 0.005, f'{v} does not multiply out to {v["Weighs"]}')
                 rows += 1
         self.assertEqual(rows, 3)
 
