@@ -78,7 +78,7 @@ body:
   - type: input
     id: row
     attributes:
-      label: Row
+      label: Listed belief
       description: Optional, for a post about one belief listed on the page (whether it bears on the page, how much it matters there, whether it repeats another, or a mistake in it). The key of that belief, the last part of its page's address before .html. The argue about this belief link fills it in.
       placeholder: members-regularly-trade-industries
   - type: textarea

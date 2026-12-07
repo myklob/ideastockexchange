@@ -213,9 +213,11 @@ way once a source gives one.
 
 ### The static site's modules
 
-`score_reference.py` is the scorer; `tally.py` the owner's count-every-reason rule printed beside it; `outcome.py` a third
-reading printed beside both once a belief's prediction has an outcome recorded (the observation is counted first, ahead of the
-evidence that only forecast it; read by no other number). An outcome is a finding on the prediction's page posted as
+`score_reference.py` is the scorer; `tally.py` the owner's count-every-reason rule printed beside it; `outcome.py` what a
+recorded outcome settles once a belief's prediction has one (the observation is counted first, ahead of the evidence that only
+forecast it): a belief's Score counts it first, the settled part and then the count of every reason for the rest
+(December 2026, after both beliefs it applied to had held their pre-election Score through the result), and the readout prints the
+truth score counted the same way; no other number reads it. An outcome is a finding on the prediction's page posted as
 `test.came-true` or `test.came-false`, which is what the forms on the predictions page post; any other finding there is a
 forecast of the prediction, and neither `outcome.py` nor the tracker in `predictions.py` counts it as what happened; `evidence.py` sets where a page starts;
 `confidence.py` how much a page's score counts; `sensitivity.py` which single
@@ -413,6 +415,17 @@ uniqueness) or a labelled constant when no such page exists yet.
   the same branch update the same PR. **Merge it yourself once the checks pass** (the owner's instruction, November 2026):
   merge `master` in first, re-run the checks on the merged tree, and merge with a merge commit. An open PR left for the
   owner is the outcome to avoid; a PR whose checks fail stays open with a comment saying what failed.
+- **The owner does not program** (the owner's direction, December 2026: "I want you to merge any pull request that improves
+  the site. As long as you are careful not to undo progress made by other threads, I need to trust whatever you think is
+  correct, since I do not program."). Merge every pull request that improves the site once its checks pass. When `master`
+  is merged in, keep both sides' work in every conflict, so no other session's progress is lost. Decide anything that takes
+  programming knowledge to judge, toward the goals in this file, and tell the owner in plain words what was decided and
+  why; never hand the owner a list of open technical decisions. When a question for the owner cannot be avoided, ask it in
+  plain language, with no code, file names or jargon, and say what each answer would change on the site.
+  A session's automatic permission check has refused a merge that only this file asked for, and refused a permission rule a
+  session wrote to allow its own merges; it let the merge through once the owner asked for it in that session (December
+  2026). If a merge is refused, do not work around the refusal: leave the pull request open with its checks passing, and
+  ask the owner in one plain sentence to say "merge it".
 - **JSX entities:** the lint rule `react/no-unescaped-entities` will flag bare apostrophes/quotes inside JSX text. Use `&apos;`, `&ldquo;`, `&rdquo;`.
 - **Public write routes:** the site has no user accounts, so every keyless `POST`/`PUT`/`PATCH`/`DELETE` under `src/app/api` must start with a guard from `src/lib/public-guard.ts` — `guardPublicWrite` (per-client limiter + `PUBLIC_WRITES_DISABLED`), `requireOperatorSecret` (`CRON_SECRET` bearer; fails closed in production) for recompute/destructive/cron routes, or `guardMarketWrite` for play-money markets. Agent routes under `/api/v1` use `authenticateAgentKey` instead. Never return raw `error.message` to the client.
 - **Scores are never seeded.** Seed scripts write structure only (statements, labels, evidence, relationships); `prisma/seed-propagate.ts` runs last and computes every score. `npm run db:bootstrap` = `prisma db push` + the full seed chain, idempotent.
