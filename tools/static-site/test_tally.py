@@ -95,6 +95,23 @@ class TestCountingEveryReason(unittest.TestCase):
         self.assertAlmostEqual(T.weight(r), 0.2)
         self.assertAlmostEqual(T.weight(r, strength=9.0), 2.0)
 
+    def test_a_claim_listed_twice_on_a_side_counts_once_where_it_weighs_most(self):
+        """The truth score counts a claim page once per side, and so does this rule, at its heaviest. Each listing
+        prints its own weight on the page, so the one not counted is marked and the side still adds up."""
+        pages = [dict(key='b', kind='belief', text='Cities should plant more trees.', topic='t'),
+                 dict(key='r', kind='claim', text='Street trees cut summer surface temperatures in cities.', parent='b',
+                      etype='observational', erq='3', erp='100'),
+                 dict(key='q', kind='claim', text='Shaded streets are used more by people walking.', parent='b')]
+        edges = [dict(page='b', section='argument', side='agree', claim='r'),
+                 dict(page='b', section='evidence', side='agree', claim='r'),
+                 dict(page='b', section='argument', side='agree', claim='q')]
+        c, s = self.stats(pages, edges)
+        (reason, other), (finding,) = s['rows']['agree'], s['rows']['for']
+        self.assertGreater(finding['weight'], reason['weight'], 'the finding was meant to be the heavier listing')
+        self.assertEqual((reason['counted'], finding['counted'], other['counted']), (False, True, True))
+        self.assertAlmostEqual(other['weight'] + finding['weight'], s['tally']['weight_for'])
+        self.assertEqual(s['tally']['reasons_for'], 1.0, 'the reason not counted still counted as an independent reason')
+
 
 
 class TestTheComparisonPage(unittest.TestCase):
@@ -115,17 +132,27 @@ class TestTheComparisonPage(unittest.TestCase):
 
 
 class TestTheSecondRuleSaysWhereItStarts(unittest.TestCase):
+    """The Score of a belief is this rule, and the readout works it through from where the page starts, which is
+    where the truth score starts too."""
+
+    def score_line(self, h):
+        i = h.find('<dt>Score</dt>')
+        self.assertGreater(i, 0, 'the readout does not lead with the Score')
+        return h[i:h.find('</dd>', i)]
+
     def test_a_page_with_a_source_type_names_its_starting_point(self):
         pages, edges = belief(('argument', 'agree'))
         pages[0].update(etype='statistics', erq='1', erp='100')
         c = corpus(pages, edges)
-        h = RS.render_belief(c, c.tabs['b'])
-        self.assertIn('starting where the truth score starts, at 0.95', h)
-        self.assertNotIn('even split', h[h.find('Counting every reason'):h.find('Counting every reason') + 400])
+        line = self.score_line(RS.render_belief(c, c.tabs['b']))
+        self.assertIn('It starts at 0.95 with weight', line)
+        self.assertIn('because of what it rests on', line)
+        self.assertNotIn('coin flip', line)
 
     def test_a_page_with_none_starts_from_an_even_split(self):
         c = corpus(*belief(('argument', 'agree')))
-        self.assertIn('starting from the same even split as the truth score', RS.render_belief(c, c.tabs['b']))
+        self.assertIn('It starts at 0.50 with weight 1.00, a coin flip, because no source is recorded for it',
+                      self.score_line(RS.render_belief(c, c.tabs['b'])))
 
 
 if __name__ == '__main__':

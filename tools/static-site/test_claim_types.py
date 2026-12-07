@@ -139,9 +139,9 @@ class TestOnTheSite(unittest.TestCase):
             self.assertIsNotNone(m, f'{key}: no kind line under the heading')
             got[key] = (m.group(1), m.group(2).strip())
         self.assertEqual(got['b'][0], 'causal')
-        self.assertEqual(got['c'], ('causal', 'typed on the component row that uses it (Causal)'))
+        self.assertEqual(got['c'], ('causal', 'typed where a belief lists it as a premise (Causal)'))
         self.assertEqual(got['n'][0], 'policy')
-        self.assertTrue(got['n'][1].startswith('typed on the component row that uses it (Normative, read as policy'))
+        self.assertTrue(got['n'][1].startswith('typed where a belief lists it as a premise (Normative, read as policy'))
         self.assertEqual(got['r'][0], 'empirical')
 
     def test_the_kinds_page_has_a_section_for_every_kind_the_kind_lines_link_to(self):

@@ -4,6 +4,7 @@ import com.ideastockexchange.app.api.SiteJson
 import com.ideastockexchange.app.data.Site
 import com.ideastockexchange.app.model.AccountsExport
 import com.ideastockexchange.app.model.GraphExport
+import com.ideastockexchange.app.model.PageScores
 import com.ideastockexchange.app.model.PagesIndex
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -79,6 +80,18 @@ class SiteTest {
         assertEquals(listOf("B standalone"), site.search("").map { it.title })
         assertEquals(listOf(2, 3), site.search("reason").map { it.id }.sorted())
         assertEquals(1, site.search("b").first().id)
+    }
+
+    @Test
+    fun aPageLeadsWithTheScoreItsRuleGaveAndAnOlderExportStillReads() {
+        val page = SiteJson.decodeFromString<PageScores>(
+            """{"key":"b","truth":0.55,"confidence":0.4,"counting_every_reason":{"reasons_for":3,"reasons_against":2,"share":0.56},
+            "score":{"value":0.56,"debate":"empirical","rule":"count","rule_name":"Counting every reason"}}""",
+        )
+        assertEquals(0.56, page.score!!.value!!, 1e-12)
+        assertEquals("count", page.score!!.rule)
+        assertEquals("Counting every reason", page.score!!.ruleName)
+        assertNull(SiteJson.decodeFromString<PageScores>("""{"key":"b","truth":0.55}""").score)
     }
 
     /** Decodes the live exports when ISE_EXPORT_DIR points at a folder of them; skipped otherwise. */
