@@ -117,8 +117,9 @@ discount and is meant to be.
                          prints (EVS, kind of dispute, costs and benefits, structural checks), the wiki rules the
                          engine does not run, and what the tool cannot do; every count on it is read from the build
     reading.py           the guide page, reading.html: every section of a belief or claim page, what it shows and how to
-                         read it, in page order. A belief page keeps at most a line under each table and links each
-                         section's heading here; each part links to its exact rule on method.html
+                         read it, in page order. A belief page keeps one caption line per section, besides its totals
+                         and the inputs it lists as typed, and links each section's heading here; each part that has a
+                         rule on method.html (or grouping.html, for equivalence) links to it
     conformance.py       the cross-implementation contract: conformance/corpus.json and conformance/expected.json
     check_assertions.py  which assertions in the suite never ran; its own workflow fails if any of them does not
     run_tests.py         the whole suite in parallel (one process per module, per class for the two slowest), as CI runs it
@@ -412,8 +413,8 @@ purpose: a column of either that named a person is a column a scorer could read,
 `test_invariants.py::TestWhoAddedARowMovesNothing` refuses one. It is not in the workbook, `sync_content.py` does not
 check it, and a Reason Outline printout does not print it.
 
-Above the first form a page says once what happens next, where to get an account, and the git
-path. With `contribute.js` (copied beside the pages by `render_site.build`), what a reader types is scored as
+Above the first form a page says once what a form does and the free account it needs, and links
+`reading.html#take-part` for what happens next, the git path and the ways in without an account. With `contribute.js` (copied beside the pages by `render_site.build`), what a reader types is scored as
 they type against every claim in `data/claims_index.json`, which `build()` writes from the FULL tables, drafts
 included, beliefs, claims and interests each with its kind (an interest form matches interests only). A
 near-identical claim (`similarity.MERGE`) that is already a row on the page turns the button into "open it and

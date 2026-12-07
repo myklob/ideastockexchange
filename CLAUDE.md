@@ -222,10 +222,12 @@ structural faults the graph can show, and a pre-publish cycle check CI runs firs
 possible fallacy by a published phrase list, as a question argued on the flagged claim's page that moves no score;
 `standalone.py` holds every claim to standing on its own (the owner's direction, December 2026: a claim cannot say "these rules", open with "It" or say "the belief" for something only its parent page names, because it is read on its own page and can be a row on several), by a published word list the build fails on, with a copy in `contribute.js` for the typing hint and a note from intake; what a word list cannot see (a cost with no "if", "the league" for the WNBA) is fixed by reading, to the same rule, and a prediction's deadline is not copied into its sentence: it stays in the row's `deadline` column, stated once, and the prediction's own page prints that line;
 `method.py` the reader-facing methodology page; `reading.py` the guide page `reading.html`, which holds the full account of
-every section of a belief or claim page in page order: the page itself keeps at most one line under a table (a formula, a
-column that is typed and read by nothing, a disclosure) and each section heading links its part of the guide (the owner's
-direction, December 2026: the same explanations on thousands of pages had grown to a quarter of each one), and
-`TestTheGuideCarriesTheExplanations` holds captions to 30 words and every heading to a part of the guide that exists;
+every section of a belief or claim page in page order: the page itself keeps one caption line per section (a formula, a
+colour key, that a column is typed by an author, a disclosure) besides its totals lines and the typed-inputs and
+starting-values lines Rule 6 requires, and each section heading links its part of the guide (the owner's direction,
+December 2026: the same explanations on thousands of pages had grown to a quarter of each one), and
+`TestTheGuideCarriesTheExplanations` holds each section's caption paragraph to 30 words and every heading to a part of the
+guide that exists;
 `sync_content.py` keeps the workbook and the reviewable CSVs in step; `vocab.py` what a post can be (197 kinds, each mapped to
 where intake files it and to AIF, ASPIC+, Walton's schemes and schema.org), behind `vocab.html`, `data/vocab.json`, the JSON-LD
 on every claim page, and intake's `Kind of post` and `Row` fields, which can open a row's linkage, importance or uniqueness

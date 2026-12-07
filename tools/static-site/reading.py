@@ -1,13 +1,14 @@
 """How to read a belief page: every section of a belief or claim page, what it shows and how to read it, in the
 order the page prints them.
 
-The page itself keeps at most one line under a table, and only what its layout cannot say for itself (a formula
-legend, or that a column is typed and read by nothing); each section's heading links here instead. That is the
-owner's direction (December 2026): the explanations under the tables had grown to a quarter of a belief page, the
-same paragraphs on every one of thousands of pages, and a reader who wants the full account of one section can
-follow one link to it. Every explanation that used to sit under a table was moved here rather than deleted. The
-exact rules, with the numbers this version of the site uses, stay on method.html, and each section here links to
-its part of that page."""
+The page itself keeps one caption line per section, and only what its layout cannot say for itself (a formula, a
+colour key, that a column is typed by an author), beside its totals lines and the disclosures Rule 6 requires (the
+list of typed inputs and the starting values under the Scoring Engine); each section's heading links here instead.
+That is the owner's direction (December 2026): the explanations under the tables had grown to a quarter of a belief
+page, the same paragraphs on every one of thousands of pages, and a reader who wants the full account of one section
+can follow one link to it. Every explanation that used to sit under a table was moved here rather than deleted. The
+exact rules, with the numbers this version of the site uses, stay on method.html (and grouping.html for equivalence),
+and each part here that has a rule there links to it."""
 
 from score_reference import CONSTS
 from sensitivity import INERT, FLIP
@@ -30,17 +31,22 @@ def n(v):
 
 
 # What each phrase in the What it does here column means. The belief page prints each as hover text on its cell;
-# this page prints them all. sensitivity.py picks the phrase.
+# this page prints them all. sensitivity.py picks the phrase: every test but the last two reads the input held false
+# and true as it stands today, and those two read it with its confidence held at 1.
 VERDICTS = {
-    'breaks it alone': f'Settled one way, it could take this page across {FLIP:.2f} by itself, from for to against.',
-    'carries it alone': f'Settled one way, it could take this page across {FLIP:.2f} by itself, from against to for.',
-    'decides it alone': f'Settled one way or the other, it could take this page across {FLIP:.2f} by itself.',
+    'breaks it alone': f'Held false or held true, it takes this page across {FLIP:.2f} by itself, from for to against.',
+    'carries it alone': f'Held false or held true, it takes this page across {FLIP:.2f} by itself, from against to for.',
+    'decides it alone': f'Held false or held true, it takes this page across {FLIP:.2f} by itself, whichever way the page reads now.',
     'moves it': f'Held false and then true, it moves this page by more than {n(INERT)}, though not across {FLIP:.2f}.',
-    'moves it down': f'Settled one way, it would move this page down by more than {n(INERT)}.',
-    'moves it up': f'Settled one way, it would move this page up by more than {n(INERT)}.',
-    'moves it either way': f'Settled one way or the other, it would move this page by more than {n(INERT)}.',
-    'worth settling': 'It barely moves this page now, but would once the work behind it is done.',
-    'inert': f'It moves this page by less than {n(INERT)} either way, even settled.',
+    'moves it down': f'This page reads {FLIP:.2f}, and held false or held true, the input moves it down by more than {n(INERT)}.',
+    'moves it up': f'This page reads {FLIP:.2f}, and held false or held true, the input moves it up by more than {n(INERT)}.',
+    'moves it either way': (f'This page reads {FLIP:.2f}, and the input moves it down by more than {n(INERT)} held one way '
+                            f'and up by more than {n(INERT)} held the other.'),
+    'worth settling': (f'It moves this page by {n(INERT)} or less now, and If settled is above {n(INERT)}. On a page that '
+                       f'reads {FLIP:.2f}, that means settling it would move the page; on a page off {FLIP:.2f}, If settled '
+                       'counts the page’s own distance from the line, so an input that settling would not move can '
+                       'get this phrase too.'),
+    'inert': f'Held false or held true with its confidence at 1, it leaves this page within {n(INERT)} of {FLIP:.2f}.',
 }
 
 # The column headings of What Would Change the Answer, as the hover text each carries on the page.
@@ -49,9 +55,9 @@ SWEEP_COLUMNS = {
     'Confidence': 'How much of the work behind the input has been done',
     'If false': 'Where this page’s truth score lands with the input held false',
     'If true': 'Where this page’s truth score lands with the input held true',
-    'Move': 'How far apart If false and If true are',
-    'If settled': 'Move with the input’s confidence at 1: what finishing the work behind it would be worth',
-    'What it does here': 'What settling the input would do to this page; point at a phrase for its meaning',
+    'Move': f'How far from {FLIP:.2f} the farther of If false and If true lands',
+    'If settled': 'Move with the input’s confidence held at 1, as if the work behind it were finished',
+    'What it does here': 'What holding the input false or true does to this page; point at a phrase for its meaning',
 }
 
 # The two figures under an interest whose names do not say what they measure, as the hover text each carries.
@@ -74,6 +80,17 @@ def sections(min_voters=3):
                 + ''.join(f'<tr><td class="t">{k}</td><td class="u">{v}</td></tr>' for k, v in VERDICTS.items())
                 + '</tbody></table>')
     return [
+        ('ranked', 'How every table is ranked', [
+            'No row is placed by hand where a number can place it. The tables of reasons, findings, predictions, interests, '
+            'and books and studies put the strongest row first by its Score, and costs and benefits rank by Expected value, '
+            'with the rows nobody has priced last. Similar Beliefs puts the wording argued most equivalent first, and Ways '
+            'of Saying the Same Thing the shortest wording first; the other short tables list their rows in the order they '
+            'were added.',
+            'A table longer than five rows shows its top five and folds the rest under a Show all box, except Not filled in '
+            'yet, the Structural Checks and the Scoring Engine, which always show every row. A factor nobody has argued '
+            'reads the labelled starting value it is scored at, and a cell nobody has typed stays blank or says what is '
+            'missing (not yet read, unpriced, none stated).',
+        ], None),
         ('heading', 'The heading and the box under it', [
             'The claim is the page&rsquo;s heading, and the scores on its line are the only scores printed above the '
             'reasons. <strong>Counting every reason</strong> is the share of the weight on the side for the claim when a '
@@ -87,16 +104,17 @@ def sections(min_voters=3):
             'is printed beside the truth score with the gap between them: a wide gap says where people need more time '
             'with the argument.',
             'The line under the heading files the page: its topic, the topic&rsquo;s Dewey class where one is typed, and '
-            'the <a href="types.html">kind of claim</a> it makes, which sets the questions the page has to answer; the '
-            'kind is read from how the claim is used and worded, and never scored. A position on the topic axis is typed by the author to place the claim on '
-            'the topic page&rsquo;s scale of -100 to +100; it is a label, and nothing on the site reads it. Used on names '
-            'the page this claim is a row on.',
-            'The five ways link the parts of this page that answer each question a belief raises (its scores, its costs and '
-            'benefits, a share in it, its bets, the conflict behind it) and the lists that ask the same question of every '
-            'belief.',
-            'The box under the heading is the invitation: the itch the page is about, the one question it takes apart, and '
-            'one specific slot a reader who disagrees could fill in five minutes. It explains nothing about the topic, on '
-            'purpose; the reasons do that.',
+            'the <a href="types.html">kind of claim</a> it makes, which sets the questions the page has to answer. The '
+            'kind is the Type typed on the component row that uses the claim, where one is typed, and otherwise read from '
+            'how the claim is used and worded; it is never scored. A position on the topic axis is typed by the author to '
+            'place the claim on the topic page&rsquo;s scale of -100 to +100; it is a label that places the claim on the '
+            'topic page, and no score reads it. Used on names the page this claim is a row on.',
+            'On a belief page, the five ways link the parts of the page that answer each question a belief raises (its '
+            'scores, its costs and benefits, a share in it, its bets, the conflict behind it) and the lists that ask the '
+            'same question of every belief.',
+            'The box under the heading is the invitation: the itch the page is about and the one question it takes apart, '
+            'where an author has typed them, and one specific slot a reader who disagrees could fill in five minutes. It '
+            'explains nothing about the topic, on purpose; the reasons do that.',
         ], ('counting every reason', 'method.html#tally')),
         ('take-part', 'Taking part', [
             'Every table ends with an Add link that opens a short form. Submitting it opens a prefilled GitHub issue; you '
@@ -139,14 +157,17 @@ def sections(min_voters=3):
         ], ('the one formula', 'method.html#formula')),
         ('change', 'What Would Change the Answer', [
             'Every claim beneath this page held at false and then at true, one at a time, with the whole graph recomputed '
-            'each time. If false and If true are where this page&rsquo;s truth score lands; Move is how far apart they '
-            'are. If settled is that same distance with the input&rsquo;s confidence held at 1, which is what it would be '
-            'worth once the work behind it is finished, so the gap between Move and If settled is the value of doing that '
-            'work.',
+            'each time. If false and If true are where this page&rsquo;s truth score lands. Move is how far from 0.50 the '
+            'farther of the two lands, 0.50 being the line a truth score crosses when the conclusion changes sides. If '
+            'settled is the same with the input&rsquo;s confidence held at 1, as if the work behind it were finished. The '
+            'rows are ranked by the larger of the two.',
+            'On a page that reads 0.50, Move is how far one input can move the page, and the gap between Move and If '
+            'settled is the value of doing the work behind it. On a page off 0.50, both include the distance the page '
+            'already sits from the line, so what an input moves there is the gap between If false and If true.',
             'This is one input at a time and finds single points of failure; it does not test several inputs moving '
             'together, which is how correlated assumptions actually fail. The Not shown line counts the inputs that move '
             'the page less than any row shown, and any that sit deeper than the sweep looks.',
-            'What it does here says what settling an input would do to this page:',
+            'What it does here says what holding an input false or true does to this page:',
             verdicts,
         ], ('what would change the answer', 'method.html#sensitivity')),
         ('evidence', 'Evidence Ledger', [
@@ -173,8 +194,9 @@ def sections(min_voters=3):
             'it.',
             'Validity: does it measure what is claimed? Reliability: would two observers get the same reading? Linkage: how '
             'directly does the reading bear on this belief? Importance: how much does the conclusion move once the reading '
-            'is in? These four labels are typed by the author, not computed, and nothing reads them; Score is the criterion '
-            'page&rsquo;s own truth. The Latest reading column is the open invitation: it reads not yet read until somebody '
+            'is in? These four labels are typed by the author, not computed, and no score reads them; a Validity or Linkage '
+            'typed Low marks the criterion as failing, which Structural Checks and What this page needs right now report. '
+            'Score is the criterion page&rsquo;s own truth. The Latest reading column is the open invitation: it reads not yet read until somebody '
             'fills it with a sourced number.',
         ], ('objective criteria', 'method.html#criteria')),
         ('falsify', 'Falsifiability Test', [
@@ -195,8 +217,9 @@ def sections(min_voters=3):
             'true, or that it did not.',
         ], ('counting what has happened', 'method.html#outcome')),
         ('anatomy', 'Logical Anatomy', [
-            'One sentence is usually several claims. The logical form splits this one into its parts, joined by AND and OR, '
-            'and the table types each part, says whether the sentence states it, and names what it silently assumes.',
+            'One sentence is usually several claims. Where a logical form is typed, it splits this one into its parts, '
+            'joined by AND and OR; the table types each part, says whether the sentence states it, and names what it '
+            'silently assumes.',
             'The truth score other pages read cannot exceed the weakest load-bearing component that has its own page and '
             'has been argued or sourced: a conclusion cannot be more settled than something it needs. Which components are '
             'load-bearing is typed by the author, not argued (the Load bearing (typed) column); the wiki&rsquo;s Necessity '
@@ -262,14 +285,14 @@ def sections(min_voters=3):
             'More extreme and more moderate wordings of the same idea. Equiv is the truth score of an equivalence page, the '
             'page that argues whether two wordings make the same claim. Near 1 means a merge candidate, not a new page. A '
             'row nobody has opened an equivalence page for says not argued yet, with a link to argue it.',
-        ], ('computed equivalency', 'method.html#equivalency')),
+        ], ('equivalence pages and their four bands', 'grouping.html#wordings')),
         ('wordings', 'Ways of Saying the Same Thing', [
             'Each row is a claim with its own page; Equiv is the truth score of the equivalence page that says it makes the '
             'same claim as this one, and Verdict reads it on four bands. Shorter is better only once the equivalence holds: '
             f'the shortest wording whose equivalence scores at least {MERGE:.2f} stands in for this page in breadcrumbs and '
             'index columns. Until one does, the page&rsquo;s own wording is used wherever space is short; argue an '
             'equivalence page up to that line and the shortest wording that clears it takes over.',
-        ], ('computed equivalency', 'method.html#equivalency')),
+        ], ('equivalence pages and their four bands', 'grouping.html#wordings')),
         ('used', 'Where This Page Is Used', [
             'Every page that reads this one, which table it sits in, and as what: a row, the linkage of a row, its '
             'importance, and so on. One claim, one home, every use visible.',
@@ -284,16 +307,21 @@ def sections(min_voters=3):
         ], None),
         ('todo', 'Not filled in yet', [
             'Parts of the template nobody has filled in here. They are named rather than shown, because an empty table is '
-            'not a finding, and each one is a reason the confidence is not higher. A part that takes rows has an Add link '
-            'for its first one.',
+            'not a finding. Of the parts that can be listed here, only the Evidence Ledger and Testable Predictions feed '
+            'the confidence score; the rest are parts of the page nobody has done yet. A part that takes rows has an Add '
+            'link for its first one.',
         ], None),
         ('needs', 'What this page needs right now', [
             'Named gaps, read off the tables above, so a newcomer can see exactly where a contribution goes. None of them '
             'requires agreeing with the page, and each one links to the form it goes in.',
         ], None),
         ('numbers', 'What the numbers are made of', [
-            'This block comes after the reasons on purpose: a number met before what it rests on is a verdict. Every line '
-            'is read off the tables above except the bottom line.',
+            'This block comes after the reasons on purpose: a number met before what it rests on is a verdict. Most lines '
+            'are read off the tables above; What this rests on is the source the page itself cites, Relied on reads the '
+            'whole site, the shares line reads the play-money ledger, and the bottom line is typed by the author.',
+            '<strong>What this rests on</strong> appears where the page itself cites a source: what kind of source it is, '
+            'how many independent replications it has and how many of them agreed, all typed by the author, and the '
+            'starting point and weight they give the page (<a href="method.html#starts">the rule</a>).',
             '<strong>Counting every reason until it is argued down</strong> is the rule that leads the heading, shown '
             'beside the truth score. It leads the page because a reason counts from the moment it is posted; the truth '
             'score counts a reason only once it has been argued (<a href="method.html#compared">how the two compare</a>). '
@@ -304,9 +332,9 @@ def sections(min_voters=3):
             'page down, the line says what the rows argue and names the component holding it.',
             '<strong>The two parts of the truth score.</strong> Logical validity is what the score would be on the reasons '
             'alone. Verification is what it would be on what has been checked against the world alone: the source the page '
-            'rests on, its findings and its predictions. The truth score counts all of those rows together, and is then '
-            'held at the weakest part the claim depends on. A grey number is a starting point nothing stands behind yet '
-            '(<a href="method.html#parts">the rule</a>).',
+            'rests on, its findings and its predictions. The truth score counts all of those rows together; where a '
+            'load-bearing component that has been argued or sourced is weaker, the score is held at it, and the line says '
+            'so. A grey number is a starting point nothing stands behind yet (<a href="method.html#parts">the rule</a>).',
             '<strong>Importance</strong> is how valid the most valid interest listed on the page is, on either side '
             '(<a href="method.html#importance">the rule</a>). <strong>Confidence</strong> is how much of the work behind '
             'the score has been done, with its two weakest parts (<a href="method.html#confidence">the rule</a>). '
@@ -322,20 +350,15 @@ def sections(min_voters=3):
             'beneath this one that are one-sided or empty.',
             '<strong>Shares</strong>: one share for costs the truth score in play dollars, and one against costs the rest '
             'of the dollar. Play money, shown beside the analysis and never read by it: no amount invested or bet moves a '
-            'score (<a href="method.html#market">the rules</a>). <strong>Counting what has happened</strong> appears once a '
-            'prediction has an outcome recorded: what was predicted and then observed is counted first, ahead of the '
+            'score (<a href="method.html#market">the rules</a>). <strong>Counting what has happened</strong> appears on a '
+            'belief page once a prediction has an outcome recorded: what was predicted and then observed is counted first, ahead of the '
             'evidence that only forecast it (<a href="method.html#outcome">the rule</a>).',
             '<strong>Bottom line (typed by the author)</strong> is the one sentence on the page that is not computed. Where '
             'every row on the page scores 0, it says so, so it cannot pass for a result of the tables.',
-            '<strong>How to read this page.</strong> No row is placed by hand where a number can place it. The tables of '
-            'reasons, findings, predictions, interests, and books and studies put the strongest row first by its Score, and costs and '
-            'benefits rank by Expected value; the shorter tables list their rows in the order they were added, each with its '
-            'truth beside it. A table longer than five rows shows its top five and folds the rest under a Show all box. A '
-            'factor nobody has argued reads the labelled starting value it is scored at, and a cell nobody has typed stays '
-            'blank.',
+            'How the tables above are ranked is <a href="#ranked">at the top of this page</a>.',
         ], None),
         ('share', 'Share this argument', [
-            'An argument settles nothing on a page nobody reads. The box holds the claim, both scores and the two strongest '
+            'On a belief page. An argument settles nothing on a page nobody reads. The box holds the claim, both scores and the two strongest '
             'reasons on each side as plain text: paste it into a reply wherever the question is being fought over, or share '
             'the page itself. Both sides go with it, so nobody is handed half the case.',
         ], None),
@@ -361,8 +384,8 @@ def sections(min_voters=3):
         ('related', 'Contribute and Related Beliefs', [
             'Contribute names the maintainer to contact, with a link to open an issue for anything an Add link does not take. The '
             'full code and its documentation are on GitHub, for anyone who wants to check how a number is worked out, help '
-            'build the site, or adapt it for their own use. Related Beliefs lists the other beliefs filed under the same '
-            'topic, with this page listed unlinked.',
+            'build the site, or adapt it for their own use. Related Beliefs, on a belief page, lists the other beliefs '
+            'filed under the same topic, with this page listed unlinked.',
         ], None),
     ]
 
@@ -375,11 +398,13 @@ def render(c, root_head, foot, min_voters=3):
     S = sections(min_voters)
     o = [root_head('How to read a belief page', [('Home', 'index.html'), ('How to read a belief page', '')], main_class='index')]
     o.append('<p class="kind">Idea Stock Exchange</p><h1>How to read a belief page</h1>')
-    o.append('<p class="lede">Every belief and claim page has the same sections in the same order. The page keeps at most '
-             'a line under each table; each section&rsquo;s heading links here, to the full account of what it shows and '
-             'how to read it. In every section, what is for the claim sits on the left and what is against it on the '
-             'right, one above the other where the screen is too narrow for both. The exact formulas, with the numbers '
-             'this version of the site uses, are on <a href="method.html">how the numbers are worked out</a>.</p>')
+    o.append('<p class="lede">Every belief and claim page follows the same order; a section with nothing in it is left out, '
+             'and a few appear on belief pages only. The page keeps one caption line under each section, besides its '
+             'totals and the inputs it lists as typed; each section&rsquo;s heading links here, to the full account of '
+             'what it shows and how to read it. Wherever a section is split for and against, what is for the claim sits '
+             'on the left and what is against it on the right, one above the other where the screen is too narrow for '
+             'both. The exact formulas, with the numbers this version of the site uses, are on '
+             '<a href="method.html">how the numbers are worked out</a>.</p>')
     o.append('<p class="views">' + ' · '.join(f'<a href="#{a}">{t}</a>' for a, t, _, _ in S) + '</p>')
     for a, t, paras, exact in S:
         body = ''.join(p if p.startswith('<table') else f'<p class="blurb say">{p}</p>' for p in paras)

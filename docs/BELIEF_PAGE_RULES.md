@@ -26,7 +26,7 @@ Definitions, scoring concept explanations, and terminology glossaries live at th
 
 **How to apply:** If a page has a Definitions section, Scoring Concepts section, or anything labeled "What this is": it goes AFTER arguments, evidence, values, interests, assumptions, CBA, resolution, and belief mapping. It is the last *analysis* section; only People on the Record (history, not analysis), What This Page Needs Right Now, What the numbers are made of (the readout), Add to This Page, the Contribute footer, and Related Topics may follow it. The published static site (`tools/static-site/`) names a few of these differently and adds three that are lists or derivations rather than analysis: Related Beliefs (the other beliefs filed under the same topic, its Related Topics), Not filled in yet (the parts nobody has filled, each with its first-row form), Structural Checks (faults the shape of the argument shows, none of which moves a score) and Scoring Engine (every computed value and how it was worked out). Those four may follow Definitions too; Ways of Saying the Same Thing and Where This Page Is Used come before it. Definitions are operational (how would you measure it?), not philosophical. The same holds on a topic page: its "What this page does" callout comes after the analysis, below Best Media and above Related Topics and Contribute, never between the metrics and the first continuum.
 
-The readout sits at the back for the same reason the definitions do. The single truth score on the heading line is the only number above the arguments; no other score and no verdict is announced before them, and what the numbers are made of is read out only after the reader has seen what they rest on.
+The readout sits at the back for the same reason the definitions do. The single truth score on the heading line is the only number above the arguments; no other score and no verdict is announced before them, and what the numbers are made of is read out only after the reader has seen what they rest on. (On the published static site the heading line leads with Counting every reason and prints the truth score beside it, by the owner's direction of November 2026; those two are the only numbers above the arguments there.)
 
 ---
 
@@ -224,21 +224,25 @@ anything, a row's position always traces to its score.
   against below that (the owner's direction, December 2026). A side is half the page, so
   the costs and benefits, the interests and the works print their figures on a line under
   each row, as the reasons and findings do, ending with what the table ranks by.
-- **One line under a table; the full account is one link away** (the owner's direction,
-  December 2026, for the published static site). A caption says only what the layout
-  cannot say for itself: a formula (the row rule, At Stake, Expected Value), that a column
-  is typed by an author and read by nothing, or a disclosure such as votes never moving a
-  score. Anything longer, what a section is for, how to read each column, why a rule is
-  what it is, goes on the guide page `reading.html` (`tools/static-site/reading.py`), one
-  part per section in the order the page prints them, and each section's heading links to
-  its part ("How to read this"). A column heading or figure whose name does not say what it
-  measures (the What Would Change the Answer columns, and Validity, Drives and Score under
-  each interest) and the phrases in What Would Change the Answer's last column carry their
-  meaning as hover text. Each part of the guide links to the exact rule on `method.html`.
-  The explanations had grown to about a quarter of a belief page, the same paragraphs on
-  every one of thousands of pages; they were moved to the guide, not deleted.
-  `test_render.py::TestTheGuideCarriesTheExplanations` holds every caption on a belief or
-  claim page to 30 words and checks that every heading links a part of the guide that
+- **One caption line per section; the full account is one link away** (the owner's
+  direction, December 2026, for the published static site). A section's caption says only
+  what the layout cannot say for itself: a formula (the row rule, At Stake, Expected Value),
+  a colour key (a grey number is a starting point), that a column is typed by an author, or
+  a disclosure such as votes never moving a score. Beside it a section keeps its totals
+  lines and the disclosures Rule 6 requires (the list of typed inputs and the starting
+  values under the Scoring Engine); those are not captions and stay. Anything longer, what
+  a section is for, how to read each column, why a rule is what it is, goes on the guide
+  page `reading.html` (`tools/static-site/reading.py`), one part per section in the order
+  the page prints them after a part on how every table is ranked, and each section's
+  heading links to its part ("How to read this"). A column heading or figure whose name does
+  not say what it measures (the What Would Change the Answer columns, and Validity, Drives
+  and Score under each interest), the phrases in What Would Change the Answer's last column,
+  and a grey number carry their meaning as hover text. Each part of the guide that has a
+  rule on `method.html` (or, for equivalence, `grouping.html`) links to it. The explanations
+  had grown to about a quarter of a belief page, the same paragraphs on every one of
+  thousands of pages; they were moved to the guide, not deleted.
+  `test_render.py::TestTheGuideCarriesTheExplanations` holds each section's caption
+  paragraph to 30 words and checks that every heading links a part of the guide that
   exists. The wiki template and the React page still print their longer captions.
 - **Underscored [Bracketed_Tokens]** in the wiki template are machine-replaceable
   substitution slots: keep the underscores so a script can find them, but keep
@@ -430,7 +434,7 @@ feed it. Renders nothing when no open contract exists.
    Would Weaken printed under the criterion; the published static site sets those two readings side by
    side, strengthen on the left), each criterion is itself a belief with its own page,
    and Score is that page's truth. Validity, Reliability, Linkage and Importance are labels typed by
-   the author, not computed, and nothing reads them; the page says so. The Reading That Would Strengthen
+   the author, not computed, and no score reads them; the page says so. The Reading That Would Strengthen
    and the Reading That Would Weaken must differ from each other: a criterion both sides expect to come
    out the same way tests nothing. Every page includes at least one **deliberately failing criterion**,
    scored low with its reasons, because a rubric with no failing example does not show readers where the
@@ -463,10 +467,11 @@ feed it. Renders nothing when no open contract exists.
    Benefits on the left and Costs and Risks on the right, prints the units and category
    under the claim, and prints the figures as a line under it rather than as columns:
    `Estimate` (the magnitude), `Range` (or "none stated") and `Likelihood`, with `Expected
-   value` at its end. On the built site **Net by
-   Category** (`Units / Benefit Expected Value / Cost Expected Value / Net`) and **Who
-   Gains, Who Pays** (`Interest / Benefit Expected Value / Cost Expected Value / Net /
-   Units`) follow, both computed. Then **Short vs. Long-Term Impacts** (`Short-Term /
+   value` at its end. On the built site **Totals for each category** (`Category /
+   Benefits / Costs / Benefits, expected value / Costs, expected value / Net`), **Net by
+   unit** (`Units / Benefits, expected value / Costs, expected value / Net`) and **Who
+   gains, who pays (by interest)** (`Interest / Benefits, expected value / Costs, expected
+   value / Net`) follow, all computed. Then **Short vs. Long-Term Impacts** (`Short-Term /
    Score / Long-Term / Score`)
 7. **Conflict Resolution Framework** (the built site's heading is **Interests, Not Positions**,
    chosen in a later plain-words pass and kept, decided 2026-12-05). The order stands: values and
@@ -585,18 +590,21 @@ feed it. Renders nothing when no open contract exists.
     readout** (each dimension links to its `/algorithms/*` explainer; null dimensions
     render blank per Rule 6). Cells marked auto-derived are computed from the tables
     above, never hand-picked. Followed by the "How to read this page" box explaining
-    score-ranked tables and naming the rank key (Rule 8). On the built site that box is
-    the guide page's (`reading.html#numbers`), which the section heading links to.
+    score-ranked tables and naming the rank key (Rule 8). On the built site that box is a
+    part of the guide page of its own (`reading.html#ranked`), ahead of the sections because
+    it is about every table, and the part the section heading links to
+    (`reading.html#numbers`) points to it.
 14b. **Add to This Page**: the participation block. On the built site every
     table above carries a form that takes rows (a reason to agree or disagree, a
     finding, a prediction, a criterion, a cost or benefit, an interest) and the
     Related Beliefs section carries a propose-a-belief form; the heading line
-    carries Agree and Disagree links after the score badge, with counts once
-    anyone has voted. As a reader types, claims already on the site that say the
+    carries Agree and Disagree links after the score badge, with their counts,
+    zero included (the who-voted link appears once anyone has voted). As a reader types, claims already on the site that say the
     same thing are shown, and a near-identical one turns the submit button into
     a vote for the claim already here. A vote is shown as what people think,
     next to what the analysis says, and never moves a score. On the built site the
-    page says so in one clause on its heading line, and the note above the first form
+    page says so in one clause on the meta line under the heading ("Votes never move a
+    score."), and the note above the first form
     says what a form does and the account it needs and links the guide page for what
     happens after the button and the ways in without a form or an account.
 14c. **Structural Checks** *(built site; renders only when one fires)*: `Finding / How
@@ -652,7 +660,7 @@ topic. The rules above apply to it as written; these are the places where it nee
 
 Before outputting any ISE belief page, verify:
 
-- [ ] No summary or background section at the top, and no readout before the arguments: the heading line's single truth score is the only number above them
+- [ ] No summary or background section at the top, and no readout before the arguments: the heading line's single truth score is the only number above them (on the built site, Counting every reason with the truth score beside it)
 - [ ] Breadcrumb reads Home › Topics › Category › This Belief
 - [ ] Header has the metadata line (Topic > Subcategory / Dewey N only when typed / Kind of claim / Position on the topic axis, typed / Used on); the Net Belief Score appears in What the numbers are made of, not the metadata line
 - [ ] No "Sections:" jump list or table of contents above Argument Trees

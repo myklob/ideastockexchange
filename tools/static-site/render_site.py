@@ -667,7 +667,7 @@ def sensitivity_section(H, c, pid):
     """What the answer rests on: every input beneath the page swept from false to true, one at a time."""
     a = c.sens.of(pid)
     if not a['n']: return ''
-    out = [H.section('What Would Change the Answer', 'Each claim beneath this page held false, then true, one at a time.',
+    out = [H.section('What Would Change the Answer', 'Each claim beneath this page held false, then true, one at a time; inputs that move together are not tested.',
                      GUIDE.link('change'))]
     out.append('<table class="scored"><thead><tr><th class="rk">#</th><th>Input</th>'
                + ''.join(f'<th title="{esc(t)}">{esc(h)}</th>' for h, t in GUIDE.SWEEP_COLUMNS.items()) + '</tr></thead><tbody>')
@@ -760,7 +760,7 @@ def render_belief(c, pid):
     if sp.get('positivity') is not None and (not tk or c.topic_has_sides(tk)):
         axis = f'<a href="../t/{c.topic_href(tk)}#direction">the topic axis</a>' if tk else 'the topic axis'
         meta.append('<span title="Typed by the author to place this claim on the topic page&apos;s axis. It is a label, not a '
-                    f'score: nothing on this site reads it.">Position on {axis} (typed, not scored): {sp["positivity"]:+d} on a '
+                    f'score: it places the claim on the topic page, and no score reads it.">Position on {axis} (typed, not scored): {sp["positivity"]:+d} on a '
                     '-100 to +100 scale</span>')
     if is_page(sp.get('supports')): meta.append('Used on: ' + H.a(sp['supports']))
     # a prediction read on its own page still has to say by when; the row that makes it holds that line
@@ -852,9 +852,11 @@ def render_belief(c, pid):
     read.append(('Confidence', pct(kv) + '. Weakest parts: ' + ' · '.join(f'{k.replace("_"," ")} {pct(v)}' for k, v in weak_first)))
     read.append(('Relied on', rank_note(c, pid)))
     for side, lab in (('agree', 'Strongest reason for'), ('disagree', 'Strongest reason against')):
-        pairs = list(zip(sp['args'][side], s['rows'][side]))
-        if pairs:
-            d, r = max(pairs, key=lambda x: abs(x[1]['score']))
+        # the row its side's table puts first (side_order), so a reason argued false, which now counts for the other
+        # side, is never named the strongest one for its own
+        if s['rows'][side]:
+            i = side_order(s['rows'][side])[0]
+            d, r = sp['args'][side][i], s['rows'][side][i]
             read.append((lab, H.rowtext(d) + f' <span class="tn" title="Contribution to this page">{sf(r["score"])}</span>'))
     sw = c.sens.of(pid)
     if sw['rows']:
@@ -934,7 +936,7 @@ def render_belief(c, pid):
     # ---- objective criteria: the yardstick named before the reading
     crit = [d for d in sp.get('criteria', []) if has(d)]
     if crit:
-      o.append(H.section('Objective Criteria', 'Validity, Reliability, Linkage and Importance are typed by the author, not computed, and nothing reads them.', GUIDE.link('criteria')))
+      o.append(H.section('Objective Criteria', 'Validity, Reliability, Linkage and Importance are typed by the author, not computed, and no score reads them; Validity or Linkage typed Low marks a criterion as failing.', GUIDE.link('criteria')))
       o.append('<table class="plain"><thead><tr><th>Proposed criterion, and the reading each side predicts</th><th>Score</th><th>Validity</th><th>Reliability</th><th>Linkage</th><th>Importance</th><th>Latest reading</th></tr></thead><tbody>')
       for d in crit:
         score = H.num(c.truth(d['id']), d['id']) if is_page(d.get('id')) else ''
@@ -964,11 +966,11 @@ def render_belief(c, pid):
       o.append(add_form(H.up, 'falsify', 'agree', key) + '</section>')
     else: todo.append(('Falsifiability Test', 'nothing named that would strengthen or weaken this ' + ('belief' if k == 'belief' else 'claim') + ' if it turned up'))
     if sp.get('pred_true') or sp.get('pred_false'):
-      o.append(H.section('Testable Predictions', None, GUIDE.link('predictions'), anchor='predictions'))
+      o.append(H.section('Testable Predictions', f'At stake = {GUIDE.STAKE_RULE}.', GUIDE.link('predictions'), anchor='predictions'))
       o.append(two_sided(H, c, 'Follows if the belief is true', 'Follows if the belief is false', pred_table(sp.get('pred_true', []), s['rows']['pt']), pred_table(sp.get('pred_false', []), s['rows']['pf'])))
       o.append(f'<p class="tot">Prediction contribution {sf(s["pred"])} · points at stake {f2(s["stake"])} · '
                + (f'{pct(s["falsif"])} of predictions are dated and have a linkage reading of 0.50 or more' if s["falsif"] is not None else 'no predictions')
-               + f'. At stake = {GUIDE.STAKE_RULE}.</p>' + add_form(H.up, 'prediction', 'agree', key) + '</section>')
+               + '.</p>' + add_form(H.up, 'prediction', 'agree', key) + '</section>')
     else: todo.append(('Testable Predictions', 'nothing stated that we should observe if this ' + ('belief' if k == 'belief' else 'claim') + ' is true or false'))
     # ---- anatomy
     if [d for d in sp.get('components', []) if has(d)]:
@@ -1008,7 +1010,7 @@ def render_belief(c, pid):
         if not items: out.append(NOTHING % 'Nothing here yet.')
         return ''.join(out) + '</tbody></table>'
     if s['cba']['ben'] or s['cba']['cos']:
-      o.append(H.section('What Acting On This Would Cost and Gain', 'Expected value = the typed estimate x Likelihood, in the row’s own units.', GUIDE.link('costs'), anchor='costs'))
+      o.append(H.section('What Acting On This Would Cost and Gain', 'Expected value = estimate x Likelihood; the estimate and its range are typed by the author, in the row’s own units.', GUIDE.link('costs'), anchor='costs'))
       o.append(two_sided(H, c, 'Benefits', 'Costs and risks', cba_table(s['cba']['ben'], 'Who gains'), cba_table(s['cba']['cos'], 'Who pays')))
       o.append('<h3 class="sub">Totals for each category</h3>' + category_table(VW.category_totals(VW.cba_rows(c, pid)))
                + '<p class="tot">Filed by the unit each row is counted in (<a href="../method.html#categories">the list</a>); '
@@ -1182,7 +1184,7 @@ def render_belief(c, pid):
         o.append(H.section('What this page needs right now', None, GUIDE.link('needs')))
         o.append('<table class="plain"><thead><tr><th class="rk">#</th><th>The gap</th><th>Where it goes</th><th>Who is best placed to fill it</th></tr></thead><tbody>'
                  + ''.join(f'<tr><td class="rk">{i}</td><td class="t">{g}</td><td class="u"><a href="#{anchor}">{esc(w)}</a></td><td class="u">{esc(who)}</td></tr>' for i, (g, w, who, anchor) in enumerate(gaps, 1)) + '</tbody></table></section>')
-    o.append(H.section('What the numbers are made of', None, GUIDE.link('numbers')))
+    o.append(H.section('What the numbers are made of', GREY_KEY if '<span class="g"' in readout else None, GUIDE.link('numbers')))
     o.append(readout)
     o.append('</section>')
     if k == 'belief':
@@ -3478,9 +3480,12 @@ def view_nav(here, up=''):
               + ' · '.join(item(h, t) for h, t in RESOLVE_PARTS) + '</p>')
     return o
 
+GREY_KEY = 'A grey number is a starting point nothing stands behind yet.'
+
 def grey(v, real, fmt=f2):
-    """A number with something behind it, or its starting point in grey when nothing stands behind it yet."""
-    return fmt(v) if real else f'<span class="g">{fmt(v)}</span>'
+    """A number with something behind it, or its starting point in grey when nothing stands behind it yet. The grey
+    carries its meaning as hover text too, so colour is not the only thing that says so."""
+    return fmt(v) if real else f'<span class="g" title="{GREY_KEY[:-1]}">{fmt(v)}</span>'
 
 def rest_list(c, rest, what, anchor=''):
     """The beliefs a view has nothing for yet, named rather than left off: each is a page waiting for its first
@@ -4668,7 +4673,7 @@ ul.tree li{margin:4px 0;font-size:13.5px}ul.tree summary{cursor:pointer;font-wei
 .tablewrap{overflow-x:auto}table.all td.t{font-size:13.5px}
 .find{margin:0 0 10px;font-size:13px;color:var(--ink2)}
 .views{font-size:13.5px;margin:0 0 8px;padding:7px 10px;background:var(--tile);border-radius:4px;line-height:1.9}.views a.on{font-weight:600}
-.g{color:var(--const)}
+.g{color:var(--const);cursor:help}
 details.rest{margin:10px 0 0;font-size:13.5px}details.rest>summary{cursor:pointer;font-weight:600;color:var(--navy)}details.rest .sibs{margin-top:6px}
 .find select{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink)}.find label+input+label{margin-left:10px}
 .find label{font-weight:600;margin-right:6px}

@@ -2375,15 +2375,18 @@ class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
             self.assertNotRegex(self._section(self.a, title), r'<abbr\b[^>]*>(Conf|Link|Imp|Uniq)</abbr>', f'{title} still abbreviates a factor')
 
     def test_how_the_tables_are_ranked_is_on_the_guide_the_numbers_link_to(self):
-        """The box that told every page how its tables are ranked is the guide page's, in the part the numbers
-        section's heading links to."""
+        """The box that told every page how its tables are ranked is the guide page's: a part of its own ahead of the
+        sections, since it is about every table, reached from the part the numbers section's heading links to."""
         block = self._section(self.a, 'What the numbers are made of')
         self.assertIn('href="../reading.html#numbers"', block)
         self.assertNotIn('How to read this page.', block)
         with open(os.path.join(self.out, 'reading.html'), encoding='utf-8') as fh: guide = fh.read()
-        part = guide[guide.find('id="numbers"'):]; part = part[:part.find('</section>')]
-        self.assertIn('How to read this page.', part)
-        for key in ('Score', 'Expected value', 'top five', 'blank'): self.assertIn(key, part)
+        def part(a):
+            p = guide[guide.find(f'id="{a}"'):]; return p[:p.find('</section>')]
+        self.assertIn('href="#ranked"', part('numbers'))
+        for key in ('Score', 'Expected value', 'top five', 'blank', 'Ways of Saying the Same Thing the shortest wording first',
+                    'except Not filled in yet'):
+            self.assertIn(key, part('ranked'))
 
     def test_the_contribute_footer_names_a_person_to_contact(self):
         block = self._section(self.a, 'Contribute')
@@ -4012,6 +4015,39 @@ class TestTheGuideCarriesTheExplanations(unittest.TestCase):
                 self.assertIn('href="../reading.html#', rest, f'{self.c.key[pid]}: {title} does not link the guide')
                 checked += 1
         self.assertGreater(checked, len(self.claims) * 5)
+
+    def test_the_readout_names_the_row_each_side_ranks_first(self):
+        """The guide says Strongest reason for and against are the rows the Argument Trees rank first. The readout
+        used to take the row largest in size, which could be a reason argued false, counting for the other side, from
+        the foot of its own table."""
+        checked = 0
+        for pid in self.claims:
+            h = self.html[pid]
+            i = h.find('<span>Argument Trees</span>'); block = h[i:h.find('</section>', i)]
+            for lab, cls in (('Strongest reason for', 'agree'), ('Strongest reason against', 'disagree')):
+                m = re.search(r'<dt>' + lab + r'</dt><dd>(.*?) <span class="tn"', h, re.S)
+                if not m: continue
+                side = re.search(r'<div class="side ' + cls + r'"><h3>[^<]*</h3>(.*?)</table>', block, re.S)
+                self.assertIsNotNone(side, f'{self.c.key[pid]}: the readout names a {lab.lower()} but the trees have no such side')
+                first = re.search(r'<td class="t">(.*?)</td>', side.group(1), re.S)
+                self.assertTrue(first and first.group(1).startswith(m.group(1)),
+                                f'{self.c.key[pid]}: {lab} is not the row its side of the Argument Trees ranks first')
+                checked += 1
+        self.assertGreater(checked, 100, 'hardly any readout named a strongest reason, so the order was barely checked')
+
+    def test_a_grey_number_in_the_readout_comes_with_its_key(self):
+        """Grey is the readout's only mark that a number is a starting point nothing stands behind. The sentence that
+        said so moved to the guide with the rest; a colour key is what a layout cannot say, so it is the caption."""
+        import render_site as RS
+        grey = plain = 0
+        for pid in self.claims:
+            h = self.html[pid]
+            i = h.find('<span>What the numbers are made of</span>'); block = h[i:h.find('</section>', i)]
+            has = '<span class="g"' in block
+            self.assertEqual(RS.GREY_KEY in block, has, f'{self.c.key[pid]}: the readout\'s grey key does not match its grey numbers')
+            grey += has; plain += not has
+        self.assertGreater(grey, 0, 'no readout printed a grey number, so the key was not checked')
+        self.assertGreater(plain, 0, 'every readout printed a grey number, so a key printed everywhere would pass')
 
     def test_a_caption_under_a_table_is_one_line(self):
         """What the layout cannot say (a formula, that a column is typed) in a line; anything longer is the guide's."""
