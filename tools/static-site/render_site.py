@@ -596,9 +596,14 @@ STRENGTH = ('S', 'Strength')
 
 def fact(word, value, letter=None):
     """One labelled number on the line under a row's text. With a letter, the word gives way to it where two tables
-    sit side by side on a screen that can hover: the letter carries the word as its hover text, and a screen reader
-    is given the word either way."""
-    k = f'<abbr class="k" title="{esc(word)}" aria-hidden="true">{esc(letter)}</abbr>' if letter else ''
+    sit side by side on a screen that can hover, and comes back above the letter while the pointer or the keyboard
+    is on the letter or its number. A screen reader is given the word either way.
+
+    The page draws the word itself, from the one copy of it in the row. It was once the letter's `title`, which
+    left it to the browser: nothing appears until the pointer has rested still for about a second on a letter seven
+    pixels wide, some viewers never show a title at all, and the help cursor that went with it put a question mark
+    where the word was promised."""
+    k = f'<abbr class="k" aria-hidden="true">{esc(letter)}</abbr>' if letter else ''
     return f'<span class="f">{k}<span class="w">{esc(word)}</span> {value}</span>'
 
 def factor_line(H, c, d, r, results, lead='', counting=False, strength=''):
@@ -4845,11 +4850,12 @@ td.sc{font-weight:600}.patl{display:block;font:600 10.5px/1.3 var(--sans);letter
 .n{font-variant-numeric:tabular-nums}.n.c,.c{color:var(--const);border:none;cursor:help}.typed{color:var(--ink)}.src{font-size:12px;color:var(--mute);font-family:var(--sans);margin-top:2px}
 .empty{color:var(--mute);font-style:italic}
 .fx{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 14px;margin:4px 0 0;font:12px/1.5 var(--sans);color:var(--mute);font-variant-numeric:tabular-nums}
-.fx .f{white-space:nowrap}.fx .f .n,.fx .f .u{white-space:normal}.fx .k{display:none;border:0;text-decoration:none;cursor:help;font-weight:600}
+.fx .f{white-space:nowrap}.fx .f .n,.fx .f .u{white-space:normal}.fx .k{display:none;cursor:default;font-weight:600}
 .fx .n{color:var(--ink2)}.fx .n.c{color:var(--const)}.fx a.n{color:var(--navy);border-bottom-color:color-mix(in srgb,var(--navy) 35%,transparent)}
 .fx .r{display:flex;gap:0 14px;margin-left:auto}.fx .sc{font-size:13px;font-weight:600;color:var(--ink)}
 .sides>.side{container:side/inline-size}
-@media (hover:hover){@container side (max-width:659px){.fx .k{display:inline}.fx .k+.w{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;user-select:none}}}
+@media screen and (hover:hover){@container side (max-width:659px){.fx .f{position:relative}.fx .k{display:inline}.fx .k+.w{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;user-select:none}
+.fx :is(.f:hover,.f:has(:focus-visible))>.k+.w{bottom:100%;left:50%;transform:translateX(-50%);z-index:3;width:auto;height:auto;margin:0 0 2px;overflow:visible;clip:auto;padding:1px 7px;border:1px solid transparent;border-radius:4px;background:var(--ink);color:var(--paper);font-weight:600;line-height:1.4;pointer-events:none}}}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;margin:5px 0 0}.acts .votes,.acts .votes+.votes{display:inline-block;margin:0}.acts a.argue{display:inline;margin:0}
 .tot{margin:8px 0 0;font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}@media (max-width:820px){.tiles{grid-template-columns:1fr 1fr}}
