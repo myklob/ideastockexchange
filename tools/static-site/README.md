@@ -432,7 +432,8 @@ date rather than opening a second; an issue edited into a duplicate closes the o
 pull request that touches the site, so "merge when its checks pass" has a check to mean.
 
 A post can name its kind (`Kind of post`, an id from `vocab.py` such as `link.irrelevant` or `fallacy.straw-man`) and
-the row it is about (`Row`, the row's claim key). The kind decides the section and side, and where it lands: the page,
+the belief listed on the page it is about (`Belief listed on the page`, that belief's claim key; the field was `Row` until
+December 2026, and intake still reads the old heading). The kind decides the section and side, and where it lands: the page,
 the row's own claim page, or the row's linkage, importance, uniqueness or equivalence page, which intake opens when the
 row has none (`intake.aim`). The kind rides on the new row as `tag` in its `extra` cell and nothing scores it. Every
 reason and finding row carries an "argue about this belief" link to `vocab.html?page=...&row=...`, which names the row and
