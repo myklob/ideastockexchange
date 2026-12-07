@@ -52,7 +52,7 @@ Status of each:
 | Readout | Formula | What reads it |
 |---|---|---|
 | Weakest load-bearing component | the lowest truth among components marked load-bearing that have a page | The cap on the truth score |
-| Product of load-bearing truths | the product of those same truths | Nothing. Printed "for comparison and read by nothing" |
+| Product of load-bearing truths | the product of those same truths | Nothing. Printed with "read by nothing" beside it |
 | Argued truth | what the rows argue before the cap | Shown beside the truth score so the gap is visible |
 | Truth score | `min(argued, weakest)` | Every parent page |
 
@@ -157,7 +157,7 @@ The belief cites findings and argues to **0.607**. Its three load-bearing premis
 
 ### The Logical Anatomy table (every belief page)
 
-Columns: Component claim, Type (Empirical, Causal, Definitional, Normative), Stated?, Load bearing (typed), Truth, What it silently assumes. A load-bearing row is highlighted. Under the table: the weakest load-bearing component, the argued truth, the truth score, and the product of load-bearing truths. The section links to the method page and says, every time, "Which components are load-bearing is typed by the author, not argued; the wiki's Necessity Score is not computed" (code: [`render_site.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/render_site.py)). The template's version of the column reads "[Yes, if the belief does not survive this part being false]" (see [[Template: Belief Analysis]] and [`templates/belief-analysis-template.html`](https://github.com/myklob/ideastockexchange/blob/master/templates/belief-analysis-template.html)).
+Columns: Component claim, Type (Empirical, Causal, Definitional, Normative), Stated?, Load bearing (typed), Truth, What it silently assumes. A load-bearing row is highlighted. Under the table: the weakest load-bearing component, the argued truth, the truth score, and the product of load-bearing truths. The page prints one line under it, "The truth score cannot exceed the weakest load-bearing component that has its own page and has been argued or sourced," and the section's heading links its part of the guide page, which says "Which components are load-bearing is typed by the author, not argued (the Load bearing (typed) column); the wiki's Necessity Score is not computed" and links the method page for the cap's exact rule ([reading.html#anatomy](https://myklob.github.io/ideastockexchange/beliefs/reading.html#anatomy), code: [`reading.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/reading.py)). The template's version of the column reads "[Yes, if the belief does not survive this part being false]" (see [[Template: Belief Analysis]] and [`templates/belief-analysis-template.html`](https://github.com/myklob/ideastockexchange/blob/master/templates/belief-analysis-template.html)).
 
 In the data, a component is an edge with `section = component` and its extras in one cell: `type: Causal | stated: Y | lb: Y | assumes: ...` ([`ise_tables.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/ise_tables.py), `EXTRA['component'] = ['type', 'stated', 'lb', 'assumes']`).
 

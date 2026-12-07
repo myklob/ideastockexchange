@@ -6,6 +6,8 @@ A belief page is the product. Everything else on the Idea Stock Exchange exists 
 
 Follow along on a real one: [Barring members of Congress and the president from owning or trading individual stocks would reduce the use of public office for private gain](https://myklob.github.io/ideastockexchange/beliefs/p/barring-members-congress-president.html).
 
+**Where the explanations live.** The page keeps one caption line under each section (a formula, a colour key, a note that a column is typed by the author), besides its totals. Every section heading carries a "How to read this" link to its part of the [guide page](https://myklob.github.io/ideastockexchange/beliefs/reading.html), built by [`reading.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/reading.py), which explains each section in full and in the same order as the page. This walkthrough follows that order too and adds the code behind each number.
+
 ## The eight rules every belief page follows
 
 The rules are written down in [`docs/BELIEF_PAGE_RULES.md`](https://github.com/myklob/ideastockexchange/blob/master/docs/BELIEF_PAGE_RULES.md), and each exists to stop one way a debate page goes wrong.
@@ -53,11 +55,11 @@ Under each row: its vote thumbs, a "Relevant" pair (a vote on whether the reason
 The sensitivity sweep (`sensitivity_section`, `render_site.py:659`; engine `sensitivity.py`). Every claim beneath the page is held at false and then at true, one at a time, and the whole graph is recomputed. The columns are # / Input / Its truth / Confidence / If false / If true / Move / If settled / What it does here.
 
 - **If false** and **If true** are where this page's truth lands.
-- **Move** is the distance between them.
-- **If settled** is the same distance with the input's confidence held at 1. The gap between Move and If settled is what finishing the work on that input would be worth.
-- **What it does here** says "moves it down", "moves it up", "breaks it alone" or "carries it alone" (it could take the page across 0.50 by itself, found by bisection against the one engine, `sensitivity.py:37-38`), "worth settling", or "inert" (moves the page by less than 0.005 either way, `sensitivity.py:40`).
+- **Move** is how far from 0.50 the farther of the two lands (`reach`, `sensitivity.py:187`), 0.50 being the line a truth score crosses when the conclusion changes sides.
+- **If settled** is the same with the input's confidence held at 1. On a page that reads 0.50, the gap between Move and If settled is what finishing the work on that input would be worth. On a page off 0.50, both include the distance the page already sits from the line, so what an input moves there is the gap between If false and If true.
+- **What it does here** says "breaks it alone" or "carries it alone" when the input could take the page across 0.50 by itself (found by bisection against the one engine, `sensitivity.py:37-38`); "moves it" when it moves the page by more than 0.005 without crossing (`INERT`, `sensitivity.py:40`), or "moves it down", "moves it up" or "moves it either way" on a page that reads exactly 0.50; and otherwise "worth settling" or "inert". The guide defines each phrase ([reading.html#change](https://myklob.github.io/ideastockexchange/beliefs/reading.html#change)), and pointing at one on the page shows its meaning.
 
-The sweep looks six levels down (`DEPTH`, `sensitivity.py:41`) and a closing line says how many inputs were not shown and how many sit deeper and were not swept. It tests one input at a time, so it finds single points of failure and does not test correlated assumptions failing together; the section says so. When nothing sits beneath the page, the section is listed under Not filled in yet instead.
+The sweep looks six levels down (`DEPTH`, `sensitivity.py:41`) and a closing line says how many inputs were not shown and how many sit deeper and were not swept. It tests one input at a time, so it finds single points of failure and does not test correlated assumptions failing together; the caption under the section says so in one line ("inputs that move together are not tested"). When nothing sits beneath the page, the section is listed under Not filled in yet instead.
 
 ## Evidence Ledger
 
@@ -127,7 +129,7 @@ The readout, deliberately placed after the arguments (`render_site.py:1165`; its
 - **Shares in this belief**: what a play-money share costs (the truth score, and the rest of the dollar). Money never moves the price.
 - **Bottom line (typed by the author)**: the one sentence that is not computed, flagged when every row on the page scores 0.
 
-A "How to read this page" box follows: rows are ranked by score, the shorter tables list rows as they were added, and an unargued factor reads its labelled starting value (`HOW_TO_READ`, `render_site.py:1208`).
+The rules every table is ranked by, and what an unargued factor reads, are the first part of the guide page ([reading.html#ranked](https://myklob.github.io/ideastockexchange/beliefs/reading.html#ranked), built by [`reading.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/reading.py)); the readout's own part of the guide points there. When the readout prints a grey number, its one caption line says what grey means: "A grey number is a starting point nothing stands behind yet."
 
 ## Share this argument
 
