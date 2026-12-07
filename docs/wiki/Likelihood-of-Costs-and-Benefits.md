@@ -41,7 +41,7 @@ This is the single most important design move on the page, and it is worth a mom
 
 ### What the published site does
 
-Every cost and benefit on a belief page is a row pointing at a claim page of its own ([the code: render_site.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/render_site.py), the "What Acting On This Would Cost and Gain" section). The section's own caption says it plainly: "Every cost and benefit is a claim with its own page, so Likelihood is that page's truth score, and Exp. value is the estimate times Likelihood."
+Every cost and benefit on a belief page is a row pointing at a claim page of its own ([the code: render_site.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/render_site.py), the "What Acting On This Would Cost and Gain" section). The section's own caption says it plainly: "Every cost and benefit is a claim with its own page, so Likelihood is that page's truth score, and Expected value is the estimate times Likelihood."
 
 A live example. The belief [The U.S. unemployment rate will reach 5 percent or higher before the end of 2027](https://myklob.github.io/ideastockexchange/beliefs/p/u-s-unemployment-rate-3.html) (filed under [The U.S. economy](https://myklob.github.io/ideastockexchange/beliefs/t/us-economy.html)) lists as a cost: [A rise in the U.S. unemployment rate from 4.2 percent to 5 percent would mean roughly 1.4 million more unemployed Americans](https://myklob.github.io/ideastockexchange/beliefs/p/rise-u-s-unemployment.html). Its estimate is typed as 1,360,000 people. Its likelihood is the truth score of its own page, 0.50, so its expected value is 680,000 people (a calculation from `content/edges.csv`, checked against the build of 28 November 2026).
 

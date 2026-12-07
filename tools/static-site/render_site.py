@@ -577,12 +577,14 @@ def conf_cell(H, c, d):
 # The five numbers a row's score is made of, in the order the rule multiplies them, and the letter each shrinks to.
 FACTORS = (('T', 'Truth'), ('C', 'Confidence'), ('L', 'Linkage'), ('I', 'Importance'), ('U', 'Uniqueness'))
 
-def fact(word, value, letter=None):
+def fact(word, value, letter=None, tip=None):
     """One labelled number on the line under a row's text. With a letter, the word gives way to it where two tables
     sit side by side on a screen that can hover: the letter carries the word as its hover text, and a screen reader
-    is given the word either way."""
+    is given the word either way. With a tip, the word carries what it measures as its hover text, for a word
+    whose name does not say."""
     k = f'<abbr class="k" title="{esc(word)}" aria-hidden="true">{esc(letter)}</abbr>' if letter else ''
-    return f'<span class="f">{k}<span class="w">{esc(word)}</span> {value}</span>'
+    w = f'<abbr title="{esc(tip)}">{esc(word)}</abbr>' if tip else esc(word)
+    return f'<span class="f">{k}<span class="w">{w}</span> {value}</span>'
 
 def factor_line(H, c, d, r, results, lead=''):
     """The numbers a row's score is made of, on one line under its text, and what they come to at the end of it.
@@ -636,7 +638,7 @@ def evidence_table(H, c, side_rows, specs_rows, bears=None, votes=False):
         # a finding with no source type says so once, in the totals line under the table, and in the title of its
         # Starts at figure; the same sentence under every row was the loudest thing in a draft's ledger
         rests = f'<div class="src">Rests on: {esc(EV.label(sp).split(", starts at")[0])}</div>' if b['grounded'] else ''
-        vl = row_votes(c, d['id'], d, home) if votes and is_page(d.get('id')) else ''
+        vl = row_votes(c, d['id'], d, home, H.pid) if votes and is_page(d.get('id')) else ''
         line = factor_line(H, c, d, r, score_fact(r['score']) + f'<span class="f"><abbr title="{EVS_TITLE}">EVS</abbr> {f2(r["evs"])}</span>', lead=fact('Starts at', p0))
         out.append(f'<tr><td class="rk">{rank}</td><td class="t">{H.rowtext(d)}{rests}{on}{repeat_note(r)}{line}{vl}</td></tr>')
     if not specs_rows: out.append(NOTHING % 'Nothing here yet.')
@@ -687,16 +689,30 @@ def sensitivity_section(H, c, pid):
     return ''.join(out)
 
 def two_sided(H, c, left_title, right_title, left_html, right_html):
+    """Every pair of tables on a page, the first side on the left and the second on the right, so wherever a pair is
+    for and against, for is on the left (the owner's direction). They stack only where a screen cannot give each 540
+    pixels.
+
+    A side is half the page, so a table in it cannot carry a row of figures beside its sentences: those columns do
+    not fit and scroll sideways, which hides a column behind a gesture nobody makes. The tables with a row of figures
+    (reasons, findings, predictions, costs and benefits, interests, works) print them on a line under each row's text
+    (factor_line, figure_line); a short table keeps one narrow column of its truth."""
     return f'<div class="sides"><div class="side agree"><h3>{esc(left_title)}</h3>{left_html}</div><div class="side disagree"><h3>{esc(right_title)}</h3>{right_html}</div></div>'
 
-def stacked(H, c, left_title, right_title, left_html, right_html):
-    """The same two sides one above the other, each the full width of the page.
+def figure_line(lead, result):
+    """The figures of a row that is not scored by the row rule (a cost or benefit, an interest, a work), on one
+    line under its text with what the table is ranked by at the end, laid out as factor_line lays out a reason's."""
+    return f'<div class="fx">{lead}<span class="r">{result}</span></div>'
 
-    Side by side halves the space a table gets, and a table with six columns, two of them sentences, does not
-    fit in half a page: it scrolls sideways, which hides columns behind a gesture nobody makes. Sides that
-    carry two or three short columns still read better in parallel, so this is for the wide ones only."""
-    return (f'<div class="stack"><div class="side agree"><h3>{esc(left_title)}</h3>{left_html}</div>'
-            f'<div class="side disagree"><h3>{esc(right_title)}</h3>{right_html}</div></div>')
+def readings(d):
+    """The reading a criterion predicts if the claim holds, beside the one it predicts if not: for on the left and
+    against on the right, like the tables, and one above the other where the cell is too narrow for both."""
+    if not (d.get('strengthen') or d.get('weaken')): return ''
+    s = (f'<div class="src side-agree">A reading that would strengthen the belief: {esc(d["strengthen"])}</div>'
+         if d.get('strengthen') else '<div></div>')
+    w = (f'<div class="src side-disagree">A reading that would weaken it: {esc(d["weaken"])}</div>'
+         if d.get('weaken') else '<div></div>')
+    return f'<div class="reads">{s}{w}</div>'
 
 def simple_rows(H, c, items, extra=None, votes=False, head='Claim', extra_head='', key=None):
     """id | text | truth, with an optional extra column function. With `votes`, a row that is a page carries
@@ -777,7 +793,7 @@ def render_belief(c, pid):
     inc = [p for p in kids if not c.stats(p)['complete']]
     if kids:
         cov += f' This page reads {len(kids)} other page{"s" if len(kids) != 1 else ""}.'
-        cov += (f' {len(inc)} of them are one-sided or empty: ' + '; '.join(H.a(p, c.brief(p)[0]) for p in inc) + '.') if inc else ' All of them have both sides argued.'
+        cov += (f' {len(inc)} of them are one-sided or empty: ' + '; '.join(H.a(p, strip_period(c.brief(p)[0])) for p in inc) + '.') if inc else ' All of them have both sides argued.'
     else:
         cov += ' This page reads no other page, so nothing beneath it can move it.'
     kp = c.conf.parts(pid); kv = kp['confidence']
@@ -907,9 +923,9 @@ def render_belief(c, pid):
     LF, LA, LRF, LRA, LBF, LBA = ledger_with_reasons(H, c, pid, s)
     if LF or LA:
       o.append(H.section('Evidence Ledger', 'A row scores as a reason does. Starts at is where a finding begins before anyone argues with it; point at one for its numbers.', GUIDE.link('evidence')))
-      o.append(stacked(H, c, 'Supporting', 'Weakening',
-                       evidence_table(H, c, LRF, LF, LBF, votes=True),
-                       evidence_table(H, c, LRA, LA, LBA, votes=True)))
+      o.append(two_sided(H, c, 'Supporting', 'Weakening',
+                         evidence_table(H, c, LRF, LF, LBF, votes=True),
+                         evidence_table(H, c, LRA, LA, LBA, votes=True)))
       o.append(f'<p class="tot">Weight for {f2(s["supp"])} · weight against {f2(s["weak"])} · net {sf(s["supp"] - s["weak"])}</p>')
       o.append(f'<p class="tot">Evidence Verification Score {f2(s["evs"])} · supporting {f2(s["evs_for"])} · weakening {f2(s["evs_against"])}, '
                f'read by no score (<a href="../method.html#evs">how</a>). {s["evs_note"]}</p>'
@@ -925,8 +941,7 @@ def render_belief(c, pid):
         low = (d.get('validity') or '').lower() == 'low' or (d.get('linkage') or '').lower() == 'low'
         o.append(f'<tr{" class=lowc" if low else ""}><td class="t">{H.rowtext(d)}' + (f'<div class="src">How it is measured: {esc(d["method"])}</div>' if d.get('method') else '')
                  + (vote_links(c, d['id']) if is_page(d.get('id')) else '')
-                 + (f'<div class="src side-agree">A reading that would strengthen the belief: {esc(d["strengthen"])}</div>' if d.get('strengthen') else '')
-                 + (f'<div class="src side-disagree">A reading that would weaken it: {esc(d["weaken"])}</div>' if d.get('weaken') else '') + f'</td><td>{score}</td>'
+                 + readings(d) + f'</td><td>{score}</td>'
                  + ''.join(f'<td>{esc(d.get(k) or "")}</td>' for k in ('validity', 'reliability', 'linkage', 'importance'))
                  + f'<td class="u">{esc(d.get("latest") or "") or "<span class=c>not yet read</span>"}</td></tr>')
       o.append('</tbody></table>' + add_form(H.up, 'criterion', 'agree', key) + '</section>')
@@ -972,26 +987,29 @@ def render_belief(c, pid):
     else: todo.append(('Logical Anatomy', 'the claim has not been split into its component parts'))
     # ---- cost-benefit
     def cba_table(items, who_label):
-        out = [f'<table class="scored"><thead><tr><th>Claim</th><th>Estimate</th><th>Range</th><th>Likelihood</th><th>Expected value</th></tr></thead><tbody>']
+        out = ['<table class="scored flat"><tbody>']
         # Rule 8: ranked by expected value, the highest first; a row with no estimate has no rank key, so it goes last
         for d, t, e, lo, hi in sorted(items, key=lambda x: (x[2] is None, -(x[2] or 0))):
             who = H.a(d['who']) if is_page(d.get('who')) else esc(d.get('who_text') or '')
-            mg = d.get('magnitude'); mgs = money(float(mg)) if isinstance(mg, (int, float)) else '<span class="c">unpriced</span>'
-            rng = (f'{money(float(d["mag_low"]))} to {money(float(d["mag_high"]))}'
+            mg = d.get('magnitude')
+            mgs = f'<span class="n">{money(float(mg))}</span>' if isinstance(mg, (int, float)) else '<span class="c">unpriced</span>'
+            rng = (f'<span class="n">{money(float(d["mag_low"]))} to {money(float(d["mag_high"]))}</span>'
                    if isinstance(d.get('mag_low'), (int, float)) and isinstance(d.get('mag_high'), (int, float))
                    else ('<span class="c" title="A single figure with no stated range is not an estimate a '
                          'decision can be checked against">none stated</span>' if mg is not None else ''))
-            evc = (money(e) if lo is None or hi is None or hi <= lo + 1e-9
-                   else f'{money(e)} <span class="u">({money(lo)} to {money(hi)})</span>') if e is not None else UNPRICED
+            evc = (f'<b class="sc">{money(e)}</b>' + ('' if lo is None or hi is None or hi <= lo + 1e-9
+                                                    else f' <span class="u">({money(lo)} to {money(hi)})</span>')) if e is not None else UNPRICED
             sub = ((f'<div class="src">Measured in: {esc(d["category"])} · Category: <a href="{H.up}method.html#categories">{esc(VW.category_of(d["category"]))}</a></div>'
                     if d.get('category') else '') + (f'<div class="src">{who_label}: {who}</div>' if who else ''))
             vl = vote_links(c, d['id']) if is_page(d.get('id')) else ''
-            out.append(f'<tr><td class="t">{H.rowtext(d)}{sub}{vl}</td><td>{mgs}</td><td class="u">{rng}</td><td>{H.num(t, d.get("id"))}</td><td class="sc">{evc}</td></tr>')
-        if not items: out.append('<tr><td colspan="5" class="empty">Nothing here yet.</td></tr>')
+            line = figure_line(fact('Estimate', mgs) + (fact('Range', rng) if rng else '') + fact('Likelihood', H.num(t, d.get('id'))),
+                               fact('Expected value', evc))
+            out.append(f'<tr><td class="t">{H.rowtext(d)}{sub}{line}{vl}</td></tr>')
+        if not items: out.append(NOTHING % 'Nothing here yet.')
         return ''.join(out) + '</tbody></table>'
     if s['cba']['ben'] or s['cba']['cos']:
       o.append(H.section('What Acting On This Would Cost and Gain', 'Expected value = the typed estimate x Likelihood, in the row’s own units.', GUIDE.link('costs'), anchor='costs'))
-      o.append(stacked(H, c, 'Benefits', 'Costs and risks', cba_table(s['cba']['ben'], 'Who gains'), cba_table(s['cba']['cos'], 'Who pays')))
+      o.append(two_sided(H, c, 'Benefits', 'Costs and risks', cba_table(s['cba']['ben'], 'Who gains'), cba_table(s['cba']['cos'], 'Who pays')))
       o.append('<h3 class="sub">Totals for each category</h3>' + category_table(VW.category_totals(VW.cba_rows(c, pid)))
                + '<p class="tot">Filed by the unit each row is counted in (<a href="../method.html#categories">the list</a>); '
                'expected values add only within one unit.</p>')
@@ -1032,28 +1050,31 @@ def render_belief(c, pid):
                  + ('; '.join(f'{esc(v.get("value"))}: {esc(v["shift"])}' for v in shifts) if shifts else 'Nobody has said yet.') + '</p><p class="tot">The two rank columns are typed by the author.</p>'
                  + add_form(H.up, 'value', 'agree', key))
     def int_table(items):
-        out = ['<table class="scored"><thead><tr><th>Interest (a need; its page argues validity)</th>'
-               + ''.join(f'<th title="{esc(t)}">{h}</th>' for h, t in GUIDE.INTEREST_COLUMNS.items())
-               + '<th title="Validity x Drives">Score</th><th>Value</th></tr></thead><tbody>']
-        best = None
+        rows, best = [], None
         for d in items:
             if not is_page(d.get('id')): continue
             v, dr = c.truth(d['id']), c.pg(d.get('drives'), UNARG); isp = c.specs[d['id']]
-            mb = f'<div class="src">Measured by: {esc(isp["measured"])}</div>' if isp.get('measured') else ''
+            mb = f'<div class="src">Value it serves: {esc(isp["value"])}</div>' if (isp.get('value') or '').strip() else ''
+            if isp.get('measured'): mb += f'<div class="src">Measured by: {esc(isp["measured"])}</div>'
             # typed by a person, so it is printed only with its source (Rule 6)
             if (d.get('prevalence') or '').strip() and (d.get('prevalence_source') or '').strip():
                 mb += f'<div class="src">Prevalence (typed): {esc(d["prevalence"])} ({esc(d["prevalence_source"])})</div>'
-            out.append(f'<tr><td class="t">{H.a(d["id"])}{mb}{vote_links(c, d["id"])}</td><td>{H.num(v, d["id"])}</td><td>{H.num(dr, d.get("drives"), const_label="No driver page yet, reads 0.5")}</td><td class="sc">{f2(v * dr)}</td><td class="u">{esc(isp.get("value") or "")}</td></tr>')
+            line = figure_line(fact('Validity', H.num(v, d['id']), tip=GUIDE.INTEREST_COLUMNS['Validity'])
+                               + fact('Drives', H.num(dr, d.get('drives'), const_label='No driver page yet, reads 0.5'), tip=GUIDE.INTEREST_COLUMNS['Drives']),
+                               fact('Score', f'<b class="sc">{f2(v * dr)}</b>', tip='Validity x Drives'))
+            rows.append((v * dr, f'<tr><td class="t">{H.a(d["id"])}{mb}{line}{vote_links(c, d["id"])}</td></tr>'))
             if best is None or v * dr > best[1]: best = (d, v * dr, v, dr)
-        if len(out) == 1:
-            out.append('<tr><td colspan="5" class="empty">Nothing here yet.</td></tr>')
+        # Rule 8: strongest first, so the rows folded past the fifth are the weakest; a tie keeps the order typed
+        out = ['<table class="scored flat"><tbody>'] + [r_ for _, r_ in sorted(rows, key=lambda x: -x[0])]
+        if not rows:
+            out.append(NOTHING % 'Nothing here yet.')
             return ''.join(out) + '</tbody></table>', best
         low = [d for d in items if is_page(d.get('id')) and c.truth(d['id']) < 0.5]
-        out.append('</tbody></table><p class="tot"><strong>Pretextual or low validity</strong> (argued below 0.50, kept rather than deleted): '
-                   + ('; '.join(H.a(d['id'], strip_period(c.text(d['id']))) for d in low) if low else 'none yet') + '.</p>')
+        out.append('</tbody></table><p class="tot"><strong>Pretextual or low validity</strong> (argued below 0.50, kept and scored rather than deleted): '
+                   + (', '.join(H.a(d['id'], strip_period(c.text(d['id']))) for d in low) if low else 'none yet') + '.</p>')
         return ''.join(out), best
     lt, lb = int_table(sp.get('int_sup', [])); rt, rb = int_table(sp.get('int_opp', []))
-    o.append('<h3 class="sub">Interests of each side</h3>' + stacked(H, c, 'Interests of supporters', 'Interests of opponents', lt, rt) + add_form(H.up, 'interest', 'agree', key))
+    o.append('<h3 class="sub">Interests of each side</h3>' + two_sided(H, c, 'Interests of supporters', 'Interests of opponents', lt, rt) + add_form(H.up, 'interest', 'agree', key))
     if lb and rb:
         a, b = lb[1], rb[1]
         o.append(f'<p class="pair"><span class="lab">Primary conflict pair (the highest Validity x Drives on each side)</span> {H.a(lb[0]["id"], strip_period(c.text(lb[0]["id"])))} ({f2(lb[2])} x {f2(lb[3])}) against {H.a(rb[0]["id"], strip_period(c.text(rb[0]["id"])))} ({f2(rb[2])} x {f2(rb[3])}). {pct(a / (a + b)) if a + b else ""} of the paired weight sits on the supporting side.</p>')
@@ -1093,7 +1114,6 @@ def render_belief(c, pid):
         del o[mark:]; todo.append(('Interests, Not Positions', 'nobody has mapped who wants what, or why'))
     # ---- media, law, up/down, similar, definitions, people
     def media_table(items):
-        out = ['<table class="scored"><thead><tr><th>Work</th><th>Type</th><th><abbr title="Bears on this belief: the linkage of the work to it">Bears</abbr></th><th>Quality</th><th>Influence</th><th>Importance</th><th>Score</th></tr></thead><tbody>']
         rows_ = []
         for d in items:
             mp = d.get('id') if is_page(d.get('id')) and c.kind(d['id']) == 'media' else None
@@ -1101,13 +1121,17 @@ def render_belief(c, pid):
             bears = c.pg(d.get('link'), DEFLINK); q = c.truth(mp) if mp else UNARG; im = (c.stats(mp)['impact'] if mp else UNARG) or UNARG; imp = c.pg(d.get('imp'), DEFIMP)
             vl = row_votes(c, mp, d, H.pid) if mp else ''
             sc = (2 * q - 1) * bears * im * imp
-            rows_.append((sc, f'<tr><td class="t">{H.rowtext(d)}{vl}</td><td>{esc(typ or "")}</td><td>{H.num(bears, d.get("link"))}</td><td>{H.num(q, mp)}</td><td>{H.num(im, mp)}</td><td>{H.num(imp, d.get("imp"))}</td><td class="sc">{sf(sc)}</td></tr>'))
-        out += [r_ for _, r_ in sorted(rows_, key=lambda x: -x[0])]
-        if not items: out.append('<tr><td colspan="7" class="empty">Nothing here yet.</td></tr>')
+            bears_f = ('<span class="f"><span class="w"><abbr title="Bears on this belief: the linkage of the work to it">Bears</abbr></span> '
+                       f'{H.num(bears, d.get("link"))}</span>')
+            line = figure_line((fact('Type', esc(typ)) if typ else '') + bears_f + fact('Quality', H.num(q, mp))
+                               + fact('Influence', H.num(im, mp)) + fact('Importance', H.num(imp, d.get('imp'))), score_fact(sc))
+            rows_.append((sc, f'<tr><td class="t">{H.rowtext(d)}{line}{vl}</td></tr>'))
+        out = ['<table class="scored flat"><tbody>'] + [r_ for _, r_ in sorted(rows_, key=lambda x: -x[0])]
+        if not items: out.append(NOTHING % 'Nothing here yet.')
         return ''.join(out) + '</tbody></table>'
     mark = len(o)
     o.append(H.section('Media Resources', 'Score = (2 x Quality - 1) x Bears x Influence x Importance. These rows are shown, not counted.', GUIDE.link('media')))
-    o.append(stacked(H, c, 'Supporting', 'Weakening', media_table(sp.get('media_for', [])), media_table(sp.get('media_against', []))) + add_form(H.up, 'media', 'agree', key) + '</section>')
+    o.append(two_sided(H, c, 'Supporting', 'Weakening', media_table(sp.get('media_for', [])), media_table(sp.get('media_against', []))) + add_form(H.up, 'media', 'agree', key) + '</section>')
     if not (sp.get('media_for') or sp.get('media_against')):
         del o[mark:]; todo.append(('Media Resources', 'no books, studies or films weighed'))
     mark = len(o)
@@ -1515,7 +1539,7 @@ def render_special(c, pid):
         # on that row ask; the heading takes the same vote with the same counts rather than a second tally of it
         lx, ly = sp.get('x'), sp.get('y')
         rel = k == 'linkage' and is_page(lx) and is_page(ly) and (sp.get('typ') or '') != 'Interest'
-        vl = relevance_links(c, lx, ly, 'Does it bear on that page?', detail=True) if rel else vote_links(c, pid, detail=True)
+        vl = relevance_links(c, lx, ly, 'Is it relevant to that conclusion?', detail=True) if rel else vote_links(c, pid, detail=True)
         a, b = c.question(pid); o.append(f'<h1 class="q"><span>{esc(a)} </span><span>{esc(b)} {score_badge(s["truth"])} {vl}</span></h1>')
     fields = []
     for lab, key in (('Type', 'typ'), ('Direction', 'direction'), ('This row is a', 'rowkind'), ('Value', 'value')):
@@ -1716,7 +1740,7 @@ def render_media(c, pid):
         o.append(f'<table class="scored"><thead><tr>{rk}<th>Belief the work backs</th><th>Bears</th><th>Centrality</th><th>Belief&apos;s truth</th><th>Carried truth</th></tr></thead><tbody>')
         for (u, side, d, cen, ct, w), r in zip(rows, ranks):
             num = '' if tied else f'<td class="rk">{r}</td>'
-            o.append(f'<tr>{num}<td class="t">{H.a(u, c.standalone(u))}{relevance_links(c, pid, u, "Bears on it:")}</td>'
+            o.append(f'<tr>{num}<td class="t">{H.a(u, c.standalone(u))}{relevance_links(c, pid, u, who='this work')}</td>'
                      f'<td class="{"ag" if side == "supports" else "di"}">{side}</td><td>{H.num(cen, d.get("link"))}</td><td>{H.num(c.truth(u), u)}</td><td class="sc">{sf(ct)}</td></tr>')
         o.append('</tbody></table>')
         acc = work_accuracy(c, pid)
@@ -2136,13 +2160,18 @@ def vote_links(c, pid, words=('Agree', 'Disagree'), lead=None, detail=False,
     return ''.join(out)
 
 
-def relevance_links(c, x, y, lead='Bears on this:', detail=False):
-    """Thumbs up and down on whether the claim `x` bears on the page `y`: one vote per person on the pair, kept
-    apart from votes on whether `x` is true. The same pair, with the same counts, is on every row that files `x`
-    under `y` and on the heading of the linkage page that argues it."""
+def relevance_links(c, x, y, lead='Relevant:', detail=False, here=None, who='it'):
+    """Thumbs up and down on whether the claim `x` is relevant to the page `y`: one vote per person on the pair,
+    kept apart from votes on whether `x` is true. The same pair, with the same counts, is on every row that files
+    `x` under `y`, on the heading of the linkage page that argues it and on the work's page when `x` is a work.
+    The hover text says "this page" only when `y` is the page being read (`here`) and names `y` otherwise: a
+    finding in a belief's ledger can be filed under one of its reasons, and a linkage page's heading asks about
+    the conclusion it names. `who` is what the hover calls `x`: a work's page passes "this work", because there
+    the row's text is the belief and "it" would read as the belief."""
     kx, ky = c.key[x], c.key[y]; n = getattr(c, 'relevance', {}).get((kx, ky)) or {'agree': 0, 'disagree': 0}
+    to = 'this page' if y == here else f'“{clip(strip_period(c.standalone(y)), 70)}”'
     out = ['<span class="votes rel">' + (f'<span class="vl">{esc(lead)}</span> ' if lead else '')]
-    for v, w, t in (('agree', 'yes', 'Yes, it bears on this page'), ('disagree', 'no', 'No, it does not bear on this page')):
+    for v, w, t in (('agree', 'yes', f'Yes, {who} is relevant to {to}'), ('disagree', 'no', f'No, {who} is not relevant to {to}')):
         out.append(thumb(vote_url(kx, v, ky, c.standalone(x), c.standalone(y)), v, w, t, n[v]) + ' ')
     if detail and n['agree'] + n['disagree']:
         out.append(f'<a class="vn" href="{esc(votes_search(kx))}" rel="nofollow">who voted</a>')
@@ -2150,19 +2179,19 @@ def relevance_links(c, x, y, lead='Bears on this:', detail=False):
     return ''.join(out)
 
 
-def row_votes(c, pid, d, on):
+def row_votes(c, pid, d, on, here=None):
     """A row's thumbs: on whether its claim `pid` is true and, under them, on the row as an argument. The first
     pair is labelled when the others follow it, so each pair says which question it answers."""
-    edge = edge_vote_links(c, d, on)
+    edge = edge_vote_links(c, d, on, on if here is None else here)
     return '<div class="acts">' + vote_links(c, pid, lead='True:' if edge else None) + edge + '</div>'
 
 
-def edge_vote_links(c, d, on=None):
+def edge_vote_links(c, d, on=None, here=None):
     """A reader can vote on an argument as an argument, not only on whether its claim is true: yes or no to
     whether it bears on the page it is filed on (`on`), and, when the row has an importance page, yes or no to
     whether it matters here, which is a vote on that page. No vote moves a score."""
     out = []
-    if on is not None and is_page(d.get('id')) and d['id'] != on: out.append(relevance_links(c, d['id'], on))
+    if on is not None and is_page(d.get('id')) and d['id'] != on: out.append(relevance_links(c, d['id'], on, here=here))
     if is_page(d.get('imp')): out.append(vote_links(c, d['imp'], ('yes', 'no'), 'Matters here:',
                                                     tips=('Yes, it matters here', 'No, it does not matter here')))
     if on is not None and is_page(d.get('id')) and d['id'] != on and d['id'] in c.key:
@@ -4539,8 +4568,8 @@ h2 .wiki{color:#fff;border-bottom-color:rgba(255,255,255,.45);font-weight:400;fo
 h3{font:600 13px/1.3 var(--sans);margin:0 0 6px;padding:5px 10px;border-radius:3px}h3.sub{margin-top:14px;background:var(--head);color:var(--ink2)}
 .side.agree>h3{background:var(--agree);color:var(--agree-ink)}.side.disagree>h3{background:var(--dis);color:var(--dis-ink)}
 .blurb{margin:12px 0 0;color:var(--ink2);font-size:13px}
-.sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,540px),1fr));gap:16px}.sides>*,.stack>*{min-width:0}.scored tbody td.empty:not(.t):not(.u):not(.pat):not(.dl),.plain td.empty{white-space:normal}@media (max-width:1000px){table.scored td.t{min-width:9em}table.scored td.u:not(.t):not(.rk),table.scored td.dl:not(.t):not(.rk),table.scored td.pat:not(.t):not(.rk){min-width:6em}table.scored th{white-space:normal}table.plain th,table.plain td,table.scored th,table.scored td{padding-inline:4px}table.plain th,table.scored th{font-size:11px}}@media (max-width:900px){.sides{grid-template-columns:1fr}}
-.stack{display:grid;grid-template-columns:1fr;gap:16px}
+.sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,540px),1fr));gap:16px}.sides>*{min-width:0}.scored tbody td.empty:not(.t):not(.u):not(.pat):not(.dl),.plain td.empty{white-space:normal}@media (max-width:1000px){table.scored td.t{min-width:9em}table.scored td.u:not(.t):not(.rk),table.scored td.dl:not(.t):not(.rk),table.scored td.pat:not(.t):not(.rk){min-width:6em}table.scored th{white-space:normal}table.plain th,table.plain td,table.scored th,table.scored td{padding-inline:4px}table.plain th,table.scored th{font-size:11px}}@media (max-width:900px){.sides{grid-template-columns:1fr}}
+.reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 16px}
 main.topic h1{font-size:clamp(24px,3vw,34px)}main.topic h2.th{display:block;background:none;color:var(--ink);font:700 20px/1.3 var(--sans);padding:0;margin:28px 0 6px;border-bottom:2px solid var(--line)}
 .metrics{border:1px solid var(--line);background:var(--tile);padding:10px;text-align:center;font-size:14px}.metrics p{margin:0}.metrics .fine,.fine{font-size:11.5px;color:var(--mute);margin-top:6px}
 .callout{border-left:5px solid var(--navy);background:color-mix(in srgb,var(--navy) 6%,var(--paper));padding:10px 14px;margin:15px 0;font-size:13px}
@@ -4605,10 +4634,10 @@ td.sc{font-weight:600}.patl{display:block;font:600 10.5px/1.3 var(--sans);letter
 .n{font-variant-numeric:tabular-nums}.n.c,.c{color:var(--const);border:none;cursor:help}.typed{color:var(--ink)}.src{font-size:12px;color:var(--mute);font-family:var(--sans);margin-top:2px}
 .empty{color:var(--mute);font-style:italic}
 .fx{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 14px;margin:4px 0 0;font:12px/1.5 var(--sans);color:var(--mute);font-variant-numeric:tabular-nums}
-.fx .f{white-space:nowrap}.fx .k{display:none;border:0;text-decoration:none;cursor:help;font-weight:600}
+.fx .f{white-space:nowrap}.fx .f .n,.fx .f .u{white-space:normal}.fx .k{display:none;border:0;text-decoration:none;cursor:help;font-weight:600}
 .fx .n{color:var(--ink2)}.fx .n.c{color:var(--const)}.fx a.n{color:var(--navy);border-bottom-color:color-mix(in srgb,var(--navy) 35%,transparent)}
 .fx .r{display:flex;gap:0 14px;margin-left:auto}.fx .sc{font-size:13px;font-weight:600;color:var(--ink)}
-.sides>.side,.stack>.side{container:side/inline-size}
+.sides>.side{container:side/inline-size}
 @media (hover:hover){@container side (max-width:659px){.fx .k{display:inline}.fx .k+.w{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;user-select:none}}}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;margin:5px 0 0}.acts .votes,.acts .votes+.votes{display:inline-block;margin:0}.acts a.argue{display:inline;margin:0}
 .tot{margin:8px 0 0;font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
@@ -4652,7 +4681,7 @@ details.rest{margin:10px 0 0;font-size:13.5px}details.rest>summary{cursor:pointe
  :root{--ink:#000;--ink2:#222;--mute:#444;--const:#444;--paper:#fff;--ground:#fff;--head:#fff;--tile:#fff;--line:#999;--navy:#000;--agree:#fff;--dis:#fff;--agree-ink:#000;--dis-ink:#000}
  body{background:#fff;font-size:10.5pt}main{max-width:none;padding:0}
  .skip,.crumb,.wiki{display:none}
- .sides,.stack{grid-template-columns:1fr;gap:8pt}
+ .sides{grid-template-columns:1fr;gap:8pt}
  h2{background:none;color:#000;border-bottom:1.5pt solid #000;border-radius:0;padding:2pt 0}
  h3{background:none!important;color:#000;border-bottom:.5pt solid #666;padding:2pt 0}
  section{break-inside:auto;margin-top:12pt}tr,.tile,.bcard{break-inside:avoid}
@@ -4922,10 +4951,15 @@ def render_user(c, login, title):
         o.append('</tbody></table></section>')
     votes = c.voted.get(login, [])
     if votes:
-        o.append(f'<section><h2><span>Votes cast</span></h2><table class="plain"><thead><tr><th>Claim</th><th>Vote</th><th>On</th></tr></thead><tbody>')
+        o.append(f'<section><h2><span>Votes cast</span></h2><table class="plain"><thead><tr><th>Claim</th><th>Vote</th><th>Date</th></tr></thead><tbody>')
         for v in sorted(votes, key=lambda v: v.get('date', ''), reverse=True):
             k = v.get('key'); claim = f'<a href="../p/{c.href(c.tabs[k])}">{esc(c.standalone(c.tabs[k]))}</a>' if k in getattr(c, 'tabs', {}) else esc(k or '')
-            what = esc(v.get('vote', '')) + (' that it bears on the page above' if v.get('on') else '')
+            on = v.get('on')
+            if on:
+                to = (f'<a href="../p/{c.href(c.tabs[on])}">“{esc(clip(strip_period(c.standalone(c.tabs[on])), 70))}”</a>'
+                      if on in getattr(c, 'tabs', {}) else f'“{esc(on)}”')
+                what = f'{"relevant" if v.get("vote") == "agree" else "not relevant"} to {to}'
+            else: what = esc(v.get('vote', ''))
             o.append(f'<tr><td class="t">{claim}</td><td class="u">{what}</td><td class="u">{esc(v.get("date", ""))}</td></tr>')
         o.append('</tbody></table></section>')
     if not (began or rows or votes or login == c.maintainer):

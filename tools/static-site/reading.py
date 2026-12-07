@@ -54,7 +54,7 @@ SWEEP_COLUMNS = {
     'What it does here': 'What settling the input would do to this page; point at a phrase for its meaning',
 }
 
-# The two interest columns whose names do not say what they measure.
+# The two figures under an interest whose names do not say what they measure, as the hover text each carries.
 INTEREST_COLUMNS = {
     'Validity': 'Should the need be honored? Argued on the interest’s own page by the mirror test',
     'Drives': 'Is this need really why the side holds its position? Settled by what the side does',
@@ -130,8 +130,10 @@ def sections(min_voters=3):
             f'Score = {ROW_RULE}, so any row can be multiplied out and checked. A reason argued false scores negative and '
             'counts against the side it is filed on; a reason nobody has argued yet scores exactly 0, and so does one whose '
             'own page has no work behind it. Listing a claim is worth nothing until somebody argues it.',
-            'Under a row, True asks whether its claim is true, Bears on this whether it bears on this page, and Matters here '
-            'whether it matters here. Each is a vote, and no vote moves a score. The line under the tables adds up the '
+            'Under a row, True asks whether its claim is true, Relevant whether it is relevant to the claim it is filed '
+            'under, and Matters here whether it matters here. The Relevant thumbs say this page when the row is filed '
+            'here and name the claim when it is not: a finding can be filed under one of the reasons. Each is a vote, and '
+            'no vote moves a score. The line under the tables adds up the '
             'weight on each side and the net. A Wording overlap line names rows that read alike; it is a flag for somebody '
             'to argue on a uniqueness page, and it moves nothing until they do.',
         ], ('the one formula', 'method.html#formula')),
@@ -148,7 +150,7 @@ def sections(min_voters=3):
             verdicts,
         ], ('what would change the answer', 'method.html#sensitivity')),
         ('evidence', 'Evidence Ledger', [
-            'Findings that can fail empirically, supporting first and weakening after. Each has its own page where its '
+            'Findings that can fail empirically, supporting on the left and weakening on the right. Each has its own page where its '
             'accuracy is argued; the source is shown under it.',
             'Bears on says which claim the finding is filed under: this belief, or one of its reasons, in which case it '
             'reaches this page through that reason&rsquo;s truth score and is counted there. Rests on names the kind of '
@@ -222,7 +224,8 @@ def sections(min_voters=3):
             'accept the same need honored for its opponents, and what happens if everyone pursues it? Who holds the need, '
             'how many of them there are and how much power they have never count. Drives asks whether this need is really '
             'why the side holds its position, and is settled by the side&rsquo;s record, not its rhetoric (the scoring '
-            'methodology calls it Linkage Accuracy). Score = Validity x Drives.',
+            'methodology calls it Linkage Accuracy). Score = Validity x Drives, and each side lists its interests '
+            'strongest first by it.',
             'A motive that is real and illegitimate stays in the table with its low validity: it is scored, not deleted, '
             'and the same suspicion applies to both sides. The interests argued below 0.50 are named under each table as '
             'pretextual or low validity, and kept.',
@@ -325,7 +328,7 @@ def sections(min_voters=3):
             '<strong>Bottom line (typed by the author)</strong> is the one sentence on the page that is not computed. Where '
             'every row on the page scores 0, it says so, so it cannot pass for a result of the tables.',
             '<strong>How to read this page.</strong> No row is placed by hand where a number can place it. The tables of '
-            'reasons, findings, predictions and books and studies put the strongest row first by its Score, and costs and '
+            'reasons, findings, predictions, interests, and books and studies put the strongest row first by its Score, and costs and '
             'benefits rank by Expected value; the shorter tables list their rows in the order they were added, each with its '
             'truth beside it. A table longer than five rows shows its top five and folds the rest under a Show all box. A '
             'factor nobody has argued reads the labelled starting value it is scored at, and a cell nobody has typed stays '
@@ -374,8 +377,9 @@ def render(c, root_head, foot, min_voters=3):
     o.append('<p class="kind">Idea Stock Exchange</p><h1>How to read a belief page</h1>')
     o.append('<p class="lede">Every belief and claim page has the same sections in the same order. The page keeps at most '
              'a line under each table; each section&rsquo;s heading links here, to the full account of what it shows and '
-             'how to read it. The exact formulas, with the numbers this version of the site uses, are on '
-             '<a href="method.html">how the numbers are worked out</a>.</p>')
+             'how to read it. In every section, what is for the claim sits on the left and what is against it on the '
+             'right, one above the other where the screen is too narrow for both. The exact formulas, with the numbers '
+             'this version of the site uses, are on <a href="method.html">how the numbers are worked out</a>.</p>')
     o.append('<p class="views">' + ' · '.join(f'<a href="#{a}">{t}</a>' for a, t, _, _ in S) + '</p>')
     for a, t, paras, exact in S:
         body = ''.join(p if p.startswith('<table') else f'<p class="blurb say">{p}</p>' for p in paras)
