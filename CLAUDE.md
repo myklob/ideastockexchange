@@ -227,7 +227,7 @@ possible fallacy by a published phrase list, as a question argued on the flagged
 `method.py` the reader-facing methodology page;
 `sync_content.py` keeps the workbook and the reviewable CSVs in step; `vocab.py` what a post can be (197 kinds, each mapped to
 where intake files it and to AIF, ASPIC+, Walton's schemes and schema.org), behind `vocab.html`, `data/vocab.json`, the JSON-LD
-on every claim page, and intake's `Kind of post` and `Row` fields, which can open a row's linkage, importance or uniqueness
+on every claim page, and intake's `Kind of post` and `Belief listed on the page` fields, which can open a row's linkage, importance or uniqueness
 page. An empty linkage or uniqueness page starts at DEFLINK or DEFUNIQ (`evidence.FACTOR_START`), so opening one moves nothing.
 `score_rules.py` is which rule each kind of debate leads with (a belief or claim of any kind counts every reason; a linkage,
 uniqueness, equivalence, driver or interest page counts a reason once it is argued; an importance page takes the most valid
