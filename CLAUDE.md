@@ -260,8 +260,11 @@ Uniqueness (a finding's Strength last) ending in what the row Weighs, and each t
 (`test_the_weights_under_the_reasons_add_up_to_the_score`); with the truth score's line there, every reason nobody had
 argued read 0 under a belief whose Score read 56%. A linkage, interest or media page keeps Truth, Confidence, Linkage,
 Importance and Uniqueness ending in the row's score. The factors shrink to their initials with the word as hover text only
-where two tables share a screen with a pointer, and `test_every_row_multiplies_out_to_the_weight_it_prints` checks that
-every row can be multiplied out. Everything for a claim sits on the left and everything against it on the right, in every
+where two tables share a screen with a pointer (the page draws that word itself, above the letter, while the pointer is on
+the letter or its number or the keyboard is on the number; never a `title`, which a browser shows after a second's stillness
+or not at all, and never the help cursor, which the owner read as a question mark where the word should be), and
+`test_every_row_multiplies_out_to_the_weight_it_prints` checks that every row can be multiplied out. Everything for a claim
+sits on the left and everything against it on the right, in every
 section (the owner's direction, November 2026 for the reasons, December 2026 for every pair): every pair of tables goes
 through `two_sided()`, which lays its sides beside each other wherever each can have 540 pixels and stacks them below that,
 so that number must stay small enough for two to fit the page and above the 450 a prediction's factor line needs in

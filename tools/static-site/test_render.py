@@ -2379,7 +2379,7 @@ class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
             self.assertTrue(lines, f'{title}: no row carries its factor line')
             for line in lines:
                 self.assertEqual(re.findall(r'<span class="w">([^<]+)</span>', line), [w for _, w in RS.COUNT_FACTORS] + ['Weighs'], f'{title}: {line}')
-                keys = re.findall(r'<abbr class="k" title="([^"]+)" aria-hidden="true">([^<]+)</abbr>', line)
+                keys = [(w, k) for k, w in re.findall(r'<abbr\b[^>]*class="k"[^>]*>([^<]+)</abbr><span\b[^>]*class="w"[^>]*>([^<]+)</span>', line)]
                 self.assertEqual(keys, [(w, k) for k, w in RS.COUNT_FACTORS], f'{title}: an initial does not carry its word: {keys}')
             self.assertNotRegex(self._section(self.a, title), r'<abbr\b[^>]*>(Conf|Link|Imp|Uniq)</abbr>', f'{title} still abbreviates a factor')
         lines = re.findall(r'<div class="fx">(.*?)</div>', self._section(self.a, 'Evidence Ledger'), re.S)
@@ -2387,6 +2387,54 @@ class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
         for line in lines:
             self.assertEqual(re.findall(r'<span class="w">([^<]+)</span>', line),
                              ['Starts at'] + [w for _, w in RS.COUNT_FACTORS] + ['Strength', 'Weighs'], f'Evidence Ledger: {line}')
+
+    @staticmethod
+    def _inside(css, opener):
+        """What is between the braces of the first block opened at or after `opener`, or None when there is none."""
+        i = css.find(opener)
+        if i < 0: return None
+        start = css.index('{', i + len(opener) - 1) + 1
+        depth, j = 1, start
+        while depth and j < len(css):
+            depth += {'{': 1, '}': -1}.get(css[j], 0); j += 1
+        return css[start:j - 1] if not depth else None
+
+    def test_pointing_at_an_initial_shows_its_word_and_not_a_question_mark(self):
+        """The page draws the word itself. It was once the initial's title, which left it to the browser: nothing
+        showed until the pointer had rested still for about a second on a letter seven pixels wide, some viewers
+        never show a title at all, and the help cursor that went with it put a question mark where the word was
+        promised. So no initial carries a title or the help cursor, and in the very block that shortens the words
+        the stylesheet brings each word back while the pointer is on its letter or its number, or the keyboard is
+        on the number: every property that tucked the word away is undone by the rule that shows it. The label
+        takes no clicks, so it never stands between a reader and the link it covers. The block is for a screen
+        only: a page printed narrow once shortened the words too, and nobody can point at paper."""
+        import render_site as RS
+        initials = re.findall(r'<abbr\b[^>]*class="k"[^>]*>', self.a)
+        self.assertTrue(initials, 'page a prints no initial, so nothing here was checked')
+        for tag in initials:
+            self.assertNotIn('title=', tag, 'an initial leaves its word to the browser\'s own tooltip')
+        self.assertNotRegex(RS.CSS, r'\.k\{[^{}]*cursor:help', 'an initial shows the help cursor, a question mark, where its word belongs')
+        hover = self._inside(RS.CSS, '@media screen and (hover:hover){')
+        self.assertTrue(hover and hover.startswith('@container side '),
+                        'the factor words are no longer shortened in one block, for a screen that can hover and only where two sides share it')
+        block = self._inside(hover, '@container side ')
+        rules = {sel.strip(): dict(d.split(':', 1) for d in body.split(';') if ':' in d)
+                 for sel, body in re.findall(r'([^{}]+)\{([^{}]*)\}', block)}
+        self.assertEqual(rules.get('.fx .k'), {'display': 'inline'}, 'the initials are not switched on in this block')
+        self.assertEqual(rules.get('.fx .f', {}).get('position'), 'relative', 'a word is not placed against its own letter and number')
+        hidden = rules.get('.fx .k+.w')
+        self.assertTrue(hidden, 'no rule tucks the word away where its initial shows')
+        shown = [(sel, d) for sel, d in rules.items() if sel.endswith('>.k+.w') and ':hover' in sel]
+        self.assertEqual(len(shown), 1, f'one rule should bring the word back under the pointer, found {[s for s, _ in shown]}')
+        sel, show = shown[0]
+        self.assertIn('.f:hover', sel, 'the word does not come back when the pointer is on the letter or its number')
+        self.assertIn(':focus-visible', sel, 'the word does not come back when the keyboard is on the number')
+        hiding = [p for p in ('width', 'height', 'overflow', 'clip') if p in hidden]
+        self.assertEqual(len(hiding), 4, f'the word is tucked away some other way than this test knows: {hidden}')
+        for p in hiding:
+            self.assertIn(p, show, f'the rule that shows the word leaves its {p} as it was hidden')
+            self.assertNotEqual(show[p], hidden[p], f'the rule that shows the word leaves its {p} as it was hidden')
+        self.assertEqual(show.get('pointer-events'), 'none', 'the label can take a click meant for the link under it')
 
     def test_the_how_to_read_box_follows_the_numbers(self):
         block = self._section(self.a, 'What the numbers are made of')
