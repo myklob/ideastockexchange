@@ -214,8 +214,12 @@ anything, a row's position always traces to its score.
   columns (the published static site, and the linkage and equivalence templates,
   December 2026), they may shrink to their
   initials (T, C, L, I, U) only where two tables share a screen that has a pointer,
-  each initial carrying its word as hover text, with the word still on the page for a
-  screen reader and printed in full on a touch screen. Six columns of numbers beside a
+  each initial showing its word the moment the pointer is on it or its number, or the
+  keyboard is on the number, with the word still on the page for a screen reader and
+  printed in full on a touch screen. The page draws that word itself and never leaves it
+  to a `title`: a browser shows a title only after the pointer has rested still for about
+  a second, some viewers never show one, and the help cursor that went with it put a
+  question mark where the word was promised. Six columns of numbers beside a
   half-width claim wrapped a thirty-word reason to eight lines and left every number
   cell mostly empty; the line keeps every factor and gives the claim the width.
 - **For on the left, against on the right.** On the published static site every pair of
@@ -649,7 +653,7 @@ Before outputting any ISE belief page, verify:
 - [ ] What Would Change the Answer follows Decision Leverage when anything sits beneath the page (template; the React page waits on an engine), ranked by Move, with the not-shown and sweep-depth line
 - [ ] Argument cells are complete atomic propositions with the famous quote inline and `~Name` submitter, no citations, percentages, or study names; confirmed fallacies noted inline
 - [ ] Argument Trees and Evidence Ledger each render as a single two-sided table with Pro/Con (or Supporting/Weakening) halves
-- [ ] Column headers are spelled out (Linkage, Importance, Confidence, Uniqueness, Standing, Source type), no abbreviations; a factor line shrinks to initials only where each carries its word as hover text and for screen readers
+- [ ] Column headers are spelled out (Linkage, Importance, Confidence, Uniqueness, Standing, Source type), no abbreviations; a factor line shrinks to initials only where each shows its word on hover and on keyboard focus, drawn by the page and not by a `title`, and keeps it for screen readers
 - [ ] All evidence lives in the Evidence Ledger as Finding (Producer, Year) with one of the eighteen Source types named and a Bears On target (an argument's opening words or "this belief")
 - [ ] Every evidence row shows its Standing, and the retraction-exposure line appears whenever points are at risk
 - [ ] Every table sorts by its rank key descending (Impact / Expected Value / Gap / Equiv / Score), unscored rows sink to the bottom, and the software shows the top five rows

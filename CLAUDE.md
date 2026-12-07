@@ -247,8 +247,10 @@ links there; in tables, columns hold numbers and short labels and any sentence g
 the row rule scores (reasons, findings, predictions, and the reasons on linkage, interest and media pages) has no number
 columns at all: `factor_line()` prints Truth, Confidence, Linkage, Importance and Uniqueness on one line under the claim
 with the score at its end (the owner's proposal, December 2026), shrunk to T, C, L, I, U with the word as hover text only
-where two tables share a screen with a pointer, and `test_every_row_multiplies_out_to_the_score_it_prints` checks that every
-row can be multiplied out. Everything for a claim sits on the left and everything against it on the right, in every
+where two tables share a screen with a pointer (the page draws that word itself, above the letter, while the pointer is on
+the letter or its number or the keyboard is on the number; never a `title`, which a browser shows after a second's stillness
+or not at all, and never the help cursor, which the owner read as a question mark where the word should be), and
+`test_every_row_multiplies_out_to_the_score_it_prints` checks that every row can be multiplied out. Everything for a claim sits on the left and everything against it on the right, in every
 section (the owner's direction, November 2026 for the reasons, December 2026 for every pair): every pair of tables goes
 through `two_sided()`, which lays its sides beside each other wherever each can have 540 pixels and stacks them below that,
 so that number must stay small enough for two to fit the page and above the 450 a prediction's factor line needs in
