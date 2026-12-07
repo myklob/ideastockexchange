@@ -378,13 +378,18 @@ def sections(min_voters=3):
             'the page itself. Both sides go with it, so nobody is handed half the case.',
         ], None),
         ('checks', 'Structural Checks', [
-            'Faults the shape of the argument can show without reading a word of it: a claim used to support itself, a '
-            'conclusion listed among its own premises, the same page counted twice. Below them, reasons whose wording '
-            'suggests a named fallacy, and claims that read the same as this one with an accusation filed against them.',
+            'What the shape of the argument shows, each finding marked by how serious it is. Serious: circular support, '
+            'where the reasons beneath a claim lead back to it, and a claim that assumes its own conclusion, where a '
+            'load-bearing premise rests on the claim or is argued to be the same claim. Worth checking: the same page '
+            'listed more than once, two reasons that may make the same point, a page resting only on authority or '
+            'experience, findings filed above the premise they bear on, and costs and benefits given as single figures. '
+            'A note: a belief with no testable prediction, criteria none of which fails, and nobody arguing the other '
+            'side. Below them, reasons whose wording suggests a named fallacy, and claims that read the same as this one '
+            'with an accusation filed against them. The section appears only when one of these fires.',
             'None of these changes a score. A flag is a question, not a verdict: the same words that mark a personal attack '
             'also open an honest argument about a conflict of interest, so each flag says which words set it off and opens '
             'a form on the flagged claim&rsquo;s own page to argue that it is, or is not, the fallacy.',
-        ], ('the phrases that raise a flag', 'method.html#checks')),
+        ], ('every check, and the phrases that raise a flag', 'method.html#checks')),
         ('engine', 'Scoring Engine and Cite this page', [
             'Every value in the Scoring Engine table is computed from the tables above at build time, with how it is worked '
             'out beside it: the argument, evidence and prediction scores, the positive and negative totals, the starting '

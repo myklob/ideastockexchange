@@ -2686,7 +2686,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
             self.assertLess(i, h.find('<form class="add"'), f'{key}: the note is not above the first form')
         with open(os.path.join(self.dir, 'reading.html'), encoding='utf-8') as fh: guide = fh.read()
         part = guide[guide.find('id="take-part"'):]; part = part[:part.find('</section>')]
-        for want in ('https://github.com/signup', 'rather use git', 'Copy as text', RS.NEXT_NOTE, 'argue about this row'):
+        for want in ('https://github.com/signup', 'rather use git', 'Copy as text', RS.NEXT_NOTE, 'argue about this belief'):
             self.assertIn(want, part, f'the guide lost {want!r}')
 
     def test_every_argument_row_takes_a_vote_on_whether_it_bears_here_and_one_with_an_importance_page_on_whether_it_matters(self):

@@ -3673,9 +3673,9 @@ def view_nav(here, up=''):
 GREY_KEY = 'A grey number is a starting point nothing stands behind yet.'
 
 def grey(v, real, fmt=f2):
-    """A number with something behind it, or its starting point in grey when nothing stands behind it yet. The grey
-    carries its meaning as hover text too, so colour is not the only thing that says so."""
-    return fmt(v) if real else f'<span class="g" title="{GREY_KEY[:-1]}">{fmt(v)}</span>'
+    """A number with something behind it, or its starting point in grey when nothing stands behind it yet. The key is
+    printed once where grey numbers appear, not on each one: a list page carries thousands of them."""
+    return fmt(v) if real else f'<span class="g">{fmt(v)}</span>'
 
 def rest_list(c, rest, what, anchor=''):
     """The beliefs a view has nothing for yet, named rather than left off: each is a page waiting for its first
