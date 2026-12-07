@@ -27,10 +27,17 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          # 3.12 runs everything; 3.11 is only compiled against, below.
+          python-version: |
+            3.11
+            3.12
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: Every script still compiles on Python 3.11
+        # The renderer is also run by hand, on whatever Python a reader has. A quote reused inside an f-string is
+        # legal only from 3.12, and once kept render_site.py from starting on 3.11 while CI, on 3.12, stayed green.
+        run: python3.11 -m compileall -q tools
       - run: pip install -r tools/static-site/requirements.txt
       - name: Check the workbook and the reviewable CSVs are in step
         run: python3 tools/static-site/sync_content.py --check
