@@ -60,7 +60,7 @@ python3 run_tests.py                                  the whole suite, every mod
 python3 check_assertions.py                           which assertions in the suite never ran
 ```
 
-The only dependency is `openpyxl` (`requirements.txt`). A full build of the current tables takes under a minute and writes about 480 MB.
+Python 3.11 or newer; the only dependency is `openpyxl` (`requirements.txt`), and CI compiles every script on 3.11 so that floor holds. A full build of the current tables takes under a minute and writes about 480 MB.
 
 Four lessons the maintainers recorded in CLAUDE.md ("Running agent work on the static site"), each learned when something broke:
 
