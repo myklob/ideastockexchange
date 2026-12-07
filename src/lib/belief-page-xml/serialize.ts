@@ -1,4 +1,4 @@
-import type { BeliefPage, Labelled, Ranked, Reason, RelatedBelief } from './types'
+import type { BeliefPage, ClaimRow, Labelled, Ranked, Reason, RelatedBelief } from './types'
 
 type Attrs = [string, string][]
 
@@ -53,6 +53,15 @@ function rankedAttrs(r: Ranked): Attrs {
 
 function labelledList(tag: string, xs: Labelled[], depth: number): string[] {
   return xs.map((x) => el(tag, [['id', x.id], ['label', x.label]], depth))
+}
+
+function claimList(tag: string, xs: ClaimRow[], depth: number): string[] {
+  return xs.map((x) => {
+    const attrs: Attrs = [['id', x.id], ['label', x.label], ['page', x.page], ['stance', x.stance]]
+    if (x.deadline) attrs.push(['deadline', x.deadline])
+    if (x.type) attrs.push(['type', x.type])
+    return el(tag, attrs, depth)
+  })
 }
 
 function relatedList(xs: RelatedBelief[], depth: number): string[] {
@@ -139,7 +148,16 @@ export function serializeBeliefPage(p: BeliefPage): string {
       ]),
     ]),
     el('interests-analysis', [], 1, [
-      el('interest-rankings', [], 2, p.interests.rankings.map((x) => el('interest', rankedAttrs(x), 3))),
+      el(
+        'interest-rankings',
+        [],
+        2,
+        p.interests.rankings.map((x) => {
+          const attrs = rankedAttrs(x)
+          if (x.side) attrs.splice(2, 0, ['side', x.side])
+          return el('interest', attrs, 3)
+        }),
+      ),
       el('shared-interests', [], 2, p.interests.shared.map((s) => el('shared', [['label', s]], 3))),
       el(
         'conflicting-interests',
@@ -185,6 +203,9 @@ export function serializeBeliefPage(p: BeliefPage): string {
     el('cost-benefit', [], 1, [
       el('benefits', [], 2, labelledList('benefit', p.costBenefit.benefits, 3)),
       el('costs', [], 2, labelledList('cost', p.costBenefit.costs, 3)),
+      el('short-term', [], 2, claimList('effect', p.costBenefit.shortTerm, 3)),
+      el('long-term', [], 2, claimList('effect', p.costBenefit.longTerm, 3)),
+      el('units', [], 2, p.costBenefit.units.map((u) => el('unit', [['label', u]], 3))),
     ]),
     el('resolution', [], 1, [
       el('compromises', [], 2, labelledList('compromise', p.resolution.compromises, 3)),
@@ -200,6 +221,32 @@ export function serializeBeliefPage(p: BeliefPage): string {
       el('similar', [], 2, relatedList(p.mapping.similar, 3)),
     ]),
     el('definitions', [], 1, p.definitions.map((d) => el('definition', [['term', d.term], ['value', d.value]], 2))),
+    el(
+      'components',
+      [],
+      1,
+      p.components.map((c) =>
+        el(
+          'component',
+          [
+            ['id', c.id],
+            ['label', c.label],
+            ['page', c.page],
+            ['type', c.type],
+            ['stated', c.stated],
+            ['load-bearing', c.loadBearing],
+            ['assumes', c.assumes],
+          ],
+          2,
+        ),
+      ),
+    ),
+    el('falsifiability', [], 1, claimList('test', p.falsifiability, 2)),
+    el('testable-predictions', [], 1, claimList('prediction', p.predictions, 2)),
+    el('disputes', [], 1, p.disputes.map((d) => el('dispute', [['id', d.id], ['type', d.type], ['what', d.what]], 2))),
+    el('legal-framework', [], 1, claimList('law', p.legal, 2)),
+    el('media-resources', [], 1, claimList('media', p.media, 2)),
+    el('people', [], 1, claimList('person', p.people, 2)),
   ]
 
   return `<?xml version="1.0" encoding="UTF-8"?>\n${el('belief', root, 0, sections)}\n`

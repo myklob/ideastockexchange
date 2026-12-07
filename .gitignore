@@ -61,3 +61,4 @@ pipeline/tests/test_output/
 /tools/static-site/ISE_Government_Ethics_Example*_rows.json
 /tools/static-site/__pycache__/
 /_site/
+/tools/static-site/xml-pages/

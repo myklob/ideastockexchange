@@ -26,7 +26,7 @@ from pipeline.generators.sql_generator import SqlGenerator
 from pipeline.generators.php_generator import PhpGenerator
 from pipeline.generators.xml_generator import XmlGenerator
 from pipeline.generators.csv_generator import CsvGenerator
-from pipeline.generators.belief_page_xml import generate_belief_pages, page_ids, short_label
+from pipeline.generators.belief_page_xml import generate_belief_pages, page_ids
 from pipeline.parsers import get_parser_for_file
 from pipeline.parsers.belief_page_parser import BeliefPageParser
 
@@ -365,11 +365,12 @@ class TestBeliefPageXml(unittest.TestCase):
         self.assertEqual(len(root.find("assumptions/to-accept")), 0)
         self.assertGreater(len(root.findall("evidence-ledger/evidence")), 0)
 
-    def test_labels_fit_the_schema(self):
-        self.assertEqual(short_label("Solar activity cycles"), "Solar activity cycles")
-        long = short_label("word " * 30)
-        self.assertLessEqual(len(long), 60)
-        self.assertTrue(long.endswith("\u2026"))
+    def test_a_reason_label_is_the_whole_claim(self):
+        ids = page_ids(self.tree)
+        root = ET.fromstring(self.pages[f"{ids['1']}.xml"])
+        labels = {r.get("label") for r in root.iter("reason-to-agree")}
+        self.assertTrue(labels)
+        self.assertLessEqual(labels, {n.statement for n in self.tree.nodes.values()})
 
     @unittest.skipUnless(shutil.which("xmllint"), "xmllint not installed")
     def test_pages_validate_against_the_xsd(self):

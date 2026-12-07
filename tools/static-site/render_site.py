@@ -33,6 +33,7 @@ import publish as PUBLISH
 import views as VW
 import market as MARKET
 from export_db import export as export_db
+import belief_xml as BELIEF_XML
 
 def _write(path, text):
     with open(path, 'w', encoding='utf-8') as fh: fh.write(text)
@@ -6064,6 +6065,8 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     export_db(c.specs, CONST, os.path.join(outdir, 'data'), stem='ise', const_meanings=CONST_MEANING, beliefs=c.beliefs,
               topics=c.topics, topic_rows=c.topic_rows, tabs=c.tabs, votes=c.vote_rows,
               proposals=IT.read_proposals(content) if os.path.isdir(content) else [])
+    # every belief and claim page as ISE Belief Page XML v0.1, one document each, from the tables as read
+    BELIEF_XML.export(*c.rows, os.path.join(outdir, 'xml'))
     if drafts is not None:
         with open(os.path.join(outdir, 'data', 'drafts.json'), 'w') as fh:
             json.dump({'bar': [n for n, _ in PUBLISH.CORE_BAR],

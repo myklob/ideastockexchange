@@ -8,7 +8,7 @@
  */
 
 export const STANCES = ['supports', 'weakens'] as const
-export const TIERS = ['T1', 'T2', 'T3', 'T4'] as const
+export const TIERS = ['T1', 'T2', 'T3', 'T4', ''] as const
 export const CONFIDENCES = ['high', 'med', 'low', ''] as const
 export const SIDES = ['supporters', 'opponents'] as const
 export const BELIEF_RELATIONS = ['support', 'oppose', 'more-extreme', 'more-moderate'] as const
@@ -34,7 +34,7 @@ export interface Evidence {
   tier: Tier
   source: string
   stance: Stance
-  /** Id of the reason on this page that the evidence bears on. */
+  /** Id of the reason on this page it bears on, or the page's own id when it bears on the belief. */
   bearsOn: string
   linkage: string
   format: string
@@ -62,7 +62,10 @@ export interface Value extends Ranked {
   crossContext: CrossContext[]
 }
 
-export type Interest = Ranked
+export interface Interest extends Ranked {
+  /** Whose interest it is, when the page says. */
+  side: Side | ''
+}
 
 export interface SharedValue {
   ref: string
@@ -98,6 +101,33 @@ export interface RelatedBelief {
   stance: BeliefRelation
 }
 
+/** A row that is a claim with its own page: an effect, test, prediction, law, work or person. */
+export interface ClaimRow {
+  id: string
+  label: string
+  page: string
+  /** Which way the row cuts for this belief, when it has a side. */
+  stance: Stance | ''
+  deadline: string
+  type: string
+}
+
+export interface Component {
+  id: string
+  label: string
+  page: string
+  type: string
+  stated: string
+  loadBearing: string
+  assumes: string
+}
+
+export interface Dispute {
+  id: string
+  type: string
+  what: string
+}
+
 export interface Definition {
   term: string
   value: string
@@ -127,11 +157,24 @@ export interface BeliefPage {
   }
   assumptions: { toAccept: Labelled[]; toReject: Labelled[] }
   objectiveCriteria: Criterion[]
-  costBenefit: { benefits: Labelled[]; costs: Labelled[] }
+  costBenefit: {
+    benefits: Labelled[]
+    costs: Labelled[]
+    shortTerm: ClaimRow[]
+    longTerm: ClaimRow[]
+    units: string[]
+  }
   resolution: { compromises: Labelled[]; obstacles: Labelled[] }
   biases: { supporters: Labelled[]; opponents: Labelled[] }
   mapping: { upstream: RelatedBelief[]; downstream: RelatedBelief[]; similar: RelatedBelief[] }
   definitions: Definition[]
+  components: Component[]
+  falsifiability: ClaimRow[]
+  predictions: ClaimRow[]
+  disputes: Dispute[]
+  legal: ClaimRow[]
+  media: ClaimRow[]
+  people: ClaimRow[]
 }
 
 /** A page with nothing filed: the honest starting state, every list empty. */
@@ -155,10 +198,17 @@ export function emptyBeliefPage(id: string, statement: string, topicCategory = '
     interests: { rankings: [], shared: [], conflicting: [], linkages: [] },
     assumptions: { toAccept: [], toReject: [] },
     objectiveCriteria: [],
-    costBenefit: { benefits: [], costs: [] },
+    costBenefit: { benefits: [], costs: [], shortTerm: [], longTerm: [], units: [] },
     resolution: { compromises: [], obstacles: [] },
     biases: { supporters: [], opponents: [] },
     mapping: { upstream: [], downstream: [], similar: [] },
     definitions: [],
+    components: [],
+    falsifiability: [],
+    predictions: [],
+    disputes: [],
+    legal: [],
+    media: [],
+    people: [],
   }
 }

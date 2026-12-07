@@ -54,7 +54,7 @@ export function beliefPageToHtmlInput(p: BeliefPage, opts: ToHtmlOptions = {}): 
     tier: e.tier,
     source: e.description ? `${e.source}: ${e.description}` : e.source,
     stance: e.stance === 'supports' ? 'Supports' : 'Weakens',
-    bearsOn: argText.get(e.bearsOn) ?? e.bearsOn,
+    bearsOn: e.bearsOn === p.id ? '' : (argText.get(e.bearsOn) ?? e.bearsOn),
     linkage: blankToNull(e.linkage),
   }))
 
@@ -120,6 +120,12 @@ export function beliefPageToHtmlInput(p: BeliefPage, opts: ToHtmlOptions = {}): 
     costBenefit: {
       benefits: p.costBenefit.benefits.map((b) => b.label),
       costs: p.costBenefit.costs.map((c) => c.label),
+      shortTerm: p.costBenefit.shortTerm.map((e) => e.label),
+      longTerm: p.costBenefit.longTerm.map((e) => e.label),
+    },
+    legal: {
+      supporting: p.legal.filter((l) => l.stance !== 'weakens').map((l) => l.label),
+      contradicting: p.legal.filter((l) => l.stance === 'weakens').map((l) => l.label),
     },
     resolution: {
       compromises: p.resolution.compromises.map((c) => c.label),
