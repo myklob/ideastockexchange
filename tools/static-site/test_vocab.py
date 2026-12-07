@@ -106,7 +106,8 @@ class TestThePageAndTheData(unittest.TestCase):
         self.assertEqual(d['@type'], ['Claim', 'Belief'])
         self.assertAlmostEqual(d['truthScore'], self.c.truth(self.c.tabs['b']), places=6)
         self.assertEqual([(r['section'], r['side'], r.get('tag')) for r in d['rows']], [('argument', 'agree', 'truth.reason-for')])
-        self.assertIn('argue about this row', h)
+        self.assertIn('argue about this belief', h)
+        self.assertNotIn('about this row', h)
 
 
 if __name__ == '__main__':

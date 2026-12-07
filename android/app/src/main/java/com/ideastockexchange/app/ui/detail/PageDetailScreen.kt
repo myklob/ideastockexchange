@@ -161,22 +161,31 @@ private fun ScoreCard(truth: Double?, confidence: Double?, viewModel: PageDetail
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        // The order the site's heading uses (render_site.tally_badge, then score_badge).
-        val tally = viewModel.scores?.tally
+        // The site's heading leads with one number, Score, by the rule for the page's kind of debate
+        // (render_site.score_button); the truth score is what the page passes up, so it goes in the line under it.
+        val scores = viewModel.scores
+        val tally = scores?.tally
+        val lead = scores?.score?.value ?: tally?.share
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Stat(
-                "Counting every reason",
-                tally?.share?.let { "${(it * 100).roundToInt()}% for" }.orEmpty(),
+                "Score",
+                lead?.let { "${(it * 100).roundToInt()}%" }.orEmpty(),
                 Modifier.weight(1f),
                 MaterialTheme.colorScheme.primary,
             )
-            Stat("Truth score", score(truth), Modifier.weight(1f))
             Stat("Confidence", score(confidence), Modifier.weight(1f))
         }
-        if (tally?.reasonsFor != null && tally.reasonsAgainst != null) {
+        val how = buildList {
+            scores?.score?.ruleName?.let { add("By ${it.replaceFirstChar { c -> c.lowercaseChar() }}") }
+            if (scores?.score?.rule == "count" && tally?.reasonsFor != null && tally.reasonsAgainst != null) {
+                add("${tally.reasonsFor.roundToInt()} for, ${tally.reasonsAgainst.roundToInt()} against")
+            }
+        }.joinToString(": ")
+        val passed = truth?.let { "Truth score ${score(it)}, what this page passes up to any page that lists it as a reason." }
+        val line = listOfNotNull(how.ifEmpty { null }?.let { "$it." }, passed).joinToString(" ")
+        if (line.isNotEmpty()) {
             Text(
-                "Every reason counts from the moment it is posted, weighed by how well it has been argued: " +
-                    "${tally.reasonsFor.roundToInt()} for, ${tally.reasonsAgainst.roundToInt()} against.",
+                line,
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.secondary,
             )
