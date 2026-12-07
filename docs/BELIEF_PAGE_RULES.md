@@ -26,7 +26,7 @@ Definitions, scoring concept explanations, and terminology glossaries live at th
 
 **How to apply:** If a page has a Definitions section, Scoring Concepts section, or anything labeled "What this is": it goes AFTER arguments, evidence, values, interests, assumptions, CBA, resolution, and belief mapping. It is the last *analysis* section; only People on the Record (history, not analysis), What This Page Needs Right Now, What the numbers are made of (the readout), Add to This Page, the Contribute footer, and Related Topics may follow it. The published static site (`tools/static-site/`) names a few of these differently and adds three that are lists or derivations rather than analysis: Related Beliefs (the other beliefs filed under the same topic, its Related Topics), Not filled in yet (the parts nobody has filled, each with its first-row form), Structural Checks (faults the shape of the argument shows, none of which moves a score) and Scoring Engine (every computed value and how it was worked out). Those four may follow Definitions too; Ways of Saying the Same Thing and Where This Page Is Used come before it. Definitions are operational (how would you measure it?), not philosophical. The same holds on a topic page: its "What this page does" callout comes after the analysis, below Best Media and above Related Topics and Contribute, never between the metrics and the first continuum.
 
-The readout sits at the back for the same reason the definitions do. The single truth score on the heading line is the only number above the arguments; no other score and no verdict is announced before them, and what the numbers are made of is read out only after the reader has seen what they rest on.
+The readout sits at the back for the same reason the definitions do. The single Score on the heading line is the only number above the arguments; no other score and no verdict is announced before them, and what the numbers are made of is read out only after the reader has seen what they rest on.
 
 ---
 
@@ -47,7 +47,7 @@ and it invites the reader who disagrees; a block that starts explaining is a sum
 - No prose intro before the Argument Trees section.
 - No callout boxes with historical context or framing.
 - No "Sections:" jump list or table of contents under the heading. It is one more thing between the reader and the arguments, and Rule 5 already rules out the anchor links it would need on PBworks (decided 2026-12-05).
-- Belief statement (its single truth score on the heading line) → invitation block → Topic metadata → Argument Trees. Nothing else before the decomposition: the truth score on the heading line is the only number above the arguments, and the readout of what the numbers are made of comes after What This Page Needs Right Now.
+- Belief statement (its single Score on the heading line) → invitation block → Topic metadata → Argument Trees. Nothing else before the decomposition: the Score on the heading line is the only number above the arguments, and the readout of what the numbers are made of comes after What This Page Needs Right Now.
 - If the user explicitly asks for a summary, ask them to clarify why. The answer is almost always "move straight to the arguments."
 
 ---
@@ -205,18 +205,30 @@ anything, a row's position always traces to its score.
 - The same goes for a topic page's tables: Best Media ranks by how much each work moved
   the pages that cite it (its score), never by positivity, and the Evidence Ledger by the
   finding's score (decided 2026-12-05).
+- On the published static site a belief or claim page's reasons, findings and predictions
+  rank by what each weighs in the Score the page leads with, the figure its line ends with,
+  heaviest first and ties in the order filed (December 2026), so the order of a table and
+  the Score above it are worked out by the same rule.
 
 ### Presentation conventions (Rule 8 corollary)
 
 - **Spell words out.** No abbreviated column headers ("Linkage" and "Importance",
   never "Link" / "Imp") and no cryptic placeholder tokens. One exception, for the
   factor line: where a row's factors ride on a line under the claim instead of in
-  columns (the published static site, December 2026), they may shrink to their
-  initials (T, C, L, I, U) only where two tables share a screen that has a pointer,
+  columns (the published static site, and the linkage and equivalence templates,
+  December 2026), they may shrink to their
+  initials (T, L, I, U and a finding's S, or T, C, L, I, U on a page whose Score is its
+  truth score) only where two tables share a screen that has a pointer,
   each initial carrying its word as hover text, with the word still on the page for a
   screen reader and printed in full on a touch screen. Six columns of numbers beside a
   half-width claim wrapped a thirty-word reason to eight lines and left every number
   cell mostly empty; the line keeps every factor and gives the claim the width.
+- **For on the left, against on the right.** On the published static site every pair of
+  tables sits side by side, the side for the claim on the left and the side against it on
+  the right, wherever each side can have 540 pixels, and the side for above the side
+  against below that (the owner's direction, December 2026). A side is half the page, so
+  the costs and benefits, the interests and the works print their figures on a line under
+  each row, as the reasons and findings do, ending with what the table ranks by.
 - **Underscored [Bracketed_Tokens]** in the wiki template are machine-replaceable
   substitution slots: keep the underscores so a script can find them, but keep
   every word readable.
@@ -270,7 +282,7 @@ sensitivity sweep) after Decision Leverage, replaces the four evidence tiers wit
 engine's eighteen **Source types**, gives People on the Record a **Source** column,
 marks Prevalence as typed with source, and moves the Scorecard to the back
 as **What the numbers are made of**, after What This Page Needs Right Now, so that the
-heading line's single truth score is the only number above the arguments. The October
+heading line's single Score is the only number above the arguments. The October
 2026 update brings the template and these rules to the shapes the published static site
 builds: Objective Criteria with four typed labels, predictions split by which way they
 follow, a Range column and Net by Category (since November 2026 Totals for Each
@@ -283,8 +295,15 @@ React page (`/beliefs/[slug]`) still renders the earlier shapes of sections 3, 4
 `templates/belief-analysis-template.html`.
 
 Breadcrumb (`Home › Topics › Category › This Belief`), then the header: Belief
-statement, with the page's single truth score on the heading line (the only number
-above the arguments; blank until computed) → metadata line (Topic > Subcategory /
+statement, with the page's single Score on the heading line (the only number
+above the arguments; blank until computed). It is named in one word, Score, and a click
+on it opens the rule that scores this kind of debate, worked through with the page's own
+numbers: a belief or claim counts every reason, finding and prediction from the moment it
+is posted; a linkage, uniqueness or interest page counts a reason once it is argued; an
+importance page takes the most valid need at stake. The
+truth score, what the page passes up to the pages that use it, is printed in that panel
+and in the readout, never as a second number on the heading line (the owner's direction,
+December 2026) → metadata line (Topic > Subcategory /
 Dewey N, the topic's Dewey Decimal class, only when the topic's `dewey` column is typed and
 never a placeholder / Kind of claim, which sets the questions the page has to answer (built
 site: linked to `types.html` with how it was read; never scored) / Position on the topic axis
@@ -314,10 +333,17 @@ feed it. Renders nothing when no open contract exists.
    complete atomic proposition), the single most famous supporting quote inline
    (italic, small), then the submitter as `~Name`; community-confirmed fallacy
    claims render an inline note naming the factor they dent (Rule 4). The published
-   static site prints the same factors as a line under each argument rather than as
-   columns: `Truth / Confidence / Linkage / Importance / Uniqueness`, in the order the
-   rule multiplies them, then the row's Score at the end of the line (the Rule 8
-   corollary says when they may shrink to initials). **Every score
+   static site prints its factors as a line under each argument rather than as columns,
+   and they are the inputs of the rule its heading's Score is counted by, so the reasons
+   beneath a Score add up to it: on a belief or claim page, counted by every reason,
+   `Truth / Linkage / Importance / Uniqueness`, in the order they multiply, then what the
+   reason `Weighs` at the end of the line; the line under each side gives what that side's
+   reasons weigh, and the Score's working adds them to the findings and predictions. A line
+   by the truth score's rule read 0 under every reason nobody had argued, beneath a belief
+   whose Score read 56% (December 2026). A page whose Score is its truth score (linkage,
+   uniqueness, equivalence, driver and interest pages) keeps that rule's line, `Truth /
+   Confidence / Linkage / Importance / Uniqueness` with the row's Score at its end (the
+   Rule 8 corollary says when either may shrink to initials). **Every score
    cell is a doorway** (a blank cell is never a link, per Rule 6): Score opens the
    child belief's own page, Linkage opens the edge's linkage debate, Importance
    opens the importance sub-belief when one sources it, and Impact opens the
@@ -399,13 +425,15 @@ feed it. Renders nothing when no open contract exists.
    lifecycle in its tables, so every row there is the Unrecorded case and counts in
    full; its ledger prints no Standing column rather than a column that reads
    Unrecorded on every row. Under each finding a Bears on line names its target, then it
-   carries the factor line `Starts at / Truth / Confidence / Linkage / Importance /
-   Uniqueness`, with `Score` and `EVS` at its end, every factor of the row rule shown so
-   the row can be multiplied out. Testable Predictions carries the same factor line,
-   Uniqueness included, ending in Contribution and At Stake.
+   carries the factor line `Starts at / Truth / Linkage / Importance / Uniqueness /
+   Strength`, with `Weighs` and `EVS` at its end, every factor of the Score's rule shown so
+   the row can be multiplied out: a finding weighs what a reason does times its Strength,
+   `1 + ESIW x ERQ x ERP/100`, with no ceiling. Testable Predictions carries a reason's
+   line, Uniqueness included, ending in `Weighs`.
 3. **Objective Criteria** (`Criterion / Score / Validity / Reliability / Linkage / Importance /
    Latest Reading`, with how it is measured, the Reading That Would Strengthen and the Reading That
-   Would Weaken printed under the criterion), each criterion is itself a belief with its own page,
+   Would Weaken printed under the criterion; the published static site sets those two readings side by
+   side, strengthen on the left), each criterion is itself a belief with its own page,
    and Score is that page's truth. Validity, Reliability, Linkage and Importance are labels typed by
    the author, not computed, and nothing reads them; the page says so. The Reading That Would Strengthen
    and the Reading That Would Weaken must differ from each other: a criterion both sides expect to come
@@ -436,7 +464,11 @@ feed it. Renders nothing when no open contract exists.
    `Claim (links to its own page; who gains or pays under it) / Category (Units) /
    Magnitude / Range / Likelihood / Expected Value`, ranked by Expected Value with
    subtotals only within a category. Magnitude and Range are typed; Likelihood is the
-   claim page's truth; a row with no range is marked. On the built site **Net by
+   claim page's truth; a row with no range is marked. The published static site puts
+   Benefits on the left and Costs and Risks on the right, prints the units and category
+   under the claim, and prints the figures as a line under it rather than as columns:
+   `Estimate` (the magnitude), `Range` (or "none stated") and `Likelihood`, with `Expected
+   value` at its end. On the built site **Net by
    Category** (`Units / Benefit Expected Value / Cost Expected Value / Net`) and **Who
    Gains, Who Pays** (`Interest / Benefit Expected Value / Cost Expected Value / Net /
    Units`) follow, both computed. Then **Short vs. Long-Term Impacts** (`Short-Term /
@@ -465,7 +497,10 @@ feed it. Renders nothing when no open contract exists.
      driver page, whether this need is really why the side holds its position (Linkage
      Accuracy in the interest scoring methodology); Score = Validity x Drives. Prevalence
      is typed by a person, not computed, so it carries its source in a parenthetical, and
-     a typed number without a source stays blank (Rule 6).
+     a typed number without a source stays blank (Rule 6). The published static site puts
+     the supporters' interests on the left and the opponents' on the right, each side
+     strongest first by Score, prints the value under the interest as "Value it serves",
+     and prints `Validity` and `Drives` as a line under it, with `Score` at its end.
    - 7c. Likely Interests of Opponents (same columns, symmetric)
    - 7d. Shared and Conflicting Interests: Shared Interests table (`Shared Interest /
      Validity / Compromise direction / Score`) + the **Primary Conflict Pair** line,
@@ -487,7 +522,9 @@ feed it. Renders nothing when no open contract exists.
 8. **Media Resources** (two-sided: `Work (Author, Year) / Type / Bears / Quality / Influence /
    Importance / Score`, Score = (2 x Quality - 1) x Bears x Influence x Importance). The rows
    are **shown, not counted**: the belief score is arguments, evidence and predictions only,
-   because a book is a container for reasons rather than a reason.
+   because a book is a container for reasons rather than a reason. The published static site
+   puts Supporting on the left and Weakening on the right and prints `Type`, `Bears`,
+   `Quality`, `Influence` and `Importance` as a line under each work, with `Score` at its end.
 9. **Legal Framework** (`Supporting / Score / Complicating / Score`)
 10. **General to Specific Belief Mapping** (Upstream and Downstream, each
     `Support / Score / Oppose / Score`)
@@ -540,7 +577,7 @@ feed it. Renders nothing when no open contract exists.
     agreeing with the page.
 14. **What the numbers are made of**: the readout, formerly the Scorecard. It sits
     here, after the arguments and after What This Page Needs Right Now, because no
-    score or verdict is announced before the arguments; the single truth score on
+    score or verdict is announced before the arguments; the single Score on
     the heading line is the only number above them. It is a readout of the scored
     content above, not a prose summary:
     `Net Belief Score (Pro vs. Con)` / `Bottom line (typed by the author)` (one sentence
@@ -616,7 +653,7 @@ topic. The rules above apply to it as written; these are the places where it nee
 
 Before outputting any ISE belief page, verify:
 
-- [ ] No summary or background section at the top, and no readout before the arguments: the heading line's single truth score is the only number above them
+- [ ] No summary or background section at the top, and no readout before the arguments: the heading line's single Score is the only number above them
 - [ ] Breadcrumb reads Home › Topics › Category › This Belief
 - [ ] Header has the metadata line (Topic > Subcategory / Dewey N only when typed / Kind of claim / Position on the topic axis, typed / Used on); the Net Belief Score appears in What the numbers are made of, not the metadata line
 - [ ] No "Sections:" jump list or table of contents above Argument Trees

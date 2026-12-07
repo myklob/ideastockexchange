@@ -157,10 +157,13 @@ That rule governs the truth score, the number a page passes up to its parents. I
 no longer leads the belief page. Compared on every belief (November 2026), the
 argued rule read 0.50 on most of them; where both rules moved off 0.50 they
 pointed the same way about 85 percent of the time, and `tally.py` gave a reading
-on dozens more. So each belief and claim page's heading now leads with
-"Counting every reason" (`tally_badge`) and prints the truth score beside it, and
-the method page (`#compared`) recounts the comparison from the tables on every
-build. `src/core/scoring/scoring-engine.ts` scores `A / (A + D)` over argument
+on dozens more. So each belief and claim page's heading now leads with one number,
+Score, counted by that rule (the owner's direction, December 2026: "Score, and if you
+click on it it can show the appropriate algorithm for this type of debate").
+`score_rules.py` says which rule scores which kind of debate; `render_site.score_button`
+prints the number and `score_panel` the popover it opens, which works the rule through
+with the page's own numbers and prints the truth score beside it. The method page
+(`#score`, `#compared`) lists the rules and recounts the comparison on every build. `src/core/scoring/scoring-engine.ts` scores `A / (A + D)` over argument
 strengths, which counts volume as `tally.py` does, so the two engines now agree on
 the number each page leads with.
 
@@ -226,6 +229,9 @@ possible fallacy by a published phrase list, as a question argued on the flagged
 where intake files it and to AIF, ASPIC+, Walton's schemes and schema.org), behind `vocab.html`, `data/vocab.json`, the JSON-LD
 on every claim page, and intake's `Kind of post` and `Row` fields, which can open a row's linkage, importance or uniqueness
 page. An empty linkage or uniqueness page starts at DEFLINK or DEFUNIQ (`evidence.FACTOR_START`), so opening one moves nothing.
+`score_rules.py` is which rule each kind of debate leads with (a belief or claim of any kind counts every reason; a linkage,
+uniqueness, equivalence, driver or interest page counts a reason once it is argued; an importance page takes the most valid
+need at stake); it chooses the heading's number and nothing else, and no scorer imports it.
 `claim_types.py` is what a claim can be (the owner's question, December 2026: "x causes y" can be true or not, and separately
 good or not, and important for given things or not): eight kinds of claim and the four pages behind a row, each with the
 questions its page answers and the kind of claim that answers each, so whether a cause is real is never answered by whether its
@@ -245,13 +251,26 @@ page: `index.html` is a way in (flowing columns of cards: search, the ranked lis
 says for every ranking what it shows, how it is worked out and why it is tracked, and every card and column that ranks
 links there; in tables, columns hold numbers and short labels and any sentence goes on a line under the row's main text. A row
 the row rule scores (reasons, findings, predictions, and the reasons on linkage, interest and media pages) has no number
-columns at all: `factor_line()` prints Truth, Confidence, Linkage, Importance and Uniqueness on one line under the claim
-with the score at its end (the owner's proposal, December 2026), shrunk to T, C, L, I, U with the word as hover text only
-where two tables share a screen with a pointer, and `test_every_row_multiplies_out_to_the_score_it_prints` checks that every
-row can be multiplied out. The reasons to agree sit on the left and the reasons to disagree on the right (the owner's
-direction, November 2026): `two_sided()` lays its sides beside each other wherever each can have 540 pixels and stacks them
-below that, so that number must stay small enough for two to fit the page and above the 450 a prediction's factor line
-needs in letters; `stacked()` is only for a table with two free-flowing columns. `t/<topic>.html` is
+columns at all: `factor_line()` prints its factors on one line under the claim with what they come to at its end (the
+owner's proposal, December 2026), and they are the inputs of the rule the page's Score is counted by, so the reasons beneath
+a Score add up to it. On a belief or claim page, whose Score counts every reason, that is Truth, Linkage, Importance and
+Uniqueness (a finding's Strength last) ending in what the row Weighs, and each table ranks by it
+(`test_the_weights_under_the_reasons_add_up_to_the_score`); with the truth score's line there, every reason nobody had
+argued read 0 under a belief whose Score read 56%. A linkage, interest or media page keeps Truth, Confidence, Linkage,
+Importance and Uniqueness ending in the row's score. The factors shrink to their initials with the word as hover text only
+where two tables share a screen with a pointer, and `test_every_row_multiplies_out_to_the_weight_it_prints` checks that
+every row can be multiplied out. Everything for a claim sits on the left and everything against it on the right, in every
+section (the owner's direction, November 2026 for the reasons, December 2026 for every pair): every pair of tables goes
+through `two_sided()`, which lays its sides beside each other wherever each can have 540 pixels and stacks them below that,
+so that number must stay small enough for two to fit the page and above the 450 a prediction's factor line needs in
+letters. A criterion's two readings share a smaller grid of their own (`readings()`), strengthen on the left, and a topic
+page pairs its columns in one table, the pro column first. A side is half the page, so the tables with a row of figures
+(reasons, findings, predictions, costs and benefits, interests, works) print them on a line under each row's text
+(`factor_line()`, `figure_line()`), ending with what the table ranks by, and a short table keeps one narrow Its truth
+column; a figure of several words (a range) may wrap at its spaces, so a long one cannot push a table past a phone's
+screen. `test_everything_for_sits_left_and_everything_against_right` reads each row's side from the tables and fails when a
+row filed for a claim is not in the left side of its section's pair, under that side's heading, or a row filed against it
+is not in the right. `t/<topic>.html` is
 one page per row of the third table `content/topics.csv`, laid out section for section like
 `templates/topic-template.html`; a topic's cells are rows in `edges.csv` with `page` set to the topic key and a
 section from `ise_tables.TOPIC_SECTIONS`, and any cell the topic has no row for is filled from the belief pages
@@ -308,7 +327,11 @@ ledger is `content/stakes.csv`, written by intake from the stake form and absent
 `test_market.py::test_no_scorer_reads_the_ledger` scans the scoring modules for it. If a market-set price is ever
 wanted (the app uses LMSR), print it beside the truth score as a second number; do not replace the price.
 
-Contributor pages count what a person added by what it is (beliefs, reasons, evidence), never "rows".
+Contributor pages count what a person added by what it is (beliefs, reasons, evidence), never "rows". The same holds for
+every page a reader argues on (the owner's direction, December 2026: a row "is, to them, a belief"): the link under a reason
+reads "argue about this belief", and `test_score_rules.py::test_a_reader_never_meets_the_word_row` holds every kind of
+page to it. The method page, `types.html`, `outline.html` and the tables' own files keep the word where they document how
+pages are stored.
 
 ### Running agent work on the static site (learned in the November 2026 re-check)
 
@@ -325,9 +348,13 @@ Contributor pages count what a person added by what it is (beliefs, reasons, evi
 - A test run that is killed (a timeout, `pkill`, a usage limit) leaves its built site behind as `/tmp/ise-render-*`, about
   470 MB each. Forty of them filled the session's disk allowance, and then every tool call failed with no output. Before a
   long run, clear the stale ones: `find /tmp -maxdepth 1 -name 'ise-render-*' -mmin +120 -exec rm -rf {} +`.
-- The full suite takes about 20 minutes run serially (`test_similarity` and `test_render` are most of it); run the
-  modules in parallel. `check_assertions.py` traces the whole suite and takes over 30 minutes: run it in the
-  background with a long timeout.
+- The full suite takes about 20 minutes run serially (`test_similarity` and `test_render` are most of it). Run it with
+  `python3 tools/static-site/run_tests.py`, which runs every module at once and the two slowest one class per process
+  (about 8 minutes on four cores) and checks the split modules ran every test they hold; CI uses it too.
+  `check_assertions.py` traces the whole suite and takes close to an hour on CI, so it is not a publish step: it runs
+  in `.github/workflows/assertions.yml` on every push to master that changes a test or the checker, nightly, and on
+  demand. Locally, run it in the background with a long timeout. A publish now takes about ten minutes, not 70 to 106,
+  so it finishes before the next merge usually lands.
 - Workflow runs: WebSearch is capped at 200 calls per turn, shared by every agent launched in that turn; agents
   inherit the session's model unless the script names one; agent types in `.claude/agents/` load when a session
   starts; agents see the owner's messages, so a prompt must tell them to ignore any deadline or usage limit they read;

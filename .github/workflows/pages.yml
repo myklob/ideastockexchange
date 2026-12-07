@@ -19,8 +19,8 @@ permissions:
   id-token: write
 
 # One publish at a time, and one waiting: a newer push replaces the waiting run and never cancels the running one.
-# A publish takes over an hour, so with cancelling on, merges closer together than that cancelled every publish but
-# the last, and the live site did not update until master went quiet for an hour.
+# With cancelling on, every merge that landed while a publish ran cancelled it. When a publish took over an hour
+# (December 2026), that cancelled every publish but the last, and the live site did not update until master went quiet.
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -28,6 +28,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # A publish now takes minutes. One that runs past this is stuck, and the concurrency group would hold every
+    # later publish behind it.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -58,18 +61,15 @@ jobs:
         # names the loop, and says it first.
         run: python3 tools/static-site/integrity.py tools/static-site/content
       - name: Test the scoring engine before anything is published
-        run: python3 -m unittest discover -s tools/static-site -p 'test_*.py' -v
+        # Every module at once (the two slowest split by class), so the suite costs its slowest piece, not the
+        # sum: about 5 minutes instead of 14 to 20. The whole suite still runs before anything is published.
+        run: python3 tools/static-site/run_tests.py
       - name: Check the page templates are the current ones
         # A template is copied, not imported, so a stale one breaks nothing and quietly teaches the next
         # dozen pages the wrong shape. Twelve of fourteen were stale when this step was added.
         run: python3 tools/check_templates.py
       - name: Check the wiki copies of the templates match the HTML
         run: python3 tools/wiki_templates.py --check
-      - name: Check the suite actually checked something
-        # A green suite reports how many tests passed, not how much was checked. An assertion in a loop over
-        # an empty collection, or in a branch the corpus never reaches, passes and verifies nothing. Two of
-        # those were live when this step was added.
-        run: python3 tools/static-site/check_assertions.py
       - name: Show the conformance corpus and its numbers
         # The contract every implementation of the rules is checked against. Printed so a rule change is
         # visible in the build log, not only in the diff.

@@ -244,8 +244,8 @@ class TestTheFlow(unittest.TestCase):
     def test_an_unknown_kind_or_a_missing_row_is_refused_with_the_reason(self):
         with self.assertRaisesRegex(K.IntakeError, 'not a kind of post'): self.tagged('link.nonsense')
         with self.assertRaisesRegex(K.IntakeError, 'Row field'): self.tagged('link.irrelevant', row=NONE)
-        with self.assertRaisesRegex(K.IntakeError, 'not a row on'): self.tagged('link.irrelevant', row='s1')
-        with self.assertRaisesRegex(K.IntakeError, 'not a row on a page'): self.tagged('house.vote')
+        with self.assertRaisesRegex(K.IntakeError, 'not listed on'): self.tagged('link.irrelevant', row='s1')
+        with self.assertRaisesRegex(K.IntakeError, 'not listed on a page'): self.tagged('house.vote')
 
     # ---------------------------------------------------------------- duplicates
     def test_the_measure_puts_an_exact_duplicate_first_at_or_above_merge(self):

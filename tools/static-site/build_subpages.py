@@ -42,9 +42,9 @@ def equiv_verdict_formula(ref='@TRUTH@'):
 
 
 def _defs_linkage():
-    return ['Linkage score: this page\'s truth score, the agree share of the scored weight here, shrunk by weight k toward its starting point of 1, so a link nobody has argued counts in full until someone argues it down. Y\'s page reads it as the Link multiplier on X\'s row. The wiki\'s (A - D) / (A + D) form is 2 x this score - 1, once enough is argued here that the starting point no longer matters.',
-            'The Type field changes the question. Prediction asks "if it were observed" (diagnosticity: a result both sides expect scores low). Interest makes this a bearing page: whether the row really speaks to an interest listed on its importance page. Media asks whether a work supports the conclusion at all.',
-            'A relevance fallacy (straw man, whataboutism, ad hominem) is a reason to disagree on this page, scored like any other row. An accusation with no support changes nothing.']
+    return ['Linkage score: this page\'s truth score, the agree share of the scored weight here, shrunk by weight k toward its starting point of 1, so a link nobody has argued counts in full until someone argues it down. Y\'s page reads it as the Link multiplier on X. The wiki\'s (A - D) / (A + D) form is 2 x this score - 1, once enough is argued here that the starting point no longer matters.',
+            'The Type field changes the question. Prediction asks "if it were observed" (diagnosticity: a result both sides expect scores low). Interest makes this a bearing page: whether the reason really speaks to an interest listed on its importance page. Media asks whether a work supports the conclusion at all.',
+            'A relevance fallacy (straw man, whataboutism, ad hominem) is a reason to disagree on this page, scored like any other reason. An accusation with no support changes nothing.']
 
 KINDS = {
  'linkage': dict(
@@ -63,16 +63,16 @@ KINDS = {
   bias=('Biases that inflate this linkage score', 'Biases that deflate this linkage score'),
   defs=_defs_linkage()),
  'importance': dict(
-  label='Importance', xlabel='This row X', ylabel='Belief Y', ykey='y',
+  label='Importance', xlabel='Reason X', ylabel='Belief Y', ykey='y',
   fields=[('This row is a', 'rowkind', 'reason to agree,reason to disagree,supporting finding,weakening finding,prediction if the belief is true,prediction if the belief is false,work')],
   question=GUARD + f'"This "&IF($F$2="","row",$F$2)&": "&{QX}&{NL}&"addresses the most important interest at stake in the belief: "&{QY})',
   readout='="Importance "&TEXT(@TRUTH@,"0.00")&" on 0 to 1 = the largest of (interest validity x how far this row bears on it) over the interests listed below. Validity is argued on each interest\'s page; whether the row really speaks to it is presumed until a bearing page (Linkage, Type = Interest) says otherwise. Y\'s page reads this as Imp on this row."',
-  section='Interests at stake in this row', wiki=('Importance scores', WIKI['importance']),
-  blurb='Who is affected by what this row says? List the interests it speaks to (up to five), each an Interest page from the belief\'s Interests table. Bears is presumed 1 until a bearing page argues it down. Effective = Validity x Bears; the row\'s importance is the largest Effective. Nothing here is typed: every number is read from the page that argues it.',
-  assume=('Required for this row to speak to the interests listed', 'Required for it to miss them'),
-  bias=('Biases that inflate this row\'s importance', 'Biases that deflate this row\'s importance'),
-  defs=['Importance asks: if this row is true, how much rides on it? It is answered through the interests the row speaks to, so one interest page serves every row that speaks to it and nobody argues importance twice.',
-        'To dispute a row\'s importance: argue on the interest page (is this need really that valid?), or open a bearing page for the listing (does the row really speak to that interest?). Both are argued pages; neither is a typed number.']),
+  section='Interests at stake in this reason', wiki=('Importance scores', WIKI['importance']),
+  blurb='Who is affected by what this reason says? List the interests it speaks to (up to five), each an Interest page from the belief\'s Interests table. Bears is presumed 1 until a bearing page argues it down. Effective = Validity x Bears; the reason\'s importance is the largest Effective. Nothing here is typed: every number is read from the page that argues it.',
+  assume=('Required for this reason to speak to the interests listed', 'Required for it to miss them'),
+  bias=('Biases that inflate this reason\'s importance', 'Biases that deflate this reason\'s importance'),
+  defs=['Importance asks: if this reason is true, how much rides on it? It is answered through the interests it speaks to, so one interest page serves every reason that speaks to it and nobody argues importance twice.',
+        'To dispute a reason\'s importance: argue on the interest page (is this need really that valid?), or open a bearing page for the listing (does the reason really speak to that interest?). Both are argued pages; neither is a typed number.']),
  'interest': dict(
   label='Interest', xlabel='Measured by', ylabel='Belief Y', ykey='y', typed_x='measured',
   fields=[('Value', 'value', VALUES)], question=None,
@@ -85,7 +85,7 @@ KINDS = {
   assume=('Required for this need to be real and legitimate', 'Required for it to be invalid'),
   bias=('Biases that inflate this interest\'s validity', 'Biases that deflate it'),
   defs=['Validity: this page\'s truth score. It says how legitimate the need is in general, on its own. How much it drives a position is a different number (the Driver page), and how negotiable it is belongs on the feasibility track. Power never weights validity.',
-        'Measured by (row 4) is what a reading of this interest looks like; the readings in the check table say what each side expects to see if the belief is true or false. Content, not scores.']),
+        'Measured by is what a reading of this interest looks like; the readings in the check table say what each side expects to see if the belief is true or false. Content, not scores.']),
  'uniqueness': dict(
   label='Uniqueness', xlabel='Reason X', ylabel='Other reason Z', ykey='z', fields=[],
   question=GUARD + f'"The reason: "&{QX}&{NL}&"makes a different point from: "&{QY})',
@@ -123,7 +123,7 @@ KINDS = {
   pattern_note='Predicts who holds the position: people with this interest take this side. Named first by holders: the reason they give unprompted. Tracks intensity: the stronger the interest, the stronger the position. Money and turnout follow it: funding, testimony and votes line up with it. Decorative: stated, but predicts nothing. Minority of holders: most holders lack this interest. Tracks a different variable: something else predicts the position better. After-the-fact rationalization: adopted to justify a position already held.',
   assume=('Required for X to drive the position', 'Required for X to be decorative'),
   bias=('Biases that inflate this driver', 'Biases that deflate this driver'),
-  defs=['Driver score: this page\'s truth score. Y\'s page reads it as Drives on the interest\'s row and as claim strength in the primary conflict pair.',
+  defs=['Driver score: this page\'s truth score. Y\'s page reads it as Drives on the interest and as claim strength in the primary conflict pair.',
         'Validity is decided by argument, never by power. How much an interest drives a position, and how negotiable that position is, are separate tracks; this page is on the driver track.']),
  'media': dict(
   label='Media', xlabel='Where to find it', ylabel='Belief Y', ykey='y', typed_x='where',

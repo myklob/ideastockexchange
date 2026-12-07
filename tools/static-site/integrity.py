@@ -39,8 +39,8 @@ SEVERITY = ('serious', 'worth checking', 'a note')
 CHECKS = (
     ('serious', 'Circular support', 'Following the reasons beneath a claim leads back to the claim itself.'),
     ('serious', 'Assumes its own conclusion', 'A load-bearing premise rests on the claim, or is argued to be the same claim (equivalence 0.90 or more).'),
-    ('worth checking', 'The same page listed more than once', 'Two or more reason or evidence rows on one page read the same claim page. The scorer counts it once, at its strongest reading.'),
-    ('worth checking', 'Rows that may be the same point twice', 'Two rows on one page read alike to the duplicate detector and no uniqueness page argues the overlap.'),
+    ('worth checking', 'The same page listed more than once', 'Two or more reasons or findings on one page read the same claim page. The scorer counts it once, at its strongest reading.'),
+    ('worth checking', 'Reasons that may be the same point twice', 'Two reasons on one page read alike to the duplicate detector and no uniqueness page argues the overlap.'),
     ('worth checking', 'Rests only on authority or experience', 'Every claim beneath the page is classified as an expert claim, expert testimony, an anecdote, a norm or a hunch.'),
     ('worth checking', 'Evidence filed above the premise it bears on', 'The page cites findings and argues higher than it reads, because a load-bearing premise beneath it cites nothing.'),
     ('worth checking', 'Costs and benefits given as single figures', 'A priced cost or benefit states one number and no range.'),
@@ -180,13 +180,13 @@ class Integrity:
         dupes = sorted({i for i in ids if ids.count(i) > 1})
         for i in dupes:
             out.append(('worth checking', 'The same page listed more than once',
-                        f'{ids.count(i)} rows here read the same page; the scorer counts it once, at its strongest reading: '
+                        f'{ids.count(i)} reasons or findings here read the same page; the scorer counts it once, at its strongest reading: '
                         f'{c.brief(i)[0]}'))
 
         alike = [r for r in c.sim.by_parent().get(pid, ()) if not r['uniq']]
         if alike:
-            out.append(('worth checking', 'Rows that may be the same point twice',
-                        f'{len(alike)} pair(s) of rows here read alike and no uniqueness page argues the overlap, '
+            out.append(('worth checking', 'Reasons that may be the same point twice',
+                        f'{len(alike)} pair(s) of reasons here read alike and no uniqueness page argues the overlap, '
                         f'so each is carrying its full weight. The measure reads wording, not meaning.'))
 
         kids = self.claims_of(pid)
@@ -224,7 +224,7 @@ class Integrity:
         noband = [d for d in priced if not (isinstance(d.get('mag_low'), (int, float)) and isinstance(d.get('mag_high'), (int, float)))]
         if priced and noband:
             out.append(('worth checking', 'Costs and benefits given as single figures',
-                        f'{len(noband)} of {len(priced)} priced rows state one number and no range. A decision '
+                        f'{len(noband)} of {len(priced)} priced costs and benefits state one number and no range. A decision '
                         f'cannot be checked against a point estimate: the reader cannot tell whether the net '
                         f'survives the estimate being wrong, which is usually the whole question.'))
 
@@ -242,7 +242,7 @@ class Integrity:
 
         if rows and not any(s in ('disagree', 'against') for _, s in rows):
             out.append(('a note', 'Nobody has argued the other side',
-                        'Every row here supports the claim. A page argued on one side is not evidence that the '
+                        'Everything here supports the claim. A page argued on one side is not evidence that the '
                         'other side is weak; it is evidence that nobody has written it yet.'))
 
         out.sort(key=lambda f: SEVERITY.index(f[0]))
