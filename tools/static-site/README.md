@@ -2,6 +2,7 @@
 
 `ISE_Data_Entry.xlsx` is the content: a `pages` sheet (one row per page) and an `edges` sheet (one row per row of
 every table on every page). Nothing typed in it is a score. Everything else here is generated from those two tables.
+Python 3.11 or newer and `openpyxl` (`requirements.txt`); CI compiles every script on 3.11 so that floor holds.
 
     python3 render_site.py ISE_Data_Entry.xlsx site/   the website (index, one page per claim, ise.css, and data/)
     python3 render_site.py content/ site/              the same site, built from the reviewable CSVs instead

@@ -1772,7 +1772,7 @@ def render_media(c, pid):
         o.append(f'<table class="scored"><thead><tr>{rk}<th>Belief the work backs</th><th>Bears</th><th>Centrality</th><th>Belief&apos;s truth</th><th>Carried truth</th></tr></thead><tbody>')
         for (u, side, d, cen, ct, w), r in zip(rows, ranks):
             num = '' if tied else f'<td class="rk">{r}</td>'
-            o.append(f'<tr>{num}<td class="t">{H.a(u, c.standalone(u))}{relevance_links(c, pid, u, who='this work')}</td>'
+            o.append(f'<tr>{num}<td class="t">{H.a(u, c.standalone(u))}{relevance_links(c, pid, u, who="this work")}</td>'
                      f'<td class="{"ag" if side == "supports" else "di"}">{side}</td><td>{H.num(cen, d.get("link"))}</td><td>{H.num(c.truth(u), u)}</td><td class="sc">{sf(ct)}</td></tr>')
         o.append('</tbody></table>')
         acc = work_accuracy(c, pid)
