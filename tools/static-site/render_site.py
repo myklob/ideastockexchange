@@ -256,7 +256,9 @@ class Corpus:
                     ([f'{norep} have no replication count recorded, so each counts as one study'] if norep else [])
             s['evs_note'] = ('; '.join(notes) + '.') if notes else 'Every finding here is classified and has a replication count.'
             s['stake'] = sum(r['stake'] for r in rows['pt'] + rows['pf'])
-            best = max(((r['stake'], i, side) for side in ('pt', 'pf') for i, r in enumerate(rows[side])), default=(0, None, None))
+            def pending(d): return not (is_page(d.get('id')) and d['id'] in self.specs and any(OUTCOME.records(self, d['id'])))
+            best = max(((r['stake'], i, side) for side, ds in (('pt', PT), ('pf', PF)) for i, (d, r) in enumerate(zip(ds, rows[side]))
+                        if pending(d)), default=(0, None, None))
             s['movval'] = best[0]
             s['mover'] = None
             if best[1] is not None and best[0] > 0:
@@ -736,7 +738,7 @@ def sensitivity_section(H, c, pid):
     # the rows not shown is a fact about the table; everything else that stood here was narration about it.
     tail = []
     if len(a['all']) > len(a['rows']):
-        tail.append(f'{len(a["all"]) - len(a["rows"])} further inputs, each moving it less than any shown')
+        tail.append(f'{len(a["all"]) - len(a["rows"])} further inputs, ranked after those shown')
     if a['deeper']:
         tail.append(f'{a["deeper"]} inputs sit deeper than {a["depth"]} levels and were not swept')
     out.append((f'<p class="tot">Not shown: {" · ".join(tail)}</p>' if tail else '') + '</section>')
@@ -789,11 +791,15 @@ VIEWS_HERE = '<!--views-->'
 
 # The one sentence on a page an author typed rather than the engine computed is kept, never deleted, and flagged where
 # the tables beside it carry no weight at all, so it cannot pass for a result of them. Whether any row moves the page is
-# asked as score_reference.Model.caps asks it. An importance page is scored from its interest listings, which neither
-# total counts, so it is never flagged.
-def no_weight(s, kind=None):
-    if kind == 'importance' or (s.get('pos', s.get('pro')) or 0) + (s.get('neg', s.get('con')) or 0) > 0: return ''
-    return (' <span class="u">Everything listed on this page scores 0, so nothing in the tables above points either way; '
+# asked as score_reference.Model.caps asks it, or, on a page whose Score counts every reason, as that rule weighs them.
+# An importance page is scored from its interest listings, which neither total counts, so it is never flagged.
+def no_weight(s, kind=None, counting=False):
+    t = s.get('tally') if counting else None
+    w = ((t['weight_for'] + t['weight_against']) if t else
+         (s.get('pos', s.get('pro')) or 0) + (s.get('neg', s.get('con')) or 0))
+    if kind == 'importance' or w > 0: return ''
+    said = 'Nothing listed on this page weighs anything yet' if t else 'Everything listed on this page scores 0'
+    return (f' <span class="u">{said}, so nothing in the tables above points either way; '
             'this sentence is the author&rsquo;s and is not a result of them.</span>')
 
 def render_belief(c, pid):
@@ -955,7 +961,7 @@ def render_belief(c, pid):
                  + f'. Buy shares: {stake_links(c, pid, "invest", ("for", "against"))}.{sell_links(c, pid, held)} {PLAY_NOTE} '
                  '<a href="../invest.html">Every belief, by what a share costs</a>.'))
     if (sp.get('bottom_line') or '').strip():
-        read.append(('Bottom line (typed by the author)', f'<span class="bl">{esc(sp["bottom_line"])}</span>{no_weight(s)}'))
+        read.append(('Bottom line (typed by the author)', f'<span class="bl">{esc(sp["bottom_line"])}</span>{no_weight(s, counting=counting)}'))
 
     # No score is announced above the arguments. The truth score sits on the heading line; confidence and the
     # weights appear where they come from: under each table, and in the derivation at the end. A number a
@@ -1052,7 +1058,7 @@ def render_belief(c, pid):
     if sp.get('pred_true') or sp.get('pred_false'):
       diag = f'{pct(s["falsif"])} of predictions are dated and have a linkage reading of 0.50 or more' if s["falsif"] is not None else 'no predictions'
       if counting:
-        o.append(H.section('Testable Predictions', f'Weighs = {GUIDE.COUNT_RULE}: pending at 0.50, a prediction weighs half what it will if it comes true.',
+        o.append(H.section('Testable Predictions', f'Weighs = {GUIDE.COUNT_RULE}. Truth is the prediction’s truth score, which a recorded outcome moves only slightly.',
                            GUIDE.link('predictions'), anchor='predictions'))
       else:
         o.append(H.section('Testable Predictions', f'At stake = {GUIDE.STAKE_RULE}.', GUIDE.link('predictions'), anchor='predictions'))
@@ -1074,7 +1080,7 @@ def render_belief(c, pid):
         lb = str(d.get('lb', '')).upper() == 'Y'
         o.append(f'<tr{" class=lb" if lb else ""}><td class="t">{H.rowtext(d)}</td><td>{esc(d.get("type") or "")}</td><td>{esc(d.get("stated") or "")}</td><td>{"Yes" if lb else "No"}</td><td>{H.num(c.pg(d.get("id"), UNARG), d.get("id"))}</td><td class="u">{esc(d.get("assumes") or "")}</td></tr>')
       o.append('</tbody></table>')
-      o.append(f'<p class="tot">Weakest load-bearing component {f2(s["weakest"]) if s["weakest"] is not None else "(none with a page)"} · argued truth {f2(s["raw"])} · truth score {f2(s["truth"])} · product of load-bearing truths {f2(s["conj"]) if s["conj"] is not None else "(none)"}, read by nothing.</p>')
+      o.append(f'<p class="tot">Weakest load-bearing component {f2(s["weakest"]) if s["weakest"] is not None else "(none argued or sourced yet)"} · argued truth {f2(s["raw"])} · truth score {f2(s["truth"])} · product of load-bearing truths {f2(s["conj"]) if s["conj"] is not None else "(none)"}, read by nothing.</p>')
       if sp.get('assume_accept') or sp.get('assume_reject'):
         o.append(two_sided(H, c, 'Required to accept the belief', 'Required to reject the belief', simple_rows(H, c, sp.get('assume_accept', []), votes=True), simple_rows(H, c, sp.get('assume_reject', []), votes=True)))
       o.append(forms_grid(H.up, key, ('component', 'assumption'), first=False) + '</section>')
@@ -1121,9 +1127,11 @@ def render_belief(c, pid):
             units = {b.get('category') for b, _ in bs} | {x.get('category') for x, _ in xs}
             if not bs and not xs: continue
             bsum, xsum = sum(e for _, e in bs), sum(e for _, e in xs)
+            one = lambda rows: len({r.get('category') for r, _ in rows}) <= 1
             net = ('' if len(units) != 1 else (sf(bsum - xsum) if abs(bsum - xsum) < 100 else ('+' if bsum - xsum >= 0 else '') + money(bsum - xsum)))
             unit = f'<div class="src">Measured in: {esc(next(iter(units))) if len(units) == 1 else "more than one unit, which do not add"}</div>'
-            o.append(f'<tr><td class="t">{H.a(ip)}{unit}</td><td>{money(bsum)}</td><td>{money(xsum)}</td><td class="sc">{net or MIXED}</td></tr>')
+            o.append(f'<tr><td class="t">{H.a(ip)}{unit}</td><td>{money(bsum) if one(bs) else MIXED}</td>'
+                     f'<td>{money(xsum) if one(xs) else MIXED}</td><td class="sc">{net or MIXED}</td></tr>')
         o.append('</tbody></table>')
       if sp.get('short') or sp.get('long'):
         o.append('<h3 class="sub">Short-term against long-term</h3>' + two_sided(H, c, 'Short-term (0 to 2 years)', 'Long-term (5 years and beyond)', simple_rows(H, c, sp.get('short', []), votes=True), simple_rows(H, c, sp.get('long', []), votes=True)))
@@ -1544,10 +1552,11 @@ def engine_table(H, c, pid):
     lab_both = {'importance': 'At least one interest', 'interest': 'Argued both ways, both readings filled'}.get(k, 'Reasons on both sides')
     r(lab_both, 'yes' if s['complete'] else 'no', {'importance': 'at least one interest page listed',
                                                     'interest': 'at least one reason on each side, and both readings filled'}.get(k, 'at least one reason on each side'))
-    consts = ' · '.join(f'{k_} = {v}' for k_, v in CONST.items())
+    consts = ' · '.join(f'{k_} = {v}' for k_, v in CONST.items() if k_ != 'K')
     guide = GUIDE.link('engine') if k in ('belief', 'claim') else ('Truth scores', WIKI['truth'])
-    return H.section('Scoring Engine', 'Computed from the tables above at build time.', guide, anchor='engine') + '<table class="plain engine"><thead><tr><th>Quantity</th><th>Value</th><th>How</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table>' + f'<p class="tot">{esc(typed_inputs(k))}</p>' + cite(c, pid) + (f'<p class="consts">Every number on this page as data: <a href="{c.key[pid]}.json">{esc(c.key[pid])}.json</a>. '
-            f'A factor nobody has argued yet reads its <a href="../method.html#constants">starting value</a> ({consts}).</p></section>')
+    return H.section('Scoring Engine', 'Computed at build time, from the tables above and, for Relied on and Work value, from the whole site.', guide, anchor='engine') + '<table class="plain engine"><thead><tr><th>Quantity</th><th>Value</th><th>How</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table>' + f'<p class="tot">{esc(typed_inputs(k))}</p>' + cite(c, pid) + (f'<p class="consts">This page&rsquo;s totals as data: <a href="{c.key[pid]}.json">{esc(c.key[pid])}.json</a>. '
+            f'A factor nobody has argued yet reads its <a href="../method.html#constants">starting value</a> ({consts}), and a '
+            f'page&rsquo;s starting point counts with weight K = {CONST["K"]}.</p></section>')
 
 def work_beliefs(c, mp):
     """(belief page, side) for every belief page that cites a work, supports first."""
@@ -2099,7 +2108,8 @@ def score_panel(H, c, pid):
         cap = (f' It is held there by the weakest premise it needs, {rowref(H, c, s["weakest_comp"])}.'
                if s.get('weakest') is not None and s['weakest'] < s['raw'] - 1e-9 else '')
         o.append(f'<p><span class="lab">Truth score</span> {f2(s["truth"])}. What this page passes up to any page that lists it as a '
-                 f'reason. It counts a reason only once somebody has argued it, so a reason nobody has argued adds nothing to it.{cap} '
+                 f'reason. It counts a reason only once something stands behind it, an argument on its page or a source its page '
+                 f'names, so a reason with neither adds nothing to it.{cap} '
                  f'<a href="{up}method.html#compared">How the two compare</a>.</p>')
     if d['id'] == 'policy' and k in ('belief', 'claim'):
         if s['cba']['ben'] or s['cba']['cos']:
@@ -2174,8 +2184,8 @@ def invitation(H, c, pid):
 # ------------------------------------------------------------------------------------------------ taking part
 # There is no server. A form on a page is a GET to GitHub's new-issue address, prefilled from the fields the
 # issue form declares; contribute.js checks what is typed against every claim in the tables first, so a
-# duplicate becomes a vote for the claim already here. A vote is shown and never counted: the engine's rule is
-# that a claim nobody has argued is worth exactly nothing, however many people like it.
+# duplicate becomes a vote for the claim already here. A vote is shown and never counted: however many people like
+# a claim, only the reasons, findings and predictions filed for and against it move a score.
 REPO = 'https://github.com/myklob/ideastockexchange'
 NEW_ISSUE = REPO + '/issues/new'
 SIGNUP = 'https://github.com/signup'
@@ -2472,7 +2482,7 @@ def take_part(up, page_kind='page', key=None):
     """The one paragraph above the first form on a page: what a form does and the account it needs, with a link to
     the guide page for what happens after the button and the ways in without a form or an account; then, for a page
     with a key, the page as a Reason Outline."""
-    return (f'<p class="take" id="take-part"><strong>Add to this {esc(page_kind)}.</strong> Every table below ends with an Add link that opens a '
+    return (f'<p class="take" id="take-part"><strong>Add to this {esc(page_kind)}.</strong> Every table below that takes entries has an Add link that opens a '
             f'short form; submitting it opens a prefilled GitHub issue, which needs a free account (<a href="{SIGNUP}" rel="nofollow">sign up</a>). '
             f'<a href="{up}{GUIDE.PAGE}#take-part">What happens next, and other ways to take part</a>.</p>'
             '<noscript><p class="fine">With scripts turned off, each form still opens GitHub with this page and its table filled in; '
@@ -4233,7 +4243,8 @@ def render_compare(c, title):
     moved = sum(1 for r in rows if abs(r[1] - 0.5) > 0.005)
     o.append(f'<p class="lede">Every belief page leads with one number, its Score, which counts every reason from the moment it is posted '
              'and lets argument lower it from there, with evidence weighing more and no ceiling on how much more. The truth score, printed '
-             'in the panel the Score opens, counts a reason only once it has been argued, so an unargued reason is worth nothing; it has moved '
+             'in the panel the Score opens, counts a reason only once something stands behind it, an argument on its page or a source its '
+             'page names, so a reason with neither is worth nothing; it has moved '
              f'{moved} of these {len(rows)} beliefs off an even split, and it is what a page passes up to the pages that list it as a reason. '
              'This page lists the beliefs where the two part ways most, so the choice can be checked on real cases: where the Score looks '
              'right, volume of honest reasons is telling us something; where it looks wrong, it is being padded.</p>')
