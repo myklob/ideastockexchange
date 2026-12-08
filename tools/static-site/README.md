@@ -308,9 +308,16 @@ and answers beside a map of every list and reference page, and `help_line()` put
 every page. No paragraph that explains is held narrower than its column; a note shares its row with other notes
 instead. `test_views.py::TestAPageShowsFirstAndExplainsAtItsFoot` holds every list to this, and
 `test_render.py::TestThePagesSpeakPlainly` keeps "printed" out of the site's own words: a page shows a number,
-lists a claim or gives a total. On a belief, claim or work page the same rule puts the one paragraph on how to
-take part (`take_part()`) in the Contribute section at the foot, since every table already ends with its own Add
-link. The topic pages still carry a caption above each table, as `templates/topic-template.html` does.
+lists a claim or gives a total. On a belief, claim or work page the same rule puts the paragraph on how to take
+part, and the note on what a vote counts for, in the Contribute section at the foot (`take_part()`): every table
+already ends with its own Add link, and the thumbs on the heading line say what they are. The line under a heading
+holds facts about the page and nothing else. On a topic page each section's caption follows its table, with the link
+to the longer account right after it. A topic section is a heading and not a `<section>` element, so `blurbs_below`
+cannot move its caption; `explains()` in `render_topic` holds it until the next section opens. All that sits above a
+topic table is the topic's own typed line (what a positive position means, the assumption the two sides split on),
+the metrics box holds counts, and what the metrics mean is in notes beside What this page does, after the analysis.
+The files in `templates/` still write each caption under its heading, as they did before `blurbs_below`; the built
+pages move it.
 
 **Categories.** A cost or benefit is filed under one of twelve categories, or Other, by the words of the unit it is
 counted in (`views.RULES`, printed on the method page). Eight are the categories of `docs/automated-cba/SKILL.md`:

@@ -2844,6 +2844,11 @@ class TestPeopleCanTakePart(unittest.TestCase):
                               f'{key} has no {v} vote link on its heading line')
                 self.assertIn(f'class="vote {"up" if v == "agree" else "down"}"', h1, f'{key}: the {v} link is not a thumb')
             self.assertIn(RS.VOTE_NOTE, h, f'{key} does not say what a vote is')
+            # the thumbs say what they are; what a vote counts for is said once, in the Contribute section at the foot
+            said = h.find(RS.VOTE_NOTE)
+            self.assertNotIn(RS.VOTE_NOTE, re.search(r'<p class="meta">.*?</p>', h, re.S).group(0), f'{key} explains voting under its heading')
+            self.assertGreater(h.rfind('<span>Contribute</span>'), -1, f'{key} has no Contribute section')
+            self.assertGreater(said, h.rfind('<span>Contribute</span>'), f'{key} explains voting above its Contribute section')
             n = self.c.votes.get(key)
             self.assertEqual(thumbs(h1)[0], (n['agree'], n['disagree']) if n else (0, 0), f'{key}: the thumbs show the wrong counts')
             if not n: self.assertNotIn('who voted', h1, f'{key} links to votes it does not have')
@@ -3858,9 +3863,13 @@ class TestATopicPageCarriesEveryPartOfTheTopicTemplate(unittest.TestCase):
         self.assertIn('Rain is overrated for most crops', block)
         self.assertIn('Nothing here yet', block)
 
-    def test_the_core_split_closes_the_caption_and_is_absent_without_a_row(self):
+    def test_the_core_split_heads_the_stack_and_is_absent_without_a_row(self):
         import render_site as RS
         self.assertIn('Core split: Whether water or soil limits yield.', self.t)
+        # the split is the topic's own line, so it stays above the table; how to read the table goes below it
+        block = self.h[self.h.find('Assumption Stack Behind Each Position'):self.h.find('Core Values Conflict')]
+        self.assertLess(block.find('Core split:'), block.find('<table'), 'the core split is no longer above the stack')
+        self.assertGreater(block.find('Not a fourth axis'), block.find('</table>'), 'the stack is explained before it is shown')
         rows = self.c.topic_rows['t']
         self.c.topic_rows['t'] = [r for r in rows if r.get('category') != 'split']
         try: self.assertNotIn('Core split', _plain(RS.render_topic(self.c, 't', 'x')))
@@ -3916,11 +3925,66 @@ class TestATopicPageCarriesEveryPartOfTheTopicTemplate(unittest.TestCase):
     def test_what_this_page_does_follows_the_analysis(self):
         """Rule 1: any "what this is" text comes after the analysis, so the callout sits after Best Media and before
         Related Topics, not between the metrics and Direction."""
-        i = self.h.find('<div class="callout"><strong>What this page does.')
-        self.assertGreater(i, -1)
-        self.assertGreater(i, self.h.find('<h2 class="th">Best Media and Resources</h2>'))
+        m = re.search(r'<div\b[^>]*class="callout"[^>]*><strong>What this page does\.', self.h)
+        self.assertIsNotNone(m, 'the page no longer says what it does')
+        i = m.start()
+        media = re.search(r'<h2\b[^>]*>Best Media and Resources</h2>', self.h)
+        self.assertIsNotNone(media, 'the page has lost its Best Media heading')
+        self.assertGreater(i, media.start())
+        self.assertGreater(self.h.find('id="direction"'), -1)
         self.assertGreater(i, self.h.find('id="direction"'))
         self.assertLess(i, self.h.find('id="related"'))
+
+    def test_every_section_shows_its_table_before_it_explains_it(self):
+        """The owner's rule (December 2026): explanations go at the bottom, short, and link to the longer account. A
+        section is its heading, what it shows, then the caption saying how to read it, then the link to the longer
+        account where it has one. All that may sit above a table is the topic's own typed line: what a positive
+        position means, or the assumption the two sides split on."""
+        heads = list(re.finditer(r'<h2\b[^>]*>(.*?)</h2>', self.h, re.S))
+        self.assertGreaterEqual(len(heads), 12, 'the page has lost sections')
+        explained = 0
+        for m, nxt in zip(heads, heads[1:]):
+            name = _plain(m.group(1)).strip(); block = self.h[m.end():nxt.start()]
+            first = block.find('<table')
+            above = block[:first] if first > -1 else ''
+            above = re.sub(r'<p class="cap"><strong>(?:Positive means|Core split):</strong>.*?</p>', '', above, flags=re.S)
+            self.assertEqual(_plain(above).strip(), '', f'{name}: something is explained above the table')
+            caps = [c.start() for c in re.finditer(r'<p class="cap below">', block)]
+            if not caps: continue
+            explained += 1
+            shown = max(block.rfind('</table>'), block.rfind('Nothing here yet'))
+            self.assertGreater(shown, -1, f'{name}: a section explains a table it does not show')
+            self.assertGreater(min(caps), shown, f'{name}: the caption comes before what it explains')
+        self.assertGreaterEqual(explained, 9, 'the sections have lost their captions')
+        for see in re.finditer(r'<p class="see">', self.h):
+            self.assertRegex(self.h[:see.start()], r'<p class="cap below">(?:(?!</p>).)*</p>$', 'a link to the longer account does not follow its caption')
+
+    def test_the_metrics_box_holds_counts_and_what_they_mean_is_at_the_foot(self):
+        box = re.search(r'<div class="metrics">.*?</div>', self.h, re.S).group(0)
+        fine = re.search(r'<p class="fine">(.*?)</p>', box, re.S)
+        self.assertIsNotNone(fine, 'the metrics box no longer counts what is beneath the topic')
+        self.assertLessEqual(len(_plain(fine.group(1)).strip()), 80, 'the metrics box has grown an explanation')
+        self.assertIn('href="#about"', fine.group(1), 'the metrics box does not lead to what the metrics mean')
+        about = self.h.find('id="about"')
+        self.assertGreater(about, self.h.find('Best Media and Resources'), 'what the page does is said before the page has shown it')
+        after = _plain(self.h[about:self.h.find('id="related"')])
+        for words in ('Where the scores come from', 'Importance', 'What an author typed'): self.assertIn(words, after)
+
+    def test_a_subject_page_lists_what_is_filed_before_it_says_why_it_has_no_scale(self):
+        """A topic with beliefs and no axis is a subject nobody is for or against. The topic here has an axis, so it is
+        rendered once with the axis taken away."""
+        import render_site as RS
+        was = self.c.topics['t']['axis']
+        self.c.topics['t']['axis'] = ''
+        try: h = RS.render_topic(self.c, 't', 'x')
+        finally: self.c.topics['t']['axis'] = was
+        i = h.find('is a subject, not a position')
+        self.assertGreater(i, -1, 'a subject with no sides no longer says why it has no scale')
+        filed = re.search(r'<h2\b[^>]*>Beliefs filed beneath this topic</h2>', h)
+        self.assertIsNotNone(filed, 'the subject page has lost its list of beliefs')
+        self.assertGreater(h.find('</table>', filed.end()), -1, 'the subject page lists no belief')
+        self.assertGreater(i, h.find('</table>', filed.end()), 'the page explains itself before it lists what is filed')
+        self.assertLess(i, h.find('id="related"'))
 
     def test_a_belief_page_names_its_topics_dewey_class_only_when_typed(self):
         import render_site as RS

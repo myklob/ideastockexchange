@@ -328,13 +328,17 @@ then the list. What the list means comes after the last table, as short notes si
 is the side page, questions and answers beside a map of the site, and `help_line()` links both from the foot of every
 page. Never open a list or a reference table with a paragraph, and never hold explaining text narrower than its column:
 the blank right side the owner objected to was a 720px cap on `.lede`. On a belief, claim or work page the paragraph on
-how to take part (`take_part()`) sits in the Contribute section at the foot for the same reason. In the site's own words
-a page shows, lists or gives; it never "prints" (the Reason Outline's printout is the one exception). Logical validity is
-"the argument-based score" and verification "the test-based score", in those words, and neither is defined as the mirror
-of the other. `test_views.py::TestAPageShowsFirstAndExplainsAtItsFoot` and `test_render.py::TestThePagesSpeakPlainly`
-hold all of it. Two things are left as they were: the how-to documents `grouping.html` and `outline.html` open with a
-summary paragraph (full width), and topic pages carry a caption above each table because `templates/topic-template.html`
-does.
+how to take part and the note on what a vote counts for (`take_part()`) sit in the Contribute section at the foot for the
+same reason, and the line under the heading holds facts about the page only. On a topic page each section's caption
+follows its table, then the link to the longer account: a topic section is a heading and not a `<section>`, so
+`blurbs_below` cannot move it, and `explains()` in `render_topic` holds it until the next section opens. Only the topic's
+own typed line (Positive means, Core split) sits above a table, and what the metrics mean is in notes beside What this
+page does. In the site's own words a page shows, lists or gives; it never "prints" (the Reason Outline's printout is the
+one exception). Logical validity is "the argument-based score" and verification "the test-based score", in those words,
+and neither is defined as the mirror of the other. `test_views.py::TestAPageShowsFirstAndExplainsAtItsFoot`,
+`test_render.py::TestThePagesSpeakPlainly` and `TestATopicPageCarriesEveryPartOfTheTopicTemplate` hold all of it. Left as
+they were: the how-to documents `grouping.html` and `outline.html` open with a summary paragraph (full width), and the
+files in `templates/` still write each caption under its heading, which the built pages move.
 
 A cost or benefit is filed under a category by the words of its unit (`views.RULES`, printed on the method page), and
 a unit the list does not know is Other. Expected values are added only inside one unit. Do not "fix" a column of

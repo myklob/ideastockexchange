@@ -822,7 +822,6 @@ def render_belief(c, pid):
     who, when = getattr(c, 'proposer', {}).get(c.key[pid], (None, ''))
     if who and k == 'belief':
         meta.append(f'Proposed by <a href="../u/{user_slug(who)}.html">{esc(person_name(c, who))}</a>' + (f' on {esc(when)}' if when else ''))
-    meta.append(f'<span class="vnote">{VOTE_HOW} {VOTE_NOTE}</span>')
     # a subject nobody is for or against has no axis, so a position on it means nothing and is not printed
     if sp.get('positivity') is not None and (not tk or c.topic_has_sides(tk)):
         axis = f'<a href="../t/{c.topic_href(tk)}#direction">the topic axis</a>' if tk else 'the topic axis'
@@ -1305,6 +1304,7 @@ def render_belief(c, pid):
         o.append(H.section('Related Beliefs', f'The other beliefs filed under <a href="../t/{c.topic_href(tk)}">{esc(c.topics[tk]["name"])}</a>; this one is listed unlinked.', raw=True))
         o.append('<ol class="sibs">' + ''.join(f'<li>{H.a(b, c.standalone(b))} <span class="tn" title="Score">{pct(score_value(c, b))}</span></li>' for b in sibs) + f'<li class="u">{esc(c.standalone(pid))} (this page)</li></ol>')
         o.append(add_form(H.up, 'belief', topic=tk) + '</section>')
+    o.append(help_line(H.up))
     o.append(score_panel(H, c, pid))
     o.append(contribute_script(H.up))
     o.append(FOOT)
@@ -1434,7 +1434,7 @@ def cite(c, pid):
             'This build carries no revision, so the numbers above cannot be tied to a state of the argument '
             'and cannot be reproduced from one. Build from a checkout if you need to cite them.')
     return (f'<p class="cite"><span class="lab">Cite this page</span> {esc(ref)} '
-            f'<span class="u">{esc(note)}</span></p>') + help_line('../') + credit(c, '../')
+            f'<span class="u">{esc(note)}</span></p>') + credit(c, '../')
 
 
 def rank_note(c, pid):
@@ -1667,8 +1667,7 @@ def render_special(c, pid):
     for lab, key in (('Type', 'typ'), ('Direction', 'direction'), ('Listed as', 'rowkind'), ('Value', 'value')):
         if sp.get(key): fields.append(f'{lab}: {esc(sp[key])}')
     if is_page(sp.get('supports')): fields.append('Used on: ' + H.a(sp['supports']))
-    fields.append(f'<span class="vnote">{VOTE_HOW} {VOTE_NOTE}</span>')
-    o.append('<p class="meta">' + ' · '.join(fields) + '</p>')
+    if fields: o.append('<p class="meta">' + ' · '.join(fields) + '</p>')
     key = c.key[pid]
     # connected pages
     o.append('<section class="card"><table class="plain conn"><tbody>')
@@ -1771,7 +1770,8 @@ def render_special(c, pid):
     o.append(checks_section(H, c, pid))
     o.append(engine_table(H, c, pid))
     o.append(H.section('Contribute') + take_part(H.up, KINDNAME[k].lower() + ' page', key)
-             + f'<p class="cap">The thumbs up and down on the heading line take a vote. In the repository this page is <code>{esc(key)}</code> in the pages table, and what it lists is in the edges table.</p></section>')
+             + f'<p class="cap">In the repository this page is <code>{esc(key)}</code> in the pages table, and what it lists is in the edges table.</p></section>')
+    o.append(help_line(H.up))
     o.append(score_panel(H, c, pid))
     o.append(contribute_script(H.up))
     o.append(FOOT)
@@ -1839,8 +1839,7 @@ def render_media(c, pid):
     o.append(f'<p class="kind">{esc(typ)}</p><h1>{esc(c.standalone(pid))} {vote_links(c, pid, detail=True)}</h1>')
     meta = [esc(typ)]
     if sp.get('where'): meta.append('Where to find it: ' + esc(sp['where']))
-    meta.append(f'<span class="vnote">{VOTE_HOW} {VOTE_NOTE}</span>')
-    o.append('<p class="meta">' + ' · '.join(meta) + '</p>')
+    if meta: o.append('<p class="meta">' + ' · '.join(meta) + '</p>')
     # ---- beliefs this work carries
     cites = work_cites(c, pid)
     o.append(H.section('Beliefs This Work Carries', 'Each is a belief page that cites this work, and which way the work bears on it. Centrality is how much of the work rides on that belief: '
@@ -1997,8 +1996,9 @@ def render_media(c, pid):
     if bl: o.append(H.section('Bottom Line') + f'<p>{esc(bl)}</p><p class="cap">Typed by the author after the tables above, not computed from them.</p></section>')
     o.append(engine_table(H, c, pid))
     o.append(H.section('Contribute') + take_part(H.up, 'work page', key)
-             + '<p class="cap">The Add links take a reason either way, a finding, a yardstick, a prediction or who gains; the thumbs up and down on the heading line take a vote. '
+             + '<p class="cap">The Add links take a reason either way, a finding, a yardstick, a prediction or who gains. '
              f'A belief this work bears on is added from that belief&apos;s page, under Media Resources. In the repository this page is <code>{esc(key)}</code> in the pages table, and what it lists is in the edges table.</p></section>')
+    o.append(help_line(H.up))
     o.append(contribute_script(H.up))
     o.append(FOOT)
     return ''.join(o)
@@ -2205,7 +2205,7 @@ REPO = 'https://github.com/myklob/ideastockexchange'
 NEW_ISSUE = REPO + '/issues/new'
 SIGNUP = 'https://github.com/signup'
 VOTE_NOTE = 'Votes are shown as what people think, next to what the analysis says, and never move a score.'
-VOTE_HOW = 'Thumbs up to agree, thumbs down to disagree; each opens a filled-in vote on GitHub.'
+VOTE_HOW = 'The thumbs on the heading line take a vote, up to agree and down to disagree, and each opens a filled-in vote on GitHub.'
 GIT_NOTE = 'If you would rather use git, everything here is stored in the <a href="%s">repository</a>' % REPO
 NEXT_NOTE = ('What happens next: a check runs for a claim already saying the same thing, then your submission either counts '
              'as your vote for that claim or opens a pull request with your post for the maintainer to merge.')
@@ -2501,6 +2501,7 @@ def take_part(up, page_kind='page', key=None):
             f'GitHub issue; you need a free account (<a href="{SIGNUP}" rel="nofollow">sign up</a>). To question one of the beliefs listed here '
             f'({ARGUE_TIP[0].lower() + ARGUE_TIP[1:]}), use the <em>argue about this belief</em> link under it; <a href="{up}vocab.html">every kind of post</a> is listed with what it can move. {NEXT_NOTE} '
             f'{GIT_NOTE}. Without an account, the Copy as text button in any form puts your submission on the clipboard so you can send it another way.</p>'
+            f'<p class="cap"><strong>Vote.</strong> {VOTE_HOW} {VOTE_NOTE}</p>'
             '<noscript><p class="fine">With scripts turned off, each form still opens GitHub with this page and its table filled in; '
             'the check for a claim already on the site and the Copy as text button need scripts.</p></noscript>'
             + (outline_link(key, up) if key else ''))
@@ -2714,12 +2715,19 @@ def render_topic(c, tkey, title):
              + (f'<strong>Scope:</strong> {esc(t["scope"])}' if t.get('scope') else '')
              + (f'<br><strong>Dewey:</strong> {esc(dewey(t))}' if dewey(t) else '') + '</p>')
     kids = c.topic_children(tkey)
+    # A section here is a heading and what follows it, not a <section> element, so blurbs_below cannot move its
+    # caption. The caption is held while the section shows its table and goes out when the next section opens.
+    held = []
+    def closes(): o.extend(held); held.clear()
+    def opens(h2): closes(); o.append(h2)
+    def explains(words): held.append(f'<p class="cap below">{words}</p>')
     def see(what):
+        """The longer account of a section, linked after its caption at the section's foot."""
         label, target = SEE[what]
-        return f'<p class="see">See: <a href="{H.up}{target}">{label}</a></p>'
+        held.append(f'<p class="see">See: <a href="{H.up}{target}">{label}</a></p>')
     # the Sub-topics table is a directory page's; an axis page lists its children in Related Topics at the foot
     if kids and not (c.topic_has_content(tkey) and c.topic_has_sides(tkey)):
-        o.append('<h2 class="th">Sub-topics</h2>')
+        opens('<h2 class="th">Sub-topics</h2>')
         o.append('<table class="tpl"><thead><tr><th style="width:40%">Topic</th><th style="width:15%">Beliefs beneath</th><th style="width:45%">What it covers</th></tr></thead><tbody>')
         for k in kids:
             n = len(c.topic_beliefs_deep(k))
@@ -2734,8 +2742,8 @@ def render_topic(c, tkey, title):
         for d in section_rows('topic_media'):
             if is_page_key(c, d.get('claim')): works.setdefault(c.tabs[d['claim']], {'sides': [], 'typed': {}})['typed'] = _extra(d)
         if if_any and not works: return
-        o.append('<h2 class="th">Best Media and Resources</h2>')
-        o.append('<p class="cap">Every work cited on a belief page in this topic, sorted by how much it moved those pages. Quality and impact are argued on the work\'s own page.</p>')
+        opens('<h2 class="th">Best Media and Resources</h2>')
+        explains('Every work cited on a belief page in this topic, sorted by how much it moved those pages. Quality and impact are argued on the work\'s own page.')
         if works:
             o.append('<table class="tpl ranked"><thead><tr><th style="width:28%">Title</th><th style="width:12%">Medium</th><th style="width:12%">Bias/Tone</th><th style="width:10%">Positivity</th><th style="width:10%">Claim Strength</th><th style="width:10%">Quality</th><th style="width:18%">Key Insight</th></tr></thead><tbody>')
             for mp in sorted(works, key=lambda m: -((c.stats(m).get('impact') or 0))):
@@ -2745,12 +2753,12 @@ def render_topic(c, tkey, title):
                          f'<td class="num">{esc(x.get("positivity", ""))}</td><td class="num">{esc(x.get("strength", ""))}</td><td class="num">{f2(c.truth(mp))}</td><td class="u">{insight}</td></tr>')
             o.append('</tbody></table>')
         else: o.append(NOTHING_YET)
-        o.append(see('media'))
+        see('media')
 
     def related_section(sides):
-        o.append('<h2 id="related" class="th">Related Topics</h2>')
+        opens('<h2 id="related" class="th">Related Topics</h2>')
         if sides:
-            o.append('<p class="cap">The <strong>Children</strong> column is where full subcategories from Continuum 3 go once they outgrow a single line and earn their own page.</p>')
+            explains('The <strong>Children</strong> column is where full subcategories from Continuum 3 go once they outgrow a single line and earn their own page.')
         # A related topic with a page is linked; one named in a row but without a page yet is plain text, which is
         # Rule 5: no link to a page that does not exist.
         sibs = [k for k, x in c.topics.items() if k != tkey and (x.get('parent') or '') == (t.get('parent') or '') and (t.get('parent') or '')]
@@ -2772,12 +2780,8 @@ def render_topic(c, tkey, title):
         # or against (History, Music) has no Oppose-to-Support scale to place beliefs on. Either way what a reader
         # needs is where the beliefs are, and how to file one; the beliefs and sub-topics take the sides.
         deep = c.topic_beliefs_deep(tkey)
-        if has_content:
-            o.append(f'<p class="cap">{esc(t["name"])} is a subject, not a position: nobody is simply for or against it, so this page '
-                     'lists what is filed here rather than placing it on a scale from oppose to support. Each belief below takes '
-                     'its own side, and so does any sub-topic that has two.</p>')
         if deep:
-            o.append('<h2 class="th">Beliefs filed beneath this topic</h2>')
+            opens('<h2 class="th">Beliefs filed beneath this topic</h2>')
             under = any(c.topic_of(b) != tkey for b in deep)
             o.append('<table class="tpl ranked"><thead><tr>' + ('<th style="width:12%">Under</th>' if under else '')
                      + f'<th style="width:{70 if under else 82}%">Belief</th><th style="width:9%">Truth</th><th style="width:9%">Belief score</th></tr></thead><tbody>')
@@ -2788,9 +2792,15 @@ def render_topic(c, tkey, title):
             o.append('</tbody></table>')
         else:
             o.append('<p class="cap">No belief is filed here yet' + (', or under anything beneath it' if kids else '') + '.</p>')
-        if has_content: media_section(deep, if_any=True)
+        if has_content:
+            media_section(deep, if_any=True)
+            # why the page has no scale, after what it lists, where the full layout says what the page does
+            closes()
+            o.append(f'<div class="callout">{esc(t["name"])} is a subject, not a position: nobody is simply for or against it, so this page '
+                     'lists what is filed here rather than placing it on a scale from oppose to support. Each belief listed here takes '
+                     'its own side, and so does any sub-topic that has two.</div>')
         related_section(False)
-        o.append('<h2 class="th">Contribute</h2>')
+        opens('<h2 class="th">Contribute</h2>')
         if not has_content:
             o.append('<p class="cap">Once a belief is filed here, this page takes the full topic layout: where each belief sits, what it assumes, what the two sides value, and the evidence beneath it all.</p>')
         o.append(outline_link(tkey, H.up))
@@ -2817,16 +2827,14 @@ def render_topic(c, tkey, title):
              f'<a href="../lists.html#topics">Controversy</a>: <strong>{contro}</strong> of beliefs with scored weight on both sides '
              f'({len(both)} of {len(beliefs)} have reasons listed on both sides) | '
              f'<a href="../method.html#importance">Importance</a>: {imp}</p>'
-             f'<p class="fine">{len(beliefs)} beliefs and {len(pages) - len(beliefs)} pages beneath them. Every score on this page is read from one '
-             'of those pages. Importance is the highest importance among the beliefs here, each the validity of the most valid interest it '
-             'lists, and it is grey while nothing behind it is argued. What an author typed is labelled where it appears: where a belief sits under Direction and Claim Strength '
-             '(which way it points and how strongly it is worded, not how well it holds up), and the four labels on each criterion.</p></div>')
+             f'<p class="fine">{len(beliefs):,} belief{"" if len(beliefs) == 1 else "s"} and {len(pages) - len(beliefs):,} pages beneath '
+             f'{"it" if len(beliefs) == 1 else "them"}. <a href="#about">About this page &darr;</a></p></div>')
 
     # ---- continuum 1: direction
-    o.append('<h2 id="direction" class="th">Continuum 1: Direction (Oppose &harr; Support)</h2>')
-    o.append('<p class="cap">Which way the belief runs, from total opposition (-100%) to total support (+100%). The <strong>Belief Score</strong> '
+    opens('<h2 id="direction" class="th">Continuum 1: Direction (Oppose &harr; Support)</h2>')
+    explains('Which way the belief runs, from total opposition (-100%) to total support (+100%). The <strong>Belief Score</strong> '
              'column is a separate thing: how well the belief holds up once its arguments are scored, not which way it points. A claim can '
-             'sit at +100% and still score badly.</p>')
+             'sit at +100% and still score badly.')
     if (t.get('axis') or '').strip():
         o.append(f'<p class="cap"><strong>Positive means:</strong> {esc(t["axis"].strip())}</p>')
     o.append('<table class="tpl"><thead><tr><th style="width:12%">Position</th><th style="width:45%">Core Belief / Claim</th><th style="width:23%">Top Underlying Argument</th><th style="width:12%">Media</th><th style="width:8%">Belief Score</th></tr></thead><tbody>')
@@ -2868,12 +2876,12 @@ def render_topic(c, tkey, title):
                  f'<td class="u">{"<br>".join(strongest_reason(H, c, b) for b in unlabelled)}</td>'
                  f'<td class="u">{top_media(unlabelled)}</td>'
                  f'<td class="num">{"<br>".join(sf(c.stats(b)["belief"]) for b in unlabelled)}</td></tr>')
-    o.append('</tbody></table>' + see('direction') + add_form(H.up, 'direction', 'agree', tkey))
+    o.append('</tbody></table>' + add_form(H.up, 'direction', 'agree', tkey)); see('direction')
 
     # ---- continuum 2: claim strength
-    o.append('<h2 id="claim-strength" class="th">Continuum 2: Claim Strength, How Absolute the Claim Is (Modest &harr; Total)</h2>')
-    o.append('<p class="cap">How absolute the claim is, from a hedged "sometimes" to a flat "always," independent of which way it runs and of '
-             'whether it is true. Two beliefs match on this axis when they are equally bold.</p>')
+    opens('<h2 id="claim-strength" class="th">Continuum 2: Claim Strength, How Absolute the Claim Is (Modest &harr; Total)</h2>')
+    explains('How absolute the claim is, from a hedged "sometimes" to a flat "always," independent of which way it runs and of '
+             'whether it is true. Two beliefs match on this axis when they are equally bold.')
     o.append('<table class="tpl"><thead><tr><th style="width:16%">Claim Strength</th><th style="width:32%">Pro Belief at This Strength</th><th style="width:32%">Anti Belief at This Strength</th><th style="width:20%">Scope &amp; Telltale Words</th></tr></thead><tbody>')
     for band, pc, sub, words in STRENGTH_ROWS:
         pro = [cell(d) for d in section_rows('strength', band, 'agree')] + [belief_cell(b) for b in beliefs if (c.specs[b].get('strength') or '') == band and leans(b) == 'pro']
@@ -2886,10 +2894,10 @@ def render_topic(c, tkey, title):
     o.append(add_form(H.up, 'strength', 'agree', tkey))
 
     # ---- continuum 3: general to specific
-    o.append('<h2 id="specificity" class="th">Continuum 3: General to Specific, with Branching Subcategories (General &harr; Specific)</h2>')
-    o.append('<p class="cap">The same topic holds claims at every altitude, from a sweeping worldview down to one line-item policy. A general belief '
+    opens('<h2 id="specificity" class="th">Continuum 3: General to Specific, with Branching Subcategories (General &harr; Specific)</h2>')
+    explains('The same topic holds claims at every altitude, from a sweeping worldview down to one line-item policy. A general belief '
              '<strong>branches</strong> into subcategories, and each subcategory holds the specific beliefs beneath it. A worldview and the '
-             'policy it implies sit on different rungs, so a reader can see which is which; nothing here merges them.</p>')
+             'policy it implies sit on different rungs, so a reader can see which is which; nothing here merges them.')
     o.append('<table class="tpl"><thead><tr><th style="width:24%">Rung / Branch</th><th style="width:38%">Pro-Topic Belief</th><th style="width:38%">Anti-Topic Belief</th></tr></thead><tbody>')
     rung_rows = section_rows('rung')
     def two(lst_pro, lst_con):
@@ -2925,14 +2933,14 @@ def render_topic(c, tkey, title):
             kids = [b for b in beliefs if bparent[b] == r]
             for k in kids:
                 o.append(f'<tr><td>&nbsp;&nbsp;&nbsp;&#9492;&#9472; <em>Specific</em></td>{two(*sides([k]))}</tr>')
-    o.append('</tbody></table>' + see('rung') + add_form(H.up, 'rung', 'agree', tkey))
+    o.append('</tbody></table>' + add_form(H.up, 'rung', 'agree', tkey)); see('rung')
 
     # ---- assumption stack
-    o.append('<h2 class="th">Assumption Stack Behind Each Position</h2>')
+    opens('<h2 class="th">Assumption Stack Behind Each Position</h2>')
     split = '; '.join(esc(d['text']) for d in section_rows('stack', 'split') if d.get('text'))
-    o.append('<p class="cap">Not a fourth axis. Continuum 3 sorts beliefs by altitude; this takes each stance and lists the assumptions a person must '
-             'accept to hold it, which is how a fight at the bottom gets traced to its real root higher up.'
-             + (f' <strong>Core split:</strong> {split}' if split else '') + '</p>')
+    if split: o.append(f'<p class="cap"><strong>Core split:</strong> {split}</p>')
+    explains('Not a fourth axis. Continuum 3 sorts beliefs by altitude; this takes each stance and lists the assumptions a person must '
+             'accept to hold it, which is how a fight at the bottom gets traced to its real root higher up.')
     lb = [(b, d) for b in beliefs for d in c.specs[b].get('components', []) if str(d.get('lb', '')).upper() == 'Y']
     stack_rows = []
     for key, rng, label, colour, fields, labels in STACK_BANDS:
@@ -2959,8 +2967,8 @@ def render_topic(c, tkey, title):
     o.append(add_form(H.up, 'stack', 'agree', tkey))
 
     # ---- core values conflict
-    o.append('<h2 class="th">Core Values Conflict</h2>')
-    o.append('<p class="cap">Advertised values each side claims, and the motivation critics attribute.</p>')
+    opens('<h2 class="th">Core Values Conflict</h2>')
+    explains('Advertised values each side claims, and the motivation critics attribute.')
     vcells = []
     for side in ('agree', 'disagree'):
         typed = section_rows('topic_values', side=side)
@@ -2979,10 +2987,10 @@ def render_topic(c, tkey, title):
     o.append(add_form(H.up, 'topic_values', 'agree', tkey))
 
     # ---- engagement landscape
-    o.append('<h2 id="engagement" class="th">The Engagement Landscape (Passive &harr; Active)</h2>')
-    o.append('<p class="cap"><strong>A map of who will act, not a matching axis.</strong> It measures how far a person will go to act on a belief, which is '
+    opens('<h2 id="engagement" class="th">The Engagement Landscape (Passive &harr; Active)</h2>')
+    explains('<strong>A map of who will act, not a matching axis.</strong> It measures how far a person will go to act on a belief, which is '
              'a fact about the person, not the belief, so it never feeds the three-part address above. A casual supporter and someone willing to go '
-             'to prison hold the same belief.</p>')
+             'to prison hold the same belief.')
     engaged = bool(section_rows('engagement'))
     if engaged: o.append('<table class="tpl"><thead><tr><th style="width:18%">Engagement Level</th><th style="width:27%">Pro-Topic: What It Looks Like</th><th style="width:27%">Anti-Topic: What It Looks Like</th><th style="width:14%">Pro Example</th><th style="width:14%">Anti Example</th></tr></thead><tbody>')
     else: o.append(NOTHING_YET)
@@ -2994,10 +3002,10 @@ def render_topic(c, tkey, title):
     o.append(('</tbody></table>' if engaged else '') + add_form(H.up, 'engagement', 'agree', tkey))
 
     # ---- common ground and compromise
-    o.append('<h2 class="th">Common Ground and Compromise</h2>')
-    o.append('<p class="cap">What both sides want, where they differ on values that no evidence settles, and the compromises people have '
+    opens('<h2 class="th">Common Ground and Compromise</h2>')
+    explains('What both sides want, where they differ on values that no evidence settles, and the compromises people have '
              'proposed. A compromise here is typed by its author; nothing on this site yet tests which disagreements a small change in '
-             'likelihood would flip.</p>')
+             'likelihood would flip.')
     shared = [cell(d) for d in section_rows('common', 'shared')] + [H.rowtext(d) for b in beliefs for d in c.specs[b].get('shared', [])]
     conflict = [cell(d) for d in section_rows('common', 'conflict')] + [esc(what) for b in beliefs for what, x in (c.specs[b].get('disputes') or {}).items() if (x.get('what') or '').lower().startswith('values') or what.lower() == 'values']
     comp = [cell(d) for d in section_rows('common', 'compromise')] + [H.rowtext(d) for b in beliefs for d in c.specs[b].get('compromise', [])]
@@ -3013,9 +3021,9 @@ def render_topic(c, tkey, title):
     o.append(add_form(H.up, 'common', 'agree', tkey))
 
     # ---- the evidence ledger, across the topic
-    o.append('<h2 class="th">The Evidence Ledger</h2>')
-    o.append('<p class="cap">A highlight reel of the highest-impact evidence appearing anywhere under this topic, each side sorted by score, highest '
-             'first. Evidence formally attaches to specific beliefs and is scored on its own page; this is the cross-topic view.</p>')
+    opens('<h2 class="th">The Evidence Ledger</h2>')
+    explains('A highlight reel of the highest-impact evidence appearing anywhere under this topic, each side sorted by score, highest '
+             'first. Evidence formally attaches to specific beliefs and is scored on its own page; this is the cross-topic view.')
     ef.sort(key=lambda x: -x[1]['score']); ea.sort(key=lambda x: x[1]['score'])
     def ev_cell(pair):
         if not pair: return '<td></td><td></td>'
@@ -3028,14 +3036,14 @@ def render_topic(c, tkey, title):
             o.append('<tr>' + ev_cell(ef[i] if i < len(ef) else None) + ev_cell(ea[i] if i < len(ea) else None) + '</tr>')
         o.append('</tbody></table>')
     else: o.append(NOTHING_YET)
-    o.append(see('evidence'))
+    see('evidence')
 
     # ---- objective criteria
-    o.append('<h2 class="th">Best Objective Criteria for This Topic</h2>')
-    o.append('<p class="cap">Agree on the yardstick before measuring. Each proposed criterion is a belief with its own page, and its Criteria Score is that page\'s truth. '
+    opens('<h2 class="th">Best Objective Criteria for This Topic</h2>')
+    explains('Agree on the yardstick before measuring. Each proposed criterion is a belief with its own page, and its Criteria Score is that page\'s truth. '
              'It is also labelled by the author on four dimensions (typed, not scored; nothing reads them): '
              '<strong>Validity</strong> (does it capture what we claim?), <strong>Reliability</strong> (do different observers get the same reading?), '
-             '<strong>Linkage</strong> (how directly it connects to the claim), and <strong>Importance</strong>.</p>')
+             '<strong>Linkage</strong> (how directly it connects to the claim), and <strong>Importance</strong>.')
     crit = section_rows('criteria')
     crit.sort(key=lambda d: -(c.truth(c.tabs[d['claim']]) if is_page_key(c, d.get('claim')) else -1))
     if crit: o.append('<table class="tpl ranked"><thead><tr><th style="width:28%">Proposed Criterion</th><th style="width:12%">Criteria Score</th><th style="width:15%">Validity</th><th style="width:15%">Reliability</th><th style="width:15%">Linkage</th><th style="width:15%">Importance</th></tr></thead><tbody>')
@@ -3053,19 +3061,26 @@ def render_topic(c, tkey, title):
     media_section(beliefs)
 
     # ---- what this page does: after the analysis, as Rule 1 puts any "what this is" text
-    o.append('<div class="callout"><strong>What this page does.</strong> It gives every belief about this topic one fixed address, '
+    closes()
+    o.append('<div class="callout" id="about"><strong>What this page does.</strong> It gives every belief about this topic one fixed address, '
              'so the thousand ways of saying the same thing collapse into a single entry. Then the real reasons to agree or disagree '
              'can be counted and weighed by evidence instead of by how often they get repeated. The address has three parts, one '
              'per table above: <a href="#direction">Direction</a> (which way it runs), <a href="#claim-strength">Claim Strength</a> '
              '(how absolute), and <a href="#specificity">Specificity</a> (where it sits on the general-to-specific tree). The address '
              'places a claim; it merges nothing by itself. Two claims worded nearly alike are flagged as a <a href="../grouping.html">possible '
              'duplicate</a> for someone to argue, and only an argued uniqueness or equivalence page changes how they count.</div>')
+    o.append(notes([
+        ('Where the scores come from', 'Every score on this page is read from a belief filed under this topic, or from a page beneath one.'),
+        ('Importance', 'The highest importance among the beliefs here, each the validity of the most valid interest it lists. It is grey while '
+                       'nothing behind it is argued. <a href="../method.html#importance">How it is worked out</a>.'),
+        ('What an author typed', 'It is labelled where it appears: where a belief sits under Direction and Claim Strength (which way it points '
+                                 'and how strongly it is worded, not how well it holds up), and the four labels on each criterion.')]))
 
     # ---- related topics
     related_section(True)
 
     # ---- contribute
-    o.append('<h2 class="th">Contribute</h2>')
+    opens('<h2 class="th">Contribute</h2>')
     o.append(f'<p class="cap">Every table above that takes entries has an Add link under it that opens a form and adds yours to that table; the Evidence Ledger and Best Media are read from the belief pages beneath this topic, so a finding or a work is added on the belief page it bears on. Submitting opens a prefilled GitHub issue; you need a free account (<a href="{SIGNUP}" rel="nofollow">sign up</a>). {NEXT_NOTE}</p>')
     o.append(outline_link(tkey, H.up))
     o.append(add_form(H.up, 'belief', topic=tkey))
@@ -3475,7 +3490,9 @@ def notes(items):
     and nothing is left blank beside one. Each item is (heading, html), or (heading, html, id) when a column heading
     links to it. Three to a line where four would leave one alone on the last line."""
     three = ' c3' if (len(items) % 3 == 0 or len(items) == 5) else ''
-    def one(h, b, i=''): return f'<div class="note"{" id=%s%s%s" % (chr(34), i, chr(34)) if i else ""}><h3>{esc(h)}</h3><p>{b}</p></div>'
+    def one(h, b, i=''):
+        at = f' id="{i}"' if i else ''
+        return f'<div class="note"{at}><h3>{esc(h)}</h3><p>{b}</p></div>'
     return f'<div class="notes{three}">' + ''.join(one(*x) for x in items) + '</div>'
 
 def goes(links):
@@ -5019,7 +5036,7 @@ textarea.share{display:block;width:100%;max-width:100%;box-sizing:border-box;fon
 .how[popover]:popover-open .x{display:block;position:absolute;top:8px;right:8px;padding:2px 8px;border:0;background:none;color:var(--mute);font:400 22px/1 var(--sans);cursor:pointer}
 .how[popover]:popover-open .x:hover{color:var(--ink)}
 }
-.yards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin:6px 0 12px}.yard{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px 14px;min-width:0}.yard h3{background:var(--head);margin:0 0 4px}.yard h3 a{border:none}.yard .cap{margin:0 0 6px}
+.yards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin:6px 0 12px}.yard{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px 14px;min-width:0}.yard h3{background:var(--head);margin:0 0 4px}.yard h3 a{border:none}.yard .cap{margin:0 0 6px}.cap.below{margin:8px 0 0}.cap.below+.see{text-align:left;margin:2px 0 0}
 .take{font-size:13.5px;color:var(--ink2);border-left:3px solid var(--navy);padding:6px 10px;margin:10px 0}
 .votes .vl{color:var(--mute);font-weight:400}td .votes+.votes{margin-top:2px}.add button.copy{background:var(--paper);color:var(--navy);margin-left:6px}
 .votes{display:inline-block;vertical-align:middle;margin-left:.3em;font:500 .5em/1 var(--sans);white-space:normal}
@@ -5028,7 +5045,7 @@ textarea.share{display:block;width:100%;max-width:100%;box-sizing:border-box;fon
 .votes .vote.down::before{transform:rotate(180deg)}
 .votes .vote.up:hover{color:var(--agree-ink);border-color:var(--agree-ink);background:var(--agree)}.votes .vote.down:hover{color:var(--dis-ink);border-color:var(--dis-ink);background:var(--dis)}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.votes .vn{color:var(--mute);font-weight:400;white-space:nowrap}.vnote{color:var(--mute)}
+.votes .vn{color:var(--mute);font-weight:400;white-space:nowrap}
 td .votes{display:block;margin:4px 0 0;font-size:11px}td .votes .vn{white-space:normal}
 td a.argue{display:block;margin:2px 0 0;font:500 11px/1.3 var(--sans);color:var(--mute)}table.vocab code{font-size:11px;color:var(--mute)}ul.cq{margin:4px 0 0;padding-left:1.2em;font-size:13px}pre.brief{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:var(--paper);border:1px solid var(--line);padding:10px}pre.outline{white-space:pre;overflow-x:auto;font-size:13px;line-height:1.45;background:var(--paper);border:1px solid var(--line);padding:10px;margin:10px 0}ol.steps{font-size:13.5px;color:var(--ink2);padding-left:1.4em}ol.steps li{margin:3px 0}.outline-link{margin:4px 0 10px}
 @media print{.add,.addlink,.votes,a.argue,.acts,.how{display:none}}

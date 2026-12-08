@@ -455,6 +455,7 @@ class TestAPageShowsFirstAndExplainsAtItsFoot(Site):
             h = self.page(name); up = '../' if '/' in name else ''
             for part in ('faq', 'map'):
                 self.assertIn(f'href="{up}about.html#{part}"', h, f'{name} does not lead to the {part} on the page about the site')
+            self.assertGreater(h.rfind(f'href="{up}about.html#faq"'), h.rfind('<h2'), f'{name}: the way to the questions is not at the end of the page')
         about = self.page('about.html')
         faq = re.search(r'<section id="faq">.*?</section>', about, re.S); where = re.search(r'<section id="map"[^>]*>.*?</section>', about, re.S)
         self.assertIsNotNone(faq, 'the page about the site has no questions and answers')
