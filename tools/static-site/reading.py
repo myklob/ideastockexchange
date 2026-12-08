@@ -87,12 +87,12 @@ def sections(min_voters=3):
             'and studies, put the strongest first by their Score, and costs and benefits rank by Expected value, with any '
             'nobody has priced last. Similar Beliefs puts the wording argued most equivalent first, and Ways of Saying the '
             'Same Thing the shortest wording first. The other short tables, Objective Criteria and Logical Anatomy among '
-            'them, list what they hold in the order it was added, even where they print a Score or a truth beside each '
+            'them, list what they hold in the order it was added, even where they show a Score or a truth beside each '
             'entry.',
             'A table of more than five shows its top five and folds the rest under a Show all box, except Not filled in '
             'yet and the Scoring Engine, which always show everything. A factor with no page of its own reads, in grey, '
             'the labelled starting value it is scored at (a finding&rsquo;s Strength has no page either, but '
-            'it is worked out from the kind of source the finding names, and prints in black once it names one); one '
+            'it is worked out from the kind of source the finding names, and reads in black once it names one); one '
             'whose page exists but has nothing argued on it reads where '
             'that page starts, as a link. A cell nobody has typed stays blank or says what is missing (not yet read, '
             'unpriced, none stated).',
@@ -112,7 +112,7 @@ def sections(min_voters=3):
             'are shown as what people think, next to what the analysis says, and never move a score. However many people '
             'like a claim, its Score moves only with what is filed for and against it and with the source the page '
             'itself rests on. Once '
-            f'{WORDS[min_voters] if min_voters < len(WORDS) else min_voters} people have voted, the heading line also prints '
+            f'{WORDS[min_voters] if min_voters < len(WORDS) else min_voters} people have voted, the heading line also gives '
             'the share that agrees beside the truth score, with the gap between them: a wide gap says where people need '
             'more time with the argument.',
             'The line under the heading files the page: its topic, the topic&rsquo;s Dewey class where one is typed, and '
@@ -129,30 +129,10 @@ def sections(min_voters=3):
             'where an author has typed them, and one specific slot a reader who disagrees could fill in five minutes. It '
             'explains nothing about the topic, on purpose; the reasons do that.',
         ], ('counting every reason', 'method.html#tally')),
-        ('take-part', 'Taking part', [
-            'Every table that takes entries has an Add link under it, or under the pair of tables it sits in, that opens '
-            'a short form; a few take none, among them What Would Change the Answer and the Scoring Engine, which the site '
-            'works out for itself. Submitting a form opens a prefilled GitHub issue; you '
-            'need a free account (<a href="https://github.com/signup" rel="nofollow">sign up</a>). As you type, claims '
-            'already on the site that say the same thing are shown, and a duplicate becomes a vote for the one already here.',
-            'To question a reason, finding, prediction or work that has a page of its own (whether it bears on this claim, '
-            'how much it matters here, whether it repeats another, or a mistake in its reasoning), use the <em>argue about '
-            'this belief</em> link under it; <a href="vocab.html">every kind of post</a> is listed with what it can move.',
-            'What happens next: a check runs for a claim already saying the same thing, then your submission either counts '
-            'as your vote for that claim or opens a pull request with your post for the maintainer to merge.',
-            'If you would rather use git, everything here is stored in the '
-            '<a href="https://github.com/myklob/ideastockexchange">repository</a>. Without an account, the Copy as text '
-            'button in any form puts your submission on the clipboard so you can send it another way. With scripts turned '
-            'off, each form still opens GitHub with the page and its table filled in; the check for a claim already on the '
-            'site and the Copy as text button need scripts.',
-            'Every page can also be copied as a Reason Outline, plain text that prints everything listed on it: copy it, add your own lines '
-            'under the ones they are about, and post it back with the outline form '
-            '(<a href="outline.html">how to write one</a>).',
-        ], None),
         ('reasons', 'Argument Trees', [
             'Reasons to agree sit on the left and reasons to disagree on the right (one above the other on a narrow '
             'screen), each side heaviest first. Each reason is a claim, linked from its words to its own page where it '
-            'has one; a reason typed without a page of its own is printed unlinked, reads the grey starting values and has '
+            'has one; a reason typed without a page of its own is shown unlinked, reads the grey starting values and has '
             'no thumbs under it.',
             'The line under each reason holds the four numbers it weighs by, in the order they multiply: Truth, Linkage, '
             'Importance and Uniqueness, shortened to T, L, I and U where two tables share the screen (point at a letter, or '
@@ -186,7 +166,7 @@ def sections(min_voters=3):
             'On a page that sits exactly on 0.50, Move is how far one input can move the page, and the gap between Move '
             'and If settled is the value of doing the work behind it. On a page off 0.50, both include the distance the '
             'page already sits from the line, so what an input moves there is the gap between If false and If true. A '
-            'truth score printed as 0.50 can sit just above or below the line; such a page reads for or against, and its '
+            'truth score shown as 0.50 can sit just above or below the line; such a page reads for or against, and its '
             'inputs take the phrases for a page off 0.50.',
             'This is one input at a time and finds single points of failure; it does not test several inputs moving '
             'together, which is how correlated assumptions actually fail. The Not shown line counts the inputs ranked '
@@ -198,7 +178,7 @@ def sections(min_voters=3):
             'Findings that can fail empirically, supporting on the left and weakening on the right, each side heaviest '
             'first. Each has its own page where its accuracy is argued; its source, where one is typed, is shown under it.',
             'Bears on says which claim the finding is filed under: this belief, or one of its reasons, in which case it '
-            'counts on that reason&rsquo;s page and reaches this one through that reason&rsquo;s truth. Rests on, printed '
+            'counts on that reason&rsquo;s page and reaches this one through that reason&rsquo;s truth. Rests on, shown '
             'where the kind of source or more than one replication is recorded, names them; both are typed by the '
             'author.',
             '&ldquo;Starts at&rdquo; is where a finding&rsquo;s page begins before anyone argues with it, set by what kind '
@@ -219,7 +199,7 @@ def sections(min_voters=3):
         ('criteria', 'Objective Criteria', [
             'Pick the yardstick before you look at the reading. Each criterion is itself a claim with its own page, and a '
             'good one is one where supporters and opponents predict different readings; a criterion both sides expect to '
-            'come out the same way tests nothing. How it is measured, and the reading each side predicts, are printed under '
+            'come out the same way tests nothing. How it is measured, and the reading each side predicts, are given under '
             'it.',
             'Validity: does it measure what is claimed? Reliability: would two observers get the same reading? Linkage: how '
             'directly does the reading bear on this belief? Importance: how much does the conclusion move once the reading '
@@ -273,8 +253,8 @@ def sections(min_voters=3):
             'estimate a decision can be checked against.',
             'Each is filed under a category by the unit it is counted in (<a href="method.html#categories">the list of '
             'units</a>). Counts always add; expected values are added only when they share a unit, so a category priced in '
-            'two units prints no total. Net by unit adds up the costs and benefits within each unit, and Who gains, who '
-            'pays adds them by the interest each names, printing mixed units where an interest&rsquo;s are counted in more '
+            'two units gives no total. Net by unit adds up the costs and benefits within each unit, and Who gains, who '
+            'pays adds them by the interest each names, saying mixed units where an interest&rsquo;s are counted in more '
             'than one. Short-term against long-term lists the effects expected '
             'within two years and from five years on, each a claim with its own truth.',
         ], ('costs and benefits', 'method.html#cba')),
@@ -372,9 +352,9 @@ def sections(min_voters=3):
             'counts (reasons, findings and predictions) on the agree side, before the starting point and the load-bearing '
             'cap. Where the cap holds the page down, the line says what the page argues to and names the component '
             'holding it.',
-            '<strong>The two parts of the truth score.</strong> Logical validity is what the score would be on the reasons '
-            'alone. Verification is what it would be on what has been checked against the world alone: the source the page '
-            'rests on, its findings and its predictions. The truth score counts all of those together; where a '
+            '<strong>The two parts of the truth score.</strong> Logical validity is the argument-based score: the reasons '
+            'to agree weighed against the reasons to disagree. Verification is the test-based score: the source the page '
+            'rests on, its findings and its predictions. The truth score takes the two together; where a '
             'load-bearing component that has been argued or sourced is weaker, the score is held at it, and the line says '
             'so. A grey number is a starting point nothing stands behind yet (<a href="method.html#parts">the rule</a>).',
             '<strong>Importance</strong> is how valid the most valid interest listed on the page is, on either side '
@@ -432,14 +412,35 @@ def sections(min_voters=3):
             'move as the argument is worked on, and rebuilding that revision reproduces them exactly. The page&rsquo;s own '
             'totals (its Score, truth score, confidence, starting point, what everything for and against weighs by each '
             'rule, how much of the site relies on it, and the top eight inputs of What Would Change the Answer) are also '
-            'published as data, in a file beside it; the figures printed under each reason, finding, prediction, cost and '
+            'published as data, in a file beside it; the figures shown under each reason, finding, prediction, cost and '
             'interest are not.',
             f'A factor with no page of its own reads its starting value ({starts}), and a page&rsquo;s starting point '
             f'counts with weight K = {n(C["K"])} times a bounded reward for the independent replications it records, so '
             f'at most {n(REP_CAP)} x K.',
         ], ('the labelled constants', 'method.html#constants')),
+        ('take-part', 'Taking part', [
+            'Every table that takes entries has an Add link under it, or under the pair of tables it sits in, that opens '
+            'a short form; a few take none, among them What Would Change the Answer and the Scoring Engine, which the site '
+            'works out for itself. Submitting a form opens a prefilled GitHub issue; you '
+            'need a free account (<a href="https://github.com/signup" rel="nofollow">sign up</a>). As you type, claims '
+            'already on the site that say the same thing are shown, and a duplicate becomes a vote for the one already here.',
+            'To question a reason, finding, prediction or work that has a page of its own (whether it bears on this claim, '
+            'how much it matters here, whether it repeats another, or a mistake in its reasoning), use the <em>argue about '
+            'this belief</em> link under it; <a href="vocab.html">every kind of post</a> is listed with what it can move.',
+            'What happens next: a check runs for a claim already saying the same thing, then your submission either counts '
+            'as your vote for that claim or opens a pull request with your post for the maintainer to merge.',
+            'If you would rather use git, everything here is stored in the '
+            '<a href="https://github.com/myklob/ideastockexchange">repository</a>. Without an account, the Copy as text '
+            'button in any form puts your submission on the clipboard so you can send it another way. With scripts turned '
+            'off, each form still opens GitHub with the page and its table filled in; the check for a claim already on the '
+            'site and the Copy as text button need scripts.',
+            'Every page can also be copied as a Reason Outline, plain text that holds everything listed on it: copy it, add your own lines '
+            'under the ones they are about, and post it back with the outline form '
+            '(<a href="outline.html">how to write one</a>).',
+        ], None),
         ('related', 'Contribute and Related Beliefs', [
-            'Contribute names the maintainer to contact, with a link to open an issue for anything an Add link does not take. The '
+            'Contribute opens with the one note on taking part, which <a href="#take-part">Taking part</a> gives in full, '
+            'then names the maintainer to contact, with a link to open an issue for anything an Add link does not take. The '
             'full code and its documentation are on GitHub, for anyone who wants to check how a number is worked out, help '
             'build the site, or adapt it for their own use. Related Beliefs, on a belief page, lists the other beliefs '
             'filed under the same topic, each with its Score, and this page listed unlinked.',

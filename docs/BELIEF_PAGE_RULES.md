@@ -630,7 +630,8 @@ feed it. Renders nothing when no open contract exists.
     a vote for the claim already here. A vote is shown as what people think,
     next to what the analysis says, and never moves a score. On the built site the
     page says so in one clause on the meta line under the heading ("Votes never move a
-    score."), and the note above the first form
+    score."), and the note that opens the Contribute section at the foot (where this item
+    sits in the order above, after the numbers; every table already ends with its own Add link)
     says what a form does and the account it needs and links the guide page for what
     happens after the button and the ways in without a form or an account.
 14c. **Structural Checks** *(built site; renders only when one fires)*: `Finding / How

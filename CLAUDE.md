@@ -326,6 +326,33 @@ verification are the truth rule run on a page's reasons alone and on its checked
 is the importance-page rule on the interests it lists; linkage and importance belong to a use of a claim, not to the
 claim. A number with nothing behind it prints grey; a number that does not exist prints blank, never a constant.
 
+**A page shows first and explains at its foot** (the owner's direction, December 2026: "we always want explanations at
+the bottom and short linked to further explanations", and each part of a page should be "self-evident with headings and
+stuff and minimal explanation"). A list page is a title, one line under it (`deck()`), its counts (`<p class="facts">`),
+then the list. What the list means comes after the last table, as short notes side by side (`about_list()`,
+`about_foot()`), ending in links to `lists.html` for the longer account and to the method page for the rule. `about.html`
+is the side page, questions and answers beside a map of the site, and `help_line()` links both from the foot of every
+page. Never open a list or a reference table with a paragraph, and never hold explaining text narrower than its column:
+the blank right side the owner objected to was a 720px cap on `.lede`. On a belief, claim or work page the note on
+how to take part (`take_part()`, under 60 words, linking `reading.html#take-part` for the rest) is the first thing under the
+Contribute heading at the foot for the same reason, and the line under the heading holds facts about the page and five words
+beside the thumbs, "Votes never move a score." (`VOTE_SHORT`). On a topic page each section's caption
+follows its table, then the link to the longer account: a topic section is a heading and not a `<section>`, so
+`blurbs_below` cannot move it, and `explains()` in `render_topic` holds it until the next section opens. Only the topic's
+own typed line (Positive means, Core split) sits above a table, and what the metrics mean is in notes beside What this
+page does. In the site's own words a page shows, lists or gives; it never "prints" (the Reason Outline's printout is the
+one exception), and that holds for `reading.py` as for `render_site.py` and `method.py`. Logical validity is "the
+argument-based score" and verification "the test-based score", in those words, and neither is defined as the mirror of the
+other. `test_views.py::TestAPageShowsFirstAndExplainsAtItsFoot`, `test_render.py::TestThePagesSpeakPlainly` and
+`TestATopicPageCarriesEveryPartOfTheTopicTemplate` hold all of it. Left as they were: the how-to documents `grouping.html`,
+`outline.html` and `reading.html` open with a summary paragraph (full width), and the files in `templates/` still write each
+caption under its heading, which the built pages move.
+
+The build's link check (the end of `render_site.build`) fails a link whose file was not written and a link that names a part
+of a page (`#id`) the page does not have, which a browser opens at the top of the page without a word (Rule 5 counts that as
+broken). It found 16 beliefs linked at an Interests section their page leaves off, so a link to a section a page may not
+carry goes through a helper that asks first (`at_interests()`), and `test_gates.py` plants one of each kind of dead link.
+
 A cost or benefit is filed under a category by the words of its unit (`views.RULES`, printed on the method page), and
 a unit the list does not know is Other. Expected values are added only inside one unit. Do not "fix" a column of
 mixed units by converting; the conversion rate is a claim somebody has to argue.

@@ -147,13 +147,13 @@ Every value on the page computed at build time, as Quantity / Value / How (`engi
 
 ## Contribute and Related Beliefs
 
-**Contribute** is the closing contact line: the maintainer, a link to open an issue for anything the Add links do not take, and the repository (`contribute_footer`, `render_site.py:1216`). How the forms work is on [[Taking Part]].
+**Contribute** opens with the one note on taking part (what a form does, the free account it needs, and a link to the guide for the rest; `take_part` in `render_site.py`), then the closing contact line: the maintainer, a link to open an issue for anything the Add links do not take, and the repository (`contribute_footer`). How the forms work is on [[Taking Part]].
 
 **Related Beliefs** comes last: the other beliefs filed under the same topic, each with its truth score, this one listed unlinked, and the propose-a-belief form (`render_site.py:1181-1185`).
 
 ## Forms under every table
 
-Each table above carries one link under it ("Add a reason to agree", "Add a finding") that opens a form as a popover, prefilled for that table, plus a take-part paragraph above the first table. There are twenty-five such forms (`BELIEF_FORMS`, `render_site.py:2008`). See [[Taking Part]].
+Each table above carries one link under it ("Add a reason to agree", "Add a finding") that opens a form as a popover, prefilled for that table, plus the take-part note under the Contribute heading at the foot. There are twenty-five such forms (`BELIEF_FORMS`, `render_site.py:2008`). See [[Taking Part]].
 
 ## The Next.js app (not published)
 

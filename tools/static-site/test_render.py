@@ -1848,6 +1848,34 @@ class TestThePagesSpeakPlainly(unittest.TestCase):
         self.assertEqual(bad, [], 'engine words on reader-facing pages:\n  ' + '\n  '.join(bad[:12]))
 
 
+    def test_the_sites_own_words_never_say_printed_for_what_a_page_shows(self):
+        """The owner's word for it (December 2026): "Printed is weird." A page shows a number, lists a claim or gives a
+        total. The word keeps two homes: the Reason Outline, where a printout is the plain-text file a page is written
+        out as, and a work that has stayed in print. So this reads the words the three modules that write the pages hold,
+        not the pages, where a claim about newspapers is entitled to say print."""
+        import ast
+        here = os.path.dirname(os.path.abspath(__file__))
+        allowed = ('stayed in print', '@media print', 'a printout read back matches every row it was printed from')
+        bad, read = [], 0
+        for mod in ('render_site.py', 'method.py', 'reading.py'):
+            with open(os.path.join(here, mod), encoding='utf-8') as fh: tree = ast.parse(fh.read())
+            for top in tree.body:
+                name = getattr(top, 'name', None) or (top.targets[0].id if isinstance(top, ast.Assign) and isinstance(top.targets[0], ast.Name) else '')
+                if 'outline' in name.lower(): continue
+                docs = {id(n.body[0].value) for n in ast.walk(top) if isinstance(n, (ast.FunctionDef, ast.ClassDef)) and n.body
+                        and isinstance(n.body[0], ast.Expr) and isinstance(n.body[0].value, ast.Constant)}
+                if isinstance(top, ast.Expr) and isinstance(top.value, ast.Constant): docs.add(id(top.value))
+                for n in ast.walk(top):
+                    if not (isinstance(n, ast.Constant) and isinstance(n.value, str)) or id(n) in docs: continue
+                    read += 1
+                    words = n.value
+                    for phrase in allowed: words = words.replace(phrase, ' ')
+                    m = re.search(r'.{0,50}\bprint(?:s|ed|ing)?\b.{0,30}', words, re.I | re.S)
+                    if m: bad.append(f'{mod}:{n.lineno} {m.group(0)!r}')
+        self.assertGreater(read, 2000, 'the words the pages are written from were not read')
+        self.assertEqual(bad, [], 'a page shows, lists or gives; it does not print:\n  ' + '\n  '.join(bad[:12]))
+
+
 class TestAClaimHasTwoWordings(unittest.TestCase):
     """A claim written as a row under its parent leans on that parent for half its meaning. Read on its own
     page it has to be a complete proposition, which is a different sentence. Both are stored, and the page a
@@ -2680,8 +2708,8 @@ class TestPeopleCanTakePart(unittest.TestCase):
             self.assertIn('<noscript><p class="fine">With scripts turned off, each form still opens GitHub', h[i:i + 2000])
 
     def test_the_page_says_once_how_to_take_part_and_links_the_rest(self):
-        """The note above the first form says what a form does and the account it needs, in a sentence or two, and
-        links the guide page for what happens after the button and the ways in without a form or an account."""
+        """The note under the Contribute heading says what a form does and the account it needs, in a sentence or two,
+        and links the guide page for what happens after the button and the ways in without a form or an account."""
         import render_site as RS
         for pid in self.claims:
             h, key = self.html[pid], self.c.key[pid]
@@ -2690,7 +2718,12 @@ class TestPeopleCanTakePart(unittest.TestCase):
             self.assertIn('https://github.com/signup', note, f'{key} does not say where to get an account')
             self.assertIn('href="../reading.html#take-part"', note, f'{key} does not link the rest of how to take part')
             self.assertLess(len(readable(note).split()), 60, f'{key}: the note has grown back into an explanation')
-            self.assertLess(i, h.find('<form class="add"'), f'{key}: the note is not above the first form')
+            # an explanation goes under what it explains: each table ends with its own Add link, and how the forms work is
+            # said once, under the Contribute heading at the foot, not in a paragraph a reader has to pass to reach the reasons
+            self.assertRegex(h[h.rfind('<section', 0, i):i],
+                             r'^<section\b[^>]*><h2\b[^>]*><span>Contribute</span>(?:<a\b[^>]*>[^<]*</a>)?</h2><p\b[^>]*$',
+                             f'{key}: how to take part is not the first thing under the Contribute heading')
+            self.assertGreater(i, h.rfind('Reasons to disagree'), f'{key}: how to take part is explained above the reasons')
         with open(os.path.join(self.dir, 'reading.html'), encoding='utf-8') as fh: guide = fh.read()
         part = guide[guide.find('id="take-part"'):]; part = part[:part.find('</section>')]
         for want in ('https://github.com/signup', 'rather use git', 'Copy as text', RS.NEXT_NOTE, 'argue about this belief'):
@@ -2754,6 +2787,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
         """These pages carry arguments and are read by the belief pages; they take a vote on the heading line, a
         form under each argued table, a vote on each row that is a page, and a Contribute line naming the
         repository, like a belief page does."""
+        import render_site as RS
         checked = {}
         for pid in self.c.specs:
             k = self.c.kind(pid)
@@ -2779,6 +2813,12 @@ class TestPeopleCanTakePart(unittest.TestCase):
             if k == 'media': self.assertIn('impact', forms, f'{key} has no form for a reason about its reach')
             self.assertIn('<span>Contribute</span>', h, f'{key} ({k}) has no Contribute section')
             self.assertIn('href="https://github.com/myklob/ideastockexchange"', h, f'{key} does not link the repository')
+            self.assertIn(RS.VOTE_SHORT, re.search(r'<p class="meta">.*?</p>', h, re.S).group(0),
+                          f'{key} ({k}) does not say beside the thumbs that a vote is not a score')
+            self.assertNotIn(RS.VOTE_NOTE, h, f'{key} ({k}): the longer account of a vote is back on the page')
+            i = h.find('id="take-part"')
+            self.assertRegex(h[h.rfind('<section', 0, i):i], r'^<section\b[^>]*><h2\b[^>]*><span>Contribute</span>(?:<a\b[^>]*>[^<]*</a>)?</h2><p\b[^>]*$',
+                             f'{key} ({k}): how to take part is not the first thing under the Contribute heading')
             self.assertIn('id="take-part"', h); self.assertIn('<script src="../contribute.js" defer></script>', h, f'{key} carries forms and not the script')
             for d in self.c.specs[pid]['args']['agree'] + self.c.specs[pid]['args']['disagree']:
                 if d.get('id') in self.c.specs:
@@ -2835,7 +2875,10 @@ class TestPeopleCanTakePart(unittest.TestCase):
                 self.assertIn(f'href="{url}" rel="nofollow"><span class="sr">{v.capitalize()}</span>', h1,
                               f'{key} has no {v} vote link on its heading line')
                 self.assertIn(f'class="vote {"up" if v == "agree" else "down"}"', h1, f'{key}: the {v} link is not a thumb')
-            self.assertIn(RS.VOTE_SHORT, h, f'{key} does not say that a vote is not a score')
+            # five words beside the thumbs, on the line under the heading; the full account of a vote is the guide's
+            self.assertIn(RS.VOTE_SHORT, re.search(r'<p class="meta">.*?</p>', h, re.S).group(0),
+                          f'{key} does not say beside the thumbs that a vote is not a score')
+            self.assertNotIn(RS.VOTE_NOTE, h, f'{key}: the longer account of a vote is back on the page')
             n = self.c.votes.get(key)
             self.assertEqual(thumbs(h1)[0], (n['agree'], n['disagree']) if n else (0, 0), f'{key}: the thumbs show the wrong counts')
             if not n: self.assertNotIn('who voted', h1, f'{key} links to votes it does not have')
@@ -3851,9 +3894,13 @@ class TestATopicPageCarriesEveryPartOfTheTopicTemplate(unittest.TestCase):
         self.assertIn('Rain is overrated for most crops', block)
         self.assertIn('Nothing here yet', block)
 
-    def test_the_core_split_closes_the_caption_and_is_absent_without_a_row(self):
+    def test_the_core_split_heads_the_stack_and_is_absent_without_a_row(self):
         import render_site as RS
         self.assertIn('Core split: Whether water or soil limits yield.', self.t)
+        # the split is the topic's own line, so it stays above the table; how to read the table goes below it
+        block = self.h[self.h.find('Assumption Stack Behind Each Position'):self.h.find('Core Values Conflict')]
+        self.assertLess(block.find('Core split:'), block.find('<table'), 'the core split is no longer above the stack')
+        self.assertGreater(block.find('Not a fourth axis'), block.find('</table>'), 'the stack is explained before it is shown')
         rows = self.c.topic_rows['t']
         self.c.topic_rows['t'] = [r for r in rows if r.get('category') != 'split']
         try: self.assertNotIn('Core split', _plain(RS.render_topic(self.c, 't', 'x')))
@@ -3887,6 +3934,32 @@ class TestATopicPageCarriesEveryPartOfTheTopicTemplate(unittest.TestCase):
         self.assertIn('Dewey: 551.6', self.t)
         self.assertNotIn('Dewey', _plain(self.dir))
 
+    def test_the_facts_under_a_topics_name_take_a_line_each_and_leave_no_gap(self):
+        """Definition, Scope and Dewey are each typed or left empty. With Scope empty, as on most topics, the page had
+        a blank line where it would have been, and a topic with none of the three had an empty paragraph."""
+        import render_site as RS
+        t = self.c.topics['t']; kept = dict(t)
+        typed = dict(definition='What the sky does from day to day.', scope='Not the climate.', dewey='551.6')
+        seen = 0
+        try:
+            for mask in range(8):
+                want = [k for i, k in enumerate(typed) if mask >> i & 1]
+                t.update({k: typed[k] if k in want else '' for k in typed})
+                h = RS.render_topic(self.c, 't', 'x')
+                block = re.search(r'</h1>\s*(<p\b[^>]*class="meta"[^>]*>.*?</p>)?', h, re.S).group(1)
+                if not want:
+                    self.assertIsNone(block, 'a topic with nothing typed under its name has a paragraph there')
+                    continue
+                self.assertIsNotNone(block, want)
+                lines = re.sub(r'^<p\b[^>]*>|</p>$', '', block).split('<br>')
+                got = [m.group(1).lower() if m else line
+                       for line in lines for m in [re.match(r'<strong>(\w+):</strong> \S', line)]]
+                self.assertEqual(got, want, block)
+                seen += 1
+        finally:
+            t.clear(); t.update(kept)
+        self.assertEqual(seen, 7)
+
     def test_only_ranked_tables_fold(self):
         folded = re.findall(r'<table\b[^>]*id="t[^"]*"[^>]*class="([^"]*)"', self.h)
         self.assertTrue(folded, 'the six works did not fold')
@@ -3909,11 +3982,66 @@ class TestATopicPageCarriesEveryPartOfTheTopicTemplate(unittest.TestCase):
     def test_what_this_page_does_follows_the_analysis(self):
         """Rule 1: any "what this is" text comes after the analysis, so the callout sits after Best Media and before
         Related Topics, not between the metrics and Direction."""
-        i = self.h.find('<div class="callout"><strong>What this page does.')
-        self.assertGreater(i, -1)
-        self.assertGreater(i, self.h.find('<h2 class="th">Best Media and Resources</h2>'))
+        m = re.search(r'<div\b[^>]*class="callout"[^>]*><strong>What this page does\.', self.h)
+        self.assertIsNotNone(m, 'the page no longer says what it does')
+        i = m.start()
+        media = re.search(r'<h2\b[^>]*>Best Media and Resources</h2>', self.h)
+        self.assertIsNotNone(media, 'the page has lost its Best Media heading')
+        self.assertGreater(i, media.start())
+        self.assertGreater(self.h.find('id="direction"'), -1)
         self.assertGreater(i, self.h.find('id="direction"'))
         self.assertLess(i, self.h.find('id="related"'))
+
+    def test_every_section_shows_its_table_before_it_explains_it(self):
+        """The owner's rule (December 2026): explanations go at the bottom, short, and link to the longer account. A
+        section is its heading, what it shows, then the caption saying how to read it, then the link to the longer
+        account where it has one. All that may sit above a table is the topic's own typed line: what a positive
+        position means, or the assumption the two sides split on."""
+        heads = list(re.finditer(r'<h2\b[^>]*>(.*?)</h2>', self.h, re.S))
+        self.assertGreaterEqual(len(heads), 12, 'the page has lost sections')
+        explained = 0
+        for m, nxt in zip(heads, heads[1:]):
+            name = _plain(m.group(1)).strip(); block = self.h[m.end():nxt.start()]
+            first = block.find('<table')
+            above = block[:first] if first > -1 else ''
+            above = re.sub(r'<p class="cap"><strong>(?:Positive means|Core split):</strong>.*?</p>', '', above, flags=re.S)
+            self.assertEqual(_plain(above).strip(), '', f'{name}: something is explained above the table')
+            caps = [c.start() for c in re.finditer(r'<p class="cap below">', block)]
+            if not caps: continue
+            explained += 1
+            shown = max(block.rfind('</table>'), block.rfind('Nothing here yet'))
+            self.assertGreater(shown, -1, f'{name}: a section explains a table it does not show')
+            self.assertGreater(min(caps), shown, f'{name}: the caption comes before what it explains')
+        self.assertGreaterEqual(explained, 9, 'the sections have lost their captions')
+        for see in re.finditer(r'<p class="see">', self.h):
+            self.assertRegex(self.h[:see.start()], r'<p class="cap below">(?:(?!</p>).)*</p>$', 'a link to the longer account does not follow its caption')
+
+    def test_the_metrics_box_holds_counts_and_what_they_mean_is_at_the_foot(self):
+        box = re.search(r'<div class="metrics">.*?</div>', self.h, re.S).group(0)
+        fine = re.search(r'<p class="fine">(.*?)</p>', box, re.S)
+        self.assertIsNotNone(fine, 'the metrics box no longer counts what is beneath the topic')
+        self.assertLessEqual(len(_plain(fine.group(1)).strip()), 80, 'the metrics box has grown an explanation')
+        self.assertIn('href="#about"', fine.group(1), 'the metrics box does not lead to what the metrics mean')
+        about = self.h.find('id="about"')
+        self.assertGreater(about, self.h.find('Best Media and Resources'), 'what the page does is said before the page has shown it')
+        after = _plain(self.h[about:self.h.find('id="related"')])
+        for words in ('Where the scores come from', 'Importance', 'What an author typed'): self.assertIn(words, after)
+
+    def test_a_subject_page_lists_what_is_filed_before_it_says_why_it_has_no_scale(self):
+        """A topic with beliefs and no axis is a subject nobody is for or against. The topic here has an axis, so it is
+        rendered once with the axis taken away."""
+        import render_site as RS
+        was = self.c.topics['t']['axis']
+        self.c.topics['t']['axis'] = ''
+        try: h = RS.render_topic(self.c, 't', 'x')
+        finally: self.c.topics['t']['axis'] = was
+        i = h.find('is a subject, not a position')
+        self.assertGreater(i, -1, 'a subject with no sides no longer says why it has no scale')
+        filed = re.search(r'<h2\b[^>]*>Beliefs filed beneath this topic</h2>', h)
+        self.assertIsNotNone(filed, 'the subject page has lost its list of beliefs')
+        self.assertGreater(h.find('</table>', filed.end()), -1, 'the subject page lists no belief')
+        self.assertGreater(i, h.find('</table>', filed.end()), 'the page explains itself before it lists what is filed')
+        self.assertLess(i, h.find('id="related"'))
 
     def test_a_belief_page_names_its_topics_dewey_class_only_when_typed(self):
         import render_site as RS
@@ -4036,7 +4164,7 @@ class TestAnEquivalencePageShowsWhatTheTemplateAsks(unittest.TestCase):
         self.assertIsNotNone(row, 'no scorecard row in the check table')
         self.assertIn('0.40 x synonym + 0.40 x overlap + 0.20 x balance, minus penalties', self.t)
         self.assertIn('inputs not filled in', row.group(1))
-        self.assertIn('Printed for comparison; not used', row.group(1))
+        self.assertIn('Shown for comparison; not used', row.group(1))
         self.assertIn('the argument balance has nothing argued here to read yet', row.group(1))
         self.assertNotRegex(_plain(row.group(1)).split(':')[0], r'\d')
         import render_site as RS
@@ -4191,6 +4319,32 @@ class TestTheGuideCarriesTheExplanations(unittest.TestCase):
 
     def test_the_about_page_links_the_guide(self):
         with open(os.path.join(self.dir, 'about.html'), encoding='utf-8') as fh: self.assertIn('href="reading.html"', fh.read())
+
+    def test_the_guide_gives_taking_part_where_the_page_does(self):
+        """The guide is in page order. The note on taking part opens the Contribute section at the foot of a page, so
+        its part of the guide sits just ahead of Contribute and Related Beliefs, after the Scoring Engine."""
+        import reading as G
+        order = [a for a, *_ in G.sections()]
+        self.assertEqual(order[-3:], ['engine', 'take-part', 'related'])
+        self.assertIn('href="#take-part"', self.part('related'), 'the part on Contribute does not lead to the rest of taking part')
+
+    def test_the_guide_calls_the_two_parts_of_a_truth_score_what_the_owner_calls_them(self):
+        """Logical validity is the argument-based score and verification the test-based score (the owner's words, December
+        2026). Neither is defined as what the score would be on half of the page alone, and two things are not "all"."""
+        numbers = readable(self.part('numbers'))
+        self.assertIn('Logical validity is the argument-based score', numbers)
+        self.assertIn('Verification is the test-based score', numbers)
+        for stale in ('what the score would be', 'what it would be on', 'all of those together'):
+            self.assertNotIn(stale, numbers, f'the guide still says {stale!r}')
+        seen = 0
+        for pid in self.claims:
+            m = re.search(r'<dt>The two parts of the truth score</dt><dd>(.*?)</dd>', self.html[pid], re.S)
+            if not m: continue
+            line = readable(m.group(1)); seen += 1
+            self.assertRegex(line, r'^ ?Logical validity [\d.]+ ?, the argument-based score · verification [\d.]+ ?, the test-based score',
+                             f'{self.c.key[pid]}: the readout words the two parts some other way')
+            self.assertNotIn('alone', line, f'{self.c.key[pid]}: the readout defines a part as the score on half the page alone')
+        self.assertGreater(seen, len(self.claims) // 2, 'hardly any page gave the two parts, so the wording was barely checked')
 
 
 if __name__ == '__main__':
