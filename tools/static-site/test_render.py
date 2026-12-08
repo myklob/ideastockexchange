@@ -3934,6 +3934,32 @@ class TestATopicPageCarriesEveryPartOfTheTopicTemplate(unittest.TestCase):
         self.assertIn('Dewey: 551.6', self.t)
         self.assertNotIn('Dewey', _plain(self.dir))
 
+    def test_the_facts_under_a_topics_name_take_a_line_each_and_leave_no_gap(self):
+        """Definition, Scope and Dewey are each typed or left empty. With Scope empty, as on most topics, the page had
+        a blank line where it would have been, and a topic with none of the three had an empty paragraph."""
+        import render_site as RS
+        t = self.c.topics['t']; kept = dict(t)
+        typed = dict(definition='What the sky does from day to day.', scope='Not the climate.', dewey='551.6')
+        seen = 0
+        try:
+            for mask in range(8):
+                want = [k for i, k in enumerate(typed) if mask >> i & 1]
+                t.update({k: typed[k] if k in want else '' for k in typed})
+                h = RS.render_topic(self.c, 't', 'x')
+                block = re.search(r'</h1>\s*(<p\b[^>]*class="meta"[^>]*>.*?</p>)?', h, re.S).group(1)
+                if not want:
+                    self.assertIsNone(block, 'a topic with nothing typed under its name has a paragraph there')
+                    continue
+                self.assertIsNotNone(block, want)
+                lines = re.sub(r'^<p\b[^>]*>|</p>$', '', block).split('<br>')
+                got = [m.group(1).lower() if m else line
+                       for line in lines for m in [re.match(r'<strong>(\w+):</strong> \S', line)]]
+                self.assertEqual(got, want, block)
+                seen += 1
+        finally:
+            t.clear(); t.update(kept)
+        self.assertEqual(seen, 7)
+
     def test_only_ranked_tables_fold(self):
         folded = re.findall(r'<table\b[^>]*id="t[^"]*"[^>]*class="([^"]*)"', self.h)
         self.assertTrue(folded, 'the six works did not fold')

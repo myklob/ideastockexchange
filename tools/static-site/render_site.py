@@ -2703,9 +2703,9 @@ def render_topic(c, tkey, title):
     if parent and parent.get('key') in c.topics: crumbs.append((parent['name'], c.topic_href(parent['key'])))
     o = [root_head('Topic: ' + t['name'], crumbs + [(t['name'], '')], up='../', main_class='topic')]
     o.append(f'<h1>Topic: {esc(t["name"])}</h1>')
-    o.append('<p class="meta">' + (f'<strong>Definition:</strong> {esc(t["definition"])}<br>' if t.get('definition') else '')
-             + (f'<strong>Scope:</strong> {esc(t["scope"])}' if t.get('scope') else '')
-             + (f'<br><strong>Dewey:</strong> {esc(dewey(t))}' if dewey(t) else '') + '</p>')
+    facts = [f'<strong>{label}:</strong> {esc(typed)}'
+             for label, typed in (('Definition', t.get('definition')), ('Scope', t.get('scope')), ('Dewey', dewey(t))) if typed]
+    if facts: o.append('<p class="meta">' + '<br>'.join(facts) + '</p>')
     kids = c.topic_children(tkey)
     # A section here is a heading and what follows it, not a <section> element, so blurbs_below cannot move its
     # caption. The caption is held while the section shows its table and goes out when the next section opens.
