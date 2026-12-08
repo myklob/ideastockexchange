@@ -106,7 +106,7 @@ def sections(min_voters=3):
             'only once something stands behind it, an argument on its page or a source its page names, so a reason with '
             'neither adds nothing to it.',
             'The thumbs are votes. Thumbs up to agree, thumbs down to disagree; each opens a filled-in vote on GitHub. Votes '
-            'are shown as what people think, next to what the analysis says, and never move a score: however many people '
+            'are shown as what people think, next to what the analysis says, and never move a score. However many people '
             'like a claim, only the reasons, findings and predictions filed for and against it move its Score. Once '
             f'{WORDS[min_voters] if min_voters < len(WORDS) else min_voters} people have voted, the heading line also prints '
             'the share that agrees beside the truth score, with the gap between them: a wide gap says where people need '
