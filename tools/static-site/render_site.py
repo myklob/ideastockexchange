@@ -1211,7 +1211,7 @@ def render_belief(c, pid):
     missing = [x for x in FORM_SECTIONS['Interests, Not Positions'] if x != 'interest' and x not in present]
     if missing: o.append('<p class="fine">Not here yet, and each takes a first entry:</p>' + forms_grid(H.up, key, missing))
     o.append('</section>')
-    if not (sp.get('int_sup') or sp.get('int_opp') or sp.get('values')):
+    if not has_interests(sp):
         del o[mark:]; todo.append(('Interests, Not Positions', 'nobody has mapped who wants what, or why'))
     # ---- media, law, up/down, similar, definitions, people
     def media_table(items):
@@ -1328,6 +1328,11 @@ def share_text(c, pid):
 
 
 # Rules doc item 14. Only the tables that are ranked are said to be: the short ones still list what they hold as added.
+def has_interests(sp):
+    """Whether a belief page carries its Interests section: it is left off a page with no interest and no value listed."""
+    return bool(sp.get('int_sup') or sp.get('int_opp') or sp.get('values'))
+
+
 HOW_TO_READ = ('<p class="callout"><strong>How to read this page.</strong> Nothing in a table is placed by hand where a number can place it. '
                'The tables of reasons, findings, predictions, interests, and books and studies put the strongest first by its Score, and '
                'costs and benefits rank by Expected value; the shorter tables list what they hold in the order it was added, each with '
@@ -3254,6 +3259,11 @@ def best_beliefs(c, limit=None):
     bs = sorted(c.beliefs, key=lambda b: (not c.complete(b), -c.stats(b)['belief'], -c.stats(b)['nrows'], -c.conf.of(b)))
     return bs[:limit] if limit else bs
 
+def at_interests(c, pid):
+    """A belief's page at its Interests section, or the page itself when it has none yet: a link to a part of a page
+    that is not there lands at its top with no word of why."""
+    return f'p/{c.href(pid)}' + ('#interests' if has_interests(c.specs[pid]) else '')
+
 def draft_mark(c, pid):
     """A belief that does not meet the publish bar yet carries the word, in lists, next to its title."""
     if c.complete(pid): return ''
@@ -4087,7 +4097,7 @@ def render_motives(c, title):
                  '<th>Likely opponents, and their primary interest</th></tr></thead><tbody>')
         for b in have:
             sd = cf[b]['sides']
-            o.append(f'<tr><td class="t"><a href="p/{c.href(b)}#interests">{esc(c.standalone(b))}</a>{draft_mark(c, b)}</td>'
+            o.append(f'<tr><td class="t"><a href="{at_interests(c, b)}">{esc(c.standalone(b))}</a>{draft_mark(c, b)}</td>'
                      + side_cell(c, b, sd['supporters'], sd['lead_for']) + side_cell(c, b, sd['opponents'], sd['lead_against']) + '</tr>')
         o.append('</tbody></table>')
     else:
@@ -4130,7 +4140,7 @@ def render_gain(c, title):
                 rests = f' Rests on: {esc(d["premise"])}' if d.get('premise') else ''
                 hard = f' Why it is difficult: {esc(d["difficult"])}' if d.get('difficult') else ''
                 under.append(f'<div class="src">Best compromise: {row_link(c, d)} · truth {grey(t, is_page(d.get("id")))}.{rests}{hard}</div>')
-            o.append(f'<tr><td class="rk">{i}</td><td class="t"><a href="p/{c.href(b)}#interests">{esc(c.standalone(b))}</a>{draft_mark(c, b)}{"".join(under)}</td>'
+            o.append(f'<tr><td class="rk">{i}</td><td class="t"><a href="{at_interests(c, b)}">{esc(c.standalone(b))}</a>{draft_mark(c, b)}{"".join(under)}</td>'
                      f'<td>{len(x["shared"])}</td><td>{len(x["compromises"])}</td><td class="sc">{f2(x["ease"]) if x["ease"] is not None else ""}</td></tr>')
         o.append('</tbody></table>')
     else:
@@ -4170,7 +4180,7 @@ def render_factors(c, title):
             if d.get('what'): under += f'<div class="src">What is disputed: {esc(d["what"])}</div>'
             if d.get('move'): under += f'<div class="src">What would move it: {esc(d["move"])}</div>'
             kind = f'<a href="lists.html#hardest">{esc(x["dispute"])}</a>' if x['dispute'] else ''
-            o.append(f'<tr><td class="rk">{i}</td><td class="t"><a href="p/{c.href(b)}#interests">{esc(c.standalone(b))}</a>{draft_mark(c, b)}{under}</td>'
+            o.append(f'<tr><td class="rk">{i}</td><td class="t"><a href="{at_interests(c, b)}">{esc(c.standalone(b))}</a>{draft_mark(c, b)}{under}</td>'
                      f'<td class="u">{kind}</td><td>{f2(x["value_gap"]) if x["value_gap"] is not None else ""}</td><td>{x["criteria"] or ""}</td>'
                      f'<td>{x["obstacles"] or ""}</td><td>{x["biases"] or ""}</td></tr>')
         o.append('</tbody></table>')
@@ -4214,7 +4224,7 @@ def render_resolve(c, title):
                 pair = (f'<div class="src">The disagreement driving it: {esc(strip_period(c.standalone(sd["lead_for"]["interest"])))} '
                         f'<em>against</em> {esc(strip_period(c.standalone(sd["lead_against"]["interest"])))}</div>')
             kind = f'<a href="lists.html#hardest">{esc(x["dispute"])}</a>' if x['dispute'] else ''
-            o.append(f'<tr><td class="rk">{i}</td><td class="t"><a href="p/{c.href(b)}#interests">{esc(c.standalone(b))}</a>{draft_mark(c, b)}{pair}</td>'
+            o.append(f'<tr><td class="rk">{i}</td><td class="t"><a href="{at_interests(c, b)}">{esc(c.standalone(b))}</a>{draft_mark(c, b)}{pair}</td>'
                      f'<td>{len(sd["supporters"])} and {len(sd["opponents"])}</td><td>{len(x["shared"]) or ""}</td><td>{len(x["compromises"]) or ""}</td>'
                      f'<td class="u">{kind}</td><td class="sc">{f2(x["ease"]) if x["ease"] is not None else ""}</td></tr>')
         o.append('</tbody></table>')
@@ -5629,9 +5639,10 @@ def render_types(c, title):
                    main_class='index')]
     o.append('<p class="kind">Idea Stock Exchange</p><h1>What each kind of claim has to show</h1>')
     o.append(deck(f'The {len(CT.CLAIMS)} kinds of claim, and the questions a page of each kind has to answer.', 'About the kinds'))
+    ex = CT.EXAMPLE; ep = c.tabs.get(ex['page'])
     o.append('<p class="facts">' + ' · '.join(kind_a(k) for k in CT.CLAIMS + CT.FACTORS) + ' · <a href="#three">One claim, three questions</a> · '
-             '<a href="#row">Once it is used as a reason</a> · <a href="#example">Worked example</a> · '
-             '<a href="#reading">How a page&apos;s kind is read</a> · <a href="#programs">For programs</a></p>')
+             '<a href="#row">Once it is used as a reason</a> · ' + ('<a href="#example">Worked example</a> · ' if ep is not None else '')
+             + '<a href="#reading">How a page&apos;s kind is read</a> · <a href="#programs">For programs</a></p>')
     for k in CT.KINDS:
         kid = k['id']
         o.append(f'<section id="{kid}"><h2><span>{esc(k["name"])}: {esc(k["asks"])}</span></h2>')
@@ -5654,13 +5665,13 @@ def render_types(c, title):
             notes.append('Its questions include the critical questions of the argumentation schemes '
                          + ', '.join(f'<a href="vocab.html#scheme.{x}">{esc(x.replace("-", " "))}</a>' for x in k['schemes'])
                          + ' (Walton, Reed and Macagno, 2008).')
-        if kid == CT.EXAMPLE['kind']: notes.append('<a href="#example">A published page of this kind, its rows sorted under these questions.</a>')
+        if kid == ex['kind'] and ep is not None:
+            notes.append('<a href="#example">A published page of this kind, its rows sorted under these questions.</a>')
         o.append('<p class="fine">' + ' '.join(notes) + '</p></section>')
     o.append(f'<section id="three"><h2><span>One claim, three questions</span></h2><p>{CT.THREE}</p></section>')
     o.append('<section id="row"><h2><span>Once it is used as a reason</span></h2><p class="blurb">Every claim can be a row on other pages, '
              'and there it is asked three more things. The answers belong to the use, not to the claim, so they live on the row&apos;s own '
              'pages, and the same claim can weigh a great deal under one belief and nothing under another.</p>' + qtable(CT.AS_A_ROW, 1) + '</section>')
-    ex = CT.EXAMPLE; ep = c.tabs.get(ex['page'])
     if ep is not None:
         qs, mis, joined, beside = CT.example_data(by_key)
         o.append(f'<section id="example"><h2><span>Worked example</span></h2><p>{link(ep)}, a causal claim, with its rows '
@@ -6324,20 +6335,30 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
         src = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'conformance', name)
         if os.path.exists(src):
             with open(src, encoding='utf-8') as fh: _write(os.path.join(outdir, 'data', 'conformance_' + name), fh.read())
-    # link check: every internal href resolves to a file that was written
+    # link check: every internal href resolves to a file that was written, and a link to a part of a page resolves to
+    # an id on that page. A link whose part is missing still opens the page, at its top, so nothing else shows it.
     files = set(os.listdir(os.path.join(outdir, 'p')))
     roots = ['../' + f for f in os.listdir(outdir) if f.endswith('.html')]
     tops = ['../t/' + f for f in os.listdir(os.path.join(outdir, 't'))]
     users = ['../u/' + f for f in os.listdir(os.path.join(outdir, 'u'))]
-    broken = []
+    broken, ids = [], {}
+    def ids_on(path, page=None):
+        if path not in ids:
+            if page is None:
+                with open(path) as fh: page = fh.read()
+            ids[path] = {html.unescape(i) for i in re.findall(r'(?<![\w-])id="([^"]+)"', page)}
+        return ids[path]
     for fn in list(files) + roots + tops + users:
-        path = os.path.join(outdir, 'p', fn) if not fn.startswith('../') else os.path.join(outdir, fn[3:])
+        path = os.path.normpath(os.path.join(outdir, 'p', fn) if not fn.startswith('../') else os.path.join(outdir, fn[3:]))
         base = 'p' if not fn.startswith('../') else ('t' if fn.startswith('../t/') else ('u' if fn.startswith('../u/') else ''))
         with open(path) as fh: page = fh.read()
-        for href in re.findall(r'href="([^"#]+)"', page):
+        if path.endswith('.html'): ids_on(path, page)
+        for href in set(re.findall(r'href="([^"]+)"', page)):
             if href.startswith(('http', 'mailto:')): continue
-            target = os.path.normpath(os.path.join(outdir, base, href.split('?')[0]))
+            where, _, part = href.partition('#')
+            target = os.path.normpath(os.path.join(outdir, base, where.split('?')[0])) if where else path
             if not os.path.exists(target): broken.append((fn, href))
+            elif part and target.endswith('.html') and html.unescape(part) not in ids_on(target): broken.append((fn, href))
     return c, broken
 
 if __name__ == '__main__':

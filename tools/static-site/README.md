@@ -95,7 +95,9 @@ discount and is meant to be.
 
 ## Files
 
-    render_site.py       the site generator; prints an internal link check (must be 0 broken) and each belief's truth
+    render_site.py       the site generator; prints an internal link check (must be 0 broken) and each belief's truth.
+                         A link is broken when its file was not written, or when it names a part of a page (#id)
+                         that the page does not have
     score_reference.py   the scorer and normalize() (specs -> pages + edges)
     evidence.py          the evidence tiers, and where a claim's truth starts because of what it cites
     confidence.py        how much of the work behind a page has been done, and how much its score therefore counts

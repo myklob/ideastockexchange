@@ -371,6 +371,32 @@ class TestTheListPages(Site):
         self.assertIn('href="#costs"', self.page('p/a.html'))
         self.assertIn('href="#add-cba"', self.page('p/b.html'), 'an empty view should go to the form that starts it')
 
+    def test_a_list_links_a_beliefs_interests_only_where_the_page_has_them(self):
+        """A belief page leaves its Interests section off until an interest or a value is listed. Sixteen beliefs
+        were listed under conflict resolution with a link to that section all the same, so the link opened the top
+        of the page and said nothing about why."""
+        RS, a, b = self.RS, self.c.href(self.a), self.c.href(self.b)
+        self.assertEqual(RS.at_interests(self.c, self.a), f'p/{a}#interests')
+        self.assertEqual(RS.at_interests(self.c, self.b), f'p/{b}')
+        self.assertRegex(self.page(f'p/{a}'), r'<section\b[^>]*\bid="interests"')
+        self.assertNotRegex(self.page(f'p/{b}'), r'\bid="interests"', 'the page with no interest listed now has the section')
+        for name in ('factors.html', 'resolve.html'):
+            h = self.page(name)
+            self.assertIn(f'href="p/{a}#interests"', h, f'{name} does not open the belief at its interests')
+            self.assertIn(f'href="p/{b}"', h, f'{name} does not list the belief with no interests, so this checks nothing')
+            self.assertNotIn(f'href="p/{b}#interests"', h, f'{name} links a part of a page that is not there')
+
+    def test_the_link_check_reads_the_part_of_the_page_a_link_names(self):
+        """The control for the check above: put the dead links back and the build has to name each one. Until it
+        read past the '#', the build called every link to a page that exists sound, whatever part it named."""
+        RS, real, out = self.RS, self.RS.at_interests, tempfile.mkdtemp(prefix='views-part-')
+        RS.at_interests = lambda c, pid: f'p/{c.href(pid)}#interests'
+        try: _, broken = RS.build(self.src, out)
+        finally:
+            RS.at_interests = real; shutil.rmtree(out, ignore_errors=True)
+        dead = f'p/{self.c.href(self.b)}#interests'
+        self.assertEqual(sorted(broken), [('../factors.html', dead), ('../resolve.html', dead)])
+
     def test_no_score_is_announced_above_the_arguments(self):
         t = text(self.page('p/a.html'))
         for phrase in ('The two parts of the truth score', 'Shares in this belief', 'Importance'):
