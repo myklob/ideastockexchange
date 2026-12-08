@@ -51,7 +51,9 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
         o.append(f'<tr><td class="t">{name}</td><td class="u">{esc(d["asks"])}</td><td class="u"><a href="{r["href"]}">{esc(r["name"])}</a></td></tr>')
     o.append('</tbody></table>')
     o.append('<p class="blurb">A rule chooses only which number a page leads with. What a page passes up to the pages that list it as a '
-             'reason is its truth score, whatever its Score, so a claim nobody has argued still adds nothing to the page above it. '
+             'reason is its truth score, whatever its Score, so a claim with nothing argued or sourced on its page still adds '
+             'nothing to the truth score of the page above it, though that page&rsquo;s Score counts it from the moment '
+             'it is listed. '
              'A page about a book, study or film leads with no score: what it is worth is argued in its quality and influence '
              'tables, and whether what it backs is true is read from the pages of the beliefs it backs.</p></section>')
 
@@ -127,8 +129,8 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
     o.append(sec('Counting every reason until it is argued down',
                  'The rule for belief strength, and the Score of every belief and claim page; the truth score is printed beside it, '
                  'in the panel the Score opens and in the readout, so the two can be compared. '
-                 'The truth score above counts a reason only once it has been argued: a reason nobody has argued is worth exactly 0, '
-                 'which is why most pages read 0.50. This rule starts where the project\'s owner says belief strength should '
+                 'The truth score above counts a reason only once something stands behind it, an argument on its page or a source '
+                 'its page names: a reason with neither is worth exactly 0, which is why most pages read 0.50. This rule starts where the project\'s owner says belief strength should '
                  'start: count the truly independent reasons to agree and disagree, weigh how valid they are against each other, and '
                  'let the weight of one side against the other decide. A reason counts from the moment it is posted and is argued '
                  'down or up from there, and evidence can outweigh any argument with no ceiling. No vote enters it.',
@@ -163,7 +165,8 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
              'Because the two agree where both can speak, and counting every reason can also speak where the truth score cannot, it '
              'is the Score each belief and claim page leads with, and the truth score is printed beside it once the Score is opened. '
              'It still feeds no other number: what a page passes up to '
-             'the pages above it is its truth score, so a claim nobody has argued still adds nothing to its parent.</p>')
+             'the pages above it is its truth score, so a claim with nothing argued or sourced on its page still adds nothing to '
+             'its parent&rsquo;s truth score, though its parent&rsquo;s Score counts it from the moment it is listed.</p>')
     o.append('</section>')
 
     # ---------------------------------------------------------------- the two parts of a truth score
