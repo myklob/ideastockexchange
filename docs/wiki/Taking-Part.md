@@ -6,7 +6,7 @@ Anyone with a free GitHub account can add to any page on the Idea Stock Exchange
 
 ## Where the forms are
 
-Every belief and claim page has a short paragraph above its first table, **Add to this belief** (`take_part`, `render_site.py:2200`), and then one link under every table: "Add a reason to agree", "Add a finding", and so on. The link opens the form as a popover over the page, so no table is followed by a box of empty fields. A browser that does not support popovers shows every form in place.
+Every belief and claim page has one link under every table: "Add a reason to agree", "Add a finding", and so on. A short note, **Add to this belief** (`take_part` in `render_site.py`), opens the Contribute section at the foot of the page and links the guide page for the rest. The link opens the form as a popover over the page, so no table is followed by a box of empty fields. A browser that does not support popovers shows every form in place.
 
 - **Under each table** of a belief page there is a form for that table. There are twenty-five of them (`BELIEF_FORMS`, `render_site.py:2008`): reasons on either side, findings, what would strengthen or weaken it, predictions, criteria, costs and benefits, short and long-term effects, components, assumptions, interests, values, shared interests, compromises, motives, disputes, obstacles, biases, works, laws, broader and narrower beliefs, similar beliefs, definitions and people on the record.
 - **Under Not filled in yet**, each part nobody has filled in gets a form for its first row.

@@ -196,8 +196,7 @@ class Sensitivity:
                 r['breaks'] = r['carries'] = r['settled_breaks'] = r['settled_carries'] = False
             r['gap'] = None if r['flip'] is None else r['flip'] - r['current']
             if side:
-                r['verdict'] = ('decides it alone' if r['breaks'] and r['carries'] else
-                                'breaks it alone' if r['breaks'] else 'carries it alone' if r['carries'] else
+                r['verdict'] = ('breaks it alone' if r['breaks'] else 'carries it alone' if r['carries'] else
                                 'moves it' if r['swing'] > INERT else
                                 'worth settling' if r['settled_reach'] > INERT else 'inert')
             else:

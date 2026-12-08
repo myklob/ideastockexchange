@@ -13,7 +13,7 @@ for fn in os.listdir(os.path.join(src, 'p')):
     with open(os.path.join(src, 'p', fn)) as fh:
         h = fh.read().replace('<link rel="stylesheet" href="../ise.css">', style)
     with open(os.path.join(dst, 'p', fn), 'w') as fh: fh.write(h)
-for fn in ('method.html',):
+for fn in ('method.html', 'reading.html'):        # the pages every belief page's headings link
     path = os.path.join(src, fn)
     if not os.path.exists(path): continue
     with open(path) as fh:

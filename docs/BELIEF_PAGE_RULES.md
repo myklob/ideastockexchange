@@ -233,6 +233,28 @@ anything, a row's position always traces to its score.
   against below that (the owner's direction, December 2026). A side is half the page, so
   the costs and benefits, the interests and the works print their figures on a line under
   each row, as the reasons and findings do, ending with what the table ranks by.
+- **One caption line per section; the full account is one link away** (the owner's
+  direction, December 2026, for the published static site). A section's caption says only
+  what the layout cannot say for itself: a formula (what a reason weighs, Expected Value),
+  a colour key (a grey number is a starting point), that a column is typed by an author, or
+  a disclosure such as votes never moving a score. Beside it a section keeps its totals
+  lines and the disclosures Rule 6 requires (the list of typed inputs and the starting
+  values under the Scoring Engine); those are not captions and stay. Anything longer, what
+  a section is for, how to read each column, why a rule is what it is, goes on the guide
+  page `reading.html` (`tools/static-site/reading.py`), one part per section in the order
+  the page prints them after a part on how every table is ranked, and each section's
+  heading links to its part ("How to read this"). A column heading or figure whose name does
+  not say what it measures (the What Would Change the Answer columns, and Validity, Drives
+  and Score under each interest) and the phrases in What Would Change the Answer's last
+  column carry their meaning as hover text. A grey number on a list page does not: its key
+  is printed once where grey numbers appear, because a list page carries thousands of them. The guide never
+  calls an entry a row, as no page a reader meets does. Each part of the guide that has a
+  rule on `method.html` (or, for equivalence, `grouping.html`) links to it. The explanations
+  had grown to about a quarter of a belief page, the same paragraphs on every one of
+  thousands of pages; they were moved to the guide, not deleted.
+  `test_render.py::TestTheGuideCarriesTheExplanations` holds each section's caption
+  paragraph to 30 words and checks that every heading links a part of the guide that
+  exists. The wiki template and the React page still print their longer captions.
 - **Underscored [Bracketed_Tokens]** in the wiki template are machine-replaceable
   substitution slots: keep the underscores so a script can find them, but keep
   every word readable.
@@ -332,8 +354,7 @@ feed it. Renders nothing when no open contract exists.
    Disagree), each side with `Argument / Score / Confidence / Linkage / Importance /
    Uniqueness / Impact` (spelled out, no abbreviated headers). The caption prints the
    row rule, `sign x (2 x Truth - 1) x Confidence x Linkage x Importance x Uniqueness`,
-   and says that a reason nobody has argued sits at Truth 0.50 and reads exactly 0
-   (Rule 4). Each argument cell is the claim (a
+   and says that a reason nobody has argued reads exactly 0 (Rule 4). Each argument cell is the claim (a
    complete atomic proposition), the single most famous supporting quote inline
    (italic, small), then the submitter as `~Name`; community-confirmed fallacy
    claims render an inline note naming the factor they dent (Rule 4). The published
@@ -439,7 +460,7 @@ feed it. Renders nothing when no open contract exists.
    Would Weaken printed under the criterion; the published static site sets those two readings side by
    side, strengthen on the left), each criterion is itself a belief with its own page,
    and Score is that page's truth. Validity, Reliability, Linkage and Importance are labels typed by
-   the author, not computed, and nothing reads them; the page says so. The Reading That Would Strengthen
+   the author, not computed, and no score reads them; the page says so. The Reading That Would Strengthen
    and the Reading That Would Weaken must differ from each other: a criterion both sides expect to come
    out the same way tests nothing. Every page includes at least one **deliberately failing criterion**,
    scored low with its reasons, because a rubric with no failing example does not show readers where the
@@ -458,9 +479,9 @@ feed it. Renders nothing when no open contract exists.
    predictions that are dated with a linkage reading of 0.50 or more.
 5. **Logical Anatomy & Foundational Assumptions**: the belief's logical form
    (ANDs/ORs), the Component Claims table (`Component Claim / Type / Stated? /
-   Load Bearing (typed) / Truth / What it silently assumes`), whose footnote says the
-   load-bearing flag is typed, not argued, and that the product of load-bearing truths
-   is shown for comparison and read by nothing; then Assumptions by Side
+   Load Bearing (typed) / Truth / What it silently assumes`), whose heading marks the
+   load-bearing flag as typed, not argued, and whose footnote says the product of
+   load-bearing truths is read by nothing; then Assumptions by Side
    (`Required to Accept / Score / Required to Reject / Score`)
 6. **Cost-Benefit Analysis** (the built site's heading is **What Acting On This Would Cost and
    Gain**, chosen in a later plain-words pass and kept, decided 2026-12-05): Benefits table and Costs
@@ -472,10 +493,11 @@ feed it. Renders nothing when no open contract exists.
    Benefits on the left and Costs and Risks on the right, prints the units and category
    under the claim, and prints the figures as a line under it rather than as columns:
    `Estimate` (the magnitude), `Range` (or "none stated") and `Likelihood`, with `Expected
-   value` at its end. On the built site **Net by
-   Category** (`Units / Benefit Expected Value / Cost Expected Value / Net`) and **Who
-   Gains, Who Pays** (`Interest / Benefit Expected Value / Cost Expected Value / Net /
-   Units`) follow, both computed. Then **Short vs. Long-Term Impacts** (`Short-Term /
+   value` at its end. On the built site **Totals for each category** (`Category /
+   Benefits / Costs / Benefits, expected value / Costs, expected value / Net`), **Net by
+   unit** (`Units / Benefits, expected value / Costs, expected value / Net`) and **Who
+   gains, who pays (by interest)** (`Interest / Benefits, expected value / Costs, expected
+   value / Net`) follow, all computed. Then **Short vs. Long-Term Impacts** (`Short-Term /
    Score / Long-Term / Score`)
 7. **Conflict Resolution Framework** (the built site's heading is **Interests, Not Positions**,
    chosen in a later plain-words pass and kept, decided 2026-12-05). The order stands: values and
@@ -594,16 +616,24 @@ feed it. Renders nothing when no open contract exists.
     readout** (each dimension links to its `/algorithms/*` explainer; null dimensions
     render blank per Rule 6). Cells marked auto-derived are computed from the tables
     above, never hand-picked. Followed by the "How to read this page" box explaining
-    score-ranked tables and naming the rank key (Rule 8).
+    score-ranked tables and naming the rank key (Rule 8). On the built site that box is a
+    part of the guide page of its own (`reading.html#ranked`), ahead of the sections because
+    it is about every table, and the part the section heading links to
+    (`reading.html#numbers`) points to it.
 14b. **Add to This Page**: the participation block. On the built site every
     table above carries a form that takes rows (a reason to agree or disagree, a
     finding, a prediction, a criterion, a cost or benefit, an interest) and the
     Related Beliefs section carries a propose-a-belief form; the heading line
-    carries Agree and Disagree links after the score badge, with counts once
-    anyone has voted. As a reader types, claims already on the site that say the
+    carries Agree and Disagree links after the score badge, with their counts,
+    zero included (the who-voted link appears once anyone has voted). As a reader types, claims already on the site that say the
     same thing are shown, and a near-identical one turns the submit button into
     a vote for the claim already here. A vote is shown as what people think,
-    next to what the analysis says, and never moves a score.
+    next to what the analysis says, and never moves a score. On the built site the
+    page says so in one clause on the meta line under the heading ("Votes never move a
+    score."), and the note that opens the Contribute section at the foot (where this item
+    sits in the order above, after the numbers; every table already ends with its own Add link)
+    says what a form does and the account it needs and links the guide page for what
+    happens after the button and the ways in without a form or an account.
 14c. **Structural Checks** *(built site; renders only when one fires)*: `Finding / How
     serious / What it means`, the ten faults the shape of the argument can show (circular
     support, assumes its own conclusion, the same page listed twice, rows that may be the
@@ -669,7 +699,8 @@ Before outputting any ISE belief page, verify:
 - [ ] What the numbers are made of sits after What This Page Needs Right Now and shows Net Belief Score (Pro vs. Con), Bottom line, the auto-derived Strongest pro/con and top score-mover, and How a row counts; auto-derived cells computed from the tables above, never hand-picked
 - [ ] Definitions section is the last analysis section; only People on the Record, What This Page Needs Right Now, What the numbers are made of, Add to This Page, Contribute, and Related Topics follow
 - [ ] Add to This Page sits after What the numbers are made of: a form per table, Agree/Disagree links after the score, and the sentence that a vote is shown and never counted
-- [ ] Argument Trees and Evidence Ledger carry Confidence and Uniqueness columns, and the caption prints sign x (2 x Truth - 1) x Confidence x Linkage x Importance x Uniqueness with the sentence that a reason nobody has argued reads exactly 0
+- [ ] Argument Trees and Evidence Ledger carry Confidence and Uniqueness columns; the Argument Trees caption prints sign x (2 x Truth - 1) x Confidence x Linkage x Importance x Uniqueness with the sentence that a reason nobody has argued reads exactly 0, and the Evidence Ledger's says a finding counts by the same rule
+- [ ] On the built site every caption is one line and every section heading links its part of `reading.html`
 - [ ] What Would Change the Answer follows Decision Leverage when anything sits beneath the page (template; the React page waits on an engine), ranked by Move, with the not-shown and sweep-depth line
 - [ ] Argument cells are complete atomic propositions with the famous quote inline and `~Name` submitter, no citations, percentages, or study names; confirmed fallacies noted inline
 - [ ] Argument Trees and Evidence Ledger each render as a single two-sided table with Pro/Con (or Supporting/Weakening) halves

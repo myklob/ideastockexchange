@@ -122,6 +122,10 @@ discount and is meant to be.
     method.py            the reader-facing methodology page: every rule the contract enumerates, every number a page
                          prints (EVS, kind of dispute, costs and benefits, structural checks), the wiki rules the
                          engine does not run, and what the tool cannot do; every count on it is read from the build
+    reading.py           the guide page, reading.html: every section of a belief or claim page, what it shows and how to
+                         read it, in page order. A belief page keeps one caption line per section, besides its totals
+                         and the inputs it lists as typed, and links each section's heading here; each part that has a
+                         rule on method.html (or grouping.html, for equivalence) links to it
     conformance.py       the cross-implementation contract: conformance/corpus.json and conformance/expected.json
     check_assertions.py  which assertions in the suite never ran; its own workflow fails if any of them does not
     run_tests.py         the whole suite in parallel (one process per module, per class for the two slowest), as CI runs it
@@ -310,10 +314,11 @@ and answers beside a map of every list and reference page, and `help_line()` put
 every page. No paragraph that explains is held narrower than its column; a note shares its row with other notes
 instead. `test_views.py::TestAPageShowsFirstAndExplainsAtItsFoot` holds every list to this, and
 `test_render.py::TestThePagesSpeakPlainly` keeps "printed" out of the site's own words: a page shows a number,
-lists a claim or gives a total. On a belief, claim or work page the same rule puts the paragraph on how to take
-part, and the note on what a vote counts for, in the Contribute section at the foot (`take_part()`): every table
-already ends with its own Add link, and the thumbs on the heading line say what they are. The line under a heading
-holds facts about the page and nothing else. On a topic page each section's caption follows its table, with the link
+lists a claim or gives a total, in `reading.py` as in the other two modules that write pages. On a belief, claim or
+work page the same rule puts the note on how to take part first under the Contribute heading at the foot
+(`take_part()`): every table already ends with its own Add link. The note is under 60 words and links
+`reading.html#take-part` for the rest. The line under a heading holds facts about the page and, beside the thumbs,
+five words: "Votes never move a score." On a topic page each section's caption follows its table, with the link
 to the longer account right after it. A topic section is a heading and not a `<section>` element, so `blurbs_below`
 cannot move its caption; `explains()` in `render_topic` holds it until the next section opens. All that sits above a
 topic table is the topic's own typed line (what a positive position means, the assumption the two sides split on),
@@ -443,8 +448,8 @@ purpose: a column of either that named a person is a column a scorer could read,
 `test_invariants.py::TestWhoAddedARowMovesNothing` refuses one. It is not in the workbook, `sync_content.py` does not
 check it, and a Reason Outline printout does not print it.
 
-Above the first form a page says once what happens next, where to get an account, and the git
-path. With `contribute.js` (copied beside the pages by `render_site.build`), what a reader types is scored as
+Under its Contribute heading, at the foot, a page says once what a form does and the free account it needs, and links
+`reading.html#take-part` for what happens next, the git path and the ways in without an account. With `contribute.js` (copied beside the pages by `render_site.build`), what a reader types is scored as
 they type against every claim in `data/claims_index.json`, which `build()` writes from the FULL tables, drafts
 included, beliefs, claims and interests each with its kind (an interest form matches interests only). A
 near-identical claim (`similarity.MERGE`) that is already a row on the page turns the button into "open it and

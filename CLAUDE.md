@@ -224,7 +224,13 @@ a page; `similarity.py` which claims say the same thing; `integrity.py` the
 structural faults the graph can show, and a pre-publish cycle check CI runs first; `fallacy.py` flags a
 possible fallacy by a published phrase list, as a question argued on the flagged claim's page that moves no score;
 `standalone.py` holds every claim to standing on its own (the owner's direction, December 2026: a claim cannot say "these rules", open with "It" or say "the belief" for something only its parent page names, because it is read on its own page and can be a row on several), by a published word list the build fails on, with a copy in `contribute.js` for the typing hint and a note from intake; what a word list cannot see (a cost with no "if", "the league" for the WNBA) is fixed by reading, to the same rule, and a prediction's deadline is not copied into its sentence: it stays in the row's `deadline` column, stated once, and the prediction's own page prints that line;
-`method.py` the reader-facing methodology page;
+`method.py` the reader-facing methodology page; `reading.py` the guide page `reading.html`, which holds the full account of
+every section of a belief or claim page in page order: the page itself keeps one caption line per section (a formula, a
+colour key, that a column is typed by an author, a disclosure) besides its totals lines and the typed-inputs and
+starting-values lines Rule 6 requires, and each section heading links its part of the guide (the owner's direction,
+December 2026: the same explanations on thousands of pages had grown to a quarter of each one), and
+`TestTheGuideCarriesTheExplanations` holds each section's caption paragraph to 30 words and every heading to a part of the
+guide that exists;
 `sync_content.py` keeps the workbook and the reviewable CSVs in step; `vocab.py` what a post can be (197 kinds, each mapped to
 where intake files it and to AIF, ASPIC+, Walton's schemes and schema.org), behind `vocab.html`, `data/vocab.json`, the JSON-LD
 on every claim page, and intake's `Kind of post` and `Belief listed on the page` fields, which can open a row's linkage, importance or uniqueness
@@ -327,18 +333,25 @@ then the list. What the list means comes after the last table, as short notes si
 `about_foot()`), ending in links to `lists.html` for the longer account and to the method page for the rule. `about.html`
 is the side page, questions and answers beside a map of the site, and `help_line()` links both from the foot of every
 page. Never open a list or a reference table with a paragraph, and never hold explaining text narrower than its column:
-the blank right side the owner objected to was a 720px cap on `.lede`. On a belief, claim or work page the paragraph on
-how to take part and the note on what a vote counts for (`take_part()`) sit in the Contribute section at the foot for the
-same reason, and the line under the heading holds facts about the page only. On a topic page each section's caption
+the blank right side the owner objected to was a 720px cap on `.lede`. On a belief, claim or work page the note on
+how to take part (`take_part()`, under 60 words, linking `reading.html#take-part` for the rest) is the first thing under the
+Contribute heading at the foot for the same reason, and the line under the heading holds facts about the page and five words
+beside the thumbs, "Votes never move a score." (`VOTE_SHORT`). On a topic page each section's caption
 follows its table, then the link to the longer account: a topic section is a heading and not a `<section>`, so
 `blurbs_below` cannot move it, and `explains()` in `render_topic` holds it until the next section opens. Only the topic's
 own typed line (Positive means, Core split) sits above a table, and what the metrics mean is in notes beside What this
 page does. In the site's own words a page shows, lists or gives; it never "prints" (the Reason Outline's printout is the
-one exception). Logical validity is "the argument-based score" and verification "the test-based score", in those words,
-and neither is defined as the mirror of the other. `test_views.py::TestAPageShowsFirstAndExplainsAtItsFoot`,
-`test_render.py::TestThePagesSpeakPlainly` and `TestATopicPageCarriesEveryPartOfTheTopicTemplate` hold all of it. Left as
-they were: the how-to documents `grouping.html` and `outline.html` open with a summary paragraph (full width), and the
-files in `templates/` still write each caption under its heading, which the built pages move.
+one exception), and that holds for `reading.py` as for `render_site.py` and `method.py`. Logical validity is "the
+argument-based score" and verification "the test-based score", in those words, and neither is defined as the mirror of the
+other. `test_views.py::TestAPageShowsFirstAndExplainsAtItsFoot`, `test_render.py::TestThePagesSpeakPlainly` and
+`TestATopicPageCarriesEveryPartOfTheTopicTemplate` hold all of it. Left as they were: the how-to documents `grouping.html`,
+`outline.html` and `reading.html` open with a summary paragraph (full width), and the files in `templates/` still write each
+caption under its heading, which the built pages move.
+
+The build's link check (the end of `render_site.build`) fails a link whose file was not written and a link that names a part
+of a page (`#id`) the page does not have, which a browser opens at the top of the page without a word (Rule 5 counts that as
+broken). It found 16 beliefs linked at an Interests section their page leaves off, so a link to a section a page may not
+carry goes through a helper that asks first (`at_interests()`), and `test_gates.py` plants one of each kind of dead link.
 
 A cost or benefit is filed under a category by the words of its unit (`views.RULES`, printed on the method page), and
 a unit the list does not know is Other. Expected values are added only inside one unit. Do not "fix" a column of
