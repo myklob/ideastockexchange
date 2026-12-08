@@ -722,17 +722,24 @@ class TestTheLabelsTypedByAnAuthorSaySo(unittest.TestCase):
             self.assertIn('the load-bearing flag on each component', t)
             self.assertIn('the bottom line', t)
 
-    def test_a_bottom_line_is_labelled_typed_and_flagged_where_nothing_scores(self):
+    def test_a_bottom_line_is_labelled_typed_and_flagged_where_nothing_weighs(self):
+        """A belief or claim page leads with a Score that counts every reason, so the flag asks what the listed items
+        weigh by that rule. Asked of the truth score's rows instead, it said everything scored 0 on pages whose reasons
+        each printed a weight of 0.25 under them."""
         typed = [p for p in self.c.specs if (self.c.specs[p].get('bottom_line') or '').strip() and self.c.kind(p) in ('belief', 'claim')]
         self.assertTrue(typed)
-        flagged = 0
+        flagged = cleared = 0
         for p in typed:
-            h = self.html[p]
+            h = self.html[p]; t = readable(h)
             self.assertIn('<dt>Bottom line (typed by the author)</dt>', h)
-            s = self.c.stats(p)
-            if s['pos'] + s['neg'] == 0:
-                self.assertIn('Everything listed on this page scores 0', readable(h)); flagged += 1
-        self.assertGreater(flagged, 0, 'no bottom line sits on a page where nothing scores, so the flag is untested')
+            self.assertNotIn('Everything listed on this page scores 0', t, p)
+            w = self.c.stats(p)['tally']
+            if w['weight_for'] + w['weight_against'] == 0:
+                self.assertIn('Nothing listed on this page weighs anything yet', t, p); flagged += 1
+            else:
+                self.assertNotIn('Nothing listed on this page weighs anything yet', t, p); cleared += 1
+        self.assertGreater(flagged, 0, 'no bottom line sits on a page where nothing weighs, so the flag is untested')
+        self.assertGreater(cleared, 0, 'no bottom line sits on a page where something weighs, so its absence is untested')
 
     def test_a_bottom_line_in_a_check_table_is_flagged_where_nothing_scores(self):
         """The same flag on a linkage page and the other argued pages, where a bottom line such as "Low linkage" sat
