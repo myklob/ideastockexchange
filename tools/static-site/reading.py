@@ -12,6 +12,7 @@ and each part here that has a rule there links to it."""
 
 from score_reference import CONSTS
 from sensitivity import INERT, FLIP
+from evidence import REP_CAP
 from build_subpages import EQUIV_BANDS
 
 PAGE = 'reading.html'
@@ -90,7 +91,9 @@ def sections(min_voters=3):
             'entry.',
             'A table of more than five shows its top five and folds the rest under a Show all box, except Not filled in '
             'yet and the Scoring Engine, which always show everything. A factor with no page of its own reads, in grey, '
-            'the labelled starting value it is scored at; one whose page exists but has nothing argued on it reads where '
+            'the labelled starting value it is scored at (a finding&rsquo;s Strength has no page either, but '
+            'it is worked out from the kind of source the finding names, and prints in black once it names one); one '
+            'whose page exists but has nothing argued on it reads where '
             'that page starts, as a link. A cell nobody has typed stays blank or says what is missing (not yet read, '
             'unpriced, none stated).',
         ], None),
@@ -107,7 +110,8 @@ def sections(min_voters=3):
             'neither adds nothing to it.',
             'The thumbs are votes. Thumbs up to agree, thumbs down to disagree; each opens a filled-in vote on GitHub. Votes '
             'are shown as what people think, next to what the analysis says, and never move a score. However many people '
-            'like a claim, only the reasons, findings and predictions filed for and against it move its Score. Once '
+            'like a claim, its Score moves only with what is filed for and against it and with the source the page '
+            'itself rests on. Once '
             f'{WORDS[min_voters] if min_voters < len(WORDS) else min_voters} people have voted, the heading line also prints '
             'the share that agrees beside the truth score, with the gap between them: a wide gap says where people need '
             'more time with the argument.',
@@ -429,8 +433,9 @@ def sections(min_voters=3):
             'rule, how much of the site relies on it, and the top eight inputs of What Would Change the Answer) are also '
             'published as data, in a file beside it; the figures printed under each reason, finding, prediction, cost and '
             'interest are not.',
-            f'A factor nobody has argued yet reads its starting value ({starts}), and a page&rsquo;s starting point '
-            f'counts with weight K = {n(C["K"])}.',
+            f'A factor with no page of its own reads its starting value ({starts}), and a page&rsquo;s starting point '
+            f'counts with weight K = {n(C["K"])} times a bounded reward for the independent replications it records, so '
+            f'at most {n(REP_CAP)} x K.',
         ], ('the labelled constants', 'method.html#constants')),
         ('related', 'Contribute and Related Beliefs', [
             'Contribute names the maintainer to contact, with a link to open an issue for anything an Add link does not take. The '

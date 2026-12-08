@@ -1555,8 +1555,9 @@ def engine_table(H, c, pid):
     consts = ' · '.join(f'{k_} = {v}' for k_, v in CONST.items() if k_ != 'K')
     guide = GUIDE.link('engine') if k in ('belief', 'claim') else ('Truth scores', WIKI['truth'])
     return H.section('Scoring Engine', 'Computed at build time, from the tables above and, for Relied on and Work value, from the whole site.', guide, anchor='engine') + '<table class="plain engine"><thead><tr><th>Quantity</th><th>Value</th><th>How</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table>' + f'<p class="tot">{esc(typed_inputs(k))}</p>' + cite(c, pid) + (f'<p class="consts">This page&rsquo;s totals as data: <a href="{c.key[pid]}.json">{esc(c.key[pid])}.json</a>. '
-            f'A factor nobody has argued yet reads its <a href="../method.html#constants">starting value</a> ({consts}), and a '
-            f'page&rsquo;s starting point counts with weight K = {CONST["K"]}.</p></section>')
+            f'A factor with no page of its own reads its <a href="../method.html#constants">starting value</a> ({consts}), and a '
+            f'page&rsquo;s starting point counts with weight K = {CONST["K"]} times a bounded reward for the independent '
+            f'replications it records, so at most {EV.REP_CAP:g} x K.</p></section>')
 
 def work_beliefs(c, mp):
     """(belief page, side) for every belief page that cites a work, supports first."""
@@ -2184,8 +2185,8 @@ def invitation(H, c, pid):
 # ------------------------------------------------------------------------------------------------ taking part
 # There is no server. A form on a page is a GET to GitHub's new-issue address, prefilled from the fields the
 # issue form declares; contribute.js checks what is typed against every claim in the tables first, so a
-# duplicate becomes a vote for the claim already here. A vote is shown and never counted: however many people like
-# a claim, only the reasons, findings and predictions filed for and against it move a score.
+# duplicate becomes a vote for the claim already here. A vote is shown and never counted: no scorer reads
+# content/votes.csv, so however many people like a claim, none of its scores moves.
 REPO = 'https://github.com/myklob/ideastockexchange'
 NEW_ISSUE = REPO + '/issues/new'
 SIGNUP = 'https://github.com/signup'

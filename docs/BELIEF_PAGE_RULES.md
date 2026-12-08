@@ -246,8 +246,8 @@ anything, a row's position always traces to its score.
   heading links to its part ("How to read this"). A column heading or figure whose name does
   not say what it measures (the What Would Change the Answer columns, and Validity, Drives
   and Score under each interest) and the phrases in What Would Change the Answer's last
-  column carry their meaning as hover text. A grey number does not: its key is printed once
-  where grey numbers appear, because a list page carries thousands of them. The guide never
+  column carry their meaning as hover text. A grey number on a list page does not: its key
+  is printed once where grey numbers appear, because a list page carries thousands of them. The guide never
   calls an entry a row, as no page a reader meets does. Each part of the guide that has a
   rule on `method.html` (or, for equivalence, `grouping.html`) links to it. The explanations
   had grown to about a quarter of a belief page, the same paragraphs on every one of
