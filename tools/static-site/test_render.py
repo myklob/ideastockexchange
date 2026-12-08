@@ -1841,6 +1841,34 @@ class TestThePagesSpeakPlainly(unittest.TestCase):
         self.assertEqual(bad, [], 'engine words on reader-facing pages:\n  ' + '\n  '.join(bad[:12]))
 
 
+    def test_the_sites_own_words_never_say_printed_for_what_a_page_shows(self):
+        """The owner's word for it (December 2026): "Printed is weird." A page shows a number, lists a claim or gives a
+        total. The word keeps two homes: the Reason Outline, where a printout is the plain-text file a page is written
+        out as, and a work that has stayed in print. So this reads the words the two modules that write the pages hold,
+        not the pages, where a claim about newspapers is entitled to say print."""
+        import ast
+        here = os.path.dirname(os.path.abspath(__file__))
+        allowed = ('stayed in print', '@media print', 'a printout read back matches every row it was printed from')
+        bad, read = [], 0
+        for mod in ('render_site.py', 'method.py'):
+            with open(os.path.join(here, mod), encoding='utf-8') as fh: tree = ast.parse(fh.read())
+            for top in tree.body:
+                name = getattr(top, 'name', None) or (top.targets[0].id if isinstance(top, ast.Assign) and isinstance(top.targets[0], ast.Name) else '')
+                if 'outline' in name.lower(): continue
+                docs = {id(n.body[0].value) for n in ast.walk(top) if isinstance(n, (ast.FunctionDef, ast.ClassDef)) and n.body
+                        and isinstance(n.body[0], ast.Expr) and isinstance(n.body[0].value, ast.Constant)}
+                if isinstance(top, ast.Expr) and isinstance(top.value, ast.Constant): docs.add(id(top.value))
+                for n in ast.walk(top):
+                    if not (isinstance(n, ast.Constant) and isinstance(n.value, str)) or id(n) in docs: continue
+                    read += 1
+                    words = n.value
+                    for phrase in allowed: words = words.replace(phrase, ' ')
+                    m = re.search(r'.{0,50}\bprint(?:s|ed|ing)?\b.{0,30}', words, re.I | re.S)
+                    if m: bad.append(f'{mod}:{n.lineno} {m.group(0)!r}')
+        self.assertGreater(read, 2000, 'the words the pages are written from were not read')
+        self.assertEqual(bad, [], 'a page shows, lists or gives; it does not print:\n  ' + '\n  '.join(bad[:12]))
+
+
 class TestAClaimHasTwoWordings(unittest.TestCase):
     """A claim written as a row under its parent leans on that parent for half its meaning. Read on its own
     page it has to be a complete proposition, which is a different sentence. Both are stored, and the page a
@@ -2669,7 +2697,11 @@ class TestPeopleCanTakePart(unittest.TestCase):
             self.assertIn('rather use git', note, f'{key} lost the sentence for people who prefer git')
             self.assertIn('What happens next', note, f'{key} does not say what happens after the button')
             self.assertIn('Copy as text', note, f'{key} does not name the way in without an account')
-            self.assertLess(i, h.find('<form class="add"'), f'{key}: the note is not above the first form')
+            # an explanation goes under what it explains: each table ends with its own Add link, and how the forms work is
+            # said once, in the Contribute section at the foot, not in a paragraph a reader has to pass to reach the reasons
+            self.assertRegex(h[h.rfind('<section', 0, i):i], r'^<section\b[^>]*><h2\b[^>]*><span>Contribute</span></h2>',
+                             f'{key}: how to take part is not said under the Contribute heading')
+            self.assertGreater(i, h.rfind('Reasons to disagree'), f'{key}: how to take part is explained above the reasons')
             self.assertIn(RS.NEXT_NOTE, h)
 
     def test_every_argument_row_takes_a_vote_on_whether_it_bears_here_and_one_with_an_importance_page_on_whether_it_matters(self):
@@ -4011,7 +4043,7 @@ class TestAnEquivalencePageShowsWhatTheTemplateAsks(unittest.TestCase):
         self.assertIsNotNone(row, 'no scorecard row in the check table')
         self.assertIn('0.40 x synonym + 0.40 x overlap + 0.20 x balance, minus penalties', self.t)
         self.assertIn('inputs not filled in', row.group(1))
-        self.assertIn('Printed for comparison; not used', row.group(1))
+        self.assertIn('Shown for comparison; not used', row.group(1))
         self.assertIn('the argument balance has nothing argued here to read yet', row.group(1))
         self.assertNotRegex(_plain(row.group(1)).split(':')[0], r'\d')
         import render_site as RS

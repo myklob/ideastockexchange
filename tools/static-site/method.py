@@ -29,8 +29,8 @@ def count_words(n):
     return NUMBER_WORDS[n] if 0 <= n < len(NUMBER_WORDS) else f'{n:,}'
 
 
-def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
-    """Return the whole page. `H` is a render_site.Html bound to this corpus."""
+def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
+    """Return the whole page. `H` is a render_site.Html bound to this corpus; `foot` is the line every page ends with."""
     o = [f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How every number on this site is computed</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"><link rel="stylesheet" href="ise.css"></head><body><a class="skip" href="#method">Skip to the method</a><main id="method">''']
     o.append('<p class="crumb"><em><a href="index.html">Home</a> › <strong>Method</strong></em></p>')
@@ -119,13 +119,13 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
     o.append('</tbody></table>')
     o.append('<p class="tot">The sixteen ranked rows are the wiki’s own table with its weights and its order. Two readings an auditor should have: the wiki gives one band, 0.85 to 0.80, for randomised trials and meta-analyses together, split here in the order it lists them; and the wiki has no row for a primary official record, so one was added and marked, because calling a Supreme Court holding a historical trend would be wrong. Classify what the sentence on the page asserts, not the instrument that produced it: “58 percent told a pollster X” is a published statistic, while “Americans believe X” inferred from the same poll is survey evidence and much weaker.</p>')
     o.append('<p class="form" id="evs"><span class="lab">EVS, shown and read by no score</span> the sum over a page&rsquo;s findings of ESIW × Link × ERQ × ERP/100</p>')
-    o.append('<p class="blurb">Every Evidence Ledger also prints the wiki&rsquo;s Evidence Verification Score, at the end of each finding&rsquo;s line and as a total under the table. It is the wiki&rsquo;s own unbounded sum, with the row&rsquo;s linkage reading standing in for the wiki&rsquo;s relevance factor. It is shown for comparison and nothing reads it: no truth score, confidence or ranking on this site uses it. Unbounded is the point of showing it, because it tells apart a page resting on a body of replicated work (an EVS of 30) from one resting on a single uncorroborated claim (0.4), which a score capped between 0 and 1 cannot show. It is also why it is not used: an unbounded sum grows with every finding listed, and a score that grows with listing is the padding this site exists to stop.</p></section>')
+    o.append('<p class="blurb">Every Evidence Ledger also shows the wiki&rsquo;s Evidence Verification Score, at the end of each finding&rsquo;s line and as a total under the table. It is the wiki&rsquo;s own unbounded sum, with the row&rsquo;s linkage reading standing in for the wiki&rsquo;s relevance factor. It is shown for comparison and nothing reads it: no truth score, confidence or ranking on this site uses it. Unbounded is the point of showing it, because it tells apart a page resting on a body of replicated work (an EVS of 30) from one resting on a single uncorroborated claim (0.4), which a score capped between 0 and 1 cannot show. It is also why it is not used: an unbounded sum grows with every finding listed, and a score that grows with listing is the padding this site exists to stop.</p></section>')
 
     # ---------------------------------------------------------------- the owner's starting rule, the Score of a belief or claim
     shares = [c.stats(b)['tally']['share'] for b in c.beliefs if c.stats(b)['tally']['share'] is not None]
     moved = sum(1 for v in shares if abs(v - 0.5) > 0.005)
     o.append(sec('Counting every reason until it is argued down',
-                 'The rule for belief strength, and the Score of every belief and claim page; the truth score is printed beside it, '
+                 'The rule for belief strength, and the Score of every belief and claim page; the truth score is shown beside it, '
                  'in the panel the Score opens and in the readout, so the two can be compared. '
                  'The truth score above counts a reason only once it has been argued: a reason nobody has argued is worth exactly 0, '
                  'which is why most pages read 0.50. This rule starts where the project\'s owner says belief strength should '
@@ -137,7 +137,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
     o.append('<p class="form"><span class="lab">A finding weighs</span> the same × (1 + ESIW × ERQ × ERP/100), its evidence strength, unbounded</p>')
     o.append('<p class="form"><span class="lab">Independent reasons on a side</span> the sum of Uniqueness over its reasons</p>')
     o.append('<p class="form"><span class="lab">Share for</span> (weight for + w × p0) / (weight for + weight against + w), the same starting vote as the truth score</p>')
-    o.append('<p class="blurb">On a belief or claim page each reason, finding and prediction prints these factors on the line under it, '
+    o.append('<p class="blurb">On a belief or claim page each reason, finding and prediction has these factors on the line under it, '
              'ending with what it weighs (a finding&rsquo;s evidence strength is its Strength, 1 + ESIW × ERQ × ERP/100), and the '
              'weights on each side add up to what the Score&rsquo;s working says that side weighs. A claim listed more than once on '
              'one side counts once, where it weighs most, and its other listings weigh 0, as the truth score counts it once at its '
@@ -161,7 +161,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
              f'Where both rules move away from an even split ({len(both)} beliefs), they point the same way on {same}. '
              f'On {only} more, counting every reason gives a reading where the truth score has none yet. '
              'Because the two agree where both can speak, and counting every reason can also speak where the truth score cannot, it '
-             'is the Score each belief and claim page leads with, and the truth score is printed beside it once the Score is opened. '
+             'is the Score each belief and claim page leads with, and the truth score is shown beside it once the Score is opened. '
              'It still feeds no other number: what a page passes up to '
              'the pages above it is its truth score, so a claim nobody has argued still adds nothing to its parent.</p>')
     o.append('</section>')
@@ -172,31 +172,32 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
     argued = sum(1 for t in parts.values() if t['argued']); verified = sum(1 for t in parts.values() if t['verified'])
     both = sum(1 for t in parts.values() if t['argued'] and t['verified'])
     o.append(sec('The two parts of a truth score',
-                 'A truth score holds two different kinds of support, and the list of every page prints them apart. Neither is a second '
-                 'rule: each is the truth rule above, run on some of the page\'s rows instead of all of them.', a='parts'))
+                 'A truth score rests on two kinds of support, and the Scores list gives each a column of its own. Logical validity is '
+                 'the argument-based score and verification is the test-based score. Neither is a second rule: each is the truth rule '
+                 'above, counting part of what is filed on the page.', a='parts'))
     o.append('<p class="form"><span class="lab">Logical validity</span> (weight of the reasons for + 0.5 × k) / (weight of the reasons for and against + k)</p>')
     o.append('<p class="form"><span class="lab">Verification</span> (weight of the findings and predictions for + w × p₀) / (weight of the findings and predictions for and against + w)</p>')
-    o.append('<p class="blurb">Logical validity is what the page would score on its reasons alone, so it starts from an even split: the source '
-             'a page rests on is evidence, not argument, and is left to the other part. Verification is what it would score on what has been '
-             'checked against the world alone: it starts where the page starts (p₀ and w, from the source the page declares), and then counts '
-             'the findings in its ledger and its predictions. The truth score counts every one of those rows together in one share, which is why '
-             'it holds both, and it is then held to the weakest part the claim depends on, so it can sit below both. A part with nothing '
-             'behind it yet is its starting point and is printed in grey. '
+    o.append('<p class="blurb">Logical validity weighs the reasons to agree against the reasons to disagree. It starts from an even split, '
+             'because the source a page rests on is evidence and not argument, so the source belongs to the other part. Verification counts '
+             'what has been tested: it starts where the source the page declares puts it (p₀ and w), and the findings in its ledger and its '
+             'predictions move it from there. The truth score takes the arguments and the tests together in one share, and a claim reads no '
+             'higher than the weakest premise it depends on, so the truth score can be lower than both parts. A part with nothing behind it '
+             'yet stays at its starting value and is shown in grey. '
              f'In this build, {argued:,} of {len(parts):,} pages have a reason that carries weight, {verified:,} cite a source or have a scored '
-             f'finding or prediction, and {both:,} have both. <a href="all.html">Every page with both parts</a>.</p></section>')
+             f'finding or prediction, and {both:,} have both. <a href="all.html">The Scores list, with both parts for every page</a>.</p></section>')
 
     # ---------------------------------------------------------------- how much a belief matters
     imps = {b: VW.importance(c, b) for b in c.beliefs}
     listed = sum(1 for v in imps.values() if v); worked = sum(1 for v in imps.values() if v and v['argued'])
-    o.append(sec('How much a belief matters', 'The importance printed for a belief, by the rule an importance page already uses.', a='importance'))
+    o.append(sec('How much a belief matters', 'The importance a belief is given, by the rule an importance page already uses.', a='importance'))
     o.append('<p class="form"><span class="lab">Importance of a belief</span> the highest validity among the interests listed on its page, on either side</p>')
     o.append('<p class="blurb">A row&rsquo;s importance page scores the most valid interest the row speaks to. A belief is given the same '
              'reading from the interests listed on its own page, for supporters and for opponents alike, because a need is at stake whichever '
-             'side holds it. It is left blank when no interest is listed, and printed in grey while the leading interest&rsquo;s own page has '
+             'side holds it. It is left blank when no interest is listed, and shown in grey while the leading interest&rsquo;s own page has '
              'nothing argued on it. It says whether what is at stake deserves weight, not how much is at stake: size is what the costs and '
              f'benefits carry. In this build, {listed} of the {len(imps)} beliefs list an interest, and on {worked} of them the leading '
              'interest has been argued. A claim used as a reason has no importance of its own: its importance and its linkage belong to each '
-             'page it is used on, and are printed beside that page. A topic&rsquo;s importance, on its page&rsquo;s metrics line, is the '
+             'page it is used on, and the Scores list shows them use by use. A topic&rsquo;s importance, on its page&rsquo;s metrics line, is the '
              'highest of these among the beliefs filed directly under the topic, grey while the interest behind it has nothing argued and '
              'blank when none of those beliefs lists an interest; no other number reads it.</p></section>')
 
@@ -205,7 +206,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
     weighing = sum(1 for r in readings if r and r['up'] + r['down'] > 0)
     news_w, record_w = (2 * EV.prior({'etype': e}, CONST['K'])['p0'] - 1 for e in ('news', 'record'))
     o.append(sec('Counting what has happened',
-                 'A third reading of belief strength, printed beside the truth score on a belief page once a report of what happened is '
+                 'A third reading of belief strength, shown beside the truth score on a belief page once a report of what happened is '
                  'recorded for one of its predictions. In the truth score a recorded outcome is one more row: a single report passes a small '
                  'fraction of its weight to the prediction, and the prediction passes less to the belief, where every poll and forecast '
                  'filed before the event still counts in full. So an election that has been held leaves the page that forecast it where '
@@ -297,7 +298,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
     o.append(sec('Costs and benefits', 'What the cost-benefit table on a belief page computes from what is typed into it.', a='cba'))
     o.append('<p class="form"><span class="lab">Expected value of a row</span> the typed estimate × Likelihood, where Likelihood is the truth score of the cost or benefit&rsquo;s own page</p>')
     o.append('<p class="form"><span class="lab">Net</span> the expected values of the benefits minus those of the costs, added up within each unit of measure</p>')
-    o.append('<p class="blurb">The estimate is typed in the row&rsquo;s own units (dollars, lives, hours) with, where the author gives one, a low and a high end; each end is multiplied by the same Likelihood. The band under a net takes every benefit at its low end and every cost at its high end for the bottom, and the reverse for the top, and a row with no range adds its single figure at both ends, which is why the page counts how many rows state one. Net by unit adds the rows within each unit and never across units, so a page priced in two units shows two nets and no single one; benefit to cost is printed only when everything is in one unit. Who gains, who pays adds the same expected values by the interest each row names as the one that collects or pays it.</p>')
+    o.append('<p class="blurb">The estimate is typed in the row&rsquo;s own units (dollars, lives, hours) with, where the author gives one, a low and a high end; each end is multiplied by the same Likelihood. The band under a net takes every benefit at its low end and every cost at its high end for the bottom, and the reverse for the top, and a row with no range adds its single figure at both ends, which is why the page counts how many rows state one. Net by unit adds the rows within each unit and never across units, so a page priced in two units shows two nets and no single one; benefit to cost is given only when everything is in one unit. Who gains, who pays adds the same expected values by the interest each row names as the one that collects or pays it.</p>')
     o.append('<p class="blurb"><strong>Not computed.</strong> The wiki&rsquo;s likelihood (<code>docs/wiki/Likelihood_Of_Cost_And_Benefits.md</code>, <code>docs/ALGORITHMS.md</code> section 11) is a winning estimate among several competing ones, each argued, with a status and a confidence interval. Here there is one estimate per row, and its likelihood is simply its page&rsquo;s truth score: a cost nobody has argued is taken at 0.50.</p></section>')
 
     # ---------------------------------------------------------------- objective criteria
@@ -325,7 +326,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
              'propose. In this build: ' + ', '.join(f'{esc(n)} {per[n]}' for n in VW.CATEGORY_NAMES if per[n]) + f', of {len(crow)} rows.</p>')
     o.append('<p class="form"><span class="lab">Totals for a category</span> the number of benefits and of costs; expected values added only among rows that share a unit</p>')
     o.append('<p class="blurb">Counts always add. Expected values do not add across units, so a category whose rows are priced in more than one '
-             'unit prints no total and says how many units it holds. The most likely benefit and the most likely cost of a belief are the rows '
+             'unit has no total, and the page says how many units it holds. The most likely benefit and the most likely cost of a belief are the rows '
              'with the highest likelihood on each side; rows in different units cannot be ranked by size, so size never breaks a tie. '
              '<a href="costs.html">Every belief by cost and benefit</a>.</p></section>')
 
@@ -344,7 +345,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
              'the money on it is one pool, and when an outcome is recorded the pool goes to the side that was right, in proportion to what each '
              'person put in; if nobody backed that side, every stake is returned. A prediction is settled exactly as the predictions page reads '
              f'it: a finding about what happened is filed, and came true means its truth score has reached {PRED.CAME_TRUE:.2f} or more, did not means '
-             f'{1 - PRED.CAME_TRUE:.2f} or less. The pool says is the share of the money saying it will happen, printed only once the pool holds something. '
+             f'{1 - PRED.CAME_TRUE:.2f} or less. The pool says is the share of the money saying it will happen, shown only once the pool holds something. '
              'Any part of a holding can be sold back at the day&rsquo;s price, and what it brings in can be staked again. The ledger is '
              f'<code>content/stakes.csv</code>, one row per stake, published as <a href="data/stakes.csv">data/stakes.csv</a>; it holds '
              f'{len(getattr(c, "stakes", []))} today.</p></section>')
@@ -402,7 +403,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
              f'the reader is the same. Read on this build: {sa_claims:,} claims and {sa_rows:,} rows with their own words, none refused. The same '
              'check runs in the contribution forms as a claim is typed, and a post that fails it is still filed, with a note saying which words to '
              'replace. One thing a claim is allowed to leave to its row: a prediction&rsquo;s deadline is typed in the row&rsquo;s own column, so that '
-             'it is stated once, and the prediction&rsquo;s own page prints that line under its heading.</p>')
+             'it is stated once, and the prediction&rsquo;s own page shows that line under its heading.</p>')
 
     # ---------------------------------------------------------------- the wiki rules not run
     o.append(sec('Rules in the wiki this site does not run', 'The project’s wiki, the earlier wiki pages archived in the repository, and docs/ALGORITHMS.md describe more scoring rules than this site runs. Each one below is named with a link to where it is written down and what runs in its place, so nobody reads a number here as the output of a rule that was never applied.', a='notrun'))
@@ -478,6 +479,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS):
              '<code>p/&lt;key&gt;.txt</code> and <code>t/&lt;key&gt;.txt</code>; a printout read back matches every row it was printed from, so '
              'sending one back adds nothing. The names the outline reads are in <a href="data/outline-spec.json">outline-spec.json</a>.</li></ul></section>')
     o.append('<section><h2><span>Where the code is</span></h2><p class="blurb">Every rule above is one short module, and a small conformance corpus built to exercise every rule, with its expected numbers, the five constants and the evidence tiers, published as <a href="data/conformance_corpus.json">conformance_corpus.json</a> and <a href="data/conformance_expected.json">conformance_expected.json</a> so an implementation in any other language can be held to the same contract without cloning anything. The data behind every page is in the section above as JSON, XML, SQL and a loaded SQLite database. <a href="https://github.com/myklob/ideastockexchange">The repository</a> holds all of it.</p></section>')
+    o.append(foot)
     prov = getattr(c, 'prov', {})
     if prov.get('rev'):
         o.append(f'<p class="consts">Built from revision <code>{esc(prov["rev"])}</code>'

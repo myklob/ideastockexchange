@@ -273,26 +273,48 @@ class TestTheListPages(Site):
             for other, label in self.RS.RESOLVE_PARTS:
                 if other != name + '.html': self.assertRegex(h, rf'<a href="{other}"[^>]*>{label}</a>')
 
-    def test_the_scores_page_prints_both_parts_importance_and_linkage_per_use(self):
+    def test_the_scores_page_gives_each_score_a_column_and_each_use_of_a_claim_a_line(self):
         h = self.page('all.html')
-        for head in ('Truth', 'Logical validity', 'Verification', 'Importance'):
-            self.assertRegex(h, rf'<th\b[^>]*>{head}</th>')
-        rows = re.findall(r'<tr><td class="u">[^<]*</td><td class="t"><a href="p/[^"]+">(.*?)</a></td>(.*?)</tr>', h, re.S)
+        table = re.search(r'<table\b[^>]*id="all".*?</table>', h, re.S)
+        self.assertIsNotNone(table, 'the Scores page has lost its table')
+        heads = [text(x).strip() for x in re.findall(r'<th\b[^>]*>(.*?)</th>', table.group(0), re.S)]
+        for head in ('Score', 'Truth', 'Importance'): self.assertIn(head, heads)
+        # the owner's words for the two parts of a truth score: one is argument-based, the other test-based
+        self.assertIn('Logical validity argument-based', heads)
+        self.assertIn('Verification test-based', heads)
+        rows = re.findall(r'<tr><td class="u">[^<]*</td><td class="t"><a href="p/[^"]+">(.*?)</a>(.*?)</tr>', table.group(0), re.S)
         self.assertEqual(len(rows), len(self.c.specs), 'the list does not carry every page')
         by = {t: rest for t, rest in rows}
         tp = V.truth_parts(self.c, self.a)
         a = by['Cities should plant more trees.']
+        self.assertIn(f'<td class="sc">{self.RS.pct(self.RS.score_value(self.c, self.a))}</td>', a,
+                      'the Score in the list is not the one the belief page leads with')
         self.assertIn(f'<td>{tp["validity"]:.2f}</td><td>{tp["verification"]:.2f}</td>', a)
-        self.assertIn('<td><span class="g">0.50</span></td>', a, 'an importance nobody has argued is not marked as a starting point')
+        self.assertIn('<td><span class="g">0.50</span></td>', a, 'an importance nobody has argued is not marked as a starting value')
+        self.assertIn('<td>1 and 1</td>', a, 'the reasons for and against are not counted')
         s1 = by['Parks cost more to keep than pavement.']
         self.assertIn('<td><span class="g">0.50</span></td><td><span class="g">0.50</span></td><td></td>', s1,
-                      'a claim with nothing behind either part, and no interest, prints two starting points and a blank')
+                      'a claim with nothing behind either part, and no interest, shows two starting values and a blank')
+        self.assertIn('<td class="u">none</td>', s1, 'a claim with no reasons filed shows a count of them')
         b = by['Cities should pave their parks.']
         self.assertIn(f'<td>{V.truth_parts(self.c, self.b)["validity"]:.2f}</td><td><span class="g">0.50</span></td><td></td>', b,
-                      'a belief argued but never checked prints its validity and a starting point for verification')
+                      'a belief argued but never tested shows its validity and a starting value for verification')
         r1 = by['Trees cool the streets beneath them.']
         self.assertEqual(r1.count('linkage <span class="g">1.00</span>'), 2, 'a claim used on two pages shows its linkage to each')
-        self.assertIn('reason to agree', r1); self.assertIn('reason to disagree', r1)
+        for page, role in (('a', 'reason to agree'), ('b', 'reason to disagree')):
+            self.assertRegex(r1, rf'Used on <a href="p/{page}\.html">[^<]+</a> as a {role}',
+                             'a use does not name the page it is on and what the claim is there')
+
+    def test_each_score_heading_leads_to_what_the_score_means(self):
+        h = self.page('all.html')
+        about = re.search(r'<section class="about" id="about">.*?</section>', h, re.S)
+        self.assertIsNotNone(about, 'the Scores page does not say what its scores mean')
+        heads = re.search(r'<thead>.*?</thead>', h, re.S).group(0)
+        anchors = re.findall(r'<a href="#([^"]+)">', heads)
+        self.assertGreaterEqual(len(anchors), 5, 'the column headings no longer lead anywhere')
+        for anchor in anchors: self.assertIn(f'id="{anchor}"', about.group(0), f'the heading points at #{anchor}, which is not a note at the foot')
+        words = text(about.group(0))
+        self.assertIn('The argument-based score', words); self.assertIn('The test-based score', words)
 
     def test_the_cost_page_names_the_most_likely_rows_their_category_and_their_predicted_value(self):
         t = text(self.page('costs.html'))
@@ -380,6 +402,81 @@ class TestTheListPages(Site):
         order = [m.find(p) for p in ('What it shows.', 'How it is worked out.', 'Why it is tracked.')]
         self.assertEqual(order, sorted(order), 'what a list shows should be said before how it is worked out')
         self.assertTrue(all(i > 0 for i in order))
+
+
+class TestAPageShowsFirstAndExplainsAtItsFoot(Site):
+    """The owner's rule (December 2026): a page says what it is in a heading and one line, shows what it has, and
+    explains itself at the foot, in short notes that link to the longer account. A paragraph of explanation above a
+    table is in the way of the table, and one held narrower than the page leaves the right side of the screen blank."""
+
+    LISTS = ('all', 'costs', 'invest', 'bets', 'resolve', 'motives', 'gain', 'factors', 'best', 'contested', 'relied', 'short',
+             'hardest', 'next', 'predictions', 'compare', 'interests', 'media', 'topics', 'contributors')
+    REFERENCE = ('lists', 'vocab', 'types')
+
+    def top(self, h):
+        """What sits between a page's title and the first thing it shows."""
+        i = h.index('</h1>') + 5
+        return h[i:min(x for x in (h.find('<section', i), h.find('<table', i), h.find('<div', i), h.find('<ul', i)) if x >= 0)]
+
+    def test_a_page_opens_with_its_title_and_one_line(self):
+        for name in self.LISTS + self.REFERENCE:
+            h = self.page(name + '.html'); top = self.top(h)
+            self.assertNotIn('class="lede"', h, f'{name}.html opens with a paragraph of explanation')
+            decks = re.findall(r'<p class="deck">(.*?)</p>', top, re.S)
+            self.assertEqual(len(decks), 1, f'{name}.html does not say what it is in one line under its title')
+            line = text(re.sub(r'<a class="jump".*?</a>', '', decks[0], flags=re.S)).strip()
+            self.assertLessEqual(len(line), 120, f'{name}.html: the line under the title has grown into a paragraph')
+            for facts in re.findall(r'<p class="facts">(.*?)</p>', top, re.S):
+                self.assertLessEqual(len(text(facts).strip()), 420, f'{name}.html: the counts under the title have grown into a wall')
+            rest = re.sub(r'<p class="(?:deck|views|facts|take)"[^>]*>.*?</p>', '', top, flags=re.S)
+            self.assertEqual(text(rest).strip(), '', f'{name}.html has more than a line and its counts above what it shows')
+
+    def test_what_a_list_means_is_at_its_foot_in_short_notes_that_link_on(self):
+        for name in self.LISTS + ('vocab', 'types'):
+            h = self.page(name + '.html')
+            about = re.search(r'<section class="about" id="about">(.*?)</section>', h, re.S)
+            self.assertIsNotNone(about, f'{name}.html does not explain itself at its foot')
+            self.assertIn('href="#about"', self.top(h), f'{name}.html: the line under the title does not lead to the notes at the foot')
+            if name in self.LISTS:
+                self.assertLess(h.rfind('</table>'), about.start(), f'{name}.html explains itself before it has shown everything')
+            notes = re.findall(r'<div class="note"[^>]*>(.*?)</div>', about.group(1), re.S)
+            self.assertTrue(notes, f'{name}.html: the foot holds no notes')
+            for n in notes:
+                self.assertRegex(n, r'^<h3>[^<]+</h3><p>', f'{name}.html: a note has no heading saying what it is about')
+                self.assertLessEqual(len(text(n).strip()), 320, f'{name}.html: a note at the foot has grown into an essay: {text(n).strip()[:60]}')
+            self.assertIn('<a href="', about.group(1), f'{name}.html: the notes link to no longer account')
+        for name in self.LISTS:
+            if name in ('contributors',): continue
+            self.assertRegex(self.page(name + '.html'), r'href="lists\.html#[a-z-]+"', f'{name}.html does not link what its list means')
+
+    def test_every_page_ends_with_the_way_to_the_questions_and_the_map(self):
+        pages = [n + '.html' for n in self.LISTS + self.REFERENCE] + ['index.html', 'method.html', 'grouping.html', 'outline.html', 'p/a.html', 'p/r1.html', 't/t.html']
+        for name in pages:
+            h = self.page(name); up = '../' if '/' in name else ''
+            for part in ('faq', 'map'):
+                self.assertIn(f'href="{up}about.html#{part}"', h, f'{name} does not lead to the {part} on the page about the site')
+        about = self.page('about.html')
+        faq = re.search(r'<section id="faq">.*?</section>', about, re.S); where = re.search(r'<section id="map"[^>]*>.*?</section>', about, re.S)
+        self.assertIsNotNone(faq, 'the page about the site has no questions and answers')
+        self.assertIsNotNone(where, 'the page about the site has no map of it')
+        asked = re.findall(r'<div class="qa"><h3>([^<]+)</h3><p>', faq.group(0))
+        self.assertGreaterEqual(len(asked), 8, 'the questions and answers have thinned out')
+        self.assertTrue(all(q.endswith('?') for q in asked), 'an entry under questions and answers is not a question')
+        for name in self.LISTS + ('lists', 'method', 'vocab', 'types', 'outline', 'grouping', 'index'):
+            self.assertIn(f'href="{name}.html"', where.group(0), f'the map of the site leaves out {name}.html')
+
+    def test_no_explaining_paragraph_is_held_narrower_than_the_page(self):
+        """The blank right side came from one rule: the paragraph under a title was capped at 720 pixels on a page 1,140
+        wide. Text that explains fills its column, or shares the row with other notes."""
+        rules = re.findall(r'([^{}@]+)\{([^{}]*)\}', self.RS.CSS)
+        seen = set()
+        for selector, body in rules:
+            for one in selector.split(','):
+                one = one.strip()
+                if re.fullmatch(r'\.(lede|deck|facts|blurb|cap|goes|help)', one) or one in ('.note p', '.notes', '.explain', '.qa p'):
+                    seen.add(one)
+                    self.assertNotRegex(body, r'(?<![-\w])max-width\s*:', f'{one} is held narrower than the page it is on')
+        for needed in ('.lede', '.deck', '.blurb'): self.assertIn(needed, seen, f'no rule for {needed} was looked at')
 
 
 class TestContributorsAreCountedInWordsAReaderUses(unittest.TestCase):
