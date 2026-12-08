@@ -196,10 +196,11 @@ def sections(min_voters=3):
         ], ('what would change the answer', 'method.html#sensitivity')),
         ('evidence', 'Evidence Ledger', [
             'Findings that can fail empirically, supporting on the left and weakening on the right, each side heaviest '
-            'first. Each has its own page where its accuracy is argued; the source is shown under it.',
+            'first. Each has its own page where its accuracy is argued; its source, where one is typed, is shown under it.',
             'Bears on says which claim the finding is filed under: this belief, or one of its reasons, in which case it '
-            'counts on that reason&rsquo;s page and reaches this one through that reason&rsquo;s truth. Rests on names the '
-            'kind of source the finding is and its replications.',
+            'counts on that reason&rsquo;s page and reaches this one through that reason&rsquo;s truth. Rests on, printed '
+            'where the kind of source or more than one replication is recorded, names them; both are typed by the '
+            'author.',
             '&ldquo;Starts at&rdquo; is where a finding&rsquo;s page begins before anyone argues with it, set by what kind '
             'of source it is, how many independent replications exist and how many of them agreed; point at a Starts at '
             'figure for its own numbers. A finding nobody has classified starts at 0.50. Starts at = 0.5 + 0.5 x ESIW x '
