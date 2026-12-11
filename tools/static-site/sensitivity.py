@@ -22,7 +22,7 @@ TWO COLUMNS, AND THE DIFFERENCE MATTERS.
 
 THE FLIP POINT. A page's truth crossing 0.5 is what changes the conclusion, because 0.5 is where weight for
 equals weight against and it is the number every other page reads. The flip value is found by bisection rather
-than algebra: the truth rule is capped by the weakest load-bearing component, an input can appear in several
+than algebra: logical validity is held at the weakest load-bearing component, an input can appear in several
 rows at once, and a closed form for that would be a second implementation of the engine. Bisection calls the
 one engine. Where sweeping an input across its whole range never crosses 0.5, there is no flip value and the
 conclusion is robust to that input alone.

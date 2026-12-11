@@ -37,6 +37,8 @@ if _corpus is not None:
 # workbook could compute it, but it is derived once here so the two never drift apart.
 import evidence as _ev
 bp.BASIS_OF.clear()
+bp.GROUNDED.clear()
+bp.GROUNDED.update(pid for pid, sp in SPECS.items() if _ev.prior(sp, 1)['grounded'])
 bp.BASIS_OF.update({pid: (round(_ev.prior(sp, 1)['p0'], 6), round(_ev.prior(sp, 1)['weight'], 6)) for pid, sp in SPECS.items()})
 for _pid, _sp in SPECS.items(): _sp['_tab'] = _pid
 wb = Workbook(); ws = wb.active; ws.title = 'Template'

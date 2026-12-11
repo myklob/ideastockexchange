@@ -79,11 +79,13 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
     o.append('<p class="blurb">A row contributes (2 × Truth − 1). A page with no rows reads 0.50, so it contributes nothing, so every page above it also reads 0.50. By induction every page of an argument graph in which nothing is cited reads exactly 0.50, forever, however many reasons are listed and however well they are argued. Reasoning about reasoning never touches the world. What touches the world is evidence, so a page may say what it rests on, and that sets where its truth starts before any of its own rows count.</p>')
     o.append('<p class="form"><span class="lab">Starting point</span> p₀ = 0.5 + 0.5 × ESIW × (2 × ERP/100 − 1) &nbsp;·&nbsp; <span class="lab">Weight</span> w = k × 2 × ERQ / (ERQ + 1)</p>')
     o.append(f'<p class="form"><span class="lab">Truth, argued</span> (POS + w × p₀) / (POS + NEG + w), k = {CONST["K"]}</p>')
+    o.append('<p class="blurb">That one share is an average of two parts: logical validity, which is the same share over the reasons alone, and verification, over the findings and predictions alone. Each part counts by the weight of what stands behind it, so truth always lies between them. <a href="#parts">The two parts and their weights</a>. A linkage, importance, uniqueness, interest or media page has reasons and no tests, so it has the one share and no parts.</p>')
     o.append('<h3 class="sub">And then the conclusion cannot outrun its premises</h3>')
-    o.append('<p class="blurb">What a page&rsquo;s rows argue is not the last word on it. A page may list components it needs to be true, and mark some of them load-bearing: a premise the claim does not survive without. A conclusion cannot be more settled than something it needs, so the published truth is the smaller of what the rows argue and the weakest of those premises.</p>')
-    o.append('<p class="form"><span class="lab">Truth, published</span> min(Truth argued, the smallest truth among load-bearing components that have a page of their own and something behind it)</p>')
+    o.append('<p class="blurb">What a page&rsquo;s reasons argue is not the last word on its logical validity. A page may list components it needs to be true, and mark some of them load-bearing: a premise the claim does not survive without. An argument is no sounder than a premise it needs, so logical validity is the smaller of what the reasons argue and the weakest of those premises. The hold is on the argument-based part and not on the total: what was checked against the world still counts, so the truth score stays between its two parts. While a premise holds validity down below verification, the weight of validity is at least k, so one weak reason cannot make the hold vanish. A hold can only lower a score.</p>')
+    o.append('<p class="form"><span class="lab">Truth</span> (a × Logical validity, counted + v × Verification) / (a + v), with a and v the weights of the two parts</p>')
+    o.append('<p class="form"><span class="lab">Logical validity, counted</span> min(Logical validity as argued, the smallest truth among load-bearing components that have a page of their own and something behind it)</p>')
     # Counted from this build, never typed: a sentence that names a number goes stale the day a row is added.
-    held = [b for b in sorted(c.beliefs) if c.stats(b)['weakest'] is not None and c.stats(b)['weakest'] < c.stats(b)['raw'] - 1e-9]
+    held = [b for b in sorted(c.beliefs) if c.stats(b).get('held')]
     if held:
         cited = sum(c.stats(b)['nsupp'] + c.stats(b)['nweak'] for b in held)
         reads = {f2(c.truth(b)) for b in held}
@@ -175,19 +177,27 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
     argued = sum(1 for t in parts.values() if t['argued']); verified = sum(1 for t in parts.values() if t['verified'])
     both = sum(1 for t in parts.values() if t['argued'] and t['verified'])
     o.append(sec('The two parts of a truth score',
-                 'A truth score rests on two kinds of support, and the Scores list gives each a column of its own. Logical validity is '
-                 'the argument-based score and verification is the test-based score. Neither is a second rule: each is the truth rule '
-                 'above, counting part of what is filed on the page.', a='parts'))
-    o.append('<p class="form"><span class="lab">Logical validity</span> (weight of the reasons for + 0.5 × k) / (weight of the reasons for and against + k)</p>')
-    o.append('<p class="form"><span class="lab">Verification</span> (weight of the findings and predictions for + w × p₀) / (weight of the findings and predictions for and against + w)</p>')
-    o.append('<p class="blurb">Logical validity weighs the reasons to agree against the reasons to disagree. It starts from an even split, '
-             'because the source a page rests on is evidence and not argument, so the source belongs to the other part. Verification counts '
-             'what has been tested: it starts where the source the page declares puts it (p₀ and w), and the findings in its ledger and its '
-             'predictions move it from there. The truth score takes the arguments and the tests together in one share, and a claim reads no '
-             'higher than the weakest premise it depends on, so the truth score can be lower than both parts. A part with nothing behind it '
-             'yet stays at its starting value and is shown in grey. '
+                 'A truth score rests on two kinds of support, and the Scores list gives each a column of its own under the heading '
+                 'Truth, with the Total after them. Logical validity is the argument-based score and verification is the test-based '
+                 'score. The Total is the truth score: their weighted average.', a='parts'))
+    o.append('<table class="plain"><thead><tr><th>The page</th><th>Logical validity</th><th>Its weight, a</th><th>Verification</th><th>Its weight, v</th></tr></thead><tbody>'
+             '<tr><td class="t">names no source</td><td class="u">(PRO + 0.5 × k) / (PRO + CON + k)</td><td class="u">PRO + CON + k</td><td class="u">FOR / (FOR + AGAINST)</td><td class="u">FOR + AGAINST</td></tr>'
+             '<tr><td class="t">names a source</td><td class="u">PRO / (PRO + CON)</td><td class="u">PRO + CON</td><td class="u">(FOR + w × p₀) / (FOR + AGAINST + w)</td><td class="u">FOR + AGAINST + w</td></tr>'
+             '</tbody></table>')
+    o.append('<p class="form"><span class="lab">Total, the truth score</span> (a × Logical validity + v × Verification) / (a + v)</p>')
+    o.append('<p class="blurb">PRO and CON are the weight of the reasons for and against; FOR and AGAINST are the weight of the findings and '
+             'predictions. Logical validity weighs the reasons and verification weighs what has been tested. A page has one starting point, '
+             'and it sits in one part so that nothing is counted twice: in verification when the page names a source, because a source is '
+             'evidence and not argument, and otherwise in logical validity, where it is the even split with weight k. The Total is the '
+             'average of the two parts by their weights, so it is never above both or below both, and worked out it is the one share '
+             '(POS + w × p₀) / (POS + NEG + w). A part with nothing behind it reads 0.50 in grey with weight 0, so the Total equals the '
+             'other part. A part with little behind it can read far from 0.50 and still move the Total little, which is why the Scores '
+             'list gives each part&rsquo;s weight under it. Logical validity reads no higher than the weakest premise the claim depends '
+             'on. The weights are set in one place (truth_parts in score_reference.py), where a plain midpoint is the other setting; on '
+             'these pages the midpoint would move every score halfway to 0.50 at every level, because a part nobody has filled in would '
+             'still count as 0.50. '
              f'In this build, {argued:,} of {len(parts):,} pages have a reason that carries weight, {verified:,} cite a source or have a scored '
-             f'finding or prediction, and {both:,} have both. <a href="all.html">The Scores list, with both parts for every page</a>.</p></section>')
+             f'finding or prediction, and {both:,} have both. <a href="all.html">The Scores list, with both parts and the Total for every page</a>.</p></section>')
 
     # ---------------------------------------------------------------- how much a belief matters
     imps = {b: VW.importance(c, b) for b in c.beliefs}

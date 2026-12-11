@@ -199,15 +199,15 @@ class Integrity:
                             'Every claim beneath this one cites an expert, an anecdote, a norm or a hunch. '
                             'Nothing underneath it is a measurement or a record.'))
 
-        # Evidence filed on a conclusion cannot lift a cap set by a premise. The cap is min(argued, weakest
-        # load-bearing component), so a page can cite a shelf of findings, argue itself to 0.61, and still read
-        # 0.50 because a necessary premise beneath it cites nothing. The findings are not wrong; they are filed
+        # Evidence filed on a conclusion cannot lift a hold set by a premise. Logical validity is held at the
+        # weakest load-bearing component, so a page can cite a shelf of findings and still read lower than its
+        # rows argue because a necessary premise beneath it cites nothing. The findings are not wrong; they are filed
         # one level too high. Nothing else on the site can tell the author that, because from the page's own
         # point of view the evidence is doing its job.
         if lb:
             try: st = c.stats(pid)
             except Exception: st = None
-            if st and st.get('weakest') is not None and st.get('raw') is not None and st['weakest'] < st['raw'] - 1e-9:
+            if st and st.get('held'):
                 here = len(sp.get('evid', {}).get('for', [])) + len(sp.get('evid', {}).get('against', []))
                 capping = [d for d in lb if abs(c.truth(d['id']) - st['weakest']) < 1e-9]
                 beneath = sum(self._cited(d['id']) for d in capping)
@@ -216,8 +216,8 @@ class Integrity:
                                 f'This page cites {here} finding{"s" if here != 1 else ""} and argues to '
                                 f'{st["raw"]:.2f}, but it reads {st["truth"]:.2f} because '
                                 f'{len(capping)} load-bearing premise{"s" if len(capping) != 1 else ""} beneath it '
-                                f'cite{"" if len(capping) != 1 else "s"} nothing. A conclusion cannot be more '
-                                f'settled than a premise it needs, so evidence placed here cannot lift the cap. '
+                                f'cite{"" if len(capping) != 1 else "s"} nothing. A conclusion cannot be better '
+                                f'argued than a premise it needs, so evidence placed here cannot lift that hold. '
                                 f'Put each finding on the premise it is a finding about.'))
 
         priced = [d for d in sp.get('benefits', []) + sp.get('costs', []) if isinstance(d.get('magnitude'), (int, float))]

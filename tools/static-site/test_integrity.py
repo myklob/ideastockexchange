@@ -136,7 +136,7 @@ class TestEachCheckFires(unittest.TestCase):
                  2: page('a necessary premise'), 3: page('a finding', etype='statistics')}
         specs[1]['evid']['for'] = [{'id': 3}]
         c = Stub(specs, truths={1: 0.5, 2: 0.5, 3: 0.95},
-                 stats={1: {'raw': 0.61, 'truth': 0.5, 'weakest': 0.5}})
+                 stats={1: {'raw': 0.61, 'truth': 0.55, 'weakest': 0.5, 'held': True}})
         self.assertIn('Evidence filed above the premise it bears on', titles(Integrity(c).of(1)))
 
     def test_it_does_not_fire_once_the_premise_cites_something(self):
@@ -145,7 +145,7 @@ class TestEachCheckFires(unittest.TestCase):
         specs[1]['evid']['for'] = [{'id': 3}]
         specs[2]['evid']['for'] = [{'id': 3}]
         c = Stub(specs, truths={1: 0.5, 2: 0.5, 3: 0.95},
-                 stats={1: {'raw': 0.61, 'truth': 0.5, 'weakest': 0.5}})
+                 stats={1: {'raw': 0.61, 'truth': 0.55, 'weakest': 0.5, 'held': True}})
         self.assertNotIn('Evidence filed above the premise it bears on', titles(Integrity(c).of(1)))
 
     def test_it_does_not_fire_when_no_cap_is_biting(self):
@@ -154,13 +154,13 @@ class TestEachCheckFires(unittest.TestCase):
                  2: page('a necessary premise'), 3: page('a finding', etype='statistics')}
         specs[1]['evid']['for'] = [{'id': 3}]
         c = Stub(specs, truths={1: 0.61, 2: 0.9, 3: 0.95},
-                 stats={1: {'raw': 0.61, 'truth': 0.61, 'weakest': 0.9}})
+                 stats={1: {'raw': 0.61, 'truth': 0.61, 'weakest': 0.9, 'held': False}})
         self.assertNotIn('Evidence filed above the premise it bears on', titles(Integrity(c).of(1)))
 
     def test_it_does_not_fire_when_the_page_cites_nothing_either(self):
         """Then the advice would be to move evidence that does not exist."""
         specs = {1: page('conclusion', components=[{'id': 2, 'lb': 'Y'}]), 2: page('a necessary premise')}
-        c = Stub(specs, truths={1: 0.5, 2: 0.5}, stats={1: {'raw': 0.61, 'truth': 0.5, 'weakest': 0.5}})
+        c = Stub(specs, truths={1: 0.5, 2: 0.5}, stats={1: {'raw': 0.61, 'truth': 0.55, 'weakest': 0.5, 'held': True}})
         self.assertNotIn('Evidence filed above the premise it bears on', titles(Integrity(c).of(1)))
 
     def test_a_priced_row_with_no_range_is_noted(self):
