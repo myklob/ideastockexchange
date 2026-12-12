@@ -50,13 +50,24 @@ THE CONTRACT, in full, for anyone writing a port.
      of every sum (POS, NEG, pro, con, supp, weak, pred), though each row's own contribution is still printed.
      Largest rather than first, so the order rows are stored in changes nothing (page 26).
   5. Argued truth = (POS + w x p0) / (POS + NEG + w). Belief score = POS - NEG.
-  6. Truth = min(argued truth, the smallest truth among component rows whose attrs.lb is "Y", which name a
-     page, and which something stands behind). Uncapped when there are none. It is a minimum and not a
-     replacement, so a premise better established than the conclusion leaves the conclusion where its rows put
-     it (page 23), and a premise stated in words with no page yet caps nothing rather than capping at zero
+     On a belief or claim page the argued truth has two parts, each a share with a weight. PRO and CON are the
+     argument rows' share of POS and NEG, FOR and AGAINST the evidence and prediction rows' share. The page's
+     starting point sits in one part: when its source type names a tier or erq is above 1 (it is grounded),
+       validity = PRO / (PRO + CON), or 0.5 when that is 0 / 0, with weight a = PRO + CON
+       verification = (FOR + w x p0) / (FOR + AGAINST + w), with weight v = FOR + AGAINST + w
+     and otherwise
+       validity = (PRO + w x p0) / (PRO + CON + w), with weight a = PRO + CON + w
+       verification = FOR / (FOR + AGAINST), or 0.5 when that is 0 / 0, with weight v = FOR + AGAINST
+     so that (a x validity + v x verification) / (a + v) is the argued truth, which is printed as raw.
+  6. Truth lies between its two parts. Let m be the smallest truth among component rows whose attrs.lb is "Y",
+     which name a page, and which something stands behind. When m is below the validity of rule 5, validity
+     becomes m, its weight becomes max(a, K) if m is also below verification, and
+     Truth = (a x validity + v x verification) / (a + v). Otherwise Truth is the argued truth. The hold is a
+     minimum and not a replacement, so a premise better established than the argument leaves the conclusion
+     where its rows put it (page 23), and a premise stated in words with no page yet holds nothing down
      (page 24). A premise stands behind nothing when its truth is exactly 0.5, its source type names no tier,
      and its rows contribute nothing either way (POS + NEG = 0): it is at the coin flip for want of anything
-     known, so it caps nothing (page 29). One at 0.5 because its source is split still caps (page 30).
+     known, so it holds nothing down (page 29). One at 0.5 because its source is split still holds (page 30).
   7. An importance page instead reads max over its interest_listing rows of Truth(claim_id) x Bears, where Bears
      is the truth of bearing_id or DEFLINK. With no rows listed it reads its own starting point (page 22).
   8. A media page computes quality from its argument rows by rule 5 and impact from its impact rows the same way.
@@ -203,7 +214,7 @@ def compute(data):
         pid = p['id']; r = m.evaluate(pid); b = m.basis(pid)
         row = {'kind': p['kind'], 'confidence': conf.of(pid), 'p0': b['p0'], 'weight': b['weight'],
                'truth': r['truth'], 'belief': r['belief']}
-        for k in ('raw', 'pos', 'neg', 'pro', 'con', 'supp', 'weak', 'pred', 'impact'):
+        for k in ('raw', 'validity', 'verification', 'w_validity', 'w_verification', 'pos', 'neg', 'pro', 'con', 'supp', 'weak', 'pred', 'impact'):
             if r.get(k) is not None: row[k] = r[k]
         out['pages'][str(pid)] = row
     for e in edges:

@@ -235,6 +235,7 @@ class Corpus:
             comps = [(c, self.truth(c['id'])) for c in sp.get('components', []) if str(c.get('lb', '')).upper() == 'Y' and is_page(c.get('id')) and self.model.caps(c['id'])]
             s['weakest'] = min((t for _, t in comps), default=None)
             s['weakest_comp'] = min(comps, key=lambda ct: ct[1])[0] if comps else None
+            s['held'] = s['validity'] < s['validity_argued']
             s['conj'] = None
             if comps:
                 p = 1.0
@@ -519,7 +520,7 @@ class Html:
         return f'<section{i}><h2><span>{esc(title)}</span>{w}</h2>{b}'
 
 # ------------------------------------------------------------------------------------------------ page renderers
-JS = "<script>document.querySelectorAll('table').forEach(function(t){var h=[].slice.call(t.querySelectorAll('thead th')).map(function(x){return x.textContent.trim()});if(!h.length)return;t.querySelectorAll('tbody tr').forEach(function(r){[].slice.call(r.children).forEach(function(c,i){if(h[i]&&!c.classList.contains('t')&&!c.classList.contains('rk')&&!c.classList.contains('empty'))c.setAttribute('data-l',h[i])})})})</script>"
+JS = "<script>document.querySelectorAll('table').forEach(function(t){var h=[].slice.call(t.querySelectorAll('thead th')).map(function(x){return x.textContent.trim()});if(!h.length)return;t.querySelectorAll('tbody tr').forEach(function(r){[].slice.call(r.children).forEach(function(c,i){if(h[i]&&!c.hasAttribute('data-l')&&!c.classList.contains('t')&&!c.classList.contains('rk')&&!c.classList.contains('empty'))c.setAttribute('data-l',h[i])})})})</script>"
 
 def json_ld(c, pid):
     """The page as structured data, in the schema.org words search engines and other programs already read, with
@@ -845,14 +846,14 @@ def render_belief(c, pid):
     else:
         read0 = None
     cap = ''
-    if s['weakest'] is not None and s['weakest'] < s['raw']:
+    if s['held']:
         tied = [d for d in sp.get('components', []) if str(d.get('lb', '')).upper() == 'Y' and is_page(d.get('id'))
                 and c.model.caps(d['id']) and abs(c.truth(d['id']) - s['weakest']) < 1e-9]
         if len(tied) > 1:
-            cap = (f' Argues to {f2(s["raw"])}, held at {f2(s["weakest"])} by {len(tied)} load-bearing components tied '
-                   'at that level, any one of which caps it: ' + '; '.join(H.a(d['id'], strip_period(c.brief(d['id'])[0])) for d in tied) + '.')
+            cap = (f' Logical validity argues to {f2(s["validity_argued"])}, held at {f2(s["weakest"])} by {len(tied)} load-bearing components tied '
+                   'at that level, any one of which holds it: ' + '; '.join(H.a(d['id'], strip_period(c.brief(d['id'])[0])) for d in tied) + '.')
         else:
-            cap = f' Argues to {f2(s["raw"])}, held at {f2(s["weakest"])} by the weakest load-bearing component: {rowref(H, c, s["weakest_comp"])}.'
+            cap = f' Logical validity argues to {f2(s["validity_argued"])}, held at {f2(s["weakest"])} by the weakest load-bearing component: {rowref(H, c, s["weakest_comp"])}.'
     gaps = [(n, lab) for n, lab in ((s['nolink'], 'no linkage page'), (s['noimp'], 'no importance page'), (s['nouniq'], 'no uniqueness page')) if n]
     cov = (f'Of the {s["nrows"]} reasons, findings and predictions scored here, ' + ', '.join(f'{n} {"has" if n == 1 else "have"} {lab}' for n, lab in gaps) + '.') if gaps else f'All {s["nrows"]} reasons, findings and predictions scored here have a linkage, importance and uniqueness page.'
     kids = s['children']
@@ -865,7 +866,7 @@ def render_belief(c, pid):
     kp = c.conf.parts(pid); kv = kp['confidence']
     weak_first = sorted(kp['components'].items(), key=lambda x: x[1])[:2]
     read = [('Agree share of the truth score’s weight',
-             ((pct(s["share"]) + ' on the agree side, before the starting point and the load-bearing cap.')
+             ((pct(s["share"]) + ' on the agree side, before the starting point.')
               if s["share"] is not None else 'Nothing the truth score counts carries weight either way.') + cap)]
     # the Score first, worked through by the rule for this kind of debate, then the truth score, which is what the page
     # passes up, so the two are read side by side and neither is a stranger to the other
@@ -906,8 +907,9 @@ def render_belief(c, pid):
     tp = VW.truth_parts(c, pid, K)
     read.append(('The two parts of the truth score',
                  f'Logical validity {grey(tp["validity"], tp["argued"])}, the argument-based score · verification '
-                 f'{grey(tp["verification"], tp["verified"])}, the test-based score'
-                 + (' · the truth score is held at the weakest premise the claim depends on' if cap else '')
+                 f'{grey(tp["verification"], tp["verified"])}, the test-based score · total {f2(s["truth"])}, the truth score, '
+                 f'their average weighted {part_shares(tp)}'
+                 + (' · logical validity is held at the weakest premise the claim depends on' if cap else '')
                  + ' (<a href="../method.html#parts">how</a>)'))
     im = VW.importance(c, pid)
     if im:
@@ -1081,7 +1083,7 @@ def render_belief(c, pid):
         lb = str(d.get('lb', '')).upper() == 'Y'
         o.append(f'<tr{" class=lb" if lb else ""}><td class="t">{H.rowtext(d)}</td><td>{esc(d.get("type") or "")}</td><td>{esc(d.get("stated") or "")}</td><td>{"Yes" if lb else "No"}</td><td>{H.num(c.pg(d.get("id"), UNARG), d.get("id"))}</td><td class="u">{esc(d.get("assumes") or "")}</td></tr>')
       o.append('</tbody></table>')
-      o.append(f'<p class="tot">Weakest load-bearing component {f2(s["weakest"]) if s["weakest"] is not None else "(none argued or sourced yet)"} · argued truth {f2(s["raw"])} · truth score {f2(s["truth"])} · product of load-bearing truths {f2(s["conj"]) if s["conj"] is not None else "(none)"}, read by nothing.</p>')
+      o.append(f'<p class="tot">Weakest load-bearing component {f2(s["weakest"]) if s["weakest"] is not None else "(none argued or sourced yet)"} · logical validity as argued {f2(s["validity_argued"])}, as counted {f2(s["validity"])} · truth score {f2(s["truth"])} · product of load-bearing truths {f2(s["conj"]) if s["conj"] is not None else "(none)"}, read by nothing.</p>')
       if sp.get('assume_accept') or sp.get('assume_reject'):
         o.append(two_sided(H, c, 'Required to accept the belief', 'Required to reject the belief', simple_rows(H, c, sp.get('assume_accept', []), votes=True), simple_rows(H, c, sp.get('assume_reject', []), votes=True)))
       o.append(forms_grid(H.up, key, ('component', 'assumption'), first=False) + '</section>')
@@ -1527,8 +1529,15 @@ def engine_table(H, c, pid):
         b = s['basis']
         r('Starting point', f2(b['p0']), 'where this claim starts before anything filed on it counts: ' + EV.label(sp, K))
         r('Weight of the starting point', f2(b['weight']), f'k x a bounded reward for independent replication, k = {K}, capped at {EV.REP_CAP} x k')
-        r('Truth score, argued', f2(s['raw']), '(positive + weight x starting point) / (positive + negative + weight)')
-        r('Truth score', f2(s['truth']), 'argued truth, capped by the weakest load-bearing component that has its own page and has been argued or sourced')
+        src = b['grounded']
+        r('Logical validity', f2(s['validity']), ('reasons for / reasons for and against' if src else '(reasons for + weight x starting point) / (reasons for and against + weight)')
+          + ', and no higher than the weakest load-bearing component that has its own page and has been argued or sourced')
+        r('Weight of logical validity', f2(s['w_validity']), 'the weight of the reasons for and against' + ('' if src else ', plus the weight of the starting point, which sits in this part because the claim names no source')
+          + '; at least k while a load-bearing component holds validity down')
+        r('Verification', f2(s['verification']), '(findings and predictions for + weight x starting point) / (findings and predictions for and against + weight)' if src else 'findings and predictions for / findings and predictions for and against')
+        r('Weight of verification', f2(s['w_verification']), 'the weight of the findings and predictions' + (', plus the weight of the starting point, which sits in this part because the claim names a source' if src else ''))
+        r('Truth score, argued', f2(s['raw']), '(positive + weight x starting point) / (positive + negative + weight), which is the average of the two parts by their weights before any component holds validity down')
+        r('Truth score', f2(s['truth']), 'the average of logical validity and verification by those two weights, so it lies between them')
         t = s['tally']
         r('Independent reasons for', f2(t['reasons_for']), 'the sum of Uniqueness over the reasons to agree: two reasons a uniqueness page shows say the same thing count as one')
         r('Independent reasons against', f2(t['reasons_against']), 'the same, over the reasons to disagree')
@@ -2144,8 +2153,8 @@ def score_panel(H, c, pid):
          f'<p class="form">{esc(rule["formula"])}</p>',
          f'<p><span class="lab">Here</span> {score_here(H, c, pid)}</p>']
     if rid == 'count':
-        cap = (f' It is held there by the weakest premise it needs, {rowref(H, c, s["weakest_comp"])}.'
-               if s.get('weakest') is not None and s['weakest'] < s['raw'] - 1e-9 else '')
+        cap = (f' Its logical validity is held down by the weakest premise it needs, {rowref(H, c, s["weakest_comp"])}.'
+               if s.get('held') else '')
         o.append(f'<p><span class="lab">Truth score</span> {f2(s["truth"])}. What this page passes up to any page that lists it as a '
                  f'reason. It counts a reason only once something stands behind it, an argument on its page or a source its page '
                  f'names, so a reason with neither adds nothing to it.{cap} '
@@ -3406,7 +3415,7 @@ EXPLAIN = [
      'method.html#tally'),
     ('scores', 'Scores',
      'Every belief on the site and everything argued beneath one, each with the Score its page leads with, its truth score, the argument-based score and the test-based score behind that, how much a belief matters, and, under a claim used as a reason, how strongly it bears on each page that uses it.',
-     'Score is the number a page leads with; which rule counts it depends on the kind of page. Truth is what a page passes up to the pages that use it as a reason. Logical validity is the argument-based score: the reasons to agree weighed against the reasons to disagree, from an even start. Verification is the test-based score: it starts where the source the claim rests on puts it, and the claim\'s findings and predictions move it from there. Truth takes the arguments and the tests together, and a claim reads no higher than the weakest premise it depends on, so Truth can be lower than both. Importance is how valid the most valid need at stake in a belief is, taken from the interests the belief lists on its own page; it is blank until one is listed. Linkage and importance belong to a use and not to a claim: the same claim can bear strongly on one page and barely on another, so each use has a line of its own under the claim. A grey number is a starting value that nobody has argued or tested yet.',
+     'Score is the number a page leads with; which rule counts it depends on the kind of page. Truth is what a page passes up to the pages that use it as a reason. Logical validity is the argument-based score: the reasons to agree weighed against the reasons to disagree, from an even start. Verification is the test-based score: it starts where the source the claim rests on puts it, and the claim\'s findings and predictions move it from there. Truth is the average of the two, each weighted by how much stands behind it, so it always lies between them and the lists show it last, as the Total. Logical validity reads no higher than the weakest premise the claim depends on. Importance is how valid the most valid need at stake in a belief is, taken from the interests the belief lists on its own page; it is blank until one is listed. Linkage and importance belong to a use and not to a claim: the same claim can bear strongly on one page and barely on another, so each use has a line of its own under the claim. A grey number is a starting value that nobody has argued or tested yet.',
      'Because one number hides which kind of support a claim has. A claim can be well argued and never tested, or tested and badly argued, and those need different work. And a true claim that does not bear on the belief it is filed under, or does not matter to it, should count for little there however true it is.',
      'method.html#parts'),
     ('costs', 'Costs and benefits',
@@ -3658,7 +3667,8 @@ def faq(c):
          '<a href="compare.html">Where the two disagree most</a>.'),
         ('What are logical validity and verification?',
          'Logical validity is the argument-based score: the reasons to agree weighed against the reasons to disagree. Verification is the '
-         'test-based score: the source a claim rests on, its findings and its predictions. <a href="all.html">Both are on the Scores list</a>.'),
+         'test-based score: the source a claim rests on, its findings and its predictions. The truth score is their average, each weighted '
+         'by how much stands behind it, so it always lies between them. <a href="all.html">Both are on the Scores list, with the total after them</a>.'),
         ('Why do so many pages read 0.50?',
          'A claim starts at 0.50 when no source is recorded for it and nobody has argued it. It means not settled yet, not half true. '
          '<a href="method.html#starts">Where a page starts</a>.'),
@@ -3926,6 +3936,20 @@ def uses_under(c, uses, parent):
         out.append(f'<div class="src">Filed under <a href="p/{c.href(parent)}">{esc(strip_period(c.standalone(parent)))}</a></div>')
     return ''.join(out)
 
+def part_shares(tp):
+    """How the truth score splits between its two parts, in words for the line that gives all three."""
+    wa, wv = tp['w_validity'], tp['w_verification']
+    if wa + wv <= 0: return 'evenly, with nothing behind either yet'
+    return f'{f2(wa)} to {f2(wv)} by what stands behind each'
+
+
+def part_cell(tp, part, behind):
+    """One part of a truth score for the Scores list: the number, grey while nothing stands behind it, and its weight in
+    the total on a small line under it, so a reader can see the Total follow from the two parts."""
+    if tp[part] is None: return ''
+    return f'{grey(tp[part], tp[behind])}<small class="wt">weight {f2(tp["w_" + part])}</small>'
+
+
 def score_notes():
     """What each column of the Scores list means, one or two sentences each, for the foot of that page: (heading, words,
     id). The longer account is on lists.html and the rules are on the method page."""
@@ -3934,11 +3958,13 @@ def score_notes():
                   'weighed by how well it holds up. <a href="method.html#score">Which rule scores which kind of page</a>.', 'n-score'),
         ('Truth', 'What a page passes up to every page that uses it as a reason, from 0 to 1. It counts a reason only once something '
                   'stands behind it, an argument on its page or a source its page names, so 0.50 means nothing has moved it yet. '
-                  '<a href="method.html#formula">The rule</a>.', 'n-truth'),
-        ('Logical validity', 'The argument-based score: the reasons to agree weighed against the reasons to disagree.', 'n-validity'),
+                  'Its two parts come first and the Total last. <a href="method.html#formula">The rule</a>.', 'n-truth'),
+        ('Logical validity', 'The argument-based score: the reasons to agree weighed against the reasons to disagree. It reads no '
+                             'higher than the weakest premise the claim depends on.', 'n-validity'),
         ('Verification', 'The test-based score: the source the claim rests on, its findings and its predictions.', 'n-verification'),
-        ('Truth beside its two parts', 'Truth takes the arguments and the tests together, and a claim reads no higher than the weakest '
-                                       'premise it depends on, so Truth can be lower than both. <a href="method.html#parts">How</a>.', 'n-parts'),
+        ('Total', 'The truth score: the average of logical validity and verification, each counted by the weight under it, so it '
+                  'always lies between the two. A part with weight 0 moves nothing. A linkage, importance or interest page has '
+                  'reasons and no tests, so it shows a Total alone. <a href="method.html#parts">How</a>.', 'n-total'),
         ('Importance', 'How much a belief matters: how valid the most valid need at stake in it is. Blank until an interest is listed. '
                        '<a href="method.html#importance">How</a>.', 'n-importance'),
         ('Linkage and importance, under a claim', 'A claim used as a reason has a linkage there (how strongly it bears on that page) and an '
@@ -3956,20 +3982,29 @@ def render_all(c, title):
     o.append('<p class="kind">Idea Stock Exchange</p><h1>Scores</h1>')
     o.append(view_nav('all.html'))
     o.append(deck(VIEW_ASKS['all.html'], 'What each score means'))
-    o.append('<section><table class="plain all" id="all"><thead><tr><th>Kind</th><th>Claim</th><th><a href="#n-score">Score</a></th>'
-             '<th><a href="#n-truth">Truth</a></th><th><a href="#n-validity">Logical validity</a> <small>argument-based</small></th>'
-             '<th><a href="#n-verification">Verification</a> <small>test-based</small></th><th><a href="#n-importance">Importance</a></th>'
-             '<th>Reasons <small>for and against</small></th></tr></thead><tbody>')
+    o.append('<section><table class="plain all" id="all"><thead><tr><th rowspan="2" scope="col">Kind</th><th rowspan="2" scope="col">Claim</th>'
+             '<th rowspan="2" scope="col"><a href="#n-score">Score</a></th>'
+             '<th colspan="3" scope="colgroup" class="grp"><a href="#n-truth">Truth</a></th>'
+             '<th rowspan="2" scope="col"><a href="#n-importance">Importance</a></th>'
+             '<th rowspan="2" scope="col">Reasons <small>for and against</small></th></tr>'
+             '<tr><th scope="col"><a href="#n-validity">Logical validity</a> <small>argument-based</small></th>'
+             '<th scope="col"><a href="#n-verification">Verification</a> <small>test-based</small></th>'
+             '<th scope="col" class="total"><a href="#n-total">Total</a></th></tr></thead><tbody>')
     for p in sorted(c.specs, key=lambda q: (list(KINDNAME).index(c.kind(q)), q)):
         s = c.stats(p)
         tp = VW.truth_parts(c, p, K)
         im = VW.importance(c, p) if c.kind(p) in ('belief', 'claim') else None
         under = uses_under(c, VW.supports(c, p, idx, DEFLINK, DEFIMP), c.specs[p].get('supports'))
-        o.append(f'<tr><td class="u">{esc(KINDNAME[c.kind(p)])}</td><td class="t"><a href="p/{c.href(p)}">{esc(c.standalone(p))}</a>'
+        # the head has two rows, so each cell names its own column for the phone layout, which labels cells by position
+        o.append(f'<tr><td class="u" data-l="Kind">{esc(KINDNAME[c.kind(p)])}</td><td class="t"><a href="p/{c.href(p)}">{esc(c.standalone(p))}</a>'
                  f'{draft_mark(c, p) if c.kind(p) == "belief" else ""}{under}</td>'
-                 f'<td class="sc">{pct(score_value(c, p))}</td><td>{f2(s["truth"])}</td><td>{grey(tp["validity"], tp["argued"])}</td>'
-                 f'<td>{grey(tp["verification"], tp["verified"])}</td><td>{grey(im["value"], im["argued"]) if im else ""}</td>'
-                 + (f'<td>{s["nagree"]} and {s["ndis"]}</td></tr>' if s['nagree'] + s['ndis'] else '<td class="u">none</td></tr>'))
+                 f'<td class="sc" data-l="Score">{pct(score_value(c, p))}</td>'
+                 f'<td class="part" data-l="Logical validity">{part_cell(tp, "validity", "argued")}</td>'
+                 f'<td class="part" data-l="Verification">{part_cell(tp, "verification", "verified")}</td>'
+                 f'<td class="total" data-l="Truth, total">{f2(s["truth"])}</td>'
+                 f'<td data-l="Importance">{grey(im["value"], im["argued"]) if im else ""}</td>'
+                 + (f'<td data-l="Reasons for and against">{s["nagree"]} and {s["ndis"]}</td></tr>' if s['nagree'] + s['ndis']
+                    else '<td class="u" data-l="Reasons for and against">none</td></tr>'))
     o.append('</tbody></table></section>')
     o.append('<section class="about" id="about"><h2><span>What each score means</span></h2>' + notes(score_notes())
              + goes([('lists.html#scores', 'Why the scores are kept apart'), ('method.html', 'How every number is worked out')]) + '</section>')
@@ -5153,7 +5188,7 @@ details.rest{margin:10px 0 0;font-size:13.5px}details.rest>summary{cursor:pointe
 .filter input{flex:1 1 240px;max-width:440px;min-width:0;font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink)}
 .filter select{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink)}
 .filter #qn{margin-left:auto;color:var(--mute);font-variant-numeric:tabular-nums}
-table.all th{white-space:nowrap;vertical-align:bottom;position:sticky;top:0;z-index:1}table.all th a{color:inherit}table.all th small{display:block;font-size:11px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--mute)}
+table.all th{white-space:nowrap;vertical-align:bottom}table.all thead{position:sticky;top:0;z-index:1}table.all th.grp{text-align:center;border-bottom:1px solid var(--line)}table.all th.total,table.all td.total{font-weight:600}@media (min-width:641px){table.all th.grp,table.all td.sc+td.part{border-left:1px solid var(--line)}table.all th.grp,table.all th.total,table.all td.total{border-right:1px solid var(--line)}}table.all th a{color:inherit}table.all th small,table.all td small.wt{display:block;font-size:11px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--mute)}
 table.all td:not(.t):not(.u){white-space:nowrap;font-variant-numeric:tabular-nums}
 @media print{.find,.filter{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -5216,8 +5251,10 @@ def page_json(c, pid):
                    scorecard_rule={'value': None if sc['value'] is None else round(sc['value'], 6), 'inputs_not_filled_in': sc['missing'],
                                    'used': False})
     tp = VW.truth_parts(c, pid, K)
-    out['truth_parts'] = {'logical_validity': round(tp['validity'], 6), 'verification': round(tp['verification'], 6),
-                          'argued': tp['argued'], 'verified': tp['verified']}
+    r6 = lambda v: None if v is None else round(v, 6)
+    out['truth_parts'] = {'logical_validity': r6(tp['validity']), 'verification': r6(tp['verification']),
+                          'weight_of_logical_validity': r6(tp['w_validity']), 'weight_of_verification': r6(tp['w_verification']),
+                          'total': round(s['truth'], 6), 'argued': tp['argued'], 'verified': tp['verified']}
     out['share_price'] = {'for': round(MARKET.price(s['truth'], 'agree'), 6), 'against': round(MARKET.price(s['truth'], 'disagree'), 6)}
     if k in ('belief', 'claim'):
         im = VW.importance(c, pid)
@@ -5237,7 +5274,7 @@ def page_json(c, pid):
                    capped_by=[d['id'] for d in c.specs[pid].get('components', [])
                               if str(d.get('lb', '')).upper() == 'Y' and is_page(d.get('id')) and c.model.caps(d['id'])
                               and s['weakest'] is not None and abs(c.truth(d['id']) - s['weakest']) < 1e-9]
-                   if (s['weakest'] is not None and s['weakest'] < s['raw'] - 1e-9) else [])
+                   if s['held'] else [])
     else:
         out.update(weight_for=round(s['pro'], 6), weight_against=round(s['con'], 6))
         if s.get('impact') is not None: out['impact'] = round(s['impact'], 6)

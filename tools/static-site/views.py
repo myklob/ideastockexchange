@@ -8,10 +8,10 @@ the arithmetic those lists share, so a number printed on a list is the number th
 Nothing here is a new score. Every function reads factors the scorer already computed (render_site.Corpus.stats)
 and regroups them:
 
-    logical validity   the truth rule applied to the page's reasons alone, from the neutral start
-    verification       the truth rule applied to what has been checked against the world alone: the source the page
-                       says it rests on, the findings in its ledger and its predictions
-    truth              the same rule applied to all of those rows together (score_reference.Model), so it holds both
+    logical validity   the page's reasons alone, from the neutral start, held down by a weaker load-bearing premise
+    verification       what has been checked against the world alone: the source the page says it rests on, the
+                       findings in its ledger and its predictions
+    truth              the weighted average of those two (score_reference.combine), so it always lies between them
     importance         the importance-page rule, the most valid interest at stake, applied to the interests a belief
                        lists on its own page
     linkage            read per use: a claim listed on three pages has three linkage scores, one to each
@@ -26,26 +26,31 @@ import evidence as EV
 
 # ------------------------------------------------------------------------------------------------ truth, in two parts
 def truth_parts(c, pid, K=1):
-    """The two parts of a page's truth score, each the page's own truth rule run on part of its rows.
+    """The two parts of a page's truth score and the weight each has in it, read from the scorer.
 
     Logical validity counts only the reasons, and starts from an even split because a page's source is evidence,
-    not argument. Verification counts only what was checked against the world: where the page starts because of
-    the source it declares, then its findings and its predictions. `argued` and `verified` say whether anything
-    stands behind each number yet; when nothing does, the number is its starting point and the page prints it
-    in grey. The published truth score can sit below both when a load-bearing part of the claim caps it."""
+    not argument; a load-bearing premise that reads lower holds it down. Verification counts only what was checked
+    against the world: where the page starts because of the source it declares, then its findings and its
+    predictions. Truth is the weighted average of the two (score_reference.combine), so it lies between them.
+    `argued` and `verified` say whether anything stands behind each number yet; when nothing does, the number is
+    its starting point and the page shows it in grey. A linkage, importance or other specialized page has reasons
+    and nothing else: its truth is its one part, and both parts read None."""
     s = c.stats(pid)
+    if s.get('validity') is None:
+        reasons = (s.get('pro') or 0.0) + (s.get('con') or 0.0)
+        b = EV.prior(c.specs[pid], K)
+        return dict(validity=None, verification=None, argued=reasons > 0, verified=bool(b['grounded']), w_validity=None, w_verification=None,
+                    weight_reasons=reasons, weight_checked=0.0, start=b['p0'], grounded=bool(b['grounded']), held=False)
     b = EV.prior(c.specs[pid], K)
-    pro, con = s.get('pro') or 0.0, s.get('con') or 0.0
-    # everything scored that is not a reason: findings and predictions, on the side their sign puts them
-    pos, neg = s.get('pos'), s.get('neg')
-    if pos is None: pos, neg = pro, con            # a page with no ledger scores its reasons and nothing else
-    seen_for, seen_against = max(0.0, pos - pro), max(0.0, neg - con)
+    reasons = s['pro'] + s['con']
+    checked = max(0.0, s['pos'] - s['pro']) + max(0.0, s['neg'] - s['con'])
+    held = s['validity'] < s['validity_argued']
     return dict(
-        validity=(pro + 0.5 * K) / (pro + con + K),
-        verification=(seen_for + b['weight'] * b['p0']) / (seen_for + seen_against + b['weight']),
-        argued=pro + con > 0,
-        verified=bool(b['grounded']) or seen_for + seen_against > 0,
-        weight_reasons=pro + con, weight_checked=seen_for + seen_against, start=b['p0'], grounded=bool(b['grounded']))
+        validity=s['validity'], verification=s['verification'],
+        argued=reasons > 0 or held,
+        verified=bool(b['grounded']) or checked > 0,
+        w_validity=s['w_validity'], w_verification=s['w_verification'], held=held,
+        weight_reasons=reasons, weight_checked=checked, start=b['p0'], grounded=bool(b['grounded']))
 
 
 # ------------------------------------------------------------------------------------------------ importance of a belief

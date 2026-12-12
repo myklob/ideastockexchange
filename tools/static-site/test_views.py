@@ -73,21 +73,39 @@ class Site(unittest.TestCase):
 class TestATruthScoreHasTwoParts(Site):
 
     def test_each_part_is_the_truth_rule_on_part_of_the_rows(self):
+        """The page names no source, so its one starting point (0.5 with weight k = 1) sits in logical validity and
+        verification is the plain share of what was checked."""
         s = self.c.stats(self.a); tp = V.truth_parts(self.c, self.a)
         self.assertGreater(s['pro'], 0, 'the fixture has no reason that carries weight, so nothing here is tested')
         self.assertGreater(s['supp'], 0, 'the fixture has no finding that carries weight')
+        seen_for, seen_against = s['pos'] - s['pro'], s['neg'] - s['con']
         self.assertAlmostEqual(tp['validity'], (s['pro'] + 0.5) / (s['pro'] + s['con'] + 1))
-        self.assertAlmostEqual(tp['verification'], (s['supp'] + 0.5) / (s['supp'] + s['weak'] + 1))
+        self.assertAlmostEqual(tp['w_validity'], s['pro'] + s['con'] + 1)
+        self.assertAlmostEqual(tp['verification'], seen_for / (seen_for + seen_against))
+        self.assertAlmostEqual(tp['w_verification'], seen_for + seen_against)
         self.assertTrue(tp['argued'] and tp['verified'])
 
-    def test_the_truth_score_holds_both_parts(self):
-        """Take either kind of support away and the score falls to what the other part alone gives."""
+    def test_the_truth_score_is_the_weighted_average_of_its_two_parts(self):
+        """The owner's rule (December 2026): the score is a combination of logical validity and verification, so it
+        cannot be lower than both or higher than both, and it follows from the two numbers shown before it."""
         s = self.c.stats(self.a); tp = V.truth_parts(self.c, self.a)
-        self.assertGreater(s['raw'], tp['validity'])
-        self.assertGreater(s['raw'], tp['verification'])
-        whole = (s['pos'] + 0.5) / (s['pos'] + s['neg'] + 1)
-        self.assertAlmostEqual(s['raw'], whole)
+        self.assertNotAlmostEqual(tp['validity'], tp['verification'], msg='the two parts agree, so between them tests nothing')
+        lo, hi = sorted((tp['validity'], tp['verification']))
+        self.assertLess(lo, s['truth']); self.assertLess(s['truth'], hi)
+        wa, wv = tp['w_validity'], tp['w_verification']
+        self.assertAlmostEqual(s['truth'], (wa * tp['validity'] + wv * tp['verification']) / (wa + wv))
+        self.assertAlmostEqual(s['truth'], (s['pos'] + 0.5) / (s['pos'] + s['neg'] + 1), msg='weighting moved the published number')
         self.assertAlmostEqual(s['pos'], s['pro'] + s['supp'] + max(0.0, s['pred']))
+
+    def test_no_page_reads_outside_its_two_parts(self):
+        seen = 0
+        for p in self.c.specs:
+            tp = V.truth_parts(self.c, p)
+            if tp['validity'] is None: continue
+            t = self.c.stats(p)['truth']; seen += 1
+            parts = [tp[k] for k, w in (('validity', 'w_validity'), ('verification', 'w_verification')) if tp[w] > 0] or [tp['validity'], tp['verification']]
+            self.assertGreaterEqual(t, min(parts) - 1e-12, p); self.assertLessEqual(t, max(parts) + 1e-12, p)
+        self.assertGreater(seen, 2, 'no belief or claim page was checked')
 
     def test_a_part_with_nothing_behind_it_is_its_starting_point_and_says_so(self):
         tp = V.truth_parts(self.c, self.c.tabs['s1'])
@@ -282,22 +300,34 @@ class TestTheListPages(Site):
         # the owner's words for the two parts of a truth score: one is argument-based, the other test-based
         self.assertIn('Logical validity argument-based', heads)
         self.assertIn('Verification test-based', heads)
-        rows = re.findall(r'<tr><td class="u">[^<]*</td><td class="t"><a href="p/[^"]+">(.*?)</a>(.*?)</tr>', table.group(0), re.S)
+        rows = re.findall(r'<tr><td class="u"[^>]*>[^<]*</td><td class="t"><a href="p/[^"]+">(.*?)</a>(.*?)</tr>', table.group(0), re.S)
         self.assertEqual(len(rows), len(self.c.specs), 'the list does not carry every page')
-        by = {t: rest for t, rest in rows}
+        # each cell names its column for the phone layout; the comparisons below are on what the cells hold
+        by = {t: re.sub(r' data-l="[^"]*"', '', rest) for t, rest in rows}
         tp = V.truth_parts(self.c, self.a)
         a = by['Cities should plant more trees.']
         self.assertIn(f'<td class="sc">{self.RS.pct(self.RS.score_value(self.c, self.a))}</td>', a,
                       'the Score in the list is not the one the belief page leads with')
-        self.assertIn(f'<td>{tp["validity"]:.2f}</td><td>{tp["verification"]:.2f}</td>', a)
+        # the two parts come first, each with its weight, and the truth score after them as the Total they give
+        self.assertIn(f'<td class="part">{tp["validity"]:.2f}<small class="wt">weight {tp["w_validity"]:.2f}</small></td>'
+                      f'<td class="part">{tp["verification"]:.2f}<small class="wt">weight {tp["w_verification"]:.2f}</small></td>'
+                      f'<td class="total">{self.c.stats(self.a)["truth"]:.2f}</td>', a)
+        top = re.search(r'<thead>(.*?)</thead>', table.group(0), re.S).group(1).split('</tr>')
+        self.assertRegex(top[0], r'<th\b[^>]*colspan="3"[^>]*>.*?Truth', 'Truth is not the heading over its two parts and their total')
+        under = [text(x).strip() for x in re.findall(r'<th\b[^>]*>(.*?)</th>', top[1], re.S)]
+        self.assertEqual(under, ['Logical validity argument-based', 'Verification test-based', 'Total'])
         self.assertIn('<td><span class="g">0.50</span></td>', a, 'an importance nobody has argued is not marked as a starting value')
         self.assertIn('<td>1 and 1</td>', a, 'the reasons for and against are not counted')
         s1 = by['Parks cost more to keep than pavement.']
-        self.assertIn('<td><span class="g">0.50</span></td><td><span class="g">0.50</span></td><td></td>', s1,
+        self.assertIn('<td class="part"><span class="g">0.50</span><small class="wt">weight 1.00</small></td>'
+                      '<td class="part"><span class="g">0.50</span><small class="wt">weight 0.00</small></td><td class="total">0.50</td><td></td>', s1,
                       'a claim with nothing behind either part, and no interest, shows two starting values and a blank')
         self.assertIn('<td class="u">none</td>', s1, 'a claim with no reasons filed shows a count of them')
         b = by['Cities should pave their parks.']
-        self.assertIn(f'<td>{V.truth_parts(self.c, self.b)["validity"]:.2f}</td><td><span class="g">0.50</span></td><td></td>', b,
+        tb = V.truth_parts(self.c, self.b)
+        self.assertIn(f'<td class="part">{tb["validity"]:.2f}<small class="wt">weight {tb["w_validity"]:.2f}</small></td>'
+                      f'<td class="part"><span class="g">0.50</span><small class="wt">weight 0.00</small></td>'
+                      f'<td class="total">{tb["validity"]:.2f}</td><td></td>', b,
                       'a belief argued but never tested shows its validity and a starting value for verification')
         r1 = by['Trees cool the streets beneath them.']
         self.assertEqual(r1.count('linkage <span class="g">1.00</span>'), 2, 'a claim used on two pages shows its linkage to each')

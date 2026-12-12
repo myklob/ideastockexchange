@@ -251,7 +251,7 @@ class TestTheRenderedSite(unittest.TestCase):
         with open(os.path.join(self.dir, 'all.html')) as fh: h = fh.read()
         self.assertIn('Find a page', h, 'no way to look a page up')
         self.assertIn('id="all"', h, 'the table the search filters has no id')
-        rows = re.findall(r'<tr><td class="u">[^<]*</td><td class="t"><a href="p/', h)
+        rows = re.findall(r'<tr><td class="u"[^>]*>[^<]*</td><td class="t"><a href="p/', h)
         self.assertEqual(len(rows), len(self.c.specs),
                          'the all-pages table must list every page in the static HTML, before any script runs')
         self.assertNotIn('<noscript', h, 'nothing here should require a script to read')
@@ -600,7 +600,7 @@ class TestTheMethodPageStatesEveryRule(unittest.TestCase):
 
     The conformance contract in conformance.py enumerates the rules an implementation must get right. This
     holds the reader-facing page to the same list. It was missing three: the load-bearing minimum, which is
-    why a belief that cites findings can still read 0.50 (TestTheMethodPageDescribesThisBuild checks the count
+    why a belief that cites findings can still read lower than its rows argue (TestTheMethodPageDescribesThisBuild checks the count
     it prints), and how an importance page and a media page compute their own scores."""
 
     @classmethod
@@ -618,7 +618,8 @@ class TestTheMethodPageStatesEveryRule(unittest.TestCase):
         '4 POS and NEG take sides by sign': 'the side its sign puts it on',
         '5 argued truth': '(POS + w × p₀)',
         '5 belief score': 'POS − NEG',
-        '6 the load-bearing minimum': 'min(Truth argued',
+        '6 the load-bearing minimum': 'min(Logical validity as argued',
+        '6 truth lies between its two parts': '(a × Logical validity + v × Verification) / (a + v)',
         '7 an importance page is a maximum': 'max over the interests',
         '8 a media page scores twice': 'quality from its own argument rows',
     }
@@ -652,7 +653,7 @@ class TestTheMethodPageDescribesThisBuild(unittest.TestCase):
 
     def test_the_held_beliefs_are_counted_from_the_build(self):
         import method
-        held = [b for b in self.c.beliefs if self.c.stats(b)['weakest'] is not None and self.c.stats(b)['weakest'] < self.c.stats(b)['raw'] - 1e-9]
+        held = [b for b in self.c.beliefs if self.c.stats(b)['held']]
         cited = sum(self.c.stats(b)['nsupp'] + self.c.stats(b)['nweak'] for b in held)
         # the live tables hold beliefs down, so the sentence for a build that holds none is checked on the small corpus
         # in TestEveryBeliefIsPublishedAndTheCompleteOnesComeFirst
@@ -1125,7 +1126,7 @@ class TestEveryBeliefIsPublishedAndTheCompleteOnesComeFirst(unittest.TestCase):
 
     def test_a_build_that_holds_no_belief_down_says_so(self):
         c = self.c
-        self.assertEqual([b for b in c.beliefs if c.stats(b)['weakest'] is not None and c.stats(b)['weakest'] < c.stats(b)['raw'] - 1e-9], [],
+        self.assertEqual([b for b in c.beliefs if c.stats(b)['held']], [],
                          'this corpus marks no premise load-bearing, so nothing can hold a belief down')
         with open(os.path.join(self.out, 'method.html')) as fh: text = readable(fh.read())
         self.assertIn('no belief is held below what its rows argue', text)
@@ -1396,7 +1397,7 @@ class TestTheHomePageIsAWayInAndNotADump(unittest.TestCase):
             self.assertNotIn(faked, self.c['index.html'], f'the home page prints a "{faked}" list it cannot compute')
 
     def test_each_split_off_page_exists_and_carries_what_it_took(self):
-        self.assertEqual(len(re.findall(r'<tr><td class="u">[^<]*</td><td class="t"><a href="p/', self.root['all'])),
+        self.assertEqual(len(re.findall(r'<tr><td class="u"[^>]*>[^<]*</td><td class="t"><a href="p/', self.root['all'])),
                          len(self.corpus.specs), 'all.html does not list every page')
         ints = [p for p in self.corpus.specs if self.corpus.kind(p) == 'interest']
         for p in ints: self.assertIn(self.corpus.href(p), self.root['interests'], 'an interest is missing from the stake page')

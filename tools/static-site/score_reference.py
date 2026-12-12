@@ -17,7 +17,13 @@ Two jobs, one code path:
                             nothing starts at p0 = 0.5 with w = k, exactly the neutral vote it always had. This
                             is the only thing in the engine that can put a score anywhere but 0.5: with a purely
                             neutral start, (2 x Truth - 1) is 0 at every leaf and stays 0 all the way up.
-     page truth           = min(argued, weakest load-bearing component that has its own page)
+     its two parts        = logical validity, the same share over the reasons alone, and verification, over the
+                            findings and predictions alone. The starting point sits in one of them (truth_parts),
+                            so the argued truth is their average weighted by what stands behind each, and always
+                            lies between them.
+     page truth           = that average, with logical validity held at the weakest load-bearing component that
+                            has its own page and something behind it. Belief and claim pages only; a specialized
+                            page has reasons and nothing else.
      belief score         = POS - NEG (open-ended)
      importance page      = max over listed interests of Validity x Bears   (Bears = bearing page truth, else DEFLINK)
      media page           = quality (its argument table) and impact (its second table), each by the page-truth rule
@@ -35,6 +41,38 @@ CONSTS = {'K': 1, 'UNARG': 0.5, 'DEFLINK': 1, 'DEFIMP': 0.5, 'DEFUNIQ': 1}
 SPECIAL = ('linkage', 'importance', 'interest', 'uniqueness', 'equivalence', 'driver', 'media')
 
 def is_page(v): return isinstance(v, int) and not isinstance(v, bool) and v >= 1
+
+# ---------------------------------------------------------------------------------------------------------------- truth, from its two parts
+# How a truth score weighs logical validity against verification. Change the rule here and nowhere else.
+#   'standing'  each part counts by the weight of what stands behind it. The total is then the one share
+#               (POS + w x p0) / (POS + NEG + w), split into the two parts it is the weighted average of.
+#   'equal'     the plain midpoint of the two parts, whatever stands behind either. It moves every score
+#               halfway to 0.5 at every level, because a part nobody has filled in still counts as 0.5.
+PART_WEIGHTING = 'standing'
+
+def _part(for_, against, p0, w):
+    """One part of a truth score and its weight: a share that starts at p0 with weight w. With no starting
+    weight and nothing filed, there is no share to take, and the part reads the neutral 0.5 with weight 0."""
+    weight = for_ + against + w
+    return ((for_ + w * p0) / weight if weight > 0 else 0.5), weight
+
+def truth_parts(pro, con, seen_for, seen_against, basis, k, rule=None):
+    """(logical validity, its weight, verification, its weight) for a belief or claim page.
+
+    Logical validity weighs the reasons, verification the findings and predictions. A page has one starting
+    point and it sits in one part: in verification when the page names a source, because a source is evidence,
+    and otherwise in logical validity, where it is the neutral 0.5 with weight k. So the weights of the two
+    parts add up to POS + NEG + w and nothing is counted twice."""
+    if (rule or PART_WEIGHTING) == 'equal':
+        return _part(pro, con, 0.5, k)[0], 1.0, _part(seen_for, seen_against, basis['p0'], basis['weight'])[0], 1.0
+    if basis.get('grounded'):
+        return _part(pro, con, 0.5, 0.0) + _part(seen_for, seen_against, basis['p0'], basis['weight'])
+    return _part(pro, con, basis['p0'], basis['weight']) + _part(seen_for, seen_against, 0.5, 0.0)
+
+def combine(validity, w_validity, verification, w_verification):
+    """The truth score: the weighted average of its two parts, so it can never sit above or below both."""
+    if w_validity + w_verification <= 0: return (validity + verification) / 2
+    return (w_validity * validity + w_verification * verification) / (w_validity + w_verification)
 
 # ---------------------------------------------------------------------------------------------------------------- normalize
 # (spec key, section, side) for every two-sided list on a belief page; single lists get side None
@@ -276,11 +314,23 @@ class Model:
         pro, con = self._split(args)
         supp, weak = self._split(evid)
         pos, neg = self._split(args + evid + preds)
-        raw = self._share(pos, neg, pid)
+        seen_for, seen_against = self._split(evid + preds)
+        b = self.basis(pid)
+        argued, wa, verification, wv = truth_parts(pro, con, seen_for, seen_against, b, C['K'])
+        # with each part weighed by its standing the average is the one share, taken directly so that it is exact
+        raw = self._share(pos, neg, pid) if PART_WEIGHTING == 'standing' else combine(argued, wa, verification, wv)
         lb = [self.truth(e['claim_id'], _seen) for e in self.rows(pid, 'component') if is_page(e.get('claim_id')) and str(e.get('attrs', {}).get('lb', '')).upper() == 'Y'
               and self.caps(e['claim_id'], _seen)]
-        truth = min(raw, min(lb)) if lb else raw
-        out.update(pro=pro, con=con, supp=supp, weak=weak, pred=math.fsum(preds) if preds else 0, belief=pos - neg, truth=truth, raw=raw, pos=pos, neg=neg)
+        # A load-bearing premise holds the argument down, not the tests: an argument is no sounder than a premise
+        # it needs. A held argument that reads below the tests counts with at least the starting weight k, or a
+        # page with one weak reason could shrug off a premise it cannot stand without. Above the tests the extra
+        # weight would raise the score, and a hold only ever lowers one.
+        held = bool(lb) and min(lb) < argued
+        validity = min(lb) if held else argued
+        if held and validity < verification and PART_WEIGHTING == 'standing': wa = max(wa, C['K'])
+        truth = combine(validity, wa, verification, wv) if held else raw
+        out.update(pro=pro, con=con, supp=supp, weak=weak, pred=math.fsum(preds) if preds else 0, belief=pos - neg, truth=truth, raw=raw, pos=pos, neg=neg,
+                   validity=validity, validity_argued=argued, verification=verification, w_validity=wa, w_verification=wv)
         if pid in self.pinned_truth: out['truth'] = self.pinned_truth[pid]
         self.memo[pid] = out; return out
 

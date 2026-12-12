@@ -234,12 +234,12 @@ def sections(min_voters=3):
             'One sentence is usually several claims. Where a logical form is typed, it splits this one into its parts, '
             'joined by AND and OR; the table types each part, says whether the sentence states it, and names what it '
             'silently assumes.',
-            'The truth score other pages read cannot exceed the weakest load-bearing component that has its own page and '
-            'has been argued or sourced: a conclusion cannot be more settled than something it needs. Which components are '
+            'The logical validity of a page cannot exceed the weakest load-bearing component that has its own page and '
+            'has been argued or sourced: an argument is no sounder than something it needs. Which components are '
             'load-bearing is typed by the author, not argued (the Load bearing (typed) column); the wiki&rsquo;s Necessity '
             'Score is not computed. The line under the table gives the weakest of the load-bearing components that can '
-            'cap it (those with a page of their own that has been argued or sourced), the argued truth (what the reasons, '
-            'findings and predictions argue before the cap), the truth score that results, and the product of those same '
+            'hold it down (those with a page of their own that has been argued or sourced), logical validity as the reasons '
+            'argue it and as counted, the truth score that results, and the product of those same '
             'components&rsquo; truths, which is shown for comparison and read by nothing. A load-bearing component nobody '
             'has argued or sourced is left out of both, so the product can differ from multiplying the Truth of every '
             'component marked Yes.',
@@ -349,14 +349,13 @@ def sections(min_voters=3):
             'its page names, so a reason with neither adds nothing to it (<a href="method.html#compared">how the two '
             'compare</a>).',
             '<strong>Agree share of the truth score&rsquo;s weight</strong> is the share of the weight the truth score '
-            'counts (reasons, findings and predictions) on the agree side, before the starting point and the load-bearing '
-            'cap. Where the cap holds the page down, the line says what the page argues to and names the component '
-            'holding it.',
+            'counts (reasons, findings and predictions) on the agree side, before the starting point. Where a load-bearing component holds logical validity down, the line says what the '
+            'reasons argue to and names the component holding it.',
             '<strong>The two parts of the truth score.</strong> Logical validity is the argument-based score: the reasons '
             'to agree weighed against the reasons to disagree. Verification is the test-based score: the source the page '
-            'rests on, its findings and its predictions. The truth score takes the two together; where a '
-            'load-bearing component that has been argued or sourced is weaker, the score is held at it, and the line says '
-            'so. A grey number is a starting point nothing stands behind yet (<a href="method.html#parts">the rule</a>).',
+            'rests on, its findings and its predictions. The total is the truth score: the average of the two, each weighted by how much stands behind it, so it '
+            'lies between them. Where a load-bearing component that has been argued or sourced is weaker, logical validity '
+            'is held at it, and the line says so. A grey number is a starting point nothing stands behind yet (<a href="method.html#parts">the rule</a>).',
             '<strong>Importance</strong> is how valid the most valid interest listed on the page is, on either side '
             '(<a href="method.html#importance">the rule</a>). <strong>Confidence</strong> is how much of the work behind '
             'the score has been done, with its two weakest parts (<a href="method.html#confidence">the rule</a>). '
@@ -404,7 +403,7 @@ def sections(min_voters=3):
         ('engine', 'Scoring Engine and Cite this page', [
             'Every value in the Scoring Engine table is computed at build time, with how it is worked out beside it: from '
             'the tables above, the argument, evidence and prediction scores, the positive and negative totals, the starting '
-            'point and its weight, the truth score before and after the load-bearing cap and the count-every-reason '
+            'point and its weight, logical validity, verification, the weight of each, the truth score they average to and the count-every-reason '
             'weights; from the whole site, how much of it relies on the page and what settling the page would be worth. '
             'What it reads but does not '
             'compute, because an author typed it, is listed with the table.',

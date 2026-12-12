@@ -167,7 +167,26 @@ with the page's own numbers and prints the truth score beside it. The method pag
 strengths, which counts volume as `tally.py` does, so the two engines now agree on
 the number each page leads with.
 
-The load-bearing cap applies only to a premise something stands behind: a named
+A truth score is the weighted average of two parts and always lies between them
+(the owner's direction, December 2026: "The score can't be lower than both but would
+need to be between them", shown after them as a Total "so you can see that the result
+follows the two other values"). Logical validity is the share over the reasons alone,
+verification the share over the findings and predictions alone, and the page's one
+starting point sits in verification when the page names a source and in logical
+validity otherwise (`score_reference.truth_parts`), so the average weighted by what
+stands behind each part is exactly `(POS + w x p0) / (POS + NEG + w)` and no number
+moved when the parts were introduced. A load-bearing premise now holds logical
+validity down, with a weight of at least k where that lowers the score, and not the total, which is the one thing
+that changed a score: before, the cap put four beliefs below both of their parts.
+`PART_WEIGHTING = 'equal'` is the plain midpoint the owner also named; measured on
+6,059 claims it halves the average distance from 0.50, because a part nobody has
+filled in still counts as 0.50, and any rule that shrinks both parts and weights them
+by what is filed lets a weak supporting reason lower a well-tested claim (the two
+sensitivity tests in `test_engines.py` catch it). The Scores list groups the three
+under a Truth heading, parts first with their weights, Total last
+(`test_views.py::test_no_page_reads_outside_its_two_parts`).
+
+The load-bearing hold applies only to a premise something stands behind: a named
 source, or rows that contribute either way (`Model.caps`). A premise nobody has
 argued sits at 0.50 for want of anything known and caps nothing; one argued to
 0.50, or whose source says the studies split, still caps. Before this, 47 beliefs
@@ -324,7 +343,7 @@ The same beliefs are published five ways, each a list page for one question, joi
 and on every belief page: `all.html` (scores), `costs.html`, `invest.html`, `bets.html`, and `resolve.html` with its
 three parts `motives.html` (interests), `gain.html` (mutual gain) and `factors.html`. **A view prints only what the
 belief page prints.** `views.py` regroups factors the scorer already computed and adds no rule: logical validity and
-verification are the truth rule run on a page's reasons alone and on its checked rows alone; a belief's importance
+verification are the two parts the scorer averages into a page's truth, read from it with their weights; a belief's importance
 is the importance-page rule on the interests it lists; linkage and importance belong to a use of a claim, not to the
 claim. A number with nothing behind it prints grey; a number that does not exist prints blank, never a constant.
 

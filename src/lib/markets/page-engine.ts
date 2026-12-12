@@ -410,6 +410,34 @@ export interface PageResult {
   impact: number | null
   pos?: number
   neg?: number
+  validity?: number
+  verification?: number
+  w_validity?: number
+  w_verification?: number
+}
+
+/** One part of a truth score and its weight: a share that starts at p0 with weight w. */
+function part(forIt: number, against: number, p0: number, w: number): [number, number] {
+  const weight = forIt + against + w
+  return [weight > 0 ? (forIt + w * p0) / weight : 0.5, weight]
+}
+
+/**
+ * (logical validity, its weight, verification, its weight). The page's one starting point sits in verification
+ * when the page names a source and in logical validity otherwise, so the two weights add up to POS + NEG + w.
+ * This is score_reference.truth_parts under its 'standing' weighting, the one the site publishes.
+ */
+function truthParts(
+  pro: number, con: number, seenFor: number, seenAgainst: number, b: EvidencePrior,
+): [number, number, number, number] {
+  return b.grounded
+    ? [...part(pro, con, 0.5, 0.0), ...part(seenFor, seenAgainst, b.p0, b.weight)]
+    : [...part(pro, con, b.p0, b.weight), ...part(seenFor, seenAgainst, 0.5, 0.0)]
+}
+
+function combine(validity: number, wValidity: number, verification: number, wVerification: number): number {
+  if (wValidity + wVerification <= 0) return (validity + verification) / 2
+  return (wValidity * validity + wVerification * verification) / (wValidity + wVerification)
 }
 
 type Scored = [EdgeRow, number]
@@ -582,9 +610,18 @@ export class PageModel {
     const lb = this.rows(pid, 'component')
       .filter(e => isPage(e.claim_id) && isLoadBearing(e) && this.caps(e.claim_id as number, below))
       .map(e => this.truth(e.claim_id as number, below))
-    const truth = lb.length ? pyMin(raw, lb.reduce((a, b) => pyMin(a, b))) : raw
+    const [seenFor, seenAgainst] = this.split([...evid, ...preds])
+    const [argued, wArgued, verification, wVerification] = truthParts(pro, con, seenFor, seenAgainst, this.basis(pid))
+    // A load-bearing premise holds the argument down, not the tests, so truth stays between its two parts.
+    const weakest = lb.length ? lb.reduce((a, b) => pyMin(a, b)) : null
+    const held = weakest !== null && weakest < argued
+    const validity = held ? (weakest as number) : argued
+    // the extra weight applies only where it lowers the score: a hold never raises one
+    const wValidity = held && validity < verification ? pyMax(wArgued, C.K) : wArgued
+    const truth = held ? combine(validity, wValidity, verification, wVerification) : raw
     Object.assign(out, {
       pro, con, supp, weak, pred: preds.length ? fsum(preds) : 0, belief: pos - neg, truth, raw, pos, neg,
+      validity, verification, w_validity: wValidity, w_verification: wVerification,
     })
     this.memo.set(pid, out)
     return out
@@ -683,7 +720,10 @@ export function scoreCorpus(corpus: PageCorpus) {
     const row: Record<string, unknown> = {
       kind: p.kind, confidence: m.confidence(p.id), p0: b.p0, weight: b.weight, truth: r.truth, belief: r.belief,
     }
-    for (const k of ['raw', 'pos', 'neg', 'pro', 'con', 'supp', 'weak', 'pred', 'impact'] as const) {
+    for (const k of [
+      'raw', 'validity', 'verification', 'w_validity', 'w_verification', 'pos', 'neg', 'pro', 'con', 'supp', 'weak',
+      'pred', 'impact',
+    ] as const) {
       const v = r[k]
       if (v !== null && v !== undefined) row[k] = v
     }

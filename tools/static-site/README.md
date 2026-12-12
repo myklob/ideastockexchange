@@ -22,7 +22,13 @@ Python 3.11 or newer and `openpyxl` (`requirements.txt`); CI compiles every scri
                           claim nobody has argued contributes exactly 0
     page start          = p0 = 0.5 + 0.5 x ESIW x (2 x ERP/100 - 1),  w = k x 2 x ERQ / (ERQ + 1)
     page truth (argued) = (POS + w x p0) / (POS + NEG + w), k = 1
-    page truth          = min(argued, weakest load-bearing component that has its own page and something behind it)
+    its two parts       = logical validity (that share over the reasons alone) and verification (over the
+                          findings and predictions alone); the starting point sits in verification when the
+                          page names a source and in logical validity otherwise, so the argued truth is their
+                          average weighted by what stands behind each (score_reference.truth_parts, combine)
+    page truth          = that average, with logical validity held at the weakest load-bearing component that
+                          has its own page and something behind it (weight at least k while that lowers the score), so
+                          truth always lies between its two parts and a hold can only lower it
     cost or benefit     = expected value = magnitude x the claim's truth, with the range magnitude_low to
                           magnitude_high carried through where one is stated; the worst case is every benefit
                           low and every cost high
@@ -254,8 +260,8 @@ the coercion would produce, because a case that agrees either way is testing not
 
 Three more cover the branches where a rule is supposed to do nothing, which is the other way a port goes wrong:
 an importance page with nothing listed under it, a load-bearing premise better established than the conclusion
-it holds up (the cap is a minimum, not a replacement), and a premise stated in words that nobody has opened a
-page for yet (which caps nothing, rather than capping at zero).
+it holds up (the hold on logical validity is a minimum, not a replacement), and a premise stated in words that nobody has
+opened a page for yet (which holds nothing down).
 
 ## Reading it
 
