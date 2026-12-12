@@ -81,19 +81,24 @@ class TestTheGatesFailWhenTheyShould(unittest.TestCase):
 
         The injection has to break the link and not the filename. Changing `href` alone renames the output too,
         so the link resolves and the gate looks broken when it is not; an earlier version of this test did
-        exactly that and reported a defect that did not exist."""
+        exactly that and reported a defect that did not exist.
+
+        A link can also name a part of a page that is there. If the part is missing, the browser opens the page at
+        its top and reports nothing, so the second link is one only this gate can catch."""
         p = os.path.join(self.work, 'render_site.py')
         s = io.open(p, encoding='utf-8').read()
         anchor = """    return re.sub(r'<th(?=[\\s>])(?![^>]*scope=)', '<th scope="col"', markup)"""
         self.assertIn(anchor, s, 'the per-page finalizer this test injects into has moved')
         io.open(p, 'w', encoding='utf-8').write(s.replace(
             anchor,
-            """    markup = markup.replace('</main>', '<a href="never-written.html">x</a></main>', 1)\n""" + anchor, 1))
+            """    markup = markup.replace('</main>', '<a href="never-written.html">x</a><a href="#never-written">y</a></main>', 1)\n"""
+            + anchor, 1))
         out_dir = os.path.join(self.work, 'out')
         code, out = _run(self.work, 'render_site.py', 'content/', out_dir, '--all')
         self.assertEqual(code, 0, out[-500:])
         self.assertNotIn('broken internal links: 0', out, 'the link gate passed on a link to nothing')
         self.assertIn('never-written.html', out, 'it does not name the link it could not resolve')
+        self.assertIn("'#never-written'", out, 'it passed a link to a part of a page that is not there')
 
 
 class TestEveryTestInThisDirectoryActuallyRuns(unittest.TestCase):

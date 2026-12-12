@@ -117,7 +117,7 @@ FIELDS = {
     'contribution': {'Page': 'page', 'Section': 'section', 'Side': 'side', 'The claim': 'text', 'Category': 'category',
                      'Source': 'source', 'URL': 'url', 'Date checked': 'date', 'Estimate': 'magnitude', 'Low end': 'mag_low',
                      'High end': 'mag_high', 'Units': 'units', 'Who gains or pays': 'who', 'Why it bears on the page': 'why',
-                     'Kind of post': 'tag', 'Listed belief': 'row'},
+                     'Kind of post': 'tag', 'Belief listed on the page': 'row'},
     'belief': {'The belief': 'text', 'Topic': 'topic', 'A reason to agree': 'agree',
                'A reason to disagree': 'disagree', 'Source': 'source'},
     'vote': {'Page': 'page', 'Vote': 'vote', 'On page': 'on', 'Why': 'why'},
@@ -125,16 +125,16 @@ FIELDS = {
     'stake': {'Page': 'page', 'Kind': 'kind', 'Side': 'side', 'Amount': 'amount'},
 }
 FORMS = tuple(FIELDS)
+# a heading a form used to render -> the one it renders now, so an issue filed, or a post copied as text, before the
+# rename still reads
+RENAMED = {'Row': 'Belief listed on the page'}
 LABELS = {label for form in FIELDS.values() for label in form}
-# headings a form rendered before its label was renamed, read as the label they became, so an issue filed earlier
-# still parses
-RENAMED = {'Row': 'Listed belief'}
 # the boxes a form renders as a code block of its own (render: in the issue template)
 RENDERED = {'The outline'}
 # the headings a form renders even when left empty; a form read back by its headings alone need not carry them
 OPTIONAL = {'Source', 'URL', 'Date checked', 'Category', 'Why it bears on the page', 'Topic', 'A reason to agree',
             'A reason to disagree', 'Why', 'On page', 'Estimate', 'Low end', 'High end', 'Units', 'Who gains or pays',
-            'Kind of post', 'Listed belief', 'Note'}
+            'Kind of post', 'Belief listed on the page', 'Note'}
 # the estimate a cost or benefit form takes, field id -> edges column; each is copied only when it is a number
 ESTIMATE = (('magnitude', 'magnitude'), ('mag_low', 'mag_low'), ('mag_high', 'mag_high'))
 # one heading that only that form carries, for an issue whose label did not stick
@@ -449,7 +449,7 @@ def aim(sub, tables):
     if t['side'] in SIDES: f['side'] = t['side']
     if target == 'page': return []
     row, page = (f.get('row') or '').strip(), f['page']
-    if not row: raise IntakeError(f'a {V.BY_ID[tag]["label"].lower()} is about one belief listed on the page, so the Listed belief field needs the key of that belief')
+    if not row: raise IntakeError(f'a {V.BY_ID[tag]["label"].lower()} is about one belief listed on the page; put that belief\'s key under "Belief listed on the page"')
     on = [e for e in tables.edges if e.get('page') == page and e.get('claim') == row]
     if not on: raise IntakeError(f'`{row}` is not listed on `{page}`')
     if target == 'claim':

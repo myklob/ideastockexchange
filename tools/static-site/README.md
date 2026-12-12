@@ -96,7 +96,9 @@ discount and is meant to be.
 
 ## Files
 
-    render_site.py       the site generator; prints an internal link check (must be 0 broken) and each belief's truth
+    render_site.py       the site generator; prints an internal link check (must be 0 broken) and each belief's truth.
+                         A link is broken when its file was not written, or when it names a part of a page (#id)
+                         that the page does not have
     score_reference.py   the scorer and normalize() (specs -> pages + edges)
     evidence.py          the evidence tiers, and where a claim's truth starts because of what it cites
     confidence.py        how much of the work behind a page has been done, and how much its score therefore counts
@@ -121,6 +123,10 @@ discount and is meant to be.
     method.py            the reader-facing methodology page: every rule the contract enumerates, every number a page
                          prints (EVS, kind of dispute, costs and benefits, structural checks), the wiki rules the
                          engine does not run, and what the tool cannot do; every count on it is read from the build
+    reading.py           the guide page, reading.html: every section of a belief or claim page, what it shows and how to
+                         read it, in page order. A belief page keeps one caption line per section, besides its totals
+                         and the inputs it lists as typed, and links each section's heading here; each part that has a
+                         rule on method.html (or grouping.html, for equivalence) links to it
     conformance.py       the cross-implementation contract: conformance/corpus.json and conformance/expected.json
     check_assertions.py  which assertions in the suite never ran; its own workflow fails if any of them does not
     run_tests.py         the whole suite in parallel (one process per module, per class for the two slowest), as CI runs it
@@ -272,8 +278,9 @@ for one question, joined by one line at the top of each (`render_site.view_nav`)
 belief page. `views.py` is the arithmetic they share. None of it is a new score: every function regroups factors
 the scorer already computed, and `test_views.py` holds each list to what the belief page prints.
 
-    all.html       Scores               truth, with its two parts beside it; importance; and for a claim used as a
-                                        reason, its linkage and importance on each page it supports
+    all.html       Scores               the Score a page leads with, its truth score, the argument-based and the
+                                        test-based part of that in their own columns, importance, and under a claim
+                                        used as a reason, its linkage and importance on each page that uses it
     costs.html     Costs and benefits   each belief's most likely benefit and cost, the category and predicted value
                                         of each, and the totals for each category
     invest.html    Investing            what a share in each belief costs today, and the play money for and against it
@@ -283,18 +290,42 @@ the scorer already computed, and `test_views.py` holds each list to what the bel
       gain.html      Mutual gain        shared interests and the compromises proposed
       factors.html   Other factors      kind of dispute, value gap, yardsticks, obstacles, biases
 
-**The two parts of a truth score.** Logical validity is the truth rule run on a page's reasons alone, from an even
-split. Verification is the same rule run on what was checked against the world alone: the page's own starting
-point (its source), its findings and its predictions. The truth score runs it over all of those rows together, so
-it holds both, and is then held to the weakest load-bearing part. A part with no weight behind it is its starting
-point and prints in grey. This is the wiki's original framing (a truth score combining logical validity with
-evidence verification) read off the engine as it runs, not a two-part average like the app's
-`calculateTruthScoreBreakdown`.
+**The two parts of a truth score.** Logical validity is the argument-based score: the truth rule run on a page's
+reasons to agree and to disagree, from an even split. Verification is the test-based score: the same rule run on
+the page's own starting point (its source), its findings and its predictions. Those are the owner's definitions
+(December 2026), and the pages use them word for word; do not describe one part as the mirror of the other. The
+truth score runs the rule over both together and is then held to the weakest load-bearing part, so it can read
+lower than either. A part with no weight behind it is its starting value and shows in grey. This is the wiki's
+original framing (a truth score combining logical validity with evidence verification) read off the engine as it
+runs, not a two-part average like the app's `calculateTruthScoreBreakdown`.
 
 **Importance of a belief.** The importance-page rule (the most valid interest at stake) applied to the interests a
 belief lists on its own page. Blank until one is listed. It says whether what is at stake deserves weight, not how
 much is at stake; size is the costs and benefits. A claim has no importance of its own: importance and linkage
-belong to a use, so they print beside each page the claim is used on.
+belong to a use, so the Scores list gives each use a line of its own under the claim.
+
+**A page shows first and explains at its foot.** The owner's rule (December 2026), after the Scores page opened
+with a nine-sentence paragraph held to 720 pixels on a page 1,140 wide: explanations go at the bottom, short, and
+link to the longer account, and each part of a page says what it is in its heading. So a list page is a title, one
+line under it (`deck()`, with a link down to the notes), its counts if it has any (`<p class="facts">`), and then
+the list. What the list means comes after the last table, as short notes side by side (`about_list()` for a list
+`lists.html` explains, `about_foot()` for the rest, both through `notes()`), ending in links to `lists.html#<key>`
+for the longer account and to the method page for the rule (`goes()`). `about.html` is the side page: questions
+and answers beside a map of every list and reference page, and `help_line()` puts the way to both at the foot of
+every page. No paragraph that explains is held narrower than its column; a note shares its row with other notes
+instead. `test_views.py::TestAPageShowsFirstAndExplainsAtItsFoot` holds every list to this, and
+`test_render.py::TestThePagesSpeakPlainly` keeps "printed" out of the site's own words: a page shows a number,
+lists a claim or gives a total, in `reading.py` as in the other two modules that write pages. On a belief, claim or
+work page the same rule puts the note on how to take part first under the Contribute heading at the foot
+(`take_part()`): every table already ends with its own Add link. The note is under 60 words and links
+`reading.html#take-part` for the rest. The line under a heading holds facts about the page and, beside the thumbs,
+five words: "Votes never move a score." On a topic page each section's caption follows its table, with the link
+to the longer account right after it. A topic section is a heading and not a `<section>` element, so `blurbs_below`
+cannot move its caption; `explains()` in `render_topic` holds it until the next section opens. All that sits above a
+topic table is the topic's own typed line (what a positive position means, the assumption the two sides split on),
+the metrics box holds counts, and what the metrics mean is in notes beside What this page does, after the analysis.
+The files in `templates/` still write each caption under its heading, as they did before `blurbs_below`; the built
+pages move it.
 
 **Categories.** A cost or benefit is filed under one of twelve categories, or Other, by the words of the unit it is
 counted in (`views.RULES`, printed on the method page). Eight are the categories of `docs/automated-cba/SKILL.md`:
@@ -418,8 +449,8 @@ purpose: a column of either that named a person is a column a scorer could read,
 `test_invariants.py::TestWhoAddedARowMovesNothing` refuses one. It is not in the workbook, `sync_content.py` does not
 check it, and a Reason Outline printout does not print it.
 
-Above the first form a page says once what happens next, where to get an account, and the git
-path. With `contribute.js` (copied beside the pages by `render_site.build`), what a reader types is scored as
+Under its Contribute heading, at the foot, a page says once what a form does and the free account it needs, and links
+`reading.html#take-part` for what happens next, the git path and the ways in without an account. With `contribute.js` (copied beside the pages by `render_site.build`), what a reader types is scored as
 they type against every claim in `data/claims_index.json`, which `build()` writes from the FULL tables, drafts
 included, beliefs, claims and interests each with its kind (an interest form matches interests only). A
 near-identical claim (`similarity.MERGE`) that is already a row on the page turns the button into "open it and
@@ -434,7 +465,8 @@ date rather than opening a second; an issue edited into a duplicate closes the o
 pull request that touches the site, so "merge when its checks pass" has a check to mean.
 
 A post can name its kind (`Kind of post`, an id from `vocab.py` such as `link.irrelevant` or `fallacy.straw-man`) and
-the row it is about (`Row`, the row's claim key). The kind decides the section and side, and where it lands: the page,
+the belief listed on the page it is about (`Belief listed on the page`, that belief's claim key; the field was `Row` until
+December 2026, and intake still reads the old heading). The kind decides the section and side, and where it lands: the page,
 the row's own claim page, or the row's linkage, importance, uniqueness or equivalence page, which intake opens when the
 row has none (`intake.aim`). The kind rides on the new row as `tag` in its `extra` cell and nothing scores it. Every
 reason and finding row carries an "argue about this belief" link to `vocab.html?page=...&row=...`, which names the row and

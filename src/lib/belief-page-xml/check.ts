@@ -6,9 +6,8 @@ export interface PageProblem {
   message: string
 }
 
-export const ID_PATTERN = /^(bel|rta|rtd|ev|val|int|asm|crit|cba-b|cba-c|res|bias)-[a-z0-9]+(-[a-z0-9]+)*$/
+export const ID_PATTERN = /^(bel|rta|rtd|ev|val|int|asm|crit|cba-b|cba-c|eff|res|bias|comp|fals|pred|disp|law|med|per)-[a-z0-9]+(-[a-z0-9]+)*$/
 const PAGE_REF = /^bel-[a-z0-9]+(-[a-z0-9]+)*$/
-const LABEL_MAX = 60
 
 /** The page's slug: bel-gun-control -> gun-control. */
 export function pageSlug(pageId: string): string {
@@ -55,8 +54,6 @@ export function checkBeliefPage(p: BeliefPage): PageProblem[] {
       own(r.id, prefix, what)
       reasonIds.add(r.id)
       if (!r.label.trim()) say(r.id, 'label is blank')
-      if (r.label.length > LABEL_MAX) say(r.id, `label is ${r.label.length} characters; the schema allows ${LABEL_MAX}`)
-      if (!r.page) say(r.id, 'no page: every reason is a belief with its own page')
       pageRef(r.id, 'page', r.page)
       numeric(r.id, 'score', r.score)
       numeric(r.id, 'linkage', r.linkage)
@@ -67,7 +64,9 @@ export function checkBeliefPage(p: BeliefPage): PageProblem[] {
   for (const e of p.evidence) {
     own(e.id, 'ev', 'evidence item')
     numeric(e.id, 'linkage', e.linkage)
-    if (!reasonIds.has(e.bearsOn)) say(e.id, `bears-on "${e.bearsOn}" is not a reason on this page`)
+    if (e.bearsOn !== p.id && !reasonIds.has(e.bearsOn)) {
+      say(e.id, `bears-on "${e.bearsOn}" is neither a reason on this page nor the page itself`)
+    }
   }
 
   const valueIds = new Set(p.values.rankings.map((v) => v.id))
@@ -105,6 +104,21 @@ export function checkBeliefPage(p: BeliefPage): PageProblem[] {
   for (const c of p.costBenefit.costs) own(c.id, 'cba-c', 'cost')
   for (const r of [...p.resolution.compromises, ...p.resolution.obstacles]) own(r.id, 'res', 'resolution item')
   for (const b of [...p.biases.supporters, ...p.biases.opponents]) own(b.id, 'bias', 'bias')
+  for (const d of p.disputes) own(d.id, 'disp', 'dispute')
+  for (const [list, prefix, what] of [
+    [[...p.costBenefit.shortTerm, ...p.costBenefit.longTerm], 'eff', 'effect'],
+    [p.components, 'comp', 'component'],
+    [p.falsifiability, 'fals', 'falsifiability test'],
+    [p.predictions, 'pred', 'prediction'],
+    [p.legal, 'law', 'law'],
+    [p.media, 'med', 'media resource'],
+    [p.people, 'per', 'person'],
+  ] as const) {
+    for (const r of list) {
+      own(r.id, prefix, what)
+      pageRef(r.id, 'page', r.page)
+    }
+  }
 
   for (const r of [...p.mapping.upstream, ...p.mapping.downstream, ...p.mapping.similar]) {
     pageRef(r.ref, 'related-belief ref', r.ref)

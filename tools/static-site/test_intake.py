@@ -119,9 +119,9 @@ class TestReadingTheForm(unittest.TestCase):
         self.assertEqual((sub['fields']['url'], sub['fields']['date'], sub['fields']['category']), ('', '', ''))
 
     def test_an_issue_filed_before_a_label_was_renamed_still_parses(self):
-        """The form's Row field is now Listed belief; an issue that still carries the old heading reads the same."""
+        """The form's Row field is now Belief listed on the page; an issue that still carries the old heading reads the same."""
         new, old = contribute(text='Anything.'), contribute(text='Anything.')
-        new['issue']['body'] += '\n\n### Kind of post\n\nlink.irrelevant\n\n### Listed belief\n\nr1'
+        new['issue']['body'] += '\n\n### Kind of post\n\nlink.irrelevant\n\n### Belief listed on the page\n\nr1'
         old['issue']['body'] += '\n\n### Kind of post\n\nlink.irrelevant\n\n### Row\n\nr1'
         a, b = K.submission(new['issue']), K.submission(old['issue'])
         self.assertEqual((a['fields']['tag'], a['fields']['row']), ('link.irrelevant', 'r1'))
@@ -191,7 +191,7 @@ class TestTheFlow(unittest.TestCase):
     # ---------------------------------------------------------------- a kind of post
     def tagged(self, tag, row='r1', text='Cool streets in one summer do not show trees pay for themselves.', side='agree', **kw):
         body = contribute(side=side, text=text, **kw)
-        body['issue']['body'] += f'\n\n### Kind of post\n\n{tag}\n\n### Listed belief\n\n{row}'
+        body['issue']['body'] += f'\n\n### Kind of post\n\n{tag}\n\n### Belief listed on the page\n\n{row}'
         return self.go(body)
 
     def test_a_relevance_challenge_opens_the_rows_linkage_page_and_files_there(self):
@@ -250,9 +250,17 @@ class TestTheFlow(unittest.TestCase):
         lk = next(e for e in edges if e['page'] == 'a' and e['claim'] == 'r1')['link']
         self.assertEqual({e['side'] for e in edges if e['page'] == lk}, {'disagree'})
 
+    def test_a_post_filed_before_the_row_field_was_renamed_still_reads(self):
+        """The form's field was labelled Row until December 2026. An issue filed then, or a post copied as text from
+        an older page, carries that heading, and it must still name the belief the post is about."""
+        body = contribute(side='agree', text='Cool streets in one summer do not show trees pay for themselves.')
+        body['issue']['body'] += '\n\n### Kind of post\n\nlink.irrelevant\n\n### Row\n\nr1'
+        self.assertEqual(K.submission(body['issue'])['fields']['row'], 'r1')
+        self.assertEqual(self.go(body)['did'], 'pr')
+
     def test_an_unknown_kind_or_a_missing_row_is_refused_with_the_reason(self):
         with self.assertRaisesRegex(K.IntakeError, 'not a kind of post'): self.tagged('link.nonsense')
-        with self.assertRaisesRegex(K.IntakeError, 'Listed belief field'): self.tagged('link.irrelevant', row=NONE)
+        with self.assertRaisesRegex(K.IntakeError, 'put that belief\'s key under "Belief listed on the page"'): self.tagged('link.irrelevant', row=NONE)
         with self.assertRaisesRegex(K.IntakeError, 'not listed on'): self.tagged('link.irrelevant', row='s1')
         with self.assertRaisesRegex(K.IntakeError, 'not listed on a page'): self.tagged('house.vote')
 
