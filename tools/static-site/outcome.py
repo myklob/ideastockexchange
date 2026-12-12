@@ -1,4 +1,5 @@
-"""What a recorded outcome says about a belief, computed beside the argued truth score rather than instead of it.
+"""What a recorded outcome says about a belief: counted first in its Score, and beside the argued truth score rather
+than instead of it.
 
 A belief page says what should be observed if it is true and what if it is false. Each prediction is a claim with a
 page of its own, and what happened is a finding posted on that page as a report that the prediction came true or
@@ -45,9 +46,12 @@ could have produced it until its linkage page is argued down, an unargued row re
 rule a linkage page moves slowly. And one Linkage discounts both directions, what the prediction's coming true
 shows and what its failing shows, because the linkage page is the only place either is argued.
 
-Nothing else reads this number: no truth score, confidence, ranking or tally. The predictions tracker reads only
-whether a record exists. It is printed so the readings can be compared on real pages before any of them leads,
-which is the owner's standing direction on scoring rules."""
+A belief's Score counts it first: the part of the question what happened settles, and the count of every reason
+(tally.py) for the part it leaves open, up + rest x that count, worked out where the page prints it. It was printed
+beside the truth score until it had been compared on the beliefs it applies to (December 2026: on both, the election
+had been held and its recorded result had moved the Score by less than a point), and a Score that ignores what was
+observed demotes nothing the world has shown wrong. No truth score, confidence, ranking or tally reads it, so what a
+page passes up is unchanged. The predictions tracker reads only whether a record exists."""
 
 from score_reference import is_page
 

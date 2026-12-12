@@ -23,7 +23,9 @@ SCORE_RULES = {
                   says='Every reason, finding and prediction filed for or against it counts from the moment it is posted. Each '
                        'weighs how true it has been shown to be, times how far it bears on this claim, how much it matters here, '
                        'and how much of it is a new point. A finding weighs more again, by the strength of its evidence, with no '
-                       'ceiling. A reason loses weight only when somebody argues it down.',
+                       'ceiling. A reason loses weight only when somebody argues it down. Once something a belief predicted has been '
+                       'observed and recorded, what happened counts first, and the reasons count for the part of the question it '
+                       'leaves open.',
                   formula='Score = (weight for + w × start) ÷ (weight for + weight against + w)'),
     'argued': dict(name='Counting a reason once it is argued', href='method.html#formula',
                    says='Each reason adds two times its truth minus one, times how much work is behind it and how far it bears, '

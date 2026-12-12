@@ -205,7 +205,7 @@ def sections(min_voters=3):
             'directly does the reading bear on this belief? Importance: how much does the conclusion move once the reading '
             'is in? These four labels are typed by the author, not computed, and no score reads them; a Validity or Linkage '
             'typed Low marks the criterion as failing, which Structural Checks and What this page needs right now report. '
-            'Score is the criterion page&rsquo;s own truth. The Latest reading column is the open invitation: it reads not yet read until somebody '
+            'Truth is the criterion page&rsquo;s own truth score. The Latest reading column is the open invitation: it reads not yet read until somebody '
             'fills it with a sourced number.',
         ], ('objective criteria', 'method.html#criteria')),
         ('falsify', 'Falsifiability Test', [
@@ -220,7 +220,7 @@ def sections(min_voters=3):
             'Under each prediction is by when, and how it is checked. Truth is the prediction&rsquo;s own truth score, not '
             'the Score its page leads with: 0.50 until somebody argues whether it will happen, and moving as they do. A '
             'recorded outcome is one more finding on the prediction&rsquo;s page and moves its Truth only slightly; on a '
-            'belief page, what happened is counted in Counting what has happened.',
+            'belief page, what happened is counted first in the Score.',
             f'A prediction weighs what a reason does, Weighs = {COUNT_RULE}: at a Truth of 0.50 it weighs half what it '
             'would argued up to 1, and next to nothing argued down to 0. The line under the tables gives what the predictions for and against '
             'weigh, and the share of predictions that are dated and have a linkage reading of 0.50 or more.',
@@ -265,7 +265,7 @@ def sections(min_voters=3):
             'accept the same need honored for its opponents, and what happens if everyone pursues it? Who holds the need, '
             'how many of them there are and how much power they have never count. Drives asks whether this need is really '
             'why the side holds its position, and is settled by the side&rsquo;s record, not its rhetoric (the scoring '
-            'methodology calls it Linkage Accuracy). Score = Validity x Drives, and each side lists its interests '
+            'methodology calls it Linkage Accuracy). Weighs = Validity x Drives, and each side lists its interests '
             'strongest first by it.',
             'A motive that is real and illegitimate stays in the table with its low validity: it is scored, not deleted, '
             'and the same suspicion applies to both sides. The interests argued below 0.50 are named under each table as '
@@ -375,9 +375,9 @@ def sections(min_voters=3):
             'not counted), and names the pages beneath this one that are one-sided or empty.',
             '<strong>Shares</strong>: one share for costs the truth score in play dollars, and one against costs the rest '
             'of the dollar. Play money, shown beside the analysis and never read by it: no amount invested or bet moves a '
-            'score (<a href="method.html#market">the rules</a>). <strong>Counting what has happened</strong> appears on a '
-            'belief page once a prediction has an outcome recorded: what was predicted and then observed is counted first, ahead of the '
-            'evidence that only forecast it (<a href="method.html#outcome">the rule</a>).',
+            'score (<a href="method.html#market">the rules</a>). <strong>Truth score, counting what has happened first</strong> appears on a '
+            'belief page once a prediction has an outcome recorded: the truth score with what was predicted and then observed counted '
+            'first, ahead of the evidence that only forecast it, as the Score counts it (<a href="method.html#outcome">the rule</a>).',
             '<strong>Bottom line (typed by the author)</strong> is the one sentence on the page that is not computed. Where '
             'nothing listed on the page weighs anything either way, it says so, so it cannot pass for a result of the '
             'tables.',
