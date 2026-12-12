@@ -40,7 +40,7 @@ import evidence as EV
 # filed under (the owner, December 2026: logical validity, verification, importance, uniqueness and linkage "will all
 # need their own weights, and these weights might be different for different arguments based on the performance that
 # they are more or less important for those types of questions"). The kind of question is the page's kind of claim
-# (claim_types.py: empirical, causal, predictive, comparative, definitional, value, policy, legal).
+# (empirical, causal, predictive, comparative, definitional, value, policy or legal), which the caller passes in.
 #
 # How a weight acts. Linkage, importance and uniqueness multiply, and a weight that only multiplied one of them would
 # rescale every reason on the page alike and change no comparison, so each is raised to its weight: 1 leaves the factor

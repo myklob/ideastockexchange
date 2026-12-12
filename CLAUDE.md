@@ -291,7 +291,7 @@ questions its page answers and the kind of claim that answers each, so whether a
 effect is good. It writes `templates/claim-<kind>-template.html` and the importance and uniqueness templates (`--write`;
 `--check` in the tests), `types.html` and `data/claim_types.json`, and reads each claim page's kind for the line under its
 heading: a Type typed on the component row wins, then how a row uses the page, then its wording by a published rule list.
-No scorer reads it (`test_claim_types.py::test_the_kind_moves_no_score`).
+No scorer reads it (`test_claim_types.py::test_the_kind_moves_no_score`), with one exception that moves nothing yet: a Score's factor weights are looked up by it (`tally.BY_KIND`, empty today).
 `outline_names.py`, `outline_read.py`, `outline_print.py` and `outline_file.py` are the Reason Outline, a plain-text post of any
 number of rows (its names, its reader, the printer behind every page's `p/<key>.txt`, and the filer intake's `outline` form
 uses, explained on `outline.html`); a printout reads back to exactly the rows it was printed from, so sending one back adds
