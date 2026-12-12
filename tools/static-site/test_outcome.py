@@ -1,5 +1,6 @@
 """The outcome reading (outcome.py): once what a belief predicted has been observed, the observation is counted
-first, ahead of the evidence that only forecast it. Shown beside the truth score; nothing else reads it."""
+first, ahead of the evidence that only forecast it. A belief's Score counts it first, and the truth score with it counted
+the same way is printed beside the truth score; no other number reads it."""
 import copy, json, os, shutil, sys, tempfile, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -64,7 +65,11 @@ class TestCountingWhatHasHappened(unittest.TestCase):
     def test_with_nothing_recorded_there_is_no_reading_and_the_page_prints_none(self):
         c = corpus()
         self.assertIsNone(read(c))
-        self.assertNotIn('Counting what has happened', RS.render_belief(c, c.tabs['b']))
+        h = RS.render_belief(c, c.tabs['b'])
+        self.assertIn('Score <b>', h, 'the page was not rendered with a Score, so the absences below prove nothing')
+        self.assertNotIn('counting what has happened first', h)
+        self.assertNotIn('What has happened counts first', h)
+        self.assertAlmostEqual(RS.score_value(c, c.tabs['b']), c.stats(c.tabs['b'])['tally']['share'])
 
     def test_a_finding_not_posted_as_a_report_of_the_outcome_is_a_forecast_and_is_not_read(self):
         """A study filed on a prediction's page says whether it will happen, not that it did."""
@@ -178,24 +183,30 @@ class TestCountingWhatHasHappened(unittest.TestCase):
                          sorted(json.dumps(p, sort_keys=True) for p in jb.pop('predictions')))
         self.assertEqual(ja, jb)
 
-    def test_it_moves_no_other_number_on_any_page(self):
-        """Shown beside the truth score and read by nothing: with the reading switched off for a whole build, every
-        other published number on every page is the same, and computing it leaves the scorer's memory untouched."""
+    def test_it_moves_the_score_of_a_belief_and_no_other_number_on_any_page(self):
+        """A belief's Score counts what happened first and nothing else reads it: with the reading switched off for a
+        whole build, the Score of the belief it settles goes back to the count of every reason, every other published
+        number on every page is the same, and computing it leaves the scorer's memory untouched."""
         spec = [('p1', 'agree', 'record'), ('p2', 'agree', 'news')]
         def numbers(c):
             out = {}
             for p in sorted(c.specs):
                 j = RS.page_json(c, p); j.pop('counting_what_happened', None)
+                if c.key[p] == 'b': j['score'].pop('value')
                 out[c.key[p]] = json.dumps(j, sort_keys=True, default=str)
             return out, [c.key[b] for b in RS.best_beliefs(c)]
         with_it = corpus(spec)
-        self.assertIsNotNone(read(with_it))
+        r = read(with_it); share = with_it.stats(with_it.tabs['b'])['tally']['share']
+        self.assertGreater(r['up'] + r['down'], 0, 'nothing recorded settles anything, so the test proves nothing')
         real, O.reading = O.reading, lambda c_, pid: None
         try:
             without = corpus(spec)
             self.assertIsNone(read(without))
             bare = numbers(without)
+            self.assertAlmostEqual(RS.score_value(without, without.tabs['b']), share)
         finally: O.reading = real
+        self.assertAlmostEqual(RS.score_value(with_it, with_it.tabs['b']), r['up'] + r['rest'] * share)
+        self.assertNotAlmostEqual(r['up'] + r['rest'] * share, share, places=3)
         self.assertEqual(numbers(with_it), bare)
         c = corpus(spec); b = c.tabs['b']
         for p in c.specs: c.truth(p)
@@ -213,7 +224,7 @@ class TestTheReadingReachesThePages(unittest.TestCase):
 
     def block(self, c):
         h = RS.render_belief(c, c.tabs['b'])
-        tally, i = h.find('<dt>Score</dt>'), h.find('<dt>Counting what has happened')
+        tally, i = h.find('<dt>Score</dt>'), h.find('<dt>Truth score, counting what has happened first')
         self.assertGreater(tally, 0, 'the second reading is no longer printed, so there is nothing to sit beside')
         self.assertGreater(i, tally)
         return h[i:h.find('</dd>', i)]
@@ -226,6 +237,40 @@ class TestTheReadingReachesThePages(unittest.TestCase):
         self.assertIn('has not been argued on its linkage page, so it is counted in full', block)
         self.assertIn('href="../method.html#outcome"', block)
         self.assertNotIn('counted in full', self.block(corpus([('p1', 'agree', 'record')], link=True)))
+
+    def test_the_score_counts_what_happened_first_and_its_working_says_so(self):
+        """The reasons count only for the part of the question the record leaves open, either way it settles."""
+        for side, way in (('agree', 'for'), ('disagree', 'against')):
+            with self.subTest(recorded=side):
+                c = corpus([('p1', side, 'news')]); b = c.tabs['b']; r = read(c); share = c.stats(b)['tally']['share']
+                score = r['up'] + r['rest'] * share
+                self.assertNotEqual(RS.pct(score), RS.pct(share), 'the record does not move the Score, so the test proves nothing')
+                step = (f'{RS.f2(r["up"])} + {RS.f2(r["rest"])}' if way == 'for' else RS.f2(r['rest'])) + f' × {RS.pct1(share)}'
+                h = RS.render_belief(c, b)
+                self.assertIn(f'Score <b>{RS.pct(score)}</b>', h)
+                self.assertIn(f'= {RS.pct1(share)}. What has happened counts first', h, 'the count the step multiplies is not the one stated')
+                self.assertIn(f'settles {RS.f2(r["up"] + r["down"])} of the question {way} this belief, so the reasons count for the '
+                              f'other {RS.f2(r["rest"])}: {step} = {RS.pct(score)}.', h)
+                printed = (float(RS.f2(r['up'])) if way == 'for' else 0) + float(RS.f2(r['rest'])) * float(RS.pct1(share)[:-1]) / 100
+                self.assertEqual(RS.pct(printed), RS.pct(score), f'the working as printed comes to {printed:.4f}, not the Score printed')
+                self.assertAlmostEqual(RS.page_json(c, b)['score']['value'], score, places=6)
+
+    def test_the_working_as_printed_comes_to_the_score_on_both_beliefs_with_a_recorded_outcome(self):
+        """Rounded to a whole percent, the count could multiply out to a different whole percent than the Score: the
+        Senate belief printed 0.70 x 45% = 31%, which is 31.5%. Read the working off the live pages and multiply it out."""
+        import re
+        c = RS.Corpus(os.path.join(HERE, 'content'), 'x')
+        steps = 0
+        for pid in sorted(p for p in c.beliefs if RS.settled_outcome(c.stats(p))):
+            h = RS.render_belief(c, pid)
+            m = re.search(r'so the reasons count for the other ([\d.]+): (?:([\d.]+) \+ )?([\d.]+) × ([\d.]+)% = (\d+)%\.', h)
+            self.assertIsNotNone(m, f'{c.key[pid]} has a recorded outcome and no working for it')
+            up, rest, share, shown = float(m[2] or 0), float(m[3]), float(m[4]) / 100, int(m[5])
+            self.assertEqual(m[1], m[3])
+            self.assertEqual(round((up + rest * share) * 100), shown, f'{c.key[pid]}: {m[0]}')
+            self.assertIn(f'Score <b>{shown}%</b>', h)
+            steps += 1
+        self.assertGreaterEqual(steps, 2, 'fewer live beliefs have a recorded outcome than the two this was written for')
 
     def test_a_prediction_that_failed_reads_against_on_both_pages(self):
         c = corpus([('p1', 'disagree', 'record')])
