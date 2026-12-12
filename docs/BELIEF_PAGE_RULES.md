@@ -361,8 +361,9 @@ feed it. Renders nothing when no open contract exists.
    static site prints its factors as a line under each argument rather than as columns,
    and they are the inputs of the rule its heading's Score is counted by, so the reasons
    beneath a Score add up to it: on a belief or claim page, counted by every reason,
-   `Truth / Linkage / Importance / Uniqueness`, in the order they multiply, then what the
-   reason `Weighs` at the end of the line; the line under each side gives what that side's
+   `Truth / Score / Linkage / Importance / Uniqueness`, then what the reason `Weighs` at the
+   end of the line, which is `(Truth + Score) x Linkage x Importance x Uniqueness`, Score being
+   the reason's own Score, the number its own page leads with; the line under each side gives what that side's
    reasons weigh, and the Score's working adds them to the findings and predictions. A line
    by the truth score's rule read 0 under every reason nobody had argued, beneath a belief
    whose Score read 56% (December 2026). A page whose Score is its truth score (linkage,
@@ -380,6 +381,10 @@ feed it. Renders nothing when no open contract exists.
    belief's own `Pro + Con` total, not as a bare numerator. A bare "+9.2" floats free;
    "58% of the argument weight, a +15-point margin" is actionable. This is the *internal*
    denominator (the belief vs. its own rebuttals). See `docs/THE_DENOMINATOR.md`.
+   The published static site does the opposite on its heading, by the owner's direction
+   (December 2026): its Score is the bare signed sum, everything for less everything against,
+   free to range like a price and not a percentage, so that one argument can score 17 and
+   another 5 and each one's linkage decides what it adds to a given belief.
 1b. **Contrast Class** *(only when the topic has a rival option set)*: the *external*
    denominator made visible: the mutually exclusive rivals this belief is priced against,
    each with its own argument-tree score `S` and an **opportunity-cost value**

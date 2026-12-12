@@ -137,10 +137,23 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
                  'let the weight of one side against the other decide. A reason counts from the moment it is posted and is argued '
                  'down or up from there, and evidence can outweigh any argument with no ceiling. No vote enters it.',
                  a='tally'))
-    o.append('<p class="form"><span class="lab">A reason or prediction weighs</span> Truth × Linkage × Importance × Uniqueness</p>')
+    o.append('<p class="form"><span class="lab">A reason or prediction weighs</span> (Truth + Score) × Linkage × Importance × Uniqueness, Score being its own page&rsquo;s Score</p>')
     o.append('<p class="form"><span class="lab">A finding weighs</span> the same × (1 + ESIW × ERQ × ERP/100), its evidence strength, unbounded</p>')
     o.append('<p class="form"><span class="lab">Independent reasons on a side</span> the sum of Uniqueness over its reasons</p>')
-    o.append('<p class="form"><span class="lab">Share for</span> (weight for + w × p0) / (weight for + weight against + w), the same starting vote as the truth score</p>')
+    o.append('<p class="form"><span class="lab">Score</span> weight for − weight against, signed, with no ceiling or floor</p>')
+    o.append('<p class="form"><span class="lab">Share for, kept for comparison</span> the same weights with nothing read from beneath them, as (for + w × p0) / (for + against + w)</p>')
+    o.append('<p class="blurb">The Score is the rule the project&rsquo;s owner gave (December 2026): every argument&rsquo;s truth, '
+             'times its importance, its uniqueness and its linkage, each with a weight of its own, the reasons for added and the reasons against taken '
+             'away, as a number free to range like a price and not as a percentage. An argument has a Score of its own, the same sum '
+             'on its own page, and its linkage on the page that lists it turns that into what it adds there, so one argument can add '
+             'much to one belief and little to another. Truth is added to that Score in each row so that a claim with nothing yet argued '
+             'under it still counts from the day it is posted; without it every claim at the foot of a tree would score 0, and so '
+             'would everything above it. A finding weighs 1 + evidence strength times what a reason does. Each of the five factors '
+             '(logical validity, verification, linkage, importance, uniqueness) has a weight of its own for each kind of question, so '
+             'that a factor which turns out to matter more for, say, predictions than for questions of value can count for more there. '
+             'Linkage, importance and uniqueness are raised to their weights, and the weights of logical validity and verification set '
+             'how much each counts inside Truth. Every weight is 1 today, which leaves every factor as it stands. A claim '
+             'argued far enough below 0 counts against the side it was filed on. With nothing filed a page reads 0.</p>')
     o.append('<p class="blurb">On a belief or claim page each reason, finding and prediction has these factors on the line under it, '
              'ending with what it weighs (a finding&rsquo;s evidence strength is its Strength, 1 + ESIW × ERQ × ERP/100), and the '
              'weights on each side add up to what the Score&rsquo;s working says that side weighs. A claim listed more than once on '
@@ -149,8 +162,8 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
              'Every factor is read from a page or a labelled starting value, as everywhere else on this site, so a reason argued '
              'false weighs almost nothing and a reason a uniqueness page shows repeats another adds almost nothing. What it leaves out '
              'of the truth score&rsquo;s rule is the (2 × Truth − 1) that makes an unargued reason worth 0 and the confidence that '
-             'zeroes a reason with no work behind it. Nothing else on the site reads this number: what a page passes up is its truth '
-             f'score, so whether volume should count can still be judged on real pages. Today it moves {moved} of the {len(shares)} beliefs with anything listed '
+             'zeroes a reason with no work behind it. A truth score never reads this number: what a page passes up to the truth score of '
+             f'a page that lists it is its own truth score. As a share, it moves {moved} of the {len(shares)} beliefs with anything listed '
              'away from an even split. Which choices to act on is a different question, answered by costs and benefits across the '
              'interests at stake, in each page&rsquo;s cost-benefit section. <a href="compare.html">The beliefs where the two rules disagree most</a>.</p>')
     pairs = [(c.stats(b)['truth'], c.stats(b)['tally']['share']) for b in c.beliefs if c.stats(b)['tally']['share'] is not None]
@@ -166,8 +179,8 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
              f'On {only} more, counting every reason gives a reading where the truth score has none yet. '
              'Because the two agree where both can speak, and counting every reason can also speak where the truth score cannot, it '
              'is the Score each belief and claim page leads with, and the truth score is shown beside it once the Score is opened. '
-             'It still feeds no other number: what a page passes up to '
-             'the pages above it is its truth score, so a claim with nothing argued or sourced on its page still adds nothing to '
+             'It feeds no truth score: what a page passes up to the truth score of '
+             'the pages above it is its own truth score, so a claim with nothing argued or sourced on its page still adds nothing to '
              'its parent&rsquo;s truth score, though its parent&rsquo;s Score counts it from the moment it is listed.</p>')
     o.append('</section>')
 
@@ -231,7 +244,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
     o.append('<p class="form"><span class="lab">Toward the belief</span> the strongest of Linkage × happened (a prediction that follows if it is true) and Linkage × did not (one that follows if it is false)</p>')
     o.append('<p class="form"><span class="lab">Against the belief</span> the same with the two cases swapped</p>')
     o.append('<p class="form"><span class="lab">Settled</span> toward − against, over all the page&rsquo;s predictions</p>')
-    o.append('<p class="form"><span class="lab">The Score</span> settled toward: up + (1 − up) × the count of every reason &nbsp;·&nbsp; settled against: (1 − down) × that count</p>')
+    o.append('<p class="form"><span class="lab">The Score</span> rest × (weight for − weight against) + (up − down) × everything filed, where rest = 1 − up − down: what happened takes the settled part of all the weight on the page to the side it came out on</p>')
     o.append('<p class="form"><span class="lab">The truth score, counting it first</span> the same, with the truth score in place of the count</p>')
     o.append('<p class="blurb">Only a finding posted as a report that a prediction came true, or that it did not, is read; the two forms on '
              '<a href="predictions.html">the predictions page</a> post exactly that. Any other finding on a prediction&rsquo;s page is '
@@ -242,7 +255,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
              'and not the sum, because one event recorded under two predictions is still one event; records that disagree cancel as far as '
              'the weaker one goes, wherever on the page they were posted.</p>')
     o.append('<p class="blurb">What this leaves out of the truth score&rsquo;s rule, for a record and for the prediction it settles, is '
-             'confidence, importance and uniqueness. Two limits follow, and they are the reason it leads the Score, which nothing else reads, '
+             'confidence, importance and uniqueness. Two limits follow, and they are the reason it leads the Score '
              'and not the truth score a page passes up. A prediction&rsquo;s Linkage is the only guard against a familiar mistake: a prediction that follows from the '
              'belief and came true is counted as if nothing else could have produced it, until its linkage page is argued down, and a row '
              'nobody has argued reads the starting value in full. Each page says when that is the case. And one Linkage discounts both what '

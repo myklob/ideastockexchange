@@ -169,7 +169,11 @@ private fun ScoreCard(truth: Double?, confidence: Double?, viewModel: PageDetail
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Stat(
                 "Score",
-                lead?.let { "${(it * 100).roundToInt()}%" }.orEmpty(),
+                // a belief or claim's Score is a signed sum with no ceiling; a factor page's runs from 0 to 1
+                lead?.let {
+                    if (scores?.score?.rule == "count") String.format(java.util.Locale.US, "%+.2f", it)
+                    else "${(it * 100).roundToInt()}%"
+                }.orEmpty(),
                 Modifier.weight(1f),
                 MaterialTheme.colorScheme.primary,
             )

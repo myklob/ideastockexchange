@@ -47,11 +47,14 @@ rule a linkage page moves slowly. And one Linkage discounts both directions, wha
 shows and what its failing shows, because the linkage page is the only place either is argued.
 
 A belief's Score counts it first: the part of the question what happened settles, and the count of every reason
-(tally.py) for the part it leaves open, up + rest x that count, worked out where the page prints it. It was printed
+(tally.py) for the part it leaves open, worked out where the page prints it: rest x (weight for - weight against)
++ (up - down) x everything filed, so what happened takes the settled part of all the weight on the page to the side
+it came out on (the Score is a signed sum since December 2026; while it was a share this read up + rest x share). It was printed
 beside the truth score until it had been compared on the beliefs it applies to (December 2026: on both, the election
 had been held and its recorded result had moved the Score by less than a point), and a Score that ignores what was
-observed demotes nothing the world has shown wrong. No truth score, confidence, ranking or tally reads it, so what a
-page passes up is unchanged. The predictions tracker reads only whether a record exists."""
+observed demotes nothing the world has shown wrong. No truth score, confidence or ranking reads it, so what a
+page passes up to a truth score is unchanged; a belief listed as a reason brings its Score, outcome counted, to the
+Score of the page that lists it. The predictions tracker reads only whether a record exists."""
 
 from score_reference import is_page
 

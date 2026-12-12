@@ -131,28 +131,96 @@ class TestTheComparisonPage(unittest.TestCase):
         self.assertLess(h.find(c.href(c.tabs['b'])), h.find(c.href(c.tabs['c'])))
 
 
-class TestTheSecondRuleSaysWhereItStarts(unittest.TestCase):
-    """The Score of a belief is this rule, and the readout works it through from where the page starts, which is
-    where the truth score starts too."""
+class TestTheScoreIsASignedSum(unittest.TestCase):
+    """The Score of a belief is everything for less everything against, free to range and not a share (the owner,
+    December 2026), and an argument brings its own Score to the page that lists it."""
 
     def score_line(self, h):
         i = h.find('<dt>Score</dt>')
         self.assertGreater(i, 0, 'the readout does not lead with the Score')
         return h[i:h.find('</dd>', i)]
 
-    def test_a_page_with_a_source_type_names_its_starting_point(self):
-        pages, edges = belief(('argument', 'agree'))
-        pages[0].update(etype='statistics', erq='1', erp='100')
-        c = corpus(pages, edges)
-        line = self.score_line(RS.render_belief(c, c.tabs['b']))
-        self.assertIn('It starts at 0.95 with weight', line)
-        self.assertIn('because of what it rests on', line)
-        self.assertNotIn('coin flip', line)
+    def test_more_against_than_for_at_equal_quality_is_below_zero(self):
+        """Five reasons for and six against, none argued: the owner's own test of the rule."""
+        c = corpus(*belief(*[('argument', 'agree')] * 5, *[('argument', 'disagree')] * 6))
+        b = c.tabs['b']
+        self.assertAlmostEqual(c.score(b), 5 * 0.25 - 6 * 0.25)
+        self.assertLess(RS.score_value(c, b), 0)
+        self.assertIn('Score <b>-0.25</b>', RS.render_belief(c, b))
 
-    def test_a_page_with_none_starts_from_an_even_split(self):
+    def test_the_working_is_a_difference_and_names_no_share(self):
         c = corpus(*belief(('argument', 'agree')))
-        self.assertIn('It starts at 0.50 with weight 1.00, a coin flip, because no source is recorded for it',
-                      self.score_line(RS.render_belief(c, c.tabs['b'])))
+        line = self.score_line(RS.render_belief(c, c.tabs['b']))
+        self.assertIn('0.25 − 0.00 = +0.25.', line)
+        self.assertNotIn('÷', line); self.assertNotIn('%', line)
+
+    def test_it_has_no_ceiling(self):
+        c = corpus(*belief(*[('argument', 'agree')] * 40))
+        self.assertAlmostEqual(c.score(c.tabs['b']), 10.0)
+
+    def test_an_argument_brings_its_own_score_and_its_linkage_scales_what_it_adds(self):
+        """A reason with reasons of its own scores more than one with none, and what it adds to the belief is its
+        Truth plus that Score, times its factors on the belief's page."""
+        pages, edges = belief(('argument', 'agree'), ('argument', 'agree'))
+        for i in range(4):
+            pages.append(dict(key=f's{i}', kind='claim', text=f'Supporting point number {i} about tree canopy.', parent='r0'))
+            edges.append(dict(page='r0', section='argument', side='agree', claim=f's{i}'))
+        c = corpus(pages, edges); b = c.tabs['b']
+        self.assertAlmostEqual(c.score(c.tabs['r0']), 1.0)
+        self.assertAlmostEqual(c.score(c.tabs['r1']), 0.0)
+        deep, bare = c.stats(b)['rows']['agree']
+        self.assertAlmostEqual(deep['below'], 1.0)
+        self.assertAlmostEqual(deep['weight'], (deep['truth'] + 1.0) * deep['link'] * deep['imp'] * deep['uniq'])
+        self.assertAlmostEqual(bare['weight'], 0.25)
+        self.assertAlmostEqual(c.score(b), deep['weight'] + bare['weight'])
+
+    def test_a_reason_argued_below_zero_counts_against_the_side_it_was_filed_on(self):
+        pages, edges = belief(('argument', 'agree'))
+        for i in range(4):
+            pages.append(dict(key=f's{i}', kind='claim', text=f'Objection number {i} about tree roots.', parent='r0'))
+            edges.append(dict(page='r0', section='argument', side='disagree', claim=f's{i}'))
+        c = corpus(pages, edges)
+        self.assertLess(c.score(c.tabs['r0']), 0)
+        self.assertLess(c.score(c.tabs['b']), 0)
+
+    def test_the_truth_score_does_not_read_it(self):
+        c = corpus(*belief(*[('argument', 'agree')] * 5))
+        self.assertAlmostEqual(c.truth(c.tabs['b']), 0.5)
+
+
+class TestEachFactorHasItsOwnWeight(unittest.TestCase):
+    """Logical validity, verification, linkage, importance and uniqueness each have a weight, looked up by the kind of
+    question (the owner, December 2026). Every one is 1 today, and 1 changes nothing."""
+
+    ROW = dict(truth=0.8, below=0.0, link=0.5, imp=0.5, uniq=1.0, parts=(0.6, 1.0, 0.9, 2.0))
+
+    def test_every_kind_of_question_has_all_five_and_all_are_neutral_today(self):
+        import claim_types as CT
+        for kind in list(CT.CLAIMS) + [None]:
+            self.assertEqual(T.factor_weights(kind), {f: 1.0 for f in T.FACTORS}, kind)
+        self.assertEqual(set(T.FACTORS), {'validity', 'verification', 'linkage', 'importance', 'uniqueness'})
+
+    def test_neutral_weights_leave_a_row_as_it_was(self):
+        self.assertEqual(T.weight(self.ROW, 0.0, T.factor_weights('causal')), T.weight(self.ROW))
+        self.assertAlmostEqual(T.weighted_truth(self.ROW, dict(T.NEUTRAL, validity=1.0000001)), (0.6 + 2 * 0.9) / 3, places=5)
+
+    def test_each_weight_moves_the_row_and_only_through_its_own_factor(self):
+        base = T.weight(self.ROW)
+        for f, expect in (('linkage', 0.8 * 0.25 * 0.5), ('importance', 0.8 * 0.5 * 0.25), ('uniqueness', base)):
+            self.assertAlmostEqual(T.weight(self.ROW, 0.0, dict(T.NEUTRAL, **{f: 2.0})), expect, msg=f)
+        self.assertLess(T.weight(self.ROW, 0.0, dict(T.NEUTRAL, validity=3.0)), T.weight(self.ROW, 0.0, dict(T.NEUTRAL, verification=3.0)))
+        self.assertAlmostEqual(T.weight(self.ROW, 0.0, dict(T.NEUTRAL, linkage=0.0)), 0.8 * 0.5, msg='a weight of 0 takes the factor out')
+
+    def test_a_weight_set_for_one_kind_of_question_moves_only_pages_of_that_kind(self):
+        pages, edges = belief(('argument', 'agree'), ('argument', 'disagree'), ('argument', 'disagree'))
+        before = corpus(pages, edges); b = before.tabs['b']; kind = RS.claim_kind(before, b)[0]
+        other = next(k for k in ('value', 'legal') if k != kind)
+        try:
+            T.BY_KIND[other] = {'importance': 2.0}
+            self.assertAlmostEqual(corpus(pages, edges).score(b), before.score(b))
+            T.BY_KIND[kind] = {'importance': 2.0}
+            self.assertAlmostEqual(corpus(pages, edges).score(b), before.score(b) / 2)
+        finally: T.BY_KIND.clear()
 
 
 if __name__ == '__main__':
