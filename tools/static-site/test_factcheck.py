@@ -131,7 +131,7 @@ class TestFilingAVerdict(unittest.TestCase):
         self.assertEqual((pages[0]['text'], pages[0]['etype'], pages[0]['parent']), ('The right figure, 12.', 'observational', claim),
                          'no em dash, and a study read on a .gov host is a study')
         self.assertEqual([(p['key'], p['text']) for p in self.tables.pages], self.words, 'no published word changed')
-        self.assertEqual(filed, {ok, wrong})
+        self.assertEqual(filed, {B.row_key(self.tables.edges[ok]), B.row_key(self.tables.edges[wrong])})
         again = A.apply(K.Tables(self.d), self.rows, v, '2026-11-14', applied=filed)
         self.assertEqual((again[0], again[1], again[3]), ([], [], set()), 'the ledger keeps a correction from being filed twice')
 
@@ -141,6 +141,40 @@ class TestFilingAVerdict(unittest.TestCase):
         _, edges, report, filed = A.apply(self.tables, moved, [it(a, 'disputed'), it(b, 'unverifiable', why='paywalled'),
                                                                 it(c, 'ok', url='https://x.gov')], '2026-11-14')
         self.assertEqual((edges, filed, report['disputed'], len(report['unverifiable']), len(report['skipped'])), ([], set(), 1, 1, 1))
+
+
+class TestTheRecordNamesRowsNotPositions(unittest.TestCase):
+    """judged.json once kept verdicts by a row's index; rows inserted mid-sheet then moved a third of them onto rows
+    nobody judged. It now keeps each verdict under the row's name, which an insertion does not change."""
+
+    def setUp(self):
+        self.d = small_corpus()
+        self.tables = K.Tables(self.d)
+
+    def tearDown(self):
+        shutil.rmtree(self.d, ignore_errors=True)
+
+    def test_a_judged_row_is_skipped_by_its_name_after_a_row_is_inserted_above_it(self):
+        first = B.rows(self.tables)[0]
+        self.tables.edges.insert(0, {'page': 'a', 'section': 'argument', 'side': 'agree', 'text': 'A row filed later.'})
+        left = [r['row'] for r in B.rows(self.tables, skip={first['row']: {'v': 'opinion'}})]
+        self.assertNotIn(first['row'], left)
+        self.assertIn('a|argument|agree|A row filed later.', left)
+
+    def test_a_verdict_is_filed_on_the_row_it_was_given_to_even_after_an_insertion(self):
+        rows = {r['id']: r for r in B.rows(self.tables)}
+        i = sorted(rows)[0]
+        self.tables.edges.insert(0, {'page': 'a', 'section': 'argument', 'side': 'agree', 'text': 'A row filed later.'})
+        _, _, report, filed = A.apply(self.tables, rows, [it(i, 'ok', url='https://www.example.gov/a')], '2026-12-13')
+        self.assertEqual(filed, {rows[i]['row']})
+        self.assertEqual(IT.parse_extra(self.tables.edges[i + 1]['extra'])['checked'], '2026-12-13')
+        self.assertNotIn('checked', IT.parse_extra(self.tables.edges[0].get('extra')))
+        self.assertEqual(report['rows'], {i: rows[i]['row']})
+
+    def test_the_record_in_the_repository_names_only_rows_a_reader_can_check(self):
+        with open(B.JUDGED) as fh: record = json.load(fh)
+        sections = {k.split('|')[1] for k in record}
+        self.assertTrue(sections <= set(B.SECTIONS), sections - set(B.SECTIONS))
 
 
 class TestAConfirmedClaimStartsFromItsSource(unittest.TestCase):

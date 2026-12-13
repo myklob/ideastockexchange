@@ -11,8 +11,8 @@
               from where its source was read, so it weighs what its source weighs: a study, an official record, the press.
   disputed, unverifiable, opinion   nothing changes; unverifiable rows are listed in the report for the owner
 
-factcheck/judged.json records every row's verdict (and, for one left unverifiable, why). It is read first and written
-after, so applying the same verdicts twice, or in rounds as a run comes back, never files a correction twice, and
+factcheck/judged.json records every row's verdict (and, for one left unverifiable, why), under the row's name
+(batches.row_key), never its index. It is read first and written after, so applying the same verdicts twice, or in rounds as a run comes back, never files a correction twice, and
 batches.py does not hand a judged row out again.
 
 A verdict's source_kind, when it names an evidence tier (evidence.ESIW), is the tier; otherwise the tier is read from
@@ -21,8 +21,7 @@ the source's host (etype_of), which cannot tell a study posted on a university s
 usage: python3 apply.py BATCHDIR verdicts.json --today YYYY-MM-DD [--content DIR] [--ledger judged.json] [--report FILE] [--dry]
        python3 apply.py --stamped [--rows 0,5,54] [--beliefs key,...] [--tier ROW=etype ...] [--content DIR] [--dry]
   --stamped grounds rows an earlier run already confirmed: a 'checked' date and a source address on the row and no
-  correction tag. The ledger's ids are not used for this, because rows have been inserted mid-sheet since it was
-  written and from row 838 on its ids no longer name the rows they were given to; the stamp on the row moved with it.
+  correction tag.
 """
 import json, os, re, sys
 from urllib.parse import urlparse
@@ -32,6 +31,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 import ise_tables as IT
 import intake as K
 import evidence as E
+from factcheck.batches import row_key
 
 FINDING = ('evidence', 'media', 'person', 'law')
 STUDY = re.compile(r'(doi\.org$|pubmed|ncbi\.nlm\.nih\.gov$|nature\.com$|sciencedirect\.com$|springer\.com$|wiley\.com$|jstor\.org$|'
@@ -88,17 +88,22 @@ def stamped(tables, ids=None, beliefs=None, tiers=None):
 
 
 def apply(tables, rows, verdicts, today, applied=frozenset()):
-    """(new pages, new edges, report, ids filed); changes the extra cell of confirmed rows in tables.edges in place."""
+    """(new pages, new edges, report, row names filed); changes the extra cell of confirmed rows in tables.edges in place.
+    report['rows'] maps each verdict's id to the name of the row it was judged on, as the row reads once filed."""
     edges = tables.edges
+    at = {row_key(e): n for n, e in enumerate(edges)}
     new_pages, new_edges, filed = [], [], set()
-    report = {'ok': 0, 'wrong': [], 'unverifiable': [], 'disputed': 0, 'opinion': 0, 'skipped': [], 'grounded': []}
+    report = {'ok': 0, 'wrong': [], 'unverifiable': [], 'disputed': 0, 'opinion': 0, 'skipped': [], 'grounded': [], 'rows': {}}
     for v in sorted(verdicts, key=lambda x: x['id']):
-        i = v['id']
-        if i in applied: continue
-        r, e = rows.get(i), edges[i] if 0 <= i < len(edges) else None
+        r = rows.get(v['id'])
+        name = (r or {}).get('row')
+        i = at.get(name, -1) if name else v['id']
+        if (name or (0 <= i < len(edges) and row_key(edges[i]))) in applied: continue
+        e = edges[i] if 0 <= i < len(edges) else None
         if not r or not e or (r.get('claim') or '') != (e.get('claim') or '') or r['section'] != e.get('section'):
             report['skipped'].append({'id': i, 'why': 'the row moved since the batch was written'}); continue
         verdict = v['verdict']
+        report['rows'][v['id']] = row_key(e)
         if verdict in ('opinion', 'disputed'): report[verdict] += 1; continue
         if verdict == 'unverifiable':
             report['unverifiable'].append({'id': i, 'page': e['page'], 'text': r['text'], 'why': v.get('why', '')}); continue
@@ -112,7 +117,7 @@ def apply(tables, rows, verdicts, today, applied=frozenset()):
             e['extra'] = IT.fmt_extra(x)
             if url.startswith('http') and ground(tables.by_key.get(e.get('claim') or ''), tier(v, url)):
                 report['grounded'].append({'id': i, 'claim': e['claim'], 'etype': tier(v, url), 'source': url})
-            report['ok'] += 1; filed.add(i); continue
+            report['ok'] += 1; filed.add(row_key(e)); continue
         if verdict != 'wrong': continue
         correct = clean(v.get('correct'))
         if not correct or not url.startswith('http') or BANNED.search(correct):
@@ -130,8 +135,14 @@ def apply(tables, rows, verdicts, today, applied=frozenset()):
         new_edges.append({'page': claim, 'section': 'argument', 'side': 'disagree', 'claim': key, 'source': host(url),
                           'extra': IT.fmt_extra({'url': K._cell(url), 'checked': today, 'tag': tag})})
         report['wrong'].append({'id': i, 'claim': claim, 'was': r['text'], 'correction': correct, 'source': url, 'etype': pg['etype']})
-        filed.add(i)
+        report['rows'][v['id']] = row_key(e)
+        filed.add(row_key(e))
     return new_pages, new_edges, report, filed
+
+
+def write_ledger(record, path):
+    with open(path, 'w') as fh:  # one row per line, sorted by name, so a diff of the record reads row by row
+        fh.write('{\n' + ',\n'.join(f'{json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False)}' for k, v in sorted(record.items())) + '\n}\n')
 
 
 def main_stamped(a):
@@ -166,7 +177,7 @@ def main():
     record = {}
     if os.path.exists(ledger):
         with open(ledger) as fh: record = json.load(fh)
-    applied = {int(i) for i, x in record.items() if x.get('v') in ('ok', 'wrong')}
+    applied = {k for k, x in record.items() if x.get('v') in ('ok', 'wrong')}
     rows = {}
     for f in sorted(os.listdir(bdir)):
         if re.match(r'batch_\d{3}\.json$', f):
@@ -179,15 +190,15 @@ def main():
     if '--dry' in a: return
     IT.write_csv(tables.pages + new_pages, tables.edges + new_edges, content, topics=tables.topics)
     for v in json.load(open(vfile)):
-        if int(v['id']) in applied: continue
+        name = report['rows'].get(v['id'])
+        if not name or name in applied: continue  # the row moved, or was filed in an earlier round
         x = {'v': v['verdict'], 'date': today}
         if v['verdict'] in ('unverifiable', 'disputed') and v.get('why'): x['why'] = clean(v['why'])[:400]
-        if v['verdict'] in ('ok', 'wrong') and int(v['id']) not in filed: continue  # skipped: the row moved, or no source
+        if v['verdict'] in ('ok', 'wrong') and name not in filed: continue  # no source
         url = str(v.get('source_url') or '').strip()
         if v['verdict'] in ('ok', 'wrong') and url.startswith('http'): x.update(read=url, etype=tier(v, url))
-        record[str(v['id'])] = x
-    with open(ledger, 'w') as fh:  # one row per line, so a diff of the record reads row by row
-        fh.write('{\n' + ',\n'.join(f'"{k}": {json.dumps(v, ensure_ascii=False)}' for k, v in sorted(record.items(), key=lambda kv: int(kv[0]))) + '\n}\n')
+        record[name] = x
+    write_ledger(record, ledger)
     print('now run: python3 tools/static-site/sync_content.py --to-workbook   (never sync_content.py with another flag: '
           'with none it overwrites the CSVs from the workbook)')
 
