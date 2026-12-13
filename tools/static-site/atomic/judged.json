@@ -1,4 +1,82 @@
 {
+ "131-federal-judges-heard|row:314": {
+  "core": "The Wall Street Journal's 2021 investigation of federal judges' stock holdings matched financial disclosures against case dockets.",
+  "problem": "(a) method and publication joined by 'and'",
+  "second_reader": true,
+  "siblings": [
+   "The Wall Street Journal published the case list from its 2021 investigation of federal judges' stock holdings."
+  ],
+  "verdict": "rewrite",
+  "was": "The Wall Street Journal's 2021 investigation of federal judges' stock holdings matched financial disclosures against case dockets, and the paper published the case list."
+ },
+ "78-members-117th-congress|row:313": {
+  "core": "The count of 78 STOCK Act violations counts late paperwork rather than improper trading.",
+  "problem": "(a) two claims joined by 'and'",
+  "second_reader": true,
+  "siblings": [
+   "Late paperwork and improper trading are being conflated by everyone who cites the count of 78 STOCK Act violations."
+  ],
+  "verdict": "rewrite",
+  "was": "The count of 78 STOCK Act violations counts late paperwork rather than improper trading, and the two are being conflated by everyone who cites it."
+ },
+ "argu-article-ii-grants-letting-congress|row:766": {
+  "core": "The proposal to let Congress overturn pardons does not specify a statute.",
+  "problem": "(a) two separate claims joined by 'and'",
+  "second_reader": true,
+  "siblings": [
+   "The constitutional amendment route to letting Congress overturn pardons is unaffected by the Garland and Schick decisions."
+  ],
+  "verdict": "rewrite",
+  "was": "The proposal to let Congress overturn pardons does not specify a statute, and the constitutional amendment route is unaffected by Garland and Schick."
+ },
+ "argu-disclosure-has-failed-barring-members|row:697": {
+  "core": "The failure of disclosure as a check on congressional stock trading does not establish that a stock ban would succeed.",
+  "problem": "(b) claim plus a chain of reasons why it is so (A; B, which is C)",
+  "second_reader": true,
+  "siblings": [
+   "Congress's failure to enforce rules against itself could make both disclosure rules and a congressional stock ban fail."
+  ],
+  "verdict": "rewrite",
+  "was": "The failure of disclosure does not establish that a ban succeeds; both could fail for the same reason, which is that Congress does not enforce rules against itself."
+ },
+ "argu-federal-reserve-barred-barring-members|fed-rule-same-restriction-same": {
+  "core": "The Fed rule against policymakers holding individual stocks is the same restriction on the same kind of asset as the proposed ban for Congress and the president.",
+  "problem": "(a) joins two claims: same restriction on the same asset, and adopted for the same stated reason",
+  "second_reader": true,
+  "siblings": [
+   "The Fed rule against policymakers holding individual stocks was adopted for the same stated reason as the proposed ban for Congress and the president."
+  ],
+  "verdict": "rewrite",
+  "was": "The Fed rule against policymakers holding individual stocks is the same restriction on the same kind of asset as the proposed ban for Congress and the president, adopted for the same stated reason."
+ },
+ "argu-formal-appointment-what-barring-president|row:754": {
+  "core": "The objection that a bar on relatives holding official roles pushes influence outside the ethics rules assumes the bar is written around job titles.",
+  "problem": "(a) two separate claims joined by a semicolon",
+  "second_reader": true,
+  "siblings": [
+   "A bar on relatives that reaches anyone performing an official function does not push influence outside the ethics rules."
+  ],
+  "verdict": "rewrite",
+  "was": "The objection that a bar pushes influence outside the ethics rules assumes the bar is written around job titles; a rule reaching anyone performing an official function does not have that consequence."
+ },
+ "argu-most-states-already-letting-congress|every-state-example-prior-check": {
+  "bridge": "An appointed board's prior check on clemency and an elected legislature's subsequent veto of a pardon face different incentives, so working state clemency checks say little about whether a congressional override would reduce pardons for private gain.",
+  "core": "Every state example of a check on clemency is a prior check by an appointed board, not a subsequent veto by an elected legislature.",
+  "problem": "(a)+(b) adds 'and the incentives differ', which is how the core bears on the page",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Every state example of a check on clemency is a prior check by an appointed board, not a subsequent veto by an elected legislature, and the incentives differ."
+ },
+ "argu-most-states-already-letting-congress|row:770": {
+  "core": "More than a dozen working state clemency systems are stronger evidence than one.",
+  "problem": "(a) two separate claims joined by 'and' (number of systems, variety of design)",
+  "second_reader": true,
+  "siblings": [
+   "Working state clemency systems with a structural check vary in design."
+  ],
+  "verdict": "rewrite",
+  "was": "More than a dozen working state clemency systems is stronger evidence than one, and they vary in design."
+ },
  "beatles-overrated|beatles-changed-about-seven": {
   "second_reader": true,
   "verdict": "keep",
@@ -107,6 +185,411 @@
   "verdict": "rewrite",
   "was": "Several innovations popularly credited to the Beatles were done first by others, such as Frank Sinatra's 1955 album In the Wee Small Hours as an early concept album, and Paul McCartney has said the Beach Boys' Pet Sounds pushed the Beatles toward Sgt. Pepper."
  },
+ "california-generally-override-local|local-communities-understand-own": {
+  "core": "Local communities understand their own roads, schools, water supplies, and fire risks.",
+  "problem": "(a) two claims joined by 'and'",
+  "second_reader": true,
+  "siblings": [
+   "Homes added without regard to the limits of a community's roads, schools, water supplies, and fire risks create new problems."
+  ],
+  "verdict": "rewrite",
+  "was": "Local communities understand their own roads, schools, water supplies, and fire risks, and homes added without regard to those limits create new problems."
+ },
+ "california-generally-override-local|local-governments-have-blocked": {
+  "because": [
+   "Existing residents vote in local elections and future residents cannot."
+  ],
+  "core": "Local governments have blocked new homes for decades.",
+  "problem": "(a)+(b) a claim, its cause, and a separate claim about the state",
+  "second_reader": true,
+  "siblings": [
+   "Only the state government answers to both a community's existing residents and its future residents."
+  ],
+  "verdict": "rewrite",
+  "was": "Local governments have blocked new homes for decades because existing residents vote and future residents cannot, and only the state answers to both."
+ },
+ "california-generally-override-local|market-rate-construction-alone": {
+  "bridge": "If market-rate construction alone does not produce housing that low-income families can afford, California's effort would be better spent on direct subsidy than on overriding local zoning.",
+  "core": "Market-rate construction alone does not produce housing that low-income families can afford.",
+  "problem": "(b) a claim plus a conclusion ('so ... better spent on direct subsidy')",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Market-rate construction alone does not produce housing that low-income families can afford, so California's effort would be better spent on direct subsidy."
+ },
+ "california-generally-override-local|people-businesses-leaving-state": {
+  "bridge": "The departure of people and businesses from California over housing costs shrinks the tax base that pays for everything else, which gives the state reason to force far more housing to be built.",
+  "core": "People and businesses are leaving the state of California mainly because of housing costs.",
+  "problem": "(b) a claim plus a consequence ('which shrinks the tax base')",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "People and businesses are leaving the state of California mainly because of housing costs, which shrinks the tax base that pays for everything else."
+ },
+ "california-generally-override-local|state-mandates-have-mostly": {
+  "because": [
+   "In practice, building homes still depends on local approval, even under state mandates."
+  ],
+  "core": "State housing mandates have mostly produced lawsuits, paperwork, and resentment rather than finished homes.",
+  "problem": "(b) a claim plus its cause ('because building still depends on local approval')",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "State mandates have mostly produced lawsuits, paperwork, and resentment rather than finished homes, because building still depends on local approval in practice."
+ },
+ "california-generally-override-local|teachers-nurses-service-workers": {
+  "because": [
+   "Teachers, nurses, and service workers in California cannot afford to live near their jobs."
+  ],
+  "bridge": "The cost of teachers, nurses, and service workers commuting for hours falls on the whole state, which gives California a stake in forcing more housing to be built near their jobs.",
+  "core": "Teachers, nurses, and service workers in California commute for hours.",
+  "problem": "(b) a claim with its cause and a consequence attached",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Teachers, nurses, and service workers in California commute for hours because they cannot afford to live near their jobs, and that cost falls on the whole state."
+ },
+ "claims-apes-parrots-understand|no-animal-has-been": {
+  "bridge": "Combining signs into new sentences with grammar is the part of language that separates language from a vocabulary of signals, so an animal not shown to do so has not been shown to understand language.",
+  "core": "No animal has been shown to combine signs into new sentences with grammar.",
+  "problem": "(b) claim plus why it matters (grammar is what separates language)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "No animal has been shown to combine signs into new sentences with grammar, which is the part of language that separates it from a vocabulary of signals."
+ },
+ "claims-apes-parrots-understand|people-reporting-animal-s": {
+  "because": [
+   "The people reporting an animal's language use are usually the ones who raised and love the animal."
+  ],
+  "core": "The people reporting an animal's language use read intention into ambiguous signs.",
+  "problem": "(a) two claims joined by and (who reports, and how they read signs)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "The people reporting an animal's language use are usually the ones who raised and love it, and they read intention into ambiguous signs."
+ },
+ "claims-apes-parrots-understand|some-animals-use-learned": {
+  "bridge": "An animal that uses a learned sign to ask for something that is not present shows that the sign stands for an idea and not just a trained response.",
+  "core": "Some animals use learned signs to ask for things that are not present.",
+  "problem": "(b) claim plus what it is taken to show (the sign stands for an idea)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Some animals use learned signs to ask for things that are not present, which shows the sign stands for an idea and not just a trained response."
+ },
+ "claims-apes-parrots-understand|trained-animals-mostly-produce": {
+  "bridge": "Trained animals producing signs or words mostly when a reward follows is what would be expected from learned tricks rather than from understanding what the signs or words mean.",
+  "core": "Trained animals mostly produce signs or words when a reward follows.",
+  "problem": "(b) claim plus what it is taken to show (tricks rather than meaning)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Trained animals mostly produce signs or words when a reward follows, which is what you would expect from learned tricks rather than from meaning."
+ },
+ "claims-apes-parrots-understand|wild-animals-already-use": {
+  "bridge": "Wild animals using different calls for different dangers and answering accordingly shows that a foundation for meaningful communication exists without any human trainer.",
+  "core": "Wild animals already use different calls for different dangers and answer accordingly.",
+  "problem": "(b) claim plus what follows from it (a foundation exists without trainers)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Wild animals already use different calls for different dangers and answer accordingly, so a foundation for meaningful communication exists without any human trainer."
+ },
+ "clemency-decisions-return-justice|row:595": {
+  "core": "The Justice Department's clemency review process has a five-year waiting rule that many meritorious petitioners cannot satisfy.",
+  "problem": "(a) two claims joined",
+  "second_reader": true,
+  "siblings": [
+   "The Justice Department's clemency review process is slow."
+  ],
+  "verdict": "rewrite",
+  "was": "The Justice Department's clemency review process is slow and has a five-year waiting rule that many meritorious petitioners cannot satisfy."
+ },
+ "clemency-only-executive-power|row:541": {
+  "core": "A pardon cannot be undone by anyone.",
+  "problem": "(a) two sentences, two separate claims",
+  "second_reader": true,
+  "siblings": [
+   "Every executive act other than a pardon can be reversed by statute, defunded, enjoined or undone by a successor."
+  ],
+  "verdict": "rewrite",
+  "was": "Every other executive act can be reversed by statute, defunded, enjoined or undone by a successor. A pardon cannot be undone by anyone."
+ },
+ "clemency-only-executive-power|row:542": {
+  "core": "Impeachment would not void a pardon even if it were used to address one.",
+  "problem": "(a) two claims joined by and",
+  "second_reader": true,
+  "siblings": [
+   "Impeachment has never been used to address a pardon."
+  ],
+  "verdict": "rewrite",
+  "was": "Impeachment has never been used to address a pardon, and it would not void one if it were."
+ },
+ "comedians-generally-able-joke|audiences-already-control-comedy": {
+  "bridge": "If audiences already control comedy by laughing or not, a joke that lands badly punishes itself without anyone needing to end a comedian's career.",
+  "core": "Audiences already control comedy by laughing or not.",
+  "problem": "(a)/(b) claim plus what follows from it",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Audiences already control comedy by laughing or not, and a joke that lands badly punishes itself without anyone needing to end a career."
+ },
+ "comedians-generally-able-joke|comedy-works-saying-what": {
+  "bridge": "If comedy works by saying what people are not supposed to say, a comedian who must avoid every touchy subject cannot do the job.",
+  "core": "Comedy works by saying what people are not supposed to say.",
+  "problem": "(a)/(b) claim plus what follows from it",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Comedy works by saying what people are not supposed to say, and a comedian who must avoid every touchy subject cannot do the job."
+ },
+ "comedians-generally-able-joke|great-comedians-have-always": {
+  "core": "Great comedians have always worked within limits set by their audience and era.",
+  "problem": "(a) two claims joined by and",
+  "second_reader": true,
+  "siblings": [
+   "Working within limits set by audience and era pushed great comedians toward sharper and more original material."
+  ],
+  "verdict": "rewrite",
+  "was": "Great comedians have always worked within limits set by their audience and era, and doing so pushed them toward sharper and more original material."
+ },
+ "comedians-generally-able-joke|joke-spreads-contempt-group": {
+  "bridge": "If a joke that spreads contempt for a group is a public act with public consequences, the comedian who makes it should answer for it like anyone else.",
+  "core": "A joke that spreads contempt for a group is a public act with public consequences.",
+  "problem": "(a)/(b) claim plus the conclusion drawn from it",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "A joke that spreads contempt for a group is a public act with public consequences, and the person who makes it should answer for it like anyone else."
+ },
+ "comedians-generally-able-joke|losing-booking-censorship-venues": {
+  "because": [
+   "Venues and networks are free to decide who they pay, just as comedians are free to speak."
+  ],
+  "core": "Losing a booking is not censorship.",
+  "problem": "(b) claim plus why it is so (after the semicolon)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Losing a booking is not censorship; venues and networks are free to decide who they pay, just as comedians are free to speak."
+ },
+ "comedians-generally-able-joke|when-comedians-punished-offense": {
+  "bridge": "If punishing comedians for offense makes blandness their safest response, the loss falls on every audience, not just the people who were offended.",
+  "core": "When comedians are punished for offense, the safest response is blandness.",
+  "problem": "(a) two claims; the second says who bears the loss",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "When comedians are punished for offense, the safest response is blandness, and the loss falls on every audience, not just the people who were offended."
+ },
+ "companies-need-person-s|ads-matched-person-s": {
+  "core": "Ads matched to a person's interests are less annoying and more useful than random ads.",
+  "problem": "(a) two claims joined by 'and'",
+  "second_reader": true,
+  "siblings": [
+   "Many people prefer ads matched to their interests over random ads once they see the difference."
+  ],
+  "verdict": "rewrite",
+  "was": "Ads matched to a person's interests are less annoying and more useful than random ones, and many people prefer them once they see the difference."
+ },
+ "companies-need-person-s|advertising-pays-most-free": {
+  "because": [
+   "Advertising pays for most free online services."
+  ],
+  "core": "When fewer people opt in to data collection for ads, the free online services that advertising pays for either start charging money or disappear.",
+  "problem": "(a) two claims joined by 'and'",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Advertising pays for most free online services, and when fewer people opt in to data collection for ads, those services either start charging money or disappear."
+ },
+ "companies-need-person-s|information-about-person-belongs": {
+  "core": "Information about a person belongs to that person first.",
+  "problem": "(a) two claims joined by 'and'",
+  "second_reader": true,
+  "siblings": [
+   "Taking information about a person without asking treats people as a resource rather than as customers."
+  ],
+  "verdict": "rewrite",
+  "was": "Information about a person belongs to that person first, and taking it without asking treats people as a resource rather than as customers."
+ },
+ "companies-need-person-s|most-people-do-know": {
+  "because": [
+   "Most people do not know how much data is gathered about them or where it goes."
+  ],
+  "core": "Silent collection of personal data cannot be called consent in any real sense.",
+  "problem": "(b) premise plus 'so' consequence",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Most people do not know how much is gathered about them or where it goes, so silent collection cannot be called consent in any real sense."
+ },
+ "companies-need-person-s|permission-screens-quickly-become": {
+  "because": [
+   "Permission screens quickly become a wall of clicks that people wave through without reading."
+  ],
+  "core": "Requiring consent before data collection adds friction without adding understanding.",
+  "problem": "(b) premise plus 'so' consequence",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Permission screens quickly become a wall of clicks that people wave through without reading, so requiring consent before data collection adds friction without adding understanding."
+ },
+ "companies-need-person-s|requiring-permission-before-collecting": {
+  "because": [
+   "Requiring permission before collecting personal data forces companies to explain what they want and why.",
+   "Companies that have to explain what personal data they want and why collect less of it than they otherwise would."
+  ],
+  "core": "Requiring permission before collecting personal data makes companies collect less than they otherwise would.",
+  "problem": "(b) mechanism plus 'which' consequence",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Requiring permission before collecting personal data forces companies to explain what they want and why, which by itself makes them collect less than they otherwise would."
+ },
+ "company-generally-serves-public|broad-social-problems-job": {
+  "because": [
+   "Unlike company managers, elected governments answer to voters."
+  ],
+  "core": "Broad social problems are the job of elected governments, not of company managers.",
+  "problem": "(b) claim with its reason embedded (who answers to voters)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Broad social problems are the job of elected governments, which answer to voters, not of managers who answer to no voter."
+ },
+ "company-generally-serves-public|companies-treat-workers-suppliers": {
+  "bridge": "A narrow focus on profit misses the trust that pays off over decades for companies that treat workers, suppliers and towns well.",
+  "core": "Companies that treat workers, suppliers and towns well tend to earn trust that pays off over decades.",
+  "problem": "(b) claim plus what follows from it (which profit focus misses)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Companies that treat workers, suppliers and towns well tend to earn trust that pays off over decades, which a narrow focus on profit misses."
+ },
+ "company-generally-serves-public|law-always-lags-behind": {
+  "bridge": "If the law always lags behind business practice, a company that does only what the law requires will harm people the law has not yet caught up with.",
+  "core": "The law always lags behind business practice.",
+  "problem": "(b) claim plus what follows from it (so a company will harm people)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "The law always lags behind business practice, so a company that does only what the law requires will harm people the law has not yet caught up with."
+ },
+ "company-generally-serves-public|managers-who-told-serve": {
+  "because": [
+   "Managers who are told to serve everyone can excuse poor results as serving some other goal."
+  ],
+  "core": "Managers who are told to serve everyone end up answering to no one.",
+  "problem": "(a)/(b) two predicates; the second explains the first",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Managers who are told to serve everyone end up answering to no one and can excuse poor results as serving some other goal."
+ },
+ "company-generally-serves-public|many-company-s-costs": {
+  "bridge": "Costs that fall on people who never agreed to bear them never show up in a company's profit figure, so a profit-focused company does not count them.",
+  "core": "Many of a company's costs, like pollution or worker burnout, fall on people who never agreed to bear them.",
+  "problem": "(a) two predicates; the second is the link to profit",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Many of a company's costs, like pollution or worker burnout, fall on people who never agreed to bear them and never show up in the profit figure."
+ },
+ "company-generally-serves-public|profit-signal-company-making": {
+  "bridge": "Making something people want at a price they will pay is itself a public service, so profit is a signal that a company is serving the public.",
+  "core": "Profit is a signal that a company is making something people want at a price they will pay.",
+  "problem": "(b) claim plus what follows from it (which is a public service)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Profit is a signal that a company is making something people want at a price they will pay, which is itself a public service."
+ },
+ "congress-can-impose-bar|president-likely-assert-choice-personal": {
+  "core": "A president would likely assert that the choice of personal advisers is beyond congressional reach.",
+  "problem": "(a) joins two separate claims",
+  "second_reader": true,
+  "siblings": [
+   "Whether a president's choice of personal advisers is beyond congressional reach has never been litigated."
+  ],
+  "verdict": "rewrite",
+  "was": "A president would likely assert that the choice of personal advisers is beyond congressional reach, and the question has never been litigated."
+ },
+ "congressional-override-deter-reverse|row:607": {
+  "core": "Pardons of a president's allies are defended by that president's party.",
+  "problem": "(a) two claims joined",
+  "second_reader": true,
+  "siblings": [
+   "In every recent Congress, the sitting president's party has held well over a third of at least one chamber."
+  ],
+  "verdict": "rewrite",
+  "was": "Pardons of a president's allies are defended by that president's party, which holds well over a third of at least one chamber in every recent Congress."
+ },
+ "congressional-portfolios-underperformed-market|row:319": {
+  "core": "The 2004 to 2008 study of congressional portfolios has a larger sample and better matched benchmarks than the earlier Senate study.",
+  "problem": "(a) two claims about the study joined by 'and'",
+  "second_reader": true,
+  "siblings": [
+   "The 2004 to 2008 study of congressional portfolios also reexamined the period of the earlier Senate study."
+  ],
+  "verdict": "rewrite",
+  "was": "The 2004 to 2008 study of congressional portfolios has a larger sample and better matched benchmarks than the earlier Senate study, and it also reexamined the earlier period."
+ },
+ "congressional-staff-access-nonpublic|row:402": {
+  "core": "Congressional staff see the same nonpublic information as members of Congress.",
+  "problem": "(a) joins two separate claims",
+  "second_reader": true,
+  "siblings": [
+   "Congressional staff face weaker disclosure requirements than members of Congress."
+  ],
+  "verdict": "rewrite",
+  "was": "Congressional staff see the same nonpublic information as members and face weaker disclosure."
+ },
+ "country-protect-its-key|country-cannot-make-its": {
+  "bridge": "Being at the mercy of whoever makes a country's steel, chips or medicine is a matter of security rather than price, so the case for protecting the industries that make them holds even when imports are cheaper.",
+  "core": "A country that cannot make its own steel, chips or medicine is at the mercy of whoever does.",
+  "problem": "(a)/(b) claim plus a judgment that ties it to the page (security, not price)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "A country that cannot make its own steel, chips or medicine is at the mercy of whoever does, and that is a matter of security rather than price."
+ },
+ "country-protect-its-key|country-wants-secure-supply": {
+  "bridge": "Stockpiling goods or funding a few plants directly costs a country far less than protecting its industries by taxing every buyer with a tariff.",
+  "core": "A country that wants secure supply can stockpile goods or fund a few plants directly.",
+  "problem": "(b) claim plus a further claim joined by which (costs far less)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "A country that wants secure supply can stockpile goods or fund a few plants directly, which costs far less than taxing every buyer."
+ },
+ "country-protect-its-key|every-industry-calls-itself": {
+  "bridge": "Because every industry calls itself key when a tariff is on offer, tariff protection ends up going to whoever lobbies hardest rather than to what a country truly needs.",
+  "core": "Every industry calls itself key when a tariff is on offer.",
+  "problem": "(b) claim plus what follows from it (protection goes to the hardest lobbyists)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Every industry calls itself key when a tariff is on offer, so protection ends up going to whoever lobbies hardest rather than to what a country truly needs."
+ },
+ "country-protect-its-key|manufacturers-who-use-protected": {
+  "bridge": "Because manufacturers who use a tariff-protected good as an input pay more for it, protecting one industry weakens the industries that depend on the protected one.",
+  "core": "Manufacturers who use a tariff-protected good as an input pay more for it.",
+  "problem": "(b) claim plus what follows from it (dependent industries are weakened)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Manufacturers who use the protected good as an input pay more, so protecting one industry weakens the ones that depend on it."
+ },
+ "country-protect-its-key|new-industries-need-time": {
+  "bridge": "A tariff buys new industries the time they need to grow before they can compete with established foreign rivals.",
+  "core": "New industries need time to grow before they can compete with established foreign rivals.",
+  "problem": "(a)/(b) claim plus a second claim tying it to tariffs (a tariff buys that time)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "New industries need time to grow before they can compete with established foreign rivals, and a tariff buys that time."
+ },
+ "courthouse-ethics-transparency-act|signed-may-13-2022-ten": {
+  "core": "The Courthouse Ethics and Transparency Act was signed May 13, 2022.",
+  "dropped": "\"ten months after the Wall Street Journal investigation\": how long after the investigation the Act was signed does not bear on what the Act required or created, and the row's own page already disputes the figure.",
+  "problem": "(a)+(d) joins the signing date to an interval that does not bear on the page",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "The Courthouse Ethics and Transparency Act was signed May 13, 2022, ten months after the Wall Street Journal investigation."
+ },
+ "crime-victims-public-need|row:640": {
+  "core": "A criminal sentence that can be erased for a price is not a sentence.",
+  "problem": "(a) joins two separate claims",
+  "second_reader": true,
+  "siblings": [
+   "When a criminal sentence is erased for a price, the people it was imposed for have no other recourse."
+  ],
+  "verdict": "rewrite",
+  "was": "A sentence that can be erased for a price is not a sentence, and the people it was imposed for have no other recourse."
+ },
+ "decade-after-override-mechanism|row:583": {
+  "core": "Rates at which clemency grants bypass Justice Department review track the individual president more than the rules.",
+  "problem": "(a) two claims joined",
+  "second_reader": true,
+  "siblings": [
+   "One or two administrations is too small a sample to measure whether a congressional override of pardons changes how often clemency grants bypass Justice Department review."
+  ],
+  "verdict": "rewrite",
+  "was": "Rates at which clemency grants bypass Justice Department review track the individual president more than the rules, and one or two administrations is too small a sample."
+ },
  "die-hard-christmas-movie|calling-every-film-set": {
   "because": [
    "Calling every film set at Christmas a Christmas movie would sweep in films like Eyes Wide Shut and Batman Returns."
@@ -175,6 +658,296 @@
   "second_reader": true,
   "verdict": "rewrite",
   "was": "A summer release date does not stop a film from being a Christmas movie, since 20th Century Fox also opened Miracle on 34th Street in May 1947."
+ },
+ "disclosure-alone-sufficient-when|stock-act-has-been-enforced": {
+  "bridge": "If the STOCK Act has not been enforced in fourteen years, disclosure of officials' stock trades that is actually enforced describes no regime that exists.",
+  "core": "The STOCK Act has not been enforced in fourteen years.",
+  "problem": "(b) claim plus what follows from it",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "The STOCK Act has not been enforced in fourteen years, so \"actually enforced\" disclosure of officials' stock trades describes no regime that exists."
+ },
+ "drives-country-needs-capable-barring-members|row:680": {
+  "core": "The recruitment argument is the second thing opponents of a congressional stock ban say.",
+  "problem": "(a) joins two separate claims",
+  "second_reader": true,
+  "siblings": [
+   "The recruitment argument against a congressional stock ban is made by both parties."
+  ],
+  "verdict": "rewrite",
+  "was": "The recruitment argument is the second thing opponents of a congressional stock ban say, and it is made by both parties."
+ },
+ "drives-country-needs-capable-barring-members|row:681": {
+  "core": "No member of Congress has left office over a proposed stock ban.",
+  "problem": "(a) joins two separate claims",
+  "second_reader": true,
+  "siblings": [
+   "The claim that a congressional stock ban deters candidates has no evidence behind it."
+  ],
+  "verdict": "rewrite",
+  "was": "No member has left office over a proposed stock ban, and the claim that a ban deters candidates has no evidence behind it."
+ },
+ "drives-officials-need-rules-barring-members|row:676": {
+  "core": "Most supporters of a congressional stock ban have no interest in how easy the ban is to follow.",
+  "problem": "(a) joins two separate claims",
+  "second_reader": true,
+  "siblings": [
+   "Most supporters of a congressional stock ban are not officials."
+  ],
+  "verdict": "rewrite",
+  "was": "Most supporters of a congressional stock ban are not officials and have no interest in how easy the rule is to follow."
+ },
+ "eggers-hainmueller-capitol-losses|better-matched-benchmarks-larger-sample": {
+  "core": "Eggers and Hainmueller's Capitol Losses uses better matched benchmarks than the study it responds to.",
+  "problem": "(a) three claims joined: better benchmarks, a larger sample, and a reexamined earlier period",
+  "second_reader": true,
+  "siblings": [
+   "Eggers and Hainmueller's Capitol Losses uses a larger sample than the study it responds to.",
+   "Eggers and Hainmueller's Capitol Losses reexamines the earlier period covered by the study it responds to."
+  ],
+  "verdict": "rewrite",
+  "was": "Eggers and Hainmueller's Capitol Losses uses better matched benchmarks and a larger sample than the study it responds to, and it reexamines the earlier period as well."
+ },
+ "eggers-hainmueller-capitol-losses|row:876": {
+  "core": "Portfolio averages cannot detect the small number of well-timed trades that the congressional conflict-of-interest claim is actually about.",
+  "problem": "(a) two claims joined by 'and': a limit of portfolio averages, and the study's failure to engage it",
+  "second_reader": true,
+  "siblings": [
+   "Capitol Losses does not engage at length the objection that portfolio averages cannot detect a small number of well-timed trades."
+  ],
+  "verdict": "rewrite",
+  "was": "Portfolio averages cannot detect the small number of well-timed trades that the conflict claim is actually about, and Capitol Losses does not engage that objection at length."
+ },
+ "employers-generally-free-fire|employer-who-knows-firing": {
+  "because": [
+   "An employer who knows firing will be hard is slower to hire in the first place."
+  ],
+  "core": "Strict rules that make firing hard protect people who have jobs at the expense of people who want them.",
+  "problem": "(b) premise plus 'so' consequence",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "An employer who knows firing will be hard is slower to hire in the first place, so strict rules protect people who have jobs at the expense of people who want them."
+ },
+ "employers-generally-free-fire|losing-job-can-mean": {
+  "bridge": "Because losing a job can mean losing a home, health coverage and a family's stability, firing a worker is serious enough to require a reason.",
+  "core": "Losing a job can mean losing a home, health coverage and a family's stability.",
+  "problem": "(a) fact joined to the principle linking it to the page",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Losing a job can mean losing a home, health coverage and a family's stability, and something that serious should require a reason."
+ },
+ "employers-generally-free-fire|rules-against-unfair-dismissal": {
+  "because": [
+   "Rules against unfair dismissal push employers to hire more carefully and manage better."
+  ],
+  "core": "Rules against unfair dismissal improve the workplace for everyone.",
+  "problem": "(b) mechanism plus 'which' consequence",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Rules against unfair dismissal push employers to hire more carefully and manage better, which improves the workplace for everyone."
+ },
+ "employers-generally-free-fire|workers-can-quit-job": {
+  "bridge": "Fairness requires that if workers can quit a job without giving a reason, employers be able to end the same working relationship without giving one.",
+  "core": "Workers can quit a job without giving a reason.",
+  "problem": "(b) fact plus 'so' fairness principle",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Workers can quit a job without giving a reason, so fairness requires that employers be able to end the same working relationship without giving one."
+ },
+ "equiv-barring-members-congress-members-congress-2|row:856": {
+  "core": "A blind trust leaves an asset in place and removes control of it, while a stock ban removes the asset.",
+  "problem": "(a)+(c) two sentences: a contrast, plus a separate point resting on a Congressional Research Service note",
+  "second_reader": true,
+  "siblings": [
+   "The Congressional Research Service notes that a blind trust is not blind at inception, a difference from a stock ban in effect rather than in wording."
+  ],
+  "verdict": "rewrite",
+  "was": "A blind trust leaves the asset in place and removes control; a ban removes the asset. The Congressional Research Service notes a trust is not blind at inception, which is a difference in effect rather than in wording."
+ },
+ "every-federal-ethics-statute|row:269": {
+  "core": "Shared premises of a body of law can still be wrong.",
+  "problem": "(a) two claims joined by a semicolon",
+  "second_reader": true,
+  "siblings": [
+   "The longevity of a legal premise is not an argument that the premise is right."
+  ],
+  "verdict": "rewrite",
+  "was": "Shared premises of a body of law can still be wrong; longevity is not an argument."
+ },
+ "evid-131-federal-judges-barring-members|disclosure-only-regime-failing-nearby": {
+  "bridge": "Barring members of Congress and the president from owning individual stocks is a proposal to replace a disclosure regime, so evidence about disclosure regimes generally bears on that proposal.",
+  "core": "A disclosure-only regime failing in a nearby institution is evidence about disclosure regimes generally.",
+  "problem": "(a) joins two claims; the second says how the first bears on the ban",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "A disclosure-only regime failing in a nearby institution is evidence about disclosure regimes generally, and barring members of Congress and the president from owning individual stocks is a proposal to replace one."
+ },
+ "evid-federal-reserve-officials-barring-members|row:730": {
+  "core": "The Federal Reserve's 2022 rule establishes that a ban on holding individual stocks can exist, not that it reduces conflicts.",
+  "problem": "(a) joins two independent claims: existence not effect, and four years is short",
+  "second_reader": true,
+  "siblings": [
+   "The Federal Reserve's 2022 rule has been in force for only four years."
+  ],
+  "verdict": "rewrite",
+  "was": "The Federal Reserve's 2022 rule establishes that a ban on holding individual stocks can exist, not that it reduces conflicts, and four years is short."
+ },
+ "evid-trades-placed-before-barring-members|row:721": {
+  "core": "The 2014 to 2021 study covers the post-STOCK Act period.",
+  "problem": "(a) joins two independent claims about the study",
+  "second_reader": true,
+  "siblings": [
+   "The 2014 to 2021 study measures trades around the events officials control."
+  ],
+  "verdict": "rewrite",
+  "was": "The 2014 to 2021 study covers the post-STOCK Act period, and it measures trades around the events officials control."
+ },
+ "federal-candidates-paid-combined|row:448": {
+  "core": "Campaign payments for real work at market rates are lawful.",
+  "problem": "(a): joins two separate claims (lawful; a different practice)",
+  "second_reader": true,
+  "siblings": [
+   "Campaign payments for real work at market rates are a different practice from performing government functions."
+  ],
+  "verdict": "rewrite",
+  "was": "Campaign payments for real work at market rates are lawful and are a different practice from performing government functions."
+ },
+ "federal-publication-requirement-officeholders|row:533": {
+  "core": "Congress already requires extensive financial disclosure from federal officeholders.",
+  "problem": "(a): two claims joined by 'and'",
+  "second_reader": true,
+  "siblings": [
+   "No court has disturbed the extensive financial disclosure Congress requires from federal officeholders."
+  ],
+  "verdict": "rewrite",
+  "was": "Congress already requires extensive financial disclosure from the same officials and no court has disturbed it."
+ },
+ "federal-reserve-barred-its|row:288": {
+  "core": "The Federal Reserve's trading rules, which took effect in May 2022, cover individual stocks, sector funds, individual bonds, crypto and derivatives.",
+  "problem": "(a) joins the rule's start date and coverage with its separate notice and holding terms",
+  "second_reader": true,
+  "siblings": [
+   "The Federal Reserve's trading rules require 45-day advance notice and a one-year holding period."
+  ],
+  "verdict": "rewrite",
+  "was": "The Federal Reserve's trading rules took effect in May 2022 and cover individual stocks, sector funds, individual bonds, crypto and derivatives, with 45-day advance notice and a one-year holding period."
+ },
+ "federal-reserve-barred-its|row:289": {
+  "core": "The Federal Reserve adopted a stricter trading rule rather than a disclosure rule.",
+  "problem": "(a) two separate claims joined by \"and\"",
+  "second_reader": true,
+  "siblings": [
+   "Two regional Federal Reserve presidents resigned in 2021 over trading."
+  ],
+  "verdict": "rewrite",
+  "was": "Two regional Fed presidents resigned in 2021 over trading, and the institution adopted the stricter rule rather than a disclosure rule."
+ },
+ "fish-clearly-feel-pain|avoiding-place-where-you": {
+  "because": [
+   "Simple machines and insects already learn, without any feeling, to avoid a place where they were harmed."
+  ],
+  "core": "Avoiding a place where you were hurt can be learned without any feeling.",
+  "problem": "(b) claim with its support attached (as machines and insects show)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Avoiding a place where you were hurt can be learned without any feeling, as simple machines and insects already show."
+ },
+ "fish-clearly-feel-pain|fish-change-behavior-long": {
+  "bridge": "A simple reflex would not produce a change in behavior that lasts long after an injury, so fish whose behavior changes for a long time after an injury are showing more than a reflex to avoid harm.",
+  "core": "Fish change their behavior for a long time after an injury, including avoiding places where they were hurt.",
+  "problem": "(b) claim plus why it bears on the page (a reflex would not produce it)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Fish change their behavior for a long time after an injury, including avoiding places where they were hurt, which a simple reflex would not produce."
+ },
+ "fish-clearly-feel-pain|fish-have-nerve-structures": {
+  "bridge": "Having the nerve structures and chemical messengers that carry pain signals in mammals means fish have the machinery for feeling pain.",
+  "core": "Fish have the nerve structures and chemical messengers that carry pain signals in mammals.",
+  "problem": "(b) claim plus what follows from it (so the machinery is present)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Fish have the nerve structures and chemical messengers that carry pain signals in mammals, so the machinery for feeling pain is present."
+ },
+ "fish-clearly-feel-pain|fish-lack-outer-brain": {
+  "bridge": "Without the outer brain layer that in mammals turns damage signals into conscious suffering, damage signals in fish may never become an experience.",
+  "core": "Fish lack the outer brain layer that in mammals turns damage signals into conscious suffering.",
+  "problem": "(b) claim plus what follows from it (signals may never become experience)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Fish lack the outer brain layer that in mammals turns damage signals into conscious suffering, so the signals may never become an experience."
+ },
+ "fish-clearly-feel-pain|pain-relief-drugs-return": {
+  "bridge": "Pain relief drugs returning injured fish to normal behavior is what would be expected if fish felt the injury rather than just detecting it.",
+  "core": "Pain relief drugs return injured fish to normal behavior.",
+  "problem": "(b) claim plus what it is taken to show (felt, not just detected)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Pain relief drugs return injured fish to normal behavior, which is what you would expect if the injury was being felt rather than just detected."
+ },
+ "historians-generally-judge-people|declining-judge-neutral-because": {
+  "because": [
+   "A history told without moral weight quietly tells readers that the suffering of the victims did not much matter."
+  ],
+  "core": "Declining to judge people of the past is not neutral.",
+  "problem": "(b) a claim plus its reason ('because ...')",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Declining to judge is not neutral, because a history told without moral weight quietly tells readers that the suffering of the victims did not much matter."
+ },
+ "historians-generally-judge-people|historian-s-job-explain": {
+  "core": "The historian's job is to explain why people acted as they did.",
+  "problem": "(a) two claims joined by 'and'",
+  "second_reader": true,
+  "siblings": [
+   "Moral condemnation of people in the past tends to replace an explanation of why they acted as they did with a verdict that teaches nothing."
+  ],
+  "verdict": "rewrite",
+  "was": "The historian's job is to explain why people acted as they did, and moral condemnation tends to replace that explanation with a verdict that teaches nothing."
+ },
+ "historians-generally-judge-people|history-written-living-readers": {
+  "because": [
+   "History is written for the living.",
+   "Unless readers know whether past actions were right, the past cannot guide anything they do next."
+  ],
+  "core": "Readers of history need to know not only what happened but whether it was right.",
+  "problem": "(a)+(b) three claims chained by 'and' and 'or'; the core is the middle one",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "History is written for the living, and readers need to know not only what happened but whether it was right, or the past cannot guide anything they do next."
+ },
+ "historians-generally-judge-people|nearly-every-era-there": {
+  "bridge": "Because people in nearly every era objected to the cruelties of their time, the alternatives were visible then and the choice to ignore them was a real choice that historians can judge.",
+  "core": "In nearly every era there were people who objected to the cruelties of their time.",
+  "problem": "(b) a claim plus what it shows ('which shows ...')",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "In nearly every era there were people who objected to the cruelties of their time, which shows the alternatives were visible and the choice to ignore them was a real choice."
+ },
+ "historians-generally-judge-people|our-own-standards-will": {
+  "bridge": "If today's moral standards will look wrong to our descendants, the humility we would want from them is the humility historians owe people of the past.",
+  "core": "Today's moral standards will look wrong to our descendants in ways we cannot predict.",
+  "problem": "(b) a claim plus what follows ('so the humility ...')",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Our own standards will look wrong to our descendants in ways we cannot predict, so the humility we would want from them is the humility we owe the past."
+ },
+ "historians-generally-judge-people|people-past-could-know": {
+  "bridge": "If people in the past could not know what later generations would learn, judging them by today's moral standards is like blaming a doctor of an earlier century for not using medicine that had not been invented.",
+  "core": "People in the past could not know what later generations would learn.",
+  "problem": "(b) a claim plus an analogy drawing the conclusion",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "People in the past could not know what later generations would learn, and blaming them for not seeing it is like blaming a doctor of an earlier century for not using medicine that had not been invented."
+ },
+ "holdings-ban-can-enacted|senate-has-voted-stock-act": {
+  "core": "The Senate has not voted on a ban on members of Congress holding individual stocks.",
+  "problem": "(a) joins two separate claims with and",
+  "second_reader": true,
+  "siblings": [
+   "The STOCK Act precedent is that Congress weakens its own ethics rules after passing them."
+  ],
+  "verdict": "rewrite",
+  "was": "The Senate has not voted on a ban on members of Congress holding individual stocks, and the STOCK Act precedent is that Congress weakens its own ethics rules after passing them."
  },
  "hot-dog-sandwich|any-definition-sandwich-broad": {
   "bridge": "Because most people do not call tacos and burritos sandwiches, a definition of a sandwich that takes them in does not show that a hot dog is a sandwich.",
@@ -245,6 +1018,449 @@
   "second_reader": true,
   "verdict": "keep",
   "was": "A test for what counts as a sandwich based on structure (bread wrapped around a filling and eaten by hand) sorts foods more consistently than a test based on what people happen to call them."
+ },
+ "insider-conflicted-congress-2021|row:867": {
+  "core": "Insider's Conflicted Congress was compiled from the periodic transaction reports themselves.",
+  "problem": "(a) two claims: built from the reports themselves, and published them",
+  "second_reader": true,
+  "siblings": [
+   "Insider's Conflicted Congress published the periodic transaction reports it was compiled from."
+  ],
+  "verdict": "rewrite",
+  "was": "Insider's Conflicted Congress was compiled from the periodic transaction reports themselves, which the series published."
+ },
+ "internal-check-failed-one|row:486": {
+  "core": "The mandatory presidential audit program has no statutory backing to fail against.",
+  "problem": "(a) joins two separate claims",
+  "second_reader": true,
+  "siblings": [
+   "One administration is one data point for judging the internal check on presidents' tax returns."
+  ],
+  "verdict": "rewrite",
+  "was": "One administration is one data point, and the mandatory presidential audit program has no statutory backing to fail against."
+ },
+ "internal-check-failed-one|ways-means-committee-reported-december": {
+  "core": "The mandatory presidential audit program, required by the Internal Revenue Manual since 1977, was dormant, at best.",
+  "findings": [
+   "The Ways and Means Committee reported in December 2022 that the mandatory presidential audit program, required by the Internal Revenue Manual since 1977, was \"dormant, at best.\""
+  ],
+  "problem": "(a)+(c) two committee findings joined and carried as the claim",
+  "second_reader": true,
+  "siblings": [
+   "The audit of the president's 2015 and 2016 tax returns opened on April 3, 2019, the day the Ways and Means chairman asked for the president's returns."
+  ],
+  "verdict": "rewrite",
+  "was": "The Ways and Means Committee reported in December 2022 that the mandatory presidential audit program, required by the Internal Revenue Manual since 1977, was \"dormant, at best,\" and that the 2015 and 2016 audit opened on April 3, 2019, the day the chairman sent his request."
+ },
+ "internet-providers-generally-barred|all-traffic-alike-live": {
+  "because": [
+   "Some internet traffic, such as a live video call, suffers far more from delay than other traffic, such as a file download."
+  ],
+  "core": "A legal ban on favoring internet traffic turns sensible prioritizing into a legal risk.",
+  "problem": "(a)+(b) general claim, example and conclusion in one row",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Not all traffic is alike; a live video call suffers far more from delay than a file download does, and a legal ban on favoring traffic turns sensible prioritizing into a legal risk."
+ },
+ "internet-providers-generally-barred|building-faster-networks-costs": {
+  "because": [
+   "Building faster internet networks costs a great deal."
+  ],
+  "core": "Letting internet providers charge the services that send the most traffic for faster delivery helps pay for upgrades that all users share.",
+  "problem": "(a) two claims joined by 'and'",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Building faster networks costs a great deal, and letting providers charge the services that send the most traffic for faster delivery helps pay for upgrades that all users share."
+ },
+ "internet-providers-generally-barred|many-households-have-little": {
+  "because": [
+   "Many households have little real choice of home internet provider."
+  ],
+  "core": "Competition alone cannot punish a home internet provider that plays favorites among websites and services.",
+  "problem": "(b) premise plus 'so' consequence",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Many households have little real choice of home internet provider, so competition alone cannot punish one that plays favorites."
+ },
+ "internet-providers-generally-barred|new-services-start-small": {
+  "because": [
+   "New internet services start out too small to pay for fast lanes."
+  ],
+  "core": "A rule of equal treatment of internet traffic keeps the door open for the next useful idea.",
+  "problem": "(b) premise plus 'so' consequence",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "New internet services start small and cannot pay for fast lanes, so a rule of equal treatment of internet traffic keeps the door open for the next useful idea."
+ },
+ "internet-providers-generally-barred|provider-can-slow-down": {
+  "bridge": "Because the power over which websites and services succeed belongs with users, not with the company selling the connection, internet providers should be barred from slowing down or charging extra for certain traffic.",
+  "core": "An internet provider that can slow down or charge extra for certain traffic gains a veto over which websites and services succeed.",
+  "problem": "(a) claim joined to a normative principle",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "A provider that can slow down or charge extra for certain traffic gains a veto over which websites and services succeed, and that power belongs with users, not with the company selling the connection."
+ },
+ "internet-providers-generally-barred|providers-rarely-block-throttle": {
+  "because": [
+   "Customers and the press quickly notice when an internet provider blocks or throttles traffic."
+  ],
+  "bridge": "If internet providers rarely block or throttle traffic in practice, a rule against blocking and throttling solves a problem that mostly does not occur.",
+  "core": "Internet providers rarely block or throttle traffic in practice.",
+  "problem": "(b) claim with 'because' and 'so'",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Internet providers rarely block or throttle in practice because customers and the press notice quickly, so a rule against blocking and throttling solves a problem that mostly does not occur."
+ },
+ "jokes-mock-people-race|comedians-within-group-often": {
+  "bridge": "If comedians from within a group often tell the sharpest jokes about it, a blanket rule against jokes about groups would silence those comedians first.",
+  "core": "Comedians from within a group often tell the sharpest jokes about it.",
+  "problem": "(a)/(b) claim plus what follows from it",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Comedians from within a group often tell the sharpest jokes about it, and a blanket rule against such jokes silences them first."
+ },
+ "jokes-mock-people-race|laughter-makes-contempt-feel": {
+  "bridge": "If laughter makes contempt feel normal, a mocking joke can spread an ugly attitude further than a plain insult ever could.",
+  "core": "Laughter makes contempt feel normal.",
+  "problem": "(b) claim plus what follows from it (so a joke spreads it)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Laughter makes contempt feel normal, so a joke can spread an ugly attitude further than a plain insult ever could."
+ },
+ "jokes-mock-people-race|most-jokes-about-groups": {
+  "core": "Most jokes about groups poke at the stereotype rather than the people.",
+  "problem": "(a) two claims joined by and",
+  "second_reader": true,
+  "siblings": [
+   "Audiences understand the difference between poking at a stereotype and poking at people better than critics assume."
+  ],
+  "verdict": "rewrite",
+  "was": "Most jokes about groups poke at the stereotype rather than the people, and audiences understand the difference better than critics assume."
+ },
+ "jokes-mock-people-race|organized-pushback-rarely-stays": {
+  "bridge": "If organized pushback reaches mild jokes, the fear it creates shrinks comedy for everyone.",
+  "core": "Organized pushback rarely stays with the worst offenders and quickly reaches mild jokes.",
+  "problem": "(a)/(b) claim plus what follows from it (after the semicolon)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Organized pushback rarely stays with the worst offenders; it quickly reaches mild jokes and creates a fear that shrinks comedy for everyone."
+ },
+ "jokes-mock-people-race|people-mocked-group-hear": {
+  "because": [
+   "People in the group a joke mocks hear the joke too."
+  ],
+  "core": "Being the punchline in a room full of laughter teaches people in a mocked group that they do not belong.",
+  "problem": "(a)/(b) a setup claim plus the harm it supports",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "People in the mocked group hear the joke too, and being the punchline in a room full of laughter teaches them they do not belong."
+ },
+ "jokes-mock-people-race|pushback-itself-free-speech": {
+  "bridge": "If pushback against a joke is itself free speech, a comedian who claims the right to offend cannot deny others the right to answer.",
+  "core": "Pushback against a joke is itself free speech.",
+  "problem": "(a)/(b) claim plus what follows from it (after the semicolon)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Pushback is itself free speech; a comedian who claims the right to offend cannot deny others the right to answer."
+ },
+ "judging-teachers-partly-students|parents-deserve-know-whether": {
+  "core": "Parents deserve to know whether their child's teacher is helping students learn.",
+  "problem": "(a) two claims joined by 'and'",
+  "second_reader": true,
+  "siblings": [
+   "Test score growth is the one measure of student learning that can be compared across classrooms."
+  ],
+  "verdict": "rewrite",
+  "was": "Parents deserve to know whether their child's teacher is helping students learn, and test growth is the one measure that can be compared across classrooms."
+ },
+ "judging-teachers-partly-students|strong-teachers-avoid-hardest": {
+  "bridge": "If judging teachers by their students' test results drives strong teachers away from the hardest schools and classes, it hurts exactly the students who need those teachers most.",
+  "core": "Strong teachers avoid the hardest schools and classes when a low score can cost them their job.",
+  "problem": "(b) a claim plus a consequence ('which hurts ...')",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Strong teachers avoid the hardest schools and classes when a low score can cost them their job, which hurts exactly the students who need them most."
+ },
+ "judging-teachers-partly-students|students-arrive-wildly-different": {
+  "because": [
+   "Students arrive in a teacher's classroom with wildly different home lives and prior learning."
+  ],
+  "core": "A single year's test scores cannot cleanly separate a teacher's effect from everything else.",
+  "problem": "(b) a claim joined to the reason for it; the reason came first, the core is the second half",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Students arrive with wildly different home lives and prior learning, and a single year's scores cannot cleanly separate the teacher's effect from everything else."
+ },
+ "judging-teachers-partly-students|without-measure-results-teacher": {
+  "core": "Without a measure of student results, teacher ratings rest on a principal's impression.",
+  "problem": "(a) two claims joined by 'and'",
+  "second_reader": true,
+  "siblings": [
+   "Without a measure of student results, nearly every teacher ends up rated the same."
+  ],
+  "verdict": "rewrite",
+  "was": "Without a measure of results, teacher ratings rest on a principal's impression, and nearly everyone ends up rated the same."
+ },
+ "justice-department-concluded-federal|row:439": {
+  "core": "The Justice Department's opinion on the anti-nepotism statute is published.",
+  "problem": "(a): joins two separate facts (published; relied upon)",
+  "second_reader": true,
+  "siblings": [
+   "The Justice Department's opinion on the anti-nepotism statute was relied upon for an actual appointment."
+  ],
+  "verdict": "rewrite",
+  "was": "The Justice Department's opinion on the anti-nepotism statute is published and was relied upon for an actual appointment."
+ },
+ "large-companies-required-law|boards-two-sets-loyalties": {
+  "bridge": "Slow companies lose to faster rivals, so if worker seats give a board two sets of loyalties, its slower decisions would leave its company behind those rivals.",
+  "core": "Boards with two sets of loyalties reach decisions more slowly.",
+  "problem": "(a) two claims; the second is why the first matters",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Boards with two sets of loyalties reach decisions more slowly, and slow companies lose to faster rivals."
+ },
+ "large-companies-required-law|owners-put-money-risk": {
+  "bridge": "Owners put their money at risk in a company, so if those who bear the financial risk should control it, its board seats belong to owners rather than workers.",
+  "core": "The people who bear a company's financial risk should be the ones who control it.",
+  "problem": "(a) two claims joined by and",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Owners put their money at risk, and the people who bear the financial risk should be the ones who control the company."
+ },
+ "large-companies-required-law|workers-bear-costs-bad": {
+  "bridge": "Workers who bear the costs of a company's bad decisions deserve a voice in making those decisions, which a seat on the company's board would give them.",
+  "core": "Workers bear the costs of a company's bad decisions, such as layoffs and plant closures.",
+  "problem": "(b) claim plus what follows from it (so they deserve a voice)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Workers bear the costs of bad decisions such as layoffs and plant closures, so they deserve a voice in making them."
+ },
+ "large-companies-required-law|workers-know-how-company": {
+  "bridge": "A board makes better decisions with knowledge of how its company runs day to day in the room, so seating workers on the board would improve its decisions.",
+  "core": "Workers know how their company actually runs day to day.",
+  "problem": "(a) two claims; the second is the link to the page",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Workers know how the company actually runs day to day, and boards make better decisions with that knowledge in the room."
+ },
+ "laws-require-people-prove|age-rules-set-law": {
+  "because": [
+   "Under social media age rules set by law, everyone has to pass the same age check."
+  ],
+  "bridge": "If social media age rules set by law sweep in adults too, a protection for minors becomes a barrier for everyone.",
+  "core": "Social media age rules set by law sweep in adults too.",
+  "problem": "(b) claim with 'since' and 'so'",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Age rules set by law sweep in adults too, since everyone has to pass the same check, so a protection for minors becomes a barrier for all."
+ },
+ "laws-require-people-prove|companies-can-verify-age": {
+  "bridge": "Because voluntary adoption of age verification by companies has been patchy and inconsistent, a uniform legal requirement to verify age is needed.",
+  "core": "Voluntary adoption of age verification by companies has been patchy and inconsistent.",
+  "problem": "(a)+(b) two claims plus 'which is why' conclusion",
+  "second_reader": true,
+  "siblings": [
+   "Companies can verify age without keeping the underlying documents."
+  ],
+  "verdict": "rewrite",
+  "was": "Companies can verify age without keeping the underlying documents, but voluntary adoption has been patchy and inconsistent, which is why a uniform legal requirement is needed."
+ },
+ "laws-require-people-prove|leaving-choice-parents-has": {
+  "because": [
+   "A child needs only one friend with a social media account to feel left out.",
+   "Parents cannot supervise every hour of their children's social media use."
+  ],
+  "core": "Leaving the choice about children's social media use to parents has not worked.",
+  "problem": "(b) claim plus 'because' with two reasons",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Leaving the choice about children's social media use to parents has not worked, because a child needs only one friend with an account to feel left out, and parents cannot supervise every hour."
+ },
+ "laws-require-people-prove|proving-age-means-handing": {
+  "because": [
+   "Proving age before using social media means handing an ID or a face scan to a company or a middleman."
+  ],
+  "core": "Proving age before using social media creates a new store of sensitive data that can leak or be misused.",
+  "problem": "(b) mechanism plus 'which' consequence",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Proving age means handing an ID or a face scan to a company or a middleman, which creates a new store of sensitive data that can leak or be misused."
+ },
+ "laws-require-people-prove|society-already-requires-proof": {
+  "bridge": "If society requires proof of age for alcohol, gambling and driving, there is no principled reason that social media products, which children use heavily and which are built to hold their attention, should be exempt.",
+  "core": "Society already requires proof of age for alcohol, gambling and driving.",
+  "problem": "(a) precedent joined to an analogy conclusion",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Society already requires proof of age for alcohol, gambling and driving, and there is no principled reason that products children use heavily and that are built to hold their attention should be exempt."
+ },
+ "members-congress-required-place|blind-trust-blind-inception-official": {
+  "because": [
+   "An official knows which assets went into a blind trust until the trustee reports their sale."
+  ],
+  "core": "A blind trust is not blind at inception.",
+  "findings": [
+   "The Congressional Research Service identifies an official's knowledge of the assets that went into a blind trust as the central weakness of blind trusts."
+  ],
+  "problem": "(b)+(c) claim, its mechanism and a CRS attribution (the attribution is disputed on its own page)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "A blind trust is not blind at inception: the official knows the assets that went in until the trustee reports their sale, which the Congressional Research Service identifies as the central weakness."
+ },
+ "members-keep-property-rights|every-federal-employee-below-president": {
+  "core": "Every federal employee below the president is already subject to the criminal conflict-of-interest statute.",
+  "problem": "(a) two separate claims joined by \"and\"",
+  "second_reader": true,
+  "siblings": [
+   "Judges, military officers and Federal Reserve officials accept restrictions on their holdings."
+  ],
+  "verdict": "rewrite",
+  "was": "Every federal employee below the president is already subject to the criminal conflict-of-interest statute, and judges, military officers and Fed officials accept holding restrictions."
+ },
+ "members-keep-property-rights|row:303": {
+  "core": "A ban on members of Congress owning individual stocks attaches to the office rather than to the person.",
+  "problem": "(a) two separate claims joined by \"and\"",
+  "second_reader": true,
+  "siblings": [
+   "Nobody is compelled to take a seat in Congress."
+  ],
+  "verdict": "rewrite",
+  "was": "Nobody is compelled to take a seat in Congress, and a ban on owning individual stocks attaches to the office rather than to the person."
+ },
+ "most-people-depression-anxiety|many-people-recover-fully": {
+  "core": "Many people recover fully from depression or anxiety through exercise, sleep, friendship, and time.",
+  "problem": "(a) two claims joined by and",
+  "second_reader": true,
+  "siblings": [
+   "Steering all the people who would recover from depression or anxiety without professional treatment toward clinics uses up limited care that the severely ill need."
+  ],
+  "verdict": "rewrite",
+  "was": "Many people recover fully from depression or anxiety through exercise, sleep, friendship, and time, and steering them all toward clinics uses up limited care that the severely ill need."
+ },
+ "most-people-depression-anxiety|sadness-worry-normal-responses": {
+  "core": "Sadness and worry are normal responses to hard lives.",
+  "problem": "(a) two claims joined by and",
+  "second_reader": true,
+  "siblings": [
+   "Calling sadness and worry illnesses teaches people they are broken when they are simply struggling."
+  ],
+  "verdict": "rewrite",
+  "was": "Sadness and worry are normal responses to hard lives, and calling them illnesses teaches people they are broken when they are simply struggling."
+ },
+ "most-people-depression-anxiety|trained-therapists-doctors-have": {
+  "because": [
+   "A person cannot set their own broken bone well."
+  ],
+  "core": "Trained therapists and doctors have methods that work and that a person cannot easily apply to themselves.",
+  "problem": "(b) claim plus an analogy offered as its support",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Trained therapists and doctors have methods that work and that a person cannot easily apply to themselves, just as a person cannot set their own broken bone well."
+ },
+ "most-people-depression-anxiety|treatment-carries-its-own": {
+  "bridge": "The risks of treatment, including medication side effects and dependence on a therapist, are worth accepting only when the problem being treated is serious.",
+  "core": "Treatment carries its own risks, including medication side effects and dependence on a therapist.",
+  "problem": "(b) claim plus a judgment of what follows (worth it only when serious)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Treatment carries its own risks, including medication side effects and dependence on a therapist, that are worth accepting only when the problem is serious."
+ },
+ "most-people-depression-anxiety|untreated-problems-tend-grow": {
+  "bridge": "Because untreated mental health problems tend to grow, early professional care prevents larger costs later.",
+  "core": "Untreated mental health problems tend to grow, affecting work, family, and physical health.",
+  "problem": "(b) claim plus what follows from it (early care prevents larger costs)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Untreated mental health problems tend to grow, affecting work, family, and physical health, so early professional care prevents larger costs later."
+ },
+ "most-people-depression-anxiety|very-symptoms-depression-low": {
+  "because": [
+   "Depression attacks the will needed to fight it."
+  ],
+  "core": "The very symptoms of depression, low energy and hopelessness, make self-help unlikely to succeed.",
+  "problem": "(b) claim plus the reason for it (because the illness attacks the will)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "The very symptoms of depression, low energy and hopelessness, make self-help unlikely to succeed, because the illness attacks the will needed to fight it."
+ },
+ "narrower-fix-reaches-actual|row:566": {
+  "core": "Accepting payment for a pardon is already prosecutable under the federal bribery statute.",
+  "problem": "(a) two claims joined by and; (c) court opinion carried as evidence",
+  "second_reader": true,
+  "siblings": [
+   "A court described an investigation into bribery for a pardon in an opinion unsealed in December 2020."
+  ],
+  "verdict": "rewrite",
+  "was": "Accepting payment for a pardon is already prosecutable under the federal bribery statute, and a court described such an investigation in an opinion unsealed in December 2020."
+ },
+ "officeholders-lose-income-currently|two-three-post-2012-studies": {
+  "bridge": "If members of Congress have no advantage when trading stocks, the income officeholders would lose under a stock ban may be near zero.",
+  "core": "Members of Congress may have no advantage when trading stocks.",
+  "findings": [
+   "Two of three post-2012 studies of congressional stock trading found no trading advantage for members of Congress."
+  ],
+  "problem": "(b) claim plus what follows from it; (c) a count of studies carried as the claim",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Two of three post-2012 studies of congressional stock trading find no advantage, so the income officeholders would lose under a stock ban may be near zero."
+ },
+ "official-role-gives-family|row:421": {
+  "core": "A government receiving a president's relative as envoy cannot separate the official role from the family relationship.",
+  "problem": "(a) joins two separate claims: cannot separate, and has no reason to try",
+  "second_reader": true,
+  "siblings": [
+   "A government receiving a president's relative as envoy has no reason to try to separate the official role from the family relationship."
+  ],
+  "verdict": "rewrite",
+  "was": "A government receiving a president's relative as envoy cannot separate the official role from the family relationship, and has no reason to try."
+ },
+ "officials-financial-holdings-currently|no-study-has-shown-member": {
+  "core": "No study has shown a member's vote in Congress changing with their stock holdings after controlling for party and constituency.",
+  "problem": "(a) adds a second claim, that party and constituency are the dominant predictors",
+  "second_reader": true,
+  "siblings": [
+   "Party and constituency are the dominant predictors of a member's vote in Congress."
+  ],
+  "verdict": "rewrite",
+  "was": "No study has shown a member's vote in Congress changing with their stock holdings after controlling for party and constituency, which are the dominant predictors."
+ },
+ "officials-sell-holdings-schedule|row:345": {
+  "core": "Certificates of divestiture can be extended to let officials covered by a stock ban defer the gains on forced sales.",
+  "problem": "(a) precedent and extension joined by 'and'",
+  "second_reader": true,
+  "siblings": [
+   "Certificates of divestiture already let executive branch appointees defer the gains on forced sales."
+  ],
+  "verdict": "rewrite",
+  "was": "Certificates of divestiture already let executive branch appointees defer the gains on forced sales, and the same mechanism can be extended to officials covered by a stock ban."
+ },
+ "override-mechanism-can-enacted|row:609": {
+  "core": "A route to a congressional override of pardons exists through a constitutional amendment.",
+  "dropped": "\"which is what the introduced proposals are\": already a separate reason on this page (row:610 says bipartisan sponsors introduced the override as a constitutional amendment), so a sibling would duplicate it",
+  "problem": "(a) adds a second claim about the introduced proposals",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "The route to a congressional override of pardons exists: a constitutional amendment, which is what the introduced proposals are."
+ },
+ "override-mechanism-can-enacted|row:611": {
+  "core": "Polling on an amendment limiting the pardon power shows 76 percent support among Democrats against 34 percent among Republicans, nowhere near three quarters of the states.",
+  "problem": "(a) two claims joined; (c) poll figures stay in the core because the row has no page to hold a finding",
+  "second_reader": true,
+  "siblings": [
+   "No constitutional amendment has been ratified since 1992."
+  ],
+  "verdict": "rewrite",
+  "was": "No amendment has been ratified since 1992, and polling on an amendment limiting the pardon power shows 76 percent support among Democrats against 34 percent among Republicans, which is nowhere near three quarters of the states."
+ },
+ "pardons-granted-president-s|row:546": {
+  "core": "The private benefit attributed to a president's pardon of a relative is inferred from the relationship rather than shown.",
+  "problem": "(a) two claims joined by and",
+  "second_reader": true,
+  "siblings": [
+   "A president's pardon of a relative may still be within the pardon power's legitimate scope."
+  ],
+  "verdict": "rewrite",
+  "was": "A pardon of a relative may still be within the pardon power's legitimate scope, and \"private benefit\" is being inferred from the relationship rather than shown."
  },
  "pineapple-belongs-pizza|italian-pizzerias-already-serve": {
   "bridge": "If Italian pizzerias already serve pizzas with sweet fruit, a ban on fruit as a pizza topping is not a real Italian rule and gives no reason to keep pineapple off pizza.",
@@ -409,6 +1625,270 @@
   "verdict": "rewrite",
   "was": "Whether one decade's music is better than another's is a matter of taste, so no claim that 1970s and 1980s pop really was better can be shown true."
  },
+ "president-barred-pardoning-relatives|row:624": {
+  "core": "Barring a president from pardoning relatives, donors and co-defendants still requires a constitutional amendment, just as a general congressional override of pardons would.",
+  "problem": "(a)+(b): so-chain with a second claim (narrower benefit) attached",
+  "second_reader": true,
+  "siblings": [
+   "Barring a president from pardoning relatives, donors and co-defendants has a narrower benefit than a general congressional override of pardons."
+  ],
+  "verdict": "rewrite",
+  "was": "Barring a president from pardoning relatives, donors and co-defendants still requires a constitutional amendment, so it carries the same enactment problem as an override with a narrower benefit."
+ },
+ "president-entitled-advisers-he|row:435": {
+  "core": "Congress created the president's latitude over White House staffing and can narrow it.",
+  "problem": "(a): joins Congress's power over staffing to Senate confirmation of ambassadors",
+  "second_reader": true,
+  "siblings": [
+   "Ambassadors require Senate confirmation regardless of the president's latitude over White House staffing."
+  ],
+  "verdict": "rewrite",
+  "was": "Congress created the president's latitude over White House staffing and can narrow it, and ambassadors require Senate confirmation regardless."
+ },
+ "president-needs-clemency-power|row:659": {
+  "core": "Article II grants the president the clemency power without a congressional role.",
+  "problem": "(a) joins two separate claims",
+  "second_reader": true,
+  "siblings": [
+   "The Supreme Court has twice said Congress cannot limit the president's clemency power."
+  ],
+  "verdict": "rewrite",
+  "was": "Article II grants the clemency power without a congressional role, and the Supreme Court has twice said Congress cannot limit it."
+ },
+ "president-needs-clemency-power|row:660": {
+  "core": "Mercy that requires majority approval is not mercy.",
+  "problem": "(b) claim plus why it is so (A: B)",
+  "second_reader": true,
+  "siblings": [
+   "The clemency power exists for the person the majority will not forgive."
+  ],
+  "verdict": "rewrite",
+  "was": "Mercy that requires majority approval is not mercy: the power exists for the person the majority will not forgive."
+ },
+ "problem-people-actually-point|row:431": {
+  "core": "Campaign committees may pay a candidate's relatives at fair market value, outside any official-duty rule.",
+  "problem": "(a)+(c): joins the legal rule on paying relatives to a count of 2020 payments",
+  "second_reader": true,
+  "siblings": [
+   "In the 2020 cycle, 81 federal candidates paid a combined $1.3 million in wages to people sharing their surname, all outside any official-duty rule."
+  ],
+  "verdict": "rewrite",
+  "was": "Campaign committees may pay relatives at fair market value, and 81 federal candidates paid a combined $1.3 million in wages to people sharing their surname in the 2020 cycle, all outside any official-duty rule."
+ },
+ "proposals-let-congress-nullify|row:579": {
+  "core": "Bipartisan proposals to let Congress nullify pardons exist.",
+  "problem": "(a) joins three claims: exist, bipartisan, not advanced",
+  "second_reader": true,
+  "siblings": [
+   "Proposals to let Congress nullify pardons have not advanced."
+  ],
+  "verdict": "rewrite",
+  "was": "The proposals to let Congress nullify pardons exist, are bipartisan, and have not advanced."
+ },
+ "public-financial-disclosure-form|row:510": {
+  "core": "Value ranges are the whole objection to the financial disclosure form.",
+  "problem": "(a): two claims joined by 'and'",
+  "second_reader": true,
+  "siblings": [
+   "The top value range on the financial disclosure form is open-ended above $50 million."
+  ],
+  "verdict": "rewrite",
+  "was": "Value ranges are the whole objection to the financial disclosure form, and the top range is open-ended above $50 million."
+ },
+ "publication-changes-what-officials|nothing-followed-no-rule-changed": {
+  "because": [
+   "No rule changed in response to the 2022 release of the president's tax returns.",
+   "No official was sanctioned in response to the 2022 release of the president's tax returns."
+  ],
+  "core": "Nothing followed from the 2022 release of the president's tax returns.",
+  "problem": "(b): a claim plus its support after a colon",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Nothing followed from the 2022 release of the president's tax returns: no rule changed and no official was sanctioned."
+ },
+ "raising-minimum-wage-generally|low-paid-workers-spend": {
+  "because": [
+   "Low-paid workers spend nearly everything they earn."
+  ],
+  "core": "Higher wages for low-paid workers flow straight back into local businesses.",
+  "problem": "(b) premise plus 'so' consequence",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Low-paid workers spend nearly everything they earn, so higher wages flow straight back into local businesses."
+ },
+ "raising-minimum-wage-generally|many-minimum-wage-earners": {
+  "because": [
+   "Many minimum-wage earners are young people or second earners in comfortable households."
+  ],
+  "core": "A higher minimum wage misses the poorest families it is meant to help.",
+  "problem": "(b) premise plus 'so' consequence",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Many minimum-wage earners are young people or second earners in comfortable households, so a higher minimum wage misses the poorest families it is meant to help."
+ },
+ "raising-minimum-wage-generally|single-worker-has-almost": {
+  "because": [
+   "A single worker has almost no power to bargain with a large employer."
+  ],
+  "core": "A wage floor gives workers the bargaining position that a single worker lacks against a large employer.",
+  "problem": "(a) two claims joined by 'and'",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "A single worker has almost no power to bargain with a large employer, and a wage floor gives them the bargaining position they lack."
+ },
+ "raising-minimum-wage-generally|small-businesses-poorer-regions": {
+  "because": [
+   "Small businesses in poorer regions cannot pay what a big-city employer can."
+  ],
+  "core": "A single national minimum wage destroys jobs in poorer regions, where jobs are most needed.",
+  "problem": "(b) premise plus 'so' consequence",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Small businesses in poorer regions cannot pay what a big-city employer can, so one national floor destroys jobs where they are most needed."
+ },
+ "raising-minimum-wage-generally|when-labor-costs-more": {
+  "core": "When labor costs more, employers hire fewer people, cut hours or turn to machines.",
+  "problem": "(a) two claims joined by 'and'",
+  "second_reader": true,
+  "siblings": [
+   "When labor costs more, the least skilled workers are the ones who lose out."
+  ],
+  "verdict": "rewrite",
+  "was": "When labor costs more, employers hire fewer people, cut hours or turn to machines, and the workers who lose out are the least skilled."
+ },
+ "raising-minimum-wage-generally|when-wages-too-low": {
+  "because": [
+   "When wages are too low to live on, taxpayers end up topping them up through public benefits."
+  ],
+  "core": "Public benefits that top up wages too low to live on are a taxpayer subsidy to low-paying employers.",
+  "problem": "(b) claim plus 'which is' characterization",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "When wages are too low to live on, taxpayers end up topping them up through public benefits, which is a subsidy to low-paying employers."
+ },
+ "rare-principle-supermajority-agreement|row:273": {
+  "core": "Agreement on one application of a principle does not establish agreement on the principle.",
+  "problem": "(a) two separate claims joined by \"and\"",
+  "second_reader": true,
+  "siblings": [
+   "Polling majorities are not evidence that a claim is true."
+  ],
+  "verdict": "rewrite",
+  "was": "Agreement on one application does not establish agreement on the principle, and polling majorities are not evidence that a claim is true."
+ },
+ "recipients-cannot-rely-pardon|row:599": {
+  "core": "A fixed override window of sixty days bounds the period in which a pardon is uncertain.",
+  "problem": "(a) two claims joined",
+  "second_reader": true,
+  "siblings": [
+   "No proposal for a congressional override of pardons has to leave its override window open-ended."
+  ],
+  "verdict": "rewrite",
+  "was": "A fixed override window of sixty days bounds the period in which a pardon is uncertain, and no proposal has to leave it open-ended."
+ },
+ "reported-conflicts-migrate-spouse|row:331": {
+  "core": "Stock ban bills that cover officials' spouses and dependent children remove the easiest substitution (moving holdings to a spouse or child).",
+  "problem": "(a) two separate reasons joined by 'and'",
+  "second_reader": true,
+  "siblings": [
+   "The Federal Reserve's trading rule shows that the drafting of a stock ban can be tightened beyond covering spouses and dependent children."
+  ],
+  "verdict": "rewrite",
+  "was": "Bills that cover spouses and dependent children remove the easiest substitution, and the Fed rule shows the drafting can be tightened further."
+ },
+ "require-pardon-attorney-s|row:617": {
+  "core": "A sixty-day window for Congress to reverse a pardon answers the objection that nobody could rely on a pardon.",
+  "problem": "(a) two claims joined",
+  "second_reader": true,
+  "siblings": [
+   "Publishing the Pardon Attorney's file answers the objection about the pardon process without a constitutional amendment."
+  ],
+  "verdict": "rewrite",
+  "was": "A sixty-day window for Congress to reverse a pardon answers the objection that nobody could rely on a pardon, and publishing the Pardon Attorney's file answers the process objection without an amendment."
+ },
+ "return-shows-tax-positions|form-does-show-foreign-income": {
+  "bridge": "Foreign income and the identity of lenders are the two conflicts people most want to see, so a federal financial disclosure form that does not show them falls short as a tool for conflict screening.",
+  "core": "The federal financial disclosure form does not show foreign income or the identity of lenders.",
+  "problem": "(b) claim plus why it matters",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "The federal financial disclosure form does not show foreign income or the identity of lenders, which are the two conflicts people most want to see."
+ },
+ "return-shows-tax-positions|row:493": {
+  "core": "The Ethics in Government Act disclosure form was designed for conflict screening.",
+  "problem": "(a) joins two separate claims",
+  "second_reader": true,
+  "siblings": [
+   "The Ethics in Government Act disclosure form is filed annually by every senior official."
+  ],
+  "verdict": "rewrite",
+  "was": "The Ethics in Government Act disclosure form was designed for conflict screening and is filed annually by every senior official."
+ },
+ "return-shows-what-financial|row:482": {
+  "core": "The financial disclosure form does not carry character of income.",
+  "problem": "(a) joins two separate claims",
+  "second_reader": true,
+  "siblings": [
+   "Character of income is what revealed how one presidential candidate's wealth was structured in 2012."
+  ],
+  "verdict": "rewrite",
+  "was": "Character of income is what revealed how one presidential candidate's wealth was structured in 2012, and the financial disclosure form does not carry it."
+ },
+ "self-interest-status-quo|row:391": {
+  "core": "An argument is not refuted by who makes it.",
+  "problem": "(a) joins a general principle and a separate claim about the property-rights objection",
+  "second_reader": true,
+  "siblings": [
+   "The property-rights objection to a stock ban stands on its own."
+  ],
+  "verdict": "rewrite",
+  "was": "An argument is not refuted by who makes it, and the property-rights objection to a stock ban stands on its own."
+ },
+ "share-incoming-members-whose|row:332": {
+  "second_reader": true,
+  "verdict": "keep",
+  "was": "A rule that forces divestiture is cheapest for people who hold no individual stocks, which includes both the very wealthy with diversified funds and people with nothing."
+ },
+ "some-officeholders-want-keep|row:663": {
+  "core": "Wanting to profit from one's position in office is common.",
+  "problem": "(b)/(c) claim with its evidence attached (common enough that ...)",
+  "second_reader": true,
+  "siblings": [
+   "Every ethics statute since 1962 is written on the assumption that someone will want to profit from public office."
+  ],
+  "verdict": "rewrite",
+  "was": "Wanting to profit from one's position is common enough that every ethics statute since 1962 is written on the assumption that someone will."
+ },
+ "some-officeholders-want-keep|row:665": {
+  "core": "The paid form of profiting from public office is bribery.",
+  "problem": "(a) joins two separate claims",
+  "second_reader": true,
+  "siblings": [
+   "Every form of profiting from public office other than bribery is what the conflict-of-interest statutes exist to prevent."
+  ],
+  "verdict": "rewrite",
+  "was": "The paid form of profiting from public office is bribery, and the rest is what the conflict-of-interest statutes exist to prevent."
+ },
+ "some-pardons-granted-president|row:604": {
+  "core": "Motive is inferred from the relationship in every cited case of a pardon for private benefit.",
+  "problem": "(a) two claims joined",
+  "second_reader": true,
+  "siblings": [
+   "No presidential pardon has ever been adjudicated as corrupt."
+  ],
+  "verdict": "rewrite",
+  "was": "Motive is inferred from the relationship in every cited case of a pardon for private benefit, and no pardon has ever been adjudicated as corrupt."
+ },
+ "sophisticated-wealth-sits-pass|2022-release-required-related-business": {
+  "core": "The 2022 release of the president's tax returns required the related business returns to be informative.",
+  "problem": "(a) joins two separate claims",
+  "second_reader": true,
+  "siblings": [
+   "Business returns are not what any tax return publication proposal would publish."
+  ],
+  "verdict": "rewrite",
+  "was": "The 2022 release of the president's tax returns required the related business returns to be informative, and business returns are not what any proposal would publish."
+ },
  "sopranos-best-television-drama|all-time-television-rankings": {
   "because": [
    "All-time television rankings are drawn almost entirely from American, English-language shows."
@@ -468,6 +1948,110 @@
   "second_reader": true,
   "verdict": "keep",
   "was": "The Wire portrays the institutions of a whole city (police, schools, docks, newspapers, City Hall) with a breadth that The Sopranos, centered on one family, does not attempt."
+ },
+ "statues-honoring-historical-figures|decisions-about-which-statues": {
+  "bridge": "If decisions about which statues fall become contests of political power, each side then tears down what the other side put up.",
+  "core": "Decisions about which statues fall become contests of political power rather than judgments about history.",
+  "problem": "(a) two claims joined by 'and'",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Decisions about which statues fall become contests of political power rather than judgments about history, and each side then tears down what the other side put up."
+ },
+ "statues-honoring-historical-figures|nearly-everyone-honored-past": {
+  "bridge": "If nearly everyone honored in the past fails some test of the present, a rule of statue removal has no natural stopping point and ends up emptying the public squares.",
+  "core": "Nearly everyone honored in the past fails some test of the present.",
+  "problem": "(b) a claim plus what follows ('so ... no natural stopping point')",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Nearly everyone honored in the past fails some test of the present, so a rule of statue removal has no natural stopping point and ends up emptying the squares."
+ },
+ "statues-honoring-historical-figures|public-spaces-belong-people": {
+  "core": "Public spaces belong to the people who use them now.",
+  "problem": "(a) two claims joined by 'and'",
+  "second_reader": true,
+  "siblings": [
+   "Asking people to walk past a public tribute to someone who harmed their ancestors is a daily insult they never agreed to."
+  ],
+  "verdict": "rewrite",
+  "was": "Public spaces belong to the people who use them now, and asking them to walk past a tribute to someone who harmed their ancestors is a daily insult they never agreed to."
+ },
+ "statues-honoring-historical-figures|removing-monuments-makes-uncomfortable": {
+  "bridge": "Because a society that cannot see its old heroes clearly cannot learn from its old mistakes, making the uncomfortable parts of the past easier to forget is a reason not to remove monuments.",
+  "core": "Removing monuments makes the uncomfortable parts of the past easier to forget.",
+  "problem": "(b) a claim plus why it matters, joined by 'and'",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Removing monuments makes the uncomfortable parts of the past easier to forget, and a society that cannot see its old heroes clearly cannot learn from its old mistakes."
+ },
+ "statues-honoring-historical-figures|statue-public-square-honor": {
+  "core": "A statue in a public square is an honor paid by the community, not a history lesson.",
+  "problem": "(a) two claims joined by 'and'",
+  "second_reader": true,
+  "siblings": [
+   "A community is entitled to stop honoring someone whose deeds it now finds shameful."
+  ],
+  "verdict": "rewrite",
+  "was": "A statue in a public square is an honor paid by the community, not a history lesson, and a community is entitled to stop honoring someone whose deeds it now finds shameful."
+ },
+ "stock-act-2012-made|row:393": {
+  "core": "The STOCK Act's disclosure provision for staff was repealed in April 2013.",
+  "problem": "(a) joins two separate claims about the STOCK Act",
+  "second_reader": true,
+  "siblings": [
+   "The STOCK Act's penalty is a $200 fee."
+  ],
+  "verdict": "rewrite",
+  "was": "The STOCK Act's disclosure provision for staff was repealed in April 2013 and its penalty is a $200 fee."
+ },
+ "streaming-has-clearly-done|any-musician-can-upload": {
+  "bridge": "Being heard anywhere in the world the same day was impossible when labels controlled distribution, so streaming gave musicians a reach they never had.",
+  "core": "Any musician can upload a song and be heard anywhere in the world the same day.",
+  "problem": "(a) claim plus a separate claim about the past",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Any musician can upload a song and be heard anywhere in the world the same day, which was impossible when labels controlled distribution."
+ },
+ "streaming-has-clearly-done|artists-keep-rights-own": {
+  "because": [
+   "Artists no longer need a label's money to press records and ship them to stores."
+  ],
+  "core": "Artists keep the rights to their own work more often than they used to.",
+  "problem": "(b) claim plus why it is so (because)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Artists keep the rights to their own work more often, because they no longer need a label's money to press records and ship them to stores."
+ },
+ "streaming-has-clearly-done|listeners-discover-artists-other": {
+  "bridge": "When streaming lets listeners discover artists from other countries and small scenes, musicians' careers can start from anywhere instead of a few music-industry cities.",
+  "core": "Listeners discover artists from other countries and small scenes.",
+  "problem": "(b) claim plus what follows from it (so careers can start anywhere)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Listeners discover artists from other countries and small scenes, so careers can start from anywhere instead of a few music-industry cities."
+ },
+ "streaming-has-clearly-done|making-music-available-almost": {
+  "bridge": "The expectation that music should cost nothing follows artists into every other part of their business, so teaching it to listeners harms musicians.",
+  "core": "Making music available for almost nothing worldwide has taught listeners that music should cost nothing.",
+  "problem": "(a) two claims; the second is why the first harms musicians",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Making music available for almost nothing worldwide has taught listeners that music should cost nothing, and that expectation follows artists into every other part of their business."
+ },
+ "streaming-has-clearly-done|playlists-chosen-platform-staff": {
+  "bridge": "If playlists chosen by platform staff and software have replaced record labels as gatekeepers, artists on streaming services still depend on a few decision-makers they cannot reach.",
+  "core": "Playlists chosen by platform staff and software have replaced record labels as gatekeepers.",
+  "problem": "(b) claim plus what follows from it (so artists still depend)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Playlists chosen by platform staff and software have replaced record labels as gatekeepers, so artists still depend on a few decision-makers they cannot reach."
+ },
+ "streaming-has-clearly-done|when-everyone-can-publish": {
+  "bridge": "Reach without attention is worth little, so an artist who can reach a worldwide audience but is lost in a flood of new songs gains little from streaming.",
+  "core": "When everyone can publish, the flood of new songs makes it harder than ever for any one artist to be noticed.",
+  "problem": "(a) two claims; the second is the link to the page",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "When everyone can publish, the flood of new songs makes it harder than ever for any one artist to be noticed, and reach without attention is worth little."
  },
  "streaming-has-made-harder|before-streaming-recorded-music": {
   "bridge": "If recorded music was a living for only a small number of musicians before streaming, streaming did not make earning a living harder by destroying a broad musical middle class, which never existed.",
@@ -561,6 +2145,111 @@
   "verdict": "rewrite",
   "was": "Streaming services pay recording royalties at a fraction of a cent per play, so a musician needs millions of plays to earn what a few thousand album sales once paid."
  },
+ "streaming-services-generally-pay|before-streaming-most-musicians": {
+  "because": [
+   "Before streaming, most musicians never got a record deal at all."
+  ],
+  "bridge": "If most musicians earned nothing from recordings before streaming, streaming's pay to working musicians should be compared with obscurity, not with a golden age.",
+  "core": "Before streaming, most musicians earned nothing from recordings.",
+  "problem": "(b) claim plus why it is so plus what follows",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Before streaming, most musicians earned nothing from recordings because they never got a record deal at all, so the comparison is with obscurity, not with a golden age."
+ },
+ "streaming-services-generally-pay|low-per-play-rates": {
+  "bridge": "If low per-play rates reflect what listeners will pay for unlimited music, forcing rates higher would shrink the audience rather than raise musicians' incomes.",
+  "core": "Low per-play rates reflect what listeners will pay for unlimited music.",
+  "problem": "(a) two claims; the second follows from the first",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Low per-play rates reflect what listeners will pay for unlimited music, and forcing rates higher would shrink the audience rather than raise incomes."
+ },
+ "streaming-services-generally-pay|musicians-now-depend-touring": {
+  "core": "Musicians now depend on touring and merchandise to survive.",
+  "problem": "(a)/(b) claim plus a separate consequence",
+  "second_reader": true,
+  "siblings": [
+   "Musicians' dependence on touring and merchandise favors the young and healthy and pushes out those who cannot live on the road."
+  ],
+  "verdict": "rewrite",
+  "was": "Musicians now depend on touring and merchandise to survive, which favors the young and healthy and pushes out those who cannot live on the road."
+ },
+ "streaming-services-generally-pay|single-play-earns-almost": {
+  "bridge": "If a single play on a streaming service earns almost nothing, only artists with enormous audiences see meaningful income from their recordings.",
+  "core": "A single play on a streaming service earns almost nothing.",
+  "problem": "(b) claim plus what follows from it (so only big artists earn)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "A single play on a streaming service earns almost nothing, so only artists with enormous audiences see meaningful income from their recordings."
+ },
+ "streaming-services-generally-pay|streaming-brought-paying-listeners": {
+  "because": [
+   "Streaming brought paying listeners back after years of free downloading."
+  ],
+  "core": "Total music income has grown again as a result of streaming.",
+  "problem": "(a)+(b) a cause, its result, and a third claim",
+  "second_reader": true,
+  "siblings": [
+   "Streaming has spread music income across far more artists."
+  ],
+  "verdict": "rewrite",
+  "was": "Streaming brought paying listeners back after years of free downloading, and total music income has grown again as a result, spread across far more artists."
+ },
+ "supreme-court-held-pardon|row:577": {
+  "core": "Ex parte Garland is a Supreme Court holding that has stood for 160 years.",
+  "problem": "(a) two claims joined by and",
+  "second_reader": true,
+  "siblings": [
+   "Schick v. Reed (1974) reaffirmed Ex parte Garland."
+  ],
+  "verdict": "rewrite",
+  "was": "Ex parte Garland is a Supreme Court holding that has stood for 160 years and was reaffirmed in Schick v. Reed (1974)."
+ },
+ "tariffs-imported-goods-generally|country-lets-its-factories": {
+  "bridge": "No price saving is worth losing the skills and supply chains a country would need in a war or a crisis.",
+  "core": "A country that lets its factories die loses the skills and supply chains it would need in a war or a crisis.",
+  "problem": "(a)/(b) claim plus a judgment that ties it to the page (no saving is worth that)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "A country that lets its factories die loses the skills and supply chains it would need in a war or a crisis, and no price saving is worth that."
+ },
+ "tariffs-imported-goods-generally|industries-shielded-foreign-competition": {
+  "bridge": "When industries shielded from foreign competition stop improving, the country that shields them ends up paying more for worse products.",
+  "core": "Industries shielded from foreign competition tend to stop improving.",
+  "problem": "(b) claim plus what follows from it (paying more for worse products)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Industries shielded from foreign competition tend to stop improving, so the country ends up paying more for worse products."
+ },
+ "tariffs-imported-goods-generally|other-countries-answer-tariffs": {
+  "bridge": "When other countries answer tariffs with tariffs of their own, exporters in industries that were never in trouble lose their foreign customers, which offsets what the tariffs save a country's workers.",
+  "core": "Other countries answer tariffs with tariffs of their own.",
+  "problem": "(b) claim plus what follows from it (exporters lose customers)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Other countries answer tariffs with their own, so exporters in industries that were never in trouble lose their foreign customers."
+ },
+ "tariffs-imported-goods-generally|tariff-raises-price-good": {
+  "second_reader": true,
+  "verdict": "keep",
+  "was": "A tariff raises the price of the good for every buyer in the country, while it protects only the workers in one industry."
+ },
+ "tariffs-imported-goods-generally|when-factory-closes-whole": {
+  "bridge": "The damage when a factory closes and a whole town loses its tax base, its shops and its future is far larger than a small price increase spread across everyone.",
+  "core": "When a factory closes, a whole town can lose its tax base, its shops and its future.",
+  "problem": "(a)/(b) claim plus a comparison that ties it to the page",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "When a factory closes, a whole town can lose its tax base, its shops and its future, and that damage is far larger than a small price increase spread across everyone."
+ },
+ "tariffs-imported-goods-generally|when-tariff-removed-importers": {
+  "bridge": "When importers and retailers keep much of the price difference after a tariff is removed, the saving that reaches shoppers is smaller than the wages lost by removing the tariff.",
+  "core": "When a tariff is removed, importers and retailers often keep much of the price difference for themselves rather than passing it on.",
+  "problem": "(b) claim plus what follows from it (shoppers save less than wages lost)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "When a tariff is removed, importers and retailers often keep much of the price difference for themselves rather than passing it on, so the saving that reaches shoppers is smaller than the wages that were lost."
+ },
  "taylor-swift-most-important|beyonc-has-stronger-claim": {
   "because": [
    "Beyoncé combined huge sales with bolder artistic moves than Taylor Swift made."
@@ -652,5 +2341,247 @@
   "second_reader": true,
   "verdict": "rewrite",
   "was": "It is too early to name the most important musician of the twenty-first century, because importance is mostly judged by influence on later musicians, which takes decades to show."
+ },
+ "teachers-generally-do-best|children-who-move-between": {
+  "core": "When teachers have full control over what they teach, what a child learns depends on luck.",
+  "problem": "(a) two claims joined by 'and'; the core is the second, which bears more directly",
+  "second_reader": true,
+  "siblings": [
+   "Children who move between classrooms and schools need continuity in what they learn."
+  ],
+  "verdict": "rewrite",
+  "was": "Children who move between classrooms and schools need continuity, and full teacher control means what a child learns depends on luck."
+ },
+ "teachers-generally-do-best|lessons-teacher-believes-taught": {
+  "bridge": "Scripted lessons rarely earn a teacher's belief, so they rarely get the energy that students notice in lessons a teacher believes in.",
+  "core": "Lessons a teacher believes in are taught with an energy that students notice.",
+  "problem": "(a) two claims joined by 'and'; the second links the first to scripts",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Lessons a teacher believes in are taught with an energy that students notice, and scripted lessons rarely earn that belief."
+ },
+ "teachers-generally-do-best|most-teachers-were-never": {
+  "core": "Most teachers were never trained to design a curriculum.",
+  "problem": "(a) two claims joined by 'and'",
+  "second_reader": true,
+  "siblings": [
+   "When each teacher is asked to build their own curriculum, many students get an untested plan."
+  ],
+  "verdict": "rewrite",
+  "was": "Most teachers were never trained to design a curriculum, and asking each one to build their own means many students get an untested plan."
+ },
+ "teachers-generally-do-best|professionals-who-trusted-stay": {
+  "bridge": "If teacher turnover harms students more than any curriculum choice, keeping teachers in the job by trusting them to control what and how they teach matters more than having them follow a set script.",
+  "core": "Teacher turnover harms students more than any curriculum choice.",
+  "problem": "(a) two claims joined by 'and'; the filed disagree row answers the turnover half, which now sits in the bridge",
+  "second_reader": true,
+  "siblings": [
+   "Professionals who are trusted stay in the job longer."
+  ],
+  "verdict": "rewrite",
+  "was": "Professionals who are trusted stay in the job longer, and turnover harms students more than any curriculum choice."
+ },
+ "teachers-generally-do-best|well-designed-materials-carry": {
+  "because": [
+   "Well-designed teaching materials carry the judgment of many experts."
+  ],
+  "core": "A teacher who follows well-designed materials gives students a better lesson than most teachers could write alone.",
+  "problem": "(b) a claim joined to the reason for it; the reason came first, the core is the second half",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Well-designed materials carry the judgment of many experts, and a teacher who follows them gives students a better lesson than most could write alone."
+ },
+ "teaching-children-build-toughness|children-who-cannot-name": {
+  "core": "Children who cannot name what they feel cannot ask for help.",
+  "problem": "(a) two claims joined by and",
+  "second_reader": true,
+  "siblings": [
+   "Telling children who cannot name what they feel to tough it out teaches them to hide problems until the problems become crises."
+  ],
+  "verdict": "rewrite",
+  "was": "Children who cannot name what they feel cannot ask for help, and telling them to tough it out teaches them to hide problems until they become crises."
+ },
+ "teaching-children-build-toughness|children-who-treated-fragile": {
+  "second_reader": true,
+  "verdict": "keep",
+  "was": "Children who are treated as fragile tend to act fragile, while children expected to cope generally rise to the expectation."
+ },
+ "teaching-children-build-toughness|constant-attention-feelings-can": {
+  "core": "Constant attention to feelings can make small worries seem large.",
+  "problem": "(a) two claims joined by and",
+  "second_reader": true,
+  "siblings": [
+   "Children who learn to push through discomfort discover they can handle more than they feared."
+  ],
+  "verdict": "rewrite",
+  "was": "Constant attention to feelings can make small worries seem large, and children who learn to push through discomfort discover they can handle more than they feared."
+ },
+ "teaching-children-build-toughness|life-will-bring-hardship": {
+  "bridge": "Because life will bring hardship that no amount of talking can prevent, the skill that lasts is the ability to keep going through hardship.",
+  "core": "Life will bring hardship that no amount of talking can prevent.",
+  "problem": "(b) claim plus what follows from it (the lasting skill is keeping going)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Life will bring hardship that no amount of talking can prevent, so the skill that lasts is the ability to keep going through it."
+ },
+ "teaching-children-build-toughness|talking-about-feelings-building": {
+  "because": [
+   "Naming a fear is often the first step to facing it."
+  ],
+  "core": "Talking about feelings and building toughness are not opposites.",
+  "problem": "(b) claim plus the reason for it after a semicolon",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Talking about feelings and building toughness are not opposites; naming a fear is often the first step to facing it."
+ },
+ "teaching-children-build-toughness|toughness-training-works-children": {
+  "second_reader": true,
+  "verdict": "keep",
+  "was": "Toughness training works for children who are already secure, but for a child who is being bullied or abused it means suffering in silence."
+ },
+ "texas-connect-its-separate|connecting-national-grids-brings": {
+  "core": "Connecting the Texas grid to the national grids brings federal oversight of prices and rules.",
+  "problem": "(a) two claims joined by 'and'",
+  "second_reader": true,
+  "siblings": [
+   "Texas's freedom to run its own electricity market is the reason the state has been able to build so much new power generation so quickly."
+  ],
+  "verdict": "rewrite",
+  "was": "Connecting the Texas grid to the national grids brings federal oversight of prices and rules, and the state's freedom to run its own market is the reason it has been able to build so much new generation so quickly."
+ },
+ "texas-connect-its-separate|lines-needed-connect-grids": {
+  "core": "The lines needed to connect the Texas and national grids would cost an enormous amount and take many years.",
+  "problem": "(a) two claims joined by 'and'",
+  "second_reader": true,
+  "siblings": [
+   "Texas can harden its own grid faster and more cheaply than it can build lines connecting it to the national grids."
+  ],
+  "verdict": "rewrite",
+  "was": "The lines needed to connect the Texas and national grids would cost an enormous amount and take many years, and the state can harden its own system faster and cheaper."
+ },
+ "texas-connect-its-separate|neighboring-regions-have-had": {
+  "bridge": "If regions neighboring Texas have had their own blackouts and shortages, connecting the Texas grid to the national grids would not guarantee help in a crisis and could import their problems.",
+  "core": "Regions neighboring Texas have had their own blackouts and shortages.",
+  "problem": "(b) a claim plus what follows ('so ... would not guarantee help')",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Neighboring regions have had their own blackouts and shortages, so connection of the Texas grid to the national grids would not guarantee help in a crisis and could import their problems."
+ },
+ "texas-connect-its-separate|texas-produces-more-wind": {
+  "bridge": "Connecting the Texas grid to the national grids would let Texas sell its surplus wind and solar power instead of wasting it.",
+  "core": "Texas produces more wind and solar power than it can always use.",
+  "problem": "(b) a claim plus what connection would do with it",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Texas produces more wind and solar power than it can always use, and connection to the national grids would let it sell that surplus instead of wasting it."
+ },
+ "texas-connect-its-separate|when-extreme-weather-hits": {
+  "bridge": "Extreme weather is exactly when a closed grid like Texas's fails, so being able to import power then is a reason for Texas to connect its grid to the national grids.",
+  "core": "When extreme weather hits, a connected grid can import power from regions that are not suffering the same storm.",
+  "problem": "(b) a claim plus a which-clause asserting that closed grids fail",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "When extreme weather hits, a connected grid can import power from regions that are not suffering the same storm, which is exactly when a closed grid fails."
+ },
+ "trades-placed-before-legislative|row:310": {
+  "core": "The 2014 to 2021 study of trades placed before legislative events conditions on the event rather than averaging the whole portfolio.",
+  "problem": "(a) two claims about the study joined by 'and'",
+  "second_reader": true,
+  "siblings": [
+   "The 2014 to 2021 study of trades placed before legislative events covers a post-STOCK Act window."
+  ],
+  "verdict": "rewrite",
+  "was": "The 2014 to 2021 study of trades placed before legislative events covers a post-STOCK Act window, and it conditions on the event rather than averaging the whole portfolio."
+ },
+ "trades-placed-before-legislative|row:311": {
+  "core": "The 3 to 5 percent result for trades before legislative events has not been replicated.",
+  "problem": "(a) two separate objections joined by 'and'",
+  "second_reader": true,
+  "siblings": [
+   "Event-conditioned studies invite specification choices about which events count."
+  ],
+  "verdict": "rewrite",
+  "was": "Event-conditioned studies invite specification choices about which events count, and the 3 to 5 percent result for trades before legislative events has not been replicated."
+ },
+ "trading-closed-briefing-almost|row:291": {
+  "core": "The Justice Department closed the Loeffler, Feinstein and Inhofe inquiries in May 2020 and the Burr inquiry in January 2021 without bringing charges.",
+  "problem": "(a) two sentences joining separate events",
+  "second_reader": true,
+  "siblings": [
+   "The SEC ended its Burr matter in January 2023 without bringing charges."
+  ],
+  "verdict": "rewrite",
+  "was": "The Justice Department closed the Loeffler, Feinstein and Inhofe inquiries in May 2020 and the Burr inquiry in January 2021; the SEC ended its Burr matter in January 2023. No charges were brought in any of them."
+ },
+ "two-thirds-threshold-means|row:547": {
+  "core": "Two thirds of both chambers of Congress is a bar that is rarely met.",
+  "problem": "(a) two claims joined by and",
+  "second_reader": true,
+  "siblings": [
+   "Two thirds of both chambers of Congress is the same bar as a veto override and a constitutional amendment proposal."
+  ],
+  "verdict": "rewrite",
+  "was": "Two thirds of both chambers is the same bar as a veto override and a constitutional amendment proposal, and it is rarely met."
+ },
+ "uniq-congress-will-enforce-ban-official|row:847": {
+  "core": "The objection that a stock ban moves the conflict to uncovered vehicles and the objection that the ban is never enforced can each be false independently.",
+  "problem": "(b) two sentences: what each objection says, then the independence drawn from that",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "One objection to a stock ban says the conflict moves to uncovered vehicles; the other says the rule is never enforced. Both can be false independently."
+ },
+ "uniq-federal-reserve-officials-federal-reserve|row:845": {
+  "core": "A reader who accepts either the finding or the argument about the Federal Reserve's stock rule has already accepted most of the other.",
+  "problem": "(a) two claims joined by 'and': a shared event, and accepting one meaning accepting most of the other",
+  "second_reader": true,
+  "siblings": [
+   "The finding and the argument about the Federal Reserve's stock rule both rest on the same event."
+  ],
+  "verdict": "rewrite",
+  "was": "The finding and the argument about the Federal Reserve's stock rule both rest on the same event, and a reader who accepts one has already accepted most of the other."
+ },
+ "uniq-federal-reserve-officials-federal-reserve|row:846": {
+  "core": "The finding that the Federal Reserve adopted its stock rule is contained in the argument that the Fed adopted the rule and kept functioning.",
+  "problem": "(b) two sentences: what each one states, then the containment drawn from that",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "The argument states that the Fed adopted the rule and kept functioning; the finding states that the Fed adopted the rule. The second sentence is contained in the first."
+ },
+ "voters-need-enough-information|ethics-government-act-1978-was": {
+  "core": "The Ethics in Government Act of 1978 was passed to give voters enough information to judge whether an official is compromised.",
+  "note": "The correction filed on this reason (Morrison v. Olson) answers the half that became the separate reason \"The Ethics in Government Act of 1978 has never been seriously challenged.\", so it was refiled there.",
+  "problem": "(a) joins two claims; the filed rebuttal answers the second",
+  "second_reader": true,
+  "siblings": [
+   "The Ethics in Government Act of 1978 has never been seriously challenged."
+  ],
+  "verdict": "rewrite",
+  "was": "The Ethics in Government Act of 1978 was passed to give voters enough information to judge whether an official is compromised, and it has never been seriously challenged."
+ },
+ "we-support-strengthen-democracy|ranked-choice-voting-produces": {
+  "core": "Ranked-choice voting produces winners with broader support.",
+  "problem": "(a) two claims joined by 'and'",
+  "second_reader": true,
+  "siblings": [
+   "Ranked-choice voting reduces negative campaigning."
+  ],
+  "verdict": "rewrite",
+  "was": "Ranked-choice voting produces winners with broader support and reduces negative campaigning."
+ },
+ "we-support-strengthen-democracy|restoring-voter-s-voice": {
+  "bridge": "Restoring the voter's voice assumes there is a single coherent will of the voters to restore, which there is not on the many issues where public opinion contradicts itself.",
+  "core": "Public opinion contradicts itself on many issues.",
+  "problem": "(a) assumption and separate claim joined by 'but'",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Restoring the voter's voice assumes there is a single coherent will of the voters to restore, but on many issues public opinion contradicts itself."
+ },
+ "within-two-election-cycles|row:514": {
+  "core": "Officials who expect their tax returns to be published will structure their affairs to be unremarkable.",
+  "dropped": "'which is partly the point and partly a reason a prediction of new findings fails': the rule's aim does not bear on whether findings appear, and that the core works against the prediction is already what its side says.",
+  "problem": "(b)+(d): adds what follows and a remark on the rule's aim",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Officials who expect their tax returns to be published will structure their affairs to be unremarkable, which is partly the point and partly a reason a prediction of new findings fails."
  }
 }

@@ -1,6 +1,7 @@
 """Cut the reasons on every page into the batch files a splitting run reads.
 
-A row is one reason (section argument) on any page. A reason with a page of its own is named by its key; one that is
+A row is one reason (section argument) on any page, except a correction a fact-check filed, which keeps the words that
+were checked. A reason with a page of its own is named by its key; one that is
 words only is named row:<its index in edges.csv>, which never changes because rows are only ever appended. A batch
 keeps a page's reasons together, so an editor reads one argument at a time, with what that page already holds: the
 findings in its Evidence Ledger, and for each reason the rows on its own page and the other places it is listed.
@@ -38,6 +39,13 @@ def settled(ledger, page, rid, text):
     return bool(d) and text in (d.get('was'), d.get('core'))
 
 
+def correction(e):
+    """Is this row a correction a fact-check filed (factcheck/apply.py tags it and names no contributor)? Its words
+    were checked against its source as they stand, so it is not handed out to be reworded."""
+    x = IT.parse_extra(e.get('extra'))
+    return bool(x.get('tag')) and not x.get('added_by')
+
+
 def groups(tables, pages=None, everything=False, ledger=None):
     by, edges, ledger = tables.by_key, tables.edges, ledger or {}
     topics = {t['key']: t for t in tables.topics}
@@ -58,7 +66,7 @@ def groups(tables, pages=None, everything=False, ledger=None):
         k = e.get('claim')
         if k and (by.get(k) or {}).get('kind') != 'claim': continue
         rid, words = (k, text(k)) if k else (f'row:{i}', e.get('text') or '')
-        if not words.strip() or (not everything and settled(ledger, pk, rid, words)): continue
+        if not words.strip() or correction(e) or (not everything and settled(ledger, pk, rid, words)): continue
         row = {'id': rid, 'edge': i, 'side': e.get('side', ''), 'text': words, 'has_page': bool(k)}
         if k:
             row['own_page_rows'] = [{'section': x['section'], 'side': x.get('side', ''), 'text': text(x['claim']) if x.get('claim') else x.get('text', '')}

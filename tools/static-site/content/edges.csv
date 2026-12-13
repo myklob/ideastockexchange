@@ -268,11 +268,11 @@ public-office-usable-private,downstream,disagree,,"A president should be free to
 public-office-usable-private,definition,,,,,,,,,,,,,,,,,,"term: Private gain | definition: A financial or positional benefit that flows to the official, the official's family, or a business they hold an interest in, and that would not have flowed to them had they not held the office."
 public-office-usable-private,definition,,,,,,,,,,,,,,,,,,"term: Use of office | definition: Any exercise of the powers, information or access that the office confers, including appointments, votes, clemency and the ability to be in the room."
 every-federal-ethics-statute,argument,agree,,"The criminal conflict-of-interest statute, the Ethics in Government Act, the Hatch Act and the emoluments clauses all presuppose that public office should not be usable for private gain.",,,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/5/7323 | checked: 2026-11-08
-every-federal-ethics-statute,argument,disagree,,Shared premises of a body of law can still be wrong; longevity is not an argument.,,,,,,,,,,,,,,,
+every-federal-ethics-statute,argument,disagree,,Shared premises of a body of law can still be wrong.,,,,,,,,,,,,,,,
 if-office-can-used,argument,agree,,"Comparative work on state capture finds that where officials profit from decisions, investment and growth fall.",,,,,,,,,,,,,,,url: https://documents.worldbank.org/curated/en/537461468766474836/pdf/multi-page.pdf | checked: 2026-11-08
 if-office-can-used,argument,disagree,,"The step from ""some officials profit"" to ""decisions are for sale"" is a long one that is asserted rather than shown.",,,,,,,,,,,,,,,
 rare-principle-supermajority-agreement,argument,agree,,"The 86 percent figure for a congressional stock trading ban comes from the Program for Public Consultation, University of Maryland, fielded May 2023, n = 2,625 registered voters.",,,,,,,,,,,,,,,url: https://publicconsultation.org/united-states/stock-trading-by-members-of-congress/ | checked: 2026-11-08
-rare-principle-supermajority-agreement,argument,disagree,,"Agreement on one application does not establish agreement on the principle, and polling majorities are not evidence that a claim is true.",,,,,,,,,,,,,,,
+rare-principle-supermajority-agreement,argument,disagree,,Agreement on one application of a principle does not establish agreement on the principle.,,,,,,,,,,,,,,,
 stated-level-principle-decides,argument,agree,,"A member of Congress who owns a farm and votes on farm policy gains, and nobody thinks that is corruption.",,,,,,,,,,,,,,,
 stated-level-principle-decides,argument,agree,,Every official gains from a healthy economy their votes affect.,,,,,,,,,,,,,,,
 stated-level-principle-decides,argument,disagree,,"A principle that does not resolve hard cases still rules out easy ones, and the easy ones are most of the caseload.",,,,,,,,,,,,,,,
@@ -287,10 +287,10 @@ disclosure-has-failed-check,argument,disagree,,"A late filing is a paperwork fai
 holdings-ban-removes-conflict,argument,agree,,A rule that can be checked from an ownership list needs no investigation of intent.,,,,,,,,,,,,,,,
 holdings-ban-removes-conflict,argument,agree,,"Prosecutors closed every 2020 briefing-trade investigation without charges, which is what intent-based rules produce.",,,,,,,,,,,,,,,url: https://text.npr.org/862692569 | checked: 2026-11-08
 holdings-ban-removes-conflict,argument,disagree,,"Removing an official's conflict of interest at the personal level leaves it at the household and partnership level, so what is removed is the visible part.",,,,,,,,,,,,,,,
-federal-reserve-barred-its,argument,agree,,"The Federal Reserve's trading rules took effect in May 2022 and cover individual stocks, sector funds, individual bonds, crypto and derivatives, with 45-day advance notice and a one-year holding period.",,,,,,,,,,,,,,,url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20220218a.htm | checked: 2026-11-08
-federal-reserve-barred-its,argument,agree,,"Two regional Fed presidents resigned in 2021 over trading, and the institution adopted the stricter rule rather than a disclosure rule.",,,,,,,,,,,,,,,url: https://www.cnbc.com/2021/09/27/dallas-fed-president-kaplan-to-retire-early-on-oct-8-citing-trading-disclosure-distraction.html | checked: 2026-11-08
+federal-reserve-barred-its,argument,agree,,"The Federal Reserve's trading rules, which took effect in May 2022, cover individual stocks, sector funds, individual bonds, crypto and derivatives.",,,,,,,,,,,,,,,url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20220218a.htm | checked: 2026-11-08
+federal-reserve-barred-its,argument,agree,,The Federal Reserve adopted a stricter trading rule rather than a disclosure rule.,,,,,,,,,,,,,,,url: https://www.cnbc.com/2021/09/27/dallas-fed-president-kaplan-to-retire-early-on-oct-8-citing-trading-disclosure-distraction.html | checked: 2026-11-08
 federal-reserve-barred-its,argument,disagree,,Fed officials are appointed technocrats with no constituents and no campaigns; the comparison to elected members is imperfect.,,,,,,,,,,,,,,,
-trading-closed-briefing-almost,argument,agree,,"The Justice Department closed the Loeffler, Feinstein and Inhofe inquiries in May 2020 and the Burr inquiry in January 2021; the SEC ended its Burr matter in January 2023. No charges were brought in any of them.",,,,,,,,,,,,,,,url: https://www.wunc.org/news/2023-01-06/ex-sen-burr-sec-probe-into-trading-over-with-no-action | checked: 2026-11-14
+trading-closed-briefing-almost,argument,agree,,"The Justice Department closed the Loeffler, Feinstein and Inhofe inquiries in May 2020 and the Burr inquiry in January 2021 without bringing charges.",,,,,,,,,,,,,,,url: https://www.wunc.org/news/2023-01-06/ex-sen-burr-sec-probe-into-trading-over-with-no-action | checked: 2026-11-14
 trading-closed-briefing-almost,argument,disagree,,The absence of charges after the 2020 investigations of senators' trades is consistent with there having been nothing to charge.,,,,,,,,,,,,,,,
 best-identified-studies-actual,argument,agree,,Eggers and Hainmueller (2013) found underperformance of roughly 2 to 3 percent a year over 2004 to 2008.,,,,,,,,,,,,,,,url: https://doi.org/10.1017/S0022381613000194 | checked: 2026-11-08
 best-identified-studies-actual,argument,agree,,Belmont and coauthors (2022) found no evidence of superior performance over 2012 to 2020.,,,,,,,,,,,,,,,url: https://ideas.repec.org/a/eee/pubeco/v207y2022ics0047272722000044.html | checked: 2026-11-08
@@ -302,23 +302,23 @@ forced-divestiture-imposes-real,argument,disagree,,"Executive branch appointees 
 forced-divestiture-imposes-real,argument,disagree,,"Congress is already far wealthier than the country it represents, so forced divestiture mainly inconveniences people who are not of ordinary means.",,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/List_of_current_members_of_the_United_States_Congress_by_wealth | checked: 2026-11-08
 members-keep-property-rights,argument,agree,,No court has held that taking office forfeits ordinary property rights.,,,,,,,,,,,,,,,
 members-keep-property-rights,argument,disagree,every-federal-employee-below-president,"Every federal employee below the president is already subject to the criminal conflict-of-interest statute, and judges, military officers and Fed officials accept holding restrictions.",,,,,,,,,,,,,,,
-members-keep-property-rights,argument,disagree,,"Nobody is compelled to take a seat in Congress, and a ban on owning individual stocks attaches to the office rather than to the person.",,,,,,,,,,,,,,,
+members-keep-property-rights,argument,disagree,,A ban on members of Congress owning individual stocks attaches to the office rather than to the person.,,,,,,,,,,,,,,,
 congress-will-enforce-ban,argument,agree,,"The STOCK Act is the precedent: Congress passed it, then weakened the disclosure provision a year later and left the penalty at $200.",,,,,,,,,,,,,,,url: https://www.govinfo.gov/content/pkg/PLAW-113publ7/html/PLAW-113publ7.htm | checked: 2026-11-08
 congress-will-enforce-ban,argument,disagree,,"A stock ownership ban can be enforced by anyone reading an ownership list, unlike a reporting rule that depends on the ethics committees.",,,,,,,,,,,,,,,
 congress-will-enforce-ban,argument,disagree,,"A penalty scaled to the value of the trade, rather than a flat fee, removes the discretion that made the STOCK Act toothless.",,,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/5/13106 | checked: 2026-11-08
 senators-stock-purchases-beat,argument,agree,,"The 1993 to 1998 finding on senators' stock purchases comes from a portfolio-level calendar-time analysis of Senate disclosure filings, published in a peer-reviewed finance journal.",,,,,,,,,,,,,,,url: https://www.cambridge.org/core/product/identifier/S0022109000003161/type/journal_article | checked: 2026-11-08
 senators-stock-purchases-beat,argument,disagree,,"The study period for senators' stock purchases ends in 1998, long before the STOCK Act, so the finding describes a regime that no longer exists.",,,,,,,,,,,,,,,url: https://www.cambridge.org/core/product/identifier/S0022109000003161/type/journal_article | checked: 2026-11-08
 senators-stock-purchases-beat,argument,disagree,,Senate disclosure filings that give ranges rather than exact amounts force assumptions about position size.,,,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/5/13104 | checked: 2026-11-08
-trades-placed-before-legislative,argument,agree,,"The 2014 to 2021 study of trades placed before legislative events covers a post-STOCK Act window, and it conditions on the event rather than averaging the whole portfolio.",,,,,,,,,,,,,,,url: https://link.springer.com/article/10.1007/s10551-025-06108-4 | checked: 2026-11-08
-trades-placed-before-legislative,argument,disagree,,"Event-conditioned studies invite specification choices about which events count, and the 3 to 5 percent result for trades before legislative events has not been replicated.",,,,,,,,,,,,,,,url: https://link.springer.com/article/10.1007/s10551-025-06108-4 | checked: 2026-11-14
+trades-placed-before-legislative,argument,agree,,The 2014 to 2021 study of trades placed before legislative events conditions on the event rather than averaging the whole portfolio.,,,,,,,,,,,,,,,url: https://link.springer.com/article/10.1007/s10551-025-06108-4 | checked: 2026-11-08
+trades-placed-before-legislative,argument,disagree,,The 3 to 5 percent result for trades before legislative events has not been replicated.,,,,,,,,,,,,,,,url: https://link.springer.com/article/10.1007/s10551-025-06108-4 | checked: 2026-11-14
 78-members-117th-congress,argument,agree,,"The count of 78 members who missed STOCK Act deadlines comes from the filings themselves, which are public and checkable.",,,,,,,,,,,,,,,url: https://finance.yahoo.com/news/75-members-congress-violated-law-160918370.html | checked: 2026-11-08
-78-members-117th-congress,argument,disagree,,"The count of 78 STOCK Act violations counts late paperwork rather than improper trading, and the two are being conflated by everyone who cites it.",,,,,,,,,,,,,,,url: https://finance.yahoo.com/news/75-members-congress-violated-law-160918370.html | checked: 2026-11-08
-131-federal-judges-heard,argument,agree,,"The Wall Street Journal's 2021 investigation of federal judges' stock holdings matched financial disclosures against case dockets, and the paper published the case list.",,,,,,,,,,,,,,,
+78-members-117th-congress,argument,disagree,,The count of 78 STOCK Act violations counts late paperwork rather than improper trading.,,,,,,,,,,,,,,,url: https://finance.yahoo.com/news/75-members-congress-violated-law-160918370.html | checked: 2026-11-08
+131-federal-judges-heard,argument,agree,,The Wall Street Journal's 2021 investigation of federal judges' stock holdings matched financial disclosures against case dockets.,,,,,,,,,,,,,,,
 131-federal-judges-heard,argument,agree,,"Congress responded within a year with the Courthouse Ethics and Transparency Act, which suggests the finding on federal judges' stock conflicts was accepted as accurate.",,,,,,,,,,,,,,,url: https://www.govinfo.gov/content/pkg/PLAW-117publ125/html/PLAW-117publ125.htm | checked: 2026-11-08
 131-federal-judges-heard,argument,disagree,,"Judges are bound by a recusal statute Congress is not, so what the finding on judges' stock conflicts shows is that disclosure without a holding rule fails in a different institution.",,,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/28/455 | checked: 2026-11-08
 federal-reserve-officials-have,argument,agree,,The text of the Federal Reserve's trading rule is published and its effective dates are documented.,,,,,,,,,,,,,,,url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20220218a.htm | checked: 2026-11-08
 federal-reserve-officials-have,argument,disagree,,Four years is not long enough to show the Federal Reserve's 2022 trading rule did not deter qualified candidates from Fed positions.,,,,,,,,,,,,,,,
-congressional-portfolios-underperformed-market,argument,agree,,"The 2004 to 2008 study of congressional portfolios has a larger sample and better matched benchmarks than the earlier Senate study, and it also reexamined the earlier period.",,,,,,,,,,,,,,,url: https://andy.egge.rs/papers/EggMueller_capitol_losses_jop_2013.pdf | checked: 2026-11-08
+congressional-portfolios-underperformed-market,argument,agree,,The 2004 to 2008 study of congressional portfolios has a larger sample and better matched benchmarks than the earlier Senate study.,,,,,,,,,,,,,,,url: https://andy.egge.rs/papers/EggMueller_capitol_losses_jop_2013.pdf | checked: 2026-11-08
 congressional-portfolios-underperformed-market,argument,disagree,,"Average returns can hide a small set of well-timed trades, and well-timed trades are what the case for a congressional stock ban is actually about.",,,,,,,,,,,,,,,
 no-evidence-members-congress,argument,agree,,"The 2012 to 2020 study covers exactly the post-STOCK Act period that the debate over a congressional stock ban is about, using the transaction reports the STOCK Act created.",,,,,,,,,,,,,,,url: https://ideas.repec.org/a/eee/pubeco/v207y2022ics0047272722000044.html | checked: 2026-11-08
 no-evidence-members-congress,argument,disagree,,"If disclosure already ended members' trading advantage, that is an argument for keeping disclosure, not evidence that ownership creates no conflict in voting.",,,,,,,,,,,,,,,
@@ -330,7 +330,7 @@ public-trust-congress-five,argument,disagree,,Higher public trust in Congress is
 jurisdiction-adopts-holdings-ban,argument,agree,,"A comparison of conflicted votes with and without a holdings ban is possible today with state legislature data, where holding rules already vary.",,,,,,,,,,,,,,,
 jurisdiction-adopts-holdings-ban,argument,disagree,,"No one has yet assembled matched holdings and roll-call data across states, so the study comparing conflicted votes under different holding rules does not exist.",,,,,,,,,,,,,,,
 reported-conflicts-migrate-spouse,argument,agree,,Every previous restriction on officials' finances has produced substitution into less visible vehicles.,,,,,,,,,,,,,,,
-reported-conflicts-migrate-spouse,argument,disagree,,"Bills that cover spouses and dependent children remove the easiest substitution, and the Fed rule shows the drafting can be tightened further.",,,,,,,,,,,,,,,url: https://www.govinfo.gov/content/pkg/BILLS-117s3494is/html/BILLS-117s3494is.htm | checked: 2026-11-08
+reported-conflicts-migrate-spouse,argument,disagree,,Stock ban bills that cover officials' spouses and dependent children remove the easiest substitution (moving holdings to a spouse or child).,,,,,,,,,,,,,,,url: https://www.govinfo.gov/content/pkg/BILLS-117s3494is/html/BILLS-117s3494is.htm | checked: 2026-11-08
 share-incoming-members-whose,argument,agree,,"A rule that forces divestiture is cheapest for people who hold no individual stocks, which includes both the very wealthy with diversified funds and people with nothing.",,,,,,,,,,,,,,,
 share-incoming-members-whose,argument,disagree,,"Congress is already far wealthier than the country, so there is little headroom for the share of members in the top 1 percent to rise.",,,,,,,,,,,,,,,url: https://www.federalreserve.gov/publications/files/scf23.pdf | checked: 2026-11-08
 post-reform-studies-continue,argument,agree,,Two of the three post-2012 studies of congressional stock trading already find no advantage.,,,,,,,,,,,,,,,
@@ -344,11 +344,11 @@ voters-can-tell-compromised,argument,disagree,,"Trust in Congress has fallen thr
 officials-get-one-rule,argument,agree,,"78 members of one Congress missed a deadline under the current stock disclosure regime, which is evidence that the regime is hard to comply with or easy to ignore.",,,,,,,,,,,,,,,url: https://ca.news.yahoo.com/77-members-117th-congress-violated-111400969.html | checked: 2026-11-13
 officials-get-one-rule,argument,disagree,,"A stock ownership ban adds preclearance and divestiture paperwork of its own, as the Fed rule shows.",,,,,,,,,,,,,,,url: https://www.federalreserve.gov/newsevents/pressreleases/other20211021b.htm | checked: 2026-11-08
 officials-sell-holdings-schedule,argument,agree,,Forced sales realize gains that a holder would otherwise defer.,,,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/26/1043 | checked: 2026-11-08
-officials-sell-holdings-schedule,argument,disagree,,"Certificates of divestiture already let executive branch appointees defer the gains on forced sales, and the same mechanism can be extended to officials covered by a stock ban.",,,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/26/1043 | checked: 2026-11-08
+officials-sell-holdings-schedule,argument,disagree,,Certificates of divestiture can be extended to let officials covered by a stock ban defer the gains on forced sales.,,,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/26/1043 | checked: 2026-11-08
 mid-career-professionals-savings,argument,agree,,Any added cost of holding office deters at the margin.,,,,,,,,,,,,,,,
 mid-career-professionals-savings,argument,disagree,,"Diversified funds remain permitted under every serious stock ban proposal, so the deterred group is people who specifically want to pick stocks while legislating.",,,,,,,,,,,,,,,url: https://www.govinfo.gov/content/pkg/BILLS-119s1498rs/html/BILLS-119s1498rs.htm | checked: 2026-11-08
 officeholders-lose-income-currently,argument,agree,,"If the trading advantage documented for senators in 1993 to 1998 still exists at any scale, a ban on owning individual stocks removes it.",,,,,,,,,,,,,,,url: https://www.cambridge.org/core/product/identifier/S0022109000003161/type/journal_article | checked: 2026-11-08
-officeholders-lose-income-currently,argument,disagree,two-three-post-2012-studies,"Two of three post-2012 studies of congressional stock trading find no advantage, so the income officeholders would lose under a stock ban may be near zero.",,,,,,,,,,,,,,,
+officeholders-lose-income-currently,argument,disagree,two-three-post-2012-studies,"Two of three post-2012 studies of congressional stock trading find no advantage, so the income officeholders would lose under a stock ban may be near zero.",,argu-two-three-post-officeholders-lose,,,,,,,,,,,,,
 members-divest-move-holdings,argument,agree,,Officials divesting or moving holdings into diversified funds within a compliance window is what happened at the Fed in 2022.,,,,,,,,,,,,,,,url: https://www.richmondfed.org/-/media/RichmondFedOrg/about_us/our_governance/pdf/barkin_financial_disclosure_2022.pdf | checked: 2026-11-14
 members-divest-move-holdings,argument,disagree,,"Some officials will hold assets that cannot be sold quickly, such as private partnership interests.",,,,,,,,,,,,,,,
 filing-volume-falls-because,argument,agree,,Fewer holdings means fewer periodic transaction reports.,,,,,,,,,,,,,,,
@@ -373,7 +373,7 @@ reducing-conflicts-worth-narrower,argument,disagree,,"Whether a stock ban is wor
 officials-respond-financial-incentives,argument,agree,,The assumption that officials respond to financial incentives like anyone else is behind every conflict-of-interest rule in federal law.,,,,,,,,,,,,,,,
 officials-respond-financial-incentives,argument,disagree,,Most officials appear to vote their party and their district regardless of holdings.,,,,,,,,,,,,,,,
 disclosure-alone-sufficient-when,argument,agree,,"Enforced disclosure works in other professions, such as securities analysts.",,,,,,,,,,,,,,,
-disclosure-alone-sufficient-when,argument,disagree,stock-act-has-been-enforced,"The STOCK Act has not been enforced in fourteen years, so ""actually enforced"" disclosure of officials' stock trades describes no regime that exists.",,,,,,,,,,,,,,,
+disclosure-alone-sufficient-when,argument,disagree,stock-act-has-been-enforced,"The STOCK Act has not been enforced in fourteen years, so ""actually enforced"" disclosure of officials' stock trades describes no regime that exists.",,argu-stock-act-has-disclosure-alone,,,,,,,,,,,,,
 both-sides-want-officials,argument,agree,,"Even opponents of a stock ban argue about the means, not about whether self-dealing is acceptable.",,,,,,,,,,,,,,,
 both-sides-want-officials,argument,disagree,,"Some officials have defended trading stocks while in office on the merits, so agreement that officials should not be, or appear to be, for sale is not universal.",,,,,,,,,,,,,,,url: https://www.foxbusiness.com/politics/pelosi-congressional-trade-stock-bans | checked: 2026-11-13
 bar-individual-stocks-sector,argument,agree,,"Each element of a stock ban that covers families, defers capital gains and scales its penalty already exists somewhere in federal practice: the Fed rule, certificates of divestiture, and scaled securities penalties.",,,,,,,,,,,,,,,url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20220218a.htm | checked: 2026-11-13
@@ -390,9 +390,9 @@ opponents-cannot-point-benefit,argument,disagree,,Picking individual stocks is a
 scandal-salience-handful-vivid,argument,agree,,The 2020 briefing trades by senators are cited far more often than any systematic finding.,,,,,,,,,,,,,,,
 scandal-salience-handful-vivid,argument,disagree,,Vivid cases can also be the first observation of a real pattern.,,,,,,,,,,,,,,,
 self-interest-status-quo,argument,agree,,The people arguing against a stock ban are the people who hold the assets.,,,,,,,,,,,,,,,
-self-interest-status-quo,argument,disagree,,"An argument is not refuted by who makes it, and the property-rights objection to a stock ban stands on its own.",,,,,,,,,,,,,,,
+self-interest-status-quo,argument,disagree,,An argument is not refuted by who makes it.,,,,,,,,,,,,,,,
 stock-act-2012-made,argument,agree,,"The STOCK Act was signed April 4, 2012.",,,,,,,,,,,,,,,url: https://www.govinfo.gov/content/pkg/PLAW-112publ105/html/PLAW-112publ105.htm | checked: 2026-11-13
-stock-act-2012-made,argument,disagree,,The STOCK Act's disclosure provision for staff was repealed in April 2013 and its penalty is a $200 fee.,,,,,,,,,,,,,,,url: https://www.govinfo.gov/content/pkg/PLAW-113publ7/html/PLAW-113publ7.htm | checked: 2026-11-13
+stock-act-2012-made,argument,disagree,,The STOCK Act's disclosure provision for staff was repealed in April 2013.,,,,,,,,,,,,,,,url: https://www.govinfo.gov/content/pkg/PLAW-113publ7/html/PLAW-113publ7.htm | checked: 2026-11-13
 courthouse-ethics-transparency-act,argument,agree,signed-may-13-2022-ten,"The Courthouse Ethics and Transparency Act was signed May 13, 2022, ten months after the Wall Street Journal investigation.",,,,,,,,,,,,,,,
 courthouse-ethics-transparency-act,argument,disagree,,"The Courthouse Ethics and Transparency Act requires reporting, not a holdings ban, and a holdings ban is what is proposed for Congress.",,,,,,,,,,,,,,,url: https://www.govinfo.gov/content/pkg/PLAW-117publ125/html/PLAW-117publ125.htm | checked: 2026-11-13
 criminal-conflict-interest-statute,argument,agree,,"18 U.S.C. 202(c) excludes the president, the vice president, members of Congress and federal judges from the definition of officer and employee for the criminal conflict-of-interest statute.",,,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/18/202 | checked: 2026-11-13
@@ -401,7 +401,7 @@ citizens-keep-ordinary-rights,argument,agree,,Constitutional rights are not forf
 citizens-keep-ordinary-rights,argument,disagree,,Conditions attached to a voluntary office are not a forfeiture of rights.,,,,,,,,,,,,,,,
 senior-executive-branch-officials,argument,agree,,"Senior executive branch officials already face the criminal conflict-of-interest statute, so a holding rule is a smaller step for them than for Congress.",,,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/18/208 | checked: 2026-11-13
 senior-executive-branch-officials,argument,disagree,,"Appointees serve at will and can be removed, which is a check elected members do not face.",,,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/5/7511 | checked: 2026-11-13
-congressional-staff-access-nonpublic,argument,agree,,Congressional staff see the same nonpublic information as members and face weaker disclosure.,,,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/5/13101 | checked: 2026-11-13
+congressional-staff-access-nonpublic,argument,agree,,Congressional staff see the same nonpublic information as members of Congress.,,,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/5/13101 | checked: 2026-11-13
 congressional-staff-access-nonpublic,argument,disagree,,Congressional staff are paid far less than members and rely on savings a stock ban would restrict.,,,,,,,,,,,,,,,url: https://www.everycrsreport.com/reports/R44323.html | checked: 2026-11-13
 members-congress-barred-owning,argument,agree,,Barring members of Congress from every asset except Treasury securities and diversified funds closes the private-partnership and real-estate gaps that a stock-only ban leaves open.,,,,,,,,,,,,,,,
 members-congress-barred-owning,argument,disagree,,"Barring members of Congress from every asset except Treasury securities and diversified funds would force members to sell family businesses and farms, which is a different and much larger policy.",,,,,,,,,,,,,,,
@@ -420,7 +420,7 @@ relative-cannot-supervised-disciplined,argument,agree,,Every other federal emplo
 relative-cannot-supervised-disciplined,argument,agree,,Career staff who would challenge another adviser face a different calculation when the adviser is the president's family.,,,,,,,,,,,,,,,
 relative-cannot-supervised-disciplined,argument,disagree,,"White House advisers serve at the president's pleasure regardless of relation, so no adviser is really supervised in the ordinary sense.",,,,,,,,,,,,,,,
 official-role-gives-family,argument,agree,,A relative in an envoy or ambassadorial post is a point of contact whose family holds private business interests in the same regions.,,,,,,,,,,,,,,,
-official-role-gives-family,argument,agree,,"A government receiving a president's relative as envoy cannot separate the official role from the family relationship, and has no reason to try.",,,,,,,,,,,,,,,
+official-role-gives-family,argument,agree,,A government receiving a president's relative as envoy cannot separate the official role from the family relationship.,,,,,,,,,,,,,,,
 official-role-gives-family,argument,disagree,,"A relative's official role carrying private family interests is a conflict-of-interest problem that divestiture and recusal rules address directly, without a bar on service.",,,,,,,,,,,,,,,
 rule-already-applies-every,argument,agree,,5 U.S.C. 3110 has barred officials from appointing relatives in the agencies they control since 1967.,,,,,,,,,,,,,,,url: https://www.justice.gov/olc/file/1085561/dl?inline | checked: 2026-11-08
 rule-already-applies-every,argument,agree,,House rules separately bar a member from keeping a spouse in a paid position on official staff.,,,,,,,,,,,,,,,url: https://ethics.house.gov/house-rules/code-official-conduct | checked: 2026-11-08
@@ -430,15 +430,15 @@ formal-appointment-what-brings,argument,agree,,"Ivanka Trump and Jared Kushner's
 formal-appointment-what-brings,argument,agree,,"An informal adviser leaves no record, takes no oath and files nothing.",,,,,,,,,,,,,,,
 formal-appointment-what-brings,argument,disagree,,"The choice is not between a formal role and an informal one; a bar on relatives could reach anyone performing official functions regardless of title, which is what the proposal to bar relatives from official government functions says.",,,,,,,,,,,,,,,
 problem-people-actually-point,argument,agree,,"The recurring controversies over officials' relatives in both parties involve relatives' private ventures, consulting and board seats, not official duties.",,,,,,,,,,,,,,,
-problem-people-actually-point,argument,agree,,"Campaign committees may pay relatives at fair market value, and 81 federal candidates paid a combined $1.3 million in wages to people sharing their surname in the 2020 cycle, all outside any official-duty rule.",,,,,,,,,,,,,,,
+problem-people-actually-point,argument,agree,,"Campaign committees may pay a candidate's relatives at fair market value, outside any official-duty rule.",,,,,,,,,,,,,,,
 problem-people-actually-point,argument,disagree,,A proposal's failure to solve every adjacent problem is not an argument that it solves nothing.,,,,,,,,,,,,,,,
 president-entitled-advisers-he,argument,agree,,The 2017 OLC opinion rests on a statute Congress wrote giving the president unusually free rein over White House staffing.,,,,,,,,,,,,,,,url: https://www.justice.gov/olc/file/1085561/dl?inline | checked: 2026-11-08
 president-entitled-advisers-he,argument,agree,,Courts have been reluctant to police the president's choice of advisers.,,,,,,,,,,,,,,,
-president-entitled-advisers-he,argument,disagree,,"Congress created the president's latitude over White House staffing and can narrow it, and ambassadors require Senate confirmation regardless.",,,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/3/105 | checked: 2026-11-14
+president-entitled-advisers-he,argument,disagree,,Congress created the president's latitude over White House staffing and can narrow it.,,,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/3/105 | checked: 2026-11-14
 competence-neither-inherited-nor,argument,agree,,Some relatives of officials have relevant qualifications independent of the relationship.,,,,,,,,,,,,,,,
 competence-neither-inherited-nor,argument,disagree,,A bar on relatives in official roles is not a judgment about ability; it is a rule about the structural problem of an unsupervisable subordinate.,,,,,,,,,,,,,,,
 competence-neither-inherited-nor,argument,disagree,,Anyone qualified can serve in any administration other than their relative's.,,,,,,,,,,,,,,,
-justice-department-concluded-federal,argument,agree,,The Justice Department's opinion on the anti-nepotism statute is published and was relied upon for an actual appointment.,,,,,,,,,,,,,,,url: https://www.justice.gov/olc/opinion/application-anti-nepotism-statute-presidential-appointment-white-house-office | checked: 2026-11-14
+justice-department-concluded-federal,argument,agree,,The Justice Department's opinion on the anti-nepotism statute is published.,,,,,,,,,,,,,,,url: https://www.justice.gov/olc/opinion/application-anti-nepotism-statute-presidential-appointment-white-house-office | checked: 2026-11-14
 justice-department-concluded-federal,argument,disagree,,"An OLC opinion is the executive branch's view of its own powers, not a judicial holding.",,,,,,,,,,,,,,,url: https://www.justice.gov/olc | checked: 2026-11-14
 relatives-marriage-have-held,argument,agree,,The nominations and envoy designations of the president's relatives by marriage are documented in the public record.,,,,,,,,,,,,,,,url: https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_119_1.htm | checked: 2026-11-14
 relatives-marriage-have-held,argument,agree,,"Ambassadorships and envoy posts sit outside the White House Office, so the 2017 staffing rationale does not cover them.",,,,,,,,,,,,,,,
@@ -447,7 +447,7 @@ relatives-who-became-federal,argument,agree,,The financial disclosure filings of
 relatives-who-became-federal,argument,agree,,None of the assets that presidential relatives reported as federal employees would have been disclosed by a private adviser with the same access.,,,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/5/13103 | checked: 2026-11-14
 relatives-who-became-federal,argument,disagree,,"The fact that disclosure was necessary at all is a point about the size of the relatives' conflict, not an argument for keeping relatives inside government.",,,,,,,,,,,,,,,
 federal-candidates-paid-combined,argument,agree,,The $1.3 million figure for wages paid to people sharing a candidate's surname was compiled from Federal Election Commission disbursement filings.,,,,,,,,,,,,,,,
-federal-candidates-paid-combined,argument,disagree,,Campaign payments for real work at market rates are lawful and are a different practice from performing government functions.,,,,,,,,,,,,,,,url: https://www.fec.gov/help-candidates-and-committees/making-disbursements/personal-use/ | checked: 2026-11-14
+federal-candidates-paid-combined,argument,disagree,,Campaign payments for real work at market rates are lawful.,,,,,,,,,,,,,,,url: https://www.fec.gov/help-candidates-and-committees/making-disbursements/personal-use/ | checked: 2026-11-14
 after-bar-takes-effect,argument,agree,,"Appointments are public, so compliance with a bar on relatives holding official posts is directly observable.",,,,,,,,,,,,,,,
 after-bar-takes-effect,argument,disagree,,"Informal roles leave no record, so a count of relatives in official posts would show compliance whether or not behavior changed.",,,,,,,,,,,,,,,
 documented-contacts-which-foreign,argument,agree,,Oversight letters and inspector general referrals about foreign contacts with a president's relatives are a countable record.,,,,,,,,,,,,,,,
@@ -481,21 +481,21 @@ bar-relatives-senate-confirmed,argument,disagree,,"A function test invites litig
 relatives-president-barred-senate,argument,agree,,Barring the president's relatives from Senate-confirmed posts while allowing disclosed unpaid advising keeps the disclosure benefit while removing the posts that carry independent authority.,,,,,,,,,,,,,,,
 relatives-president-barred-senate,argument,disagree,,Unpaid relatives advising the president with full access are the arrangement that caused the original objection.,,,,,,,,,,,,,,,
 return-shows-what-financial,argument,agree,,"The federal financial disclosure form reports assets and income in broad ranges, with a top band of ""over $50,000,000.""",,,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/5/13104 | checked: 2026-11-14
-return-shows-what-financial,argument,agree,,"Character of income is what revealed how one presidential candidate's wealth was structured in 2012, and the financial disclosure form does not carry it.",,,,,,,,,,,,,,,
+return-shows-what-financial,argument,agree,,The financial disclosure form does not carry character of income.,,,,,,,,,,,,,,,
 return-shows-what-financial,argument,disagree,,"Conflict screening needs to know what an official owns, which the financial disclosure form does carry, more than it needs to know what rate they paid.",,,,,,,,,,,,,,,
 internal-check-failed-one,argument,agree,ways-means-committee-reported-december,"The Ways and Means Committee reported in December 2022 that the mandatory presidential audit program, required by the Internal Revenue Manual since 1977, was ""dormant, at best,"" and that the 2015 and 2016 audit opened on April 3, 2019, the day the chairman sent his request.",,,,,,,,,,,,,,,
 internal-check-failed-one,argument,agree,only-one-six-years-was,Only one of the six years of IRS audits of the president's tax returns was completed while the president was in office.,,,,,,,,,,,,,,,
-internal-check-failed-one,argument,disagree,,"One administration is one data point, and the mandatory presidential audit program has no statutory backing to fail against.",,,,,,,,,,,,,,,url: https://democrats-waysandmeans.house.gov/sites/evo-subsites/democrats-waysandmeans.house.gov/files/documents/2022.12.20%20Final%20Report%20House%20Ways%20and%20Means.pdf | checked: 2026-11-14
+internal-check-failed-one,argument,disagree,,The mandatory presidential audit program has no statutory backing to fail against.,,,,,,,,,,,,,,,url: https://democrats-waysandmeans.house.gov/sites/evo-subsites/democrats-waysandmeans.house.gov/files/documents/2022.12.20%20Final%20Report%20House%20Ways%20and%20Means.pdf | checked: 2026-11-14
 every-president-carter-through,argument,agree,,"The practice of presidents releasing their tax returns began after Nixon released his returns in December 1973 and the Joint Committee on Taxation found roughly $465,000 in back taxes owed.",,,,,,,,,,,,,,,
 every-president-carter-through,argument,agree,norm-survived-nine-presidencies-then,A norm of releasing tax returns that survived nine presidencies and then failed is the standard case for codifying it.,,,,,,,,,,,,,,,
 every-president-carter-through,argument,disagree,,"A voluntary norm that a president may decline is different in kind from a legal command, and the case for the first is not automatically a case for the second.",,,,,,,,,,,,,,,
 published-return-can-checked,argument,agree,,"The IRS commissioner is a presidential appointee, which is the structural problem the dormant presidential audit illustrates.",,,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/26/7803 | checked: 2026-11-14
 published-return-can-checked,argument,agree,,Journalists and accountants found the significant items in the 2022 release of the president's tax returns within days.,,,,,,,,,,,,,,,url: https://www.bangordailynews.com/2022/12/30/news/nation/trump-tax-returns-takeaways/ | checked: 2026-11-14
 published-return-can-checked,argument,disagree,,Public review of a published tax return is not adjudication; it produces contested interpretations rather than findings.,,,,,,,,,,,,,,,
-return-shows-tax-positions,argument,agree,,The Ethics in Government Act disclosure form was designed for conflict screening and is filed annually by every senior official.,,,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/5/13103 | checked: 2026-11-14
+return-shows-tax-positions,argument,agree,,The Ethics in Government Act disclosure form was designed for conflict screening.,,,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/5/13103 | checked: 2026-11-14
 return-shows-tax-positions,argument,agree,,Nothing on a tax return identifies which decisions an official participates in.,,,,,,,,,,,,,,,
 return-shows-tax-positions,argument,disagree,,"The value ranges on the financial disclosure form hide magnitude, and magnitude is what distinguishes a nominal interest from a controlling one.",,,,,,,,,,,,,,,
-return-shows-tax-positions,argument,disagree,form-does-show-foreign-income,"The federal financial disclosure form does not show foreign income or the identity of lenders, which are the two conflicts people most want to see.",,,,,,,,,,,,,,,
+return-shows-tax-positions,argument,disagree,form-does-show-foreign-income,"The federal financial disclosure form does not show foreign income or the identity of lenders, which are the two conflicts people most want to see.",,argu-form-does-show-return-shows,,,,,,,,,,,,,
 publication-exposes-spouses-children,argument,agree,,A joint tax return contains the spouse's complete finances.,,,,,,,,,,,,,,,url: https://www.irs.gov/publications/p501 | checked: 2026-11-14
 publication-exposes-spouses-children,argument,agree,,The pass-through entities on an official's tax return name partners who hold no office.,,,,,,,,,,,,,,,url: https://www.irs.gov/instructions/i1065sk1 | checked: 2026-11-14
 publication-exposes-spouses-children,argument,disagree,,"Filing separately, or redacting identified third parties, answers most of the exposure of family members and partners without giving up the publication of officials' tax returns.",,,,,,,,,,,,,,,
@@ -509,11 +509,11 @@ mandatory-irs-audit-presidential,argument,disagree,,"A Ways and Means Committee 
 nixon-released-his-returns,argument,agree,,A nonpartisan committee of Congress reviewed Nixon's tax returns and published the result.,,,,,,,,,,,,,,,url: https://openlibrary.org/works/OL5222089W | checked: 2026-11-14
 nixon-released-his-returns,argument,disagree,,"Nixon's 1973 release shows that voluntary release plus expert review worked, which is an argument for the norm rather than for a statute.",,,,,,,,,,,,,,,
 public-financial-disclosure-form,argument,agree,,The public financial disclosure form and its instructions are published by the agency that administers it.,,,,,,,,,,,,,,,url: https://www.oge.gov/Web/278eGuide.nsf | checked: 2026-11-14
-public-financial-disclosure-form,argument,disagree,,"Value ranges are the whole objection to the financial disclosure form, and the top range is open-ended above $50 million.",,,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/5/13104 | checked: 2026-11-14
+public-financial-disclosure-form,argument,disagree,,Value ranges are the whole objection to the financial disclosure form.,,,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/5/13104 | checked: 2026-11-14
 state-law-requiring-five,argument,agree,,"The ruling against California's tax return requirement for primary candidates is a unanimous state supreme court decision, published.",,,,,,,,,,,,,,,url: https://www4.courts.ca.gov/opinions/archive/S257302.PDF | checked: 2026-11-14
 state-law-requiring-five,argument,disagree,,"The California ruling on candidates' tax returns turned on a state ballot-access clause and expressly did not reach the federal constitutional questions, so it does not govern a federal disclosure duty.",,,,,,,,,,,,,,,url: https://www4.courts.ca.gov/opinions/archive/S257302.PDF | checked: 2026-11-14
 within-two-election-cycles,argument,agree,,The 2022 release of the president's tax returns produced findings within days of publication.,,,,,,,,,,,,,,,url: https://www.yahoo.com/news/president-donald-trumps-tax-returns-100012833.html | checked: 2026-11-14
-within-two-election-cycles,argument,disagree,,"Officials who expect their tax returns to be published will structure their affairs to be unremarkable, which is partly the point and partly a reason a prediction of new findings fails.",,,,,,,,,,,,,,,
+within-two-election-cycles,argument,disagree,,Officials who expect their tax returns to be published will structure their affairs to be unremarkable.,,,,,,,,,,,,,,,
 published-returns-add-nothing,argument,agree,,The financial disclosure form is designed for conflict screening and the tax return is not.,,,,,,,,,,,,,,,url: https://www.law.cornell.edu/cfr/text/5/2634.104 | checked: 2026-11-14
 published-returns-add-nothing,argument,disagree,2022-release-contained-foreign-income,The 2022 release of the president's tax returns contained foreign income and loss carryforwards the financial disclosure form did not carry.,,,,,,,,,,,,,,,
 foreign-income-lender-relationships,argument,agree,returns-report-foreign-income-foreign,Tax returns report foreign income and foreign tax credits that the financial disclosure form does not.,,,,,,,,,,,,,,,
@@ -532,7 +532,7 @@ tax-returns-contain-conflict,argument,agree,,"A tax return and a financial discl
 tax-returns-contain-conflict,argument,disagree,,"The financial disclosure form carries assets and positions, which is what recusal rules actually operate on.",,,,,,,,,,,,,,,url: https://www.oge.gov/Web/278eGuide.nsf | checked: 2026-11-14
 publication-changes-what-officials,argument,agree,,Journalists and committees acted on the 2022 release of the president's tax returns immediately.,,,,,,,,,,,,,,,url: https://katv.com/news/nation-world/trumps-taxes-house-oks-bill-on-irs-audits-of-presidents-income-tax-filings-long-standing-post-watergate-norm-established-federal-policy-house-ways-and-means-committee | checked: 2026-11-14
 publication-changes-what-officials,argument,disagree,nothing-followed-no-rule-changed,Nothing followed from the 2022 release of the president's tax returns: no rule changed and no official was sanctioned.,,,,,,,,,,,,,,,
-federal-publication-requirement-officeholders,argument,agree,,Congress already requires extensive financial disclosure from the same officials and no court has disturbed it.,,,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/5/13103 | checked: 2026-11-14
+federal-publication-requirement-officeholders,argument,agree,,Congress already requires extensive financial disclosure from federal officeholders.,,,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/5/13103 | checked: 2026-11-14
 federal-publication-requirement-officeholders,argument,disagree,,A tax return requirement reaching candidates rather than officeholders runs into the qualifications problem the California case flagged.,,,,,,,,,,,,,,,url: https://www4.courts.ca.gov/opinions/archive/S257302.PDF | checked: 2026-11-14
 both-sides-want-conflicts,argument,agree,,"Opponents of publishing tax returns defend the financial disclosure form, which means they accept the underlying goal of making conflicts visible.",,,,,,,,,,,,,,,
 both-sides-want-conflicts,argument,disagree,,Some opposition to publishing officials' tax returns is to disclosure generally rather than to the choice of document.,,,,,,,,,,,,,,,
@@ -540,13 +540,13 @@ require-exact-values-rather,argument,agree,,"Adding exact values, foreign income
 require-exact-values-rather,argument,disagree,,"An enhanced financial disclosure form preserves the audit problem, since the form is still self-reported.",,,,,,,,,,,,,,,
 all-senior-federal-officials,argument,agree,,The conflict logic for publishing a president's tax returns applies to anyone with decision authority.,,,,,,,,,,,,,,,
 all-senior-federal-officials,argument,disagree,,Requiring all senior federal officials to publish their tax returns multiplies the privacy cost across thousands of people for conflicts that recusal rules already handle.,,,,,,,,,,,,,,,
-clemency-only-executive-power,argument,agree,,"Every other executive act can be reversed by statute, defunded, enjoined or undone by a successor. A pardon cannot be undone by anyone.",,,,,,,,,,,,,,,
-clemency-only-executive-power,argument,agree,,"Impeachment has never been used to address a pardon, and it would not void one if it were.",,,,,,,,,,,,,,,
+clemency-only-executive-power,argument,agree,,A pardon cannot be undone by anyone.,,,,,,,,,,,,,,,
+clemency-only-executive-power,argument,agree,,Impeachment would not void a pardon even if it were used to address one.,,,,,,,,,,,,,,,
 clemency-only-executive-power,argument,disagree,,"Finality is the design, not an oversight: a pardon that could be revisited would not settle anything.",,,,,,,,,,,,,,,
 pardons-granted-president-s,argument,agree,,"Presidents of both parties have pardoned relatives and close associates, including in December 2020, December 2024 and January 2025.",,,,,,,,,,,,,,,url: https://www.justice.gov/pardon/pardons-granted-president-donald-j-trump-2017-2021 | checked: 2026-11-08
 pardons-granted-president-s,argument,agree,about-93-percent-one-administration,About 93 percent of one administration's first-term clemency grants bypassed the Justice Department review process that exists to screen petitions on the merits.,,,,,,,,,,,,,,,
-pardons-granted-president-s,argument,disagree,,"A pardon of a relative may still be within the pardon power's legitimate scope, and ""private benefit"" is being inferred from the relationship rather than shown.",,,,,,,,,,,,,,,
-two-thirds-threshold-means,argument,agree,,"Two thirds of both chambers is the same bar as a veto override and a constitutional amendment proposal, and it is rarely met.",,,,,,,,,,,,,,,url: https://history.house.gov/Institution/Presidential-Vetoes/Presidential-Vetoes/ | checked: 2026-11-08
+pardons-granted-president-s,argument,disagree,,The private benefit attributed to a president's pardon of a relative is inferred from the relationship rather than shown.,,,,,,,,,,,,,,,
+two-thirds-threshold-means,argument,agree,,Two thirds of both chambers of Congress is a bar that is rarely met.,,,,,,,,,,,,,,,url: https://history.house.gov/Institution/Presidential-Vetoes/Presidential-Vetoes/ | checked: 2026-11-08
 two-thirds-threshold-means,argument,agree,,A two-thirds threshold cannot be reached on a party-line vote in any recent Congress.,,,,,,,,,,,,,,,url: https://history.house.gov/Institution/Party-Divisions/Party-Divisions/ | checked: 2026-11-08
 two-thirds-threshold-means,argument,disagree,,A threshold that can never be met is not a check; it is a symbol that would sit unused.,,,,,,,,,,,,,,,
 two-thirds-threshold-means,argument,disagree,,"A two-thirds threshold for overturning a pardon could be met against a president whose party has just lost badly, which is precisely when passions are highest.",,,,,,,,,,,,,,,
@@ -565,7 +565,7 @@ clemency-exists-correct-injustices,argument,disagree,,The pardons that prompt ca
 reversible-pardon-pardon-nobody,argument,agree,,Recipients of a reversible pardon would face an indefinite period in which their conviction could be restored.,,,,,,,,,,,,,,,
 reversible-pardon-pardon-nobody,argument,agree,,"Under a congressional override, amnesties covering thousands of people would become provisional, which defeats their purpose.",,,,,,,,,,,,,,,
 reversible-pardon-pardon-nobody,argument,disagree,,"A time limit on a congressional override, for example sixty days from the grant, removes the indefinite exposure while keeping the check.",,,,,,,,,,,,,,,
-narrower-fix-reaches-actual,argument,agree,,"Accepting payment for a pardon is already prosecutable under the federal bribery statute, and a court described such an investigation in an opinion unsealed in December 2020.",,,,,,,,,,,,,,,url: https://time.com/5916954/justice-department-white-house-pardon-bribery/ | checked: 2026-11-08
+narrower-fix-reaches-actual,argument,agree,,Accepting payment for a pardon is already prosecutable under the federal bribery statute.,,,,,,,,,,,,,,,url: https://time.com/5916954/justice-department-white-house-pardon-bribery/ | checked: 2026-11-08
 narrower-fix-reaches-actual,argument,agree,,Publishing the Pardon Attorney's file would expose the grants that bypassed review without altering the pardon power.,,,,,,,,,,,,,,,
 narrower-fix-reaches-actual,argument,disagree,,"No bribery-for-pardon prosecution has ever been brought, so ""already prosecutable"" describes a theory rather than a practice.",,,,,,,,,,,,,,,
 narrower-fix-reaches-actual,argument,disagree,,Publication of the Pardon Attorney's file exposes a grant after it is final and reverses nothing.,,,,,,,,,,,,,,,
@@ -576,13 +576,13 @@ federal-judge-unsealed-redacted,argument,agree,,The unsealed opinion on the alle
 federal-judge-unsealed-redacted,argument,disagree,,"Nobody was charged and no names emerged in the bribery-for-pardon inquiry, so the unsealed opinion establishes an investigation rather than a scheme.",,,,,,,,,,,,,,,url: https://time.com/5916954/justice-department-white-house-pardon-bribery/ | checked: 2026-11-08
 independent-boards-hold-gate,argument,agree,,The count of states with independent clemency boards comes from a comprehensive survey of every state's clemency structure.,,,,,,,,,,,,,,,url: https://ccresourcecenter.org/state-restoration-profiles/50-state-comparisoncharacteristics-of-pardon-authorities-2/ | checked: 2026-11-08
 independent-boards-hold-gate,argument,disagree,,"State constitutions are amended easily and federal practice is not, so transplanting the states' clemency board design is the hard part.",,,,,,,,,,,,,,,
-supreme-court-held-pardon,argument,agree,,Ex parte Garland is a Supreme Court holding that has stood for 160 years and was reaffirmed in Schick v. Reed (1974).,,,,,,,,,,,,,,,url: https://www.law.cornell.edu/supremecourt/text/419/256 | checked: 2026-11-08
+supreme-court-held-pardon,argument,agree,,Ex parte Garland is a Supreme Court holding that has stood for 160 years.,,,,,,,,,,,,,,,url: https://www.law.cornell.edu/supremecourt/text/419/256 | checked: 2026-11-08
 supreme-court-held-pardon,argument,disagree,,"Ex parte Garland forecloses a statute, not a constitutional amendment, and the proposal to let Congress overturn pardons does not specify which.",,,,,,,,,,,,,,,
-proposals-let-congress-nullify,argument,agree,,"The proposals to let Congress nullify pardons exist, are bipartisan, and have not advanced.",,,,,,,,,,,,,,,
+proposals-let-congress-nullify,argument,agree,,Bipartisan proposals to let Congress nullify pardons exist.,,,,,,,,,,,,,,,
 proposals-let-congress-nullify,argument,disagree,,Whether Congress will adopt a pardon override says nothing about whether an override would reduce the use of the pardon power for private gain.,,,,,,,,,,,,,,,
 decade-after-override-mechanism,argument,agree,,A president facing possible reversal of a pardon has a reason to build a record that survives review.,,,,,,,,,,,,,,,
 decade-after-override-mechanism,argument,agree,,"The number of clemency grants and the number that went through Justice Department review are both already published, so the measurement needs no new data collection.",,,,,,,,,,,,,,,
-decade-after-override-mechanism,argument,disagree,,"Rates at which clemency grants bypass Justice Department review track the individual president more than the rules, and one or two administrations is too small a sample.",,,,,,,,,,,,,,,
+decade-after-override-mechanism,argument,disagree,,Rates at which clemency grants bypass Justice Department review track the individual president more than the rules.,,,,,,,,,,,,,,,
 override-never-used-because,argument,agree,,"Veto overrides, which need the same two-thirds margin a pardon override would, succeed a few times a decade at most.",,,,,,,,,,,,,,,url: https://history.house.gov/Institution/Presidential-Vetoes/Presidential-Vetoes/ | checked: 2026-11-08
 override-never-used-because,argument,agree,,"Pardons of a president's allies are defended by that president's party, which is exactly the third needed to block a two-thirds override.",,,,,,,,,,,,,,,
 override-never-used-because,argument,disagree,,"An unused check can still deter, which is how most constitutional checks work.",,,,,,,,,,,,,,,
@@ -594,36 +594,36 @@ pardons-granted-president-s-2,argument,disagree,,"A pardon being reviewable in t
 prospect-vote-deters-grants,argument,agree,,Deterrence is how most constitutional checks operate.,,,,,,,,,,,,,,,
 prospect-vote-deters-grants,argument,disagree,,"An unusable check deters nobody, and the two-thirds threshold may make a congressional override unusable.",,,,,,,,,,,,,,,
 clemency-decisions-return-justice,argument,agree,,A record of Justice Department review is the natural defense against an override vote.,,,,,,,,,,,,,,,
-clemency-decisions-return-justice,argument,disagree,,The Justice Department's clemency review process is slow and has a five-year waiting rule that many meritorious petitioners cannot satisfy.,,,,,,,,,,,,,,,url: https://www.law.cornell.edu/cfr/text/28/1.2 | checked: 2026-11-08
+clemency-decisions-return-justice,argument,disagree,,The Justice Department's clemency review process has a five-year waiting rule that many meritorious petitioners cannot satisfy.,,,,,,,,,,,,,,,url: https://www.law.cornell.edu/cfr/text/28/1.2 | checked: 2026-11-08
 unpopular-but-just-clemency,argument,agree,mass-commutations-were-unpopular-when,Presidential mass commutations were unpopular when granted.,,,,,,,,,,,,,,,
 unpopular-but-just-clemency,argument,disagree,,A two-thirds bar cannot be met against merely unpopular clemency grants.,,,,,,,,,,,,,,,
 recipients-cannot-rely-pardon,argument,agree,,Reliance is the entire legal effect of a pardon.,,,,,,,,,,,,,,,
-recipients-cannot-rely-pardon,argument,disagree,,"A fixed override window of sixty days bounds the period in which a pardon is uncertain, and no proposal has to leave it open-ended.",,,,,,,,,,,,,,,
+recipients-cannot-rely-pardon,argument,disagree,,A fixed override window of sixty days bounds the period in which a pardon is uncertain.,,,,,,,,,,,,,,,
 every-controversial-clemency-decision,argument,agree,,"Anything that can be voted on will be, particularly in an election year.",,,,,,,,,,,,,,,
 every-controversial-clemency-decision,argument,disagree,,"An override vote that cannot reach two thirds dies quickly, and the floor time is small.",,,,,,,,,,,,,,,
 some-pardons-granted-president,argument,agree,,"Presidents of both parties have pardoned relatives, donors and co-defendants, and the grants are documented.",,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Federal_pardons_in_the_United_States | checked: 2026-11-08
 some-pardons-granted-president,argument,agree,,A federal court described an investigation into an alleged bribery-for-pardon scheme in 2020.,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Abbe_Lowell | checked: 2026-11-08
-some-pardons-granted-president,argument,disagree,,"Motive is inferred from the relationship in every cited case of a pardon for private benefit, and no pardon has ever been adjudicated as corrupt.",,,,,,,,,,,,,,,
+some-pardons-granted-president,argument,disagree,,Motive is inferred from the relationship in every cited case of a pardon for private benefit.,,,,,,,,,,,,,,,
 some-pardons-granted-president,evidence,agree,federal-judge-unsealed-redacted,,"Opinion of Chief Judge Beryl Howell, unsealed December 1, 2020",,,,,,,,,,,,,,url: https://time.com/5916954/justice-department-white-house-pardon-bribery/ | checked: 2026-11-13
 congressional-override-deter-reverse,argument,agree,,The states that gate clemency do see it exercised more procedurally.,,,,,,,,,,,,,,,
-congressional-override-deter-reverse,argument,disagree,,"Pardons of a president's allies are defended by that president's party, which holds well over a third of at least one chamber in every recent Congress.",,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Party_divisions_of_United_States_Congresses | checked: 2026-11-08
+congressional-override-deter-reverse,argument,disagree,,Pardons of a president's allies are defended by that president's party.,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Party_divisions_of_United_States_Congresses | checked: 2026-11-08
 congressional-override-deter-reverse,argument,disagree,,A check that can never be exercised deters only a president who believes it might be.,,,,,,,,,,,,,,,
-override-mechanism-can-enacted,argument,agree,,"The route to a congressional override of pardons exists: a constitutional amendment, which is what the introduced proposals are.",,,,,,,,,,,,,,,url: https://olszewski.house.gov/media/press-releases/olszewski-introduce-constitutional-amendment-rein-presidential-pardons | checked: 2026-11-08
+override-mechanism-can-enacted,argument,agree,,A route to a congressional override of pardons exists through a constitutional amendment.,,,,,,,,,,,,,,,url: https://olszewski.house.gov/media/press-releases/olszewski-introduce-constitutional-amendment-rein-presidential-pardons | checked: 2026-11-08
 override-mechanism-can-enacted,argument,agree,,Bipartisan sponsors introduced a congressional override of pardons as a constitutional amendment in December 2025.,,,,,,,,,,,,,,,url: https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hjres/BILLSTATUS-119hjres135.xml | checked: 2026-11-08
-override-mechanism-can-enacted,argument,disagree,,"No amendment has been ratified since 1992, and polling on an amendment limiting the pardon power shows 76 percent support among Democrats against 34 percent among Republicans, which is nowhere near three quarters of the states.",,,,,,,,,,,,,,,url: https://yougov.com/en-us/articles/53702-majorities-americans-say-donald-trump-gives-too-many-pardons-want-to-limit-pardon-power-december-5-8-2025-economist-yougov-poll | checked: 2026-11-08
+override-mechanism-can-enacted,argument,disagree,,"Polling on an amendment limiting the pardon power shows 76 percent support among Democrats against 34 percent among Republicans, nowhere near three quarters of the states.",,,,,,,,,,,,,,,url: https://yougov.com/en-us/articles/53702-majorities-americans-say-donald-trump-gives-too-many-pardons-want-to-limit-pardon-power-december-5-8-2025-economist-yougov-poll | checked: 2026-11-08
 override-mechanism-can-enacted,argument,disagree,,"Ex parte Garland forecloses the statutory route to a congressional override of pardons entirely, so nothing short of an amendment will do.",,,,,,,,,,,,,,,url: https://www.law.cornell.edu/supremecourt/text/71/333 | checked: 2026-11-08
 override-mechanism-can-enacted,evidence,disagree,supreme-court-held-pardon,,"Ex parte Garland, 71 U.S. 333 (1866)",,,,,,,,,,,,,,url: https://www.law.cornell.edu/supremecourt/text/71/333 | checked: 2026-11-13
 override-mechanism-can-enacted,evidence,disagree,proposals-let-congress-nullify,,"H.J.Res.135 (December 2025) and H.J.Res.13 (January 2025), House Judiciary Committee",,,,,,,,,,,,,,
 both-sides-agree-selling,argument,agree,,"Opponents of an override themselves propose prosecuting pardon bribery and publishing the review file, so checking whether a pardon was sold is common ground rather than a concession.",,,,,,,,,,,,,,,
 both-sides-agree-selling,argument,disagree,,Supporters of an override regard publication after the fact as no remedy at all.,,,,,,,,,,,,,,,
-require-pardon-attorney-s,argument,agree,,"A sixty-day window for Congress to reverse a pardon answers the objection that nobody could rely on a pardon, and publishing the Pardon Attorney's file answers the process objection without an amendment.",,,,,,,,,,,,,,,
+require-pardon-attorney-s,argument,agree,,A sixty-day window for Congress to reverse a pardon answers the objection that nobody could rely on a pardon.,,,,,,,,,,,,,,,
 require-pardon-attorney-s,argument,agree,,Splitting publication of the pardon file from the override lets the publication half proceed by statute while the amendment is debated.,,,,,,,,,,,,,,,
 require-pardon-attorney-s,argument,disagree,,"Publication of the pardon file, the half that needs no amendment, is the half that reverses nothing.",,,,,,,,,,,,,,,
 pardon-power-abolished-replaced,argument,agree,,"A clemency commission is the state model, which operates in several states today.",,,,,,,,,,,,,,,url: https://ccresourcecenter.org/state-restoration-profiles/50-state-comparisoncharacteristics-of-pardon-authorities/ | checked: 2026-11-08
 pardon-power-abolished-replaced,argument,disagree,,"Replacing the pardon power with a clemency commission removes the power entirely rather than checking it, which is a far larger change than an override.",,,,,,,,,,,,,,,
 president-barred-pardoning-relatives,argument,agree,,"Barring a president from pardoning relatives, donors and co-defendants reaches the private-gain cases directly and leaves ordinary clemency untouched.",,,,,,,,,,,,,,,
 president-barred-pardoning-relatives,argument,agree,what-one-two-introduced-amendments,"Barring a president from pardoning relatives, donors and co-defendants, with no general override, is what one of the two constitutional amendments introduced in Congress actually does.",,,,,,,,,,,,,,,
-president-barred-pardoning-relatives,argument,disagree,,"Barring a president from pardoning relatives, donors and co-defendants still requires a constitutional amendment, so it carries the same enactment problem as an override with a narrower benefit.",,,,,,,,,,,,,,,url: https://www.law.cornell.edu/supremecourt/text/71/333 | checked: 2026-11-08
+president-barred-pardoning-relatives,argument,disagree,,"Barring a president from pardoning relatives, donors and co-defendants still requires a constitutional amendment, just as a general congressional override of pardons would.",,,,,,,,,,,,,,,url: https://www.law.cornell.edu/supremecourt/text/71/333 | checked: 2026-11-08
 citizens-need-government-decisions,argument,agree,,"A government whose decisions track what enriches the decider is not a government its citizens own, whatever else it does well.",,,,,,,,,Basic need,,,,,,
 citizens-need-government-decisions,argument,agree,criminal-conflict-interest-statute-already,The criminal conflict-of-interest statute already requires of every executive branch employee below the president exactly what citizens need of all officials: decisions made on the merits rather than on what enriches the decider.,,,,,,,,,Recognized in law,,,,,,
 citizens-need-government-decisions,argument,agree,,"86 percent of registered voters backed a congressional stock trading ban, including 87 percent of Republicans and 88 percent of Democrats (Program for Public Consultation, 2023).",,,,,,,,,Widely held,,,,,,url: https://publicconsultation.org/united-states/stock-trading-by-members-of-congress/ | checked: 2026-11-08
@@ -639,7 +639,7 @@ voters-need-enough-information,argument,agree,ethics-government-act-1978-was,"Th
 voters-need-enough-information,argument,agree,,"Voters' need to judge whether an official is compromised is the shared premise of every disclosure rule in federal, state and local government.",,,,,,,,,Widely held,,,,,,
 voters-need-enough-information,argument,disagree,,"Satisfying voters' need for information fully means publishing the finances of spouses, children and business partners who hold no office.",,,,,,,,,Claim on others' property or choices,,,,,,
 voters-need-enough-information,argument,disagree,,"Officials already file annual public disclosures listing assets, income sources, liabilities and positions.",,,,,,,,,Already met,,,,,,url: https://www.law.cornell.edu/uscode/text/5/13104 | checked: 2026-11-08
-crime-victims-public-need,argument,agree,,"A sentence that can be erased for a price is not a sentence, and the people it was imposed for have no other recourse.",,,,,,,,,Basic need,,,,,,
+crime-victims-public-need,argument,agree,,A criminal sentence that can be erased for a price is not a sentence.,,,,,,,,,Basic need,,,,,,
 crime-victims-public-need,argument,agree,,The Justice Department's clemency regulations set published criteria precisely because the power is otherwise unreviewable.,,,,,,,,,Recognized in law,,,,,,
 crime-victims-public-need,argument,agree,,"58 percent of Americans say the president grants too many pardons (Economist and YouGov, December 2025).",,,,,,,,,Widely held,,,,,,url: https://yougov.com/en-us/articles/53702-majorities-americans-say-donald-trump-gives-too-many-pardons-want-to-limit-pardon-power-december-5-8-2025-economist-yougov-poll | checked: 2026-11-08
 crime-victims-public-need,argument,disagree,,Review of clemency by the legislature is a claim on a power the Constitution gives to one person alone.,,,,,,,,,Claim on others' choices,,,,,,url: https://www.law.cornell.edu/supremecourt/text/71/333 | checked: 2026-11-08
@@ -658,13 +658,13 @@ country-needs-capable-people,argument,agree,,A government drawn only from people
 country-needs-capable-people,argument,agree,,The country's need for capable people of ordinary means in office is the shared premise of every argument about who can afford to run.,,,,,,,,,Widely held,,,,,,
 country-needs-capable-people,argument,disagree,,"Congress is already much wealthier than the country, so a restriction on officials' holdings mainly inconveniences people who are not of ordinary means.",,,,,,,,,Already met,,,,,,url: https://rollcall.com/2018/02/27/wealth-of-congress-richer-than-ever-but-mostly-at-the-very-top/ | checked: 2026-11-08
 country-needs-capable-people,argument,disagree,,The argument that ethics rules keep people of ordinary means from serving is made almost entirely by incumbents who already hold the restricted assets.,,,,,,,,,Pretext for another aim,,,,,,
-president-needs-clemency-power,argument,agree,,"Article II grants the clemency power without a congressional role, and the Supreme Court has twice said Congress cannot limit it.",,,,,,,,,Recognized in law,,,,,,
-president-needs-clemency-power,argument,agree,,Mercy that requires majority approval is not mercy: the power exists for the person the majority will not forgive.,,,,,,,,,Basic need,,,,,,
+president-needs-clemency-power,argument,agree,,Article II grants the president the clemency power without a congressional role.,,,,,,,,,Recognized in law,,,,,,
+president-needs-clemency-power,argument,agree,,Mercy that requires majority approval is not mercy.,,,,,,,,,Basic need,,,,,,
 president-needs-clemency-power,argument,disagree,,"The design of the pardon power assumed a president who would answer politically for abuse, and impeachment has never once been used against a pardon.",,,,,,,,,Already met,,,,,,url: https://history.house.gov/Institution/Impeachment/Impeachment-List/ | checked: 2026-11-13
 president-needs-clemency-power,argument,disagree,,The separation-of-powers argument is pressed hardest for the pardons that benefit the president personally.,,,,,,,,,Pretext for another aim,,,,,,
-some-officeholders-want-keep,argument,agree,,Wanting to profit from one's position is common enough that every ethics statute since 1962 is written on the assumption that someone will.,,,,,,,,,Widely held,,,,,,url: https://www.govinfo.gov/content/pkg/STATUTE-76/pdf/STATUTE-76-Pg1119.pdf | checked: 2026-11-08
+some-officeholders-want-keep,argument,agree,,Wanting to profit from one's position in office is common.,,,,,,,,,Widely held,,,,,,url: https://www.govinfo.gov/content/pkg/STATUTE-76/pdf/STATUTE-76-Pg1119.pdf | checked: 2026-11-08
 some-officeholders-want-keep,argument,disagree,,The wish to profit from public office can only be satisfied by using decisions that belong to the public as private property.,,,,,,,,,Claim on others' property or choices,,,,,,
-some-officeholders-want-keep,argument,disagree,,"The paid form of profiting from public office is bribery, and the rest is what the conflict-of-interest statutes exist to prevent.",,,,,,,,,Forbidden by law,,,,,,url: https://www.govinfo.gov/content/pkg/STATUTE-76/pdf/STATUTE-76-Pg1119.pdf | checked: 2026-11-08
+some-officeholders-want-keep,argument,disagree,,The paid form of profiting from public office is bribery.,,,,,,,,,Forbidden by law,,,,,,url: https://www.govinfo.gov/content/pkg/STATUTE-76/pdf/STATUTE-76-Pg1119.pdf | checked: 2026-11-08
 some-officeholders-want-keep,argument,disagree,,"The wish to profit from public office is never stated in its own name: it travels as property rights, privacy or presidential discretion.",,,,,,,,,Pretext for another aim,,,,,,
 drives-citizens-need-government-barring-members,argument,agree,,"Support for a congressional stock ban is close to uniform across parties and ideologies, which is what an interest in clean decisions predicts and what no partisan interest predicts.",,,,,,,,,Predicts who holds the position,,,,,,url: https://publicconsultation.org/united-states/stock-trading-by-members-of-congress/ | checked: 2026-11-13
 drives-citizens-need-government-barring-members,argument,agree,,"Conflict of interest is the reason supporters of a congressional stock ban give first, before any claim about returns.",,,,,,,,,Named first by holders,,,,,,
@@ -675,12 +675,12 @@ drives-investors-need-markets-barring-members,argument,disagree,interest-cited-b
 drives-voters-need-enough-barring-members,argument,agree,,The demand that officials be checkable is the framing of nearly every editorial supporting a congressional stock ban.,,,,,,,,,Named first by holders,,,,,,
 drives-voters-need-enough-barring-members,argument,disagree,,Voters' demand to be able to check officials may be a restatement of general distrust rather than an independent driver of support for a stock ban.,,,,,,,,,Tracks a different variable,,,,,,
 drives-officials-need-rules-barring-members,argument,agree,,The officials who support a stock ban most often are the ones who describe the current reporting regime as a trap.,,,,,,,,,Predicts who holds the position,,,,,,
-drives-officials-need-rules-barring-members,argument,disagree,,Most supporters of a congressional stock ban are not officials and have no interest in how easy the rule is to follow.,,,,,,,,,Minority of holders,,,,,,
+drives-officials-need-rules-barring-members,argument,disagree,,Most supporters of a congressional stock ban have no interest in how easy the ban is to follow.,,,,,,,,,Minority of holders,,,,,,
 drives-officials-families-need-barring-members,argument,agree,,The property-rights framing is the first response opponents of a congressional stock ban give.,,,,,,,,,Named first by holders,,,,,,
 drives-officials-families-need-barring-members,argument,agree,opposition-strongest-among-members-most,Opposition to a congressional stock ban is strongest among the members of Congress with the most active portfolios.,,,,,,,,,Tracks intensity,,,,,,
 drives-officials-families-need-barring-members,argument,disagree,,"Members who invoke property rights against a stock ban accept restrictions on gifts, outside income and travel without invoking property rights, which suggests the principle is selected for the case of stock ownership.",,,,,,,,,After-the-fact rationalization,,,,,,url: https://ethics.house.gov/gifts/ | checked: 2026-11-13
-drives-country-needs-capable-barring-members,argument,agree,,"The recruitment argument is the second thing opponents of a congressional stock ban say, and it is made by both parties.",,,,,,,,,Named first by holders,,,,,,
-drives-country-needs-capable-barring-members,argument,disagree,,"No member has left office over a proposed stock ban, and the claim that a ban deters candidates has no evidence behind it.",,,,,,,,,Decorative,,,,,,
+drives-country-needs-capable-barring-members,argument,agree,,The recruitment argument is the second thing opponents of a congressional stock ban say.,,,,,,,,,Named first by holders,,,,,,
+drives-country-needs-capable-barring-members,argument,disagree,,No member of Congress has left office over a proposed stock ban.,,,,,,,,,Decorative,,,,,,
 drives-country-needs-capable-barring-members,argument,disagree,,"The claim that a stock ban keeps people of ordinary means from serving is argued mostly by members who are themselves wealthy, for the benefit of hypothetical members who are not.",,,,,,,,,Minority of holders,,,,,,
 drives-some-officeholders-want-barring-members,argument,agree,,The intensity of opposition to a congressional stock ban tracks portfolio activity more closely than any stated principle.,,,,,,,,,Predicts who holds the position,,,,,,
 drives-some-officeholders-want-barring-members,argument,agree,members-who-trade-most-members,The members of Congress who trade stocks most are the members who object most to a stock ban.,,,,,,,,,Tracks intensity,,,,,,
@@ -696,7 +696,7 @@ argu-members-regularly-trade-barring-members,argument,agree,,"The trading in com
 argu-members-regularly-trade-barring-members,argument,disagree,,"Owning stock in a regulated industry and being influenced by it are different claims, and only the first is established.",,,,,,,,,Missing step,,,,,,
 argu-disclosure-has-failed-barring-members,argument,agree,,"If the alternative to a stock ban is disclosure, then disclosure failing is what makes the ban the remaining option.",,,,,,,,,Necessity,,,,,,
 argu-disclosure-has-failed-barring-members,argument,agree,,The argument that disclosure has failed runs through the comparison a stock ban proposal implies: ban versus the status quo.,,,,,,,,,Mechanism,,,,,,
-argu-disclosure-has-failed-barring-members,argument,disagree,,"The failure of disclosure does not establish that a ban succeeds; both could fail for the same reason, which is that Congress does not enforce rules against itself.",,,,,,,,,Missing step,,,,,,
+argu-disclosure-has-failed-barring-members,argument,disagree,,The failure of disclosure as a check on congressional stock trading does not establish that a stock ban would succeed.,,,,,,,,,Missing step,,,,,,
 argu-holdings-ban-removes-barring-members,argument,agree,,Changing what has to be proven is the operative difference between a stock ownership ban and every other remedy on offer.,,,,,,,,,Mechanism,,,,,,
 argu-holdings-ban-removes-barring-members,argument,disagree,,"A rule that is easier to enforce still has to be enforced, and the argument for a holdings ban assumes the enforcement follows.",,,,,,,,,Missing step,,,,,,
 argu-federal-reserve-barred-barring-members,argument,agree,fed-rule-same-restriction-same,"The Fed rule against policymakers holding individual stocks is the same restriction on the same kind of asset as the proposed ban for Congress and the president, adopted for the same stated reason.",,,,,,,,,Scope fit,,,,,,
@@ -720,16 +720,16 @@ argu-congress-will-enforce-barring-members,argument,disagree,,"A holdings rule i
 evid-senators-stock-purchases-barring-members,argument,agree,,Abnormal returns on officials' trades are the trading advantage that a stock ban is said to remove.,,,,,,,,,Mechanism,,,,,,
 evid-senators-stock-purchases-barring-members,argument,disagree,,"The 1993 to 1998 study period ends fourteen years before the STOCK Act and twenty-eight years before the proposed stock ban, so the regime it measures no longer exists.",,,,,,,,,Scope mismatch,,,,,,url: https://www.govinfo.gov/app/details/PLAW-112publ105 | checked: 2026-11-13
 evid-senators-stock-purchases-barring-members,argument,disagree,,"Returns show trading advantage, not voting conflict, which is the other half of the case for a stock ban.",,,,,,,,,Missing step,,,,,,
-evid-trades-placed-before-barring-members,argument,agree,,"The 2014 to 2021 study covers the post-STOCK Act period, and it measures trades around the events officials control.",,,,,,,,,Scope fit,,,,,,url: https://api.crossref.org/works/10.1007/s10551-025-06108-4 | checked: 2026-11-13
+evid-trades-placed-before-barring-members,argument,agree,,The 2014 to 2021 study covers the post-STOCK Act period.,,,,,,,,,Scope fit,,,,,,url: https://api.crossref.org/works/10.1007/s10551-025-06108-4 | checked: 2026-11-13
 evid-trades-placed-before-barring-members,argument,agree,,Returns conditional on legislative events are the cleanest observable form of the conflict.,,,,,,,,,Mechanism,,,,,,
 evid-trades-placed-before-barring-members,argument,disagree,,A single unreplicated study conditioned on chosen events is weak support for a general claim.,,,,,,,,,Missing step,,,,,,url: https://api.crossref.org/works/10.1007/s10551-025-06108-4 | checked: 2026-11-14
 evid-78-members-117th-barring-members,argument,agree,,Widespread non-compliance with the STOCK Act's reporting rule is what makes the case for replacing it.,,,,,,,,,Mechanism,,,,,,url: https://ca.news.yahoo.com/77-members-117th-congress-violated-111400969.html | checked: 2026-11-13
 evid-78-members-117th-barring-members,argument,disagree,,Late filing is a paperwork failure and says nothing about whether any trade was improper.,,,,,,,,,True but irrelevant,,,,,,
 evid-78-members-117th-barring-members,argument,disagree,,"The count of 78 late filers supports ""the current rule is unenforced,"" which is a different claim from ""a ban would reduce conflicts.""",,,,,,,,,Wrong parent,,,,,,
-evid-131-federal-judges-barring-members,argument,agree,disclosure-only-regime-failing-nearby,"A disclosure-only regime failing in a nearby institution is evidence about disclosure regimes generally, and barring members of Congress and the president from owning individual stocks is a proposal to replace one.",,,,,,,,,Monotonicity,,,,,,
+evid-131-federal-judges-barring-members,argument,agree,disclosure-only-regime-failing-nearby,"A disclosure-only regime failing in a nearby institution is evidence about disclosure regimes generally, and barring members of Congress and the president from owning individual stocks is a proposal to replace one.",,argu-disclosure-only-regime-evid-131,,,,,,,Monotonicity,,,,,,
 evid-131-federal-judges-barring-members,argument,disagree,,"Judges are bound by a recusal statute Congress is not, so the comparison is to a stricter regime that still failed, or to a different one entirely.",,,,,,,,,Scope mismatch,,,,,,url: https://www.law.cornell.edu/uscode/text/28/455 | checked: 2026-11-13
 evid-federal-reserve-officials-barring-members,argument,agree,shows-exact-rule-belief-proposes,"The Federal Reserve's 2022 holdings rule shows the exact rule proposed for members of Congress and the president, a ban on owning or trading individual stocks, operating in a federal institution.",,,,,,,,,Mechanism,,,,,,
-evid-federal-reserve-officials-barring-members,argument,disagree,,"The Federal Reserve's 2022 rule establishes that a ban on holding individual stocks can exist, not that it reduces conflicts, and four years is short.",,,,,,,,,Missing step,,,,,,url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20220218a.htm | checked: 2026-11-13
+evid-federal-reserve-officials-barring-members,argument,disagree,,"The Federal Reserve's 2022 rule establishes that a ban on holding individual stocks can exist, not that it reduces conflicts.",,,,,,,,,Missing step,,,,,,url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20220218a.htm | checked: 2026-11-13
 evid-congressional-portfolios-underperformed-barring-members,argument,agree,,"If congressional portfolios underperformed in 2004 to 2008, the trading-advantage mechanism is absent for that period.",,,,,,,,,Necessity,,,,,,
 evid-congressional-portfolios-underperformed-barring-members,argument,disagree,,"Portfolio underperformance bears on trading advantage, not on whether holdings bias votes.",,,,,,,,,Wrong parent,,,,,,
 evid-congressional-portfolios-underperformed-barring-members,argument,disagree,,Portfolio averages cannot detect the small number of well-timed trades that the case for a stock ban is about.,,,,,,,,,Missing step,,,,,,
@@ -753,7 +753,7 @@ pred-post-reform-studies-barring-members,argument,agree,,Continued findings of n
 pred-post-reform-studies-barring-members,argument,disagree,,"A finding of no abnormal returns reaches the trading branch only, and the voting branch of the case for a stock ban would stand untouched.",,,,,,,,,Wrong parent,,,,,,
 argu-formal-appointment-what-barring-president,argument,agree,,"If formal appointment is what triggers disclosure and conflict rules, removing the appointment removes them, which is the reverse of what a bar on relatives in official roles is supposed to achieve.",,,,,,,,,Mechanism,,,,,,
 argu-formal-appointment-what-barring-president,argument,agree,,The point that appointment is what triggers the ethics rules attacks the load-bearing causal component of the case for barring relatives rather than the premise.,,,,,,,,,Necessity,,,,,,
-argu-formal-appointment-what-barring-president,argument,disagree,,The objection that a bar pushes influence outside the ethics rules assumes the bar is written around job titles; a rule reaching anyone performing an official function does not have that consequence.,,,,,,,,,Missing step,,,,,,
+argu-formal-appointment-what-barring-president,argument,disagree,,The objection that a bar on relatives holding official roles pushes influence outside the ethics rules assumes the bar is written around job titles.,,,,,,,,,Missing step,,,,,,
 argu-problem-people-actually-barring-president,argument,agree,,"The point about relatives' private business identifies what a bar on official functions does not reach, which bears on how much of the problem the bar solves.",,,,,,,,,Scope fit,,,,,,
 argu-problem-people-actually-barring-president,argument,disagree,,"The point about relatives' private business argues that a bar on official functions is incomplete, not that it fails; those are different conclusions.",,,,,,,,,Wrong parent,,,,,,
 argu-problem-people-actually-barring-president,argument,disagree,,Family business dealings are governed by other rules entirely and would be unaffected by a bar on relatives holding official government functions.,,,,,,,,,True but irrelevant,,,,,,
@@ -765,13 +765,13 @@ argu-route-constitutionally-narrow-requiring-president,argument,disagree,,"The C
 argu-route-constitutionally-narrow-requiring-president,argument,disagree,,"The constitutional narrowness of the route bears on how a tax return requirement must be drafted, not on whether publication would reduce private gain.",,,,,,,,,Wrong parent,,,,,,
 argu-article-ii-grants-letting-congress,argument,agree,,"If a congressional override of pardons cannot be created, the claim that it would reduce private-gain pardons cannot be true of any actual arrangement.",,,,,,,,,Necessity,,,,,,
 argu-article-ii-grants-letting-congress,argument,agree,,The Article II argument identifies the specific legal barrier to a congressional override and the cases that impose it.,,,,,,,,,Mechanism,,,,,,
-argu-article-ii-grants-letting-congress,argument,disagree,,"The proposal to let Congress overturn pardons does not specify a statute, and the constitutional amendment route is unaffected by Garland and Schick.",,,,,,,,,Scope mismatch,,,,,,url: https://www.law.cornell.edu/supremecourt/text/419/256 | checked: 2026-11-08
+argu-article-ii-grants-letting-congress,argument,disagree,,The proposal to let Congress overturn pardons does not specify a statute.,,,,,,,,,Scope mismatch,,,,,,url: https://www.law.cornell.edu/supremecourt/text/419/256 | checked: 2026-11-08
 evid-proposals-let-congress-letting-congress,argument,agree,,Whether Congress will act bears on whether a congressional override of pardons will ever exist.,,,,,,,,,Scope fit,,,,,,
 evid-proposals-let-congress-letting-congress,argument,disagree,,"The claim is that a congressional override would reduce private gain, not that it will be adopted; adoption is a separate question with a separate page.",,,,,,,,,Wrong parent,,,,,,
 evid-proposals-let-congress-letting-congress,argument,disagree,,A proposal stalling in committee says nothing about what it would do if enacted.,,,,,,,,,True but irrelevant,,,,,,
-argu-most-states-already-letting-congress,argument,agree,,"More than a dozen working state clemency systems is stronger evidence than one, and they vary in design.",,,,,,,,,Monotonicity,,,,,,url: https://ccresourcecenter.org/state-restoration-profiles/50-state-comparisoncharacteristics-of-pardon-authorities-2/ | checked: 2026-11-08
+argu-most-states-already-letting-congress,argument,agree,,More than a dozen working state clemency systems are stronger evidence than one.,,,,,,,,,Monotonicity,,,,,,url: https://ccresourcecenter.org/state-restoration-profiles/50-state-comparisoncharacteristics-of-pardon-authorities-2/ | checked: 2026-11-08
 argu-most-states-already-letting-congress,argument,agree,,State clemency boards show that clemency with a structural check still functions.,,,,,,,,,Mechanism,,,,,,
-argu-most-states-already-letting-congress,argument,disagree,every-state-example-prior-check,"Every state example of a check on clemency is a prior check by an appointed board, not a subsequent veto by an elected legislature, and the incentives differ.",,,,,,,,,Scope mismatch,,,,,,
+argu-most-states-already-letting-congress,argument,disagree,every-state-example-prior-check,"Every state example of a check on clemency is a prior check by an appointed board, not a subsequent veto by an elected legislature, and the incentives differ.",,argu-every-state-example-argu-most,,,,,,,Scope mismatch,,,,,,
 argu-most-states-already-letting-congress,argument,disagree,,"State constitutions are amended by ordinary process; the federal one is not, so transplanting the states' clemency design is the hard part.",,,,,,,,,Missing step,,,,,,
 inte-78-members-117th-investors-need,argument,agree,,"Late filings are failures of the disclosure regime that exists to protect market integrity, so the two are about the same system.",,,,,,,,,Scope fit,,,,,,url: https://www.govinfo.gov/content/pkg/PLAW-112publ105/html/PLAW-112publ105.htm | checked: 2026-11-13
 inte-78-members-117th-investors-need,argument,disagree,,"A missed deadline tells an investor nothing about whether anyone traded on nonpublic information, which is what investors' interest in clean markets is about.",,,,,,,,,Missing step,,,,,,
@@ -844,9 +844,9 @@ imp-reversible-pardon-pardon-letting-congress,interest_listing,,president-needs-
 imp-narrower-fix-reaches-letting-congress,interest_listing,,crime-victims-public-need,,,,,,,,,,,,,,,,
 uniq-federal-reserve-officials-federal-reserve,argument,agree,,The finding on the Federal Reserve's rule carries the rule text and effective dates; the argument from the Fed's experience carries the institutional outcome.,,,,,,,,,Different evidence,,,,,,
 uniq-federal-reserve-officials-federal-reserve,argument,agree,,"The Federal Reserve's rule could exist exactly as described and the Fed could still have lost staff, which would refute the argument that the Fed kept functioning and not the finding that the rule exists.",,,,,,,,,Independent failure,,,,,,
-uniq-federal-reserve-officials-federal-reserve,argument,disagree,,"The finding and the argument about the Federal Reserve's stock rule both rest on the same event, and a reader who accepts one has already accepted most of the other.",,,,,,,,,Shared premise,,,,,,
-uniq-federal-reserve-officials-federal-reserve,argument,disagree,,The argument states that the Fed adopted the rule and kept functioning; the finding states that the Fed adopted the rule. The second sentence is contained in the first.,,,,,,,,,Paraphrase,,,,,,url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20220218a.htm | checked: 2026-11-13
-uniq-congress-will-enforce-ban-official,argument,agree,,One objection to a stock ban says the conflict moves to uncovered vehicles; the other says the rule is never enforced. Both can be false independently.,,,,,,,,,Different conclusion,,,,,,
+uniq-federal-reserve-officials-federal-reserve,argument,disagree,,A reader who accepts either the finding or the argument about the Federal Reserve's stock rule has already accepted most of the other.,,,,,,,,,Shared premise,,,,,,
+uniq-federal-reserve-officials-federal-reserve,argument,disagree,,The finding that the Federal Reserve adopted its stock rule is contained in the argument that the Fed adopted the rule and kept functioning.,,,,,,,,,Paraphrase,,,,,,url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20220218a.htm | checked: 2026-11-13
+uniq-congress-will-enforce-ban-official,argument,agree,,The objection that a stock ban moves the conflict to uncovered vehicles and the objection that the ban is never enforced can each be false independently.,,,,,,,,,Different conclusion,,,,,,
 uniq-congress-will-enforce-ban-official,argument,agree,,Substitution is settled by looking at where assets go; non-enforcement is settled by looking at what the ethics committees do.,,,,,,,,,Different evidence,,,,,,
 uniq-congress-will-enforce-ban-official,argument,agree,,"A perfectly enforced rule could still be evaded by substitution, and an unenforced rule could have no substitution to worry about.",,,,,,,,,Independent failure,,,,,,
 uniq-congress-will-enforce-ban-official,argument,disagree,,The substitution and non-enforcement objections to a stock ban both assume officials want to keep the benefit and will find a way.,,,,,,,,,Shared premise,,,,,,
@@ -855,7 +855,7 @@ equiv-barring-members-congress-members-congress,argument,disagree,,"A stock ban 
 equiv-barring-members-congress-members-congress,argument,disagree,,The candidate-pool objection is weak against a stock ban and strong against a ban on every asset except Treasuries and diversified funds.,,,,,,,,,Different magnitude,,,,,,
 equiv-barring-members-congress-members-congress-2,argument,agree,,A stock ban and a qualified blind trust both remove the official's ability to act on a holding while in office.,,,,,,,,,Same truth conditions,,,,,,
 equiv-barring-members-congress-members-congress-2,argument,agree,,Evidence about whether conflicts persist would bear on a stock ban and a blind trust requirement identically.,,,,,,,,,Same evidence settles both,,,,,,
-equiv-barring-members-congress-members-congress-2,argument,disagree,,"A blind trust leaves the asset in place and removes control; a ban removes the asset. The Congressional Research Service notes a trust is not blind at inception, which is a difference in effect rather than in wording.",,,,,,,,,Different mechanism,,,,,,url: https://stuff.mit.edu/afs/sipb.mit.edu/contrib/wikileaks-crs/wikileaks-crs-reports/RS21656.pdf | checked: 2026-11-14
+equiv-barring-members-congress-members-congress-2,argument,disagree,,"A blind trust leaves an asset in place and removes control of it, while a stock ban removes the asset.",,,,,,,,,Different mechanism,,,,,,url: https://stuff.mit.edu/afs/sipb.mit.edu/contrib/wikileaks-crs/wikileaks-crs-reports/RS21656.pdf | checked: 2026-11-14
 equiv-letting-congress-overturn-president-barred,argument,agree,,A congressional override and a bar on pardoning relatives both turn on whether grants to the president's circle are the problem worth solving.,,,,,,,,,Same evidence settles both,,,,,,
 equiv-letting-congress-overturn-president-barred,argument,disagree,,A categorical bar on pardoning relatives reaches a defined class before the fact; an override reaches any grant after it.,,,,,,,,,Different scope,,,,,,
 equiv-letting-congress-overturn-president-barred,argument,disagree,,An override would cover the relative cases; a bar on relatives would not cover a pardon sold to a stranger.,,,,,,,,,One-way implication,,,,,,
@@ -866,7 +866,7 @@ ziobrowski-cheng-boyd-ziobrowski,argument,disagree,,Disclosure ranges rather tha
 ziobrowski-cheng-boyd-ziobrowski,impact,agree,,Ziobrowski and coauthors' 2004 Senate study is the citation behind nearly every subsequent claim about congressional trading.,,,,,,,,,Widely cited,,,,,,
 ziobrowski-cheng-boyd-ziobrowski,impact,agree,,Ziobrowski and coauthors' 2004 Senate study was cited repeatedly in the debate that produced the STOCK Act.,,,,,,,,,Shaped policy,,,,,,
 ziobrowski-cheng-boyd-ziobrowski,impact,disagree,,The readership of Ziobrowski and coauthors' 2004 Senate study is finance academics and advocates who had already reached the conclusion.,,,,,,,,,Preaching to the converted,,,,,,
-insider-conflicted-congress-2021,argument,agree,,"Insider's Conflicted Congress was compiled from the periodic transaction reports themselves, which the series published.",,,,,,,,,Primary sources,,,,,,
+insider-conflicted-congress-2021,argument,agree,,Insider's Conflicted Congress was compiled from the periodic transaction reports themselves.,,,,,,,,,Primary sources,,,,,,
 insider-conflicted-congress-2021,argument,agree,,"The Conflicted Congress database was searchable and the methodology was stated, which is why other outlets could check it.",,,,,,,,,Well made,,,,,,url: https://www.yahoo.com/news/conflicted-congress-key-findings-insiders-132138913.html | checked: 2026-11-14
 insider-conflicted-congress-2021,argument,disagree,,"Insider's Conflicted Congress counts filing failures without distinguishing a clerical late filing from a concealed trade, and the headline number is used for both.",,,,,,,,,One-sided,,,,,,url: https://ca.news.yahoo.com/77-members-117th-congress-violated-111400969.html | checked: 2026-11-14
 insider-conflicted-congress-2021,argument,disagree,,"The framing of Conflicted Congress invites the inference that 78 members traded improperly, which the data do not support.",,,,,,,,,Weak reasoning,,,,,,url: https://ca.news.yahoo.com/77-members-117th-congress-violated-111400969.html | checked: 2026-11-14
@@ -875,7 +875,7 @@ insider-conflicted-congress-2021,impact,agree,,The stock ban bills introduced in
 insider-conflicted-congress-2021,impact,disagree,,No academic work builds on Insider's Conflicted Congress; it is a compilation rather than a study.,,,,,,,,,Rarely cited,,,,,,
 eggers-hainmueller-capitol-losses,argument,agree,better-matched-benchmarks-larger-sample,"Eggers and Hainmueller's Capitol Losses uses better matched benchmarks and a larger sample than the study it responds to, and it reexamines the earlier period as well.",,,,,,,,,Well reasoned,,,,,,
 eggers-hainmueller-capitol-losses,argument,agree,same-filings-independently-coded,"Eggers and Hainmueller's Capitol Losses works from the same filings as the earlier study of senators' stock returns, independently coded.",,,,,,,,,Primary sources,,,,,,
-eggers-hainmueller-capitol-losses,argument,disagree,,"Portfolio averages cannot detect the small number of well-timed trades that the conflict claim is actually about, and Capitol Losses does not engage that objection at length.",,,,,,,,,One-sided,,,,,,url: https://andy.egge.rs/papers/EggMueller_capitol_losses_jop_2013.pdf | checked: 2026-11-13
+eggers-hainmueller-capitol-losses,argument,disagree,,Portfolio averages cannot detect the small number of well-timed trades that the congressional conflict-of-interest claim is actually about.,,,,,,,,,One-sided,,,,,,url: https://andy.egge.rs/papers/EggMueller_capitol_losses_jop_2013.pdf | checked: 2026-11-13
 eggers-hainmueller-capitol-losses,impact,agree,,Capitol Losses is the standard citation for the skeptical position on congressional trading and appears in every serious review of the question.,,,,,,,,,Widely cited,,,,,,
 eggers-hainmueller-capitol-losses,impact,disagree,,The reach of Capitol Losses outside political science is small compared with the study it corrects.,,,,,,,,,Small audience,,,,,,
 medi-ziobrowski-cheng-boyd-barring-members,argument,agree,,"Ziobrowski and coauthors' 2004 Senate study is about the same officials, the same holdings and the same question a congressional stock ban raises.",,,,,,,,,Mechanism,,,,,,url: https://www.cambridge.org/core/product/identifier/S0022109000003161/type/journal_article | checked: 2026-11-13
@@ -941,42 +941,42 @@ public-office-private-gain,rung,disagree,route-constitutionally-narrow-disclosur
 public-office-private-gain,rung,agree,published-return-can-checked,,,,,,,,,,,C.4,,,,,
 public-office-private-gain,rung,disagree,sophisticated-wealth-sits-pass,,,,,,,,,,,C.4,,,,,
 public-office-private-gain,rung,disagree,publication-exposes-spouses-children,,,,,,,,,,,C.5,,,,,
-large-companies-required-law,argument,agree,workers-bear-costs-bad,,,,,,,,,,,,,,,,
-large-companies-required-law,argument,agree,workers-know-how-company,,,,,,,,,,,,,,,,
+large-companies-required-law,argument,agree,workers-bear-costs-bad,,,argu-workers-bear-costs-large-companies,,,,,,,,,,,,,
+large-companies-required-law,argument,agree,workers-know-how-company,,,argu-workers-know-how-large-companies,,,,,,,,,,,,,
 large-companies-required-law,argument,agree,board-answers-only-shareholders,,,,,,,,,,,,,,,,
-large-companies-required-law,argument,disagree,owners-put-money-risk,,,,,,,,,,,,,,,,
+large-companies-required-law,argument,disagree,owners-put-money-risk,,,argu-owners-put-money-large-companies,,,,,,,,,,,,,
 large-companies-required-law,argument,disagree,worker-directors-face-conflict,,,,,,,,,,,,,,,,
-large-companies-required-law,argument,disagree,boards-two-sets-loyalties,,,,,,,,,,,,,,,,
-company-generally-serves-public,argument,agree,profit-signal-company-making,,,,,,,,,,,,,,,,
+large-companies-required-law,argument,disagree,boards-two-sets-loyalties,,,argu-boards-two-sets-large-companies,,,,,,,,,,,,,
+company-generally-serves-public,argument,agree,profit-signal-company-making,,,argu-profit-signal-company-company-generally,,,,,,,,,,,,,
 company-generally-serves-public,argument,agree,managers-who-told-serve,,,,,,,,,,,,,,,,
 company-generally-serves-public,argument,agree,broad-social-problems-job,,,,,,,,,,,,,,,,
-company-generally-serves-public,argument,disagree,many-company-s-costs,,,,,,,,,,,,,,,,
-company-generally-serves-public,argument,disagree,law-always-lags-behind,,,,,,,,,,,,,,,,
-company-generally-serves-public,argument,disagree,companies-treat-workers-suppliers,,,,,,,,,,,,,,,,
-streaming-services-generally-pay,argument,agree,single-play-earns-almost,,,,,,,,,,,,,,,,url: https://www.gov.uk/government/news/music-streaming-report-published | checked: 2026-11-08
+company-generally-serves-public,argument,disagree,many-company-s-costs,,,argu-many-company-s-company-generally,,,,,,,,,,,,,
+company-generally-serves-public,argument,disagree,law-always-lags-behind,,,argu-law-always-lags-company-generally,,,,,,,,,,,,,
+company-generally-serves-public,argument,disagree,companies-treat-workers-suppliers,,,argu-companies-treat-workers-company-generally,,,,,,,,,,,,,
+streaming-services-generally-pay,argument,agree,single-play-earns-almost,,,argu-single-play-earns-streaming-services,,,,,,,,,,,,,url: https://www.gov.uk/government/news/music-streaming-report-published | checked: 2026-11-08
 streaming-services-generally-pay,argument,agree,money-split-so-most,,,,,,,,,,,,,,,,url: https://www.gov.uk/government/news/music-streaming-report-published | checked: 2026-11-08
 streaming-services-generally-pay,argument,agree,musicians-now-depend-touring,,,,,,,,,,,,,,,,
 streaming-services-generally-pay,argument,disagree,streaming-brought-paying-listeners,,,,,,,,,,,,,,,,url: https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/ | checked: 2026-11-13
-streaming-services-generally-pay,argument,disagree,before-streaming-most-musicians,,,,,,,,,,,,,,,,
-streaming-services-generally-pay,argument,disagree,low-per-play-rates,,,,,,,,,,,,,,,,
-streaming-has-clearly-done,argument,agree,any-musician-can-upload,,,,,,,,,,,,,,,,
-streaming-has-clearly-done,argument,agree,listeners-discover-artists-other,,,,,,,,,,,,,,,,
+streaming-services-generally-pay,argument,disagree,before-streaming-most-musicians,,,argu-before-streaming-most-streaming-services,,,,,,,,,,,,,
+streaming-services-generally-pay,argument,disagree,low-per-play-rates,,,argu-low-per-play-streaming-services,,,,,,,,,,,,,
+streaming-has-clearly-done,argument,agree,any-musician-can-upload,,,argu-any-musician-can-streaming-has,,,,,,,,,,,,,
+streaming-has-clearly-done,argument,agree,listeners-discover-artists-other,,,argu-listeners-discover-artists-streaming-has,,,,,,,,,,,,,
 streaming-has-clearly-done,argument,agree,artists-keep-rights-own,,,,,,,,,,,,,,,,url: https://loudandclear.byspotify.com/takeaways/ | checked: 2026-11-08
-streaming-has-clearly-done,argument,disagree,when-everyone-can-publish,,,,,,,,,,,,,,,,
-streaming-has-clearly-done,argument,disagree,playlists-chosen-platform-staff,,,,,,,,,,,,,,,,
-streaming-has-clearly-done,argument,disagree,making-music-available-almost,,,,,,,,,,,,,,,,
-comedians-generally-able-joke,argument,agree,comedy-works-saying-what,,,,,,,,,,,,,,,,
-comedians-generally-able-joke,argument,agree,audiences-already-control-comedy,,,,,,,,,,,,,,,,
-comedians-generally-able-joke,argument,agree,when-comedians-punished-offense,,,,,,,,,,,,,,,,
+streaming-has-clearly-done,argument,disagree,when-everyone-can-publish,,,argu-when-everyone-can-streaming-has,,,,,,,,,,,,,
+streaming-has-clearly-done,argument,disagree,playlists-chosen-platform-staff,,,argu-playlists-chosen-platform-streaming-has,,,,,,,,,,,,,
+streaming-has-clearly-done,argument,disagree,making-music-available-almost,,,argu-making-music-available-streaming-has,,,,,,,,,,,,,
+comedians-generally-able-joke,argument,agree,comedy-works-saying-what,,,argu-comedy-works-saying-comedians-generally,,,,,,,,,,,,,
+comedians-generally-able-joke,argument,agree,audiences-already-control-comedy,,,argu-audiences-already-control-comedians-generally,,,,,,,,,,,,,
+comedians-generally-able-joke,argument,agree,when-comedians-punished-offense,,,argu-when-comedians-punished-comedians-generally,,,,,,,,,,,,,
 comedians-generally-able-joke,argument,disagree,losing-booking-censorship-venues,,,,,,,,,,,,,,,,
-comedians-generally-able-joke,argument,disagree,joke-spreads-contempt-group,,,,,,,,,,,,,,,,
+comedians-generally-able-joke,argument,disagree,joke-spreads-contempt-group,,,argu-joke-spreads-contempt-comedians-generally,,,,,,,,,,,,,
 comedians-generally-able-joke,argument,disagree,great-comedians-have-always,,,,,,,,,,,,,,,,
-jokes-mock-people-race,argument,agree,laughter-makes-contempt-feel,,,,,,,,,,,,,,,,
+jokes-mock-people-race,argument,agree,laughter-makes-contempt-feel,,,argu-laughter-makes-contempt-jokes-mock,,,,,,,,,,,,,
 jokes-mock-people-race,argument,agree,people-mocked-group-hear,,,,,,,,,,,,,,,,
-jokes-mock-people-race,argument,agree,pushback-itself-free-speech,,,,,,,,,,,,,,,,
+jokes-mock-people-race,argument,agree,pushback-itself-free-speech,,,argu-pushback-itself-free-jokes-mock,,,,,,,,,,,,,
 jokes-mock-people-race,argument,disagree,most-jokes-about-groups,,,,,,,,,,,,,,,,
-jokes-mock-people-race,argument,disagree,comedians-within-group-often,,,,,,,,,,,,,,,,
-jokes-mock-people-race,argument,disagree,organized-pushback-rarely-stays,,,,,,,,,,,,,,,,
+jokes-mock-people-race,argument,disagree,comedians-within-group-often,,,argu-comedians-within-group-jokes-mock,,,,,,,,,,,,,
+jokes-mock-people-race,argument,disagree,organized-pushback-rarely-stays,,,argu-organized-pushback-rarely-jokes-mock,,,,,,,,,,,,,
 traditional-publishers-still-generally,argument,agree,publisher-s-editors-designers,,,,,,,,,,,,,,,,
 traditional-publishers-still-generally,argument,agree,publishers-pay-authors-advance,,,,,,,,,,,,,,,,
 traditional-publishers-still-generally,argument,agree,when-publisher-has-invest,,,,,,,,,,,,,,,,
@@ -1014,52 +1014,52 @@ governments-generally-set-maximum,argument,disagree,companies-invest-research-be
 governments-generally-set-maximum,argument,disagree,cap-set-officials-will,,,,,,,,,,,,,,,,
 governments-generally-set-maximum,argument,disagree,prices-already-bargained-down,,,,,,,,,,,,,,,,url: https://www.cms.gov/inflation-reduction-act-and-medicare/medicare-drug-price-negotiation | checked: 2026-11-08
 california-generally-override-local,argument,agree,local-governments-have-blocked,,,,,,,,,,,,,,,,url: https://lao.ca.gov/reports/2015/finance/housing-costs/housing-costs.aspx | checked: 2026-11-08
-california-generally-override-local,argument,agree,teachers-nurses-service-workers,,,,,,,,,,,,,,,,url: https://lao.ca.gov/reports/2015/finance/housing-costs/housing-costs.aspx | checked: 2026-11-08
-california-generally-override-local,argument,agree,people-businesses-leaving-state,,,,,,,,,,,,,,,,
+california-generally-override-local,argument,agree,teachers-nurses-service-workers,,,argu-teachers-nurses-service-california-generally,,,,,,,,,,,,,url: https://lao.ca.gov/reports/2015/finance/housing-costs/housing-costs.aspx | checked: 2026-11-08
+california-generally-override-local,argument,agree,people-businesses-leaving-state,,,argu-people-businesses-leaving-california-generally,,,,,,,,,,,,,
 california-generally-override-local,argument,disagree,local-communities-understand-own,,,,,,,,,,,,,,,,
 california-generally-override-local,argument,disagree,state-mandates-have-mostly,,,,,,,,,,,,,,,,
-california-generally-override-local,argument,disagree,market-rate-construction-alone,,,,,,,,,,,,,,,,
-texas-connect-its-separate,argument,agree,when-extreme-weather-hits,,,,,,,,,,,,,,,,
-texas-connect-its-separate,argument,agree,texas-produces-more-wind,,,,,,,,,,,,,,,,url: https://www.eia.gov/todayinenergy/detail.php?id=57100 | checked: 2026-11-13
+california-generally-override-local,argument,disagree,market-rate-construction-alone,,,argu-market-rate-construction-california-generally,,,,,,,,,,,,,
+texas-connect-its-separate,argument,agree,when-extreme-weather-hits,,,argu-when-extreme-weather-texas-connect,,,,,,,,,,,,,
+texas-connect-its-separate,argument,agree,texas-produces-more-wind,,,argu-texas-produces-more-texas-connect,,,,,,,,,,,,,url: https://www.eia.gov/todayinenergy/detail.php?id=57100 | checked: 2026-11-13
 texas-connect-its-separate,argument,agree,investors-more-willing-build,,,,,,,,,,,,,,,,
 texas-connect-its-separate,argument,disagree,connecting-national-grids-brings,,,,,,,,,,,,,,,,url: https://www.texastribune.org/2011/02/08/texplainer-why-does-texas-have-its-own-power-grid/ | checked: 2026-11-08
 texas-connect-its-separate,argument,disagree,lines-needed-connect-grids,,,,,,,,,,,,,,,,
-texas-connect-its-separate,argument,disagree,neighboring-regions-have-had,,,,,,,,,,,,,,,,url: https://aem-prod.oklahoma.gov/content/dam/ok/en/occ/documents/ajls/commissioners/spp-comprehensive-review-february-2021-winter-storm.pdf | checked: 2026-11-13
+texas-connect-its-separate,argument,disagree,neighboring-regions-have-had,,,argu-neighboring-regions-have-texas-connect,,,,,,,,,,,,,url: https://aem-prod.oklahoma.gov/content/dam/ok/en/occ/documents/ajls/commissioners/spp-comprehensive-review-february-2021-winter-storm.pdf | checked: 2026-11-13
 judging-teachers-partly-students,argument,agree,without-measure-results-teacher,,,,,,,,,,,,,,,,url: https://tntp.org/publication/the-widget-effect/ | checked: 2026-11-08
 judging-teachers-partly-students,argument,agree,parents-deserve-know-whether,,,,,,,,,,,,,,,,
 judging-teachers-partly-students,argument,agree,teachers-who-consistently-help,,,,,,,,,,,,,,,,
 judging-teachers-partly-students,argument,disagree,students-arrive-wildly-different,,,,,,,,,,,,,,,,url: https://www.amstat.org/asa/files/pdfs/POL-ASAVAM-Statement.pdf | checked: 2026-11-08
 judging-teachers-partly-students,argument,disagree,when-jobs-depend-scores,,,,,,,,,,,,,,,,
-judging-teachers-partly-students,argument,disagree,strong-teachers-avoid-hardest,,,,,,,,,,,,,,,,
+judging-teachers-partly-students,argument,disagree,strong-teachers-avoid-hardest,,,argu-strong-teachers-avoid-judging-teachers,,,,,,,,,,,,,
 teachers-generally-do-best,argument,agree,teacher-sees-each-child,,,,,,,,,,,,,,,,
-teachers-generally-do-best,argument,agree,professionals-who-trusted-stay,,,,,,,,,,,,,,,,
-teachers-generally-do-best,argument,agree,lessons-teacher-believes-taught,,,,,,,,,,,,,,,,
+teachers-generally-do-best,argument,agree,professionals-who-trusted-stay,,,argu-professionals-who-trusted-teachers-generally,,,,,,,,,,,,,
+teachers-generally-do-best,argument,agree,lessons-teacher-believes-taught,,,argu-lessons-teacher-believes-teachers-generally,,,,,,,,,,,,,
 teachers-generally-do-best,argument,disagree,most-teachers-were-never,,,,,,,,,,,,,,,,
 teachers-generally-do-best,argument,disagree,well-designed-materials-carry,,,,,,,,,,,,,,,,
 teachers-generally-do-best,argument,disagree,children-who-move-between,,,,,,,,,,,,,,,,
 statues-honoring-historical-figures,argument,agree,statue-public-square-honor,,,,,,,,,,,,,,,,
 statues-honoring-historical-figures,argument,agree,public-spaces-belong-people,,,,,,,,,,,,,,,,
 statues-honoring-historical-figures,argument,agree,moving-statue-museum-explanation,,,,,,,,,,,,,,,,
-statues-honoring-historical-figures,argument,disagree,removing-monuments-makes-uncomfortable,,,,,,,,,,,,,,,,
-statues-honoring-historical-figures,argument,disagree,nearly-everyone-honored-past,,,,,,,,,,,,,,,,
-statues-honoring-historical-figures,argument,disagree,decisions-about-which-statues,,,,,,,,,,,,,,,,
-historians-generally-judge-people,argument,agree,people-past-could-know,,,,,,,,,,,,,,,,
+statues-honoring-historical-figures,argument,disagree,removing-monuments-makes-uncomfortable,,,argu-removing-monuments-makes-statues-honoring,,,,,,,,,,,,,
+statues-honoring-historical-figures,argument,disagree,nearly-everyone-honored-past,,,argu-nearly-everyone-honored-statues-honoring,,,,,,,,,,,,,
+statues-honoring-historical-figures,argument,disagree,decisions-about-which-statues,,,argu-decisions-about-which-statues-honoring,,,,,,,,,,,,,
+historians-generally-judge-people,argument,agree,people-past-could-know,,,argu-people-past-could-historians-generally,,,,,,,,,,,,,
 historians-generally-judge-people,argument,agree,historian-s-job-explain,,,,,,,,,,,,,,,,
-historians-generally-judge-people,argument,agree,our-own-standards-will,,,,,,,,,,,,,,,,
-historians-generally-judge-people,argument,disagree,nearly-every-era-there,,,,,,,,,,,,,,,,
+historians-generally-judge-people,argument,agree,our-own-standards-will,,,argu-our-own-standards-historians-generally,,,,,,,,,,,,,
+historians-generally-judge-people,argument,disagree,nearly-every-era-there,,,argu-nearly-every-era-historians-generally,,,,,,,,,,,,,
 historians-generally-judge-people,argument,disagree,declining-judge-neutral-because,,,,,,,,,,,,,,,,
 historians-generally-judge-people,argument,disagree,history-written-living-readers,,,,,,,,,,,,,,,,
-fish-clearly-feel-pain,argument,agree,fish-have-nerve-structures,,,,,,,,,,,,,,,,url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6790376/ | checked: 2026-11-08
-fish-clearly-feel-pain,argument,agree,fish-change-behavior-long,,,,,,,,,,,,,,,,url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6790376/ | checked: 2026-11-08
-fish-clearly-feel-pain,argument,agree,pain-relief-drugs-return,,,,,,,,,,,,,,,,url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6790376/ | checked: 2026-11-08
-fish-clearly-feel-pain,argument,disagree,fish-lack-outer-brain,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Pain_in_fish | checked: 2026-11-08
+fish-clearly-feel-pain,argument,agree,fish-have-nerve-structures,,,argu-fish-have-nerve-fish-clearly,,,,,,,,,,,,,url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6790376/ | checked: 2026-11-08
+fish-clearly-feel-pain,argument,agree,fish-change-behavior-long,,,argu-fish-change-behavior-fish-clearly,,,,,,,,,,,,,url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6790376/ | checked: 2026-11-08
+fish-clearly-feel-pain,argument,agree,pain-relief-drugs-return,,,argu-pain-relief-drugs-fish-clearly,,,,,,,,,,,,,url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6790376/ | checked: 2026-11-08
+fish-clearly-feel-pain,argument,disagree,fish-lack-outer-brain,,,argu-fish-lack-outer-fish-clearly,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Pain_in_fish | checked: 2026-11-08
 fish-clearly-feel-pain,argument,disagree,avoiding-place-where-you,,,,,,,,,,,,,,,,
 fish-clearly-feel-pain,argument,disagree,judging-animal-s-inner,,,,,,,,,,,,,,,,
-claims-apes-parrots-understand,argument,agree,trained-animals-mostly-produce,,,,,,,,,,,,,,,,url: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Recent%20use%20of%20signs%20by%20chimpanzees%22&resultType=core&format=json | checked: 2026-11-08
+claims-apes-parrots-understand,argument,agree,trained-animals-mostly-produce,,,argu-trained-animals-mostly-claims-apes,,,,,,,,,,,,,url: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Recent%20use%20of%20signs%20by%20chimpanzees%22&resultType=core&format=json | checked: 2026-11-08
 claims-apes-parrots-understand,argument,agree,people-reporting-animal-s,,,,,,,,,,,,,,,,
-claims-apes-parrots-understand,argument,agree,no-animal-has-been,,,,,,,,,,,,,,,,url: https://doi.org/10.1126/science.504995 | checked: 2026-11-14
-claims-apes-parrots-understand,argument,disagree,some-animals-use-learned,,,,,,,,,,,,,,,,url: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Unprompted%20recall%20and%20reporting%20of%20hidden%20objects%20by%20a%20chimpanzee%22&resultType=core&format=json | checked: 2026-11-08
-claims-apes-parrots-understand,argument,disagree,wild-animals-already-use,,,,,,,,,,,,,,,,url: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:7433999%20OR%20EXT_ID:504995&resultType=core&format=json | checked: 2026-11-08
+claims-apes-parrots-understand,argument,agree,no-animal-has-been,,,argu-no-animal-has-claims-apes,,,,,,,,,,,,,url: https://doi.org/10.1126/science.504995 | checked: 2026-11-14
+claims-apes-parrots-understand,argument,disagree,some-animals-use-learned,,,argu-some-animals-use-claims-apes,,,,,,,,,,,,,url: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Unprompted%20recall%20and%20reporting%20of%20hidden%20objects%20by%20a%20chimpanzee%22&resultType=core&format=json | checked: 2026-11-08
+claims-apes-parrots-understand,argument,disagree,wild-animals-already-use,,,argu-wild-animals-already-claims-apes,,,,,,,,,,,,,url: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:7433999%20OR%20EXT_ID:504995&resultType=core&format=json | checked: 2026-11-08
 claims-apes-parrots-understand,argument,disagree,demanding-full-human-grammar,,,,,,,,,,,,,,,,
 public-office-private-gain,rung,agree,clemency-only-executive-power,,,,,,,,,,,D.1,,,,,
 public-office-private-gain,rung,disagree,article-ii-grants-power,,,,,,,,,,,D.1,,,,,
@@ -1078,12 +1078,12 @@ public-office-private-gain,engagement,disagree,,"An officeholder who keeps lawfu
 public-office-private-gain,engagement,agree,,"A person with lawful access to an official's confidential tax return who publishes it under their own name to show what the disclosure form leaves out, knowing the law attaches criminal penalties to unauthorized disclosure, and accepts prosecution as the price of forcing the question.",,,,,,,,,,4,,,,,example: open-disclosure lawbreaker
 most-people-depression-anxiety,argument,agree,trained-therapists-doctors-have,,,,,,,,,,,,,,,,
 most-people-depression-anxiety,argument,agree,very-symptoms-depression-low,,,,,,,,,,,,,,,,
-most-people-depression-anxiety,argument,agree,untreated-problems-tend-grow,,,,,,,,,,,,,,,,
+most-people-depression-anxiety,argument,agree,untreated-problems-tend-grow,,,argu-untreated-problems-tend-most-people,,,,,,,,,,,,,
 most-people-depression-anxiety,argument,disagree,sadness-worry-normal-responses,,,,,,,,,,,,,,,,
 most-people-depression-anxiety,argument,disagree,many-people-recover-fully,,,,,,,,,,,,,,,,
-most-people-depression-anxiety,argument,disagree,treatment-carries-its-own,,,,,,,,,,,,,,,,
+most-people-depression-anxiety,argument,disagree,treatment-carries-its-own,,,argu-treatment-carries-its-most-people,,,,,,,,,,,,,
 teaching-children-build-toughness,argument,agree,constant-attention-feelings-can,,,,,,,,,,,,,,,,
-teaching-children-build-toughness,argument,agree,life-will-bring-hardship,,,,,,,,,,,,,,,,
+teaching-children-build-toughness,argument,agree,life-will-bring-hardship,,,argu-life-will-bring-teaching-children,,,,,,,,,,,,,
 teaching-children-build-toughness,argument,agree,children-who-treated-fragile,,,,,,,,,,,,,,,,
 teaching-children-build-toughness,argument,disagree,children-who-cannot-name,,,,,,,,,,,,,,,,
 teaching-children-build-toughness,argument,disagree,toughness-training-works-children,,,,,,,,,,,,,,,,
@@ -1096,17 +1096,17 @@ public-office-private-gain,related,,,Official Stock Holdings and Trading Rules,,
 public-office-private-gain,related,,,Family Appointments to Official Roles,,,,,,,,,,child,,,,,
 public-office-private-gain,related,,,Publication of Officeholders' Tax Returns,,,,,,,,,,child,,,,,
 tariffs-imported-goods-generally,argument,agree,tariff-raises-price-good,,,,,,,,,,,,,,,,
-tariffs-imported-goods-generally,argument,agree,other-countries-answer-tariffs,,,,,,,,,,,,,,,,
-tariffs-imported-goods-generally,argument,agree,industries-shielded-foreign-competition,,,,,,,,,,,,,,,,
-tariffs-imported-goods-generally,argument,disagree,when-factory-closes-whole,,,,,,,,,,,,,,,,
-tariffs-imported-goods-generally,argument,disagree,when-tariff-removed-importers,,,,,,,,,,,,,,,,
-tariffs-imported-goods-generally,argument,disagree,country-lets-its-factories,,,,,,,,,,,,,,,,
-country-protect-its-key,argument,agree,country-cannot-make-its,,,,,,,,,,,,,,,,
+tariffs-imported-goods-generally,argument,agree,other-countries-answer-tariffs,,,argu-other-countries-answer-tariffs-imported,,,,,,,,,,,,,
+tariffs-imported-goods-generally,argument,agree,industries-shielded-foreign-competition,,,argu-industries-shielded-foreign-tariffs-imported,,,,,,,,,,,,,
+tariffs-imported-goods-generally,argument,disagree,when-factory-closes-whole,,,argu-when-factory-closes-tariffs-imported,,,,,,,,,,,,,
+tariffs-imported-goods-generally,argument,disagree,when-tariff-removed-importers,,,argu-when-tariff-removed-tariffs-imported,,,,,,,,,,,,,
+tariffs-imported-goods-generally,argument,disagree,country-lets-its-factories,,,argu-country-lets-its-tariffs-imported,,,,,,,,,,,,,
+country-protect-its-key,argument,agree,country-cannot-make-its,,,argu-country-cannot-make-country-protect,,,,,,,,,,,,,
 country-protect-its-key,argument,agree,manufacturing-jobs-offer-steady,,,,,,,,,,,,,,,,
-country-protect-its-key,argument,agree,new-industries-need-time,,,,,,,,,,,,,,,,
-country-protect-its-key,argument,disagree,every-industry-calls-itself,,,,,,,,,,,,,,,,
-country-protect-its-key,argument,disagree,manufacturers-who-use-protected,,,,,,,,,,,,,,,,
-country-protect-its-key,argument,disagree,country-wants-secure-supply,,,,,,,,,,,,,,,,
+country-protect-its-key,argument,agree,new-industries-need-time,,,argu-new-industries-need-country-protect,,,,,,,,,,,,,
+country-protect-its-key,argument,disagree,every-industry-calls-itself,,,argu-every-industry-calls-country-protect,,,,,,,,,,,,,
+country-protect-its-key,argument,disagree,manufacturers-who-use-protected,,,argu-manufacturers-who-use-country-protect,,,,,,,,,,,,,
+country-protect-its-key,argument,disagree,country-wants-secure-supply,,,argu-country-wants-secure-country-protect,,,,,,,,,,,,,
 raising-minimum-wage-generally,argument,agree,single-worker-has-almost,,,,,,,,,,,,,,,,
 raising-minimum-wage-generally,argument,agree,low-paid-workers-spend,,,,,,,,,,,,,,,,
 raising-minimum-wage-generally,argument,agree,when-wages-too-low,,,,,,,,,,,,,,,,
@@ -1115,22 +1115,22 @@ raising-minimum-wage-generally,argument,disagree,small-businesses-poorer-regions
 raising-minimum-wage-generally,argument,disagree,many-minimum-wage-earners,,,,,,,,,,,,,,,,
 employers-generally-free-fire,argument,agree,employer-who-knows-firing,,,,,,,,,,,,,,,,
 employers-generally-free-fire,argument,agree,small-businesses-cannot-afford,,,,,,,,,,,,,,,,
-employers-generally-free-fire,argument,agree,workers-can-quit-job,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/At-will_employment | checked: 2026-11-08
-employers-generally-free-fire,argument,disagree,losing-job-can-mean,,,,,,,,,,,,,,,,
+employers-generally-free-fire,argument,agree,workers-can-quit-job,,,argu-workers-can-quit-employers-generally,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/At-will_employment | checked: 2026-11-08
+employers-generally-free-fire,argument,disagree,losing-job-can-mean,,,argu-losing-job-can-employers-generally,,,,,,,,,,,,,
 employers-generally-free-fire,argument,disagree,workers-who-can-fired,,,,,,,,,,,,,,,,
 employers-generally-free-fire,argument,disagree,rules-against-unfair-dismissal,,,,,,,,,,,,,,,,
-internet-providers-generally-barred,argument,agree,provider-can-slow-down,,,,,,,,,,,,,,,,
+internet-providers-generally-barred,argument,agree,provider-can-slow-down,,,argu-provider-can-slow-internet-providers,,,,,,,,,,,,,
 internet-providers-generally-barred,argument,agree,many-households-have-little,,,,,,,,,,,,,,,,url: https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2021/07/09/fact-sheet-executive-order-on-promoting-competition-in-the-american-economy/ | checked: 2026-11-08
 internet-providers-generally-barred,argument,agree,new-services-start-small,,,,,,,,,,,,,,,,
 internet-providers-generally-barred,argument,disagree,all-traffic-alike-live,,,,,,,,,,,,,,,,url: https://www.rfc-editor.org/rfc/rfc4594 | checked: 2026-11-08
 internet-providers-generally-barred,argument,disagree,building-faster-networks-costs,,,,,,,,,,,,,,,,
-internet-providers-generally-barred,argument,disagree,providers-rarely-block-throttle,,,,,,,,,,,,,,,,
+internet-providers-generally-barred,argument,disagree,providers-rarely-block-throttle,,,argu-providers-rarely-block-internet-providers,,,,,,,,,,,,,
 laws-require-people-prove,argument,agree,proving-age-means-handing,,,,,,,,,,,,,,,,url: https://discord.com/press-releases/update-on-security-incident-involving-third-party-customer-service | checked: 2026-11-08
 laws-require-people-prove,argument,agree,teenagers-who-blocked-mainstream,,,,,,,,,,,,,,,,
-laws-require-people-prove,argument,agree,age-rules-set-law,,,,,,,,,,,,,,,,
-laws-require-people-prove,argument,disagree,society-already-requires-proof,,,,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/23/158 | checked: 2026-11-08
+laws-require-people-prove,argument,agree,age-rules-set-law,,,argu-age-rules-set-laws-require,,,,,,,,,,,,,
+laws-require-people-prove,argument,disagree,society-already-requires-proof,,,argu-society-already-requires-laws-require,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/23/158 | checked: 2026-11-08
 laws-require-people-prove,argument,disagree,leaving-choice-parents-has,,,,,,,,,,,,,,,,
-laws-require-people-prove,argument,disagree,companies-can-verify-age,,,,,,,,,,,,,,,,url: https://www.yoti.com/business/facial-age-estimation/ | checked: 2026-11-08
+laws-require-people-prove,argument,disagree,companies-can-verify-age,,,argu-companies-can-verify-laws-require,,,,,,,,,,,,,url: https://www.yoti.com/business/facial-age-estimation/ | checked: 2026-11-08
 we-support-strengthen-democracy,argument,agree,partisan-primaries-let-small,,,,,,,,,,,,,,,,
 we-support-strengthen-democracy,argument,agree,gerrymandering-lets-legislators-choose,,,,,,,,,,,,,,,,
 we-support-strengthen-democracy,argument,agree,ranked-choice-voting-produces,,,,,,,,,,,,,,,,
@@ -1138,7 +1138,7 @@ we-support-strengthen-democracy,argument,agree,campaign-finance-structures-make,
 we-support-strengthen-democracy,argument,agree,third-parties-independents-kept,,,,,,,,,,,,,,,,
 we-support-strengthen-democracy,argument,disagree,specific-electoral-reforms-have,,,,,,,,,,,,,,,,
 we-support-strengthen-democracy,argument,disagree,two-party-system-has,,,,,,,,,,,,,,,,
-we-support-strengthen-democracy,argument,disagree,restoring-voter-s-voice,,,,,,,,,,,,,,,,
+we-support-strengthen-democracy,argument,disagree,restoring-voter-s-voice,,,argu-restoring-voter-s-we-support,,,,,,,,,,,,,
 we-support-strengthen-democracy,argument,disagree,campaign-finance-restrictions-collide,,,,,,,,,,,,,,,,url: https://www.law.cornell.edu/supremecourt/text/424/1 | checked: 2026-11-14
 we-support-strengthen-democracy,argument,disagree,nonpartisan-primaries-may-weaken,,,,,,,,,,,,,,,,
 we-support-strengthen-democracy,evidence,agree,congress-polls-15-25,,"Gallup; OpenSecrets, ongoing",,,,,,,,,,,,,,url: https://news.gallup.com/poll/708722/disapproval-congress-ties-record-high.aspx | checked: 2026-11-14
@@ -12953,7 +12953,7 @@ national-average-price-regular,value,,,,,,,,,,,,,,,,,,value: Prudence | srank: 2
 every-federal-employee-below-president,argument,disagree,criminal-conflict-interest-statute-18,,law.cornell.edu,,,,,,,,,,,,,,url: https://www.law.cornell.edu/uscode/text/18/208 | checked: 2026-11-13 | tag: truth.premise-false
 two-three-post-2012-studies,argument,disagree,eggers-hainmueller-2013-studied-2004,,nber.org,,,,,,,,,,,,,,url: https://www.nber.org/papers/w34524 | checked: 2026-11-13 | tag: truth.premise-false
 what-one-two-introduced-amendments,argument,disagree,h-j-res-13-rep,,govinfo.gov,,,,,,,,,,,,,,url: https://www.govinfo.gov/content/pkg/BILLS-119hjres13ih/html/BILLS-119hjres13ih.htm | checked: 2026-11-13 | tag: truth.premise-false
-ethics-government-act-1978-was,argument,disagree,ethics-government-act-1978-was-2,,law.cornell.edu,,,,,,,,,,,,,,url: https://www.law.cornell.edu/supremecourt/text/487/654 | checked: 2026-11-13 | tag: truth.premise-false
+ethics-government-act-1978-has,argument,disagree,ethics-government-act-1978-was-2,,law.cornell.edu,,,,,,,,,,,,,,url: https://www.law.cornell.edu/supremecourt/text/487/654 | checked: 2026-11-13 | tag: truth.premise-false
 two-thirds-households-hold-kind,argument,disagree,2025-19-percent-u-s,,federalreserve.gov,,,,,,,,,,,,,,url: https://www.federalreserve.gov/publications/files/scf26.pdf | checked: 2026-11-13 | tag: truth.premise-false
 every-state-example-prior-check,argument,disagree,state-checks-act-before-pardon,,delcode.delaware.gov,,,,,,,,,,,,,,url: https://delcode.delaware.gov/constitution/constitution-08.shtml | checked: 2026-11-13 | tag: truth.premise-false
 without-arbitration-companies-face,argument,disagree,cfpb-s-2015-arbitration-study,,files.consumerfinance.gov,,,,,,,,,,,,,,url: https://files.consumerfinance.gov/f/201503_cfpb_arbitration-study-report-to-congress-2015.pdf | checked: 2026-11-13 | tag: truth.premise-false
@@ -13159,3 +13159,144 @@ massachusetts-court-held-2006,argument,agree,hot-dog-bun-single-roll,,,,,,,,,,,,
 massachusetts-court-held-2006,evidence,agree,massachusetts-court-held-2006-sandwich,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Sandwich | checked: 2026-11-14
 pineapple-s-sweetness-sharp,argument,agree,cooks-who-glaze-ham-pineapple,,,,,,,,,,,,,,,,
 pineapple-generally-releases-juice,argument,agree,pineapple-generally-releases-juice-bakes,,,,,,,,,,,,,,,,
+every-federal-ethics-statute,argument,disagree,,The longevity of a legal premise is not an argument that the premise is right.,,,,,,,,,,,,,,,
+rare-principle-supermajority-agreement,argument,disagree,,Polling majorities are not evidence that a claim is true.,,,,,,,,,,,,,,,
+federal-reserve-barred-its,argument,agree,,The Federal Reserve's trading rules require 45-day advance notice and a one-year holding period.,,,,,,,,,,,,,,,
+federal-reserve-barred-its,argument,agree,,Two regional Federal Reserve presidents resigned in 2021 over trading.,,,,,,,,,,,,,,,
+trading-closed-briefing-almost,argument,agree,,The SEC ended its Burr matter in January 2023 without bringing charges.,,,,,,,,,,,,,,,
+members-keep-property-rights,argument,disagree,judges-military-officers-federal-reserve,,,,,,,,,,,,,,,,
+members-keep-property-rights,argument,disagree,,Nobody is compelled to take a seat in Congress.,,,,,,,,,,,,,,,
+trades-placed-before-legislative,argument,agree,,The 2014 to 2021 study of trades placed before legislative events covers a post-STOCK Act window.,,,,,,,,,,,,,,,
+trades-placed-before-legislative,argument,disagree,,Event-conditioned studies invite specification choices about which events count.,,,,,,,,,,,,,,,
+78-members-117th-congress,argument,disagree,,Late paperwork and improper trading are being conflated by everyone who cites the count of 78 STOCK Act violations.,,,,,,,,,,,,,,,
+131-federal-judges-heard,argument,agree,,The Wall Street Journal published the case list from its 2021 investigation of federal judges' stock holdings.,,,,,,,,,,,,,,,
+congressional-portfolios-underperformed-market,argument,agree,,The 2004 to 2008 study of congressional portfolios also reexamined the period of the earlier Senate study.,,,,,,,,,,,,,,,
+reported-conflicts-migrate-spouse,argument,disagree,,The Federal Reserve's trading rule shows that the drafting of a stock ban can be tightened beyond covering spouses and dependent children.,,,,,,,,,,,,,,,
+officials-sell-holdings-schedule,argument,disagree,,Certificates of divestiture already let executive branch appointees defer the gains on forced sales.,,,,,,,,,,,,,,,
+two-three-post-2012-studies,evidence,agree,two-three-post-2012-studies-2,,,,,,,,,,,,,,,,
+officials-financial-holdings-currently,argument,disagree,party-constituency-dominant-predictors-member,,,,,,,,,,,,,,,,
+holdings-ban-can-enacted,argument,disagree,stock-act-precedent-congress-weakens,,,,,,,,,,,,,,,,
+self-interest-status-quo,argument,disagree,,The property-rights objection to a stock ban stands on its own.,,,,,,,,,,,,,,,
+stock-act-2012-made,argument,disagree,,The STOCK Act's penalty is a $200 fee.,,,,,,,,,,,,,,,
+congressional-staff-access-nonpublic,argument,agree,,Congressional staff face weaker disclosure requirements than members of Congress.,,,,,,,,,,,,,,,
+blind-trust-blind-inception-official,argument,agree,official-knows-which-assets-went,,,,,,,,,,,,,,,,
+blind-trust-blind-inception-official,evidence,agree,congressional-research-service-identifies-official,,,,,,,,,,,,,,,,
+official-role-gives-family,argument,agree,,A government receiving a president's relative as envoy has no reason to try to separate the official role from the family relationship.,,,,,,,,,,,,,,,
+problem-people-actually-point,argument,agree,,"In the 2020 cycle, 81 federal candidates paid a combined $1.3 million in wages to people sharing their surname, all outside any official-duty rule.",,,,,,,,,,,,,,,
+president-entitled-advisers-he,argument,disagree,,Ambassadors require Senate confirmation regardless of the president's latitude over White House staffing.,,,,,,,,,,,,,,,
+justice-department-concluded-federal,argument,agree,,The Justice Department's opinion on the anti-nepotism statute was relied upon for an actual appointment.,,,,,,,,,,,,,,,
+federal-candidates-paid-combined,argument,disagree,,Campaign payments for real work at market rates are a different practice from performing government functions.,,,,,,,,,,,,,,,
+congress-can-impose-bar,argument,disagree,whether-president-s-choice-personal,,,,,,,,,,,,,,,,
+return-shows-what-financial,argument,agree,,Character of income is what revealed how one presidential candidate's wealth was structured in 2012.,,,,,,,,,,,,,,,
+ways-means-committee-reported-december,evidence,agree,ways-means-committee-reported-december-2,,,,,,,,,,,,,,,,
+internal-check-failed-one,argument,agree,audit-president-s-2015-2016,,,,,,,,,,,,,,,,
+internal-check-failed-one,argument,disagree,,One administration is one data point for judging the internal check on presidents' tax returns.,,,,,,,,,,,,,,,
+return-shows-tax-positions,argument,agree,,The Ethics in Government Act disclosure form is filed annually by every senior official.,,,,,,,,,,,,,,,
+sophisticated-wealth-sits-pass,argument,agree,business-returns-what-any-tax,,,,,,,,,,,,,,,,
+public-financial-disclosure-form,argument,disagree,,The top value range on the financial disclosure form is open-ended above $50 million.,,,,,,,,,,,,,,,
+nothing-followed-no-rule-changed,argument,agree,no-rule-changed-response-2022,,,,,,,,,,,,,,,,
+nothing-followed-no-rule-changed,argument,agree,no-official-was-sanctioned-response,,,,,,,,,,,,,,,,
+federal-publication-requirement-officeholders,argument,agree,,No court has disturbed the extensive financial disclosure Congress requires from federal officeholders.,,,,,,,,,,,,,,,
+clemency-only-executive-power,argument,agree,,"Every executive act other than a pardon can be reversed by statute, defunded, enjoined or undone by a successor.",,,,,,,,,,,,,,,
+clemency-only-executive-power,argument,agree,,Impeachment has never been used to address a pardon.,,,,,,,,,,,,,,,
+pardons-granted-president-s,argument,disagree,,A president's pardon of a relative may still be within the pardon power's legitimate scope.,,,,,,,,,,,,,,,
+two-thirds-threshold-means,argument,agree,,Two thirds of both chambers of Congress is the same bar as a veto override and a constitutional amendment proposal.,,,,,,,,,,,,,,,
+narrower-fix-reaches-actual,argument,agree,,A court described an investigation into bribery for a pardon in an opinion unsealed in December 2020.,,,,,,,,,,,,,,,
+supreme-court-held-pardon,argument,agree,,Schick v. Reed (1974) reaffirmed Ex parte Garland.,,,,,,,,,,,,,,,
+proposals-let-congress-nullify,argument,agree,,Proposals to let Congress nullify pardons have not advanced.,,,,,,,,,,,,,,,
+decade-after-override-mechanism,argument,disagree,,One or two administrations is too small a sample to measure whether a congressional override of pardons changes how often clemency grants bypass Justice Department review.,,,,,,,,,,,,,,,
+clemency-decisions-return-justice,argument,disagree,,The Justice Department's clemency review process is slow.,,,,,,,,,,,,,,,
+recipients-cannot-rely-pardon,argument,disagree,,No proposal for a congressional override of pardons has to leave its override window open-ended.,,,,,,,,,,,,,,,
+some-pardons-granted-president,argument,disagree,,No presidential pardon has ever been adjudicated as corrupt.,,,,,,,,,,,,,,,
+congressional-override-deter-reverse,argument,disagree,,"In every recent Congress, the sitting president's party has held well over a third of at least one chamber.",,,,,,,,,,,,,,,
+override-mechanism-can-enacted,argument,disagree,,No constitutional amendment has been ratified since 1992.,,,,,,,,,,,,,,,
+require-pardon-attorney-s,argument,agree,,Publishing the Pardon Attorney's file answers the objection about the pardon process without a constitutional amendment.,,,,,,,,,,,,,,,
+president-barred-pardoning-relatives,argument,disagree,,"Barring a president from pardoning relatives, donors and co-defendants has a narrower benefit than a general congressional override of pardons.",,,,,,,,,,,,,,,
+voters-need-enough-information,argument,agree,ethics-government-act-1978-has,,,,,,,,,,,,,,,,
+crime-victims-public-need,argument,agree,,"When a criminal sentence is erased for a price, the people it was imposed for have no other recourse.",,,,,,,,,,,,,,,
+president-needs-clemency-power,argument,agree,,The Supreme Court has twice said Congress cannot limit the president's clemency power.,,,,,,,,,,,,,,,
+president-needs-clemency-power,argument,agree,,The clemency power exists for the person the majority will not forgive.,,,,,,,,,,,,,,,
+some-officeholders-want-keep,argument,agree,,Every ethics statute since 1962 is written on the assumption that someone will want to profit from public office.,,,,,,,,,,,,,,,
+some-officeholders-want-keep,argument,disagree,,Every form of profiting from public office other than bribery is what the conflict-of-interest statutes exist to prevent.,,,,,,,,,,,,,,,
+drives-officials-need-rules-barring-members,argument,disagree,,Most supporters of a congressional stock ban are not officials.,,,,,,,,,,,,,,,
+drives-country-needs-capable-barring-members,argument,agree,,The recruitment argument against a congressional stock ban is made by both parties.,,,,,,,,,,,,,,,
+drives-country-needs-capable-barring-members,argument,disagree,,The claim that a congressional stock ban deters candidates has no evidence behind it.,,,,,,,,,,,,,,,
+argu-disclosure-has-failed-barring-members,argument,disagree,,Congress's failure to enforce rules against itself could make both disclosure rules and a congressional stock ban fail.,,,,,,,,,,,,,,,
+argu-federal-reserve-barred-barring-members,argument,agree,fed-rule-against-policymakers-holding,,,,,,,,,,,,,,,,
+evid-trades-placed-before-barring-members,argument,agree,,The 2014 to 2021 study measures trades around the events officials control.,,,,,,,,,,,,,,,
+evid-federal-reserve-officials-barring-members,argument,disagree,,The Federal Reserve's 2022 rule has been in force for only four years.,,,,,,,,,,,,,,,
+argu-formal-appointment-what-barring-president,argument,disagree,,A bar on relatives that reaches anyone performing an official function does not push influence outside the ethics rules.,,,,,,,,,,,,,,,
+argu-article-ii-grants-letting-congress,argument,disagree,,The constitutional amendment route to letting Congress overturn pardons is unaffected by the Garland and Schick decisions.,,,,,,,,,,,,,,,
+argu-most-states-already-letting-congress,argument,agree,,Working state clemency systems with a structural check vary in design.,,,,,,,,,,,,,,,
+uniq-federal-reserve-officials-federal-reserve,argument,disagree,,The finding and the argument about the Federal Reserve's stock rule both rest on the same event.,,,,,,,,,,,,,,,
+equiv-barring-members-congress-members-congress-2,argument,disagree,,"The Congressional Research Service notes that a blind trust is not blind at inception, a difference from a stock ban in effect rather than in wording.",,,,,,,,,,,,,,,
+insider-conflicted-congress-2021,argument,agree,,Insider's Conflicted Congress published the periodic transaction reports it was compiled from.,,,,,,,,,,,,,,,
+eggers-hainmueller-capitol-losses,argument,agree,eggers-hainmueller-s-capitol-losses,,,,,,,,,,,,,,,,
+eggers-hainmueller-capitol-losses,argument,agree,eggers-hainmueller-s-capitol-losses-2,,,,,,,,,,,,,,,,
+eggers-hainmueller-capitol-losses,argument,disagree,,Capitol Losses does not engage at length the objection that portfolio averages cannot detect a small number of well-timed trades.,,,,,,,,,,,,,,,
+managers-who-told-serve,argument,agree,managers-who-told-serve-everyone,,,,,,,,,,,,,,,,
+broad-social-problems-job,argument,agree,unlike-company-managers-elected-governments,,,,,,,,,,,,,,,,
+streaming-services-generally-pay,argument,agree,musicians-dependence-touring-merchandise-favors,,,,,,,,,,,,,,,,
+streaming-brought-paying-listeners,argument,agree,streaming-brought-paying-listeners-back,,,,,,,,,,,,,,,,url: https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/ | checked: 2026-11-13
+streaming-services-generally-pay,argument,disagree,streaming-has-spread-music-income,,,,,,,,,,,,,,,,url: https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/ | checked: 2026-11-13
+before-streaming-most-musicians,argument,agree,before-streaming-most-musicians-never,,,,,,,,,,,,,,,,
+artists-keep-rights-own,argument,agree,artists-no-longer-need-label,,,,,,,,,,,,,,,,url: https://loudandclear.byspotify.com/takeaways/ | checked: 2026-11-08
+losing-booking-censorship-venues,argument,agree,venues-networks-free-decide-who,,,,,,,,,,,,,,,,
+comedians-generally-able-joke,argument,disagree,working-within-limits-set-audience,,,,,,,,,,,,,,,,
+people-mocked-group-hear,argument,agree,people-group-joke-mocks-hear,,,,,,,,,,,,,,,,
+jokes-mock-people-race,argument,disagree,audiences-understand-difference-between-poking,,,,,,,,,,,,,,,,
+local-governments-have-blocked,argument,agree,existing-residents-vote-local-elections,,,,,,,,,,,,,,,,url: https://lao.ca.gov/reports/2015/finance/housing-costs/housing-costs.aspx | checked: 2026-11-08
+california-generally-override-local,argument,agree,only-state-government-answers-both,,,,,,,,,,,,,,,,url: https://lao.ca.gov/reports/2015/finance/housing-costs/housing-costs.aspx | checked: 2026-11-08
+teachers-nurses-service-workers,argument,agree,teachers-nurses-service-workers-california,,,,,,,,,,,,,,,,url: https://lao.ca.gov/reports/2015/finance/housing-costs/housing-costs.aspx | checked: 2026-11-08
+california-generally-override-local,argument,disagree,homes-added-without-regard-limits,,,,,,,,,,,,,,,,
+state-mandates-have-mostly,argument,agree,practice-building-homes-still-depends,,,,,,,,,,,,,,,,
+texas-connect-its-separate,argument,disagree,texas-s-freedom-run-its,,,,,,,,,,,,,,,,url: https://www.texastribune.org/2011/02/08/texplainer-why-does-texas-have-its-own-power-grid/ | checked: 2026-11-08
+texas-connect-its-separate,argument,disagree,texas-can-harden-its-own,,,,,,,,,,,,,,,,
+judging-teachers-partly-students,argument,agree,without-measure-student-results-nearly,,,,,,,,,,,,,,,,url: https://tntp.org/publication/the-widget-effect/ | checked: 2026-11-08
+judging-teachers-partly-students,argument,agree,test-score-growth-one-measure,,,,,,,,,,,,,,,,
+students-arrive-wildly-different,argument,agree,students-arrive-teacher-s-classroom,,,,,,,,,,,,,,,,url: https://www.amstat.org/asa/files/pdfs/POL-ASAVAM-Statement.pdf | checked: 2026-11-08
+teachers-generally-do-best,argument,agree,professionals-who-trusted-stay-job,,,,,,,,,,,,,,,,
+teachers-generally-do-best,argument,disagree,when-each-teacher-asked-build,,,,,,,,,,,,,,,,
+well-designed-materials-carry,argument,agree,well-designed-teaching-materials-carry,,,,,,,,,,,,,,,,
+teachers-generally-do-best,argument,disagree,children-who-move-between-classrooms,,,,,,,,,,,,,,,,
+statues-honoring-historical-figures,argument,agree,community-entitled-stop-honoring-someone,,,,,,,,,,,,,,,,
+statues-honoring-historical-figures,argument,agree,asking-people-walk-past-public,,,,,,,,,,,,,,,,
+historians-generally-judge-people,argument,agree,moral-condemnation-people-past-tends,,,,,,,,,,,,,,,,
+declining-judge-neutral-because,argument,agree,history-told-without-moral-weight,,,,,,,,,,,,,,,,
+history-written-living-readers,argument,agree,history-written-living,,,,,,,,,,,,,,,,
+history-written-living-readers,argument,agree,unless-readers-know-whether-past,,,,,,,,,,,,,,,,
+avoiding-place-where-you,argument,agree,simple-machines-insects-already-learn,,,,,,,,,,,,,,,,
+people-reporting-animal-s,argument,agree,people-reporting-animal-s-language,,,,,,,,,,,,,,,,
+trained-therapists-doctors-have,argument,agree,person-cannot-set-own-broken,,,,,,,,,,,,,,,,
+very-symptoms-depression-low,argument,agree,depression-attacks-will-needed-fight,,,,,,,,,,,,,,,,
+most-people-depression-anxiety,argument,disagree,calling-sadness-worry-illnesses-teaches,,,,,,,,,,,,,,,,
+most-people-depression-anxiety,argument,disagree,steering-all-people-who-recover,,,,,,,,,,,,,,,,
+teaching-children-build-toughness,argument,agree,children-who-learn-push-through,,,,,,,,,,,,,,,,
+teaching-children-build-toughness,argument,disagree,telling-children-who-cannot-name,,,,,,,,,,,,,,,,
+talking-about-feelings-building,argument,agree,naming-fear-often-first-step,,,,,,,,,,,,,,,,
+single-worker-has-almost,argument,agree,single-worker-has-almost-no,,,,,,,,,,,,,,,,
+low-paid-workers-spend,argument,agree,low-paid-workers-spend-nearly,,,,,,,,,,,,,,,,
+when-wages-too-low,argument,agree,when-wages-too-low-live,,,,,,,,,,,,,,,,
+raising-minimum-wage-generally,argument,disagree,when-labor-costs-more-least,,,,,,,,,,,,,,,,
+small-businesses-poorer-regions,argument,agree,small-businesses-poorer-regions-cannot,,,,,,,,,,,,,,,,
+many-minimum-wage-earners,argument,agree,many-minimum-wage-earners-young,,,,,,,,,,,,,,,,
+employer-who-knows-firing,argument,agree,employer-who-knows-firing-will,,,,,,,,,,,,,,,,
+rules-against-unfair-dismissal,argument,agree,rules-against-unfair-dismissal-push,,,,,,,,,,,,,,,,
+many-households-have-little,argument,agree,many-households-have-little-real,,,,,,,,,,,,,,,,url: https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2021/07/09/fact-sheet-executive-order-on-promoting-competition-in-the-american-economy/ | checked: 2026-11-08
+new-services-start-small,argument,agree,new-internet-services-start-out,,,,,,,,,,,,,,,,
+all-traffic-alike-live,argument,agree,some-internet-traffic-such-live,,,,,,,,,,,,,,,,url: https://www.rfc-editor.org/rfc/rfc4594 | checked: 2026-11-08
+building-faster-networks-costs,argument,agree,building-faster-internet-networks-costs,,,,,,,,,,,,,,,,
+providers-rarely-block-throttle,argument,agree,customers-press-quickly-notice-when,,,,,,,,,,,,,,,,
+proving-age-means-handing,argument,agree,proving-age-before-using-social,,,,,,,,,,,,,,,,url: https://discord.com/press-releases/update-on-security-incident-involving-third-party-customer-service | checked: 2026-11-08
+age-rules-set-law,argument,agree,under-social-media-age-rules,,,,,,,,,,,,,,,,
+leaving-choice-parents-has,argument,agree,child-needs-only-one-friend,,,,,,,,,,,,,,,,
+leaving-choice-parents-has,argument,agree,parents-cannot-supervise-every-hour,,,,,,,,,,,,,,,,
+laws-require-people-prove,argument,disagree,companies-can-verify-age-without,,,,,,,,,,,,,,,,url: https://www.yoti.com/business/facial-age-estimation/ | checked: 2026-11-08
+we-support-strengthen-democracy,argument,agree,ranked-choice-voting-reduces-negative,,,,,,,,,,,,,,,,
+companies-need-person-s,argument,agree,taking-information-about-person-without,,,,,,,,,,,,,,,,
+most-people-do-know,argument,agree,most-people-do-know-how,,,,,,,,,,,,,,,,
+requiring-permission-before-collecting,argument,agree,requiring-permission-before-collecting-personal,,,,,,,,,,,,,,,,
+requiring-permission-before-collecting,argument,agree,companies-have-explain-what-personal,,,,,,,,,,,,,,,,
+advertising-pays-most-free,argument,agree,advertising-pays-most-free-online,,,,,,,,,,,,,,,,
+permission-screens-quickly-become,argument,agree,permission-screens-quickly-become-wall,,,,,,,,,,,,,,,,
+companies-need-person-s,argument,disagree,many-people-prefer-ads-matched,,,,,,,,,,,,,,,,

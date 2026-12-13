@@ -147,6 +147,17 @@ class TestSplittingAReason(unittest.TestCase):
         self.assertEqual(f.count['held'], 1)
         self.assertEqual(t.by_key['r3']['text'], 'Street trees raise home prices.')
 
+    def test_a_correction_a_fact_check_filed_keeps_the_words_that_were_checked(self):
+        t = K.Tables(self.d)
+        t.edges[2]['extra'] = 'url: https://example.org/prices | checked: 2026-11-01 | tag: truth.premise-false'; t.write()
+        self.assertNotIn('r3', [r['id'] for g in B.groups(K.Tables(self.d)) for r in g['rows']], 'a correction was handed out to be reworded')
+        f, t = self.file([copy.deepcopy(GOOD[2])])
+        self.assertEqual(f.count['held'], 1)
+        self.assertEqual(t.by_key['r3']['text'], CHAIN)
+        # a reader's post of the same kind names who added it, and is an ordinary reason
+        t.edges[2]['extra'] += ' | added_by: someone | added: 2026-12-01'; t.write()
+        self.assertIn('r3', [r['id'] for g in B.groups(K.Tables(self.d)) for r in g['rows']])
+
     def test_a_part_that_is_already_a_page_is_listed_not_written_twice(self):
         t = K.Tables(self.d)
         t.add([dict(key='shade', kind='claim', text='Home buyers pay more for shade.', parent='a')], []); t.write()

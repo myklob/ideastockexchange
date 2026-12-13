@@ -18,8 +18,9 @@ only has no page to hold a because, a bridge or a finding, so it takes a core an
 
 A decision is held, and its reason left exactly as it was, when any sentence in it fails the stand-alone rule
 (standalone.py), carries a number the reason and its page did not, or repeats another part; when the reason's words
-have changed since its batch was cut; or when it is words only and the decision needs a page. Held decisions are
-listed in the report and not recorded, so the next run of batches.py hands those reasons out again.
+have changed since its batch was cut; when it is words only and the decision needs a page; or when it is a correction
+a fact-check filed, whose words were checked against its source as they stand. Held decisions are listed in the report
+and not recorded.
 
 judged.json records every reason judged, with the words it was judged in. It is read first and written after, so
 filing the same decisions twice adds nothing.
@@ -164,6 +165,8 @@ class Filer:
             wrong.append('it is words only, with no page to hold a because, a bridge or a finding')
         if k and (t.by_key[k].get('kind') != 'claim' or t.by_key[k].get('standalone')):
             wrong.append('its page is not a plain claim page, or carries a stand-alone wording typed by hand')
+        if B.correction(e):
+            wrong.append('it is a correction a fact-check filed, in words that were checked against its source')
         if page not in t.by_key and (d['bridge'] or d['siblings']):
             wrong.append('it is listed on a topic page, which takes no linkage page and no reason of its own')
         if wrong: return self.hold(page, rid, '; '.join(wrong))

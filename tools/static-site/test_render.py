@@ -841,9 +841,9 @@ class TestTheInterestsAreFiledByParty(unittest.TestCase):
         heads = [a for a in re.findall(r'<h2 id="(g-[^"]+)">', self.page) if a != 'g-sides']
         self.assertEqual(len(heads), len(named))
         with open(os.path.join(self.parent.dir, 'index.html')) as fh: home = fh.read()
-        m = re.search(r'All ([\d,]+) groups', home)
-        self.assertTrue(m, 'the home card no longer links all the groups')
-        self.assertEqual(int(m.group(1).replace(',', '')), len(heads))
+        # the card links the whole list by name; it does not open by counting it (the owner, December 2026)
+        self.assertRegex(home, r'<a href="interests\.html">All groups', 'the home card no longer links all the groups')
+        self.assertNotRegex(home, r'All [\d,]+ groups')
 
     def test_counts_are_plural_only_when_plural_and_empty_columns_are_dropped(self):
         self.assertNotRegex(self.page, r'>1 pages<')
@@ -4249,7 +4249,8 @@ class TestAnEquivalencePageShowsWhatTheTemplateAsks(unittest.TestCase):
         row = block[block.find('always cut obesity everywhere'):]
         row = row[:row.find('</tr>')]
         self.assertIn('not argued yet', row)
-        self.assertRegex(row, r'<a class="argue" href="\.\./vocab\.html\?page=x&amp;row=s1"')
+        # the link beside a similar belief posts whether the two are the same claim, which the uniqueness part of the list holds
+        self.assertRegex(row, r'<a class="argue" href="\.\./vocab\.html\?page=x&amp;row=s1#uniq"[^>]*>post whether it is the same claim</a>')
         self.assertNotRegex(row, r'<span class="n c"[^>]*>0\.50</span></td><td class="n1">')
 
 
