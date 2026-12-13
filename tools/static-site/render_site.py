@@ -3486,7 +3486,7 @@ EXPLAIN = [
      'The second rule leads every belief page as its Score, and the truth score is what a page passes up. The owner asked for that choice to be judged on real cases rather than in the abstract, and the beliefs where the rules disagree most are the cases that test it.',
      'method.html#tally'),
     ('scores', 'Scores',
-     'Every belief on the site and everything argued beneath one, each with the Score its page leads with, its truth score, the argument-based score and the test-based score behind that, how much a belief matters, and, under a claim used as a reason, how strongly it bears on each page that uses it.',
+     'Every belief on the site and everything argued beneath one, each with the Score its page leads with, its truth score, the argument-based score and the test-based score behind that, how much a belief matters, and, under a claim used as a reason, how strongly it bears on each page that uses it. Each kind of page has a list of its own, a hundred to a screen with the highest Score first, and the box above the list searches every one of them.',
      'Score is the number a page leads with; which rule counts it depends on the kind of page. Truth is what a page passes up to the pages that use it as a reason. Logical validity is the argument-based score: the reasons to agree weighed against the reasons to disagree, from an even start. Verification is the test-based score: it starts where the source the claim rests on puts it, and the claim\'s findings and predictions move it from there. Truth is the average of the two, each weighted by how much stands behind it, so it always lies between them and the lists show it last, as the Total. Logical validity reads no higher than the weakest premise the claim depends on. Importance is how valid the most valid need at stake in a belief is, taken from the interests the belief lists on its own page; it is blank until one is listed. Linkage and importance belong to a use and not to a claim: the same claim can bear strongly on one page and barely on another, so each use has a line of its own under the claim. A grey number is a starting value that nobody has argued or tested yet.',
      'Because one number hides which kind of support a claim has. A claim can be well argued and never tested, or tested and badly argued, and those need different work. And a true claim that does not bear on the belief it is filed under, or does not matter to it, should count for little there however true it is.',
      'method.html#parts'),
@@ -3682,8 +3682,8 @@ def hardest(c):
 # a reader without scripts is told where the full list is instead of being left with a box that does nothing.
 SEARCH = ("<form class=\"find\" role=\"search\" onsubmit=\"return false\"><label for=\"q\">Find a claim</label>"
           "<input id=\"q\" type=\"search\" autocomplete=\"off\" placeholder=\"Type a few words\"></form>"
-          "<noscript><p class=\"u\">The search box needs scripts. <a href=\"all.html\">Every page is listed here</a>, and your "
-          "browser&apos;s find (Ctrl+F) searches that list.</p></noscript><p id=\"nhits\" class=\"u\" aria-live=\"polite\"></p><ol id=\"hits\" class=\"hits\"></ol>"
+          "<noscript><p class=\"u\">The search box needs scripts. <a href=\"all.html\">Every page is on the Scores list</a>, "
+          "a hundred to a screen, beliefs first and the highest Score first.</p></noscript><p id=\"nhits\" class=\"u\" aria-live=\"polite\"></p><ol id=\"hits\" class=\"hits\"></ol>"
           "<script>(function(){var q=document.getElementById('q'),out=document.getElementById('hits'),n=document.getElementById('nhits'),rows=null,"
           "KIND=" + json.dumps(KINDNAME) + ";"
           "function show(){var w=q.value.toLowerCase().split(/\\s+/).filter(Boolean);out.innerHTML='';n.textContent='';if(!w.length||!rows)return;"
@@ -3940,7 +3940,8 @@ def view_nav(here, up=''):
     """The line that joins the views. The page a reader is on is named and not linked; a part of the conflict
     view also shows the three parts that view is read in."""
     parts = dict(RESOLVE_PARTS)
-    top = 'resolve.html' if here in parts else here
+    # a later file of the Scores list is still the Scores view, and its name here leads back to where the list opens
+    top = 'resolve.html' if here in parts else ('all.html' if here.startswith('all-') else here)
     def item(h, t):
         if h == here: return f'<strong>{esc(t)}</strong>'
         return f'<a href="{up}{h}"{" class=%son%s" % (chr(34), chr(34)) if h == top else ""}>{esc(t)}</a>'
@@ -3972,25 +3973,62 @@ def play(v):
     if v is None: return ''
     return f'{v:,.0f}' if abs(v - round(v)) < 0.005 else f'{v:,.2f}'
 
-# The row of controls above the every-page table: words from a claim, and the kind of page. A script writes it, so
-# a reader without scripts sees the table and no box that does nothing. It searches the claim's own words, not the
-# lines under it that say where the claim is used.
-FIND = ("<script>(function(){var t=document.getElementById('all');if(!t)return;var rows=[].slice.call(t.tBodies[0].rows);"
-        "var kinds=[];rows.forEach(function(r){var k=r.cells[0].textContent;if(kinds.indexOf(k)<0)kinds.push(k)});"
-        "var w=document.createElement('p');w.className='filter';"
-        "w.innerHTML='<label for=\"q\">Find a page</label><input id=\"q\" type=\"search\" autocomplete=\"off\" "
-        "placeholder=\"type any words from a claim\"><label for=\"qk\">Kind</label><select id=\"qk\"><option value=\"\">every kind</option></select>"
-        "<span id=\"qn\" role=\"status\"></span>';"
-        "t.parentNode.insertBefore(w,t);"
-        "var q=document.getElementById('q'),k=document.getElementById('qk'),n=document.getElementById('qn');"
-        "kinds.forEach(function(x){var o=document.createElement('option');o.value=x;o.textContent=x;k.appendChild(o)});"
-        "var words=rows.map(function(r){var a=r.cells[1].querySelector('a');return (a||r.cells[1]).textContent.toLowerCase()});"
-        "function num(x){return x.toLocaleString('en-US')}"
-        "function run(){var v=q.value.toLowerCase().split(/\\s+/).filter(Boolean),kk=k.value,c=0;"
-        "rows.forEach(function(r,i){var s=words[i];"
-        "var ok=(!kk||r.cells[0].textContent===kk)&&v.every(function(x){return s.indexOf(x)>-1});r.hidden=!ok;if(ok)c++;});"
-        "n.textContent=(v.length||kk)?(num(c)+' of '+num(rows.length)+' pages'):(num(rows.length)+' pages');}"
-        "q.addEventListener('input',run);k.addEventListener('change',run);run();})();</script>")
+# The Scores list is a hundred pages to a screen, so the box above it cannot search what is on the screen: it reads
+# data/scores_index.json (every page's words and where it sits on the list) the first time a word is typed, finds
+# the matches, and fetches only the pages of the list those sit on, so a match is shown exactly as the list shows
+# it and nothing is drawn twice. A script writes the box, so a reader without scripts sees the list and its Next
+# links and no box that does nothing. It searches the claim's own words, not the lines that say where it is used.
+SCORES_PER = 100
+FIND = r"""<script>(function(){
+var t=document.getElementById('all');if(!t||!window.fetch||!window.DOMParser)return;
+var sec=t.parentNode,body=t.tBodies[0],mine=[].slice.call(body.rows),navs=[].slice.call(sec.querySelectorAll('nav.pager'));
+var w=document.createElement('p');w.className='filter';
+w.innerHTML='<label for="q">Find a page</label><input id="q" type="search" autocomplete="off" placeholder="type any words from a claim"><label for="qk" hidden>Kind</label><select id="qk" hidden></select><span id="qn" role="status"></span>';
+sec.insertBefore(w,sec.firstChild);
+var more=document.createElement('p');more.className='filter';more.hidden=true;more.innerHTML='<button type="button">Show """ + str(SCORES_PER) + r""" more</button>';
+sec.insertBefore(more,t.nextSibling);
+var q=document.getElementById('q'),k=document.getElementById('qk'),kl=k.previousSibling,n=document.getElementById('qn');
+var PER=""" + str(SCORES_PER) + r""",idx=null,low=[],at=[],getting=null,got={},seq=0,shown=PER,timer=0,want=null;
+got[t.getAttribute('data-file')]=Promise.resolve(mine);
+function num(x){return x.toLocaleString('en-US')}
+function tidy(s){return s.replace(/\s+/g,' ').trim()}
+function kindOf(i){return idx.files[idx.pages[i][0]][1]}
+function index(){return getting||(getting=fetch('data/scores_index.json').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
+var seen={};d.pages.forEach(function(r){low.push(r[1].toLowerCase());seen[r[0]]=seen[r[0]]===undefined?0:seen[r[0]]+1;at.push(seen[r[0]])});idx=d}))}
+function listed(f){var name=idx.files[f][0];return got[name]||(got[name]=fetch(name).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()}).then(function(s){
+var x=new DOMParser().parseFromString(s,'text/html').getElementById('all');return x?[].slice.call(x.tBodies[0].rows):[]}))}
+function put(rows){while(body.firstChild)body.removeChild(body.firstChild);var f=document.createDocumentFragment();rows.forEach(function(r){f.appendChild(r)});body.appendChild(f)}
+function keep(words,kind){var u=[];if(words)u.push('q='+encodeURIComponent(words));if(kind)u.push('kind='+encodeURIComponent(kind));
+try{history.replaceState(null,'',location.pathname+(u.length?'?'+u.join('&'):''))}catch(e){}}
+function option(v,label){var o=document.createElement('option');o.value=v;o.textContent=label;k.appendChild(o)}
+function fail(my){return function(){if(my!==seq)return;n.textContent='The search could not load. Every page is still on these lists, """ + str(SCORES_PER) + r""" at a time.'}}
+function run(){
+var typed=q.value,words=typed.toLowerCase().split(/\s+/).filter(Boolean),my=++seq;
+if(!words.length){put(mine);navs.forEach(function(x){x.hidden=false});k.hidden=kl.hidden=more.hidden=true;k.value='';n.textContent='';keep('','');return}
+n.textContent='Searching every page…';
+index().then(function(){
+if(my!==seq)return;
+var match=[],per={},i,j,ok;
+for(i=0;i<low.length;i++){ok=true;for(j=0;j<words.length;j++)if(low[i].indexOf(words[j])<0){ok=false;break}
+if(ok){match.push(i);per[kindOf(i)]=(per[kindOf(i)]||0)+1}}
+var kind=want!==null?want:k.value;want=null;if(kind&&!per[kind])kind='';
+var hits=kind?match.filter(function(x){return kindOf(x)===kind}):match,take=hits.slice(0,shown),need=[];
+k.innerHTML='';option('','every kind ('+num(match.length)+')');
+idx.kinds.forEach(function(x){if(per[x[0]])option(x[0],x[1]+' ('+num(per[x[0]])+')')});k.value=kind;k.hidden=kl.hidden=!match.length;
+take.forEach(function(x){var f=idx.pages[x][0];if(need.indexOf(f)<0)need.push(f)});
+return Promise.all(need.map(listed)).then(function(lists){
+if(my!==seq)return;
+var out=[];take.forEach(function(x){var r=lists[need.indexOf(idx.pages[x][0])][at[x]],a=r&&r.cells[1]&&r.cells[1].querySelector('a');
+if(a&&tidy(a.textContent)===tidy(idx.pages[x][1]))out.push(document.importNode(r,true))});
+put(out);navs.forEach(function(x){x.hidden=true});more.hidden=hits.length<=shown;
+n.textContent=!hits.length?'No page matches all of those words.':hits.length>out.length?num(hits.length)+' pages match. The first '+num(out.length)+' are shown.':hits.length===1?'1 page matches.':num(hits.length)+' pages match.';
+keep(tidy(typed),kind)})}).catch(fail(my))}
+q.addEventListener('input',function(){shown=PER;clearTimeout(timer);timer=setTimeout(run,160)});
+k.addEventListener('change',function(){shown=PER;run()});
+more.firstChild.addEventListener('click',function(){shown+=PER;run()});
+var asked=/[?&]q=([^&]*)/.exec(location.search),of=/[?&]kind=([^&]*)/.exec(location.search);
+if(asked){try{q.value=decodeURIComponent(asked[1].replace(/\+/g,' '));want=of?decodeURIComponent(of[1].replace(/\+/g,' ')):'';run()}catch(e){}}
+})();</script>"""
 
 SUPPORTS_SHOWN = 3
 
@@ -4043,45 +4081,147 @@ def score_notes():
                                                   'importance there (how much it matters to it). The same claim can bear strongly on one page '
                                                   'and barely on another, so each use has its own line.', 'n-use'),
         ('A grey number', 'A starting value. Nobody has argued it or tested it yet.', 'n-grey'),
+        ('The order', f'Each kind of page has a list of its own, {SCORES_PER} to a screen, the highest Score first. Where Scores tie, the page '
+                      'more of the site rests on comes first. A complete belief comes before a draft. The box above the list '
+                      'searches every page of every list.', 'n-order'),
     ]
 
-def render_all(c, title):
-    """The Scores list: every page with the Score it leads with, its truth score, the argument-based and test-based parts
-    of that, how much a belief matters, and under a claim its linkage and importance on each page that uses it. The
-    table comes first; what each score means is at the foot, short, with links to the longer account."""
+# What each kind of page is called where the Scores list counts it: a list of its own for each, beliefs first.
+SCORES_NAMES = {'belief': 'Beliefs', 'claim': 'Claims', 'linkage': 'Linkage pages', 'importance': 'Importance pages', 'interest': 'Interests',
+                'uniqueness': 'Uniqueness pages', 'equivalence': 'Equivalence pages', 'driver': 'Drivers', 'media': 'Works'}
+
+def scores_order(c):
+    """The Scores list's order: each kind of page in a list of its own, the highest Score first. Scores are compared
+    as the page shows them, so two that read the same are a tie, and a tie goes to the page more of the site rests on
+    (most of the claims read +0.00, nothing being argued under them yet, and that puts the ones worth arguing first
+    among them). A complete belief comes before a draft, as in every ranking."""
+    def shown(p):
+        d = debate_of(c, p)
+        if d is None: return 0.0
+        v = score_value(c, p)
+        return round(v, 2) if SR.rule_for(d['id'])['id'] == 'count' else float(round(v * 100))
+    by = {}
+    for p in c.specs: by.setdefault(c.kind(p), []).append(p)
+    return [(k, sorted(by[k], key=lambda p: (not c.complete(p), -shown(p), -c.rank.of(p), p))) for k in KINDNAME if k in by]
+
+def scores_pages(c):
+    """The Scores list cut into the files it is written to, in order: a hundred pages to a file, a kind of page never
+    sharing a file with another. The list opens on all.html, every later file of the first kind is all-2.html and on,
+    and each other kind opens on a file named for it (all-claim.html), so the address of a kind's list never moves as
+    the site grows. Each entry: the file, the kind, which file of that kind it is and of how many, and the pages on it."""
+    out = []
+    for i, (kind, pids) in enumerate(scores_order(c)):
+        stem = 'all' if i == 0 else f'all-{kind}'
+        cuts = [pids[j:j + SCORES_PER] for j in range(0, len(pids), SCORES_PER)]
+        for n, rows in enumerate(cuts, 1):
+            out.append({'file': f'{stem}.html' if n == 1 else f'{stem}-{n}.html', 'kind': kind, 'n': n, 'of': len(cuts),
+                        'first': (n - 1) * SCORES_PER + 1, 'total': len(pids), 'rows': rows})
+    return out or [{'file': 'all.html', 'kind': None, 'n': 1, 'of': 1, 'first': 1, 'total': 0, 'rows': []}]
+
+def scores_index(c, pages=None):
+    """What the box above the Scores list searches: every page's words in the order of the list, each with the file of
+    the list it sits on, so a match can be fetched from that file and shown as the list shows it. `kinds` pairs the
+    word in the Kind column with the name of that kind's list; `files` is [file, kind]; `pages` is [file number, words]."""
+    pages = pages or scores_pages(c)
+    return {'built_from': (getattr(c, 'prov', None) or {}).get('rev'), 'per': SCORES_PER,
+            'kinds': [[KINDNAME[k], SCORES_NAMES[k]] for k in KINDNAME if any(pg['kind'] == k for pg in pages)],
+            'files': [[pg['file'], KINDNAME.get(pg['kind'], '')] for pg in pages],
+            'pages': [[i, c.standalone(p)] for i, pg in enumerate(pages) for p in pg['rows']]}
+
+def scores_kinds(pages, here):
+    """The line that joins the lists, one for each kind of page with how many it holds. The kind a reader is on is
+    named and not linked."""
+    firsts = [pg for pg in pages if pg['n'] == 1 and pg['kind']]
+    if len(firsts) < 2: return ''
+    def item(pg):
+        label = f'{esc(SCORES_NAMES[pg["kind"]])}&nbsp;{pg["total"]:,}'
+        return f'<strong>{label}</strong>' if pg['kind'] == here['kind'] else f'<a href="{pg["file"]}">{label}</a>'
+    return '<p class="views"><span class="lab">A list for each kind of page</span> ' + ' · '.join(item(pg) for pg in firsts) + '</p>'
+
+def scores_pager(pages, i, label):
+    """Where a reader is on the Scores list and the ways on: the pages of this kind's list by number, and Previous and
+    Next, which run from the end of one kind's list into the next, so Next alone reaches every page on the site."""
+    pg = pages[i]
+    if not pg['rows']: return ''
+    name = SCORES_NAMES[pg['kind']]
+    last = pg['first'] + len(pg['rows']) - 1
+    order = 'complete beliefs before drafts, highest Score first' if pg['kind'] == 'belief' else 'highest Score first'
+    at = f'<span class="at"><b>{esc(name)} {pg["first"]:,} to {last:,}</b> of {pg["total"]:,}, {order}</span>'
+    go = []
+    if i:
+        prev = pages[i - 1]
+        go.append(f'<a rel="prev" href="{prev["file"]}">&larr; ' + ('Previous' if prev['kind'] == pg['kind'] else esc(SCORES_NAMES[prev['kind']])) + '</a>')
+    if pg['of'] > 1:
+        start = i - (pg['n'] - 1)
+        near = sorted({1, pg['of']} | {n for n in range(pg['n'] - 2, pg['n'] + 3) if 1 <= n <= pg['of']})
+        for a, n in zip([0] + near, near):
+            if n - a > 1: go.append('<span class="gap">&hellip;</span>')
+            go.append(f'<strong aria-current="page">{n}</strong>' if n == pg['n']
+                      else f'<a href="{pages[start + n - 1]["file"]}" aria-label="{esc(name)}, page {n}">{n}</a>')
+    if i + 1 < len(pages):
+        nxt = pages[i + 1]
+        go.append(f'<a rel="next" href="{nxt["file"]}">' + ('Next' if nxt['kind'] == pg['kind'] else 'Next: ' + esc(SCORES_NAMES[nxt['kind']])) + ' &rarr;</a>')
+    return f'<nav class="pager" aria-label="{esc(label)}">{at}' + (f'<span class="go">{"".join(go)}</span>' if go else '') + '</nav>'
+
+def scores_row(c, p, idx):
+    """One page on the Scores list. The head has two rows, so each cell names its own column for the phone layout,
+    which labels cells by position."""
+    s = c.stats(p)
+    tp = VW.truth_parts(c, p, K)
+    im = VW.importance(c, p) if c.kind(p) in ('belief', 'claim') else None
+    under = uses_under(c, VW.supports(c, p, idx, DEFLINK, DEFIMP), c.specs[p].get('supports'))
+    return (f'<tr><td class="u" data-l="Kind">{esc(KINDNAME[c.kind(p)])}</td><td class="t"><a href="p/{c.href(p)}">{esc(c.standalone(p))}</a>'
+            f'{draft_mark(c, p) if c.kind(p) == "belief" else ""}{under}</td>'
+            f'<td class="sc" data-l="Score">{score_text(c, p)}</td>'
+            f'<td class="part" data-l="Logical validity">{part_cell(tp, "validity", "argued")}</td>'
+            f'<td class="part" data-l="Verification">{part_cell(tp, "verification", "verified")}</td>'
+            f'<td class="total" data-l="Truth, total">{f2(s["truth"])}</td>'
+            f'<td data-l="Importance">{grey(im["value"], im["argued"]) if im else ""}</td>'
+            + (f'<td data-l="Reasons for and against">{s["nagree"]} and {s["ndis"]}</td></tr>' if s['nagree'] + s['ndis']
+               else '<td class="u" data-l="Reasons for and against">none</td></tr>'))
+
+def render_scores(c, title, pages=None):
+    """The Scores list, as {file: page}: every page on the site with the Score it leads with, its truth score, the
+    argument-based and test-based parts of that, how much a belief matters, and under a claim its linkage and
+    importance on each page that uses it. One table of every page was 6 MB and took a phone twelve seconds to lay
+    out, so the list is a hundred to a file with the highest Scores first (scores_pages), and the box above it
+    searches all of it (FIND). The table comes first; what each score means is at the foot, short, with links to
+    the longer account."""
     idx = VW.supports_index(c)
-    o = [root_head('Scores', [('Home', 'index.html'), ('Scores', '')], main_class='index')]
-    o.append('<p class="kind">Idea Stock Exchange</p><h1>Scores</h1>')
-    o.append(view_nav('all.html'))
-    o.append(deck(VIEW_ASKS['all.html'], 'What each score means'))
-    o.append('<section><table class="plain all" id="all"><thead><tr><th rowspan="2" scope="col">Kind</th><th rowspan="2" scope="col">Claim</th>'
-             '<th rowspan="2" scope="col"><a href="#n-score">Score</a></th>'
-             '<th colspan="3" scope="colgroup" class="grp"><a href="#n-truth">Truth</a></th>'
-             '<th rowspan="2" scope="col"><a href="#n-importance">Importance</a></th>'
-             '<th rowspan="2" scope="col">Reasons <small>for and against</small></th></tr>'
-             '<tr><th scope="col"><a href="#n-validity">Logical validity</a> <small>argument-based</small></th>'
-             '<th scope="col"><a href="#n-verification">Verification</a> <small>test-based</small></th>'
-             '<th scope="col" class="total"><a href="#n-total">Total</a></th></tr></thead><tbody>')
-    for p in sorted(c.specs, key=lambda q: (list(KINDNAME).index(c.kind(q)), q)):
-        s = c.stats(p)
-        tp = VW.truth_parts(c, p, K)
-        im = VW.importance(c, p) if c.kind(p) in ('belief', 'claim') else None
-        under = uses_under(c, VW.supports(c, p, idx, DEFLINK, DEFIMP), c.specs[p].get('supports'))
-        # the head has two rows, so each cell names its own column for the phone layout, which labels cells by position
-        o.append(f'<tr><td class="u" data-l="Kind">{esc(KINDNAME[c.kind(p)])}</td><td class="t"><a href="p/{c.href(p)}">{esc(c.standalone(p))}</a>'
-                 f'{draft_mark(c, p) if c.kind(p) == "belief" else ""}{under}</td>'
-                 f'<td class="sc" data-l="Score">{score_text(c, p)}</td>'
-                 f'<td class="part" data-l="Logical validity">{part_cell(tp, "validity", "argued")}</td>'
-                 f'<td class="part" data-l="Verification">{part_cell(tp, "verification", "verified")}</td>'
-                 f'<td class="total" data-l="Truth, total">{f2(s["truth"])}</td>'
-                 f'<td data-l="Importance">{grey(im["value"], im["argued"]) if im else ""}</td>'
-                 + (f'<td data-l="Reasons for and against">{s["nagree"]} and {s["ndis"]}</td></tr>' if s['nagree'] + s['ndis']
-                    else '<td class="u" data-l="Reasons for and against">none</td></tr>'))
-    o.append('</tbody></table></section>')
-    o.append('<section class="about" id="about"><h2><span>What each score means</span></h2>' + notes(score_notes())
+    pages = pages or scores_pages(c)
+    head = ('<thead><tr><th rowspan="2" scope="col">Kind</th><th rowspan="2" scope="col">Claim</th>'
+            '<th rowspan="2" scope="col"><a href="#n-score">Score</a></th>'
+            '<th colspan="3" scope="colgroup" class="grp"><a href="#n-truth">Truth</a></th>'
+            '<th rowspan="2" scope="col"><a href="#n-importance">Importance</a></th>'
+            '<th rowspan="2" scope="col">Reasons <small>for and against</small></th></tr>'
+            '<tr><th scope="col"><a href="#n-validity">Logical validity</a> <small>argument-based</small></th>'
+            '<th scope="col"><a href="#n-verification">Verification</a> <small>test-based</small></th>'
+            '<th scope="col" class="total"><a href="#n-total">Total</a></th></tr></thead>')
+    about = ('<section class="about" id="about"><h2><span>What each score means</span></h2>' + notes(score_notes())
              + goes([('lists.html#scores', 'Why the scores are kept apart'), ('method.html', 'How every number is worked out')]) + '</section>')
-    o.append(stamp(c) + '</main>' + JS + FIND + '</body></html>')
-    return ''.join(o)
+    out = {}
+    for i, pg in enumerate(pages):
+        if pg['file'] == 'all.html':
+            o = [root_head('Scores', [('Home', 'index.html'), ('Scores', '')], main_class='index')]
+        else:
+            where = SCORES_NAMES[pg['kind']] + (f', page {pg["n"]}' if pg['of'] > 1 else '')
+            o = [root_head(f'Scores: {where}', [('Home', 'index.html'), ('Scores', 'all.html'), (where, '')], main_class='index')]
+        o.append('<p class="kind">Idea Stock Exchange</p><h1>Scores</h1>')
+        o.append(view_nav(pg['file']))
+        o.append(deck(VIEW_ASKS['all.html'], 'What each score means'))
+        o.append(scores_kinds(pages, pg))
+        o.append('<section>' + scores_pager(pages, i, 'Pages of this list')
+                 + f'<table class="plain all" id="all" data-file="{pg["file"]}">' + head + '<tbody>')
+        o.extend(scores_row(c, p, idx) for p in pg['rows'])
+        o.append('</tbody></table>' + scores_pager(pages, i, 'Pages of this list, at its foot') + '</section>')
+        o.append(about)
+        o.append(stamp(c) + '</main>' + JS + FIND + '</body></html>')
+        out[pg['file']] = ''.join(o)
+    return out
+
+def render_all(c, title):
+    """The page the Scores list opens on: the first hundred of its first kind of page."""
+    return render_scores(c, title)['all.html']
 
 # ------------------------------------------------------------------------------------------------ costs and benefits
 def row_link(c, d, prefix='p/'):
@@ -5260,6 +5400,14 @@ details.rest{margin:10px 0 0;font-size:13.5px}details.rest>summary{cursor:pointe
 .filter input{flex:1 1 240px;max-width:440px;min-width:0;font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink)}
 .filter select{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink)}
 .filter #qn{margin-left:auto;color:var(--mute);font-variant-numeric:tabular-nums}
+.filter button{font:600 13px/1.3 var(--sans);padding:7px 12px;border:1px solid var(--navy);border-radius:4px;background:var(--navy);color:var(--paper);cursor:pointer}
+[hidden]{display:none!important}
+.pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;margin:0 0 10px;font-size:13.5px;color:var(--ink2)}
+.pager b{color:var(--ink);font-variant-numeric:tabular-nums}.pager .go{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.pager .go a,.pager .go strong{min-width:2.3em;padding:5px 9px;text-align:center;border:1px solid var(--line);border-radius:4px;font-variant-numeric:tabular-nums;text-decoration:none}
+.pager .go a:hover{background:var(--tile)}.pager .go a[rel]{font-weight:600}.pager .go strong{background:var(--navy);border-color:var(--navy);color:var(--paper)}
+.pager .go .gap{color:var(--mute);padding:0 2px}table.all+.pager,table.all+.filter+.pager{margin:12px 0 0}
+@media (max-width:640px){.pager .go a,.pager .go strong{padding:9px 12px}}
 table.all th{white-space:nowrap;vertical-align:bottom}table.all thead{position:sticky;top:0;z-index:1}table.all th.grp{text-align:center;border-bottom:1px solid var(--line)}table.all th.total,table.all td.total{font-weight:600}@media (min-width:641px){table.all th.grp,table.all td.sc+td.part{border-left:1px solid var(--line)}table.all th.grp,table.all th.total,table.all td.total{border-right:1px solid var(--line)}}table.all th a{color:inherit}table.all th small,table.all td small.wt{display:block;font-size:11px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--mute)}
 table.all td:not(.t):not(.u){white-space:nowrap;font-variant-numeric:tabular-nums}
 @media print{.find,.filter{display:none}}
@@ -6405,7 +6553,13 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
                       'page': 'p/' + c.href(pid), 'json': 'p/' + c.key[pid] + '.json'})
         if c.kind(pid) == 'belief' and not c.complete(pid): index[-1]['draft'] = True
     with open(os.path.join(outdir, 'index.html'), 'w') as fh: fh.write(blurbs_below(ths(render_index(c, title))))
-    for name, fn in (('all', render_all), ('costs', render_costs), ('invest', render_invest), ('bets', render_bets), ('resolve', render_resolve), ('motives', render_motives), ('gain', render_gain), ('factors', render_factors),
+    # the Scores list is one file for every hundred pages, and the words its search box reads are beside the other data
+    scores = scores_pages(c)
+    for name, page in render_scores(c, title, scores).items():
+        with open(os.path.join(outdir, name), 'w') as fh: fh.write(blurbs_below(ths(page)))
+    with open(os.path.join(outdir, 'data', 'scores_index.json'), 'w', encoding='utf-8') as fh:
+        json.dump(scores_index(c, scores), fh, ensure_ascii=False, separators=(',', ':'))
+    for name, fn in (('costs', render_costs), ('invest', render_invest), ('bets', render_bets), ('resolve', render_resolve), ('motives', render_motives), ('gain', render_gain), ('factors', render_factors),
                      ('best', render_best), ('contested', render_contested), ('relied', render_relied), ('short', render_short), ('hardest', render_hardest), ('next', render_next), ('predictions', render_predictions), ('compare', render_compare), ('interests', render_interests), ('media', render_media_index), ('topics', render_topics_index), ('lists', render_lists), ('about', render_about), ('reading', render_reading)):
         with open(os.path.join(outdir, name + '.html'), 'w') as fh: fh.write(blurbs_below(ths(fn(c, title))))
     os.makedirs(os.path.join(outdir, 'u'))

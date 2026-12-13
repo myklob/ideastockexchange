@@ -292,7 +292,14 @@ class TestTheListPages(Site):
                 if other != name + '.html': self.assertRegex(h, rf'<a href="{other}"[^>]*>{label}</a>')
 
     def test_the_scores_page_gives_each_score_a_column_and_each_use_of_a_claim_a_line(self):
-        h = self.page('all.html')
+        # the list is a file for each kind of page, a hundred to a file: read all of it, as Next would lead a reader
+        files, name = [], 'all.html'
+        while name:
+            files.append(self.page(name))
+            nxt = re.search(r'<a rel="next" href="([^"]+)"', files[-1])
+            name = nxt.group(1) if nxt else None
+        self.assertGreater(len(files), 1, 'the claims have no list of their own after the beliefs')
+        h = files[0]
         table = re.search(r'<table\b[^>]*id="all".*?</table>', h, re.S)
         self.assertIsNotNone(table, 'the Scores page has lost its table')
         heads = [text(x).strip() for x in re.findall(r'<th\b[^>]*>(.*?)</th>', table.group(0), re.S)]
@@ -300,7 +307,7 @@ class TestTheListPages(Site):
         # the owner's words for the two parts of a truth score: one is argument-based, the other test-based
         self.assertIn('Logical validity argument-based', heads)
         self.assertIn('Verification test-based', heads)
-        rows = re.findall(r'<tr><td class="u"[^>]*>[^<]*</td><td class="t"><a href="p/[^"]+">(.*?)</a>(.*?)</tr>', table.group(0), re.S)
+        rows = [r for page in files for r in re.findall(r'<tr><td class="u"[^>]*>[^<]*</td><td class="t"><a href="p/[^"]+">(.*?)</a>(.*?)</tr>', page, re.S)]
         self.assertEqual(len(rows), len(self.c.specs), 'the list does not carry every page')
         # each cell names its column for the phone layout; the comparisons below are on what the cells hold
         by = {t: re.sub(r' data-l="[^"]*"', '', rest) for t, rest in rows}

@@ -414,6 +414,17 @@ of a page (`#id`) the page does not have, which a browser opens at the top of th
 broken). It found 16 beliefs linked at an Interests section their page leaves off, so a link to a section a page may not
 carry goes through a helper that asks first (`at_interests()`), and `test_gates.py` plants one of each kind of dead link.
 
+**The Scores list is a hundred pages to a file** (the owner, December 2026: "the page has so much stuff it would take too
+long to load", "bring in the top pages and have you push next"). As one table of 7,144 pages `all.html` was 6 MB and
+115,000 elements, and a mid-range phone took 12 seconds to lay it out; a file of a hundred takes half a second. Each kind
+of page has a list of its own, the highest Score first, ties going to the page more of the site rests on, complete
+beliefs before drafts (`scores_order`). The list opens on `all.html` and runs on through `all-2.html`, `all-claim.html`,
+`all-claim-2.html` and so on (`scores_pages`); Next runs from the end of one kind into the next, so a reader without
+scripts still reaches every page. The box above the list cannot search what is not on the screen, so it reads
+`data/scores_index.json` (every page's words and the file of the list it sits on) on the first word typed and fetches
+only the files its matches sit on (`FIND`). `test_render.py::TestTheScoresListComesAHundredAtATime` holds every file to a
+hundred pages and the index to the lists. A list that grows the same way gets the same treatment, never one long table.
+
 A cost or benefit is filed under a category by the words of its unit (`views.RULES`, printed on the method page), and
 a unit the list does not know is Other. Expected values are added only inside one unit. Do not "fix" a column of
 mixed units by converting; the conversion rate is a claim somebody has to argue.

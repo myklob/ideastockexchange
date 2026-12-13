@@ -286,7 +286,10 @@ the scorer already computed, and `test_views.py` holds each list to what the bel
 
     all.html       Scores               the Score a page leads with, its truth score, the argument-based and the
                                         test-based part of that in their own columns, importance, and under a claim
-                                        used as a reason, its linkage and importance on each page that uses it
+                                        used as a reason, its linkage and importance on each page that uses it;
+                                        a hundred pages to a file, one list for each kind of page, highest Score
+                                        first (all.html, all-2.html, all-claim.html, ...), searched as a whole
+                                        through data/scores_index.json
     costs.html     Costs and benefits   each belief's most likely benefit and cost, the category and predicted value
                                         of each, and the totals for each category
     invest.html    Investing            what a share in each belief costs today, and the play money for and against it
