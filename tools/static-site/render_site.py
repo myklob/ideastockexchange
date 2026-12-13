@@ -3922,6 +3922,76 @@ def render_index(c, title):
     o.append('</main>' + JS + '</body></html>')
     return ''.join(o)
 
+# ------------------------------------------------------------------------------------------------ paging
+# A list is shown a hundred at a time (the owner, December 2026: "bring in the top pages and have you push next to go
+# to the next pages", after the Scores list grew to one 6 MB table a phone took twelve seconds to lay out). A list
+# longer than that is cut into files: the first keeps the list's own name, so every link to it still works, and the
+# rest follow as name-2.html and on. Previous and Next run through every file, so a reader without scripts still
+# reaches every item, and the top of the ranking is always on the first screen. Tests set LIST_PER low to exercise
+# the cut on a small set of tables, so it is read when a list is cut and never copied into a default argument.
+LIST_PER = 100
+
+def chain(groups, per=None):
+    """A list cut into the files it is written to, in reading order. `groups` are the lists that follow one another
+    (the kinds of page on the Scores list, or a page's one list), each a dict with `stem` (its first file is
+    stem.html, its later files stem-2.html and on, so the address where a list opens never moves as it grows),
+    `name` (what it is called where a reader is told which items a file holds), `rows`, and optionally `order` (how
+    it is ranked, in words); any other key is copied onto each of its files. An empty group writes no file. Each
+    entry: `file`, `group` (the group's place in `groups`), `name`, `order`, `n` (which file of the group) of `of`,
+    `first` (the place of its first row in the group), `total` and `rows`."""
+    per = per or LIST_PER
+    out = []
+    for g, grp in enumerate(groups):
+        rows = list(grp['rows'])
+        if not rows: continue
+        cuts = [rows[j:j + per] for j in range(0, len(rows), per)]
+        extra = {k: v for k, v in grp.items() if k not in ('stem', 'name', 'order', 'rows')}
+        for n, part in enumerate(cuts, 1):
+            out.append(dict(extra, file=f'{grp["stem"]}.html' if n == 1 else f'{grp["stem"]}-{n}.html', group=g,
+                            name=grp['name'], order=grp.get('order', ''), n=n, of=len(cuts), first=(n - 1) * per + 1,
+                            total=len(rows), rows=part))
+    return out
+
+def pager(pages, i, label='Pages of this list'):
+    """Where a reader is on a cut list and the ways on from there: which items this file holds, the files of this group
+    by number, and Previous and Next, which run from the end of one group into the next, so Next alone reaches every
+    item. A list that fits on one file has nothing to page through and gets no pager. Put one above the list and one
+    under it (a second `label`, so the two landmarks have different names), where a reader finishes."""
+    if len(pages) < 2: return ''
+    pg = pages[i]
+    last = pg['first'] + len(pg['rows']) - 1
+    at = (f'<span class="at"><b>{esc(pg["name"])} {pg["first"]:,} to {last:,}</b> of {pg["total"]:,}'
+          + (f', {esc(pg["order"])}' if pg['order'] else '') + '</span>')
+    go = []
+    if i:
+        prev = pages[i - 1]
+        go.append(f'<a rel="prev" href="{prev["file"]}">&larr; ' + ('Previous' if prev['group'] == pg['group'] else esc(prev['name'])) + '</a>')
+    if pg['of'] > 1:
+        start = i - (pg['n'] - 1)
+        near = sorted({1, pg['of']} | {n for n in range(pg['n'] - 2, pg['n'] + 3) if 1 <= n <= pg['of']})
+        for a, n in zip([0] + near, near):
+            if n - a > 1: go.append('<span class="gap">&hellip;</span>')
+            go.append(f'<strong aria-current="page">{n}</strong>' if n == pg['n']
+                      else f'<a href="{pages[start + n - 1]["file"]}" aria-label="{esc(pg["name"])}, page {n}">{n}</a>')
+    if i + 1 < len(pages):
+        nxt = pages[i + 1]
+        go.append(f'<a rel="next" href="{nxt["file"]}">' + ('Next' if nxt['group'] == pg['group'] else 'Next: ' + esc(nxt['name'])) + ' &rarr;</a>')
+    return f'<nav class="pager" aria-label="{esc(label)}">{at}' + (f'<span class="go">{"".join(go)}</span>' if go else '') + '</nav>'
+
+def list_head(pages, i, title, crumb, home=None):
+    """The head of one file of a cut list. The file the list opens on is the page it always was; a later one says which
+    part of the list it is in its tab and its breadcrumb, and its breadcrumb leads back to where the list opens."""
+    home = home or (pages[0]['file'] if pages else None)
+    pg = pages[i] if pages else None
+    if not pg or pg['file'] == home:
+        return root_head(title, [('Home', 'index.html'), (crumb, '')], main_class='index')
+    where = pg['name'] + (f', page {pg["n"]}' if pg['of'] > 1 else '')
+    return root_head(f'{title}: {where}', [('Home', 'index.html'), (crumb, home), (where, '')], main_class='index')
+
+def list_home(here, homes):
+    """The file a list opens on, for any file of it: bets-2.html belongs to bets.html, all-claim-3.html to all.html."""
+    return next((h for h in homes if here == h or here.startswith(h[:-len('.html')] + '-')), here)
+
 # ------------------------------------------------------------------------------------------------ the views
 # The same beliefs, read for a different question each time. Every view is a list page of its own and carries this
 # line, so a reader can move between them, and every number on one is a number the belief page prints (views.py).
@@ -3940,14 +4010,15 @@ def view_nav(here, up=''):
     """The line that joins the views. The page a reader is on is named and not linked; a part of the conflict
     view also shows the three parts that view is read in."""
     parts = dict(RESOLVE_PARTS)
-    # a later file of the Scores list is still the Scores view, and its name here leads back to where the list opens
-    top = 'resolve.html' if here in parts else ('all.html' if here.startswith('all-') else here)
+    # a later file of a view's list (bets-2.html, all-claim.html) is still that view, and its name leads back to where it opens
+    home = list_home(here, [h for h, _ in VIEWS] + list(parts))
+    top = 'resolve.html' if home in parts else home
     def item(h, t):
         if h == here: return f'<strong>{esc(t)}</strong>'
-        return f'<a href="{up}{h}"{" class=%son%s" % (chr(34), chr(34)) if h == top else ""}>{esc(t)}</a>'
+        return f'<a href="{up}{h}"{" class=%son%s" % (chr(34), chr(34)) if h in (top, home) else ""}>{esc(t)}</a>'
     o = (f'<p class="views"><span class="lab">The same beliefs, {VIEW_WORDS[len(VIEWS)]} ways</span> '
          + ' · '.join(item(h, t) for h, t in VIEWS) + '</p>')
-    if here in parts:
+    if home in parts:
         o += ('<p class="views"><span class="lab">Conflict resolution, in three parts</span> '
               + ' · '.join(item(h, t) for h, t in RESOLVE_PARTS) + '</p>')
     return o
@@ -3978,17 +4049,16 @@ def play(v):
 # the matches, and fetches only the pages of the list those sit on, so a match is shown exactly as the list shows
 # it and nothing is drawn twice. A script writes the box, so a reader without scripts sees the list and its Next
 # links and no box that does nothing. It searches the claim's own words, not the lines that say where it is used.
-SCORES_PER = 100
 FIND = r"""<script>(function(){
 var t=document.getElementById('all');if(!t||!window.fetch||!window.DOMParser)return;
 var sec=t.parentNode,body=t.tBodies[0],mine=[].slice.call(body.rows),navs=[].slice.call(sec.querySelectorAll('nav.pager'));
 var w=document.createElement('p');w.className='filter';
 w.innerHTML='<label for="q">Find a page</label><input id="q" type="search" autocomplete="off" placeholder="type any words from a claim"><label for="qk" hidden>Kind</label><select id="qk" hidden></select><span id="qn" role="status"></span>';
 sec.insertBefore(w,sec.firstChild);
-var more=document.createElement('p');more.className='filter';more.hidden=true;more.innerHTML='<button type="button">Show """ + str(SCORES_PER) + r""" more</button>';
+var more=document.createElement('p');more.className='filter';more.hidden=true;more.innerHTML='<button type="button">Show @PER@ more</button>';
 sec.insertBefore(more,t.nextSibling);
 var q=document.getElementById('q'),k=document.getElementById('qk'),kl=k.previousSibling,n=document.getElementById('qn');
-var PER=""" + str(SCORES_PER) + r""",idx=null,low=[],at=[],getting=null,got={},seq=0,shown=PER,timer=0,want=null;
+var PER=@PER@,idx=null,low=[],at=[],getting=null,got={},seq=0,shown=PER,timer=0,want=null;
 got[t.getAttribute('data-file')]=Promise.resolve(mine);
 function num(x){return x.toLocaleString('en-US')}
 function tidy(s){return s.replace(/\s+/g,' ').trim()}
@@ -4001,7 +4071,7 @@ function put(rows){while(body.firstChild)body.removeChild(body.firstChild);var f
 function keep(words,kind){var u=[];if(words)u.push('q='+encodeURIComponent(words));if(kind)u.push('kind='+encodeURIComponent(kind));
 try{history.replaceState(null,'',location.pathname+(u.length?'?'+u.join('&'):''))}catch(e){}}
 function option(v,label){var o=document.createElement('option');o.value=v;o.textContent=label;k.appendChild(o)}
-function fail(my){return function(){if(my!==seq)return;n.textContent='The search could not load. Every page is still on these lists, """ + str(SCORES_PER) + r""" at a time.'}}
+function fail(my){return function(){if(my!==seq)return;n.textContent='The search could not load. Every page is still on these lists, @PER@ at a time.'}}
 function run(){
 var typed=q.value,words=typed.toLowerCase().split(/\s+/).filter(Boolean),my=++seq;
 if(!words.length){put(mine);navs.forEach(function(x){x.hidden=false});k.hidden=kl.hidden=more.hidden=true;k.value='';n.textContent='';keep('','');return}
@@ -4029,6 +4099,10 @@ more.firstChild.addEventListener('click',function(){shown+=PER;run()});
 var asked=/[?&]q=([^&]*)/.exec(location.search),of=/[?&]kind=([^&]*)/.exec(location.search);
 if(asked){try{q.value=decodeURIComponent(asked[1].replace(/\+/g,' '));want=of?decodeURIComponent(of[1].replace(/\+/g,' ')):'';run()}catch(e){}}
 })();</script>"""
+
+def find_script():
+    """The search box above the Scores list, for the list as it is cut now."""
+    return FIND.replace('@PER@', str(LIST_PER))
 
 SUPPORTS_SHOWN = 3
 
@@ -4081,7 +4155,7 @@ def score_notes():
                                                   'importance there (how much it matters to it). The same claim can bear strongly on one page '
                                                   'and barely on another, so each use has its own line.', 'n-use'),
         ('A grey number', 'A starting value. Nobody has argued it or tested it yet.', 'n-grey'),
-        ('The order', f'Each kind of page has a list of its own, {SCORES_PER} to a screen, the highest Score first. Where Scores tie, the page '
+        ('The order', f'Each kind of page has a list of its own, {LIST_PER} to a screen, the highest Score first. Where Scores tie, the page '
                       'more of the site rests on comes first. A complete belief comes before a draft. The box above the list '
                       'searches every page of every list.', 'n-order'),
     ]
@@ -4105,25 +4179,19 @@ def scores_order(c):
     return [(k, sorted(by[k], key=lambda p: (not c.complete(p), -shown(p), -c.rank.of(p), p))) for k in KINDNAME if k in by]
 
 def scores_pages(c):
-    """The Scores list cut into the files it is written to, in order: a hundred pages to a file, a kind of page never
-    sharing a file with another. The list opens on all.html, every later file of the first kind is all-2.html and on,
-    and each other kind opens on a file named for it (all-claim.html), so the address of a kind's list never moves as
-    the site grows. Each entry: the file, the kind, which file of that kind it is and of how many, and the pages on it."""
-    out = []
-    for i, (kind, pids) in enumerate(scores_order(c)):
-        stem = 'all' if i == 0 else f'all-{kind}'
-        cuts = [pids[j:j + SCORES_PER] for j in range(0, len(pids), SCORES_PER)]
-        for n, rows in enumerate(cuts, 1):
-            out.append({'file': f'{stem}.html' if n == 1 else f'{stem}-{n}.html', 'kind': kind, 'n': n, 'of': len(cuts),
-                        'first': (n - 1) * SCORES_PER + 1, 'total': len(pids), 'rows': rows})
-    return out or [{'file': 'all.html', 'kind': None, 'n': 1, 'of': 1, 'first': 1, 'total': 0, 'rows': []}]
+    """The Scores list cut into the files it is written to (chain), a kind of page never sharing a file with another.
+    The list opens on all.html with the first kind, and each other kind opens on a file named for it (all-claim.html)."""
+    groups = [{'stem': 'all' if i == 0 else f'all-{kind}', 'name': SCORES_NAMES[kind], 'kind': kind, 'rows': pids,
+               'order': 'complete beliefs before drafts, highest Score first' if kind == 'belief' else 'highest Score first'}
+              for i, (kind, pids) in enumerate(scores_order(c))]
+    return chain(groups) or [{'file': 'all.html', 'kind': None, 'group': 0, 'name': '', 'order': '', 'n': 1, 'of': 1, 'first': 1, 'total': 0, 'rows': []}]
 
 def scores_index(c, pages=None):
     """What the box above the Scores list searches: every page's words in the order of the list, each with the file of
     the list it sits on, so a match can be fetched from that file and shown as the list shows it. `kinds` pairs the
     word in the Kind column with the name of that kind's list; `files` is [file, kind]; `pages` is [file number, words]."""
     pages = pages or scores_pages(c)
-    return {'built_from': (getattr(c, 'prov', None) or {}).get('rev'), 'per': SCORES_PER,
+    return {'built_from': (getattr(c, 'prov', None) or {}).get('rev'), 'per': LIST_PER,
             'kinds': [[KINDNAME[k], SCORES_NAMES[k]] for k in KINDNAME if any(pg['kind'] == k for pg in pages)],
             'files': [[pg['file'], KINDNAME.get(pg['kind'], '')] for pg in pages],
             'pages': [[i, c.standalone(p)] for i, pg in enumerate(pages) for p in pg['rows']]}
@@ -4137,31 +4205,6 @@ def scores_kinds(pages, here):
         label = f'{esc(SCORES_NAMES[pg["kind"]])}&nbsp;{pg["total"]:,}'
         return f'<strong>{label}</strong>' if pg['kind'] == here['kind'] else f'<a href="{pg["file"]}">{label}</a>'
     return '<p class="views"><span class="lab">A list for each kind of page</span> ' + ' · '.join(item(pg) for pg in firsts) + '</p>'
-
-def scores_pager(pages, i, label):
-    """Where a reader is on the Scores list and the ways on: the pages of this kind's list by number, and Previous and
-    Next, which run from the end of one kind's list into the next, so Next alone reaches every page on the site."""
-    pg = pages[i]
-    if not pg['rows']: return ''
-    name = SCORES_NAMES[pg['kind']]
-    last = pg['first'] + len(pg['rows']) - 1
-    order = 'complete beliefs before drafts, highest Score first' if pg['kind'] == 'belief' else 'highest Score first'
-    at = f'<span class="at"><b>{esc(name)} {pg["first"]:,} to {last:,}</b> of {pg["total"]:,}, {order}</span>'
-    go = []
-    if i:
-        prev = pages[i - 1]
-        go.append(f'<a rel="prev" href="{prev["file"]}">&larr; ' + ('Previous' if prev['kind'] == pg['kind'] else esc(SCORES_NAMES[prev['kind']])) + '</a>')
-    if pg['of'] > 1:
-        start = i - (pg['n'] - 1)
-        near = sorted({1, pg['of']} | {n for n in range(pg['n'] - 2, pg['n'] + 3) if 1 <= n <= pg['of']})
-        for a, n in zip([0] + near, near):
-            if n - a > 1: go.append('<span class="gap">&hellip;</span>')
-            go.append(f'<strong aria-current="page">{n}</strong>' if n == pg['n']
-                      else f'<a href="{pages[start + n - 1]["file"]}" aria-label="{esc(name)}, page {n}">{n}</a>')
-    if i + 1 < len(pages):
-        nxt = pages[i + 1]
-        go.append(f'<a rel="next" href="{nxt["file"]}">' + ('Next' if nxt['kind'] == pg['kind'] else 'Next: ' + esc(SCORES_NAMES[nxt['kind']])) + ' &rarr;</a>')
-    return f'<nav class="pager" aria-label="{esc(label)}">{at}' + (f'<span class="go">{"".join(go)}</span>' if go else '') + '</nav>'
 
 def scores_row(c, p, idx):
     """One page on the Scores list. The head has two rows, so each cell names its own column for the phone layout,
@@ -4201,21 +4244,17 @@ def render_scores(c, title, pages=None):
              + goes([('lists.html#scores', 'Why the scores are kept apart'), ('method.html', 'How every number is worked out')]) + '</section>')
     out = {}
     for i, pg in enumerate(pages):
-        if pg['file'] == 'all.html':
-            o = [root_head('Scores', [('Home', 'index.html'), ('Scores', '')], main_class='index')]
-        else:
-            where = SCORES_NAMES[pg['kind']] + (f', page {pg["n"]}' if pg['of'] > 1 else '')
-            o = [root_head(f'Scores: {where}', [('Home', 'index.html'), ('Scores', 'all.html'), (where, '')], main_class='index')]
+        o = [list_head(pages, i, 'Scores', 'Scores', 'all.html')]
         o.append('<p class="kind">Idea Stock Exchange</p><h1>Scores</h1>')
         o.append(view_nav(pg['file']))
         o.append(deck(VIEW_ASKS['all.html'], 'What each score means'))
         o.append(scores_kinds(pages, pg))
-        o.append('<section>' + scores_pager(pages, i, 'Pages of this list')
+        o.append('<section>' + pager(pages, i)
                  + f'<table class="plain all" id="all" data-file="{pg["file"]}">' + head + '<tbody>')
         o.extend(scores_row(c, p, idx) for p in pg['rows'])
-        o.append('</tbody></table>' + scores_pager(pages, i, 'Pages of this list, at its foot') + '</section>')
+        o.append('</tbody></table>' + pager(pages, i, 'Pages of this list, at its foot') + '</section>')
         o.append(about)
-        o.append(stamp(c) + '</main>' + JS + FIND + '</body></html>')
+        o.append(stamp(c) + '</main>' + JS + find_script() + '</body></html>')
         out[pg['file']] = ''.join(o)
     return out
 
@@ -6559,9 +6598,12 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
         with open(os.path.join(outdir, name), 'w') as fh: fh.write(blurbs_below(ths(page)))
     with open(os.path.join(outdir, 'data', 'scores_index.json'), 'w', encoding='utf-8') as fh:
         json.dump(scores_index(c, scores), fh, ensure_ascii=False, separators=(',', ':'))
+    # a cut list (chain) returns {file: page}, every other list page its one page
     for name, fn in (('costs', render_costs), ('invest', render_invest), ('bets', render_bets), ('resolve', render_resolve), ('motives', render_motives), ('gain', render_gain), ('factors', render_factors),
                      ('best', render_best), ('contested', render_contested), ('relied', render_relied), ('short', render_short), ('hardest', render_hardest), ('next', render_next), ('predictions', render_predictions), ('compare', render_compare), ('interests', render_interests), ('media', render_media_index), ('topics', render_topics_index), ('lists', render_lists), ('about', render_about), ('reading', render_reading)):
-        with open(os.path.join(outdir, name + '.html'), 'w') as fh: fh.write(blurbs_below(ths(fn(c, title))))
+        made = fn(c, title)
+        for fname, page in (made.items() if isinstance(made, dict) else [(name + '.html', made)]):
+            with open(os.path.join(outdir, fname), 'w') as fh: fh.write(blurbs_below(ths(page)))
     os.makedirs(os.path.join(outdir, 'u'))
     for login in getattr(c, 'people', []):
         with open(os.path.join(outdir, 'u', user_slug(login) + '.html'), 'w') as fh: fh.write(blurbs_below(ths(render_user(c, login, title))))

@@ -1255,7 +1255,7 @@ class TestTheScoresListComesAHundredAtATime(unittest.TestCase):
         for name, _ in self.files:
             rows = self.rows[name]
             self.assertTrue(rows, f'{name} lists nothing')
-            self.assertLessEqual(len(rows), self.RS.SCORES_PER, f'{name} has grown past what a phone lays out at once')
+            self.assertLessEqual(len(rows), self.RS.LIST_PER, f'{name} has grown past what a phone lays out at once')
             self.assertEqual(len({r[0] for r in rows}), 1, f'{name} mixes kinds of page')
 
     def test_next_reaches_every_file_and_previous_leads_back(self):
@@ -1313,7 +1313,7 @@ class TestTheScoresListComesAHundredAtATime(unittest.TestCase):
         list its matches sit on. Each entry has to name the file and, by its place among that file's entries, the
         position its page really has there, or the box shows the wrong page under a reader's words."""
         with open(os.path.join(self.dir, 'data', 'scores_index.json'), encoding='utf-8') as fh: idx = json.load(fh)
-        self.assertEqual(idx['per'], self.RS.SCORES_PER)
+        self.assertEqual(idx['per'], self.RS.LIST_PER)
         self.assertEqual([f for f, _ in idx['files']], [n for n, _ in self.files], 'the index names the files in another order than Next visits them')
         self.assertEqual(len(idx['pages']), len(self.c.specs), 'the index leaves a page out, so the box cannot find it')
         at = {}
