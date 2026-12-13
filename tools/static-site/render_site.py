@@ -1366,8 +1366,8 @@ def render_belief(c, pid):
         here = [('Scores', 'reasons'), ('Costs and benefits', 'costs' if (s['cba']['ben'] or s['cba']['cos']) else 'add-cba'), ('Investing', 'shares'),
                 ('Betting', 'predictions' if (sp.get('pred_true') or sp.get('pred_false')) else 'add-prediction'),
                 ('Conflict resolution', 'interests' if (sp.get('int_sup') or sp.get('int_opp') or sp.get('values')) else 'add-interest')]
-        strip = ('<p class="views"><span class="lab">This belief, five ways</span> ' + ' · '.join(f'<a href="#{a}">{esc(t)}</a>' for t, a in here)
-                 + '<br><span class="lab">Every belief, the same five ways</span> '
+        strip = ('<p class="views"><span class="lab">This belief</span> ' + ' · '.join(f'<a href="#{a}">{esc(t)}</a>' for t, a in here)
+                 + '<br><span class="lab">All beliefs</span> '
                  + ' · '.join(f'<a href="../{h}">{esc(t)}</a>' for h, t in VIEWS) + '</p>')
         o[o.index(VIEWS_HERE)] = strip
     if k == 'belief': o.append(share_section(c, pid))
@@ -3775,7 +3775,7 @@ def site_map(c):
     groups = [
         ('Start', [('index.html', 'Home, with search'), ('topics.html', 'Topics'), ('best.html', 'Highest belief scores'),
                    ('short.html', 'Short and strong')]),
-        ('One belief, five ways', [(h, t) for h, t in VIEWS] + [(h, 'Conflict resolution: ' + t.lower()) for h, t in RESOLVE_PARTS[1:]]),
+        ('All beliefs', [(h, t) for h, t in VIEWS] + [(h, 'Conflict resolution: ' + t.lower()) for h, t in RESOLVE_PARTS[1:]]),
         ('More lists', [('contested.html', 'Most argued over'), ('hardest.html', 'Hardest to resolve'), ('relied.html', 'Most relied on'),
                         ('next.html', 'What to argue next'), ('predictions.html', 'Predictions and how they turned out'),
                         ('compare.html', 'Where the two rules disagree'), ('interests.html', 'Who has a stake'),
@@ -3934,7 +3934,6 @@ VIEW_ASKS = {'all.html': 'Is it true, and does that rest on argument or on testi
              'bets.html': 'Which of its predictions come due, and what is riding on them?',
              'resolve.html': 'Who wants what, and where could both sides gain?'}
 RESOLVE_PARTS = [('resolve.html', 'All three'), ('motives.html', 'Interests'), ('gain.html', 'Mutual gain'), ('factors.html', 'Other factors')]
-VIEW_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven']
 
 def view_nav(here, up=''):
     """The line that joins the views. The page a reader is on is named and not linked; a part of the conflict
@@ -3944,7 +3943,7 @@ def view_nav(here, up=''):
     def item(h, t):
         if h == here: return f'<strong>{esc(t)}</strong>'
         return f'<a href="{up}{h}"{" class=%son%s" % (chr(34), chr(34)) if h == top else ""}>{esc(t)}</a>'
-    o = (f'<p class="views"><span class="lab">The same beliefs, {VIEW_WORDS[len(VIEWS)]} ways</span> '
+    o = ('<p class="views"><span class="lab">All beliefs</span> '
          + ' · '.join(item(h, t) for h, t in VIEWS) + '</p>')
     if here in parts:
         o += ('<p class="views"><span class="lab">Conflict resolution, in three parts</span> '
@@ -5250,7 +5249,7 @@ ul.tree li{margin:4px 0;font-size:13.5px}ul.tree summary{cursor:pointer;font-wei
 [class^="side-"]{font-size:11px;letter-spacing:.04em;text-transform:uppercase;font-weight:600;margin-right:4px}.side-agree,.side-supporting,.side-if{color:var(--agree-ink)}.side-disagree,.side-weakening{color:var(--dis-ink)}.side-interest,.side-reason{color:var(--mute)}
 .tablewrap{overflow-x:auto}table.all td.t{font-size:13.5px}
 .find{margin:0 0 10px;font-size:13px;color:var(--ink2)}
-.views{font-size:13.5px;margin:0 0 8px;padding:7px 10px;background:var(--tile);border-radius:4px;line-height:1.9}.views a.on{font-weight:600}
+.views{font-size:13.5px;margin:0 0 8px;padding:7px 10px;background:var(--tile);border-radius:4px;line-height:1.9}.views a.on{font-weight:600}.views .lab{display:inline-block;min-width:7.5em}
 .g{color:var(--const)}
 details.rest{margin:10px 0 0;font-size:13.5px}details.rest>summary{cursor:pointer;font-weight:600;color:var(--navy)}details.rest .sibs{margin-top:6px}
 .find label{font-weight:600}
