@@ -16,7 +16,7 @@ The cards, in the order the code adds them (`render_site.py:3051-3139`):
 | Short reasons that carry weight | The shortest claims that at least an average share of the site rests on | [short.html#reasons](https://myklob.github.io/ideastockexchange/beliefs/short.html#reasons) |
 | Search | See below | [all.html](https://myklob.github.io/ideastockexchange/beliefs/all.html) |
 | Topics | The shelf: every category with its topics and belief counts, and a "Most argued" line; inserted fourth once more than one topic has beliefs (`render_site.py:3138-3139`) | [topics.html](https://myklob.github.io/ideastockexchange/beliefs/topics.html) |
-| Five ways to read a belief | Links to the five views, each with the question it answers | see "The five views" |
+| Lists of every belief | Links to the five views, each with the question it answers | see "The five views" |
 | Highest belief scores | Belief score, weight for minus weight against, complete beliefs first | [best.html](https://myklob.github.io/ideastockexchange/beliefs/best.html) |
 | Most argued over | Reasons counted at every level beneath a belief; the blurb adds where the most-argued belief sits on the best list (today: number 229 of 245) | [contested.html](https://myklob.github.io/ideastockexchange/beliefs/contested.html) |
 | Hardest to resolve | Kind of dispute, values conflicts first | [hardest.html](https://myklob.github.io/ideastockexchange/beliefs/hardest.html) |
@@ -52,7 +52,7 @@ One flag reverses it for a special build. `python3 render_site.py ... --complete
 
 ## The five views
 
-One belief is several questions, and the site answers each on a list page of its own (`VIEWS`, `render_site.py:3158-3159`; the line that joins them, `view_nav()`, `render_site.py:3163-3176`, appears on every view and every belief page). They print only what the belief page prints: [`views.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/views.py) regroups factors the scorer already computed and adds no rule (`views.py:8-9`).
+One belief is several questions, and the site answers each on a list page of its own (`VIEWS`, `render_site.py:3158-3159`; the line that joins them, `view_nav()`, `render_site.py:3163-3176`, appears on every view as plain links with no label in front; a belief page carries one line of the same five words, each a jump to that part of the page). They print only what the belief page prints: [`views.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/views.py) regroups factors the scorer already computed and adds no rule (`views.py:8-9`).
 
 | View | Question | Page |
 |---|---|---|

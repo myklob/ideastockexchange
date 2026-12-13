@@ -1366,10 +1366,9 @@ def render_belief(c, pid):
         here = [('Scores', 'reasons'), ('Costs and benefits', 'costs' if (s['cba']['ben'] or s['cba']['cos']) else 'add-cba'), ('Investing', 'shares'),
                 ('Betting', 'predictions' if (sp.get('pred_true') or sp.get('pred_false')) else 'add-prediction'),
                 ('Conflict resolution', 'interests' if (sp.get('int_sup') or sp.get('int_opp') or sp.get('values')) else 'add-interest')]
-        strip = ('<p class="views"><span class="lab">This belief, five ways</span> ' + ' · '.join(f'<a href="#{a}">{esc(t)}</a>' for t, a in here)
-                 + '<br><span class="lab">Every belief, the same five ways</span> '
-                 + ' · '.join(f'<a href="../{h}">{esc(t)}</a>' for h, t in VIEWS) + '</p>')
-        o[o.index(VIEWS_HERE)] = strip
+        # one plain line and no label: the same words linking the lists of every belief sat under it once, and the
+        # owner read the pair as one thing said twice. The lists are a click away from Home and from the foot.
+        o[o.index(VIEWS_HERE)] = '<p class="views">' + ' · '.join(f'<a href="#{a}">{esc(t)}</a>' for t, a in here) + '</p>'
     if k == 'belief': o.append(share_section(c, pid))
     o.append(checks_section(H, c, pid))
     o.append(engine_table(H, c, pid))
@@ -3775,7 +3774,7 @@ def site_map(c):
     groups = [
         ('Start', [('index.html', 'Home, with search'), ('topics.html', 'Topics'), ('best.html', 'Highest belief scores'),
                    ('short.html', 'Short and strong')]),
-        ('One belief, five ways', [(h, t) for h, t in VIEWS] + [(h, 'Conflict resolution: ' + t.lower()) for h, t in RESOLVE_PARTS[1:]]),
+        ('Lists of every belief', [(h, t) for h, t in VIEWS] + [(h, 'Conflict resolution: ' + t.lower()) for h, t in RESOLVE_PARTS[1:]]),
         ('More lists', [('contested.html', 'Most argued over'), ('hardest.html', 'Hardest to resolve'), ('relied.html', 'Most relied on'),
                         ('next.html', 'What to argue next'), ('predictions.html', 'Predictions and how they turned out'),
                         ('compare.html', 'Where the two rules disagree'), ('interests.html', 'Who has a stake'),
@@ -3834,10 +3833,10 @@ def render_index(c, title):
                            note=lambda p: f'relied on {times_avg(c, c.rank.of(p))} the average page, truth score {f2(c.truth(p))}'),
                       see_all('short.html#reasons', len(shortr), 'short reasons that carry weight'), 'shortreasons'))
     cards.append(card('Search', 'Find any belief or claim by the words in it.', SEARCH, '<p class="more"><a href="all.html">Every belief and claim, with its scores &rarr;</a></p>'))
-    # one belief is several questions, and each has a list built for it: the same beliefs every time, different columns
-    ways = [(h, t, VIEW_ASKS[h]) for h, t in VIEWS]
-    cards.append(card('Five ways to read a belief', 'The same beliefs every time, each list built for a different question.',
-                      '<ul class="doors">' + ''.join(f'<li><a href="{h}"><strong>{esc(t)}</strong></a> {esc(q)}</li>' for h, t, q in ways) + '</ul>'))
+    # one belief is several questions, and each has a list built for it: the same beliefs every time, different columns.
+    # The question beside each link says what the list is, so the card needs no line of its own under its title.
+    cards.append(card('Lists of every belief', '',
+                      '<ul class="doors">' + ''.join(f'<li><a href="{h}"><strong>{esc(t)}</strong></a> {esc(VIEW_ASKS[h])}</li>' for h, t in VIEWS) + '</ul>'))
     cards.append(card('Highest belief scores', 'The best argued first, and fully worked pages before drafts. The number is the belief score: the argued weight '
                       'for the belief minus the weight against it, open ended, where 0 means balanced or not yet argued. The truth score under each '
                       'belief is the one its own page shows, 0 to 1, where 0.50 means the evidence so far has not moved it either way.',
@@ -3934,21 +3933,18 @@ VIEW_ASKS = {'all.html': 'Is it true, and does that rest on argument or on testi
              'bets.html': 'Which of its predictions come due, and what is riding on them?',
              'resolve.html': 'Who wants what, and where could both sides gain?'}
 RESOLVE_PARTS = [('resolve.html', 'All three'), ('motives.html', 'Interests'), ('gain.html', 'Mutual gain'), ('factors.html', 'Other factors')]
-VIEW_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven']
 
 def view_nav(here, up=''):
-    """The line that joins the views. The page a reader is on is named and not linked; a part of the conflict
-    view also shows the three parts that view is read in."""
+    """The line that joins the views: plain links and no label in front of them. The page a reader is on is named
+    and not linked; a part of the conflict view also shows, on a second line, the three parts that view is read in."""
     parts = dict(RESOLVE_PARTS)
     top = 'resolve.html' if here in parts else here
     def item(h, t):
         if h == here: return f'<strong>{esc(t)}</strong>'
         return f'<a href="{up}{h}"{" class=%son%s" % (chr(34), chr(34)) if h == top else ""}>{esc(t)}</a>'
-    o = (f'<p class="views"><span class="lab">The same beliefs, {VIEW_WORDS[len(VIEWS)]} ways</span> '
-         + ' · '.join(item(h, t) for h, t in VIEWS) + '</p>')
+    o = '<p class="views">' + ' · '.join(item(h, t) for h, t in VIEWS) + '</p>'
     if here in parts:
-        o += ('<p class="views"><span class="lab">Conflict resolution, in three parts</span> '
-              + ' · '.join(item(h, t) for h, t in RESOLVE_PARTS) + '</p>')
+        o += '<p class="views">' + ' · '.join(item(h, t) for h, t in RESOLVE_PARTS) + '</p>'
     return o
 
 GREY_KEY = 'A grey number is a starting point nothing stands behind yet.'

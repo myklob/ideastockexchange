@@ -379,9 +379,14 @@ CI runs the whole suite before it will publish anything.
 
 ### The views (`views.py`, `market.py`)
 
-The same beliefs are published five ways, each a list page for one question, joined by one line at the top of each
-and on every belief page: `all.html` (scores), `costs.html`, `invest.html`, `bets.html`, and `resolve.html` with its
-three parts `motives.html` (interests), `gain.html` (mutual gain) and `factors.html`. **A view prints only what the
+The same beliefs are published five ways, each a list page for one question, joined by one line of links at the top
+of each: `all.html` (scores), `costs.html`, `invest.html`, `bets.html`, and `resolve.html` with its
+three parts `motives.html` (interests), `gain.html` (mutual gain) and `factors.html`. A belief page carries one line
+of the same five words, each a jump to that part of the page. **A line of links is links and nothing else** (the
+owner's direction, December 2026: "people don't care about the ways, just have boring simple links"): no label in
+front of it, never the same words twice on one page, and no reader-facing text calls the lists "ways"
+(`test_views.py::test_a_line_of_links_is_links_and_nothing_else`). A belief page once carried the line twice, for
+the page and for every belief, under "This belief, five ways". **A view prints only what the
 belief page prints.** `views.py` regroups factors the scorer already computed and adds no rule: logical validity and
 verification are the two parts the scorer averages into a page's truth, read from it with their weights; a belief's importance
 is the importance-page rule on the interests it lists; linkage and importance belong to a use of a claim, not to the

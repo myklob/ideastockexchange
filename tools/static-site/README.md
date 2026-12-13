@@ -280,8 +280,8 @@ and all pinned by `test_render.py::TestItCanBeRead`, which checks the rendered o
 A belief page answers several questions one after another: is it true, what would acting on it cost, who wants it
 and why, what does it predict. A reader who has one of those questions about every belief had nowhere to go, and
 the list of every page printed one number, Truth. There are now five lists, each the same beliefs with the columns
-for one question, joined by one line at the top of each (`render_site.view_nav`) and by the same line on every
-belief page. `views.py` is the arithmetic they share. None of it is a new score: every function regroups factors
+for one question, joined by one line of plain links at the top of each (`render_site.view_nav`). A belief page
+carries one line of the same five words, each a jump to that part of the page. `views.py` is the arithmetic they share. None of it is a new score: every function regroups factors
 the scorer already computed, and `test_views.py` holds each list to what the belief page prints.
 
     all.html       Scores               the Score a page leads with, its truth score, the argument-based and the

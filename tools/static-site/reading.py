@@ -122,9 +122,8 @@ def sections(min_voters=3):
             'never scored. A position on the topic axis is typed by the author to place the claim on the topic '
             'page&rsquo;s scale of -100 to +100; it is a label that places the claim on the topic page, and no score reads '
             'it. Used on names the page that lists this claim.',
-            'On a belief page, the five ways link the parts of the page that answer each question a belief raises (its '
-            'scores, its costs and benefits, a share in it, its bets, the conflict behind it) and the lists that ask the '
-            'same question of every belief.',
+            'On a belief page, the line of links under that jumps to the parts of the page: its scores, its costs and '
+            'benefits, a share in it, its bets, the conflict behind it.',
             'The box under the heading is the invitation: the itch the page is about and the one question it takes apart, '
             'where an author has typed them, and one specific slot a reader who disagrees could fill in five minutes. It '
             'explains nothing about the topic, on purpose; the reasons do that.',
