@@ -421,9 +421,25 @@ of page has a list of its own, the highest Score first, ties going to the page m
 beliefs before drafts (`scores_order`). The list opens on `all.html` and runs on through `all-2.html`, `all-claim.html`,
 `all-claim-2.html` and so on (`scores_pages`); Next runs from the end of one kind into the next, so a reader without
 scripts still reaches every page. The box above the list cannot search what is not on the screen, so it reads
-`data/scores_index.json` (every page's words and the file of the list it sits on) on the first word typed and fetches
+`data/scores_index.json` (every page's words, key and the file of the list it sits on) on the first word typed and fetches
 only the files its matches sit on (`FIND`). `test_render.py::TestTheScoresListComesAHundredAtATime` holds every file to a
-hundred pages and the index to the lists. A list that grows the same way gets the same treatment, never one long table.
+hundred pages and the index to the lists. A list that grows the same way gets the same treatment, never one long table:
+**every list that names every belief, prediction, interest, work or contributor is cut the same way** (`LIST_PER`, the
+owner's "fix all these types of problems"). `chain()` cuts any list into files (`stem.html`, `stem-2.html`, ...; a
+group's name and order ride along), `pager()` draws the one Previous and Next bar above and under each table, `list_head()`
+the tab title and breadcrumb of a later file, `one_list()` a list of its own or its one empty file, and `list_files()` a
+whole list page file by file (head, deck, the section with its pagers, the notes at the foot). The views (`costs`, `invest`,
+`resolve`, `motives`, `gain`, `factors`), the ranked lists (`best`, `contested`, `hardest`, `compare`), `bets` and
+`predictions` (`flow_parts`), `interests` (`stake_pages`; a group that runs over a cut is "X, continued", and a link to a
+group goes through `stake_href`), `contributors` and the list of works all return `{file: page}` and `build()` writes each.
+A section that does not grow (the category totals on the costs view, the accounts on investing) sits on the first or last
+file only, and a `rest_list` on the last. The list of works (`media.html`) is a way in: each kind ranks its `YARD_SHOWN`
+best under every yardstick, and every work of the kind by title with all its numbers is on `media-<kind>.html` and on.
+The home page's search box reads `scores_index.json` too, and the vocabulary page names a page from its own
+`p/<key>.json`, so no page loads the 4 MB `pages_index.json` or the 2 MB `claims_index.json` to show a line; both are
+still written, for the Android app and the duplicate check in the forms. `test_render.py::TestNoPageGrowsWithTheSite`
+is the backstop: no page outside `p/` but the three reference pages may hold more than a file and a half of rows or weigh
+more than 250 KB. A test of a list reads every file of it (`test_paging.follow`), never `stem.html` alone.
 
 A cost or benefit is filed under a category by the words of its unit (`views.RULES`, printed on the method page), and
 a unit the list does not know is Other. Expected values are added only inside one unit. Do not "fix" a column of
