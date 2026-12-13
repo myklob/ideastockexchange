@@ -18,7 +18,7 @@ from build_subpages import EQUIV_BANDS
 PAGE = 'reading.html'
 LINK_TEXT = 'How to read this'
 ROW_RULE = 'sign x (2 x Truth - 1) x Confidence x Linkage x Importance x Uniqueness'
-COUNT_RULE = 'Truth x Linkage x Importance x Uniqueness'
+COUNT_RULE = '(Truth + Score) x Linkage x Importance x Uniqueness'
 STAKE_RULE = 'Confidence x Linkage x Importance x Uniqueness x (1 - |2 x Truth - 1|)'
 MERGE = EQUIV_BANDS[0][0]
 
@@ -101,8 +101,8 @@ def sections(min_voters=3):
             'The claim is the page&rsquo;s heading, and its <strong>Score</strong>, on the same line, is the number the '
             'page leads with; the figure beside each thumb after it counts the votes cast that way. On a belief or claim page the Score counts every reason, finding and prediction '
             'from the moment it is posted, each by what it weighs, and a reason loses weight only when somebody argues it '
-            'down. It rises toward 100% as the weight for the claim outgrows the weight against it, falls toward 0% the '
-            'other way, and with nothing filed reads where the page starts.',
+            'down. Everything for is added and everything against taken away, so it is a signed number with no ceiling or '
+            'floor: above 0 when more weighs for the claim than against it, below 0 the other way, and 0 with nothing filed.',
             'A click on the Score opens how it is worked out: the kind of debate the page holds, the rule that scores that '
             'kind, the rule worked through with this page&rsquo;s own numbers, and the <strong>truth score</strong> beside '
             'it. The truth score is what this page passes up to any page that lists it as a reason, and it counts a reason '
@@ -144,7 +144,9 @@ def sections(min_voters=3):
             'A linked number can be a starting value too: until something is argued on its page, it reads where that page '
             'starts.',
             f'Weighs = {COUNT_RULE}, so any reason can be multiplied out and checked, and the Score on the heading adds up '
-            'what each side weighs. A reason counts from the moment it is posted, at the truth its own page gives it: argued '
+            'what each side weighs. Score, beside Truth, is the reason&rsquo;s own Score, the number its own page leads with, '
+            'so a reason with much argued for it brings more and one argued below 0 counts against the side it was filed on. '
+            'A reason counts from the moment it is posted, at the truth its own page gives it: argued '
             'false, it weighs next to nothing, and shown to repeat another reason, it adds only what is new. A claim listed '
             'twice on one side is counted once, where it weighs most, and the other listing says so. The truth score, which '
             'is what this page passes up, counts a reason only once something stands behind it, an argument on its page '
@@ -218,10 +220,10 @@ def sections(min_voters=3):
         ('predictions', 'Testable Predictions', [
             'If this belief is true, what should the world show that it would not show otherwise; if false, what instead? '
             'Under each prediction is by when, and how it is checked. Truth is the prediction&rsquo;s own truth score, not '
-            'the Score its page leads with: 0.50 until somebody argues whether it will happen, and moving as they do. A '
+            'the Score beside it, which is the one its page leads with: 0.50 until somebody argues whether it will happen, and moving as they do. A '
             'recorded outcome is one more finding on the prediction&rsquo;s page and moves its Truth only slightly; on a '
             'belief page, what happened is counted first in the Score.',
-            f'A prediction weighs what a reason does, Weighs = {COUNT_RULE}: at a Truth of 0.50 it weighs half what it '
+            f'A prediction weighs what a reason does, Weighs = {COUNT_RULE}: at a Truth of 0.50 with nothing filed under it, it weighs half what it '
             'would argued up to 1, and next to nothing argued down to 0. The line under the tables gives what the predictions for and against '
             'weigh, and the share of predictions that are dated and have a linkage reading of 0.50 or more.',
             'Prediction with the most at stake, in What the numbers are made of, is the prediction with no outcome '

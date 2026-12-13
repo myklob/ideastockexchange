@@ -937,7 +937,7 @@ class TestTheClaimComesBeforeTheCommentary(unittest.TestCase):
             self.assertIsNotNone(m)
             self.assertEqual(m.group(1).count('class="hs"'), 1, f'{self.c.key[pid]} has no score, or more than one, on its heading line')
             words = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', m.group(1)))
-            self.assertIn(f'Score {RS.pct(RS.score_value(self.c, pid))}', words)
+            self.assertIn(f'Score {RS.score_text(self.c, pid)}', words)
             for gone in ('Counting every reason', 'Truth score', '% for'):
                 self.assertNotIn(gone, words, f'{self.c.key[pid]} heading still reads "{gone}"')
             t = self._text(h)
@@ -3474,7 +3474,8 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
         for sec in ('Argument Trees', 'Evidence Ledger', 'Testable Predictions'): self.assertGreater(seen.get(sec, 0), 0, f'no row of {sec} was read')
 
     def test_every_row_multiplies_out_to_the_weight_it_prints(self):
-        """The point of printing every factor is that a reader can multiply a row out and get what it weighs. Each
+        """The point of printing every factor is that a reader can work a row out and get what it weighs: Truth plus
+        the row's own Score, times the rest. Each
         factor is printed to two places, so the check takes every factor at both ends of its rounding and asks
         whether the weight printed lies between the least and the most the row could come to. A row listed twice on
         a side is counted once and prints 0 where it is not counted, so it is left out."""
@@ -3492,8 +3493,10 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
                     if not line or 'Listed again on this page' in cell: continue
                     f = self._facts(line.group(1))
                     got = f['Weighs']
-                    ins = [f['Truth'], f['Linkage'], f['Importance'], f['Uniqueness']] + ([f['Strength']] if 'Strength' in f else [])
-                    reach = [math.prod(x) for x in product(*[(v - 0.005, v + 0.005) for v in ins])]
+                    ins = [f['Linkage'], f['Importance'], f['Uniqueness']] + ([f['Strength']] if 'Strength' in f else [])
+                    # Truth and the row's own Score are added before the rest multiply, and each is rounded
+                    own = f['Truth'] + f['Score']
+                    reach = [math.prod(x) for x in product((own - 0.01, own + 0.01), *[(v - 0.005, v + 0.005) for v in ins])]
                     self.assertTrue(min(reach) - 0.005 <= got <= max(reach) + 0.005, f'{self.c.key[pid]} {sec}: {f} does not multiply out to {got}')
                     rows += 1; findings += 'Strength' in f and f['Strength'] > 1.005
         self.assertGreater(rows, 1000, 'too few rows were multiplied out for this check to mean anything')

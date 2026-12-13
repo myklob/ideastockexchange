@@ -8,14 +8,24 @@ Evidence can weigh more than any argument, without a ceiling: a body of replicat
 pile of opinion by 15 or 200 times. The owner also said to change the inputs and see whether volume counts, so this
 is published next to the argued truth score, and the two can be compared on real pages before either one leads.
 
-    a reason or a prediction weighs   Truth x Linkage x Importance x Uniqueness
+    a reason or a prediction weighs   (Truth + Score) x Linkage x Importance x Uniqueness, Score being the listed
+                                      claim's own net, below
     a finding weighs                  the same, x (1 + ESIW x ERQ x ERP/100), its uncapped evidence strength
     independent reasons on a side     the sum of Uniqueness over its reasons: two reasons that say the same thing
                                       count as one once a uniqueness page says so
+    net                               weight for - weight against: the Score of a belief or claim. Signed and open
+                                      ended, the owner's rule (December 2026): "Truth (logical validity * verification)
+                                      * importance * unique * linkage * weight for each. Pro-con." Truth is the
+                                      reason's truth score, which is built from those two parts; each factor has
+                                      a weight of its own by kind of question (FACTORS, below), all 1 today, and a
+                                      finding weighs 1 + evidence strength times what a reason does. Nothing is filed
+                                      at 0, more for than against is above it, more against than for below it, and
+                                      there is no ceiling or floor.
     share for                         (weight for + w x p0) / (weight for + weight against + w), where p0 and w are the
-                                      page's own starting point and its weight (evidence.prior), the same starting vote
-                                      the truth score uses, so one unanswered reason moves a page part of the way and
-                                      not to certainty
+                                      page's own starting point and its weight (evidence.prior). The same weights as a
+                                      share of the whole: it led the page until December 2026, when the owner asked
+                                      for a score that is "free to range" like a price, "not a percentage". Kept
+                                      for the method page's comparison with the truth score, and read by no page's Score.
 
 What it deliberately keeps from the argued rule: every factor is read from a page or a labelled constant, so a reason
 argued false (Truth near 0) weighs nearly nothing and a duplicate argued redundant (Uniqueness near 0) adds nearly
@@ -26,6 +36,40 @@ benefit across the interests at stake, and are scored in the cost-benefit sectio
 
 import evidence as EV
 
+# Each factor of a reason has a weight of its own, and the weights can differ by the kind of question the reasons are
+# filed under (the owner, December 2026: logical validity, verification, importance, uniqueness and linkage "will all
+# need their own weights, and these weights might be different for different arguments based on the performance that
+# they are more or less important for those types of questions"). The kind of question is the page's kind of claim
+# (empirical, causal, predictive, comparative, definitional, value, policy or legal), which the caller passes in.
+#
+# How a weight acts. Linkage, importance and uniqueness multiply, and a weight that only multiplied one of them would
+# rescale every reason on the page alike and change no comparison, so each is raised to its weight: 1 leaves the factor
+# as it is, above 1 makes a low reading cost more, below 1 makes it cost less, 0 takes the factor out. Logical validity
+# and verification are the two parts Truth is the weighted average of, so their weights multiply what stands behind
+# each part before the average is taken: 1 and 1 give the truth score exactly.
+#
+# Every weight is 1 today, so no number rests on tuning nobody has done. To tune one, add the kind of question to
+# BY_KIND with the factors that differ; nothing else has to change.
+FACTORS = ('validity', 'verification', 'linkage', 'importance', 'uniqueness')
+NEUTRAL = {f: 1.0 for f in FACTORS}
+BY_KIND = {}
+
+
+def factor_weights(kind=None):
+    """The five weights for a kind of question: the neutral ones, with whatever BY_KIND sets for that kind."""
+    return dict(NEUTRAL, **BY_KIND.get(kind, {}))
+
+
+def weighted_truth(row, fw):
+    """Truth with the weights of its two parts applied: the average of logical validity and verification, each
+    counted by what stands behind it times its weight. With both weights 1, or for a claim with no page whose parts
+    could be read, it is the truth score as it stands."""
+    parts = row.get('parts')
+    if not parts or (fw['validity'] == 1.0 and fw['verification'] == 1.0): return row['truth']
+    v, wv, t, wt = parts
+    wv, wt = wv * fw['validity'], wt * fw['verification']
+    return (wv * v + wt * t) / (wv + wt) if wv + wt > 0 else row['truth']
+
 
 def finding_strength(spec):
     """ESIW x ERQ x ERP/100 for a finding's own page, unbounded. Zero when no source type is named, so an
@@ -34,15 +78,31 @@ def finding_strength(spec):
     return c['esiw'] * c['erq'] * (c['erp'] / 100.0)
 
 
-def weight(row, strength=0.0):
-    """One row's weight under this rule, from the factors render_site.Corpus.row already read for it."""
+def weight(row, strength=0.0, fw=None):
+    """What one row contributes to the page it is listed on: (Truth + Score) x Linkage x Importance x Uniqueness x
+    Weight. Score is the listed claim's own Score, the net of everything filed on its own page (row['below'], 0 when
+    nothing is), so an argument carries a number of its own, free to range, and its linkage here turns that into what
+    it adds to this page (the owner, December 2026: "an argument can have a score of 17 and another argument can have
+    a score of 5, but then you would need to multiply them by their linkage to result in the contribution amount for
+    that specific argument"). Truth is added so that a claim nobody has argued under still counts from the moment it
+    is posted: without it every claim at the foot of a tree would score 0, and so would everything above it. A claim
+    argued far enough below 0 counts against the side it was filed on. fw is the factor weights for the kind of
+    question the row is filed under (factor_weights); left out, every weight is 1."""
+    if fw is None or fw == NEUTRAL:
+        return (row['truth'] + row.get('below', 0.0)) * row['link'] * row['imp'] * row['uniq'] * (1.0 + strength)
+    return ((weighted_truth(row, fw) + row.get('below', 0.0)) * row['link'] ** fw['linkage'] * row['imp'] ** fw['importance']
+            * row['uniq'] ** fw['uniqueness'] * (1.0 + strength))
+
+
+def flat(row, strength=0.0):
+    """The row's weight with nothing read from beneath it, never negative: what the share for is taken over."""
     return row['truth'] * row['link'] * row['imp'] * row['uniq'] * (1.0 + strength)
 
 
 SIDES = ((('agree', 'pt'), 'for'), (('disagree', 'pf'), 'against'))
 
 
-def row_weights(rows, specs, ids):
+def row_weights(rows, specs, ids, fw=None):
     """What each listed reason, prediction and finding weighs under this rule, section by section, as (weight,
     counted). A claim page listed more than once on a side counts once, at its heaviest (the first of equals), as the
     truth score's rule does; the others are listed with counted False and add nothing to the share."""
@@ -51,7 +111,7 @@ def row_weights(rows, specs, ids):
         heaviest = {}
         for k in reason_keys + (finding_key,):
             for i, (r, d) in enumerate(zip(rows.get(k, []), ids.get(k, []))):
-                wt = weight(r, finding_strength(specs.get(d.get('id')))) if k == finding_key else weight(r)
+                wt = weight(r, finding_strength(specs.get(d.get('id'))), fw) if k == finding_key else weight(r, 0.0, fw)
                 out.setdefault(k, []).append([wt, True])
                 cid = d.get('id')
                 if not (isinstance(cid, int) and cid >= 1): continue
@@ -62,30 +122,33 @@ def row_weights(rows, specs, ids):
     return {k: [tuple(x) for x in v] for k, v in out.items()}
 
 
-def tally(rows, specs, ids, basis=None):
+def tally(rows, specs, ids, basis=None, fw=None):
     """rows: the Corpus.stats rows dict ('agree', 'disagree', 'for', 'against', 'pt', 'pf'); ids: the same keys
     mapping to the row specs, so a finding's own page can be read for its source; basis: the page's evidence.prior,
-    defaulting to the neutral start (0.5 with weight 1). Returns the counts, the weights and the share for, or a
-    share of None when nothing is listed on either side."""
+    defaulting to the neutral start (0.5 with weight 1). Returns the counts, the weights, their net (the Score)
+    and the share for, or a share of None when nothing is listed on either side."""
     basis = basis or {'p0': 0.5, 'weight': 1.0}
-    rw = row_weights(rows, specs, ids)
+    rw = row_weights(rows, specs, ids, fw)
     def side(reason_keys, finding_key):
         # the order rows are summed in moves the last bit of a total, so it is kept fixed: rows with no page first,
         # then each claim page, at its heaviest, where it first appears
         best, loose = {}, []
         for k in reason_keys + (finding_key,):
             for (wt, counted), r, d in zip(rw.get(k, []), rows.get(k, []), ids.get(k, [])):
-                item = (wt, r['uniq'] if k in ('agree', 'disagree') else 0.0, k == finding_key)
+                fl = flat(r, finding_strength(specs.get(d.get('id')))) if k == finding_key else flat(r)
+                item = (wt, r['uniq'] if k in ('agree', 'disagree') else 0.0, k == finding_key, fl)
                 cid = d.get('id')
                 if not (isinstance(cid, int) and cid >= 1): loose.append(item)
                 elif cid not in best: best[cid] = item if counted else None
                 elif counted: best[cid] = item
         kept = loose + [v for v in best.values() if v is not None]
-        return (sum(n for _, n, _ in kept), sum(w for w, _, f in kept if not f), sum(w for w, _, f in kept if f))
-    n_for, w_for, f_for = side(('agree', 'pt'), 'for')
-    n_against, w_against, f_against = side(('disagree', 'pf'), 'against')
+        return (sum(n for _, n, _, _ in kept), sum(w for w, _, f, _ in kept if not f), sum(w for w, _, f, _ in kept if f),
+                sum(fl for _, _, _, fl in kept), sum(abs(w) for w, _, _, _ in kept))
+    n_for, w_for, f_for, flat_for, gross_for = side(('agree', 'pt'), 'for')
+    n_against, w_against, f_against, flat_against, gross_against = side(('disagree', 'pf'), 'against')
     total_for, total_against = w_for + f_for, w_against + f_against
-    share = ((total_for + basis['weight'] * basis['p0']) / (total_for + total_against + basis['weight'])
-             if total_for + total_against > 0 else None)
+    share = ((flat_for + basis['weight'] * basis['p0']) / (flat_for + flat_against + basis['weight'])
+             if flat_for + flat_against > 0 else None)
     return dict(reasons_for=n_for, reasons_against=n_against, weight_for=total_for, weight_against=total_against,
-                findings_for=f_for, findings_against=f_against, share=share)
+                findings_for=f_for, findings_against=f_against, share=share, net=total_for - total_against,
+                gross=gross_for + gross_against)

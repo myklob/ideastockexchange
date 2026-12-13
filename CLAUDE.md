@@ -160,12 +160,38 @@ pointed the same way about 85 percent of the time, and `tally.py` gave a reading
 on dozens more. So each belief and claim page's heading now leads with one number,
 Score, counted by that rule (the owner's direction, December 2026: "Score, and if you
 click on it it can show the appropriate algorithm for this type of debate").
+
+**The Score is a signed sum, not a share** (the owner's direction, December 2026: "Truth
+(logical validity * verification) * importance * unique * linkage * weight for each.
+Pro-con", prices "free to range so that one argument's score might be 1,527 and a belief's
+score might be -37 and not a percentage", and "an argument can have a score of 17 and
+another argument can have a score of 5, but then you would need to multiply them by their
+linkage to result in the contribution amount for that specific argument"). A belief or
+claim's Score is everything filed for it less everything filed against it
+(`Corpus.score`, `tally.py`); a row adds `(Truth + Score) x Linkage x Importance x
+Uniqueness x Weight`, where Score is the listed claim's own Score, read from its own
+page, and a finding weighs 1 + evidence strength times what a reason does. Each of the
+five factors (logical validity, verification, linkage, importance, uniqueness) has its own
+weight per kind of question (`tally.FACTORS`, `tally.BY_KIND`, keyed by the page's kind of
+claim), all 1 today: linkage, importance and uniqueness are raised to their weights,
+because a weight that only multiplied a factor would rescale every reason alike, and the
+weights of validity and verification scale what stands behind each part inside Truth.
+Truth is added and not multiplied because a claim with nothing argued under it has a
+Score of 0, and a product would make every claim at the foot of a tree, and so everything
+above it, worth nothing. Five unargued reasons for and six against read -0.25
+(`test_tally.py::TestTheScoreIsASignedSum`). A recorded outcome takes the settled part of
+everything filed to the side it came out on: `rest x net + (up - down) x gross`. The
+truth score never reads the Score, so `test_argument_alone_can_never_leave_the_neutral_point`
+still holds. Linkage, importance and uniqueness pages keep a 0 to 1 Score, because they are
+multipliers. The old share survives as `tally['share']` for the method page's comparison
+and `compare.html`. Importance still reads its 0.5 default on nearly every reason, so
+until importance pages are argued the Score is close to a count.
 `score_rules.py` says which rule scores which kind of debate; `render_site.score_button`
 prints the number and `score_panel` the popover it opens, which works the rule through
 with the page's own numbers and prints the truth score beside it. The method page
 (`#score`, `#compared`) lists the rules and recounts the comparison on every build. `src/core/scoring/scoring-engine.ts` scores `A / (A + D)` over argument
-strengths, which counts volume as `tally.py` does, so the two engines now agree on
-the number each page leads with.
+strengths, which counts volume as `tally.py` does; the static site now leads with the
+signed sum of those weights and the app still shows the share.
 
 A truth score is the weighted average of two parts and always lies between them
 (the owner's direction, December 2026: "The score can't be lower than both but would
@@ -265,7 +291,7 @@ questions its page answers and the kind of claim that answers each, so whether a
 effect is good. It writes `templates/claim-<kind>-template.html` and the importance and uniqueness templates (`--write`;
 `--check` in the tests), `types.html` and `data/claim_types.json`, and reads each claim page's kind for the line under its
 heading: a Type typed on the component row wins, then how a row uses the page, then its wording by a published rule list.
-No scorer reads it (`test_claim_types.py::test_the_kind_moves_no_score`).
+No scorer reads it (`test_claim_types.py::test_the_kind_moves_no_score`), with one exception that moves nothing yet: a Score's factor weights are looked up by it (`tally.BY_KIND`, empty today).
 `outline_names.py`, `outline_read.py`, `outline_print.py` and `outline_file.py` are the Reason Outline, a plain-text post of any
 number of rows (its names, its reader, the printer behind every page's `p/<key>.txt`, and the filer intake's `outline` form
 uses, explained on `outline.html`); a printout reads back to exactly the rows it was printed from, so sending one back adds

@@ -157,13 +157,18 @@ class TestOnTheSite(unittest.TestCase):
         json.dumps(CT.as_json('x'))
 
     def test_the_kind_moves_no_score(self):
-        """No module that computes a number imports the kinds or asks a page's kind."""
+        """No module that computes a number imports the kinds or asks a page's kind. One number may depend on the kind
+        by the owner's direction (December 2026): the weight of each factor of a reason in a Score, which the page
+        builder looks up by kind and hands to tally.py. Every such weight is 1 until one is tuned, so today the kind
+        still moves nothing."""
         for name in ('score_reference', 'evidence', 'confidence', 'tally', 'outcome', 'sensitivity', 'reasonrank', 'similarity',
                      'integrity', 'conformance', 'views', 'predictions', 'publish', 'market', 'ise_tables'):
             with open(os.path.join(HERE, name + '.py'), encoding='utf-8') as fh: src = fh.read()
             self.assertNotRegex(src, r'\bclaim_types\b|\bclaim_kind\b', f'{name}.py reads the kind of a claim')
         with open(os.path.join(HERE, 'claim_types.py'), encoding='utf-8') as fh: src = fh.read()
         self.assertNotRegex(src, r'^\s*(?:import|from)\s+(?:score_reference|evidence|confidence|tally)\b', 'claim_types.py reads a scorer')
+        import tally as T
+        self.assertEqual(T.BY_KIND, {}, 'a factor weight has been tuned for a kind of question: say so here and on the method page')
 
 
 class TestTheWorkedExample(unittest.TestCase):

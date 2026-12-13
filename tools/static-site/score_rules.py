@@ -13,20 +13,23 @@ a rule of its own is a line in DEBATE_RULE, and, if the rule is new, an entry in
 render_site.score_value and render_site.score_here; the heading, the panel, the readout, the method page's table and the
 page's JSON all read these tables.
 
-A rule here chooses only which number a page leads with. What a page passes up to the pages that use it as a reason is
-its truth score, whatever its Score, so nothing in this file moves any other number, and no scorer imports it.
+A rule here chooses only which number a page leads with. What a page passes up to the truth score of the pages that use
+it as a reason is its truth score, whatever its Score, and a belief or claim's Score also reads the Score of each claim
+listed on it (tally.weight), so nothing in this file moves any other number, and no scorer imports it.
 """
 import claim_types as CT
 
 SCORE_RULES = {
     'count': dict(name='Counting every reason', href='method.html#tally',
                   says='Every reason, finding and prediction filed for or against it counts from the moment it is posted. Each '
-                       'weighs how true it has been shown to be, times how far it bears on this claim, how much it matters here, '
-                       'and how much of it is a new point. A finding weighs more again, by the strength of its evidence, with no '
-                       'ceiling. A reason loses weight only when somebody argues it down. Once something a belief predicted has been '
-                       'observed and recorded, what happened counts first, and the reasons count for the part of the question it '
-                       'leaves open.',
-                  formula='Score = (weight for + w × start) ÷ (weight for + weight against + w)'),
+                       'weighs how true it has been shown to be plus its own Score, the same sum on its own page, times how far it bears on '
+                       'this claim, how much it matters here, and how much of it is a new point. A finding weighs more again, by the strength of its evidence, with no '
+                       'ceiling. A reason loses weight only when somebody argues it down. Everything for is added and everything '
+                       'against is taken away, so the Score is a signed number with no ceiling or floor: 0 with nothing filed, above 0 '
+                       'when more weighs for than against, below 0 when more weighs against. Once something a belief predicted has '
+                       'been observed and recorded, what happened takes the settled part of everything filed, and the reasons count '
+                       'for the part of the question it leaves open.',
+                  formula='Score = weight for − weight against, each the sum of (Truth + Score) × Linkage × Importance × Uniqueness'),
     'argued': dict(name='Counting a reason once it is argued', href='method.html#formula',
                    says='Each reason adds two times its truth minus one, times how much work is behind it and how far it bears, '
                         'matters and is new, so a reason nobody has argued adds nothing. The score sits where it starts until '

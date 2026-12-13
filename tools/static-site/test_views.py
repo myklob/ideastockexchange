@@ -306,7 +306,7 @@ class TestTheListPages(Site):
         by = {t: re.sub(r' data-l="[^"]*"', '', rest) for t, rest in rows}
         tp = V.truth_parts(self.c, self.a)
         a = by['Cities should plant more trees.']
-        self.assertIn(f'<td class="sc">{self.RS.pct(self.RS.score_value(self.c, self.a))}</td>', a,
+        self.assertIn(f'<td class="sc">{self.RS.score_text(self.c, self.a)}</td>', a,
                       'the Score in the list is not the one the belief page leads with')
         # the two parts come first, each with its weight, and the truth score after them as the Total they give
         self.assertIn(f'<td class="part">{tp["validity"]:.2f}<small class="wt">weight {tp["w_validity"]:.2f}</small></td>'

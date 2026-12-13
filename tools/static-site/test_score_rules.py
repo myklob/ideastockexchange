@@ -29,6 +29,7 @@ EDGES = [dict(page='b', section='argument', side='agree', claim='r', link='l', i
          dict(page='l', section='argument', side='agree', claim='lr'),
          dict(page='i', section='interest_listing', claim='n')]
 HERE_SUM = re.compile(r'\(([\d.]+) \+ ([\d.]+) × ([\d.]+)\) ÷ \(([\d.]+) \+ ([\d.]+) \+ ([\d.]+)\) = (\d+)%')
+HERE_NET = re.compile(r'weighs (-?[\d.]+)(?: \(findings -?[\d.]+ of it\))?, everything against (-?[\d.]+).*?: (-?[\d.]+) − (-?[\d.]+) = ([+-][\d.]+)\.')
 
 
 def panel(h):
@@ -112,8 +113,10 @@ class TestTheScore(unittest.TestCase):
             h1 = re.search(r'<h1\b.*?</h1>', self.html[key], re.S).group(0)
             self.assertEqual(len(re.findall(r'<button\b[^>]*class="hs"', h1)), 1, key)
             self.assertIn('popovertarget="score-how"', h1, key)
-            self.assertIn(f'Score <b>{RS.pct(RS.score_value(self.c, pid))}</b>', h1, key)
+            self.assertIn(f'Score <b>{RS.score_text(self.c, pid)}</b>', h1, key)
             for gone in ('Counting every reason', 'Truth score', '% for'): self.assertNotIn(gone, h1, key)
+            # a belief or claim leads with a signed sum, never a percent; a factor page is a multiplier and keeps one
+            self.assertEqual('%</b>' in h1, SR.rule_for(RS.debate_of(self.c, pid)['id'])['id'] != 'count', key)
 
     def test_every_scored_page_has_one_panel_and_it_sits_after_the_arguments(self):
         """Nothing leads the arguments (Rule 1): a browser that cannot open a popover shows it at the foot."""
@@ -136,8 +139,15 @@ class TestTheScore(unittest.TestCase):
         """Its arithmetic, done again with the figures it prints, lands on the Score the heading shows."""
         worked = 0
         for key, pid in self.scored():
-            v = RS.pct(RS.score_value(self.c, pid)); here = labelled(panel(self.html[key]), 'Here')
+            v = RS.score_text(self.c, pid); here = labelled(panel(self.html[key]), 'Here')
             self.assertIn(v, here, key)
+            n = HERE_NET.search(here)
+            if n:
+                x, y, x2, y2, said = n.groups()
+                self.assertEqual((x, y), (x2, y2), key)
+                self.assertAlmostEqual(float(x) - float(y), float(said), delta=0.011, msg=f'{key}: {here}')
+                self.assertEqual(said, v, key)
+                worked += 1
             m = HERE_SUM.search(here)
             if m:
                 x, w, p0, x2, y, w2, said = m.groups()
@@ -157,10 +167,11 @@ class TestTheScore(unittest.TestCase):
         c = self.c
         b, e, l, i = (c.tabs[k] for k in ('b', 'e', 'l', 'i'))
         self.assertEqual(SR.rule_for(RS.debate_of(c, b)['id'])['id'], 'count')
-        self.assertAlmostEqual(RS.score_value(c, b), c.stats(b)['tally']['share'])
+        t = c.stats(b)['tally']
+        self.assertAlmostEqual(RS.score_value(c, b), t['weight_for'] - t['weight_against'])
         self.assertIsNone(c.stats(e)['tally']['share'])
-        self.assertAlmostEqual(RS.score_value(c, e), 0.5)
-        self.assertIn('Nothing is filed for or against it yet, so its Score is where it starts, 50%',
+        self.assertEqual(RS.score_value(c, e), 0)
+        self.assertIn('Nothing is filed for or against it yet, so its Score is +0.00.',
                       labelled(panel(self.html['e']), 'Here'))
         self.assertAlmostEqual(RS.score_value(c, l), c.truth(l))
         self.assertGreater(c.stats(l)['pro'], 0)
@@ -197,7 +208,7 @@ class TestTheScore(unittest.TestCase):
             with open(os.path.join(self.out, 'p', key + '.json'), encoding='utf-8') as fh: j = json.load(fh)
             self.assertEqual(j['score'], {'value': round(v, 6), 'debate': d['id'], 'rule': SR.rule_for(d['id'])['id'],
                                           'rule_name': SR.rule_for(d['id'])['name']}, key)
-        self.assertIn(f'Score so far: {RS.pct(RS.score_value(self.c, self.c.tabs["b"]))}, by counting every reason.',
+        self.assertIn(f'Score so far: {RS.score_text(self.c, self.c.tabs["b"])}, by counting every reason.',
                       RS.share_text(self.c, self.c.tabs['b']))
 
     def test_the_readout_leads_with_the_score_and_puts_the_truth_score_second(self):
