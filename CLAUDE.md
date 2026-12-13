@@ -405,7 +405,11 @@ page. Never open a list or a reference table with a paragraph, and never hold ex
 the blank right side the owner objected to was a 720px cap on `.lede`. On a belief, claim or work page the note on
 how to take part (`take_part()`, under 60 words, linking `reading.html#take-part` for the rest) is the first thing under the
 Contribute heading at the foot for the same reason, and the line under the heading holds facts about the page and five words
-beside the thumbs, "Votes never move a score." (`VOTE_SHORT`). On a topic page each section's caption
+beside the thumbs, "Votes never move a score." (`VOTE_SHORT`). Under a belief's meta line sits one line of links with no
+label (see The views below). Two sessions answered the owner's objection to "This belief, five ways" at once: one
+relabelled the two lines This belief and All beliefs, the other dropped the second line and both labels; the merge kept
+the second, because the owner named the repetition itself ("duplicating the same thing twice") and asked for plain links.
+On a topic page each section's caption
 follows its table, then the link to the longer account: a topic section is a heading and not a `<section>`, so
 `blurbs_below` cannot move it, and `explains()` in `render_topic` holds it until the next section opens. Only the topic's
 own typed line (Positive means, Core split) sits above a table, and what the metrics mean is in notes beside What this
