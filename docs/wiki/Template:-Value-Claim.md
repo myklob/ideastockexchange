@@ -50,7 +50,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 
 AUTHORING RULES (hidden text; leave in place, readers never see this). This page is a value claim. 1. Write the heading as one complete proposition in the form shown, naming what it is about, so it can stand alone as a row on any page. 2. Answer each question with a row whose own page argues it; the row's kind is in the Its kind column and its page follows that kind's template. 3. File a cost, a right or a ranking where the template says, never as a reason the claim is false: a true cost is not evidence that a cause does not work. 4. Leave a question with no row in the open list, with one sentence saying what a first row would have to claim. 5. No em dashes, no empty links, no score typed by hand.
 
-*[Home](https://myklob.github.io/ideastockexchange/beliefs/index.html) › [What each kind of claim has to show](https://myklob.github.io/ideastockexchange/beliefs/types.html) › Value: [the claim]***
+*[Home](https://myklob.github.io/ideastockexchange/beliefs/index.html) › [What each kind of claim has to show](https://myklob.github.io/ideastockexchange/beliefs/types.html)*
 
 # [State of affairs] is good for [whom]
 
@@ -105,4 +105,4 @@ The questions above are answered by claims of these kinds: [Causal](https://gith
 
 Answer an open question with a row on either side, using the post the last column names. If a row on a page answers a question this kind does not ask, argue on that row's linkage page that it does not bear on the claim, and file it again where the template says it belongs; nothing is deleted. If a question is missing from this template, propose it in the [repository](https://github.com/myklob/ideastockexchange/issues/new) with a page where it would have caught a mistake.
 
-ISE Value Claim template (2026-12-06), generated from claim_types.py · [Every kind of claim](https://myklob.github.io/ideastockexchange/beliefs/types.html) · ~Myclob
+ISE Value Claim template (2026-12-06), generated from claim_types.py · ~Myclob

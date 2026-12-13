@@ -11,7 +11,7 @@
 Square-bracketed text is a placeholder for the author to fill; a token with underscores, such as [Truth_Score], is a slot the software fills. A score cell is blank until a real page stands behind it. Each table on the built site carries a form that files a row in it; a form cannot be submitted from a wiki page, so the forms are left out here.
 
 ---
-Home (`/`) › Media Index (`/media`) › Why Track Pro/Con Media Per Belief?
+Home (`/`) › Media Index (`/media`)
 
 Why We Need to Identify the Best Pro/Con Media for Every Belief
 

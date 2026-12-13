@@ -829,6 +829,11 @@ def _e(s):
     return html.escape(s, quote=False)
 
 
+def _a(word):
+    """The word with its article: an empirical, an importance, a uniqueness."""
+    return ('an ' if word[:1].lower() in 'aeio' else 'a ') + word
+
+
 def _bare(t):
     """A claim's words without their closing period, the way the published page links them (render_site.strip_period,
     which imports this module, so the rule is repeated here), so the sentence around a link supplies its own."""
@@ -875,7 +880,7 @@ def template_html(kid, pages=None):
     order += ['Where the chain ends', 'Related pages', 'Contribute', 'Version line']
     o = [f'<!-- page={title} -->', '<!-- content-type=text/html -->', '<!--',
          f'  ===== ISE {k["name"].upper()} {"CLAIM" if kid in CLAIMS else "EVALUATION"} TEMPLATE ({DATE}, generated) =====',
-         f'  The template for a {k["name"].lower()} {"claim" if kid in CLAIMS else "page"}. What it says: {html.unescape(k["says"])}',
+         f'  The template for {_a(k["name"].lower())} {"claim" if kid in CLAIMS else "page"}. What it says: {html.unescape(k["says"])}',
          '  The questions below are the ways a claim of this kind can fail. Each is answered by a claim of a',
          '  known kind, filed in a known place, and that claim follows its own kind\'s template, so the chain',
          '  of templates ends where every chain of argument on this site has to end: in what was observed,',
@@ -900,15 +905,15 @@ def template_html(kid, pages=None):
          '  SECTION ORDER:']
     o += [f'    {x}' for x in order] + ['-->', FONT]
     o.append('<p style="display: none;">AUTHORING RULES (hidden text; leave in place, readers never see this). '
-             f'This page is a {k["name"].lower()} claim{"" if kid in CLAIMS else " page about one row"}. 1. Write the heading as one '
+             f'This page is {_a(k["name"].lower())} {"claim" if kid in CLAIMS else "page about one row"}. 1. Write the heading as one '
              f'complete proposition in the form shown, naming what it is about, so it can stand alone as a row on any page. 2. Answer each '
              'question with a row whose own page argues it; the row&apos;s kind is in the Its kind column and its page follows that '
              'kind&apos;s template. 3. File a cost, a right or a ranking where the template says, never as a reason the claim is false: '
              'a true cost is not evidence that a cause does not work. 4. Leave a question with no row in the open list, with one sentence '
              'saying what a first row would have to claim. 5. No em dashes, no empty links, no score typed by hand.</p>')
-    crumb = 'What each kind of claim has to show'
+    # the trail stops at the page above: the heading right under it is this page
     o.append(f'<p style="text-align: right; font-size: .9em; color: #666;"><em><a href="{SITE}index.html">Home</a> &rsaquo; '
-             f'<a href="{SITE}types.html">{crumb}</a> &rsaquo; <strong>{_e(k["name"])}: [the claim]</strong></em></p>')
+             f'<a href="{SITE}types.html">What each kind of claim has to show</a></em></p>')
     o.append(f'<h1>{_e(k["forms"][0])}</h1>')
     o.append(f'<p><strong>Kind:</strong> {_e(k["name"])}. <strong>The question it answers:</strong> {_e(k["asks"])} '
              f'<strong>What it says:</strong> {k["says"]}</p>')
@@ -964,7 +969,7 @@ def template_html(kid, pages=None):
              f'<a href="https://github.com/myklob/ideastockexchange/issues/new">repository</a> with a page where it would have caught a mistake.</p>')
     o.append('</div>')
     o.append(f'<p style="font-size: .85em; color: #666; text-align: right;">ISE {k["name"]} {"Claim" if kid in CLAIMS else "Evaluation"} '
-             f'template ({DATE}), generated from claim_types.py &middot; <a href="{SITE}types.html">Every kind of claim</a> &middot; ~Myclob</p>')
+             f'template ({DATE}), generated from claim_types.py &middot; ~Myclob</p>')
     o.append('</div>')
     return '\n'.join(o) + '\n'
 
@@ -1006,8 +1011,7 @@ def index_html():
     o.append('<p style="display: none;">AUTHORING RULES (hidden text; leave in place, readers never see this). Pick the kind before '
              'writing the page, from what the claim asks, not from the topic. A claim that seems to be two kinds is two claims. Then copy '
              'that kind&apos;s template and answer its questions with rows.</p>')
-    o.append(f'<p style="text-align: right; font-size: .9em; color: #666;"><em><a href="{SITE}index.html">Home</a> &rsaquo; '
-             '<strong>Claim types</strong></em></p>')
+    o.append(f'<p style="text-align: right; font-size: .9em; color: #666;"><em><a href="{SITE}index.html">Home</a></em></p>')
     o.append('<h1>Claim Types: What Each Kind of Claim Has to Show</h1>')
     o.append('<p>Every claim answers one of a few questions, and each kind of claim fails in its own fixed ways. The template for a kind is '
              'that list of ways, each answered by a claim of a known kind, so building a page from its template builds the pages beneath '
@@ -1028,10 +1032,11 @@ def index_html():
     o.append('<h2 style="font-size: 20px;">How a Page&apos;s Kind Is Read</h2>')
     o.append('<p>In this order: the Type typed on a component row that uses the page (Empirical, Causal, Definitional, Legal; Normative is '
              'narrowed by wording to policy, definitional or value); then how it is used (a prediction row is predictive, an evidence '
-             'row empirical, a law row legal, a cost or benefit causal); otherwise its wording, by a short list of phrases printed '
-             f'on <a href="{SITE}types.html#reading">the published page</a> with the words each one read. The kind moves no score.</p>')
+             'row empirical, a law row legal, a cost or benefit causal); otherwise its wording, by a short list of phrases, listed under '
+             f'<a href="{SITE}types.html#reading">How a page&apos;s kind is read</a> on the published page with the words each one read. '
+             'The kind moves no score.</p>')
     o.append(f'<p style="font-size: .85em; color: #666; text-align: right;">ISE Claim Types index ({DATE}), generated from claim_types.py '
-             f'&middot; <a href="{SITE}types.html">The published page</a> &middot; ~Myclob</p>')
+             f'and published as <a href="{SITE}types.html">What each kind of claim has to show</a> &middot; ~Myclob</p>')
     o.append('</div>')
     return '\n'.join(o) + '\n'
 

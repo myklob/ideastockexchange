@@ -13,7 +13,9 @@ and each part here that has a rule there links to it."""
 from score_reference import CONSTS
 from sensitivity import INERT, FLIP
 from evidence import REP_CAP
-from build_subpages import EQUIV_BANDS
+import html
+
+from build_subpages import EQUIV_BANDS, KINDS
 
 PAGE = 'reading.html'
 LINK_TEXT = 'How to read this'
@@ -115,8 +117,11 @@ def sections(min_voters=3):
             f'{WORDS[min_voters] if min_voters < len(WORDS) else min_voters} people have voted, the heading line also gives '
             'the share that agrees beside the truth score, with the gap between them: a wide gap says where people need '
             'more time with the argument.',
+            'The box under the heading holds what an author typed for the page: the itch it is about, the one question it '
+            'takes apart, and one specific slot a reader could fill in five minutes. A page with none of them typed has no '
+            'box. It explains nothing about the topic, on purpose; the reasons do that.',
             'The trail above the heading runs from Home through the topics to the page this one is used on, and stops '
-            'there: the page itself is the heading. The line under the heading files the page: the topic&rsquo;s Dewey '
+            'there: the page itself is the heading. The line under the heading and its box files the page: the topic&rsquo;s Dewey '
             'class where one is typed, and the <a href="types.html">kind of claim</a> it makes, which sets the questions '
             'the page has to answer and the '
             'kind of debate its Score is counted for. The kind is the Type an author typed where the claim is listed as a '
@@ -126,9 +131,6 @@ def sections(min_voters=3):
             'it. Every page that lists this claim is under Where This Page Is Used.',
             'On a belief page, the line of links under that jumps to the parts of the page (Arguments, Evidence, Criteria, '
             'Assumptions, Cost-Benefit, Interests, Values, Resolution, Definitions), and only to the parts it has.',
-            'The box under the heading holds what an author typed for the page: the itch it is about, the one question it '
-            'takes apart, and one specific slot a reader could fill in five minutes. A page with none of them typed has no '
-            'box. It explains nothing about the topic, on purpose; the reasons do that.',
         ], ('counting every reason', 'method.html#tally')),
         ('reasons', 'Argument Trees', [
             'Reasons to agree sit on the left and reasons to disagree on the right (one above the other on a narrow '
@@ -251,8 +253,9 @@ def sections(min_voters=3):
             'components&rsquo; truths, which is shown for comparison and read by nothing. A load-bearing component nobody '
             'has argued or sourced is left out of both, so the product can differ from multiplying the Truth of every '
             'component marked Yes.',
-            'Required to accept and Required to reject list the assumptions each side needs, each with its truth beside it.',
-        ], ('the load-bearing cap', 'method.html#starts')),
+            'Foundational Assumptions lists, under Required to Accept This Belief and Required to Reject This Belief, the '
+            'assumptions each side needs, each with its truth beside it.',
+        ], ('the conclusion cannot outrun its premises', 'method.html#premises')),
         ('costs', 'Cost-Benefit Analysis', [
             'Not the cost of the belief being true, but of doing what it implies: who gains, who pays, in what units, and '
             'how likely. Every cost and benefit is a claim with its own page, so Likelihood is that page&rsquo;s truth '
@@ -276,8 +279,8 @@ def sections(min_voters=3):
             'methodology calls it Linkage Accuracy). Weighs = Validity x Drives, and each side lists its interests '
             'strongest first by it.',
             'A motive that is real and illegitimate stays in the table with its low validity: it is scored, not deleted, '
-            'and the same suspicion applies to both sides. The interests argued below 0.50 are named under each table as '
-            'pretextual or low validity, and kept.',
+            'and the same suspicion applies to both sides. The interests argued below 0.50 are named under their side&rsquo;s '
+            'table as pretextual or low validity, and kept; a side with none has no such line.',
             'Core Values Conflict: both sides hold the same values and rank them differently. The two rank '
             'columns are typed by the author, and the gap between them is the only typed input to the kind of dispute named '
             'after the tables.',
@@ -287,10 +290,11 @@ def sections(min_voters=3):
             'moved by. Validity is whether the need should be honored, argued on its own page and never by the power of who '
             'holds it; Drives is whether the need is really why this side holds its position, settled by what the side '
             'does. They are different numbers.',
-            'Shared interests, the best compromise, advertised against actual motivations, obstacles and biases are each '
-            'listed with their truth beside them. Dispute types says what exactly is disputed and what would '
-            'move it; the kind leading here is computed from the tables (evidence two-sidedness, linkage leaning against '
-            'relevance, the value-ranking gap), and a definitional dispute is not computed.',
+            'Shared and Conflicting Interests, Advertised vs. Actual Motivations and, under Resolution, Best Compromise '
+            'Solutions, Primary Obstacles to Resolution and Biases are each listed with their truth beside them. Dispute types says what '
+            'exactly is disputed and what would move it; the kind leading here is computed from the tables (evidence '
+            'two-sidedness, linkage leaning against relevance, the value-ranking gap) and marked in the table, or named '
+            'under it when no row it marks leads, and a definitional dispute is not computed.',
         ], ('kind of dispute', 'method.html#dispute')),
         ('media', 'Media Resources', [
             'Each work has its own page where its quality and its influence are argued separately; whether it bears on this '
@@ -299,14 +303,16 @@ def sections(min_voters=3):
             '0, whichever side it is listed on.',
             'These works are shown, not counted: the belief score is arguments, evidence and predictions only, because a book '
             'is a container for reasons rather than a reason.',
-        ], ('media pages', 'method.html#media')),
+        ], ('media page', 'method.html#media')),
         ('law', 'Legal Framework', [
-            'Laws and rulings that assume the belief, and those that complicate it, each with its truth beside it. '
-            'Institutional agreement is a datum, not proof.',
+            'Supporting Laws and Contradicting Laws: the laws and rulings that assume the belief, and those that contradict '
+            'it, each with its truth beside it. They are shown, not counted. A statute or ruling filed as a finding in the '
+            'Evidence Ledger counts there, as a primary official record. Institutional agreement is a datum, not proof.',
         ], None),
-        ('general', 'General to Specific', [
-            'Upstream: the broader principles this belief inherits from. Downstream: the narrower beliefs that inherit from '
-            'it. Each is split by whether it supports or opposes this belief, and none of them moves its score.',
+        ('general', 'General to Specific Belief Mapping', [
+            'Upstream (More General): the broader principles this belief inherits from. Downstream (More Specific): the '
+            'narrower beliefs that inherit from it. Each is split into Support and Oppose, by whether it supports or opposes '
+            'this belief, and none of them moves its score.',
         ], None),
         ('similar', 'Similar Beliefs', [
             'More extreme and more moderate wordings of the same idea. Equiv is the truth score of an equivalence page, the '
@@ -340,7 +346,8 @@ def sections(min_voters=3):
         ], None),
         ('needs', 'What this page needs right now', [
             'Named gaps, read off the tables above, so a newcomer can see exactly where a contribution goes. None of them '
-            'requires agreeing with the page, and each one links to the form it goes in.',
+            'requires agreeing with the page, and each one links to the form it goes in, or to Contribute when no form takes '
+            'it (a criterion&rsquo;s first reading).',
         ], None),
         ('numbers', 'What the numbers are made of', [
             'This block comes after the reasons on purpose: a number met before what it rests on is a verdict. Most lines '
@@ -407,7 +414,7 @@ def sections(min_voters=3):
             'None of these changes a score. A flag is a question, not a verdict: the same words that mark a personal attack '
             'also open an honest argument about a conflict of interest, so each flag says which words set it off and opens '
             'a form on the flagged claim&rsquo;s own page to argue that it is, or is not, the fallacy.',
-        ], ('every check, and the phrases that raise a flag', 'method.html#checks')),
+        ], ('structural checks', 'method.html#checks')),
         ('engine', 'Scoring Engine and Cite this page', [
             'Every value in the Scoring Engine table is computed at build time, with how it is worked out beside it: from '
             'the tables above, the argument, evidence and prediction scores, the positive and negative totals, the starting '
@@ -452,7 +459,83 @@ def sections(min_voters=3):
             'build the site, or adapt it for their own use. Related Beliefs, on a belief page, lists the other beliefs '
             'filed under the same topic, each with its Score, and this page listed unlinked.',
         ], None),
-    ]
+    ] + other_pages()
+
+
+# The other kinds of page, after the belief page's parts. Each special page's argument section keeps one line under its
+# table (render_site.SPECIAL_CAP) and links its part here, which gives the full account the caption used to.
+OTHER_TITLES = {'linkage': 'A linkage page', 'importance': 'An importance page', 'interest': 'An interest page',
+                'uniqueness': 'A uniqueness page', 'equivalence': 'An equivalence page', 'driver': 'A driver page'}
+EXACT_FOR = {'importance': ('Importance page', 'method.html#importance-page'),
+             'equivalence': ('Computed equivalency', 'method.html#equivalency'), 'media': ('Media page', 'method.html#media')}
+FORMULA = ('The one formula', 'method.html#formula')
+OTHER_MORE = {
+    'equivalence': ['<h3 class="sub" id="equivalence-overlap">Where the Two Sit Among the Other Pages</h3>',
+                    'Counted from the tables: two claims that are read by the same pages, read the same pages and cite the same '
+                    'findings behave as one claim. Shown, not counted: none of it moves a score.'],
+}
+# A work page keeps one line under each section and links that section's account here.
+WORK_PARTS = [
+    ('work-carries', 'Beliefs This Work Carries',
+     'Each is a belief page that cites this work, and which way the work bears on it. Centrality is how much of the work '
+     'rides on that belief: the linkage page that says how strongly the work bears on it, or the grey constant until '
+     'somebody argues one. Carried truth is the belief&rsquo;s truth on its own page, from -1 to +1, turned around when '
+     'the work argues against the belief. They rank by carried truth times centrality, largest either way first.'),
+    ('work-quality', 'Quality Arguments',
+     'Craft only: is the work accurate in its checkable facts, well reasoned, well made, built on primary sources? Reasons '
+     'here are about the work itself, never about whether the beliefs it backs are true; that is argued on their pages. '
+     'A reason that names a persuasion pattern goes on the disagree side.'),
+    ('work-influence', 'Influence Arguments',
+     'Did the work change what people think, say or do: is it cited, did people say it changed their minds, does a law or '
+     'ruling trace to it? Reasons here are about effect, never about quality; a bad book can be influential. How many '
+     'people it reached is a separate question: a large audience that already agreed is not influence.'),
+    ('work-strongest', 'The Strongest Case Against What It Carries',
+     'For each belief this work backs, the best-scoring reason on the other side, taken from that belief&rsquo;s own page, '
+     'not written here. Whether the work answers it is for a reader to check; if it leaves it out, that is a One-sided '
+     'reason to disagree under Quality Arguments.'),
+    ('work-patterns', 'Persuasion Patterns',
+     'How a work can carry a claim past a reader&rsquo;s guard. Naming a pattern is a reason like any other: it goes in a '
+     'table on the page, draws replies, and changes nothing until it outscores them. There is no automatic penalty for an '
+     'accusation.'),
+    ('work-gains', 'Who Gains if the Audience Believes It',
+     'Each belief a work backs serves somebody. Listing them is not an accusation; it is how a reader checks whether a '
+     'claim is carried because it is true or because it pays. The interests are read from each belief&rsquo;s own page, '
+     'for the side the work takes, and validity is argued on each interest&rsquo;s page.'),
+    ('work-criteria', 'Is It a Great Work? Evidence and Objective Criteria',
+     'The findings and agreed measurements the Quality Arguments can cite instead of restating. Shown, not counted: the '
+     'quality score is the Quality Arguments alone, and a finding here moves it only through a reason that cites it.'),
+    ('work-predictions', 'Predictions the Work Made',
+     'What the work said would happen, and how it turned out. Shown, not counted: a prediction that failed is a reason to '
+     'disagree under Quality Arguments, where it is scored.'),
+    ('work-assumptions', 'Hidden Assumptions and Bias Risks',
+     'What has to be true for the quality and influence to hold, and the habits of thought that could be inflating or '
+     'deflating them. Each is a claim with its own page, scored like any other.'),
+    ('work-bottom', 'Bottom Line',
+     'One sentence typed by the author after the tables above. It is not computed from them and moves no score.'),
+]
+# the two parts every page in OTHER_TITLES can carry after its arguments, said once here rather than on each page
+CHECK_TABLE = ('<strong>Check table.</strong> The page&rsquo;s questions in order, each answered from the pages above it; '
+               'the line under it says which answers an author typed. <strong>Hidden assumptions and bias risks</strong>, '
+               'where a page has them: what has to be true for the answer to hold, and the habits of thought that could '
+               'push it either way. Each is a claim with its own page, scored like any other.')
+
+
+def exact_for(kind):
+    "The method page's account of the rule a kind of page is scored by, as (words, site-relative target)."
+    return EXACT_FOR.get(kind, FORMULA)
+
+
+def other_pages():
+    out = []
+    for k, title in OTHER_TITLES.items():
+        K = KINDS[k]
+        paras = [f'<strong>{html.escape(K["section"], quote=False)}.</strong> {html.escape(K["blurb"], quote=False)}', CHECK_TABLE] + OTHER_MORE.get(k, [])
+        out.append((f'{k}-page', title, paras, exact_for(k)))
+    work = []
+    for a, t, text in WORK_PARTS:
+        work += [f'<h3 class="sub" id="{a}">{t}</h3>', text]
+    out.append(('work-page', 'A page for a book, study or other work', work, exact_for('media')))
+    return out
 
 
 ANCHORS = {a for a, *_ in sections()}
@@ -468,11 +551,11 @@ def render(c, root_head, foot, min_voters=3):
              'totals and the inputs it lists as typed; each section&rsquo;s heading links here, to the full account of '
              'what it shows and how to read it. Wherever a section is split for and against, what is for the claim sits '
              'on the left and what is against it on the right, one above the other where the screen is too narrow for '
-             'both. The exact formulas, with the numbers this version of the site uses, are on '
-             '<a href="method.html">how the numbers are worked out</a>.</p>')
+             'both. The last parts are for the other kinds of page. The exact formulas, with the numbers this version of '
+             'the site uses, are on <a href="method.html">Method</a>.</p>')
     o.append('<p class="views">' + ' · '.join(f'<a href="#{a}">{t}</a>' for a, t, _, _ in S) + '</p>')
     for a, t, paras, exact in S:
-        body = ''.join(p if p.startswith('<table') else f'<p class="blurb say">{p}</p>' for p in paras)
+        body = ''.join(p if p.startswith(('<table', '<h3')) else f'<p class="blurb say">{p}</p>' for p in paras)
         tail = (f'<p class="blurb say">The exact rule, with the numbers this version uses: <a href="{exact[1]}">{exact[0]}</a>.</p>'
                 if exact else '')
         o.append(f'<section id="{a}"><h2><span>{t}</span></h2>{body}{tail}</section>')
