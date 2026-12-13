@@ -830,7 +830,9 @@ class TestTheInterestsAreFiledByParty(unittest.TestCase):
         cls.parent = TestTheRenderedSite
         if not hasattr(cls.parent, 'html') or not os.path.isdir(cls.parent.dir): cls.parent.setUpClass()
         cls.c = cls.parent.c
-        with open(os.path.join(cls.parent.dir, 'interests.html')) as fh: cls.page = fh.read()
+        # every file of the list, from interests.html on through Next
+        from test_paging import follow
+        cls.page = ''.join(h for _, h in follow(cls.parent.dir, 'interests.html'))
 
     def test_near_duplicate_groups_share_a_heading(self):
         import render_site as RS
@@ -1344,6 +1346,8 @@ class TestTheHomePageIsAWayInAndNotADump(unittest.TestCase):
         cls.root = {}
         for name in ('all', 'next', 'interests', 'media', 'topics'):
             with open(os.path.join(cls.parent.dir, name + '.html')) as fh: cls.root[name] = fh.read()
+        from test_paging import follow
+        cls.stake = dict(follow(cls.parent.dir, 'interests.html'))
 
     def test_the_home_page_is_a_directory_of_every_category_and_sub_topic(self):
         """Like the old web directories: every top-level category with its sub-topics on one line beneath it,
@@ -1418,14 +1422,14 @@ class TestTheHomePageIsAWayInAndNotADump(unittest.TestCase):
         never leads the card."""
         import render_site as RS
         h = self.c['index.html']; i = h.find('<span>Who has a stake</span>'); card = h[i:h.find('</section>', i)]
-        rows = re.findall(r'<td class="t"><a href="interests.html#(g-[a-z0-9-]+)">([^<]+)</a><div class="src">', card)
+        rows = re.findall(r'<td class="t"><a href="(interests(?:-\d+)?\.html)#(g-[a-z0-9-]+)">([^<]+)</a><div class="src">', card)
         self.assertGreaterEqual(len(rows), 1, 'the stake card has no group rows')
-        for anchor, name in rows:
+        for file, anchor, name in rows:
             self.assertFalse(RS.GENERIC.match(name), f'{name} leads the stake card but is only a side of the argument')
-            self.assertIn(f'id="{anchor}"', self.root['interests'], f'{name} has no anchor on the stake page')
+            self.assertIn(f'id="{anchor}"', self.stake.get(file, ''), f'{name} has no anchor on the file of the stake list the card links')
             self.assertNotRegex(name, r'\b(need|needs|want|wants)\b', f'{name} is a sentence, not a group')
         named, generic = RS.stake_groups(self.corpus)
-        self.assertEqual([g for g, _ in named[:len(rows)]], [n for _, n in rows], 'the card does not follow the group ranking')
+        self.assertEqual([g for g, _ in named[:len(rows)]], [n for _, _, n in rows], 'the card does not follow the group ranking')
         ints = [p for p in self.corpus.specs if self.corpus.kind(p) == 'interest']
         self.assertEqual(sum(len(ps) for _, ps in named + generic), len(ints), 'an interest belongs to no group')
 
@@ -1519,7 +1523,8 @@ class TestTheHomePageIsAWayInAndNotADump(unittest.TestCase):
         self.assertEqual(sum(len(scores_rows(h)) for _, h in scores_list(self.parent.dir)),
                          len(self.corpus.specs), 'the Scores list does not list every page')
         ints = [p for p in self.corpus.specs if self.corpus.kind(p) == 'interest']
-        for p in ints: self.assertIn(self.corpus.href(p), self.root['interests'], 'an interest is missing from the stake page')
+        stake = ''.join(self.stake.values())
+        for p in ints: self.assertIn(self.corpus.href(p), stake, 'an interest is missing from the stake list')
         works = [p for p in self.corpus.specs if self.corpus.kind(p) == 'media']
         for p in works: self.assertIn(self.corpus.href(p), self.root['media'], 'a work is missing from the media page')
         self.assertRegex(re.sub(r'<[^>]+>', ' ', self.root['next']), r'\b1\b', 'the what-to-argue-next page has no ranked rows')
@@ -1943,6 +1948,8 @@ class TestThePagesSpeakPlainly(unittest.TestCase):
         for name in ('all', 'next', 'interests', 'media', 'topics', 'outline', 'vocab', 'types', 'costs', 'invest', 'bets', 'resolve',
                      'motives', 'gain', 'factors', 'contributors', 'reading'):
             with open(os.path.join(cls.parent.dir, name + '.html')) as fh: cls.pages[name + '.html'] = fh.read()
+        from test_paging import follow
+        for name, h in follow(cls.parent.dir, 'interests.html')[1:]: cls.pages[name] = h
         for k in cls.corpus.topics:
             with open(os.path.join(cls.parent.dir, 't', cls.corpus.topic_href(k))) as fh: cls.pages['t/' + k] = fh.read()
 

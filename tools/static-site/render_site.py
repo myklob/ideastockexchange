@@ -4382,7 +4382,7 @@ def side_cell(c, b, ids, lead):
     if not lead:
         return f'<td class="u"><span class="empty">Not mapped yet.</span> <a href="p/{c.href(b)}#add-interest">Add an interest</a></td>'
     gs = groups_of(c, [lead['interest']] + [p for p in ids if p != lead['interest']])
-    who = '; '.join(f'<a href="interests.html#{group_anchor(g)}">{esc(g)}</a>' for g in gs[:GROUPS_SHOWN])
+    who = '; '.join(f'<a href="{stake_href(c, g)}">{esc(g)}</a>' for g in gs[:GROUPS_SHOWN])
     if len(gs) > GROUPS_SHOWN: who += f' and {len(gs) - GROUPS_SHOWN} more'
     return (f'<td class="u"><strong>{who}</strong><div class="src">Primary interest: <a href="p/{c.href(lead["interest"])}">'
             f'{esc(strip_period(c.standalone(lead["interest"])))}</a> · validity {f2(lead["validity"])} &times; drives '
@@ -4954,6 +4954,29 @@ def stake_groups(c):
 
 def group_anchor(g): return 'g-' + (IT.slug(g) or 'group')
 
+def stake_pages(c):
+    """Who has a stake cut into the files it is written to (chain): every interest in one list, group after group
+    in the order of stake_groups and each group's interests by validity, the supporters and opponents last, so a
+    group that runs past the end of a file carries on at the top of the next. Returns (files, where), `where`
+    being the file each group opens on, which is where its heading and its anchor are."""
+    if getattr(c, '_stake_pages', (None,))[0] != LIST_PER:
+        named, generic = stake_groups(c)
+        items = [(g, p) for g, ps in named + generic for p in sorted(ps, key=lambda q: (-c.truth(q), q))]
+        pages = chain([{'stem': 'interests', 'name': 'Interests', 'order': 'by group, those with a stake in the most beliefs first',
+                        'rows': items}])
+        pages = pages or [{'file': 'interests.html', 'group': 0, 'name': 'Interests', 'order': '', 'n': 1, 'of': 1, 'first': 1, 'total': 0, 'rows': []}]
+        where = {}
+        for pg in pages:
+            for g, _ in pg['rows']: where.setdefault(g, pg['file'])
+        c._stake_pages = (LIST_PER, pages, where)
+    return c._stake_pages[1], c._stake_pages[2]
+
+def stake_href(c, g, here=None):
+    """The link to a group on Who has a stake: the file its heading is on and its anchor, or only the anchor from
+    that same file."""
+    f = stake_pages(c)[1].get(g, 'interests.html')
+    return ('' if f == here else f) + '#' + group_anchor(g)
+
 def stake_table(c, groups, n, prefix=''):
     """The home card: who, how many beliefs they have a stake in, and their best argued need under the name."""
     if not groups: return '<p class="empty">No interest has a page yet.</p>'
@@ -4961,51 +4984,36 @@ def stake_table(c, groups, n, prefix=''):
     for i, (g, ps) in enumerate(groups[:n], 1):
         top = max(ps, key=lambda p: (c.truth(p), -p))
         bs = {b for p in ps for b in stake_beliefs(c, p)}
-        o.append(f'<tr><td class="rk">{i}</td><td class="t"><a href="{prefix}interests.html#{group_anchor(g)}">{esc(g)}</a>'
+        o.append(f'<tr><td class="rk">{i}</td><td class="t"><a href="{prefix}{stake_href(c, g)}">{esc(g)}</a>'
                  f'<div class="src">{esc(strip_period(c.standalone(top)))}</div></td><td class="sc">{len(bs)}</td></tr>')
     return ''.join(o) + '</tbody></table>'
 
 def render_interests(c, title):
-    """Who has a stake: the groups of people, each with its interests, every interest shared by the beliefs that
-    list it."""
+    """Who has a stake, as {file: page}: the groups of people, each with its interests, every interest shared by the
+    beliefs that list it. One page of every interest grew to 350 KB and 122,000 pixels of phone screen, so the
+    interests are a hundred to a file in the order the page always had (stake_pages). A group cut at the end of a
+    file carries on at the top of the next under its own name, marked as continued; its heading, anchor and the
+    names it is filed under stay on the file it opens on. Every file has the same head and foot, and the index of
+    every group, A to Z, is on the file the list opens on."""
     named, generic = stake_groups(c)
-    o = [root_head('Who has a stake', [('Home', 'index.html'), ('Who has a stake', '')], main_class='index')]
-    o.append(f'<p class="kind">Idea Stock Exchange</p><h1>Who has a stake</h1>')
-    o.append(deck('The people with something at stake in the beliefs here, group by group, and what each group needs.'))
+    pages, where = stake_pages(c)
+    home = pages[0]['file']
+    group = dict(named + generic)
     lead = named[:12]
-    if named:
-        more = f' · <a href="#groups">and {len(named) - len(lead):,} more, A to Z &darr;</a>' if len(named) > len(lead) else ''
-        o.append(f'<p class="facts"><b>{len(named):,}</b> groups, those with a stake in the most beliefs first: '
-                 + ' · '.join(f'<a href="#{group_anchor(g)}">{esc(g)}</a>' for g, _ in lead) + more + '</p>')
-    def table(ps):
+    def counts(g):
+        n, m = len(group[g]), len({b for p in group[g] for b in stake_beliefs(c, p)})
+        return f'<span class="n">{n} interest{"s" if n != 1 else ""} · {m} belief{"s" if m != 1 else ""}</span>'
+    def table(o, ps):
         valued = any((c.specs[p].get('value') or '').strip() for p in ps)
         o.append('<table class="scored"><thead><tr><th>Interest</th>' + ('<th>Value it serves</th>' if valued else '')
                  + '<th>Validity</th><th>Listed on</th><th>Beliefs</th></tr></thead><tbody>')
-        for p in sorted(ps, key=lambda q: (-c.truth(q), q)):
+        for p in ps:
             users = {u[0] for u in c.uses.get(p, [])}; bs = sorted(stake_beliefs(c, p))
             val = f'<td class="u">{esc(c.specs[p].get("value") or "")}</td>' if valued else ''
             o.append(f'<tr><td class="t"><a href="p/{c.href(p)}">{esc(c.standalone(p))}</a></td>{val}'
                      f'<td>{f2(c.truth(p))}</td><td>{len(users)} page{"s" if len(users) != 1 else ""}</td><td class="u">{"; ".join(f"<a href=%sp/%s%s>%s</a>" % (chr(34), c.href(b), chr(34), esc(c.short(b, 44))) for b in bs)}</td></tr>')
         o.append('</tbody></table>')
-    for g, ps in named:
-        bs = {b for p in ps for b in stake_beliefs(c, p)}
-        o.append(f'<section><h2 id="{group_anchor(g)}"><span>{esc(g)}</span><span class="n">{len(ps)} interest{"s" if len(ps) != 1 else ""} · {len(bs)} belief{"s" if len(bs) != 1 else ""}</span></h2>')
-        named_as = sorted({group_of(c, p) for p in ps}, key=str.lower)
-        if len(named_as) > 1 or (named_as and named_as[0] != g):
-            o.append('<p class="blurb">Named in these interests as: ' + '; '.join(esc(n) for n in named_as) + '.</p>')
-        table(ps); o.append('</section>')
-    if generic:
-        o.append('<section><h2 id="g-sides"><span>Supporters and opponents, as such</span></h2>'
-                 '<p class="blurb">Interests written for a belief\'s own supporters or opponents rather than for a named group of people. They count like any other, and each is a page waiting for a better name: who, exactly, needs this?</p>')
-        for g, ps in generic:
-            o.append(f'<h3 id="{group_anchor(g)}">{esc(g)}</h3>'); table(ps)
-        o.append('</section>')
-    if not named and not generic: o.append('<p class="empty">No interest has a page yet.</p>')
-    if len(named) > len(lead):
-        o.append(f'<section id="groups"><h2><span>Every group, A to Z</span><span class="n">{len(named):,} groups</span></h2><ul class="toc">'
-                 + ''.join(f'<li><a href="#{group_anchor(g)}">{esc(g)}</a></li>' for g, _ in sorted(named, key=lambda x: x[0].lower()))
-                 + '</ul></section>')
-    o.append(about_list('stake', [
+    about = about_list('stake', [
         ('Validity', 'Whether the need should be honored. It is argued on the need&rsquo;s own page and held up to a mirror: would the group accept the same need '
                      'honored for its opponents? Who holds it, and how much power they have, never counts.'),
         ('Argued once', 'Every page that lists an interest reads the same validity.'),
@@ -5015,10 +5023,56 @@ def render_interests(c, title):
         ('Listed on, and Beliefs', 'Listed on counts every page that lists the interest. Beliefs names the beliefs those pages belong to, so one belief can '
                                    'list an interest on several of its pages.'),
         ('Belief by belief', 'The same interests, with who is likely for each belief and who against, are on '
-                             '<a href="motives.html">who is for it, who is against it, and why</a>.')]))
-    o.append(take_part_foot('an interest is added on the page of the belief it is at stake in, under Interests, Not Positions; a reason that a need is or is not legitimate goes on the interest\'s own page.'))
-    o.append(stamp(c) + FOOT)
-    return ''.join(o)
+                             '<a href="motives.html">who is for it, who is against it, and why</a>.')])
+    foot = take_part_foot('an interest is added on the page of the belief it is at stake in, under Interests, Not Positions; a reason that a need is or is not legitimate goes on the interest\'s own page.')
+    out = {}
+    for i, pg in enumerate(pages):
+        here = pg['file']
+        o = [list_head(pages, i, 'Who has a stake', 'Who has a stake', home)]
+        o.append(f'<p class="kind">Idea Stock Exchange</p><h1>Who has a stake</h1>')
+        o.append(deck('The people with something at stake in the beliefs here, group by group, and what each group needs.'))
+        if named:
+            more = ((f' · <a href="#groups">and {len(named) - len(lead):,} more, A to Z &darr;</a>' if here == home
+                     else f' · <a href="{home}#groups">and {len(named) - len(lead):,} more, A to Z</a>') if len(named) > len(lead) else '')
+            o.append(f'<p class="facts"><b>{len(named):,}</b> groups, those with a stake in the most beliefs first: '
+                     + ' · '.join(f'<a href="{stake_href(c, g, here)}">{esc(g)}</a>' for g, _ in lead) + more + '</p>')
+        # the pagers sit inside the list's block, so only the title's line and the counts are above what the page shows
+        o.append('<div>' + pager(pages, i))
+        runs = []
+        for g, p in pg['rows']:
+            if runs and runs[-1][0] == g: runs[-1][1].append(p)
+            else: runs.append((g, [p]))
+        sides = False
+        for g, ps in runs:
+            opens = where[g] == here
+            if GENERIC.match(g):
+                if not sides:
+                    o.append('<section><h2 id="g-sides"><span>Supporters and opponents, as such</span></h2>'
+                             '<p class="blurb">Interests written for a belief\'s own supporters or opponents rather than for a named group of people. They count like any other, and each is a page waiting for a better name: who, exactly, needs this?</p>'
+                             if where[generic[0][0]] == here else '<section><h2><span>Supporters and opponents, as such, continued</span></h2>')
+                    sides = True
+                o.append(f'<h3 id="{group_anchor(g)}">{esc(g)}</h3>' if opens else f'<h3>{esc(g)}, continued</h3>'); table(o, ps)
+                continue
+            if not opens:
+                o.append(f'<section><h2><span>{esc(g)}, continued</span>{counts(g)}</h2>'); table(o, ps); o.append('</section>')
+                continue
+            o.append(f'<section><h2 id="{group_anchor(g)}"><span>{esc(g)}</span>{counts(g)}</h2>')
+            named_as = sorted({group_of(c, p) for p in group[g]}, key=str.lower)
+            if len(named_as) > 1 or (named_as and named_as[0] != g):
+                o.append('<p class="blurb">Named in these interests as: ' + '; '.join(esc(n) for n in named_as) + '.</p>')
+            table(o, ps); o.append('</section>')
+        if sides: o.append('</section>')
+        if not named and not generic: o.append('<p class="empty">No interest has a page yet.</p>')
+        o.append(pager(pages, i, 'Pages of this list, at its foot') + '</div>')
+        if here == home and len(named) > len(lead):
+            o.append(f'<section id="groups"><h2><span>Every group, A to Z</span><span class="n">{len(named):,} groups</span></h2><ul class="toc">'
+                     + ''.join(f'<li><a href="{stake_href(c, g, here)}">{esc(g)}</a></li>' for g, _ in sorted(named, key=lambda x: x[0].lower()))
+                     + '</ul></section>')
+        o.append(about)
+        o.append(foot)
+        o.append(stamp(c) + FOOT)
+        out[here] = ''.join(o)
+    return out
 
 KINDS_OF_WORK = [('Book', 'Best books'), ('Study', 'Best studies'), ('Report', 'Best reports'), ('Article', 'Best articles'),
                  ('Film', 'Best films'), ('Podcast', 'Best podcasts'), ('Video', 'Best videos'), ('', 'Other works')]
