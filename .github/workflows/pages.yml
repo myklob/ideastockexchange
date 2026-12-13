@@ -52,6 +52,8 @@ jobs:
             exit 1
           fi
       - run: pip install -r tools/static-site/requirements.txt
+      - name: Install xmllint so the XML schema test runs instead of skipping
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libxml2-utils
       - name: Check the workbook and the reviewable CSVs are in step
         # The CSVs are the record a person can read. If they lag the workbook, the diff a reviewer sees is not
         # the change that shipped.
