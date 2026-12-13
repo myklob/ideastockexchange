@@ -263,6 +263,7 @@ class TestTheListPages(Site):
         for name in self.VIEWS:
             h = self.page(name + '.html')
             self.assertIn('class="views"', h, f'{name}.html does not carry the line that joins the views')
+            self.assertIn('<p class="views"><span class="lab">All beliefs</span>', h, f'{name}.html labels the line with something else')
             for other, _ in self.RS.VIEWS:
                 if other != name + '.html': self.assertIn(f'href="{other}"', h, f'{name}.html does not link {other}')
             self.assertIn('method.html', h, f'{name}.html does not link the method')
@@ -398,6 +399,8 @@ class TestTheListPages(Site):
             for anchor in re.findall(r'href="#([^"]+)"', m.group(0)):
                 self.assertIn(f'id="{anchor}"', h, f'{key} links #{anchor}, which is not on the page')
             for other, _ in self.RS.VIEWS: self.assertIn(f'href="../{other}"', m.group(0))
+            self.assertEqual(re.findall(r'<span class="lab">(.*?)</span>', m.group(0)), ['This belief', 'All beliefs'],
+                             'each line of links is labelled by what it holds, not by a slogan')
         self.assertIn('href="#costs"', self.page('p/a.html'))
         self.assertIn('href="#add-cba"', self.page('p/b.html'), 'an empty view should go to the form that starts it')
 
