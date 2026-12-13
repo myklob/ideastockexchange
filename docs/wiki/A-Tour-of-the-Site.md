@@ -16,7 +16,7 @@ The cards, in the order the code adds them (`render_site.py:3051-3139`):
 | Short reasons that carry weight | The shortest claims that at least an average share of the site rests on | [short.html#reasons](https://myklob.github.io/ideastockexchange/beliefs/short.html#reasons) |
 | Search | See below | [all.html](https://myklob.github.io/ideastockexchange/beliefs/all.html) |
 | Topics | The shelf: every category with its topics and belief counts, and a "Most argued" line; inserted fourth once more than one topic has beliefs (`render_site.py:3138-3139`) | [topics.html](https://myklob.github.io/ideastockexchange/beliefs/topics.html) |
-| Five ways to read a belief | Links to the five views, each with the question it answers | see "The five views" |
+| All beliefs, by question | Links to the five views, each with the question it answers | see "The five views" |
 | Highest belief scores | Belief score, weight for minus weight against, complete beliefs first | [best.html](https://myklob.github.io/ideastockexchange/beliefs/best.html) |
 | Most argued over | Reasons counted at every level beneath a belief; the blurb adds where the most-argued belief sits on the best list (today: number 229 of 245) | [contested.html](https://myklob.github.io/ideastockexchange/beliefs/contested.html) |
 | Hardest to resolve | Kind of dispute, values conflicts first | [hardest.html](https://myklob.github.io/ideastockexchange/beliefs/hardest.html) |

@@ -447,7 +447,7 @@ ease = max(compromise truth) × (1 - mean obstacle truth)      (mean obstacle tr
 
 On the example belief, the one compromise ("Bar individual stocks, sector funds and derivatives for the official, spouse and dependent...") and both obstacles are unargued at 0.50, so ease = 0.50 × (1 - 0.50) = 0.25 (calculation). Ease is shown beside the kind of dispute and not used to decide it.
 
-**On the site, topic page**: **Common Ground and Compromise** pools three columns: Shared Interests ("Impacts both sides want"), Real Value Conflicts ("One side prices freedom, the other safety") and Proposed Compromises ("Deals someone has put forward"), drawn from the topic's own rows and from every belief page beneath it. Its caption is candid: "A compromise here is typed by its author; nothing on this site yet tests which disagreements a small change in likelihood would flip." See [Public office and private gain](https://myklob.github.io/ideastockexchange/beliefs/t/public-office-private-gain.html) for a filled one.
+**On the site, topic page**: **Common Ground and Compromise** pools three columns: Shared Interests ("Impacts both sides want"), Real Value Conflicts ("Trade-offs no evidence settles") and Proposed Compromises ("Deals someone has put forward"), drawn from the topic's own rows and from every belief page beneath it. Its caption is candid: "A compromise here is typed by its author; nothing on this site yet tests which disagreements a small change in likelihood would flip." See [Public office and private gain](https://myklob.github.io/ideastockexchange/beliefs/t/public-office-private-gain.html) for a filled one.
 
 **In the app** ([`conflict-resolution.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/core/scoring/conflict-resolution.ts)), four outputs "fall out almost for free" from rows already scored, and "nothing feeds back into any score":
 
@@ -470,10 +470,10 @@ A view prints only what the belief page prints. `views.conflict` (`tools/static-
 
 | Page | One row per belief, showing | How it is ordered | Where this lives |
 |---|---|---|---|
-| resolve.html (all three) | interests for and against (counts), shared interests, compromises, kind of dispute, ease of resolution, and "The disagreement driving it": the leading interest on each side | beliefs with all three parts started first (19 of 245 on the build of 28 November 2026) | `render_resolve`, `render_site.py:3497` |
+| resolve.html (all parts) | interests for and against (counts), shared interests, compromises, kind of dispute, ease of resolution, and "The disagreement driving it": the leading interest on each side | beliefs with all three parts started first (19 of 245 on the build of 28 November 2026) | `render_resolve`, `render_site.py:3497` |
 | motives.html (interests) | likely supporters and likely opponents, read off the "who need what" wording of the interests and filed by party; each side's primary interest with its validity x drives | 119 of 245 beliefs have a side mapped | `render_motives`, `render_site.py:3378`; `primary_interest`, `views.py:232-244` |
 | gain.html (mutual gain) | shared interests and compromises; each compromise at its own page's truth; ease of resolution | by ease, then by how much is listed (25 of 245 have something listed) | `render_gain`, `render_site.py:3413` |
-| factors.html (other factors) | kind of dispute, value-ranking gap, and counts of yardsticks (objective criteria), obstacles and biases | values conflicts first, the same order as Hardest to resolve | `render_factors`, `render_site.py:3453` |
+| factors.html (other factors) | kind of dispute, value-ranking gap, and counts of objective criteria, obstacles and biases | values conflicts first, the same order as Hardest to resolve | `render_factors`, `render_site.py:3453` |
 
 **The primary interest on a side** is the one with the highest Validity x Drives among the interests listed for it, the same product the belief page's primary conflict pair uses (`views.py:232-244`). An interest nobody has argued reads 0.50 on both, so on most beliefs today every product is near 0.25 and the "leading" interest is close to a tie. On the example belief motives.html names "Investors need markets where nobody trades on information the government has not released" at validity 0.50 x drives 0.51.
 

@@ -194,7 +194,7 @@ A map of who will act, not a matching axis. It measures how far a person will go
 
 What both sides want, where they differ on values that no evidence settles, and the compromises people have proposed. A compromise here is typed by its author; nothing yet tests which disagreements a small change in likelihood would flip, and until something does the column does not claim to.
 
-| Shared Interests<br>Impacts both sides want | Real Value Conflicts<br>One side prices freedom, the other safety | Proposed Compromises<br>Deals someone has put forward |
+| Shared Interests<br>Impacts both sides want | Real Value Conflicts<br>Trade-offs no evidence settles | Proposed Compromises<br>Deals someone has put forward |
 |---|---|---|
 | 1. [An outcome both sides want]<br>2. [Another]<br>3. [Another] | 1. [A trade-off no evidence resolves]<br>2. [Another]<br>3. [Another] | 1. [A deal both sides could live with]<br>2. [Another]<br>3. [Another] |
 

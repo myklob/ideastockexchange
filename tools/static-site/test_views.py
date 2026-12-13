@@ -278,7 +278,7 @@ class TestTheListPages(Site):
         doors = re.search(r'<ul\b[^>]*class="doors"[^>]*>.*?</ul>', h, re.S)
         self.assertIsNotNone(doors, 'the home page has lost the card that leads to the five views')
         for name in ('all', 'costs', 'invest', 'bets', 'resolve'): self.assertIn(f'href="{name}.html"', doors.group(0))
-        at = [h.find(f'<span>{card}</span>') for card in ('Search', 'Five ways to read a belief', 'Highest belief scores')]
+        at = [h.find(f'<span>{card}</span>') for card in ('Search', 'All beliefs, by question', 'Highest belief scores')]
         self.assertTrue(all(i > 0 for i in at), 'a card is missing from the home page')
         self.assertEqual(at, sorted(at), 'the five views sit after Search and before the best-argued beliefs')
         self.assertNotIn('<span>Best beliefs</span>', h, 'the list was renamed Highest belief scores')
@@ -288,7 +288,7 @@ class TestTheListPages(Site):
     def test_the_conflict_view_names_its_three_parts_on_each_of_them(self):
         for name in ('resolve', 'motives', 'gain', 'factors'):
             h = self.page(name + '.html')
-            self.assertIn('Conflict resolution, in three parts', h)
+            self.assertIn('<span class="lab">Conflict resolution</span>', h)
             for other, label in self.RS.RESOLVE_PARTS:
                 if other != name + '.html': self.assertRegex(h, rf'<a href="{other}"[^>]*>{label}</a>')
 
@@ -563,7 +563,7 @@ class TestContributorsAreCountedInWordsAReaderUses(unittest.TestCase):
     def test_the_list_counts_beliefs_reasons_and_evidence_not_rows(self):
         h = self.page('contributors.html')
         heads = re.findall(r'<th\b[^>]*>([^<]+)</th>', h)
-        self.assertEqual(heads, ['Who', 'Role', 'Beliefs', 'Beliefs started', 'Reasons', 'Evidence', 'Other additions', 'Up votes', 'Down votes'])
+        self.assertEqual(heads, ['Who', 'Role', 'Beliefs worked on', 'Beliefs started', 'Reasons', 'Evidence', 'Other additions', 'Up votes', 'Down votes'])
         self.assertNotRegex(text(h).lower(), r'\brows?\b', 'the contributors page still talks about rows')
         ann = re.search(r'<tr><td class="t"><a href="u/ann.html">.*?</tr>', h).group(0)
         self.assertEqual(re.findall(r'<td>([\d,]+)</td>', ann), ['1', '0', '1', '1', '1', '0', '0'],
@@ -627,16 +627,16 @@ class TestContributorsAreCountedInWordsAReaderUses(unittest.TestCase):
         c, broken, before, _ = self.built(None)
         self.assertEqual(broken, [])
         t = self.people(before)
-        self.assertEqual((t['zed']['Beliefs'], t['zed']['Beliefs started']), ('3', '3'), 'with nobody named, every belief is the maintainer\'s')
-        self.assertEqual((t['ann']['Beliefs'], t['ann']['Beliefs started']), ('1', '0'), 'adding to a belief is not starting it')
+        self.assertEqual((t['zed']['Beliefs worked on'], t['zed']['Beliefs started']), ('3', '3'), 'with nobody named, every belief is the maintainer\'s')
+        self.assertEqual((t['ann']['Beliefs worked on'], t['ann']['Beliefs started']), ('1', '0'), 'adding to a belief is not starting it')
         self.assertNotIn('bea', t)
         # r1 is a claim and `gone` is no page at all: neither is a belief anybody started
         c, broken, after, _ = self.built([('c', 'bea', '2026-10-02', '31'), ('r1', 'mallory', '2026-10-03', '32'), ('gone', 'mallory', '2026-10-03', '33')])
         self.assertEqual(broken, [], 'a link on a contributor page points at a page that was not written')
         t = self.people(after)
-        self.assertEqual((t['bea']['Beliefs'], t['bea']['Beliefs started']), ('1', '1'), 'the proposer is not credited with the belief they proposed')
+        self.assertEqual((t['bea']['Beliefs worked on'], t['bea']['Beliefs started']), ('1', '1'), 'the proposer is not credited with the belief they proposed')
         self.assertEqual((t['bea']['Reasons'], t['bea']['Evidence'], t['bea']['Other additions']), ('0', '0', '0'))
-        self.assertEqual((t['zed']['Beliefs'], t['zed']['Beliefs started']), ('2', '2'), 'a belief somebody else proposed is still counted on the maintainer\'s line')
+        self.assertEqual((t['zed']['Beliefs worked on'], t['zed']['Beliefs started']), ('2', '2'), 'a belief somebody else proposed is still counted on the maintainer\'s line')
         self.assertEqual(self.RS.added_counts(c, 'bea'), {'Reasons': 0, 'Evidence': 0, 'Other': 0, 'Beliefs': 1, 'Added to': 0, 'Started': 1})
         self.assertNotIn('mallory', t, 'a proposal for a page that is not a belief made a contributor')
         self.assertFalse(os.path.exists(os.path.join(after, 'u', 'mallory.html')))
@@ -653,8 +653,8 @@ class TestContributorsAreCountedInWordsAReaderUses(unittest.TestCase):
     def test_starting_a_belief_the_maintainer_then_adds_to_is_still_the_proposers_start(self):
         """`b` has reasons nobody signed, so the maintainer worked on it; bea proposed it, so she started it."""
         t = self.people(self.built([('b', 'bea', '2026-10-02', '31')])[2])
-        self.assertEqual((t['bea']['Beliefs'], t['bea']['Beliefs started']), ('1', '1'))
-        self.assertEqual((t['zed']['Beliefs'], t['zed']['Beliefs started']), ('3', '2'), 'the maintainer added to all three and started two')
+        self.assertEqual((t['bea']['Beliefs worked on'], t['bea']['Beliefs started']), ('1', '1'))
+        self.assertEqual((t['zed']['Beliefs worked on'], t['zed']['Beliefs started']), ('3', '2'), 'the maintainer added to all three and started two')
 
     def test_a_belief_proposed_by_nobody_named_is_credited_to_nobody(self):
         """An issue with no account behind it is recorded as anonymous. The maintainer did not enter that belief,
@@ -662,7 +662,7 @@ class TestContributorsAreCountedInWordsAReaderUses(unittest.TestCase):
         _, broken, out, _ = self.built([('c', 'anonymous', '2026-10-02', '31')])
         self.assertEqual(broken, [])
         t = self.people(out)
-        self.assertEqual((t['zed']['Beliefs'], t['zed']['Beliefs started']), ('2', '2'))
+        self.assertEqual((t['zed']['Beliefs worked on'], t['zed']['Beliefs started']), ('2', '2'))
         self.assertNotIn('anonymous', t)
 
     def test_the_complete_only_build_credits_the_same_proposer_and_links_no_draft(self):

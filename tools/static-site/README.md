@@ -294,7 +294,7 @@ the scorer already computed, and `test_views.py` holds each list to what the bel
     resolve.html   Conflict resolution  how far each belief is worked through as a conflict, and its three parts:
       motives.html   Interests          likely supporters, likely opponents, and the primary interest behind each side
       gain.html      Mutual gain        shared interests and the compromises proposed
-      factors.html   Other factors      kind of dispute, value gap, yardsticks, obstacles, biases
+      factors.html   Other factors      kind of dispute, value gap, objective criteria, obstacles, biases
 
 **The two parts of a truth score.** Logical validity is the argument-based score: the truth rule run on a page's
 reasons to agree and to disagree, from an even split. Verification is the test-based score: the same rule run on

@@ -139,7 +139,7 @@ class TestTheScore(unittest.TestCase):
         """Its arithmetic, done again with the figures it prints, lands on the Score the heading shows."""
         worked = 0
         for key, pid in self.scored():
-            v = RS.score_text(self.c, pid); here = labelled(panel(self.html[key]), 'Here')
+            v = RS.score_text(self.c, pid); here = labelled(panel(self.html[key]), 'With this page’s numbers')
             self.assertIn(v, here, key)
             n = HERE_NET.search(here)
             if n:
@@ -161,7 +161,7 @@ class TestTheScore(unittest.TestCase):
     def test_a_claim_named_inside_a_sentence_of_the_panel_drops_its_own_full_stop(self):
         for key, pid in self.scored():
             self.assertNotRegex(panel(self.html[key]), r'\.</a>[.:,]', key)
-        self.assertIn('summer heat</a>:', labelled(panel(self.html['i']), 'Here'))
+        self.assertIn('summer heat</a>:', labelled(panel(self.html['i']), 'With this page’s numbers'))
 
     def test_the_score_is_what_the_rule_it_names_gives(self):
         c = self.c
@@ -172,11 +172,11 @@ class TestTheScore(unittest.TestCase):
         self.assertIsNone(c.stats(e)['tally']['share'])
         self.assertEqual(RS.score_value(c, e), 0)
         self.assertIn('Nothing is filed for or against it yet, so its Score is +0.00.',
-                      labelled(panel(self.html['e']), 'Here'))
+                      labelled(panel(self.html['e']), 'With this page’s numbers'))
         self.assertAlmostEqual(RS.score_value(c, l), c.truth(l))
         self.assertGreater(c.stats(l)['pro'], 0)
         self.assertAlmostEqual(RS.score_value(c, i), c.truth(i))
-        self.assertIn('n.html', labelled(panel(self.html['i']), 'Here'))
+        self.assertIn('n.html', labelled(panel(self.html['i']), 'With this page’s numbers'))
 
     def test_a_belief_scored_by_counting_every_reason_shows_its_truth_score_in_the_panel(self):
         p = panel(self.html['b'])
