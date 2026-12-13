@@ -636,21 +636,24 @@ def conf_cell(H, c, d):
 FACTORS = (('T', 'Truth'), ('C', 'Confidence'), ('L', 'Linkage'), ('I', 'Importance'), ('U', 'Uniqueness'))
 # The four a reason weighs by when its page counts every reason. Confidence is not one of them: that rule counts a
 # reason from the moment it is posted, before anybody has done the work on it.
-COUNT_FACTORS = (('T', 'Truth'), ('A', 'Argument score'), ('L', 'Linkage here'), ('I', 'Importance here'), ('U', 'Uniqueness'))
+COUNT_FACTORS = (('T', 'Truth'), ('A', 'Argument score'), ('L', 'Linkage'), ('I', 'Importance'), ('U', 'Uniqueness'))
 # What each of those is, as the hover text on its word. Linkage and importance belong to this use of the argument, not
 # to the argument: a reader who sees a low one should know it is about this question only (the owner, December 2026).
+# The word itself is plain Linkage: it is the argument-to-conclusion linkage by definition, so the hover text says
+# which conclusion and the label does not (the owner, December 2026, on "Linkage here").
 COUNT_TIPS = {
     'Truth': 'How true the argument has been shown to be, from 0 to 1: its truth score on its own page',
     'Argument score': 'The score of the argument itself: everything filed for it on its own page less everything filed against it',
-    'Linkage here': 'How strongly the argument bears on the belief at the top of this page, from 0 to 1. It belongs to this page only: '
-                    'the same argument has a separate linkage on every other belief that lists it',
-    'Importance here': 'How much the argument matters to the belief at the top of this page, from 0 to 1. It belongs to this page only',
+    'Linkage': 'The argument-to-conclusion linkage: how strongly the argument bears on the belief at the top of this page, from 0 to 1. '
+               'The same argument has a separate linkage to every other belief that lists it',
+    'Importance': 'How much the argument matters to the belief at the top of this page, from 0 to 1. The same argument has a '
+                  'separate importance on every other belief that lists it',
     'Uniqueness': 'How much of the argument is a new point, from 0 to 1. Arguments on one side that say the same thing share the worth of '
                   'one: said two ways, each counts half; three ways, a third each',
 }
 # The result at the end of the line, and what it is the result of.
 TOTAL = 'Total score'
-TOTAL_TIP = ('(Truth + Argument score) x Linkage here x Importance here x Uniqueness: what this argument adds to the score of '
+TOTAL_TIP = ('(Truth + Argument score) x Linkage x Importance x Uniqueness: what this argument adds to the score of '
              'the belief at the top of this page')
 STRENGTH = ('S', 'Strength')
 
@@ -2470,7 +2473,7 @@ def vote_links(c, pid, words=('Agree', 'Disagree'), lead=None, detail=False,
     return ''.join(out)
 
 
-def relevance_links(c, x, y, lead='Linkage here:', detail=False, here=None, who='it'):
+def relevance_links(c, x, y, lead='Linkage:', detail=False, here=None, who='it'):
     """Thumbs up and down on whether the claim `x` is relevant to the page `y`: one vote per person on the pair,
     kept apart from votes on whether `x` is true. The same pair, with the same counts, is on every row that files
     `x` under `y`, on the heading of the linkage page that argues it and on the work's page when `x` is a work.
