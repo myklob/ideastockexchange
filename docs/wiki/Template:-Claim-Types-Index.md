@@ -33,7 +33,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 
 AUTHORING RULES (hidden text; leave in place, readers never see this). Pick the kind before writing the page, from what the claim asks, not from the topic. A claim that seems to be two kinds is two claims. Then copy that kind's template and answer its questions with rows.
 
-*[Home](https://myklob.github.io/ideastockexchange/beliefs/index.html) › Claim types***
+*[Home](https://myklob.github.io/ideastockexchange/beliefs/index.html)*
 
 # Claim Types: What Each Kind of Claim Has to Show
 
@@ -67,6 +67,6 @@ Take “Barring members of Congress and the president from owning or trading ind
 
 ## How a Page's Kind Is Read
 
-In this order: the Type typed on a component row that uses the page (Empirical, Causal, Definitional, Legal; Normative is narrowed by wording to policy, definitional or value); then how it is used (a prediction row is predictive, an evidence row empirical, a law row legal, a cost or benefit causal); otherwise its wording, by a short list of phrases printed on [the published page](https://myklob.github.io/ideastockexchange/beliefs/types.html#reading) with the words each one read. The kind moves no score.
+In this order: the Type typed on a component row that uses the page (Empirical, Causal, Definitional, Legal; Normative is narrowed by wording to policy, definitional or value); then how it is used (a prediction row is predictive, an evidence row empirical, a law row legal, a cost or benefit causal); otherwise its wording, by a short list of phrases, listed under [How a page's kind is read](https://myklob.github.io/ideastockexchange/beliefs/types.html#reading) on the published page with the words each one read. The kind moves no score.
 
-ISE Claim Types index (2026-12-06), generated from claim_types.py · [The published page](https://myklob.github.io/ideastockexchange/beliefs/types.html) · ~Myclob
+ISE Claim Types index (2026-12-06), generated from claim_types.py and published as [What each kind of claim has to show](https://myklob.github.io/ideastockexchange/beliefs/types.html) · ~Myclob

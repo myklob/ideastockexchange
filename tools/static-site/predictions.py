@@ -74,6 +74,22 @@ def due_date(deadline):
     return _first(whole, closing=True) or _first(head) or _first(whole)
 
 
+_FILLER = {'by', 'the', 'end', 'close', 'of', 'before', 'on', 'or', 'no', 'later', 'than'}
+
+
+def said_once(deadline, due):
+    """A deadline's words for a row whose Due column already gives its date: a first clause that says only "By <that
+    date>" is dropped, so the date is stated once, and the rest ("checked against ...") is kept. Any other first clause
+    is kept whole, because it says something the date does not ("by the 2028 election")."""
+    head, sep, rest = (deadline or '').partition(';')
+    if not (due and sep and rest.strip()) or due_date(head) != due: return deadline
+    left = head
+    for rx in (_END, _QUARTER, _FULL, _DAY_FIRST, _ISO, _MONTH, _YEAR): left = rx.sub(' ', left)
+    if set(re.findall(r'[a-z]+', left.lower())) - _FILLER: return deadline
+    rest = rest.strip()
+    return rest[:1].upper() + rest[1:]
+
+
 def _first(t, closing=False):
     """The date a text falls due on, by the rules due_date states. With `closing`, a date that only opens a window
     is not a candidate, and None is returned when the text names no other."""

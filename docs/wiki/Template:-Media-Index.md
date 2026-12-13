@@ -27,7 +27,8 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 > gets a short ranked list under every yardstick that tells its works apart.
 >
 > SECTION ORDER:
->   Breadcrumb (Home > Best books, studies and reports)
+>   Breadcrumb (Home; it stops at the page above, because the heading right
+>       under it names this page)
 >   Lede: best until shown otherwise; best by what is argued too
 >   What this list means (what it shows, how it is worked out, why tracked)
 >   What best can mean: one row per yardstick, linked to its explanation,
@@ -53,7 +54,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >      its own page moves it.
 >   5. No em dashes anywhere on the page.
 
-Home (`/`) › Best books, studies and reports
+Home (`/`)
 
 Best Books, Studies and Reports
 

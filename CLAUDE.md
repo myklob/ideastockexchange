@@ -296,13 +296,15 @@ a page; `similarity.py` which claims say the same thing; `integrity.py` the
 structural faults the graph can show, and a pre-publish cycle check CI runs first; `fallacy.py` flags a
 possible fallacy by a published phrase list, as a question argued on the flagged claim's page that moves no score;
 `standalone.py` holds every claim to standing on its own (the owner's direction, December 2026: a claim cannot say "these rules", open with "It" or say "the belief" for something only its parent page names, because it is read on its own page and can be a row on several), by a published word list the build fails on, with a copy in `contribute.js` for the typing hint and a note from intake; what a word list cannot see (a cost with no "if", "the league" for the WNBA) is fixed by reading, to the same rule, and a prediction's deadline is not copied into its sentence: it stays in the row's `deadline` column, stated once, and the prediction's own page prints that line;
-`method.py` the reader-facing methodology page; `reading.py` the guide page `reading.html`, which holds the full account of
-every section of a belief or claim page in page order: the page itself keeps one caption line per section (a formula, a
-colour key, that a column is typed by an author, a disclosure) besides its totals lines and the typed-inputs and
-starting-values lines Rule 6 requires, and each section heading links its part of the guide (the owner's direction,
-December 2026: the same explanations on thousands of pages had grown to a quarter of each one), and
+`method.py` the reader-facing methodology page, headed Method, the word every link to the whole page uses; `reading.py` the
+guide page `reading.html`, which holds the full account of every section of a belief or claim page in page order, then one
+part for each other kind of page (`<kind>-page` for linkage, importance, interest, uniqueness, equivalence and driver pages,
+`work-page` with a `work-*` part per section of a book, study or other work): the page itself keeps one caption line per
+section (a formula, a colour key, that a column is typed by an author, a disclosure) besides its totals lines and the
+typed-inputs and starting-values lines Rule 6 requires, and each section heading links its part of the guide (the owner's
+direction, December 2026: the same explanations on thousands of pages had grown to a quarter of each one), and
 `TestTheGuideCarriesTheExplanations` holds each section's caption paragraph to 30 words and every heading to a part of the
-guide that exists;
+guide that exists, on every kind of page;
 `sync_content.py` keeps the workbook and the reviewable CSVs in step; `vocab.py` what a post can be (197 kinds, each mapped to
 where intake files it and to AIF, ASPIC+, Walton's schemes and schema.org), behind `vocab.html`, `data/vocab.json`, the JSON-LD
 on every claim page, and intake's `Kind of post` and `Belief listed on the page` fields, which can open a row's linkage, importance or uniqueness
@@ -390,9 +392,16 @@ CI runs the whole suite before it will publish anything.
 
 ### The views (`views.py`, `market.py`)
 
-The same beliefs are published five ways, each a list page for one question, joined by one line at the top of each
-and on every belief page: `all.html` (scores), `costs.html`, `invest.html`, `bets.html`, and `resolve.html` with its
-three parts `motives.html` (interests), `gain.html` (mutual gain) and `factors.html`. **A view prints only what the
+The same beliefs are published five ways, each a list page for one question, joined by one line of links at the top
+of each: `all.html` (scores), `costs.html`, `invest.html`, `bets.html`, and `resolve.html` with its
+three parts `motives.html` (interests), `gain.html` (mutual gain) and `factors.html`, each headed by the word its links
+use (`test_render.py::TestNothingIsSaidTwiceAtTheTopOfAPage`). **A line of links is links and nothing else** (the
+owner's direction, December 2026: "people don't care about the ways, just have boring simple links"): no label in
+front of it, never the same words twice on one page, and no reader-facing text calls the lists "ways"
+(`test_views.py::test_a_line_of_links_is_links_and_nothing_else`). A belief page's line goes to the parts of that page,
+not to the views, in the owner's words from his template of 2026-03-30 (`BELIEF_PARTS`: Arguments, Evidence, Criteria,
+Assumptions, Cost-Benefit, Interests, Values, Resolution, Definitions), in page order and only for parts the page has.
+It once named the five views twice, for the page and for every belief, under "This belief, five ways". **A view prints only what the
 belief page prints.** `views.py` regroups factors the scorer already computed and adds no rule: logical validity and
 verification are the two parts the scorer averages into a page's truth, read from it with their weights; a belief's importance
 is the importance-page rule on the interests it lists; linkage and importance belong to a use of a claim, not to the
@@ -408,7 +417,35 @@ page. Never open a list or a reference table with a paragraph, and never hold ex
 the blank right side the owner objected to was a 720px cap on `.lede`. On a belief, claim or work page the note on
 how to take part (`take_part()`, under 60 words, linking `reading.html#take-part` for the rest) is the first thing under the
 Contribute heading at the foot for the same reason, and the line under the heading holds facts about the page and five words
-beside the thumbs, "Votes never move a score." (`VOTE_SHORT`). On a topic page each section's caption
+beside the thumbs, "Votes never move a score." (`VOTE_SHORT`). Under a belief's meta line sits one line of links with no
+label (see The views below). Two sessions answered the owner's objection to "This belief, five ways" at once: one
+relabelled the two lines This belief and All beliefs, the other dropped the second line and both labels; the merge kept
+the second, because the owner named the repetition itself ("duplicating the same thing twice") and asked for plain links.
+**Nothing is said twice at the top of a page, and nothing is printed on every page alike** (the owner, the same day:
+"Fix all these types of problems"). The trail stops at the page above, because the page is the heading under it; the
+line under the heading names neither the topic nor the page a claim is used on, which are the trail's last links, nor a
+work's kind, which is the label over its title; the box under a belief's heading holds only the hook, question and ask
+typed for it (`invitation()`), no fixed promise or "If you disagree, this page has a column for you."; the home page is
+headed by the site's name, not a slogan; and a heading the owner's template names keeps his words, from his template of
+2026-03-30 where it names them: Foundational Assumptions (sides Required to Accept This Belief / Required to Reject This
+Belief), Cost-Benefit Analysis (Potential Benefits / Potential Costs), Short vs. Long-Term (Short-Term (0-2 years) /
+Long-Term (5+ years)), Core Values Conflict, Interests and Motivations, Shared and Conflicting Interests, Resolution
+(his grouping of Best Compromise Solutions, Primary Obstacles to Resolution and Biases (Affecting Supporters / Affecting
+Opponents), which follow it a level down and come after Advertised vs. Actual Motivations and Dispute types; the two
+sides of a pair under one of those are a level below it again, `two_sided(level=5)`), Supporting
+Laws / Contradicting Laws, and General to Specific Belief Mapping (Upstream (More General) / Downstream (More Specific)).
+The belief template, the rules doc and the React page's headings use the same words and the same order.
+Each word in the line of links under a belief's heading opens a heading that says it
+(`test_each_link_under_a_beliefs_heading_opens_a_heading_that_says_its_word`).
+Sessions had renamed all of these (December 2026). Three labels keep other words on purpose: the obstacle sides For
+supporters / For opponents, the media sides Supporting / Weakening, and a work page's The Strongest Case Against What It
+Carries, because his "Leaves Out" would claim something nobody checks. "Interests, Not Positions" stays: it is his phrase,
+from his wiki page "Focusing on Interests, Not Positions". A link says the heading of what it opens, and a list is headed
+by the words every link to it uses (the predictions list is Predictions, the method page Method;
+`test_render.py::test_a_list_is_headed_by_the_words_every_link_to_it_uses`).
+`test_render.py::TestNothingIsSaidTwiceAtTheTopOfAPage` holds the top of every page to it. A printed page ends with the
+site's name and address and no sentence about the site.
+On a topic page each section's caption
 follows its table, then the link to the longer account: a topic section is a heading and not a `<section>`, so
 `blurbs_below` cannot move it, and `explains()` in `render_topic` holds it until the next section opens. Only the topic's
 own typed line (Positive means, Core split) sits above a table, and what the metrics mean is in notes beside What this

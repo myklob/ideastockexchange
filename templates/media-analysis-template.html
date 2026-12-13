@@ -16,9 +16,14 @@
 
   SECTION ORDER (the published static site, tools/static-site/render_site.py
   render_media, follows it; where the two differ the line says "built site"):
-    Breadcrumb (Home > Media > Title; built site: Home > Books, studies and
-        reports > Best [kind] > Title, linking the list of best works)
-    Header line (Creator, Year, Kind, Where to find it, Reviewed by)
+    Breadcrumb (Home > Media; built site: Home > Best books, studies and
+        reports > Best [kind], linking the list of best works and its part for
+        the work's kind. It stops at the page above, because the title right
+        under it names this page)
+    Header line (Creator, Year, Kind, Where to find it, Reviewed by) (built
+        site: the creator and year are in the title and the kind is a label
+        over it, so the line under the heading reads only "Where to find it:
+        [where] · Votes never move a score.")
     The two questions, kept apart on purpose
     Scorecard (Quality Score, Influence Score, Reach, Media Truth Score,
         Epistemic Impact, Bottom line) (built site: no score sits above the
@@ -32,8 +37,12 @@
         row's linkage page)
     Quality Arguments
     Influence Arguments
-    The Strongest Case the Work Leaves Out (built site: the best-scoring
-        reason on the other side of each belief page, read from that page)
+    The Strongest Case the Work Leaves Out (built site: headed The Strongest
+        Case Against What It Carries, because it shows the best-scoring reason
+        on the other side of each belief the work carries, read from that
+        belief's page, without checking whether the work leaves it out. This
+        heading comes back on the built page once authors can mark a row as
+        left out)
     Persuasion Patterns
     Who Gains if the Audience Believes It (built site: the interests each
         belief page lists for the side the work takes, plus rows on the page)
@@ -43,10 +52,17 @@
     Hidden Assumptions and Bias Risks
     Worked Examples and Definitions (built site: Definitions only; the worked
         examples have no route there yet)
+    Where This Page Is Used (built site: each page that lists the work, the
+        table it is listed in and its truth there)
     Scoring Engine
     Contribute (built site: a form under every table, and Agree and Disagree
         vote links on the heading line; a vote never moves a score)
     Version line
+  On the built site each section keeps one caption line, and its heading links
+  its part of reading.html (work-carries, work-quality, work-influence,
+  work-strongest, work-patterns, work-gains, work-criteria, work-predictions,
+  work-assumptions), where the longer explanations written under the headings
+  here are kept.
 
   A work is best until shown otherwise, and best by what is argued too. The
   list of works (templates/media_index.html, media.html on the built site)
@@ -55,7 +71,7 @@
 -->
 <div style="font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #333;">
 <p style="display: none;">AUTHORING RULES (hidden text; leave in place, readers never see this). This is the per-work media page: one work, one page, the media-side twin of the Media Resources table on belief pages. 1. Nothing typed on this page is a score. Every number is read from a page (a belief page, a linkage page, the pro/con tables below) or computed from those. The one typed number is Reach, and it carries its source. 2. Enter every belief the work carries as the claim it actually advocates, in positive form, one row per belief. A work that mocks a position is entered as the claim its mockery advances. No topic-label cells: each row must read as a complete claim whose truth can be argued. 3. Rows rank by their score column, never by editorial placement. A row without a page is plain text and contributes 0 until its page exists. 4. No worked numbers on this page. Examples live on their own pages (the worked media evaluation and the Hamlet pages); link when the page exists, do not restate. 5. Naming a persuasion pattern (strawman, incoherent character, rewarded choice) is an argument like any other: it enters a table, gets replies, and changes nothing until it outscores them. No automatic penalty. 6. Craft and truth are scored on different tables and never mixed. A beautifully made work can carry false claims; a dull one can carry true ones. 7. Link this site's own routes (/media, /beliefs/[slug], /algorithms/*). Never link to a page that does not exist; use plain text until it does. Contact routes to /contact or the GitHub repository, never an email address. No em dashes anywhere on the page; use commas, parentheses, or separate sentences.</p>
-<p style="text-align: right; font-size: .9em; color: #666;"><em><a href="/">Home</a> &rsaquo; <a href="/media">Media</a> &rsaquo; <strong>[Title]</strong></em></p>
+<p style="text-align: right; font-size: .9em; color: #666;"><em><a href="/">Home</a> &rsaquo; <a href="/media">Media</a></em></p>
 <h1>[Title]</h1>
 <p style="color: #555;"><strong>[Creator]</strong> &middot; [Year] &middot; [Book / Film / Series / Song / Image / Article / Study / Podcast / Video] &middot; <a href="[publisher, IMDb, journal or streaming URL]">Where to find it</a> &middot; Reviewed by [Name], [Date]</p>
 <p>Two questions, kept apart on purpose. <strong>Is it well made?</strong> That is craft, argued on this page. <strong>Is what it carries true?</strong> That is answered on the belief pages it links to, and this page only reads their scores. Multiply the second by how many people saw it and you get the number that matters: the work's net push on what people believe.</p>

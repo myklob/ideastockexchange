@@ -307,7 +307,7 @@ HELP = {
  'positivity': 'belief: -100 to +100 on the topic page.', 'form': 'belief: the logical form of the claim.',
  'hook': 'belief: one or two sentences naming an itch the reader already feels. Concrete, not abstract. Shown in the box under the heading.',
  'question': 'belief: one sentence ending in a question mark, stating exactly what the page dissects. Answerable, not rhetorical.',
- 'ask': 'belief: one specific slot a newcomer can fill in five minutes. Leave blank and the page names its own emptiest slot.',
+ 'ask': 'belief: one specific slot a newcomer can fill in five minutes. Leave blank and the box under the heading leaves it out.',
  'topic': 'belief: the key of the topic page this belief is filed under (a row in the topics sheet). Pages beneath the belief inherit it.',
  'strength': 'belief: how absolute the claim is, as a label. Modest (hedged), Moderate (definite but bounded), Strong (near-universal) or Total (no exceptions). Typed, never scored: it places the belief on the topic page and nothing reads it as a number.',
  'name': 'topic: the name a reader sees. A noun phrase, not a claim: "Public office and private gain", not "Public office should not be usable for private gain".',

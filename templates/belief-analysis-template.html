@@ -38,7 +38,7 @@
     8. Every table sorts by its rank key, descending. Rows enter and rank only by
        the performance of their pro/con sub-arguments, never by editorial
        placement. The rank key is the rightmost score column: Impact for arguments
-       and evidence, Expected Value for costs and benefits, Gap for shared values,
+       and evidence, Expected Value for costs and benefits, Gap for core values,
        Equivalence for similar beliefs, and Score everywhere else. In the ISE software each
        table shows its top five rows and collapses the rest until expanded.
     Also: spell words out, no abbreviated column headers, no cryptic placeholder
@@ -46,15 +46,26 @@
     slots; keep the underscores AND keep every word readable.
 
   CANONICAL SECTION ORDER:
-    Breadcrumb (Home › Topics › Category › This Belief)
-    Header (Belief / invitation block / metadata: Topic > Subcategory · Dewey N,
+    Breadcrumb (Home › Topics › Category › Subcategory, then the page this belief
+        is listed on when it is a row on another page; it stops at the page above,
+        because the belief is the heading right under it)
+    Header (Belief / invitation block: the hook, question and ask typed for the page,
+        a part nobody typed left out and never worked out from the page's gaps,
+        no block when nothing is typed / metadata: Dewey N,
         only when the topic's dewey column is typed · Kind of claim: empirical,
         causal, predictive, comparative, definitional, value, policy or legal,
         which sets the questions the page has to answer
         (templates/claim-<kind>-template.html; read from the claim, never scored)
-        · Position on the topic axis (typed, not scored) · Used on: the page this
-        belief is listed on). The heading line's single Score is the only
-        number above the arguments, and it opens the rule that produced it. No "Sections:" jump list (Rule 2).
+        · Position on the topic axis (typed, not scored); the topic and the page
+        the belief is listed on are the breadcrumb's, so the line does not repeat
+        them / As listed: "[the wording on the page that lists it]", only when
+        that wording differs from the heading, unlinked because the breadcrumb
+        names that page). The heading line's single Score is the only number above the
+        arguments, and it opens the rule that produced it. No "Sections:" jump list
+        on PBworks, which strips the anchors it needs (Rule 5); the built site puts
+        one unlabelled line of plain links under the metadata, to the parts the page has,
+        in the owner's words: Arguments, Evidence, Criteria, Assumptions,
+        Cost-Benefit, Interests, Values, Resolution, Definitions (Rule 2).
     1.  Argument Trees (scored two-sided table: Argument / Score / Confidence /
         Linkage / Importance / Uniqueness / Impact, spelled out, no abbreviations;
         Pro+Con totals, Net Belief Score line). A row contributes
@@ -90,34 +101,52 @@
         Follows If the Belief Is False, each Prediction (timeframe and how it is
         checked under it) / Result So Far / Confidence / Linkage / Importance /
         Contribution / At Stake)
-    5.  Logical Anatomy & Foundational Assumptions (logical form, Component
-        Claims table with Load Bearing (typed), Assumptions by Side with Scores)
-    6.  Cost-Benefit Analysis (Benefits table + Costs table: Claim / Category
-        (Units) / Magnitude / Range / Likelihood / Expected Value), then Totals for
-        Each Category, Net by Unit and Who Gains, Who Pays (built site), then
-        Short vs. Long-Term Impacts (with Scores)
-    7.  Conflict Resolution Framework (in the software it opens with the computed
-        Pipeline readout, the scored cost-benefit trees read sideways)
-        a. Shared Values, Different Rankings (Value / Supporters Rank / Opponents
-           Rank / Gap / Why; ranks typed; + what-would-shift row)
-        b. Likely Interests of Supporters (Interest, a need with a subject, with
-           Measured By and Prevalence under it / Validity / Drives / Score /
-           Value; Score = Validity x Drives)
-        c. Likely Interests of Opponents (symmetric)
+    5.  Logical Anatomy (logical form, Component Claims table with Load Bearing
+        (typed)), then Foundational Assumptions (Required to Accept This Belief /
+        Required to Reject This Belief, with Scores; the built site's Assumptions
+        link lands here)
+    6.  Cost-Benefit Analysis (Potential Benefits table + Potential Costs table:
+        Claim / Category (Units) / Magnitude / Range / Likelihood / Expected
+        Value), then Totals for Each Category, Net by Unit and Who Gains, Who Pays
+        (built site; Net by Unit only when something is priced, Who Gains, Who
+        Pays only when an interest collects a priced benefit or pays a priced
+        cost), then Short vs. Long-Term (Short-Term (0-2 years) / Long-Term (5+
+        years), with Scores)
+    7.  Conflict Resolution Framework (the built site heads it Interests, Not
+        Positions, the owner's phrase from his page Focusing on Interests, Not
+        Positions; in the software it opens with the computed Pipeline readout,
+        the scored cost-benefit trees read sideways)
+        a. Core Values Conflict (Value / Supporters Rank / Opponents Rank / Gap /
+           Why; ranks typed; + what-would-shift row)
+        b. Interests and Motivations, the Supporters side (Interest, a need with
+           a subject, with Measured By and Prevalence under it / Validity /
+           Drives / Score / Value; Score = Validity x Drives; under the side, a
+           Pretextual or low validity line naming each interest whose validity
+           reads below 0.50, only when the side has one)
+        c. Interests and Motivations, the Opponents side (symmetric)
         d. Shared and Conflicting Interests (Shared Interests with Score + the
            computed Primary Conflict Pair line: the highest Validity x Drives
            interest on each side)
-        e. Best Compromise Solutions (with Score: interests satisfied)
-        f. Advertised vs. Actual Motivations (with Divergence Score)
-        g. Dispute Types (Factual / Definitional / Values / Linkage, the
-           computed kind of dispute marked)
-        h. Primary Obstacles to Resolution (with Scores)
-        i. Biases (with Scores)
-    8.  Media Resources (two-sided: Work / Type / Linkage / Quality / Influence /
-        Importance / Total score; shown, not counted)
-    9.  Legal Framework (Supporting+Score / Complicating+Score)
-    10. General to Specific Belief Mapping (Upstream / Downstream, each
-        Support+Score / Oppose+Score)
+        e. Advertised vs. Actual Motivations (with Divergence Score)
+        f. Dispute Types (Factual / Definitional / Values / Linkage, the
+           computed kind of dispute marked leading here; the line under the
+           table then says only that the marked kind is computed and a
+           definitional dispute is not, and otherwise names the kind computed
+           or says none leads; the numbers it is computed from are a row of
+           What the numbers are made of)
+        g. Resolution (the owner's heading from his template of 2026-03-30,
+           over the three parts below; the built site's Resolution link lands
+           here)
+           Best Compromise Solutions (with Score: interests satisfied)
+           Primary Obstacles to Resolution (For Supporters / For Opponents,
+           with Scores)
+           Biases (Affecting Supporters / Affecting Opponents, with Scores)
+    8.  Media Resources (two-sided, Supporting / Weakening: Work / Type / Linkage /
+        Quality / Influence / Importance / Total score; shown, not counted)
+    9.  Legal Framework (Supporting Laws+Score / Contradicting Laws+Score; shown,
+        not counted)
+    10. General to Specific Belief Mapping (Upstream (More General) / Downstream
+        (More Specific), each Support+Score / Oppose+Score)
     11. Similar Beliefs (More Extreme+Equivalence / More Moderate+Equivalence, scored by
         equivalency; paraphrases scoring 0.90 or more go in prose as merge
         candidates, not in the table)
@@ -139,9 +168,12 @@
         Belief Score · Pro vs. Con / Bottom line / Strongest pro+con [auto-derived:
         top-ranked row from each side of the Argument Trees] / What would move
         this score most [auto-derived: top-scoring Falsifiability row] / the row
-        formula; in the software also the collapsed twelve-dimension engine
+        formula / Kind of dispute [auto-derived: the kind, with the numbers it is
+        computed from]; in the software also the collapsed twelve-dimension engine
         readout) + "How to read this page" box. It sits here, after the
         arguments, because no score or verdict is announced before them.
+    14a. Share this argument (built site; the argument as plain text to copy,
+        with links that share it)
     14b. Add to This Page (the participation block: one form per table on the
         built site, vote links on the heading line; a vote never moves a score)
     14c. Structural Checks (built site; Finding / How serious / What it means;
@@ -154,18 +186,17 @@
     The static site may also follow Definitions with Not filled in yet, Structural
     Checks and Scoring Engine, which list or derive rather than analyse (Rule 1).
 -->
-<p style="text-align: right;"><a href="/">Home</a> &rsaquo;  <a href="/topics">Topics</a> &rsaquo;  [Category] &rsaquo;  [This Belief]</p>
+<p style="text-align: right;"><a href="/">Home</a> &rsaquo;  <a href="/topics">Topics</a> &rsaquo;  [Category] &rsaquo;  [Subcategory] &rsaquo;  [The page this belief is listed on, linked, when it is a row on another page; leave this crumb and the arrow before it out otherwise]</p>
 <div style="font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #333;">
-<p style="display: none;">AUTHORING RULES (hidden text; leave in place, readers never see this): state the belief in positive form so the page headlines the supported claim. Every argument cell must be a complete, atomic proposition whose pro/con direction is evident from the cell alone. Each claim stands on its own with its context written in: name what it is about, never &ldquo;these rules&rdquo;, an opening &ldquo;It&rdquo; or &ldquo;the belief&rdquo;, because the claim is read on its own page. Never fill a score cell for an empty item. All scores stay [bracketed] until the ReasonRank engine computes them. Every table sorts by its rank key, descending; rows enter and rank only by the performance of their pro/con sub-arguments, never by editorial placement. Every row in every table is a scored relationship between this belief and the row's content; the software renders each table's top five rows and collapses the rest, so a row's position always traces to its score. Every evidence item must name what it bears on: a specific argument above, identified by its opening words, or this belief directly. Cells of the readout (What the numbers are made of) marked auto-derived are computed from the tables above it, never hand-picked. Arguments fail logically and go in the tree; evidence fails empirically and goes in the ledger. Spell words out: no abbreviated column headers, no cryptic placeholder tokens. Underscored [Bracketed_Tokens] are machine-replaceable substitution slots; leave the underscores so a script can find them, but keep every word readable. An Importance of [0.50] is the default that means not yet differentiated, the neutral start rather than a penalty or a claim of importance either way; differentiate it whenever the material supports doing so. Never ship an unverified link: check every href before publishing, and when a target page does not exist, use plain text rather than a dead link. When publishing an instance of this template, delete any section that would ship with nothing but blank cells; empty scaffolding is not analysis, and a short correct page beats a long blank one. When migrating an old page, preserve its filled content somewhere on the new page (People lists go to People on the Record; equivalent phrasings go to Similar Beliefs) rather than deleting it. INVITATION BLOCK: the boxed block under the H1 names an itch the reader already feels, asks the one question this page dissects, says why this is not a feed, and names one specific slot a newcomer can fill in five minutes; it never asks "what do you think," it invites the reader who disagrees, and it passes the reciprocity test (it names a behavior, never a tribe, so it would read the same to either side). OBJECTIVE CRITERIA: each criterion is a belief with its own page and its Score is that page&rsquo;s truth; it also carries four labels (validity, reliability, linkage, importance) typed by the author, which no score reads; the Reading That Would Strengthen and the Reading That Would Weaken must differ from each other, and every page includes at least one deliberately failing criterion scored low with its reasons, because a rubric with no failing example does not show readers where the line is. WHAT THIS PAGE NEEDS: the table above Contribute names concrete gaps (a missing counterargument stated as the shape of the argument wanted, an evidence slot, an unfilled criterion reading), each with where it goes and who is best placed to fill it; update it as gaps fill. ADD TO THIS PAGE: the block between that table and Contribute is the participation block; on the built site every table that takes rows carries a form like it, the heading line carries Agree and Disagree vote links after the score, and a vote is shown and never counted, because a claim nobody has argued is worth nothing however many people like it. ROW FORMULA: a row in the Argument Trees or the Evidence Ledger contributes sign x (2 x Truth - 1) x Confidence x Linkage x Importance x Uniqueness to the page above it. Truth is the row's own page score on 0 to 1; a claim nobody has argued sits at 0.50, so (2 x Truth - 1) is 0 and the row reads exactly 0, however famous the claim. Confidence is how much of the work behind that page has been done (0 to 1); a claim with no page contributes 0. Linkage, Importance and Uniqueness are each argued on a page of their own and read a labelled constant until then (Linkage 1, Importance 0.5, Uniqueness 1). Nothing on this page can be padded by listing more. SOURCE TYPES: the Evidence Ledger's Source type cell holds one of the engine's eighteen types, and the type sets where a finding's truth starts before anyone argues it (the weight is how far that kind of source can move it; a finding every replication confirms starts at 0.5 plus half the weight, one every replication contradicts starts at 0.5 minus half the weight, and one at half agreement starts at 0.50 whatever its type): Statistics and data, with the source cited (statistics, 0.90, starts at 0.95) / Primary official record: statute, judicial holding, agency rule, sworn filing (record, 0.90, starts at 0.95) / Randomized controlled trial (rct, 0.85, starts at 0.925) / Meta-analysis (meta, 0.80, starts at 0.90) / Observational or correlational study (observational, 0.75, starts at 0.875) / Historical trend, with references (historical, 0.70, starts at 0.85) / Expert testimony with supporting data (expert_data, 0.65, starts at 0.825) / Expert or social media claim (expert_claim, 0.60, starts at 0.80) / Personal experience or anecdote (anecdote, 0.55, starts at 0.775) / Common sense or logic (logic, 0.50, starts at 0.75) / Analogy or metaphor (analogy, 0.45, starts at 0.725) / Cultural norm (norm, 0.40, starts at 0.70) / Intuition or gut feeling (intuition, 0.35, starts at 0.675) / News or media report (news, 0.30, starts at 0.65) / Survey or poll (survey, 0.25, starts at 0.625) / Eyewitness testimony (eyewitness, 0.20, starts at 0.60) / Visual evidence (visual, 0.15, starts at 0.575) / Historical artifact (artifact, 0.10, starts at 0.55). A finding with no source type named starts at 0.50 exactly and pulls nothing either way. Classify what the claim says, not the instrument that produced it: a published poll result is a statistic, what the public believes inferred from it is a survey. TYPED INPUTS: cost and benefit estimates and their ranges, Prevalence (interest tables), each finding&rsquo;s source type, replications and share agreeing, the four criteria labels, the supporters&rsquo; and opponents&rsquo; value ranks, the load-bearing flag, the position on the topic axis and the bottom line are typed by a person, not computed; each is labelled typed where it appears, a typed number carries its source in the cell or in a parenthetical, and a typed number without a source stays blank. The bottom line is the one sentence that is not computed: label it as typed, and where every row on the page scores 0, say so beside it. No em dashes anywhere on the page; use commas, parentheses, or separate sentences.</p>
+<p style="display: none;">AUTHORING RULES (hidden text; leave in place, readers never see this): state the belief in positive form so the page headlines the supported claim. Every argument cell must be a complete, atomic proposition whose pro/con direction is evident from the cell alone. Each claim stands on its own with its context written in: name what it is about, never &ldquo;these rules&rdquo;, an opening &ldquo;It&rdquo; or &ldquo;the belief&rdquo;, because the claim is read on its own page. Never fill a score cell for an empty item. All scores stay [bracketed] until the ReasonRank engine computes them. Every table sorts by its rank key, descending; rows enter and rank only by the performance of their pro/con sub-arguments, never by editorial placement. Every row in every table is a scored relationship between this belief and the row's content; the software renders each table's top five rows and collapses the rest, so a row's position always traces to its score. Every evidence item must name what it bears on: a specific argument above, identified by its opening words, or this belief directly. Cells of the readout (What the numbers are made of) marked auto-derived are computed from the tables above it, never hand-picked. Arguments fail logically and go in the tree; evidence fails empirically and goes in the ledger. Spell words out: no abbreviated column headers, no cryptic placeholder tokens. Underscored [Bracketed_Tokens] are machine-replaceable substitution slots; leave the underscores so a script can find them, but keep every word readable. An Importance of [0.50] is the default that means not yet differentiated, the neutral start rather than a penalty or a claim of importance either way; differentiate it whenever the material supports doing so. Never ship an unverified link: check every href before publishing, and when a target page does not exist, use plain text rather than a dead link. When publishing an instance of this template, delete any section that would ship with nothing but blank cells; empty scaffolding is not analysis, and a short correct page beats a long blank one. When migrating an old page, preserve its filled content somewhere on the new page (People lists go to People on the Record; equivalent phrasings go to Similar Beliefs) rather than deleting it. SCORE: the Score on the heading line is the only number above the arguments; a click on it opens the rule that scores this kind of debate, worked through with this page&rsquo;s numbers, with the truth score the page passes up printed beside it, and what it is made of is read out after What This Page Needs Right Now. INVITATION BLOCK: the boxed block under the H1 holds what is typed for the page and nothing printed on every page alike: it names an itch the reader already feels, asks the one question this page dissects, and names one specific slot a newcomer can fill in five minutes; a part nobody typed is left out rather than worked out from What This Page Needs Right Now, and a page with none of them typed has no box; it never asks "what do you think," it invites the reader who disagrees, and it passes the reciprocity test (it names a behavior, never a tribe, so it would read the same to either side). OBJECTIVE CRITERIA: each criterion is a belief with its own page and its Score is that page&rsquo;s truth; it also carries four labels (validity, reliability, linkage, importance) typed by the author, which no score reads; the Reading That Would Strengthen and the Reading That Would Weaken must differ from each other, and every page includes at least one deliberately failing criterion scored low with its reasons, because a rubric with no failing example does not show readers where the line is. WHAT THIS PAGE NEEDS: the table above Contribute names concrete gaps (a missing counterargument stated as the shape of the argument wanted, an evidence slot, an unfilled criterion reading), each with where it goes and who is best placed to fill it; update it as gaps fill. ADD TO THIS PAGE: the block between that table and Contribute is the participation block; on the built site every table that takes rows carries a form like it, the heading line carries Agree and Disagree vote links after the score, and a vote is shown and never counted, because a claim nobody has argued is worth nothing however many people like it. ROW FORMULA: a row in the Argument Trees or the Evidence Ledger contributes sign x (2 x Truth - 1) x Confidence x Linkage x Importance x Uniqueness to the page above it. Truth is the row's own page score on 0 to 1; a claim nobody has argued sits at 0.50, so (2 x Truth - 1) is 0 and the row reads exactly 0, however famous the claim. Confidence is how much of the work behind that page has been done (0 to 1); a claim with no page contributes 0. Linkage, Importance and Uniqueness are each argued on a page of their own and read a labelled constant until then (Linkage 1, Importance 0.5, Uniqueness 1). Nothing on this page can be padded by listing more. SOURCE TYPES: the Evidence Ledger's Source type cell holds one of the engine's eighteen types, and the type sets where a finding's truth starts before anyone argues it (the weight is how far that kind of source can move it; a finding every replication confirms starts at 0.5 plus half the weight, one every replication contradicts starts at 0.5 minus half the weight, and one at half agreement starts at 0.50 whatever its type): Statistics and data, with the source cited (statistics, 0.90, starts at 0.95) / Primary official record: statute, judicial holding, agency rule, sworn filing (record, 0.90, starts at 0.95) / Randomized controlled trial (rct, 0.85, starts at 0.925) / Meta-analysis (meta, 0.80, starts at 0.90) / Observational or correlational study (observational, 0.75, starts at 0.875) / Historical trend, with references (historical, 0.70, starts at 0.85) / Expert testimony with supporting data (expert_data, 0.65, starts at 0.825) / Expert or social media claim (expert_claim, 0.60, starts at 0.80) / Personal experience or anecdote (anecdote, 0.55, starts at 0.775) / Common sense or logic (logic, 0.50, starts at 0.75) / Analogy or metaphor (analogy, 0.45, starts at 0.725) / Cultural norm (norm, 0.40, starts at 0.70) / Intuition or gut feeling (intuition, 0.35, starts at 0.675) / News or media report (news, 0.30, starts at 0.65) / Survey or poll (survey, 0.25, starts at 0.625) / Eyewitness testimony (eyewitness, 0.20, starts at 0.60) / Visual evidence (visual, 0.15, starts at 0.575) / Historical artifact (artifact, 0.10, starts at 0.55). A finding with no source type named starts at 0.50 exactly and pulls nothing either way. Classify what the claim says, not the instrument that produced it: a published poll result is a statistic, what the public believes inferred from it is a survey. TYPED INPUTS: cost and benefit estimates and their ranges, Prevalence (interest tables), each finding&rsquo;s source type, replications and share agreeing, the four criteria labels, the supporters&rsquo; and opponents&rsquo; value ranks, the load-bearing flag, the position on the topic axis and the bottom line are typed by a person, not computed; each is labelled typed where it appears, a typed number carries its source in the cell or in a parenthetical, and a typed number without a source stays blank. The bottom line is the one sentence that is not computed: label it as typed, and where every row on the page scores 0, say so beside it. No em dashes anywhere on the page; use commas, parentheses, or separate sentences.</p>
 <h1>Belief: [Insert Belief Statement Here] <a href="/algorithms/truth-scores" title="How this score is worked out" style="font-size: 14px; font-weight: normal; color: #555;">Score [Score]</a></h1>
-<p style="font-size: 11px; color: #999; margin: -8px 0 10px 0;">The Score on the heading line is the only number above the arguments. A click on it opens the rule that scores this kind of debate, worked through with this page&rsquo;s numbers, with the truth score this page passes up printed beside it; what it is made of is read out after What This Page Needs Right Now. It stays [bracketed] until the engine computes it.</p>
 <div style="border: 2px solid #0055a4; padding: 16px 18px; background-color: #f4f9ff; margin: 18px 0;">
 <p style="margin: 0 0 10px 0; font-size: 15px;"><strong>[HOOK: one or two sentences naming an itch the reader already feels. Concrete, not abstract. No throat-clearing.]</strong></p>
 <p style="margin: 0 0 10px 0; font-size: 15px;">[QUESTION: one sentence ending in a question mark, stating exactly what this page dissects. Answerable, not rhetorical.]</p>
-<p style="margin: 0 0 10px 0; font-size: 13px;">[PROMISE: one or two sentences on why this is not a feed. One belief, both sides, ranked by how well arguments hold up rather than how often they are repeated, permanent, and open to revision by anyone with a better argument.]</p>
-<p style="margin: 0; font-size: 13px; padding: 8px 10px; background-color: #fff; border-left: 3px solid #0055a4;"><strong>If you disagree, this page has a column for you.</strong> [ASK: name one specific slot a newcomer can fill in five minutes: an empty con row, a missing counterexample, an unproposed criterion. Never "what do you think?"]</p>
+<p style="margin: 0; font-size: 13px; padding: 8px 10px; background-color: #fff; border-left: 3px solid #0055a4;">[ASK: name one specific slot a newcomer can fill in five minutes: an empty con row, a missing counterexample, an unproposed criterion. Never "what do you think?"]</p>
 </div>
-<p style="text-align: right; font-size: 11px; color: #999; margin: 0 0 12px 0;">Topic: [Category] &gt; [Subcategory] &middot; Dewey [Dewey_Number, only when the topic has one typed; leave the item out otherwise] &middot; Kind of claim: [Kind_Of_Claim: empirical, causal, predictive, comparative, definitional, value, policy or legal] &middot; Position on the topic axis (typed, not scored): [-100 to +100] &middot; Used on: [The page this belief is a row on]</p>
+<p style="text-align: right; font-size: 11px; color: #999; margin: 0 0 12px 0;">Dewey [Dewey_Number, only when the topic has one typed; leave the item out otherwise] &middot; Kind of claim: [Kind_Of_Claim: empirical, causal, predictive, comparative, definitional, value, policy or legal] &middot; Position on the topic axis (typed, not scored): [-100 to +100]</p>
+<p style="font-size: 12px; color: #555; margin: 0 0 12px 0;">As listed: &ldquo;[The wording on the page that lists this belief, only when it differs from the heading above; leave this line out otherwise]&rdquo;</p>
 <p>&nbsp;</p>
 <h1>🔍 <a href="/algorithms/reason-rank">Argument Trees</a></h1>
 <p style="font-size: 13px;">Each argument is a belief with its own page, and its Score is that page&rsquo;s truth score. A row contributes <strong>sign &times; (2 &times; Truth &minus; 1) &times; Confidence &times; <a href="/algorithms/linkage-scores">Linkage</a> &times; <a href="/algorithms/importance-score">Importance</a> &times; <a href="/algorithms/unique-scores">Uniqueness</a></strong>, and that is the Impact column. A reason nobody has argued sits at Truth 0.50, so it reads exactly 0: listing a claim is worth nothing until it is argued. Confidence is how much of the work behind the argument&rsquo;s page has been done; Uniqueness is whether this row makes a point no other row has made. Pro and con impacts sum to the Net Belief Score. A true-but-irrelevant argument scores high on truth and near zero on linkage, so it contributes nothing. Confirmed fallacy claims feed these factors too: a community-confirmed fallacy damages exactly the factor its type targets (relevance fallacies hit Linkage, formal fallacies hit the validity component of the Truth Score, evidence fallacies hit Evidence Quality) and is noted inline in the argument cell. A fallacy accusation that has not been confirmed changes nothing.</p>
@@ -252,7 +283,7 @@
 <table style="border-collapse: collapse; border-color: #ccc;" border="1" cellspacing="0" cellpadding="8" width="100%">
 <thead>
 <tr>
-<th style="background-color: #e6ffe6; text-align: center; font-size: 15px;" colspan="8">✅ Supporting Evidence</th> <th style="background-color: #ffe6e6; text-align: center; font-size: 15px;" colspan="8">❌ Weakening Evidence</th>
+<th style="background-color: #e6ffe6; text-align: center; font-size: 15px;" colspan="8">✅ Supporting</th> <th style="background-color: #ffe6e6; text-align: center; font-size: 15px;" colspan="8">❌ Weakening</th>
 </tr>
 <tr style="background-color: #f0f3f6; font-size: 12px;">
 <th width="14%">Evidence (Producer, Year)</th> <th width="8%">Bears On</th> <th width="7%">Source type</th> <th width="5%">Standing</th> <th width="4%">Confidence</th> <th width="4%"><a href="/algorithms/linkage-scores">Linkage</a></th> <th width="4%"><a href="/algorithms/unique-scores">Uniqueness</a></th> <th width="4%">Impact</th> <th width="14%">Evidence (Producer, Year)</th> <th width="8%">Bears On</th> <th width="7%">Source type</th> <th width="5%">Standing</th> <th width="4%">Confidence</th> <th width="4%"><a href="/algorithms/linkage-scores">Linkage</a></th> <th width="4%"><a href="/algorithms/unique-scores">Uniqueness</a></th> <th width="4%">Impact</th>
@@ -380,8 +411,8 @@
 </table>
 <p style="font-size: 13px; padding: 8px; background-color: #f0f3f6; border: 1px solid #ccc;">Prediction contribution [Prediction_Contribution] &middot; points at stake [At_Stake] &middot; [Share]% of predictions are dated and have a linkage reading of 0.50 or more. A pending prediction sits at 0.50 and contributes nothing yet; At Stake for a row = Confidence &times; Linkage &times; Importance &times; Uniqueness &times; (1 &minus; |2 &times; Truth &minus; 1|), what it would add once settled.</p>
 <br />
-<h1>💡 <a href="/algorithms/assumptions">Logical Anatomy &amp; Foundational Assumptions</a></h1>
-<p style="font-size: 13px;">A belief statement that reads as one claim is usually several claims wearing one sentence. Split it into its parts, type each part, surface what it silently assumes, and mark which parts are load-bearing. If the belief is a chain of ANDs, it is exactly as strong as its weakest load-bearing part.</p>
+<h1>💡 Logical Anatomy</h1>
+<p style="font-size: 13px;">A belief statement that reads as one claim is usually several claims wearing one sentence. Split it into its parts, type each part, surface what it silently assumes, and mark which parts are load-bearing. If the belief is a chain of ANDs, its logical validity cannot exceed its weakest load-bearing part, once that part has its own page and has been argued or sourced.</p>
 <p style="font-size: 13px;"><strong>Logical form:</strong> [This belief] = [Part 1] AND [Part 2] AND ([Part 3] OR [Part 4])</p>
 <table style="border-collapse: collapse; border-color: #ccc;" border="1" cellspacing="0" cellpadding="8" width="100%">
 <thead>
@@ -400,9 +431,9 @@
 </tr>
 </tbody>
 </table>
-<p style="font-size: 13px; padding: 8px; background-color: #f0f3f6; border: 1px solid #ccc;">Weakest load-bearing component [Weakest] &middot; argued truth [Argued_Truth] &middot; truth score [Truth_Score] &middot; product of load-bearing truths [Product], shown for comparison and read by nothing. Which components are load-bearing is typed by the author, not argued; the Necessity Score is not computed.</p>
+<p style="font-size: 13px; padding: 8px; background-color: #f0f3f6; border: 1px solid #ccc;">Weakest load-bearing component [Weakest] &middot; logical validity as argued [Validity_Argued], as counted [Validity] &middot; truth score [Truth_Score] &middot; product of load-bearing truths [Product], shown for comparison and read by nothing. Which components are load-bearing is typed by the author, not argued; the Necessity Score is not computed.</p>
 <p>&nbsp;</p>
-<h2>Assumptions by Side</h2>
+<h2><a href="/algorithms/assumptions">Foundational Assumptions</a></h2>
 <table style="border-collapse: collapse; border-color: #ccc;" border="1" cellspacing="0" cellpadding="8" width="100%">
 <thead>
 <tr style="background-color: #f0f3f6;">
@@ -424,7 +455,7 @@
 <table style="border-collapse: collapse; border-color: #ccc;" border="1" cellspacing="0" cellpadding="8" width="100%">
 <thead>
 <tr>
-<th style="background-color: #e6ffe6; text-align: center; font-size: 15px;" colspan="6">✅ Benefits</th>
+<th style="background-color: #e6ffe6; text-align: center; font-size: 15px;" colspan="6">✅ Potential Benefits</th>
 </tr>
 <tr style="background-color: #f0f3f6; font-size: 12px;">
 <th width="30%">Benefit Claim (links to its own page; who gains under it)</th> <th width="14%">Category (Units)</th> <th width="12%">Magnitude</th> <th width="14%">Range</th> <th width="12%">Likelihood</th> <th width="18%">Expected Value</th>
@@ -449,7 +480,7 @@
 <table style="border-collapse: collapse; border-color: #ccc;" border="1" cellspacing="0" cellpadding="8" width="100%">
 <thead>
 <tr>
-<th style="background-color: #ffe6e6; text-align: center; font-size: 15px;" colspan="6">❌ Costs and Risks</th>
+<th style="background-color: #ffe6e6; text-align: center; font-size: 15px;" colspan="6">❌ Potential Costs</th>
 </tr>
 <tr style="background-color: #f0f3f6; font-size: 12px;">
 <th width="30%">Cost Claim (links to its own page; who pays under it)</th> <th width="14%">Category (Units)</th> <th width="12%">Magnitude</th> <th width="14%">Range</th> <th width="12%">Likelihood</th> <th width="18%">Expected Value</th>
@@ -473,7 +504,9 @@
 <p>&nbsp;</p>
 <!-- TOTALS FOR EACH CATEGORY, NET BY UNIT and WHO GAINS, WHO PAYS: built site. All three are
      computed from the two tables above and never typed. A row is filed under a category by the
-     words of the unit it is counted in; a unit the list does not recognise is Other. -->
+     words of the unit it is counted in; a unit the list does not recognise is Other. Net by Unit
+     is shown only when something is priced, and Who Gains, Who Pays only when an interest below
+     collects a priced benefit or pays a priced cost. -->
 <h2>Totals for Each Category</h2>
 <table style="border-collapse: collapse; border-color: #ccc;" border="1" cellspacing="0" cellpadding="8" width="100%">
 <thead>
@@ -506,11 +539,11 @@
 </table>
 <p style="font-size: 13px; padding: 8px; background-color: #f0f3f6; border: 1px solid #ccc;">Expected Value = Magnitude &times; Likelihood, where Likelihood is the truth score of the cost or benefit&rsquo;s own page. Nets add only within one unit; a page priced in two units shows two nets and no single one. The band under a net takes every benefit at its low end and every cost at its high end. The estimate and its range are typed by the author; a row that states one figure and no range is marked, because a single number is not an estimate a decision can be checked against.</p>
 <p>&nbsp;</p>
-<h2>🎯 Short vs. Long-Term Impacts</h2>
+<h2>🎯 Short vs. Long-Term</h2>
 <table style="border-collapse: collapse; border-color: #ccc;" border="1" cellspacing="0" cellpadding="8" width="100%">
 <thead>
 <tr style="background-color: #f0f3f6;">
-<th width="42%">Short-Term (0-2 Years)</th> <th width="8%">Score</th> <th width="42%">Long-Term (5+ Years)</th> <th width="8%">Score</th>
+<th width="42%">Short-Term (0-2 years)</th> <th width="8%">Score</th> <th width="42%">Long-Term (5+ years)</th> <th width="8%">Score</th>
 </tr>
 </thead>
 <tbody>
@@ -525,7 +558,7 @@
 <br />
 <h1>🤝 Conflict Resolution Framework</h1>
 <p style="font-size: 13px;">Both sides of most debates share the same values. They disagree about how to <strong>rank</strong> them, and that ranking shifts based on perceived <a href="/cba">costs, benefits</a>, and <a href="/cba">likelihood of success</a>. The conflict readout below is the scored cost-benefit trees above, read sideways. See Interest Scoring Methodology, Focusing on Interests, Not Positions, and Conflict Resolution Scoring for the pipeline math.</p>
-<h2>⚖ Shared Values, Different Rankings</h2>
+<h2>⚖ Core Values Conflict</h2>
 <p style="font-size: 13px;">Both sides hold these values. The disagreement is about priority order, not whether each value matters. Rankings shift when new <a href="/algorithms/evidence-scores">evidence</a> changes perceived <a href="/cba">costs/benefits</a> or <a href="/cba">likelihood of success</a>. The value the two sides rank most differently usually is the primary conflict pair scored further below.</p>
 <table style="border-collapse: collapse; border-color: #ccc;" border="1" cellspacing="0" cellpadding="8" width="100%">
 <thead>
@@ -561,11 +594,14 @@
 </tbody>
 </table>
 <p>&nbsp;</p>
-<h2>💡 Likely Interests of Supporters</h2>
+<h2>💡 Interests and Motivations</h2>
 <p style="font-size: 13px;">Each interest is a need with a subject (who needs what), argued two ways that never borrow from each other. <strong>Validity</strong> asks whether the need should be honored, and is settled on the interest&rsquo;s own page by the mirror test: would the side accept the same need honored for its opponents, and what happens if everyone pursues it? Who holds the need, how many of them there are and how much power they have never count. <strong>Drives</strong> asks whether this need is really why the side holds its position, settled by the side&rsquo;s record, not its rhetoric (the scoring methodology calls it Linkage Accuracy). <strong>Score = Validity &times; Drives</strong>, and the table ranks by it. Prevalence is typed by a person, not computed, so it carries its source in a parenthetical; a typed number without a source stays blank. A motive that is real and illegitimate stays in the table with its low validity, and the same suspicion applies to both sides. An interest shared by several beliefs has one page, built from the Interest Evaluation template, and every belief that lists it reads the same scores.</p>
 <table style="border-collapse: collapse; border-color: #ccc;" border="1" cellspacing="0" cellpadding="8" width="100%">
 <thead>
-<tr style="background-color: #e6ffe6;">
+<tr style="background-color: #f0f3f6;">
+<th style="background-color: #e6ffe6; text-align: center;" colspan="5">Supporters</th>
+</tr>
+<tr style="background-color: #f0f3f6; font-size: 12px;">
 <th width="46%">Interest (a need with a subject; its page argues validity)</th> <th width="12%">Validity</th> <th width="12%">Drives</th> <th width="12%">Score</th> <th width="18%">Value</th>
 </tr>
 </thead>
@@ -577,20 +613,16 @@
 <td align="center">&nbsp;</td>
 <td>[Fairness / Accountability / Liberty / Security / ...]</td>
 </tr>
-<tr style="background-color: #f9f9f9; font-style: italic;">
-<td><em>Pretextual / Low-validity (if any): real and illegitimate, scored rather than deleted</em></td>
-<td style="color: #c0392b;" align="center"><strong>[low]</strong></td>
-<td align="center">&nbsp;</td>
-<td align="center">&nbsp;</td>
-<td>&nbsp;</td>
-</tr>
 </tbody>
 </table>
+<p style="font-size: 13px;"><strong>Pretextual or low validity:</strong> [each interest on this side whose validity reads below 0.50, linked to its own page; it stays in the table above too, scored rather than deleted; leave this line out when the side has none]</p>
 <p>&nbsp;</p>
-<h2>💡 Likely Interests of Opponents</h2>
 <table style="border-collapse: collapse; border-color: #ccc;" border="1" cellspacing="0" cellpadding="8" width="100%">
 <thead>
-<tr style="background-color: #ffe6e6;">
+<tr style="background-color: #f0f3f6;">
+<th style="background-color: #ffe6e6; text-align: center;" colspan="5">Opponents</th>
+</tr>
+<tr style="background-color: #f0f3f6; font-size: 12px;">
 <th width="46%">Interest (a need with a subject; its page argues validity)</th> <th width="12%">Validity</th> <th width="12%">Drives</th> <th width="12%">Score</th> <th width="18%">Value</th>
 </tr>
 </thead>
@@ -602,18 +634,11 @@
 <td align="center">&nbsp;</td>
 <td>[Fairness / Accountability / Liberty / Security / ...]</td>
 </tr>
-<tr style="background-color: #f9f9f9; font-style: italic;">
-<td><em>Pretextual / Low-validity (if any): real and illegitimate, scored rather than deleted</em></td>
-<td style="color: #c0392b;" align="center"><strong>[low]</strong></td>
-<td align="center">&nbsp;</td>
-<td align="center">&nbsp;</td>
-<td>&nbsp;</td>
-</tr>
 </tbody>
 </table>
+<p style="font-size: 13px;"><strong>Pretextual or low validity:</strong> [each interest on this side whose validity reads below 0.50, linked to its own page; it stays in the table above too, scored rather than deleted; leave this line out when the side has none]</p>
 <p>&nbsp;</p>
 <h2>🔗 Shared and Conflicting Interests</h2>
-<h3>Shared Interests (foundation for compromise)</h3>
 <table style="border-collapse: collapse; border-color: #ccc;" border="1" cellspacing="0" cellpadding="8" width="100%">
 <thead>
 <tr style="background-color: #e6ffe6;">
@@ -629,25 +654,7 @@
 </tr>
 </tbody>
 </table>
-<h3>⚔ Primary Conflict Pair <span style="font-size: 12px; color: #555;">(the ranking difference that drives this debate)</span></h3>
 <p style="font-size: 13px; padding: 8px; background-color: #f0f3f6; border: 1px solid #ccc;"><strong>Primary conflict pair (computed: the interest with the highest Validity &times; Drives on each side)</strong> [Supporter interest] ([Validity] &times; [Drives]) against [Opponent interest] ([Validity] &times; [Drives]). [Share]% of the paired weight sits on the supporting side. This is the one disagreement actually driving the debate: the product uses validity on purpose, so a cover story cannot lead a side and neither can a worthy need nobody is moved by. Validity and Drives are different numbers; conflating them is a scoring error. Never typed: the line is read off the two interest tables.</p>
-<p>&nbsp;</p>
-<h2>🤝 Best Compromise Solutions</h2>
-<table style="border-collapse: collapse; border-color: #ccc;" border="1" cellspacing="0" cellpadding="8" width="100%">
-<thead>
-<tr style="background-color: #f0f3f6;">
-<th width="28%">Shared Premise Both Sides Accept</th> <th width="30%">Proposed Synthesis</th> <th width="28%">Why This Is Difficult</th> <th width="14%">Score (interests satisfied)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td valign="top">&nbsp;</td>
-<td valign="top">&nbsp;</td>
-<td valign="top">&nbsp;</td>
-<td align="center">&nbsp;</td>
-</tr>
-</tbody>
-</table>
 <p>&nbsp;</p>
 <h2>🎭 Advertised vs. Actual Motivations</h2>
 <table style="border-collapse: collapse; border-color: #ccc;" border="1" cellspacing="0" cellpadding="8" width="100%">
@@ -710,13 +717,31 @@
 </tr>
 </tbody>
 </table>
-<p style="font-size: 13px; padding: 8px; background-color: #f0f3f6; border: 1px solid #ccc;">The kind leading here is computed from the tables above, never typed: [Factual dispute / Linkage dispute / Values conflict / Mixed dispute]. Evidence two-sidedness [X]% (the smaller of the evidence weight for and against, over the larger), linkage leaning against relevance [Y]% (the share of reasons whose linkage reads below 0.50), value-ranking gap [Gap] (divided by 3 and capped at 1 for the comparison). Whichever leads both others by at least 0.1 names the kind; otherwise it is a mixed dispute and no row is marked. A definitional dispute is not computed.</p>
+<p style="font-size: 13px;">The kind marked leading here is computed from the tables above. A definitional dispute is not computed. <span style="font-size: 11px; color: #999;">(When no row is marked, this line names the kind instead, as in &ldquo;The kind leading here, computed from the tables above: Mixed dispute. No one kind leads the others by 0.1, so none is marked.&rdquo;, or says &ldquo;none yet, because nothing listed carries weight&rdquo;. The numbers the kind is computed from are a row of What the numbers are made of.)</span></p>
 <p>&nbsp;</p>
-<h2>🚫 Primary Obstacles to Resolution</h2>
+<h2>Resolution</h2>
+<h3>🤝 Best Compromise Solutions</h3>
 <table style="border-collapse: collapse; border-color: #ccc;" border="1" cellspacing="0" cellpadding="8" width="100%">
 <thead>
 <tr style="background-color: #f0f3f6;">
-<th width="42%">Obstacles for Supporters</th> <th width="8%">Score</th> <th width="42%">Obstacles for Opponents</th> <th width="8%">Score</th>
+<th width="28%">Shared Premise Both Sides Accept</th> <th width="30%">Proposed Synthesis</th> <th width="28%">Why This Is Difficult</th> <th width="14%">Score (interests satisfied)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td valign="top">&nbsp;</td>
+<td valign="top">&nbsp;</td>
+<td valign="top">&nbsp;</td>
+<td align="center">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h3>🚫 Primary Obstacles to Resolution</h3>
+<table style="border-collapse: collapse; border-color: #ccc;" border="1" cellspacing="0" cellpadding="8" width="100%">
+<thead>
+<tr style="background-color: #f0f3f6;">
+<th width="42%">For Supporters</th> <th width="8%">Score</th> <th width="42%">For Opponents</th> <th width="8%">Score</th>
 </tr>
 </thead>
 <tbody>
@@ -729,11 +754,11 @@
 </tbody>
 </table>
 <p>&nbsp;</p>
-<h2>⚠ Biases</h2>
+<h3>⚠ Biases</h3>
 <table style="border-collapse: collapse; border-color: #ccc;" border="1" cellspacing="0" cellpadding="8" width="100%">
 <thead>
 <tr style="background-color: #f0f3f6;">
-<th width="42%">Biases Affecting Supporters</th> <th width="8%">Score</th> <th width="42%">Biases Affecting Opponents</th> <th width="8%">Score</th>
+<th width="42%">Affecting Supporters</th> <th width="8%">Score</th> <th width="42%">Affecting Opponents</th> <th width="8%">Score</th>
 </tr>
 </thead>
 <tbody>
@@ -750,7 +775,7 @@
 <table style="border-collapse: collapse; border-color: #ccc;" border="1" cellspacing="0" cellpadding="8" width="100%">
 <thead>
 <tr style="background-color: #f0f3f6;">
-<th style="background-color: #e6ffe6; text-align: center;" colspan="7">Supporting the Belief</th>
+<th style="background-color: #e6ffe6; text-align: center;" colspan="7">Supporting</th>
 </tr>
 <tr style="background-color: #f0f3f6; font-size: 12px;">
 <th width="34%">Work (Author, Year)</th> <th width="11%">Type</th> <th width="11%">Linkage</th> <th width="11%">Quality</th> <th width="11%">Influence</th> <th width="11%">Importance</th> <th width="11%">Total score</th>
@@ -772,7 +797,7 @@
 <table style="border-collapse: collapse; border-color: #ccc;" border="1" cellspacing="0" cellpadding="8" width="100%">
 <thead>
 <tr style="background-color: #f0f3f6;">
-<th style="background-color: #ffe6e6; text-align: center;" colspan="7">Challenging or Complicating the Belief</th>
+<th style="background-color: #ffe6e6; text-align: center;" colspan="7">Weakening</th>
 </tr>
 <tr style="background-color: #f0f3f6; font-size: 12px;">
 <th width="34%">Work (Author, Year)</th> <th width="11%">Type</th> <th width="11%">Linkage</th> <th width="11%">Quality</th> <th width="11%">Influence</th> <th width="11%">Importance</th> <th width="11%">Total score</th>
@@ -793,10 +818,11 @@
 <p style="font-size: 13px; padding: 8px; background-color: #f0f3f6; border: 1px solid #ccc;">Each work has its own page where its quality and its influence are argued separately; its Linkage to this belief is argued on a linkage page. Total score = Quality &times; Linkage &times; Influence &times; Importance. These rows are <strong>shown, not counted</strong>: the belief score is arguments, evidence and predictions only, because a book is a container for reasons rather than a reason.</p>
 <br />
 <h1>⚖ Legal Framework</h1>
+<p style="font-size: 13px;">These laws are shown, not counted; a statute filed as a finding counts as a primary official record.</p>
 <table style="border-collapse: collapse; border-color: #ccc;" border="1" cellspacing="0" cellpadding="8" width="100%">
 <thead>
 <tr style="background-color: #f0f3f6;">
-<th width="42%">Laws and Frameworks Supporting</th> <th width="8%">Score</th> <th width="42%">Laws and Constraints Complicating</th> <th width="8%">Score</th>
+<th width="42%">Supporting Laws</th> <th width="8%">Score</th> <th width="42%">Contradicting Laws</th> <th width="8%">Score</th>
 </tr>
 </thead>
 <tbody>
@@ -810,7 +836,7 @@
 </table>
 <br />
 <h1>🧮 General to Specific Belief Mapping</h1>
-<h2>🔹 Most General (Upstream)</h2>
+<h2>🔹 Upstream (More General)</h2>
 <table style="border-collapse: collapse; border-color: #ccc;" border="1" cellspacing="0" cellpadding="8" width="100%">
 <thead>
 <tr style="background-color: #f0f3f6;">
@@ -827,7 +853,7 @@
 </tbody>
 </table>
 <p>&nbsp;</p>
-<h2>🔹 More Specific (Downstream)</h2>
+<h2>🔹 Downstream (More Specific)</h2>
 <table style="border-collapse: collapse; border-color: #ccc;" border="1" cellspacing="0" cellpadding="8" width="100%">
 <thead>
 <tr style="background-color: #f0f3f6;">
@@ -849,7 +875,7 @@
 <table style="border-collapse: collapse; border-color: #ccc;" border="1" cellspacing="0" cellpadding="8" width="100%">
 <thead>
 <tr style="background-color: #f0f3f6;">
-<th width="40%">More Extreme Versions</th> <th width="10%">Equivalence</th> <th width="40%">More Moderate Versions</th> <th width="10%">Equivalence</th>
+<th width="40%">More Extreme</th> <th width="10%">Equivalence</th> <th width="40%">More Moderate</th> <th width="10%">Equivalence</th>
 </tr>
 </thead>
 <tbody>
@@ -967,9 +993,13 @@
 <td style="background-color: #f0f3f6;"><strong>How a row counts</strong></td>
 <td>sign &times; (2 &times; Truth &minus; 1) &times; Confidence &times; Linkage &times; Importance &times; Uniqueness. A claim nobody has argued sits at Truth 0.50 and reads exactly 0, so no score here can be padded by listing more. Confidence is how much of the work behind the row&rsquo;s page has been done; Linkage, Importance and Uniqueness each read a labelled constant until a page argues them.</td>
 </tr>
+<tr style="background-color: #f9f9f9;">
+<td style="background-color: #f0f3f6;"><strong>Kind of dispute</strong></td>
+<td>[Factual dispute / Linkage dispute / Values conflict / Mixed dispute] &middot; evidence two-sidedness [X]% &middot; linkage leaning against relevance [Y]% &middot; value-ranking gap [Gap] &middot; ease of resolution [Ease] <span style="font-size: 11px; color: #999;">(auto-derived: two-sidedness is the smaller of the evidence weight for and against over the larger; linkage leaning is the share of reasons whose linkage reads below 0.50; the gap is divided by 3 and capped at 1 for the comparison; whichever of the three leads both others by at least 0.1 names the kind, and otherwise it is a mixed dispute; ease is the best compromise&rsquo;s score times one minus the average score of the obstacles listed, or one minus 0.50 when none is)</span></td>
+</tr>
 </tbody>
 </table>
-<p style="font-size: 13px; padding: 8px; background-color: #f0f3f6; border: 1px solid #ccc;"><strong>How to read this page:</strong> nothing here is placed by editorial choice. The heading line&rsquo;s Score is the only number announced before the arguments; this readout comes last so that nothing tells you what to conclude before you have seen what it rests on. Every row in every table is itself a claim, and its Score is the <a href="/algorithms/reason-rank">ReasonRank</a> performance of the pro/con sub-debate about that claim, computed recursively down to the evidence. Every table sorts by its rank key, best content first; the rank key is the rightmost score column: Impact for arguments and evidence, Expected Value for costs and benefits, Gap for shared values, Equivalence for similar beliefs, and Score everywhere else. In the ISE software each table shows its top five rows and collapses the rest until expanded. [Bracketed] numbers are hand-estimated placeholders until the engine ships, and score cells stay blank until real content exists to score. This wiki can&rsquo;t sort tables live; the score columns are the data contract that lets the software sort, filter, and collapse every table automatically.</p>
+<p style="font-size: 13px; padding: 8px; background-color: #f0f3f6; border: 1px solid #ccc;"><strong>How to read this page:</strong> nothing here is placed by editorial choice. The heading line&rsquo;s Score is the only number announced before the arguments; this readout comes last so that nothing tells you what to conclude before you have seen what it rests on. Every row in every table is itself a claim, and its Score is the <a href="/algorithms/reason-rank">ReasonRank</a> performance of the pro/con sub-debate about that claim, computed recursively down to the evidence. Every table sorts by its rank key, best content first; the rank key is the rightmost score column: Impact for arguments and evidence, Expected Value for costs and benefits, Gap for core values, Equivalence for similar beliefs, and Score everywhere else. In the ISE software each table shows its top five rows and collapses the rest until expanded. [Bracketed] numbers are hand-estimated placeholders until the engine ships, and score cells stay blank until real content exists to score. This wiki can&rsquo;t sort tables live; the score columns are the data contract that lets the software sort, filter, and collapse every table automatically.</p>
 <p>&nbsp;</p>
 <h2>✍ Add to This Page</h2>
 <p style="font-size: 13px;">Every table above takes rows from readers. On the built site each of those tables carries a form like the one below: type one complete sentence, and as you type the page shows the claims already on the site that say the same thing, so a duplicate becomes a vote for the claim already here instead of a second page. Submitting opens a prefilled GitHub issue; a free GitHub account is the cost. A check on GitHub then either records your vote or opens a pull request that adds your rows for the maintainer to merge.</p>
@@ -982,7 +1012,7 @@
 <p style="font-size: 11.5px; color: #666; margin: 6px 0 0 0;">Submitting opens GitHub; you need a free account.</p>
 </form>
 </div>
-<p style="font-size: 13px;">The forms a built page carries, one per table: a reason to agree and a reason to disagree (Argument Trees), a finding (Evidence Ledger), a prediction (Testable Predictions), a criterion (Objective Criteria), a cost or benefit (What Acting On This Would Cost and Gain), an interest (Interests, Not Positions) and a new belief (Related Beliefs). A table with nothing in it yet gets a form for its first row, and every row of What This Page Needs Right Now links to the form it goes in. The heading line carries Agree and Disagree vote links after the score, with the counts once anyone has voted. Votes are shown as what people think, next to what the analysis says, and never move a score: a claim nobody has argued is worth nothing however many people like it.</p>
+<p style="font-size: 13px;">The forms a built page carries, one per table: a reason to agree and a reason to disagree (Argument Trees), a finding (Evidence Ledger), a prediction (Testable Predictions), a criterion (Objective Criteria), a cost or benefit (Cost-Benefit Analysis), an interest (Interests, Not Positions) and a new belief (Related Beliefs). A table with nothing in it yet gets a form for its first row, and every row of What This Page Needs Right Now links to the form it goes in. The heading line carries Agree and Disagree vote links after the score, with the counts once anyone has voted. Votes are shown as what people think, next to what the analysis says, and never move a score: a claim nobody has argued is worth nothing however many people like it.</p>
 <br />
 <!-- STRUCTURAL CHECKS: built site. Faults the shape of the argument can show without
      reading the prose. None of them moves a score. Renders only when one fires. -->

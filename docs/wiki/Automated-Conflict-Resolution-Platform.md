@@ -53,7 +53,7 @@ Roger Fisher and William Ury's four principles are not a slogan here; each one i
 | Separate the people from the problem | Pages are claims, not people; **People on the Record** ("Who holds a belief never changes its score"; its guide adds "These names carry history, not weight") | **The Engagement Landscape** (a fact about the person, not the belief) | `PersonOnRecord` model ([`schema.prisma`](https://github.com/myklob/ideastockexchange/blob/master/prisma/schema.prisma)): "these rows carry history, not weight" |
 | Insist on using objective criteria | **Objective Criteria** (`render_site.py:897-907`) | **Best Objective Criteria for This Topic** (`render_site.py:2529`) | `calculateObjectiveCriteriaScore` in [`all-scores.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/core/scoring/all-scores.ts) (`all-scores.ts:418-436`) |
 | Focus on interests, not positions | **Interests, Not Positions**, with a computed **Primary conflict pair** (`render_site.py:975-1000`); site-wide, [who is for it, who is against it, and why](https://myklob.github.io/ideastockexchange/beliefs/motives.html) | **Core Values Conflict** | `derivePrimaryConflictPair`, `findSharedInterests` (`conflict-resolution.ts:69-126`) |
-| Invent options for mutual gain | **Shared interests**, **Best compromise**, ease of resolution; site-wide, [where both sides could gain](https://myklob.github.io/ideastockexchange/beliefs/gain.html) | **Common Ground and Compromise** | `findCompromiseCandidates` (`conflict-resolution.ts:255-295`) |
+| Invent options for mutual gain | **Shared and Conflicting Interests**, **Best Compromise Solutions**, ease of resolution; site-wide, [where both sides could gain](https://myklob.github.io/ideastockexchange/beliefs/gain.html) | **Common Ground and Compromise** | `findCompromiseCandidates` (`conflict-resolution.ts:255-295`) |
 
 The four are also read across every belief at once on [resolve.html](https://myklob.github.io/ideastockexchange/beliefs/resolve.html), the conflict-resolution view added in November 2026, described [below](#the-conflict-resolution-view-resolvehtml).
 
@@ -340,7 +340,7 @@ What each step is today:
 
 | Step | Status | What runs, and where |
 |---|---|---|
-| 1. Identify values and interests tied to each argument | **Built** | Interests are tied to arguments through **importance pages**: an argument row's importance page lists up to five interests (the page prints "Interests listed N of 5"), each with a bearing page. Values are a typed table per belief (**Shared values, different rankings**: Value / Supporters rank / Opponents rank / Gap / Why the rankings differ). |
+| 1. Identify values and interests tied to each argument | **Built** | Interests are tied to arguments through **importance pages**: an argument row's importance page lists up to five interests (the page prints "Interests listed N of 5"), each with a bearing page. Values are a typed table per belief (**Core Values Conflict**, the owner's heading, called "Shared values, different rankings" until December 2026: Value / Supporters rank / Opponents rank / Gap / Why the rankings differ). |
 | 2. Encourage submissions of motives | **Built** | Every Interests sub-table ends in a form ("Add an interest": "A need somebody has, as one sentence"), and sub-tables not yet present get a first-row form. **Advertised versus actual motivations** is two-sided by construction. |
 | 3. Reward agreement and disagreement analysis | **Partly built** | Every interest page and driver page is argued two ways (below). An interest page counts as complete only with at least one reason each way and both readings filled (`if_true`, `if_false`; `render_site.py:331`); 9 of the 625 interest pages in the November 2026 build are. The only reward is ranking: a belief that meets the core bar ([`publish.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/publish.py) `CORE_BAR`, `publish.py:13-21`: reasons to agree, reasons to disagree, evidence, objective criteria, testable predictions or a falsifiability test, costs and benefits, interests on either side) comes first in every list; 154 of the 245 beliefs are still drafts (`data/drafts.json`). There is no reputation, karma or contributor incentive system. |
 | 4. Weigh them with ReasonRank, Linkage Scores, Truth Scores | **Built** | Validity is the interest page's truth score; Drives is the driver page's truth score (the wiki's Linkage Accuracy); Linkage is a linkage page's truth score. All three use the same page-truth rule as every other claim (`score_reference.py:172-173` for the row rule, `:246-248` for importance), and ReasonRank ranks interest pages by how much depends on them. Numbers are 0 to 1, not the 0 to 100 of [[Likely Interests of Those Who Agree and Disagree]]. |
@@ -435,9 +435,9 @@ The software does not invent anything. People do. What the software does is rank
 
 | Table | Columns | Scored how |
 |---|---|---|
-| **Shared interests** | Shared interest / A direction both could take | Each row is a page, by the ordinary truth rule |
-| **Best compromise** | Compromise / What it rests on ("Rests on" premise and "Why difficult") | Each row is a page, by the ordinary truth rule |
-| **Obstacles to resolution** | For supporters / For opponents | Each row is a page |
+| **Shared and Conflicting Interests** | Shared interest / A direction both could take | Each row is a page, by the ordinary truth rule |
+| **Best Compromise Solutions** (under the heading Resolution) | Compromise / What it rests on ("Rests on" premise and "Why difficult") | Each row is a page, by the ordinary truth rule |
+| **Primary Obstacles to Resolution** (under Resolution) | For supporters / For opponents | Each row is a page |
 
 One number is derived from them, **ease of resolution** ([the method page](https://myklob.github.io/ideastockexchange/beliefs/method.html#dispute)):
 
@@ -470,7 +470,7 @@ A view prints only what the belief page prints. `views.conflict` (`tools/static-
 
 | Page | One row per belief, showing | How it is ordered | Where this lives |
 |---|---|---|---|
-| resolve.html (all three) | interests for and against (counts), shared interests, compromises, kind of dispute, ease of resolution, and "The disagreement driving it": the leading interest on each side | beliefs with all three parts started first (19 of 245 on the build of 28 November 2026) | `render_resolve`, `render_site.py:3497` |
+| resolve.html (Conflict resolution) | interests for and against (counts), shared interests, compromises, kind of dispute, ease of resolution, and "The disagreement driving it": the leading interest on each side | beliefs with all three parts started first (19 of 245 on the build of 28 November 2026) | `render_resolve`, `render_site.py:3497` |
 | motives.html (interests) | likely supporters and likely opponents, read off the "who need what" wording of the interests and filed by party; each side's primary interest with its validity x drives | 119 of 245 beliefs have a side mapped | `render_motives`, `render_site.py:3378`; `primary_interest`, `views.py:232-244` |
 | gain.html (mutual gain) | shared interests and compromises; each compromise at its own page's truth; ease of resolution | by ease, then by how much is listed (25 of 245 have something listed) | `render_gain`, `render_site.py:3413` |
 | factors.html (other factors) | kind of dispute, value-ranking gap, and counts of yardsticks (objective criteria), obstacles and biases | values conflicts first, the same order as Hardest to resolve | `render_factors`, `render_site.py:3453` |
@@ -508,9 +508,9 @@ This matters for conflict resolution because the cure depends on the disease. A 
 
 Each of these is mirrored for both sides (Rule 7), and each row is a page:
 
-- **Advertised versus actual motivations** (Advertised / Actual, for supporters and for opponents).
-- **Obstacles to resolution** (For supporters / For opponents).
-- **Cognitive biases** (Affecting supporters / Affecting opponents).
+- **Advertised vs. Actual Motivations** (Advertised / Actual, for supporters and for opponents).
+- **Primary Obstacles to Resolution** (For supporters / For opponents).
+- **Biases** (Affecting Supporters / Affecting Opponents).
 - **Dispute types** (Type / What exactly is disputed / What would move it), with the computed kind marked "leading here".
 
 ### The Engagement Landscape and Core Values Conflict (topic pages)
