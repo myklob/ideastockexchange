@@ -23,8 +23,10 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 > below 0.50, distinct claims, cross-linked.
 >
 > SECTION ORDER (built site):
->   Header (the question as the title, the equivalence score on the heading line, Used on)
->   The two beliefs (Belief X and Belief Y, each with its truth score)
+>   Header (the question as the title, the equivalence score on the heading line; the line under it reads only
+>      "Votes never move a score.", and the pages that read the score are listed under Where This Page Is Used)
+>   The two beliefs (Belief X and Belief Y, each label linked to its page, with its truth score; their words are
+>      in the title, so the card does not repeat them)
 >   1. Equivalence Arguments (two stacked tables, # / Reason (pattern), its Truth / Confidence / Linkage /
 >      Importance / Uniqueness / Score on a line under it; a totals line; a Pattern note under it)
 >   2. Check Table (exact X, exact Y, what separates them (typed), the computed score, the verdict on the four
@@ -52,11 +54,9 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 
 The belief: [X] makes the same claim as: [Y] [Equivalence_Score]
 
-Used on: [The belief page whose Similar Beliefs or Ways of Saying the Same Thing table reads this score]
-
-| Belief X | [X, linked to its own page] | Truth [X_Truth] |
-|---|---|---|
-| Belief Y | [Y, linked to its own page] | Truth [Y_Truth] |
+| Belief X (the label links to X’s own page) | Truth [X_Truth] |
+|---|---|
+| Belief Y (the label links to Y’s own page) | Truth [Y_Truth] |
 
 # ⚖️ Equivalence Arguments
 

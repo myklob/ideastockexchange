@@ -49,7 +49,7 @@ const TH = 'border border-gray-300 px-3 py-2 text-left font-semibold'
 const TD = 'border border-gray-300 px-3 py-2 align-top'
 const TDC = 'border border-gray-300 px-3 py-2 align-top text-center'
 
-/* ── Shared Values, Different Rankings ──────────────────────────────────── */
+/* ── Core Values Conflict ──────────────────────────────────── */
 function ValueRow({ row, striped }: { row: ValueRankingItem | null; striped: boolean }) {
   return (
     <tr className={striped ? 'bg-gray-50' : ''}>
@@ -100,7 +100,7 @@ function SharedValuesTable({ rows, whatWouldShift }: { rows: ValueRankingItem[];
   )
 }
 
-/* ── Likely Interests of one side ───────────────────────────────────────── */
+/* ── Interests and Motivations, one side ───────────────────────────────────────── */
 function InterestRow({ e }: { e: InterestEntryItem | null }) {
   return (
     <tr>
@@ -344,9 +344,9 @@ function ObstaclesTable({ obstacles }: { obstacles: ObstacleItem[] }) {
       <table className="w-full border-collapse border border-gray-300 text-sm">
         <thead>
           <tr className="bg-gray-100">
-            <th className={`${TH} w-[42%]`}>Obstacles for Supporters</th>
+            <th className={`${TH} w-[42%]`}>For Supporters</th>
             <th className={`${TH} text-center w-[8%]`}>Score</th>
-            <th className={`${TH} w-[42%]`}>Obstacles for Opponents</th>
+            <th className={`${TH} w-[42%]`}>For Opponents</th>
             <th className={`${TH} text-center w-[8%]`}>Score</th>
           </tr>
         </thead>
@@ -431,9 +431,9 @@ function BiasesTable({ biases }: { biases: BiasItem[] }) {
       <table className="w-full border-collapse border border-gray-300 text-sm">
         <thead>
           <tr className="bg-gray-100">
-            <th className={`${TH} w-[42%]`}>Biases Affecting Supporters</th>
+            <th className={`${TH} w-[42%]`}>Affecting Supporters</th>
             <th className={`${TH} text-center w-[8%]`}>Score</th>
-            <th className={`${TH} w-[42%]`}>Biases Affecting Opponents</th>
+            <th className={`${TH} w-[42%]`}>Affecting Opponents</th>
             <th className={`${TH} text-center w-[8%]`}>Score</th>
           </tr>
         </thead>
@@ -587,7 +587,7 @@ export default function ConflictResolutionSection({
 
       <div>
         <h3 className="text-base font-semibold mb-1 flex items-center gap-2">
-          <span>&#9878;</span> Shared Values, Different Rankings
+          <span>&#9878;</span> Core Values Conflict
         </h3>
         <p className="text-xs text-[var(--muted-foreground)] italic mb-2">
           Both sides hold these values. The disagreement is about priority order. The value the two
@@ -598,7 +598,7 @@ export default function ConflictResolutionSection({
 
       <div>
         <h3 className="text-base font-semibold mb-1 flex items-center gap-2">
-          <span>&#128161;</span> Likely Interests of Supporters
+          <span>&#128161;</span> Interests and Motivations
         </h3>
         <p className="text-xs text-[var(--muted-foreground)] italic mb-2">
           Each row is the claim that this interest is actually driving support for this belief, and
@@ -616,13 +616,9 @@ export default function ConflictResolutionSection({
             </>
           )}
         </p>
+        <h4 className="text-sm font-semibold mb-1">Supporters</h4>
         <InterestTable entries={supporterInterests} headerClass="bg-green-100" />
-      </div>
-
-      <div>
-        <h3 className="text-base font-semibold mb-2 flex items-center gap-2">
-          <span>&#128161;</span> Likely Interests of Opponents
-        </h3>
+        <h4 className="text-sm font-semibold mt-4 mb-1">Opponents</h4>
         <InterestTable entries={opponentInterests} headerClass="bg-red-100" />
       </div>
 
@@ -639,15 +635,6 @@ export default function ConflictResolutionSection({
         <PrimaryConflictPair interests={interests} />
       </div>
 
-      {compromises && (
-        <div>
-          <h3 className="text-base font-semibold mb-2 flex items-center gap-2">
-            <span>&#129309;</span> Best Compromise Solutions
-          </h3>
-          <CompromisesTable compromises={compromises} />
-        </div>
-      )}
-
       <div>
         <h3 className="text-base font-semibold mb-2 flex items-center gap-2">
           <span>&#127917;</span> Advertised vs. Actual Motivations
@@ -663,20 +650,28 @@ export default function ConflictResolutionSection({
       </div>
 
       <div>
-        <h3 className="text-base font-semibold mb-2 flex items-center gap-2">
+        <h3 id="resolution" className="text-base font-semibold mb-2">Resolution</h3>
+        {compromises && (
+          <>
+            <h4 className="text-sm font-semibold mb-1 flex items-center gap-2">
+              <span>&#129309;</span> Best Compromise Solutions
+            </h4>
+            <CompromisesTable compromises={compromises} />
+          </>
+        )}
+        <h4 className="text-sm font-semibold mt-4 mb-1 flex items-center gap-2">
           <span>&#128683;</span> Primary Obstacles to Resolution
-        </h3>
+        </h4>
         <ObstaclesTable obstacles={obstacles} />
+        {biases && (
+          <>
+            <h4 className="text-sm font-semibold mt-4 mb-1 flex items-center gap-2">
+              <span>&#9888;</span> Biases
+            </h4>
+            <BiasesTable biases={biases} />
+          </>
+        )}
       </div>
-
-      {biases && (
-        <div>
-          <h3 className="text-base font-semibold mb-2 flex items-center gap-2">
-            <span>&#9888;</span> Biases
-          </h3>
-          <BiasesTable biases={biases} />
-        </div>
-      )}
     </section>
   )
 }

@@ -85,7 +85,7 @@ CREATE TABLE IF NOT EXISTS page (
   bottom_line  TEXT,                  -- the only typed line in a scorecard
   hook         TEXT,                  -- belief: the invitation block's opening line
   question     TEXT,                  -- belief: the one question the page dissects
-  ask          TEXT,                  -- belief: a typed slot for a newcomer; blank means the page names its own
+  ask          TEXT,                  -- belief: a typed slot for a newcomer; left out of the box when blank
   positivity   INTEGER,               -- belief: -100..+100 on the topic page's valence axis
   logical_form TEXT                   -- belief: the anatomy's logical form
 );

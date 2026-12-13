@@ -99,7 +99,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   Related Topics
 >   Contribute
 
-## Home (`/`) › Topics (`/topics`) › [Parent Category, linked to its own topic page] › [Topic Name]
+## Home (`/`) › Topics (`/topics`) › [Parent Category, linked to its own topic page; a top-level topic leaves it and the arrow before it out]
 
 # Topic: [Topic Name]
 

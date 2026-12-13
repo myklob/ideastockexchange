@@ -701,8 +701,10 @@ class TestTheMethodPageDescribesThisBuild(unittest.TestCase):
         for b in self.c.beliefs:
             if not self.c.stats(b)['dispute']: continue
             h = self.parent.html[b]
-            self.assertIn('<dt>Kind of dispute</dt>', h)
-            self.assertIn('href="../method.html#dispute">evidence two-sidedness</a>', h)
+            # the kind's name is the one link to its definition; the factors it was computed from are plain words, so
+            # one entry does not link the same place four times
+            self.assertRegex(h, r'<dt>Kind of dispute</dt><dd><a href="\.\./method\.html#dispute">[^<]+</a> · evidence two-sidedness ')
+            self.assertNotIn('>evidence two-sidedness</a>', h)
             checked += 1
         self.assertGreater(checked, 0)
         self.assertIn('id="dispute"', self.parent.html['method.html'])
@@ -1130,7 +1132,7 @@ class TestEveryBeliefIsPublishedAndTheCompleteOnesComeFirst(unittest.TestCase):
         self.assertGreater(self.f['index.html'].find('<p class="lede"'), self.f['index.html'].find('<div class="cards">'),
                            'the explanation is above the cards again')
         with open(os.path.join(self.out, 'about.html')) as fh: about = fh.read()
-        self.assertIn('worked all the way through', about); self.assertIn('never thrown away', about)
+        self.assertIn('worked all the way through', about); self.assertIn('Nothing is deleted for being unfinished.', about)
         self.assertNotIn('Two beliefs', about, 'the page that says what the site is opens by counting it')
         with open(os.path.join(self.out, 'data', 'drafts.json')) as fh: d = json.load(fh)
         self.assertEqual([x['key'] for x in d['drafts']], ['b'])
@@ -1346,7 +1348,7 @@ class TestTheHomePageIsAWayInAndNotADump(unittest.TestCase):
             sec = wp[wp.find('<span>Beliefs This Work Carries</span>'):wp.find('<span>Quality Arguments</span>')]
             if 'class="votes rel"' not in sec: continue
             # each row asks whether the work is relevant to the belief on that row, which is not the page being read
-            self.assertIn('<span class="vl">Linkage here:</span>', sec)
+            self.assertIn('<span class="vl">Linkage:</span>', sec)
             self.assertIn('title="Strong: this work bears on “', sec, f'{self.corpus.key[p]}: the hover does not say the work is what bears on it')
             self.assertNotIn('bears on this page', sec, f'{self.corpus.key[p]}: a vote about a belief says this page')
             seen += 1
@@ -1488,9 +1490,12 @@ class TestTheBestWorksAreBestByAYardstick(unittest.TestCase):
         RS = self.RS
         crit = RS.work_criteria(self.c)
         if crit.get('entertaining'): self.skipTest('the tables now carry a reading for most entertaining')
-        self.assertIn('nobody has proposed a way to measure it yet', self.media)
-        for a, (k, ps, sec) in self._sections().items():
-            self.assertIn('>most entertaining</a>: nobody has proposed a way to measure it', sec, f'{a} does not say most entertaining is empty')
+        # named once, in the table of yardsticks at the top, and not again under every kind of work
+        self.assertRegex(self.media, r'>Most entertaining</a>: [^<]*<div class="src">[^<]*nobody has proposed a way to measure it yet\.</div>\s*</td>\s*<td>empty</td>')
+        sections = self._sections()
+        self.assertGreater(len(sections), 1)
+        for a, (k, ps, sec) in sections.items():
+            self.assertNotIn('nobody has proposed a way to measure it', sec, f'{a} says again that most entertaining is empty')
 
     def test_a_typed_yardstick_is_read_from_criterion_rows_and_never_made_up(self):
         """A reader proposes a yardstick on a work's page, as an Objective Criteria row. Readings that are all
@@ -2034,33 +2039,34 @@ class TestNoTableIsWiderThanWhatHoldsIt(unittest.TestCase):
         found = set()
         for pid, h in self.html.items():
             if isinstance(pid, str): continue
-            for section, left in (('Evidence Ledger', 'Supporting'), ('What Acting On This Would Cost and Gain', 'Benefits'),
-                                  ('Interests, Not Positions', 'Interests of supporters'), ('Media Resources', 'Supporting')):
+            for section, left in (('Evidence Ledger', 'Supporting'), ('Cost-Benefit Analysis', 'Potential Benefits'),
+                                  ('Interests, Not Positions', 'Supporters'), ('Media Resources', 'Supporting')):
                 i = h.find(f'<span>{section}</span>')
                 if i >= 0 and f'<div class="sides"><div class="side agree"><h3>{left}</h3>' in h[i:h.find('</section>', i)]:
                     found.add(section)
-        self.assertEqual(found, {'Evidence Ledger', 'What Acting On This Would Cost and Gain', 'Interests, Not Positions', 'Media Resources'},
+        self.assertEqual(found, {'Evidence Ledger', 'Cost-Benefit Analysis', 'Interests, Not Positions', 'Media Resources'},
                          'a section that used to be too wide for two sides was not found as a pair with its side for on the left')
 
-    # Every pair on a belief or claim page: the section of the tables its rows are filed under, where the pair
-    # starts on the page, and the headings of the side for and the side against. Upstream and Downstream are matched
-    # by how their headings begin, because each heading goes on to say what the list is.
+    # Every pair on a belief or claim page: the section of the tables its rows are filed under, a pattern for where the
+    # pair starts on the page, and the headings of the side for and the side against, in the owner's words from his
+    # template of 2026-03-30 where he named them. A sub-heading may carry an id (assumptions, values), so it is matched
+    # by its words, not by a literal opening tag; the parts of Resolution are a level below its own heading.
     PAIRS = {
-        'argument': ('<span>Argument Trees</span>', 'Reasons to agree', 'Reasons to disagree'),
-        'evidence': ('<span>Evidence Ledger</span>', 'Supporting', 'Weakening'),
-        'falsify': ('<span>Falsifiability Test</span>', 'Evidence that would strengthen', 'Evidence that would weaken'),
-        'prediction': ('<span>Testable Predictions</span>', 'Follows if the belief is true', 'Follows if the belief is false'),
-        'assumption': ('<span>Logical Anatomy</span>', 'Required to accept the belief', 'Required to reject the belief'),
-        'cba': ('<span>What Acting On This Would Cost and Gain</span>', 'Benefits', 'Costs and risks'),
-        'interest': ('<h3 class="sub">Interests of each side</h3>', 'Interests of supporters', 'Interests of opponents'),
-        'motive': ('<h3 class="sub">Advertised versus actual motivations</h3>', 'Supporters', 'Opponents'),
-        'obstacle': ('<h3 class="sub">Obstacles to resolution</h3>', 'For supporters', 'For opponents'),
-        'bias': ('<h3 class="sub">Cognitive biases</h3>', 'Affecting supporters', 'Affecting opponents'),
-        'media': ('<span>Media Resources</span>', 'Supporting', 'Weakening'),
-        'law': ('<span>Legal Framework</span>', 'Supporting', 'Complicating'),
-        'upstream': ('<h3 class="sub">Upstream', 'Supports the belief', 'Opposes the belief'),
-        'downstream': ('<h3 class="sub">Downstream', 'Supports the belief', 'Opposes the belief'),
-        'person': ('<span>People on the Record</span>', 'On record agreeing', 'On record disagreeing'),
+        'argument': (re.escape('<span>Argument Trees</span>'), 'Reasons to agree', 'Reasons to disagree'),
+        'evidence': (re.escape('<span>Evidence Ledger</span>'), 'Supporting', 'Weakening'),
+        'falsify': (re.escape('<span>Falsifiability Test</span>'), 'Evidence that would strengthen', 'Evidence that would weaken'),
+        'prediction': (re.escape('<span>Testable Predictions</span>'), 'Follows if the belief is true', 'Follows if the belief is false'),
+        'assumption': (r'<h3\b[^>]*>Foundational Assumptions</h3>', 'Required to Accept This Belief', 'Required to Reject This Belief'),
+        'cba': (re.escape('<span>Cost-Benefit Analysis</span>'), 'Potential Benefits', 'Potential Costs'),
+        'interest': (r'<h3\b[^>]*>Interests and Motivations</h3>', 'Supporters', 'Opponents'),
+        'motive': (r'<h3\b[^>]*>Advertised vs\. Actual Motivations</h3>', 'Supporters', 'Opponents'),
+        'obstacle': (r'<h4\b[^>]*>Primary Obstacles to Resolution</h4>', 'For supporters', 'For opponents'),
+        'bias': (r'<h4\b[^>]*>Biases</h4>', 'Affecting Supporters', 'Affecting Opponents'),
+        'media': (re.escape('<span>Media Resources</span>'), 'Supporting', 'Weakening'),
+        'law': (re.escape('<span>Legal Framework</span>'), 'Supporting Laws', 'Contradicting Laws'),
+        'upstream': (r'<h3\b[^>]*>Upstream \(More General\)</h3>', 'Support', 'Oppose'),
+        'downstream': (r'<h3\b[^>]*>Downstream \(More Specific\)</h3>', 'Support', 'Oppose'),
+        'person': (re.escape('<span>People on the Record</span>'), 'On record agreeing', 'On record disagreeing'),
     }
 
     @staticmethod
@@ -2074,10 +2080,11 @@ class TestNoTableIsWiderThanWhatHoldsIt(unittest.TestCase):
 
     @staticmethod
     def _pair(h, start):
-        """The two sides of the first two-sided grid after `start` and inside its section, or None."""
+        """The two sides of the first two-sided grid after the pattern `start` and inside its section, or None."""
         div = TestNoTableIsWiderThanWhatHoldsIt._div
-        i = h.find(start)
-        if i < 0: return None
+        m = re.search(start, h)
+        if not m: return None
+        i = m.start()
         j, end = h.find('<div class="sides">', i), h.find('</section>', i)
         if j < 0 or 0 <= end < j: return None
         k = j + len('<div class="sides">')
@@ -2115,8 +2122,10 @@ class TestNoTableIsWiderThanWhatHoldsIt(unittest.TestCase):
             pair = self._pair(self.html[pid], start)
             self.assertIsNotNone(pair, f'{where} files rows on a side but prints no two-sided pair for them')
             left, right = pair
-            self.assertTrue(left.startswith(f'<div class="side agree"><h3>{for_head}</h3>'), f'{where} does not head its left side {for_head}')
-            self.assertTrue(right.startswith(f'<div class="side disagree"><h3>{against_head}</h3>'), f'{where} does not head its right side {against_head}')
+            # a pair under an h4 (the parts of Resolution) heads its sides a level below it, at h5
+            lv = 5 if start.startswith('<h4') else 3
+            self.assertTrue(left.startswith(f'<div class="side agree"><h{lv}>{for_head}</h{lv}>'), f'{where} does not head its left side {for_head}')
+            self.assertTrue(right.startswith(f'<div class="side disagree"><h{lv}>{against_head}</h{lv}>'), f'{where} does not head its right side {against_head}')
             row = f'<td class="t"><a href="{self.c.href(e["claim_id"])}"'
             self.assertIn(row, left if side == 'agree' else right,
                           f'{where}: {self.c.key[e["claim_id"]]} is filed {side} but is not a row of the '
@@ -2265,25 +2274,32 @@ class TestTheBeliefPageFollowsTheTemplate(unittest.TestCase):
                 self.assertEqual(sum(1 for r in rows if 'xtra' in r), n - 5, f'{pid}: the wrong number of rows is folded')
         self.assertGreater(folded, 0, 'no table on the site has more than five rows, so folding is untested')
 
-    def test_every_belief_page_carries_the_invitation(self):
+    def test_the_box_under_the_heading_holds_what_was_typed_for_the_page_and_nothing_else(self):
+        """The owner's direction, December 2026: "I don't know why you have all these stupid things. I never said any
+        of it." The box once printed the same two sentences on every page (a promise about the site, "If you disagree,
+        this page has a column for you."), and where no ask was typed it worked one out that repeated the first row of
+        What this page needs right now. It now holds the hook, the question and the ask typed for the page, and a page
+        with none of them has no box."""
+        boxed = 0
         for b in self.beliefs:
-            h = self.html[b]
-            self.assertIn('class="invite"', h, f'{self.c.key[b]} has no invitation block')
-            self.assertIn('If you disagree, this page has a column for you.', h)
-            i = h.find('class="invite"'); j = h.find('Reasons to agree')
-            self.assertLess(i, j, f'{self.c.key[b]}: the invitation is not under the heading')
-            if (self.c.specs[b].get('hook') or '').strip():
-                self.assertIn(htmlmod.escape(self.c.specs[b]['hook'], quote=True)[:40], h, f'{self.c.key[b]} does not print its hook')
-
-    def test_the_ask_names_a_gap_the_page_actually_has(self):
-        """A derived ask points at a slot that is empty on that page, not at boilerplate."""
+            h, sp = self.html[b], self.c.specs[b]
+            typed = [re.sub(r'\s+', ' ', (sp.get(col) or '')).strip() for col in ('hook', 'question', 'ask')]
+            typed = [t for t in typed if t]
+            inv = re.search(r'<div class="invite">(.*?)</div>', h, re.S)
+            if not typed:
+                self.assertIsNone(inv, f'{self.c.key[b]} has a box under its heading with nothing typed for it')
+                continue
+            boxed += 1
+            self.assertIsNotNone(inv, f'{self.c.key[b]} does not show what was typed for it under its heading')
+            self.assertEqual([self._text(x).strip() for x in re.findall(r'<p\b[^>]*>(.*?)</p>', inv.group(1), re.S)], typed,
+                             f'{self.c.key[b]}: the box holds something besides what was typed for the page')
+            # directly under the heading (Rule 2), ahead of the line that files the page
+            self.assertTrue(re.search(r'</h1>\s*<div class="invite">', h), f'{self.c.key[b]}: the box is not directly under the heading')
+            self.assertLess(h.find('<div class="invite">'), h.find('<p class="meta">'), f'{self.c.key[b]}: the box comes after the line under the heading')
+        self.assertGreater(boxed, 0, 'no belief has a hook, question or ask typed, so the box is untested')
         for b in self.beliefs:
-            if (self.c.specs[b].get('ask') or '').strip(): continue
-            t = self._text(self.html[b])
-            i = t.find('If you disagree, this page has a column for you.')
-            ask = t[i:i + 260]
-            self.assertTrue(any(w in ask for w in ('A reason to', 'A first reason to', 'A study, record or dataset', 'A measurement', 'The first sourced reading', 'A criterion that', 'Any reason')),
-                            f'{self.c.key[b]}: the ask is not a named gap: {ask!r}')
+            self.assertNotIn('column for you', self.html[b], f'{self.c.key[b]} still prints the line every page carried')
+            self.assertNotIn('class="promise"', self.html[b], f'{self.c.key[b]} still prints the promise every page carried')
 
     def test_the_breadcrumb_runs_through_the_topic(self):
         for b in self.beliefs:
@@ -2328,11 +2344,154 @@ class TestTheBeliefPageFollowsTheTemplate(unittest.TestCase):
             block = h[i:h.find('</section>', i)]
             rows = re.findall(r'<tr><td class="rk">\d+</td>', block)
             self.assertTrue(1 <= len(rows) <= 3)
-            wheres = re.findall(r'<td class="u"><a href="#(add-[a-z-]+)">([^<]*)</a></td>', block)
+            # a form, or Contribute, whose issue link takes what no form does (a criterion's reading)
+            wheres = re.findall(r'<td class="u"><a href="#(add-[a-z-]+|contribute)">([^<]*)</a></td>', block)
             self.assertEqual(len(wheres), len(rows), f'{self.c.key[b]}: a gap does not link the form it goes in')
             for anchor, where in wheres:
                 self.assertTrue(where.strip(), 'a gap has no place to go')
+                if anchor == 'contribute': self.assertEqual(where, 'Contribute', f'{self.c.key[b]}: a gap links Contribute in other words')
                 self.assertIn(f'id="{anchor}"', h, f'{self.c.key[b]}: the gap points at #{anchor}, which is not on the page')
+
+
+class TestNothingIsSaidTwiceAtTheTopOfAPage(unittest.TestCase):
+    """The owner's direction, December 2026: "You are duplicating the same thing twice ... I don't know why you have all
+    these stupid things. I never said any of it. Its redundant, people don't care about the ways, just have boring simple
+    links." A page's first lines once named the claim and its kind in the trail and again right under it, the topic in
+    the trail and again on the line under the heading, the page a claim is used on both ways too, a work's kind above
+    its title and again beside it, and a list under one name in every link to it and another over the list."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.parent = TestTheRenderedSite
+        if not hasattr(cls.parent, 'html'): cls.parent.setUpClass()
+        cls.html, cls.c, cls.dir = cls.parent.html, cls.parent.c, cls.parent.dir
+        import render_site
+        cls.RS = render_site
+
+    def root(self, name):
+        with open(os.path.join(self.dir, name), encoding='utf-8') as fh: return fh.read()
+
+    def trail(self, h):
+        m = re.search(r'<p class="crumb">(.*?)</p>', h, re.S)
+        return m.group(1) if m else None
+
+    def test_the_trail_stops_at_the_page_above(self):
+        kinds = set()
+        for pid in self.c.specs:
+            h, t = self.html[pid], self.trail(self.html[pid])
+            self.assertIsNotNone(t, f'{self.c.key[pid]} has no trail')
+            self.assertNotIn('<strong>', t, f'{self.c.key[pid]}: the trail names the page it is on')
+            self.assertNotIn(f'href="{self.c.href(pid)}"', t, f'{self.c.key[pid]}: the trail links the page it is on')
+            kinds.add(self.c.kind(pid))
+        self.assertGreaterEqual(len(kinds), 5, 'the trail was checked on too few kinds of page')
+        roots = sorted(f for f in os.listdir(self.dir) if f.endswith('.html') and f != 'index.html')
+        self.assertGreater(len(roots), 20)
+        for sub in ('t', 'u'):
+            roots += [f'{sub}/{f}' for f in sorted(os.listdir(os.path.join(self.dir, sub)))[:5] if f.endswith('.html')]
+        for name in roots:
+            h = self.root(name); t = self.trail(h)
+            self.assertIsNotNone(t, f'{name} has no trail')
+            self.assertNotIn('<strong>', t, f'{name}: the trail names the page it is on')
+            heading = re.search(r'<h1>(.*?)</h1>', h, re.S)
+            if heading:
+                said = re.sub(r'<[^>]+>', '', heading.group(1)).strip()
+                self.assertNotIn(f'>{said}<', t, f'{name}: the trail repeats the heading under it')
+        self.assertIsNone(self.trail(self.html['index.html']), 'the home page has a trail with nothing above it')
+
+    def test_the_trail_opens_at_home_and_ends_at_the_page_above(self):
+        """Stopping short of the page itself is half of it: the trail is the way up, so its first link is Home and its
+        last is the page directly above, the page this claim is filed under, else its topic, else the list that names
+        it; a work's ends at the shelf of its kind of work."""
+        import render_site as RS
+        kinds = set()
+        for pid in self.c.specs:
+            hrefs = re.findall(r'href="([^"]+)"', self.trail(self.html[pid]) or '')
+            k, up, tk = self.c.kind(pid), self.c.crumbs(pid), self.c.topic_of(pid)
+            self.assertTrue(hrefs and hrefs[0] == '../index.html', f'{self.c.key[pid]}: the trail does not open at Home')
+            if k == 'media': want = '../media.html#' + RS.kind_anchor(self.c.specs[pid].get('typ') or '')
+            elif up: want = self.c.href(up[-1])
+            elif tk: want = '../t/' + self.c.topic_href(tk)
+            else: want = '../interests.html' if k == 'interest' else '../method.html'
+            self.assertEqual(hrefs[-1], want, f'{self.c.key[pid]} ({k}): the trail does not end at the page above')
+            kinds.add(k)
+        self.assertGreaterEqual(len(kinds), 5, 'the trail was checked on too few kinds of page')
+        topics = [f for f in sorted(os.listdir(os.path.join(self.dir, 't'))) if f.endswith('.html')]
+        self.assertGreater(len(topics), 20)
+        for f in topics:
+            hrefs = re.findall(r'href="([^"]+)"', self.trail(self.root(f't/{f}')) or '')
+            self.assertTrue(hrefs and hrefs[0] == '../index.html', f't/{f}: the trail does not open at Home')
+            self.assertNotEqual(os.path.basename(hrefs[-1]), f, f't/{f}: the trail ends at the page it is on')
+
+    def test_each_link_under_a_beliefs_heading_opens_a_heading_that_says_its_word(self):
+        """The line of links names the parts of the page in the owner's words (his template of 2026-03-30). Each lands
+        on a heading that says its word, Assumptions on Foundational Assumptions and Resolution on Resolution, and they
+        come in the order the parts come down the page."""
+        lines = 0
+        for pid in self.c.beliefs:
+            h = self.html[pid]
+            m = re.search(r'<p class="views">(.*?)</p>', h, re.S)
+            if not m: continue
+            got = re.findall(r'<a href="#([\w-]+)">([^<]+)</a>', m.group(1))
+            at = {a: h.find(f' id="{a}"') for a, _ in got}
+            self.assertTrue(all(i >= 0 for i in at.values()), f'{self.c.key[pid]}: a link under the heading opens a part the page does not have')
+            self.assertEqual([a for a, _ in got], sorted(at, key=at.get), f'{self.c.key[pid]}: the links are not in the order the parts come')
+            for a, word in got:
+                heading = (re.search(r'<section id="' + a + r'">\s*<h2><span>([^<]+)</span>', h)
+                           or re.search(r'<h3\b[^>]*\bid="' + a + r'"[^>]*>([^<]+)</h3>', h))
+                self.assertIsNotNone(heading, f'{self.c.key[pid]}: {word} opens a part with no heading')
+                self.assertIn(word[:-1] if word.endswith('s') else word, heading.group(1),
+                              f'{self.c.key[pid]}: {word} opens a part headed {heading.group(1)!r}')
+            lines += 1
+        self.assertGreater(lines, 50, 'hardly any belief carries the line of links, so where it lands was barely checked')
+
+    def test_the_low_validity_line_sits_only_under_a_side_that_has_one(self):
+        """Interests argued below 0.50 are named under their side's table, the same way on both sides; a side with none
+        has no such line, because a line that says nothing printed under both sides of a hundred pages is the
+        boilerplate the owner asked to have taken out."""
+        import render_site as RS
+        sides = named = 0
+        for pid in self.c.specs:
+            if self.c.kind(pid) not in ('belief', 'claim'): continue
+            h = self.html[pid]
+            m = re.search(r'<h3\b[^>]*>Interests and Motivations</h3>', h)
+            if not m: continue
+            pair = TestNoTableIsWiderThanWhatHoldsIt._pair(h, r'<h3\b[^>]*>Interests and Motivations</h3>')
+            self.assertIsNotNone(pair, f'{self.c.key[pid]}: the interests are not a pair')
+            sp = self.c.specs[pid]
+            for typed, side in zip((sp.get('int_sup', []), sp.get('int_opp', [])), pair):
+                low = [d for d in typed if RS.is_page(d.get('id')) and self.c.truth(d['id']) < 0.5]
+                self.assertEqual('Pretextual or low validity</strong>' in side, bool(low),
+                                 f'{self.c.key[pid]}: the low-validity line does not match the interests argued below 0.50 on that side')
+                sides += 1; named += bool(low)
+        self.assertGreater(sides, 50, 'hardly any side of interests was read')
+        self.assertGreater(named, 0, 'no side has an interest argued below 0.50, so the line itself was not checked')
+
+    def test_the_line_under_a_heading_repeats_no_link_of_the_trail(self):
+        checked = 0
+        for pid in self.c.specs:
+            h = self.html[pid]
+            meta = re.search(r'<p class="meta">(.*?)</p>', h, re.S)
+            if not meta: continue
+            checked += 1
+            # whole addresses: a position links the axis part of the topic page (#direction), which the trail does not
+            both = set(re.findall(r'href="([^"]+)"', meta.group(1))) & set(re.findall(r'href="([^"]+)"', self.trail(h)))
+            self.assertEqual(both, set(), f'{self.c.key[pid]}: the line under the heading links again what the trail links')
+            kind = re.search(r'<p class="kind">(.*?)</p>', h)
+            if kind:
+                items = [text.strip() for text in re.sub(r'<[^>]+>', '', meta.group(1)).split('·')]
+                self.assertNotIn(kind.group(1), items, f'{self.c.key[pid]}: the line under the heading names its kind again')
+        self.assertGreater(checked, 1000)
+
+    def test_a_list_is_headed_by_the_words_every_link_to_it_uses(self):
+        for href, words in list(self.RS.VIEWS) + [x for x in self.RS.RESOLVE_PARTS if x[0] != 'resolve.html']:
+            h = self.root(href)
+            self.assertRegex(h, rf'<h1>{re.escape(words)}</h1>', f'{href} is linked as {words!r} and headed otherwise')
+            self.assertRegex(h, rf'<title>{re.escape(words)}</title>', f'{href} is linked as {words!r} and named otherwise in the tab')
+
+    def test_the_home_page_is_headed_by_the_sites_name(self):
+        h = self.html['index.html']
+        self.assertIn('<h1>Idea Stock Exchange</h1>', h)
+        self.assertNotIn('<p class="kind">Idea Stock Exchange</p>', h, 'the home page names the site twice at the top')
 
 
 class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
@@ -2405,7 +2564,7 @@ class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
         """Rules doc items 2 to 6, then 14 to 16: the yardstick before the tests, the anatomy before the costs,
         and the related beliefs last, after the contact line."""
         order = ('Evidence Ledger', 'Objective Criteria', 'Falsifiability Test', 'Testable Predictions', 'Logical Anatomy',
-                 'What Acting On This Would Cost and Gain', 'Interests, Not Positions', 'Definitions',
+                 'Cost-Benefit Analysis', 'Interests, Not Positions', 'Definitions',
                  'What the numbers are made of', 'Scoring Engine', 'Contribute', 'Related Beliefs')
         at = [self.a.find(f'<span>{t}</span>') for t in order]
         for t, i in zip(order, at): self.assertGreater(i, 0, f'page a has no {t}')
@@ -2566,7 +2725,7 @@ class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
         self.assertIn('What would shift these rankings?</strong> Health: A costed heat illness study', block)
         self.assertIn('Prevalence (typed): 62% (City survey, 2024)', block)
         self.assertNotIn('40%', block, 'a prevalence with no source is printed')
-        self.assertEqual(block.count('Pretextual or low validity</strong>'), 2, 'the pretextual line is not on both sides')
+        self.assertNotIn('Pretextual or low validity', block, 'a side with no interest argued below 0.50 still carries the pretextual line')
         self.assertIn('Evidence for divergence: Realtor ads that list tree cover', block)
         self.assertIn('Evidence for divergence: none cited yet', block)
 
@@ -2792,7 +2951,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
                     self.assertIn(f'page={ik}&amp;vote=agree" rel="nofollow"><span class="sr">yes</span>', h, f'{here}: no vote on whether {k} matters here')
                     imps += 1
             if rows > before:
-                self.assertIn('<span class="vl">Linkage here:</span>', h)
+                self.assertIn('<span class="vl">Linkage:</span>', h)
                 self.assertIn('title="Strong: it bears on this page (', h, f'{here}: a row filed here does not say so')
         self.assertGreater(rows, 0)
         self.assertGreater(imps, 0, 'no argument row has an importance page, so that half was not checked')
@@ -2842,7 +3001,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
                 x, y = self.c.key[sp['x']], self.c.key[sp['y']]
                 for v, w in (('agree', 'strong'), ('disagree', 'weak')):
                     self.assertIn(f'page={x}&amp;vote={v}&amp;on={y}" rel="nofollow"><span class="sr">{w}</span>', h1, f'{key} has no {w} vote on whether {x} bears on {y}')
-                self.assertIn('Linkage to that conclusion:', h1)
+                self.assertIn('<span class="vl">Linkage:</span>', h1, f'{key}: the heading vote on linkage is not headed by the word the rows use')
                 self.assertIn('title="Strong: it bears on “', h1, f'{key}: the heading vote does not name the conclusion it is about')
             else:
                 for v in ('agree', 'disagree'):
@@ -3060,7 +3219,7 @@ class TestVotesAreShownAndNeverCounted(unittest.TestCase):
     def test_a_vote_on_whether_a_row_bears_on_its_page_is_counted_apart_and_shown_on_that_row(self):
         self.assertEqual(self.cv.relevance, {('r1', 'a'): {'agree': 0, 'disagree': 1}})
         h = self._page(self.out_v, 'p/a.html')
-        i = h.find('<span class="vl">Linkage here:</span>'); self.assertGreater(i, 0)
+        i = h.find('<span class="vl">Linkage:</span>'); self.assertGreater(i, 0)
         self.assertIn('page=r1&amp;vote=agree&amp;on=a" rel="nofollow"><span class="sr">strong</span>', h)
         self.assertIn((0, 1), thumbs(h, 'votes rel'))
         self.assertNotIn((0, 1), thumbs(self._page(self.out_v, 'p/r1.html'), 'votes rel'), 'the count of a vote about page a is shown on r1 itself')
@@ -3387,7 +3546,7 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
     def test_costs_and_benefits_rank_by_expected_value_with_unpriced_rows_last(self):
         checked = ordered = 0
         for b in self.beliefs:
-            for t in self._side_tables(self.html[b], 'What Acting On This Would Cost and Gain')[:2]:
+            for t in self._side_tables(self.html[b], 'Cost-Benefit Analysis')[:2]:
                 col = [self._line_figure(row, 'Expected value') for row in re.findall(r'<td class="t">(.*?)</td>', t, re.S)]
                 if not col: continue
                 priced = [v for v in col if v is not None]
@@ -3408,8 +3567,9 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
         sides = moved = 0
         for pid, h in self.html.items():
             if isinstance(pid, str) or self.c.kind(pid) not in ('belief', 'claim'): continue
-            i = h.find('<h3 class="sub">Interests of each side</h3>')
-            if i < 0: continue
+            m = re.search(r'<h3\b[^>]*>Interests and Motivations</h3>', h)
+            if not m: continue
+            i = m.start()
             tables = re.findall(r'<table\b[^>]*class="scored flat"[^>]*>.*?</table>', h[i:h.find('</section>', i)], re.S)[:2]
             sp = self.c.specs[pid]
             for typed, t in zip((sp.get('int_sup', []), sp.get('int_opp', [])), tables):
@@ -3469,7 +3629,7 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
             reach = [f(*x) for x in product(*[(v - half(v), v + half(v)) for v in ins])]
             return min(reach) - half(got) <= got <= max(reach) + half(got)
         LINES = {
-            'What Acting On This Would Cost and Gain': ((['Estimate', 'Range', 'Likelihood', 'Expected value'], ['Estimate', 'Likelihood', 'Expected value']),
+            'Cost-Benefit Analysis': ((['Estimate', 'Range', 'Likelihood', 'Expected value'], ['Estimate', 'Likelihood', 'Expected value']),
                                                         lambda v: (lambda m, t: m * t, (v['Estimate'], v['Likelihood']), v['Expected value'])),
             'Interests, Not Positions': ((['Validity', 'Drives', 'Weighs'],),
                                          lambda v: (lambda a, b: a * b, (v['Validity'], v['Drives']), v['Weighs'])),
@@ -3488,7 +3648,7 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
                         rows[sec] += 1
                         f, ins, got = rule(v)
                         if got is None or None in ins:
-                            self.assertTrue(got is None and sec == 'What Acting On This Would Cost and Gain' and v['Estimate'] is None,
+                            self.assertTrue(got is None and sec == 'Cost-Benefit Analysis' and v['Estimate'] is None,
                                             f'{self.c.key[pid]} {sec}: a figure the line ends with is missing: {v}')
                             continue
                         self.assertTrue(fits(f, ins, got), f'{self.c.key[pid]} {sec}: {v} does not come out to {got}')
@@ -3533,7 +3693,7 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
                     if not line or 'Listed again on this page' in cell: continue
                     f = self._facts(line.group(1))
                     got = f[RS.TOTAL]
-                    ins = [f['Linkage here'], f['Importance here'], f['Uniqueness']] + ([f['Strength']] if 'Strength' in f else [])
+                    ins = [f['Linkage'], f['Importance'], f['Uniqueness']] + ([f['Strength']] if 'Strength' in f else [])
                     # Truth and the row's own Score are added before the rest multiply, and each is rounded
                     own = f['Truth'] + f['Argument score']
                     reach = [math.prod(x) for x in product((own - 0.01, own + 0.01), *[(v - 0.005, v + 0.005) for v in ins])]
@@ -3596,16 +3756,16 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
             for t in re.findall(r'<table\b[^>]*class="plain[^"]*"[^>]*>.*?</table>', self.html[b], re.S):
                 self.assertIn('<thead>', t, f'{self.c.key[b]}: a plain table has no header row: {t[:120]}')
 
-    def test_the_invitation_sends_a_reader_who_disagrees_to_the_disagreeing_column(self):
+    def test_a_gap_on_the_agreeing_side_is_asked_of_someone_who_holds_the_belief(self):
+        checked = 0
         for b in self.beliefs:
             h = self.html[b]
-            inv = re.search(r'<div class="invite">.*?</div>', h, re.S).group(0)
-            self.assertIn('class="promise"', inv, f'{self.c.key[b]}: the promise is missing')
-            if not (self.c.specs[b].get('ask') or '').strip():
-                self.assertNotIn('A reason to agree', self._text(inv), f'{self.c.key[b]}: a reader who disagrees is asked for a reason to agree')
-            gaps = h[h.find('What this page needs right now'):]
-            for row in re.findall(r'<tr><td class="rk">\d+</td>(.*?)</tr>', gaps[:gaps.find('</section>')], re.S):
-                if 'add-argument-agree' in row: self.assertIn('someone who holds the belief', row)
+            i = h.find('<span>What this page needs right now</span>')
+            if i < 0: continue
+            for row in re.findall(r'<tr\b[^>]*><td class="rk">\d+</td>(.*?)</tr>', h[i:h.find('</section>', i)], re.S):
+                if 'add-argument-agree' in row:
+                    self.assertIn('someone who holds the belief', row); checked += 1
+        self.assertGreater(checked, 0, 'no gap on the agreeing side was read, so its wording was not checked')
 
     def test_a_finding_with_no_source_type_does_not_repeat_it_on_every_row(self):
         for b in self.beliefs:
@@ -4333,6 +4493,37 @@ class TestTheGuideCarriesTheExplanations(unittest.TestCase):
                 checked += 1
         self.assertGreater(checked, len(self.claims))
 
+    def test_every_section_heading_on_another_kind_of_page_links_its_part_of_the_guide(self):
+        """The same direction on the pages that are not beliefs or claims: linkage, importance, interest, uniqueness,
+        equivalence and driver pages, and the page for a book, study or other work. Each keeps one caption line under a
+        section and links its heading to the guide, which has a part for each kind (`<kind>-page`) and a sub-part for
+        each section of a work page (`work-*`); Definitions links the rule the page is scored by, on the method page."""
+        ids = set(re.findall(r'<(?:section|h3)\b[^>]*\bid="([\w-]+)"', self.guide))
+        kinds, checked = set(), 0
+        for pid in self.c.specs:
+            k = self.c.kind(pid)
+            if k in ('belief', 'claim'): continue
+            for title, rest in re.findall(r'<h2><span>([^<]+)</span>(.*?)</h2>', self.html[pid]):
+                m = re.search(r'href="\.\./(reading|method)\.html#([\w-]+)"', rest)
+                self.assertIsNotNone(m, f'{self.c.key[pid]} ({k}): {title} links neither the guide nor the method page')
+                if m.group(1) == 'reading':
+                    self.assertIn(m.group(2), ids, f'{self.c.key[pid]}: {title} links reading.html#{m.group(2)}, which the guide does not have')
+                else:
+                    self.assertEqual(title, 'Definitions', f'{self.c.key[pid]}: {title} links the method page, not its part of the guide')
+                checked += 1
+            kinds.add(k)
+        self.assertGreaterEqual(len(kinds), 5, 'the headings were checked on too few kinds of page')
+        self.assertGreater(checked, len(kinds) * 4)
+
+    def test_a_caption_on_another_kind_of_page_is_one_line(self):
+        checked = 0
+        for pid in self.c.specs:
+            if self.c.kind(pid) in ('belief', 'claim'): continue
+            for b in re.findall(r'<p class="blurb">(.*?)</p>', self.html[pid], re.S):
+                self.assertLessEqual(len(readable(b).split()), 30, f'{self.c.key[pid]}: a caption has grown back: {readable(b)[:120]}')
+                checked += 1
+        self.assertGreater(checked, 100, 'hardly any caption was read on the other kinds of page')
+
     def test_every_phrase_a_page_points_at_is_explained_on_the_guide(self):
         import reading as G, render_site as RS
         change = htmlmod.unescape(self.part('change'))
@@ -4371,10 +4562,14 @@ class TestTheGuideCarriesTheExplanations(unittest.TestCase):
 
     def test_the_guide_gives_taking_part_where_the_page_does(self):
         """The guide is in page order. The note on taking part opens the Contribute section at the foot of a page, so
-        its part of the guide sits just ahead of Contribute and Related Beliefs, after the Scoring Engine."""
+        its part of the guide sits just ahead of Contribute and Related Beliefs, after the Scoring Engine. The parts
+        for the other kinds of page come after the belief page's, each named for its page."""
         import reading as G
         order = [a for a, *_ in G.sections()]
-        self.assertEqual(order[-3:], ['engine', 'take-part', 'related'])
+        belief = order[:next((i for i, a in enumerate(order) if a.endswith('-page')), len(order))]
+        self.assertEqual(belief[-3:], ['engine', 'take-part', 'related'])
+        self.assertTrue(all(a.endswith('-page') for a in order[len(belief):]), 'a part of the belief page comes after the other kinds of page')
+        self.assertGreaterEqual(len(order) - len(belief), 7, 'the guide lost a part for one of the other kinds of page')
         self.assertIn('href="#take-part"', self.part('related'), 'the part on Contribute does not lead to the rest of taking part')
 
     def test_the_guide_calls_the_two_parts_of_a_truth_score_what_the_owner_calls_them(self):

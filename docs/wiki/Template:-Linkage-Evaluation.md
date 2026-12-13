@@ -53,9 +53,17 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >
 > SECTION ORDER (October 2026: brought to the page the static site builds;
 > sections marked software only are not on the built page):
->   Header (breadcrumb "[This Linkage]" / question-as-title H1 / answer-key
->   box / score-type-direction line / X and Y links / contribution / scope
->   note / when-a-page-is-warranted note)
+>   Header (breadcrumb: Home > Linkage Scores; built site: Home > Topics >
+>   the topic chain > the belief whose row this linkage scores, stopping at
+>   the page above, because the question under it is this page /
+>   question-as-title H1 / answer-key box / score-type-direction line / X and
+>   Y links / contribution / scope note / when-a-page-is-warranted note)
+>   (built site: the Score sits on the heading line, the line under it reads
+>   "Type: [kind of row] · Direction: [Supports / Weakens] · Votes never move
+>   a score.", and X and Y are a card under it, each label linked to its page
+>   with its truth beside it. Each section keeps one caption line, and its
+>   heading links its part of reading.html: linkage-page for the Linkage
+>   Arguments, the Check Table and the hidden assumptions and bias risks.)
 >   1. Linkage Arguments (two stacked tables, "Reasons to agree/disagree that X
 >      bears on Y", each # / Reason (pattern), its Truth / Confidence / Linkage /
 >      Importance / Uniqueness / Score on a line under it; a Pattern note under them; four starter
@@ -84,7 +92,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 > strengthen / weaken". Which word stays is the owner's call; until then the
 > two differ only in that word.
 
-Home (`/`) › Linkage Scores (`/algorithms/linkage-scores`) › [This Linkage]
+Home (`/`) › Linkage Scores (`/algorithms/linkage-scores`)
 
 AUTHORING RULES (hidden; readers never see this). This page scores one linkage: whether X supports (or weakens) Y, never whether X or Y is true on its own. The page title IS the linkage question, written in full words; never use arrow notation anywhere on the page. The linkage question is asked at full strength: if X were true, would it necessarily [support / weaken] Y? The Linkage Score is the answer as a degree: 1.0 means yes, Y must move if X is true; 0 means no, X's truth leaves Y untouched; in between means yes, but only if the assumptions named on this page hold. BRIDGE-FRAMING RULE: every reason cell is a complete proposition about whether X supports Y, its direction evident from the cell alone; a cell arguing that X or Y is true or false is misfiled and belongs on X's or Y's own page. Build a dedicated linkage page only when the connection is contested or load-bearing; routine linkages stay as rows on the belief page, and each Linkage cell on a belief page links to its linkage page like this one. All scores stay [bracketed] until the ReasonRank engine computes them; never fill a score cell for an empty row. Every table row ranks by its score, never by editorial placement; the software shows each table's top five rows and collapses the rest. The bold lead-in on each reason row is that row's pattern name (a stored field, not decoration); the four patterns per side are starter scaffolding, not fixed content or fixed order. A provisional estimate entered in the software is an author's bracket that the computed score supersedes; linkage scores are never hand-assigned as final (audit lock). Drift is signed: the rephrasing's linkage minus the canonical linkage. Worked failure-mode examples with real names and real politics live on the canonical Linkage Scores page, never in this template; keep the pattern rows here generic. Underscored [Bracketed_Tokens] are machine-replaceable slots; spell all words out, no abbreviations and no symbols in place of words.
 
