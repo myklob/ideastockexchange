@@ -2380,7 +2380,8 @@ class TestNothingIsSaidTwiceAtTheTopOfAPage(unittest.TestCase):
             meta = re.search(r'<p class="meta">(.*?)</p>', h, re.S)
             if not meta: continue
             checked += 1
-            both = set(re.findall(r'href="([^"#]+)', meta.group(1))) & set(re.findall(r'href="([^"#]+)', self.trail(h)))
+            # whole addresses: a position links the axis part of the topic page (#direction), which the trail does not
+            both = set(re.findall(r'href="([^"]+)"', meta.group(1))) & set(re.findall(r'href="([^"]+)"', self.trail(h)))
             self.assertEqual(both, set(), f'{self.c.key[pid]}: the line under the heading links again what the trail links')
             kind = re.search(r'<p class="kind">(.*?)</p>', h)
             if kind:
