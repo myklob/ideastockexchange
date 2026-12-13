@@ -120,6 +120,12 @@ discount and is meant to be.
                          same hint while typing (contribute.js carries a copy the tests hold to this one), and intake files
                          such a post with a note saying which words to replace. A prediction's deadline stays in the
                          row's own column, stated once; render_site prints it on the prediction's own page
+    atomic/              splits a compound reason into atomic claims (Rule 3): batches.py cuts the reasons not yet judged,
+                         atomic.js has one editor rewrite a batch and a second reader try to break each rewrite, and
+                         apply.py files the decisions. The reason keeps its page and key and takes the core claim as its
+                         words; a "because" half becomes a reason on its own page, a "so" half the sentence on its linkage
+                         page, a second claim a new reason beside it, a poll or figure a finding on its own page. Nothing
+                         argued is deleted; judged.json records every reason judged, in the words it was judged in
     views.py             what each view of the beliefs reads off the tables: the two parts of a truth score (logical
                          validity and verification, each the truth rule run on part of a page's rows), a belief's
                          importance, linkage per use, the category a cost or benefit is filed under by its unit, the
@@ -471,12 +477,15 @@ date rather than opening a second; an issue edited into a duplicate closes the o
 pull request that touches the site, so "merge when its checks pass" has a check to mean.
 
 A post can name its kind (`Kind of post`, an id from `vocab.py` such as `link.irrelevant` or `fallacy.straw-man`) and
-the belief listed on the page it is about (`Belief listed on the page`, that belief's claim key; the field was `Row` until
-December 2026, and intake still reads the old heading). The kind decides the section and side, and where it lands: the page,
+the argument listed on the page it is about (`Argument listed on the page`, that argument's claim key; the field was `Row`
+and then `Belief listed on the page` until December 2026, and intake still reads both old headings). The kind decides the section and side, and where it lands: the page,
 the row's own claim page, or the row's linkage, importance, uniqueness or equivalence page, which intake opens when the
 row has none (`intake.aim`). The kind rides on the new row as `tag` in its `extra` cell and nothing scores it. Every
-reason and finding row carries an "argue about this belief" link to `vocab.html?page=...&row=...`, which names the row and
-fills both into every "post one" link. `vocab.html` also says that the repository is MIT-licensed for anyone who wants
+reason, finding, prediction and work row carries a "Respond to this argument" link (finding, prediction, work) to
+`respond.html?page=...&row=...&as=...`, which names the row and the page it is listed on, asks the questions a reader can
+ask of it (is it true, does it bear on the page, how much does it matter here, does it repeat another, is its reasoning
+flawed) with a post for and against each, and fills both keys into every post link. `vocab.html` lists every kind of post,
+grouped by the question it answers (`vocab.GROUPS`), for on the left and against on the right. `vocab.html` also says that the repository is MIT-licensed for anyone who wants
 to run a copy with a rule of their own over the same tables, and points an AI assistant at the brief on `outline.html`.
 
 A vote never moves a score. `render_site.py` reads `votes.csv` when it is present (it is not in the workbook and

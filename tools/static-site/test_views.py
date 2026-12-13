@@ -487,6 +487,26 @@ class TestAPageShowsFirstAndExplainsAtItsFoot(Site):
             rest = re.sub(r'<p class="(?:deck|views|facts|take)"[^>]*>.*?</p>', '', top, flags=re.S)
             self.assertEqual(text(rest).strip(), '', f'{name}.html has more than a line and its counts above what it shows')
 
+    def test_no_page_opens_by_counting_what_it_holds(self):
+        """The owner (December 2026): "I hate your intros that count the # of things on a page. Those are stupid." He
+        named "The 197 kinds of post the site takes". So the line under a title, the line under that, a section's
+        heading bar and a link to a full list say what a list is, never how many things are in it."""
+        checked = 0
+        for name in self.LISTS + self.REFERENCE + ('index', 'about'):
+            h = self.page(name + '.html')
+            top = h[h.index('</h1>') + 5:]
+            top = top[:top.find('<table')] if '<table' in top else top
+            for line in re.findall(r'<p class="(?:deck|facts)"[^>]*>(.*?)</p>', top, re.S):
+                checked += 1
+                self.assertNotRegex(text(line), r'\b\d[\d,]*\s+(?!days\b)(?:of\s+\d[\d,]*\s+)?[A-Za-z]',
+                                    f'{name}.html opens by counting what it holds: {text(line)[:90]!r}')
+            for head in re.findall(r'<h2\b[^>]*>(.*?)</h2>', h, re.S):
+                self.assertNotRegex(text(head), r'\d[\d,]* of \d[\d,]*', f'{name}.html: a heading counts its table: {text(head)!r}')
+            self.assertNotRegex(h, r'>All \d', f'{name}.html: a link to a full list counts it')
+        notes = re.search(r'<div class="notes[^"]*">(.*?)</div>\s*</div>', self.page('about.html'), re.S)
+        self.assertNotRegex(text(notes.group(1)) if notes else '', r'\b\d[\d,]* beliefs\b', 'about.html opens by counting the beliefs')
+        self.assertGreater(checked, 10, 'too few opening lines were found for this to have checked anything')
+
     def test_what_a_list_means_is_at_its_foot_in_short_notes_that_link_on(self):
         for name in self.LISTS + ('vocab', 'types'):
             h = self.page(name + '.html')

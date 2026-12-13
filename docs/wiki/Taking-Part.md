@@ -34,7 +34,7 @@ Intake accepts thirty-six sections in all: twenty-seven a page can take and nine
 
 On the cost and benefit form, Estimate, Low end and High end are copied onto the row only when each is a number, the units go into the row's category, and who gains or pays goes into its `who` field when it names an interest page (`estimate`, `intake.py:342`).
 
-**Kind of post** and **Row** let a post say what it is and which row it is about: "this reason does not bear on the claim" (`link.irrelevant`) or "this is a straw man" (`fallacy.straw-man`). The kind decides where it lands: the page, the row's own claim page, or the row's linkage, importance, uniqueness or equivalence page, which intake opens when the row has none (`aim`, `intake.py:423`). Every reason and finding row has an "argue about this row" link that fills both in. The list of kinds is on [[What a Post Can Be]].
+**Kind of post** and **Argument listed on the page** let a post say what it is and which argument it is about: "this reason does not bear on the claim" (`link.irrelevant`) or "this is a straw man" (`fallacy.straw-man`). The kind decides where it lands: the page, the row's own claim page, or the row's linkage, importance, uniqueness or equivalence page, which intake opens when the row has none (`aim`, `intake.py:423`). Every reason, finding, prediction and work row has a "Respond to this argument" link (finding, prediction, work) that opens a page of the questions a reader can ask of it and fills both in. The list of kinds is on [[What a Post Can Be]].
 
 ## The duplicate check, twice
 

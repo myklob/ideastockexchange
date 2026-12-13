@@ -53,7 +53,7 @@ class TestEveryKindLandsSomewhere(unittest.TestCase):
 
     def test_the_form_has_the_two_fields_intake_reads(self):
         with open(os.path.join(HERE, '..', '..', '.github', 'ISSUE_TEMPLATE', 'contribute.yml')) as fh: form = fh.read()
-        for label in ('Kind of post', 'Belief listed on the page'):
+        for label in ('Kind of post', 'Argument listed on the page'):
             self.assertIn(f'label: {label}', form)
             self.assertIn(label, K.FIELDS['contribution'])
 
@@ -80,7 +80,7 @@ class TestThePageAndTheData(unittest.TestCase):
         shutil.rmtree(cls.out, ignore_errors=True)
 
     def test_the_page_lists_every_kind_and_links_nowhere_broken(self):
-        for t in V.TYPES: self.assertIn(f'<tr id="{t["id"]}">', self.page)
+        for t in V.TYPES: self.assertIn(f'id="{t["id"]}"', self.page)
         self.assertEqual(self.broken, [])
 
     def test_the_data_is_the_same_list(self):
@@ -106,7 +106,8 @@ class TestThePageAndTheData(unittest.TestCase):
         self.assertEqual(d['@type'], ['Claim', 'Belief'])
         self.assertAlmostEqual(d['truthScore'], self.c.truth(self.c.tabs['b']), places=6)
         self.assertEqual([(r['section'], r['side'], r.get('tag')) for r in d['rows']], [('argument', 'agree', 'truth.reason-for')])
-        self.assertIn('argue about this belief', h)
+        self.assertIn('Respond to this argument', h)
+        self.assertNotIn('argue about this belief', h)
         self.assertNotIn('about this row', h)
 
 

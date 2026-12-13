@@ -1,6 +1,6 @@
 # What a Post Can Be
 
-Every post on the Idea Stock Exchange is one of 197 named kinds: a reason to agree, a counterexample, a "this does not follow", a statistic, a small-sample objection, a cost, a straw man, a vote, a correction. Naming the kind is what lets thousands of separate posts add up instead of piling up: the site knows where each one goes and which number it can move once argued, and a program anywhere can read it the same way.
+Every post on the Idea Stock Exchange names what kind of post it is: a reason to agree, a counterexample, a "this does not follow", a statistic, a small-sample objection, a cost, a straw man, a vote, a correction. Naming the kind is what lets thousands of separate posts add up instead of piling up: the site knows where each one goes and which number it can move once argued, and a program anywhere can read it the same way.
 
 The full list, with an example and a "post one" link for each kind, is [vocab.html](https://myklob.github.io/ideastockexchange/beliefs/vocab.html).
 
@@ -20,7 +20,7 @@ Each kind belongs to one of fourteen families, each a question a reader might as
 
 | Family | The question | Kinds |
 |---|---|---|
-| [truth](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#truth) | Is it true? | 10 |
+| [truth](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#truth) | Is it true? | 6 |
 | [scheme](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#scheme) | What kind of reason is it? | 25 |
 | [link](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#link) | Does it bear on the conclusion? | 11 |
 | [imp](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#imp) | How much does it matter? | 9 |
@@ -30,12 +30,12 @@ Each kind belongs to one of fourteen families, each a question a reader might as
 | [test](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#test) | How would we know? | 8 |
 | [cba](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#cba) | What does it cost, and who gains? | 14 |
 | [interest](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#interest) | Whose interests and which values? | 9 |
-| [meaning](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#meaning) | What does it mean? | 10 |
-| [source](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#source) | Who said it, and where? | 10 |
+| [meaning](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#meaning) | What does it mean? | 12 |
+| [source](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#source) | Who said it, and where? | 12 |
 | [fallacy](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#fallacy) | Is the reasoning flawed? | 44 |
 | [house](https://myklob.github.io/ideastockexchange/beliefs/vocab.html#house) | Keeping the site in order | 8 |
 
-The counts are read from `vocab.TYPES` on today's master.
+The counts are read from `vocab.TYPES` on today's master. A family is the question its heading asks, so "Is it true?" holds only reasons a claim is true or false. Four kinds keep a `truth.` id from an earlier filing and are listed where they belong: a work's or a person's influence with the sources, and a broader or narrower belief with the other versions of a claim.
 
 ## Where each kind files
 
@@ -55,9 +55,9 @@ When a post aims at a row's linkage, importance, uniqueness or equivalence page 
 
 Each kind names the one number it can move (`moves`): the **truth** of the page it is filed on (89 kinds), a row's **linkage** (50), its **importance** (11) or its **uniqueness** (4). Forty-three move nothing even once argued: they are listed, not scored. Among them are a broader or narrower belief, a criterion, a cost or a benefit (which stay outside the truth score, see [[Likelihood of Costs and Benefits]]), the two equivalence kinds, and every house request.
 
-## The "argue about this row" link
+## The "Respond to this argument" link
 
-Every reason and finding row on a belief page carries an **argue about this row** link to `vocab.html?page=<page>&row=<row>`. On that page every "post one" link then opens the contribution form with the page and the row already filled in, so a reader can say "this does not follow" or "this is a straw man" about one exact row without knowing its key. The form's **Kind of post** and **Row** fields carry them to intake ([[Taking Part]]). In a Reason Outline the same kinds are written by their label or by their id and a colon, as in `link.irrelevant:` ([[The Reason Outline]]).
+Every reason, finding, prediction and work row on a belief or claim page carries a **Respond to this argument** link (it says finding, prediction or work for those) to `respond.html?page=<page>&row=<row>&as=<what it is>`. That page names the argument and the page it is listed on, and asks the questions a reader can ask of it: is it true (argued on its own page, because that does not depend on where it is listed), does it bear on this page's claim, how much does it matter here, does it repeat another argument, and is its reasoning flawed. Each question has a post for and a post against, and each post link opens the contribution form with the page and the argument already filled in, so a reader can say "this does not follow" or "this is a straw man" about one exact argument without knowing its key. The form's **Kind of post** and **Argument listed on the page** fields carry them to intake ([[Taking Part]]). The full list on `vocab.html` shows every kind grouped by the question it answers, for on the left and against on the right. In a Reason Outline the same kinds are written by their label or by their id and a colon, as in `link.irrelevant:` ([[The Reason Outline]]).
 
 ## The outside names
 

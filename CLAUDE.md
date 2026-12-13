@@ -294,8 +294,12 @@ December 2026: the same explanations on thousands of pages had grown to a quarte
 guide that exists;
 `sync_content.py` keeps the workbook and the reviewable CSVs in step; `vocab.py` what a post can be (197 kinds, each mapped to
 where intake files it and to AIF, ASPIC+, Walton's schemes and schema.org), behind `vocab.html`, `data/vocab.json`, the JSON-LD
-on every claim page, and intake's `Kind of post` and `Belief listed on the page` fields, which can open a row's linkage, importance or uniqueness
+on every claim page, and intake's `Kind of post` and `Argument listed on the page` fields, which can open a row's linkage, importance or uniqueness
 page. An empty linkage or uniqueness page starts at DEFLINK or DEFUNIQ (`evidence.FACTOR_START`), so opening one moves nothing.
+`vocab.GROUPS` puts kinds that answer one question together and `vocab.html` shows a group's kinds for on the left and against
+on the right; a family holds only what its heading asks (the owner, December 2026, read the ten kinds once listed under
+"Is it true?" as a pile of unrelated things), so a work's influence sits with the sources and broader and narrower beliefs
+with the other versions of a claim, their `truth.` ids unchanged because rows already carry them.
 `score_rules.py` is which rule each kind of debate leads with (a belief or claim of any kind counts every reason; a linkage,
 uniqueness, equivalence, driver or interest page counts a reason once it is argued; an importance page takes the most valid
 need at stake); it chooses the heading's number and nothing else, and no scorer imports it.
@@ -312,7 +316,17 @@ uses, explained on `outline.html`); a printout reads back to exactly the rows it
 nothing. `factcheck/` re-checks published rows with a Workflow run (`batches.py` cuts the rows not yet judged,
 `factcheck.js` runs one adversarial check, a primary-source second look and a refute check, `verdicts.py` rebuilds every
 verdict from the run journals, `apply.py` files them); `factcheck/judged.json` is the record of every row's verdict, and a
-correction is only ever filed as a sourced reason to disagree, never as an edit. There is no verdict module any more: a
+correction is only ever filed as a sourced reason to disagree, never as an edit. `atomic/` splits compound reasons into
+atomic claims, Rule 3 (the owner, December 2026, of a Die Hard reason that also said whom McClane was visiting: "The wife
+and kids inclusion doesn't seem to support the argument"): `batches.py` cuts the reasons not yet judged, `atomic.js` is the
+Workflow script (one editor a batch, then a second reader told to break each rewrite), and `apply.py` files the decisions.
+The reason keeps its page and key and takes the core claim as its words; a "because" half becomes a reason on the reason's
+own page, a "so" half the one sentence on its linkage page (opened empty, which moves nothing), a second claim a new
+reason beside it, and a poll or figure a finding on its own page. Nothing argued is deleted, new rows are appended because
+`factcheck/judged.json` names rows by position, and a rewrite that fails `standalone.py` or carries a number the reason did
+not have is held and listed. `atomic/judged.json` records every reason judged with the words it was judged in, so a rerun
+hands out only what is left. Truth scores do not move when a reason is split (nothing split off is argued yet); a Score
+rises by what each new reason weighs. There is no verdict module any more: a
 page prints its numbers and does not tell the reader what to conclude from them. The site is one idea per
 page: `index.html` is a way in (flowing columns of cards: search, the ranked lists, topics once more than one is filed; the cards come first, and what the site is takes two sentences at the foot with a More link to `about.html`), `lists.html`
 says for every ranking what it shows, how it is worked out and why it is tracked, and every card and column that ranks
@@ -389,8 +403,11 @@ claim. A number with nothing behind it prints grey; a number that does not exist
 
 **A page shows first and explains at its foot** (the owner's direction, December 2026: "we always want explanations at
 the bottom and short linked to further explanations", and each part of a page should be "self-evident with headings and
-stuff and minimal explanation"). A list page is a title, one line under it (`deck()`), its counts (`<p class="facts">`),
-then the list. What the list means comes after the last table, as short notes side by side (`about_list()`,
+stuff and minimal explanation"). A list page is a title, one line under it (`deck()`), then the list. **No page opens by
+counting what it holds** (the owner, December 2026: "I hate your intros that count the # of things on a page", of "The 197
+kinds of post the site takes"): the line under a title says what the page is for, a `<p class="facts">` line gives facts a
+reader acts on (what is ranked, what is left out), never a tally of the page, and a "see all" link names the list without
+its size (`test_views.py::test_no_page_opens_by_counting_what_it_holds`). What the list means comes after the last table, as short notes side by side (`about_list()`,
 `about_foot()`), ending in links to `lists.html` for the longer account and to the method page for the rule. `about.html`
 is the side page, questions and answers beside a map of the site, and `help_line()` links both from the foot of every
 page. Never open a list or a reference table with a paragraph, and never hold explaining text narrower than its column:
@@ -425,10 +442,29 @@ ledger is `content/stakes.csv`, written by intake from the stake form and absent
 wanted (the app uses LMSR), print it beside the truth score as a second number; do not replace the price.
 
 Contributor pages count what a person added by what it is (beliefs, reasons, evidence), never "rows". The same holds for
-every page a reader argues on (the owner's direction, December 2026: a row "is, to them, a belief"): the link under a reason
-reads "argue about this belief", and `test_score_rules.py::test_a_reader_never_meets_the_word_row` holds every kind of
+every page a reader argues on, and `test_score_rules.py::test_a_reader_never_meets_the_word_row` holds every kind of
 page to it. The method page, `types.html`, `outline.html` and the tables' own files keep the word where they document how
-pages are stored.
+pages are stored. What is listed under a claim is an **argument** (the owner, December 2026, of a reason on the Die Hard
+page: "This isn't a belief... This is an argument", and of the link that had read "argue about this belief": "I don't
+understand what [it] means and why it links here"). The link under each one reads `Respond to this argument` (finding,
+prediction or work for those; `respond_link()`), and opens `respond.html`, which names the argument and the page it is
+listed on and asks what can be asked of it: is it true, does it bear on this page, how much does it matter here, does it
+repeat another reason here, is its reasoning flawed, each answer a post for or against (`RESPOND`, `render_respond()`).
+Intake's field is `Argument listed on the page`, and the two older labels still parse (`intake.RENAMED`).
+
+**A claim page asks whether its claim is true** (the owner, December 2026: "an 'Is this true?' claim-specific reasons to
+agree/disagree template"). Its reasons section is headed `Is it true?` where a belief page says Argument Trees
+(`REASONS_TITLE`), and ends with the questions a claim of its kind has to answer, from `claim_types.py`, each with where
+its answer is filed and a link that posts one (`kind_questions()`). Not filled in yet lists only the parts that kind asks
+for, and evidence, though every empty part keeps its Add link (`kind_sections()`). Where This Page Is Used carries a
+Respond link on each listing, for the three questions that belong to a listing and not to the claim. A test that reads
+the reasons of both kinds of page finds them with `sec_at()` in `test_render.py`;
+`TestAClaimPageAsksWhetherItIsTrue` holds the layout.
+
+**Only a link is underlined, and not every link** (the owner, December 2026: "Shouldn't we only use underlines when there is
+a link? Doesn't modern design not always have underlines?"). A word with hover text (a factor on a reason's line) has no
+underline and no help cursor. Links inside sentences are underlined; a link that stands alone (a row's claim, a heading, a
+menu, an Add or Respond link) shows its underline on hover. `test_only_a_link_is_underlined` holds it.
 
 ### Running agent work on the static site (learned in the November 2026 re-check)
 

@@ -7339,7 +7339,7 @@ die-hard-christmas-movie,assumption,agree,film-set-christmas-eve,,,,,,,,,,,,,,,,
 die-hard-christmas-movie,assumption,agree,christmas-movie-does-have,,,,,,,,,,,,,,,,
 die-hard-christmas-movie,media,agree,yes-die-hard-christmas,,,,,,,,,,,,,,,,"url: https://api.semanticscholar.org/graph/v1/paper/DOI:10.1080/14775700.2023.2277073?fields=title,authors,year,venue,abstract,tldr | checked: 2026-11-14"
 die-hard-christmas-movie,argument,disagree,die-hard-s-plot,,,,,,,,,,,,,,,,
-die-hard-christmas-movie,argument,disagree,christmas-movie-one-evokes,,,,,,,,,,,,,,,,url: https://www.rottentomatoes.com/m/die_hard | checked: 2026-11-14
+die-hard-christmas-movie,argument,disagree,christmas-movie-one-evokes,,,argu-christmas-movie-one-die-hard,,,,,,,,,,,,,url: https://www.rottentomatoes.com/m/die_hard | checked: 2026-11-14
 die-hard-christmas-movie,argument,disagree,calling-every-film-set,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Eyes_Wide_Shut | checked: 2026-11-14
 die-hard-christmas-movie,argument,disagree,studio-s-christmas-marketing,,,,,,,,,,,,,,,,
 die-hard-christmas-movie,evidence,disagree,yougov-s-november-2023,,"YouGov, 'Do you think Die Hard is a Christmas movie? That might depend on how old you are,' November 15 to 19, 2023 (1,000 US adult citizens)",,,,,,,,,,,,,,url: https://yougov.com/en-us/articles/48187-die-hard-christmas-movie-might-depend-age | checked: 2026-11-14
@@ -7467,7 +7467,7 @@ taylor-swift-most-important,assumption,agree,twenty-five-years-evidence,,,,,,,,,
 taylor-swift-most-important,person,agree,sam-lansky-wrote-time,,,,,,,,,,,,,,,,url: https://time.com/6342806/person-of-the-year-2023-taylor-swift/ | checked: 2026-11-14
 taylor-swift-most-important,media,agree,taylor-swift-time-s,,,,,,,,,,,,,,,,url: https://time.com/6343069/taylor-swift-history-person-of-the-year/ | checked: 2026-11-14
 taylor-swift-most-important,media,agree,heartbreak-national-anthem-how,,,,,,,,,,,,,,,,url: https://www.kirkusreviews.com/book-reviews/rob-sheffield/heartbreak-is-the-national-anthem/ | checked: 2026-11-14
-taylor-swift-most-important,argument,disagree,commercial-size-same-importance,,,,,,,,,,,,,,,,
+taylor-swift-most-important,argument,disagree,commercial-size-same-importance,,,argu-commercial-size-same-taylor-swift,,,,,,,,,,,,,
 taylor-swift-most-important,argument,disagree,hip-hop-became-most,,,,,,,,,,,,,,,,url: https://www.nielsen.com/wp-content/uploads/sites/2/2019/04/2017-year-end-music-report-us.pdf | checked: 2026-11-14
 taylor-swift-most-important,argument,disagree,beyonc-has-stronger-claim,,,,,,,,,,,,,,,,url: https://thegrio.com/2024/12/04/billboard-names-beyonce-the-greatest-pop-star-of-the-21st-century | checked: 2026-11-14
 taylor-swift-most-important,argument,disagree,taylor-swift-s-dominance,,,,,,,,,,,,,,,,url: https://newsroom.spotify.com/2025-12-03/wrapped-top-artists-songs-albums-podcasts-audiobooks/ | checked: 2026-11-14
@@ -7523,9 +7523,9 @@ taylor-swift-most-important,value,,,,,,,,,,,,,,,,,,"value: Reach | srank: 1 | or
 beatles-overrated,argument,agree,beatles-generally-credited-ideas,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Please_Please_Me | checked: 2026-11-14
 beatles-overrated,argument,agree,beatles-standing-greatest-band,,,,,,,,,,,,,,,,
 beatles-overrated,argument,agree,beatles-were-capable-rather,,,,,,,,,,,,,,,,
-beatles-overrated,argument,agree,much-sound-credited-beatles,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Geoff_Emerick | checked: 2026-11-14
+beatles-overrated,argument,agree,much-sound-credited-beatles,,,argu-much-sound-credited-beatles-overrated,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Geoff_Emerick | checked: 2026-11-14
 beatles-overrated,argument,agree,several-innovations-popularly-credited,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/In_the_Wee_Small_Hours | checked: 2026-11-14
-beatles-overrated,argument,agree,rise-hip-hop-changed,,,,,,,,,,,,,,,,url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4453253/ | checked: 2026-11-14
+beatles-overrated,argument,agree,rise-hip-hop-changed,,,argu-rise-hip-hop-beatles-overrated,,,,,,,,,,,,,url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4453253/ | checked: 2026-11-14
 beatles-overrated,evidence,agree,audio-analysis-about-17,,"Mauch, MacCallum, Levy and Leroi, ""The evolution of popular music: USA 1960-2010,"" Royal Society Open Science 2:150081, 2015",,,,,,,,,,,,,,url: https://arxiv.org/abs/1502.05417 | checked: 2026-11-14
 beatles-overrated,evidence,agree,same-2015-study-found,,"Mauch, MacCallum, Levy and Leroi, ""The evolution of popular music: USA 1960-2010,"" Royal Society Open Science 2:150081, 2015",,,,,,,,,,,,,,url: https://arxiv.org/abs/1502.05417 | checked: 2026-11-14
 beatles-overrated,evidence,agree,rolling-stone-s-500,,"Rolling Stone, ""The 500 Greatest Albums of All Time,"" 2003, 2012 and 2020 editions (as summarized in Wikipedia, ""Rolling Stone's 500 Greatest Albums of All Time"")",,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Rolling_Stone%27s_500_Greatest_Albums_of_All_Time | checked: 2026-11-14
@@ -7539,7 +7539,7 @@ beatles-overrated,assumption,agree,judgments-about-quality-popular,,,,,,,,,,,,,,
 beatles-overrated,person,agree,frank-zappa-mothers-invention,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/We%27re_Only_in_It_for_the_Money | checked: 2026-11-14
 beatles-overrated,media,agree,how-beatles-destroyed-rock,,,,,,,,,,,,,,,,url: https://www.timeshighereducation.com/node/81549 | checked: 2026-11-14
 beatles-overrated,media,agree,here-there-everywhere-my,,,,,,,,,,,,,,,,"url: https://openlibrary.org/search.json?q=here+there+and+everywhere+emerick&fields=title,author_name,publisher,first_publish_year,subtitle&limit=5 | checked: 2026-11-14"
-beatles-overrated,argument,disagree,beatles-wrote-unusually-large,,,,,,,,,,,,,,,,
+beatles-overrated,argument,disagree,beatles-wrote-unusually-large,,,argu-beatles-wrote-unusually-beatles-overrated,,,,,,,,,,,,,
 beatles-overrated,argument,disagree,beatles-changed-about-seven,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Abbey_Road | checked: 2026-11-14
 beatles-overrated,argument,disagree,beatles-helped-make-normal,,,,,,,,,,,,,,,,url: https://www.statsignificant.com/p/do-music-stars-write-their-own-songs | checked: 2026-11-14
 beatles-overrated,argument,disagree,beatles-often-sound-ordinary,,,,,,,,,,,,,,,,
@@ -7596,10 +7596,10 @@ beatles-overrated,dispute,,,Values,,,,,,,,,,,,,,,"what: Supporters weight origin
 beatles-overrated,value,,,,,,,,,,,,,,,,,,"value: Originality | srank: 1 | orank: 3 | why: Supporters care most about who did something first, while opponents count making a form popular and better as its own achievement."
 streaming-has-made-harder,argument,agree,streaming-services-pay-recording,,,,,,,,,,,,,,,,url: https://tlaib.house.gov/posts/tlaib-introduces-living-wage-for-musicians-act | checked: 2026-11-08
 streaming-has-made-harder,argument,agree,streaming-concentrates-listening-very,,,,,,,,,,,,,,,,url: https://www.gov.uk/government/publications/music-and-streaming-market-study-final-report/executive-summary | checked: 2026-11-08
-streaming-has-made-harder,argument,agree,streaming-replaced-album-download,,,,,,,,,,,,,,,,url: https://riaa.com/wp-content/uploads/2025/03/RIAA-2024Year-End-Revenue-Report.pdf | checked: 2026-11-08
+streaming-has-made-harder,argument,agree,streaming-replaced-album-download,,,argu-streaming-replaced-album-streaming-has,,,,,,,,,,,,,url: https://riaa.com/wp-content/uploads/2025/03/RIAA-2024Year-End-Revenue-Report.pdf | checked: 2026-11-08
 streaming-has-made-harder,argument,agree,pro-rata-payout-system,,,,,,,,,,,,,,,,url: https://techxplore.com/news/2024-08-spotify-music-money-ads-subscription.html | checked: 2026-11-08
 streaming-has-made-harder,argument,agree,spotify-s-2024-rule,,,,,,,,,,,,,,,,url: https://artists.spotify.com/en/blog/modernizing-our-royalty-system | checked: 2026-11-08
-streaming-has-made-harder,argument,agree,streaming-makes-releasing-music,,,,,,,,,,,,,,,,
+streaming-has-made-harder,argument,agree,streaming-makes-releasing-music,,,argu-streaming-makes-releasing-streaming-has,,,,,,,,,,,,,
 streaming-has-made-harder,evidence,agree,survey-uk-musicians-47,,"David Hesmondhalgh, Richard Osborne, Hyojung Sun and Kenny Barr, Music Creators' Earnings in the Digital Era, UK Intellectual Property Office, 2021",,,,,,,,,,,,,,url: https://www.gov.uk/government/publications/music-creators-earnings-in-the-digital-era/executive-summary | checked: 2026-11-08
 streaming-has-made-harder,evidence,agree,average-uk-artist-earned,,"UK Competition and Markets Authority, Music and streaming market study: final report (executive summary), 2022",,,,,,,,,,,,,,url: https://www.gov.uk/government/publications/music-and-streaming-market-study-final-report/executive-summary | checked: 2026-11-08
 streaming-has-made-harder,evidence,agree,since-2024-spotify-has,,"Spotify royalty change announced November 2023, as summarized in Wikipedia, 'Spotify', accessed 2026",,,,,,,,,,,,,,url: https://artists.spotify.com/en/blog/modernizing-our-royalty-system | checked: 2026-11-08
@@ -7614,7 +7614,7 @@ streaming-has-made-harder,person,agree,thom-yorke-radiohead-pulled,,,,,,,,,,,,,,
 streaming-has-made-harder,person,agree,taylor-swift-removed-her,,,,,,,,,,,,,,,,url: https://www.hypebot.com/taylor-swift-breaks-spotify-silence-im-not-willing-to-contribute-my-lifes-work-to-an-experiment | checked: 2026-11-08
 streaming-has-made-harder,person,agree,u-s-representative-rashida,,,,,,,,,,,,,,,,url: https://tlaib.house.gov/posts/tlaib-introduces-living-wage-for-musicians-act | checked: 2026-11-08
 streaming-has-made-harder,argument,disagree,streaming-ended-piracy-driven,,,,,,,,,,,,,,,,url: https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/ | checked: 2026-11-08
-streaming-has-made-harder,argument,disagree,before-streaming-recorded-music,,,,,,,,,,,,,,,,
+streaming-has-made-harder,argument,disagree,before-streaming-recorded-music,,,argu-before-streaming-recorded-streaming-has,,,,,,,,,,,,,
 streaming-has-made-harder,argument,disagree,streaming-lets-independent-musicians,,,,,,,,,,,,,,,,
 streaming-has-made-harder,argument,disagree,streaming-pays-musician-every,,,,,,,,,,,,,,,,
 streaming-has-made-harder,argument,disagree,most-hardship-musicians-blame,,,,,,,,,,,,,,,,
@@ -7663,8 +7663,8 @@ streaming-has-made-harder,dispute,,,Causal,,,,,,,,,,,,,,,"what: Whether low reco
 streaming-has-made-harder,dispute,,,Definitional,,,,,,,,,,,,,,,what: Whether 'harder to earn a living' should be judged by the typical musician's income or by how many musicians can earn anything at all from recordings. | move: Both sides agreeing in advance to report both the median income and the count of musicians above a living-wage threshold would turn the disagreement into numbers.
 streaming-has-made-harder,value,,,,,,,,,,,,,,,,,,value: Fairness | srank: 1 | orank: 2 | why: Supporters care most that the people who make the music get a fair share of what listeners pay; opponents care too but weigh it against other gains.
 popular-music-really-was,argument,agree,critics-musicians-asked-name,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Rolling_Stone%27s_500_Greatest_Albums_of_All_Time | checked: 2026-11-14
-popular-music-really-was,argument,agree,english-language-pop-lyrics,,,,,,,,,,,,,,,,url: https://europepmc.org/article/PMC/PMC10978890 | checked: 2026-11-14
-popular-music-really-was,argument,agree,songs-1970s-1980s-still,,,,,,,,,,,,,,,,url: https://mediaweek.com.au/media-1/vevo-launches-nostalgia-targeting-as-gen-z-embraces-a-past-it-never-lived | checked: 2026-11-14
+popular-music-really-was,argument,agree,english-language-pop-lyrics,,,argu-english-language-pop-popular-music,,,,,,,,,,,,,url: https://europepmc.org/article/PMC/PMC10978890 | checked: 2026-11-14
+popular-music-really-was,argument,agree,songs-1970s-1980s-still,,,argu-songs-1970s-1980s-popular-music,,,,,,,,,,,,,url: https://mediaweek.com.au/media-1/vevo-launches-nostalgia-targeting-as-gen-z-embraces-a-past-it-never-lived | checked: 2026-11-14
 popular-music-really-was,argument,agree,streaming-pays-play-rewards,,,,,,,,,,,,,,,,url: https://dev.to/tonywangca/are-songs-really-getting-shorter-6618-hot-100-hits-1959-2025-4cdg | checked: 2026-11-14
 popular-music-really-was,argument,agree,albums-1970s-1980s-were,,,,,,,,,,,,,,,,
 popular-music-really-was,evidence,agree,rolling-stone-s-2020,,"Rolling Stone, The 500 Greatest Albums of All Time (2020 revision), decade counts as tabulated by Wikipedia, ""Rolling Stone's 500 Greatest Albums of All Time""",,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Rolling_Stone%27s_500_Greatest_Albums_of_All_Time | checked: 2026-11-14
@@ -7680,10 +7680,10 @@ popular-music-really-was,person,agree,simon-reynolds-british-music,,,,,,,,,,,,,,
 popular-music-really-was,media,agree,measuring-evolution-contemporary-western,,,,,,,,,,,,,,,,url: https://europepmc.org/article/PMC/PMC3405292 | checked: 2026-11-14
 popular-music-really-was,media,agree,song-lyrics-have-become,,,,,,,,,,,,,,,,url: https://europepmc.org/article/PMC/PMC10978890 | checked: 2026-11-14
 popular-music-really-was,media,agree,retromania-pop-culture-s,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Simon_Reynolds | checked: 2026-11-14
-popular-music-really-was,argument,disagree,only-best-songs-1970s,,,,,,,,,,,,,,,,
-popular-music-really-was,argument,disagree,measured-audio-us-charts,,,,,,,,,,,,,,,,url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4453253/ | checked: 2026-11-14
+popular-music-really-was,argument,disagree,only-best-songs-1970s,,,argu-only-best-songs-popular-music,,,,,,,,,,,,,
+popular-music-really-was,argument,disagree,measured-audio-us-charts,,,argu-measured-audio-us-popular-music,,,,,,,,,,,,,url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4453253/ | checked: 2026-11-14
 popular-music-really-was,argument,disagree,far-more-music-released,,,,,,,,,,,,,,,,url: https://www.musicbusinessworldwide.com/there-are-now-120000-new-tracks-hitting-music-streaming-services-each-day/ | checked: 2026-11-14
-popular-music-really-was,argument,disagree,whether-one-decade-s,,,,,,,,,,,,,,,,
+popular-music-really-was,argument,disagree,whether-one-decade-s,,,argu-whether-one-decade-popular-music,,,,,,,,,,,,,
 popular-music-really-was,argument,disagree,popular-music-today-draws,,,,,,,,,,,,,,,,url: https://www.euronews.com/culture/2024/01/11/the-rise-of-world-music-young-listeners-in-the-us-are-falling-for-non-english-speaking-art | checked: 2026-11-14
 popular-music-really-was,evidence,disagree,audio-analysis-about-17-2,,"Mauch M, MacCallum RM, Levy M, Leroi AM, ""The evolution of popular music: USA 1960-2010,"" Royal Society Open Science, 2015",,,,,,,,,,,,,,url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4453253/ | checked: 2026-11-14
 popular-music-really-was,evidence,disagree,study-4-824-people,,"Renwick J, Woolhouse MH, ""Reminiscence bump invariance with respect to genre, age, and country,"" Psychology of Music, 2023",,,,,,,,,,,,,,url: https://europepmc.org/article/PMC/PMC10357890 | checked: 2026-11-14
@@ -7749,11 +7749,11 @@ hot-dog-sandwich,assumption,agree,food-can-have-its,,,,,,,,,,,,,,,,
 hot-dog-sandwich,person,agree,food-podcaster-dan-pashman,,,,,,,,,,,,,,,,url: https://www.timeout.com/newyork/comedy/the-case-for-hot-dogs-as-sandwiches | checked: 2026-11-14
 hot-dog-sandwich,media,agree,sandwich-history-10-words,,,,,,,,,,,,,,,,url: https://www.merriam-webster.com/wordplay/to-chew-on-10-kinds-of-sandwiches | checked: 2026-11-14
 hot-dog-sandwich,media,agree,john-hodgman-v-dan,,,,,,,,,,,,,,,,url: https://wnyc.org/story/john-hodgman-v-dan-pashman-are-hot-dogs-sandwiches/ | checked: 2026-11-14
-hot-dog-sandwich,argument,disagree,ordinary-american-speech-people,,,,,,,,,,,,,,,,
+hot-dog-sandwich,argument,disagree,ordinary-american-speech-people,,,argu-ordinary-american-speech-hot-dog,,,,,,,,,,,,,
 hot-dog-sandwich,argument,disagree,national-hot-dog-sausage,,,,,,,,,,,,,,,,url: https://www.mentalfloss.com/article/71027/hot-dog-council-says-hot-dog-not-sandwich | checked: 2026-11-14
 hot-dog-sandwich,argument,disagree,massachusetts-court-held-2006,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Sandwich | checked: 2026-11-14
-hot-dog-sandwich,argument,disagree,hot-dog-defined-its,,,,,,,,,,,,,,,,
-hot-dog-sandwich,argument,disagree,any-definition-sandwich-broad,,,,,,,,,,,,,,,,
+hot-dog-sandwich,argument,disagree,hot-dog-defined-its,,,argu-hot-dog-defined-hot-dog,,,,,,,,,,,,,
+hot-dog-sandwich,argument,disagree,any-definition-sandwich-broad,,,argu-any-definition-sandwich-hot-dog,,,,,,,,,,,,,
 hot-dog-sandwich,evidence,disagree,national-hot-dog-sausage-2,,"Lindsay Deutsch, ""Is a hot dog a sandwich? Council rules once and for all,"" USA Today, November 7, 2015",,,,,,,,,,,,,,url: https://www.goodmorningamerica.com/news/story/hot-dogs-sandwiches-national-hot-dog-sausage-council-35033051 | checked: 2026-11-14
 hot-dog-sandwich,prediction,disagree,nationally-representative-poll-u-2,,,,,,,,,,,,,,,"By December 31, 2027; checked against the published toplines of any probability-sample poll by a recognized pollster that asks both questions.",
 hot-dog-sandwich,prediction,disagree,fewer-than-one-ten,,,,,,,,,,,,,,,"By June 30, 2027; checked by a menu survey of those chains' published online menus.",
@@ -8051,12 +8051,12 @@ everyday-arguments,topic_media,,sandwich-history-10-words,,,,,,,,,,,,,,,,"medium
 everyday-arguments,topic_media,,john-hodgman-v-dan,,,,,,,,,,,,,,,,"medium: Show | tone: Popular | positivity: -50 | strength: 50 | insight: A food show debate on whether hot dogs are sandwiches, filed on the side that says they are."
 everyday-arguments,topic_media,,national-hot-dog-sausage-3,,,,,,,,,,,,,,,,medium: Article | tone: Advocacy | positivity: +80 | strength: 50 | insight: The meat industry's own hot dog body declared in 2015 that a hot dog is not a sandwich but a category of its own.
 everyday-arguments,topic_media,,famous-people-weigh-heated,,,,,,,,,,,,,,,,medium: Article | tone: Advocacy | positivity: +50 | strength: 20 | insight: The National Hot Dog and Sausage Council gathers public figures' views on the hot dog sandwich debate in support of its position that a hot dog is not a sandwich.
-pineapple-belongs-pizza,argument,agree,most-americans-march-2023,,,,,,,,,,,,,,,,url: https://yougov.com/en-us/articles/45715-americans-favorite-pizza-topping-pepperoni-poll | checked: 2026-11-14
+pineapple-belongs-pizza,argument,agree,most-americans-march-2023,,,argu-most-americans-march-pineapple-belongs,,,,,,,,,,,,,url: https://yougov.com/en-us/articles/45715-americans-favorite-pizza-topping-pepperoni-poll | checked: 2026-11-14
 pineapple-belongs-pizza,argument,agree,pineapple-s-sweetness-sharp,,,,,,,,,,,,,,,,
-pineapple-belongs-pizza,argument,agree,pizza-has-always-changed,,,,,,,,,,,,,,,,url: https://time.com/4814056/hawaiian-pizza-pineapple-sam-panopoulos-death/ | checked: 2026-11-14
+pineapple-belongs-pizza,argument,agree,pizza-has-always-changed,,,argu-pizza-has-always-pineapple-belongs,,,,,,,,,,,,,url: https://time.com/4814056/hawaiian-pizza-pineapple-sam-panopoulos-death/ | checked: 2026-11-14
 pineapple-belongs-pizza,argument,agree,respected-italian-pizza-makers,,,,,,,,,,,,,,,,url: https://www.thelocal.it/20240104/have-italians-finally-digested-the-idea-of-pineapple-on-pizza | checked: 2026-11-14
-pineapple-belongs-pizza,argument,agree,italian-pizzerias-already-serve,,,,,,,,,,,,,,,,url: https://www.pepeingrani.it/menu | checked: 2026-11-14
-pineapple-belongs-pizza,argument,agree,whether-topping-belongs-pizza,,,,,,,,,,,,,,,,
+pineapple-belongs-pizza,argument,agree,italian-pizzerias-already-serve,,,argu-italian-pizzerias-already-pineapple-belongs,,,,,,,,,,,,,url: https://www.pepeingrani.it/menu | checked: 2026-11-14
+pineapple-belongs-pizza,argument,agree,whether-topping-belongs-pizza,,,argu-whether-topping-belongs-pineapple-belongs,,,,,,,,,,,,,
 pineapple-belongs-pizza,evidence,agree,yougov-poll-1-000,,"YouGov, ""Americans' favorite pizza topping is pepperoni. Their least favorite, by far: anchovies,"" May 16, 2023",,,,,,,,,,,,,,url: https://yougov.com/en-us/articles/45715-americans-favorite-pizza-topping-pepperoni-poll | checked: 2026-11-14
 pineapple-belongs-pizza,evidence,agree,2017-yougov-poll-britons,,"YouGov UK, Matthew Smith, ""Does pineapple belong on a pizza?"", March 6, 2017",,,,,,,,,,,,,,url: https://yougov.com/en-gb/articles/17714-does-pineapple-belong-pizza | checked: 2026-11-14
 pineapple-belongs-pizza,evidence,agree,hawaiian-pizza-was-most,,"Pizza Marketing Quarterly (PMQ), 1999, as cited in the Wikipedia article ""Hawaiian pizza""",,,,,,,,,,,,,,url: http://www.pmq.com/Winter-1999/PMQ-Goes-To-Australia/ | checked: 2026-11-14
@@ -8071,9 +8071,9 @@ pineapple-belongs-pizza,person,agree,canadian-prime-minister-justin,,,,,,,,,,,,,
 pineapple-belongs-pizza,person,agree,franco-pepe-pizza-maker,,,,,,,,,,,,,,,,url: https://www.identitagolose.it/sito/it/112/22986/news/la-pizza-all-ananas-di-franco-pepe-piatto-dell-anno-di-identit-milano.html | checked: 2026-11-14
 pineapple-belongs-pizza,media,agree,pizza-global-history-carol,,,,,,,,,,,,,,,,url: https://reaktionbooks.co.uk/work/pizza | checked: 2026-11-14
 pineapple-belongs-pizza,argument,disagree,pineapple-generally-releases-juice,,,,,,,,,,,,,,,,
-pineapple-belongs-pizza,argument,disagree,italians-whose-country-gave,,,,,,,,,,,,,,,,url: https://yougov.com/articles/40810-italian-food-crimes | checked: 2026-11-14
+pineapple-belongs-pizza,argument,disagree,italians-whose-country-gave,,,argu-italians-whose-country-pineapple-belongs,,,,,,,,,,,,,url: https://yougov.com/articles/40810-italian-food-crimes | checked: 2026-11-14
 pineapple-belongs-pizza,argument,disagree,syrup-sweet-taste-canned,,,,,,,,,,,,,,,,
-pineapple-belongs-pizza,argument,disagree,more-american-adults-disliked,,,,,,,,,,,,,,,,url: https://yougov.com/en-us/articles/34075-most-liked-disliked-pizza-toppings-poll-data | checked: 2026-11-14
+pineapple-belongs-pizza,argument,disagree,more-american-adults-disliked,,,argu-more-american-adults-pineapple-belongs,,,,,,,,,,,,,url: https://yougov.com/en-us/articles/34075-most-liked-disliked-pizza-toppings-poll-data | checked: 2026-11-14
 pineapple-belongs-pizza,argument,disagree,neapolitan-pizza-style-protected,,,,,,,,,,,,,,,,url: https://publications.europa.eu/resource/celex/32010R0097 | checked: 2026-11-14
 pineapple-belongs-pizza,evidence,disagree,yougov-poll-6-168,,"YouGov, ""These are the most liked - and disliked - pizza toppings in America,"" February 8, 2021",,,,,,,,,,,,,,url: https://yougov.com/en-us/articles/34075-most-liked-disliked-pizza-toppings-poll-data | checked: 2026-11-14
 pineapple-belongs-pizza,evidence,disagree,2022-yougov-survey-across,,"YouGov, ""You're doing Italian food all wrong, say Italians,"" February 3, 2022",,,,,,,,,,,,,,url: https://yougov.com/articles/40810-italian-food-crimes | checked: 2026-11-14
@@ -13118,3 +13118,44 @@ argu-members-keep-property-barring-members,argument,disagree,,"Whether a ban on 
 argu-members-keep-property-barring-members,argument,disagree,,A rule can restrict a lawful activity and still do exactly what it claims.,,,,,,,,,True but irrelevant,,,,,,tag: link.irrelevant
 pred-jurisdiction-adopts-holdings-barring-members,argument,disagree,,"If a scandal brings a stock ban together with other ethics reforms and closer press scrutiny, a fall in conflicted votes after the ban cannot be credited to the ban alone.",,,,,,,,,Missing step,,,,,,tag: link.other-explanation
 pred-jurisdiction-adopts-holdings-barring-members,argument,disagree,,"If legislatures where conflicted trading is already falling are the ones that pass stock bans, a before-and-after comparison will credit the bans with a decline that began before them.",,,,,,,,,Missing step,,,,,,tag: link.other-explanation
+die-hard-christmas-movie,argument,agree,die-hard-s-plot-set,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Die_Hard | checked: 2026-11-14
+summer-release-date-does,argument,agree,20th-century-fox-opened-christmas,,,,,,,,,,,,,,,,url: https://catalog.afi.com/Catalog/moviedetails/25270 | checked: 2026-11-14
+die-hard-s-plot,argument,agree,die-hard-s-plot-work,,,,,,,,,,,,,,,,
+calling-every-film-set,argument,agree,calling-every-film-set-christmas,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Eyes_Wide_Shut | checked: 2026-11-14
+sopranos-best-television-drama,argument,agree,most-acclaimed-television-dramas-made,,,,,,,,,,,,,,,,
+no-shared-yardstick-exists,argument,agree,no-shared-yardstick-exists-ranking,,,,,,,,,,,,,,,,
+all-time-television-rankings,argument,agree,all-time-television-rankings-drawn,,,,,,,,,,,,,,,,url: https://au.variety.com/lists/100-greatest-tv-shows-all-time/mad-men | checked: 2026-11-08
+taylor-swift-most-important,argument,agree,taylor-swift-principal-writer-her,,,,,,,,,,,,,,,,url: https://uk.news.yahoo.com/taylor-swift-breaks-record-most-042859749.html | checked: 2026-11-14
+taylor-swift-s-reach,evidence,agree,federal-reserve-noted-effect-taylor,,,,,,,,,,,,,,,,
+taylor-swift-most-important,argument,disagree,commercial-size-same-importance-popular,,,,,,,,,,,,,,,,
+hip-hop-became-most,argument,agree,hip-hop-became-most-listened,,,,,,,,,,,,,,,,url: https://www.nielsen.com/wp-content/uploads/sites/2/2019/04/2017-year-end-music-report-us.pdf | checked: 2026-11-14
+beyonc-has-stronger-claim,argument,agree,beyonc-combined-huge-sales-bolder,,,,,,,,,,,,,,,,url: https://thegrio.com/2024/12/04/billboard-names-beyonce-the-greatest-pop-star-of-the-21st-century | checked: 2026-11-14
+taylor-swift-most-important,argument,disagree,bad-bunny-won-first-album,,,,,,,,,,,,,,,,url: https://newsroom.spotify.com/2025-12-03/wrapped-top-artists-songs-albums-podcasts-audiobooks/ | checked: 2026-11-14
+taylor-swift-s-record,argument,agree,taylor-swift-s-record-sales,,,,,,,,,,,,,,,,
+too-early-name-most,argument,agree,musician-s-importance-mostly-judged,,,,,,,,,,,,,,,,
+too-early-name-most,argument,agree,musician-s-influence-later-musicians,,,,,,,,,,,,,,,,
+beatles-generally-credited-ideas,argument,agree,beatles-covered-1950s-rock-roll,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Please_Please_Me | checked: 2026-11-14
+beatles-standing-greatest-band,argument,agree,baby-boom-generation-which-grew,,,,,,,,,,,,,,,,
+beatles-were-capable-rather,argument,agree,many-1960s-session-jazz-musicians,,,,,,,,,,,,,,,,
+several-innovations-popularly-credited,argument,agree,frank-sinatra-s-1955-album,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/In_the_Wee_Small_Hours | checked: 2026-11-14
+several-innovations-popularly-credited,evidence,agree,paul-mccartney-has-said-beach,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/In_the_Wee_Small_Hours | checked: 2026-11-14
+beatles-often-sound-ordinary,argument,agree,so-many-later-acts-copied,,,,,,,,,,,,,,,,
+musicians-very-different-styles,argument,agree,musicians-very-different-styles-including,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Eleanor_Rigby | checked: 2026-11-14
+borrowing-american-rhythm-blues,argument,agree,every-major-popular-musician-builds,,,,,,,,,,,,,,,,
+borrowing-american-rhythm-blues,argument,agree,beatles-openly-named-artists-who,,,,,,,,,,,,,,,,
+streaming-services-pay-recording,argument,agree,streaming-services-pay-recording-royalties,,,,,,,,,,,,,,,,url: https://tlaib.house.gov/posts/tlaib-introduces-living-wage-for-musicians-act | checked: 2026-11-08
+streaming-concentrates-listening-very,argument,agree,streaming-concentrates-listening-very-small,,,,,,,,,,,,,,,,url: https://www.gov.uk/government/publications/music-and-streaming-market-study-final-report/executive-summary | checked: 2026-11-08
+streaming-makes-releasing-music,argument,agree,streaming-makes-releasing-music-nearly,,,,,,,,,,,,,,,,
+streaming-has-made-harder,argument,disagree,global-recorded-music-revenue-has,,,,,,,,,,,,,,,,url: https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/ | checked: 2026-11-08
+streaming-lets-independent-musicians,argument,agree,streaming-lets-independent-musicians-reach,,,,,,,,,,,,,,,,
+streaming-pays-musician-every,argument,agree,streaming-pays-musician-every-time,,,,,,,,,,,,,,,,
+streaming-pays-play-rewards,argument,agree,streaming-s-pay-play-model,,,,,,,,,,,,,,,,url: https://dev.to/tonywangca/are-songs-really-getting-shorter-6618-hot-100-hits-1959-2025-4cdg | checked: 2026-11-14
+albums-1970s-1980s-were,argument,agree,albums-1970s-1980s-were-made,,,,,,,,,,,,,,,,
+far-more-music-released,argument,agree,far-more-music-released-now,,,,,,,,,,,,,,,,url: https://www.musicbusinessworldwide.com/there-are-now-120000-new-tracks-hitting-music-streaming-services-each-day/ | checked: 2026-11-14
+merriam-webster-defines-sandwich,argument,agree,hot-dog-filling-split-roll,,,,,,,,,,,,,,,,url: https://www.merriam-webster.com/dictionary/sandwich | checked: 2026-11-14
+merriam-webster-defines-sandwich,evidence,agree,merriam-webster-defines-sandwich-two,,,,,,,,,,,,,,,,url: https://www.merriam-webster.com/dictionary/sandwich | checked: 2026-11-14
+new-york-state-s,evidence,agree,new-york-state-s-tax,,,,,,,,,,,,,,,,url: https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/sandwiches.htm | checked: 2026-11-14
+massachusetts-court-held-2006,argument,agree,hot-dog-bun-single-roll,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Sandwich | checked: 2026-11-14
+massachusetts-court-held-2006,evidence,agree,massachusetts-court-held-2006-sandwich,,,,,,,,,,,,,,,,url: https://en.wikipedia.org/wiki/Sandwich | checked: 2026-11-14
+pineapple-s-sweetness-sharp,argument,agree,cooks-who-glaze-ham-pineapple,,,,,,,,,,,,,,,,
+pineapple-generally-releases-juice,argument,agree,pineapple-generally-releases-juice-bakes,,,,,,,,,,,,,,,,

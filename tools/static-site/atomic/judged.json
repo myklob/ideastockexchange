@@ -1,0 +1,656 @@
+{
+ "beatles-overrated|beatles-changed-about-seven": {
+  "second_reader": true,
+  "verdict": "keep",
+  "was": "The Beatles changed in about seven years, from Please Please Me in 1963 to Abbey Road in 1969, from a beat group playing short love songs to a studio band making some of the most varied albums in pop, a range of growth few acts have matched."
+ },
+ "beatles-overrated|beatles-generally-credited-ideas": {
+  "because": [
+   "The Beatles covered 1950s rock and roll songs by Chuck Berry and Little Richard and girl-group songs by the Shirelles on their early albums."
+  ],
+  "core": "The Beatles are generally credited with ideas that earlier artists, such as Chuck Berry, Little Richard and the Shirelles, had already put on record.",
+  "problem": "(b) claim plus a supporting detail about cover songs",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "The Beatles are generally credited with ideas that earlier artists had already put on record, such as the 1950s rock and roll of Chuck Berry and Little Richard and the girl-group sound of the Shirelles, whose songs the Beatles covered on their early albums."
+ },
+ "beatles-overrated|beatles-helped-make-normal": {
+  "second_reader": true,
+  "verdict": "keep",
+  "was": "The Beatles helped make it normal for rock bands to write their own songs instead of recording material from professional songwriters, a shift that changed how popular music was made."
+ },
+ "beatles-overrated|beatles-often-sound-ordinary": {
+  "because": [
+   "So many later acts copied the Beatles that the Beatles often sound ordinary to new listeners today."
+  ],
+  "core": "Calling the Beatles overrated mistakes their wide influence for a lack of originality.",
+  "problem": "(b) 'because ... so' chain",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "The Beatles often sound ordinary to new listeners today because so many later acts copied what they did, so calling them overrated mistakes their wide influence for a lack of originality."
+ },
+ "beatles-overrated|beatles-standing-greatest-band": {
+  "because": [
+   "The baby-boom generation, which grew up with the Beatles, went on to run the magazines, radio stations and music schools that wrote the rock canon."
+  ],
+  "core": "The Beatles' standing as the greatest band ever was set largely by the baby-boom generation.",
+  "problem": "(b) claim plus its mechanism",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "The Beatles' standing as the greatest band ever was set largely by the baby-boom generation, which grew up with them and went on to run the magazines, radio stations and music schools that wrote the rock canon."
+ },
+ "beatles-overrated|beatles-were-capable-rather": {
+  "because": [
+   "Many 1960s session and jazz musicians were far more skilled technically than the Beatles."
+  ],
+  "core": "The Beatles were capable rather than exceptional players of their instruments.",
+  "problem": "(a) two claims joined; the second supports the first",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "The Beatles were capable rather than exceptional players of their instruments, and many 1960s session and jazz musicians were far more skilled technically."
+ },
+ "beatles-overrated|beatles-wrote-unusually-large": {
+  "bridge": "Lasting use is the best long-run test of how good popular music is, so the Beatles' unusually large number of lasting songs counts against the Beatles being overrated.",
+  "core": "The Beatles wrote an unusually large number of songs that are still widely known, played and recorded more than fifty years later.",
+  "problem": "(a) claim joined with the test that links it to the page",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "The Beatles wrote an unusually large number of songs that are still widely known, played and recorded more than fifty years later, and lasting use is the best long-run test of how good popular music is."
+ },
+ "beatles-overrated|borrowing-american-rhythm-blues": {
+  "because": [
+   "Every major popular musician builds on earlier styles.",
+   "The Beatles openly named the artists who shaped them."
+  ],
+  "core": "Borrowing from American rhythm and blues does not lower the Beatles' standing.",
+  "problem": "(b) claim plus two 'since' reasons",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Borrowing from American rhythm and blues does not lower the Beatles' standing, since every major popular musician builds on earlier styles and the Beatles openly named the artists who shaped them."
+ },
+ "beatles-overrated|much-sound-credited-beatles": {
+  "bridge": "If much of the sound on the Beatles' later records came from George Martin and engineers such as Geoff Emerick, praise aimed at the four band members alone overstates their individual genius.",
+  "core": "Much of the sound credited to the Beatles' later records came from producer George Martin and engineers such as Geoff Emerick.",
+  "problem": "(b) claim plus a 'so' conclusion",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Much of the sound credited to the Beatles' later records came from producer George Martin and engineers such as Geoff Emerick, so praise aimed at the four band members alone overstates their individual genius."
+ },
+ "beatles-overrated|musicians-very-different-styles": {
+  "because": [
+   "Musicians in very different styles, including Ray Charles, Aretha Franklin, Wilson Pickett and Earth, Wind and Fire, recorded Beatles songs."
+  ],
+  "core": "Beatles songs work well outside the Beatles' own sound and fame.",
+  "problem": "(b) claim plus a 'which shows' conclusion",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Musicians in very different styles, including Ray Charles, Aretha Franklin, Wilson Pickett and Earth, Wind and Fire, recorded Beatles songs, which shows the songs work well outside the Beatles' own sound and fame."
+ },
+ "beatles-overrated|rise-hip-hop-changed": {
+  "bridge": "If the rise of hip hop changed the sound of American popular music more than the Beatles did, ranking the Beatles as the single biggest force in pop history overstates their place.",
+  "core": "The rise of hip hop changed the sound of American popular music more than the Beatles did.",
+  "problem": "(b) claim plus a 'so' conclusion",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "The rise of hip hop changed the sound of American popular music more than the Beatles did, so ranking the Beatles as the single biggest force in pop history overstates their place."
+ },
+ "beatles-overrated|several-innovations-popularly-credited": {
+  "because": [
+   "Frank Sinatra's 1955 album In the Wee Small Hours was an early concept album."
+  ],
+  "core": "Several innovations popularly credited to the Beatles were done first by others.",
+  "findings": [
+   "Paul McCartney has said the Beach Boys' Pet Sounds pushed the Beatles toward Sgt. Pepper."
+  ],
+  "problem": "(a) two claims joined; (c) McCartney's statement carried as evidence",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Several innovations popularly credited to the Beatles were done first by others, such as Frank Sinatra's 1955 album In the Wee Small Hours as an early concept album, and Paul McCartney has said the Beach Boys' Pet Sounds pushed the Beatles toward Sgt. Pepper."
+ },
+ "die-hard-christmas-movie|calling-every-film-set": {
+  "because": [
+   "Calling every film set at Christmas a Christmas movie would sweep in films like Eyes Wide Shut and Batman Returns."
+  ],
+  "core": "Calling every film set at Christmas a Christmas movie would make the label useless for choosing what to watch.",
+  "problem": "(b) claim plus a 'which would' consequence",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Calling every film set at Christmas a Christmas movie would sweep in films like Eyes Wide Shut and Batman Returns, which would make the label useless for choosing what to watch."
+ },
+ "die-hard-christmas-movie|christmas-movie-one-evokes": {
+  "bridge": "A Christmas movie is one that evokes the spirit of Christmas, such as goodwill, generosity and peace, so an R-rated film built around killing, like Die Hard, is not one.",
+  "core": "Die Hard is an R-rated film built around killing.",
+  "problem": "(a) a definition and a claim about Die Hard joined by 'and'",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "A Christmas movie is one that evokes the spirit of Christmas, such as goodwill, generosity and peace, and Die Hard is an R-rated film built around killing."
+ },
+ "die-hard-christmas-movie|die-hard-builds-its": {
+  "second_reader": true,
+  "verdict": "keep",
+  "was": "Die Hard builds its scenes from deliberate Christmas material, including a dead gunman in a Santa hat with the note 'Now I have a machine gun. Ho-ho-ho.' and 'Let It Snow! Let It Snow! Let It Snow!' playing over the ending."
+ },
+ "die-hard-christmas-movie|die-hard-s-emotional": {
+  "second_reader": true,
+  "verdict": "keep",
+  "was": "Die Hard's emotional story, a separated husband winning back his wife Holly in time for Christmas morning, is the same family reunion story that traditional Christmas films tell."
+ },
+ "die-hard-christmas-movie|die-hard-s-plot": {
+  "because": [
+   "Die Hard's plot would work almost unchanged on any other night of the year."
+  ],
+  "core": "Christmas is Die Hard's setting rather than its subject.",
+  "problem": "(b) claim plus a 'so' conclusion",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Die Hard's plot would work almost unchanged on any other night of the year, so Christmas is the film's setting rather than its subject."
+ },
+ "die-hard-christmas-movie|die-hard-takes-place": {
+  "core": "Die Hard takes place entirely on Christmas Eve.",
+  "dropped": "with his wife and children: who he visits does not bear on whether the film is a Christmas movie",
+  "problem": "(a) two claims joined; (d) the wife-and-children detail does not bear on the page",
+  "second_reader": true,
+  "siblings": [
+   "Die Hard's plot is set in motion by John McClane's trip to Los Angeles for Christmas."
+  ],
+  "verdict": "rewrite",
+  "was": "Die Hard takes place entirely on Christmas Eve, and its story starts because John McClane flies to Los Angeles to spend Christmas with his wife and children."
+ },
+ "die-hard-christmas-movie|studio-owns-die-hard": {
+  "second_reader": true,
+  "verdict": "keep",
+  "was": "The studio that owns Die Hard has promoted it as a Christmas film since at least 2017, with a Christmas picture book, a 2018 holiday trailer and a December 2023 return to theaters."
+ },
+ "die-hard-christmas-movie|studio-s-christmas-marketing": {
+  "second_reader": true,
+  "verdict": "keep",
+  "was": "The studio's Christmas marketing of Die Hard since 2017 is a campaign built on an internet joke, not evidence of what the film is."
+ },
+ "die-hard-christmas-movie|summer-release-date-does": {
+  "because": [
+   "20th Century Fox opened the Christmas movie Miracle on 34th Street in May 1947."
+  ],
+  "core": "A summer release date does not stop a film from being a Christmas movie.",
+  "problem": "(b) claim plus a 'since' reason",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "A summer release date does not stop a film from being a Christmas movie, since 20th Century Fox also opened Miracle on 34th Street in May 1947."
+ },
+ "hot-dog-sandwich|any-definition-sandwich-broad": {
+  "bridge": "Because most people do not call tacos and burritos sandwiches, a definition of a sandwich that takes them in does not show that a hot dog is a sandwich.",
+  "core": "Any definition of a sandwich broad enough to include a hot dog also takes in tacos and burritos.",
+  "problem": "(a) relative clause adds the linking premise",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Any definition of a sandwich broad enough to include a hot dog also takes in tacos and burritos, which most people do not call sandwiches."
+ },
+ "hot-dog-sandwich|hot-dog-defined-its": {
+  "bridge": "If a hot dog is defined by its particular filling, it belongs to its own food category rather than the general sandwich category.",
+  "core": "A hot dog is defined by its particular filling, a sausage in a bun made to fit it, the way a taco is defined by its shell.",
+  "problem": "(b) claim plus what follows from it (so)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "A hot dog is defined by its particular filling, a sausage in a bun made to fit it, the way a taco is defined by its shell, so it belongs to its own food category rather than the general sandwich category."
+ },
+ "hot-dog-sandwich|massachusetts-court-held-2006": {
+  "because": [
+   "A hot dog bun is a single roll."
+  ],
+  "core": "A hot dog falls outside the common understanding that a sandwich includes at least two slices of bread.",
+  "findings": [
+   "A Massachusetts court held in 2006 that a sandwich is commonly understood to include at least two slices of bread."
+  ],
+  "problem": "(a)+(c) court holding joined to a second claim",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "A Massachusetts court held in 2006 that a sandwich is commonly understood to include at least two slices of bread, and a hot dog bun is a single roll."
+ },
+ "hot-dog-sandwich|merriam-webster-defines-sandwich": {
+  "because": [
+   "A hot dog is a filling in a split roll."
+  ],
+  "core": "A hot dog fits Merriam-Webster's definition of a sandwich.",
+  "findings": [
+   "Merriam-Webster defines a sandwich as two or more slices of bread or a split roll with a filling in between."
+  ],
+  "problem": "(a)+(c) sourced definition joined to a second claim",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Merriam-Webster defines a sandwich as two or more slices of bread or a split roll with a filling in between, and a hot dog is a filling in a split roll."
+ },
+ "hot-dog-sandwich|national-hot-dog-sausage": {
+  "second_reader": true,
+  "verdict": "keep",
+  "was": "The National Hot Dog and Sausage Council, the meat industry's own body for hot dogs, declared in 2015 that a hot dog is not a sandwich but a category of its own."
+ },
+ "hot-dog-sandwich|new-york-state-s": {
+  "core": "A working legal definition of a sandwich can include hot dogs without confusion.",
+  "findings": [
+   "New York State's tax department lists hot dogs and sausages on buns among the sandwiches it taxes."
+  ],
+  "problem": "(b)+(c) sourced listing plus what it shows",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "New York State's tax department lists hot dogs and sausages on buns among the sandwiches it taxes, which shows that a working legal definition of a sandwich can include hot dogs without confusion."
+ },
+ "hot-dog-sandwich|ordinary-american-speech-people": {
+  "bridge": "The meaning of a food word is set by how speakers actually use it, so a food Americans order as a hot dog rather than a hot dog sandwich is not a sandwich.",
+  "core": "In ordinary American speech people order a hot dog, not a hot dog sandwich.",
+  "problem": "(a) claim joined to the premise that links it to the page",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "In ordinary American speech people order a hot dog, not a hot dog sandwich, and the meaning of a food word is set by how speakers actually use it."
+ },
+ "hot-dog-sandwich|test-what-counts-sandwich": {
+  "second_reader": true,
+  "verdict": "keep",
+  "was": "A test for what counts as a sandwich based on structure (bread wrapped around a filling and eaten by hand) sorts foods more consistently than a test based on what people happen to call them."
+ },
+ "pineapple-belongs-pizza|italian-pizzerias-already-serve": {
+  "bridge": "If Italian pizzerias already serve pizzas with sweet fruit, a ban on fruit as a pizza topping is not a real Italian rule and gives no reason to keep pineapple off pizza.",
+  "core": "Italian pizzerias already serve pizzas with sweet fruit, such as figs with prosciutto.",
+  "problem": "(b) claim plus what follows from it (so)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Italian pizzerias already serve pizzas with sweet fruit, such as figs with prosciutto, so a ban on fruit as a pizza topping is not a real Italian rule."
+ },
+ "pineapple-belongs-pizza|italians-whose-country-gave": {
+  "bridge": "Italy gave the world modern pizza, so Italians rejecting pineapple on pizza by a wide margin counts against pineapple belonging on pizza.",
+  "core": "Italians reject pineapple on pizza by a wide margin.",
+  "problem": "(c) survey carried in the claim; context clause is a linking premise",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Italians, whose country gave the world modern pizza, reject pineapple on pizza by a wide margin, ranking it among the three worst things done to Italian food in a 2022 YouGov survey."
+ },
+ "pineapple-belongs-pizza|more-american-adults-disliked": {
+  "bridge": "If more American adults dislike pineapple on pizza than like it, pineapple is a pizza topping that splits a table rather than one that clearly belongs.",
+  "core": "More American adults dislike pineapple on pizza than like it.",
+  "problem": "(b)+(c) poll result plus what follows from it",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "More American adults disliked pineapple on pizza than liked it in a large February 2021 YouGov poll, so pineapple is a pizza topping that splits a table rather than one that clearly belongs."
+ },
+ "pineapple-belongs-pizza|most-americans-march-2023": {
+  "bridge": "The main test any pizza topping has to pass is that people enjoy eating it, so pineapple, which most Americans like on pizza, passes it.",
+  "core": "Most Americans like pineapple on pizza.",
+  "problem": "(b)+(c) poll result plus what follows from it",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Most Americans in a March 2023 YouGov poll said they love or like pineapple on pizza, so pineapple passes the main test any pizza topping has to pass, which is that people enjoy eating it."
+ },
+ "pineapple-belongs-pizza|neapolitan-pizza-style-protected": {
+  "second_reader": true,
+  "verdict": "keep",
+  "was": "Neapolitan pizza, the style protected by a European Union quality label since 2010, has a short list of allowed ingredients that does not include pineapple."
+ },
+ "pineapple-belongs-pizza|pineapple-generally-releases-juice": {
+  "because": [
+   "Pineapple generally releases juice as it bakes."
+  ],
+  "core": "Pineapple can leave the center of a thin-crust pizza wet and soggy.",
+  "problem": "(b) mechanism plus what follows from it",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Pineapple generally releases juice as it bakes, which can leave the center of a thin-crust pizza wet and soggy."
+ },
+ "pineapple-belongs-pizza|pineapple-s-sweetness-sharp": {
+  "because": [
+   "Cooks who glaze a ham with pineapple rely on pineapple's sweetness and sharp acidity to balance the ham's salt and fat."
+  ],
+  "core": "Pineapple's sweetness and sharp acidity balance the salt and fat of ham and melted cheese on a pizza.",
+  "problem": "(b) claim plus a supporting comparison",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Pineapple's sweetness and sharp acidity balance the salt and fat of ham and melted cheese on a pizza, the same contrast cooks rely on when they glaze a ham with pineapple."
+ },
+ "pineapple-belongs-pizza|pizza-has-always-changed": {
+  "bridge": "Because pizza has always changed with the cooks who make it, the pineapple topping invented in Canada in 1962 has as good a claim to pizza as the tomato, which reached Italy from the Americas.",
+  "core": "Pizza has always changed with the cooks who make it.",
+  "problem": "(b) claim plus what follows from it (so)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Pizza has always changed with the cooks who make it, so a pizza topping invented in Canada in 1962 has as good a claim to the dish as the tomato, which reached Italy from the Americas."
+ },
+ "pineapple-belongs-pizza|respected-italian-pizza-makers": {
+  "second_reader": true,
+  "verdict": "keep",
+  "was": "Respected Italian pizza makers, including Gino Sorbillo in Naples and Franco Pepe in Caiazzo, have put pineapple pizzas on their own menus."
+ },
+ "pineapple-belongs-pizza|syrup-sweet-taste-canned": {
+  "second_reader": true,
+  "verdict": "keep",
+  "was": "The syrup-sweet taste of canned pineapple makes a pizza taste more like dessert and covers up the tomato and cheese that a pizza is built around."
+ },
+ "pineapple-belongs-pizza|whether-topping-belongs-pizza": {
+  "bridge": "If whether a topping belongs on a pizza is decided by the person eating it, pineapple belongs on any pizza ordered by someone who wants it.",
+  "core": "Whether a topping belongs on a pizza is decided by the person eating that pizza.",
+  "problem": "(b) claim plus what follows from it (so)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Whether a topping belongs on a pizza is decided by the person eating that pizza, so pineapple belongs on any pizza ordered by someone who wants it."
+ },
+ "popular-music-really-was|albums-1970s-1980s-were": {
+  "because": [
+   "Albums in the 1970s and 1980s were made to be heard from start to finish."
+  ],
+  "core": "The album format of the 1970s and 1980s gave artists room for more ambitious work than a market built around single tracks and playlists.",
+  "problem": "(a) two claims joined, one supporting the other",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Albums in the 1970s and 1980s were made to be heard from start to finish, and that format gave artists room for more ambitious work than a market built around single tracks and playlists."
+ },
+ "popular-music-really-was|critics-musicians-asked-name": {
+  "second_reader": true,
+  "verdict": "keep",
+  "was": "Critics and musicians asked to name the greatest albums ever pick far more albums from the 1970s than from any later decade."
+ },
+ "popular-music-really-was|english-language-pop-lyrics": {
+  "bridge": "Simpler and more repetitive English-language pop lyrics mean today's hits generally ask less of listeners than the hits of the 1970s and 1980s did.",
+  "core": "English-language pop lyrics have become simpler and more repetitive since the 1970s.",
+  "problem": "(b) claim plus what follows from it (so)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "English-language pop lyrics have become simpler and more repetitive since the 1970s, so today's hits generally ask less of listeners than the hits of the 1970s and 1980s did."
+ },
+ "popular-music-really-was|far-more-music-released": {
+  "because": [
+   "Far more music is released now than in the 1970s and 1980s."
+  ],
+  "core": "More excellent new music is available today than in the 1970s and 1980s, even if the share of excellent songs is not larger.",
+  "problem": "(b) premise plus what follows from it (so)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Far more music is released now than in the 1970s and 1980s, so the amount of excellent new music available today is larger even if the share of excellent songs is not."
+ },
+ "popular-music-really-was|measured-audio-us-charts": {
+  "bridge": "If popular music on the US charts was at its least varied in the mid-1980s and grew more varied afterward, the 1980s were not a peak of musical creativity.",
+  "core": "Measured from the audio of the US charts, popular music was at its least varied in the mid-1980s and grew more varied afterward.",
+  "problem": "(b) claim plus what follows from it (so)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Measured from the audio of the US charts, popular music was at its least varied in the mid-1980s and grew more varied afterward, so the 1980s were not a peak of musical creativity."
+ },
+ "popular-music-really-was|only-best-songs-1970s": {
+  "bridge": "Because only the best songs of the 1970s and 1980s are still played today, comparing them with everything released now compares a decade's survivors with a year's whole output.",
+  "core": "Only the best songs of the 1970s and 1980s are still played today.",
+  "problem": "(b) claim plus what follows from it (so)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Only the best songs of the 1970s and 1980s are still played today, so comparing them with everything released now compares a decade's survivors with a year's whole output."
+ },
+ "popular-music-really-was|popular-music-today-draws": {
+  "second_reader": true,
+  "verdict": "keep",
+  "was": "Popular music today draws on far more countries and styles, such as K-pop, Latin pop and Afrobeats, than the mostly American and British charts of the 1970s and 1980s did."
+ },
+ "popular-music-really-was|songs-1970s-1980s-still": {
+  "bridge": "Large audiences for 1970s and 1980s songs among listeners born decades after the songs came out show that the songs' appeal does not rest on nostalgia alone.",
+  "core": "Songs from the 1970s and 1980s still draw large audiences among listeners born decades after they came out.",
+  "problem": "(b) claim plus what it shows",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Songs from the 1970s and 1980s still draw large audiences among listeners born decades after they came out, which shows their appeal does not rest on nostalgia alone."
+ },
+ "popular-music-really-was|streaming-pays-play-rewards": {
+  "because": [
+   "Streaming's pay-by-the-play model rewards songs that hold attention from the first seconds."
+  ],
+  "core": "Streaming pushes today's popular music toward shorter and more formulaic songs than the album era produced.",
+  "problem": "(b) mechanism plus what follows from it",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Streaming pays by the play and rewards songs that hold attention from the first seconds, which pushes today's popular music toward shorter and more formulaic songs than the album era produced."
+ },
+ "popular-music-really-was|whether-one-decade-s": {
+  "bridge": "If whether one decade's music is better than another's is a matter of taste, no claim that 1970s and 1980s pop really was better can be shown true.",
+  "core": "Whether one decade's music is better than another's is a matter of taste.",
+  "problem": "(b) claim plus what follows from it (so)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Whether one decade's music is better than another's is a matter of taste, so no claim that 1970s and 1980s pop really was better can be shown true."
+ },
+ "sopranos-best-television-drama|all-time-television-rankings": {
+  "because": [
+   "All-time television rankings are drawn almost entirely from American, English-language shows."
+  ],
+  "core": "Television dramas made outside the United States have rarely been weighed against The Sopranos at all.",
+  "problem": "(b) claim plus a 'so' conclusion",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "All-time television rankings are drawn almost entirely from American, English-language shows, so dramas made in other countries have rarely been weighed against The Sopranos at all."
+ },
+ "sopranos-best-television-drama|james-gandolfini-s-performance": {
+  "second_reader": true,
+  "verdict": "keep",
+  "was": "James Gandolfini's performance as Tony Soprano made a violent, selfish man sympathetic without excusing him, a balance few lead performances in television drama have matched."
+ },
+ "sopranos-best-television-drama|no-shared-yardstick-exists": {
+  "because": [
+   "No shared yardstick exists for ranking television dramas against each other."
+  ],
+  "core": "Calling any one television drama the best ever states a taste rather than a fact.",
+  "problem": "(b) claim plus a 'so' conclusion",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "No shared yardstick exists for ranking television dramas against each other, so calling any one series the best ever states a taste rather than a fact."
+ },
+ "sopranos-best-television-drama|sopranos-final-two-seasons": {
+  "second_reader": true,
+  "verdict": "keep",
+  "was": "The Sopranos' final two seasons contain slow, wandering stretches that weaken its claim to consistent excellence across its whole run."
+ },
+ "sopranos-best-television-drama|sopranos-has-been-ranked": {
+  "second_reader": true,
+  "verdict": "keep",
+  "was": "The Sopranos has been ranked first among dramas in more all-time polls of critics, actors and television writers than any other series."
+ },
+ "sopranos-best-television-drama|sopranos-kept-its-writing": {
+  "second_reader": true,
+  "verdict": "keep",
+  "was": "The Sopranos kept its writing and acting at a high level across six seasons and 86 episodes, a longer stretch than many acclaimed dramas sustain."
+ },
+ "sopranos-best-television-drama|sopranos-mixed-crime-story": {
+  "second_reader": true,
+  "verdict": "keep",
+  "was": "The Sopranos mixed crime story, family comedy, psychotherapy and dream imagery in one series, a range of tones that later dramas rarely attempt."
+ },
+ "sopranos-best-television-drama|sopranos-proved-weekly-television": {
+  "core": "The Sopranos proved that a weekly television series could carry the depth of a novel or a serious film.",
+  "problem": "(a) two claims joined by 'and'",
+  "second_reader": true,
+  "siblings": [
+   "Most acclaimed television dramas made since The Sopranos have built on its example."
+  ],
+  "verdict": "rewrite",
+  "was": "The Sopranos proved that a weekly television series could carry the depth of a novel or a serious film, and most acclaimed dramas made since have built on that proof."
+ },
+ "sopranos-best-television-drama|wire-portrays-institutions-whole": {
+  "second_reader": true,
+  "verdict": "keep",
+  "was": "The Wire portrays the institutions of a whole city (police, schools, docks, newspapers, City Hall) with a breadth that The Sopranos, centered on one family, does not attempt."
+ },
+ "streaming-has-made-harder|before-streaming-recorded-music": {
+  "bridge": "If recorded music was a living for only a small number of musicians before streaming, streaming did not make earning a living harder by destroying a broad musical middle class, which never existed.",
+  "core": "Before streaming, recorded music was a living for only a small number of musicians.",
+  "problem": "(b) claim plus what follows from it (so)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Before streaming, recorded music was a living for only a small number of musicians, so streaming did not destroy a broad musical middle class that never existed."
+ },
+ "streaming-has-made-harder|most-hardship-musicians-blame": {
+  "second_reader": true,
+  "verdict": "keep",
+  "was": "Most of the hardship musicians blame on streaming comes from record contracts that let labels keep most of the recording money, not from streaming itself."
+ },
+ "streaming-has-made-harder|pro-rata-payout-system": {
+  "second_reader": true,
+  "verdict": "keep",
+  "was": "The pro-rata payout system used by the major streaming services sends each subscriber's fee to the most-streamed artists overall rather than to the artists that subscriber actually played."
+ },
+ "streaming-has-made-harder|spotify-s-2024-rule": {
+  "second_reader": true,
+  "verdict": "keep",
+  "was": "Spotify's 2024 rule that a track earns no recording royalties until it reaches 1,000 streams in a year takes money away from the smallest musicians."
+ },
+ "streaming-has-made-harder|streaming-concentrates-listening-very": {
+  "because": [
+   "Streaming concentrates listening on a very small group of artists."
+  ],
+  "core": "On streaming services, most of the money paid for recordings goes to the top 1 percent of musicians.",
+  "problem": "(b) claim plus what follows from it (so)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Streaming concentrates listening on a very small group of artists, so most of the money paid for recordings goes to the top 1 percent of musicians."
+ },
+ "streaming-has-made-harder|streaming-ended-piracy-driven": {
+  "core": "Streaming ended the piracy-driven collapse of record sales.",
+  "problem": "(a) two separate claims joined",
+  "second_reader": true,
+  "siblings": [
+   "Global recorded-music revenue has grown every year since 2015."
+  ],
+  "verdict": "rewrite",
+  "was": "Streaming ended the piracy-driven collapse of record sales, and global recorded-music revenue has grown every year since 2015."
+ },
+ "streaming-has-made-harder|streaming-lets-independent-musicians": {
+  "because": [
+   "Streaming lets independent musicians reach listeners worldwide without a label, a pressing plant or a record store."
+  ],
+  "core": "Streaming lets independent musicians keep a larger share of what their music earns.",
+  "problem": "(b) mechanism plus what follows from it (so)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Streaming lets independent musicians reach listeners worldwide without a label, a pressing plant or a record store, so they keep a larger share of what their music earns."
+ },
+ "streaming-has-made-harder|streaming-makes-releasing-music": {
+  "because": [
+   "Streaming makes releasing music nearly free."
+  ],
+  "bridge": "When the number of tracks competing for listeners grows faster than listening time, streaming money is split into smaller pieces for each musician, which makes it harder for musicians to earn a living.",
+  "core": "On streaming services, the number of tracks competing for listeners has grown faster than listening time.",
+  "problem": "(b) cause, claim and consequence chained",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Streaming makes releasing music nearly free, so the number of tracks competing for listeners has grown faster than listening time, splitting the money into smaller pieces for each musician."
+ },
+ "streaming-has-made-harder|streaming-pays-musician-every": {
+  "because": [
+   "Streaming pays a musician every time a song is played for as long as people keep listening, while a CD sale paid once."
+  ],
+  "core": "With streaming, a musician's catalog income builds up over a career.",
+  "problem": "(b) mechanism plus what follows from it (so)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Streaming pays a musician every time a song is played for as long as people keep listening, while a CD sale paid once, so catalog income builds up over a career."
+ },
+ "streaming-has-made-harder|streaming-replaced-album-download": {
+  "bridge": "When streaming replaced the album and download sales mid-level musicians relied on, it pushed them toward touring, which costs money up front and is not possible for every musician, so earning a living got harder for them.",
+  "core": "Streaming replaced the album and download sales that mid-level musicians relied on.",
+  "problem": "(b) claim plus a chain of consequences",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Streaming replaced the album and download sales that mid-level musicians relied on, pushing them toward touring, which costs money up front and is not possible for every musician."
+ },
+ "streaming-has-made-harder|streaming-services-pay-recording": {
+  "because": [
+   "Streaming services pay recording royalties at a fraction of a cent per play."
+  ],
+  "core": "A musician needs millions of streaming plays to earn what a few thousand album sales once paid.",
+  "problem": "(b) claim plus what follows from it (so)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Streaming services pay recording royalties at a fraction of a cent per play, so a musician needs millions of plays to earn what a few thousand album sales once paid."
+ },
+ "taylor-swift-most-important|beyonc-has-stronger-claim": {
+  "because": [
+   "Beyoncé combined huge sales with bolder artistic moves than Taylor Swift made."
+  ],
+  "core": "Beyoncé has a stronger claim than Taylor Swift to being the twenty-first century's most important musician.",
+  "problem": "(b) 'because' chain; (c) Billboard ranking carried as evidence (already in the page's ledger)",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Beyoncé has the stronger claim to being the century's most important musician because she combined huge sales with bolder artistic moves, which is why Billboard's editors ranked her first among 21st-century pop stars."
+ },
+ "taylor-swift-most-important|commercial-size-same-importance": {
+  "bridge": "The most important musician of an era is the one who changes what music sounds like, so refining sounds others started counts for less toward Taylor Swift being the most important popular musician of the twenty-first century.",
+  "core": "Taylor Swift has generally refined sounds others started more than she has changed what music sounds like.",
+  "problem": "(a) three claims joined; (b) a definition linking the claim to the page",
+  "second_reader": true,
+  "siblings": [
+   "Commercial size is not the same as importance in popular music."
+  ],
+  "verdict": "rewrite",
+  "was": "Commercial size is not the same as importance, and the most important musician of an era is the one who changes what music sounds like, which Taylor Swift has generally done less than she has refined sounds others started."
+ },
+ "taylor-swift-most-important|hip-hop-became-most": {
+  "because": [
+   "Hip-hop became the most-listened-to genre in the United States during the twenty-first century."
+  ],
+  "core": "Hip-hop's leading figures, such as Kanye West, Drake and Kendrick Lamar, did more to shape twenty-first-century music than any pop star did.",
+  "problem": "(b) claim plus a 'so' conclusion",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Hip-hop became the most-listened-to genre in the United States during this century, so its leading figures, such as Kanye West, Drake and Kendrick Lamar, did more to shape the era's music than any pop star did."
+ },
+ "taylor-swift-most-important|taylor-swift-has-stayed": {
+  "second_reader": true,
+  "verdict": "keep",
+  "was": "Taylor Swift has stayed at or near the top of popular music for about twenty years, across country, pop and indie-folk, which almost no star of any era has managed."
+ },
+ "taylor-swift-most-important|taylor-swift-holds-biggest": {
+  "second_reader": true,
+  "verdict": "keep",
+  "was": "Taylor Swift holds the biggest commercial records of the century, including the highest-grossing concert tour ever and the largest one-week album total in United States chart history."
+ },
+ "taylor-swift-most-important|taylor-swift-principal-writer": {
+  "core": "Working musicians and industry voters rate Taylor Swift's songwriting craft, not just her sales.",
+  "problem": "(a) two claims joined; (c) the Grammy record carried as evidence (already in the page's ledger)",
+  "second_reader": true,
+  "siblings": [
+   "Taylor Swift is the principal writer of her own songs."
+  ],
+  "verdict": "rewrite",
+  "was": "Taylor Swift is the principal writer of her own songs, and her four Album of the Year Grammys, a record, show that working musicians and industry voters rate her songwriting craft, not just her sales."
+ },
+ "taylor-swift-most-important|taylor-swift-s-dominance": {
+  "core": "Taylor Swift's dominance is strongest in English-speaking countries.",
+  "problem": "(a) 'while' joins separate claims; (c) Spotify ranking carried as evidence (already in the page's ledger)",
+  "second_reader": true,
+  "siblings": [
+   "Bad Bunny won the first Album of the Year Grammy for a Spanish-language album in 2026."
+  ],
+  "verdict": "rewrite",
+  "was": "Taylor Swift's dominance is strongest in English-speaking countries, while Bad Bunny was Spotify's top global artist in four of the six years from 2020 to 2025 and won the first Album of the Year Grammy for a Spanish-language album in 2026."
+ },
+ "taylor-swift-most-important|taylor-swift-s-reach": {
+  "core": "Taylor Swift's reach spread beyond music into the wider economy and politics.",
+  "findings": [
+   "The Federal Reserve noted the effect of Taylor Swift's concerts on Philadelphia hotel revenue."
+  ],
+  "problem": "(b) claim plus ':' support; (c) Federal Reserve and Vote.org figures carried as evidence",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Taylor Swift's reach spread beyond music into the wider economy and politics: the Federal Reserve noted her concerts' effect on Philadelphia hotel revenue, and one Instagram post in 2023 drove more than 35,000 voter registrations at Vote.org."
+ },
+ "taylor-swift-most-important|taylor-swift-s-record": {
+  "because": [
+   "Taylor Swift's record sales figures are generally inflated by marketing tactics such as many collectible vinyl and CD variants of one album."
+  ],
+  "core": "Taylor Swift's record sales figures measure fan devotion more than broad influence.",
+  "problem": "(b) claim plus a 'so' conclusion",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "Taylor Swift's record sales figures are generally inflated by marketing tactics such as many collectible vinyl and CD variants of one album, so they measure fan devotion more than broad influence."
+ },
+ "taylor-swift-most-important|too-early-name-most": {
+  "because": [
+   "A musician's importance is mostly judged by influence on later musicians.",
+   "A musician's influence on later musicians takes decades to show."
+  ],
+  "core": "Too little time has passed to name the most important musician of the twenty-first century.",
+  "problem": "(b) 'because ... which' chain",
+  "second_reader": true,
+  "verdict": "rewrite",
+  "was": "It is too early to name the most important musician of the twenty-first century, because importance is mostly judged by influence on later musicians, which takes decades to show."
+ }
+}
