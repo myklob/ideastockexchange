@@ -49,7 +49,7 @@ const TH = 'border border-gray-300 px-3 py-2 text-left font-semibold'
 const TD = 'border border-gray-300 px-3 py-2 align-top'
 const TDC = 'border border-gray-300 px-3 py-2 align-top text-center'
 
-/* ── Shared Values, Different Rankings ──────────────────────────────────── */
+/* ── Core Values Conflict ──────────────────────────────────── */
 function ValueRow({ row, striped }: { row: ValueRankingItem | null; striped: boolean }) {
   return (
     <tr className={striped ? 'bg-gray-50' : ''}>
@@ -587,7 +587,7 @@ export default function ConflictResolutionSection({
 
       <div>
         <h3 className="text-base font-semibold mb-1 flex items-center gap-2">
-          <span>&#9878;</span> Shared Values, Different Rankings
+          <span>&#9878;</span> Core Values Conflict
         </h3>
         <p className="text-xs text-[var(--muted-foreground)] italic mb-2">
           Both sides hold these values. The disagreement is about priority order. The value the two

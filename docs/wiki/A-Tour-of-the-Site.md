@@ -6,7 +6,7 @@ Figures below are from the build at revision `3eb69f1` (2026-11-28): 7,123 pages
 
 ## The home page
 
-[index.html](https://myklob.github.io/ideastockexchange/beliefs/index.html) opens with one sentence, "Ideas should win on their arguments, not their volume," and then a set of cards in flowing columns (`render_index()` at `render_site.py:3041-3156`). The cards come first and what the site is comes last, in two sentences at the foot with a link to [about.html](https://myklob.github.io/ideastockexchange/beliefs/about.html); the docstring says why: a reader comes for the arguments. Each ranked card shows its top three rows (`TOP = 3`, `render_site.py:3049`) and a "What this means" link to the lists page; a ranking the site cannot compute is left off rather than faked.
+[index.html](https://myklob.github.io/ideastockexchange/beliefs/index.html) opens with the site's name and then a set of cards in flowing columns (`render_index()` at `render_site.py:3041-3156`). The cards come first and what the site is comes last, in two sentences at the foot with a link to [about.html](https://myklob.github.io/ideastockexchange/beliefs/about.html); the docstring says why: a reader comes for the arguments. Each ranked card shows its top three rows (`TOP = 3`, `render_site.py:3049`) and a "What this means" link to the lists page; a ranking the site cannot compute is left off rather than faked.
 
 The cards, in the order the code adds them (`render_site.py:3051-3139`):
 
@@ -52,7 +52,7 @@ One flag reverses it for a special build. `python3 render_site.py ... --complete
 
 ## The five views
 
-One belief is several questions, and the site answers each on a list page of its own (`VIEWS`, `render_site.py:3158-3159`; the line that joins them, `view_nav()`, `render_site.py:3163-3176`, appears on every view as plain links with no label in front; a belief page carries one line of the same five words, each a jump to that part of the page). They print only what the belief page prints: [`views.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/views.py) regroups factors the scorer already computed and adds no rule (`views.py:8-9`).
+One belief is several questions, and the site answers each on a list page of its own (`VIEWS`, `render_site.py:3158-3159`; the line that joins them, `view_nav()`, `render_site.py:3163-3176`, appears on every view as plain links with no label in front, and each view is headed by the word its links use). A belief page's own line of links goes to the parts of that page instead (Arguments, Evidence, Criteria and so on), not to the views. They print only what the belief page prints: [`views.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/views.py) regroups factors the scorer already computed and adds no rule (`views.py:8-9`).
 
 | View | Question | Page |
 |---|---|---|

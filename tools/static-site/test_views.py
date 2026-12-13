@@ -299,7 +299,7 @@ class TestTheListPages(Site):
         for name in self.VIEWS + ('p/a', 'p/b'):
             h = self.page(name + '.html')
             lines = re.findall(r'<p class="views">(.*?)</p>', h, re.S)
-            self.assertTrue(lines, f'{name}.html has no line of links')
+            if name in self.VIEWS: self.assertTrue(lines, f'{name}.html has no line of links')
             for line in lines:
                 seen += 1
                 rest = re.sub(r'<a\b[^>]*>.*?</a>|<strong>.*?</strong>', '', line, flags=re.S)
@@ -408,20 +408,30 @@ class TestTheListPages(Site):
         self.assertRegex(f, r'<th\b[^>]*>Value gap</th>')
         self.assertIn('<td>2.00</td>', f)
 
-    def test_a_belief_page_points_at_each_view_and_at_no_dead_anchor(self):
+    def test_a_belief_page_links_its_parts_in_the_owners_words(self):
+        """The line under a belief's heading names the parts of the page in the owner's words, from his template of
+        2026-03-30 ("Sections: Arguments | Evidence | Values | Interests | Assumptions | Criteria | Cost-Benefit |
+        Resolution | Definitions"), each a link to that part and only to a part the page has. It once named the five
+        lists of every belief instead (Scores, Costs and benefits, Investing, Betting, Conflict resolution), so a word
+        on it opened a part headed otherwise, and the owner set those aside: "people don't care about the ways, just
+        have boring simple links"."""
+        self.assertEqual({t for t, _ in self.RS.BELIEF_PARTS},
+                         {'Arguments', 'Evidence', 'Values', 'Interests', 'Assumptions', 'Criteria', 'Cost-Benefit', 'Resolution', 'Definitions'})
+        seen = 0
         for key in ('a', 'b'):
             h = self.page(f'p/{key}.html')
-            lines = re.findall(r'<p class="views">.*?</p>', h, re.S)
-            self.assertEqual(len(lines), 1, f'{key} should carry one line of links to its parts')
             self.assertNotIn('<!--views-->', h)
-            anchors = re.findall(r'href="#([^"]+)"', lines[0])
-            self.assertEqual(len(anchors), len(self.RS.VIEWS), f'{key} should link one part of the page for each list')
-            for anchor in anchors:
-                self.assertIn(f'id="{anchor}"', h, f'{key} links #{anchor}, which is not on the page')
-            self.assertEqual(re.findall(r'<a\b[^>]*>(.*?)</a>', lines[0]), [t for _, t in self.RS.VIEWS])
-            self.assertNotIn('href="../', lines[0], f'{key} repeats the line as links to the lists of every belief')
-        self.assertIn('href="#costs"', self.page('p/a.html'))
-        self.assertIn('href="#add-cba"', self.page('p/b.html'), 'an empty view should go to the form that starts it')
+            lines = re.findall(r'<p class="views">(.*?)</p>', h, re.S)
+            self.assertLessEqual(len(lines), 1, f'{key} carries the line more than once')
+            have = [(t, a) for t, a in self.RS.BELIEF_PARTS if f' id="{a}"' in h]
+            if len(have) < 2:
+                self.assertEqual(lines, [], f'{key} has one part and still carries a line to it')
+                continue
+            seen += 1
+            got = [(t, a) for a, t in re.findall(r'<a href="#([^"]+)">(.*?)</a>', lines[0])]
+            self.assertEqual(got, have, f'{key} does not link exactly the parts it has, in the order they come')
+            self.assertNotIn('href="../', lines[0], f'{key} links the lists of every belief from its line')
+        self.assertGreater(seen, 0, 'no belief page in the test corpus has two parts, so the line is untested')
 
     def test_a_list_links_a_beliefs_interests_only_where_the_page_has_them(self):
         """A belief page leaves its Interests section off until an interest or a value is listed. Sixteen beliefs

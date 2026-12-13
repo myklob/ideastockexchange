@@ -2023,12 +2023,12 @@ class TestNoTableIsWiderThanWhatHoldsIt(unittest.TestCase):
         found = set()
         for pid, h in self.html.items():
             if isinstance(pid, str): continue
-            for section, left in (('Evidence Ledger', 'Supporting'), ('What Acting On This Would Cost and Gain', 'Benefits'),
+            for section, left in (('Evidence Ledger', 'Supporting'), ('Cost-Benefit Analysis', 'Benefits'),
                                   ('Interests, Not Positions', 'Interests of supporters'), ('Media Resources', 'Supporting')):
                 i = h.find(f'<span>{section}</span>')
                 if i >= 0 and f'<div class="sides"><div class="side agree"><h3>{left}</h3>' in h[i:h.find('</section>', i)]:
                     found.add(section)
-        self.assertEqual(found, {'Evidence Ledger', 'What Acting On This Would Cost and Gain', 'Interests, Not Positions', 'Media Resources'},
+        self.assertEqual(found, {'Evidence Ledger', 'Cost-Benefit Analysis', 'Interests, Not Positions', 'Media Resources'},
                          'a section that used to be too wide for two sides was not found as a pair with its side for on the left')
 
     # Every pair on a belief or claim page: the section of the tables its rows are filed under, where the pair
@@ -2040,7 +2040,7 @@ class TestNoTableIsWiderThanWhatHoldsIt(unittest.TestCase):
         'falsify': ('<span>Falsifiability Test</span>', 'Evidence that would strengthen', 'Evidence that would weaken'),
         'prediction': ('<span>Testable Predictions</span>', 'Follows if the belief is true', 'Follows if the belief is false'),
         'assumption': ('<span>Logical Anatomy</span>', 'Required to accept the belief', 'Required to reject the belief'),
-        'cba': ('<span>What Acting On This Would Cost and Gain</span>', 'Benefits', 'Costs and risks'),
+        'cba': ('<span>Cost-Benefit Analysis</span>', 'Benefits', 'Costs and risks'),
         'interest': ('<h3 class="sub">Interests of each side</h3>', 'Interests of supporters', 'Interests of opponents'),
         'motive': ('<h3 class="sub">Advertised versus actual motivations</h3>', 'Supporters', 'Opponents'),
         'obstacle': ('<h3 class="sub">Obstacles to resolution</h3>', 'For supporters', 'For opponents'),
@@ -2253,25 +2253,30 @@ class TestTheBeliefPageFollowsTheTemplate(unittest.TestCase):
                 self.assertEqual(sum(1 for r in rows if 'xtra' in r), n - 5, f'{pid}: the wrong number of rows is folded')
         self.assertGreater(folded, 0, 'no table on the site has more than five rows, so folding is untested')
 
-    def test_every_belief_page_carries_the_invitation(self):
+    def test_the_box_under_the_heading_holds_what_was_typed_for_the_page_and_nothing_else(self):
+        """The owner's direction, December 2026: "I don't know why you have all these stupid things. I never said any
+        of it." The box once printed the same two sentences on every page (a promise about the site, "If you disagree,
+        this page has a column for you."), and where no ask was typed it worked one out that repeated the first row of
+        What this page needs right now. It now holds the hook, the question and the ask typed for the page, and a page
+        with none of them has no box."""
+        boxed = 0
         for b in self.beliefs:
-            h = self.html[b]
-            self.assertIn('class="invite"', h, f'{self.c.key[b]} has no invitation block')
-            self.assertIn('If you disagree, this page has a column for you.', h)
-            i = h.find('class="invite"'); j = h.find('Reasons to agree')
-            self.assertLess(i, j, f'{self.c.key[b]}: the invitation is not under the heading')
-            if (self.c.specs[b].get('hook') or '').strip():
-                self.assertIn(htmlmod.escape(self.c.specs[b]['hook'], quote=True)[:40], h, f'{self.c.key[b]} does not print its hook')
-
-    def test_the_ask_names_a_gap_the_page_actually_has(self):
-        """A derived ask points at a slot that is empty on that page, not at boilerplate."""
+            h, sp = self.html[b], self.c.specs[b]
+            typed = [re.sub(r'\s+', ' ', (sp.get(col) or '')).strip() for col in ('hook', 'question', 'ask')]
+            typed = [t for t in typed if t]
+            inv = re.search(r'<div class="invite">(.*?)</div>', h, re.S)
+            if not typed:
+                self.assertIsNone(inv, f'{self.c.key[b]} has a box under its heading with nothing typed for it')
+                continue
+            boxed += 1
+            self.assertIsNotNone(inv, f'{self.c.key[b]} does not show what was typed for it under its heading')
+            self.assertEqual([self._text(x).strip() for x in re.findall(r'<p\b[^>]*>(.*?)</p>', inv.group(1), re.S)], typed,
+                             f'{self.c.key[b]}: the box holds something besides what was typed for the page')
+            self.assertLess(h.find('class="invite"'), h.find('Reasons to agree'), f'{self.c.key[b]}: the box is not under the heading')
+        self.assertGreater(boxed, 0, 'no belief has a hook, question or ask typed, so the box is untested')
         for b in self.beliefs:
-            if (self.c.specs[b].get('ask') or '').strip(): continue
-            t = self._text(self.html[b])
-            i = t.find('If you disagree, this page has a column for you.')
-            ask = t[i:i + 260]
-            self.assertTrue(any(w in ask for w in ('A reason to', 'A first reason to', 'A study, record or dataset', 'A measurement', 'The first sourced reading', 'A criterion that', 'Any reason')),
-                            f'{self.c.key[b]}: the ask is not a named gap: {ask!r}')
+            self.assertNotIn('column for you', self.html[b], f'{self.c.key[b]} still prints the line every page carried')
+            self.assertNotIn('class="promise"', self.html[b], f'{self.c.key[b]} still prints the promise every page carried')
 
     def test_the_breadcrumb_runs_through_the_topic(self):
         for b in self.beliefs:
@@ -2321,6 +2326,79 @@ class TestTheBeliefPageFollowsTheTemplate(unittest.TestCase):
             for anchor, where in wheres:
                 self.assertTrue(where.strip(), 'a gap has no place to go')
                 self.assertIn(f'id="{anchor}"', h, f'{self.c.key[b]}: the gap points at #{anchor}, which is not on the page')
+
+
+class TestNothingIsSaidTwiceAtTheTopOfAPage(unittest.TestCase):
+    """The owner's direction, December 2026: "You are duplicating the same thing twice ... I don't know why you have all
+    these stupid things. I never said any of it. Its redundant, people don't care about the ways, just have boring simple
+    links." A page's first lines once named the claim and its kind in the trail and again right under it, the topic in
+    the trail and again on the line under the heading, the page a claim is used on both ways too, a work's kind above
+    its title and again beside it, and a list under one name in every link to it and another over the list."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.parent = TestTheRenderedSite
+        if not hasattr(cls.parent, 'html'): cls.parent.setUpClass()
+        cls.html, cls.c, cls.dir = cls.parent.html, cls.parent.c, cls.parent.dir
+        import render_site
+        cls.RS = render_site
+
+    def root(self, name):
+        with open(os.path.join(self.dir, name), encoding='utf-8') as fh: return fh.read()
+
+    def trail(self, h):
+        m = re.search(r'<p class="crumb">(.*?)</p>', h, re.S)
+        return m.group(1) if m else None
+
+    def test_the_trail_stops_at_the_page_above(self):
+        kinds = set()
+        for pid in self.c.specs:
+            h, t = self.html[pid], self.trail(self.html[pid])
+            self.assertIsNotNone(t, f'{self.c.key[pid]} has no trail')
+            self.assertNotIn('<strong>', t, f'{self.c.key[pid]}: the trail names the page it is on')
+            self.assertNotIn(f'href="{self.c.href(pid)}"', t, f'{self.c.key[pid]}: the trail links the page it is on')
+            kinds.add(self.c.kind(pid))
+        self.assertGreaterEqual(len(kinds), 5, 'the trail was checked on too few kinds of page')
+        roots = sorted(f for f in os.listdir(self.dir) if f.endswith('.html') and f != 'index.html')
+        self.assertGreater(len(roots), 20)
+        for sub in ('t', 'u'):
+            roots += [f'{sub}/{f}' for f in sorted(os.listdir(os.path.join(self.dir, sub)))[:5] if f.endswith('.html')]
+        for name in roots:
+            h = self.root(name); t = self.trail(h)
+            self.assertIsNotNone(t, f'{name} has no trail')
+            self.assertNotIn('<strong>', t, f'{name}: the trail names the page it is on')
+            heading = re.search(r'<h1>(.*?)</h1>', h, re.S)
+            if heading:
+                said = re.sub(r'<[^>]+>', '', heading.group(1)).strip()
+                self.assertNotIn(f'>{said}<', t, f'{name}: the trail repeats the heading under it')
+        self.assertIsNone(self.trail(self.html['index.html']), 'the home page has a trail with nothing above it')
+
+    def test_the_line_under_a_heading_repeats_no_link_of_the_trail(self):
+        checked = 0
+        for pid in self.c.specs:
+            h = self.html[pid]
+            meta = re.search(r'<p class="meta">(.*?)</p>', h, re.S)
+            if not meta: continue
+            checked += 1
+            # whole addresses: a position links the axis part of the topic page (#direction), which the trail does not
+            both = set(re.findall(r'href="([^"]+)"', meta.group(1))) & set(re.findall(r'href="([^"]+)"', self.trail(h)))
+            self.assertEqual(both, set(), f'{self.c.key[pid]}: the line under the heading links again what the trail links')
+            kind = re.search(r'<p class="kind">(.*?)</p>', h)
+            if kind:
+                items = [text.strip() for text in re.sub(r'<[^>]+>', '', meta.group(1)).split('·')]
+                self.assertNotIn(kind.group(1), items, f'{self.c.key[pid]}: the line under the heading names its kind again')
+        self.assertGreater(checked, 1000)
+
+    def test_a_list_is_headed_by_the_words_every_link_to_it_uses(self):
+        for href, words in list(self.RS.VIEWS) + [x for x in self.RS.RESOLVE_PARTS if x[0] != 'resolve.html']:
+            h = self.root(href)
+            self.assertRegex(h, rf'<h1>{re.escape(words)}</h1>', f'{href} is linked as {words!r} and headed otherwise')
+            self.assertRegex(h, rf'<title>{re.escape(words)}</title>', f'{href} is linked as {words!r} and named otherwise in the tab')
+
+    def test_the_home_page_is_headed_by_the_sites_name(self):
+        h = self.html['index.html']
+        self.assertIn('<h1>Idea Stock Exchange</h1>', h)
+        self.assertNotIn('<p class="kind">Idea Stock Exchange</p>', h, 'the home page names the site twice at the top')
 
 
 class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
@@ -2393,7 +2471,7 @@ class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
         """Rules doc items 2 to 6, then 14 to 16: the yardstick before the tests, the anatomy before the costs,
         and the related beliefs last, after the contact line."""
         order = ('Evidence Ledger', 'Objective Criteria', 'Falsifiability Test', 'Testable Predictions', 'Logical Anatomy',
-                 'What Acting On This Would Cost and Gain', 'Interests, Not Positions', 'Definitions',
+                 'Cost-Benefit Analysis', 'Interests, Not Positions', 'Definitions',
                  'What the numbers are made of', 'Scoring Engine', 'Contribute', 'Related Beliefs')
         at = [self.a.find(f'<span>{t}</span>') for t in order]
         for t, i in zip(order, at): self.assertGreater(i, 0, f'page a has no {t}')
@@ -3357,7 +3435,7 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
     def test_costs_and_benefits_rank_by_expected_value_with_unpriced_rows_last(self):
         checked = ordered = 0
         for b in self.beliefs:
-            for t in self._side_tables(self.html[b], 'What Acting On This Would Cost and Gain')[:2]:
+            for t in self._side_tables(self.html[b], 'Cost-Benefit Analysis')[:2]:
                 col = [self._line_figure(row, 'Expected value') for row in re.findall(r'<td class="t">(.*?)</td>', t, re.S)]
                 if not col: continue
                 priced = [v for v in col if v is not None]
@@ -3439,7 +3517,7 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
             reach = [f(*x) for x in product(*[(v - half(v), v + half(v)) for v in ins])]
             return min(reach) - half(got) <= got <= max(reach) + half(got)
         LINES = {
-            'What Acting On This Would Cost and Gain': ((['Estimate', 'Range', 'Likelihood', 'Expected value'], ['Estimate', 'Likelihood', 'Expected value']),
+            'Cost-Benefit Analysis': ((['Estimate', 'Range', 'Likelihood', 'Expected value'], ['Estimate', 'Likelihood', 'Expected value']),
                                                         lambda v: (lambda m, t: m * t, (v['Estimate'], v['Likelihood']), v['Expected value'])),
             'Interests, Not Positions': ((['Validity', 'Drives', 'Weighs'],),
                                          lambda v: (lambda a, b: a * b, (v['Validity'], v['Drives']), v['Weighs'])),
@@ -3458,7 +3536,7 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
                         rows[sec] += 1
                         f, ins, got = rule(v)
                         if got is None or None in ins:
-                            self.assertTrue(got is None and sec == 'What Acting On This Would Cost and Gain' and v['Estimate'] is None,
+                            self.assertTrue(got is None and sec == 'Cost-Benefit Analysis' and v['Estimate'] is None,
                                             f'{self.c.key[pid]} {sec}: a figure the line ends with is missing: {v}')
                             continue
                         self.assertTrue(fits(f, ins, got), f'{self.c.key[pid]} {sec}: {v} does not come out to {got}')
@@ -3566,13 +3644,9 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
             for t in re.findall(r'<table\b[^>]*class="plain[^"]*"[^>]*>.*?</table>', self.html[b], re.S):
                 self.assertIn('<thead>', t, f'{self.c.key[b]}: a plain table has no header row: {t[:120]}')
 
-    def test_the_invitation_sends_a_reader_who_disagrees_to_the_disagreeing_column(self):
+    def test_a_gap_on_the_agreeing_side_is_asked_of_someone_who_holds_the_belief(self):
         for b in self.beliefs:
             h = self.html[b]
-            inv = re.search(r'<div class="invite">.*?</div>', h, re.S).group(0)
-            self.assertIn('class="promise"', inv, f'{self.c.key[b]}: the promise is missing')
-            if not (self.c.specs[b].get('ask') or '').strip():
-                self.assertNotIn('A reason to agree', self._text(inv), f'{self.c.key[b]}: a reader who disagrees is asked for a reason to agree')
             gaps = h[h.find('What this page needs right now'):]
             for row in re.findall(r'<tr><td class="rk">\d+</td>(.*?)</tr>', gaps[:gaps.find('</section>')], re.S):
                 if 'add-argument-agree' in row: self.assertIn('someone who holds the belief', row)

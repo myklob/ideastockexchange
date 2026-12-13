@@ -127,7 +127,8 @@ export default async function BeliefAnalysisPage({ params }: BeliefPageProps) {
   return (
     <div className="min-h-screen bg-white">
       <div className="max-w-[960px] mx-auto px-4 py-8 leading-7 text-[#333]">
-        {/* Breadcrumb (new template): Home › Topics › Category › This Belief */}
+        {/* Breadcrumb: Home › Topics › Category › Subcategory. It stops at the topic: the belief is the
+            heading right under it, so the trail does not name it again. */}
         <p className="text-right text-xs text-[var(--muted-foreground)] mb-2">
           <Link
             href={`/api/beliefs/${belief.id}`}
@@ -146,17 +147,18 @@ export default async function BeliefAnalysisPage({ params }: BeliefPageProps) {
             </Link>
           ) : (
             category
-          )}{' '}
-          › {belief.statement}
+          )}
+          {belief.subcategory && <> › {belief.subcategory}</>}
         </p>
 
         {/*
           Header per the canonical template (docs/BELIEF_PAGE_RULES.md):
             Belief statement, with its single Score on the heading line (the only
-            number above the arguments) → invitation block (hook, question, promise, one
-            named slot; not a summary, Rule 2) → metadata line (Topic / Dewey / Positivity /
-            Related) → "Beliefs this supports" → Argument Trees. The readout of what the
-            numbers are made of comes after What This Page Needs Right Now.
+            number above the arguments) → invitation block (the hook, question and ask
+            typed for the page, and nothing when none is typed; not a summary, Rule 2) →
+            metadata line (Dewey / Positivity / Related; the topic is in the breadcrumb) →
+            "Beliefs this supports" → Argument Trees. The readout of what the numbers are
+            made of comes after What This Page Needs Right Now.
         */}
         <h1 className="text-2xl font-bold text-[var(--foreground)] mb-2 leading-tight">
           Belief: {belief.statement}
@@ -170,18 +172,14 @@ export default async function BeliefAnalysisPage({ params }: BeliefPageProps) {
             </Link>
           )}
         </h1>
-        <InvitationBlock hook={belief.hook} question={belief.question} ask={belief.ask} gaps={gaps} />
+        <InvitationBlock hook={belief.hook} question={belief.question} ask={belief.ask} />
         {/* Net Belief Score lives in What the numbers are made of, at the back,
-            not here: the metadata line carries only Topic / Dewey / Positivity /
-            Related. Dewey is a typed number; the rules doc says a typed number
+            not here: the metadata line carries only Dewey / Positivity / Related. Dewey is a typed number; the rules doc says a typed number
             without a source stays blank, and the belief record carries no source
             field yet, so the number is shown as stored. */}
         <p className="text-xs text-[var(--muted-foreground)] mb-3">
-          <Link href="/beliefs" className="text-[var(--accent)] hover:underline">Topic</Link>:{' '}
-          {category}
-          {belief.subcategory && <> &gt; {belief.subcategory}</>}
-          {belief.deweyNumber && <> · Dewey {belief.deweyNumber}</>}
-          {' '}· Positivity {Math.round(belief.positivity) > 0 ? '+' : ''}{Math.round(belief.positivity)}%
+          {belief.deweyNumber && <>Dewey {belief.deweyNumber} · </>}
+          Positivity {Math.round(belief.positivity) > 0 ? '+' : ''}{Math.round(belief.positivity)}%
           {related.length > 0 && (
             <> · Related: <LabelList labels={related} slugs={labelSlugs} /></>
           )}
