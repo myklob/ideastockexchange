@@ -1,6 +1,10 @@
 """File fact-check verdicts in the tables, never editing or deleting a word that is already published.
 
-  ok          the row's extra cell gains the source's url (when it had none) and 'checked: <date>'
+  ok          the row's extra cell gains the source's url (when it had none, or as 'read:' when the checker read another)
+              and 'checked: <date>'; the row's claim page, if it says nothing yet about what it rests on, gains the etype
+              of the source the checker read, so a confirmed claim starts where that kind of source puts it (evidence.py)
+              instead of at the coin flip. Only etype is written: one source read is one finding, so ERQ and ERP stay
+              blank and read as one replication, fully consistent. A row that is words only has no page to hold it.
   wrong       the correction (which survived a refute check) becomes a claim page filed as a reason to disagree on the
               row's own claim page, tagged challenge.misquoted (a finding, work, person or law) or truth.premise-false;
               a row that is words only is first given a page holding a copy of its words. The correction's etype is set
@@ -11,7 +15,14 @@ factcheck/judged.json records every row's verdict (and, for one left unverifiabl
 after, so applying the same verdicts twice, or in rounds as a run comes back, never files a correction twice, and
 batches.py does not hand a judged row out again.
 
+A verdict's source_kind, when it names an evidence tier (evidence.ESIW), is the tier; otherwise the tier is read from
+the source's host (etype_of), which cannot tell a study posted on a university site from a press release.
+
 usage: python3 apply.py BATCHDIR verdicts.json --today YYYY-MM-DD [--content DIR] [--ledger judged.json] [--report FILE] [--dry]
+       python3 apply.py --stamped [--rows 0,5,54] [--beliefs key,...] [--tier ROW=etype ...] [--content DIR] [--dry]
+  --stamped grounds rows an earlier run already confirmed: a 'checked' date and a source address on the row and no
+  correction tag. The ledger's ids are not used for this, because rows have been inserted mid-sheet since it was
+  written and from row 838 on its ids no longer name the rows they were given to; the stamp on the row moved with it.
 """
 import json, os, re, sys
 from urllib.parse import urlparse
@@ -20,6 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 import ise_tables as IT
 import intake as K
+import evidence as E
 
 FINDING = ('evidence', 'media', 'person', 'law')
 STUDY = re.compile(r'(doi\.org$|pubmed|ncbi\.nlm\.nih\.gov$|nature\.com$|sciencedirect\.com$|springer\.com$|wiley\.com$|jstor\.org$|'
@@ -47,11 +59,39 @@ def etype_of(url):
     return 'observational' if STUDY.search(h) else 'record' if RECORD.search(h) else 'news'
 
 
+def tier(v, url):
+    k = str((v or {}).get('source_kind') or '').strip().lower().replace(' ', '_').replace('-', '_')
+    return k if k in E.ESIW else etype_of(url)
+
+
+def ground(page, etype):
+    """Start a confirmed claim from its source, unless its page already says what it rests on."""
+    if not page or page.get('kind', 'claim') != 'claim' or etype not in E.ESIW: return False
+    if any(str(page.get(f) or '').strip() for f in E.FIELDS): return False
+    page['etype'] = etype
+    return True
+
+
+def stamped(tables, ids=None, beliefs=None, tiers=None):
+    """Ground the claim pages of rows a past run confirmed. Returns what was set, one entry per page grounded."""
+    out = []
+    for i, e in enumerate(tables.edges):
+        if ids is not None and i not in ids: continue
+        x = IT.parse_extra(e.get('extra'))
+        url = x.get('read') or x.get('url') or ''
+        if not x.get('checked') or x.get('tag') or not url.startswith('http'): continue
+        if beliefs and tables.root(e.get('page', '')) not in beliefs: continue
+        t = (tiers or {}).get(i) or etype_of(url)
+        if ground(tables.by_key.get(e.get('claim') or ''), t):
+            out.append({'id': i, 'claim': e['claim'], 'etype': t, 'source': url})
+    return out
+
+
 def apply(tables, rows, verdicts, today, applied=frozenset()):
     """(new pages, new edges, report, ids filed); changes the extra cell of confirmed rows in tables.edges in place."""
     edges = tables.edges
     new_pages, new_edges, filed = [], [], set()
-    report = {'ok': 0, 'wrong': [], 'unverifiable': [], 'disputed': 0, 'opinion': 0, 'skipped': []}
+    report = {'ok': 0, 'wrong': [], 'unverifiable': [], 'disputed': 0, 'opinion': 0, 'skipped': [], 'grounded': []}
     for v in sorted(verdicts, key=lambda x: x['id']):
         i = v['id']
         if i in applied: continue
@@ -65,9 +105,13 @@ def apply(tables, rows, verdicts, today, applied=frozenset()):
         url = (v.get('source_url') or '').strip()
         if verdict == 'ok':
             x = IT.parse_extra(e.get('extra'))
-            if url.startswith('http') and not x.get('url'): x['url'] = K._cell(url)
+            if url.startswith('http'):
+                if not x.get('url'): x['url'] = K._cell(url)
+                elif x['url'] != K._cell(url): x['read'] = K._cell(url)
             x['checked'] = today
             e['extra'] = IT.fmt_extra(x)
+            if url.startswith('http') and ground(tables.by_key.get(e.get('claim') or ''), tier(v, url)):
+                report['grounded'].append({'id': i, 'claim': e['claim'], 'etype': tier(v, url), 'source': url})
             report['ok'] += 1; filed.add(i); continue
         if verdict != 'wrong': continue
         correct = clean(v.get('correct'))
@@ -80,7 +124,7 @@ def apply(tables, rows, verdicts, today, applied=frozenset()):
             new_pages.append(pg); tables.by_key[claim] = pg
             e['claim'] = claim
         key = tables.new_key(correct)
-        pg = {'key': key, 'kind': 'claim', 'text': correct, 'parent': claim, 'etype': etype_of(url)}
+        pg = {'key': key, 'kind': 'claim', 'text': correct, 'parent': claim, 'etype': tier(v, url)}
         new_pages.append(pg); tables.by_key[key] = pg
         tag = 'challenge.misquoted' if e['section'] in FINDING else 'truth.premise-false'
         new_edges.append({'page': claim, 'section': 'argument', 'side': 'disagree', 'claim': key, 'source': host(url),
@@ -90,8 +134,29 @@ def apply(tables, rows, verdicts, today, applied=frozenset()):
     return new_pages, new_edges, report, filed
 
 
+def main_stamped(a):
+    get = lambda flag, default=None: a[a.index(flag) + 1] if flag in a else default
+    content = get('--content', os.path.join(os.path.dirname(HERE), 'content'))
+    ids = {int(n) for n in get('--rows').split(',')} if get('--rows') else None
+    beliefs = set(get('--beliefs').split(',')) if get('--beliefs') else None
+    tiers = {}
+    for k, flag in enumerate(a):
+        if flag == '--tier':
+            n, t = a[k + 1].split('=')
+            if t not in E.ESIW: sys.exit(f'{t} is not an evidence tier: {", ".join(E.ESIW)}')
+            tiers[int(n)] = t
+    tables = K.Tables(content)
+    got = stamped(tables, ids, beliefs, tiers)
+    for g in got: print(f"row {g['id']}: {g['claim']} -> {g['etype']} ({g['source']})")
+    print(f'{len(got)} claim pages grounded')
+    if '--dry' in a or not got: return
+    IT.write_csv(tables.pages, tables.edges, content, topics=tables.topics)
+    print('now run: python3 tools/static-site/sync_content.py --to-workbook')
+
+
 def main():
     a = sys.argv[1:]
+    if '--stamped' in a: return main_stamped(a)
     bdir, vfile = a[0], a[1]
     get = lambda flag, default=None: a[a.index(flag) + 1] if flag in a else default
     today = get('--today')
@@ -108,7 +173,7 @@ def main():
             for r in json.load(open(os.path.join(bdir, f))): rows[r['id']] = r
     tables = K.Tables(content)
     new_pages, new_edges, report, filed = apply(tables, rows, json.load(open(vfile)), today, applied)
-    print(f"ok {report['ok']}, corrections {len(report['wrong'])}, disputed {report['disputed']}, unverifiable {len(report['unverifiable'])}, "
+    print(f"ok {report['ok']} ({len(report['grounded'])} claim pages grounded), corrections {len(report['wrong'])}, disputed {report['disputed']}, unverifiable {len(report['unverifiable'])}, "
           f"opinion {report['opinion']}, skipped {len(report['skipped'])}; new pages {len(new_pages)}, new rows {len(new_edges)}")
     if get('--report'): json.dump(report, open(get('--report'), 'w'), indent=1, ensure_ascii=False)
     if '--dry' in a: return
@@ -118,6 +183,8 @@ def main():
         x = {'v': v['verdict'], 'date': today}
         if v['verdict'] in ('unverifiable', 'disputed') and v.get('why'): x['why'] = clean(v['why'])[:400]
         if v['verdict'] in ('ok', 'wrong') and int(v['id']) not in filed: continue  # skipped: the row moved, or no source
+        url = str(v.get('source_url') or '').strip()
+        if v['verdict'] in ('ok', 'wrong') and url.startswith('http'): x.update(read=url, etype=tier(v, url))
         record[str(v['id'])] = x
     with open(ledger, 'w') as fh:  # one row per line, so a diff of the record reads row by row
         fh.write('{\n' + ',\n'.join(f'"{k}": {json.dumps(v, ensure_ascii=False)}' for k, v in sorted(record.items(), key=lambda kv: int(kv[0]))) + '\n}\n')

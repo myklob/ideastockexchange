@@ -7,6 +7,7 @@ sys.path.insert(0, HERE)
 import ise_tables as IT
 import intake as K
 from factcheck import batches as B, verdicts as V, apply as A
+import evidence as E
 from test_intake import small_corpus
 
 
@@ -140,6 +141,63 @@ class TestFilingAVerdict(unittest.TestCase):
         _, edges, report, filed = A.apply(self.tables, moved, [it(a, 'disputed'), it(b, 'unverifiable', why='paywalled'),
                                                                 it(c, 'ok', url='https://x.gov')], '2026-11-14')
         self.assertEqual((edges, filed, report['disputed'], len(report['unverifiable']), len(report['skipped'])), ([], set(), 1, 1, 1))
+
+
+class TestAConfirmedClaimStartsFromItsSource(unittest.TestCase):
+    """A confirmation weighs what its source weighs, as a correction already did: the claim page gains the etype of the
+    source the checker read, so it starts where evidence.py puts that kind of source instead of at the coin flip."""
+
+    def setUp(self):
+        self.d = small_corpus()
+        self.tables = K.Tables(self.d)
+        self.rows = {r['id']: r for r in B.rows(self.tables)}
+        self.bare = [i for i in sorted(self.rows) if self.rows[i].get('claim') and not any(
+            self.tables.by_key[self.rows[i]['claim']].get(f) for f in ('etype', 'erq', 'erp'))]
+
+    def tearDown(self):
+        shutil.rmtree(self.d, ignore_errors=True)
+
+    def page(self, i):
+        return self.tables.by_key[self.tables.edges[i]['claim']]
+
+    def test_the_tier_is_the_source_kind_the_checker_named_else_the_host(self):
+        a, b = self.bare[:2]
+        v = [dict(it(a, 'ok', url='https://www.mit.edu/~x/paper.pdf'), source_kind='observational'),
+             dict(it(b, 'ok', url='https://www.example.gov/a'), source_kind='not a tier')]
+        _, _, report, _ = A.apply(self.tables, self.rows, v, '2026-12-13')
+        self.assertEqual((self.page(a)['etype'], self.page(b)['etype']), ('observational', 'record'))
+        self.assertEqual([g['id'] for g in report['grounded']], [a, b])
+        self.assertNotIn('erq', self.page(a), 'one source read is one finding: replication is left blank')
+        self.assertAlmostEqual(E.prior(self.page(a))['p0'], 0.875)
+
+    def test_a_page_that_already_says_what_it_rests_on_keeps_it(self):
+        a = self.bare[0]
+        self.page(a)['etype'] = 'meta'
+        _, _, report, _ = A.apply(self.tables, self.rows, [it(a, 'ok', url='https://news.example.com/x')], '2026-12-13')
+        self.assertEqual((self.page(a)['etype'], report['grounded']), ('meta', []))
+
+    def test_the_source_read_is_kept_beside_a_different_address_the_row_already_had(self):
+        a = self.bare[0]
+        self.tables.edges[a]['extra'] = IT.fmt_extra({'url': 'https://example.org/cited'})
+        A.apply(self.tables, self.rows, [it(a, 'ok', url='https://example.org/read')], '2026-12-13')
+        x = IT.parse_extra(self.tables.edges[a]['extra'])
+        self.assertEqual((x['url'], x['read']), ('https://example.org/cited', 'https://example.org/read'))
+
+    def test_a_row_stamped_by_an_earlier_run_is_grounded_by_its_stamp(self):
+        a, b, c = self.bare[:3]
+        self.tables.edges[a]['extra'] = IT.fmt_extra({'url': 'https://www.example.gov/a', 'checked': '2026-11-08'})
+        self.tables.edges[b]['extra'] = IT.fmt_extra({'url': 'https://www.example.gov/b', 'checked': '2026-11-08', 'tag': 'truth.premise-false'})
+        self.tables.edges[c]['extra'] = IT.fmt_extra({'checked': '2026-11-08'})
+        got = A.stamped(self.tables)
+        self.assertEqual([(g['id'], g['etype']) for g in got], [(a, 'record')], 'a correction and a row with no source are left alone')
+        self.assertEqual(A.stamped(self.tables), [], 'grounding twice changes nothing')
+
+    def test_stamped_rows_can_be_picked_and_given_a_tier(self):
+        a, b = self.bare[:2]
+        for i in (a, b): self.tables.edges[i]['extra'] = IT.fmt_extra({'url': 'https://www.mit.edu/p.pdf', 'checked': '2026-11-08'})
+        got = A.stamped(self.tables, ids={b}, tiers={b: 'observational'})
+        self.assertEqual([(g['id'], g['etype']) for g in got], [(b, 'observational')])
+        self.assertNotIn('etype', self.page(a))
 
 
 if __name__ == '__main__':
