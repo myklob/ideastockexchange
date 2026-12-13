@@ -190,7 +190,7 @@ class TestTheScoringPort(unittest.TestCase):
                                              'vote': ['disagree'], 'title': ['👎 Disagree: some-key']})
         v = urlsplit(self.out['voteOn'])
         self.assertEqual(parse_qs(v.query)['on'], ['some-page'], 'a vote on whether a row bears on its page lost the page')
-        self.assertEqual(parse_qs(v.query)['title'], ['👍 Relevant: "some-key" bears on "some-page"'])
+        self.assertEqual(parse_qs(v.query)['title'], ['👍 Strong linkage: "some-key" bears on "some-page"'])
 
     def test_a_vote_arrives_under_the_same_title_from_the_script_and_from_the_page(self):
         """The issue title is the first thing the GitHub page shows, so it names the thumb clicked and the claim in

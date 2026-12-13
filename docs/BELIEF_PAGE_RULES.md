@@ -361,9 +361,11 @@ feed it. Renders nothing when no open contract exists.
    static site prints its factors as a line under each argument rather than as columns,
    and they are the inputs of the rule its heading's Score is counted by, so the reasons
    beneath a Score add up to it: on a belief or claim page, counted by every reason,
-   `Truth / Score / Linkage / Importance / Uniqueness`, then what the reason `Weighs` at the
-   end of the line, which is `(Truth + Score) x Linkage x Importance x Uniqueness`, Score being
-   the reason's own Score, the number its own page leads with; the line under each side gives what that side's
+   `Truth / Argument score / Linkage here / Importance here / Uniqueness`, spelled out, then the
+   reason's `Total score` at the end of the line, which is `(Truth + Argument score) x Linkage
+   here x Importance here x Uniqueness`, Argument score being the reason's own Score, the number
+   its own page leads with, and "here" marking the two that belong to this use of the reason
+   and not to the reason; the line under each side gives what that side's
    reasons weigh, and the Score's working adds them to the findings and predictions. A line
    by the truth score's rule read 0 under every reason nobody had argued, beneath a belief
    whose Score read 56% (December 2026). A page whose Score is its truth score (linkage,

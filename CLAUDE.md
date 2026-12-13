@@ -186,6 +186,20 @@ still holds. Linkage, importance and uniqueness pages keep a 0 to 1 Score, becau
 multipliers. The old share survives as `tally['share']` for the method page's comparison
 and `compare.html`. Importance still reads its 0.5 default on nearly every reason, so
 until importance pages are argued the Score is close to a count.
+
+On a belief or claim page a row's line reads Truth, Argument score, Linkage here,
+Importance here, Uniqueness, then **Total score** (`COUNT_FACTORS`, `TOTAL`), always
+spelled out, each word carrying what it measures as hover text (the owner, December 2026,
+could not tell what S and L were, asked for "total score" so the result reads as the
+result, and wanted a reader to know a linkage is to "this specific question" and that
+the argument "might have another linkage score" elsewhere). The vote on linkage uses the
+same word, `Linkage here: strong / weak`, never "not relevant". The line under the
+reasons shows the factor weights for the page's kind of question. Uniqueness is automatic
+for the Score until a uniqueness page is argued: reasons on one side whose wording reaches
+`similarity.MERGE` share the worth of one, so two count half each and three a third each
+(`Corpus.stats`, `test_tally.py::TestTheSamePointSaidTwiceCountsOnce`); no sibling pair
+on the live tables reaches that bar yet, so it moved no number when it went in. The truth
+score still reads the uniqueness page or 1. Pages scored by the row rule keep the initials.
 `score_rules.py` says which rule scores which kind of debate; `render_site.score_button`
 prints the number and `score_panel` the popover it opens, which works the rule through
 with the page's own numbers and prints the truth score beside it. The method page

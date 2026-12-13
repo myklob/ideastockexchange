@@ -162,8 +162,10 @@ class TestTheScoreIsASignedSum(unittest.TestCase):
         """A reason with reasons of its own scores more than one with none, and what it adds to the belief is its
         Truth plus that Score, times its factors on the belief's page."""
         pages, edges = belief(('argument', 'agree'), ('argument', 'agree'))
-        for i in range(4):
-            pages.append(dict(key=f's{i}', kind='claim', text=f'Supporting point number {i} about tree canopy.', parent='r0'))
+        pages[2]['text'] = 'Tree roots crack sidewalks and raise repair bills for the city.'
+        for i, t in enumerate(('Canopy shades the pavement in July.', 'Leaves take up storm water after heavy rain.',
+                               'Birds nest in mature street trees.', 'Shoppers stay longer on shaded streets.')):
+            pages.append(dict(key=f's{i}', kind='claim', text=t, parent='r0'))
             edges.append(dict(page='r0', section='argument', side='agree', claim=f's{i}'))
         c = corpus(pages, edges); b = c.tabs['b']
         self.assertAlmostEqual(c.score(c.tabs['r0']), 1.0)
@@ -221,6 +223,40 @@ class TestEachFactorHasItsOwnWeight(unittest.TestCase):
             T.BY_KIND[kind] = {'importance': 2.0}
             self.assertAlmostEqual(corpus(pages, edges).score(b), before.score(b) / 2)
         finally: T.BY_KIND.clear()
+
+
+class TestTheSamePointSaidTwiceCountsOnce(unittest.TestCase):
+    """Uniqueness is automatic until somebody argues it (the owner, December 2026): the same thing said two ways lets
+    each reason add half its score, three ways a third."""
+
+    SAME = ['Street trees lower summer temperatures on the pavement beneath them.',
+            'Street trees lower the summer temperatures on the pavement beneath them.',
+            'Street trees lower summer temperatures on pavement beneath them.']
+
+    def build(self, texts, side='agree'):
+        pages, edges = belief(*[('argument', side)] * len(texts))
+        for i, t in enumerate(texts): pages[1 + i]['text'] = t
+        c = corpus(pages, edges)
+        return c, c.stats(c.tabs['b'])
+
+    def test_two_ways_count_half_each_and_three_a_third(self):
+        for n in (2, 3):
+            c, s = self.build(self.SAME[:n])
+            for r in s['rows']['agree']:
+                self.assertAlmostEqual(r['uniq'], 1 / n); self.assertEqual(r['said'], n)
+            self.assertAlmostEqual(c.score(c.tabs['b']), 0.25, msg='however many ways it is said, the point counts once')
+
+    def test_reasons_that_differ_each_count_in_full(self):
+        c, s = self.build([self.SAME[0], 'Tree roots crack sidewalks and raise repair bills for the city.'])
+        for r in s['rows']['agree']:
+            self.assertAlmostEqual(r['uniq'], 1.0); self.assertNotIn('said', r)
+        self.assertAlmostEqual(c.score(c.tabs['b']), 0.5)
+
+    def test_the_page_says_why_and_the_truth_score_is_untouched(self):
+        c, s = self.build(self.SAME[:2])
+        h = RS.render_belief(c, c.tabs['b'])
+        self.assertIn('Says the same thing as 1 other argument on this side, so each counts 1/2', h)
+        self.assertAlmostEqual(c.truth(c.tabs['b']), 0.5)
 
 
 if __name__ == '__main__':
