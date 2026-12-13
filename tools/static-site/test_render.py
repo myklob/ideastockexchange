@@ -1943,6 +1943,10 @@ class TestThePagesSpeakPlainly(unittest.TestCase):
         for name in ('all', 'next', 'interests', 'media', 'topics', 'outline', 'vocab', 'types', 'costs', 'invest', 'bets', 'resolve',
                      'motives', 'gain', 'factors', 'contributors', 'reading'):
             with open(os.path.join(cls.parent.dir, name + '.html')) as fh: cls.pages[name + '.html'] = fh.read()
+        # the betting and predictions lists are cut a hundred to a file: every file of them
+        for name in sorted(os.listdir(cls.parent.dir)):
+            if re.fullmatch(r'(?:bets-\d+|predictions(?:-\d+)?)\.html', name):
+                with open(os.path.join(cls.parent.dir, name)) as fh: cls.pages[name] = fh.read()
         for k in cls.corpus.topics:
             with open(os.path.join(cls.parent.dir, 't', cls.corpus.topic_href(k))) as fh: cls.pages['t/' + k] = fh.read()
 

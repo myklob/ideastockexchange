@@ -4659,23 +4659,28 @@ def render_invest(c, title):
     return ''.join(o)
 
 def render_bets(c, title):
-    """The betting view: every dated prediction, the money on each side of it, and what the analysis says."""
+    """The betting view, as {file: page}: every dated prediction, the money on each side of it, and what the analysis
+    says. Overdue first, then by the date due, settled last, a hundred to a file (flow_parts); the accounts close the
+    last file, where they closed the one page."""
     book = book_of(c); tr = PRED.tracker(c); today = PRED.today_of(c); tot = book.totals()
-    n = sum(len(v) for v in tr.values())
-    o = [root_head('Betting on a prediction', [('Home', 'index.html'), ('Betting', '')], main_class='index')]
-    o.append('<p class="kind">Idea Stock Exchange</p><h1>Betting on a prediction</h1>')
-    o.append(view_nav('bets.html'))
-    o.append(deck(VIEW_ASKS['bets.html']))
+    parts = (('overdue', 'overdue', 'Overdue', 'The date has passed and nobody has recorded what happened, so these pools cannot be paid out yet. '
+              'Recording the outcome settles the bet.'),
+             ('soon', 'soon', f'Coming due in the next {PRED.SOON} days', 'The bets closest to being settled.'),
+             ('later', 'later', 'Later', 'Due after the next three months, soonest first.'),
+             ('undated', 'undated', 'No date yet', 'A prediction with no date can be bet on, but nothing says when it settles.'),
+             ('settled', 'resolved', 'Settled', 'An outcome is recorded on the prediction&rsquo;s page. It came true when its '
+              f'truth score has risen to {PRED.CAME_TRUE:.2f} or more on that evidence, and did not when it has fallen to {1 - PRED.CAME_TRUE:.2f} or less; '
+              'in between the pool stays open.'))
+    listed = [(key, one_per_prediction(tr[src])) for key, src, _, _ in parts]
+    pages, where = flow_parts('bets', 'Predictions', 'overdue first, then coming due, later, no date yet and settled', listed)
+    n = sum(len(rows) for _, rows in listed)
     riding = (f'<b>{play(tot["bet"])}</b> play dollars are riding on <b>{tot["pools"]}</b> of them.' if tot['bet'] else
               'Nobody has bet yet, so every pool is empty and no odds are shown: an empty pool says nothing.')
-    o.append(f'<p class="facts"><b>{n:,}</b> predictions, as of {today.isoformat()}. {riding}</p>')
     def table(rows, settled=False):
         if not rows: return '<p class="empty">None.</p>'
-        seen, h = set(), ['<table class="scored"><thead><tr><th>Prediction</th><th>' + ('Outcome' if settled else 'Due') + '</th><th>The analysis says</th>'
-                          '<th>On it happening</th><th>On it not happening</th><th>The pool says</th></tr></thead><tbody>']
+        h = ['<table class="scored"><thead><tr><th>Prediction</th><th>' + ('Outcome' if settled else 'Due') + '</th><th>The analysis says</th>'
+             '<th>On it happening</th><th>On it not happening</th><th>The pool says</th></tr></thead><tbody>']
         for r in rows:
-            if r['page'] in seen: continue           # one pool per prediction, however many beliefs list it
-            seen.add(r['page'])
             p = book.pool(c.key[r['page']])
             follows = 'follows if the belief is true' if r['side'] == 'true' else 'follows if the belief is false'
             under = (f'<div class="src">On <a href="p/{c.href(r["belief"])}">{esc(c.short(r["belief"], 90))}</a>; {follows}. '
@@ -4695,28 +4700,33 @@ def render_bets(c, title):
                      f'<td>{f2(r["truth"])}</td><td>{play(p["agree"])}</td><td>{play(p["disagree"])}</td>'
                      f'<td class="sc">{pct(p["share"]) if p["share"] is not None else ""}</td></tr>')
         return ''.join(h) + '</tbody></table>'
-    for key, head, blurb in (
-        ('overdue', 'Overdue', 'The date has passed and nobody has recorded what happened, so these pools cannot be paid out yet. '
-         'Recording the outcome settles the bet.'),
-        ('soon', f'Coming due in the next {PRED.SOON} days', 'The bets closest to being settled.'),
-        ('later', 'Later', 'Due after the next three months, soonest first.'),
-        ('undated', 'No date yet', 'A prediction with no date can be bet on, but nothing says when it settles.'),
-    ):
-        o.append(f'<section id="{key}"><h2><span>{esc(head)}</span></h2><p class="blurb">{blurb}</p>{table(tr[key])}</section>')
-    o.append('<section id="settled"><h2><span>Settled</span></h2><p class="blurb">An outcome is recorded on the prediction&rsquo;s page. It came true when its '
-             f'truth score has risen to {PRED.CAME_TRUE:.2f} or more on that evidence, and did not when it has fallen to {1 - PRED.CAME_TRUE:.2f} or less; '
-             f'in between the pool stays open.</p>{table(tr["resolved"], settled=True)}</section>')
-    o.append(accounts_table(c, book))
-    o.append(about_list('bets', [
+    about = about_list('bets', [
         ('A bet ends', 'An investment in a belief never ends. A bet does: every prediction here has a date, and can be bet on to happen or not to happen.'),
         ('One pool', 'All the money on a prediction is one pool. When what happened is recorded on the prediction&rsquo;s page, the whole pool goes to the side '
                      'that was right, split in proportion to what each person put in.'),
         ('When nobody was right', 'If nobody backed the right side, every stake is returned.'),
         ('The pool and the analysis', 'The pool says what people expect. The truth score says what the analysis has established. They are listed side by side.'),
         ('Play money', f'Every account starts with {play(MARKET.START)} play dollars. No amount invested or bet moves a score.')],
-        [('predictions.html', 'Record what happened')], lead=True))
-    o.append(stamp(c) + FOOT)
-    return ''.join(o)
+        [('predictions.html', 'Record what happened')], lead=True)
+    heads = {key: (head, blurb) for key, _, head, blurb in parts}
+    out = {}
+    for i, pg in enumerate(pages):
+        here = pg['file']
+        o = [list_head(pages, i, 'Betting on a prediction', 'Betting')]
+        o.append('<p class="kind">Idea Stock Exchange</p><h1>Betting on a prediction</h1>')
+        o.append(view_nav(here))
+        o.append(deck(VIEW_ASKS['bets.html']))
+        o.append(f'<p class="facts"><b>{n:,}</b> predictions, as of {today.isoformat()}: {part_links(listed, where, here)}. {riding}</p>')
+        o.append('<div>' + pager(pages, i))
+        for key, rows, continued in pg['parts']:
+            head, blurb = heads[key]
+            o.append(f'{part_head(key, head, continued)}<p class="blurb">{blurb}</p>{table(rows, settled=key == "settled")}</section>')
+        o.append(pager(pages, i, 'Pages of this list, at its foot') + '</div>')
+        if i == len(pages) - 1: o.append(accounts_table(c, book))
+        o.append(about)
+        o.append(stamp(c) + FOOT)
+        out[here] = ''.join(o)
+    return out
 
 def render_next(c, title):
     """Where one more argument would matter most: the pages the most depends on, with the least work behind them."""
@@ -4790,17 +4800,54 @@ def outcome_urls(c, pid, belief):
     return u('test.came-true', 'agree', 'It happened: '), u('test.came-false', 'disagree', 'It did not happen: ')
 
 
+def flow_parts(stem, name, order, parts):
+    """A list read in parts (overdue, coming due, later...) cut into files of LIST_PER items (chain), the parts flowing
+    across the files in their order, so the most pressing are on the first screen and Next carries on where the last
+    file stopped. `parts` is [(key, items)]. Each file gets `parts`, [(key, items, continued)]: a part cut at the end of
+    one file carries on at the top of the next, marked as continued, and a part with nothing in it sits after the part
+    before it, so a reader still sees it has none. Also returns the file each part starts on, for links to it."""
+    pages = chain([{'stem': stem, 'name': name, 'order': order, 'rows': [(k, r) for k, rows in parts for r in rows]}]) or [
+        {'file': f'{stem}.html', 'group': 0, 'name': name, 'order': order, 'n': 1, 'of': 1, 'first': 1, 'total': 0, 'rows': []}]
+    on = [{} for _ in pages]
+    for i, pg in enumerate(pages):
+        for k, r in pg['rows']: on[i].setdefault(k, []).append(r)
+    starts, last = {}, 0
+    for k, _ in parts:
+        held = [i for i in range(len(pages)) if k in on[i]]
+        if held: starts[k], last = held[0], held[-1]
+        else: starts[k] = last; on[last][k] = []
+    for i, pg in enumerate(pages):
+        pg['parts'] = [(k, on[i][k], starts[k] < i) for k, _ in parts if k in on[i]]
+    return pages, {k: pages[i]['file'] for k, i in starts.items()}
+
+def part_links(listed, where, here):
+    """The count of each part of the prediction list, each linked to where that part starts: its id alone on the file
+    it starts on, else that file and its id, so the line works the same from every file of the list."""
+    words = {'overdue': 'overdue', 'soon': f'due in the next {PRED.SOON} days', 'later': 'later', 'undated': 'with no date yet',
+             'resolved': 'settled', 'settled': 'settled'}
+    return ', '.join(f'<a href="{"" if where[k] == here else where[k]}#{k}"><b>{len(rows):,}</b> {words[k]}</a>' for k, rows in listed)
+
+def part_head(key, head, continued):
+    """The heading of one part of a cut list on one file. The id is on the file where the part starts, so a link to it
+    lands at its top; where it carries on from the file before, the heading says so."""
+    return (f'<section><h2><span>{esc(head)}, continued</span></h2>' if continued
+            else f'<section id="{key}"><h2><span>{esc(head)}</span></h2>')
+
+def one_per_prediction(rows):
+    """One pool per prediction, however many beliefs list it."""
+    seen, out = set(), []
+    for r in rows:
+        if r['page'] in seen: continue
+        seen.add(r['page']); out.append(r)
+    return out
+
 def render_predictions(c, title):
-    """The track record: every dated prediction, sorted into overdue, coming due, resolved and later."""
+    """The track record, as {file: page}: every dated prediction, sorted into overdue, coming due, settled, later and
+    undated, each with the forms that record what happened. The parts flow across files of a hundred (flow_parts),
+    so the overdue ones, the forms most worth filling in, are on the first screen."""
     tr = PRED.tracker(c)
     today = PRED.today_of(c)
     n = sum(len(v) for v in tr.values())
-    o = [root_head('Predictions and how they turned out', [('Home', 'index.html'), ('Predictions', '')], main_class='index')]
-    o.append('<p class="kind">Idea Stock Exchange</p><h1>Predictions and how they turned out</h1>')
-    o.append(deck('What each belief said we would see, and by when.'))
-    o.append(f'<p class="facts"><b>{n:,}</b> predictions, as of {today.isoformat()}: <a href="#overdue"><b>{len(tr["overdue"]):,}</b> overdue</a>, '
-             f'<a href="#soon"><b>{len(tr["soon"]):,}</b> due in the next {PRED.SOON} days</a>, <a href="#resolved"><b>{len(tr["resolved"]):,}</b> settled</a>, '
-             f'<a href="#later"><b>{len(tr["later"]):,}</b> later</a>, <a href="#undated"><b>{len(tr["undated"]):,}</b> with no date yet</a>.</p>')
     def table(rows, cols):
         if not rows: return '<p class="empty">None.</p>'
         h = ['<table class="scored"><thead><tr><th>Prediction</th>' + ''.join(f'<th>{esc(x)}</th>' for x in cols) + '</tr></thead><tbody>']
@@ -4825,23 +4872,39 @@ def render_predictions(c, title):
                     cells.append(f'<td class="u"><a href="{esc(yes)}" rel="nofollow">It happened</a><br><a href="{esc(no)}" rel="nofollow">It did not</a></td>')
             h.append(f'<tr><td class="t"><a href="p/{c.href(r["page"])}">{esc(c.standalone(r["page"]))}</a>{under}</td>{"".join(cells)}</tr>')
         return ''.join(h) + '</tbody></table>'
-    for key, head, blurb, cols in (
+    parts = (
         ('overdue', 'Overdue', 'The date has passed and no outcome is recorded yet. These are the most useful forms on the site to fill in.', ('Due', 'Record it')),
         ('soon', f'Coming due in the next {PRED.SOON} days', 'Worth watching now.', ('Due', 'Record it')),
         ('resolved', 'Settled', 'A report of what happened is recorded on the prediction&rsquo;s page. Came true means its truth score has risen to '
          f'{PRED.CAME_TRUE:.2f} or more on that evidence, did not means it has fallen to {1 - PRED.CAME_TRUE:.2f} or less.', ('Outcome', 'Truth')),
         ('later', 'Later', 'Due after the next three months, soonest first.', ('Due', 'Record it')),
         ('undated', 'No date yet', 'A prediction with no date cannot be held to one. Adding a date is a contribution in itself.', ('Record it',)),
-    ):
-        o.append(f'<section id="{key}"><h2><span>{esc(head)}</span></h2><p class="blurb">{blurb}</p>{table(tr[key], cols)}</section>')
-    o.append(about_list('predictions', [
+    )
+    listed = [(key, tr[key]) for key, _, _, _ in parts]
+    pages, where = flow_parts('predictions', 'Predictions', 'overdue first, then coming due, settled, later and no date yet', listed)
+    heads = {key: (head, blurb, cols) for key, head, blurb, cols in parts}
+    about = about_list('predictions', [
         ('Why keep the dates', 'Every belief here says what we should see if it is true and what if it is false, with a date and a way to check. This list holds the site to those dates.'),
         ('Recording what happened', 'It takes one form, which files a finding, with its source, on the prediction&rsquo;s own page.'),
         ('What a record does', 'The finding moves the prediction&rsquo;s truth score, and the belief above it, by the ordinary rules. Nobody types in a verdict.'),
         ('Play money', 'What is riding on each prediction is on <a href="bets.html">the betting list</a>.')],
-        [('method.html#outcome', 'How a record is weighed')]))
-    o.append(stamp(c) + FOOT)
-    return ''.join(o)
+        [('method.html#outcome', 'How a record is weighed')])
+    out = {}
+    for i, pg in enumerate(pages):
+        here = pg['file']
+        o = [list_head(pages, i, 'Predictions and how they turned out', 'Predictions')]
+        o.append('<p class="kind">Idea Stock Exchange</p><h1>Predictions and how they turned out</h1>')
+        o.append(deck('What each belief said we would see, and by when.'))
+        o.append(f'<p class="facts"><b>{n:,}</b> predictions, as of {today.isoformat()}: {part_links(listed, where, here)}.</p>')
+        o.append('<div>' + pager(pages, i))
+        for key, rows, continued in pg['parts']:
+            head, blurb, cols = heads[key]
+            o.append(f'{part_head(key, head, continued)}<p class="blurb">{blurb}</p>{table(rows, cols)}</section>')
+        o.append(pager(pages, i, 'Pages of this list, at its foot') + '</div>')
+        o.append(about)
+        o.append(stamp(c) + FOOT)
+        out[here] = ''.join(o)
+    return out
 
 STAKE = re.compile(r'^(.+?)\s+(?:need|needs|want|wants|benefit|benefits|depend|depends|rely|relies)\b', re.I)
 # a group that is only the belief's own supporters or opponents is a side, not a party with a stake
