@@ -187,6 +187,9 @@ class TestAConfirmedClaimStartsFromItsSource(unittest.TestCase):
         self.rows = {r['id']: r for r in B.rows(self.tables)}
         self.bare = [i for i in sorted(self.rows) if self.rows[i].get('claim') and not any(
             self.tables.by_key[self.rows[i]['claim']].get(f) for f in ('etype', 'erq', 'erp'))]
+        for i in self.bare:  # findings: a reason gives its strength to the fact it rests on instead (TestAReasonPassesItsSourceToItsFact)
+            self.tables.edges[i]['section'] = 'evidence'
+            self.rows[i] = dict(self.rows[i], section='evidence', row=B.row_key(self.tables.edges[i]))
 
     def tearDown(self):
         shutil.rmtree(self.d, ignore_errors=True)
@@ -232,6 +235,75 @@ class TestAConfirmedClaimStartsFromItsSource(unittest.TestCase):
         got = A.stamped(self.tables, ids={b}, tiers={b: 'observational'})
         self.assertEqual([(g['id'], g['etype']) for g in got], [(b, 'observational')])
         self.assertNotIn('etype', self.page(a))
+
+
+class TestAReasonPassesItsSourceToItsFact(unittest.TestCase):
+    """A confirmed reason is a checked fact and an inference drawn from it. The source vouches for the fact, so the
+    fact is filed as its own claim page, holding the source's etype, as a finding on the reason's page; the reason
+    keeps being scored as a reason. A reason that states only facts is grounded itself."""
+
+    def setUp(self):
+        self.d = small_corpus()
+        self.tables = K.Tables(self.d)
+        self.rows = {r['id']: r for r in B.rows(self.tables)}
+        self.reasons = [i for i in sorted(self.rows) if self.rows[i]['section'] in A.REASON and self.rows[i].get('claim')]
+
+    def tearDown(self):
+        shutil.rmtree(self.d, ignore_errors=True)
+
+    def page(self, i):
+        return self.tables.by_key[self.tables.edges[i]['claim']]
+
+    def test_the_fact_becomes_a_finding_on_the_reason_and_the_reason_keeps_no_tier(self):
+        a = self.reasons[0]
+        fact = 'Senators bought shares in 2004.'
+        pages, edges, report, _ = A.apply(self.tables, self.rows, [dict(it(a, 'ok', url='https://www.example.gov/a'), fact=fact)], '2026-12-13')
+        claim = self.tables.edges[a]['claim']
+        self.assertEqual([(p['text'], p['etype'], p['parent']) for p in pages], [(fact, 'record', claim)])
+        self.assertEqual([(e['page'], e['section'], e['side'], e['claim']) for e in edges], [(claim, 'evidence', 'agree', pages[0]['key'])])
+        self.assertEqual(IT.parse_extra(edges[0]['extra']), {'url': 'https://www.example.gov/a', 'checked': '2026-12-13'})
+        self.assertNotIn('etype', self.page(a), 'the inference is not vouched for by the source')
+        self.assertEqual([g['claim'] for g in report['grounded']], [pages[0]['key']])
+
+    def test_a_reason_that_states_only_facts_is_grounded_itself(self):
+        a = self.reasons[0]
+        v = dict(it(a, 'ok', url='https://news.example.com/x'), fact=self.page(a)['text'])
+        pages, edges, _, _ = A.apply(self.tables, self.rows, [v], '2026-12-13')
+        self.assertEqual((pages, edges, self.page(a)['etype']), ([], [], 'news'))
+
+    def test_a_fact_that_points_outside_itself_or_no_fact_files_nothing(self):
+        a, b = self.reasons[:2]
+        v = [dict(it(a, 'ok', url='https://www.example.gov/a'), fact='These rules took effect in 2012.'), it(b, 'ok', url='https://www.example.gov/b')]
+        pages, edges, report, _ = A.apply(self.tables, self.rows, v, '2026-12-13')
+        self.assertEqual((pages, edges, report['grounded']), ([], [], []))
+        self.assertNotIn('etype', self.page(a)); self.assertNotIn('etype', self.page(b))
+
+    def test_a_record_of_facts_is_filed_once_and_skips_a_reworded_or_unconfirmed_reason(self):
+        a, b, c = self.reasons[:3]
+        self.tables.edges[a]['extra'] = IT.fmt_extra({'url': 'https://www.example.gov/a', 'checked': '2026-11-08'})
+        self.tables.edges[b]['extra'] = IT.fmt_extra({'url': 'https://www.example.gov/b', 'checked': '2026-11-08'})
+        items = [{'claim': self.tables.edges[a]['claim'], 'was': self.page(a)['text'], 'kind': 'fact', 'fact': 'Senators bought shares in 2004.'},
+                 {'claim': self.tables.edges[b]['claim'], 'was': 'Words the reason no longer has.', 'kind': 'whole', 'fact': ''},
+                 {'claim': self.tables.edges[c]['claim'], 'was': self.page(c)['text'], 'kind': 'whole', 'fact': ''}]
+        pages, edges, report = A.split_all(self.tables, items)
+        self.assertEqual({k: len(v) for k, v in report.items()}, {'split': 1, 'reworded since': 1, 'no confirmed row with a source': 1})
+        self.assertEqual(IT.parse_extra(edges[0]['extra'])['checked'], '2026-11-08', 'the fact keeps the date it was checked')
+        self.tables.add(pages, edges)
+        self.assertEqual(A.split_all(self.tables, items[:1])[2], {'already split': [items[0]['claim']]})
+
+    def test_the_same_fact_pulled_out_of_two_reasons_is_one_page(self):
+        a, b = self.reasons[:2]
+        fact = 'Senators bought shares in 2004.'
+        v = [dict(it(i, 'ok', url='https://www.example.gov/a'), fact=fact) for i in (a, b)]
+        pages, edges, _, _ = A.apply(self.tables, self.rows, v, '2026-12-13')
+        self.assertEqual(len(pages), 1)
+        self.assertEqual([(e['page'], e['claim']) for e in edges],
+                         [(self.tables.edges[a]['claim'], pages[0]['key']), (self.tables.edges[b]['claim'], pages[0]['key'])])
+
+    def test_a_stamp_on_a_reason_does_not_ground_the_reason(self):
+        a = self.reasons[0]
+        self.tables.edges[a]['extra'] = IT.fmt_extra({'url': 'https://www.example.gov/a', 'checked': '2026-11-08'})
+        self.assertEqual(A.stamped(self.tables), [])
 
 
 if __name__ == '__main__':

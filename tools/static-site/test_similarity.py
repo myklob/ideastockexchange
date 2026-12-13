@@ -84,7 +84,7 @@ class TestOnTheCorpus(unittest.TestCase):
         full = set()
         for i, a in enumerate(ids):
             for b in ids[i + 1:]:
-                if self.s.between(a, b) >= self.s.flag: full.add((a, b))
+                if self.s.between(a, b) >= self.s.flag and not self.s.finding_on(a, b): full.add((a, b))
         got = {(r['a'], r['b']) for r in self.s.pairs()}
         self.assertEqual(got, full, 'the index and the full sweep disagree')
 
@@ -202,6 +202,30 @@ class TestOnlyRowsThatCarryWeightCanPad(unittest.TestCase):
                       [dict(page='b', section='prediction', side='agree', claim='x'), dict(page='b', section='prediction', side='disagree', claim='y')]):
             c, flagged = self.corpus(edges)
             self.assertEqual(flagged, set(), f'{edges[0]["section"]} rows that carry no weight on one side were flagged as padding')
+
+
+class TestAClaimAndTheFindingUnderItAreNotAPair(unittest.TestCase):
+    """A checked reason and the fact pulled out of it read nearly alike, and the fact is filed as a finding on the
+    reason's own page. The two are never weighed side by side, so the pair is not flagged; the same two wordings
+    as two reasons on one belief are."""
+
+    def test_a_finding_on_a_claim_is_not_flagged_against_it(self):
+        import shutil, tempfile, ise_tables as IT, render_site as RS
+        pages = [dict(key='b', kind='belief', text='Cities should plant more trees along every street.', topic='t'),
+                 dict(key='x', kind='claim', text='Street trees cut summer surface temperatures by several degrees, so cities should plant them.', parent='b'),
+                 dict(key='y', kind='claim', text='Street trees cut summer surface temperatures by several degrees.', parent='x')]
+        flagged = []
+        for edges in ([dict(page='b', section='argument', side='agree', claim='x'), dict(page='x', section='evidence', side='agree', claim='y')],
+                      [dict(page='b', section='argument', side='agree', claim='x'), dict(page='b', section='argument', side='agree', claim='y')]):
+            d = tempfile.mkdtemp()
+            try:
+                IT.write_csv(pages, edges, d, topics=[dict(key='t', name='Cities', parent='', definition='', scope='', axis='')])
+                c = RS.Corpus(d, 'x')
+            finally:
+                shutil.rmtree(d, ignore_errors=True)
+            flagged.append({(c.key[r['a']], c.key[r['b']]) for r in S.Similarity(c).pairs()})
+        self.assertEqual(flagged[0], set())
+        self.assertEqual(flagged[1], {('x', 'y')})
 
 
 if __name__ == '__main__':
