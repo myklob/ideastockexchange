@@ -1335,7 +1335,7 @@ class TestTheHomePageIsAWayInAndNotADump(unittest.TestCase):
             sec = wp[wp.find('<span>Beliefs This Work Carries</span>'):wp.find('<span>Quality Arguments</span>')]
             if 'class="votes rel"' not in sec: continue
             # each row asks whether the work is relevant to the belief on that row, which is not the page being read
-            self.assertIn('<span class="vl">Linkage here:</span>', sec)
+            self.assertIn('<span class="vl">Linkage:</span>', sec)
             self.assertIn('title="Strong: this work bears on “', sec, f'{self.corpus.key[p]}: the hover does not say the work is what bears on it')
             self.assertNotIn('bears on this page', sec, f'{self.corpus.key[p]}: a vote about a belief says this page')
             seen += 1
@@ -2762,7 +2762,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
                     self.assertIn(f'page={ik}&amp;vote=agree" rel="nofollow"><span class="sr">yes</span>', h, f'{here}: no vote on whether {k} matters here')
                     imps += 1
             if rows > before:
-                self.assertIn('<span class="vl">Linkage here:</span>', h)
+                self.assertIn('<span class="vl">Linkage:</span>', h)
                 self.assertIn('title="Strong: it bears on this page (', h, f'{here}: a row filed here does not say so')
         self.assertGreater(rows, 0)
         self.assertGreater(imps, 0, 'no argument row has an importance page, so that half was not checked')
@@ -3030,7 +3030,7 @@ class TestVotesAreShownAndNeverCounted(unittest.TestCase):
     def test_a_vote_on_whether_a_row_bears_on_its_page_is_counted_apart_and_shown_on_that_row(self):
         self.assertEqual(self.cv.relevance, {('r1', 'a'): {'agree': 0, 'disagree': 1}})
         h = self._page(self.out_v, 'p/a.html')
-        i = h.find('<span class="vl">Linkage here:</span>'); self.assertGreater(i, 0)
+        i = h.find('<span class="vl">Linkage:</span>'); self.assertGreater(i, 0)
         self.assertIn('page=r1&amp;vote=agree&amp;on=a" rel="nofollow"><span class="sr">strong</span>', h)
         self.assertIn((0, 1), thumbs(h, 'votes rel'))
         self.assertNotIn((0, 1), thumbs(self._page(self.out_v, 'p/r1.html'), 'votes rel'), 'the count of a vote about page a is shown on r1 itself')
@@ -3503,7 +3503,7 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
                     if not line or 'Listed again on this page' in cell: continue
                     f = self._facts(line.group(1))
                     got = f[RS.TOTAL]
-                    ins = [f['Linkage here'], f['Importance here'], f['Uniqueness']] + ([f['Strength']] if 'Strength' in f else [])
+                    ins = [f['Linkage'], f['Importance'], f['Uniqueness']] + ([f['Strength']] if 'Strength' in f else [])
                     # Truth and the row's own Score are added before the rest multiply, and each is rounded
                     own = f['Truth'] + f['Argument score']
                     reach = [math.prod(x) for x in product((own - 0.01, own + 0.01), *[(v - 0.005, v + 0.005) for v in ins])]

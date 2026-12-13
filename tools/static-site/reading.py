@@ -18,7 +18,7 @@ from build_subpages import EQUIV_BANDS
 PAGE = 'reading.html'
 LINK_TEXT = 'How to read this'
 ROW_RULE = 'sign x (2 x Truth - 1) x Confidence x Linkage x Importance x Uniqueness'
-COUNT_RULE = '(Truth + Argument score) x Linkage here x Importance here x Uniqueness'
+COUNT_RULE = '(Truth + Argument score) x Linkage x Importance x Uniqueness'
 STAKE_RULE = 'Confidence x Linkage x Importance x Uniqueness x (1 - |2 x Truth - 1|)'
 MERGE = EQUIV_BANDS[0][0]
 
@@ -151,14 +151,14 @@ def sections(min_voters=3):
             'twice on one side is counted once, where it weighs most, and the other listing says so. The truth score, which '
             'is what this page passes up, counts a reason only once something stands behind it, an argument on its page '
             'or a source its page names; a click on the Score shows both.',
-            'Linkage here and Importance here belong to this page alone: they say how far the reason bears on this belief and how '
-            'much it matters to it, and the same reason has separate ones on every other belief that lists it, so a low linkage '
+            'Linkage is the argument-to-conclusion linkage, how far the reason bears on this belief, and Importance is how '
+            'much it matters to it. Both belong to this page alone: the same reason has separate ones on every other belief that lists it, so a low linkage '
             'says only that it bears little on this question. Reasons on one side that say the same thing in different words share '
             'one reason&rsquo;s worth: two count half each and three a third each, until a uniqueness page argues otherwise. The '
             'line under the tables gives the weight of each factor for this kind of question; each is 1 until it is tuned. '
-            'Under each reason that has a page of its own, True asks whether its claim is true and Linkage here whether it '
+            'Under each reason that has a page of its own, True asks whether its claim is true and Linkage whether it '
             'bears on the claim it is filed under; where the reason also has an importance page, Matters here asks whether '
-            'it matters here. The Linkage here thumbs say this page when the reason is filed '
+            'it matters here. The Linkage thumbs say this page when the reason is filed '
             'here and name the claim when it is not: a finding can be filed under one of the reasons. Each is a vote, and '
             'no vote moves a score. The line under the tables gives what the reasons on each side weigh. A Wording overlap '
             'line names two claims filed on the same side, as reasons, findings or predictions, that read alike; it is a '

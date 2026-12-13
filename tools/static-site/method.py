@@ -156,7 +156,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
              'Uniqueness is automatic until somebody argues it: reasons on one side whose wording is nearly identical share the worth of one, '
              f'so the same point said two ways counts half each and three ways a third each (the bar is a wording similarity of {MERGE:.2f}, '
              'the one that marks two pages as probably one), and a uniqueness page, once argued, replaces that. '
-             'On the page a row reads Truth, Argument score, Linkage here, Importance here and Uniqueness, ending in its Total score; linkage and '
+             'On the page a row reads Truth, Argument score, Linkage, Importance and Uniqueness, ending in its Total score; linkage and '
              'importance belong to that one use of the argument, so the same argument has separate ones on every belief that lists it. A claim '
              'argued far enough below 0 counts against the side it was filed on. With nothing filed a page reads 0.</p>')
     o.append('<p class="blurb">On a belief or claim page each reason, finding and prediction has these factors on the line under it, '

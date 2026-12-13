@@ -187,13 +187,16 @@ multipliers. The old share survives as `tally['share']` for the method page's co
 and `compare.html`. Importance still reads its 0.5 default on nearly every reason, so
 until importance pages are argued the Score is close to a count.
 
-On a belief or claim page a row's line reads Truth, Argument score, Linkage here,
-Importance here, Uniqueness, then **Total score** (`COUNT_FACTORS`, `TOTAL`), always
+On a belief or claim page a row's line reads Truth, Argument score, Linkage,
+Importance, Uniqueness, then **Total score** (`COUNT_FACTORS`, `TOTAL`), always
 spelled out, each word carrying what it measures as hover text (the owner, December 2026,
 could not tell what S and L were, asked for "total score" so the result reads as the
 result, and wanted a reader to know a linkage is to "this specific question" and that
-the argument "might have another linkage score" elsewhere). The vote on linkage uses the
-same word, `Linkage here: strong / weak`, never "not relevant". The line under the
+the argument "might have another linkage score" elsewhere). That last part lives in the
+hover text, never in the label: "Linkage here" was tried and the owner turned it down
+("It is the argument-to-conclusion linkage score. I would just use Linkage."), so the
+label is plain Linkage, and Importance beside it. The vote on linkage uses the
+same word, `Linkage: strong / weak`, never "not relevant". The line under the
 reasons shows the factor weights for the page's kind of question. Uniqueness is automatic
 for the Score until a uniqueness page is argued: reasons on one side whose wording reaches
 `similarity.MERGE` share the worth of one, so two count half each and three a third each
