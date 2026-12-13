@@ -52,7 +52,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >      the performance of their pro/con sub-arguments, never by editorial
 >      placement. The rank key is the rightmost score column: Impact for arguments
 >      and evidence, Expected Value for costs and benefits, Gap for shared values,
->      Equiv for similar beliefs, and Score everywhere else. In the ISE software each
+>      Equivalence for similar beliefs, and Score everywhere else. In the ISE software each
 >      table shows its top five rows and collapses the rest until expanded.
 >   Also: spell words out, no abbreviated column headers, no cryptic placeholder
 >   tokens. Underscored [Bracketed_Tokens] are machine-replaceable substitution
@@ -84,7 +84,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >       this belief is priced against). Only when the topic has a rival option set.
 >   1c. Decision Leverage (software only; Argument / Leverage / Weight / Open / What
 >       would settle it / Status; engine-ranked, omitted when every edge is settled)
->   1d. What Would Change the Answer (the sensitivity sweep: # / Input / Its truth /
+>   1d. What Would Change the Answer (the sensitivity sweep: # / Input / Truth /
 >       Confidence / If false / If true / Move / If settled / What it does here;
 >       engine-computed, omitted when nothing sits beneath the page)
 >   2.  Evidence Ledger (two-sided: Supporting / Weakening, each with
@@ -126,16 +126,16 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >          computed kind of dispute marked)
 >       h. Primary Obstacles to Resolution (with Scores)
 >       i. Biases (with Scores)
->   8.  Media Resources (two-sided: Work / Type / Bears / Quality / Influence /
->       Importance / Score; shown, not counted)
+>   8.  Media Resources (two-sided: Work / Type / Linkage / Quality / Influence /
+>       Importance / Total score; shown, not counted)
 >   9.  Legal Framework (Supporting+Score / Complicating+Score)
 >   10. General to Specific Belief Mapping (Upstream / Downstream, each
 >       Support+Score / Oppose+Score)
->   11. Similar Beliefs (More Extreme+Equiv / More Moderate+Equiv, scored by
+>   11. Similar Beliefs (More Extreme+Equivalence / More Moderate+Equivalence, scored by
 >       equivalency; paraphrases scoring 0.90 or more go in prose as merge
 >       candidates, not in the table)
 >   11a. Ways of Saying the Same Thing (built site; Wording / Characters /
->       Equiv / Verdict; the shortest wording whose equivalence holds stands in
+>       Equivalence / Verdict; the shortest wording whose equivalence holds stands in
 >       where space is short; every verdict reads the four bands 0.90 / 0.75 /
 >       0.50: merge candidate, merge with a note, overlapping, distinct)
 >   11b. Where This Belief Is Used (what-links-here; the static site calls it
@@ -235,7 +235,7 @@ Which argument is worth settling next. Leverage is the points of conclusion scor
 
 Every claim beneath this page held at false and then at true, one at a time, with the whole graph recomputed each time. If false and If true are where this page’s truth score lands; Move is how far apart they are. If settled is that same distance with the input’s confidence held at 1, which is what it would be worth once the work behind it is finished, so the gap between Move and If settled is the value of doing that work. An input that moves this page by less than 0.005 is inert: nothing anyone could learn about it changes the answer. This is one input at a time and finds single points of failure; it does not test several inputs moving together, which is how correlated assumptions actually fail.
 
-| # | Input | Its truth | Confidence | If false | If true | Move | If settled | What it does here |
+| # | Input | Truth | Confidence | If false | If true | Move | If settled | What it does here |
 |---|---|---|---|---|---|---|---|---|
 | 1 | [Claim beneath this page] ([argument \| evidence \| linkage \| importance]) | [Truth] | [Confidence] | [If_False] | [If_True] | [Move] | [If_Settled] | [Flips the conclusion at Truth [Flip_Point] \| Moves it without flipping it \| Inert] |
 
@@ -452,17 +452,17 @@ The kind leading here is computed from the tables above, never typed: [Factual d
 
 **Supporting the Belief**
 
-| Work (Author, Year) | Type | Bears | Quality | Influence | Importance | Score |
+| Work (Author, Year) | Type | Linkage | Quality | Influence | Importance | Total score |
 |---|---|---|---|---|---|---|
 |   | [Book / Study / Report / Article / Film / Podcast / Video] |   |   |   |   |   |
 
 **Challenging or Complicating the Belief**
 
-| Work (Author, Year) | Type | Bears | Quality | Influence | Importance | Score |
+| Work (Author, Year) | Type | Linkage | Quality | Influence | Importance | Total score |
 |---|---|---|---|---|---|---|
 |   | [Book / Study / Report / Article / Film / Podcast / Video] |   |   |   |   |   |
 
-Each work has its own page where its quality and its influence are argued separately; whether it bears on this belief is a linkage page. Score = (2 × Quality − 1) × Bears × Influence × Importance, signed like every other row, so a work nobody has argued scores exactly 0. These rows are shown, not counted: the belief score is arguments, evidence and predictions only, because a book is a container for reasons rather than a reason.
+Each work has its own page where its quality and its influence are argued separately; its Linkage to this belief is argued on a linkage page. Total score = Quality × Linkage × Influence × Importance. These rows are shown, not counted: the belief score is arguments, evidence and predictions only, because a book is a container for reasons rather than a reason.
 
 # ⚖ Legal Framework
 
@@ -486,9 +486,9 @@ Each work has its own page where its quality and its influence are argued separa
 
 # 🔄 Similar Beliefs (`/algorithms/combine-similar-beliefs`)
 
-Equiv is the truth score of an equivalence page: how close each version sits to this belief, and rows rank by it. A version with no equivalence page gets no number: its Equiv cell says not argued yet. High-equivalency pairs are merge candidates; see combining similar beliefs (`/algorithms/combine-similar-beliefs`). Same-strength paraphrases (equivalency 0.90 or more) go here in prose, not in the table: equivalent phrasings of this belief include [Phrasing 1] and [Phrasing 2], all merge candidates.
+Equivalence is the truth score of an equivalence page: how close each version sits to this belief, and rows rank by it. A version with no equivalence page gets no number: its Equivalence cell says not argued yet. High-equivalency pairs are merge candidates; see combining similar beliefs (`/algorithms/combine-similar-beliefs`). Same-strength paraphrases (equivalency 0.90 or more) go here in prose, not in the table: equivalent phrasings of this belief include [Phrasing 1] and [Phrasing 2], all merge candidates.
 
-| More Extreme Versions | Equiv | More Moderate Versions | Equiv |
+| More Extreme Versions | Equivalence | More Moderate Versions | Equivalence |
 |---|---|---|---|
 |   |   |   |   |
 
@@ -499,11 +499,11 @@ Equiv is the truth score of an equivalence page: how close each version sits to 
 
 ## Ways of Saying the Same Thing
 
-| Wording | Characters | Equiv | Verdict |
+| Wording | Characters | Equivalence | Verdict |
 |---|---|---|---|
 | [A wording of this claim, linked to its own page] | [N] |   | [Merge candidate: the arguments should live on one page (0.90 or more; its wording may stand in for this page) / Merge with a note naming the difference (0.75 to 0.90) / Overlapping: keep both pages and name the difference on each (0.50 to 0.75) / Distinct claims: keep both and cross-link (below 0.50)] |
 
-Equiv is the truth score of the equivalence page that says the wording makes the same claim as this one. The shortest wording whose equivalence scores at least 0.90 stands in for this page where space is short.
+Equivalence is the truth score of the equivalence page that says the wording makes the same claim as this one. The shortest wording whose equivalence scores at least 0.90 stands in for this page where space is short.
 
 # 📖 Definitions
 
@@ -547,7 +547,7 @@ Named gaps, updated as they fill. A strong entry in any of these raises the page
 | What would move this score most | [The single piece of evidence that would most change the verdict] (auto-derived: the top-scoring row of the Falsifiability Test above) |
 | How a row counts | sign × (2 × Truth − 1) × Confidence × Linkage × Importance × Uniqueness. A claim nobody has argued sits at Truth 0.50 and reads exactly 0, so no score here can be padded by listing more. Confidence is how much of the work behind the row’s page has been done; Linkage, Importance and Uniqueness each read a labelled constant until a page argues them. |
 
-How to read this page: nothing here is placed by editorial choice. The heading line’s Score is the only number announced before the arguments; this readout comes last so that nothing tells you what to conclude before you have seen what it rests on. Every row in every table is itself a claim, and its Score is the ReasonRank (`/algorithms/reason-rank`) performance of the pro/con sub-debate about that claim, computed recursively down to the evidence. Every table sorts by its rank key, best content first; the rank key is the rightmost score column: Impact for arguments and evidence, Expected Value for costs and benefits, Gap for shared values, Equiv for similar beliefs, and Score everywhere else. In the ISE software each table shows its top five rows and collapses the rest until expanded. [Bracketed] numbers are hand-estimated placeholders until the engine ships, and score cells stay blank until real content exists to score. This wiki can’t sort tables live; the score columns are the data contract that lets the software sort, filter, and collapse every table automatically.
+How to read this page: nothing here is placed by editorial choice. The heading line’s Score is the only number announced before the arguments; this readout comes last so that nothing tells you what to conclude before you have seen what it rests on. Every row in every table is itself a claim, and its Score is the ReasonRank (`/algorithms/reason-rank`) performance of the pro/con sub-debate about that claim, computed recursively down to the evidence. Every table sorts by its rank key, best content first; the rank key is the rightmost score column: Impact for arguments and evidence, Expected Value for costs and benefits, Gap for shared values, Equivalence for similar beliefs, and Score everywhere else. In the ISE software each table shows its top five rows and collapses the rest until expanded. [Bracketed] numbers are hand-estimated placeholders until the engine ships, and score cells stay blank until real content exists to score. This wiki can’t sort tables live; the score columns are the data contract that lets the software sort, filter, and collapse every table automatically.
 
 ## ✍ Add to This Page
 

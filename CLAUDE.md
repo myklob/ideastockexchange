@@ -196,7 +196,15 @@ the argument "might have another linkage score" elsewhere). That last part lives
 hover text, never in the label: "Linkage here" was tried and the owner turned it down
 ("It is the argument-to-conclusion linkage score. I would just use Linkage."), so the
 label is plain Linkage, and Importance beside it. The vote on linkage uses the
-same word, `Linkage: strong / weak`, never "not relevant". The line under the
+same word, `Linkage: strong / weak`, never "not relevant". That is the rule for every label on the site
+(the owner, December 2026, after turning down "Linkage here": "Fix all these types of problems"): a column
+heading, a figure on a row's line and the word in front of a pair of thumbs is the score's own name, one
+number has one name on every page, and whatever a qualifier was trying to say goes in hover text. So a row
+ends in Total score on every kind of page (an interest in Interest score, the interest page's own number
+being its Validity score), a work's linkage is Linkage on the belief's page and on the work's own (it had
+been Bears on one and Centrality on the other), the average on a work's page is the Media truth score, the
+Similar Beliefs column is Equivalence, a column of truth scores is headed Truth (never "Its truth"), and the
+thumbs read `Truth:`, `Linkage:`, `Importance:`. `docs/BELIEF_PAGE_RULES.md` lists the names. The line under the
 reasons shows the factor weights for the page's kind of question. Uniqueness is automatic
 for the Score until a uniqueness page is argued: reasons on one side whose wording reaches
 `similarity.MERGE` share the worth of one, so two count half each and three a third each
@@ -324,10 +332,10 @@ the row rule scores (reasons, findings, predictions, and the reasons on linkage,
 columns at all: `factor_line()` prints its factors on one line under the claim with what they come to at its end (the
 owner's proposal, December 2026), and they are the inputs of the rule the page's Score is counted by, so the reasons beneath
 a Score add up to it. On a belief or claim page, whose Score counts every reason, that is Truth, Linkage, Importance and
-Uniqueness (a finding's Strength last) ending in what the row Weighs, and each table ranks by it
+Uniqueness (a finding's Strength last) ending in the row's Total score, and each table ranks by it
 (`test_the_weights_under_the_reasons_add_up_to_the_score`); with the truth score's line there, every reason nobody had
 argued read 0 under a belief whose Score read 56%. A linkage, interest or media page keeps Truth, Confidence, Linkage,
-Importance and Uniqueness ending in the row's score. The factors shrink to their initials with the word as hover text only
+Importance and Uniqueness ending in the row's Total score too. The factors shrink to their initials with the word as hover text only
 where two tables share a screen with a pointer (the page draws that word itself, above the letter, while the pointer is on
 the letter or its number or the keyboard is on the number; never a `title`, which a browser shows after a second's stillness
 or not at all, and never the help cursor, which the owner read as a question mark where the word should be), and
@@ -339,7 +347,7 @@ so that number must stay small enough for two to fit the page and above the 450 
 letters. A criterion's two readings share a smaller grid of their own (`readings()`), strengthen on the left, and a topic
 page pairs its columns in one table, the pro column first. A side is half the page, so the tables with a row of figures
 (reasons, findings, predictions, costs and benefits, interests, works) print them on a line under each row's text
-(`factor_line()`, `figure_line()`), ending with what the table ranks by, and a short table keeps one narrow Its truth
+(`factor_line()`, `figure_line()`), ending with what the table ranks by, and a short table keeps one narrow Truth
 column; a figure of several words (a range) may wrap at its spaces, so a long one cannot push a table past a phone's
 screen. `test_everything_for_sits_left_and_everything_against_right` reads each row's side from the tables and fails when a
 row filed for a claim is not in the left side of its section's pair, under that side's heading, or a row filed against it

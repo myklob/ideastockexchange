@@ -73,7 +73,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >      (built when either has rows; hold / fail and inflate / deflate, scored)
 >   8. Definitions and Scoring Concepts (the linkage question, the score, audit
 >      lock)
->   9. Where This Page Is Used (Page / Table / As / Its truth: every page that
+>   9. Where This Page Is Used (Page / Table / As / Truth: every page that
 >      reads this linkage)
 >   10. Scoring Engine (built site; Quantity / Value / How, then what an author
 >       typed and a citation naming the revision)
@@ -245,7 +245,7 @@ Audit lock: Linkage scores are computed from sub-arguments, never assigned by ha
 
 Every page that reads this linkage. One claim, one home, every use visible.
 
-| Page | Table | As | Its truth |
+| Page | Table | As | Truth |
 |---|---|---|---|
 | [Y, the page whose row this linkage scores] | [reasons / evidence / predictions] | the linkage of a row |   |
 

@@ -52,7 +52,7 @@ VERDICTS = {
 
 # The column headings of What Would Change the Answer, as the hover text each carries on the page.
 SWEEP_COLUMNS = {
-    'Its truth': 'The input claim’s own truth score today',
+    'Truth': 'The input claim’s own truth score today',
     'Confidence': 'How much of the work behind the input has been done',
     'If false': 'Where this page’s truth score lands with the input held false',
     'If true': 'Where this page’s truth score lands with the input held true',
@@ -156,9 +156,9 @@ def sections(min_voters=3):
             'says only that it bears little on this question. Reasons on one side that say the same thing in different words share '
             'one reason&rsquo;s worth: two count half each and three a third each, until a uniqueness page argues otherwise. The '
             'line under the tables gives the weight of each factor for this kind of question; each is 1 until it is tuned. '
-            'Under each reason that has a page of its own, True asks whether its claim is true and Linkage whether it '
-            'bears on the claim it is filed under; where the reason also has an importance page, Matters here asks whether '
-            'it matters here. The Linkage thumbs say this page when the reason is filed '
+            'Under each reason that has a page of its own, the Truth thumbs ask whether its claim is true and the Linkage thumbs whether it '
+            'bears on the claim it is filed under; where the reason also has an importance page, the Importance thumbs ask whether '
+            'it matters much or little to that claim. Each pair is named for the score it is a vote about. The Linkage thumbs say this page when the reason is filed '
             'here and name the claim when it is not: a finding can be filed under one of the reasons. Each is a vote, and '
             'no vote moves a score. The line under the tables gives what the reasons on each side weigh. A Wording overlap '
             'line names two claims filed on the same side, as reasons, findings or predictions, that read alike; it is a '
@@ -198,7 +198,7 @@ def sections(min_voters=3):
             'what the findings filed on this page weigh for and against; one filed under a reason counts on that '
             'reason&rsquo;s page.',
             'EVS, at the end of each line and totalled under the '
-            'table, is the wiki&rsquo;s Evidence Verification Score, the unbounded sum of ESIW x Link x ERQ x ERP/100: '
+            'table, is the wiki&rsquo;s Evidence Verification Score, the unbounded sum of ESIW x Linkage x ERQ x ERP/100: '
             'shown for comparison and read by no score (<a href="method.html#evs">why</a>). Like the weight line, the '
             'total counts only the findings filed on this page, and it says how many of them have no source type or '
             'replication count recorded; a finding with no replication count counts as one study.',
@@ -218,7 +218,7 @@ def sections(min_voters=3):
         ('falsify', 'Falsifiability Test', [
             'Evidence rarely proves or disproves anything outright; it strengthens or weakens. These are the strongest '
             'realistic score-movers in each direction, stated like a bet: what result, from what kind of source, by when. '
-            'Where a result has its own page, Its truth is that page&rsquo;s truth score: how far it has been argued that '
+            'Where a result has its own page, Truth is that page&rsquo;s truth score: how far it has been argued that '
             'the result will turn up. Whether it would actually move this belief if it did is a linkage question, which '
             'this table does not show.',
         ], None),
@@ -272,7 +272,7 @@ def sections(min_voters=3):
             'accept the same need honored for its opponents, and what happens if everyone pursues it? Who holds the need, '
             'how many of them there are and how much power they have never count. Drives asks whether this need is really '
             'why the side holds its position, and is settled by the side&rsquo;s record, not its rhetoric (the scoring '
-            'methodology calls it Linkage Accuracy). Weighs = Validity x Drives, and each side lists its interests '
+            'methodology calls it Linkage Accuracy). Interest score = Validity x Drives, and each side lists its interests '
             'strongest first by it.',
             'A motive that is real and illegitimate stays in the table with its low validity: it is scored, not deleted, '
             'and the same suspicion applies to both sides. The interests argued below 0.50 are named under each table as '
@@ -292,10 +292,9 @@ def sections(min_voters=3):
             'relevance, the value-ranking gap), and a definitional dispute is not computed.',
         ], ('kind of dispute', 'method.html#dispute')),
         ('media', 'Media Resources', [
-            'Each work has its own page where its quality and its influence are argued separately; whether it bears on this '
-            'belief is a linkage page. Score = (2 x Quality - 1) x Bears x Influence x Importance. Unlike what a reason '
-            'weighs, it can fall below 0: a work nobody has argued scores exactly 0, and one argued below 0.50 scores below '
-            '0, whichever side it is listed on.',
+            'Each work has its own page where its quality and its influence are argued separately; how strongly it bears on this '
+            'belief is its Linkage, argued on a linkage page. Total score = Quality x Linkage x Influence x Importance, and '
+            'each side lists its works strongest first by it.',
             'These works are shown, not counted: the belief score is arguments, evidence and predictions only, because a book '
             'is a container for reasons rather than a reason.',
         ], ('media pages', 'method.html#media')),
@@ -308,12 +307,12 @@ def sections(min_voters=3):
             'it. Each is split by whether it supports or opposes this belief, and none of them moves its score.',
         ], None),
         ('similar', 'Similar Beliefs', [
-            'More extreme and more moderate wordings of the same idea. Equiv is the truth score of an equivalence page, the '
+            'More extreme and more moderate wordings of the same idea. Equivalence is the truth score of an equivalence page, the '
             'page that argues whether two wordings make the same claim. Near 1 means a merge candidate, not a new page. A '
             'wording nobody has opened an equivalence page for says not argued yet, with a link to argue it.',
         ], ('equivalence pages and their four bands', 'grouping.html#wordings')),
         ('wordings', 'Ways of Saying the Same Thing', [
-            'Each wording is a claim with its own page; Equiv is the truth score of the equivalence page that says it makes the '
+            'Each wording is a claim with its own page; Equivalence is the truth score of the equivalence page that says it makes the '
             'same claim as this one, and Verdict reads it on four bands. Shorter is better only once the equivalence holds: '
             f'the shortest wording whose equivalence scores at least {MERGE:.2f} stands in for this page in breadcrumbs and '
             'index columns. Until one does, the page&rsquo;s own wording is used wherever space is short; argue an '
@@ -430,8 +429,8 @@ def sections(min_voters=3):
             'works out for itself. Submitting a form opens a prefilled GitHub issue; you '
             'need a free account (<a href="https://github.com/signup" rel="nofollow">sign up</a>). As you type, claims '
             'already on the site that say the same thing are shown, and a duplicate becomes a vote for the one already here.',
-            'To question a reason, finding, prediction or work that has a page of its own (whether it bears on this claim, '
-            'how much it matters here, whether it repeats another, or a mistake in its reasoning), use the <em>argue about '
+            'To question a reason, finding, prediction or work that has a page of its own (its linkage to this claim, '
+            'its importance, whether it repeats another, or a mistake in its reasoning), use the <em>argue about '
             'this belief</em> link under it; <a href="vocab.html">every kind of post</a> is listed with what it can move.',
             'What happens next: a check runs for a claim already saying the same thing, then your submission either counts '
             'as your vote for that claim or opens a pull request with your post for the maintainer to merge.',

@@ -80,7 +80,7 @@ CATALOGUE = [
      'tools/static-site/build_pages.py (the linkage page a row opens); src/app/arguments/[id]/linkage',
      ''),
     ('importance-evaluation-template.html', 'Importance Evaluation', 'Page template',
-     'One importance page: how much a row matters to the claim above it, read as the most valid need the row bears on (Validity x Bears), '
+     'One importance page: how much a row matters to the claim above it, read as the most valid need the row bears on (Validity x Linkage), '
      'each need argued on its own page and each bearing on another. Lists the further questions (size, reach, how long it lasts, how '
      'central it is) and says plainly that the engine reads only the listed needs today.',
      'tools/static-site/claim_types.py (writes this template); score_reference.py scores the page from its interest rows',

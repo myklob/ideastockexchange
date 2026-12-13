@@ -39,7 +39,7 @@
        the performance of their pro/con sub-arguments, never by editorial
        placement. The rank key is the rightmost score column: Impact for arguments
        and evidence, Expected Value for costs and benefits, Gap for shared values,
-       Equiv for similar beliefs, and Score everywhere else. In the ISE software each
+       Equivalence for similar beliefs, and Score everywhere else. In the ISE software each
        table shows its top five rows and collapses the rest until expanded.
     Also: spell words out, no abbreviated column headers, no cryptic placeholder
     tokens. Underscored [Bracketed_Tokens] are machine-replaceable substitution
@@ -71,7 +71,7 @@
         this belief is priced against). Only when the topic has a rival option set.
     1c. Decision Leverage (software only; Argument / Leverage / Weight / Open / What
         would settle it / Status; engine-ranked, omitted when every edge is settled)
-    1d. What Would Change the Answer (the sensitivity sweep: # / Input / Its truth /
+    1d. What Would Change the Answer (the sensitivity sweep: # / Input / Truth /
         Confidence / If false / If true / Move / If settled / What it does here;
         engine-computed, omitted when nothing sits beneath the page)
     2.  Evidence Ledger (two-sided: Supporting / Weakening, each with
@@ -113,16 +113,16 @@
            computed kind of dispute marked)
         h. Primary Obstacles to Resolution (with Scores)
         i. Biases (with Scores)
-    8.  Media Resources (two-sided: Work / Type / Bears / Quality / Influence /
-        Importance / Score; shown, not counted)
+    8.  Media Resources (two-sided: Work / Type / Linkage / Quality / Influence /
+        Importance / Total score; shown, not counted)
     9.  Legal Framework (Supporting+Score / Complicating+Score)
     10. General to Specific Belief Mapping (Upstream / Downstream, each
         Support+Score / Oppose+Score)
-    11. Similar Beliefs (More Extreme+Equiv / More Moderate+Equiv, scored by
+    11. Similar Beliefs (More Extreme+Equivalence / More Moderate+Equivalence, scored by
         equivalency; paraphrases scoring 0.90 or more go in prose as merge
         candidates, not in the table)
     11a. Ways of Saying the Same Thing (built site; Wording / Characters /
-        Equiv / Verdict; the shortest wording whose equivalence holds stands in
+        Equivalence / Verdict; the shortest wording whose equivalence holds stands in
         where space is short; every verdict reads the four bands 0.90 / 0.75 /
         0.50: merge candidate, merge with a note, overlapping, distinct)
     11b. Where This Belief Is Used (what-links-here; the static site calls it
@@ -237,7 +237,7 @@
 <p style="font-size: 13px;">Every claim beneath this page held at false and then at true, one at a time, with the whole graph recomputed each time. <strong>If false</strong> and <strong>If true</strong> are where this page&rsquo;s truth score lands; <strong>Move</strong> is how far apart they are. <strong>If settled</strong> is that same distance with the input&rsquo;s confidence held at 1, which is what it would be worth once the work behind it is finished, so the gap between Move and If settled is the value of doing that work. An input that moves this page by less than 0.005 is inert: nothing anyone could learn about it changes the answer. This is one input at a time and finds single points of failure; it does not test several inputs moving together, which is how correlated assumptions actually fail.</p>
 <table style="border-collapse: collapse; border-color: #ccc;" border="1" cellspacing="0" cellpadding="8" width="100%">
 <thead>
-<tr style="background-color: #f0f3f6; font-size: 12px;"><th width="4%">#</th> <th width="30%">Input</th> <th width="8%">Its truth</th> <th width="8%">Confidence</th> <th width="8%">If false</th> <th width="8%">If true</th> <th width="8%">Move</th> <th width="8%">If settled</th> <th width="18%">What it does here</th></tr>
+<tr style="background-color: #f0f3f6; font-size: 12px;"><th width="4%">#</th> <th width="30%">Input</th> <th width="8%">Truth</th> <th width="8%">Confidence</th> <th width="8%">If false</th> <th width="8%">If true</th> <th width="8%">Move</th> <th width="8%">If settled</th> <th width="18%">What it does here</th></tr>
 </thead>
 <tbody>
 <tr><td align="center">1</td><td>[Claim beneath this page] ([argument | evidence | linkage | importance])</td><td align="center">[Truth]</td><td align="center">[Confidence]</td><td align="center">[If_False]</td><td align="center">[If_True]</td><td align="center">[Move]</td><td align="center">[If_Settled]</td><td>[Flips the conclusion at Truth [Flip_Point] | Moves it without flipping it | Inert]</td></tr>
@@ -753,7 +753,7 @@
 <th style="background-color: #e6ffe6; text-align: center;" colspan="7">Supporting the Belief</th>
 </tr>
 <tr style="background-color: #f0f3f6; font-size: 12px;">
-<th width="34%">Work (Author, Year)</th> <th width="11%">Type</th> <th width="11%">Bears</th> <th width="11%">Quality</th> <th width="11%">Influence</th> <th width="11%">Importance</th> <th width="11%">Score</th>
+<th width="34%">Work (Author, Year)</th> <th width="11%">Type</th> <th width="11%">Linkage</th> <th width="11%">Quality</th> <th width="11%">Influence</th> <th width="11%">Importance</th> <th width="11%">Total score</th>
 </tr>
 </thead>
 <tbody>
@@ -775,7 +775,7 @@
 <th style="background-color: #ffe6e6; text-align: center;" colspan="7">Challenging or Complicating the Belief</th>
 </tr>
 <tr style="background-color: #f0f3f6; font-size: 12px;">
-<th width="34%">Work (Author, Year)</th> <th width="11%">Type</th> <th width="11%">Bears</th> <th width="11%">Quality</th> <th width="11%">Influence</th> <th width="11%">Importance</th> <th width="11%">Score</th>
+<th width="34%">Work (Author, Year)</th> <th width="11%">Type</th> <th width="11%">Linkage</th> <th width="11%">Quality</th> <th width="11%">Influence</th> <th width="11%">Importance</th> <th width="11%">Total score</th>
 </tr>
 </thead>
 <tbody>
@@ -790,7 +790,7 @@
 </tr>
 </tbody>
 </table>
-<p style="font-size: 13px; padding: 8px; background-color: #f0f3f6; border: 1px solid #ccc;">Each work has its own page where its quality and its influence are argued separately; whether it bears on this belief is a linkage page. Score = (2 &times; Quality &minus; 1) &times; Bears &times; Influence &times; Importance, signed like every other row, so a work nobody has argued scores exactly 0. These rows are <strong>shown, not counted</strong>: the belief score is arguments, evidence and predictions only, because a book is a container for reasons rather than a reason.</p>
+<p style="font-size: 13px; padding: 8px; background-color: #f0f3f6; border: 1px solid #ccc;">Each work has its own page where its quality and its influence are argued separately; its Linkage to this belief is argued on a linkage page. Total score = Quality &times; Linkage &times; Influence &times; Importance. These rows are <strong>shown, not counted</strong>: the belief score is arguments, evidence and predictions only, because a book is a container for reasons rather than a reason.</p>
 <br />
 <h1>⚖ Legal Framework</h1>
 <table style="border-collapse: collapse; border-color: #ccc;" border="1" cellspacing="0" cellpadding="8" width="100%">
@@ -845,11 +845,11 @@
 </table>
 <br />
 <h1>🔄 <a href="/algorithms/combine-similar-beliefs">Similar Beliefs</a></h1>
-<p style="font-size: 13px;">Equiv is the truth score of an equivalence page: how close each version sits to this belief, and rows rank by it. A version with no equivalence page gets no number: its Equiv cell says not argued yet. High-equivalency pairs are merge candidates; see <a href="/algorithms/combine-similar-beliefs">combining similar beliefs</a>. Same-strength paraphrases (equivalency 0.90 or more) go here in prose, not in the table: equivalent phrasings of this belief include [Phrasing 1] and [Phrasing 2], all merge candidates.</p>
+<p style="font-size: 13px;">Equivalence is the truth score of an equivalence page: how close each version sits to this belief, and rows rank by it. A version with no equivalence page gets no number: its Equivalence cell says not argued yet. High-equivalency pairs are merge candidates; see <a href="/algorithms/combine-similar-beliefs">combining similar beliefs</a>. Same-strength paraphrases (equivalency 0.90 or more) go here in prose, not in the table: equivalent phrasings of this belief include [Phrasing 1] and [Phrasing 2], all merge candidates.</p>
 <table style="border-collapse: collapse; border-color: #ccc;" border="1" cellspacing="0" cellpadding="8" width="100%">
 <thead>
 <tr style="background-color: #f0f3f6;">
-<th width="42%">More Extreme Versions</th> <th width="8%">Equiv</th> <th width="42%">More Moderate Versions</th> <th width="8%">Equiv</th>
+<th width="40%">More Extreme Versions</th> <th width="10%">Equivalence</th> <th width="40%">More Moderate Versions</th> <th width="10%">Equivalence</th>
 </tr>
 </thead>
 <tbody>
@@ -867,13 +867,13 @@
 <h2>Ways of Saying the Same Thing</h2>
 <table style="border-collapse: collapse; border-color: #ccc;" border="1" cellspacing="0" cellpadding="8" width="100%">
 <thead>
-<tr style="background-color: #f0f3f6;"><th width="56%">Wording</th> <th width="10%">Characters</th> <th width="10%">Equiv</th> <th width="24%">Verdict</th></tr>
+<tr style="background-color: #f0f3f6;"><th width="56%">Wording</th> <th width="10%">Characters</th> <th width="10%">Equivalence</th> <th width="24%">Verdict</th></tr>
 </thead>
 <tbody>
 <tr><td>[A wording of this claim, linked to its own page]</td><td align="center">[N]</td><td align="center">&nbsp;</td><td>[Merge candidate: the arguments should live on one page (0.90 or more; its wording may stand in for this page) / Merge with a note naming the difference (0.75 to 0.90) / Overlapping: keep both pages and name the difference on each (0.50 to 0.75) / Distinct claims: keep both and cross-link (below 0.50)]</td></tr>
 </tbody>
 </table>
-<p style="font-size: 13px; padding: 8px; background-color: #f0f3f6; border: 1px solid #ccc;">Equiv is the truth score of the equivalence page that says the wording makes the same claim as this one. The shortest wording whose equivalence scores at least 0.90 stands in for this page where space is short.</p>
+<p style="font-size: 13px; padding: 8px; background-color: #f0f3f6; border: 1px solid #ccc;">Equivalence is the truth score of the equivalence page that says the wording makes the same claim as this one. The shortest wording whose equivalence scores at least 0.90 stands in for this page where space is short.</p>
 <br />
 <h1>📖 Definitions</h1>
 <p style="font-size: 13px;">Key terms used in this analysis, defined operationally (how would you measure it?), not philosophically. For ISE-wide definitions, see Explanation.</p>
@@ -969,7 +969,7 @@
 </tr>
 </tbody>
 </table>
-<p style="font-size: 13px; padding: 8px; background-color: #f0f3f6; border: 1px solid #ccc;"><strong>How to read this page:</strong> nothing here is placed by editorial choice. The heading line&rsquo;s Score is the only number announced before the arguments; this readout comes last so that nothing tells you what to conclude before you have seen what it rests on. Every row in every table is itself a claim, and its Score is the <a href="/algorithms/reason-rank">ReasonRank</a> performance of the pro/con sub-debate about that claim, computed recursively down to the evidence. Every table sorts by its rank key, best content first; the rank key is the rightmost score column: Impact for arguments and evidence, Expected Value for costs and benefits, Gap for shared values, Equiv for similar beliefs, and Score everywhere else. In the ISE software each table shows its top five rows and collapses the rest until expanded. [Bracketed] numbers are hand-estimated placeholders until the engine ships, and score cells stay blank until real content exists to score. This wiki can&rsquo;t sort tables live; the score columns are the data contract that lets the software sort, filter, and collapse every table automatically.</p>
+<p style="font-size: 13px; padding: 8px; background-color: #f0f3f6; border: 1px solid #ccc;"><strong>How to read this page:</strong> nothing here is placed by editorial choice. The heading line&rsquo;s Score is the only number announced before the arguments; this readout comes last so that nothing tells you what to conclude before you have seen what it rests on. Every row in every table is itself a claim, and its Score is the <a href="/algorithms/reason-rank">ReasonRank</a> performance of the pro/con sub-debate about that claim, computed recursively down to the evidence. Every table sorts by its rank key, best content first; the rank key is the rightmost score column: Impact for arguments and evidence, Expected Value for costs and benefits, Gap for shared values, Equivalence for similar beliefs, and Score everywhere else. In the ISE software each table shows its top five rows and collapses the rest until expanded. [Bracketed] numbers are hand-estimated placeholders until the engine ships, and score cells stay blank until real content exists to score. This wiki can&rsquo;t sort tables live; the score columns are the data contract that lets the software sort, filter, and collapse every table automatically.</p>
 <p>&nbsp;</p>
 <h2>✍ Add to This Page</h2>
 <p style="font-size: 13px;">Every table above takes rows from readers. On the built site each of those tables carries a form like the one below: type one complete sentence, and as you type the page shows the claims already on the site that say the same thing, so a duplicate becomes a vote for the claim already here instead of a second page. Submitting opens a prefilled GitHub issue; a free GitHub account is the cost. A check on GitHub then either records your vote or opens a pull request that adds your rows for the maintainer to merge.</p>

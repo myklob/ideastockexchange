@@ -38,10 +38,10 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >       foot of the page, with the Bottom line just above it. Reach and
 >       Epistemic Impact are software only until a work carries a typed Reach
 >       with its source; the site prints "not recorded" rather than a guess.
->       Media Truth Score is printed as "Accuracy of what it backs".)
+>       The site shows the Media Truth Score under that name.)
 >   Beliefs This Work Carries (built site: read from the belief pages that
->       cite the work under Media Resources; centrality is that row's Bears
->       linkage page)
+>       cite the work under Media Resources; Linkage is the truth score of that
+>       row's linkage page)
 >   Quality Arguments
 >   Influence Arguments
 >   The Strongest Case the Work Leaves Out (built site: the best-scoring
@@ -95,15 +95,15 @@ Brackets are placeholders until the tables below are filled; a placeholder is ne
 
 ## 🔍 Beliefs This Work Carries
 
-Every story argues for something, usually without saying so. Each row is one claim the work advances, in positive form, linked to the belief page where that claim is argued by everyone, not just by this work. Centrality says how much of the work rides on the claim; truth says how the claim fares on its own page. Rows rank by the size of their epistemic impact.
+Every story argues for something, usually without saying so. Each row is one claim the work advances, in positive form, linked to the belief page where that claim is argued by everyone, not just by this work. Linkage says how much of the work rides on the claim; truth says how the claim fares on its own page. Rows rank by the size of their epistemic impact.
 
-| Belief the work advances | How the work carries it | Centrality<br>media linkage (`/algorithms/linkage-scores`), 0 to 1 | Belief truth<br>from its page, −1 to +1 | Epistemic impact<br>truth × centrality × reach | On the belief page? |
+| Belief the work advances | How the work carries it | Linkage (`/algorithms/linkage-scores`)<br>how central the claim is to the work, 0 to 1 | Belief truth<br>from its page, −1 to +1 | Epistemic impact<br>truth × linkage × reach | On the belief page? |
 |---|---|---|---|---|---|
 | [Claim, as a complete sentence]([belief page URL, /beliefs/the-belief-slug]) | [Argued outright / Shown as admirable or rewarded / Assumed in the premise / Punished in a villain or a failure] | [0 to 1] | [±X] | [±N] | [Cited in its Media Resources table / Missing: add it] |
-| Where in the work: [scene, chapter, lyric, frame or passage that carries the claim]<br>Centrality argued at: [linkage page for this work and this belief]([media linkage page URL, /arguments/the-edge-id/linkage]) (reasons the claim is or is not central to the work; a claim carried by the hero's rewarded choices can be more central than one a character states aloud) |   |   |   |   |   |
+| Where in the work: [scene, chapter, lyric, frame or passage that carries the claim]<br>Linkage argued at: [linkage page for this work and this belief]([media linkage page URL, /arguments/the-edge-id/linkage]) (reasons the claim is or is not central to the work; a claim carried by the hero's rewarded choices can be more central than one a character states aloud) |   |   |   |   |   |
 | [Second claim, as a complete sentence, plain text until its page exists] | [How carried] | [0 to 1] | 0 (no page yet) | 0 | [Missing: create the belief page first] |
 
-Media Truth Score = sum of (belief truth × centrality) ÷ sum of centrality, across the rows above. A belief without a page reads 0 and contributes nothing until it has one. How a work carries a claim is a description, not a multiplier; it points the centrality debate at the right evidence. The mechanism, and why the claims a work never states aloud are often the ones it carries hardest, is on the Media Truth Score (`/algorithms/media-truth-score`) page.
+Media Truth Score = sum of (belief truth × linkage) ÷ sum of linkage, across the rows above. A belief without a page reads 0 and contributes nothing until it has one. How a work carries a claim is a description, not a multiplier; it points the linkage debate at the right evidence. The mechanism, and why the claims a work never states aloud are often the ones it carries hardest, is on the Media Truth Score (`/algorithms/media-truth-score`) page.
 
 ---
 
@@ -162,7 +162,7 @@ How a story carries a claim past the reader's guard. Naming a pattern is an argu
 | Rewarded choice | The story rewards a choice whose documented real-world consequences run the other way, so the audience learns the reward, not the record. | Weak reasoning (Quality, disagree); centrality of the claim the choice embodies (linkage page, agree). The record itself is argued on the belief page, not here. |
 | Weakest opponent | The opposing view gets its least capable advocate, or is voiced only by the villain. | One-sided (Quality, disagree). The row in The Strongest Case the Work Leaves Out names what a capable advocate would have said. |
 | Incoherent character | A character acts against their own established competence or values at the moment the plot needs the claim to land. | Weak reasoning (Quality, disagree). Say which trait the scene contradicts and where that trait was established. |
-| Emotional timing | Music, pacing and imagery peak exactly when the claim arrives, so it is felt before it can be examined. | Centrality (linkage page, agree): the work spends its strongest craft on this claim. Not a quality defect by itself; a true claim can be scored this way too. |
+| Emotional timing | Music, pacing and imagery peak exactly when the claim arrives, so it is felt before it can be examined. | Linkage (linkage page, agree): the work spends its strongest craft on this claim. Not a quality defect by itself; a true claim can be scored this way too. |
 | Selected outcomes | The audience sees the cases where the behavior worked, never the base rate. | One-sided (Quality, disagree); the base rate belongs on the belief page as evidence. |
 
 ---
@@ -234,7 +234,7 @@ What has to be true for the Quality and Influence scores above to hold, and the 
 
 Examples live on their own pages so this template never carries a frozen number: the worked media evaluation (the method worked by hand, labelled as illustration), the Hamlet quality page and Favorite Parts of Hamlet are on the wiki; link them from an instance of this page when a route for them exists here.
 
-- Media Truth Score (`/algorithms/media-truth-score`): why stories outrun arguments, how claims are extracted and weighted by centrality, and the genre prior a work starts from.
+- Media Truth Score (`/algorithms/media-truth-score`): why stories outrun arguments, how claims are extracted and weighted by their linkage to the work, and the genre prior a work starts from.
 
 - Media Quality Score: craft, scored apart from truth (defined in the Scorecard and Quality Arguments above; no separate route yet).
 
@@ -260,10 +260,10 @@ Every value on this page is computed from the tables above or read from a linked
 |---|---|
 | Row Impact | Score × Linkage × Importance. Score is the row's own page score; Linkage and Importance are read from that row's linkage and importance pages, or from their starting constants when no page exists yet. |
 | Quality Score, Influence Score | (Pro Total + 0.5k) ÷ (Pro Total + \|Con Total\| + k), with k = 1, so an empty table reads 0.5 and one strong row cannot read as certainty. With k = 0 this is the plain agree share. |
-| Centrality | The agree share of the media linkage page for this work and this belief, computed the same way. |
+| Linkage | How central the claim is to the work: the agree share of the media linkage page for this work and this belief, computed the same way. |
 | Belief truth | Read from the belief page, on the signed scale: −1 (debunked) through 0 (balanced, or no page yet) to +1 (well supported). |
-| Media Truth Score | Sum of (belief truth × centrality) ÷ sum of centrality, over the Beliefs table. |
-| Epistemic Impact | Media Truth Score × Reach. Unit: truth-weighted exposures. Per row: belief truth × centrality × Reach, which the Beliefs table ranks by. |
+| Media Truth Score | Sum of (belief truth × linkage) ÷ sum of linkage, over the Beliefs table. |
+| Epistemic Impact | Media Truth Score × Reach. Unit: truth-weighted exposures. Per row: belief truth × linkage × Reach, which the Beliefs table ranks by. |
 | Completeness | Both sides argued on both argument tables, at least one belief row with a page, Reach carrying a source. Until then the Scorecard shows placeholders, never values. |
 
 Score pages define each term in full; this table only states how they combine. Where the engine in the repository (src/core/scoring/media-truth.ts) and a page disagree, the engine is canonical.

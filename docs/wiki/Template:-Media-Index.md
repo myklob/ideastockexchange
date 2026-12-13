@@ -68,7 +68,7 @@ Each yardstick is itself a claim: one that cannot tell a great work from a poor 
 | Yardstick | Worked out from | So far |
 |---|---|---|
 | Most accurate<br>Does what it backs hold up? | The belief pages that cite it: each belief's truth from −1 to +1, turned around where the work argues against the belief, averaged with how strongly the work bears on each (its Media Truth Score (`/algorithms/media-truth-score`)) | [tells works apart / every work reads the same until someone argues one] |
-| Most important<br>Did it change what people think, say or do? | The Influence Arguments on the work's own page; starts at 0.50 until argued | [status] |
+| Most influential<br>Did it change what people think, say or do? | The Influence Arguments on the work's own page; starts at 0.50 until argued | [status] |
 | Best made<br>How well does it make its case? | The Quality Arguments on the work's own page; starts at 0.50 until argued | [status] |
 | Most entertaining<br>Does it hold the people it reaches? | A measurement typed on a work's page, under Objective Criteria (`/algorithms/objective-criteria`), with its latest reading and source | [nobody has proposed a way to measure it yet / read for N works] |
 | Most cited here<br>How many beliefs on this site cite it? | A count of the belief pages that list it under Media Resources | [status] |

@@ -17,7 +17,7 @@ Python 3.11 or newer and `openpyxl` (`requirements.txt`); CI compiles every scri
 
 `score_reference.py` is the scorer of record. It computes every number from the two tables:
 
-    row contribution    = sign x (2 x Truth - 1) x Confidence x Link x Imp x Uniq
+    row contribution    = sign x (2 x Truth - 1) x Confidence x Linkage x Importance x Uniqueness
                           signed, so a claim argued false counts against the side it was filed on and a
                           claim nobody has argued contributes exactly 0
     page start          = p0 = 0.5 + 0.5 x ESIW x (2 x ERP/100 - 1),  w = k x 2 x ERQ / (ERQ + 1)
@@ -36,7 +36,7 @@ Python 3.11 or newer and `openpyxl` (`requirements.txt`); CI compiles every scri
                           contributions as magnitudes (a row lands on the side its sign puts it on)
     a repeated claim    = counts once: a claim page read by more than one reason, finding or prediction
                           row on the same page and side counts at its strongest reading and no more
-    importance page     = max over listed interests of Validity x Bears
+    importance page     = max over listed interests of Validity x Linkage
 
 A multiplier with no page reads a labelled constant (UNARG 0.5, DEFLINK 1, DEFIMP 0.5, DEFUNIQ 1), and the site shows
 those in grey so the reader can see which factors nobody has argued yet. A linkage or uniqueness page that cites
@@ -290,7 +290,7 @@ the scorer already computed, and `test_views.py` holds each list to what the bel
     costs.html     Costs and benefits   each belief's most likely benefit and cost, the category and predicted value
                                         of each, and the totals for each category
     invest.html    Investing            what a share in each belief costs today, and the play money for and against it
-    bets.html      Betting              every dated prediction, the pool on each side, and what the analysis says
+    bets.html      Betting              every dated prediction, the pool on each side, and the prediction's truth score
     resolve.html   Conflict resolution  how far each belief is worked through as a conflict, and its three parts:
       motives.html   Interests          likely supporters, likely opponents, and the primary interest behind each side
       gain.html      Mutual gain        shared interests and the compromises proposed
@@ -484,13 +484,13 @@ A vote never moves a score. `render_site.py` reads `votes.csv` when it is presen
 included. The heading line carries them after the Score ("Score 56%", a button that opens the rule scoring the page), with a "who voted"
 link to the issues that recorded them, and every row that is a page (a reason, a finding, a prediction, a
 criterion, a cost, an interest, a law, a person) carries its own pair. A reason, finding, prediction or work also
-carries "Relevant:" thumbs, a vote on the argument as an argument rather than on its claim: it is stored as a vote on
+carries "Linkage:" thumbs (strong / weak), a vote on the argument as an argument rather than on its claim: it is stored as a vote on
 the claim with `on` set to the page the row sits on, counted apart from the votes on whether the claim is true, and
 the linkage page for that row (when there is one) takes the same vote on its heading with the same counts. A work's
 page carries the pair beside each belief the work carries, as a vote on whether the work is relevant to it. The
 hover says "this page" when the vote is about the page being read and names the page otherwise. A row with
-an importance page also carries "Matters here:" thumbs, a vote on that page; a row with either labels its first
-pair "True:". A thumb opens `vote.yml` prefilled, under a title that repeats the thumb and names the claim in words
+an importance page also carries "Importance:" thumbs (high / low), a vote on that page; a row with either labels its first
+pair "Truth:". Each pair is led by the name of the score it is a vote about. A thumb opens `vote.yml` prefilled, under a title that repeats the thumb and names the claim in words
 (`vote_title`, mirrored in `contribute.js`); the form says at its top that nothing needs filling in. Keep every
 value in the issue forms a word YAML 1.1 reads as a string: a bare `on`, `yes` or `no` is a boolean, GitHub then
 rejects the whole form and opens a blank issue instead, and `test_contribute.py` checks for it. `on` is the last column of `votes.csv`, so a file written before it existed reads as the same table. Once anyone has voted the home page gets a "Recently voted" card

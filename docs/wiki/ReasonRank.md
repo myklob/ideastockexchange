@@ -156,7 +156,7 @@ But it is not the number in the heading. The badge beside every claim is the **t
 
 p0 and w are where the page starts and how heavily (next section). The cap is the second line: a page may list components it needs to be true and mark some load-bearing (`lb = Y`), and a conclusion cannot be more settled than a premise it needs. That is the mechanism behind the [[Assumptions]] page.
 
-The Scoring Engine table on every published belief page prints, in this order: Argument score, Evidence score, Prediction contribution, Belief score (the three added), Positive total, Negative total, Starting point, Weight of the starting point, Truth score argued, Truth score, then the second rule's five lines (Independent reasons for, Independent reasons against, Weight for counting every reason, Weight against, Share for), then Relied on (ReasonRank), Work value, Complete, and whether both sides have reasons (`engine_table`, render_site.py:1314-1360). Every number is also exported as `<key>.json` beside the page.
+The Scoring Engine table on every published belief page prints, in this order: the reasons, the findings and the predictions (each for less against), Belief score (the three added), Positive total, Negative total, Starting point, Weight of the starting point, Truth score argued, Truth score, then the second rule's five lines (Independent reasons for, Independent reasons against, Weight for counting every reason, Weight against, Share for), then Relied on (ReasonRank), Work value, Complete, and whether both sides have reasons (`engine_table`, render_site.py:1314-1360). Every number is also exported as `<key>.json` beside the page.
 
 ### "Continuously updates" and "current best estimate"
 

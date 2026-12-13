@@ -127,7 +127,7 @@ Counted from the tables: two claims that are read by the same pages, read the sa
 
 ## Definitions
 
-Equivalence score: this page’s truth score. The Similar Beliefs table on X’s page shows it as Equiv. Near 1 marks a merge candidate, not a new page.
+Equivalence score: this page’s truth score. The Similar Beliefs table on X’s page shows it as Equivalence. Near 1 marks a merge candidate, not a new page.
 
 ---
 
