@@ -382,9 +382,14 @@ CI runs the whole suite before it will publish anything.
 
 ### The views (`views.py`, `market.py`)
 
-The same beliefs are published five ways, each a list page for one question, joined by one line at the top of each
-and on every belief page: `all.html` (scores), `costs.html`, `invest.html`, `bets.html`, and `resolve.html` with its
-three parts `motives.html` (interests), `gain.html` (mutual gain) and `factors.html`. **A view prints only what the
+The same beliefs are published five ways, each a list page for one question, joined by one line of links at the top
+of each: `all.html` (scores), `costs.html`, `invest.html`, `bets.html`, and `resolve.html` with its
+three parts `motives.html` (interests), `gain.html` (mutual gain) and `factors.html`. A belief page carries one line
+of the same five words, each a jump to that part of the page. **A line of links is links and nothing else** (the
+owner's direction, December 2026: "people don't care about the ways, just have boring simple links"): no label in
+front of it, never the same words twice on one page, and no reader-facing text calls the lists "ways"
+(`test_views.py::test_a_line_of_links_is_links_and_nothing_else`). A belief page once carried the line twice, for
+the page and for every belief, under "This belief, five ways". **A view prints only what the
 belief page prints.** `views.py` regroups factors the scorer already computed and adds no rule: logical validity and
 verification are the two parts the scorer averages into a page's truth, read from it with their weights; a belief's importance
 is the importance-page rule on the interests it lists; linkage and importance belong to a use of a claim, not to the
@@ -400,9 +405,11 @@ page. Never open a list or a reference table with a paragraph, and never hold ex
 the blank right side the owner objected to was a 720px cap on `.lede`. On a belief, claim or work page the note on
 how to take part (`take_part()`, under 60 words, linking `reading.html#take-part` for the rest) is the first thing under the
 Contribute heading at the foot for the same reason, and the line under the heading holds facts about the page and five words
-beside the thumbs, "Votes never move a score." (`VOTE_SHORT`). The two lines of links under a belief's meta line are
-labelled This belief and All beliefs, and the line that joins the list pages All beliefs (the owner, December 2026, did not
-like "This belief, five ways"): a label says what its links hold and is never a slogan or a count. On a topic page each section's caption
+beside the thumbs, "Votes never move a score." (`VOTE_SHORT`). Under a belief's meta line sits one line of links with no
+label (see The views below). Two sessions answered the owner's objection to "This belief, five ways" at once: one
+relabelled the two lines This belief and All beliefs, the other dropped the second line and both labels; the merge kept
+the second, because the owner named the repetition itself ("duplicating the same thing twice") and asked for plain links.
+On a topic page each section's caption
 follows its table, then the link to the longer account: a topic section is a heading and not a `<section>`, so
 `blurbs_below` cannot move it, and `explains()` in `render_topic` holds it until the next section opens. Only the topic's
 own typed line (Positive means, Core split) sits above a table, and what the metrics mean is in notes beside What this

@@ -263,7 +263,6 @@ class TestTheListPages(Site):
         for name in self.VIEWS:
             h = self.page(name + '.html')
             self.assertIn('class="views"', h, f'{name}.html does not carry the line that joins the views')
-            self.assertIn('<p class="views"><span class="lab">All beliefs</span>', h, f'{name}.html labels the line with something else')
             for other, _ in self.RS.VIEWS:
                 if other != name + '.html': self.assertIn(f'href="{other}"', h, f'{name}.html does not link {other}')
             self.assertIn('method.html', h, f'{name}.html does not link the method')
@@ -278,7 +277,7 @@ class TestTheListPages(Site):
         doors = re.search(r'<ul\b[^>]*class="doors"[^>]*>.*?</ul>', h, re.S)
         self.assertIsNotNone(doors, 'the home page has lost the card that leads to the five views')
         for name in ('all', 'costs', 'invest', 'bets', 'resolve'): self.assertIn(f'href="{name}.html"', doors.group(0))
-        at = [h.find(f'<span>{card}</span>') for card in ('Search', 'Five ways to read a belief', 'Highest belief scores')]
+        at = [h.find(f'<span>{card}</span>') for card in ('Search', 'Lists of every belief', 'Highest belief scores')]
         self.assertTrue(all(i > 0 for i in at), 'a card is missing from the home page')
         self.assertEqual(at, sorted(at), 'the five views sit after Search and before the best-argued beliefs')
         self.assertNotIn('<span>Best beliefs</span>', h, 'the list was renamed Highest belief scores')
@@ -288,9 +287,28 @@ class TestTheListPages(Site):
     def test_the_conflict_view_names_its_three_parts_on_each_of_them(self):
         for name in ('resolve', 'motives', 'gain', 'factors'):
             h = self.page(name + '.html')
-            self.assertIn('Conflict resolution, in three parts', h)
+            self.assertEqual(len(re.findall(r'<p class="views">', h)), 2, f'{name}.html should carry the lists and, under them, the three parts')
             for other, label in self.RS.RESOLVE_PARTS:
                 if other != name + '.html': self.assertRegex(h, rf'<a href="{other}"[^>]*>{label}</a>')
+
+    def test_a_line_of_links_is_links_and_nothing_else(self):
+        """The owner's direction, December 2026: "people don't care about the ways, just have boring simple links".
+        The line once opened with a label ("The same beliefs, five ways", "This belief, five ways"), and a belief
+        page carried it twice, once for the page and once for every belief, the same five words on both."""
+        seen = 0
+        for name in self.VIEWS + ('p/a', 'p/b'):
+            h = self.page(name + '.html')
+            lines = re.findall(r'<p class="views">(.*?)</p>', h, re.S)
+            self.assertTrue(lines, f'{name}.html has no line of links')
+            for line in lines:
+                seen += 1
+                rest = re.sub(r'<a\b[^>]*>.*?</a>|<strong>.*?</strong>', '', line, flags=re.S)
+                self.assertEqual(rest.replace('·', '').strip(), '', f'{name}.html puts something besides links in its line of links')
+                said = [text(a or b) for a, b in re.findall(r'<a\b[^>]*>(.*?)</a>|<strong>(.*?)</strong>', line, re.S)]
+                self.assertEqual(len(said), len(set(said)), f'{name}.html links the same words twice in one line')
+        self.assertGreaterEqual(seen, 12)
+        for name in self.VIEWS + ('p/a', 'p/b', 'index', 'about'):
+            self.assertNotRegex(text(self.page(name + '.html')), r'(?i)\bfive ways\b', f'{name}.html still talks about five ways')
 
     def test_the_scores_page_gives_each_score_a_column_and_each_use_of_a_claim_a_line(self):
         h = self.page('all.html')
@@ -393,14 +411,15 @@ class TestTheListPages(Site):
     def test_a_belief_page_points_at_each_view_and_at_no_dead_anchor(self):
         for key in ('a', 'b'):
             h = self.page(f'p/{key}.html')
-            m = re.search(r'<p class="views">.*?</p>', h, re.S)
-            self.assertIsNotNone(m, f'{key} has no views line')
+            lines = re.findall(r'<p class="views">.*?</p>', h, re.S)
+            self.assertEqual(len(lines), 1, f'{key} should carry one line of links to its parts')
             self.assertNotIn('<!--views-->', h)
-            for anchor in re.findall(r'href="#([^"]+)"', m.group(0)):
+            anchors = re.findall(r'href="#([^"]+)"', lines[0])
+            self.assertEqual(len(anchors), len(self.RS.VIEWS), f'{key} should link one part of the page for each list')
+            for anchor in anchors:
                 self.assertIn(f'id="{anchor}"', h, f'{key} links #{anchor}, which is not on the page')
-            for other, _ in self.RS.VIEWS: self.assertIn(f'href="../{other}"', m.group(0))
-            self.assertEqual(re.findall(r'<span class="lab">(.*?)</span>', m.group(0)), ['This belief', 'All beliefs'],
-                             'each line of links is labelled by what it holds, not by a slogan')
+            self.assertEqual(re.findall(r'<a\b[^>]*>(.*?)</a>', lines[0]), [t for _, t in self.RS.VIEWS])
+            self.assertNotIn('href="../', lines[0], f'{key} repeats the line as links to the lists of every belief')
         self.assertIn('href="#costs"', self.page('p/a.html'))
         self.assertIn('href="#add-cba"', self.page('p/b.html'), 'an empty view should go to the form that starts it')
 

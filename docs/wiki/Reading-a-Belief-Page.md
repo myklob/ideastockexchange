@@ -38,7 +38,7 @@ No other number appears above the arguments (Rule 2). Votes are covered in [[Vot
 
 Under it, the meta line: the topic, a **draft** mark with what the belief still needs if it is not complete yet, **Proposed by** and the proposer's login and date when `content/proposals.csv` names one, the sentence that votes never move a score, the **Position on the topic axis (typed, not scored)** on a -100 to +100 scale where the topic has sides, and "Used on" when the belief is itself a reason on another page (`render_site.py:731-745`).
 
-Then a two-line strip. **This belief** (Scores, Costs and benefits, Investing, Betting, Conflict resolution) jumps to the section of the page that answers each question, and **All beliefs**, the same five names under it, links the five lists that read every belief the same way. A view whose section is still empty jumps to the form that takes its first row instead (the `strip` in `render_site.py`).
+Then one line of plain links (Scores, Costs and benefits, Investing, Betting, Conflict resolution), each jumping to the part of the page that answers that question. A link whose section is still empty jumps to the form that takes its first row instead (`render_belief` in `render_site.py`). The lists that ask the same five questions of every belief are linked from the home page and from "Where everything is" at the foot.
 
 ## The invitation block
 
