@@ -185,9 +185,9 @@ class Integrity:
 
         alike = [r for r in c.sim.by_parent().get(pid, ()) if not r['uniq']]
         if alike:
+            pairs = 'One pair of reasons here reads' if len(alike) == 1 else f'{len(alike)} pairs of reasons here read'
             out.append(('worth checking', 'Reasons that may be the same point twice',
-                        f'{len(alike)} pair(s) of reasons here read alike and no uniqueness page argues the overlap, '
-                        f'so each is carrying its full weight. The measure reads wording, not meaning.'))
+                        f'{pairs} alike, and no uniqueness page argues the overlap yet. The measure reads wording, not meaning.'))
 
         kids = self.claims_of(pid)
         if kids:

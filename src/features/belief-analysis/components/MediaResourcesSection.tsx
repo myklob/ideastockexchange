@@ -53,8 +53,8 @@ function MediaPairRow({ s, c }: { s: MediaItem | null; c: MediaItem | null }) {
 
 export default function MediaResourcesSection({
   media,
-  leftHeader = 'Supporting the Belief',
-  rightHeader = 'Challenging or Complicating the Belief',
+  leftHeader = 'Supporting',
+  rightHeader = 'Weakening',
 }: MediaResourcesSectionProps) {
   const supporting = rankByScore(
     media.filter(m => m.side === 'supporting' || m.side === 'agree'),

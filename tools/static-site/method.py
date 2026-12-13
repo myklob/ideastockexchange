@@ -32,10 +32,11 @@ def count_words(n):
 def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
     """Return the whole page. `H` is a render_site.Html bound to this corpus; `foot` is the line every page ends with."""
     o = [f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How every number on this site is computed</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"><link rel="stylesheet" href="ise.css"></head><body><a class="skip" href="#method">Skip to the method</a><main id="method">''']
+<title>Method</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"><link rel="stylesheet" href="ise.css"></head><body><a class="skip" href="#method">Skip to the method</a><main id="method">''']
     o.append('<p class="crumb"><em><a href="index.html">Home</a></em></p>')
-    o.append('<p class="kind">Methodology</p><h1>How every number on this site is computed</h1>')
-    o.append('<p class="meta">Generated from the same modules the pages run, so it cannot describe a rule the site is not using.</p>')
+    o.append('<p class="kind">Idea Stock Exchange</p><h1>Method</h1>')
+    o.append('<p class="meta">How every number on this site is computed. The page is generated from the same modules the pages run, so it '
+             'cannot describe a rule the site is not using.</p>')
 
     sec = lambda t, b=None, w=None, a=None: H.section(t, b, w, anchor=a)
 
@@ -74,13 +75,12 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
     o.append('<p class="tot">Positive contributions are added into POS and negative ones into NEG as magnitudes, so a row lands on the side its sign puts it on and not the side it was filed on: a refuted objection counts as support. A claim page listed more than once on the same page and side, as a reason, a finding or a prediction, counts once, at its strongest reading, so listing a claim five times weighs what listing it once does. The belief score is POS − NEG, open ended. It is a quantity of argued weight, not a probability, and comparing it between a page with forty rows and a page with four is comparing volumes.</p></section>')
 
     # ---------------------------------------------------------------- where a page starts
-    o.append(sec('Where a page starts, and why it has to start somewhere',
-                 'This is the part that is easy to skip and is load-bearing.', ('Evidence', WIKI['evidence']), a='starts'))
+    o.append(sec('Where a page starts, and why it has to start somewhere', a='starts'))
     o.append('<p class="blurb">A row contributes (2 × Truth − 1). A page with no rows reads 0.50, so it contributes nothing, so every page above it also reads 0.50. By induction every page of an argument graph in which nothing is cited reads exactly 0.50, forever, however many reasons are listed and however well they are argued. Reasoning about reasoning never touches the world. What touches the world is evidence, so a page may say what it rests on, and that sets where its truth starts before any of its own rows count.</p>')
     o.append('<p class="form"><span class="lab">Starting point</span> p₀ = 0.5 + 0.5 × ESIW × (2 × ERP/100 − 1) &nbsp;·&nbsp; <span class="lab">Weight</span> w = k × 2 × ERQ / (ERQ + 1)</p>')
     o.append(f'<p class="form"><span class="lab">Truth, argued</span> (POS + w × p₀) / (POS + NEG + w), k = {CONST["K"]}</p>')
     o.append('<p class="blurb">That one share is an average of two parts: logical validity, which is the same share over the reasons alone, and verification, over the findings and predictions alone. Each part counts by the weight of what stands behind it, so truth always lies between them. <a href="#parts">The two parts and their weights</a>. A linkage, importance, uniqueness, interest or media page has reasons and no tests, so it has the one share and no parts.</p>')
-    o.append('<h3 class="sub">And then the conclusion cannot outrun its premises</h3>')
+    o.append('<h3 class="sub" id="premises">The conclusion cannot outrun its premises</h3>')
     o.append('<p class="blurb">What a page&rsquo;s reasons argue is not the last word on its logical validity. A page may list components it needs to be true, and mark some of them load-bearing: a premise the claim does not survive without. An argument is no sounder than a premise it needs, so logical validity is the smaller of what the reasons argue and the weakest of those premises. The hold is on the argument-based part and not on the total: what was checked against the world still counts, so the truth score stays between its two parts. While a premise holds validity down below verification, the weight of validity is at least k, so one weak reason cannot make the hold vanish. A hold can only lower a score.</p>')
     o.append('<p class="form"><span class="lab">Truth</span> (a × Logical validity, counted + v × Verification) / (a + v), with a and v the weights of the two parts</p>')
     o.append('<p class="form"><span class="lab">Logical validity, counted</span> min(Logical validity as argued, the smallest truth among load-bearing components that have a page of their own and something behind it)</p>')
@@ -486,7 +486,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
     banded = [d for d in priced if isinstance(d.get('mag_low'), (int, float)) and isinstance(d.get('mag_high'), (int, float))]
     ranged_note = (f'Of the {len(priced)} priced costs and benefits, {len(banded)} state a range; every other net is a band built partly out of points.'
                    if banded else f'None of the {len(priced)} priced costs and benefits states a range, so every net here is a band built out of points.')
-    o.append(sec('What this cannot do', 'A methodology without this section is marketing.', a='limits'))
+    o.append(sec('What this cannot do', a='limits'))
     lim = [
         ('Votes are counted and shown, and never scored.', 'Anyone with a GitHub account can vote agree or disagree on a claim, and only that account’s latest vote counts. The counts sit on the claim’s heading line next to the truth score, and a home card ranks the gap between the two once three or more people have voted on a claim. A reason, finding, prediction or work can also be voted on as an argument: yes or no to whether it is relevant to the page it is filed on, counted apart from the votes on whether it is true. No vote enters any number here: every score comes from the structure of the argument and from what pages cite, so the wiki’s behavioural half of confidence carries zero weight, and a score is not a measure of what anyone believes.'),
         ('The evidence classifications are a judgement call.', 'Somebody decided that a newspaper’s tally of public filings is a published statistic rather than a news report, and that decision moves the claim from 0.65 to 0.95. The wiki says the category should itself be argued in pro and con form. Here it is typed, and a wrong call is not visible as a disagreement.'),
