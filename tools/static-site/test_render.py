@@ -1335,9 +1335,9 @@ class TestTheHomePageIsAWayInAndNotADump(unittest.TestCase):
             sec = wp[wp.find('<span>Beliefs This Work Carries</span>'):wp.find('<span>Quality Arguments</span>')]
             if 'class="votes rel"' not in sec: continue
             # each row asks whether the work is relevant to the belief on that row, which is not the page being read
-            self.assertIn('<span class="vl">Relevant:</span>', sec)
-            self.assertIn('title="Yes, this work is relevant to “', sec, f'{self.corpus.key[p]}: the hover does not say the work is what is relevant')
-            self.assertNotIn('relevant to this page', sec, f'{self.corpus.key[p]}: a vote about a belief says this page')
+            self.assertIn('<span class="vl">Linkage here:</span>', sec)
+            self.assertIn('title="Strong: this work bears on “', sec, f'{self.corpus.key[p]}: the hover does not say the work is what bears on it')
+            self.assertNotIn('bears on this page', sec, f'{self.corpus.key[p]}: a vote about a belief says this page')
             seen += 1
         self.assertGreater(seen, 0, 'no work page lists a belief it carries, so its vote was not checked')
 
@@ -2415,15 +2415,23 @@ class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
             lines = re.findall(r'<div class="fx">(.*?)</div>', self._section(self.a, title), re.S)
             self.assertTrue(lines, f'{title}: no row carries its factor line')
             for line in lines:
-                self.assertEqual(re.findall(r'<span class="w">([^<]+)</span>', line), [w for _, w in RS.COUNT_FACTORS] + ['Weighs'], f'{title}: {line}')
-                keys = [(w, k) for k, w in re.findall(r'<abbr\b[^>]*class="k"[^>]*>([^<]+)</abbr><span\b[^>]*class="w"[^>]*>([^<]+)</span>', line)]
-                self.assertEqual(keys, [(w, k) for k, w in RS.COUNT_FACTORS], f'{title}: an initial does not carry its word: {keys}')
+                self.assertEqual(self._words(line), [w for _, w in RS.COUNT_FACTORS] + [RS.TOTAL], f'{title}: {line}')
+                # on a page that counts every reason the words are never shortened: an initial alone left the owner
+                # asking what S and L were (December 2026), and each word says what it measures when pointed at
+                self.assertNotRegex(line, r'<abbr\b[^>]*class="k"', f'{title}: a factor is shortened to an initial')
+                for w in [w for _, w in RS.COUNT_FACTORS] + [RS.TOTAL]:
+                    self.assertRegex(line, r'<abbr title="[^"]{20,}">' + re.escape(w) + '</abbr>', f'{title}: {w} does not say what it measures')
             self.assertNotRegex(self._section(self.a, title), r'<abbr\b[^>]*>(Conf|Link|Imp|Uniq)</abbr>', f'{title} still abbreviates a factor')
         lines = re.findall(r'<div class="fx">(.*?)</div>', self._section(self.a, 'Evidence Ledger'), re.S)
         self.assertTrue(lines, 'Evidence Ledger: no finding carries its factor line')
         for line in lines:
-            self.assertEqual(re.findall(r'<span class="w">([^<]+)</span>', line),
-                             ['Starts at'] + [w for _, w in RS.COUNT_FACTORS] + ['Strength', 'Weighs'], f'Evidence Ledger: {line}')
+            self.assertEqual(self._words(line),
+                             ['Starts at'] + [w for _, w in RS.COUNT_FACTORS] + ['Strength', RS.TOTAL], f'Evidence Ledger: {line}')
+
+    @staticmethod
+    def _words(line):
+        """The label of each number on a factor line, in order, with any hover text around it taken off."""
+        return [re.sub(r'<[^>]+>', '', w) for w in re.findall(r'<span class="w">(.*?)</span>', line)]
 
     @staticmethod
     def _inside(css, opener):
@@ -2446,8 +2454,9 @@ class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
         takes no clicks, so it never stands between a reader and the link it covers. The block is for a screen
         only: a page printed narrow once shortened the words too, and nobody can point at paper."""
         import render_site as RS
-        initials = re.findall(r'<abbr\b[^>]*class="k"[^>]*>', self.a)
-        self.assertTrue(initials, 'page a prints no initial, so nothing here was checked')
+        # a belief or claim page spells its factors out; the initials are on the pages scored by the row rule
+        initials = re.findall(r'<abbr\b[^>]*class="k"[^>]*>', RS.fact('Truth', '0.50', 'T', 'what it measures'))
+        self.assertTrue(initials, 'no page prints an initial, so nothing here was checked')
         for tag in initials:
             self.assertNotIn('title=', tag, 'an initial leaves its word to the browser\'s own tooltip')
         self.assertNotRegex(RS.CSS, r'\.k\{[^{}]*cursor:help', 'an initial shows the help cursor, a question mark, where its word belongs')
@@ -2745,7 +2754,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
             for d in sp['args']['agree'] + sp['args']['disagree']:
                 if not is_page(d.get('id')) or d['id'] == pid: continue
                 k = self.c.key[d['id']]
-                for v, w in (('agree', 'yes'), ('disagree', 'no')):
+                for v, w in (('agree', 'strong'), ('disagree', 'weak')):
                     self.assertIn(f'page={k}&amp;vote={v}&amp;on={here}" rel="nofollow"><span class="sr">{w}</span>', h, f'{here}: no {w} on whether {k} bears here')
                 rows += 1
                 if is_page(d.get('imp')):
@@ -2753,8 +2762,8 @@ class TestPeopleCanTakePart(unittest.TestCase):
                     self.assertIn(f'page={ik}&amp;vote=agree" rel="nofollow"><span class="sr">yes</span>', h, f'{here}: no vote on whether {k} matters here')
                     imps += 1
             if rows > before:
-                self.assertIn('<span class="vl">Relevant:</span>', h)
-                self.assertIn('title="Yes, it is relevant to this page (', h, f'{here}: a row filed here does not say so')
+                self.assertIn('<span class="vl">Linkage here:</span>', h)
+                self.assertIn('title="Strong: it bears on this page (', h, f'{here}: a row filed here does not say so')
         self.assertGreater(rows, 0)
         self.assertGreater(imps, 0, 'no argument row has an importance page, so that half was not checked')
 
@@ -2801,10 +2810,10 @@ class TestPeopleCanTakePart(unittest.TestCase):
             if k == 'linkage' and sp.get('x') in self.c.specs and sp.get('y') in self.c.specs and sp.get('typ') != 'Interest':
                 # a linkage page asks whether its row bears on its page: the heading takes that vote, the one the row takes
                 x, y = self.c.key[sp['x']], self.c.key[sp['y']]
-                for v, w in (('agree', 'yes'), ('disagree', 'no')):
+                for v, w in (('agree', 'strong'), ('disagree', 'weak')):
                     self.assertIn(f'page={x}&amp;vote={v}&amp;on={y}" rel="nofollow"><span class="sr">{w}</span>', h1, f'{key} has no {w} vote on whether {x} bears on {y}')
-                self.assertIn('Is it relevant to that conclusion?', h1)
-                self.assertIn('title="Yes, it is relevant to “', h1, f'{key}: the heading vote does not name the conclusion it is about')
+                self.assertIn('Linkage to that conclusion:', h1)
+                self.assertIn('title="Strong: it bears on “', h1, f'{key}: the heading vote does not name the conclusion it is about')
             else:
                 for v in ('agree', 'disagree'):
                     self.assertIn(f'page={key}&amp;vote={v}" rel="nofollow"><span class="sr">{v.capitalize()}</span>', h1, f'{key} ({k}) has no {v} vote on its heading line')
@@ -3021,8 +3030,8 @@ class TestVotesAreShownAndNeverCounted(unittest.TestCase):
     def test_a_vote_on_whether_a_row_bears_on_its_page_is_counted_apart_and_shown_on_that_row(self):
         self.assertEqual(self.cv.relevance, {('r1', 'a'): {'agree': 0, 'disagree': 1}})
         h = self._page(self.out_v, 'p/a.html')
-        i = h.find('<span class="vl">Relevant:</span>'); self.assertGreater(i, 0)
-        self.assertIn('page=r1&amp;vote=agree&amp;on=a" rel="nofollow"><span class="sr">yes</span>', h)
+        i = h.find('<span class="vl">Linkage here:</span>'); self.assertGreater(i, 0)
+        self.assertIn('page=r1&amp;vote=agree&amp;on=a" rel="nofollow"><span class="sr">strong</span>', h)
         self.assertIn((0, 1), thumbs(h, 'votes rel'))
         self.assertNotIn((0, 1), thumbs(self._page(self.out_v, 'p/r1.html'), 'votes rel'), 'the count of a vote about page a is shown on r1 itself')
         self.assertEqual(set(thumbs(self._page(self.out_n, 'p/a.html'))), {(0, 0)})
@@ -3039,7 +3048,7 @@ class TestVotesAreShownAndNeverCounted(unittest.TestCase):
         for k, on in (('e2', '“Trees cost money to water and prune”'), ('e1', 'this page')):
             m = re.search(rf'<a class="vote up" title="([^"]*)" href="[^"]*page={k}&amp;vote=agree&amp;on=', h)
             self.assertTrue(m, f'no relevance thumb for {k}')
-            self.assertTrue(m.group(1).startswith(f'Yes, it is relevant to {on} ('), m.group(1))
+            self.assertTrue(m.group(1).startswith(f'Strong: it bears on {on} ('), m.group(1))
 
     def test_a_row_shows_where_its_source_is_and_who_added_it(self):
         """The address and the day it was checked sit under the finding in the Evidence Ledger, with who added
@@ -3188,7 +3197,7 @@ class TestEveryContributorHasAPage(unittest.TestCase):
         self.assertIn('Votes cast', self.read(out, 'u/u1.html'))
         # u4 voted on whether r1 is relevant to a, agree and then disagree: the page names a, which the vote is about
         u4 = self.read(out, 'u/u4.html')
-        self.assertIn('not relevant to <a href="../p/a.html">“Cities should plant more trees”</a>', u4)
+        self.assertIn('weak linkage to <a href="../p/a.html">“Cities should plant more trees”</a>', u4)
         self.assertNotIn('page above', u4)
         self.assertRegex(u4, r'<th\b[^>]*>Vote</th><th\b[^>]*>Date</th>')
         self.assertEqual(self.v.broken_v, [], 'a contributor link points at a page that was not written')
@@ -3468,7 +3477,7 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
                     for row in re.findall(r'<td class="t">(.*?)</td>', t, re.S):
                         if 'class="empty"' in row: continue
                         facts = self._facts(re.search(r'<div class="fx">(.*?)</div>', row, re.S).group(1))
-                        for word in [w for _, w in RS.COUNT_FACTORS] + (['Strength'] if sec == 'Evidence Ledger' else []) + ['Weighs']:
+                        for word in [w for _, w in RS.COUNT_FACTORS] + (['Strength'] if sec == 'Evidence Ledger' else []) + [RS.TOTAL]:
                             self.assertIn(word, facts, f'{self.c.key[b]} {sec}: a row does not show its {word}')
                         seen[sec] = seen.get(sec, 0) + 1
         for sec in ('Argument Trees', 'Evidence Ledger', 'Testable Predictions'): self.assertGreater(seen.get(sec, 0), 0, f'no row of {sec} was read')
@@ -3479,6 +3488,7 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
         factor is printed to two places, so the check takes every factor at both ends of its rounding and asks
         whether the weight printed lies between the least and the most the row could come to. A row listed twice on
         a side is counted once and prints 0 where it is not counted, so it is left out."""
+        import render_site as RS
         from itertools import product
         rows = findings = 0
         for pid, h in self.html.items():
@@ -3492,10 +3502,10 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
                     line = re.search(r'<div class="fx">(.*?)</div>', cell, re.S)
                     if not line or 'Listed again on this page' in cell: continue
                     f = self._facts(line.group(1))
-                    got = f['Weighs']
-                    ins = [f['Linkage'], f['Importance'], f['Uniqueness']] + ([f['Strength']] if 'Strength' in f else [])
+                    got = f[RS.TOTAL]
+                    ins = [f['Linkage here'], f['Importance here'], f['Uniqueness']] + ([f['Strength']] if 'Strength' in f else [])
                     # Truth and the row's own Score are added before the rest multiply, and each is rounded
-                    own = f['Truth'] + f['Score']
+                    own = f['Truth'] + f['Argument score']
                     reach = [math.prod(x) for x in product((own - 0.01, own + 0.01), *[(v - 0.005, v + 0.005) for v in ins])]
                     self.assertTrue(min(reach) - 0.005 <= got <= max(reach) + 0.005, f'{self.c.key[pid]} {sec}: {f} does not multiply out to {got}')
                     rows += 1; findings += 'Strength' in f and f['Strength'] > 1.005
@@ -3507,6 +3517,7 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
         to be the sum of the weights printed under the reasons, findings and predictions filed on the page, or the
         reasons beneath a Score do not make it. A finding filed under one of the page's reasons counts on that
         reason's page and is left out; each printed weight is rounded, so the sum may be off by that much a row."""
+        import render_site as RS
         sides = checked = 0
         for pid, h in self.html.items():
             if isinstance(pid, str) or self.c.kind(pid) not in ('belief', 'claim'): continue
@@ -3517,7 +3528,7 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
                 for side, t in enumerate(self._side_tables(h, sec)[:2]):
                     for cell in re.findall(r'<td class="t">(.*?)</td>', t, re.S):
                         if 'class="empty"' in cell or 'counted there' in cell: continue
-                        sums[side] += self._facts(re.search(r'<div class="fx">(.*?)</div>', cell, re.S).group(1))['Weighs']; n[side] += 1
+                        sums[side] += self._facts(re.search(r'<div class="fx">(.*?)</div>', cell, re.S).group(1))[RS.TOTAL]; n[side] += 1
             for side in (0, 1):
                 self.assertAlmostEqual(sums[side], float(said.group(side + 1)), delta=0.005 * (n[side] + 1),
                                        msg=f'{self.c.key[pid]}: the weights printed on the {("agree", "disagree")[side]} side add up to {sums[side]:.2f}, not {said.group(side + 1)}')

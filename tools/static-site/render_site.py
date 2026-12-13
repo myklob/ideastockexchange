@@ -222,6 +222,26 @@ class Corpus:
                     if own:
                         m_ = self.model.evaluate(d['id'])
                         r['parts'] = (m_['validity'], m_['w_validity'], m_['verification'], m_['w_verification'])
+            # Uniqueness is automatic until somebody argues it (the owner, December 2026: say the same thing two ways
+            # and each can add half its score, three ways a third). Reasons on one side whose wording is near
+            # identical (similarity.MERGE, the bar for "probably one page") share one reason's worth. A row with a
+            # uniqueness page keeps what that page says. The truth score does not read this: it has its own rule.
+            for sec in ('agree', 'disagree'):
+                open_ = [i for i, d in enumerate(ids[sec]) if is_page(d.get('id')) and not is_page(d.get('uniq'))]
+                group = {i: i for i in open_}
+                def find(i):
+                    while group[i] != i: i = group[i]
+                    return i
+                for n_, i in enumerate(open_):
+                    for j in open_[n_ + 1:]:
+                        a, b = ids[sec][i]['id'], ids[sec][j]['id']
+                        if a != b and self.sim.between(a, b) >= SIM.MERGE and not SIM.opposite(self.text(a), self.text(b)):
+                            group[find(j)] = find(i)
+                sizes = {}
+                for i in open_: sizes[find(i)] = sizes.get(find(i), 0) + 1
+                for i in open_:
+                    if sizes[find(i)] > 1:
+                        rows[sec][i]['said'] = sizes[find(i)]; rows[sec][i]['uniq'] = rows[sec][i]['uniq'] / sizes[find(i)]
             # the scorer counts a claim page once per page and side, at its strongest reading
             # (score_reference.Model._once); the rows it drops print as +0.00 and say so, so the table still adds up
             best = {}
@@ -616,7 +636,22 @@ def conf_cell(H, c, d):
 FACTORS = (('T', 'Truth'), ('C', 'Confidence'), ('L', 'Linkage'), ('I', 'Importance'), ('U', 'Uniqueness'))
 # The four a reason weighs by when its page counts every reason. Confidence is not one of them: that rule counts a
 # reason from the moment it is posted, before anybody has done the work on it.
-COUNT_FACTORS = (('T', 'Truth'), ('S', 'Score'), ('L', 'Linkage'), ('I', 'Importance'), ('U', 'Uniqueness'))
+COUNT_FACTORS = (('T', 'Truth'), ('A', 'Argument score'), ('L', 'Linkage here'), ('I', 'Importance here'), ('U', 'Uniqueness'))
+# What each of those is, as the hover text on its word. Linkage and importance belong to this use of the argument, not
+# to the argument: a reader who sees a low one should know it is about this question only (the owner, December 2026).
+COUNT_TIPS = {
+    'Truth': 'How true the argument has been shown to be, from 0 to 1: its truth score on its own page',
+    'Argument score': 'The score of the argument itself: everything filed for it on its own page less everything filed against it',
+    'Linkage here': 'How strongly the argument bears on the belief at the top of this page, from 0 to 1. It belongs to this page only: '
+                    'the same argument has a separate linkage on every other belief that lists it',
+    'Importance here': 'How much the argument matters to the belief at the top of this page, from 0 to 1. It belongs to this page only',
+    'Uniqueness': 'How much of the argument is a new point, from 0 to 1. Arguments on one side that say the same thing share the worth of '
+                  'one: said two ways, each counts half; three ways, a third each',
+}
+# The result at the end of the line, and what it is the result of.
+TOTAL = 'Total score'
+TOTAL_TIP = ('(Truth + Argument score) x Linkage here x Importance here x Uniqueness: what this argument adds to the score of '
+             'the belief at the top of this page')
 STRENGTH = ('S', 'Strength')
 
 def fact(word, value, letter=None, tip=None):
@@ -645,13 +680,20 @@ def factor_line(H, c, d, r, results, lead='', counting=False, strength=''):
     rest = (H.num(r['link'], d.get('link'), const_label=f'No linkage page yet: presumed relevant, reads {DEFLINK}'),
             H.num(r['imp'], d.get('imp'), const_label=f'No importance page yet: the neutral start, reads {DEFIMP}'),
             H.num(r['uniq'], d.get('uniq'), const_label=f'No uniqueness page yet: presumed distinct, reads {DEFUNIQ}'))
+    if counting and r.get('said', 1) > 1:
+        n = r['said']
+        rest = rest[:2] + (f'<span class="n" title="Says the same thing as {n - 1} other argument{"" if n == 2 else "s"} on this side, '
+                           f'so each counts 1/{n} until a uniqueness page argues otherwise">{f2(r["uniq"])}</span>',)
     below = (f'<span class="n" title="Its own Score: everything filed for it on its own page less everything filed against it">{sf(r.get("below", 0.0))}</span>'
              if is_page(d.get('id')) and c.kind(d['id']) in ('belief', 'claim') else
              '<span class="n c" title="No page of its own yet, so nothing is filed under it">+0.00</span>')
     names, vals = (COUNT_FACTORS, (truth, below) + rest) if counting else (FACTORS, (truth, conf_cell(H, c, d)) + rest)
     if strength: names, vals = names + (STRENGTH,), vals + (strength,)
-    return ('<div class="fx">' + lead + ''.join(fact(word, v, letter) for (letter, word), v in zip(names, vals))
-            + f'<span class="r">{results}</span></div>')
+    # on a page that counts every reason the words are always spelled out, each with what it measures as hover text:
+    # the initials alone left a reader guessing what S and L were
+    facts = (''.join(fact(word, v, None, COUNT_TIPS.get(word)) for (_, word), v in zip(names, vals)) if counting else
+             ''.join(fact(word, v, letter) for (letter, word), v in zip(names, vals)))
+    return '<div class="fx">' + lead + facts + f'<span class="r">{results}</span></div>'
 
 def score_fact(v, word='Score'):
     """What a row comes to: the number its table is ranked by."""
@@ -660,7 +702,7 @@ def score_fact(v, word='Score'):
 def weighs_fact(r):
     """What a reason, finding or prediction weighs in a Score that counts every reason: the number its table is
     ranked by, and the one the Score's own working adds up."""
-    return fact('Weighs', f'<b class="sc">{f2(counted_weight(r))}</b>')
+    return fact(TOTAL, f'<b class="sc">{f2(counted_weight(r))}</b>', tip=TOTAL_TIP)
 
 def strength_cell(sp):
     """A finding's Strength, 1 + ESIW x ERQ x ERP/100: how many times what a reason with the same four numbers weighs
@@ -997,7 +1039,7 @@ def render_belief(c, pid):
     todo = []
     # ---- arguments
     if counting:
-        o.append(H.section('Argument Trees', f'Weighs = {GUIDE.COUNT_RULE}. The Score on the heading adds up what each side weighs.',
+        o.append(H.section('Argument Trees', f'Total score = {GUIDE.COUNT_RULE}. Linkage and importance are to this belief only.',
                            GUIDE.link('reasons'), anchor='reasons'))
     else:
         o.append(H.section('Argument Trees', f'Score = {GUIDE.ROW_RULE}. A reason nobody has argued scores 0.', GUIDE.link('reasons'), anchor='reasons'))
@@ -1006,7 +1048,12 @@ def render_belief(c, pid):
                        scored_table(H, c, s['rows']['agree'], sp['args']['agree'], None, 'Argument', votes=True, counting=counting) + add_form(H.up, 'argument', 'agree', key),
                        scored_table(H, c, s['rows']['disagree'], sp['args']['disagree'], None, 'Argument', votes=True, counting=counting) + add_form(H.up, 'argument', 'disagree', key)))
     if counting:
-        o.append(f'<p class="tot">Reasons for weigh {f2(weigh("agree"))} · reasons against weigh {f2(weigh("disagree"))}</p></section>')
+        fw = s['factor_weights']; wn = lambda v: f'{v:g}'
+        o.append(f'<p class="tot">Reasons for weigh {f2(weigh("agree"))} · reasons against weigh {f2(weigh("disagree"))}</p>')
+        o.append(f'<p class="tot" id="factor-weights">Weights for this kind of question ({esc(SR.debate(claim_kind(c, pid)[0])["name"].lower())}): Truth {wn(fw["validity"])} on its '
+                 f'argument-based part and {wn(fw["verification"])} on its test-based part · Linkage {wn(fw["linkage"])} · Importance {wn(fw["importance"])} · '
+                 f'Uniqueness {wn(fw["uniqueness"])}. A weight of 1 leaves a score as it stands, and every weight is 1 until one is tuned '
+                 f'(<a href="{H.up}method.html#tally">how a weight acts</a>).</p></section>')
     else:
         o.append(f'<p class="tot">Weight for {f2(s["pro"])} · weight against {f2(s["con"])} · net {sf(s["pro"] - s["con"])}</p></section>')
     dup = [r for r in c.sim.by_parent().get(pid, ()) if not r['uniq']]
@@ -1023,7 +1070,7 @@ def render_belief(c, pid):
     LF, LA, LRF, LRA, LBF, LBA = ledger_with_reasons(H, c, pid, s)
     if LF or LA:
       if counting:
-        o.append(H.section('Evidence Ledger', f'Weighs = {GUIDE.COUNT_RULE} x Strength. Starts at is where a finding begins before anyone argues with it.',
+        o.append(H.section('Evidence Ledger', f'Total score = {GUIDE.COUNT_RULE} x Strength. Starts at is where a finding begins before anyone argues with it.',
                            GUIDE.link('evidence')))
       else:
         o.append(H.section('Evidence Ledger', 'A finding scores as a reason does. Starts at is where a finding begins before anyone argues with it.',
@@ -1082,7 +1129,7 @@ def render_belief(c, pid):
     if sp.get('pred_true') or sp.get('pred_false'):
       diag = f'{pct(s["falsif"])} of predictions are dated and have a linkage reading of 0.50 or more' if s["falsif"] is not None else 'no predictions'
       if counting:
-        o.append(H.section('Testable Predictions', f'Weighs = {GUIDE.COUNT_RULE}. Truth is the prediction’s truth score.'
+        o.append(H.section('Testable Predictions', f'Total score = {GUIDE.COUNT_RULE}. Truth is the prediction’s truth score.'
                            + (' A recorded outcome counts first in the Score.' if k == 'belief' else ''),
                            GUIDE.link('predictions'), anchor='predictions'))
       else:
@@ -1687,7 +1734,7 @@ def render_special(c, pid):
         # on that row ask; the heading takes the same vote with the same counts rather than a second tally of it
         lx, ly = sp.get('x'), sp.get('y')
         rel = k == 'linkage' and is_page(lx) and is_page(ly) and (sp.get('typ') or '') != 'Interest'
-        vl = relevance_links(c, lx, ly, 'Is it relevant to that conclusion?', detail=True) if rel else vote_links(c, pid, detail=True)
+        vl = relevance_links(c, lx, ly, 'Linkage to that conclusion:', detail=True) if rel else vote_links(c, pid, detail=True)
         a, b = c.question(pid); o.append(f'<h1 class="q"><span>{esc(a)} </span><span>{esc(b)} {score_button(c, pid)} {vl}</span></h1>')
     fields = []
     for lab, key in (('Type', 'typ'), ('Direction', 'direction'), ('Listed as', 'rowkind'), ('Value', 'value')):
@@ -2375,8 +2422,8 @@ def vote_title(key, vote, on=None, text=None, on_text=None):
     page says what is being voted on before anything else does. contribute.js writes the same title."""
     up = vote == 'agree'
     if on:
-        return (f'{"👍 Relevant" if up else "👎 Not relevant"}: "{clip(text or key, 70)}" '
-                f'{"bears" if up else "does not bear"} on "{clip(on_text or on, 70)}"')
+        return (f'{"👍 Strong linkage" if up else "👎 Weak linkage"}: "{clip(text or key, 70)}" '
+                f'{"bears" if up else "bears little"} on "{clip(on_text or on, 70)}"')
     return f'{"👍 Agree" if up else "👎 Disagree"}: {clip(text or key, 120)}'
 
 
@@ -2423,7 +2470,7 @@ def vote_links(c, pid, words=('Agree', 'Disagree'), lead=None, detail=False,
     return ''.join(out)
 
 
-def relevance_links(c, x, y, lead='Relevant:', detail=False, here=None, who='it'):
+def relevance_links(c, x, y, lead='Linkage here:', detail=False, here=None, who='it'):
     """Thumbs up and down on whether the claim `x` is relevant to the page `y`: one vote per person on the pair,
     kept apart from votes on whether `x` is true. The same pair, with the same counts, is on every row that files
     `x` under `y`, on the heading of the linkage page that argues it and on the work's page when `x` is a work.
@@ -2434,7 +2481,9 @@ def relevance_links(c, x, y, lead='Relevant:', detail=False, here=None, who='it'
     kx, ky = c.key[x], c.key[y]; n = getattr(c, 'relevance', {}).get((kx, ky)) or {'agree': 0, 'disagree': 0}
     to = 'this page' if y == here else f'“{clip(strip_period(c.standalone(y)), 70)}”'
     out = ['<span class="votes rel">' + (f'<span class="vl">{esc(lead)}</span> ' if lead else '')]
-    for v, w, t in (('agree', 'yes', f'Yes, {who} is relevant to {to}'), ('disagree', 'no', f'No, {who} is not relevant to {to}')):
+    # a weak linkage is about this one question: the same argument may bear strongly on another belief
+    for v, w, t in (('agree', 'strong', f'Strong: {who} bears on {to}'),
+                    ('disagree', 'weak', f'Weak: {who} bears little on {to}. This is about that one question; on another belief its linkage is separate')):
         out.append(thumb(vote_url(kx, v, ky, c.standalone(x), c.standalone(y)), v, w, t, n[v]) + ' ')
     if detail and n['agree'] + n['disagree']:
         out.append(f'<a class="vn" href="{esc(votes_search(kx))}" rel="nofollow">who voted</a>')
@@ -5502,7 +5551,7 @@ def render_user(c, login, title):
             if on:
                 to = (f'<a href="../p/{c.href(c.tabs[on])}">“{esc(clip(strip_period(c.standalone(c.tabs[on])), 70))}”</a>'
                       if on in getattr(c, 'tabs', {}) else f'“{esc(on)}”')
-                what = f'{"relevant" if v.get("vote") == "agree" else "not relevant"} to {to}'
+                what = f'{"strong" if v.get("vote") == "agree" else "weak"} linkage to {to}'
             else: what = esc(v.get('vote', ''))
             o.append(f'<tr><td class="t">{claim}</td><td class="u">{what}</td><td class="u">{esc(v.get("date", ""))}</td></tr>')
         o.append('</tbody></table></section>')

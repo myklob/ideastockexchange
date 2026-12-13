@@ -18,7 +18,7 @@ from build_subpages import EQUIV_BANDS
 PAGE = 'reading.html'
 LINK_TEXT = 'How to read this'
 ROW_RULE = 'sign x (2 x Truth - 1) x Confidence x Linkage x Importance x Uniqueness'
-COUNT_RULE = '(Truth + Score) x Linkage x Importance x Uniqueness'
+COUNT_RULE = '(Truth + Argument score) x Linkage here x Importance here x Uniqueness'
 STAKE_RULE = 'Confidence x Linkage x Importance x Uniqueness x (1 - |2 x Truth - 1|)'
 MERGE = EQUIV_BANDS[0][0]
 
@@ -143,17 +143,22 @@ def sections(min_voters=3):
             f'{n(C["UNARG"])}, Linkage {n(C["DEFLINK"])}, Importance {n(C["DEFIMP"])}, Uniqueness {n(C["DEFUNIQ"])}). '
             'A linked number can be a starting value too: until something is argued on its page, it reads where that page '
             'starts.',
-            f'Weighs = {COUNT_RULE}, so any reason can be multiplied out and checked, and the Score on the heading adds up '
-            'what each side weighs. Score, beside Truth, is the reason&rsquo;s own Score, the number its own page leads with, '
+            f'Total score = {COUNT_RULE}, so any reason can be worked out and checked, and the Score on the heading adds up '
+            'the total scores on each side. Argument score, beside Truth, is the reason&rsquo;s own Score, the number its own page leads with, '
             'so a reason with much argued for it brings more and one argued below 0 counts against the side it was filed on. '
             'A reason counts from the moment it is posted, at the truth its own page gives it: argued '
             'false, it weighs next to nothing, and shown to repeat another reason, it adds only what is new. A claim listed '
             'twice on one side is counted once, where it weighs most, and the other listing says so. The truth score, which '
             'is what this page passes up, counts a reason only once something stands behind it, an argument on its page '
             'or a source its page names; a click on the Score shows both.',
-            'Under each reason that has a page of its own, True asks whether its claim is true and Relevant whether it '
+            'Linkage here and Importance here belong to this page alone: they say how far the reason bears on this belief and how '
+            'much it matters to it, and the same reason has separate ones on every other belief that lists it, so a low linkage '
+            'says only that it bears little on this question. Reasons on one side that say the same thing in different words share '
+            'one reason&rsquo;s worth: two count half each and three a third each, until a uniqueness page argues otherwise. The '
+            'line under the tables gives the weight of each factor for this kind of question; each is 1 until it is tuned. '
+            'Under each reason that has a page of its own, True asks whether its claim is true and Linkage here whether it '
             'bears on the claim it is filed under; where the reason also has an importance page, Matters here asks whether '
-            'it matters here. The Relevant thumbs say this page when the reason is filed '
+            'it matters here. The Linkage here thumbs say this page when the reason is filed '
             'here and name the claim when it is not: a finding can be filed under one of the reasons. Each is a vote, and '
             'no vote moves a score. The line under the tables gives what the reasons on each side weigh. A Wording overlap '
             'line names two claims filed on the same side, as reasons, findings or predictions, that read alike; it is a '
@@ -188,7 +193,7 @@ def sections(min_voters=3):
             'figure for its own numbers. A finding nobody has classified starts at 0.50. Starts at = 0.5 + 0.5 x ESIW x '
             f'(2 x ERP/100 - 1), with weight k x 2 x ERQ / (ERQ + 1), k = {n(C["K"])}.',
             'A finding weighs what a reason does times its Strength, 1 + ESIW x ERQ x ERP/100, which grows with the kind of '
-            'source, its replications and the share of them that agree, with no ceiling: Weighs = '
+            'source, its replications and the share of them that agree, with no ceiling: Total score = '
             f'{COUNT_RULE} x Strength. Point at a Strength figure for how it is made up. The line under the tables gives '
             'what the findings filed on this page weigh for and against; one filed under a reason counts on that '
             'reason&rsquo;s page.',
@@ -223,7 +228,7 @@ def sections(min_voters=3):
             'the Score beside it, which is the one its page leads with: 0.50 until somebody argues whether it will happen, and moving as they do. A '
             'recorded outcome is one more finding on the prediction&rsquo;s page and moves its Truth only slightly; on a '
             'belief page, what happened is counted first in the Score.',
-            f'A prediction weighs what a reason does, Weighs = {COUNT_RULE}: at a Truth of 0.50 with nothing filed under it, it weighs half what it '
+            f'A prediction weighs what a reason does, Total score = {COUNT_RULE}: at a Truth of 0.50 with nothing filed under it, it weighs half what it '
             'would argued up to 1, and next to nothing argued down to 0. The line under the tables gives what the predictions for and against '
             'weigh, and the share of predictions that are dated and have a linkage reading of 0.50 or more.',
             'Prediction with the most at stake, in What the numbers are made of, is the prediction with no outcome '

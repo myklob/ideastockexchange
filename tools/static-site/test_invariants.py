@@ -75,7 +75,7 @@ class TestARepeatedClaimCountsOnce(unittest.TestCase):
         self.assertAlmostEqual(sum(RS.counted_weight(r) for r in rows), s['tally']['weight_for'], places=12,
                                msg='the weights printed under the reasons do not add up to the Score')
         h = RS.render_belief(c, b)
-        self.assertEqual(len(re.findall(r'Weighs</span>\s*<b\b[^>]*>0\.00</b>', h)), 2, 'a repeat does not print 0')
+        self.assertEqual(len(re.findall(r'Total score</abbr></span>\s*<b\b[^>]*>0\.00</b>', h)), 2, 'a repeat does not print 0')
         self.assertEqual(h.count('counted once, where it weighs most'), 2, 'a repeat does not say why it weighs 0')
 
     def test_the_conformance_page_for_it_reads_the_strongest_row_only(self):

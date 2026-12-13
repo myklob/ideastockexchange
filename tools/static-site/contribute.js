@@ -131,8 +131,8 @@
   /* the title render_site.vote_title writes: the thumb clicked and the claim in words */
   function voteTitle(key, vote, on, text, onText) {
     var up = vote === 'agree';
-    if (on) return (up ? '\uD83D\uDC4D Relevant' : '\uD83D\uDC4E Not relevant') + ': "' + clip(text || key, 70) + '" ' +
-      (up ? 'bears' : 'does not bear') + ' on "' + clip(onText || on, 70) + '"';
+    if (on) return (up ? '\uD83D\uDC4D Strong linkage' : '\uD83D\uDC4E Weak linkage') + ': "' + clip(text || key, 70) + '" ' +
+      (up ? 'bears' : 'bears little') + ' on "' + clip(onText || on, 70) + '"';
     return (up ? '\uD83D\uDC4D Agree' : '\uD83D\uDC4E Disagree') + ': ' + clip(text || key, 120);
   }
 
