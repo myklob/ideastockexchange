@@ -39,6 +39,8 @@ jobs:
         # legal only from 3.12, and once kept render_site.py from starting on 3.11 while CI, on 3.12, stayed green.
         run: python3.11 -m compileall -q tools
       - run: pip install -r tools/static-site/requirements.txt
+      - name: Install xmllint so the XML schema test runs instead of skipping
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libxml2-utils
       - name: Check the workbook and the reviewable CSVs are in step
         run: python3 tools/static-site/sync_content.py --check
       - name: Refuse a circular argument
