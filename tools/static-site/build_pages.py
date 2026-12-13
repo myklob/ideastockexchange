@@ -382,7 +382,7 @@ class Page:
     def conflict(self):
         sp = self.spec
         self.title('Conflict Resolution Framework', 'Positions are what people say they want; interests are why. Each interest has its own page (validity, argued, never weighted by power; and what we would measure to see whether it is served) and a driver page (does it actually drive this side?). Interest score = Validity x Drives.', link=('Interests, not positions', WIKI['conflict']))
-        self.subtitle('Shared values, different rankings')
+        self.subtitle('Core Values Conflict')
         self.heads([('C', 'Value'), ('D', 'Supporter rank'), ('E', 'Opponent rank'), ('F', 'Gap'), ('G', 'Why the rankings differ')], merges=[('G', END)])
         rows = [self.nxt(30) for _ in range(4)]; self.rows['values'] = rows
         vals = sp.get('values', [])

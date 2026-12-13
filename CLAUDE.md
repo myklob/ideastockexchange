@@ -384,12 +384,14 @@ CI runs the whole suite before it will publish anything.
 
 The same beliefs are published five ways, each a list page for one question, joined by one line of links at the top
 of each: `all.html` (scores), `costs.html`, `invest.html`, `bets.html`, and `resolve.html` with its
-three parts `motives.html` (interests), `gain.html` (mutual gain) and `factors.html`. A belief page carries one line
-of the same five words, each a jump to that part of the page. **A line of links is links and nothing else** (the
+three parts `motives.html` (interests), `gain.html` (mutual gain) and `factors.html`, each headed by the word its links
+use (`test_render.py::TestNothingIsSaidTwiceAtTheTopOfAPage`). **A line of links is links and nothing else** (the
 owner's direction, December 2026: "people don't care about the ways, just have boring simple links"): no label in
 front of it, never the same words twice on one page, and no reader-facing text calls the lists "ways"
-(`test_views.py::test_a_line_of_links_is_links_and_nothing_else`). A belief page once carried the line twice, for
-the page and for every belief, under "This belief, five ways". **A view prints only what the
+(`test_views.py::test_a_line_of_links_is_links_and_nothing_else`). A belief page's line goes to the parts of that page,
+not to the views, in the owner's words from his template of 2026-03-30 (`BELIEF_PARTS`: Arguments, Evidence, Criteria,
+Assumptions, Cost-Benefit, Interests, Values, Resolution, Definitions), in page order and only for parts the page has.
+It once named the five views twice, for the page and for every belief, under "This belief, five ways". **A view prints only what the
 belief page prints.** `views.py` regroups factors the scorer already computed and adds no rule: logical validity and
 verification are the two parts the scorer averages into a page's truth, read from it with their weights; a belief's importance
 is the importance-page rule on the interests it lists; linkage and importance belong to a use of a claim, not to the
@@ -409,6 +411,15 @@ beside the thumbs, "Votes never move a score." (`VOTE_SHORT`). Under a belief's 
 label (see The views below). Two sessions answered the owner's objection to "This belief, five ways" at once: one
 relabelled the two lines This belief and All beliefs, the other dropped the second line and both labels; the merge kept
 the second, because the owner named the repetition itself ("duplicating the same thing twice") and asked for plain links.
+**Nothing is said twice at the top of a page, and nothing is printed on every page alike** (the owner, the same day:
+"Fix all these types of problems"). The trail stops at the page above, because the page is the heading under it; the
+line under the heading names neither the topic nor the page a claim is used on, which are the trail's last links, nor a
+work's kind, which is the label over its title; the box under a belief's heading holds only the hook, question and ask
+typed for it (`invitation()`), no fixed promise or "If you disagree, this page has a column for you."; the home page is
+headed by the site's name, not a slogan; and a heading the owner's template names keeps his words (Cost-Benefit
+Analysis, Core Values Conflict, Short vs. Long-Term). "Interests, Not Positions" stays: it is his phrase, from his wiki
+page "Focusing on Interests, Not Positions". `test_render.py::TestNothingIsSaidTwiceAtTheTopOfAPage` holds the top of
+every page to it.
 On a topic page each section's caption
 follows its table, then the link to the longer account: a topic section is a heading and not a `<section>`, so
 `blurbs_below` cannot move it, and `explains()` in `render_topic` holds it until the next section opens. Only the topic's

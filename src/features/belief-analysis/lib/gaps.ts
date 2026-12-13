@@ -74,11 +74,3 @@ export function pageGaps(
   }
   return out.slice(0, 3)
 }
-
-/** The one slot the invitation names: a typed ask if the author wrote one, else the first derived gap. */
-export function invitationAsk(typed: string | null | undefined, gaps: PageGap[]): string {
-  const t = (typed ?? '').trim()
-  if (t) return t
-  if (gaps.length) return `${gaps[0].gap}.`
-  return 'Any reason, finding or yardstick this page does not have yet.'
-}

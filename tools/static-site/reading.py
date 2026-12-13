@@ -115,18 +115,20 @@ def sections(min_voters=3):
             f'{WORDS[min_voters] if min_voters < len(WORDS) else min_voters} people have voted, the heading line also gives '
             'the share that agrees beside the truth score, with the gap between them: a wide gap says where people need '
             'more time with the argument.',
-            'The line under the heading files the page: its topic, the topic&rsquo;s Dewey class where one is typed, and '
-            'the <a href="types.html">kind of claim</a> it makes, which sets the questions the page has to answer and the '
+            'The trail above the heading runs from Home through the topics to the page this one is used on, and stops '
+            'there: the page itself is the heading. The line under the heading files the page: the topic&rsquo;s Dewey '
+            'class where one is typed, and the <a href="types.html">kind of claim</a> it makes, which sets the questions '
+            'the page has to answer and the '
             'kind of debate its Score is counted for. The kind is the Type an author typed where the claim is listed as a '
             'component of another, where there is one, and otherwise read from how the claim is used and worded; it is '
             'never scored. A position on the topic axis is typed by the author to place the claim on the topic '
             'page&rsquo;s scale of -100 to +100; it is a label that places the claim on the topic page, and no score reads '
-            'it. Used on names the page that lists this claim.',
-            'On a belief page, the line of links under that jumps to the parts of the page: its scores, its costs and '
-            'benefits, a share in it, its bets, the conflict behind it.',
-            'The box under the heading is the invitation: the itch the page is about and the one question it takes apart, '
-            'where an author has typed them, and one specific slot a reader who disagrees could fill in five minutes. It '
-            'explains nothing about the topic, on purpose; the reasons do that.',
+            'it. Every page that lists this claim is under Where This Page Is Used.',
+            'On a belief page, the line of links under that jumps to the parts of the page (Arguments, Evidence, Criteria, '
+            'Assumptions, Cost-Benefit, Interests, Values, Resolution, Definitions), and only to the parts it has.',
+            'The box under the heading holds what an author typed for the page: the itch it is about, the one question it '
+            'takes apart, and one specific slot a reader could fill in five minutes. A page with none of them typed has no '
+            'box. It explains nothing about the topic, on purpose; the reasons do that.',
         ], ('counting every reason', 'method.html#tally')),
         ('reasons', 'Argument Trees', [
             'Reasons to agree sit on the left and reasons to disagree on the right (one above the other on a narrow '
@@ -251,7 +253,7 @@ def sections(min_voters=3):
             'component marked Yes.',
             'Required to accept and Required to reject list the assumptions each side needs, each with its truth beside it.',
         ], ('the load-bearing cap', 'method.html#starts')),
-        ('costs', 'What Acting On This Would Cost and Gain', [
+        ('costs', 'Cost-Benefit Analysis', [
             'Not the cost of the belief being true, but of doing what it implies: who gains, who pays, in what units, and '
             'how likely. Every cost and benefit is a claim with its own page, so Likelihood is that page&rsquo;s truth '
             'score, and Expected value is the estimate times Likelihood. The estimate and its range are typed by the author, '
@@ -261,7 +263,7 @@ def sections(min_voters=3):
             'units</a>). Counts always add; expected values are added only when they share a unit, so a category priced in '
             'two units gives no total. Net by unit adds up the costs and benefits within each unit, and Who gains, who '
             'pays adds them by the interest each names, saying mixed units where an interest&rsquo;s are counted in more '
-            'than one. Short-term against long-term lists the effects expected '
+            'than one. Short vs. Long-Term lists the effects expected '
             'within two years and from five years on, each a claim with its own truth.',
         ], ('costs and benefits', 'method.html#cba')),
         ('interests', 'Interests, Not Positions', [
@@ -276,7 +278,7 @@ def sections(min_voters=3):
             'A motive that is real and illegitimate stays in the table with its low validity: it is scored, not deleted, '
             'and the same suspicion applies to both sides. The interests argued below 0.50 are named under each table as '
             'pretextual or low validity, and kept.',
-            'Shared values, different rankings: both sides hold the same values and rank them differently. The two rank '
+            'Core Values Conflict: both sides hold the same values and rank them differently. The two rank '
             'columns are typed by the author, and the gap between them is the only typed input to the kind of dispute named '
             'after the tables.',
             'The primary conflict pair is computed: the interest with the highest Validity x Drives on each side, and the '
