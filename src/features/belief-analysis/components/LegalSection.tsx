@@ -53,9 +53,9 @@ export default function LegalSection({ legal }: LegalSectionProps) {
         <table className="w-full border-collapse border border-gray-300 text-sm">
           <thead>
             <tr className="bg-gray-100">
-              <th className={`${TH} w-[42%]`}>Laws and Frameworks Supporting</th>
+              <th className={`${TH} w-[42%]`}>Supporting Laws</th>
               <th className={`${TH} text-center w-[8%]`}>Score</th>
-              <th className={`${TH} w-[42%]`}>Laws and Constraints Complicating</th>
+              <th className={`${TH} w-[42%]`}>Contradicting Laws</th>
               <th className={`${TH} text-center w-[8%]`}>Score</th>
             </tr>
           </thead>

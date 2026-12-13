@@ -95,12 +95,12 @@ export default function BeliefMappingSection({ upstreamMappings, downstreamMappi
         href="/beliefs"
       />
 
-      <h3 className="text-base font-bold text-[var(--foreground)] mb-3">Most General (Upstream)</h3>
+      <h3 className="text-base font-bold text-[var(--foreground)] mb-3">Upstream (More General)</h3>
       <div className="mb-6">
         <MappingTable mappings={upstreamMappings} label="upstream" />
       </div>
 
-      <h3 className="text-base font-bold text-[var(--foreground)] mb-3">More Specific (Downstream)</h3>
+      <h3 className="text-base font-bold text-[var(--foreground)] mb-3">Downstream (More Specific)</h3>
       <MappingTable mappings={downstreamMappings} label="downstream" />
     </section>
   )

@@ -15,7 +15,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 > **Builder notes**
 >
 > ===== ISE EMPIRICAL CLAIM TEMPLATE (2026-12-06, generated) =====
-> The template for a empirical claim. What it says: Something is, or was, the case: an event happened, a quantity has a size, a trend ran one way, a person said certain words.
+> The template for an empirical claim. What it says: Something is, or was, the case: an event happened, a quantity has a size, a trend ran one way, a person said certain words.
 > The questions below are the ways a claim of this kind can fail. Each is answered by a claim of a
 > known kind, filed in a known place, and that claim follows its own kind's template, so the chain
 > of templates ends where every chain of argument on this site has to end: in what was observed,
@@ -48,9 +48,9 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   Contribute
 >   Version line
 
-AUTHORING RULES (hidden text; leave in place, readers never see this). This page is a empirical claim. 1. Write the heading as one complete proposition in the form shown, naming what it is about, so it can stand alone as a row on any page. 2. Answer each question with a row whose own page argues it; the row's kind is in the Its kind column and its page follows that kind's template. 3. File a cost, a right or a ranking where the template says, never as a reason the claim is false: a true cost is not evidence that a cause does not work. 4. Leave a question with no row in the open list, with one sentence saying what a first row would have to claim. 5. No em dashes, no empty links, no score typed by hand.
+AUTHORING RULES (hidden text; leave in place, readers never see this). This page is an empirical claim. 1. Write the heading as one complete proposition in the form shown, naming what it is about, so it can stand alone as a row on any page. 2. Answer each question with a row whose own page argues it; the row's kind is in the Its kind column and its page follows that kind's template. 3. File a cost, a right or a ranking where the template says, never as a reason the claim is false: a true cost is not evidence that a cause does not work. 4. Leave a question with no row in the open list, with one sentence saying what a first row would have to claim. 5. No em dashes, no empty links, no score typed by hand.
 
-*[Home](https://myklob.github.io/ideastockexchange/beliefs/index.html) › [What each kind of claim has to show](https://myklob.github.io/ideastockexchange/beliefs/types.html) › Empirical: [the claim]***
+*[Home](https://myklob.github.io/ideastockexchange/beliefs/index.html) › [What each kind of claim has to show](https://myklob.github.io/ideastockexchange/beliefs/types.html)*
 
 # [Something that can be observed] is (or was) [so]
 
@@ -107,4 +107,4 @@ The questions above are answered by claims of these kinds: [Definitional](https:
 
 Answer an open question with a row on either side, using the post the last column names. If a row on a page answers a question this kind does not ask, argue on that row's linkage page that it does not bear on the claim, and file it again where the template says it belongs; nothing is deleted. If a question is missing from this template, propose it in the [repository](https://github.com/myklob/ideastockexchange/issues/new) with a page where it would have caught a mistake.
 
-ISE Empirical Claim template (2026-12-06), generated from claim_types.py · [Every kind of claim](https://myklob.github.io/ideastockexchange/beliefs/types.html) · ~Myclob
+ISE Empirical Claim template (2026-12-06), generated from claim_types.py · ~Myclob

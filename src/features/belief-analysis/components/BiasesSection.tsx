@@ -41,8 +41,8 @@ function BiasPairRow({ s, o }: { s: BiasItem | null; o: BiasItem | null }) {
 
 export default function BiasesSection({
   biases,
-  leftHeader = 'Biases Affecting Supporters',
-  rightHeader = 'Biases Affecting Opponents',
+  leftHeader = 'Affecting Supporters',
+  rightHeader = 'Affecting Opponents',
 }: BiasesSectionProps) {
   const supporters = rankByScore(biases.filter(b => b.side === 'supporter'), b => b.score, Infinity).top
   const opponents = rankByScore(biases.filter(b => b.side === 'opponent'), b => b.score, Infinity).top

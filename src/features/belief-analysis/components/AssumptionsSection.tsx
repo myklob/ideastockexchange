@@ -76,7 +76,7 @@ export default function AssumptionsSection({
       <div>
         <SectionHeading
           emoji="&#x1F4A1;"
-          title="Logical Anatomy and Foundational Assumptions"
+          title="Logical Anatomy"
           href="/algorithms/assumptions"
         />
         <p className="text-sm text-[var(--muted-foreground)] mb-2">
@@ -118,7 +118,7 @@ export default function AssumptionsSection({
       </div>
 
       <div>
-        <h3 className="text-base font-semibold mb-2">Assumptions by Side</h3>
+        <h3 className="text-base font-semibold mb-2">Foundational Assumptions</h3>
         <div className="overflow-x-auto">
           <table className="w-full border-collapse border border-gray-300 text-sm">
             <thead>

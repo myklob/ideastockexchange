@@ -34,11 +34,15 @@ The readout sits at the back for the same reason the definitions do. The single 
 
 Do NOT write a "Background," "Summary," "Context," or "Overview" section explaining what the topic is.
 
-The one thing allowed under the heading is the **invitation block** (a boxed hook, question, promise and
-ask, see the Canonical Section Order). It is not a summary: the hook names an itch the reader already
-feels in one or two concrete sentences, the question states what the page dissects, the promise says why
-this is not a feed, and the ask names one slot a newcomer can fill. It explains nothing about the topic
-and it invites the reader who disagrees; a block that starts explaining is a summary and fails this rule.
+The one thing allowed under the heading is the **invitation block** (the hook, question and ask typed
+for the page, see the Canonical Section Order). It is not a summary: the hook names an itch the reader
+already feels in one or two concrete sentences, the question states what the page dissects, and the ask
+names one slot a newcomer can fill. It explains nothing about the topic; a block that starts explaining is
+a summary and fails this rule. It holds nothing printed on every page alike: a fixed promise ("One belief,
+both sides, ranked by how well the arguments hold up...") and a fixed line to the reader who disagrees
+("If you disagree, this page has a column for you.") once sat in it on every page, and the owner, shown
+the page top, said "I don't know why you have all these stupid things. I never said any of it."
+(December 2026). A page with nothing typed for it has no block.
 
 **Why:** ISE does not compete with Wikipedia for topic explanation. People have a billion places to go for "what is public banking." ISE's only value proposition is the ReasonRank decomposition: chopping arguments into atomic scored parts. A background paragraph at the top dilutes that value proposition and makes ISE look like a worse Wikipedia.
 
@@ -46,8 +50,9 @@ and it invites the reader who disagrees; a block that starts explaining is a sum
 
 - No prose intro before the Argument Trees section.
 - No callout boxes with historical context or framing.
-- No "Sections:" jump list or table of contents under the heading. It is one more thing between the reader and the arguments, and Rule 5 already rules out the anchor links it would need on PBworks (decided 2026-12-05).
-- Belief statement (its single Score on the heading line) → invitation block → Topic metadata → Argument Trees. Nothing else before the decomposition: the Score on the heading line is the only number above the arguments, and the readout of what the numbers are made of comes after What This Page Needs Right Now.
+- No "Sections:" jump list on a PBworks page: Rule 5 rules out the anchor links it needs there (decided 2026-12-05). The built site, where anchors work, puts one line of plain links under the metadata, to the parts of the page in the owner's own words from his template of 2026-03-30 (Arguments · Evidence · Criteria · Assumptions · Cost-Benefit · Interests · Values · Resolution · Definitions), in page order and only for the parts the page has, with no label in front (the owner's direction, December 2026: "people don't care about the ways, just have boring simple links"). It once named the five lists of every belief (Scores, Costs and benefits, Investing, Betting, Conflict resolution), under a label, beside a second line of the same five words.
+- Nothing is said twice at the top. The breadcrumb runs to the page above and stops: the belief is the heading right under it, so the trail does not end in "Belief: [statement]". The metadata line does not repeat the topic or the page the belief is listed on, which are the breadcrumb's last links (the owner, December 2026: "You are duplicating the same thing twice"). On a claim page whose wording differs where it is listed, one line, `As listed: "..."`, quotes that wording with no link, because the breadcrumb already names the page.
+- Breadcrumb → belief statement (its single Score on the heading line) → invitation block, directly under the heading → metadata → on the built site, the line of links → Argument Trees. Nothing else before the decomposition: the Score on the heading line is the only number above the arguments, and the readout of what the numbers are made of comes after What This Page Needs Right Now.
 - If the user explicitly asks for a summary, ask them to clarify why. The answer is almost always "move straight to the arguments."
 
 ---
@@ -181,7 +186,7 @@ ReasonRank performance of that row's own pro/con sub-debate. Tables sort by thei
 rank key, descending, highest-scoring content first, and the software shows each
 table's top five rows and collapses the rest until expanded. The rank key is the
 rightmost score column: **Impact** for arguments and evidence, **Expected Value**
-for costs and benefits, **Gap** for shared values, **Equiv** for similar beliefs, and
+for costs and benefits, **Gap** for Core Values Conflict, **Equiv** for similar beliefs, and
 **Score** everywhere else. Rows enter and rank only by how their sub-arguments
 perform, never by editorial placement.
 
@@ -254,7 +259,14 @@ anything, a row's position always traces to its score.
   thousands of pages; they were moved to the guide, not deleted.
   `test_render.py::TestTheGuideCarriesTheExplanations` holds each section's caption
   paragraph to 30 words and checks that every heading links a part of the guide that
-  exists. The wiki template and the React page still print their longer captions.
+  exists. The other kinds of page on the built site follow the same rule (December 2026): a
+  linkage, importance, interest, uniqueness, equivalence or driver page, and a work's page,
+  keep one caption line under each section, and the argued section of each of the six, like
+  every section of a work's page from Beliefs This Work Carries to Hidden Assumptions and Bias
+  Risks, links its own part of the guide, after the belief page's parts
+  (`reading.html#linkage-page` and its five twins, and `#work-page`, with one sub-part for
+  each of those sections). The wiki template and the React page still print their longer
+  captions.
 - **Underscored [Bracketed_Tokens]** in the wiki template are machine-replaceable
   substitution slots: keep the underscores so a script can find them, but keep
   every word readable.
@@ -312,7 +324,7 @@ heading line's single Score is the only number above the arguments. The October
 2026 update brings the template and these rules to the shapes the published static site
 builds: Objective Criteria with four typed labels, predictions split by which way they
 follow, a Range column and Net by Category (since November 2026 Totals for Each
-Category and Net by Unit) and Who Gains, Who Pays under the cost-benefit tables, a Gap column on shared values, interest tables of Validity x Drives,
+Category and Net by Unit) and Who Gains, Who Pays under the cost-benefit tables, a Gap column on Core Values Conflict, interest tables of Validity x Drives,
 a computed Primary Conflict Pair line, Dispute Types with a Linkage row and the computed
 kind marked, media rows that are shown and not counted, and the built-site sections
 (Ways of Saying the Same Thing, Structural Checks, Scoring Engine, Cite This Page). The
@@ -320,8 +332,9 @@ React page (`/beliefs/[slug]`) still renders the earlier shapes of sections 3, 4
 7g and 8 and has not yet been migrated. The source of truth is
 `templates/belief-analysis-template.html`.
 
-Breadcrumb (`Home › Topics › Category › This Belief`), then the header: Belief
-statement, with the page's single Score on the heading line (the only number
+Breadcrumb (`Home › Topics › Category › Subcategory`, then the page this belief is listed on when it is
+a row on another page, stopping at the page above and never naming the page itself, Rule 2), then the
+header: Belief statement, with the page's single Score on the heading line (the only number
 above the arguments; blank until computed). It is named in one word, Score, and a click
 on it opens the rule that scores this kind of debate, worked through with the page's own
 numbers: a belief or claim counts every reason, finding and prediction from the moment it
@@ -329,27 +342,31 @@ is posted; a linkage, uniqueness or interest page counts a reason once it is arg
 importance page takes the most valid need at stake. The
 truth score, what the page passes up to the pages that use it, is printed in that panel
 and in the readout, never as a second number on the heading line (the owner's direction,
-December 2026) → metadata line (Topic > Subcategory /
-Dewey N, the topic's Dewey Decimal class, only when the topic's `dewey` column is typed and
-never a placeholder / Kind of claim, which sets the questions the page has to answer (built
-site: linked to `types.html` with how it was read; never scored) / Position on the topic axis
-(typed, not scored) / Used on: the page this belief is a row on; the Net Belief Score lives in
-What the numbers are made of, not here).
+December 2026) → the invitation block (0a, below), directly under the heading → metadata line
+(Dewey N, the topic's Dewey Decimal class, only when the topic's
+`dewey` column is typed and never a placeholder / Kind of claim, which sets the questions the page
+has to answer (built site: linked to `types.html` with how it was read; never scored) / Position on
+the topic axis (typed, not scored); on the built site also the draft mark with what a draft still
+needs, who proposed the belief, and the clause that votes never move a score (14b); the topic and the
+page this belief is a row on are the breadcrumb's and are not repeated here; the Net Belief Score
+lives in What the numbers are made of, not here) → on a claim page whose wording differs where it is
+listed, one line, `As listed: "..."`, with no link, because the breadcrumb's last link already names
+that page → on the built site, the line of links to the page's parts (Rule 2) → Argument Trees.
 No summary or background (Rule 2).
 When an open prediction-market contract exists on this belief's score, a one-line
 **market pointer** follows the header (an affordance, not a summary): it links the
 contract on `/markets` and restates the firewall: prices predict the engine, never
 feed it. Renders nothing when no open contract exists.
 
-0a. **Invitation block**: boxed, directly under the H1: `[HOOK]` (one or two sentences naming an
-   itch the reader already feels; concrete, no throat-clearing), `[QUESTION]` (one sentence ending in a
-   question mark, stating exactly what the page dissects; answerable, not rhetorical), `[PROMISE]` (why this
-   is not a feed: one belief, both sides, ranked by how well arguments hold up rather than how often they
-   are repeated, permanent, open to revision), and the ask: **"If you disagree, this page has a column for
-   you."** followed by one specific slot a newcomer can fill in five minutes (an empty con row, a missing
-   counterexample, an unproposed criterion). Never "what do you think?" It passes the reciprocity test: it
-   names a behavior, never a tribe, so it reads the same to either side. The software derives the slot
-   from "What This Page Needs Right Now" when the author has not typed one.
+0a. **Invitation block**: boxed, directly under the H1, holding only what is typed for the page:
+   `[HOOK]` (one or two sentences naming an itch the reader already feels; concrete, no
+   throat-clearing), `[QUESTION]` (one sentence ending in a question mark, stating exactly what the page
+   dissects; answerable, not rhetorical), and `[ASK]` (one specific slot a newcomer can fill in five
+   minutes: an empty con row, a missing counterexample, an unproposed criterion). Never "what do you
+   think?" It passes the reciprocity test: it names a behavior, never a tribe, so it reads the same to
+   either side. A part nobody typed is left out, and a page with none of them has no block. No fixed
+   sentence goes in it, and the slot is not worked out from "What This Page Needs Right Now", which
+   names the page's gaps itself (Rule 2).
 1. **Argument Trees**: one two-sided scored table (Reasons to Agree / Reasons to
    Disagree), each side with `Argument / Score / Confidence / Linkage / Importance /
    Uniqueness / Impact` (spelled out, no abbreviated headers). The caption prints the
@@ -486,28 +503,43 @@ feed it. Renders nothing when no open contract exists.
    At Stake = Confidence x Linkage x Importance x Uniqueness x (1 - |2 x Truth - 1|), what a
    pending prediction would add once settled; the footnote says so, and says the share of
    predictions that are dated with a linkage reading of 0.50 or more.
-5. **Logical Anatomy & Foundational Assumptions**: the belief's logical form
+5. **Logical Anatomy** (the heading on the built site, in the template and on the React page; it
+   was "Logical Anatomy & Foundational Assumptions" until December 2026, when Foundational
+   Assumptions became the sub-heading below): the belief's logical form
    (ANDs/ORs), the Component Claims table (`Component Claim / Type / Stated? /
    Load Bearing (typed) / Truth / What it silently assumes`), whose heading marks the
    load-bearing flag as typed, not argued, and whose footnote says the product of
-   load-bearing truths is read by nothing; then Assumptions by Side
-   (`Required to Accept / Score / Required to Reject / Score`)
-6. **Cost-Benefit Analysis** (the built site's heading is **What Acting On This Would Cost and
-   Gain**, chosen in a later plain-words pass and kept, decided 2026-12-05): Benefits table and Costs
-   and Risks table, each
+   load-bearing truths is read by nothing; then **Foundational Assumptions**, the owner's
+   heading, two-sided: `Required to Accept This Belief / Score / Required to Reject This
+   Belief / Score`, his words for the two sides, each claim with its Score (the built site's
+   narrow Its truth column). On the built site
+   Foundational Assumptions is a sub-heading carrying `id="assumptions"`, which the Assumptions
+   link in the line of links opens; until December 2026 the two sides sat there with no heading,
+   as "Required to accept the belief" and "Required to reject the belief"
+6. **Cost-Benefit Analysis** (the built site's heading too, as in the owner's template, December
+   2026; a plain-words pass had named it "What Acting On This Would Cost and Gain"): a **Potential
+   Benefits** table and a **Potential Costs** table, the owner's words on the built site and in the
+   template (the built site had said "Benefits" and "Costs and risks"), each
    `Claim (links to its own page; who gains or pays under it) / Category (Units) /
    Magnitude / Range / Likelihood / Expected Value`, ranked by Expected Value with
    subtotals only within a category. Magnitude and Range are typed; Likelihood is the
    claim page's truth; a row with no range is marked. The published static site puts
-   Benefits on the left and Costs and Risks on the right, prints the units and category
+   Potential Benefits on the left and Potential Costs on the right, prints the units and category
    under the claim, and prints the figures as a line under it rather than as columns:
    `Estimate` (the magnitude), `Range` (or "none stated") and `Likelihood`, with `Expected
    value` at its end. On the built site **Totals for each category** (`Category /
    Benefits / Costs / Benefits, expected value / Costs, expected value / Net`), **Net by
-   unit** (`Units / Benefits, expected value / Costs, expected value / Net`) and **Who
-   gains, who pays (by interest)** (`Interest / Benefits, expected value / Costs, expected
-   value / Net`) follow, all computed. Then **Short vs. Long-Term Impacts** (`Short-Term /
-   Score / Long-Term / Score`)
+   unit** (`Units / Benefits, expected value / Costs, expected value / Net`, one row for each
+   unit something is priced in) and **Who gains, who pays (by interest)** (`Interest / Benefits,
+   expected value / Costs, expected value / Net`, shown only when it has rows: an interest the
+   page lists that gains or pays something priced) follow, all computed. The readout, What the
+   numbers are made of, carries a Net expected value line only when something is priced. Then
+   **Short vs. Long-Term** (`Short-Term (0-2 years) / Score / Long-Term (5+ years) /
+   Score`; the owner's own words, which the template had lengthened to "Short vs. Long-Term
+   Impacts" and a plain-words pass on the built site had made "Short-term against long-term", and
+   its sides are his "Short-Term
+   (0-2 years)" and "Long-Term (5+ years)", where the built site had said "Short-term (0 to 2
+   years)" and "Long-term (5 years and beyond)")
 7. **Conflict Resolution Framework** (the built site's heading is **Interests, Not Positions**,
    chosen in a later plain-words pass and kept, decided 2026-12-05). The order stands: values and
    interests come after the assumptions and the costs and benefits, as the template and the page
@@ -515,46 +547,69 @@ feed it. Renders nothing when no open contract exists.
    from the scored rows below (never hand-authored): interests both sides actually
    share (cross-side similarity, both clearing the Resolution Floor), the primary
    conflict pair (highest validity-weighted linkage-accuracy unshared interest per
-   side), genuine value conflicts (shared values ranked far apart), and compromise
+   side), genuine value conflicts (values both sides hold, ranked far apart), and compromise
    candidates (cost/benefit items where a likelihood shift ≤ 15 points flips their
-   category's net: the winnable disagreements).
-   - 7a. Shared Values, Different Rankings (`Value / Supporters Rank / Opponents Rank /
+   category's net: the winnable disagreements). On the built site its sub-headings are, in
+   this order and in the owner's words (December 2026): Core Values Conflict (7a), Interests
+   and Motivations (7b and 7c side by side, sides Supporters and Opponents), Shared and
+   Conflicting Interests (7d), Advertised vs. Actual Motivations (7f), Dispute types (7g), and
+   then **Resolution**, the heading the owner's template of 2026-03-30 gives compromise,
+   obstacles and biases together, carrying `id="resolution"` (the target of the Resolution
+   link in the line of links) and shown only when one of its three parts has a row: Best
+   Compromise Solutions (7e), Primary Obstacles to Resolution (7h) and Biases (7i), each under
+   its own heading below it. Until then the built site called them "Interests of each side",
+   "Shared interests", "Best compromise", "Advertised versus actual motivations", "Obstacles
+   to resolution" and "Cognitive biases", with no Resolution heading.
+   - 7a. Core Values Conflict, the owner's heading for it (`Value / Supporters Rank / Opponents Rank /
      Gap / Why Rankings Differ`, then a "What would shift these rankings?" row). The two
      ranks are typed by the author and say so; Gap is the only typed input to the
      computed kind of dispute (7g). Both sides rank the same values; the older export's
      "supporting values versus opposing values" split is not used, and what a side says
      it values against what drives it is the Advertised vs. Actual sub-table, 7f
-     (decided 2026-12-05).
-   - 7b. Likely Interests of Supporters (`Interest / Validity / Drives / Score / Value`,
-     plus a Pretextual/Low-validity row). Each interest is a need with a subject ("renters
+     (decided 2026-12-05). The sub-heading was "Shared values, different rankings" until December
+     2026, when the owner's own words came back.
+   - 7b. Interests and Motivations, the Supporters side (the owner's heading over both sides; the
+     template's two headings were "Likely Interests of Supporters" and "Likely Interests of
+     Opponents" until December 2026) (`Interest / Validity / Drives / Score / Value`,
+     and under the table a "Pretextual or low validity" line naming the interests argued below
+     0.50, only when the side has one; a side with none has no such line, where the built
+     site once printed "none yet"). Each interest is a need with a subject ("renters
      need housing they can afford"), with what it is measured by and its Prevalence under
      it. Validity is argued on the interest's own page by the mirror test; Drives is the
      driver page, whether this need is really why the side holds its position (Linkage
      Accuracy in the interest scoring methodology); Score = Validity x Drives. Prevalence
      is typed by a person, not computed, so it carries its source in a parenthetical, and
      a typed number without a source stays blank (Rule 6). The published static site puts
-     the supporters' interests on the left and the opponents' on the right, each side
+     the supporters' interests on the left and the opponents' on the right, under the one
+     sub-heading Interests and Motivations with the sides Supporters and Opponents, each side
      strongest first by Validity x Drives, prints the value under the interest as "Value it
      serves", and prints `Validity` and `Drives` as a line under it, with `Weighs` (their
      product) at its end: not Score, because a page's one Score is the number on its heading.
-   - 7c. Likely Interests of Opponents (same columns, symmetric)
-   - 7d. Shared and Conflicting Interests: Shared Interests table (`Shared Interest /
-     Validity / Compromise direction / Score`) + the **Primary Conflict Pair** line,
-     computed, never typed: the interest with the highest Validity x Drives on each side,
-     each with its two factors, and the share of the paired weight on the supporting side
-   - 7e. Best Compromise Solutions (`Shared Premise / Proposed Synthesis / Why This Is
-     Difficult / Score (interests satisfied)`)
+   - 7c. Interests and Motivations, the Opponents side (same columns, symmetric)
+   - 7d. Shared and Conflicting Interests (the built site's sub-heading too): Shared Interests
+     table (`Shared Interest / Validity / Compromise direction / Score`) + the **Primary
+     Conflict Pair** line, computed, never typed: the interest with the highest Validity x
+     Drives on each side, each with its two factors, and the share of the paired weight on
+     the supporting side
    - 7f. Advertised vs. Actual Motivations (rows: Advertised reason / Actual driver /
      Evidence for divergence / Divergence Score, columns Supporters / Opponents)
    - 7g. Dispute Types (`Dispute Type / The Specific Disagreement / Evidence That Would
      Move Both Sides`; rows Factual dispute, Definitional dispute, Values conflict, Linkage
-     dispute), the kind computed from the page's own tables marked "leading here", with a
-     footnote giving the computed kind and linking how it is worked out (evidence
-     two-sidedness, linkage leaning against relevance, value-ranking gap, a 0.1 margin;
-     otherwise a mixed dispute). A definitional dispute is not computed.
-   - 7h. Primary Obstacles to Resolution (`Obstacles for Supporters / Score /
-     Obstacles for Opponents / Score`)
-   - 7i. Biases (`Affecting Supporters / Score / Affecting Opponents / Score`)
+     dispute), the kind computed from the page's own tables (evidence two-sidedness,
+     linkage leaning against relevance, value-ranking gap, a 0.1 margin; otherwise a mixed
+     dispute) marked "leading here". When the table marks a kind, the footnote reads only
+     "The kind marked leading here is computed from the tables above. A definitional dispute
+     is not computed." Otherwise it names the computed kind, or says that none leads yet
+     because nothing listed carries weight, and for a mixed dispute that no one kind leads
+     the others by 0.1, so none is marked. The link to how the kind is worked out
+     (`method.html#dispute`) is on the readout's Kind of dispute entry, not in the footnote.
+     The built site's sub-heading is Dispute types.
+   - Resolution (the owner's heading over the next three; `id="resolution"` on the built site):
+     - 7e. Best Compromise Solutions (`Shared Premise / Proposed Synthesis / Why This Is
+       Difficult / Score (interests satisfied)`)
+     - 7h. Primary Obstacles to Resolution (`For Supporters / Score / For Opponents / Score`;
+       the heading already says obstacles, so the sides do not repeat it)
+     - 7i. Biases (`Affecting Supporters / Score / Affecting Opponents / Score`)
 8. **Media Resources** (two-sided: `Work (Author, Year) / Type / Bears / Quality / Influence /
    Importance / Score`, Score = (2 x Quality - 1) x Bears x Influence x Importance). The rows
    are **shown, not counted**: the belief score is arguments, evidence and predictions only,
@@ -563,9 +618,14 @@ feed it. Renders nothing when no open contract exists.
    `Quality`, `Influence` and `Importance` as a line under each work, with `Weighs` at its end.
    On a belief or claim page, whose Score counts every reason, a work weighs the way a reason
    does, Quality x Bears x Influence x Importance, and each side ranks its works by it.
-9. **Legal Framework** (`Supporting / Score / Complicating / Score`)
-10. **General to Specific Belief Mapping** (Upstream and Downstream, each
-    `Support / Score / Oppose / Score`)
+9. **Legal Framework** (`Supporting Laws / Score / Contradicting Laws / Score`, the owner's
+   words for the two sides, where the built site had said "Supporting" and "Complicating"), with
+   the caption "These laws are shown, not counted; a statute filed as a finding counts as a
+   primary official record."
+10. **General to Specific Belief Mapping** (the built site's heading too, which had been cut to
+    "General to Specific"): the sub-headings **Upstream (More General)** and **Downstream (More
+    Specific)**, the owner's words from his template of 2026-03-30, each `Support / Score /
+    Oppose / Score`
 11. **Similar Beliefs** (`More Extreme / Equiv / More Moderate / Equiv`, Equiv the truth
     of an equivalence page). Rows rank by Equiv, highest first, with unargued rows last.
     A row with no equivalence page prints no number: its Equiv cell says "not argued yet"
@@ -701,12 +761,12 @@ topic. The rules above apply to it as written; these are the places where it nee
 Before outputting any ISE belief page, verify:
 
 - [ ] No summary or background section at the top, and no readout before the arguments: the heading line's single Score is the only number above them
-- [ ] Breadcrumb reads Home › Topics › Category › This Belief
-- [ ] Header has the metadata line (Topic > Subcategory / Dewey N only when typed / Kind of claim / Position on the topic axis, typed / Used on); the Net Belief Score appears in What the numbers are made of, not the metadata line
-- [ ] No "Sections:" jump list or table of contents above Argument Trees
+- [ ] Breadcrumb reads Home › Topics › Category › Subcategory (then the page the belief is listed on, when it is a row on another page) and stops there; the belief is the heading under it
+- [ ] The invitation block sits directly under the H1, above the metadata line, and holds only the hook, question and ask typed for the page (none typed, no block; a blank ask is left out, never worked out from the gaps); no sentence in it is printed on every page alike, and it explains nothing about the topic
+- [ ] Under the invitation block, the metadata line (Dewey N only when typed / Kind of claim / Position on the topic axis, typed), naming no topic or page the breadcrumb already links; the Net Belief Score appears in What the numbers are made of, not the metadata line
+- [ ] No "Sections:" jump list on a PBworks page (Rule 5); on the built site, only the one unlabelled line of links to the page's parts, in the owner's words, under the metadata line, and no other table of contents above Argument Trees
 - [ ] The claim's kind is known, its template's truth questions are answered by claims of the kinds that template names, and whether the claim is good or important is argued on separate pages, never among its truth questions
 - [ ] Belief is stated in positive form so the page headlines the supported claim
-- [ ] The invitation block sits directly under the H1: hook, question, promise, and "If you disagree, this page has a column for you" naming one specific slot; it explains nothing about the topic
 - [ ] Objective Criteria has at least one deliberately failing criterion scored low with its reasons, and every Strengthen/Weaken pair differs
 - [ ] "What This Page Needs Right Now" names concrete gaps with where each goes and who fills it, above Contribute
 - [ ] What the numbers are made of sits after What This Page Needs Right Now and shows Net Belief Score (Pro vs. Con), Bottom line, the auto-derived Strongest pro/con and top score-mover, and How a row counts; auto-derived cells computed from the tables above, never hand-picked
@@ -725,7 +785,7 @@ Before outputting any ISE belief page, verify:
 - [ ] Falsifiability Test rows are bet-specific score-movers with per-row Scores (plus the nothing-could-falsify note row); Testable Predictions are split into Follows If True and Follows If False, with Result So Far and At Stake
 - [ ] Logical Anatomy decomposes the belief (logical form + component claims with Load Bearing (typed))
 - [ ] Cost-Benefit rows carry Category (Units) / Magnitude / Range / Likelihood / Expected Value and subtotal only within a category; cross-category conversions are stated out loud
-- [ ] Conflict Resolution Framework has all sub-sections in order: Shared Values rankings, Interests of Supporters, Interests of Opponents, Shared+Conflicting (Shared Interests + Primary Conflict Pair), Best Compromise Solutions, Advertised vs. Actual (with Divergence Score), Dispute Types, Primary Obstacles, Biases
+- [ ] Conflict Resolution Framework (Interests, Not Positions on the built site) has all sub-sections in order: Core Values Conflict, Interests and Motivations (Supporters / Opponents), Shared and Conflicting Interests (Shared Interests + Primary Conflict Pair), Advertised vs. Actual Motivations (with Divergence Score), Dispute Types, then Resolution over Best Compromise Solutions, Primary Obstacles to Resolution and Biases (Affecting Supporters / Affecting Opponents)
 - [ ] Decision Leverage is engine-ranked (never hand-ordered), each row's "what would settle it" link resolves, and the section is omitted when nothing is at stake
 - [ ] Where This Belief Is Used, Score History, People on the Record, and Related Topics render only when they have rows; sections that would ship all-blank are deleted (wiki) or self-suppressed (software)
 - [ ] People on the Record carries a Source column (the bill, floor statement, column or interview, with date) beside each name

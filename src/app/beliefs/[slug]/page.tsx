@@ -116,18 +116,48 @@ export default async function BeliefAnalysisPage({ params }: BeliefPageProps) {
     // stake per argument (src/core/scoring/decision-leverage.ts).
     fetchBeliefLeverage(belief.id),
   ])
-  // What the page needs, read off its own tables: the invitation's slot and the
-  // "What This Page Needs Right Now" table both come from this one list.
+  // What the page needs, read off its own tables, for the "What This Page Needs
+  // Right Now" table. The invitation's ask is only what the author typed; a
+  // blank ask is left out of the box.
   const gaps = pageGaps(belief.arguments, belief.evidence, belief.objectiveCriteria)
   // The heading line's single Score: the only number above the arguments, linked
   // to the rule that produced it. Blank until arguments are scored (Rule 6); what
   // it is made of is read out after What This Page Needs Right Now.
   const headlineTruth = truthShare(scores.totalPro, scores.totalCon)
+  const position = belief.stance == null ? null : Math.round(belief.stance)
+  const meta = [
+    belief.deweyNumber && <>Dewey {belief.deweyNumber}</>,
+    position != null && (
+      <>
+        Position on the topic axis (typed, not scored): {position > 0 ? '+' : ''}
+        {position} on a -100 to +100 scale
+      </>
+    ),
+    related.length > 0 && (
+      <>
+        Related: <LabelList labels={related} slugs={labelSlugs} />
+      </>
+    ),
+    topicHubs.length > 0 && (
+      <>
+        Topic pages:{' '}
+        {topicHubs.map((t, i) => (
+          <span key={t.slug}>
+            {i > 0 && ', '}
+            <Link href={`/topics/${t.slug}`} className="text-[var(--accent)] hover:underline">
+              {t.title}
+            </Link>
+          </span>
+        ))}
+      </>
+    ),
+  ].filter(Boolean)
 
   return (
     <div className="min-h-screen bg-white">
       <div className="max-w-[960px] mx-auto px-4 py-8 leading-7 text-[#333]">
-        {/* Breadcrumb (new template): Home › Topics › Category › This Belief */}
+        {/* Breadcrumb: Home › Topics › Category › Subcategory. It stops at the topic: the belief is the
+            heading right under it, so the trail does not name it again. */}
         <p className="text-right text-xs text-[var(--muted-foreground)] mb-2">
           <Link
             href={`/api/beliefs/${belief.id}`}
@@ -146,17 +176,19 @@ export default async function BeliefAnalysisPage({ params }: BeliefPageProps) {
             </Link>
           ) : (
             category
-          )}{' '}
-          › {belief.statement}
+          )}
+          {belief.subcategory && <> › {belief.subcategory}</>}
         </p>
 
         {/*
           Header per the canonical template (docs/BELIEF_PAGE_RULES.md):
             Belief statement, with its single Score on the heading line (the only
-            number above the arguments) → invitation block (hook, question, promise, one
-            named slot; not a summary, Rule 2) → metadata line (Topic / Dewey / Positivity /
-            Related) → "Beliefs this supports" → Argument Trees. The readout of what the
-            numbers are made of comes after What This Page Needs Right Now.
+            number above the arguments) → invitation block (the hook, question and ask
+            typed for the page, and nothing when none is typed; not a summary, Rule 2) →
+            metadata line (Dewey / Position on the topic axis / Related / Topic pages; the
+            topic is in the breadcrumb) → "Beliefs this supports" → Argument Trees. The
+            readout of what the numbers are made of comes after What This Page Needs Right
+            Now.
         */}
         <h1 className="text-2xl font-bold text-[var(--foreground)] mb-2 leading-tight">
           Belief: {belief.statement}
@@ -170,35 +202,26 @@ export default async function BeliefAnalysisPage({ params }: BeliefPageProps) {
             </Link>
           )}
         </h1>
-        <InvitationBlock hook={belief.hook} question={belief.question} ask={belief.ask} gaps={gaps} />
+        <InvitationBlock hook={belief.hook} question={belief.question} ask={belief.ask} />
         {/* Net Belief Score lives in What the numbers are made of, at the back,
-            not here: the metadata line carries only Topic / Dewey / Positivity /
-            Related. Dewey is a typed number; the rules doc says a typed number
-            without a source stays blank, and the belief record carries no source
-            field yet, so the number is shown as stored. */}
-        <p className="text-xs text-[var(--muted-foreground)] mb-3">
-          <Link href="/beliefs" className="text-[var(--accent)] hover:underline">Topic</Link>:{' '}
-          {category}
-          {belief.subcategory && <> &gt; {belief.subcategory}</>}
-          {belief.deweyNumber && <> · Dewey {belief.deweyNumber}</>}
-          {' '}· Positivity {Math.round(belief.positivity) > 0 ? '+' : ''}{Math.round(belief.positivity)}%
-          {related.length > 0 && (
-            <> · Related: <LabelList labels={related} slugs={labelSlugs} /></>
-          )}
-          {topicHubs.length > 0 && (
-            <>
-              {' '}· Topic pages:{' '}
-              {topicHubs.map((t, i) => (
-                <span key={t.slug}>
-                  {i > 0 && ', '}
-                  <Link href={`/topics/${t.slug}`} className="text-[var(--accent)] hover:underline">
-                    {t.title}
-                  </Link>
-                </span>
-              ))}
-            </>
-          )}
-        </p>
+            not here: the metadata line carries only Dewey / Position on the topic
+            axis / Related / Topic pages. The position is the typed `stance`, never
+            `positivity`, which propagation overwrites with the engine's net score
+            once the belief has arguments or evidence: shown here, it would be a second
+            computed score above the arguments beside the heading's one Score. Dewey
+            is a typed number; the rules doc says a typed number without a source
+            stays blank, and the belief record carries no source field yet, so the
+            number is shown as stored. */}
+        {meta.length > 0 && (
+          <p className="text-xs text-[var(--muted-foreground)] mb-3">
+            {meta.map((part, i) => (
+              <span key={i}>
+                {i > 0 && ' · '}
+                {part}
+              </span>
+            ))}
+          </p>
+        )}
         {supports.length > 0 && (
           <p className="text-sm mb-6">
             <strong>🔗 Beliefs this supports:</strong> <LabelList labels={supports} slugs={labelSlugs} />
@@ -262,7 +285,7 @@ export default async function BeliefAnalysisPage({ params }: BeliefPageProps) {
 
           <hr className="border-gray-200" />
 
-          {/* 5. Logical Anatomy & Foundational Assumptions */}
+          {/* 5. Logical Anatomy (with Foundational Assumptions) */}
           <AssumptionsSection
             assumptions={belief.assumptions}
             componentClaims={belief.componentClaims ?? []}
@@ -271,7 +294,7 @@ export default async function BeliefAnalysisPage({ params }: BeliefPageProps) {
 
           <hr className="border-gray-200" />
 
-          {/* 6. Cost-Benefit Analysis (+ Short vs. Long-Term Impacts) */}
+          {/* 6. Cost-Benefit Analysis (+ Short vs. Long-Term) */}
           <CostBenefitSection
             cba={belief.costBenefitAnalysis}
             items={derivedCbaItems}

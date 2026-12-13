@@ -51,7 +51,7 @@ export interface ComponentClaimItem {
   sortOrder: number
 }
 
-/** One row in the Benefits / Costs and Risks tables. */
+/** One row in the Potential Benefits / Potential Costs tables. */
 export interface CostBenefitItemRow {
   id: number
   side: string // "benefit" | "cost"
@@ -70,7 +70,7 @@ export interface CostBenefitItemRow {
   claimBelief?: { id: number; slug: string; statement: string; positivity?: number } | null
 }
 
-/** One row in the Short vs. Long-Term Impacts sub-table. */
+/** One row in the Short vs. Long-Term sub-table. */
 export interface ImpactEntryItem {
   id: number
   term: string // "short" | "long"
@@ -87,6 +87,12 @@ export interface BeliefWithRelations {
   subcategory: string | null
   deweyNumber: string | null
   positivity: number
+  /**
+   * Position on the topic axis (-100 to +100): where the claim's wording sits on its topic's
+   * spectrum. Typed and never written by propagation, which replaces positivity with the engine's
+   * net score once the belief has arguments or evidence. Null when nobody has placed the claim.
+   */
+  stance?: number | null
   /** Confidence Stability Score (0-1): how settled this belief's score is under scrutiny. */
   stabilityScore: number
   /**
@@ -115,7 +121,7 @@ export interface BeliefWithRelations {
   /** Scorecard "Bottom line": one-sentence verdict scoped to the argument tree. */
   bottomLine?: string | null
   /** Invitation block under the H1 (template: INVITATION BLOCK). Typed by the author; optional so
-   *  existing Prisma data still flows. The ask is derived from the page's gaps when blank. */
+   *  existing Prisma data still flows. A blank ask is left out of the box. */
   hook?: string | null
   question?: string | null
   ask?: string | null
@@ -455,7 +461,7 @@ export interface ContrastClassData {
   options: ContrastClassOption[]
 }
 
-/** One row in the Shared Values, Different Rankings table (new template). */
+/** One row in the Core Values Conflict table (new template). */
 export interface ValueRankingItem {
   id: number
   value: string
@@ -466,7 +472,7 @@ export interface ValueRankingItem {
   sortOrder: number
 }
 
-/** One row in the Likely Interests of Supporters / Opponents tables (new template). */
+/** One row in the Interests and Motivations tables, Supporters or Opponents (new template). */
 export interface InterestEntryItem {
   id: number
   side: string // "supporter" | "opponent"
@@ -517,7 +523,7 @@ export interface ValuesAnalysisData {
   /** Divergence Score per side: performance of the sub-debate that advertised ≠ actual. */
   supportingDivergenceScore?: number | null
   opposingDivergenceScore?: number | null
-  /** Answer to "What would shift these rankings?" beneath the Shared Values table. */
+  /** Answer to "What would shift these rankings?" beneath the Core Values Conflict table. */
   whatWouldShift?: string | null
   /**
    * Optional structured rankings, top-3 values per side with cross-ranking and gap.

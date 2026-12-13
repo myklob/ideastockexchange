@@ -63,7 +63,7 @@ function ItemRow({ item }: { item: CostBenefitItemRow | null }) {
 }
 
 /**
- * One side of the CBA (Benefits or Costs and Risks): rows ranked by Expected
+ * One side of the CBA (Potential Benefits or Potential Costs): rows ranked by Expected
  * Value, then one subtotal row per category — unlike categories (dollars,
  * life-years, hours, freedom) never sum together.
  */
@@ -186,13 +186,13 @@ export default function CostBenefitSection({
           <div className="space-y-4">
             <ItemsTable
               items={benefits}
-              header="✅ Benefits"
+              header="✅ Potential Benefits"
               headerClass="bg-green-100"
               claimHeader="Benefit Claim (links to its own page)"
             />
             <ItemsTable
               items={costs}
-              header="❌ Costs and Risks"
+              header="❌ Potential Costs"
               headerClass="bg-red-100"
               claimHeader="Cost Claim (links to its own page)"
             />
@@ -202,8 +202,8 @@ export default function CostBenefitSection({
             <table className="w-full border-collapse border border-gray-300 text-sm">
               <thead>
                 <tr className="bg-gray-100">
-                  <th className={`${TH} w-1/2`}>Benefits</th>
-                  <th className={`${TH} w-1/2`}>Costs and Risks</th>
+                  <th className={`${TH} w-1/2`}>Potential Benefits</th>
+                  <th className={`${TH} w-1/2`}>Potential Costs</th>
                 </tr>
               </thead>
               <tbody>
@@ -219,15 +219,15 @@ export default function CostBenefitSection({
 
       <div>
         <h3 className="text-base font-semibold mb-2 flex items-center gap-2">
-          <span>&#127919;</span> Short vs. Long-Term Impacts
+          <span>&#127919;</span> Short vs. Long-Term
         </h3>
         <div className="overflow-x-auto">
           <table className="w-full border-collapse border border-gray-300 text-sm">
             <thead>
               <tr className="bg-gray-100">
-                <th className={`${TH} w-[42%]`}>Short-Term (0-2 Years)</th>
+                <th className={`${TH} w-[42%]`}>Short-Term (0-2 years)</th>
                 <th className={`${TH} text-center w-[8%]`}>Score</th>
-                <th className={`${TH} w-[42%]`}>Long-Term (5+ Years)</th>
+                <th className={`${TH} w-[42%]`}>Long-Term (5+ years)</th>
                 <th className={`${TH} text-center w-[8%]`}>Score</th>
               </tr>
             </thead>

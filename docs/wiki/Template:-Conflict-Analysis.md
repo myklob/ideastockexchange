@@ -34,7 +34,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >
 > Breadcrumb
 
-Home (`/`) › Topics (`/topics`) › [Parent Topic] › [Conflict Name]
+Home (`/`) › Topics (`/topics`) › [Parent Topic]
 
 > **Builder notes**
 >
