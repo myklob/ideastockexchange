@@ -295,7 +295,7 @@ class Page:
     def cba(self):
         sp = self.spec
         self.title('Cost-Benefit Analysis', 'Every cost and benefit is a claim with its own page: compared to what, in what units, how likely? Likelihood is that page\'s truth score; Magnitude is a typed estimate in the row\'s units. Who names the interest that pays or gains.', link=('Cost-benefit analysis', WIKI['cba']))
-        self.sides('Benefits', 'Costs and risks')
+        self.sides('Potential Benefits', 'Potential Costs')
         hr = self.heads([('C', 'Benefit (a claim that this happens)'), ('D', 'Category (units)'), ('F', 'Magn.'), ('G', 'Likelih.'), ('H', 'Exp. value'), ('I', 'Swing'), ('J', 'Who gains'),
                          ('N', 'Cost or risk (a claim that this happens)'), ('O', 'Category (units)'), ('Q', 'Magn.'), ('R', 'Likelih.'), ('S', 'Exp. value'), ('T', 'Swing'), ('U', 'Who pays')], merges=[('D', 'E'), ('J', 'K'), ('O', 'P'), ('U', 'V')])
         self.note(f'I{hr}', 'Swing = |Magnitude| x (1 - |2 x Likelihood - 1|): the expected value still up for grabs on this row, in its own units. Large where the stakes are high and the likelihood is near 0.5.')
@@ -328,8 +328,8 @@ class Page:
             self.f(f'H{r}', f'=IF($C{r}="","",$D{r}-$F{r})', fmt='+#,##0;-#,##0;0', merge_to=f'I{r}')
         self.line('=IF(@MIXED@,"Mixed units, so no single net or ratio. Nets by category: "&@CATTEXT@,"Benefit EV "&TEXT(@BENEV@,"#,##0.00")&"   |   Cost EV "&TEXT(@COSTEV@,"#,##0.00")&"   |   Net "&TEXT(@NETEV@,"+#,##0.00;-#,##0.00;0.00")&"   |   Benefit / cost ratio "&IF(@BCR@="","(no costs scored)",TEXT(@BCR@,"0.00")))')
         self.cba_rows = rows   # the who-gains table is built after the interests table exists (it reads the interest names from there)
-        self.subtitle('Short-term and long-term impacts')
-        self.sides('Short-term (first years)', 'Long-term (a decade and beyond)', GREY, GREY)
+        self.subtitle('Short vs. Long-Term')
+        self.sides('Short-Term (0-2 years)', 'Long-Term (5+ years)', GREY, GREY)
         self.id_text_truth('shortlong', 3, 'Impact', 'Impact', sp.get('short', []), sp.get('long', []))
 
     def who_pays(self):
@@ -358,7 +358,7 @@ class Page:
     # ---- 4 anatomy
     def anatomy(self):
         sp = self.spec
-        self.title('Logical Anatomy and Foundational Assumptions', 'A belief that reads as one sentence is usually several claims. Split it into components, each with its own page, and mark which are load-bearing: the truth score other pages read cannot exceed the weakest argued load-bearing part.', link=('Assumptions', WIKI['assumptions']))
+        self.title('Logical Anatomy and Foundational Assumptions', 'A belief that reads as one sentence is usually several claims. Split it into components, each with its own page, and mark which are load-bearing: logical validity, the argument-based part of the truth score, cannot exceed the weakest argued load-bearing part.', link=('Assumptions', WIKI['assumptions']))
         r = self.nxt(26); self.put(f'B{r}', 'Logical form', font=Font(bold=True, size=9), fill=GREY, merge_to=f'C{r}'); self.inp(f'D{r}', sp.get('form'), merge_to=f'{END}{r}')
         hr = self.heads([('C', 'Component claim'), ('D', 'Type'), ('E', 'Stated?'), ('F', 'Load-bearing?'), ('G', 'Truth'), ('H', 'LB truth'), ('I', 'What it silently assumes')], merges=[('I', END)])
         rows = [self.nxt(32) for _ in range(5)]; self.rows['comp'] = rows
@@ -371,18 +371,18 @@ class Page:
             self.f(f'H{r}', f'=IF(AND($C{r}<>"",$A{r}<>"",UPPER($F{r}&"")="Y",ISNUMBER($G{r}),$G{r}<>0.5),$G{r},1)', fmt='0.00', fill=ENG,
                    note='LB truth: the component\'s truth when it is marked load-bearing and has its own page; 1 otherwise. Only an argued component can cap the belief: a component nobody has argued reads 0.5 as "no information", not as a 50 percent chance.' if i == 0 else None)
             self.inp(f'I{r}', self.val(d, 'assumes'), merge_to=f'{END}{r}')
-        self.note(f'F{hr}', 'Y if the belief cannot survive this component being false: a structural flag about the logical form, not a score. The weakest load-bearing component that has its own page caps the truth score other pages read.')
+        self.note(f'F{hr}', 'Y if the belief cannot survive this component being false: a structural flag about the logical form, not a score. The weakest load-bearing component that has its own page caps logical validity, the argument-based part of the truth score.')
         self.note(f'D{hr}', 'Empirical (a fact about the world), Definitional (what a word means), Causal (X produces Y), or Normative (what should count).')
         self.line('="Weakest load-bearing component truth "&IF(@WEAKEST@="","(none marked with a page)",TEXT(@WEAKEST@,"0.00"))&"   |   product of load-bearing truths "&IF(@CONJ@="","(none)",TEXT(@CONJ@,"0.00"))&"   |   this page\'s truth score "&TEXT(@TRUTH@,"0.00")&" (argued "&TEXT(@RAWTRUTH@,"0.00")&")"')
-        self.subtitle('Assumptions by side')
-        self.sides('Required to accept the belief', 'Required to reject the belief')
+        self.subtitle('Foundational Assumptions')
+        self.sides('Required to Accept This Belief', 'Required to Reject This Belief')
         self.id_text_truth('assume', 3, 'Assumption', 'Assumption', sp.get('assume_accept', []), sp.get('assume_reject', []))
 
     # ---- 5 conflict resolution
     def conflict(self):
         sp = self.spec
         self.title('Conflict Resolution Framework', 'Positions are what people say they want; interests are why. Each interest has its own page (validity, argued, never weighted by power; and what we would measure to see whether it is served) and a driver page (does it actually drive this side?). Interest score = Validity x Drives.', link=('Interests, not positions', WIKI['conflict']))
-        self.subtitle('Shared values, different rankings')
+        self.subtitle('Core Values Conflict')
         self.heads([('C', 'Value'), ('D', 'Supporter rank'), ('E', 'Opponent rank'), ('F', 'Gap'), ('G', 'Why the rankings differ')], merges=[('G', END)])
         rows = [self.nxt(30) for _ in range(4)]; self.rows['values'] = rows
         vals = sp.get('values', [])
@@ -392,8 +392,8 @@ class Page:
             self.f(f'F{r}', f'=IF(OR($D{r}="",$E{r}=""),"",ABS($D{r}-$E{r}))', fmt='0')
             self.inp(f'G{r}', self.val(d, 'why'), merge_to=f'{END}{r}')
         self.note(f'D{rows[0]-1}', 'Each side\'s priority order (1 = ranks it highest). A description of the two positions, not a score; the gap feeds the dispute-type readout at the bottom.')
-        self.subtitle('Interests of each side (the registry every importance page draws on)')
-        self.sides('Interests of supporters', 'Interests of opponents')
+        self.subtitle('Interests and Motivations (the registry every importance page draws on)')
+        self.sides('Supporters', 'Opponents')
         hr = self.heads([('C', 'Interest (stated as a need; its page argues validity)'), ('D', 'Validity'), ('E', 'Drives'), ('F', 'Score'), ('G', 'Measured by'), ('I', 'Value'),
                          ('N', 'Interest (stated as a need; its page argues validity)'), ('O', 'Validity'), ('P', 'Drives'), ('Q', 'Score'), ('R', 'Measured by'), ('T', 'Value')], merges=[('G', 'H'), ('I', 'K'), ('R', 'S'), ('T', 'V')])
         self.note(f'D{hr}', 'Validity: the truth score of the interest\'s own page, where the interest is stated as a need ("[who] need [what]") and whether that need is real and legitimate is argued, never weighted by power.')
@@ -412,7 +412,7 @@ class Page:
                 self.from_page(f'{s["c4"]}{r}', ip, MCELL, typed=self.val(d, 'measured'), merge_to=f'{s["c5"]}{r}')
                 self.from_page(f'{s["c6"]}{r}', ip, lambda p: PAGE(p) + '$F$2', typed=self.val(d, 'value'), merge_to=f'{s["c8"]}{r}')
         self.who_pays()
-        self.subtitle('Shared interests and the primary conflict pair (the pair is computed: the strongest Validity x Drives on each side)')
+        self.subtitle('Shared and Conflicting Interests (the primary conflict pair is computed: the strongest Validity x Drives on each side)')
         self.heads([('C', 'Shared interest (both sides actually want this)'), ('D', 'Validity'), ('E', 'Direction a compromise can take'),
                     ('N', 'Primary conflict pair: the interest driving each side'), ('O', 'Standal. validity'), ('P', 'Claim strength here'), ('Q', 'Value (from the interests table)')], merges=[('E', 'K'), ('Q', END)])
         rows = [self.nxt(32) for _ in range(3)]; self.rows['shared'] = rows
@@ -434,7 +434,7 @@ class Page:
             else:
                 a, b = rows[0], rows[1]
                 self.f(f'M{r}', f'=IF(OR($O${a}="",$O${b}=""),"Standalone validity is how legitimate the interest is in general; claim strength is how much it actually drives this position. Conflating them is a scoring error.","Head to head: the supporting anchor scores "&TEXT($O${a}*$P${a},"0.00")&" (validity x drives) against "&TEXT($O${b}*$P${b},"0.00")&" for the opposing anchor, so "&TEXT($O${a}*$P${a}/($O${a}*$P${a}+$O${b}*$P${b}),"0%")&" of the paired weight sits on the supporting side. Standalone validity is how legitimate the interest is in general; claim strength is how much it drives this position.")', align=WRAP, fill=GREY, font=Font(size=9, color='444444'), merge_to=f'{END}{r}')
-        self.subtitle('Best compromise solutions')
+        self.subtitle('Best Compromise Solutions')
         self.heads([('C', 'Proposed synthesis'), ('D', 'Truth'), ('E', 'Shared premise it rests on'), ('M', 'Why this is difficult')], merges=[('E', 'K'), ('M', END)])
         rows = [self.nxt(32) for _ in range(3)]; self.rows['compromise'] = rows
         cmps = sp.get('compromise', [])
@@ -442,7 +442,7 @@ class Page:
             d = cmps[i] if i < len(cmps) else {}
             self.id_cell(LS, r, d); self.text_cell(LS, r, d); self.truth_cell(f'D{r}', LS, r, d)
             self.inp(f'E{r}', self.val(d, 'premise'), merge_to=f'K{r}'); self.inp(f'M{r}', self.val(d, 'difficult'), merge_to=f'{END}{r}')
-        self.subtitle('Advertised versus actual motivations')
+        self.subtitle('Advertised vs. Actual Motivations')
         self.sides('Supporters', 'Opponents')
         self.heads([('C', 'Advertised reason'), ('D', 'Truth'), ('E', 'Actual driver and the evidence they differ'), ('N', 'Advertised reason'), ('O', 'Truth'), ('P', 'Actual driver and the evidence they differ')], merges=[('E', 'K'), ('P', END)])
         rows = [self.nxt(32) for _ in range(2)]; self.rows['motives'] = rows
@@ -459,11 +459,11 @@ class Page:
             r = self.nxt(30); drows.append(r); d = disputes.get(key, {})
             self.put(f'C{r}', label, fill=GREY, font=Font(bold=True, size=9)); self.inp(f'D{r}', self.val(d, 'what'), merge_to=f'K{r}'); self.inp(f'M{r}', self.val(d, 'move'), merge_to=f'{END}{r}')
         self.rows['disputes'] = drows
-        self.subtitle('Primary obstacles to resolution')
-        self.sides('Obstacles for supporters', 'Obstacles for opponents')
+        self.subtitle('Primary Obstacles to Resolution')
+        self.sides('For supporters', 'For opponents')
         self.id_text_truth('obstacles', 3, 'Obstacle', 'Obstacle', sp.get('obst_sup', []), sp.get('obst_opp', []))
-        self.subtitle('Cognitive biases')
-        self.sides('Biases affecting supporters', 'Biases affecting opponents')
+        self.subtitle('Biases')
+        self.sides('Affecting Supporters', 'Affecting Opponents')
         self.id_text_truth('biases', 3, 'Bias and how it shows up here', 'Bias and how it shows up here', sp.get('bias_sup', []), sp.get('bias_opp', []))
 
     # ---- 6 falsifiability
@@ -523,13 +523,13 @@ class Page:
                 self.f(f'{s["c8"]}{r}', f'=IF({CELL(s, "text", r)}="","",{G}*{H}*{I}*{J})', fmt='0.00')
                 self.rank_cell(s, r, K, self.rng(s['c8'], rows))
         self.dim_when_blank('G', 'K', rows, '$C'); self.dim_when_blank('R', 'V', rows, '$N')
-        self.title('Legal Framework', 'Laws, rulings and treaties that assume the belief is true, and those that complicate it. Institutional agreement is a datum about institutions, not proof.', link=('Laws that agree', WIKI['laws']))
-        self.sides('Supporting', 'Complicating')
+        self.title('Legal Framework', 'Laws, rulings and treaties that assume the belief is true, and those that contradict it. Institutional agreement is a datum about institutions, not proof.', link=('Laws that agree', WIKI['laws']))
+        self.sides('Supporting Laws', 'Contradicting Laws')
         self.id_text_truth('legal', 3, 'Law, ruling or treaty (jurisdiction)', 'Law, ruling or treaty (jurisdiction)', sp.get('law_for', []), sp.get('law_against', []))
         self.title('General to Specific Belief Mapping', 'Upstream: the broader principles this belief inherits from. Downstream: the narrower beliefs that inherit from it.', link=('General to specific', WIKI['general']))
-        self.subtitle('Upstream (more general)'); self.sides('Supports the belief', 'Opposes the belief')
+        self.subtitle('Upstream (More General)'); self.sides('Support', 'Oppose')
         self.id_text_truth('up', 3, 'Belief', 'Belief', sp.get('up_for', []), sp.get('up_against', []))
-        self.subtitle('Downstream (more specific)'); self.sides('Supports the belief', 'Opposes the belief')
+        self.subtitle('Downstream (More Specific)'); self.sides('Support', 'Oppose')
         self.id_text_truth('down', 3, 'Belief', 'Belief', sp.get('down_for', []), sp.get('down_against', []))
         self.title('Similar Beliefs', 'Equiv is the truth score of an equivalence page ("[this belief] and [that belief] make the same claim"). Near 1 means a merge candidate, not a new page.')
         self.sides('More extreme', 'More moderate', GREY, GREY)

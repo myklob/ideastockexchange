@@ -877,7 +877,7 @@ model ValuesAnalysis {
   supportingDivergenceScore Float?
   opposingDivergenceScore   Float?
 
-  /// "What would shift these rankings?" prompt answer beneath the Shared Values table.
+  /// "What would shift these rankings?" prompt answer beneath the Core Values Conflict table.
   whatWouldShift String?
 
   createdAt DateTime @default(now())
@@ -910,7 +910,7 @@ model InterestsAnalysis {
   updatedAt DateTime @updatedAt
 }
 
-/// One row in the Shared Values, Different Rankings table (new template).
+/// One row in the Core Values Conflict table (new template).
 model ValueRanking {
   id       Int    @id @default(autoincrement())
   beliefId Int
@@ -1149,7 +1149,7 @@ model CostBenefitAnalysis {
   updatedAt DateTime @updatedAt
 }
 
-/// One row in the Benefits / Costs and Risks tables. Every cost and benefit is
+/// One row in the Potential Benefits / Potential Costs tables. Every cost and benefit is
 /// itself a debatable claim (optionally linked to its own belief page). Keep
 /// unlike categories (dollars, life-years, hours, freedom) in separate rows and
 /// subtotal only within a category.

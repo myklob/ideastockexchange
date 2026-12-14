@@ -584,7 +584,7 @@ ${analysis.obstacles.map(o => `<li>${this.escapeHtml(o.description)}</li>`).join
 <!-- BELIEF MAPPING -->
 <h2>🧭 <a href="${this.config.baseUrl}/BeliefMapping">General to Specific Belief Mapping</a></h2>
 
-<h3>🔹 Most General (Upstream)</h3>
+<h3>🔹 Upstream (More General)</h3>
 <table style="border-collapse: collapse; border-color: #ccc;" border="1" cellspacing="0" cellpadding="8" width="100%">
 <thead>
 <tr style="background-color: #f0f0f0;">
@@ -600,7 +600,7 @@ ${analysis.obstacles.map(o => `<li>${this.escapeHtml(o.description)}</li>`).join
 </tbody>
 </table>
 
-<h3>🔹 More Specific (Downstream)</h3>
+<h3>🔹 Downstream (More Specific)</h3>
 <table style="border-collapse: collapse; border-color: #ccc;" border="1" cellspacing="0" cellpadding="8" width="100%">
 <thead>
 <tr style="background-color: #f0f0f0;">

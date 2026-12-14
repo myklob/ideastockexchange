@@ -94,7 +94,12 @@ class TestChain(unittest.TestCase):
         self.assertIn('<title>Betting</title>', self.RS.list_head(pages, 0, 'Betting', 'Betting'))
         later = self.RS.list_head(pages, 2, 'Betting', 'Betting')
         self.assertIn('<title>Betting: Predictions, page 3</title>', later)
-        self.assertIn('<a href="bets.html">Betting</a> › <strong>Predictions, page 3</strong>', later)
+        # the trail stops at the page above, which for a later file is where the list opens
+        self.assertIn('<a href="bets.html">Betting</a></em></p>', later)
+        self.assertNotIn('<strong>', later)
+        self.assertEqual(self.RS.list_title(pages, 2, 'Betting'), 'Betting: Predictions, page 3')
+        self.assertEqual(self.RS.list_title(pages, 0, 'Betting'), 'Betting')
+        self.assertIn('<h1>Betting: Predictions, page 3</h1>', self.RS.list_h1(pages, 2, 'Betting'))
 
     def test_a_later_file_of_a_view_is_still_that_view(self):
         nav = self.RS.view_nav('bets-2.html')

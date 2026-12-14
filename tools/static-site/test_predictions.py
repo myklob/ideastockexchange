@@ -171,7 +171,8 @@ class TestShareBox(unittest.TestCase):
         c = RS.Corpus(d, 'x'); c.prov = {'rev': 'r', 'date': '2026-10-17', 'dirty': False}
         shutil.rmtree(d, ignore_errors=True)
         t = RS.share_text(c, c.tabs['b'])
-        self.assertIn('The city should plant more trees?', t)
+        # the claim as the page states it, not turned into a question
+        self.assertTrue(t.startswith('The city should plant more trees.\n'), t[:80])
         self.assertIn('Trees cool streets in summer.', t)
         self.assertIn('Trees cost money to water every year.', t)
         self.assertIn(RS.PUBLIC + 'p/' + c.href(c.tabs['b']), t)

@@ -193,7 +193,7 @@ class TestWhoHasAStakeIsCut(Built):
 
     def test_each_file_stands_on_its_own(self):
         for i, (name, h) in enumerate(self.files):
-            self.assertIn('<h1>Who has a stake</h1>', h, name)
+            self.assertIn('<h1>Who has a stake' + (f': Interests, page {i + 1}' if i else '') + '</h1>', h, name)
             self.assertIn('<p class="deck">The people with something at stake in the beliefs here', h, name)
             self.assertRegex(h, r'<p class="facts"><b>\d+</b> groups, those with a stake in the most beliefs first: ', name)
             self.assertIn('<section class="about" id="about">', h, name)
@@ -201,7 +201,7 @@ class TestWhoHasAStakeIsCut(Built):
             self.assertIn('>Built from ', h, name)
             if i:
                 self.assertIn(f'<title>Who has a stake: Interests, page {i + 1}</title>', h)
-                self.assertIn(f'<a href="interests.html">Who has a stake</a> › <strong>Interests, page {i + 1}</strong>', h)
+                self.assertIn(f'<a href="interests.html">Who has a stake</a></em></p>', h, f'{name}: the trail does not end where the list opens')
         self.assertIn('<title>Who has a stake</title>', self.files[0][1])
 
     def test_each_file_opens_with_its_title_one_line_and_its_counts(self):

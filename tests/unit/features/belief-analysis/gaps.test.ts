@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { pageGaps, invitationAsk } from '@/features/belief-analysis/lib/gaps'
+import { pageGaps } from '@/features/belief-analysis/lib/gaps'
 import type { ArgumentWithBelief, EvidenceItem, ObjectiveCriteriaItem } from '@/features/belief-analysis/types'
 
 function arg(side: string, statement: string, impact: number): ArgumentWithBelief {
@@ -48,14 +48,5 @@ describe('pageGaps', () => {
 
   it('never names more than three gaps', () => {
     expect(pageGaps([], [], []).length).toBeLessThanOrEqual(3)
-  })
-})
-
-describe('invitationAsk', () => {
-  it('prefers the typed ask, then the first gap, then a general line', () => {
-    const gaps = pageGaps([], [], [])
-    expect(invitationAsk('Fill the con column.', gaps)).toBe('Fill the con column.')
-    expect(invitationAsk('', gaps)).toBe(gaps[0].gap + '.')
-    expect(invitationAsk(null, [])).toContain('Any reason, finding or yardstick')
   })
 })

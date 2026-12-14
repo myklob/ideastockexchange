@@ -189,14 +189,15 @@ class TestBothListsAreCutAndNothingIsDropped(Built):
         self.assertIn('Paid out: 30 to the side that said it would happen.', files[-1][1])
 
     def test_a_later_file_names_its_part_and_keeps_the_head_and_foot(self):
-        for first, title, crumb in (('bets.html', 'Betting on a prediction', 'Betting'),
-                                    ('predictions.html', 'Predictions and how they turned out', 'Predictions')):
+        for first, title, crumb in (('bets.html', 'Betting', 'Betting'), ('predictions.html', 'Predictions', 'Predictions')):
             files = self.files(first)
             self.assertIn(f'<title>{title}</title>', files[0][1])
+            self.assertIn(f'<h1>{title}</h1>', files[0][1])
             for i, (name, h) in enumerate(files[1:], 2):
                 self.assertIn(f'<title>{title}: Predictions, page {i}</title>', h)
                 self.assertIn(f'<a href="{first}">{crumb}</a>', h, f'{name} does not lead back to where the list opens')
-                self.assertIn(f'<h1>{title}</h1>', h)
+                # the trail ends at the file the list opens on, so the heading says which part of the list this is
+                self.assertIn(f'<h1>{title}: Predictions, page {i}</h1>', h)
                 self.assertIn('<p class="deck">', h)
                 self.assertIn('<section class="about" id="about">', h, f'{name} lost the notes at the foot')
                 self.assertIn('Built from revision', h)
