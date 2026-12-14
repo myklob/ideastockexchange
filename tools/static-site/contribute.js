@@ -3,8 +3,9 @@
    for the existing claim instead of a second page: when the duplicate is already a row on this page the button
    opens its page to vote there; when it is elsewhere on the site, submitting files it here as a row too.
    Submitting opens a prefilled GitHub issue; the intake Action re-checks with the Python engine. Copy as text
-   puts the same submission on the clipboard for a reader without an account. Plain ES5, no dependencies;
-   loads under node for the tests. */
+   puts the same submission on the clipboard for a reader without an account. A page carries a link under each
+   table and the forms are in data/forms.html, built into the page when a link is used. Plain ES5, no
+   dependencies; loads under node for the tests. */
 (function (root) {
   'use strict';
   var FLAG = 0.45, MERGE = 0.70, NGRAM = 4, QUERY_MAX = 6000, DEBOUNCE = 150;
@@ -374,14 +375,90 @@
     });
   }
 
+  /* ---------------------------------------------------------------- forms built when asked for */
+  /* A page carries one link for each table and no form. data/forms.html holds every form once, and a link's form
+     is built from it the first time the link is used. Until the forms have arrived, and if they never do, the
+     link is what its address says, GitHub's own form for that table, so a click always does something. */
+  var SCRIPT = typeof document !== 'undefined' && document.currentScript;
+  /* how this page reaches the site root, read from the address the page loaded this script by */
+  var UP = ((SCRIPT && SCRIPT.getAttribute('src')) || '').replace(/[^\/]*$/, '');
+  var lazy = {forms: null, started: false, pending: null};
+
+  function useForms(markup) {
+    var box = document.createElement('div'), found, i;
+    box.innerHTML = markup;
+    found = box.querySelectorAll('form.add');
+    lazy.forms = map();
+    for (i = 0; i < found.length; i++) lazy.forms[found[i].getAttribute('data-section') + ' ' + found[i].getAttribute('data-side')] = found[i];
+    if (lazy.pending) openForm(lazy.pending);
+  }
+
+  function loadForms() {
+    if (lazy.started) return;
+    lazy.started = true;
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', UP + 'data/forms.html', true);
+    xhr.onload = function () { if (xhr.status >= 200 && xhr.status < 300) useForms(xhr.responseText); };
+    xhr.send();
+  }
+
+  /* The form a link opens, built on first use and kept, so what was typed is still there the next time. The link
+     says everything the form does not: the table and the side (data-add, data-side), the page (in its address),
+     the heading (its own words) and any wording that differs on this page (data-o). Null until the forms are in. */
+  function formFor(link) {
+    var form = link.nextElementSibling, section = link.getAttribute('data-add'), side = link.getAttribute('data-side') || 'agree';
+    if (form && form.id === link.id + '-form') return form;
+    var src = lazy.forms && (lazy.forms[section + ' ' + side] || lazy.forms[section + ' agree']);
+    if (!src) return null;
+    var page = decodeURIComponent((/[?&]page=([^&#]*)/.exec(link.getAttribute('href')) || ['', ''])[1]);
+    var o = JSON.parse(link.getAttribute('data-o') || '{}');
+    function set(sel, fn) { var node = form.querySelector(sel); if (node) fn(node); }
+    form = src.cloneNode(true);
+    form.id = link.id + '-form';
+    form.setAttribute('data-index', UP + 'data/claims_index.json');
+    form.setAttribute('data-page', page);
+    form.setAttribute('data-side', side);
+    set('input[name=page]', function (n) { n.value = page; });
+    set('[name=side]', function (n) { n.value = side; });
+    set('label', function (n) { n.textContent = link.textContent; });
+    if (o.hint) set('[name=text]', function (n) { n.setAttribute('placeholder', o.hint); });
+    if (o.source) set('[name=source]', function (n) { n.setAttribute('placeholder', o.source); n.setAttribute('aria-label', o.source); });
+    if (o.sides) set('select[name=side]', function (n) {
+      for (var i = 0, options = n.querySelectorAll('option'); i < options.length; i++) options[i].textContent = o.sides[i];
+    });
+    link.parentNode.insertBefore(form, link.nextSibling);
+    wireForm(form);
+    return form;
+  }
+
+  /* over the page where the browser can do that, and otherwise in place under its link, where it already is */
+  function show(form) {
+    if (form.showPopover && form.hasAttribute('popover')) { try { form.showPopover(); } catch (e) { /* open already */ } return; }
+    var text = form.querySelector('[name=text]');
+    if (text) text.focus();
+  }
+
+  /* asked only of a browser that opens popovers, which is one that can read the selector */
+  function isOpen(form) { return !!(form && form.showPopover && form.hasAttribute('popover') && form.matches(':popover-open')); }
+
   /* A link to a form's id opens the form, whether it is followed on the page or arrived at from elsewhere:
-     the page moves to the table the row would join, and the form opens over it. */
+     the page moves to the table the row would join, and the form opens over it. The id is the link's when the
+     form is built on demand; if the forms are still on their way, the form opens when they arrive. */
   function openForm(id) {
-    var form = id && document.getElementById(id);
-    if (!form || !form.showPopover || !form.hasAttribute('popover') || !form.hasAttribute('data-wired')) return false;
+    var node = id && document.getElementById(id), form;
+    lazy.pending = null;
+    if (!node) return false;
+    if (node.hasAttribute('data-add')) {
+      if (node.scrollIntoView) node.scrollIntoView({block: 'center'});
+      form = formFor(node);
+      if (!form) { if (!lazy.forms) { lazy.pending = id; loadForms(); } return false; }
+      show(form);
+      return true;
+    }
+    if (!node.showPopover || !node.hasAttribute('popover') || !node.hasAttribute('data-wired')) return false;
     var link = document.querySelector('[popovertarget="' + id + '"]:not(.x)');
     if (link && link.scrollIntoView) link.scrollIntoView({block: 'center'});
-    try { form.showPopover(); } catch (e) { /* open already */ }
+    try { node.showPopover(); } catch (e) { /* open already */ }
     return true;
   }
 
@@ -389,16 +466,45 @@
     var forms = (scope || document).querySelectorAll('form.add');
     for (var i = 0; i < forms.length; i++) wireForm(forms[i]);
     if (scope) return;
+    if (document.querySelector('a.addlink[data-add]')) {
+      /* the forms are for later: they are fetched once the page has loaded and the browser has nothing else to do */
+      var later = function () { if (root.requestIdleCallback) root.requestIdleCallback(loadForms, {timeout: 3000}); else root.setTimeout(loadForms, 200); };
+      if (document.readyState === 'complete') later(); else root.addEventListener('load', later);
+    }
     openForm(root.location.hash.slice(1));
     root.addEventListener('hashchange', function () { openForm(root.location.hash.slice(1)); });
+    /* A link whose form is open closes it, as a button that opens a popover does. The browser has already closed
+       the form by the time the click arrives, because the press landed outside it, so the press is what is asked. */
+    /* A thumb opens its filled-in vote on GitHub in a new tab, as a form does, so the page being read is kept. It
+       is set as the thumb is used and not written on every thumb, which a page can carry hundreds of. */
     document.addEventListener('click', function (ev) {
-      var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="#add-"]') : null;
+      var thumb = ev.target && ev.target.closest ? ev.target.closest('a.vote') : null;
+      if (thumb && !thumb.getAttribute('target')) { thumb.setAttribute('target', '_blank'); thumb.setAttribute('rel', 'nofollow noopener'); }
+    }, true);
+    var closing = null;
+    document.addEventListener('pointerdown', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a.addlink[data-add]') : null;
+      closing = a && isOpen(a.nextElementSibling) ? a : null;
+    });
+    document.addEventListener('click', function (ev) {
+      var at = ev.target && ev.target.closest ? ev.target : null, a = at && at.closest('a.addlink[data-add]'), form;
+      if (a) {
+        /* with a key held the reader asked for a new tab or window, and GitHub's form opens in it */
+        form = ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey ? null : formFor(a);
+        if (!form) return;
+        ev.preventDefault();
+        if (closing === a || isOpen(form)) { if (isOpen(form)) form.hidePopover(); } else show(form);
+        closing = null;
+        return;
+      }
+      a = at && at.closest('a[href^="#add-"]');
       if (a && openForm(a.getAttribute('href').slice(1))) ev.preventDefault();
     });
   }
 
   var api = {FLAG: FLAG, MERGE: MERGE, words: words, grams: grams, idf: idf, score: score, build: build, negated: negated,
-    nearest: nearest, voteUrl: voteUrl, voteTitle: voteTitle, issueUrl: issueUrl, wire: wire, openForm: openForm, pointers: pointers, INTEREST_SECTIONS: INTEREST_SECTIONS};
+    nearest: nearest, voteUrl: voteUrl, voteTitle: voteTitle, issueUrl: issueUrl, wire: wire, openForm: openForm, useForms: useForms, formFor: formFor,
+    pointers: pointers, INTEREST_SECTIONS: INTEREST_SECTIONS};
   if (typeof module !== 'undefined') module.exports = api;
   if (root) {
     root.ISEContribute = api;

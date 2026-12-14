@@ -1,0 +1,1554 @@
+{
+ "batch": 0,
+ "pages": [
+  {
+   "parent": "barring-members-congress-president",
+   "parent_kind": "belief",
+   "parent_text": "Barring members of Congress and the president from owning or trading individual stocks would reduce the use of public office for private gain.",
+   "parent_findings": [
+    "Senators' stock purchases beat the market by about 85 basis points a month, roughly 10 percent a year, over 1993 to 1998.",
+    "Stock trades that members of Congress placed before legislative events earned abnormal returns of about 3 to 5 percent over 2014 to 2021.",
+    "78 members of the 117th Congress violated the STOCK Act's disclosure deadlines.",
+    "131 federal judges heard 685 cases involving companies in which they or their families held stock, over 2010 to 2018.",
+    "Federal Reserve officials have been barred from holding individual stocks, sector funds, individual bonds, crypto and derivatives since May 2022, with preclearance and a one-year holding period.",
+    "Congressional portfolios underperformed market benchmarks by roughly 2 to 3 percent a year over 2004 to 2008.",
+    "No evidence that members of Congress outperformed the market over 2012 to 2020, the period after the STOCK Act."
+   ],
+   "rows": [
+    {
+     "id": "members-regularly-trade-industries",
+     "edge": 0,
+     "side": "agree",
+     "text": "Members of Congress regularly trade stocks in the industries their own committees oversee, which puts a private financial stake on both sides of decisions they control.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Committee assignments are public and so are members' stock transaction reports, so the overlap between the two is directly observable."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "A member's conflict of interest does not require proving intent: owning stock in an industry the member's committee oversees is what creates it."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "Overlap between a member's portfolio and a committee's jurisdiction is not evidence that either the trade or the vote moved."
+      },
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Members of Congress regularly trade stocks in the industries their own committees oversee."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "agree"
+      }
+     ],
+     "cites_url": true,
+     "linkage_page": "argu-members-regularly-trade-barring-members"
+    },
+    {
+     "id": "disclosure-has-failed-check",
+     "edge": 1,
+     "side": "agree",
+     "text": "Disclosure has failed as a check on congressional stock trading: 78 members of one Congress filed late under the STOCK Act, the standard penalty is a $200 fee that is routinely waived, and no member has faced a serious sanction.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Insider counted 78 members of the 117th Congress in violation of the STOCK Act's reporting deadline (tally published January 2023)."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Congress removed the searchable online database requirement for staff filings in April 2013, a year after creating it."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "A late filing is a paperwork failure, which is not the same as trading on inside information."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "agree"
+      },
+      {
+       "page": "members-congress-president-barred",
+       "page_text": "Members of Congress and the president should be barred from owning or trading individual stocks.",
+       "section": "argument",
+       "side": "agree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": "argu-disclosure-has-failed-barring-members"
+    },
+    {
+     "id": "holdings-ban-removes-conflict",
+     "edge": 2,
+     "side": "agree",
+     "text": "A ban on officials holding individual stocks removes the conflict of interest itself instead of asking the public to police thousands of individual trades after the fact.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "A rule that can be checked from an ownership list needs no investigation of intent."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Prosecutors closed every 2020 briefing-trade investigation without charges, which is what intent-based rules produce."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "Removing an official's conflict of interest at the personal level leaves it at the household and partnership level, so what is removed is the visible part."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "agree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": "argu-holdings-ban-removes-barring-members"
+    },
+    {
+     "id": "federal-reserve-barred-its",
+     "edge": 3,
+     "side": "agree",
+     "text": "The Federal Reserve barred its own policymakers from holding individual stocks in 2022 and kept functioning and kept hiring, which shows a comparable institution can operate under the rule.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "The Federal Reserve's trading rules, which took effect in May 2022, cover individual stocks, sector funds, individual bonds, crypto and derivatives."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "The Federal Reserve adopted a stricter trading rule rather than a disclosure rule."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "Fed officials are appointed technocrats with no constituents and no campaigns; the comparison to elected members is imperfect."
+      },
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "The Federal Reserve barred its own policymakers from holding individual stocks in 2022 and kept functioning and kept hiring."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "The Federal Reserve's trading rules require 45-day advance notice and a one-year holding period."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Two regional Federal Reserve presidents resigned in 2021 over trading."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "agree"
+      }
+     ],
+     "cites_url": true,
+     "linkage_page": "argu-federal-reserve-barred-barring-members"
+    },
+    {
+     "id": "trading-closed-briefing-almost",
+     "edge": 4,
+     "side": "agree",
+     "text": "Trading on a closed briefing is almost impossible to prosecute, so the only rule that can actually be enforced is one that does not require proving what an official knew.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "The Justice Department closed the Loeffler, Feinstein and Inhofe inquiries in May 2020 and the Burr inquiry in January 2021 without bringing charges."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "The absence of charges after the 2020 investigations of senators' trades is consistent with there having been nothing to charge."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "The SEC ended its Burr matter in January 2023 without bringing charges."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "agree"
+      },
+      {
+       "page": "members-congress-president-barred",
+       "page_text": "Members of Congress and the president should be barred from owning or trading individual stocks.",
+       "section": "argument",
+       "side": "agree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": "argu-trading-closed-briefing-barring-members"
+    },
+    {
+     "id": "best-identified-studies-actual",
+     "edge": 5,
+     "side": "disagree",
+     "text": "The best-identified studies of actual returns find congressional portfolios underperform the market, which is hard to square with a systematic insider advantage.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Eggers and Hainmueller (2013) found underperformance of roughly 2 to 3 percent a year over 2004 to 2008."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Belmont and coauthors (2022) found no evidence of superior performance over 2012 to 2020."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "Average congressional portfolio returns can be mediocre while a small number of trades around specific votes are highly abnormal, which is what the 2025 study of trades placed before legislative events reports."
+      },
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "The best-identified studies of actual returns find congressional portfolios underperform the market."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": "argu-best-identified-studies-barring-members"
+    },
+    {
+     "id": "ban-official-leaves-conflict",
+     "edge": 6,
+     "side": "disagree",
+     "text": "A ban on an official owning individual stocks leaves the conflict of interest in place through spouses, dependent children, private partnerships, real estate and crypto, none of which most proposals reach.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Most introduced congressional stock ban bills cover the member, the spouse and dependent children but not privately held partnerships or trusts whose holdings are not itemized."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "The 2022 Federal Reserve rule covers the official and immediate family and does reach crypto and derivatives, so the gap in what a stock ban reaches is a drafting choice rather than a limit of the approach."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "Most of the bills restricting stock ownership by members of Congress do reach spouses and dependent children: the Congressional Research Service's survey of 119th Congress measures (updated July 29, 2026) says most would extend their limits to Members' spouses and dependents, including H.R. 7008 as passed by the House on July 22, 2026 and S. 1498 (the HONEST Act) as reported December 10, 2025, while none lists real estate as a covered asset and only a minority, S. 1498 among them, name digital assets."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "disagree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": "argu-ban-official-leaves-barring-members"
+    },
+    {
+     "id": "forced-divestiture-imposes-real",
+     "edge": 7,
+     "side": "disagree",
+     "text": "Forced divestiture of individual stocks imposes real costs on officials of ordinary means and narrows who can afford to serve.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Selling on a schedule set by law rather than by the holder can realize gains at a bad time and trigger tax."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "Executive branch appointees already use certificates of divestiture to defer capital gains on forced sales, so the tax cost is a solved problem."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "Congress is already far wealthier than the country it represents, so forced divestiture mainly inconveniences people who are not of ordinary means."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "disagree"
+      },
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "strength",
+       "side": "disagree"
+      },
+      {
+       "page": "members-congress-president-barred",
+       "page_text": "Members of Congress and the president should be barred from owning or trading individual stocks.",
+       "section": "cba",
+       "side": "disagree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": "argu-forced-divestiture-imposes-barring-members"
+    },
+    {
+     "id": "members-keep-property-rights",
+     "edge": 8,
+     "side": "disagree",
+     "text": "Members of Congress keep the property rights of other citizens, and a ban on owning individual stocks restricts a lawful activity because of the job someone holds.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "No court has held that taking office forfeits ordinary property rights."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "Every federal employee below the president is already subject to the criminal conflict-of-interest statute."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "A ban on members of Congress owning individual stocks attaches to the office rather than to the person."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "Judges, military officers and Federal Reserve officials accept restrictions on their holdings."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "Nobody is compelled to take a seat in Congress."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "disagree"
+      },
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "disagree"
+      },
+      {
+       "page": "members-congress-president-barred",
+       "page_text": "Members of Congress and the president should be barred from owning or trading individual stocks.",
+       "section": "argument",
+       "side": "disagree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": "argu-members-keep-property-barring-members"
+    },
+    {
+     "id": "congress-will-enforce-ban",
+     "edge": 9,
+     "side": "disagree",
+     "text": "Congress will not enforce a stock ownership ban on itself, so the statute would put a symbol in place of the enforcement reform that could work.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "The STOCK Act is the precedent: Congress passed it, then weakened the disclosure provision a year later and left the penalty at $200."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "A stock ownership ban can be enforced by anyone reading an ownership list, unlike a reporting rule that depends on the ethics committees."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "A penalty scaled to the value of the trade, rather than a flat fee, removes the discretion that made the STOCK Act toothless."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "disagree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": "argu-congress-will-enforce-barring-members"
+    },
+    {
+     "id": "qualified-blind-trust-already-removes",
+     "edge": 2619,
+     "side": "disagree",
+     "text": "A qualified blind trust already removes an official's knowledge of and control over individual holdings, so a ban on owning individual stocks adds enforcement cost without removing a conflict the trust has not already removed.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "Under 5 CFR 2634.403(a)(2) and 5 U.S.C. 13104(f)(4)(A), an official knows which assets they put into a qualified blind trust, and conflict-of-interest law keeps treating those assets as theirs until the trustee reports that each one has been sold or is worth less than $1,000; only the trustee's later trades are hidden from them."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "members-congress-president-barred",
+       "page_text": "Members of Congress and the president should be barred from owning or trading individual stocks.",
+       "section": "argument",
+       "side": "disagree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    }
+   ]
+  },
+  {
+   "parent": "barring-president-members-congress",
+   "parent_kind": "belief",
+   "parent_text": "Barring the president and members of Congress from giving any official government function to a family member would reduce the use of public office for private gain.",
+   "parent_findings": [
+    "The Justice Department concluded that the federal anti-nepotism statute does not bar a presidential relative's appointment to the White House Office.",
+    "Relatives of the president by marriage have held Senate-confirmed and envoy positions outside the White House Office, including an ambassadorship in 2025 and a special envoy designation in February 2026.",
+    "Presidential relatives who became federal employees filed public financial disclosures reporting assets of up to roughly $762 million, with multiple amendments adding previously omitted holdings.",
+    "Federal candidates paid a combined $1.3 million in wages to people sharing their surname in one election cycle, entirely through campaign committees that no official-duty rule reaches."
+   ],
+   "rows": [
+    {
+     "id": "anti-nepotism-statute-stops",
+     "edge": 86,
+     "side": "agree",
+     "text": "The anti-nepotism statute stops at the White House door, so the rule does not reach the place where the stakes are highest.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "The Office of Legal Counsel concluded in January 2017 that 3 U.S.C. 105, which lets the president appoint White House staff \"without regard to any other provision of law,\" exempts those appointments from the anti-nepotism statute."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "The D.C. Circuit said in 1993 that it doubted Congress meant to include the White House in the anti-nepotism statute at all."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "The D.C. Circuit's 1993 statement on the anti-nepotism statute was dicta in a case about something else, and the 2017 Office of Legal Counsel opinion binds only the executive branch, so the White House gap in the statute is arguable rather than settled."
+      },
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "The anti-nepotism statute stops at the White House door."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "agree"
+      }
+     ],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "relative-cannot-supervised-disciplined",
+     "edge": 87,
+     "side": "agree",
+     "text": "A relative cannot be supervised, disciplined or fired the way another official can, so the ordinary checks on an official's conduct do not operate.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Every other federal employee has a chain of command that ends somewhere other than a parent or a spouse."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Career staff who would challenge another adviser face a different calculation when the adviser is the president's family."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "White House advisers serve at the president's pleasure regardless of relation, so no adviser is really supervised in the ordinary sense."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "agree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "official-role-gives-family",
+     "edge": 88,
+     "side": "agree",
+     "text": "An official role gives a family member a channel that foreign governments and business partners can use, with the family's private interests attached to it.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "A relative in an envoy or ambassadorial post is a point of contact whose family holds private business interests in the same regions."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "A government receiving a president's relative as envoy cannot separate the official role from the family relationship."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "A relative's official role carrying private family interests is a conflict-of-interest problem that divestiture and recusal rules address directly, without a bar on service."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "A government receiving a president's relative as envoy has no reason to try to separate the official role from the family relationship."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "agree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "rule-already-applies-every",
+     "edge": 89,
+     "side": "agree",
+     "text": "The anti-nepotism rule already applies to every other federal agency, so extending it to the White House closes a gap rather than inventing a restriction.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "5 U.S.C. 3110 has barred officials from appointing relatives in the agencies they control since 1967."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "House rules separately bar a member from keeping a spouse in a paid position on official staff."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "Ambassadorships and envoy posts sit outside the White House Office, so they are already covered by the existing anti-nepotism statute if anything is, which means the gap is in enforcement rather than in coverage."
+      },
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "The anti-nepotism rule already applies to every other federal agency."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "agree"
+      }
+     ],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "formal-appointment-what-brings",
+     "edge": 90,
+     "side": "disagree",
+     "text": "Formal appointment is what brings a president's relative inside the ethics rules; a bar on relatives holding official roles pushes the same influence outside them, where nothing applies.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Ivanka Trump and Jared Kushner became subject to the criminal conflict-of-interest statute, the Hatch Act, the Presidential Records Act and public financial disclosure only when they became federal employees in 2017."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Ivanka Trump and Jared Kushner's July 2017 disclosures reported assets of up to roughly $762 million, which no rule would have required of a private adviser."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "An informal adviser leaves no record, takes no oath and files nothing."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "The choice is not between a formal role and an informal one; a bar on relatives could reach anyone performing official functions regardless of title, which is what the proposal to bar relatives from official government functions says."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "disagree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": "argu-formal-appointment-what-barring-president"
+    },
+    {
+     "id": "problem-people-actually-point",
+     "edge": 91,
+     "side": "disagree",
+     "text": "The problem people actually point to is relatives trading on the family name in private business, which a bar on relatives holding official government functions does not touch.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "The recurring controversies over officials' relatives in both parties involve relatives' private ventures, consulting and board seats, not official duties."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Campaign committees may pay a candidate's relatives at fair market value, outside any official-duty rule."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "A proposal's failure to solve every adjacent problem is not an argument that it solves nothing."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "In the 2020 cycle, 81 federal candidates paid a combined $1.3 million in wages to people sharing their surname, all outside any official-duty rule."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "disagree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": "argu-problem-people-actually-barring-president"
+    },
+    {
+     "id": "president-entitled-advisers-he",
+     "edge": 92,
+     "side": "disagree",
+     "text": "A president is entitled to advisers he trusts, and Congress's power to tell him whom he may consult is constitutionally contested.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "The 2017 OLC opinion rests on a statute Congress wrote giving the president unusually free rein over White House staffing."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Courts have been reluctant to police the president's choice of advisers."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "Congress created the president's latitude over White House staffing and can narrow it."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "Ambassadors require Senate confirmation regardless of the president's latitude over White House staffing."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "disagree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "competence-neither-inherited-nor",
+     "edge": 93,
+     "side": "disagree",
+     "text": "Competence is neither inherited nor disqualified by relation, and a blanket bar on officials' relatives holding government roles excludes people for a relationship rather than for a conflict.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Some relatives of officials have relevant qualifications independent of the relationship."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "A bar on relatives in official roles is not a judgment about ability; it is a rule about the structural problem of an unsupervisable subordinate."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "Anyone qualified can serve in any administration other than their relative's."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "disagree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    }
+   ]
+  },
+  {
+   "parent": "requiring-president-members-congress",
+   "parent_kind": "belief",
+   "parent_text": "Requiring the president and members of Congress to publish their tax returns would reduce the use of public office for private gain.",
+   "parent_findings": [
+    "The mandatory IRS audit of presidential returns was \"dormant, at best,\" and the audit of Donald Trump's 2015 and 2016 returns opened on April 3, 2019, the day the House Ways and Means Committee requested them; only 2016 was completed in office.",
+    "Nixon released his tax returns in December 1973 and asked the Joint Committee on Taxation to review them; the review found roughly $465,000 in back taxes owed.",
+    "The public financial disclosure form already requires assets, income sources, liabilities, positions, agreements and gifts, reported in value ranges.",
+    "A state law requiring five years of tax returns from presidential primary candidates was struck down unanimously on state constitutional grounds."
+   ],
+   "rows": [
+    {
+     "id": "internal-check-failed-one",
+     "edge": 140,
+     "side": "agree",
+     "text": "The internal check on presidents' tax returns failed in the one case that tested it: the mandatory presidential audit was dormant, and the audit of the first two years opened the day Congress asked for the returns.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "The mandatory presidential audit program, required by the Internal Revenue Manual since 1977, was dormant, at best."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Only one of the six years of IRS audits of the president's tax returns was completed while the president was in office."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "The mandatory presidential audit program has no statutory backing to fail against."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "The Ways and Means Committee's December 20, 2022 report found from the IRS audit files on Donald Trump's returns that only one of the first two years' audits opened the day Chairman Neal first asked for the returns (April 3, 2019): the one on the 2015 return, which was not designated mandatory. The 2016 return, the only one designated a mandatory audit, was not selected for examination until September 18, 2019 (an IRS letter of December 15, 2022 gave earlier start dates that the committee could not substantiate)."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "The audit of the president's 2015 and 2016 tax returns opened on April 3, 2019, the day the Ways and Means chairman asked for the president's returns."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "One administration is one data point for judging the internal check on presidents' tax returns."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "agree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "every-president-carter-through",
+     "edge": 141,
+     "side": "agree",
+     "text": "Every president from Carter through Obama released tax returns voluntarily, so a requirement restores a forty-year norm rather than inventing an obligation.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "The practice of presidents releasing their tax returns began after Nixon released his returns in December 1973 and the Joint Committee on Taxation found roughly $465,000 in back taxes owed."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "A norm of releasing tax returns that survived nine presidencies and then failed is the standard case for codifying it."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "A voluntary norm that a president may decline is different in kind from a legal command, and the case for the first is not automatically a case for the second."
+      },
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Every president from Carter through Obama released tax returns voluntarily."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "agree"
+      }
+     ],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "published-return-can-checked",
+     "edge": 142,
+     "side": "agree",
+     "text": "A published tax return of the president or a member of Congress can be checked by anyone, which is the only enforcement that does not depend on an agency the official appoints.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "The IRS commissioner is a presidential appointee, which is the structural problem the dormant presidential audit illustrates."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Journalists and accountants found the significant items in the 2022 release of the president's tax returns within days."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "Public review of a published tax return is not adjudication; it produces contested interpretations rather than findings."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "agree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "return-shows-tax-positions",
+     "edge": 143,
+     "side": "disagree",
+     "text": "A return shows tax positions, not conflicts, and the disclosure form already lists assets, income sources, liabilities and positions in categories built for conflict screening.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "The Ethics in Government Act disclosure form was designed for conflict screening."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Nothing on a tax return identifies which decisions an official participates in."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "The value ranges on the financial disclosure form hide magnitude, and magnitude is what distinguishes a nominal interest from a controlling one."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "The federal financial disclosure form does not show foreign income or the identity of lenders."
+      },
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "The disclosure form already lists assets, income sources, liabilities and positions in categories built for conflict screening."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "The Ethics in Government Act disclosure form is filed annually by every senior official."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "disagree"
+      }
+     ],
+     "cites_url": true,
+     "linkage_page": "argu-return-shows-tax-requiring-president"
+    },
+    {
+     "id": "publication-exposes-spouses-children",
+     "edge": 144,
+     "side": "disagree",
+     "text": "Publication of officials' tax returns exposes spouses, children and business partners who never ran for office.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "A joint tax return contains the spouse's complete finances."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "The pass-through entities on an official's tax return name partners who hold no office."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "Filing separately, or redacting identified third parties, answers most of the exposure of family members and partners without giving up the publication of officials' tax returns."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "disagree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "route-constitutionally-narrow-disclosure",
+     "edge": 145,
+     "side": "disagree",
+     "text": "The route to requiring the president and members of Congress to publish their tax returns is constitutionally narrow: a disclosure condition on ballot access was already struck down once, and a badly drafted rule would be litigated rather than obeyed.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "The California Supreme Court struck the state's five-year tax return requirement for presidential primary candidates in November 2019."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "The California Supreme Court's 2019 decision striking the state's tax return requirement rested on the California constitution's ballot-access provision and expressly did not reach federal questions, so it says little about a federal statute imposing a duty on officeholders rather than a condition on candidates."
+      },
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "A tax return disclosure condition on ballot access was already struck down once."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "disagree"
+      }
+     ],
+     "cites_url": true,
+     "linkage_page": "argu-route-constitutionally-narrow-requiring-president"
+    },
+    {
+     "id": "sophisticated-wealth-sits-pass",
+     "edge": 146,
+     "side": "disagree",
+     "text": "Sophisticated wealth sits in pass-through entities and trusts that file their own returns, so a personal tax return can be published and show very little.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "A personal tax return reports a distributive share of a pass-through entity's income, not the entity's transactions or counterparties."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "The 2022 release of the president's tax returns required the related business returns to be informative."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "A tax return publication proposal can require the related entity returns, as the Ways and Means Committee obtained them in 2022."
+      },
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Sophisticated wealth sits in pass-through entities and trusts that file their own returns."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Business returns are not what any tax return publication proposal would publish."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "disagree"
+      }
+     ],
+     "cites_url": true,
+     "linkage_page": ""
+    }
+   ]
+  },
+  {
+   "parent": "letting-congress-overturn-presidential",
+   "parent_kind": "belief",
+   "parent_text": "Letting Congress overturn a presidential pardon by a two-thirds vote of both chambers would reduce the use of the pardon power for private gain.",
+   "parent_findings": [
+    "58 percent of Americans said the president grants too many pardons and 56 percent supported a constitutional amendment limiting the power, with Democrats at 76 percent and Republicans at 34 percent.",
+    "A federal judge unsealed a redacted opinion describing a Justice Department investigation into an alleged bribery-for-pardon scheme; no names were released and nobody was charged.",
+    "Independent boards hold or gate the clemency power in more than a dozen states, and those systems operate continuously.",
+    "The Supreme Court held that the pardon power is not subject to legislative control and that Congress can neither limit the effect of a pardon nor exclude any class of offenders from it.",
+    "Proposals to let Congress nullify pardons by two-thirds vote have been introduced with bipartisan sponsorship and have not moved out of committee."
+   ],
+   "rows": [
+    {
+     "id": "clemency-only-executive-power",
+     "edge": 192,
+     "side": "agree",
+     "text": "Clemency is the only executive power with no check at all: impeachment reaches the officer, not the act, and the act is final the moment it is signed.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "A pardon cannot be undone by anyone."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Impeachment would not void a pardon even if it were used to address one."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "Finality is the design, not an oversight: a pardon that could be revisited would not settle anything."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "A federal pardon is not final when signed: delivery is essential to its validity (United States v. Wilson, 1833), and in In re De Puy (S.D.N.Y. 1869) a court upheld President Grant's revocation of a pardon President Johnson had signed but not delivered."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Every executive act other than a pardon can be reversed by statute, defunded, enjoined or undone by a successor."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Impeachment has never been used to address a pardon."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "agree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "pardons-granted-president-s",
+     "edge": 193,
+     "side": "agree",
+     "text": "Pardons granted to the president's relatives, donors, business partners and co-defendants are the clearest case of office used for private benefit, and nothing reviews them.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Presidents of both parties have pardoned relatives and close associates, including in December 2020, December 2024 and January 2025."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "About 93 percent of one administration's first-term clemency grants bypassed the Justice Department review process that exists to screen petitions on the merits."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "The private benefit attributed to a president's pardon of a relative is inferred from the relationship rather than shown."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "A president's pardon of a relative may still be within the pardon power's legitimate scope."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "agree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "two-thirds-threshold-means",
+     "edge": 194,
+     "side": "agree",
+     "text": "A two-thirds threshold for a congressional override means only the pardons that both parties find indefensible would ever be reversed.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Two thirds of both chambers of Congress is a bar that is rarely met."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "A two-thirds threshold cannot be reached on a party-line vote in any recent Congress."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "A threshold that can never be met is not a check; it is a symbol that would sit unused."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "A two-thirds threshold for overturning a pardon could be met against a president whose party has just lost badly, which is precisely when passions are highest."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Two thirds of both chambers of Congress is the same bar as a veto override and a constitutional amendment proposal."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "agree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "most-states-already-put",
+     "edge": 195,
+     "side": "agree",
+     "text": "Most states already put a structural check on clemency and those systems function.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Independent boards hold the clemency power outright in Alabama, Connecticut, Georgia, Idaho, South Carolina and Utah."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Texas, Pennsylvania, Arizona, Delaware, Oklahoma and Massachusetts require a favorable board recommendation before the governor can act on clemency."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "State clemency boards are prior checks by an appointed board, not a subsequent veto by the legislature, which is a different mechanism with different incentives."
+      },
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Most states already put a structural check on clemency."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "agree"
+      }
+     ],
+     "cites_url": true,
+     "linkage_page": "argu-most-states-already-letting-congress"
+    },
+    {
+     "id": "article-ii-grants-power",
+     "edge": 196,
+     "side": "disagree",
+     "text": "Article II grants the pardon power without a congressional role, and the Supreme Court has held it is not subject to legislative control, so letting Congress overturn a pardon requires a constitutional amendment rather than a statute.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Ex parte Garland (1866) held that Congress \"can neither limit the effect of his pardon, nor exclude from its exercise any class of offenders.\""
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Schick v. Reed (1974) held the pardon power flows from the Constitution and cannot be modified by Congress."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "The proposals actually introduced to let Congress overturn pardons are constitutional amendments, not statutes, which concedes that a statute cannot do it."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "The proposal to let Congress overturn a pardon by a two-thirds vote does not specify a statute, so the amendment route satisfies it."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "Some scholars argue Congress may criminalize corrupt pardon transactions without limiting the pardon power itself."
+      },
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Article II grants the pardon power without a congressional role, and the Supreme Court has held the pardon power is not subject to legislative control."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "disagree"
+      }
+     ],
+     "cites_url": true,
+     "linkage_page": "argu-article-ii-grants-letting-congress"
+    },
+    {
+     "id": "clemency-exists-correct-injustices",
+     "edge": 197,
+     "side": "disagree",
+     "text": "Clemency exists to correct injustices the political branches will not, so a legislative veto would remove precisely the unpopular mercy the power is for.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "The pardon power was designed for the case where the law has worked an injustice that the majority is content with."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Mass commutations of drug sentences were unpopular when granted and are now widely defended."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "A two-thirds bar protects unpopular mercy: a simple majority could not reverse it."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "The pardons that prompt calls for a congressional override are not unpopular mercy; they are grants to the president's own circle."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "disagree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "reversible-pardon-pardon-nobody",
+     "edge": 198,
+     "side": "disagree",
+     "text": "A reversible pardon is not a pardon: nobody could rely on it, and the power to settle whole classes of cases through amnesties would end.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Recipients of a reversible pardon would face an indefinite period in which their conviction could be restored."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Under a congressional override, amnesties covering thousands of people would become provisional, which defeats their purpose."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "A time limit on a congressional override, for example sixty days from the grant, removes the indefinite exposure while keeping the check."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "disagree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "narrower-fix-reaches-actual",
+     "edge": 199,
+     "side": "disagree",
+     "text": "A fix narrower than a congressional override reaches the actual abuse of pardons without touching the pardon power: prosecute bribes paid for pardons, and require the review file to be published.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Accepting payment for a pardon is already prosecutable under the federal bribery statute."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Publishing the Pardon Attorney's file would expose the grants that bypassed review without altering the pardon power."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "No bribery-for-pardon prosecution has ever been brought, so \"already prosecutable\" describes a theory rather than a practice."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "Publication of the Pardon Attorney's file exposes a grant after it is final and reverses nothing."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "A court described an investigation into bribery for a pardon in an opinion unsealed in December 2020."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "public-office-private-gain",
+       "page_text": "Topic page: Public office and private gain",
+       "section": "rung",
+       "side": "disagree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    }
+   ]
+  },
+  {
+   "parent": "public-office-usable-private",
+   "parent_kind": "belief",
+   "parent_text": "Public office should not be usable for private gain.",
+   "parent_findings": [],
+   "rows": [
+    {
+     "id": "every-federal-ethics-statute",
+     "edge": 251,
+     "side": "agree",
+     "text": "Every federal ethics statute since the 1962 conflict-of-interest reforms rests on the principle that public office should not be usable for private gain, so rejecting it would unsettle the whole body of law rather than one rule.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "The criminal conflict-of-interest statute, the Ethics in Government Act, the Hatch Act and the emoluments clauses all presuppose that public office should not be usable for private gain."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "Shared premises of a body of law can still be wrong."
+      },
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Every federal ethics statute since the 1962 conflict-of-interest reforms rests on the principle that public office should not be usable for private gain."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "The longevity of a legal premise is not an argument that the premise is right."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "if-office-can-used",
+     "edge": 252,
+     "side": "agree",
+     "text": "If office can be used for private gain, decisions go to whoever pays the most rather than to whoever is right, which is the definition of a government that does not work.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Comparative work on state capture finds that where officials profit from decisions, investment and growth fall."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "The step from \"some officials profit\" to \"decisions are for sale\" is a long one that is asserted rather than shown."
+      }
+     ],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "rare-principle-supermajority-agreement",
+     "edge": 253,
+     "side": "agree",
+     "text": "Keeping public office from being used for private gain is the rare principle with supermajority agreement across parties: 86 percent of registered voters backed a congressional stock trading ban, including 87 percent of Republicans and 88 percent of Democrats.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "The 86 percent figure for a congressional stock trading ban comes from the Program for Public Consultation, University of Maryland, fielded May 2023, n = 2,625 registered voters."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "Agreement on one application of a principle does not establish agreement on the principle."
+      },
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "A congressional stock trading ban was backed by 86 percent of registered voters, including 87 percent of Republicans and 88 percent of Democrats."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "Polling majorities are not evidence that a claim is true."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "stated-level-principle-decides",
+     "edge": 254,
+     "side": "disagree",
+     "text": "Stated as broadly as \"public office should not be usable for private gain,\" the principle decides nothing, because every real dispute is about what counts as \"gain\" and what counts as \"using\" the office.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "A member of Congress who owns a farm and votes on farm policy gains, and nobody thinks that is corruption."
+      },
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Every official gains from a healthy economy their votes affect."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "A principle that does not resolve hard cases still rules out easy ones, and the easy ones are most of the caseload."
+      }
+     ],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "taken-literally-bar-anyone",
+     "edge": 255,
+     "side": "disagree",
+     "text": "Taken literally, the principle that public office should not be usable for private gain would bar anyone who owns anything from serving, which would leave office to people with no stake in the country they govern.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "agree",
+       "text": "Legislators are supposed to represent constituents whose interests they often share, including financial ones."
+      },
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "Every version of the rule against using office for private gain that has actually been proposed distinguishes a general stake shared with constituents from a specific stake in a decision the official controls."
+      }
+     ],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    }
+   ]
+  }
+ ]
+}

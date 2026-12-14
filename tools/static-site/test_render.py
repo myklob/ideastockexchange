@@ -67,6 +67,27 @@ def readable(h):
 
 
 
+def add_links(h):
+    """The Add links on a page, by id. A page carries a link under each table and not a form (the forms are written once,
+    to data/forms.html, and contribute.js builds a link's form from there), so what a test once read off the form it now
+    reads off the link: the table and the side it names, the address it goes to with scripts off and what that address
+    fills in, its words, and any wording it hands the form."""
+    from urllib.parse import parse_qs, urlsplit
+    out = {}
+    for tag, text in re.findall(r'(<a\b[^>]*\bclass="addlink"[^>]*>)([^<]*)</a>', h):
+        a = dict(re.findall(r'\s([\w-]+)="([^"]*)"', tag))
+        o = re.search(r"\sdata-o='([^']*)'", tag)
+        href = htmlmod.unescape(a['href'])
+        out[a['id']] = {'section': a['data-add'], 'side': a.get('data-side', 'agree'), 'text': text, 'href': href, 'tag': tag,
+                        'q': parse_qs(urlsplit(href).query), 'o': json.loads(htmlmod.unescape(o.group(1))) if o else {}}
+    return out
+
+
+def forms_in(markup):
+    """The forms in a piece of markup, a page or data/forms.html, by id less the add- every one starts with."""
+    return {m.group(1): m.group(0) for m in re.finditer(r'<form class="add" id="add-([a-z_-]+)".*?</form>', markup, re.S)}
+
+
 def sec_at(h, sec):
     """Where a section's heading starts on a page, or -1. A claim page heads its reasons "Is it true?" where a belief
     page says Argument Trees (render_site.REASONS_TITLE), and a check of the reasons has to read both."""
@@ -1780,14 +1801,16 @@ class TestTheBestWorksAreBestByAYardstick(unittest.TestCase):
             self.assertIn(f'<h2 id="{a}">', self.media, f'the crumb points at #{a}, which is not on the list')
 
     def test_an_empty_section_says_what_is_missing_and_takes_the_first_row(self):
-        forms_re = r'<form class="add" id="add-([a-z_-]+)"'
+        with open(os.path.join(self.dir, 'data', 'forms.html'), encoding='utf-8') as fh: written = forms_in(fh.read())
         for mp in self.works:
             h, key, sp = self._work(mp), self.c.key[mp], self.c.specs[mp]
-            forms = set(re.findall(forms_re, h))
+            links = add_links(h)
             for f in ('argument-agree', 'argument-disagree', 'impact', 'evidence', 'criterion', 'prediction', 'interest', 'assumption', 'bias'):
-                self.assertIn(f, forms, f'{key} has no {f} form')
-            for f in re.findall(r'<form class="add".*?</form>', h, re.S):
-                self.assertIn(f'name="page" value="{key}"', f, f'{key}: a form files its row somewhere else')
+                self.assertIn('add-' + f, links, f'{key} has no {f} link')
+                self.assertIn(f, written, f'the {f} link on {key} opens a form that was never written')
+            for fid, a in links.items():
+                self.assertEqual(a['q']['page'], [key], f'{key}: {fid} files its row somewhere else')
+            self.assertNotIn('<form class="add"', h, f'{key} carries a form its link could have opened')
             i = h.find('<span>Is It a Great Work?'); sec = h[i:h.find('</section>', i)]
             if not (sp['evid']['for'] or sp['evid']['against']):
                 self.assertIn('No finding about how good this work is has been added yet', sec)
@@ -2945,14 +2968,20 @@ class TestTheBeliefPageKeepsTheTemplatesOrderAndRows(unittest.TestCase):
         for sec, words in (('cba', 'externalities'), ('short_term', 'transition cost'), ('long_term', 'structural change'),
                            ('obstacle', 'acknowledging'), ('bias', 'confirmation bias'), ('law', 'federal')):
             self.assertIn(words, RS.FORMS[sec]['hint'], sec)
-            self.assertIn(htmlmod.escape(RS.FORMS[sec]['hint'], quote=True)[:30], self.a, f'the {sec} form does not show its hint')
+            self.assertIn(f'id="add-{sec}"', self.a, f'page a has no link that opens the {sec} form')
+            self.assertIn(htmlmod.escape(RS.FORMS[sec]['hint'], quote=True)[:30], forms_in(RS.forms_fragment())[sec], f'the {sec} form does not show its hint')
 
 
 class TestPeopleCanTakePart(unittest.TestCase):
-    """There is no server, so GitHub is the backend: every form on a page is a GET to the new-issue address,
-    prefilled from the fields the issue forms declare, and contribute.js checks what is typed against every
-    claim in the tables before it gets that far. The page has to carry exactly the field ids the issue forms
-    and the intake Action parse, or a submission lands in GitHub with its fields empty."""
+    """There is no server, so GitHub is the backend: every form is a GET to the new-issue address, prefilled from
+    the fields the issue forms declare, and contribute.js checks what is typed against every claim in the tables
+    before it gets that far. A form has to carry exactly the field ids the issue forms and the intake Action
+    parse, or a submission lands in GitHub with its fields empty.
+
+    A page carries a link under each table and not the form: a form under every table was half of all the HTML on
+    the site. The forms are written once, to data/forms.html, and contribute.js builds a link's form from there
+    when the link is used (test_contribute runs that). So each promise about a form is checked in two places, the
+    link on the page and the form in that file, and three forms that stay whole on a page are read where they are."""
 
     # every table a belief page carries, as the form ids: the arguments by side, then one per section
     SECTIONS = ('argument-agree', 'argument-disagree', 'evidence', 'falsify', 'prediction', 'criterion', 'cba', 'short_term', 'long_term',
@@ -2969,10 +2998,12 @@ class TestPeopleCanTakePart(unittest.TestCase):
         cls.html, cls.c, cls.dir = cls.parent.html, cls.parent.c, cls.parent.dir
         cls.claims = [p for p in cls.c.specs if cls.c.kind(p) in ('belief', 'claim')]
         cls.indexed = [p for p in cls.c.specs if cls.c.kind(p) in ('belief', 'claim', 'interest')]
+        with open(os.path.join(cls.dir, 'data', 'forms.html'), encoding='utf-8') as fh: cls.written = fh.read()
+        cls.templates = forms_in(cls.written)
 
     @staticmethod
     def _forms(h):
-        return {m.group(1): m.group(0) for m in re.finditer(r'<form class="add" id="add-([a-z_-]+)".*?</form>', h, re.S)}
+        return forms_in(h)
 
     @staticmethod
     def _names(form):
@@ -2983,26 +3014,37 @@ class TestPeopleCanTakePart(unittest.TestCase):
         import intake
         self.assertEqual(set(RS.BELIEF_FORMS), {s.split('-')[0] for s in self.SECTIONS}, 'the list of forms a belief page carries moved')
         self.assertTrue(set(RS.BELIEF_FORMS) <= set(intake.PAGE_SECTIONS), 'a form on the page has no branch in intake')
+        # the form each link opens, as data/forms.html holds it: the page and where the claims index is are the two
+        # things it cannot know, and the script fills them from the link and from its own address
+        for sec in self.SECTIONS:
+            self.assertIn(sec, self.templates, f'data/forms.html has no form for {sec}')
+            f = self.templates[sec]
+            self.assertLessEqual(self._names(f), self.CONTRIBUTE_FIELDS, f'{sec}: a field the issue form does not declare')
+            self.assertIn('<textarea id="add-%s-text" name="text"' % sec, f)
+            self.assertIn('name="template" value="contribute.yml"', f); self.assertIn('name="labels" value="contribution"', f)
+            self.assertIn('name="page" value=""', f, f'{sec}: the form names a page before a link has said which')
+            self.assertIn(f'name="section" value="{sec.split("-")[0]}"', f)
+            self.assertIn('name="side"', f, f'{sec} has no side')
+            title = RS.TITLES[sec.split('-')[0]]
+            if isinstance(title, dict): title = title[sec.split('-')[1]]
+            self.assertIn(f'name="title" value="{title}: "', f, f'{sec}: the issue would carry the wrong title')
+            self.assertIn('data-index="data/claims_index.json"', f); self.assertIn('data-page=""', f)
+            self.assertIn('action="https://github.com/myklob/ideastockexchange/issues/new"', f)
+            self.assertIn('<button type="submit">', f); self.assertIn('class="dup" aria-live="polite"', f)
+            self.assertIn('opens GitHub', f, f'{sec} does not say submitting opens GitHub')
         checked = 0
         for pid in self.claims:
             h, key = self.html[pid], self.c.key[pid]
-            forms = self._forms(h)
+            links = add_links(h)
             for sec in self.SECTIONS:
-                self.assertIn(sec, forms, f'{key} has no form for {sec}')
-                self.assertEqual(h.count(f'id="add-{sec}"'), 1, f'{key} carries the {sec} form twice')
-                f = forms[sec]
-                self.assertLessEqual(self._names(f), self.CONTRIBUTE_FIELDS, f'{key} {sec}: a field the issue form does not declare')
-                self.assertIn('<textarea id="add-%s-text" name="text"' % sec, f)
-                self.assertIn('name="template" value="contribute.yml"', f); self.assertIn('name="labels" value="contribution"', f)
-                self.assertIn(f'name="page" value="{key}"', f); self.assertIn(f'name="section" value="{sec.split("-")[0]}"', f)
-                self.assertIn('name="side"', f, f'{key} {sec} has no side')
-                title = RS.TITLES[sec.split('-')[0]]
-                if isinstance(title, dict): title = title[sec.split('-')[1]]
-                self.assertIn(f'name="title" value="{title}: "', f, f'{key} {sec}: without a script the issue would carry the wrong title')
-                self.assertIn('data-index="../data/claims_index.json"', f); self.assertIn(f'data-page="{key}"', f)
-                self.assertIn('action="https://github.com/myklob/ideastockexchange/issues/new"', f)
-                self.assertIn('<button type="submit">', f); self.assertIn('class="dup" aria-live="polite"', f)
-                self.assertIn('opens GitHub', f, f'{key} {sec} does not say submitting opens GitHub')
+                self.assertIn('add-' + sec, links, f'{key} has no link for {sec}')
+                self.assertEqual(h.count(f'id="add-{sec}"'), 1, f'{key} carries the {sec} link twice')
+                a, (name, _, side) = links['add-' + sec], sec.partition('-')
+                self.assertEqual((a['section'], a['side']), (name, side or 'agree'), f'{key} {sec}: the link opens another table\'s form')
+                self.assertEqual(a['q'], {'template': ['contribute.yml'], 'page': [key], 'section': [name], 'side': [side or 'agree']},
+                                 f'{key} {sec}: with scripts off the link does not open the issue form for this page and table')
+            # the script finds the claims index, and the forms, from the address the page loaded it by
+            self.assertIn('<script src="../contribute.js" defer></script>', h, f'{key} carries Add links and not the script')
             checked += 1
         self.assertGreater(checked, 0)
 
@@ -3023,64 +3065,79 @@ class TestPeopleCanTakePart(unittest.TestCase):
         intake folds them into that cell as "title, producer, year, URL (checked date)"."""
         import render_site as RS
         seen = 0
-        for pid in self.claims[:10]:
-            forms = self._forms(self.html[pid])
-            for sec in ('evidence', 'media', 'law', 'person'):
-                self.assertTrue(RS.FORMS[sec]['url'])
-                self.assertIn('name="url" type="url"', forms[sec], f'{sec} form takes no address')
-                self.assertIn('name="date" type="date"', forms[sec], f'{sec} form takes no date')
+        forms = self.templates
+        for sec in ('evidence', 'media', 'law', 'person'):
+            self.assertTrue(RS.FORMS[sec]['url'])
+            self.assertIn('name="url" type="url"', forms[sec], f'{sec} form takes no address')
+            self.assertIn('name="date" type="date"', forms[sec], f'{sec} form takes no date')
+            for pid in self.claims[:10]:
+                self.assertIn('add-' + sec, add_links(self.html[pid]), f'{self.c.key[pid]} has no link that opens the {sec} form')
                 seen += 1
-            self.assertNotIn('name="url"', forms['argument-agree'], 'a reason is not a source and takes no address')
+        self.assertNotIn('name="url"', forms['argument-agree'], 'a reason is not a source and takes no address')
         self.assertGreater(seen, 0)
 
     def test_the_cost_and_benefit_form_takes_an_estimate_a_range_units_and_who_pays(self):
         """Every priced row on the site states one number and no range, and the form was the reason: it took a
         sentence and nothing else. It now takes the estimate, its low and high ends, the units and who pays."""
+        f = self.templates['cba']
+        for n in ('magnitude', 'mag_low', 'mag_high'):
+            self.assertIn(f'name="{n}" type="number" step="any" min="0"', f, f'the cost or benefit form has no {n}')
+        self.assertIn('name="units"', f); self.assertIn('name="who"', f)
+        self.assertNotIn('required', f.split('name="units"')[1].split('<button')[0], 'an estimate is demanded of a reader who has none')
+        self.assertNotIn('name="magnitude"', self.templates['evidence'], 'a finding asks for an estimate')
         for pid in self.claims[:10]:
-            f = self._forms(self.html[pid])['cba']
-            for n in ('magnitude', 'mag_low', 'mag_high'):
-                self.assertIn(f'name="{n}" type="number" step="any" min="0"', f, f'{self.c.key[pid]}: no {n}')
-            self.assertIn('name="units"', f); self.assertIn('name="who"', f)
-            self.assertNotIn('required', f.split('name="units"')[1].split('<button')[0], 'an estimate is demanded of a reader who has none')
-            self.assertNotIn('name="magnitude"', self._forms(self.html[pid])['evidence'], 'a finding asks for an estimate')
+            self.assertEqual(add_links(self.html[pid])['add-cba']['section'], 'cba', f'{self.c.key[pid]}: no link opens the cost or benefit form')
 
     def test_a_form_takes_one_line_of_the_page_until_its_link_is_clicked(self):
-        """A box per table was a quarter of a belief page's height, spent on fields most readers never type in.
-        Each form is a popover behind a one-line link, and the link opens it with no script. The link is all
-        the markup this costs, since a byte here is repeated on every form of every page: the close button is
-        the script's. The styles that hide a closed form sit inside a check that the browser knows popovers,
-        so one that does not shows every form in place as before, and a link to a form's address still shows
-        it when scripts are off."""
+        """A box per table was a quarter of a belief page's height, spent on fields most readers never type in, and a
+        hidden form per table was half of all the HTML on the site. What a page carries for a table is one link, and
+        the form it opens is in data/forms.html, written once. The link is all the markup this costs, since a byte
+        here is repeated under every table of every page. It is named as the form it opens is, or as the first of
+        its kind where the table is empty. A form that stays whole on a page is a popover behind a button that opens
+        it with no script; the styles that hide a closed one sit inside a check that the browser knows popovers, so
+        one that does not shows the form in place and hides the button, which would do nothing there. An Add link
+        is shown everywhere, because it does something everywhere."""
         import render_site as RS
-        checked = 0
+        checked = whole = 0
         for pid in self.claims:
             h, key = self.html[pid], self.c.key[pid]
+            links = add_links(h)
+            self.assertGreaterEqual(len(links), len(self.SECTIONS), f'{key} lost a link')
+            self.assertEqual(len(links), h.count('class="addlink" id="'), f'{key}: two links carry one id')
+            for fid, a in links.items():
+                label = re.search(r'<label\b[^>]*\bfor="%s-text"[^>]*>([^<]+)</label>' % re.escape(fid), self.written)
+                self.assertIsNotNone(label, f'{key} {fid}: the form the link opens has no heading')
+                self.assertIn(a['text'], (label.group(1), re.sub(r'^Add an? ', 'Add the first ', label.group(1))),
+                              f'{key} {fid}: the link and the form it opens are named differently')
+                self.assertLessEqual(len(a['tag']) - len(key), 280, f'{key} {fid}: the link has grown, and it is under every table of every page')
+                checked += 1
             forms = {re.search(r'\bid="([^"]+)"', t).group(1): t for t in re.findall(r'<form\b[^>]*\bclass="add"[^>]*>', h)}
-            links = {}
+            self.assertLessEqual(set(forms), {'add-belief'}, f'{key}: a form its link could have opened is on the page again')
+            buttons = {}
             for tag, text in re.findall(r'(<button\b[^>]*\bpopovertarget="[^"]+"[^>]*>)([^<]*)</button>', h):
                 fid = re.search(r'\bpopovertarget="([^"]+)"', tag).group(1)
                 self.assertIn('type="button"', tag, f'{key} {fid}: the button that opens the form would submit it')
                 # the Score's panel is one per page, not one per form, and closes with a button of its own
                 if fid == 'score-how': continue
                 self.assertIn('class="addlink"', tag, f'{key} {fid}: a second button per form is on every page of the site')
-                links.setdefault(fid, []).append(text)
-            self.assertGreaterEqual(len(forms), len(self.SECTIONS), f'{key} lost a form')
-            self.assertEqual(set(links), set(forms), f'{key}: a form no link opens, or a link that opens nothing')
+                buttons.setdefault(fid, []).append(text)
+            self.assertEqual(set(buttons), set(forms), f'{key}: a form no button opens, or a button that opens nothing')
             for fid, tag in forms.items():
                 self.assertRegex(tag, r'\spopover[\s>]', f'{key} {fid}: the form is a box on the page again')
-                self.assertEqual(len(links[fid]), 1, f'{key} {fid}: more than one link opens the form')
+                self.assertEqual(len(buttons[fid]), 1, f'{key} {fid}: more than one button opens the form')
                 label = re.search(r'<label\b[^>]*\bfor="%s-text"[^>]*>([^<]+)</label>' % re.escape(fid), h)
                 self.assertIsNotNone(label, f'{key} {fid}: the form has no heading')
-                self.assertEqual(links[fid][0], label.group(1), f'{key} {fid}: the link and the form it opens are named differently')
-                checked += 1
-        self.assertGreater(checked, len(self.claims))
+                self.assertEqual(buttons[fid][0], label.group(1), f'{key} {fid}: the button and the form it opens are named differently')
+                whole += 1
+        self.assertGreater(checked, len(self.claims)); self.assertGreater(whole, 0, 'no form that stays whole on a page was read')
         css = RS.CSS
         i = css.find('@supports selector(:popover-open){'); j = css.find('\n}\n', i)
         self.assertGreater(i, 0, 'the popover styles are not behind a check that the browser knows popovers'); self.assertGreater(j, i)
         inside, outside = css[i:j], css[:i] + css[j:]
         self.assertNotIn(':popover-open', outside, 'a browser that cannot open a popover is told to hide the forms')
-        self.assertIn('.addlink,.add .x{display:none}', outside, 'a browser that cannot open a popover shows a link that does nothing')
-        self.assertIn('.addlink{display:block', inside)
+        self.assertIn('button.addlink,.add .x{display:none}', outside, 'a browser that cannot open a popover shows a button that does nothing')
+        self.assertIn('button.addlink{display:block}', inside)
+        self.assertIn('\n.addlink{display:block', outside, 'an Add link is hidden from a browser in which it would still open its form')
         self.assertIn('.add[popover]:not(:popover-open):not(:target),.add[data-wired]:not(:popover-open){display:none}', inside,
                       'with scripts off, a link to a form\'s address reaches nothing')
         self.assertIn('.add[popover]:popover-open{position:fixed', inside)
@@ -3091,25 +3148,140 @@ class TestPeopleCanTakePart(unittest.TestCase):
         self.assertIn("'aria-label': 'Close'", js)
 
     def test_a_link_to_a_form_on_the_page_names_a_form_the_script_can_open(self):
-        """The gaps table, the invitation and the comment intake leaves on a vote all link to a form by its id.
-        A closed popover has no place on the page to scroll to, so contribute.js opens the form instead; the
-        link has to start with #add- for it to notice, and name a form that is there."""
+        """The gaps table, the invitation and the comment intake leaves on a vote all link to a form by its id, which
+        is now the id of the link that opens it. The page moves to that link and contribute.js opens its form; the
+        link has to start with #add- for the script to notice, and name a link, or a whole form, that is there."""
         seen = 0
         for pid in self.claims:
             h, key = self.html[pid], self.c.key[pid]
-            ids = {re.search(r'\bid="([^"]+)"', t).group(1) for t in re.findall(r'<form\b[^>]*\bclass="add"[^>]*>', h)}
+            ids = set(add_links(h)) | {re.search(r'\bid="([^"]+)"', t).group(1) for t in re.findall(r'<form\b[^>]*\bclass="add"[^>]*>', h)}
             for target in re.findall(r'<a\b[^>]*\bhref="#(add-[^"]+)"', h):
-                self.assertIn(target, ids, f'{key} links to #{target}, which is not a form on the page')
+                self.assertIn(target, ids, f'{key} links to #{target}, which is neither an Add link nor a form on the page')
                 seen += 1
         self.assertGreater(seen, 0)
         with open(os.path.join(self.dir, 'contribute.js')) as fh: js = fh.read()
         self.assertIn('a[href^="#add-"]', js)
+        self.assertIn("hasAttribute('data-add')", js, 'the script does not know a link from a form when it is asked to open one')
+
+    def test_every_link_to_a_form_anywhere_on_the_site_lands_on_one(self):
+        """From any page to any page: the lists that end "with no cost or benefit listed yet" link a belief's page at
+        #add-cba, and a link to a part of a page that is not there opens the page at its top without a word."""
+        from_to, opens = [], {}
+        def openers(path):
+            if path not in opens:
+                with open(path, encoding='utf-8') as fh: h = fh.read()
+                opens[path] = set(add_links(h)) | {'add-' + k for k in forms_in(h)}
+            return opens[path]
+        for sub in ('', 'p', 't', 'u'):
+            for fn in sorted(os.listdir(os.path.join(self.dir, sub))):
+                if not fn.endswith('.html'): continue
+                path = os.path.join(self.dir, sub, fn)
+                with open(path, encoding='utf-8') as fh: h = fh.read()
+                for where, part in set(re.findall(r'href="([^"#:]*)#(add-[^"]+)"', h)):
+                    from_to.append((os.path.join(sub, fn), where, part, os.path.normpath(os.path.join(self.dir, sub, where)) if where else path))
+        self.assertGreater(len(from_to), len(self.claims) // 2, 'too few links to a form were found for this to have read the site')
+        self.assertTrue(any(where for _, where, _, _ in from_to), 'no link from one page to a form on another was read')
+        for fn, where, part, target in from_to:
+            self.assertTrue(os.path.exists(target), f'{fn} links {where}#{part}, a page that was not written')
+            self.assertIn(part, openers(target), f'{fn} links {where}#{part}, which is neither an Add link nor a form there')
+
+    def test_the_forms_are_written_once_beside_the_other_data(self):
+        """data/forms.html holds every form an Add link can open and nothing else: one for each table a page or a topic
+        can take an entry in, a reason's once for each side, and not the one that proposes a belief, which stays on its
+        page. It is a piece of markup and not a page, so nothing links it and no list of pages names it."""
+        import render_site as RS
+        self.assertEqual(self.written, RS.forms_fragment(), 'data/forms.html is not what the build renders')
+        want = [x for s in RS.FORMS if s != 'belief' for x in ((s + '-agree', s + '-disagree') if s == 'argument' else (s,))]
+        self.assertEqual(re.findall(r'<form class="add" id="add-([a-z_-]+)"', self.written), want)
+        self.assertEqual(self.written.count('<form'), len(want)); self.assertEqual(self.written.count('</form>'), len(want))
+        self.assertTrue(self.written.startswith('<form') and self.written.endswith('</form>'), 'something other than forms is in the file')
+        self.assertEqual(re.sub(r'<form\b.*?</form>', '', self.written, flags=re.S), '', 'something sits between the forms')
+        for tag in ('<html', '<head', '<title', '<body', '<main', '<a ', '<script', 'addlink', 'href='):
+            self.assertNotIn(tag, self.written, f'{tag}: the forms have a page around them, or a link in them')
+        for sec, f in self.templates.items():
+            self.assertRegex(f, r'^<form class="add" id="add-%s" popover ' % re.escape(sec), f'{sec}: the form would not open over the page')
+            self.assertIn(f'data-repo="{RS.REPO}"', f)
+        self.assertFalse(os.path.exists(os.path.join(self.dir, 'forms.html')), 'the forms were written among the pages')
+        # the file by its own name, and not a page whose name ends in the same letters (online-platforms.html)
+        the_forms, named = re.compile(r'(?<![\w-])forms\.html'), []
+        for sub in ('', 't', 'u'):
+            for fn in os.listdir(os.path.join(self.dir, sub)):
+                if fn.endswith('.html'):
+                    with open(os.path.join(self.dir, sub, fn), encoding='utf-8') as fh: named += [fn] * bool(the_forms.search(fh.read()))
+        self.assertEqual(named, [], 'a page links the forms as if they were a page')
+        for name in ('pages_index.json', 'scores_index.json', 'claims_index.json'):
+            with open(os.path.join(self.dir, 'data', name), encoding='utf-8') as fh: self.assertIsNone(the_forms.search(fh.read()), f'{name} lists the forms as a page')
+        with open(os.path.join(self.dir, 'contribute.js'), encoding='utf-8') as fh: self.assertIn("'data/forms.html'", fh.read(), 'the script does not fetch the forms')
+
+    def test_every_add_link_on_every_kind_of_page_opens_a_form_that_was_written_and_files_on_its_page(self):
+        """Every page of every kind, and every topic: an Add link names a table and a side whose form is in
+        data/forms.html, carries the id a link to the form uses, and goes with scripts off to the issue form with its
+        own page, table and side filled in and nothing else, since every byte of it is repeated under every table.
+        Wording a page changes rides on the link, and has to be wording of a field that form has."""
+        import render_site as RS
+        pages = [(self.c.kind(pid), self.c.key[pid], self.html[pid]) for pid in self.c.specs]
+        for k in self.c.topics:
+            with open(os.path.join(self.dir, 't', self.c.topic_href(k)), encoding='utf-8') as fh: pages.append(('topic', k, fh.read()))
+        seen, worded = Counter(), Counter()
+        for kind, key, h in pages:
+            links = add_links(h)
+            self.assertEqual(len(links), h.count('class="addlink" id="'), f'{key}: two Add links carry one id')
+            for fid, a in links.items():
+                sec, side = a['section'], a['side']
+                self.assertIn(sec, RS.FORMS, f'{key}: {fid} names a table no form is for'); self.assertNotEqual(sec, 'belief')
+                self.assertIn(side, ('agree', 'disagree'), f'{key}: {fid}')
+                name = sec + ('-' + side if sec == 'argument' else '')
+                self.assertEqual(fid, 'add-' + name, f'{key}: a link to #add-{name} would not land on this link')
+                self.assertIn(name, self.templates, f'{key}: {fid} opens a form that was never written')
+                self.assertEqual(a['q'], {'template': ['contribute.yml'], 'page': [key], 'section': [sec], 'side': [side]}, f'{key}: {fid}')
+                self.assertTrue(a['href'].startswith(RS.NEW_ISSUE + '?template=contribute.yml&page='), f'{key}: {fid} goes to {a["href"]}')
+                self.assertRegex(a['tag'], r'\starget="_blank" rel="nofollow noopener">$', f'{key}: {fid}')
+                self.assertTrue(a['text'].strip(), f'{key}: {fid} has no words')
+                f = self.templates[name]
+                self.assertLessEqual(set(a['o']), set(RS.SAID), f'{key}: {fid} hands its form wording the script does not place')
+                if 'source' in a['o']: self.assertIn('name="source"', f, f'{key}: {fid} words a field its form does not have')
+                if 'sides' in a['o']:
+                    self.assertEqual(len(a['o']['sides']), 2, f'{key}: {fid}'); self.assertIn('<select id="%s-side" name="side"' % fid, f, f'{key}: {fid} names sides its form does not ask for')
+                for said in a['o']: worded[said] += 1
+                seen[kind] += 1
+        for kind in ('belief', 'claim', 'interest', 'media', 'linkage', 'importance', 'uniqueness', 'equivalence', 'topic'):
+            self.assertGreater(seen[kind], 0, f'no Add link on a {kind} page was read')
+        for said in RS.SAID: self.assertGreater(worded[said], 0, f'no link that changes its form\'s {said} was read')
+
+    def test_no_page_carries_a_form_its_link_can_open(self):
+        """The forms were half of all the HTML on the site. The ones left on a page are the one that proposes a belief,
+        where a topic is known, and the two on the list of works that pick their page from a list."""
+        for pid in self.c.specs:
+            self.assertLessEqual(set(forms_in(self.html[pid])), {'belief'}, f'{self.c.key[pid]} carries a form its link could have opened')
+            if self.c.kind(pid) not in ('belief', 'claim'): self.assertNotIn('<form class="add"', self.html[pid], self.c.key[pid])
+        for k in self.c.topics:
+            with open(os.path.join(self.dir, 't', self.c.topic_href(k)), encoding='utf-8') as fh:
+                self.assertLessEqual(set(forms_in(fh.read())), {'belief'}, f'topic {k} carries a form its link could have opened')
+        with open(os.path.join(self.dir, 'media.html'), encoding='utf-8') as fh: media = fh.read()
+        self.assertEqual(set(forms_in(media)), {'criterion', 'media'}); self.assertEqual(add_links(media), {})
+
+    def test_a_claim_nobody_has_argued_is_a_small_page(self):
+        """A claim page with nothing on it weighed 63,000 bytes, 37,000 of them forms nobody had opened, and there are
+        thousands of such pages. It is now under 40,000, and its Add links together are a small part of that."""
+        bare = [pid for pid in self.claims if self.c.kind(pid) == 'claim'
+                and not any(any(v.values()) if isinstance(v, dict) else v for k, v in self.c.specs[pid].items() if k in ('args', 'evid', 'pred_true', 'pred_false'))
+                and len(self.c.specs[pid].get('used_in') or []) <= 1]
+        self.assertGreater(len(bare), 100, 'too few claims with nothing on them to say what one weighs')
+        sizes = sorted(len(self.html[pid].encode('utf-8')) for pid in bare)
+        self.assertLess(sizes[len(sizes) // 2], 40000, 'a claim page with nothing on it has grown back')
+        self.assertLess(sizes[len(sizes) * 9 // 10], 40000, 'one bare claim page in ten is over the size the forms were taken off to reach')
+        for pid in bare[:50]:
+            links = add_links(self.html[pid])
+            self.assertLess(sum(len(a['tag']) + len(a['text']) + 4 for a in links.values()), 10000, f'{self.c.key[pid]}: its Add links have grown')
 
     def test_with_scripts_off_the_page_says_what_still_works(self):
         for pid in self.claims[:10]:
             h = self.html[pid]
             i = h.find('id="take-part"')
-            self.assertIn('<noscript><p class="fine">With scripts turned off, each form still opens GitHub', h[i:i + 2000])
+            self.assertIn('<noscript><p class="fine">With scripts turned off, each Add link opens the form on GitHub', h[i:i + 2000])
+            # which is what the address of each one is
+            for fid, a in add_links(h).items():
+                self.assertTrue(a['href'].startswith('https://github.com/myklob/ideastockexchange/issues/new?template=contribute.yml&'), f'{fid} goes to {a["href"]}')
 
     def test_the_page_says_once_how_to_take_part_and_links_the_rest(self):
         """The note under the Contribute heading says what a form does and the account it needs, in a sentence or two,
@@ -3211,12 +3383,12 @@ class TestPeopleCanTakePart(unittest.TestCase):
             else:
                 for v in ('agree', 'disagree'):
                     self.assertIn(f'page={key}&amp;vote={v}" rel="nofollow"><span class="sr">{v.capitalize()}</span>', h1, f'{key} ({k}) has no {v} vote on its heading line')
-            forms = self._forms(h)
-            if k == 'importance': self.assertIn('interest_listing', forms, f'{key} has no form for an interest at stake')
+            links = add_links(h)
+            if k == 'importance': self.assertIn('add-interest_listing', links, f'{key} has no link to add an interest at stake')
             else:
-                self.assertIn('argument-agree', forms, f'{key} ({k}) has no form for a reason to agree'); self.assertIn('argument-disagree', forms)
-                for f in (forms['argument-agree'], forms['argument-disagree']): self.assertIn(f'name="page" value="{key}"', f)
-            if k == 'media': self.assertIn('impact', forms, f'{key} has no form for a reason about its reach')
+                self.assertIn('add-argument-agree', links, f'{key} ({k}) has no link to add a reason to agree'); self.assertIn('add-argument-disagree', links)
+                for a in (links['add-argument-agree'], links['add-argument-disagree']): self.assertEqual(a['q']['page'], [key], f'{key}: a reason would be filed somewhere else')
+            if k == 'media': self.assertIn('add-impact', links, f'{key} has no link to add a reason about its reach')
             self.assertIn('<span>Contribute</span>', h, f'{key} ({k}) has no Contribute section')
             self.assertIn('href="https://github.com/myklob/ideastockexchange"', h, f'{key} does not link the repository')
             self.assertIn(RS.VOTE_SHORT, re.search(r'<p class="meta">.*?</p>', h, re.S).group(0),
@@ -3245,30 +3417,40 @@ class TestPeopleCanTakePart(unittest.TestCase):
         self.assertTrue(filled)
         for k in filled:
             with open(os.path.join(self.dir, 't', self.c.topic_href(k))) as fh: h = fh.read()
-            forms = self._forms(h)
+            links, forms = add_links(h), self.templates
             for sec in intake.TOPIC_SECTIONS:
-                self.assertIn(sec, forms, f'topic {k} has no form for its {sec} cells')
+                self.assertIn('add-' + sec, links, f'topic {k} has no link for its {sec} cells')
+                self.assertEqual(links['add-' + sec]['q'], {'template': ['contribute.yml'], 'page': [k], 'section': [sec], 'side': ['agree']}, f'topic {k} {sec}')
+                self.assertIn(sec, forms, f'the form for a topic\'s {sec} cells was never written')
                 f = forms[sec]
-                self.assertIn(f'name="page" value="{k}"', f); self.assertIn(f'name="section" value="{sec}"', f)
+                self.assertIn('name="page"', f); self.assertIn(f'name="section" value="{sec}"', f)
                 self.assertLessEqual(self._names(f), self.CONTRIBUTE_FIELDS)
                 if sec in intake.CATEGORIES:
-                    for cat in intake.CATEGORIES[sec]: self.assertIn(f'<option value="{cat}">', f, f'topic {k} {sec}: the form cannot file in {cat}')
+                    for cat in intake.CATEGORIES[sec]: self.assertIn(f'<option value="{cat}">', f, f'{sec}: the form cannot file in {cat}')
             self.assertIn('name="category" required', forms['rung'], 'a rung is typed, so its category is required')
 
     def test_a_form_for_a_side_sets_the_side_the_script_reads(self):
         """contribute.js reads data-side at submit time. A form with a side switch has to keep that attribute
         in step with the switch, and one without has to carry the side as a field, or the no-script GET and
         the scripted submit disagree about which side the row is on."""
+        self.assertGreater(len(self.templates), 30)
+        for sec, f in self.templates.items():
+            side = re.search(r'data-side="(agree|disagree)"', f)
+            self.assertIsNotNone(side, f'{sec} has no data-side')
+            self.assertEqual(side.group(1), 'disagree' if sec.endswith('-disagree') else 'agree', sec)
+            if '<select id="add-%s-side"' % sec in f:
+                self.assertIn("this.form.setAttribute('data-side',this.value)", f)
+                self.assertIn(f'<option value="{side.group(1)}" selected>', f)
+            else:
+                self.assertIn(f'<input type="hidden" name="side" value="{side.group(1)}">', f)
+        # the link says which side its form opens on, and its own address, where it goes with scripts off, says the same
+        seen = Counter()
         for pid in self.claims[:20]:
-            for sec, f in self._forms(self.html[pid]).items():
-                if sec == 'belief': continue
-                side = re.search(r'data-side="(agree|disagree)"', f)
-                self.assertIsNotNone(side, f'{sec} has no data-side')
-                if '<select' in f:
-                    self.assertIn("this.form.setAttribute('data-side',this.value)", f)
-                    self.assertIn(f'<option value="{side.group(1)}" selected>', f)
-                else:
-                    self.assertIn(f'<input type="hidden" name="side" value="{side.group(1)}">', f)
+            for fid, a in add_links(self.html[pid]).items():
+                self.assertEqual(a['q']['side'], [a['side']], f'{self.c.key[pid]} {fid}: the link and its address name different sides')
+                self.assertEqual(a['side'], 'disagree' if fid.endswith('-disagree') else 'agree', f'{self.c.key[pid]} {fid}')
+                seen[a['side']] += 1
+        self.assertGreater(seen['agree'], 0); self.assertGreater(seen['disagree'], 0)
 
     def test_the_heading_line_carries_the_two_vote_links_and_the_page_says_they_are_not_a_score(self):
         import render_site as RS
@@ -3330,10 +3512,10 @@ class TestPeopleCanTakePart(unittest.TestCase):
             for fn in os.listdir(os.path.join(self.dir, sub)):
                 if not fn.endswith('.html'): continue
                 with open(os.path.join(self.dir, sub, fn)) as fh: h = fh.read()
-                if '<form class="add"' not in h: continue
+                if '<form class="add"' not in h and 'class="addlink"' not in h: continue
                 seen += 1
-                self.assertIn(f'<script src="{"../" if sub else ""}contribute.js" defer></script>', h, f'{sub}/{fn} carries a form and not the script')
-        self.assertGreater(seen, len(self.claims), 'the forms are not on the belief pages plus the topic and home pages')
+                self.assertIn(f'<script src="{"../" if sub else ""}contribute.js" defer></script>', h, f'{sub}/{fn} carries a form or an Add link and not the script')
+        self.assertGreater(seen, len(self.claims), 'the Add links are not on the belief pages plus the topic and home pages')
 
     def test_the_topic_pages_and_the_home_page_propose_a_belief(self):
         for k in self.c.topics:
@@ -4561,8 +4743,12 @@ class TestAnEquivalencePageShowsWhatTheTemplateAsks(unittest.TestCase):
     def test_unfilled_assumptions_are_named_with_their_first_forms(self):
         i = self.t.find('Not filled in yet'); self.assertGreater(i, -1)
         self.assertIn('Hidden assumptions and bias risks', self.t[i:])
-        self.assertRegex(self.h, r'<button\b[^>]*popovertarget="add-assumption"[^>]*>Add the first assumption</button>')
-        self.assertRegex(self.h, r'<button\b[^>]*popovertarget="add-bias"[^>]*>Add the first bias</button>')
+        links = add_links(self.h)
+        self.assertEqual(links['add-assumption']['text'], 'Add the first assumption'); self.assertEqual(links['add-bias']['text'], 'Add the first bias')
+        # an equivalence has two wordings and not a claim, so each form's two sides are named for them, on the link
+        import render_site as RS
+        for fid, sec in (('add-assumption', 'assume'), ('add-bias', 'bias')):
+            self.assertEqual(links[fid]['o'], {'sides': [x.lower() for x in RS.KINDS['equivalence'][sec]]}, f'{fid}: the sides are the belief page\'s')
 
     def test_the_pattern_note_and_the_three_new_triggers(self):
         from build_subpages import KINDS

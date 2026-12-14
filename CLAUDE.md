@@ -406,9 +406,16 @@ belief is a draft, published with a `draft` mark in lists and on its own meta li
 listed in `data/drafts.json`. Improve a weak page by adding to it or by ranking it lower, never by removing it or its
 rows. `--complete-only` builds the gated site (complete beliefs and the pages beneath them, a row pointing at a draft
 keeping its words but not its link); CI builds everything. The home page's cards flow in columns so a short card leaves no gap; no card spans the page. People take part
-through GitHub, because there is no server: every belief page carries a form under each table that takes rows plus a
-propose-a-belief form (also on the home and topic pages), each a plain GET to a prefilled GitHub issue form and each
-one line on the page (a link that opens the form as a popover, so no table is followed by a box of empty fields), and
+through GitHub, because there is no server: every belief page carries an Add link under each table that takes rows plus a
+propose-a-belief form (also on topic pages), and each is one line on the page (so no table is followed by a box of
+empty fields). **A page carries the link and not the form** (December 2026): a hidden form under every table was half
+of all the HTML on the site, 219 MB of 667. The forms are written once, to `data/forms.html` (`forms_fragment()`), and
+`contribute.js` builds a link's form from that file the first time the link is used, as a popover filled in for the
+page, the table and the side. The link keeps the id the form had (`add-argument-agree`), and its own address is
+GitHub's issue form with the page, section and side filled in, which is where it goes with scripts off. Only the
+propose-a-belief form and the two forms on `media.html` that pick their page from a list stay whole on the page. Never
+put a form back on every page; a new kind of form goes in `FORMS` and is built on demand like the rest. Each form is a
+plain GET to a prefilled GitHub issue form, and
 `contribute.js` checks what is typed against `data/claims_index.json` (written by `build()` from the full tables, drafts
 included) so a duplicate becomes a vote for the claim already there; `intake.py` does the same check on the issue and
 records a vote in `content/votes.csv` or opens a pull request. A proposed belief has no row pointing at it to carry an `added_by`, so intake records who proposed it in `content/proposals.csv` (beside `votes.csv`, never in `pages`, which names no author on purpose), and `contributors.html` counts Beliefs started from it, the maintainer's line taking every belief the table names nobody for; the belief's page names the proposer and the exports carry it as `proposal`. A belief or row recorded as added by `anonymous` counts for nobody. Every login that proposes a belief, adds a row (its `added_by`) or votes gets a page at `u/<login>.html`, and `content/users.csv` with `user_links.csv` give a person a profile; the one marked maintainer (the owner, Mike Laub) is credited in every page footer and citation. No scorer reads any of it. A vote never moves a score: the page shows the counts on the

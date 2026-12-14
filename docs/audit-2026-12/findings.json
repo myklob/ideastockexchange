@@ -1,0 +1,296 @@
+{
+ "journey": [
+  {
+   "id": "journey-1",
+   "title": "Home, the best-beliefs list and every topic page rank by a 'belief score' that is not the Score the belief's own page leads with",
+   "severity": "high",
+   "where": "http://localhost:8765/beliefs/index.html (cards 'Short and strong beliefs' and 'Highest belief scores'); /beliefs/best.html (+ best-2, best-3); /beliefs/short.html; the 'Belief Score' / 'Belief score' column on all 104 /beliefs/t/*.html. Generator: tools/static-site/render_site.py render_index() (mini(... 'Belief score', c.stats(p)['belief'])), best_beliefs(), the short_table call near line 3600, and the topic renderer near lines 3033 and 3099-3109.",
+   "evidence": "Die Hard: home card says 'belief score +0.30, truth score 0.61'; click it and the heading says 'Score +3.06'. Barring members of Congress: +0.79 on the home card, 'Score +4.16' on its page. Tipping: +0.40 against 'Score +32.91'. 'America should reform its immigration laws': topic page Belief Score +0.09, page heading Score +1.02. The two rankings disagree: best.html number 6 (pardon override) is number 59 on all.html, number 9 is number 70, and all.html's number 1 (Tipping) is best.html's number 2. The two numbers are described in almost the same words: best.html 'The weight for a belief minus the weight against it ... Zero means balanced, or not argued yet'; all.html 'what everything filed for it weighs less what everything against it weighs ... 0 means nothing is filed or the sides balance'. lists.html#best adds 'listing twenty reasons nobody has argued moves a belief exactly as far as listing none', while the Score panel on the page says 'Every reason ... counts from the moment it is posted'. On a belief page 'Belief score' appears only as one line inside Scoring Engine near the foot.",
+   "why": "The first number a newcomer reads on the home page cannot be found at the top of the page it links to, and a list called 'Highest belief scores' is not the list of the highest Scores. A reader trying to decide whether the numbers can be trusted meets two different figures for the same belief with near-identical names and definitions, and no page says they differ. The project notes say each belief leads with one number, Score, and that one number has one name.",
+   "fix": "In render_index, best list, short list and the topic tables, show and rank by the value score_button prints (the page's Score), headed 'Score', keeping the truth score as the note. If the argued sum is to keep a list of its own, give it a name that cannot be read as Score and say on the card that it is not the number the page leads with.",
+   "scope": "Home page, best.html (3 files), short.html, 104 topic pages; every one of the 246 beliefs is shown with a number its own heading does not show."
+  },
+  {
+   "id": "journey-2",
+   "title": "Vote thumbs leave for GitHub in the same tab with no visible word that they do, and are 22 pixels tall",
+   "severity": "high",
+   "where": "Every page under /beliefs/p/ (heading thumbs beside the Score, and 'Truth:' / 'Linkage:' thumbs under every row). Tried on http://localhost:8765/beliefs/p/die-hard-christmas-movie.html. Generator: render_site.py vote link builder at line 2585 (VOTE_GO), vote_links(), row_votes().",
+   "evidence": "Clicked the thumb-down under the first reason: the tab went straight to https://github.com/myklob/ideastockexchange/issues/new?template=vote.yml&... (target is null, so the site tab is replaced). A reader who is not signed in gets GitHub's sign-in page. The only warning is a title attribute ('Opens a filled-in vote on GitHub, which needs a free account'), which a phone never shows and a desktop shows after a second of stillness. The visible words near the thumbs are a bare count and 'Votes never move a score.' The note about GitHub and an account is in the Contribute section at 13,346 px down (28,305 px at 390 wide). At 390x844 each thumb measures 39x22 px with 5 px between the pair; the sample complete belief has 272 such links and Die Hard 178. Script: (session scratch, not kept) audit/journey/disagree.js; screenshot dh-390-0.png in the same folder.",
+   "why": "The thumb is the first and most inviting control on every page. A reader expects the count to go up; instead the site vanishes and a sign-in wall appears, with no word beforehand and nothing said about what a vote does once filed. On a phone a slip of the thumb while scrolling does the same. This is the step most likely to lose a first-time reader for good.",
+   "fix": "Make a thumb open the same kind of small popover the Add links already use: one line ('Voting opens a filled-in form on GitHub; it needs a free account') and a Continue link with target=_blank. At the least add target=_blank rel=noopener so the page is kept, and give the thumbs a 24 px minimum height.",
+   "scope": "All 8,074 pages under p/ carry heading thumbs; rows add 6 to 270 more per page."
+  },
+  {
+   "id": "journey-3",
+   "title": "Investing, Betting and Predictions send the reader to GitHub without the word GitHub appearing anywhere on the page",
+   "severity": "high",
+   "where": "http://localhost:8765/beliefs/invest.html ('Buy shares: for · against'), /beliefs/bets.html ('happens' / 'does not'), /beliefs/predictions.html ('It happened' / 'It did not'), and their later files. Generator: render_site.py stake_links() (line 4745), outcome_urls() and the cell built at line 5041.",
+   "evidence": "invest.html has 200 links to github.com/.../issues/new?template=stake.yml, bets.html 200, predictions.html 190 (template=contribute.yml with tag=test.came-true). All open in the same tab, none has a title. Stripping tags and searching the visible text of each of the three pages for 'GitHub' gives 0 matches. invest.html says 'Every account starts with 10,000 play dollars' and never says an account is a GitHub login. predictions.html says of the overdue rows 'These are the most useful forms on the site to fill in' and the links look like any other in-site link. Measured by (session scratch, not kept) audit/journey/sweep.js (output in sweep.out).",
+   "why": "These are the pages the home page offers for 'predictions coming due' and for the market. A reader who presses 'for' or 'It happened' lands on another company's sign-in page with no warning before and no explanation after, and has no way to learn from the page what account is meant or what happens once the form is sent.",
+   "fix": "Add one sentence to each page's notes at the foot (the wording is already in respond.html: 'opens a form on GitHub, which needs a free account'), give each link target=_blank, and say on Investing and Betting that an account is a GitHub login.",
+   "scope": "invest (3 files), bets (2 files), predictions (4 files): about 1,000 outbound links in all, plus the same Buy shares line on belief pages (render_site.py line 1109)."
+  },
+  {
+   "id": "journey-4",
+   "title": "The site's front page describes a different rule from the one the pages lead with, and carries stale facts",
+   "severity": "high",
+   "where": "http://localhost:8765/ (repository file /home/user/ideastockexchange/index.html, copied in by .github/workflows/pages.yml; only its links are checked, by tools/check_front_page.py).",
+   "evidence": "(a) It says 'The rule that runs is sign x (2 x Truth - 1) x Confidence x Link x Imp x Uniq ... a claim nobody has argued counts exactly nothing' and 'a claim citing nothing opens at a coin flip and contributes nothing'. The first belief page a reader opens leads with a Score built the other way: on /beliefs/p/america-reform-its-immigration.html three reasons nobody has argued each show 'Total score 0.25' and 'Reasons for weigh 0.75', and the Score panel says 'Every reason ... counts from the moment it is posted'. The word Score, as the pages use it, never appears on the front page. (b) Link text 'the five real belief pages' points at a site with 246 beliefs. (c) 'a conformance corpus of twenty-four pages': conformance/corpus.json has 30. (d) 'Market Price (planned) ... Nothing on the live site implements this yet' and 'None of what follows runs anywhere', while the site's home lists Investing and Betting with share prices, pools and accounts. (e) 'Submit a new belief as a GitHub issue' links to the issue list (/issues), not the belief form. (f) At 390 wide the mock-up tables are 404 px in a 342 px card and the whole page scrolls sideways (scrollWidth 461): screenshot (session scratch, not kept) audit/journey/front-390-mock.png.",
+   "why": "This is the page that answers 'what is this and why trust the numbers' for everyone arriving at the site's address. It tells the reader an unargued reason counts for nothing, then the first real page shows unargued reasons adding to the Score, so the explanation meant to build trust is the first thing that looks wrong.",
+   "fix": "Rewrite the rule paragraph and the 'ReasonRank formula' section to say what a page shows today: the Score (everything for less everything against, counted from the day it is posted) and the truth score (the rule now described, which is what passes between pages). Replace 'the five real belief pages' with 'the belief pages', fix 24 to 30 or drop the count, say that play-money Investing and Betting exist and that only a market-set price is unbuilt, point the new-belief link at issues/new?template=belief.yml, and wrap the mock-up tables in overflow-x:auto.",
+   "scope": "One page, but the first one every visitor to the site's address sees."
+  },
+  {
+   "id": "journey-5",
+   "title": "There is no way to propose a new belief from the home page, the Topics list, the about page or a failed search",
+   "severity": "medium",
+   "where": "http://localhost:8765/beliefs/index.html, /beliefs/topics.html, /beliefs/about.html, /beliefs/reading.html#take-part. Generator: render_site.py render_index() (calls contribute_script('') but never add_form(..., 'belief')); the form is only added at line 1483 (belief pages that have a topic) and in the topic page's Contribute section.",
+   "evidence": "grep for 'propos' in the built index.html, about.html, topics.html, lists.html, next.html and reading.html returns nothing. The home page loads contribute.js and has no form for it to wire. The 'Propose a belief' button exists only as the last control on a belief or topic page: on /beliefs/p/die-hard-christmas-movie.html it sits at y=13,726 of 13,900 at 1280 wide and y=28,951 of 29,125 at 390 wide, under 'Related Beliefs'. Searching the home page for something the site lacks ends at 'No page matches all of those words.' with nothing offered. The about page answers 'How do I add a reason, a finding or a vote?' and has no question for a new belief. The only site-level route is vocab.html's 'use the propose-a-belief form', which opens a blank GitHub form with no duplicate check. The form also files the belief under the topic of whatever page it was opened from through a hidden field (topic=movies-and-television on the Die Hard page) without saying so. The project notes say the home page carries this form.",
+   "why": "A newcomer with a belief of their own, the most natural first contribution, has to guess that the button lives at the very bottom of some other belief's page. Most will not find it.",
+   "fix": "Add add_form('', 'belief') to render_index (a one-line 'Propose a belief' link in or under the Search card, shown also beside the no-match message), put the same link on topics.html and in the about page's map and questions, and show the topic it will be filed under inside the form.",
+   "scope": "Home, topics.html, about.html, reading.html; the form is present on 246 belief pages and 104 topic pages only."
+  },
+  {
+   "id": "journey-6",
+   "title": "Home search matches letters inside words, shows eight results and offers no way to see the rest",
+   "severity": "medium",
+   "where": "http://localhost:8765/beliefs/index.html, Search card. Generator: render_site.py SEARCH (line 3849): t.indexOf(x)>=0, hit.slice(0,8).",
+   "evidence": "Typed 'war': '632 pages match; the first 8, beliefs first.' Result 1 is 'Bob Chew, the Forward Party candidate ...', 3 and 6 are also Forward Party, 4 is 'entry-level software programmers', 5 is 'Academy Award', 7 is 'warming', 8 is 'warrant'. One of the eight is about a war. Typed 'car': carbon price, carbon dioxide, robotaxis, Caitlin Clark's 'career', a national 'scorecard'. Typed 'ai': 2,958 pages, the eight shown include 'Barring members of Congress ... private gain' and 'Colorado ... passenger rail'. Typed 'die hard': result 2 is the strength-training belief ('able-bodied', 'harder'). Typed 'tax': result 2 is robotaxis. Counting from data/scores_index.json: 'war' matches 11 beliefs of which 4 contain a word starting with it, 'ai' 58 and 12, 'art' 23 and 5. 'car' matches 14 beliefs, so 6 can never be reached from the box: the count line is plain text with no link. /beliefs/all.html already takes ?q= and lists every match. Screenshot: (session scratch, not kept) audit/journey/search-1280-war.png.",
+   "why": "Search is the main way in for a reader with a subject in mind. Short everyday words return mostly unrelated beliefs, the reader cannot tell why, and when the right belief is ninth there is no next step.",
+   "fix": "Match at the start of a word (new RegExp('\\\\b'+escaped)), put whole-word matches first, and turn the count line into a link to all.html?q=<the words> ('632 pages match. See all').",
+   "scope": "The home page search box; all.html's own box has the same inside-word matching but shows every result."
+  },
+  {
+   "id": "journey-7",
+   "title": "'What this page needs right now' sends evidence for a named reason to the wrong form",
+   "severity": "medium",
+   "where": "Section 'What this page needs right now' on belief and claim pages, e.g. http://localhost:8765/beliefs/p/die-hard-christmas-movie.html row 2. Generator: render_site.py page_gaps() (line 2387), the 'unsourced' branch that returns 'add-evidence'.",
+   "evidence": "Row 2 reads 'A study, record or dataset for \"Die Hard takes place entirely on Christmas Eve\", which rests on argument alone', Where it goes: 'Evidence Ledger', href '#add-evidence'. That opens this page's own form (data-page=\"die-hard-christmas-movie\"), so the finding is filed on the belief, not on the reason the row names. The reason's own page (/beliefs/p/die-hard-takes-place.html) has its own #add-evidence form and still has no finding afterwards, so the same row comes back on the next build. contribute.js already opens a form named in the address (openForm(location.hash)), so a link to die-hard-takes-place.html#add-evidence would open the right one.",
+   "why": "This table is the site's own answer to 'what should I do here'. A contributor who follows it does the work and the gap it named is still open, and the finding sits where it bears on a different claim.",
+   "fix": "In page_gaps, return the reason's page with the form id for that branch (href '<reason>.html#add-evidence') and label it with the reason's page instead of 'Evidence Ledger'.",
+   "scope": "453 pages (238 of the 246 beliefs and 215 claims) carry a row of this kind."
+  },
+  {
+   "id": "journey-8",
+   "title": "The 'Show all' fold keeps saying 'Top 5 of 14 shown. Show all' after everything is shown, and sometimes sits beside 'Not shown: 22 further inputs'",
+   "severity": "medium",
+   "where": "Every folded table, e.g. http://localhost:8765/beliefs/p/die-hard-christmas-movie.html under Argument Trees and What Would Change the Answer. Generator: render_site.py fold helper near line 480 (label class 'xl'); CSS .xt:checked+.xl in ise.css; sensitivity_section() line 824 for the second line.",
+   "evidence": "Clicked 'Top 5 of 14 shown. Show all' under What Would Change the Answer: 14 rows appear, the arrow turns down, and the label still reads 'Top 5 of 14 shown. Show all' in grey. Nothing says that pressing it again folds the table. Directly under it: 'Not shown: 22 further inputs, ranked after those shown', so 'all' is 14 of 36. Screenshot: (session scratch, not kept) audit/journey/showall-after.png. The label text is fixed in the HTML and no CSS rule replaces it.",
+   "why": "A control whose words are false after it is used reads as broken, and 'Show all' next to 'Not shown' makes the reader doubt what they are looking at.",
+   "fix": "Put two spans in the label ('Top 5 of 14 shown. Show all' and 'All 14 shown. Show fewer') and switch them with .xt:checked+.xl. Where a table has a 'Not shown' line, say 'Show the 14 listed'.",
+   "scope": "6,744 folds on 6,565 pages under p/, plus 54 list and topic pages; 119 pages have the 'Show all' beside 'Not shown' pairing."
+  },
+  {
+   "id": "journey-9",
+   "title": "After 'Add it' the form gives no sign anything happened, and the form never says an account is needed or what happens next",
+   "severity": "medium",
+   "where": "Every Add form and the Propose a belief form, e.g. 'Add a reason to disagree' on http://localhost:8765/beliefs/p/die-hard-christmas-movie.html. Generator: render_site.py add_form() line 2730 (the 'fine' note); contribute.js wireForm() submit handler.",
+   "evidence": "Opened the form, typed a reason, pressed 'Add it': a new tab opens on GitHub; back on the site the popover is still open with the same text, the button unchanged and the status line empty (checked: .copied text is ''). If the browser blocks the new tab, nothing at all happens. The note in the form reads 'Submitting opens GitHub. As you type, claims already on the site that say the same thing are shown, and a duplicate becomes a vote for the one already here.' It does not say a free account is needed (the thumbs' hidden hover text does) or that the post is checked and then merged by the maintainer; that is only at reading.html#take-part and at the foot of the page. The 'Copy as text' button's purpose ('to send without a GitHub account') is hover text only, and its result says 'Paste it into an email or message to the maintainer' while no email address is given on the site. Script: (session scratch, not kept) audit/journey/addform.js; screenshots add-390-dup.png, add-1280-aftersubmit.png.",
+   "why": "The reader is at the moment of contributing and is told the least: not that sign-in is coming, not whether the click worked, not when the reason will appear. People press the button twice or assume it failed.",
+   "fix": "Change the note to 'Submitting opens a filled-in form on GitHub (free account needed). It is checked for duplicates, then added by the maintainer.' After window.open, write into the status line 'Opened on GitHub in a new tab. Finish it there.' and, if window.open returned null, show the link to follow. Put the Copy button's purpose in its visible label or beside it.",
+   "scope": "Every Add form: 27 on a full belief page, 2 to 12 on other page kinds, on all 8,074 pages plus 104 topic pages."
+  },
+  {
+   "id": "journey-10",
+   "title": "On topic pages, several beliefs at one position are stacked in one row with their arguments and scores in separate, unaligned cells",
+   "severity": "low",
+   "where": "Continuum 1 table on topic pages, e.g. http://localhost:8765/beliefs/t/immigration.html (+50% row) and /beliefs/t/taxes.html ('Not labelled yet' row). Generator: the topic renderer in render_site.py near lines 3099-3109 (claims, args and scores built as three separate lists per band).",
+   "evidence": "Immigration, +50% row: three beliefs on three consecutive lines in the 'Core Belief / Claim' cell; three arguments of 7, 6 and 9 lines in the next cell; '+0.09 +0.05 -0.01' on three consecutive lines in the last cell. Nothing ties the second score or the second argument to the second belief except counting. Under each argument sits a bare number ('+0.01') with no name. Screenshot: (session scratch, not kept) audit/journey/immig-1280-0.png. At 390 wide the empty Media and Belief Score cells show as empty labelled boxes (immig-390-0.png).",
+   "why": "A reader browsing by topic to find a belief cannot tell which reason and which number belong to which belief, on the page meant to place beliefs side by side.",
+   "fix": "Write one table row per belief, with the position cell spanning the band's rows (rowspan), and name the number under each argument.",
+   "scope": "14 of the 23 topic pages that have a continuum, 17 rows, up to 5 beliefs in one cell."
+  },
+  {
+   "id": "journey-11",
+   "title": "On a phone the home page's search box is the third card, more than a screen down",
+   "severity": "low",
+   "where": "http://localhost:8765/beliefs/index.html at 390x844. Generator: render_site.py render_index() card order (Search appended third; Topics inserted fourth) and MASONRY.",
+   "evidence": "At 390 wide the Search heading is at y=1,095 and the input at y=1,136; the screen is 844 tall. Above it are 'Short and strong beliefs' and 'Short reasons that carry weight', each three rows with a 'WORDS 6' line. The page is 8,410 px tall with no menu or jump links. At 1280 wide the same order puts Search at the top of the third column. Screenshot: (session scratch, not kept) audit/journey/home-390-0.png.",
+   "why": "A phone reader arriving with a subject in mind sees two lists of short sentences and no way to look anything up until they scroll past them.",
+   "fix": "Give the Search card (and Topics after it) CSS order:-1 below the width where the cards become one column, or place it first when MASONRY lays out a single column.",
+   "scope": "The home page on every phone."
+  },
+  {
+   "id": "journey-12",
+   "title": "'Relied on' and 'Work value' change units between the home card and the list it opens",
+   "severity": "low",
+   "where": "http://localhost:8765/beliefs/index.html cards 'Most relied on' and 'What to argue next'; /beliefs/relied.html; /beliefs/next.html; 'What the numbers are made of' and Scoring Engine on belief pages. Generator: render_site.py times_avg() (line 524) is used on the home page only.",
+   "evidence": "Home: 'Voters need enough information ...' Relied on 4.5x; relied.html shows the same claim as 0.055%. Home: 'Liberty, personal responsibility ...' Work value 3.5x; next.html shows 0.043% under the same heading. The Die Hard page shows 'Relied on 0.203% of the site' in one section and 'Relied on (ReasonRank) 0.0020' in another. The change is explained only on lists.html; neither the card nor the list mentions it. The generator's own comment on times_avg says '0.073% means nothing to a newcomer and 3.1x ... does'.",
+   "why": "A reader who follows 'All claims with the most work value' cannot find the 3.5x they just read and cannot tell whether 0.043% is the same thing.",
+   "fix": "Use times_avg on relied.html and next.html as well (the share can stay in the Scoring Engine), or print both ('4.5x the average page, 0.055% of the site') on the lists.",
+   "scope": "Two home cards, relied.html, next.html, and the two readouts on every belief and claim page."
+  },
+  {
+   "id": "journey-13",
+   "title": "Three stock sentences read as mistakes",
+   "severity": "low",
+   "where": "render_site.py line 296 ('{norep} have no replication count recorded'); the media page's totals line ('Every one reads the same, so they are listed supports first rather than numbered'); vocab_where() line 6251 with line 6410 ('Filed on {where}').",
+   "evidence": "'1 have no replication count recorded, so each counts as one study.' on 744 pages, e.g. http://localhost:8765/beliefs/p/die-hard-s-emotional.html. 'Every one reads the same, so they are listed supports first rather than numbered.' on 348 work pages, every one of which lists a single belief, e.g. /beliefs/p/insider-conflicted-congress-2021.html. 'Filed on not filed in a table. Once argued, it moves nothing' five times on /beliefs/vocab.html (for example at #house.new-belief).",
+   "why": "Small, but each is a sentence a careful first-time reader stops on, on pages whose whole claim is care with words.",
+   "fix": "'1 has ... so it counts as one study' when norep is 1; drop the 'Every one reads the same' sentence when one belief is listed; return a whole sentence from vocab_where for target 'none' ('Not filed in a table.').",
+   "scope": "744 claim and belief pages, 348 work pages, 1 reference page."
+  },
+  {
+   "id": "journey-14",
+   "title": "A wrong or old address shows GitHub's own not-found page with no way back into the site",
+   "severity": "low",
+   "where": "Any missing address under the published site, e.g. http://localhost:8765/beliefs/p/nope.html (404). Build: .github/workflows/pages.yml copies index.html into _site and writes no 404.html; none exists in the repository root or tools/static-site.",
+   "evidence": "ls of the built site root shows only 'beliefs' and 'index.html'. On GitHub Pages a site without 404.html serves GitHub's generic page, which has no link to the site, its search or its topics.",
+   "why": "A reader following a mistyped or outdated link from a post or a search engine is dropped outside the site with nothing to press.",
+   "fix": "Have the build write _site/404.html: the site's name, a link to beliefs/index.html and topics.html, and the search box (absolute paths, since GitHub serves it at any depth).",
+   "scope": "Every missing address on the live site."
+  }
+ ],
+ "copy": [
+  {
+   "id": "copy-1",
+   "title": "The ranked lists show a \"belief score\" that is not the Score the belief's own page leads with, and the two disagree in sign",
+   "severity": "high",
+   "where": "/beliefs/index.html (cards \"Highest belief scores\" and \"Short and strong beliefs\"); /beliefs/best.html, best-2.html, best-3.html; /beliefs/short.html; /beliefs/contested.html; /beliefs/lists.html (parts \"Highest belief scores\", \"Short and strong beliefs\"); the \"Belief Score\" column on all 104 /beliefs/t/*.html. Generator: tools/static-site/render_site.py, best_beliefs() and the home cards, render_topic().",
+   "evidence": "best.html: h1 \"Highest belief scores\", column heading \"Belief score\", line \"Ranked by belief score\". Home card blurb: \"The number is the belief score: the argued weight for the belief minus the weight against it, open ended, where 0 means balanced or not yet argued. The truth score under each belief is the one its own page shows\". I compared the top ten of best.html with the Score in each page's heading: #1 belief score +0.79, page Score +4.16; #2 +0.40, page +32.91; #3 +0.36, page +1.96; #6 +0.28, page Score -0.15; #9 +0.23, page Score -0.41. /beliefs/all.html ranks the same 246 beliefs by Score and puts a different belief first (Tipping, +32.91). lists.html says of the list: \"so that volume cannot buy a place: listing twenty reasons nobody has argued moves a belief exactly as far as listing none\", while the Score on every belief page counts reasons nobody has argued (a reason with Truth 0.50 shows Total score 0.38). about.html explains Score and truth score and never mentions belief score.",
+   "why": "A reader opens number 6 of \"Highest belief scores\" and lands on a page whose heading shows a negative Score. The number the home page shows for a belief is nowhere at the top of that belief's page, and nothing says there are two. This breaks the owner's rules that one number has one name on every page and that no two look-alike labels do different things, and lists.html tells readers the opposite of how the Score on the page works.",
+   "fix": "In these lists show the page's own Score in that column and rank by it, as all.html already does (the topic template's heading \"Belief Score\" can stay over it). If the older number is kept for ranking, give it a name that cannot be read as the Score and show the Score beside it. Rewrite the home card blurb and the two lists.html paragraphs to describe the number actually shown.",
+   "scope": "Home page, 3 files of best.html, short.html, contested.html, lists.html and 104 topic pages; all 246 beliefs. Sign disagreement measured on 2 of the top 10."
+  },
+  {
+   "id": "copy-2",
+   "title": "The site's front page describes an older site and breaks the wording rules every other page is held to",
+   "severity": "high",
+   "where": "/index.html (the address above /beliefs/, live at myklob.github.io/ideastockexchange/). Source: /home/user/ideastockexchange/index.html, hand written, lines 6, 236 to 241, 315, 588 to 606. No test reads it.",
+   "evidence": "Title on line 6: \"Idea Stock Exchange &mdash; how it works\"; 17 em dashes and 5 en dashes in the text. \"the five real belief pages\" (the site has 246). \"conformance corpus of twenty-four pages\" (tools/static-site/conformance/corpus.json holds 30). \"an argument nobody has supported scores exactly nothing\", while each belief page leads with a Score in which an unargued reason counts. Mock-up tables with made-up scores, column headings \"Imp.\" and \"Lnk.\", evidence tiers \"T1 to T4\", and argument cells of two to four words. Labels \"Relevance (Linkage)\" and \"Importance (Impact)\". The words \"rows\", \"corpus\", \"graph\" and \"engine\" in reader text. \"Nothing on the live site implements this yet\" beside \"IdeaCredits\", while the site has play-money shares and bets (/beliefs/invest.html, /beliefs/bets.html). \"which is an open question rather than an oversight\". Its list of belief page sections puts Values before Criteria, which is not the page's order. Text dump: (session scratch, not kept) audit/copy/text/front-page.txt.",
+   "why": "This is the first page a visitor to the site's address sees. It gives wrong counts, shows invented numbers, names the scores differently from the pages it links to, and says the market does not exist. A reader who goes on to a belief page finds a different site from the one described.",
+   "fix": "Replace it with a short page (or a redirect) that sends readers to beliefs/index.html and beliefs/about.html. If the long page is kept, rewrite it from the current rules: fix the counts, remove the em dashes, drop the mock-ups with invented scores, use the names Score, Truth, Linkage and Importance, and describe the play-money market as it is.",
+   "scope": "One page, but the site's front door."
+  },
+  {
+   "id": "copy-3",
+   "title": "\"The five steps\" stands over six steps, and four other kinds of page name a \"one-sentence bridge\" and a \"Belief Y\" that are not on the page",
+   "severity": "medium",
+   "where": "/beliefs/p/pred-jurisdiction-adopts-holdings-barring-members.html (linkage); /beliefs/p/voters-need-enough-information.html (interest); /beliefs/p/imp-members-regularly-trade-barring-members.html (importance); /beliefs/p/drives-country-needs-capable-barring-members.html (driver). Generator: render_site.py lines about 1880 to 1886 (header card, ylabel) and 1933 to 1968 (Check table caption).",
+   "evidence": "Linkage page caption: \"The five steps, answered from the pages above. Only the one-sentence bridge and the bottom line are typed.\" On 35 of the 130 linkage pages the table under it has six rows (the bottom line is the sixth). The project notes name this exact label as banned: 'no count built into a fixed name (\"in three parts\", \"The five steps\" over six rows)'. On importance, driver, uniqueness and equivalence pages the caption reads \"The checks, answered from the pages above. Only the one-sentence bridge is typed.\" and no part of those pages is labelled a bridge (64 pages). On 424 of 625 interest pages the card under the heading reads \"BELIEF Y  TRUTH 0.51\": the link's words are the letter and not the belief, and the interest page uses no X or Y anywhere else (its headings read \"Reasons to agree that this need is real and legitimate\"). Screenshot: (session scratch, not kept) audit/copy/shot-interest.png. The importance page also shows \"Interests listed  2 of 5\" with nothing on the page saying what the 5 is, and a column \"Relative\" with no hover text.",
+   "why": "The count in the label is wrong on a quarter of linkage pages. A caption that points at a \"bridge\" the page does not have, and a link called \"Belief Y\" on a page with no Y, send the reader looking for something that is not there. The link also fails the rule that a link says the heading of what it opens.",
+   "fix": "Caption: \"The checks, answered from the pages above\" on every kind, and name the typed parts by the labels the table actually shows. On interest pages label the card \"Belief\" and use the belief's own words as the link. Say what \"of 5\" counts or drop it, and give \"Relative\" hover text like its neighbours.",
+   "scope": "130 linkage pages (35 with six rows), 64 pages of the four other factor kinds, 424 interest pages, 50 importance pages."
+  },
+  {
+   "id": "copy-4",
+   "title": "Where This Page Is Used carries a 64-word caption that promises Respond links 3,498 pages do not have",
+   "severity": "medium",
+   "where": "Every page with the section, for example /beliefs/p/voters-need-enough-information.html and /beliefs/p/pred-jurisdiction-adopts-holdings-barring-members.html. Generator: render_site.py used_on(), lines 1654 to 1676.",
+   "evidence": "The caption, in <p class=\"tot\">: \"Where it is listed, it is asked three more things about that listing alone: does it bear on that page, how much does it matter there, and is it a new point there. The answers live on the listing's own pages, so the same claim can weigh a great deal on one page and nothing on another; each Respond link asks them.\" That is 64 words. The section is on 7,834 pages; on 3,498 of them the table has no Respond link at all (Claim 2,673, Interest 625, Linkage 130, Importance 50, Driver 9, Belief 6, Equivalence 3, Uniqueness 2), because used_on() adds the link only for some sections. On the 819 interest and factor pages the three questions do not apply to the page at all.",
+   "why": "The caption describes links that are not there, on nearly half the pages that carry it. It is explanation above a table, twice the 30-word limit, and the test that holds captions to 30 words does not see it because it is filed under the totals class.",
+   "fix": "Show the caption only when the table under it has at least one Respond link, cut it to one line under 30 words, and move the rest to the guide part the heading already links. Give it the caption class so the 30-word test reads it.",
+   "scope": "7,834 pages carry the caption; 3,498 have no Respond link under it."
+  },
+  {
+   "id": "copy-5",
+   "title": "Counts sit inside lines of links and \"see all\" links",
+   "severity": "medium",
+   "where": "/beliefs/all.html and the 86 files that follow it (render_site.py line 4386, SCORES_NAMES at 4342); /beliefs/index.html; /beliefs/media.html and media-<kind>.html.",
+   "evidence": "Every Scores file: <p class=\"views\"><strong>Beliefs&nbsp;246</strong> · <a href=\"all-claim.html\">Claims&nbsp;6,648</a> ... Works&nbsp;361</a></p>. Home: <p class=\"more\"><a href=\"hardest.html\">192 of 246 beliefs classified →</a> and <a href=\"predictions.html\">4 overdue, 23 due soon, 5 settled →</a>. media.html: <h2 id=\"book\"><span>Best books</span><span class=\"n\">82 works</span></h2>. The project notes say the line over a list cut into parts 'is links to the parts, never how many each holds' and that 'a \"see all\" link names the list without its size'. The tests miss these because test_a_line_of_links_is_links_and_nothing_else strips whole <a> and <strong> tags before looking, and test_no_page_opens_by_counting_what_it_holds reads only deck and facts lines.",
+   "why": "These are the tallies the owner asked to have removed, still at the top of the 87 most used list files and on the home page. The two home links also do not say the heading of what they open (\"Hardest to resolve\", \"Predictions\").",
+   "fix": "Drop the numbers from the kinds line (Beliefs · Claims · Interests ...). Make the home links name their lists (\"All beliefs by kind of dispute →\", \"All predictions →\") and move the counts to a facts line if they are wanted. Drop the \"82 works\" badge from the media headings. Extend the two tests to read the words inside links.",
+   "scope": "87 Scores files, the home page, media.html and 6 media-<kind> lists."
+  },
+  {
+   "id": "copy-6",
+   "title": "Page names in the trail, tab title and lists are cut in the middle of a word",
+   "severity": "medium",
+   "where": "Every page under /beliefs/p/. Example: /beliefs/p/uniq-federal-reserve-officials-federal-reserve.html. Generator: render_site.py Corpus.short(), lines 159 to 163, used at 29 places (trail at line 608, titles at 955, 1857 and 2053, the \"counted there\" tag at 798, \"What would move this most\" at 1080, lists at 4857, 5025, 5399, 5406, 6083).",
+   "evidence": "Trail on the example page: \"Home › Topics › Government › Government ethics › Public office and private gain › Public office should not be usable for priv… › Barring members of Congress and the preside…\". short() returns t[:n - 1].rstrip() + '…', which cuts at a character count. Across the 8,074 pages, 8,255 trail links end in \"…\" and 5,147 of them stop inside a word (other endings found: \"holdin…\", \"bee…\", \"owning o…\"). 7,315 of 8,074 tab titles are cut the same way at 80 characters. The same file already has clip() (lines 2550 to 2553), which cuts at a space.",
+   "why": "Text truncated mid-word reads as a fault on every page a reader opens, in the first line of the page and in the browser tab.",
+   "fix": "Make short() back up to the last space before adding the ellipsis, as clip() does.",
+   "scope": "All 8,074 claim, belief, interest, factor and work pages; 5,147 trail links measured."
+  },
+  {
+   "id": "copy-7",
+   "title": "Half of all findings name a web host as their source, and most of those are labelled \"News or media report\"",
+   "severity": "medium",
+   "where": "Evidence Ledger source lines, for example /beliefs/p/2018-2019-seven-superhero.html. Data: source text in tools/static-site/content/edges.csv and the evidence type on content/pages.csv.",
+   "evidence": "On the example page the source line reads \"en.wikipedia.org\", then \"read the source; checked 2026-11-14\", then \"Rests on: News or media report\". Of 1,445 findings in the tables, 740 have a bare host name as the whole source (en.wikipedia.org 144, federalreserve.gov 14, bls.gov 13, then mit.edu, ebi.ac.uk and others), shown on 731 pages; 548 of the 740 are typed as news, so an encyclopedia entry and a central bank's own page both read \"Rests on: News or media report\". 707 built pages show that label.",
+   "why": "A reader checking a finding is told a website, not which document, and is told the wrong kind of source. The kind of source also sets how much the finding weighs, so the label is not only a wording fault.",
+   "fix": "Store and show the title and publisher of the page that was read (the link is already kept), and type each by what it is (a reference work, a government record, a study). The title change moves no number. Retyping moves the weight of those findings, so do it as a reviewed content pass. Have the fact-check filer record the title from now on.",
+   "scope": "740 of 1,445 findings, on 731 pages; 548 mislabelled as news."
+  },
+  {
+   "id": "copy-8",
+   "title": "Draft beliefs say \"Still needs: evidence\" above an Evidence Ledger that lists sourced findings",
+   "severity": "medium",
+   "where": "/beliefs/p/governments-generally-set-maximum.html (three findings), /beliefs/p/public-office-usable-private.html (two), /beliefs/p/radio-remains-essential-news.html (one). Generator: the draft meta line in render_site.py, fed by publish.CORE_BAR; also /beliefs/data/drafts.json.",
+   "evidence": "The meta line under the heading reads \"DRAFT Still needs: evidence, objective criteria, ...\". The same page's line of links offers \"Evidence\", and its Evidence Ledger shows sourced findings marked \"counted there\" because they are filed under the belief's reasons. Measured over every built belief page: 155 drafts, and on 71 of them the line says evidence is needed while the Evidence Ledger lists at least one finding.",
+   "why": "The line contradicts what the page shows a few inches lower, and it asks contributors to add something the page already has while hiding what is really missing (a finding filed on the belief itself).",
+   "fix": "Keep the bar as it is and change the words: where the ledger has findings filed under reasons, say \"a finding filed on this belief itself\" in place of \"evidence\". The same wording should go into drafts.json and the lists that repeat it.",
+   "scope": "71 of 155 draft beliefs."
+  },
+  {
+   "id": "copy-9",
+   "title": "No page under /beliefs/ has a description, and tab titles are a cut-off sentence with no site name",
+   "severity": "medium",
+   "where": "Every page under /beliefs/ (8,074 in p/, the home page, every list, topic and user page). Example head: /beliefs/p/barring-members-congress-president.html. Generator: the page head helper in render_site.py.",
+   "evidence": "The whole head of the example page is a charset tag, a viewport tag and <title>Barring members of Congress and the president from owning or trading individual…</title>. There is no <meta name=\"description\"> and no og: tag on any of the 8,074 pages or on index.html and best.html (count 0). The dump of all 79 sample pages shows a description on one page only, the hand-written front page ((session scratch, not kept) audit/copy/meta.json). List pages are titled with the bare list name, for example <title>Highest belief scores</title>.",
+   "why": "A search result or a shared link shows whatever the service scrapes, which starts \"Skip to the claim Home › Topics ...\". A browser tab or bookmark shows half a sentence and does not say which site it is from. The site depends on people passing links around.",
+   "fix": "Write a description into every head: the claim's full words with its Score and truth score on belief and claim pages, and the one line under the title on list pages. Add the matching og:title and og:description, and put the site's name after the title.",
+   "scope": "Every page under /beliefs/, more than 8,300 files."
+  },
+  {
+   "id": "copy-10",
+   "title": "The same number is written in different formats on one page and across pages",
+   "severity": "low",
+   "where": "/beliefs/p/voters-need-enough-information.html; /beliefs/p/uniq-federal-reserve-officials-federal-reserve.html; /beliefs/p/barring-members-congress-president.html; /beliefs/index.html; /beliefs/relied.html; /beliefs/next.html; /beliefs/u/myklob.html. Generator: render_site.py score_button() and score_text for factor pages; the Scoring Engine table.",
+   "evidence": "Interest page: heading \"Score 49%\", line under the tables \"validity score 0.49\", Scoring Engine \"Validity score 0.49\". Uniqueness page: heading \"Score 100%\" beside \"REASON X  TRUTH 0.95\"; the same factor is shown as 1.00 on the belief page that uses it. Belief page: \"Relied on 0.232% of the site, place 1 of 8074\" in the readout and \"Relied on (ReasonRank) 0.0023\" in the Scoring Engine; the home page shows the same measure as \"relied on 2.0× the average page\" and relied.html as a percent. Work value appears as a multiple on the home page, a percent on next.html and \"0.0007\" on the page. A work page shows \"Relied on (ReasonRank) 0.0000 ... place 5970 of 8074\", a figure rounded to nothing. \"8074\" on every claim page against \"8,074 pages in all\" on the maintainer's page. The guide writes \"Importance 0.5\" for a number every page shows as 0.50.",
+   "why": "A reader cannot tell that 49% and 0.49, or 0.232% and 0.0023 and 2.0×, are one number, which defeats the rule that one number reads the same everywhere.",
+   "fix": "Show a 0 to 1 score as 0.49 in the heading of interest and factor pages, as it is everywhere else on the page. Pick one form for Relied on and Work value (the multiple of the average page reads best) and use it in the readout, the Scoring Engine and the lists. Print counts with a thousands separator. Write 0.50 in the guide.",
+   "scope": "819 interest and factor pages for the heading; all 8,074 pages for Relied on and the page count."
+  },
+  {
+   "id": "copy-11",
+   "title": "A work's citation calls its Quality \"truth\", and two sentences about its order contradict each other",
+   "severity": "low",
+   "where": "/beliefs/p/insider-conflicted-congress-2021.html and every other work page. Generator: the work page and its citation line in render_site.py.",
+   "evidence": "Heading area: \"Media truth score: +0.35. Every one reads the same, so they are listed supports first rather than numbered.\" Two lines down: \"Ranked by carried truth times linkage, largest either way first.\" The page lists one belief, so \"every one\" has nothing to refer to, and the list is said to be unranked and then ranked. Citation at the foot: \"Insider, Conflicted Congress (2021 to 2023). Idea Stock Exchange, maintained by Mike Laub, media page insider-conflicted-congress-2021, truth 0.50, confidence 30%\". The 0.50 is the work's Quality; the number the page itself calls its Media truth score is +0.35. The Scoring Engine row for Reach reads \"the one typed number the media template allows\".",
+   "why": "Anyone quoting the page from its own citation gives a \"truth\" the page does not show under that name. The project notes say the average on a work's page is the Media truth score and that one number has one name.",
+   "fix": "Cite \"Media truth score +0.35, Quality 0.50\". Show the \"Every one reads the same\" sentence only when there are two or more beliefs with equal figures, and never together with \"Ranked by\". Replace \"the media template\" with plain words.",
+   "scope": "All 361 work pages for the citation; the contradicting pair on works that carry one belief."
+  },
+  {
+   "id": "copy-12",
+   "title": "Works are titled in five formats, and nine works have more than one page",
+   "severity": "low",
+   "where": "/beliefs/media.html and /beliefs/media-<kind>.html; the work rows in tools/static-site/content/pages.csv.",
+   "evidence": "Of 361 works: 288 read \"Title, Author, Year\"; 27 \"Title (Author, Year)\"; 25 \"Title, by Author (Year)\"; about 9 \"Author, Title (Year)\"; 12 other. Nine works are entered two or three times, 19 pages in all: \"Breaking the Two-Party Doom Loop\" has three pages; \"Blockbusters\" two that differ only in capital letters; \"Causes and Consequences of the Oil Shock of 2007-08, James D. Hamilton, 2009\" two with identical titles (one is /beliefs/p/causes-consequences-oil-shock-2.html); also \"On Her Game\", \"The Politics Industry\", \"NASA Artemis Programs\", \"Third Parties in America\" and the AAPOR task force report.",
+   "why": "A list \"by title\" sorts some works under the author's name, and a work split over two pages has its uses and its \"most cited here\" count split too, so it ranks lower than it should.",
+   "fix": "Bring every title to the majority form \"Title, Author, Year\". For each duplicated work, point every listing at one page and keep all of its arguments there; nothing argued needs deleting.",
+   "scope": "73 works off the majority format; 9 works on 19 pages."
+  },
+  {
+   "id": "copy-13",
+   "title": "A finding is headed \"The reason\" on its uniqueness page",
+   "severity": "low",
+   "where": "/beliefs/p/uniq-federal-reserve-officials-federal-reserve.html. Generator: the factor page heading and header card in render_site.py (about line 1880).",
+   "evidence": "h1: \"The reason: “Federal Reserve officials have been barred from holding individual stocks, sector funds, individual bonds, crypto and derivatives since May 2022 ...” makes a different point from: ...\". Card: \"REASON X  TRUTH 0.95 / OTHER REASON Z  TRUTH 0.56\". The first argument on the same page calls it \"The finding on the Federal Reserve's rule\", and its Where This Page Is Used table says it is the uniqueness of a finding.",
+   "why": "The owner's rule is that a finding, prediction or work is never labelled an argument or a reason. The heading code uses one fixed word whatever the listed thing is.",
+   "fix": "Take the noun from the kind of thing listed, as respond_link() already does (reason, finding, prediction, work), in the h1, the card labels and the tab title.",
+   "scope": "1 of the 2 uniqueness pages today; every uniqueness page opened on a finding, prediction or work from now on."
+  },
+  {
+   "id": "copy-14",
+   "title": "The guide and the About page contradict the pages they explain",
+   "severity": "low",
+   "where": "/beliefs/reading.html (generator: reading.py); /beliefs/about.html; /beliefs/vocab.html.",
+   "evidence": "reading.html, Argument Trees: \"The line under each reason holds the four numbers it weighs by, in the order they multiply: Truth, Linkage, Importance and Uniqueness\". The line on a belief page holds five (Truth, Argument score, Linkage, Importance, Uniqueness) before Total score, and the same paragraph goes on to give \"Total score = (Truth + Argument score) x Linkage x Importance x Uniqueness\". reading.html: \"Interests, and books and studies, put the strongest first by their Score\", while the pages call those numbers Interest score and Total score. reading.html uses the word the site keeps off reader pages: \"asks those questions about that one row\" and \"named under it when no row it marks leads\"; vocab.html: \"Every claim page carries its numbers and rows as structured data\". about.html: \"A wide gap between the two shows where a reason is missing from the page\"; reading.html on the same gap: \"a wide gap says where people need more time with the argument\", which is the owner's wording.",
+   "why": "The guide is the one place every section heading sends a reader for the full account, so a wrong count of the numbers on a reason's line, or a second meaning for the vote gap, is read as the rule.",
+   "fix": "reading.py: say five numbers and list Argument score; use Interest score and Total score; replace \"row\" with \"argument\" or \"entry\" in the two sentences. vocab.py: \"its numbers and what is listed on it\". about.html: use the guide's sentence about the gap.",
+   "scope": "3 reference pages that every belief and claim page links to."
+  },
+  {
+   "id": "copy-15",
+   "title": "Small leftovers: a doubled word on 207 pages, two spellings of the same words, and three premises typed with the wrong kind",
+   "severity": "low",
+   "where": "/beliefs/p/barring-members-congress-president.html; /beliefs/p/override-mechanism-can-enacted.html; /beliefs/p/drives-country-needs-capable-barring-members.html; /beliefs/p/voters-need-enough-information.html; /home/user/ideastockexchange/docs/BELIEF_PAGE_RULES.md section 1d.",
+   "evidence": "(a) Meta line: \"Kind of claim: Causal, typed where a belief lists it as a premise (Causal)\". The kind is said twice on 207 pages. (b) The generator's own text mixes spellings: \"honoured\" 11 times and \"honored\" 11 times, both on one driver page (check table \"should the need be honored\", Score popover \"deserves to be honoured\"); also recognise 7 against recognize 1, judgement 3 against judgment 1, behaviour 4 against behavior 1. (c) 3 of the 7 premises typed Definitional are claims about whether something can be done, for example \"A mechanism for Congress to override presidential pardons can be enacted\", so the page shows \"Kind of claim: Definitional\" and asks what a definitional claim has to show. (d) Interest page caption \"never about how many people hold it\" sits directly under a reason tagged \"WIDELY HELD\". (e) BELIEF_PAGE_RULES.md says of the sensitivity table \"Move is the distance between them\"; the page and the guide say it is how far from 0.50 the farther of the two lands (example row: If false 0.33, If true 0.34, Move 0.17).",
+   "why": "Each is small, but (a) is on 207 pages, (c) puts the wrong questions on a claim page, and (e) leaves the rules document out of step with the page it governs.",
+   "fix": "(a) Print the bracket only when the typed kind differs from the kind shown. (b) Pick one spelling and apply it across render_site.py, reading.py and method.py. (c) Retype the three premises in the tables (kind moves no score). (d) Reword the tag or the caption so they do not collide. (e) Correct the sentence in the rules document.",
+   "scope": "207 pages for (a); generator text sitewide for (b); 3 claim pages for (c); interest pages that use the tag for (d); one document for (e)."
+  }
+ ]
+}

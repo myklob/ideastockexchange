@@ -1,0 +1,557 @@
+{
+ "batch": 27,
+ "pages": [
+  {
+   "parent": "paying-college-athletes-through",
+   "parent_kind": "belief",
+   "parent_text": "Paying college athletes through name, image and likeness deals has been good for college sports.",
+   "parent_findings": [
+    "In a September 2025 Ipsos poll of 1,037 adults, 60 percent of Americans said allowing college athletes to earn money from their name, image and likeness has a positive impact on college athletics by ensuring players are fairly compensated.",
+    "Division I athletes who entered college between 2015 and 2018 graduated at a 90 percent Graduation Success Rate in the November 2025 NCAA report, a record high that the arrival of NIL in 2021 did not dent.",
+    "Opendorse estimates total compensation to college athletes at 4.5 billion dollars for the 2026-27 academic year, money that before July 2021 athletes were forbidden to receive.",
+    "Roughly 41 Division I Olympic sports programs were cut between the May 2024 House v. NCAA settlement announcement and July 2025, affecting at least 1,000 athletes.",
+    "A record 2,320 men's basketball players entered the transfer portal in 2025, more than 40 percent of all players on Division I rosters the season before and up from 957 in 2019.",
+    "Support for paying college athletes through NIL fell from 58 percent in September 2025 to 48 percent in March 2026 in Ipsos polling, while opposition rose from 16 to 26 percent.",
+    "The average Big Ten school pays its athletes 48 million dollars a year in revenue share and third-party NIL and the average SEC school 44.5 million, while Power 4 athletes average 13.5 million in commercial NIL per school against 173,000 dollars in the Group of 6."
+   ],
+   "rows": [
+    {
+     "id": "name-image-likeness-deals",
+     "edge": 7121,
+     "side": "agree",
+     "text": "Name, image and likeness deals let women athletes earn from their own fame for the first time, since a gymnast or a women's basketball star can sign brand deals that no school payroll would ever have offered her.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "paying-athletes-openly-has",
+     "edge": 7122,
+     "side": "agree",
+     "text": "Paying athletes openly has replaced a system in which boosters paid players under the table and the NCAA punished the few who were caught.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "letting-money-count-athlete",
+     "edge": 7123,
+     "side": "agree",
+     "text": "Letting money count in an athlete's choice of school spreads talent to more programs, because a player who once chose only among the few schools with the best facilities can now weigh a better offer from a less famous one.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "record-television-audiences-biggest",
+     "edge": 7124,
+     "side": "agree",
+     "text": "Record television audiences for the biggest college football games in 2025 show that fans have kept watching even as players are paid.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "In 2025 the most-watched regular-season college football game, Ohio State-Michigan, drew 18.4 million viewers on FOX, short of the 2023 meeting, and the January 2025 national championship drew 22.1 million, down from 25 million the year before; the records set in 2025 were narrower ones, such as the most-watched Week 1 game (Texas-Ohio State, 16.6 million) and the most-watched Big Ten title game (Indiana-Ohio State, 18.3 million)."
+      }
+     ],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "money-colleges-now-owe",
+     "edge": 7140,
+     "side": "disagree",
+     "text": "The money that colleges now owe their football and basketball players is being found by cutting swimming, tennis, track and other Olympic sports teams, so paying some athletes has cost others their sport.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Colleges are cutting swimming, tennis, track and other Olympic sports teams and now owe money to their football and basketball players."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "name-image-likeness-payments",
+     "edge": 7141,
+     "side": "disagree",
+     "text": "Name, image and likeness payments have turned college rosters into one-year rentals, because players now re-enter the transfer market every spring to seek a better offer.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "most-name-image-likeness",
+     "edge": 7142,
+     "side": "disagree",
+     "text": "Most name, image and likeness money is pay for play from collectives and schools rather than endorsement income, so the system rewards recruiting value and not an athlete's own marketability.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Most name, image and likeness money comes from collectives and schools rather than endorsement income."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "schools-spending-scholarships-roster",
+     "edge": 7143,
+     "side": "disagree",
+     "text": "Schools are spending scholarships and roster spots on experienced transfers instead of high school recruits, so fewer teenagers get a chance to play in college at all.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "public-support-paying-college",
+     "edge": 7144,
+     "side": "disagree",
+     "text": "Public support for paying college athletes fell ten points in the first year of revenue sharing, which suggests fans like the idea of fairness more than they like what the paid game has become.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Public support for paying college athletes fell ten points in the first year of revenue sharing."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    }
+   ]
+  },
+  {
+   "parent": "superhero-movies-have-exhausted",
+   "parent_kind": "belief",
+   "parent_text": "Superhero movies have exhausted their audience and will not return to their 2010s box office.",
+   "parent_findings": [
+    "The four superhero films released in 2025 grossed $618.7 million (Superman), $521.9 million (The Fantastic Four: First Steps), $415 million (Captain America: Brave New World) and $382.4 million (Thunderbolts*) worldwide, so none reached half of Avengers: Infinity War's $2.048 billion from 2018.",
+    "Superhero films accounted for 31 percent of American movie tickets sold in 2021 and 17 percent in 2023, a fall of 14 points in two years.",
+    "A survey reported in 2023 found 41 percent of American adults said they do not like superhero movies, up from 36 percent in 2021.",
+    "Supergirl, released June 26, 2026 with a net production budget of $170 million to $186 million and $120 million in marketing, grossed $72.4 million domestic and $126.4 million worldwide, leaving Warner Bros. a projected loss of $85 million to $125 million.",
+    "Spider-Man: Brand New Day opened to $360 million domestic on the weekend of July 31, 2026, passing Avengers: Endgame's $357.1 million record, and had grossed $953 million in the United States and Canada and $2.498 billion worldwide as of October 2, 2026, making it the highest-grossing film ever in the domestic market.",
+    "Avengers: Doomsday reached $50 million in advance ticket sales 100 days before its December 18, 2026 release, with 70 percent of those tickets sold for premium Infinity Vision showings, and was tracking for a $260 million to $300 million opening weekend.",
+    "Deadpool & Wolverine grossed $1.338 billion worldwide in 2024, the highest total ever for an R-rated film and the second-highest of any film that year.",
+    "Superman opened to $125.0 million and The Fantastic Four: First Steps opened to $117.6 million domestic in July 2025, and Superman finished as the third highest-grossing film of 2025 in the United States and Canada with $354.2 million."
+   ],
+   "rows": [
+    {
+     "id": "2018-2019-seven-superhero",
+     "edge": 7186,
+     "side": "agree",
+     "text": "In 2018 and 2019, seven superhero films each grossed more than $1.1 billion worldwide (Avengers: Infinity War, Black Panther, Incredibles 2, Aquaman, Avengers: Endgame, Spider-Man: Far From Home and Captain Marvel), but from 2020 through 2025 only two superhero films did (Spider-Man: No Way Home and Deadpool & Wolverine), so the genre's 2010s box office was a broad bench of hits that has not come back.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "In 2018 and 2019, seven superhero films each grossed more than $1.1 billion worldwide (Avengers: Infinity War, Black Panther, Incredibles 2, Aquaman, Avengers: Endgame, Spider-Man: Far From Home and Captain Marvel), but from 2020 through 2025 only two superhero films did (Spider-Man: No Way Home and Deadpool & Wolverine)."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "captain-marvel-grossed-1",
+     "edge": 7187,
+     "side": "agree",
+     "text": "Captain Marvel grossed $1.131 billion worldwide in 2019, but its 2023 sequel The Marvels grossed $206.1 million, the lowest of any Marvel Cinematic Universe film, which shows that the general audience that turned out for a superhero in the 2010s did not return for the same character four years later.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Captain Marvel grossed $1.131 billion worldwide in 2019, but its 2023 sequel The Marvels grossed $206.1 million, the lowest of any Marvel Cinematic Universe film."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "joker-grossed-1-079",
+     "edge": 7188,
+     "side": "agree",
+     "text": "Joker grossed $1.079 billion worldwide in 2019, but its 2024 sequel Joker: Folie à Deux opened to $37.7 million domestic against the original's $96.2 million and finished at $207.5 million worldwide on a budget of $190 million to $200 million, so even a proven comic book hit could not bring its 2010s audience back.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Joker grossed $1.079 billion worldwide in 2019, but its 2024 sequel Joker: Folie à Deux opened to $37.7 million domestic against the original's $96.2 million and finished at $207.5 million worldwide on a budget of $190 million to $200 million."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "disney-chief-executive-bob",
+     "edge": 7189,
+     "side": "agree",
+     "text": "Disney chief executive Bob Iger said at The New York Times DealBook Summit on November 29, 2023 that 'the quantity, in our case, diluted quality, and Marvel suffered greatly from that,' an admission from the genre's largest producer that its own volume of superhero releases wore down the audience.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Disney chief executive Bob Iger said 'the quantity, in our case, diluted quality, and Marvel suffered greatly from that,' at The New York Times DealBook Summit on November 29, 2023."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "marvel-story-held-2010s",
+     "edge": 7190,
+     "side": "agree",
+     "text": "The Marvel story that held the 2010s audience together ran 22 films from Iron Man in 2008 to Avengers: Endgame in 2019 and then ended, so the moviegoers who followed it got a finished story and have had no equally strong reason to keep buying tickets for every new superhero film.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "The Marvel story ran 22 films from Iron Man in 2008 to Avengers: Endgame in 2019."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "deadpool-wolverine-grossed-1",
+     "edge": 7205,
+     "side": "disagree",
+     "text": "Deadpool & Wolverine grossed $1.338 billion worldwide in 2024, the most of any R-rated film ever, during the period commentators called the depth of superhero fatigue.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Deadpool & Wolverine grossed $1.338 billion worldwide in 2024, the most of any R-rated film ever."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "2025-films-all-faced",
+     "edge": 7206,
+     "side": "disagree",
+     "text": "The 2025 superhero films all faced an unusual problem of Chinese and other overseas markets shrinking for Hollywood generally, so a lower worldwide number does not by itself show that the American audience was tired.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    }
+   ]
+  },
+  {
+   "parent": "hollywood-s-reliance-sequels",
+   "parent_kind": "belief",
+   "parent_text": "Hollywood's reliance on sequels and remakes has made movies worse.",
+   "parent_findings": [
+    "Sequels took 11.7 percent of the North American box office in the 1990s, an average of 41.7 percent from 2014 to 2023, and 45.8 percent in 2023.",
+    "Original screenplays earned 73 percent of the North American box office in 1984 but only 30.6 percent in 2023, even though their share of films made barely moved (60.4 percent to 55.9 percent).",
+    "In a study of about 1,200 original films and their sequels, the original had a median IMDb rating of 6.9 and the sequel a median of 6.1.",
+    "Theatrical releases budgeted between $20 million and $80 million (in 2026 dollars) fell from a peak of 127 in 2008 to 47, 52 and 62 in 2021, 2022 and 2023, and Paramount and Warner Bros. together went from 27 to 37 such films a year in 1995 to 2007 to five in both 2022 and 2023.",
+    "A count of 986 Hollywood remakes made between 1915 and 2020 found that the popular belief in the unusual derivativeness of today's American cinema comes from availability bias, with remaking far more pervasive in the 1930s to 1950s studio era.",
+    "Sequels made up under 5 percent of movies released in the US in 2023, and they were about twice as common among releases in the late 1980s as in the 2010s.",
+    "The average Rotten Tomatoes critics' score for wide releases rose from 46 percent in 2009 to 62 percent in 2019, the same decade in which sequels' share of the box office climbed.",
+    "Sinners, an original film by Ryan Coogler made for $90 million, earned about $280 million in North America in 2025 and was the seventh-highest-grossing release of the year."
+   ],
+   "rows": [
+    {
+     "id": "sequels-now-take-far",
+     "edge": 7249,
+     "side": "agree",
+     "text": "Sequels now take a far larger share of the North American box office than they did a generation ago, so the films most moviegoers actually see are mostly continuations of earlier films.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Sequels now take a far larger share of the North American box office than they did a generation ago."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "movie-sequels-rated-lower",
+     "edge": 7250,
+     "side": "agree",
+     "text": "Movie sequels are rated lower on average than the original films they follow, so a release slate built on sequels is a slate of weaker films.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Movie sequels are rated lower on average than the original films they follow."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "hollywood-studios-spending-franchise",
+     "edge": 7251,
+     "side": "agree",
+     "text": "Hollywood studios' spending on franchise films has crowded mid-budget dramas and comedies out of theaters, and that middle tier once produced many of the most admired American films.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "studios-build-business-around",
+     "edge": 7252,
+     "side": "agree",
+     "text": "Studios that build their business around franchises choose and shape stories by what extends a brand and sets up the next installment, which pushes big films toward formula.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "when-biggest-budgets-go",
+     "edge": 7253,
+     "side": "agree",
+     "text": "When the biggest budgets go to sequels and remakes, new writers and directors lose the path to wide audiences that earlier generations used to build careers on original work.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "most-new-american-films",
+     "edge": 7270,
+     "side": "disagree",
+     "text": "Most new American films are still original stories, and sequels were under 5 percent of US releases in 2023, so judging all movies by the few biggest hits mistakes the top of the box office for the whole of filmmaking.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Most new American films are still original stories, and sequels were under 5 percent of US releases in 2023."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "movie-sequels-look-worse",
+     "edge": 7271,
+     "side": "disagree",
+     "text": "Movie sequels look worse than the originals partly because studios only make sequels to unusually successful or well-liked films, so a drop afterward is the expected pull back toward average, not proof of worse filmmaking.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "franchise-profits-steady-hollywood",
+     "edge": 7272,
+     "side": "disagree",
+     "text": "Franchise profits steady Hollywood studios' finances, and that steady income lets studios take chances on original films they could not otherwise afford.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "many-sequels-remakes-rank",
+     "edge": 7273,
+     "side": "disagree",
+     "text": "Many sequels and remakes rank among the most admired films of their time, from The Godfather Part II to Mad Max: Fury Road and Dune: Part Two, so being a sequel or remake does not make a film worse.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Sequels and remakes such as The Godfather Part II, Mad Max: Fury Road and Dune: Part Two rank among the most admired films of their time."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "original-adventurous-filmmaking-has",
+     "edge": 7274,
+     "side": "disagree",
+     "text": "Original and adventurous filmmaking has largely moved to streaming services, prestige television and independent distributors, so the range of good films people can watch has not shrunk even though the top of the box office has narrowed.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    }
+   ]
+  },
+  {
+   "parent": "tipping-american-restaurants-replaced",
+   "parent_kind": "belief",
+   "parent_text": "Tipping in American restaurants should be replaced by higher menu prices and higher wages.",
+   "parent_findings": [
+    "A meta-analysis of 13 studies covering 2,547 dining parties at 20 restaurants found an average correlation of only .11 between tip size and diners' ratings of service.",
+    "A meta-analysis of 74 studies with 12,271 people found a small positive relation between service quality and percent tipped (r = .15) and found racial minority servers were tipped less than white servers (Cohen's d = .17).",
+    "In one restaurant study, white servers' tips rose from 16.8 percent of the bill for less than perfect service to 23.4 percent for perfect service, while Black servers received 16.6 percent either way.",
+    "Among waitstaff and bartenders, 18.0 percent were in poverty in states with the $2.13 federal tipped wage, compared with 10.2 percent in states that pay tipped workers the full minimum wage.",
+    "Joe's Crab Shack tested no tipping at 18 restaurants with a $12 minimum hourly wage and menu prices raised less than 20 percent, found 60 percent of customers disliked the change, and returned 14 of the 18 to tipping.",
+    "Massachusetts voters rejected Question 5 in 2024, which would have phased out the lower tipped minimum wage while still allowing tips, by 64.13 percent to 35.87 percent."
+   ],
+   "rows": [
+    {
+     "id": "tip-size-american-restaurants",
+     "edge": 8119,
+     "side": "agree",
+     "text": "Tip size in American restaurants tracks the quality of service only weakly, so tipping does a poor job of rewarding good servers.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Tip size in American restaurants tracks the quality of service only weakly."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "customer-tipping-american-restaurants",
+     "edge": 8120,
+     "side": "agree",
+     "text": "Customer tipping in American restaurants lets diners' racial biases help set servers' pay.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "waitstaff-bartenders-who-depend",
+     "edge": 8121,
+     "side": "agree",
+     "text": "Waitstaff and bartenders who depend on tips have unpredictable paychecks that can collapse in a slow week or a bad season.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "servers-whose-income-depends",
+     "edge": 8123,
+     "side": "agree",
+     "text": "Servers whose income depends on tips have to put up with customer harassment to protect their earnings.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "restaurants-most-other-wealthy",
+     "edge": 8124,
+     "side": "agree",
+     "text": "Restaurants in most other wealthy countries build service into menu prices and still deliver good service.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Restaurants in most other wealthy countries build service into menu prices."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "experienced-servers-busy-american",
+     "edge": 8142,
+     "side": "disagree",
+     "text": "Experienced servers at busy American restaurants earn more from tips than most restaurants could afford to pay them as a flat wage.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "tipping-lets-american-diners",
+     "edge": 8143,
+     "side": "disagree",
+     "text": "Tipping lets American diners pay more for good service and less for bad service.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "replacing-tips-wages-cost",
+     "edge": 8144,
+     "side": "disagree",
+     "text": "Replacing tips with wages would cost American restaurant servers the federal tax deduction on up to $25,000 of tip income that runs through 2028.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "American restaurant servers have a federal tax deduction on up to $25,000 of tip income that runs through 2028."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "small-independent-american-restaurants",
+     "edge": 8145,
+     "side": "disagree",
+     "text": "Small independent American restaurants would carry the risk of switching to higher fixed wages that large chains can spread across many locations.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    }
+   ]
+  }
+ ]
+}

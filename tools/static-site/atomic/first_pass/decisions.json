@@ -1,0 +1,4471 @@
+{
+ "b000": [
+  {
+   "id": "members-regularly-trade-industries",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "Members of Congress regularly trade stocks in the industries their own committees oversee.",
+   "because": [],
+   "bridge": "Members of Congress who trade stocks in the industries their own committees oversee hold a private financial stake in decisions they control, which a bar on members owning or trading individual stocks would remove.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "disclosure-has-failed-check",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus its supports, (c) a count carried in the claim (the 78 late filers are already on the reason's page and in the parent's findings)",
+   "core": "Disclosure has failed as a check on congressional stock trading.",
+   "because": [
+    "The standard penalty for filing late under the STOCK Act is a $200 fee that is routinely waived.",
+    "No member of Congress has faced a serious sanction for filing late under the STOCK Act."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "holdings-ban-removes-conflict",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "federal-reserve-barred-its",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what it shows",
+   "core": "The Federal Reserve barred its own policymakers from holding individual stocks in 2022 and kept functioning and kept hiring.",
+   "because": [],
+   "bridge": "The Federal Reserve kept functioning and kept hiring after barring its own policymakers from holding individual stocks, which shows that an institution comparable to Congress can operate under a bar on owning individual stocks.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "trading-closed-briefing-almost",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "Trading by an official on a closed briefing is almost impossible to prosecute.",
+   "because": [],
+   "bridge": "If trading on a closed briefing is almost impossible to prosecute, the only rule against officials' trading that can actually be enforced is one that does not require proving what an official knew, as a ban on owning individual stocks does not.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "best-identified-studies-actual",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "The best-identified studies of actual returns find congressional portfolios underperform the market.",
+   "because": [],
+   "bridge": "Congressional portfolios that underperform the market are hard to square with members of Congress having a systematic insider advantage for a bar on owning stocks to take away.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "ban-official-leaves-conflict",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus a separate factual claim about what most proposals reach, which is why the conflict is said to remain",
+   "core": "A ban on an official owning individual stocks leaves the conflict of interest in place through spouses, dependent children, private partnerships, real estate and crypto.",
+   "because": [
+    "Most proposals to ban officials from owning individual stocks do not reach spouses, dependent children, private partnerships, real estate or crypto."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "forced-divestiture-imposes-real",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "members-keep-property-rights",
+   "verdict": "rewrite",
+   "problem": "(a) two separate claims joined by and",
+   "core": "Members of Congress keep the property rights of other citizens.",
+   "because": [],
+   "bridge": "",
+   "siblings": [
+    "A ban on members of Congress owning individual stocks restricts a lawful activity because of the job someone holds."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "congress-will-enforce-ban",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "Congress will not enforce a stock ownership ban on itself.",
+   "because": [],
+   "bridge": "If Congress will not enforce a stock ownership ban on itself, a statute barring members of Congress from owning stocks would put a symbol in place of the enforcement reform that could work.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "qualified-blind-trust-already-removes",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "A qualified blind trust already removes an official's knowledge of and control over individual holdings.",
+   "because": [],
+   "bridge": "If a qualified blind trust already removes an official's knowledge of and control over individual holdings, a ban on owning individual stocks adds enforcement cost without removing a conflict of interest the trust has not already removed.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "anti-nepotism-statute-stops",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "The anti-nepotism statute stops at the White House door.",
+   "because": [],
+   "bridge": "Because the anti-nepotism statute stops at the White House door, the rule does not reach the place where the stakes of giving a family member an official government function are highest.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "relative-cannot-supervised-disciplined",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "A relative working under an official cannot be supervised, disciplined or fired the way another official can.",
+   "because": [],
+   "bridge": "If a relative working under an official cannot be supervised, disciplined or fired the way another official can, the ordinary checks on an official's conduct do not operate on a family member given an official government function.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "official-role-gives-family",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "rule-already-applies-every",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "The anti-nepotism rule already applies to every federal agency outside the White House.",
+   "because": [],
+   "bridge": "The anti-nepotism rule already applies to every federal agency outside the White House, so extending the rule to the White House, as a bar on the president giving official functions to family members would, closes a gap rather than inventing a restriction.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "formal-appointment-what-brings",
+   "verdict": "rewrite",
+   "problem": "(a)+(b) two claims joined by a semicolon, the second being what follows from the first",
+   "core": "Formal appointment is what brings a president's relative inside the ethics rules.",
+   "because": [],
+   "bridge": "If formal appointment is what brings a president's relative inside the ethics rules, a bar on relatives holding official roles pushes the relative's influence outside the ethics rules, where nothing applies.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "problem-people-actually-point",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what it means for the proposal",
+   "core": "The problem people actually point to is officials' relatives trading on the family name in private business.",
+   "because": [],
+   "bridge": "A bar on relatives holding official government functions does not touch relatives trading on the family name in private business, which is the problem people actually point to.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "president-entitled-advisers-he",
+   "verdict": "rewrite",
+   "problem": "(a) two separate claims joined by and",
+   "core": "A president is entitled to advisers he trusts.",
+   "because": [],
+   "bridge": "",
+   "siblings": [
+    "Congress's power to tell a president whom he may consult is constitutionally contested."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "competence-neither-inherited-nor",
+   "verdict": "rewrite",
+   "problem": "(a) two separate claims joined by and",
+   "core": "Competence is neither inherited nor disqualified by relation to an official.",
+   "because": [],
+   "bridge": "",
+   "siblings": [
+    "A blanket bar on officials' relatives holding government roles excludes people for a relationship rather than for a conflict."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "internal-check-failed-one",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus why it is so; both supports (the dormant audit, the audit opened the day the returns were requested) are already reasons on the reason's own page",
+   "core": "The internal check on presidents' tax returns failed in the one case that tested it.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "every-president-carter-through",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "Every president from Carter through Obama released tax returns voluntarily.",
+   "because": [],
+   "bridge": "Every president from Carter through Obama released tax returns voluntarily, so requiring presidents to publish their tax returns restores a forty-year norm rather than inventing an obligation.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "published-return-can-checked",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus a second claim about why it matters",
+   "core": "A published tax return of the president or a member of Congress can be checked by anyone.",
+   "because": [],
+   "bridge": "Requiring the president and members of Congress to publish their tax returns lets anyone check the returns, which is the only enforcement that does not depend on an agency the official appoints.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "return-shows-tax-positions",
+   "verdict": "rewrite",
+   "problem": "(a) two separate claims joined by and; the disclosure-form half is the one the reason's own page argues, so it stays as the core",
+   "core": "Officials' financial disclosure form already lists assets, income sources, liabilities and positions in categories built for conflict screening.",
+   "because": [],
+   "bridge": "",
+   "siblings": [
+    "A tax return shows tax positions, not conflicts of interest."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "publication-exposes-spouses-children",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "route-constitutionally-narrow-disclosure",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus why it is so and what follows; the struck-down ballot-access condition is already on the reason's own page",
+   "core": "The route to requiring the president and members of Congress to publish their tax returns is constitutionally narrow.",
+   "because": [],
+   "bridge": "If the route to requiring the president and members of Congress to publish their tax returns is constitutionally narrow, a badly drafted publication requirement would be litigated rather than obeyed.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "sophisticated-wealth-sits-pass",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "Sophisticated wealth sits in pass-through entities and trusts that file their own returns.",
+   "because": [],
+   "bridge": "Because sophisticated wealth sits in pass-through entities and trusts that file their own returns, the personal tax return of a president or member of Congress can be published and show very little.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "clemency-only-executive-power",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus why it is so; both supports (impeachment does not void a pardon, a pardon cannot be undone) are already reasons on the reason's own page",
+   "core": "Clemency is the only executive power with no check at all.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "pardons-granted-president-s",
+   "verdict": "rewrite",
+   "problem": "(a) two separate claims joined by and",
+   "core": "Pardons granted to the president's relatives, donors, business partners and co-defendants are the clearest case of office used for private benefit.",
+   "because": [],
+   "bridge": "",
+   "siblings": [
+    "Nothing reviews pardons granted to the president's relatives, donors, business partners and co-defendants."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "two-thirds-threshold-means",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "most-states-already-put",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "article-ii-grants-power",
+   "verdict": "rewrite",
+   "problem": "(a)+(b) two premises and a conclusion; the Supreme Court holdings are already reasons on the reason's own page and a finding on the parent page",
+   "core": "Article II grants the pardon power without a congressional role.",
+   "because": [],
+   "bridge": "Because Article II grants the pardon power without a congressional role and the Supreme Court has held the pardon power is not subject to legislative control, letting Congress overturn a pardon requires a constitutional amendment rather than a statute.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "clemency-exists-correct-injustices",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "Clemency exists to correct injustices the political branches will not.",
+   "because": [],
+   "bridge": "If clemency exists to correct injustices the political branches will not, letting Congress overturn a pardon would remove precisely the unpopular mercy the pardon power is for.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "reversible-pardon-pardon-nobody",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus why it is so; both supports (recipients could not rely on a reversible pardon, amnesties would become provisional) are already reasons on the reason's own page",
+   "core": "A reversible pardon is not a pardon.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "narrower-fix-reaches-actual",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "every-federal-ethics-statute",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "Every federal ethics statute since the 1962 conflict-of-interest reforms rests on the principle that public office should not be usable for private gain.",
+   "because": [],
+   "bridge": "Because every federal ethics statute since the 1962 conflict-of-interest reforms rests on the principle that public office should not be usable for private gain, rejecting the principle would unsettle the whole body of ethics law rather than one rule.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "if-office-can-used",
+   "verdict": "rewrite",
+   "problem": "(b) a conditional claim plus a second claim about what it amounts to",
+   "core": "If public office can be used for private gain, decisions go to whoever pays the most rather than to whoever is right.",
+   "because": [],
+   "bridge": "A government in which decisions go to whoever pays the most rather than to whoever is right is the definition of a government that does not work, which is why public office should not be usable for private gain.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "rare-principle-supermajority-agreement",
+   "verdict": "rewrite",
+   "problem": "(b)+(c) claim with a poll attached; the poll is already in the Evidence Ledger of the reason's own page",
+   "core": "Keeping public office from being used for private gain is the rare principle with supermajority agreement across parties.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "stated-level-principle-decides",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus why it is so",
+   "core": "Stated as broadly as \"public office should not be usable for private gain,\" the principle decides nothing.",
+   "because": [
+    "Every real dispute about using public office for private gain is about what counts as \"gain\" and what counts as \"using\" the office."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "taken-literally-bar-anyone",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "Taken literally, the principle that public office should not be usable for private gain would bar anyone who owns anything from serving.",
+   "because": [],
+   "bridge": "If the principle that public office should not be usable for private gain barred anyone who owns anything from serving, public office would be left to people with no stake in the country they govern.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  }
+ ],
+ "b001": [
+  {
+   "id": "publisher-s-editors-designers",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what follows from it",
+   "core": "A publisher's editors, designers and fact-checkers catch problems an author working alone cannot see.",
+   "because": [],
+   "bridge": "A publisher's editors, designers and fact-checkers catching problems an author working alone cannot see gives readers a cleaner book, which is a better book for readers.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "publishers-pay-authors-advance",
+   "verdict": "rewrite",
+   "problem": "(b) a fact plus what follows from it",
+   "core": "An advance from a publisher lets a writer spend a year or more on a book instead of rushing out whatever sells fastest.",
+   "because": [
+    "Publishers pay authors in advance."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "when-publisher-has-invest",
+   "verdict": "rewrite",
+   "problem": "(b) a chain: a cause, then what follows from it",
+   "core": "A publisher's judgment of whether a book is worth a reader's time filters out a great deal of weak work.",
+   "because": [
+    "A publisher that has to invest its own money in a book must judge whether the book is worth a reader's time."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "publishers-pick-books-think",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what follows from it",
+   "core": "Publishers pick books they think will sell, not books that are good.",
+   "because": [],
+   "bridge": "Picking books that will sell, not books that are good, gives publishers a filter that favors the familiar and rejects much that readers would love, which weakens the case that publishers' books are better for readers.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "online-reviews-recommendations-now",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "self-published-authors-can",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what follows from it",
+   "core": "Self-published authors can hire the same editors and designers publishers use.",
+   "because": [],
+   "bridge": "If self-published authors can hire the same editors and designers publishers use, the quality gap between self-published and traditionally published books comes down to money, not to who owns the imprint.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "self-publishing-turns-writer",
+   "verdict": "rewrite",
+   "problem": "(a) two claims joined by and",
+   "core": "Self-publishing turns a writer into a small business owner who must handle editing, design, marketing and taxes.",
+   "because": [],
+   "bridge": "Most writers are neither good at handling editing, design, marketing and taxes nor want to be, so being turned into a small business owner who must handle them leaves most working authors worse off.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "bookstores-libraries-prizes-review",
+   "verdict": "rewrite",
+   "problem": "(b) a fact plus what follows from it",
+   "core": "Bookstores, libraries, prizes and review pages still mostly deal with traditional publishers.",
+   "because": [],
+   "bridge": "Because bookstores, libraries, prizes and review pages still mostly deal with traditional publishers, self-published books are shut out of the places where readers browse, which is a cost to any author who self-publishes.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "schools-gather-many-children",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "requirement-tied-school-attendance",
+   "verdict": "rewrite",
+   "problem": "(a) two claims joined by while",
+   "core": "A vaccine requirement tied to school attendance reaches almost every family.",
+   "because": [],
+   "bridge": "",
+   "siblings": [
+    "A purely voluntary approach to childhood vaccination leaves gaps that a disease can find."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "parents-school-administrators-responsible",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "mandates-breed-resentment-distrust",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what follows from it",
+   "core": "Vaccine mandates breed resentment and distrust of public health.",
+   "because": [],
+   "bridge": "The resentment and distrust of public health that vaccine mandates breed can lower vaccination rates over time more than persuasion would, which counts against requiring vaccines for school attendance.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "most-vaccine-preventable-diseases",
+   "verdict": "rewrite",
+   "problem": "(b) a fact plus what follows from it",
+   "core": "Most vaccine-preventable diseases are already rare.",
+   "because": [],
+   "bridge": "When most vaccine-preventable diseases are already rare, the added benefit of forcing the last holdouts to vaccinate through a school requirement is small compared with the cost to liberty.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "patients-can-told-risks",
+   "verdict": "rewrite",
+   "problem": "(a) two claims joined by a semicolon",
+   "core": "Patients can be told the risks of overdiagnosis from cancer screening and choose for themselves.",
+   "because": [],
+   "bridge": "",
+   "siblings": [
+    "The answer to false alarms from cancer screening is better counseling, not fewer tests."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "harms-screening-mostly-temporary",
+   "verdict": "rewrite",
+   "problem": "(a) two claims joined by while",
+   "core": "The harms of cancer screening are mostly temporary anxiety and minor procedures.",
+   "because": [],
+   "bridge": "",
+   "siblings": [
+    "The harm of a missed cancer is death."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "many-prescriptions-refills-medicines",
+   "verdict": "rewrite",
+   "problem": "(a) two claims joined by and",
+   "core": "Requiring an appointment to renew a medicine a person has taken for years adds cost and delay without adding safety.",
+   "because": [],
+   "bridge": "Many prescriptions are refills of medicines a person has taken for years, so the cost and delay of a required renewal appointment fall on many of the people who would otherwise buy from a pharmacist.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "doctor-s-visit-catches",
+   "verdict": "rewrite",
+   "problem": "(a) two claims joined by a semicolon",
+   "core": "A doctor's visit catches problems the patient did not come in for.",
+   "because": [],
+   "bridge": "A prescription refill is often the excuse that gets a person examined by a doctor at all, so selling prescription drugs without a doctor's visit gives up the problems that visit catches.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "pharmacists-work-stores-profit",
+   "verdict": "rewrite",
+   "problem": "(b) a fact plus what follows from it",
+   "core": "Pharmacists work for stores that profit from selling drugs.",
+   "because": [],
+   "bridge": "A pharmacist who works for a store that profits from selling drugs is in a poor position to tell a customer not to buy a prescription drug sold without a doctor's visit.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "antibiotic-resistance-dependence-some",
+   "verdict": "rewrite",
+   "problem": "(a) two claims joined by and",
+   "core": "Antibiotic resistance and dependence on some medicines grow when access to prescription drugs loosens.",
+   "because": [],
+   "bridge": "The harms of antibiotic resistance and dependence on some medicines fall on everyone, not just the buyer, so their growth when access loosens counts against letting each adult buy prescription drugs without a doctor's visit.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "patent-already-gives-company",
+   "verdict": "rewrite",
+   "problem": "(a) two claims joined by and",
+   "core": "A monopoly seller with sick customers will charge whatever the desperate will pay unless someone stops it.",
+   "because": [],
+   "bridge": "A patent already gives a company a monopoly, so the seller of a medicine still under patent is a monopoly seller with sick customers.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "much-basic-research-behind",
+   "verdict": "rewrite",
+   "problem": "(b) a fact plus what follows from it",
+   "core": "Much of the basic research behind new drugs is paid for by taxpayers.",
+   "because": [],
+   "bridge": "Because taxpayers pay for much of the basic research behind new drugs, the public has already bought a share of the result, which supports a public limit on what a patented medicine can cost.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "patients-who-skip-doses",
+   "verdict": "rewrite",
+   "problem": "(a) two claims joined by and",
+   "core": "Patients who skip doses or split pills because of cost end up sicker and in hospitals.",
+   "because": [],
+   "bridge": "The hospital bill for patients who end up sicker after skipping doses or splitting pills because of cost lands on everyone, so the public pays when a medicine is priced beyond a patient's reach.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "companies-invest-research-because",
+   "verdict": "rewrite",
+   "problem": "(a)+(b) a cause and a consequence joined by a semicolon",
+   "core": "If the return on a successful drug is capped, the riskiest, most valuable drug research is the first to be cut.",
+   "because": [
+    "Drug companies invest in research because a successful drug earns a large return."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "cap-set-officials-will",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus why it is so",
+   "core": "A price cap on medicines set by officials will be wrong in both directions, too high for cheap-to-make drugs and too low for hard ones.",
+   "because": [
+    "No committee knows the true cost of discovering a drug."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "prices-already-bargained-down",
+   "verdict": "rewrite",
+   "problem": "(b) a fact plus what follows from it",
+   "core": "Prices of patented medicines are already bargained down by insurers and public programs.",
+   "because": [],
+   "bridge": "Where insurers and public programs already bargain down the prices of patented medicines, a legal price cap adds a blunt tool where negotiation is already doing the work.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "warrant-already-lets-police",
+   "verdict": "rewrite",
+   "problem": "(a) two claims joined by and",
+   "core": "A warrant already lets police search a home or open a safe.",
+   "because": [],
+   "bridge": "A message on a phone should not be more protected than a letter in a drawer, so the warrant that already lets police search a home or open a safe should let them read an encrypted message.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "people-who-plan-serious",
+   "verdict": "rewrite",
+   "problem": "(a) two claims joined by and",
+   "core": "People who plan serious harm use encrypted apps precisely because they know no one can look.",
+   "because": [],
+   "bridge": "Encrypted apps that no one can look into are a guaranteed hiding place for people who plan serious harm, and society should not build them one.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "letting-police-read-encrypted",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "there-no-way-build",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus why it is so",
+   "core": "There is no way to build a way into encrypted messages that only the police can use.",
+   "because": [
+    "Any opening built into encrypted messages can be found and used by criminals and hostile governments."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "warrants-issued-one-country",
+   "verdict": "rewrite",
+   "problem": "(a)+(b) two premises and what follows from them",
+   "core": "A way into encrypted messages created for one government becomes available to all governments.",
+   "because": [
+    "The same encrypted messaging software runs everywhere."
+   ],
+   "bridge": "Warrants are issued in one country, so a warrant cannot limit a way into encrypted messages that becomes available to all governments.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "ordinary-people-businesses-journalists",
+   "verdict": "rewrite",
+   "problem": "(a) two claims joined by and",
+   "core": "Weakening encryption for everyone in order to catch a few makes the whole population less secure.",
+   "because": [
+    "Ordinary people, businesses and journalists rely on encryption for their safety."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "theater-run-gives-movie",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what follows from it",
+   "core": "A theater run gives a movie a single shared moment when people talk about it.",
+   "because": [],
+   "bridge": "The single shared moment when people talk about a movie in theaters builds interest that a quiet streaming release rarely matches, so a movie gains from opening in theaters first.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "seeing-film-big-screen",
+   "verdict": "rewrite",
+   "problem": "(a) two claims joined by and",
+   "core": "Seeing a film on a big screen with a crowd is a different and richer experience.",
+   "because": [],
+   "bridge": "A period when a new film is only in theaters is the only way to keep seeing a film on a big screen with a crowd as the default way to see a movie.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "theaters-local-businesses-employ",
+   "verdict": "rewrite",
+   "problem": "(a) two claims joined by and",
+   "core": "Theaters cannot survive if every film is available at home on the day it opens.",
+   "because": [],
+   "bridge": "Theaters are local businesses that employ people and anchor downtowns, so a town loses jobs and a downtown anchor if its theaters cannot survive films opening at home on the same day.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "families-rural-viewers-people",
+   "verdict": "rewrite",
+   "problem": "(a) two claims joined by and",
+   "core": "Families, rural viewers and people with disabilities find theaters costly or hard to reach.",
+   "because": [],
+   "bridge": "A forced wait before new films reach home screens treats families, rural viewers and people with disabilities, who find theaters costly or hard to reach, as second-class audiences.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "piracy-fills-any-gap",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what follows from it",
+   "core": "Piracy fills any gap between a movie's release and its availability at home.",
+   "because": [],
+   "bridge": "Because piracy fills any gap between a movie's release and its availability at home, a delay before a movie reaches streaming mostly pushes viewers toward illegal copies.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "streaming-lets-small-unusual",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what follows from it",
+   "core": "Streaming lets small and unusual films find their audience without fighting for a limited number of screens.",
+   "because": [],
+   "bridge": "Because streaming lets small and unusual films find their audience without fighting for a limited number of screens, a theater-first rule protects blockbusters more than it protects film as a whole.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  }
+ ],
+ "b002": [
+  {
+   "id": "viewers-studios-decide-where",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "tickets-parking-babysitting-make",
+   "verdict": "rewrite",
+   "problem": "(a)/(b) two claims joined; the cost of a night out is why a home option helps tight budgets",
+   "core": "An option to watch new films at home puts them within reach of people on tight budgets.",
+   "because": [
+    "Tickets, parking and babysitting make a night out at a movie theater expensive."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "same-day-home-release",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "A same-day home release lets a film reach people who live far from any theater.",
+   "because": [],
+   "bridge": "When a same-day home release lets a film reach people who live far from any theater, the film's audience grows instead of shrinking.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "same-day-home-release-2",
+   "verdict": "rewrite",
+   "problem": "(a) two separate claims joined by and",
+   "core": "A same-day home release cuts theater attendance in the very weeks a film needs it most.",
+   "because": [],
+   "bridge": "",
+   "siblings": [
+    "The ticket income a film loses to a same-day home release is not replaced by streaming fees."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "movies-watched-home-compete",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "Movies watched at home compete with phones and interruptions.",
+   "because": [],
+   "bridge": "When a movie watched at home competes with phones and interruptions, its filmmakers lose the focused attention their work was made for.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "once-viewers-expect-every",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "whether-crash-kills-someone",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "Whether a crash kills someone depends mostly on speed.",
+   "because": [],
+   "bridge": "Because whether a crash kills someone depends mostly on speed, a street built for slower driving saves lives without relying on drivers choosing to behave better.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "streets-where-cars-move",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "Streets where cars move slowly are streets where children, old people and cyclists can safely be.",
+   "because": [],
+   "bridge": "A street where children, old people and cyclists can safely be gives everyone a choice besides driving.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "redesigning-street-slow-cars",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "longer-trips-cost-workers",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "slowing-main-road-pushes",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "most-places-most-people",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "In most places most people have no practical alternative to driving.",
+   "because": [],
+   "bridge": "Redesigning streets to slow cars makes driving worse, which punishes people who have no practical alternative to driving without giving them a better option.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "electric-cars-still-out",
+   "verdict": "rewrite",
+   "problem": "(a) two separate claims joined by and",
+   "core": "Electric cars are still out of reach for many buyers.",
+   "because": [],
+   "bridge": "",
+   "siblings": [
+    "People in apartments and rural areas often have nowhere to charge an electric car."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "ban-new-gasoline-cars",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "mandates-get-ahead-what",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "automakers-charging-companies-only",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "Automakers and charging companies only invest at full scale when the end date for gasoline car sales is certain.",
+   "because": [],
+   "bridge": "Because automakers and charging companies only invest at full scale when the end date for gasoline car sales is certain, a firm deadline is what makes the switch to electric cars happen.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "every-gasoline-car-sold",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "Every gasoline car sold today will be on the road for many years.",
+   "because": [],
+   "bridge": "Because every gasoline car sold today will be on the road for many years, the cheapest way to cut future emissions is to stop adding new gasoline cars.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "past-safety-emissions-standards",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "most-people-who-commit",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "Most people who commit crimes do not expect to be caught.",
+   "because": [],
+   "bridge": "People who commit crimes without expecting to be caught never expect to serve a sentence, so the length of a prison sentence does not enter their thinking.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "young-men-commit-most",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it; the age pattern stays one claim because the correction on its page answers both halves",
+   "core": "Young men commit most crimes and stop on their own as they get older.",
+   "because": [],
+   "bridge": "If young men who commit crimes stop on their own as they get older, years added to the end of a prison sentence hold people who would have quit anyway.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "money-spent-extra-years",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "Money spent on extra years in prison could instead hire investigators and patrol officers.",
+   "because": [],
+   "bridge": "Hiring investigators and patrol officers with money otherwise spent on extra years in prison raises the chance of being caught, which does change behavior.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "person-prison-cannot-commit",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "A person in prison cannot commit crimes against the public.",
+   "because": [],
+   "bridge": "Because a person in prison cannot commit crimes against the public, every added year of a prison sentence prevents whatever that person would have done outside.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "small-number-repeat-offenders",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "A small number of repeat offenders commit a large share of all serious crime and keep at it well into middle age.",
+   "because": [],
+   "bridge": "If a small number of repeat offenders keep committing serious crime well into middle age, long prison sentences hold exactly the people who would not have quit on their own.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "being-caught-only-deters",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "Being caught only deters people if what follows is serious.",
+   "because": [],
+   "bridge": "If being caught only deters people when what follows is serious, more arrests paired with short sentences give offenders little to fear.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "someone-arrested-violent-act",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "bail-based-money-frees",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "Bail based on money frees the wealthy and holds the poor.",
+   "because": [],
+   "bridge": "Because bail based on money frees the wealthy and holds the poor, deciding who stays in jail before trial by a judgment about danger is fairer than deciding by a judgment about cash.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "public-confidence-courts-falls",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "person-who-has-been",
+   "verdict": "rewrite",
+   "problem": "(a) two claims joined by and: a principle and what jailing amounts to",
+   "core": "Jailing a person who has not been convicted is punishment before any trial.",
+   "because": [],
+   "bridge": "A person who has not been convicted is presumed innocent, so jail before trial punishes someone who is presumed innocent.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "predicting-who-dangerous-guesswork",
+   "verdict": "rewrite",
+   "problem": "(a) two separate claims joined by and",
+   "core": "Predicting who is dangerous is guesswork.",
+   "because": [],
+   "bridge": "",
+   "siblings": [
+    "A judge facing public pressure will err toward holding people before trial who would have caused no harm."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "even-few-weeks-jail",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "Even a few weeks in jail can cost a person their job, housing, and custody of their children.",
+   "because": [],
+   "bridge": "Because even a few weeks in jail can cost a person their job, housing, and custody of their children, detention before trial harms whole families whether or not the charge against that person holds up.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "damage-nature-often-cannot",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "Damage to nature often cannot be undone, while lost economic growth can be made up later.",
+   "because": [],
+   "bridge": "When damage to nature cannot be undone and lost economic growth can be made up later, the cautious choice is to protect what cannot be replaced.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "growth-uses-up-resources",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "markets-reward-growth-but",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "Markets reward growth but give nobody a reason to pay for clean air.",
+   "because": [],
+   "bridge": "Because markets reward growth but give nobody a reason to pay for clean air, only a government rule keeps the air clean when growth and clean air collide.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "countries-clean-today-mostly",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "Countries that are clean today mostly got rich first and then paid for cleanup.",
+   "because": [],
+   "bridge": "If countries that are clean today mostly got rich first and then paid for cleanup, economic growth is the path to environmental protection rather than its enemy.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "strict-environmental-limits-one",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "rules-put-environment-ahead",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  }
+ ],
+ "b003": [
+  {
+   "id": "past-resource-scares-tended",
+   "verdict": "rewrite",
+   "problem": "(a) a pattern in the past joined to a forecast that it will continue",
+   "core": "Past resource scares tended to end with a new method or a new material, not with rationing.",
+   "because": [],
+   "bridge": "There is no reason to expect resource scares to stop ending with a new method or a new material and not with rationing, so technology can be expected to keep solving environmental problems better than restrictions do.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "restrictions-daily-life-unpopular",
+   "verdict": "rewrite",
+   "problem": "(a) two separate claims joined by 'while'; (b) 'unpopular' is why restrictions get rolled back",
+   "core": "Restrictions on daily life get rolled back.",
+   "because": [
+    "Restrictions on daily life are unpopular."
+   ],
+   "bridge": "",
+   "siblings": [
+    "A cleaner option that is also cheaper stays adopted for good."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "rule-freezes-today-s",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "new-technology-arrives-its",
+   "verdict": "rewrite",
+   "problem": "(b) two premises plus what follows from them",
+   "core": "Waiting for a technical fix is a decision to accept the environmental damage that happens in the meantime.",
+   "because": [
+    "New technology arrives on its own schedule.",
+    "Environmental damage is happening now."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "new-technology-often-used",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what follows from it",
+   "core": "New technology is often used to consume more rather than less.",
+   "because": [],
+   "bridge": "If new technology is often used to consume more rather than less, efficiency gains get eaten by growth unless something, such as a restriction, limits the total.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "clean-technologies-did-succeed",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what follows from it",
+   "core": "The clean technologies that did succeed usually appeared because rules and targets made someone pay for them.",
+   "because": [],
+   "bridge": "If the clean technologies that succeeded usually appeared because rules and targets made someone pay for them, the restriction is what produces the invention that solves an environmental problem.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "person-who-prison-cannot",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what follows from it for each added year",
+   "core": "A person who is in prison cannot commit crimes on the street.",
+   "because": [],
+   "bridge": "A person who is in prison cannot commit crimes on the street, so every year added to a sentence is a year the community is protected from that person.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "adding-years-sentence-raises",
+   "verdict": "rewrite",
+   "problem": "(b) a chain: added years raise the price, and the higher price deters",
+   "core": "Adding years to a prison sentence raises the price of getting caught.",
+   "because": [],
+   "bridge": "A higher price for getting caught makes some people decide the crime is not worth it, so adding years to a sentence keeps some crimes from being committed.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "few-repeat-offenders-account",
+   "verdict": "rewrite",
+   "problem": "(b) a fact plus what follows from it",
+   "core": "A few repeat offenders account for a large share of crime.",
+   "because": [],
+   "bridge": "If a few repeat offenders account for a large share of crime, holding repeat offenders in prison longer removes a large share of the harm.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "most-people-age-out",
+   "verdict": "rewrite",
+   "problem": "(b) a fact plus what follows from it",
+   "core": "Most people age out of crime on their own.",
+   "because": [],
+   "bridge": "If most people age out of crime on their own, the extra years of a longer sentence are mostly served by people who would have stopped anyway, at great cost and for no safety gain.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "prison-teaches-criminal-skills",
+   "verdict": "rewrite",
+   "problem": "(b) two mechanisms plus the result they lead to",
+   "core": "People released after long prison terms often come out more dangerous than they went in.",
+   "because": [
+    "Prison teaches criminal skills.",
+    "Prison cuts a person's ties to jobs and family."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "money-spent-extra-years-2",
+   "verdict": "rewrite",
+   "problem": "(a) two separate claims joined by 'and'",
+   "core": "The money spent on extra years of prison could pay for more officers on the street.",
+   "because": [],
+   "bridge": "",
+   "siblings": [
+    "Being likely to get caught deters people from crime more than the length of a prison sentence does."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "arrest-happens-after-someone",
+   "verdict": "rewrite",
+   "problem": "(a) two separate claims joined by 'while'",
+   "core": "An arrest happens after someone has already been hurt.",
+   "because": [],
+   "bridge": "",
+   "siblings": [
+    "A visible patrol, better lighting, or a mediated dispute stops harm before it occurs."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "arrests-minor-offenses-leave",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "communities-share-information-police",
+   "verdict": "rewrite",
+   "problem": "(a)/(b) a claim about who is told, joined to a second claim that says why it matters",
+   "core": "Communities share information with police who help them and hide it from police who mostly punish them.",
+   "because": [],
+   "bridge": "The information communities share with police who help them is what solves serious crimes, so police who mostly punish lose what they need to solve serious crimes.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "prevention-hard-measure-easy",
+   "verdict": "rewrite",
+   "problem": "(b) two premises plus what follows from them",
+   "core": "Shifting police effort from making arrests to preventing crime makes police less accountable.",
+   "because": [
+    "Crime prevention is hard to measure and easy to claim.",
+    "An arrest is a public act that can be checked."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "people-who-have-already",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what it means for putting arrests second",
+   "core": "People who have already been harmed by crime are owed a response now.",
+   "because": [],
+   "bridge": "A police department that puts arrests second serves the person who might be hurt tomorrow ahead of the person who was hurt yesterday and is owed a response now.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "surest-form-prevention-certainty",
+   "verdict": "rewrite",
+   "problem": "(a)/(b) a claim about prevention joined to a second claim that ties it to arrests",
+   "core": "The surest form of crime prevention is the certainty that offenders get caught.",
+   "because": [],
+   "bridge": "The certainty that offenders get caught, the surest form of prevention, is built one arrest at a time, so making arrests is itself preventing crime.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "every-photograph-already-involves",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what follows from it",
+   "core": "Every photograph already involves choices about framing, timing, lens and light.",
+   "because": [],
+   "bridge": "If every photograph already involves choices about framing, timing, lens and light, editing a photograph afterward is one more choice among many rather than a break from the craft.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "what-viewers-respond-finished",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what follows from it about tools",
+   "core": "What viewers of a photograph respond to is the finished image on the wall or the screen.",
+   "because": [],
+   "bridge": "If what viewers respond to is the finished image, the tools used to reach a photograph, editing included, matter no more than the brand of brush matters for a painting.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "ordinary-people-trust-photograph",
+   "verdict": "rewrite",
+   "problem": "(a)/(b) why people trust photographs joined to what heavy editing does to that trust",
+   "core": "Heavy editing quietly spends the trust ordinary people place in a photograph, without telling them.",
+   "because": [
+    "Ordinary people assume a photograph shows something that actually happened."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "photograph-s-one-special",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what follows from it",
+   "core": "A photograph's one special power over painting is its claim to have been there.",
+   "because": [],
+   "bridge": "If a photograph's one special power over painting is its claim to have been there, a heavily edited image that no longer makes that claim has given up the thing that made it a photograph.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "when-any-part-picture",
+   "verdict": "rewrite",
+   "problem": "(b) a mechanism plus the conclusion drawn from it",
+   "core": "A photograph made by changing parts of the picture after the camera has done its work is closer to an illustration than to a record.",
+   "because": [
+    "When any part of a picture can be changed after the camera has done its work, being in the right place at the right moment matters less than skill at software."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "photographs-people-return-across",
+   "verdict": "rewrite",
+   "problem": "(a)/(b) which photographs last, joined to a second claim about where their power comes from",
+   "core": "The photographs people return to across generations are the ones that show something real, from a family's kitchen to a war.",
+   "because": [],
+   "bridge": "The photographs people return to across generations get their power from the reality they show rather than from technique, so their worth rests more on what they truthfully show than on artistry.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "artistry-can-produced-demand",
+   "verdict": "rewrite",
+   "problem": "(a) two separate claims joined by 'but'",
+   "core": "Photographic artistry can be produced on demand by anyone with training.",
+   "because": [],
+   "bridge": "",
+   "siblings": [
+    "A true and telling moment cannot be staged for a photograph without becoming something else."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "when-striking-image-turns",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what it is said to show",
+   "core": "When a striking image turns out to have been posed or altered, most people feel cheated.",
+   "because": [],
+   "bridge": "Most people feeling cheated when a striking image turns out to have been posed or altered shows that truth was what they valued in the image all along.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "millions-truthful-snapshots-taken",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what follows from it",
+   "core": "Nearly all of the millions of truthful snapshots taken every day are forgettable.",
+   "because": [],
+   "bridge": "If nearly all of the millions of truthful snapshots taken every day are forgettable, truth alone plainly is not what separates a memorable image from a dull one.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "choosing-where-stand-what",
+   "verdict": "rewrite",
+   "problem": "(a) calls the choices artistry and separately says they make a picture worth looking at",
+   "core": "Choosing where to stand, what to leave out and when to press the shutter is what turns a scene anyone could see into a picture worth looking at.",
+   "because": [],
+   "bridge": "Choosing where to stand, what to leave out and when to press the shutter is artistry, so a picture made worth looking at by such choices owes its worth to the photographer's artistry.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "portraits-still-lifes-fashion",
+   "verdict": "rewrite",
+   "problem": "(a)+(b) two claims plus what they are said to show",
+   "core": "Portraits, still lifes and fashion pictures are among the most admired photographs ever made.",
+   "because": [],
+   "bridge": "Portraits, still lifes and fashion pictures are openly arranged, so a view that puts truth first cannot explain why they are among the most admired photographs ever made.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "most-crashes-come-distraction",
+   "verdict": "rewrite",
+   "problem": "(a)/(b) the causes of crashes joined to a second claim about machines",
+   "core": "Most car crashes come from distraction, tiredness, drunkenness and speeding.",
+   "because": [],
+   "bridge": "A machine suffers from none of distraction, tiredness, drunkenness and speeding, so a self-driving car is free of the causes of most crashes.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "machine-driver-watches-every",
+   "verdict": "rewrite",
+   "problem": "(b) two abilities plus what follows from them",
+   "core": "A machine driver can start braking or steering while a human driver is still noticing the danger.",
+   "because": [
+    "A machine driver watches every direction at once.",
+    "A machine driver reacts faster than any person."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "when-one-automated-car",
+   "verdict": "rewrite",
+   "problem": "(a) a fact about automated cars joined by 'while' to a separate claim about human drivers",
+   "core": "When one automated car learns from a mistake, the fix goes to every car in the fleet.",
+   "because": [],
+   "bridge": "Every human driver has to learn each lesson alone, so automated cars that share every fix across the fleet can become safer than human drivers.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "roads-full-unusual-situations",
+   "verdict": "rewrite",
+   "problem": "(a)/(b) a fact about roads joined to a claim about how trained systems fail",
+   "core": "A self-driving system trained on typical cases fails in unusual situations, exactly where judgment matters most.",
+   "because": [],
+   "bridge": "Roads are full of unusual situations, from hand signals to fallen debris, so a self-driving system that fails in unusual situations cannot be counted on to be safer than a human driver on ordinary roads.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "ordinary-roads-self-driving",
+   "verdict": "rewrite",
+   "problem": "(b) two premises plus what follows from them",
+   "core": "A self-driving car with a bored human supervisor is more dangerous than a driver who knows the job of driving is theirs.",
+   "because": [],
+   "bridge": "On ordinary roads a self-driving car will need a human ready to take over for a long time, so the car's safety there is the safety of the car plus its bored supervisor.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "sensors-fail-rain-snow",
+   "verdict": "rewrite",
+   "problem": "(b) a fact plus what follows from it",
+   "core": "The sensors of self-driving cars fail in rain, snow, glare and dirt.",
+   "because": [],
+   "bridge": "A driver who cannot see in bad weather is not safer than one who can, so a self-driving car whose sensors fail in rain, snow, glare and dirt is not safer than a human driver who can still see.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  }
+ ],
+ "b004": [
+  {
+   "id": "automation-hides-what-system",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what follows from it",
+   "core": "Automation hides what a system is doing from its operators.",
+   "because": [],
+   "bridge": "When automation that hides what a system is doing fails, the operators are surprised and have no time to understand what went wrong, which makes the failure harder to catch.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "operators-who-rarely-act",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "automated-parts-copied-everywhere",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus why it is so; the first half alone does not show its direction, so the consequence is the reason",
+   "core": "One hidden bug in an automated part can fail in many places at once, instead of one crew making one mistake.",
+   "because": [
+    "Automated parts are copied everywhere."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "machine-s-possible-failures",
+   "verdict": "rewrite",
+   "problem": "(a)+(b) a claim about machines, a separate claim about people, and a conclusion drawn from both",
+   "core": "A machine's possible failures can be inspected and tested before the machine ever runs.",
+   "because": [
+    "A machine's possible failures are written into its rules."
+   ],
+   "bridge": "Failures that can be inspected and tested before a machine ever runs are easier to catch, not harder, than the human failures automation removes.",
+   "siblings": [
+    "A person's failures come from mood, fatigue and distraction that nobody can inspect in advance."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "automated-failures-logged-repeatable",
+   "verdict": "rewrite",
+   "problem": "(a)+(b) a claim plus what follows from it, joined to a separate claim about human lapses",
+   "core": "Automated failures are logged and repeatable.",
+   "because": [],
+   "bridge": "A failure that is logged and repeatable can be found and fixed for good once it has happened, so the failures automation creates are not harder to catch.",
+   "siblings": [
+    "Human lapses repeat forever."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "new-failures-automation-creates",
+   "verdict": "rewrite",
+   "problem": "(a) a claim joined to a second claim that supports it",
+   "core": "The new failures automation creates can be designed against with alarms and backups.",
+   "because": [
+    "Every safety-critical industry has designed against the new failures automation creates with alarms and backups."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "buying-goods-wherever-made",
+   "verdict": "rewrite",
+   "problem": "(a)+(b) a claim about prices joined to the premise that links prices to living standards",
+   "core": "Buying goods from wherever they are made cheapest lowers prices for everyone.",
+   "because": [],
+   "bridge": "Lower prices raise living standards as surely as higher wages do, so buying goods from wherever they are made cheapest makes ordinary people better off.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "competition-abroad-pushes-home",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what follows from it",
+   "core": "Competition from abroad pushes home companies to improve and to focus on what they do best.",
+   "because": [],
+   "bridge": "When competition from abroad pushes home companies to improve and to focus on what they do best, productivity rises across the economy, which makes the people of the country better off.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "countries-trade-heavily-each",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what follows from it",
+   "core": "Countries that trade heavily with each other have strong reasons to keep the peace.",
+   "because": [],
+   "bridge": "If countries that trade heavily with each other have strong reasons to keep the peace, free trade buys the people of those countries security as well as cheaper goods.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "gains-trade-spread-thinly",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "depending-other-countries-essential",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "trade-deals-let-companies",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what follows from it",
+   "core": "Trade deals let companies move production to places with weak labor and environmental rules.",
+   "because": [],
+   "bridge": "Companies that can move production to places with weak labor and environmental rules undercut the protections workers at home fought for, which leaves those workers worse off under free trade.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "one-person-s-experience",
+   "verdict": "rewrite",
+   "problem": "(a) two separate claims joined by and",
+   "core": "One person's experience covers a tiny slice of the world.",
+   "because": [],
+   "bridge": "",
+   "siblings": [
+    "A count across many people is the only way to see the whole of the world."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "anecdotes-remembered-repeated-because",
+   "verdict": "rewrite",
+   "problem": "(a)+(b) two premises chained toward an unstated conclusion",
+   "core": "Anecdotes are remembered and repeated because they are striking.",
+   "because": [],
+   "bridge": "Striking cases are by definition unusual, so anecdotes that are remembered and repeated because they are striking are unusual cases for a public decision to rest on.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "number-can-checked-repeated",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "statistics-measure-only-what",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what follows from it",
+   "core": "Statistics measure only what is easy to count.",
+   "because": [],
+   "bridge": "If statistics measure only what is easy to count, relying on statistics pushes public decisions toward whatever fits in a spreadsheet.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "averages-hide-people-edges",
+   "verdict": "rewrite",
+   "problem": "(a) a claim joined to the premise that says why it matters for decisions",
+   "core": "Averages hide the people at the edges.",
+   "because": [],
+   "bridge": "The people at the edges are often the ones a decision hurts most, so a public decision resting on averages that hide the edges can overlook the people it hurts most.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "whoever-chooses-what-gets",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what follows from it",
+   "core": "Whoever chooses what gets counted and how shapes the answer before anyone sees the number.",
+   "because": [],
+   "bridge": "If whoever chooses what gets counted and how shapes the answer before anyone sees the number, a statistic carries the choices of its maker, so a public decision resting on a statistic rests on those choices too.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "figure-quoted-without-its",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "advocates-pick-figure-helps",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what follows from it",
+   "core": "Advocates pick the figure that helps their case from the many measures available.",
+   "because": [],
+   "bridge": "Because advocates pick the figure that helps their case from the many measures available, the number the public hears in a debate is selected rather than representative, which is one way a quoted statistic misleads.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "most-readers-cannot-tell",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what follows from it",
+   "core": "Most readers cannot tell a sound statistic from a shaky one.",
+   "because": [],
+   "bridge": "Because most readers cannot tell a sound statistic from a shaky one, a shaky statistic quoted in public debate carries the same authority as a sound one.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "most-figures-quoted-debate",
+   "verdict": "rewrite",
+   "problem": "(a) two separate claims joined by and",
+   "core": "Most figures quoted in debate are roughly right.",
+   "because": [],
+   "bridge": "",
+   "siblings": [
+    "Misleading figures quoted in debate stand out in memory precisely because they are the exception rather than the rule."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "misuse-statistics-gets-exposed",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what it means",
+   "core": "Misuse of statistics gets exposed by other statistics.",
+   "because": [],
+   "bridge": "The exposure of misused statistics by other statistics is exactly how public claims get corrected over time, so statistics quoted in public debate do inform.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "people-better-spotting-cherry",
+   "verdict": "rewrite",
+   "problem": "(a) two separate claims joined by and",
+   "core": "People are better at spotting a cherry-picked figure than critics assume.",
+   "because": [],
+   "bridge": "",
+   "siblings": [
+    "The habit of asking where a number came from has spread."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "claim-true-false-because",
+   "verdict": "rewrite",
+   "problem": "(a)+(b) a general premise joined to the claim about names that bears on the page",
+   "core": "A name attached to a claim changes none of the reasons for that claim.",
+   "because": [],
+   "bridge": "A claim is true or false because of the reasons for it, so a famous name that changes none of those reasons does not change whether that claim is true.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "famous-people-quoted-saying",
+   "verdict": "rewrite",
+   "problem": "(a) a claim joined to the premise that links it to the page",
+   "core": "Famous people are quoted for saying things well, not for being right.",
+   "because": [],
+   "bridge": "Fine wording is not evidence, so a quotation chosen because a famous person said something well adds little to whether a claim is true.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "nearly-any-position-can",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what follows from it",
+   "core": "Nearly any position can be backed by a quotation from someone famous.",
+   "because": [],
+   "bridge": "If nearly any position can be backed by a quotation from someone famous, quotations on opposite sides cancel each other out and add little to whether a claim is true.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "quotation-person-deep-experience",
+   "verdict": "rewrite",
+   "problem": "(a) a claim joined to the premise that links it to the page",
+   "core": "A quotation from a person with deep experience in a field is a compressed report of that experience.",
+   "because": [],
+   "bridge": "Experience is a kind of evidence, so a quotation that is a compressed report of a person's deep experience in a field adds evidence for a claim.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "person-whose-judgment-has",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what follows from it",
+   "core": "A person whose judgment has proven sound on many past questions is more likely to be right on the next one.",
+   "because": [],
+   "bridge": "If a person whose judgment has proven sound on many past questions is more likely to be right on the next one, a view held by such a person is more likely to be true, not merely more respectable.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "saying-usually-becomes-famous",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what follows from it",
+   "core": "A saying usually becomes famous by surviving years of public criticism from people who wanted it to be wrong.",
+   "because": [],
+   "bridge": "If a saying usually becomes famous by surviving years of public criticism, a widely quoted claim has been tested in a way an anonymous claim has not, which is a reason to think a widely quoted claim true.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "saying-passed-wrong-name",
+   "verdict": "rewrite",
+   "problem": "(a) a claim joined to the premise that links it to the page",
+   "core": "A saying passed on with the wrong name attached rewrites who thought what.",
+   "because": [],
+   "bridge": "A reference work exists to prevent sayings with the wrong name attached from rewriting who thought what, so a reference work should refuse a quotation whose source cannot be found.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "misattributed-quotations-spread-fastest",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what follows from it",
+   "core": "Misattributed quotations spread fastest once a respected reference repeats them.",
+   "because": [],
+   "bridge": "If misattributed quotations spread fastest once a respected reference repeats them, the reference work is the point where the chain can be broken, by refusing a quotation whose source cannot be found.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "requiring-source-forces-editors",
+   "verdict": "rewrite",
+   "problem": "(a) a second claim joined by and; that claim is already filed as evidence on the reason's own page, so it is left out here",
+   "core": "Requiring a source for a quotation forces editors to check the wording as well.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "many-sayings-shaped-public",
+   "verdict": "rewrite",
+   "problem": "(a)+(b) a claim plus what follows from it",
+   "core": "Many sayings that shaped public life survive only in memory or in secondhand reports.",
+   "because": [],
+   "bridge": "If a reference work drops the many sayings that survive only in memory or in secondhand reports, the reference work becomes less useful without becoming more honest.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "quotation-can-clearly-labeled",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what follows from it",
+   "core": "A quotation can be clearly labeled as attributed rather than confirmed.",
+   "because": [],
+   "bridge": "Labeling a quotation as attributed rather than confirmed gives readers the truth without throwing the entry away, so a reference work need not refuse a quotation whose source cannot be found.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "insisting-written-original-favors",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus what follows from it",
+   "core": "Insisting on a written original for a quotation favors people whose words were recorded over those whose words were only spoken.",
+   "because": [],
+   "bridge": "Favoring people whose words were recorded over those whose words were only spoken skews the record toward the already powerful, which is a cost of a reference work refusing quotations whose original source cannot be found.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  }
+ ],
+ "b023": [
+  {
+   "id": "high-rates-homelessness-crime",
+   "verdict": "rewrite",
+   "problem": "(b) chain: a claim plus two things said to follow from it",
+   "core": "High rates of homelessness and crime in downtown Denver have increased commercial vacancies.",
+   "because": [],
+   "bridge": "Homelessness, crime, and the commercial vacancies they have caused in downtown Denver make urban living less attractive, which works against efforts to promote density.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "when-parents-kids-free",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "fair-poor-kids-have",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "working-legal-immigration-system",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "america-streamline-its-legal",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus why it is so",
+   "core": "America should streamline its legal immigration system to recruit and retain highly skilled workers.",
+   "because": [
+    "Every engineer, physician, or founder turned away from America by immigration backlogs and process friction is productive capacity transferred directly to competitor economies."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "encouraging-legal-immigration-half",
+   "verdict": "rewrite",
+   "problem": "(b) chain: claim, its reason, and the mechanism behind the reason",
+   "core": "Encouraging legal immigration is half of ending illegal immigration.",
+   "because": [
+    "A generous, working legal immigration pathway and a secure border work together rather than replace each other.",
+    "When the legal immigration line actually moves, migrants join it.",
+    "When the legal immigration line actually moves, immigration enforcement regains public legitimacy."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "welcoming-best-brightest-international",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus two reasons why",
+   "core": "Welcoming the best and brightest international students to American universities benefits America.",
+   "because": [
+    "International students who stay in America after attending American universities found companies and file patents.",
+    "International students who return home from American universities carry American ties, training, and norms with them."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "native-birth-rates-below",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "increased-labor-supply-immigration",
+   "verdict": "rewrite",
+   "problem": "(b) carries its reason: the closest-substitutes clause, already filed on the reason's own page",
+   "core": "Increased labor supply from immigration can depress wages and employment for native workers in directly exposed occupations, particularly workers without a high school degree, and for earlier immigrant groups.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "first-generation-immigrants-low",
+   "verdict": "rewrite",
+   "problem": "(a) two claims joined by and: the costs exist, and where they land",
+   "core": "First-generation immigrants with low education levels impose net fiscal costs on state and local governments for schooling and health services.",
+   "because": [],
+   "bridge": "",
+   "siblings": [
+    "The state and local fiscal costs of first-generation immigrants with low education levels land on specific communities even where the long-run federal ledger is positive."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "pace-admissions-can-outrun",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "The pace of immigrant admissions can outrun the capacity of housing, schools, and civic institutions to absorb newcomers.",
+   "because": [],
+   "bridge": "When immigrant admissions outrun the capacity of housing, schools, and civic institutions to absorb newcomers, the strain erodes the public support any durable immigration policy depends on.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "more-smart-people-america",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus two reasons why",
+   "core": "The more smart people America can attract, the better its future.",
+   "because": [
+    "Highly skilled immigrants raise innovation, productivity, and the tax base.",
+    "Each highly skilled immigrant recruited to America is one not building a competitor's economy."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "highly-skilled-immigrants-create",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "Highly skilled immigrants create jobs by founding firms, filing patents, and expanding demand for the workers around them.",
+   "because": [],
+   "bridge": "Because highly skilled immigrants create jobs, they complement American workers far more than they replace them.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "america-educates-many-world",
+   "verdict": "rewrite",
+   "problem": "(a)+(b) a claim, what follows from it, and a separate proposal",
+   "core": "America educates many of the world's best in its own universities and then makes them leave when their visas run out.",
+   "because": [],
+   "bridge": "Making graduates of American universities leave when their visas run out trains a competitor's workforce at American institutions.",
+   "siblings": [
+    "Granting a green card along with an advanced degree from an American university would fix the loss of graduates who must leave when their visas run out."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "canada-australia-united-kingdom",
+   "verdict": "rewrite",
+   "problem": "(a)+(b) two claims joined by and, plus a conclusion drawn from them",
+   "core": "Canada, Australia, and the United Kingdom are capturing founders and researchers whom American process friction turns away.",
+   "because": [
+    "Canada, Australia, and the United Kingdom run faster and clearer skilled immigration systems than America does."
+   ],
+   "bridge": "In the competition for mobile talent the slow skilled immigration system loses by default, as the founders and researchers captured by Canada, Australia, and the United Kingdom show.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "employment-based-green-card",
+   "verdict": "rewrite",
+   "problem": "(b)+(c) a fact already filed as a finding on the reason's own page, the claim drawn from it, and what follows",
+   "core": "Employment-based green card waits that stretch past a decade push settled, employed, tax-paying skilled workers to give up on America mid-career.",
+   "because": [],
+   "bridge": "When green card waits push skilled workers to give up on America mid-career, the immigration system fails to retain the workers it recruits.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "fair-only-engineers-programmers",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "It is not fair that only engineers and programmers must face immigrant competition through H-1B visas while other trades, such as lawyers, doctors, and actors, have kept immigrants out through licensing barriers.",
+   "because": [],
+   "bridge": "If only engineers and programmers face immigrant competition while other trades are shielded by licensing barriers, streamlining skilled immigration would concentrate immigrant competition on the professions least protected from it.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "frictionless-foreign-recruitment-reduces",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "Frictionless foreign recruitment reduces employers' incentive to train and develop American workers into the same roles.",
+   "because": [],
+   "bridge": "When employers have less incentive to train and develop American workers, the domestic skills pipeline withers behind an imported one.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "country-needs-enforceable-borders",
+   "verdict": "rewrite",
+   "problem": "(a)+(b) a principle, a separate claim that the present system fails it, and a conclusion",
+   "core": "A country needs enforceable borders and workable immigration law to keep its sovereignty.",
+   "because": [],
+   "bridge": "A country that needs workable immigration law to keep its sovereignty has to reform the law itself, and not just enforce it, when the law does not work.",
+   "siblings": [
+    "America's system of lotteries, decades-long backlogs, and tolerated illegality fails the test of enforceable borders and workable immigration law."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "anyone-who-believes-market",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "reforming-immigration-law-so",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus why it is so",
+   "core": "Reforming immigration law so that work comes into America instead of being outsourced would keep the jobs, production, taxes, and consumer spending inside the country.",
+   "because": [
+    "The same global labor force does the work whether the work comes into America or is outsourced."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "immigration-reform-written-billionaires",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus two reasons why",
+   "core": "An immigration reform written by billionaires who have embraced layoffs and outsourcing would leave Americans worse off than doing nothing.",
+   "because": [
+    "Whoever writes an immigration reform bill decides who bears the competition from immigration.",
+    "The best-funded voices at the table where immigration reform is written profit from cheap labor."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "changing-america-s-immigration",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus why it is so",
+   "core": "Changing America's immigration laws risks deepening divisions and economic inequality.",
+   "because": [
+    "A badly designed or poorly implemented change to America's immigration laws can entrench the very problems it claims to fix."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "america-either-change-its",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus why it is so",
+   "core": "America should either change its immigration laws or enforce them.",
+   "because": [
+    "Keeping laws on the books that go unenforced destroys the rule of law, public trust, and eventually the country itself."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "country-must-control-who",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "public-support-generous-legal",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it",
+   "core": "Public support for a generous legal immigration system depends on people believing the system is under control.",
+   "because": [],
+   "bridge": "If public support for a generous legal immigration system depends on people believing the system is under control, ending illegal immigration is the political precondition for encouraging legal immigration.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "illegal-immigration-sustains-shadow",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus two effects said to follow from it",
+   "core": "Illegal immigration sustains a shadow labor market in which employers pay below-legal wages under below-legal conditions.",
+   "because": [],
+   "bridge": "A shadow labor market in which employers pay below-legal wages under below-legal conditions undercuts lawful workers and rewards law-breaking employers over honest ones.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "illegal-migration-channel-run",
+   "verdict": "rewrite",
+   "problem": "(a)+(b) two claims joined by and, plus a conclusion",
+   "core": "The illegal migration channel is run by smugglers and traffickers.",
+   "because": [],
+   "bridge": "Ending a migration channel run by smugglers and traffickers protects migrants themselves more than almost anyone else.",
+   "siblings": [
+    "The illegal migration channel leaves people in a status that can be exploited."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "ending-illegal-immigration-abruptly",
+   "verdict": "rewrite",
+   "problem": "(a) two separate effects joined by and",
+   "core": "Ending illegal immigration abruptly, without a legal replacement channel, would shrink industries such as agriculture, construction, and elder care that run on unauthorized labor today.",
+   "because": [],
+   "bridge": "",
+   "siblings": [
+    "Ending illegal immigration abruptly, without a legal replacement channel, would raise prices before any offsetting adjustment."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "slogan-end-illegal-immigration",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus two reasons why",
+   "core": "The slogan \"end illegal immigration\" is too vague to endorse.",
+   "because": [
+    "Enforcement only, legalizing the settled population, and expanding legal channels would each technically end illegal immigration.",
+    "Endorsing the slogan \"end illegal immigration\" without choosing among enforcement only, legalizing the settled population, and expanding legal channels gives cover to versions that simply shrink all immigration."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  }
+ ],
+ "b024": [
+  {
+   "id": "once-easy-productivity-gains",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus why it is so",
+   "core": "Once easy productivity gains are used up, long-term U.S. economic and military competition with China is limited by population size.",
+   "because": [
+    "The United States can raise output per worker only so far.",
+    "Once output per worker reaches its ceiling, a country's total output tracks the size of its workforce."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "because-united-states-already",
+   "verdict": "rewrite",
+   "problem": "(b) \"Because A, B\" chain",
+   "core": "Further U.S. GDP growth increasingly depends on growing the working-age population.",
+   "because": [
+    "The United States is already pursuing productivity gains aggressively."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "population-advantage-was-decisive",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what it suggests",
+   "core": "A population advantage was decisive in America's economic and military dominance over the Axis powers in World War II.",
+   "because": [],
+   "bridge": "A population advantage that was decisive against the Axis powers in World War II suggests that population scale remains strategically decisive today, which is a reason for America to grow its population.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "continental-united-states-has",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "current-u-s-agricultural",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "integrating-new-residents-now",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "every-major-u-s",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows (\"A, so B\")",
+   "core": "Every major U.S. immigrant wave (Irish, Polish, Italian) took roughly a generation to fully integrate.",
+   "because": [],
+   "bridge": "Because integrating a major U.S. immigrant wave takes roughly a generation, large-scale U.S. population growth should start well before the population gap with China becomes decisive.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "because-growing-u-s",
+   "verdict": "rewrite",
+   "problem": "(b) \"Because A, B\" chain",
+   "core": "Growing the U.S. population to one billion would expand American influence without the human-rights costs China and Russia incur to expand theirs.",
+   "because": [
+    "Growing the U.S. population to one billion would come from people voluntarily choosing to move to America rather than from coercion or annexation."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "shared-national-project-reaching",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "rapid-u-s-population",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "integrating-hundreds-millions-new",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "tripling-u-s-population",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "large-influx-new-workers",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "western-u-s-states",
+   "verdict": "rewrite",
+   "problem": "(a) a fact joined to what would follow from it (\"A, and B\"); the fact is already a finding on the reason's own page",
+   "core": "Western U.S. states already face documented water scarcity, such as the sustained overallocation of the Colorado River basin.",
+   "because": [],
+   "bridge": "A much larger U.S. population would make the water scarcity that Western U.S. states already face worse.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "case-growing-america-one",
+   "verdict": "rewrite",
+   "problem": "(a)+(b) three claims joined: what the case assumes, what may matter more, and that those advantages need no demographic change",
+   "core": "Technological, institutional, and soft-power advantages may matter more to national power than GDP and population size.",
+   "because": [],
+   "bridge": "The case for growing America to one billion citizens assumes GDP and population size are the primary measures of national power, so the case weakens if technological, institutional, and soft-power advantages, which do not require demographic transformation, matter more.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "building-housing-infrastructure-roughly",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "un-documentation-shows-russian",
+   "verdict": "rewrite",
+   "problem": "(c)+(b) sourced evidence carried as the claim, plus what follows (\"and these crimes require a response\"); the UN finding is already on the reason's own page",
+   "core": "Russian forces in Ukraine have committed war crimes, including systematic attacks on civilians, mass graves and torture.",
+   "because": [],
+   "bridge": "War crimes committed by Russian forces in Ukraine require a response, so standing by is not an acceptable choice.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "russia-s-systematic-destruction",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "if-other-nations-stand",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "ukraine-has-shown-capability",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows (\"A, so B\")",
+   "core": "Ukraine has shown the capability and will to resist Russia.",
+   "because": [],
+   "bridge": "Because Ukraine has shown the capability and will to resist Russia, helping Ukraine defend itself does not impose an outside solution.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "intervening-ukraine-risks-escalation",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "economic-cost-supporting-ukraine",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "past-foreign-interventions-often",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "male-puberty-gives-advantages",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows (\"A, which makes B\")",
+   "core": "Male puberty gives advantages in bone density, lung capacity, and muscle mass that often last even after hormone therapy.",
+   "because": [],
+   "bridge": "Physical advantages from male puberty that often last even after hormone therapy make it unfair for athletes who have them to compete against women in women's sports.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "women-s-sports-protected",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "excluding-transgender-women-female",
+   "verdict": "rewrite",
+   "problem": "(a) three separate claims joined: discriminatory, denies benefits, treats identity as invalid",
+   "core": "Excluding transgender women from the female category in sports is discriminatory.",
+   "because": [],
+   "bridge": "",
+   "siblings": [
+    "Excluding transgender women from the female category in sports denies transgender women the social and psychological benefits of sport.",
+    "Excluding transgender women from the female category in sports treats transgender women's identity as invalid."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "caitlin-clark-brought-ready",
+   "verdict": "rewrite",
+   "problem": "(b)+(c) claim plus the viewership fact it rests on, which is already a finding on the reason's own page",
+   "core": "Caitlin Clark brought a ready-made national audience to the WNBA.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "attendance-ticket-prices-fever",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what it shows (\"A, which shows B\")",
+   "core": "Attendance and ticket prices for the Indiana Fever's road games in 2024 rose far above the host teams' other dates.",
+   "because": [],
+   "bridge": "Attendance and ticket prices that rose far above the host teams' other dates when the Indiana Fever visited show that the new WNBA crowd followed Caitlin Clark from city to city.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "2024-wnba-rookie-class",
+   "verdict": "rewrite",
+   "problem": "(a) two claims joined by \"and\"; the Fever-Sky audience fact is already a finding on the reason's own page",
+   "core": "The 2024 WNBA rookie class, especially Angel Reese, and established stars such as A'ja Wilson brought their own followings.",
+   "because": [
+    "The Fever-Sky games that drew Caitlin Clark's biggest television audiences were built on Clark's rivalry with Angel Reese."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "more-wnba-games-were",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows (\"A, so B\")",
+   "core": "More WNBA games were available on broadcast and basic cable from 2023 onward, including the ION Friday package and more ABC and CBS windows.",
+   "because": [],
+   "bridge": "With more WNBA games on broadcast and basic cable from 2023 onward, more people could find the league whatever team was playing, so ratings could rise without Caitlin Clark being the cause.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "caitlin-clark-drew-six",
+   "verdict": "rewrite",
+   "problem": "(c) a count carried as the claim, joined to what the count means; the count is already a finding on the reason's own page",
+   "core": "Caitlin Clark drew far more of the WNBA's flagrant fouls in 2024 than a single player's share of minutes would predict.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "june-2024-caitlin-clark",
+   "verdict": "rewrite",
+   "problem": "(c)+(b) a ranking figure carried as the claim, plus what follows (\"so B\"); the figure is already a finding on the reason's own page",
+   "core": "Ten WNBA players were fouled more often per game than Caitlin Clark in June 2024.",
+   "because": [],
+   "bridge": "Ten players being fouled more often per game than Caitlin Clark in June 2024, the stretch when the debate over targeting her was loudest, counts against the claim that opponents fouled Clark more frequently than other players.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "caitlin-clark-s-playing",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows (\"A, so B\")",
+   "core": "Caitlin Clark's playing style, with high usage, constant ball handling and drives into traffic, puts her in more contact situations per game than most players.",
+   "because": [],
+   "bridge": "A player whose style puts her in more contact situations per game than most, as Caitlin Clark's does, would be expected to draw more fouls without any special intent from opponents.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "heightened-attention-caitlin-clark",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  }
+ ],
+ "b025": [
+  {
+   "id": "caitlin-clark-s-national",
+   "verdict": "rewrite",
+   "problem": "(b) the claim plus the reasoning that links it to the page (her race never changed)",
+   "core": "Caitlin Clark's national audience appeared only after her play became historic in the 2023 NCAA tournament.",
+   "because": [],
+   "bridge": "Caitlin Clark's race was the same in every season before the 2023 NCAA tournament, so a national audience that appeared only after her play became historic owes more to her play than to her being white.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "white-wnba-stars-signature",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "clark-s-style-play",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "fans-who-vote-wnba",
+   "verdict": "rewrite",
+   "problem": "(b) a fact plus what follows from it (\"so the same fan base rewards play across races\")",
+   "core": "Fans who vote for the WNBA All-Star Game placed Black players Napheesa Collier, Aliyah Boston and A'ja Wilson directly behind Caitlin Clark in 2025.",
+   "because": [],
+   "bridge": "A fan base that placed Black players directly behind Caitlin Clark in 2025 WNBA All-Star voting rewards play across races, so Clark's popularity with that fan base owes more to her play than to her being white.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "clark-holds-ncaa-division",
+   "verdict": "rewrite",
+   "problem": "(b) a fact plus what follows from it (a resume that explains the audience)",
+   "core": "Caitlin Clark holds the NCAA Division I career scoring record of 3,951 points and the career three-point record of 548.",
+   "because": [],
+   "bridge": "Holding the NCAA Division I career scoring and three-point records is a performance resume that by itself explains why a national audience would follow Caitlin Clark.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "clark-s-television-audiences",
+   "verdict": "rewrite",
+   "problem": "(b) a fact plus the reading of it (audiences followed her presence, not her identity)",
+   "core": "Caitlin Clark's television audiences fell by more than half when she was injured in 2025 and returned when she played 40 of 44 games in 2026.",
+   "because": [],
+   "bridge": "Caitlin Clark's identity never changed, so television audiences that fell when she was injured and returned when she played again followed her presence on the floor rather than anything about her identity, such as her being white.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "when-angel-reese-clark",
+   "verdict": "rewrite",
+   "problem": "(b) a fact plus what it is said to show (audiences read the players through race)",
+   "core": "When Angel Reese and Caitlin Clark made the same taunting gesture in the 2023 NCAA tournament, Clark was celebrated and Reese was criticized.",
+   "because": [],
+   "bridge": "Celebrating Caitlin Clark and criticizing Angel Reese for the same taunting gesture shows audiences read the two players through race, which makes Clark's being white part of her popularity.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "white-americans-make-up",
+   "verdict": "rewrite",
+   "problem": "(a) two claims joined by \"and\", plus an example given as support",
+   "core": "White Americans have generally embraced white stars in Black-majority leagues.",
+   "because": [
+    "Larry Bird in the 1980s is the standing example of a white star in a Black-majority league whom white Americans embraced."
+   ],
+   "bridge": "White Americans make up the majority of the television audience, so a general embrace of white stars in Black-majority leagues by white Americans gives Caitlin Clark's being white a large part in her popularity.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "clark-s-story-straight",
+   "verdict": "rewrite",
+   "problem": "(a)/(b) a claim about her story plus what followed from it (the marketing built her audience)",
+   "core": "Caitlin Clark's story as a straight white player from Iowa was marketable in a way a Black player from a big city could not easily copy.",
+   "because": [],
+   "bridge": "Marketing of Caitlin Clark's story as a straight white player from Iowa built her audience alongside her play, so part of her popularity owes to her being white.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "clark-herself-told-time",
+   "verdict": "rewrite",
+   "problem": "(b) a fact plus what follows from it (\"so even Clark names race as a factor\")",
+   "core": "Caitlin Clark told Time in December 2024 that as a white person there is privilege in her position.",
+   "because": [],
+   "bridge": "By telling Time that as a white person there is privilege in her position, Caitlin Clark herself named race as a factor in her popularity.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "kelsey-plum-set-ncaa",
+   "verdict": "rewrite",
+   "problem": "(a)+(b) a fact, what follows from it, and a second claim about the Reese rivalry",
+   "core": "Kelsey Plum set the NCAA scoring record in 2017 without becoming a national phenomenon.",
+   "because": [],
+   "bridge": "Kelsey Plum set the NCAA scoring record without becoming a national phenomenon, so scoring records alone do not explain Caitlin Clark's popularity.",
+   "siblings": [
+    "The race-charged rivalry between Caitlin Clark and Angel Reese is a plausible ingredient of Clark's popularity that scoring records alone do not explain."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "caitlin-clark-could-attend",
+   "verdict": "rewrite",
+   "problem": "(b) a claim, why it is so, and what follows; the Final Four cause is already on the reason's own page",
+   "core": "Caitlin Clark could not attend USA Basketball's April 2024 Olympic training camp.",
+   "because": [],
+   "bridge": "Caitlin Clark missed USA Basketball's April 2024 Olympic training camp, so USA Basketball's committee never saw her run Cheryl Reeve's system before its June 11 decision on the Olympic team.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "may-2024-caitlin-clark",
+   "verdict": "rewrite",
+   "problem": "(a) two separate claims (shooting and turnovers) that can differ in truth; the core is the half the filed correction answers",
+   "core": "In May 2024 Caitlin Clark shot 38 percent from the field over nine games, a number no other guard on the United States Olympic roster was posting.",
+   "because": [],
+   "bridge": "",
+   "siblings": [
+    "Caitlin Clark was turning the ball over 5.6 times a game before the 2024 Olympic break, a number no other guard on the United States Olympic roster was posting."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "united-states-won-all",
+   "verdict": "rewrite",
+   "problem": "(b) a fact plus why it matters (\"the only thing an Olympic roster is built to do\")",
+   "core": "The United States women's basketball team won all six games in Paris and an eighth straight Olympic gold medal.",
+   "because": [],
+   "bridge": "Winning the gold medal is the only thing an Olympic roster is built to do, so a United States roster that won all six games in Paris without Caitlin Clark did what an Olympic roster is picked to do.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "sitting-out-olympics-gave",
+   "verdict": "rewrite",
+   "problem": "(c) figures carried as the claim; both sets of figures are already on the reason's own page",
+   "core": "Sitting out the Olympics gave Caitlin Clark a month of rest in her rookie season, after which her scoring and the Indiana Fever's record both improved.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "caitlin-clark-was-averaging",
+   "verdict": "rewrite",
+   "problem": "(a) two separate claims: her numbers when passed over, and her awards by September; the core is the half the filed correction answers",
+   "core": "By September 2024 Caitlin Clark was Rookie of the Year with 66 of 67 votes and the first rookie on the All-WNBA First Team since 2008.",
+   "because": [],
+   "bridge": "",
+   "siblings": [
+    "Caitlin Clark was averaging 16.8 points, 5.3 rebounds and 6.3 assists a game when the USA Basketball selection committee passed on her for the 2024 Olympic team."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "diana-taurasi-42-averaged",
+   "verdict": "rewrite",
+   "problem": "(b) a fact plus what follows from it (a roster spot contributed nothing)",
+   "core": "Diana Taurasi, at 42, averaged about one point over five games in Paris and never left the bench in the 67-66 gold medal game.",
+   "because": [],
+   "bridge": "Diana Taurasi averaged about one point in Paris and never left the bench in the gold medal game, so one of the 12 United States Olympic basketball roster spots, a spot that could have gone to Caitlin Clark, contributed nothing on the floor when the game was closest.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "gold-medal-game-was",
+   "verdict": "rewrite",
+   "problem": "(b) a claim, why it is so, and what follows; the foot on the line is already on the reason's own page",
+   "core": "The Paris Olympic women's basketball gold medal game was won by a single point.",
+   "because": [],
+   "bridge": "A Paris gold medal game won by a single point, and only because Gabby Williams's foot was on the three-point line when she shot at the buzzer, means the claim that the United States roster had depth to spare without Caitlin Clark cannot survive the final score.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "united-states-women-s",
+   "verdict": "rewrite",
+   "problem": "(b) figures plus what follows from them; the Tokyo comparison is already in the page's findings",
+   "core": "The United States' Olympic women's basketball gold medal game averaged 7.8 million viewers in a year when Caitlin Clark's three biggest Iowa games drew 12.3, 14.4 and 19.5 million.",
+   "because": [],
+   "bridge": "The Olympic gold medal game drew fewer viewers than Caitlin Clark's three biggest Iowa games in the same year, so USA Basketball left the sport's largest proven audience at home by leaving Clark off the Olympic team.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "caitlin-clark-produces-points",
+   "verdict": "rewrite",
+   "problem": "(b) a claim plus why it matters (\"the raw material every greatest-ever case is built from\")",
+   "core": "Caitlin Clark produces points and assists at a combined rate no WNBA player has matched.",
+   "because": [],
+   "bridge": "Points and assists are the raw material every greatest-ever case is built from, so producing them at a combined rate no WNBA player has matched supports Caitlin Clark's case to become the greatest player in WNBA history.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "caitlin-clark-reached-all",
+   "verdict": "rewrite",
+   "problem": "(b) a fact plus what follows from it (she has cleared the bar early)",
+   "core": "Caitlin Clark reached the All-WNBA First Team in her first season and again in her third.",
+   "because": [],
+   "bridge": "The All-WNBA First Team is a bar most all-time greats took years to reach, so Caitlin Clark's reaching it in her first season and again in her third supports her case to become the greatest player in WNBA history.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "caitlin-clark-24-years",
+   "verdict": "rewrite",
+   "problem": "(b) a chain: her age, the seasons ahead, and what that time allows; her age is already on the reason's own page",
+   "core": "As of 2026 Caitlin Clark has roughly 12 to 15 playing seasons ahead of her.",
+   "because": [],
+   "bridge": "Roughly 12 to 15 more playing seasons is time enough for Caitlin Clark to pass the career scoring and assist records that anchor the greatest-ever debate in the WNBA.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "caitlin-clark-s-passing",
+   "verdict": "rewrite",
+   "problem": "(a) a claim about Clark joined to a general claim about how historians rank players",
+   "core": "Caitlin Clark's passing and shooting range changed how WNBA defenses are built.",
+   "because": [],
+   "bridge": "Historians generally rank players who changed the game above players who only out-produced it, so changing how WNBA defenses are built strengthens Caitlin Clark's case to become the greatest player in WNBA history.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "caitlin-clark-draws-largest",
+   "verdict": "rewrite",
+   "problem": "(a) a claim about Clark joined to a general claim about what the title means",
+   "core": "Caitlin Clark draws the largest audiences the WNBA has ever had.",
+   "because": [],
+   "bridge": "The greatest player in a league's history is partly a title about who made the league matter, so drawing the largest audiences the WNBA has ever had counts toward Caitlin Clark's case to be the greatest player in WNBA history.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "ja-wilson-already-holds",
+   "verdict": "rewrite",
+   "problem": "(a)+(b) Wilson's record, a second claim that she is in her prime, and what follows",
+   "core": "A'ja Wilson already holds four MVP awards, three championships and three Defensive Player of the Year awards.",
+   "because": [],
+   "bridge": "A'ja Wilson is still in her prime, so the bar her MVP awards, championships and Defensive Player of the Year awards set for Caitlin Clark to become the greatest player in WNBA history keeps rising while Clark chases it.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "caitlin-clark-has-won",
+   "verdict": "rewrite",
+   "problem": "(a) a fact about Clark joined to a general claim about how greatest-ever cases are decided",
+   "core": "Caitlin Clark has not won a playoff series in three WNBA seasons.",
+   "because": [],
+   "bridge": "Greatest-ever cases in basketball are generally decided by championships rather than regular-season numbers, so three WNBA seasons without a playoff series win count against Caitlin Clark's case to become the greatest player in WNBA history.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "caitlin-clark-missed-31",
+   "verdict": "rewrite",
+   "problem": "(a) a fact about Clark joined to a general claim about what a greatest-ever career requires",
+   "core": "Caitlin Clark missed 31 of 44 games in 2025 with quad, groin and ankle injuries.",
+   "because": [],
+   "bridge": "A greatest-ever career requires durability, and missing 31 of 44 games in 2025 means Caitlin Clark's body has not yet shown the kind of durability the greatest player in WNBA history would need.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "diana-taurasi-s-10",
+   "verdict": "rewrite",
+   "problem": "(a) two separate claims: Taurasi's longevity standard, and the unknown of Clark's game at 38",
+   "core": "Diana Taurasi's 10,646 career points and three titles over 20 seasons set a standard of longevity that Caitlin Clark cannot match before the late 2030s.",
+   "because": [],
+   "bridge": "",
+   "siblings": [
+    "No one knows what Caitlin Clark's game will look like when she is 38."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "guards-who-rely-deep",
+   "verdict": "rewrite",
+   "problem": "(b) a general claim plus what follows from it for Clark",
+   "core": "Guards who rely on deep shooting and high usage generally decline earlier than big players who score near the basket.",
+   "because": [],
+   "bridge": "Caitlin Clark is a guard who relies on deep shooting and high usage, so an earlier decline for guards who play that way works against the long peak she would need to finish as the greatest player in WNBA history.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "lebron-james-has-produced",
+   "verdict": "rewrite",
+   "problem": "(c) a claim with its figures attached; the figures are already on the reason's own page",
+   "core": "LeBron James has produced more total basketball output than Michael Jordan.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "lebron-james-reached-ten",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "lebron-james-has-averaged",
+   "verdict": "rewrite",
+   "problem": "(b) a fact plus what follows from it (a decade of play at ages when Jordan was done)",
+   "core": "LeBron James has averaged at least 20 points in each of his 23 seasons.",
+   "because": [],
+   "bridge": "Averaging at least 20 points in each of 23 seasons gives LeBron James's career a decade of starter-level play at ages when Michael Jordan was retired or finishing with the Washington Wizards.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "lebron-james-only-player",
+   "verdict": "rewrite",
+   "problem": "(b) a fact plus what follows from it (which standard favors him)",
+   "core": "LeBron James is the only player in NBA history with 10,000 career points, 10,000 rebounds and 10,000 assists.",
+   "because": [],
+   "bridge": "LeBron James is the only NBA player with 10,000 career points, 10,000 rebounds and 10,000 assists, so a standard that rewards doing everything on the court favors his career over that of a scorer-first guard such as Michael Jordan.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "lebron-james-played-league",
+   "verdict": "rewrite",
+   "problem": "(b) a claim (winning was harder for James) stated with the mechanism behind it",
+   "core": "Winning at Michael Jordan's rate was harder for LeBron James than it was for Jordan in the 1990s.",
+   "because": [
+    "LeBron James played in a league drawing from a worldwide talent pool with three-point spacing and advanced scouting."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "lebron-james-won-three",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "michael-jordan-won-all",
+   "verdict": "rewrite",
+   "problem": "(b) a fact plus what follows from it (\"so Jordan's record ... is cleaner\")",
+   "core": "Michael Jordan won all six NBA Finals he reached and was named Finals MVP in every one, while LeBron James lost six of his ten Finals.",
+   "because": [],
+   "bridge": "Michael Jordan won every NBA Finals he reached while LeBron James lost six of his ten, so Jordan's record in the series that decides a season is cleaner than James's.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "michael-jordan-built-all",
+   "verdict": "rewrite",
+   "problem": "(b) a contrast plus what many fans conclude from it; the dated moves are already on the reason's own page",
+   "core": "Michael Jordan built all six of his titles with one franchise, while LeBron James moved between franchises to form contenders through free agency.",
+   "because": [],
+   "bridge": "Many fans count forming contenders through free agency against the quality of LeBron James's wins, so Michael Jordan's six titles with one franchise weigh more when the two careers are compared.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "michael-jordan-s-career",
+   "verdict": "rewrite",
+   "problem": "(a) a claim about why Jordan's totals trail joined to a general claim about how to judge a career",
+   "core": "Michael Jordan's career totals trail LeBron James's mainly because Jordan missed nearly four prime seasons to two retirements, not because he produced less when he played.",
+   "because": [],
+   "bridge": "A career should be judged by quality of play rather than years logged, so career totals that trail mainly because Michael Jordan missed seasons do not make LeBron James's career the better one.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "michael-jordan-was-better",
+   "verdict": "rewrite",
+   "problem": "(b)+(c) a claim with its figures attached plus what follows; the figures are already on the reason's own page",
+   "core": "Michael Jordan was a better defender than LeBron James.",
+   "because": [],
+   "bridge": "Michael Jordan was the better defender, so Jordan in his prime was more complete on both ends of the court than LeBron James.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  }
+ ],
+ "b026": [
+  {
+   "id": "lionel-messi-s-eight",
+   "verdict": "rewrite",
+   "problem": "(c) award count carried as the claim, (b) 'show that' chain",
+   "core": "Ballon d'Or voters, journalists who watched Lionel Messi and Cristiano Ronaldo for twenty years, judged Messi the best player of the year more often than Ronaldo.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "lionel-messi-scores-more",
+   "verdict": "rewrite",
+   "problem": "(b) figures plus what follows from them ('which means')",
+   "core": "Lionel Messi made more of each scoring opportunity than Cristiano Ronaldo.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "lionel-messi-won-2022",
+   "verdict": "rewrite",
+   "problem": "(a) two claims joined: winning the World Cup and being named its best player",
+   "core": "Lionel Messi won the 2022 World Cup, the one prize Cristiano Ronaldo chased for five tournaments and never reached.",
+   "because": [],
+   "bridge": "",
+   "siblings": [
+    "Lionel Messi was named the best player of the 2022 World Cup."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "lionel-messi-s-dribbling",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it for the comparison",
+   "core": "Lionel Messi's dribbling and passing changed how Barcelona and Argentina attacked.",
+   "because": [],
+   "bridge": "Changing how Barcelona and Argentina attacked is an effect on team play that goal totals alone do not show, so it counts toward Lionel Messi being a better soccer player than Cristiano Ronaldo.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "cristiano-ronaldo-has-scored",
+   "verdict": "rewrite",
+   "problem": "(a)/(b) fact joined to the principle that makes it matter",
+   "core": "Cristiano Ronaldo has scored more official goals than any player in the history of soccer.",
+   "because": [],
+   "bridge": "Goals are the thing a soccer game is decided by, so Cristiano Ronaldo scoring more official goals than any other player counts against Lionel Messi being the better player.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "cristiano-ronaldo-won-champions",
+   "verdict": "rewrite",
+   "problem": "(b) record plus what follows from it ('so'), (c) counts carried in the claim",
+   "core": "Cristiano Ronaldo beat the best club opponents in the world more often than Lionel Messi did.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "cristiano-ronaldo-succeeded-top",
+   "verdict": "rewrite",
+   "problem": "(a) two claims joined by 'while'",
+   "core": "Cristiano Ronaldo succeeded at the top of the Portuguese, English, Spanish and Italian leagues.",
+   "because": [],
+   "bridge": "",
+   "siblings": [
+    "Lionel Messi built most of his record inside one Barcelona system designed around him."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "cristiano-ronaldo-reaching-979",
+   "verdict": "rewrite",
+   "problem": "(c) goal figure carried as the claim, (b) plus why durability matters",
+   "core": "Cristiano Ronaldo has shown the durability to keep scoring for his country at 41.",
+   "because": [],
+   "bridge": "Durability is part of what makes a soccer player great, not a footnote to it, so Cristiano Ronaldo's durability counts against Lionel Messi being the better player.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "cristiano-ronaldo-scores-headers",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus the grounds for it ('making him')",
+   "core": "Cristiano Ronaldo is a more complete finisher than Lionel Messi.",
+   "because": [
+    "Cristiano Ronaldo scores with headers, long shots, penalties and both feet, in situations Lionel Messi rarely scores from."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "former-professional-players-who",
+   "verdict": "rewrite",
+   "problem": "(c) survey carried as the claim, (b) plus why the respondents' view counts",
+   "core": "Most former professional players rate Cristiano Ronaldo's career above Lionel Messi's.",
+   "because": [],
+   "bridge": "Former professional players know the job from the inside, so their rating Cristiano Ronaldo's career above Lionel Messi's counts against Messi being the better soccer player.",
+   "siblings": [],
+   "findings": [
+    "In The Athletic's 2023 survey, former professional players chose Cristiano Ronaldo over Lionel Messi as having the better career by about two to one."
+   ],
+   "dropped": ""
+  },
+  {
+   "id": "shohei-ohtani-s-game",
+   "verdict": "rewrite",
+   "problem": "(c) box-score figures carried inside the claim",
+   "core": "Shohei Ohtani's Game 4 of the 2025 National League Championship Series is the single most dominant postseason game any one player has produced.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "shohei-ohtani-generates-more",
+   "verdict": "rewrite",
+   "problem": "(c) research firm's figures attached to the claim",
+   "core": "Shohei Ohtani generates more money for his team and league than any player before him.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [
+    "Research firm SponsorUnited credited Shohei Ohtani with $70 million in new Dodgers sponsorship revenue and 12 Japanese partners in his first season alone."
+   ],
+   "dropped": ""
+  },
+  {
+   "id": "shohei-ohtani-s-body",
+   "verdict": "rewrite",
+   "problem": "(c) injury record attached to the claim",
+   "core": "Shohei Ohtani's body has repeatedly failed to hold up to two jobs.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "player-cannot-most-valuable",
+   "verdict": "rewrite",
+   "problem": "(c) a quoted authority's statement attached to the claim",
+   "core": "A player cannot be the most valuable in baseball history after nine seasons when the game has been played for more than 150 years.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "shohei-ohtani-s-los",
+   "verdict": "rewrite",
+   "problem": "(b) fact plus what follows from it ('so')",
+   "core": "Shohei Ohtani's Los Angeles Angels never posted a winning season in his six years there from 2018 to 2023.",
+   "because": [],
+   "bridge": "The Los Angeles Angels never posting a winning season with Shohei Ohtani means that for two thirds of his career his value did not change what mattered most to his team, which counts against his being the most valuable player in baseball history.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "barry-bonds-won-seven",
+   "verdict": "rewrite",
+   "problem": "(c) award counts carried as the claim, (b) plus what follows ('so')",
+   "core": "Shohei Ohtani's Most Valuable Player awards trail the record set by Barry Bonds.",
+   "because": [],
+   "bridge": "Most Valuable Player awards are the measure of value given by a player's contemporaries, so trailing Barry Bonds's record on that measure counts against Shohei Ohtani being the most valuable player in baseball history.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "serena-williams-won-10",
+   "verdict": "rewrite",
+   "problem": "(a) two separate records joined by 'and'",
+   "core": "Serena Williams won 10 Grand Slam singles titles after turning 30, while no other woman has won more than three after that age.",
+   "because": [],
+   "bridge": "",
+   "siblings": [
+    "Serena Williams won her last major at 35 years and 124 days old, the oldest woman ever to win one."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "serena-williams-won-14",
+   "verdict": "rewrite",
+   "problem": "(c) title counts carried in front of the claim",
+   "core": "Serena Williams has a breadth of success, across doubles, mixed doubles and the Olympics, that Novak Djokovic, Steffi Graf and Rod Laver do not match.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "serena-williams-won-367",
+   "verdict": "rewrite",
+   "problem": "(c) match counts carried as the claim, (b) plus what follows ('so')",
+   "core": "Serena Williams's dominance shows up in everyday matches and not only in trophy counts.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [
+    "Serena Williams won 367 Grand Slam singles matches, more than any other woman.",
+    "Serena Williams finished her career 858-156 in singles."
+   ],
+   "dropped": ""
+  },
+  {
+   "id": "margaret-court-won-13",
+   "verdict": "rewrite",
+   "problem": "(b) chain of facts leading to a conclusion ('so'), (c) counts carried in the claim",
+   "core": "Serena Williams won her 23 major singles titles against stronger fields than Margaret Court faced for her 24.",
+   "because": [
+    "Many of the best players skipped the long trip to the Australian Championships when Margaret Court was winning titles there."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "serena-williams-changed-how",
+   "verdict": "rewrite",
+   "problem": "(c) match figures attached to the claim",
+   "core": "Serena Williams changed how women's tennis is played and watched.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "novak-djokovic-has-24",
+   "verdict": "rewrite",
+   "problem": "(c) list of counts carried as the claim, (b) plus what follows ('so')",
+   "core": "On every counting measure of the men's game, Novak Djokovic stands above Serena Williams's totals.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "men-s-women-s",
+   "verdict": "rewrite",
+   "problem": "(a) two claims joined, (b) leading to a conclusion ('so'), (c) a match result carried in the claim",
+   "core": "There is no shared yardstick on which a woman can be shown to be the greatest tennis player of either sex.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "when-analysts-put-all",
+   "verdict": "rewrite",
+   "problem": "(c) three named rankings attached to the claim after a colon",
+   "core": "When analysts put all tennis players on one rating scale, Serena Williams usually ranks below several others.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "rod-laver-won-calendar",
+   "verdict": "rewrite",
+   "problem": "(a) two facts joined, (b) leading to a conclusion ('so')",
+   "core": "Rod Laver's record understates his dominance in a way Serena Williams's record does not.",
+   "because": [
+    "Rod Laver was at the height of his powers from 1963 through 1967, the years he was barred from the majors."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "legal-betting-individual-player",
+   "verdict": "rewrite",
+   "problem": "(c) survey figure attached to the claim",
+   "core": "Legal betting on individual player statistics has turned ordinary fans into a source of threats against players.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "phone-betting-has-drawn",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus its grounds ('since'), (c) study figure attached",
+   "core": "Phone betting has drawn money out of the households least able to lose it.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "sportsbook-advertising-game-odds",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it ('so that')",
+   "core": "Sportsbook advertising and in-game odds have changed what a sports broadcast is about.",
+   "because": [],
+   "bridge": "When sportsbook advertising and in-game odds change what a broadcast is about, a fan who does not bet sits through a product built around wagering, which makes American sports worse for that fan.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "legal-betting-has-made",
+   "verdict": "rewrite",
+   "problem": "(c) survey and viewership figures attached to the claim",
+   "core": "Legal betting has made more people watch more games.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "regulated-sportsbooks-catch-cheating",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus its grounds ('because'), (c) a case with a figure attached",
+   "core": "Regulated sportsbooks catch cheating that used to go unseen.",
+   "because": [
+    "No offshore operator would have frozen and reported the $80,000 wager that exposed the Jontay Porter scheme, as a licensed sportsbook did."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "harms-attributed-legal-betting",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it for the page",
+   "core": "The harms attributed to legal betting are concentrated in a small group of heavy bettors and in college prop bets.",
+   "because": [],
+   "bridge": "Heavy betting by a small group and college prop bets can both be regulated, so harms concentrated there do not show that legalizing sports betting as a whole hurt American sports.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "betting-has-always-been",
+   "verdict": "rewrite",
+   "problem": "(a) two separate claims joined by 'and'",
+   "core": "Betting has always been part of being a sports fan, from office pools to fantasy leagues.",
+   "because": [],
+   "bridge": "",
+   "siblings": [
+    "Legal betting apps simply gave adults an honest, taxed way to do the betting they were already doing."
+   ],
+   "findings": [],
+   "dropped": ""
+  }
+ ],
+ "b027": [
+  {
+   "id": "name-image-likeness-deals",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus why it is so (\"since\")",
+   "core": "Name, image and likeness deals let women athletes earn from their own fame for the first time.",
+   "because": [
+    "A college gymnast or women's basketball star can sign brand deals that no school payroll would ever have offered her."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "paying-athletes-openly-has",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "letting-money-count-athlete",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus why it is so (\"because\")",
+   "core": "Letting money count in an athlete's choice of school spreads talent to more programs.",
+   "because": [
+    "A college athlete who once chose only among the few schools with the best facilities can now weigh a better offer from a less famous school."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "record-television-audiences-biggest",
+   "verdict": "rewrite",
+   "problem": "(b) a fact plus what it is said to show",
+   "core": "The biggest college football games in 2025 drew record television audiences.",
+   "because": [],
+   "bridge": "Record television audiences for the biggest college football games in 2025 show that fans have kept watching college football even as players are paid.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "money-colleges-now-owe",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it (\"so\")",
+   "core": "The money that colleges now owe their football and basketball players is being found by cutting swimming, tennis, track and other Olympic sports teams.",
+   "because": [],
+   "bridge": "When colleges cut Olympic sports teams to find the money they owe football and basketball players, paying some college athletes has cost others their sport.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "name-image-likeness-payments",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus why it is so (\"because\")",
+   "core": "Name, image and likeness payments have turned college rosters into one-year rentals.",
+   "because": [
+    "College players now re-enter the transfer market every spring to seek a better offer."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "most-name-image-likeness",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it (\"so\")",
+   "core": "Most name, image and likeness money is pay for play from collectives and schools rather than endorsement income.",
+   "because": [],
+   "bridge": "Because most name, image and likeness money is pay for play from collectives and schools rather than endorsement income, the name, image and likeness system rewards recruiting value and not an athlete's own marketability.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "schools-spending-scholarships-roster",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it (\"so\")",
+   "core": "Colleges are spending scholarships and roster spots on experienced transfers instead of high school recruits.",
+   "because": [],
+   "bridge": "When colleges spend scholarships and roster spots on experienced transfers instead of high school recruits, fewer teenagers get a chance to play in college at all.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "public-support-paying-college",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what it is said to suggest (\"which suggests\")",
+   "core": "Public support for paying college athletes fell ten points in the first year of revenue sharing.",
+   "because": [],
+   "bridge": "A ten-point fall in public support for paying college athletes in the first year of revenue sharing suggests fans like the idea of fairness more than they like what the paid college game has become.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "2018-2019-seven-superhero",
+   "verdict": "rewrite",
+   "problem": "(c)+(b) counts carried as the claim, plus the conclusion drawn from them; the counts are already a finding on the reason's own page",
+   "core": "The superhero genre's 2010s box office was a broad bench of hits that has not come back.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "captain-marvel-grossed-1",
+   "verdict": "rewrite",
+   "problem": "(c)+(b) box office figures carried as the claim, plus what they are said to show; the figures are already a finding on the reason's own page",
+   "core": "The general audience that turned out for Captain Marvel in 2019 did not return for the same character in The Marvels four years later.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "joker-grossed-1-079",
+   "verdict": "rewrite",
+   "problem": "(c)+(b) box office figures carried as the claim, plus the conclusion drawn from them; the figures are already a finding on the reason's own page",
+   "core": "Even a proven comic book hit, Joker, could not bring its 2010s audience back for its 2024 sequel, Joker: Folie à Deux.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "disney-chief-executive-bob",
+   "verdict": "rewrite",
+   "problem": "(c)+(b) a sourced quotation carried as the claim, plus what it is said to admit; the quotation is already a finding on the reason's own page",
+   "core": "Disney, the superhero genre's largest producer, has admitted that its own volume of superhero releases wore down the audience.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "marvel-story-held-2010s",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it (\"so\"); the 22-film count is already a finding on the reason's own page",
+   "core": "The Marvel story that held the 2010s audience together ended with Avengers: Endgame in 2019.",
+   "because": [],
+   "bridge": "Moviegoers who followed the Marvel story to its end in Avengers: Endgame got a finished story and have had no equally strong reason to keep buying tickets for every new superhero film.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "deadpool-wolverine-grossed-1",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "2025-films-all-faced",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it (\"so\")",
+   "core": "The 2025 superhero films all faced an unusual problem of Chinese and other overseas markets shrinking for Hollywood generally.",
+   "because": [],
+   "bridge": "Because Chinese and other overseas markets were shrinking for Hollywood generally, a lower worldwide number for the 2025 superhero films does not by itself show that the American audience was tired of superhero movies.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "sequels-now-take-far",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it (\"so\")",
+   "core": "Sequels now take a far larger share of the North American box office than they did a generation ago.",
+   "because": [],
+   "bridge": "Because sequels now take a far larger share of the North American box office than they did a generation ago, the films most moviegoers actually see are mostly continuations of earlier films.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "movie-sequels-rated-lower",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it (\"so\")",
+   "core": "Movie sequels are rated lower on average than the original films they follow.",
+   "because": [],
+   "bridge": "If movie sequels are rated lower on average than the original films they follow, a release slate built on sequels is a slate of weaker films.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "hollywood-studios-spending-franchise",
+   "verdict": "rewrite",
+   "problem": "(a) two claims joined by \"and\"; the second says why the first matters",
+   "core": "Hollywood studios' spending on franchise films has crowded mid-budget dramas and comedies out of theaters.",
+   "because": [],
+   "bridge": "The middle tier of mid-budget dramas and comedies that franchise spending has crowded out of theaters once produced many of the most admired American films.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "studios-build-business-around",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it (\"which pushes\")",
+   "core": "Studios that build their business around franchises choose and shape stories by what extends a brand and sets up the next installment.",
+   "because": [],
+   "bridge": "Choosing and shaping stories by what extends a brand and sets up the next installment pushes big films toward formula.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "when-biggest-budgets-go",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "most-new-american-films",
+   "verdict": "rewrite",
+   "problem": "(a)+(b)+(c) a claim, a figure and a conclusion in one sentence; the 5 percent figure is already a finding on the page and on the reason's own page",
+   "core": "Most new American films are still original stories.",
+   "because": [],
+   "bridge": "Because most new American films are still original stories, judging all movies by the few biggest hits mistakes the top of the box office for the whole of filmmaking.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "movie-sequels-look-worse",
+   "verdict": "rewrite",
+   "problem": "(b) chain: a cause, then what follows from it (\"partly because ..., so ...\")",
+   "core": "A movie sequel looking worse than its original is partly the expected pull back toward average, not proof of worse filmmaking.",
+   "because": [
+    "Studios only make sequels to unusually successful or well-liked films."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "franchise-profits-steady-hollywood",
+   "verdict": "rewrite",
+   "problem": "(a)+(b) two claims joined by \"and\", the first being the mechanism for the second",
+   "core": "Steady income from franchise profits lets Hollywood studios take chances on original films they could not otherwise afford.",
+   "because": [
+    "Franchise profits steady Hollywood studios' finances."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "many-sequels-remakes-rank",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it (\"so\"); the three named films are already a finding on the reason's own page",
+   "core": "Many sequels and remakes rank among the most admired films of their time.",
+   "because": [],
+   "bridge": "If many sequels and remakes rank among the most admired films of their time, being a sequel or remake does not make a film worse.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "original-adventurous-filmmaking-has",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it (\"so\")",
+   "core": "Original and adventurous filmmaking has largely moved to streaming services, prestige television and independent distributors.",
+   "because": [],
+   "bridge": "Because original and adventurous filmmaking has largely moved to streaming services, prestige television and independent distributors, the range of good films people can watch has not shrunk even though the top of the box office has narrowed.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "tip-size-american-restaurants",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it (\"so\")",
+   "core": "Tip size in American restaurants tracks the quality of service only weakly.",
+   "because": [],
+   "bridge": "Because tip size in American restaurants tracks the quality of service only weakly, tipping does a poor job of rewarding good servers.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "customer-tipping-american-restaurants",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "waitstaff-bartenders-who-depend",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "servers-whose-income-depends",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "restaurants-most-other-wealthy",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "experienced-servers-busy-american",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "tipping-lets-american-diners",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "replacing-tips-wages-cost",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "small-independent-american-restaurants",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  }
+ ],
+ "b028": [
+  {
+   "id": "office-workers-who-work",
+   "verdict": "rewrite",
+   "problem": "(c) carries a figure with its scope (72 minutes, 27 countries) as part of the claim; that figure is already in the Evidence Ledger of the reason's own page and of the parent",
+   "core": "Office workers who work from home skip a daily commute, time they can put toward sleep, family or the job itself.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "working-home-lets-office",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "office-workers-long-commutes",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus why it is so (\"because\")",
+   "core": "Office workers with long commutes, and women and non-managers, gain the most from working from home.",
+   "because": [
+    "The daily trip to the office costs the most for office workers with long commutes, and for women and non-managers."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "most-office-workers-who",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it (\"which means\")",
+   "core": "Most office workers who can work from home say they would give up some pay to keep that option.",
+   "because": [],
+   "bridge": "Office workers who say they would give up some pay to keep the option of working from home are themselves judging working from home better than the office.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "quiet-home-office-can",
+   "verdict": "rewrite",
+   "problem": "(c) claim with its evidence attached (the Ctrip result, already in the reason's own Evidence Ledger)",
+   "core": "A quiet home office can raise output on focused, individual work.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "junior-office-workers-learn",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus why it is so (\"because\"); the because half is already on the reason's own page",
+   "core": "Junior office workers learn their jobs more slowly when they work from home.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "working-home-blurs-line",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it (\"so\"); the longer-hours half is already on the reason's own page",
+   "core": "Working from home blurs the line between job and home.",
+   "because": [],
+   "bridge": "When working from home blurs the line between job and home, many office workers end up working longer hours, including more hours outside normal business hours, which counts against working from home being better for them.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "hybrid-work-rather-than",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it (\"so\")",
+   "core": "Hybrid work, rather than working from home every day, is what most of the strongest evidence on working from home supports.",
+   "because": [],
+   "bridge": "If most of the strongest evidence supports hybrid work rather than working from home every day, the claim that working from home beats the office overstates the studies.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "when-whole-company-works",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it (the \"cutting ...\" half, which also asserts what new ideas and career moves depend on)",
+   "core": "When a whole company works remotely, office workers' collaboration networks become more siloed.",
+   "because": [],
+   "bridge": "When office workers' collaboration networks become more siloed, the workers lose cross-team contacts that new ideas and career moves depend on, which is a cost of working from home.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "teenage-girls-who-spend",
+   "verdict": "rewrite",
+   "problem": "(a)+(b) two claims joined (who uses image-based apps most, whose depression rose most) plus what follows (\"which is the pattern ...\")",
+   "core": "Teenage girls show a much larger rise in depression, sadness and self-harm since 2012 than teenage boys.",
+   "because": [],
+   "bridge": "Teenage girls spend the most time on image-based social media apps, so a much larger rise in depression, sadness and self-harm among teenage girls than among teenage boys is the pattern a social comparison cause would produce.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "smartphones-teenagers-hands-push",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus a second claim that says why it matters (\"each of which protects ...\")",
+   "core": "Smartphones in teenagers' hands push out sleep, in-person time with friends and physical activity.",
+   "because": [],
+   "bridge": "Sleep, in-person time with friends and physical activity each protect teenagers against depression on their own, so smartphones that push them out take away protections teenagers have against depression.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "social-media-can-harm",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it (\"so\")",
+   "core": "Social media can harm teenagers through whole peer groups.",
+   "because": [],
+   "bridge": "If social media can harm teenagers through whole peer groups, studies that measure only one teenager's own screen time understate the total effect of social media on teen mental health.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "other-changes-hit-american",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "greater-awareness-mental-illness",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "link-between-heavy-social",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus why it is so (\"because\")",
+   "core": "The link between heavy social media use and depression in teenagers may run the other way, from depression to heavy use.",
+   "because": [
+    "Depressed teenagers withdraw from friends and spend more time alone online."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "studies-well-being-across",
+   "verdict": "rewrite",
+   "problem": "(b)+(c) a study result carried as the claim, plus what follows from it (\"which a single worldwide cause ... would produce\"); the study is already in both Evidence Ledgers",
+   "core": "Well-being has not consistently worsened across countries as internet and mobile broadband spread.",
+   "because": [],
+   "bridge": "A single worldwide cause like smartphones would generally be expected to produce consistent worsening of well-being as internet and mobile broadband spread, so well-being that has not consistently worsened across countries counts against smartphones being that cause.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "phones-class-pull-students",
+   "verdict": "rewrite",
+   "problem": "(a)+(c) a claim joined to a survey result about teachers, which is already in the reason's own Evidence Ledger",
+   "core": "Phones in class pull students' attention away from lessons.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "school-wide-phone-ban",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "removing-phones-middle-schools",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus why it is so (\"because\")",
+   "core": "Removing phones from middle schools reduces bullying among students.",
+   "because": [
+    "Much bullying among students now travels through phones during the school day."
+   ],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "when-every-student-without",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it (\"so\")",
+   "core": "When every student is without a phone, no single student pays a social price for logging off.",
+   "because": [],
+   "bridge": "Because no single student pays a social price for logging off when every student is without a phone, a school-wide phone ban solves a problem that individual self-control cannot.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "students-low-income-families",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it (\"so\")",
+   "core": "Students from low-income families and low-achieving students gain the most when schools remove phone distractions.",
+   "because": [],
+   "bridge": "If students from low-income families and low-achieving students gain the most when schools remove phone distractions, school phone bans narrow achievement gaps.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "school-day-without-phones",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it (\"which builds ...\")",
+   "core": "A school day without phones gives students several hours of face-to-face time with classmates.",
+   "because": [],
+   "bridge": "Face-to-face time with classmates builds social skills that screens tend to crowd out, so a school day without phones gives students more chance to build social skills.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "largest-recent-u-s",
+   "verdict": "rewrite",
+   "problem": "(b)+(c) a study result carried as the claim, plus what follows from it (\"so\"); the study is already in the reason's own Evidence Ledger",
+   "core": "School phone bans in the U.S. have average effects on test scores close to zero.",
+   "because": [],
+   "bridge": "If school phone bans have average effects on test scores close to zero, full-day school phone bans cost effort without a clear academic payoff.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "parents-need-able-reach",
+   "verdict": "rewrite",
+   "problem": "(a) two claims joined by \"and\": what parents need, and what a full-day ban does to it",
+   "core": "Parents need to be able to reach their children during emergencies such as lockdowns.",
+   "because": [],
+   "bridge": "A full-day school phone ban cuts the line of contact that parents need to reach their children during emergencies such as lockdowns.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "enforcing-new-school-phone",
+   "verdict": "rewrite",
+   "problem": "(a)+(b) three claims in one: suspensions rise, suspensions take students out of class, and the suspensions fall hardest on Black students",
+   "core": "Enforcing a new school phone ban increases suspensions.",
+   "because": [],
+   "bridge": "Suspensions take students out of class, so a school phone ban that increases suspensions costs students time in class.",
+   "siblings": [
+    "The suspensions that follow from enforcing a new school phone ban fall hardest on Black students."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "ban-phones-during-school",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it (\"so\")",
+   "core": "A ban on phones during the school day does not lower teenagers' total screen time or social media use.",
+   "because": [],
+   "bridge": "A ban on phones during the school day that does not lower teenagers' total screen time or social media use cannot fix the mental health harms blamed on phones.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "students-who-never-practice",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "rule-bans-phones-only",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it (\"so\")",
+   "core": "A rule that bans phones only during class stops lesson-time distraction while leaving lunch and breaks alone.",
+   "because": [],
+   "bridge": "If a rule that bans phones only during class stops lesson-time distraction, a full-day school phone ban goes further than the problem requires.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "tiktok-s-endless-autoplaying",
+   "verdict": "rewrite",
+   "problem": "(a)+(c) a claim joined to an internal test result, which is already in the reason's own Evidence Ledger and the parent's",
+   "core": "TikTok's endless, autoplaying feed is built to keep people watching longer than they mean to.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "many-active-tiktok-users",
+   "verdict": "rewrite",
+   "problem": "(b) claim plus what follows from it (\"which means\")",
+   "core": "Many active TikTok users would be better off if TikTok did not exist for anyone.",
+   "because": [],
+   "bridge": "If many active TikTok users would be better off without TikTok existing for anyone, the continued use of TikTok by those users reflects a social trap rather than proof that TikTok benefits them.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "heavy-tiktok-users-hours",
+   "verdict": "rewrite",
+   "problem": "(c) claim with its source attached (\"as TikTok's own researchers acknowledged\"), already in the reason's own Evidence Ledger",
+   "core": "For heavy TikTok users, hours on the app crowd out sleep, schoolwork and time with friends and family.",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "most-people-use-tiktok",
+   "verdict": "rewrite",
+   "problem": "(a) two claims joined by \"and\": what most people use TikTok for, and whether that enjoyment is a good",
+   "core": "Most people use TikTok for entertainment.",
+   "because": [],
+   "bridge": "Enjoying funny, beautiful or interesting videos is a real good, not a harm, so people who use TikTok for entertainment are getting a real good from TikTok.",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "tiktok-lets-small-businesses",
+   "verdict": "rewrite",
+   "problem": "(a) two claims joined by \"and\": cheap reach, and the sales and income that reach produced",
+   "core": "TikTok lets small businesses and independent creators reach large audiences cheaply.",
+   "because": [],
+   "bridge": "",
+   "siblings": [
+    "Small businesses and independent creators have made real sales and income from the audiences they reach on TikTok."
+   ],
+   "findings": [],
+   "dropped": ""
+  },
+  {
+   "id": "tiktok-gives-adults-under",
+   "verdict": "keep",
+   "problem": "",
+   "core": "",
+   "because": [],
+   "bridge": "",
+   "siblings": [],
+   "findings": [],
+   "dropped": ""
+  }
+ ]
+}

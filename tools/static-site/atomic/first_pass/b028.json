@@ -1,0 +1,502 @@
+{
+ "batch": 28,
+ "pages": [
+  {
+   "parent": "working-home-better-most",
+   "parent_kind": "belief",
+   "parent_text": "Working from home is better for most office workers than working in an office.",
+   "parent_findings": [
+    "In a randomized trial of 1,612 employees at Trip.com, working from home two days a week cut quitting by one third and made no detectable difference to performance reviews or promotions.",
+    "Ctrip call center employees randomly assigned to work from home for nine months performed 13 percent better and quit at half the rate of the office group, but were promoted less often for the same performance.",
+    "Across 27 countries, workers saved an average of 72 minutes of commuting on each day they worked from home, and spent about 40 percent of that time on their jobs and about 11 percent on caregiving.",
+    "Data entry workers in India randomly assigned to work from home were 18 percent less productive than those assigned to the office, with about two thirds of the gap appearing on the first day.",
+    "Before offices closed in the pandemic, software engineers whose whole team sat in one building received 22 percent more comments on their code than engineers on teams split across buildings, and the gap mostly vanished once everyone went remote.",
+    "Among more than 10,000 IT professionals at an Asian company, working from home during the pandemic raised hours worked, including 18 percent more outside normal business hours, while productivity fell 8 to 19 percent.",
+    "Only 36 percent of fully remote employees said they were thriving in their lives, compared with 42 percent of hybrid workers and 42 percent of on-site workers whose jobs could be done remotely."
+   ],
+   "rows": [
+    {
+     "id": "office-workers-who-work",
+     "edge": 8199,
+     "side": "agree",
+     "text": "Office workers who work from home skip a daily commute that averaged 72 minutes on home days across 27 countries, time they can put toward sleep, family or the job itself.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Office workers who work from home skip a daily commute that averaged 72 minutes on home days across 27 countries."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "working-home-lets-office",
+     "edge": 8201,
+     "side": "agree",
+     "text": "Working from home lets office workers who are parents or caregivers handle school pickups, sick children and appointments without taking a day off.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "office-workers-long-commutes",
+     "edge": 8202,
+     "side": "agree",
+     "text": "Office workers with long commutes, and women and non-managers, gain the most from working from home because the daily trip to the office costs them the most.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "most-office-workers-who",
+     "edge": 8203,
+     "side": "agree",
+     "text": "Most office workers who can work from home say they would give up some pay to keep that option, which means they themselves judge it better than the office.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Most office workers who can work from home say they would give up some pay to keep that option."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "quiet-home-office-can",
+     "edge": 8204,
+     "side": "agree",
+     "text": "A quiet home office can raise output on focused, individual work, as Ctrip call center workers at home handled more calls per minute than their office peers.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Ctrip call center workers at home handled more calls per minute than their office peers."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "junior-office-workers-learn",
+     "edge": 8220,
+     "side": "disagree",
+     "text": "Junior office workers learn their jobs more slowly when they work from home because they get less informal feedback from experienced colleagues sitting nearby.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Junior office workers who work from home get less informal feedback from experienced colleagues."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "working-home-blurs-line",
+     "edge": 8223,
+     "side": "disagree",
+     "text": "Working from home blurs the line between job and home, so many office workers end up working longer hours, including more hours outside normal business hours.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Many office workers who work from home work longer hours, including more hours outside normal business hours."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "hybrid-work-rather-than",
+     "edge": 8224,
+     "side": "disagree",
+     "text": "Hybrid work, rather than working from home every day, is what most of the strongest evidence supports, so the claim that working from home beats the office overstates the studies.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "when-whole-company-works",
+     "edge": 8225,
+     "side": "disagree",
+     "text": "When a whole company works remotely, office workers' collaboration networks become more siloed, cutting the cross-team contacts that new ideas and career moves depend on.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    }
+   ]
+  },
+  {
+   "parent": "smartphones-social-media-main",
+   "parent_kind": "belief",
+   "parent_text": "Smartphones and social media are the main cause of the rise in teenage anxiety and depression since 2012.",
+   "parent_findings": [
+    "When Facebook was introduced at a US college, students there reported feeling hopeless almost 0.1 standard deviations more often than students at colleges without Facebook, with worse readings the longer they were exposed.",
+    "Adults randomly paid to deactivate Facebook for four weeks before the 2018 US midterm election reported higher life satisfaction (0.12 standard deviations) and lower anxiety (0.10) and depression (0.09) than those who kept using it.",
+    "Reanalyzing published social media reduction experiments, cutting or quitting social media for one week or longer improved mental health with a pooled effect of d = 0.156, while interventions shorter than a week showed a worse result (d = -0.175).",
+    "Across three large datasets of adolescents in the US and UK, digital technology use explained at most 0.4% of the variation in adolescent well-being.",
+    "A preregistered meta-analysis of experiments asking people to cut or stop social media found an average effect of 0.088 on mental health, which was not statistically significant and was below the smallest effect the author set as meaningful.",
+    "Comparing well-being and mental health measures with internet and mobile broadband adoption across 168 countries over 16 years found only small and inconsistent changes, not a consistent link between adoption and worse outcomes."
+   ],
+   "rows": [
+    {
+     "id": "teenage-girls-who-spend",
+     "edge": 8281,
+     "side": "agree",
+     "text": "Teenage girls, who spend the most time on image-based social media apps, show a much larger rise in depression, sadness and self-harm since 2012 than teenage boys, which is the pattern a social comparison cause would produce.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Teenage girls spend the most time on image-based social media apps and show a much larger rise in depression, sadness and self-harm since 2012 than teenage boys."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "smartphones-teenagers-hands-push",
+     "edge": 8282,
+     "side": "agree",
+     "text": "Smartphones in teenagers' hands push out sleep, in-person time with friends and physical activity, each of which protects teenagers against depression on its own.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "social-media-can-harm",
+     "edge": 8283,
+     "side": "agree",
+     "text": "Social media can harm teenagers through whole peer groups, so studies that measure only one teenager's own screen time understate the total effect of social media on teen mental health.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "other-changes-hit-american",
+     "edge": 8302,
+     "side": "disagree",
+     "text": "Other changes that hit American teenagers after 2008, such as heavier academic pressure, less unsupervised play, economic strain after the Great Recession and fear of school shootings, could explain much of the rise in teen anxiety and depression.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "greater-awareness-mental-illness",
+     "edge": 8303,
+     "side": "disagree",
+     "text": "Greater awareness of mental illness and less stigma since the early 2010s mean that part of the measured rise in teen depression reflects more teenagers naming and reporting symptoms rather than more teenagers having them.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "link-between-heavy-social",
+     "edge": 8304,
+     "side": "disagree",
+     "text": "The link between heavy social media use and depression in teenagers may run the other way, because depressed teenagers withdraw from friends and spend more time alone online.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "studies-well-being-across",
+     "edge": 8305,
+     "side": "disagree",
+     "text": "Studies of well-being across 168 countries find no consistent worsening as internet and mobile broadband spread, which a single worldwide cause like smartphones would generally be expected to produce.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Studies of well-being across 168 countries find no consistent worsening as internet and mobile broadband spread."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    }
+   ]
+  },
+  {
+   "parent": "schools-ban-phones-during",
+   "parent_kind": "belief",
+   "parent_text": "Schools should ban phones during the school day.",
+   "parent_findings": [
+    "In a large Florida urban school district with a bell-to-bell phone ban, test scores rose by about 1.1 percentiles in the second year after the ban, and unexcused absences fell.",
+    "In a survey of 317 Dutch secondary school leaders after the Netherlands' 2024 classroom phone rule, 75% said students found it easier to concentrate and 59% reported a better social climate.",
+    "Among 1,227 students aged 12 to 15 at 30 English schools, students at schools with restrictive phone policies showed no better mental wellbeing and no lower total phone or social media use than students at permissive schools.",
+    "In the first month of a Florida district's bell-to-bell phone ban, suspensions rose 25% over the prior year, and in-school suspensions of Black students at high-use schools rose about 30%."
+   ],
+   "rows": [
+    {
+     "id": "phones-class-pull-students",
+     "edge": 8356,
+     "side": "agree",
+     "text": "Phones in class pull students' attention away from lessons, and most U.S. high school teachers call phone distraction a major classroom problem.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Most U.S. high school teachers call phone distraction a major classroom problem."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "school-wide-phone-ban",
+     "edge": 8357,
+     "side": "agree",
+     "text": "A school-wide phone ban is easier for teachers to enforce than rules that leave each teacher to police phones lesson by lesson.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "removing-phones-middle-schools",
+     "edge": 8358,
+     "side": "agree",
+     "text": "Removing phones from middle schools reduces bullying among students, because much bullying now travels through phones during the school day.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "when-every-student-without",
+     "edge": 8359,
+     "side": "agree",
+     "text": "When every student is without a phone, no single student pays a social price for logging off, so a school-wide ban solves a problem that individual self-control cannot.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "students-low-income-families",
+     "edge": 8360,
+     "side": "agree",
+     "text": "Students from low-income families and low-achieving students gain the most when schools remove phone distractions, so school phone bans narrow achievement gaps.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "school-day-without-phones",
+     "edge": 8361,
+     "side": "agree",
+     "text": "A school day without phones gives students several hours of face-to-face time with classmates, which builds social skills that screens tend to crowd out.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "largest-recent-u-s",
+     "edge": 8377,
+     "side": "disagree",
+     "text": "The largest recent U.S. study of school phone bans found average effects on test scores close to zero, so full-day bans cost effort without a clear academic payoff.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "The largest recent U.S. study of school phone bans found average effects on test scores close to zero."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "parents-need-able-reach",
+     "edge": 8378,
+     "side": "disagree",
+     "text": "Parents need to be able to reach their children during emergencies such as lockdowns, and a full-day phone ban cuts that line of contact.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "enforcing-new-school-phone",
+     "edge": 8379,
+     "side": "disagree",
+     "text": "Enforcing a new school phone ban increases suspensions, which takes students out of class and falls hardest on Black students.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "ban-phones-during-school",
+     "edge": 8380,
+     "side": "disagree",
+     "text": "A ban on phones during the school day does not lower teenagers' total screen time or social media use, so it cannot fix the mental health harms blamed on phones.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "students-who-never-practice",
+     "edge": 8381,
+     "side": "disagree",
+     "text": "Students who never practice managing a phone at school miss the chance to learn the self-control they will need as adults.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "rule-bans-phones-only",
+     "edge": 8382,
+     "side": "disagree",
+     "text": "A rule that bans phones only during class stops lesson-time distraction while leaving lunch and breaks alone, so a full-day ban goes further than the problem requires.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    }
+   ]
+  },
+  {
+   "parent": "tiktok-has-done-more",
+   "parent_kind": "belief",
+   "parent_text": "TikTok has done more harm than good to the people who use it.",
+   "parent_findings": [
+    "In an incentivized experiment with more than 1,000 U.S. college students, active TikTok users demanded about $59 on average to deactivate TikTok for four weeks on their own, yet would pay about $28 to have everyone, themselves included, deactivate it, and almost two-thirds of active users appeared to lose welfare from TikTok existing.",
+    "TikTok's internal test of a 60-minute daily time-limit prompt found that it cut average teen use only from about 108.5 to about 107 minutes a day, and internal documents said a user can form a habit after watching 260 videos.",
+    "Test accounts posing as 13-year-olds on TikTok were shown suicide content within 2.6 minutes and eating-disorder content within 8 minutes, and accounts flagged as vulnerable got 12 times more self-harm and suicide recommendations than standard accounts.",
+    "74% of U.S. teens said social media makes them feel more connected to their friends and 63% said it gives them a place to show their creative side, while only 14% said social media hurts them personally, even though 48% said it mostly hurts people their age."
+   ],
+   "rows": [
+    {
+     "id": "tiktok-s-endless-autoplaying",
+     "edge": 8432,
+     "side": "agree",
+     "text": "TikTok's endless, autoplaying feed is built to keep people watching longer than they mean to, and TikTok's own internal test found that its time-limit tool cut teen viewing by only about a minute and a half a day.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "TikTok's own internal test found that TikTok's time-limit tool cut teen viewing by about a minute and a half a day."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "many-active-tiktok-users",
+     "edge": 8433,
+     "side": "agree",
+     "text": "Many active TikTok users would be better off if TikTok did not exist for anyone, which means that their continued use reflects a social trap rather than proof that TikTok benefits them.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "heavy-tiktok-users-hours",
+     "edge": 8436,
+     "side": "agree",
+     "text": "For heavy TikTok users, hours on the app crowd out sleep, schoolwork and time with friends and family, as TikTok's own researchers acknowledged.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "TikTok's own researchers acknowledged that for heavy TikTok users, hours on the app crowd out sleep, schoolwork and time with friends and family."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "most-people-use-tiktok",
+     "edge": 8451,
+     "side": "disagree",
+     "text": "Most people use TikTok for entertainment, and enjoying funny, beautiful or interesting videos is a real good, not a harm.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "tiktok-lets-small-businesses",
+     "edge": 8452,
+     "side": "disagree",
+     "text": "TikTok lets small businesses and independent creators reach large audiences cheaply, and that reach has produced real sales and income.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "tiktok-gives-adults-under",
+     "edge": 8454,
+     "side": "disagree",
+     "text": "TikTok gives adults under 30 a free, fast source of news and practical how-to information that older media were not reaching them with.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    }
+   ]
+  }
+ ]
+}

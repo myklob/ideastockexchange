@@ -1,0 +1,488 @@
+{
+ "batch": 3,
+ "pages": [
+  {
+   "parent": "technology-tends-solve-environmental",
+   "parent_kind": "belief",
+   "parent_text": "Technology tends to solve environmental problems better than restrictions on how people live.",
+   "parent_findings": [],
+   "rows": [
+    {
+     "id": "past-resource-scares-tended",
+     "edge": 1240,
+     "side": "agree",
+     "text": "Past resource scares tended to end with a new method or a new material, not with rationing, and there is no reason to expect the pattern to stop.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "restrictions-daily-life-unpopular",
+     "edge": 1241,
+     "side": "agree",
+     "text": "Restrictions on daily life are unpopular and get rolled back, while a cleaner option that is also cheaper stays adopted for good.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "rule-freezes-today-s",
+     "edge": 1242,
+     "side": "agree",
+     "text": "A rule freezes today's best answer in place, while innovation keeps finding better answers that the rule would have blocked.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [
+      {
+       "page": "environment",
+       "page_text": "Topic page: Environment",
+       "section": "rung",
+       "side": "disagree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "new-technology-arrives-its",
+     "edge": 1243,
+     "side": "disagree",
+     "text": "New technology arrives on its own schedule while environmental damage is happening now, so waiting for a technical fix is a decision to accept that damage in the meantime.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "new-technology-often-used",
+     "edge": 1244,
+     "side": "disagree",
+     "text": "New technology is often used to consume more rather than less, so efficiency gains get eaten by growth unless something limits the total.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "clean-technologies-did-succeed",
+     "edge": 1245,
+     "side": "disagree",
+     "text": "The clean technologies that did succeed usually appeared because rules and targets made someone pay for them, so the restriction is what produces the invention.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [
+      {
+       "page": "environment",
+       "page_text": "Topic page: Environment",
+       "section": "rung",
+       "side": "agree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    }
+   ]
+  },
+  {
+   "parent": "longer-prison-sentences-generally",
+   "parent_kind": "belief",
+   "parent_text": "Longer prison sentences generally make communities safer.",
+   "parent_findings": [],
+   "rows": [
+    {
+     "id": "person-who-prison-cannot",
+     "edge": 1246,
+     "side": "agree",
+     "text": "A person who is in prison cannot commit crimes on the street, and every year added is a year the community is protected from that person.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "adding-years-sentence-raises",
+     "edge": 1247,
+     "side": "agree",
+     "text": "Adding years to a sentence raises the price of getting caught, and a higher price makes some people decide the crime is not worth it.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "few-repeat-offenders-account",
+     "edge": 1248,
+     "side": "agree",
+     "text": "A few repeat offenders account for a large share of crime, so holding those people longer removes a large share of harm.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "A few repeat offenders account for a large share of crime."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "most-people-age-out",
+     "edge": 1249,
+     "side": "disagree",
+     "text": "Most people age out of crime on their own, so extra years are mostly served by people who would have stopped anyway, at great cost and for no safety gain.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Most people age out of crime on their own."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "prison-teaches-criminal-skills",
+     "edge": 1250,
+     "side": "disagree",
+     "text": "Prison teaches criminal skills and cuts jobs and family ties, so people released after long terms often come out more dangerous than they went in.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "money-spent-extra-years-2",
+     "edge": 1251,
+     "side": "disagree",
+     "text": "The money spent on extra years of prison could pay for more officers on the street, and being likely to get caught deters more than the length of the sentence.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    }
+   ]
+  },
+  {
+   "parent": "police-departments-spend-more",
+   "parent_kind": "belief",
+   "parent_text": "Police departments should spend more of their effort preventing crime than making arrests.",
+   "parent_findings": [],
+   "rows": [
+    {
+     "id": "arrest-happens-after-someone",
+     "edge": 1252,
+     "side": "agree",
+     "text": "An arrest happens after someone has already been hurt, while a visible patrol, better lighting, or a mediated dispute stops the harm before it occurs.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "arrests-minor-offenses-leave",
+     "edge": 1253,
+     "side": "agree",
+     "text": "Arrests for minor offenses leave young people with a record that narrows their lawful paths and makes crime the easier one.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "communities-share-information-police",
+     "edge": 1254,
+     "side": "agree",
+     "text": "Communities share information with police who help them and hide it from police who mostly punish them, and that information is what solves serious crimes.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "prevention-hard-measure-easy",
+     "edge": 1255,
+     "side": "disagree",
+     "text": "Prevention is hard to measure and easy to claim, while an arrest is a public act that can be checked, so shifting effort to prevention makes police less accountable.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "people-who-have-already",
+     "edge": 1256,
+     "side": "disagree",
+     "text": "People who have already been harmed are owed a response now, and putting arrests second means the department serves the person who might be hurt tomorrow ahead of the person who was hurt yesterday.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "surest-form-prevention-certainty",
+     "edge": 1257,
+     "side": "disagree",
+     "text": "The surest form of prevention is the certainty that offenders get caught, and that certainty is built one arrest at a time.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    }
+   ]
+  },
+  {
+   "parent": "heavy-digital-editing-generally",
+   "parent_kind": "belief",
+   "parent_text": "Heavy digital editing generally does not make a photograph any less of a photograph.",
+   "parent_findings": [],
+   "rows": [
+    {
+     "id": "every-photograph-already-involves",
+     "edge": 1258,
+     "side": "agree",
+     "text": "Every photograph already involves choices about framing, timing, lens and light, so editing afterward is one more choice among many rather than a break from the craft.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "what-viewers-respond-finished",
+     "edge": 1260,
+     "side": "agree",
+     "text": "What viewers respond to is the finished image on the wall or the screen, and the tools used to reach it matter no more than the brand of brush matters for a painting.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "ordinary-people-trust-photograph",
+     "edge": 1261,
+     "side": "disagree",
+     "text": "Ordinary people trust a photograph because they assume it shows something that actually happened, and heavy editing quietly spends that trust without telling them.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "photograph-s-one-special",
+     "edge": 1262,
+     "side": "disagree",
+     "text": "A photograph's one special power over painting is its claim to have been there, so an image that no longer makes that claim has given up the thing that made it a photograph.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "when-any-part-picture",
+     "edge": 1263,
+     "side": "disagree",
+     "text": "When any part of a picture can be changed after the camera has done its work, being in the right place at the right moment matters less than skill at software, and a photograph made that way is closer to an illustration than to a record.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    }
+   ]
+  },
+  {
+   "parent": "photograph-s-worth-clearly",
+   "parent_kind": "belief",
+   "parent_text": "A photograph's worth clearly rests more on what it truthfully shows than on the photographer's artistry.",
+   "parent_findings": [],
+   "rows": [
+    {
+     "id": "photographs-people-return-across",
+     "edge": 1264,
+     "side": "agree",
+     "text": "The photographs people return to across generations are the ones that show something real, from a family's kitchen to a war, and their power comes from that reality rather than from technique.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "artistry-can-produced-demand",
+     "edge": 1265,
+     "side": "agree",
+     "text": "Artistry can be produced on demand by anyone with training, but a true and telling moment cannot be staged without becoming something else.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "when-striking-image-turns",
+     "edge": 1266,
+     "side": "agree",
+     "text": "When a striking image turns out to have been posed or altered, most people feel cheated, which shows that truth was what they valued all along.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "millions-truthful-snapshots-taken",
+     "edge": 1267,
+     "side": "disagree",
+     "text": "Millions of truthful snapshots are taken every day and nearly all are forgettable, so truth alone plainly is not what separates a memorable image from a dull one.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Millions of truthful snapshots are taken every day."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "choosing-where-stand-what",
+     "edge": 1268,
+     "side": "disagree",
+     "text": "Choosing where to stand, what to leave out and when to press the shutter is artistry, and it is what turns a scene anyone could see into a picture worth looking at.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "portraits-still-lifes-fashion",
+     "edge": 1269,
+     "side": "disagree",
+     "text": "Portraits, still lifes and fashion pictures are openly arranged, and they are among the most admired photographs ever made, which a truth-first view cannot explain.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    }
+   ]
+  },
+  {
+   "parent": "self-driving-cars-can",
+   "parent_kind": "belief",
+   "parent_text": "Self-driving cars can clearly be made safer than human drivers on ordinary roads.",
+   "parent_findings": [],
+   "rows": [
+    {
+     "id": "most-crashes-come-distraction",
+     "edge": 1270,
+     "side": "agree",
+     "text": "Most crashes come from distraction, tiredness, drunkenness and speeding, and a machine suffers from none of them.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "machine-driver-watches-every",
+     "edge": 1271,
+     "side": "agree",
+     "text": "A machine driver watches every direction at once and reacts faster than any person, so it can start braking or steering while a human is still noticing the danger.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "when-one-automated-car",
+     "edge": 1272,
+     "side": "agree",
+     "text": "When one automated car learns from a mistake, the fix goes to every car in the fleet, while every human driver has to learn each lesson alone.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "When one automated car learns from a mistake, the fix goes to every car in the fleet."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "roads-full-unusual-situations",
+     "edge": 1273,
+     "side": "disagree",
+     "text": "Roads are full of unusual situations, from hand signals to fallen debris, and a system trained on typical cases fails exactly where judgment matters most.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "ordinary-roads-self-driving",
+     "edge": 1274,
+     "side": "disagree",
+     "text": "On ordinary roads a self-driving car will need a human ready to take over for a long time, and a person told to supervise a machine stops paying attention, so the car plus its bored supervisor is more dangerous than a driver who knows the job is theirs.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "A person told to supervise a machine stops paying attention."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "sensors-fail-rain-snow",
+     "edge": 1275,
+     "side": "disagree",
+     "text": "Sensors fail in rain, snow, glare and dirt, and a driver who cannot see in bad weather is not safer than one who can.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Sensors fail in rain, snow, glare and dirt."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    }
+   ]
+  }
+ ]
+}
