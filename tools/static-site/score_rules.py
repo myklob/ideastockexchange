@@ -29,7 +29,7 @@ SCORE_RULES = {
                        'when more weighs for than against, below 0 when more weighs against. Once something a belief predicted has '
                        'been observed and recorded, what happened takes the settled part of everything filed, and the reasons count '
                        'for the part of the question it leaves open.',
-                  formula='Score = weight for − weight against, each the sum of (Truth + Score) × Linkage × Importance × Uniqueness'),
+                  formula='Score = weight for − weight against, each the sum of (Truth + Argument score) × Linkage × Importance × Uniqueness'),
     'argued': dict(name='Counting a reason once it is argued', href='method.html#formula',
                    says='Each reason adds two times its truth minus one, times how much work is behind it and how far it bears, '
                         'matters and is new, so a reason nobody has argued adds nothing. The score sits where it starts until '
@@ -39,7 +39,7 @@ SCORE_RULES = {
                        says='Each need the reason speaks to scores how valid the need is, argued on its own page, times how far the '
                             'reason bears on it. The Score is the largest of those, not their sum: one need that matters makes a reason '
                             'important, and five it barely touches do not.',
-                       formula='Score = the largest Validity × Bears among the needs listed'),
+                       formula='Score = the largest Validity × Linkage among the needs listed'),
 }
 
 # Every kind of claim (claim_types.KINDS) and every kind of page that argues a factor of a reason, with the rule that

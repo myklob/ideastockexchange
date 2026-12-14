@@ -16,7 +16,7 @@ prediction          = sign x (2 x Truth - 1) x Link x Imp x Uniq
 page truth (argued) = (POS + k x 0.5) / (POS + NEG + k)
 page truth          = min(argued, weakest load-bearing component with a page)
 belief score        = POS - NEG
-importance page     = max over listed interests of Validity x Bears
+importance page     = max over listed interests of Validity x Linkage
 ```
 
 The five constants are `K = 1`, `UNARG = 0.5`, `DEFLINK = 1`, `DEFIMP = 0.5` and `DEFUNIQ = 1` (`src/lib/ise-pages/types.ts:117-123`), the same five the published site uses. The load-bearing cap is `score.ts:243-251`. `questions.ts` writes each linkage and importance page's question from the two pages it joins, so nobody types it ("If it were true that: ..., it would matter to the interest: ...", line 54), and `scorecard.ts` builds a belief's scorecard.

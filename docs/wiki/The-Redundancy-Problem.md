@@ -153,7 +153,7 @@ In practice, most of this work will be done by AI. The machinery to have humans 
 **Status on the site: runs, and it is the whole mechanism.** The site turns the owner's priority around. Layer 3 is not an override on top of a computed number; it is the only thing that sets the factor, and the computer's job is to tell people where to look. There are two page kinds for it:
 
 - A **uniqueness page** argues whether one row on a page makes a point another row on the same page has not. Its truth score is that row's `Uniq`.
-- An **equivalence page** argues whether two beliefs are the same claim. Its truth score is the `Equiv` printed in Similar Beliefs; near 1 means "a merge candidate, not a new page". It never multiplies a row (see [[Equivalency Score:]]).
+- An **equivalence page** argues whether two beliefs are the same claim. Its truth score is the Equivalence shown in Similar Beliefs; near 1 means "a merge candidate, not a new page". It never multiplies a row (see [[Equivalency Score:]]).
 
 Both score by the same rule as every page, `(POS + w x p0) / (POS + NEG + w)`. An unargued equivalence page reads 0.50; an unargued uniqueness page starts at `DEFUNIQ = 1` instead (`FACTOR_START = {'linkage': 1.0, 'uniqueness': 1.0}`, `tools/static-site/evidence.py:106`), so opening one to question a row changes nothing until somebody argues there. The corpus has 2 uniqueness pages and 3 equivalence pages out of 7,123 pages (the build of 28 November 2026; [grouping.html#repeats](https://myklob.github.io/ideastockexchange/beliefs/grouping.html#repeats) and [#wordings](https://myklob.github.io/ideastockexchange/beliefs/grouping.html#wordings) list them).
 

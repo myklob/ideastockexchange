@@ -76,7 +76,7 @@ def importance(c, pid):
 SCORED = (('args', 'agree', 'reason to agree'), ('args', 'disagree', 'reason to disagree'),
           ('evid', 'for', 'finding for'), ('evid', 'against', 'finding against'),
           ('pred_true', None, 'prediction if true'), ('pred_false', None, 'prediction if false'),
-          ('iargs', 'agree', 'reason it mattered'), ('iargs', 'disagree', 'reason it did not'))
+          ('iargs', 'agree', 'reason it was influential'), ('iargs', 'disagree', 'reason it was not'))
 
 
 def supports_index(c):

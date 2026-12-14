@@ -705,7 +705,7 @@ class TestTheMethodPageDescribesThisBuild(unittest.TestCase):
     def test_every_number_a_page_prints_is_defined_here(self):
         """EVS, the four kind-of-dispute numbers and their 0.1 margin, the cost-benefit arithmetic, and the
         structural checks were printed on pages and defined nowhere."""
-        for phrase in ('ESIW × Link × ERQ × ERP/100', 'read by no score', 'Evidence two-sidedness', 'Linkage leaning against relevance',
+        for phrase in ('ESIW × Linkage × ERQ × ERP/100', 'read by no score', 'Evidence two-sidedness', 'Linkage leaning against relevance',
                        'Value-ranking gap', 'Ease of resolution', 'at least 0.1', 'the typed estimate × Likelihood',
                        'every benefit at its low end', 'competing', 'Fallacy detection is not done'):
             self.assertIn(phrase, self.text, f'the method page does not define {phrase!r}')
@@ -1797,8 +1797,8 @@ class TestTheBestWorksAreBestByAYardstick(unittest.TestCase):
                 self.assertIn(f'href="{self.c.href(u)}"', h)
                 t = self.c.truth(u)
                 self.assertAlmostEqual(RS.carried_truth(self.c, u, side), (2 * t - 1) if side == 'supports' else (1 - 2 * t), places=6)
-            self.assertIn(f'<tr><td class="t">Accuracy of what it backs</td><td class="sc">{RS.sf(acc)}</td>', h)
-            self.assertIn(f'Accuracy of what it backs: {RS.sf(acc)}', h)
+            self.assertIn(f'<tr><td class="t">Media truth score</td><td class="sc">{RS.sf(acc)}</td>', h)
+            self.assertIn(f'Media truth score: {RS.sf(acc)}', h)
             checked += 1
         self.assertGreater(checked, 0)
 
@@ -3104,9 +3104,11 @@ class TestPeopleCanTakePart(unittest.TestCase):
 
     def test_every_argument_row_takes_a_vote_on_whether_it_bears_here_and_one_with_an_importance_page_on_whether_it_matters(self):
         """A reader can vote on an argument as an argument, not only on whether its claim is true. Every row that
-        is a page takes yes or no to whether it bears on this page, as a vote on the claim with `on` set to this
+        is a page takes strong or weak on its linkage to this page, as a vote on the claim with `on` set to this
         page, whether or not anybody has written a linkage page for it yet; a row with an importance page also
-        takes yes or no to whether it matters here, which is a vote on that page."""
+        takes high or low on its importance, which is a vote on that page. Each pair is led by the name of the
+        score it is a vote about (Truth, Linkage, Importance), the word the row's own line uses, and never by a
+        phrase of its own such as "Matters here" (the owner, December 2026, on "Linkage here")."""
         from ise_tables import is_page
         rows = imps = 0
         for pid in self.claims:
@@ -3120,7 +3122,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
                 rows += 1
                 if is_page(d.get('imp')):
                     ik = self.c.key[d['imp']]
-                    self.assertIn(f'page={ik}&amp;vote=agree" rel="nofollow"><span class="sr">yes</span>', h, f'{here}: no vote on whether {k} matters here')
+                    self.assertIn(f'page={ik}&amp;vote=agree" rel="nofollow"><span class="sr">high</span>', h, f'{here}: no vote on the importance of {k}')
                     imps += 1
             if rows > before:
                 self.assertIn('<span class="vl">Linkage:</span>', h)
@@ -3792,8 +3794,9 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
         """These rows lost their number columns to fit half a page, so each figure is now one item on a line, where
         one can drop out without leaving a hole that anybody would notice. Every line must carry its figures in
         order, and the figure it ends with must come out of the others: Expected value = Estimate x Likelihood,
-        Weighs = Validity x Drives, and Weighs = Quality x Bears x Influence x Importance, the way a reason weighs on a
-        page whose Score counts every reason. None of them is called Score: the heading's is the page's one. Each figure is
+        Interest score = Validity x Drives, and Total score = Quality x Linkage x Influence x Importance, the way a reason
+        weighs on a page whose Score counts every reason. None of them is called Score alone: the heading's is the page's
+        one, and none is called by a word of its own (Weighs, Bears) where the number already has a name. Each figure is
         rounded where it prints, so the check allows for that at both ends."""
         from itertools import product
         def half(v): return 0.5 if abs(v) >= 100 else 0.005       # how far money() or f2() can round
@@ -3803,10 +3806,10 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
         LINES = {
             'Cost-Benefit Analysis': ((['Estimate', 'Range', 'Likelihood', 'Expected value'], ['Estimate', 'Likelihood', 'Expected value']),
                                                         lambda v: (lambda m, t: m * t, (v['Estimate'], v['Likelihood']), v['Expected value'])),
-            'Interests, Not Positions': ((['Validity', 'Drives', 'Weighs'],),
-                                         lambda v: (lambda a, b: a * b, (v['Validity'], v['Drives']), v['Weighs'])),
-            'Media Resources': ((['Type', 'Bears', 'Quality', 'Influence', 'Importance', 'Weighs'], ['Bears', 'Quality', 'Influence', 'Importance', 'Weighs']),
-                                lambda v: (lambda q, b, i, m: q * b * i * m, (v['Quality'], v['Bears'], v['Influence'], v['Importance']), v['Weighs'])),
+            'Interests, Not Positions': ((['Validity', 'Drives', 'Interest score'],),
+                                         lambda v: (lambda a, b: a * b, (v['Validity'], v['Drives']), v['Interest score'])),
+            'Media Resources': ((['Type', 'Linkage', 'Quality', 'Influence', 'Importance', 'Total score'], ['Linkage', 'Quality', 'Influence', 'Importance', 'Total score']),
+                                lambda v: (lambda q, b, i, m: q * b * i * m, (v['Quality'], v['Linkage'], v['Influence'], v['Importance']), v['Total score'])),
         }
         rows, worked = {sec: 0 for sec in LINES}, {sec: 0 for sec in LINES}
         for pid, h in self.html.items():
@@ -4001,11 +4004,11 @@ class TestTheWorksRankAndTheirLinesAddUp(unittest.TestCase):
         for side in self.pair:
             for cell in re.findall(r'<td class="t">(.*?)</td>', side, re.S):
                 words, v = TestTheBeliefPageReadsInPlainOrder._figures(cell)
-                self.assertEqual(words, ['Type', 'Bears', 'Quality', 'Influence', 'Importance', 'Weighs'])
-                ends = [(x - 0.005, x + 0.005) for x in (v['Quality'], v['Bears'], v['Influence'], v['Importance'])]
+                self.assertEqual(words, ['Type', 'Linkage', 'Quality', 'Influence', 'Importance', 'Total score'])
+                ends = [(x - 0.005, x + 0.005) for x in (v['Quality'], v['Linkage'], v['Influence'], v['Importance'])]
                 reach = [q * b * i * m for q, b, i, m in product(*ends)]
-                self.assertNotEqual(v['Weighs'], 0, 'a work that weighs 0 multiplies out to anything, so this check cannot fail')
-                self.assertTrue(min(reach) - 0.005 <= v['Weighs'] <= max(reach) + 0.005, f'{v} does not multiply out to {v["Weighs"]}')
+                self.assertNotEqual(v['Total score'], 0, 'a work that weighs 0 multiplies out to anything, so this check cannot fail')
+                self.assertTrue(min(reach) - 0.005 <= v['Total score'] <= max(reach) + 0.005, f'{v} does not multiply out to {v["Total score"]}')
                 rows += 1
         self.assertEqual(rows, 3)
 
@@ -4483,7 +4486,7 @@ class TestAnEquivalencePageShowsWhatTheTemplateAsks(unittest.TestCase):
     """The Belief Equivalency template's parts the site can print without a new rule: the wording measure and its
     reversal flags, the wording that stands in, where the two sit among the other pages, the unfilled assumptions
     named rather than dropped, the pattern note, the pair and verdict in the JSON; and on a belief page, Similar
-    Beliefs ranked by Equiv with no constant printed where no equivalence page exists."""
+    Beliefs ranked by Equivalence with no constant printed where no equivalence page exists."""
 
     @classmethod
     def setUpClass(cls):
