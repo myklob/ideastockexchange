@@ -300,7 +300,7 @@ For an evidence-based-policy page this is the right property to have. It means y
 
 #### Importance
 
-**Built, unmentioned in 2025.** `Imp` is the truth of the row's importance page or `DEFIMP = 0.5`. An importance page reads differently from every other page: "max over listed interests of Validity x Bears," where Bears is the truth of a bearing page or `DEFLINK`. So a reason matters as much as the most valid interest it serves. See [[Likely Interests of Those Who Agree and Disagree]].
+**Built, unmentioned in 2025.** `Imp` is the truth of the row's importance page or `DEFIMP = 0.5`. An importance page reads differently from every other page: "max over listed interests of Validity x Linkage," where Linkage is the truth of a bearing page or `DEFLINK`. So a reason matters as much as the most valid interest it serves. See [[Likely Interests of Those Who Agree and Disagree]].
 
 #### Uniqueness: avoiding double-counting similar arguments
 
@@ -316,7 +316,7 @@ The app runs it. [`propagate-belief-scores.ts`](https://github.com/myklob/ideast
 
 The owner's direction (October 2026) is that belief strength should start from the quantity of truly independent reasons on each side, weighted by validity, counting from the moment they are posted. [`tally.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/tally.py) does that and prints it on every belief page as "Counting every reason until it is argued down," read by no other number:
 
-| Under the tally rule | Weighs |
+| Under the tally rule | Total score |
 |---|---|
 | A reason or a prediction | Truth x Linkage x Importance x Uniqueness |
 | A finding | the same x (1 + ESIW x ERQ x ERP/100), its evidence strength, **uncapped** |
