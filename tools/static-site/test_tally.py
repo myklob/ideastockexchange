@@ -127,7 +127,10 @@ class TestTheComparisonPage(unittest.TestCase):
         rows = RS.rule_gaps(c)
         self.assertEqual([c.key[r[0]] for r in rows], ['b', 'c'])
         self.assertGreater(rows[0][3], rows[1][3])
-        h = RS.render_compare(c, 'x')
+        files = RS.render_compare(c, 'x')
+        self.assertEqual(list(files), ['compare.html'], 'two beliefs do not fill a file of the list')
+        h = files['compare.html']
+        self.assertGreater(h.find(c.href(c.tabs['b'])), 0)
         self.assertLess(h.find(c.href(c.tabs['b'])), h.find(c.href(c.tabs['c'])))
 
 
