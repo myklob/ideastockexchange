@@ -9,6 +9,7 @@ The site builds once for the whole class; on this corpus that is about a second.
 """
 import html as htmlmod
 import atexit, json, math, os, re, shutil, sys, tempfile, unittest
+from collections import Counter
 
 
 def f2(v): return f'{v:.2f}'
@@ -4690,19 +4691,26 @@ class TestAClaimPageAsksWhetherItIsTrue(unittest.TestCase):
             self.assertIn(must, kinds, f'the respond page cannot post {must}')
 
     def test_the_uses_of_a_claim_carry_a_respond_link(self):
-        """Where This Page Is Used names every page a claim is listed on; listed as a reason there, it is asked three
-        more things about that listing alone, and the link that asks them sits on its row."""
-        checked = 0
+        """Where This Page Is Used names every page a claim is listed on; listed as a reason, a finding, a prediction
+        or a work there, it is asked three more things about that listing alone, and the link that asks them sits on
+        its row and calls it what that table holds."""
+        import render_site as RS
+        noun = {RS.AS_ITEM[sec]: n for sec, n in RS.RESPOND_NOUN.items()}
+        checked = Counter()
         for pid, h in self.html.items():
             if isinstance(pid, str) or self.c.kind(pid) != 'claim': continue
             i = h.find('<span>Where This Page Is Used</span>')
             if i < 0: continue
             block = h[i:h.find('</section>', i)]
-            if 'a reason' not in block: continue
-            self.assertRegex(block, r'respond\.html\?page=[^"&]+&amp;row=' + re.escape(self.c.key[pid]) + r'&amp;as=argument',
-                             f'{self.c.key[pid]} is used as a reason and its uses carry no Respond link')
-            checked += 1
-        self.assertGreater(checked, 100, 'hardly any claim used as a reason was read')
+            for row in re.findall(r'<tr>(.*?)</tr>', block, re.S):
+                cells = re.findall(r'<td\b[^>]*>(.*?)</td>', row, re.S)
+                if len(cells) != 5 or cells[2] not in noun: continue
+                self.assertRegex(cells[4], r'respond\.html\?page=[^"&]+&amp;row=' + re.escape(self.c.key[pid]) + r'&amp;as=' + noun[cells[2]] + '"',
+                                 f'{self.c.key[pid]} is used as {cells[2]} and that use carries no Respond link for one')
+                self.assertIn(f'>Respond to this {noun[cells[2]]}</a>', cells[4])
+                checked[cells[2]] += 1
+        self.assertGreater(checked['a reason'], 100, 'hardly any claim used as a reason was read')
+        self.assertGreater(checked['a finding'], 100, 'hardly any claim used as a finding was read')
 
 
 if __name__ == '__main__':
