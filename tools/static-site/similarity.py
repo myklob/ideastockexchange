@@ -278,6 +278,7 @@ class Similarity:
         self._uniq = None
         self._byparent = None
         self._scored = None
+        self._findings = None
         self._unreached = None
         self.paircap = PAIRCAP
 
@@ -341,6 +342,7 @@ class Similarity:
                     shared[k] = shared.get(k, 0.0) + wt
         out = []
         for (a, b), sh in shared.items():
+            if self.finding_on(a, b): continue
             union = mass[a] + mass[b] - sh
             wj = (sh / union) if union > 0 else 0.0
             if wj < JMIN: continue
@@ -358,6 +360,15 @@ class Similarity:
         self._unreached = unreached - {p for pair in shared for p in pair}
         self._candidates, self._scored = len(shared), full
         return out
+
+    def finding_on(self, a, b):
+        """Whether one of the two is filed as a finding on the other's page. A claim restates the fact it rests on
+        (a checked reason and the fact pulled out of it read nearly alike), and the two are never weighed side by
+        side in one score, so the pair pads nothing and is not flagged."""
+        if self._findings is None:
+            self._findings = {frozenset((e['page_id'], e['claim_id'])) for e in getattr(self.c, 'norm_edges', ())
+                              if e.get('section') == 'evidence' and e.get('claim_id') and e.get('page_id')}
+        return frozenset((a, b)) in self._findings
 
     def equivalence(self, a, b):
         """The equivalence page connecting these two, if anyone has opened one."""

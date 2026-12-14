@@ -69,6 +69,22 @@ def truth_parts(pro, con, seen_for, seen_against, basis, k, rule=None):
         return _part(pro, con, 0.5, 0.0) + _part(seen_for, seen_against, basis['p0'], basis['weight'])
     return _part(pro, con, basis['p0'], basis['weight']) + _part(seen_for, seen_against, 0.5, 0.0)
 
+def held_weight(weakest, verification, pro, con, p0, w):
+    """The weight logical validity counts with while a load-bearing component holds it at `weakest`.
+
+    The hold brings the argument down to its weakest premise by changing only the side that cannot then be
+    rewarded for it. Below verification it trims the support to what the premise allows and keeps the doubt:
+    the weight is what pro' + CON + w comes to when (pro' + w x p0) / (pro' + CON + w) = weakest, which does not
+    depend on PRO at all, so more support for a held argument can never drag the score toward the cap. Above
+    verification it keeps the support and adds the doubt the premise implies: (PRO + w x p0) / weakest, which
+    does not depend on CON, so more opposition can never pull the score up toward the cap. At the edge of the
+    hold (argued = weakest) both equal POS + NEG + w, so the score is continuous, and with either weight the
+    truth is the share with one side adjusted toward the premise, so a hold never raises a score.
+    p0 and w are the argued part's own starting point (truth_parts): the page's when it names no source, and
+    nothing (0.5, 0) when its start sits in verification."""
+    if weakest <= verification: return (con + w * (1.0 - p0)) / (1.0 - weakest)
+    return (pro + w * p0) / weakest
+
 def combine(validity, w_validity, verification, w_verification):
     """The truth score: the weighted average of its two parts, so it can never sit above or below both."""
     if w_validity + w_verification <= 0: return (validity + verification) / 2
@@ -322,12 +338,13 @@ class Model:
         lb = [self.truth(e['claim_id'], _seen) for e in self.rows(pid, 'component') if is_page(e.get('claim_id')) and str(e.get('attrs', {}).get('lb', '')).upper() == 'Y'
               and self.caps(e['claim_id'], _seen)]
         # A load-bearing premise holds the argument down, not the tests: an argument is no sounder than a premise
-        # it needs. A held argument that reads below the tests counts with at least the starting weight k, or a
-        # page with one weak reason could shrug off a premise it cannot stand without. Above the tests the extra
-        # weight would raise the score, and a hold only ever lowers one.
+        # it needs. Its weight then comes from held_weight, which never grows with the side it would reward, so
+        # more support for a reason can never lower the page and more opposition can never raise it.
         held = bool(lb) and min(lb) < argued
         validity = min(lb) if held else argued
-        if held and validity < verification and PART_WEIGHTING == 'standing': wa = max(wa, C['K'])
+        if held and PART_WEIGHTING == 'standing':
+            p0a, wa0 = (0.5, 0.0) if b.get('grounded') else (b['p0'], b['weight'])
+            wa = held_weight(validity, verification, pro, con, p0a, wa0)
         truth = combine(validity, wa, verification, wv) if held else raw
         out.update(pro=pro, con=con, supp=supp, weak=weak, pred=math.fsum(preds) if preds else 0, belief=pos - neg, truth=truth, raw=raw, pos=pos, neg=neg,
                    validity=validity, validity_argued=argued, verification=verification, w_validity=wa, w_verification=wv)
