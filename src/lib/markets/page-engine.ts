@@ -435,6 +435,18 @@ function truthParts(
     : [...part(pro, con, b.p0, b.weight), ...part(seenFor, seenAgainst, 0.5, 0.0)]
 }
 
+/**
+ * The weight logical validity counts with while a load-bearing component holds it at `weakest`. The hold brings
+ * the argument down to its weakest premise by changing only the side that cannot then be rewarded for it: below
+ * verification it trims the support and keeps the doubt, so the weight does not depend on PRO; above verification
+ * it keeps the support and adds doubt, so the weight does not depend on CON. More support for a reason can never
+ * lower the page, and at the edge of the hold both weights equal POS + NEG + w. This is score_reference.held_weight.
+ */
+function heldWeight(weakest: number, verification: number, pro: number, con: number, p0: number, w: number): number {
+  if (weakest <= verification) return (con + w * (1.0 - p0)) / (1.0 - weakest)
+  return (pro + w * p0) / weakest
+}
+
 function combine(validity: number, wValidity: number, verification: number, wVerification: number): number {
   if (wValidity + wVerification <= 0) return (validity + verification) / 2
   return (wValidity * validity + wVerification * verification) / (wValidity + wVerification)
@@ -611,13 +623,16 @@ export class PageModel {
       .filter(e => isPage(e.claim_id) && isLoadBearing(e) && this.caps(e.claim_id as number, below))
       .map(e => this.truth(e.claim_id as number, below))
     const [seenFor, seenAgainst] = this.split([...evid, ...preds])
-    const [argued, wArgued, verification, wVerification] = truthParts(pro, con, seenFor, seenAgainst, this.basis(pid))
+    const b = this.basis(pid)
+    const [argued, wArgued, verification, wVerification] = truthParts(pro, con, seenFor, seenAgainst, b)
     // A load-bearing premise holds the argument down, not the tests, so truth stays between its two parts.
     const weakest = lb.length ? lb.reduce((a, b) => pyMin(a, b)) : null
     const held = weakest !== null && weakest < argued
     const validity = held ? (weakest as number) : argued
-    // the extra weight applies only where it lowers the score: a hold never raises one
-    const wValidity = held && validity < verification ? pyMax(wArgued, C.K) : wArgued
+    // the held weight never grows with the side it would reward, so a hold only ever lowers a score
+    const wValidity = held
+      ? heldWeight(validity, verification, pro, con, b.grounded ? 0.5 : b.p0, b.grounded ? 0.0 : b.weight)
+      : wArgued
     const truth = held ? combine(validity, wValidity, verification, wVerification) : raw
     Object.assign(out, {
       pro, con, supp, weak, pred: preds.length ? fsum(preds) : 0, belief: pos - neg, truth, raw, pos, neg,
