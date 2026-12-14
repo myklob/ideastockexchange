@@ -60,6 +60,8 @@ def fresh():
 # whether a ban works, so each of those tests takes it away again in its own copy of the tables.
 # test_a_factor_page_is_opened_as_the_stored_ones_were checks that the stored page is the one the filer would open.
 PROPERTY = 'argu-members-keep-property-barring-members'
+# opened empty, with one sentence, when the reason it belongs to was split into atomic claims; BARE's last heading asks for it
+VOICE = 'argu-workers-bear-costs-large-companies'
 
 
 def without(t, key):
@@ -459,7 +461,7 @@ class TestOpeningAFactorPage(unittest.TestCase):
         d = tempfile.mkdtemp(prefix='outline-file-')
         try:
             for name in ('pages.csv', 'edges.csv', 'topics.csv'): shutil.copy(os.path.join(K.CONTENT, name), d)
-            without(K.Tables(d), PROPERTY).write()
+            without(without(K.Tables(d), PROPERTY), VOICE).write()
             def numbers():
                 c = render_site.Corpus(d, 'outline-file')
                 return {k: (c.model.evaluate(t)['truth'], c.model.evaluate(t)['belief'], c.conf.of(t), c.rank.of(t), c.sens.of(t)['n'])
@@ -481,7 +483,7 @@ class TestOpeningAFactorPage(unittest.TestCase):
             out.append(line)
             if line.rstrip().endswith(':') and line.startswith('    ') and 'Own page' not in line:
                 out.append(f'      + A reason under the heading, number {i} zq.')
-        _, f, _ = file('\n'.join(out), without(fresh(), PROPERTY), mode='strict')
+        _, f, _ = file('\n'.join(out), without(without(fresh(), PROPERTY), VOICE), mode='strict')
         self.assertEqual(f.stops, [])
         kinds = sorted(p['kind'] for p in f.pages if p['kind'] not in ('claim', 'belief'))
         self.assertEqual(kinds, ['driver', 'equivalence', 'importance', 'importance', 'linkage', 'linkage', 'linkage', 'linkage', 'linkage',

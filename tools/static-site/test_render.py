@@ -2117,7 +2117,7 @@ class TestNoTableIsWiderThanWhatHoldsIt(unittest.TestCase):
             if sec not in self.PAIRS or side not in ('agree', 'disagree') or not RS.is_page(e.get('claim_id')): continue
             if self.c.kind(pid) not in ('belief', 'claim'): continue
             start, for_head, against_head = self.PAIRS[sec]
-            if sec == 'argument': start = f'<span>{RS.REASONS_TITLE[self.c.kind(pid) == "claim"]}</span>'
+            if sec == 'argument': start = re.escape(f'<span>{RS.REASONS_TITLE[self.c.kind(pid) == "claim"]}</span>')
             where = f'{self.c.key[pid]} ({sec})'
             pair = self._pair(self.html[pid], start)
             self.assertIsNotNone(pair, f'{where} files rows on a side but prints no two-sided pair for them')
@@ -3720,7 +3720,9 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
                         if 'class="empty"' in cell or 'counted there' in cell: continue
                         sums[side] += self._facts(re.search(r'<div class="fx">(.*?)</div>', cell, re.S).group(1))[RS.TOTAL]; n[side] += 1
             for side in (0, 1):
-                self.assertAlmostEqual(sums[side], float(said.group(side + 1)), delta=0.005 * (n[side] + 1),
+                # the bound is reached when every weight rounds up and the total rounds down (three reasons of 0.375
+                # print 0.38 each under a total of 1.12), so a float's last digit must not be what fails it
+                self.assertAlmostEqual(sums[side], float(said.group(side + 1)), delta=0.005 * (n[side] + 1) + 1e-9,
                                        msg=f'{self.c.key[pid]}: the weights printed on the {("agree", "disagree")[side]} side add up to {sums[side]:.2f}, not {said.group(side + 1)}')
                 sides += n[side] > 0
             checked += 1
