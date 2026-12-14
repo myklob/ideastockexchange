@@ -355,7 +355,10 @@ where a reason was reworded to exactly that fact the reason holds the tier itsel
 says the same words, and where a split-off part said what a sourced finding on that page already said, the finding stands alone.
 Splitting barely moves a truth score, because nothing split off is argued yet: the first 259 rewrites moved eight
 beliefs' truth, none by more than 0.004, all through confidence (a reason with more filed on its own page counts a little
-more). A Score moves by what each new reason weighs (32 of 246 beliefs, 0.75 at most). An argument already on a reason's
+more). A Score moves by what each new reason weighs (32 of 246 beliefs, 0.75 at most). The one exception is a reason
+reworded to exactly a fact the fact-check had already checked: 16 of them hold their source's strength themselves, and seven
+beliefs' truth moved by 0.005 or more through those alone (fish feeling pain 0.51 to 0.60, Texas connecting its grid across
+0.50 to 0.55), because a reason that states only a checked fact counts at its source's strength. An argument already on a reason's
 own page may answer a half that became a separate reason; refile it under the claim it answers, by hand. There is no verdict module any more: a
 page prints its numbers and does not tell the reader what to conclude from them. The site is one idea per
 page: `index.html` is a way in (flowing columns of cards: search, the ranked lists, topics once more than one is filed; the cards come first, and what the site is takes two sentences at the foot with a More link to `about.html`), `lists.html`
