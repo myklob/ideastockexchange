@@ -3891,7 +3891,10 @@ class TestEveryPageIsAReasonOutline(unittest.TestCase):
             for part in written.split(' / '):
                 head = re.sub(r' \(with \+ or -\)$', '', part).split(' [')[0].split(' <')[0].rstrip(':').strip()
                 self.assertTrue(N.fold(head) in N.LABELS, f'{written!r}: {head!r} is not a label')
-        for name in ('Relevance', 'Importance', 'Uniqueness vs'): self.assertIn(N.fold(name), N.HEADS)
+        for name in ('Linkage', 'Relevance', 'Importance', 'Uniqueness vs'): self.assertIn(N.fold(name), N.HEADS)
+        taught = [row[0] for row in RS.OUTLINE_MARKS if row[0].endswith(':')]
+        self.assertIn('Linkage:', taught, 'the page does not teach the heading by the name of its score')
+        self.assertNotIn('Relevance:', taught, 'the page teaches the older word for the Linkage heading as its name')
         for name, _, example in RS.OUTLINE_DETAILS:
             self.assertIn(N.fold(name), N.FIELDS, f'{name} is not a detail'); self.assertTrue(example.startswith(name + ': '), name)
         for name in RS.OUTLINE_MAINTAINER: self.assertEqual(N.FIELDS[N.fold(name)].use, 'request', f'{name} is not a maintainer cell')
@@ -3920,7 +3923,7 @@ class TestEveryPageIsAReasonOutline(unittest.TestCase):
         self.assertNotIn('straight into', RS.OUTLINE_PARAGRAPH)
         self.assertIn('outline form on GitHub', RS.OUTLINE_PARAGRAPH); self.assertIn('pull request', RS.OUTLINE_PARAGRAPH)
         self.assertNotIn('so a slip of the keyboard never makes a new page', self.page)
-        self.assertIn('Linkage page', self.page)
+        self.assertIn('linkage page', self.page); self.assertNotIn('relevance page', self.page)
 
     def test_the_data_carries_every_name_a_program_needs(self):
         import outline_names as N, vocab as V
@@ -3928,7 +3931,8 @@ class TestEveryPageIsAReasonOutline(unittest.TestCase):
         self.assertEqual(d['version'], N.VERSION)
         self.assertEqual(sorted(N.fold(x['name']) for x in d['labels']), sorted(N.LABELS))
         self.assertEqual(sorted(N.fold(x['name']) for x in d['fields']), sorted(N.FIELDS))
-        self.assertEqual(sorted(N.fold(x['name']) for x in d['headings']), sorted(N.HEADS))
+        self.assertEqual(sorted(N.fold(w) for x in d['headings'] for w in [x['name']] + x['also']), sorted(N.HEADS))
+        self.assertEqual({x['name']: x['also'] for x in d['headings'] if x['also']}, {'Linkage': ['Relevance'], 'Equivalence': ['Sameness']})
         self.assertEqual(sorted(N.fold(x['name']) for x in d['sign_words']), sorted(N.SIGNWORDS))
         for x in d['labels']:
             for i in x['ids']: self.assertIn(i, V.BY_ID, x['name'])

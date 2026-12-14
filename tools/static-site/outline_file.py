@@ -100,7 +100,7 @@ Decisions, where the spec left a choice or where it and the code or the stored d
   and W4) as the Latin letters, with a notice, so a copy in look-alike letters is the claim it copies. The words a
   new page keeps are the words as typed.
 - Opening a page moves numbers the spec's 'opening one moves no number' leaves out: reasonrank.py shares a row's
-  weight among the pages it reads, so an empty relevance page halves its claim's ReasonRank; the sensitivity sweep
+  weight among the pages it reads, so an empty linkage page halves its claim's ReasonRank; the sensitivity sweep
   counts it as one more input; and confidence.py counts a row given a page of its own as a level of depth and a claim
   beneath its page. Truth and belief do not move. A heading with nothing filed on its page therefore opens nothing and
   gives a row with no page nothing (N-EMPTY); a line filed under it opens the page, and the numbers move with that
@@ -137,7 +137,7 @@ Decisions, where the spec left a choice or where it and the code or the stored d
   E-UNKNOWN-KEY. A Uniqueness label directly under a uniqueness page header must name that page's other row.
 - Loops: the filer looks for a path from each new row back to the page it sits on, rather than rerunning a check
   over every row for every post. A step is a claim in the sections integrity.cycles_in_tables reads, or a factor page
-  the scorer reads for the row (a relevance, importance or uniqueness page, and an At stake row's relevance page,
+  the scorer reads for the row (a linkage, importance or uniqueness page, and an At stake row's linkage page,
   READS), since score_reference refuses a loop through either and integrity's check follows only claims. Every new row
   that closes a loop is a stop of its own, and loops already in the tables are not this post's.
 - DEPTH WITHOUT LIMIT holds for the tables as well as the language: the scorer scores a chain of pages of any length,
@@ -253,7 +253,7 @@ _BRACKETED = re.compile(r'@?\[+([^\[\]]*)\]+:?$')
 _BRACKETED_LEAD = re.compile(r'@?\[+([^\[\]\s]+)\]+:|@?\[+([^\[\]\s]*-[^\[\]\s]*)\]+(?:\s|$)')
 _GREEK_CYRILLIC = re.compile('[Ͱ-ϿЀ-ԯ]')
 # a row's factor cell, named as the messages name its page
-CELL_NAME = {'link': 'relevance', 'bearing': 'relevance', 'imp': 'importance', 'uniq': 'uniqueness', 'equiv': 'sameness',
+CELL_NAME = {'link': 'linkage', 'bearing': 'linkage', 'imp': 'importance', 'uniq': 'uniqueness', 'equiv': 'equivalence',
              'drives': 'driver'}
 LOOP_SECTIONS = ('argument', 'evidence', 'prediction', 'component', 'interest_listing')
 # the cells of a row that its page's score reads (score_reference._contrib and evaluate), so the pages it rests on: a
@@ -841,7 +841,7 @@ class _Filer:
         if k is None: return None
         if moved:
             self.notice(n, 'N-MOVED', f'Line {n.line_no}: {name}: says the row does not bear on its page, so it was filed on the row\'s '
-                                      f'relevance page [{k}].')
+                                      f'linkage page [{k}].')
         return k, fk
 
     def row_page(self, row, n):
@@ -920,7 +920,7 @@ class _Filer:
         e = self.t.edges[row.idx]
         key, page = self.open(cell, e, other)
         self.edit(row.idx)[cell] = key
-        self.add_page(page, n, note=f'opened [{key}], the {what} page of this row' + (' (its Linkage page)' if cell in ('link', 'bearing') else ''))
+        self.add_page(page, n, note=f'opened [{key}], the {what} page of this row')
         return key
 
     def open(self, cell, e, other):

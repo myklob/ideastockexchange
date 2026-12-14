@@ -280,14 +280,14 @@ ERRORS = [
      'Line 1: Page: needs the address or the [key] of a page on the site. For a new belief, write Belief: instead.'),
     ('  Belief: Rural post offices should stay open.', 1, 'E-HEADER-DEPTH', 'Line 1: Belief: and Page: start a block, so they go at the left edge.'),
     ('  + [members-regularly-trade-industries]\n    Relevance:\n      Matters less: Most trades are small.', 3, 'E-WRONG-HEAD',
-     'Line 3: Matters less: argues importance, and it is under Relevance:. Put it under Importance:, or directly under the row.'),
+     'Line 3: Matters less: argues importance, and it is under Linkage:. Put it under Importance:, or directly under the row.'),
     ("  + [members-regularly-trade-industries]\n    Same claim: Both say officials trade in their committees' industries.", 2, 'E-WRONG-ROW',
      'Line 2: Same claim: argues whether a Stronger or Weaker version says the same thing as the page, and line 1 is a reason. To report that two pages are the same claim, write Duplicate of [key]: instead.'),
     ('  + [members-regularly-trade-industries]\n    Really at stake: Investors are hurt by trades on unreleased information.', 2, 'E-WRONG-ROW',
      'Line 2: Really at stake: is about an interest listed under Importance: (an At stake line). Put it under that At stake line.'),
     (f'Page: [{KEY}]\n  Vote: bears on it', 2, 'E-VOTE-PLACE',
      'Line 2: Vote: bears on it is a vote on whether a row bears on the page it sits on, so it goes under that row.'),
-    ('  + [holdings-ban-removes-conflict]\n    Sameness:', 2, 'E-WRONG-ROW', 'Line 2: Sameness: is for a Stronger version or Weaker version row, and line 1 is a reason.'),
+    ('  + [holdings-ban-removes-conflict]\n    Sameness:', 2, 'E-WRONG-ROW', 'Line 2: Equivalence: is for a Stronger version or Weaker version row, and line 1 is a reason.'),
     ('  + [holdings-ban-removes-conflict]\n    Driver:', 2, 'E-WRONG-ROW', 'Line 2: Driver: is for an Interest row: it argues whether that interest really drives the position.'),
     ('  Definition of Individual stock: A holding in a single company.\n    + Funds hold many companies.', 2, 'E-NO-PAGE-HERE',
      'Line 2 is under a definition, which has no page of its own, so nothing can be filed under it. Write Two senses of Individual stock: on the page instead, or argue the term on a page of its own.'),
@@ -635,6 +635,19 @@ class TestReadingALine(unittest.TestCase):
         self.assertEqual(codes(read(f'Page: [{KEY}]\n  + [k]\n    Vote: agree\n      + Under a vote.')), ['E-UNDER-VOTE'])
         self.assertEqual(codes(read(f'Page: [{KEY}]\n  + [k]\n    Relevance:\n      Vote: agree')), ['E-VOTE-PLACE'])
         self.assertEqual(codes(read(f'Page: [{KEY}]\n  Value: Fairness\n    Vote: agree')), ['E-VOTE-PLACE'])
+
+    def test_the_scores_own_names_read_as_the_older_words_do(self):
+        """A post written with Linkage: and Vote: weak linkage reads to the same lines as one written with Relevance:
+        and Vote: does not bear on it."""
+        old = f'Page: [{KEY}]\n  + [k]\n    Relevance:\n      - It is about another year zq.\n    Vote: does not bear on it\n  + [j]\n    Vote: bears on it\n'
+        new = old.replace('Relevance:', 'Linkage:').replace('does not bear on it', 'weak linkage').replace('bears on it', 'strong linkage')
+        self.assertNotEqual(old, new)
+        a, b = read(old), read(new)
+        self.assertEqual((a.stops, b.stops), ([], []))
+        seen = lambda p: [(n.shape, n.depth, n.head[0].name if n.shape == 'heading' else None, n.vote if n.shape == 'vote' else None) for n in p.nodes]
+        self.assertEqual(seen(a), seen(b))
+        self.assertEqual([x for x in seen(b) if x[2]], [('heading', 4, 'Linkage', None)])
+        self.assertEqual([x[3] for x in seen(b) if x[3]], [N.VOTES['weak linkage'], N.VOTES['strong linkage']])
 
     def test_unknown_prefixes(self):
         p, n = self.one('  + Scandal salience: a handful of vivid cases stands in for a rate.')
