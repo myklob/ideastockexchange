@@ -102,7 +102,7 @@ Why the popularity factors were refused, on the site's own stated reasoning (cod
 Each belief page has a **Media Resources** section with two tables, **Supporting** on the left and **Weakening** on the right (one above the other, Supporting first, in a window narrower than about 1,136 pixels), each work on its own row with one line under it giving its Type (when typed), Linkage, Quality, Influence and Importance, with its Total score at the end (code: `media_table` in `render_site.py`):
 
 ```
-Total score = (2 × Quality - 1) × Linkage × Influence × Importance
+Total score = Quality × Linkage × Influence × Importance
 ```
 
 | Factor | Where it comes from | Default when nobody has argued it |
@@ -116,10 +116,10 @@ The five constants are `K = 1`, `UNARG = 0.5`, `DEFLINK = 1`, `DEFIMP = 0.5` and
 
 Two rules make this row behave very differently from the 2025 product:
 
-1. **It is signed.** Quality enters as `2 × Quality - 1`, on a scale from -1 to +1, so a work nobody has argued (Quality 0.50) scores exactly 0. Listing a book proves nothing until someone argues it is any good. That is the same rule every argument row on the site follows (see [[Truth Score]]).
+1. **Its line is worked out the way a reason's is.** On a belief or claim page, whose Score counts every reason, Quality enters as it stands, so a work nobody has argued (Quality 0.50, Linkage 1, Influence 0.50, Importance 0.50) comes to 0.125, which the page shows as 0.12, the same for every such work, and arguing its quality, its influence or its linkage up or down is what tells works apart. On a page the row rule scores, the line is `(2 × Quality - 1) × Linkage × Influence × Importance` instead, and there a work nobody has argued reads exactly 0 (see [[Truth Score]]).
 2. **It is shown, not counted.** The section says so in print, "These works are shown, not counted," and its guide gives the reason: "the belief score is arguments, evidence and predictions only, because a book is a container for reasons rather than a reason" ([reading.html#media](https://myklob.github.io/ideastockexchange/beliefs/reading.html#media)). The 2025 BAQS note below anticipated this; the site made it the rule for every media number.
 
-**Worked example** (calculation from the engine on the tables at revision `3eb69f1`, 28 November 2026): the site files 361 works. 357 of them have Quality 0.50 and the other four 0.49, and every one has Influence 0.50, because almost nobody has yet filed a quality or influence reason on any work page. So all 375 media rows on belief pages score 0.00 or within a hair of it. On the congressional-trading belief, the Ziobrowski row reads (2 x 0.50 - 1) x 1 x 0.50 x 0.50 = 0. That row has a linkage page of its own ([`medi-ziobrowski-cheng-boyd-barring-members`](https://myklob.github.io/ideastockexchange/beliefs/p/medi-ziobrowski-cheng-boyd-barring-members.html)) which nobody has argued yet, and an empty linkage page starts at `DEFLINK`, so Linkage still reads 1.00: opening the page to question the row moved nothing (`FACTOR_START = {'linkage': 1.0, 'uniqueness': 1.0}`, `tools/static-site/evidence.py:106`). Only 3 of the 375 media rows have a linkage page; the other 372 read `DEFLINK = 1` directly. That is the honest state of the corpus: the works are filed, and the arguing about them has barely started.
+**Worked example** (calculation from the engine on the tables at revision `565797a`, 13 December 2026): the site files 361 works. 356 of them have Quality 0.50 and the other five 0.49, and every one has Influence 0.50, because almost nobody has yet filed a quality or influence reason on any work page. So 374 of the 375 media rows on belief and claim pages read 0.12, and the other reads 0.13. That one is on the congressional-trading belief: the Ziobrowski row reads 0.5005 x 1 x 0.50 x 0.50 = 0.1251, shown as 0.13, its Quality being a hair over 0.50. That row has a linkage page of its own ([`medi-ziobrowski-cheng-boyd-barring-members`](https://myklob.github.io/ideastockexchange/beliefs/p/medi-ziobrowski-cheng-boyd-barring-members.html)) which nobody has argued yet, and an empty linkage page starts at `DEFLINK`, so Linkage still reads 1.00: opening the page to question the row moved nothing (`FACTOR_START = {'linkage': 1.0, 'uniqueness': 1.0}`, `tools/static-site/evidence.py:106`). Only 3 of the 375 media rows have a linkage page; the other 372 read `DEFLINK = 1` directly. That is the honest state of the corpus: the works are filed, and the arguing about them has barely started.
 
 ### What the published site computes: Quality and Influence on a work's own page
 
@@ -283,7 +283,7 @@ BTS = (Logical Soundness Score + Verifiability Score) / 2
 
 | 2025 metric | Status | What replaced it |
 |---|---|---|
-| BAS | **Superseded.** | Two weighted *averages*, not sums: the site's Media truth score, Σ(carried truth × Linkage) / Σ(Linkage), and the app's Media Truth Score, Σ(signed truth × centrality) / Σ(centrality). Neither has a uniqueness or importance factor. The per-row product that does exist on the site, (2 × Quality - 1) × Linkage × Influence × Importance, is one row per work per belief and is shown, not counted. |
+| BAS | **Superseded.** | Two weighted *averages*, not sums: the site's Media truth score, Σ(carried truth × Linkage) / Σ(Linkage), and the app's Media Truth Score, Σ(signed truth × centrality) / Σ(centrality). Neither has a uniqueness or importance factor. The per-row product that does exist on the site, Quality × Linkage × Influence × Importance on a belief page, is one row per work per belief and is shown, not counted. |
 | BLS | **Superseded** by Linkage (site) and centrality (app). | The 2025 sample computed an unbounded sum of pro minus con. A site linkage page scores the bounded share (agree + w × p0) / (agree + disagree + w), between 0 and 1, and reads `DEFLINK = 1` when no page exists; the app's centrality is a stored number defaulting to 0.5. |
 | BTS | **Refused by design.** | Both engines refuse to argue a work's truth on the work's page. Site: "Is what it backs true? That is argued on the belief pages that cite it, and this page only reads their scores." App (`media-truth.ts`): "each claim is evaluated at its own belief page, across ALL sources that make it". The reason is the one-claim-one-page rule: if *Freakonomics* and a journal article both claim the same thing, that claim should have one truth score, not one per book that repeats it. The (validity + verification) / 2 shape survives only at the belief level, in the app's `calculateTruthScoreBreakdown` ("Truth Score = (Logical Validity + Verification) / 2"). The media template still names a "Media Logical Validity Score" and says it "has no route here yet"; nothing computes it. |
 | BUS | **Not implemented for works.** | Uniqueness pages exist as a kind on the site and multiply argument rows (default `DEFUNIQ = 1`), but no media row or media page carries one, and the app has no uniqueness field on media. Novelty of a work's claims is not measured. |
@@ -416,7 +416,7 @@ Media rows are part of the network ReasonRank walks (`media_for` and `media_agai
 
 ### What counts a work, and what does not
 
-The owner's count-every-reason rule ([`tally.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/tally.py), printed beside every belief's argued truth score) counts reasons, findings and predictions; it does not read media rows either. So no score on the site, argued or tallied, moves because a book was listed.
+The owner's count-every-reason rule ([`tally.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/tally.py), the Score every belief page leads with) counts reasons, findings and predictions; it does not read media rows either. So no score on the site, argued or tallied, moves because a book was listed.
 
 ## Where the site meets the owner's direction (October 2026)
 

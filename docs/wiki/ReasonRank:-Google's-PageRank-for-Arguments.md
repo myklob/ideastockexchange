@@ -54,7 +54,7 @@ The 2025 version of this page said ReasonRank modifies PageRank to do four thing
 | Promise | Status | What actually runs |
 |---|---|---|
 | Evaluate both **pro** and **con** arguments | **Running in both engines** | Static site: every row is signed, and a row lands on the side its sign puts it on, so a reason to agree that has been argued false counts *against* the belief ([`score_reference.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/score_reference.py), `_contrib` at lines 160 to 174 and `_split` at 191 to 196). Next.js: pro and con sub-arguments are summed separately and subtracted ([`scoring-engine.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/core/scoring/scoring-engine.ts), `scoreArgument`). The walk itself carries no sign: a con row transmits dependence exactly like a pro row, because a claim that could sink a belief matters as much as one that could float it. |
-| Weigh arguments by **quantity** and **quality** of their supporting or opposing reasons | **Quality: running. Quantity: the two engines disagree, on purpose, pending a comparison** | See "Does volume count?" below. The static site's argued rule makes an unargued reason worth exactly zero; the owner's count-every-reason rule is printed beside it; the Next.js engine counts every listed reason. |
+| Weigh arguments by **quantity** and **quality** of their supporting or opposing reasons | **Quality: running. Quantity: running in the Score a page leads with; the truth score leaves it out, on purpose** | See "Does volume count?" below. The static site's argued rule makes an unargued reason worth exactly zero in the truth score; the owner's count-every-reason rule has set the Score each belief page leads with since December 2026; the Next.js engine counts every listed reason. |
 | Consider *linkage strength*, *uniqueness*, *verification*, and *logical soundness* | **Linkage, uniqueness, verification: running. Logical soundness: built differently from the promise** | Linkage and uniqueness are multipliers on every row; verification sets where a claim's truth starts; logical soundness enters as argued fallacy claims, never as a pattern-match deduction. Each has a section below. |
 | Incorporate **user feedback** (votes, credibility scores) to refine rankings over time | **Refused by the published site; partly built in the unpublished Next.js app** | On the static site a vote never moves a score, neither the truth score nor ReasonRank. In the Next.js app, credibility-weighted votes can settle a fallacy claim and set an edge's linkage. Details in "Votes, credibility and feedback" below. |
 
@@ -119,30 +119,33 @@ w  = K x replication(ERQ),   replication(n) = 2 x n / (n + 1)
 
 Because the strongest tier weighs 0.90, every starting point stays between 0.05 and 0.95. Evidence opens the question; it never closes it. The last twentieth takes an argument, on a page. The full tier table is on [method.html#starts](https://myklob.github.io/ideastockexchange/beliefs/method.html#starts).
 
-### The count-every-reason rule, printed beside it
+### The count-every-reason rule, which the Score is counted by
 
 The owner's direction (October 2026) is that belief strength should start from the quantity of truly independent reasons to agree and disagree, rank how valid they are against each other, and let the weight of pro against con decide, with contributions counting **from the moment they are posted** and argued down from there. A rule under which work counts for nothing until someone proves it tells contributors their effort is wasted (owner's judgment).
 
-The argued rule above does the opposite, so a second rule is now computed and printed on every belief page beside the truth score, under the heading "Counting every reason until it is argued down" (code: [`tally.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/tally.py); explained at [method.html#tally](https://myklob.github.io/ideastockexchange/beliefs/method.html#tally)):
+The argued rule above does the opposite, so a second rule is computed on every belief page, and since December 2026 it leads the page as the Score, with the truth score beside it (the method page explains it under the heading "Counting every reason until it is argued down"; code: [`tally.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/tally.py); explained at [method.html#tally](https://myklob.github.io/ideastockexchange/beliefs/method.html#tally)):
 
 ```
-a reason or prediction weighs   Truth x Linkage x Importance x Uniqueness
+a reason or prediction weighs   (Truth + Argument score) x Linkage x Importance x Uniqueness
 a finding weighs                the same x (1 + ESIW x ERQ x ERP/100), uncapped
 independent reasons on a side   the sum of Uniqueness over its reasons
+Score                           weight for - weight against: signed, with no ceiling and no floor
 share for                       (weight for + w x p0) / (weight for + weight against + w)
 ```
 
-It drops the two things that hold the argued rule at 0.50: the `2 x Truth - 1` and the confidence gate. It keeps everything else, so a reason argued false still weighs almost nothing and a duplicate argued redundant still adds almost nothing. The evidence term has no ceiling, which is the owner's stated preference: a body of replicated work should be able to outweigh a pile of opinion by 15 or 200 times. **No other number reads it yet.** The argued rule and its pinned test stay unchanged until the two have been compared on real pages.
+Argument score is the listed claim's own Score, read from its own page, so a claim with nothing filed under it adds its Truth alone. The Score is the number a belief or claim page leads with (the owner's direction, December 2026: signed and open ended, "not a percentage"); the share led the page until then. It is taken over each row's weight with nothing read from beneath it (Truth x Linkage x Importance x Uniqueness, a finding's times its strength), and is kept for the method page's comparison and read by no page's Score.
+
+It drops the two things that hold the argued rule at 0.50: the `2 x Truth - 1` and the confidence gate. It keeps everything else, so a reason argued false still weighs almost nothing and a duplicate argued redundant still adds almost nothing. The evidence term has no ceiling, which is the owner's stated preference: a body of replicated work should be able to outweigh a pile of opinion by 15 or 200 times. **No other number reads it.** The two were compared on every belief in November 2026, and since December 2026 this rule leads the page as the Score. The argued rule and its pinned test are unchanged, and the truth score is still what a page passes up to its parents.
 
 **A worked comparison** (calculation, from the two formulas and the default constants). A belief with one reason to agree that nobody has argued, no linkage, importance or uniqueness page, and no evidence:
 
 | Rule | Arithmetic | Reads |
 |---|---|---|
 | Argued rule (`score_reference.py`) | row = `+1 x (2 x 0.5 - 1) x ... = 0`; truth = `(0 + 1 x 0.5) / (0 + 0 + 1)` | **0.50** |
-| Count-every-reason (`tally.py`) | weight for = `0.5 x 1 x 0.5 x 1 = 0.25`; share = `(0.25 + 0.5) / (0.25 + 0 + 1)` | **0.60** |
+| Count-every-reason (`tally.py`) | weight for = `(0.5 + 0) x 1 x 0.5 x 1 = 0.25`; Score = `0.25 - 0` | **+0.25** (as a share, `(0.25 + 0.5) / (0.25 + 0 + 1)` = 0.60) |
 | Next.js protocol engine (`scoring-engine.ts`) | ProRank = `0.5 x linkage x 1 x 1 > 0`, ConRank = 0; truth = `ProRank / (ProRank + 0) = 1`, clamped | **0.99** |
 
-Same input, three answers. That spread is the unresolved volume question in one table.
+Same input, three answers. That spread is the volume question in one table.
 
 ---
 
@@ -587,7 +590,7 @@ The draft's table framed ReasonRank as PageRank with importance swapped for trut
 
 These are recorded as open in the project's `CLAUDE.md`, and the owner's direction says to settle them by publishing rules side by side and comparing them on real pages rather than by replacing one unseen:
 
-1. **Does volume count?** The argued rule says no, the Next.js engine says yes, and the owner's count-every-reason rule (`tally.py`) is now printed beside the argued truth score so the two can be compared. Until then the pinned test stands.
+1. **Does volume count?** Settled for the site in December 2026: the Score a belief page leads with counts it (the owner's count-every-reason rule, `tally.py`), and the truth score a page passes up does not, so the pinned test stands. The Next.js engine counts every listed reason.
 2. **The load-bearing cap treats "unargued" as 0.50 and lets it cap.** Conservative and correct as probability, and with the unargued-row rule it is what holds most beliefs at 0.50. Changing it is a rule change with a conformance diff to review ([`conformance.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/conformance.py) holds the cross-implementation contract).
 3. **Which mechanism carries the name.** Settled on the published site: its methodology uses "ReasonRank" for the walk (reliance) and "truth score" for the rule (strength), and this wiki follows it. The unpublished app still calls its strength blend ReasonRank; renaming it there is a code change nobody has made.
 

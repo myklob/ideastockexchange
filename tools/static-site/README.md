@@ -532,7 +532,7 @@ write) and send through the outline issue form on GitHub, the one way in. A bloc
 `Belief:` and a new claim; every line under it is one claim, pushed in two spaces under the line it is about, with `+`
 or `-` for its side, an optional label for its kind (`Does not follow:`, `Matters less:`, `Statistics:`, `Cost:`, or any
 vocab.py id and a colon but `house.vote` and `house.new-belief`, which are written as a `Vote:` line and a `Belief:`
-header) and its details on lines of their own (`Source:`, `Checked:`, `Estimate:`). `Relevance:`, `Importance:` and
+header) and its details on lines of their own (`Source:`, `Checked:`, `Estimate:`). `Linkage:`, `Importance:` and
 `Uniqueness vs [k]:` under a row argue that row's factor pages, opened empty for the first line filed under them, to
 any depth. It is built on Argdown: `+`, `-`, indentation and `[name]: words` mean what they mean there.
 

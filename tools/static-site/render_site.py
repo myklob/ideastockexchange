@@ -6667,7 +6667,7 @@ OUTLINE_STEPS = [
      'there, so it adds nothing; it is there so the next two lines can sit under it.'),
     ('- Matters less:', 'pushed in under that reason, argues that the reason matters less than it looks. It is filed on the reason&apos;s '
      'importance page, which is opened, empty, when the reason has none.'),
-    ('Does not follow:', 'argues that the reason does not carry the conclusion, even if it is true. It is filed on the reason&apos;s relevance '
+    ('Does not follow:', 'argues that the reason does not carry the conclusion, even if it is true. It is filed on the reason&apos;s linkage '
      'page. The label says which side it is on, so it needs no sign.'),
     ('+ Statistics:', 'is a new finding for the page. It gets a page of its own, with a key made from its first words.'),
     ('Source: and Checked:', 'pushed in under the finding, are details of that row.'),
@@ -6682,8 +6682,8 @@ OUTLINE_MARKS = [
      'the page above it: Reasons, for'),
     ('-', 'Against: a reason to disagree with the line above, or against the heading&apos;s question.', 'the page above it: Reasons, against'),
     ('Agree: / Disagree:', 'The same as + and -, in words. Pro:, Con:, For: and Against: are read the same.', 'the same as + and -'),
-    ('Relevance:', 'A heading under a row. The lines under it argue whether the row bears on the page it is listed on.',
-     'the row&apos;s relevance page (the site calls it its Linkage page), opened for the first line filed under the heading'),
+    ('Linkage:', 'A heading under a row. The lines under it argue how strongly the row bears on the page it is listed on. Relevance: is read as the same heading.',
+     'the row&apos;s linkage page, opened for the first line filed under the heading'),
     ('Importance:', 'A heading under a row. The lines under it argue how much the row matters; At stake: lines name the interests it bears on.',
      'the row&apos;s importance page, opened for the first line filed under the heading'),
     ('Uniqueness vs [other]:', 'A heading under a row. The lines under it argue whether the row makes a new point or repeats [other], another '
@@ -6730,7 +6730,7 @@ OUTLINE_LABELS = [
 OUTLINE_MARKS_AFTER = [
     ('Vote: agree   or   Vote: disagree', 'A vote on whether the line it is under is true. It is counted and shown, and never moves a score.',
      'the votes, never a row'),
-    ('Vote: bears on it', 'A vote on whether the row it is under bears on the page it sits on (Vote: does not bear on it, the other way).',
+    ('Vote: strong linkage', 'A vote on how strongly the row it is under bears on the page it sits on (Vote: weak linkage, the other way). Vote: bears on it and Vote: does not bear on it are read as the same two votes.',
      'the votes, never a row'),
     ('[name]: words', 'A new page, called name inside this post so later lines can point back at it. The reply gives its real key.',
      'a new page'),
@@ -6741,9 +6741,9 @@ OUTLINE_MARKS_AFTER = [
     ('. + reason   and   .. - reason', 'For a box that strips the spaces at the start of a line: one dot and a space for each step in, then '
      'the sign. Each dot is read as two spaces.', 'nothing; the dots say only how far the line is pushed in'),
 ]
-OUTLINE_WHERE = {'page': 'the page above it', 'claim': 'the row&apos;s own page', 'link': 'the row&apos;s relevance page',
+OUTLINE_WHERE = {'page': 'the page above it', 'claim': 'the row&apos;s own page', 'link': 'the row&apos;s linkage page',
                  'imp': 'the row&apos;s importance page', 'uniq': 'the row&apos;s uniqueness page',
-                 'equiv': 'the sameness page of a stronger or weaker version'}
+                 'equiv': 'the equivalence page of a stronger or weaker version'}
 OUTLINE_SIDE = {'agree': ', for', 'disagree': ', against', 'either': ', for or against by the sign', '': '',
                 'extreme': ', stronger', 'moderate': ', weaker', 'xy': ''}
 # (detail name, what it holds, an example); the names are checked against outline_names
@@ -6784,7 +6784,7 @@ OUTLINE_BRIEF = (
     'https://myklob.github.io/ideastockexchange/beliefs/data/outline-spec.json or the ids in '
     'https://myklob.github.io/ideastockexchange/beliefs/data/vocab.json (\'- Small sample:\', \'+ Statistics:\', \'- link.does-not-follow:\'). '
     'A label only files the line; it never changes a score.\n'
-    '6 To argue a row\'s factors, put a heading under the row: \'Relevance:\' (does it bear?), \'Importance:\' (how much does it matter? list '
+    '6 To argue a row\'s factors, put a heading under the row: \'Linkage:\' (how strongly does it bear?), \'Importance:\' (how much does it matter? list '
     'the interests with \'At stake: [interest-key]\'), \'Uniqueness vs [other-row-key]:\' (is it a repeat?). Then add + and - lines under the '
     'heading. Leave the heading\'s [key] out unless you are copying a printout, and never name another row\'s factor page.\n'
     '7 Use \'[name]: words\' to make a new page that later lines point back at (\'Repeats [name]:\'). Define a name before you use it.\n'
@@ -6832,7 +6832,7 @@ def render_outline(c, title):
              + ''.join(f'<li><code>{esc(w)}</code> {m}</li>' for w, m in OUTLINE_STEPS) + '</ol></section>')
     o.append('<section id="marks"><h2><span>The marks and labels used most</span></h2><p>A line starts with a sign, a label, or '
              'both. The page above a line is the page it is pushed in under: the block&apos;s page for a line one step in, a reason&apos;s own '
-             'page for a line under that reason, and the heading&apos;s page for a line under Relevance:, Importance: or Uniqueness vs. A line '
+             'page for a line under that reason, and the heading&apos;s page for a line under Linkage:, Importance: or Uniqueness vs. A line '
              'pushed in with no sign, label or detail name is read as the rest of the line above it, for a box that breaks long lines; under a '
              'line that ends its sentence, or that names a page and has no words, it stops the post instead, so a reason typed without its + or '
              '- is never joined to the claim above it. A label '
@@ -6889,7 +6889,7 @@ def render_outline(c, title):
     o.append(f'<pre class="outline" tabindex="0">{esc(OUTLINE_REPLY)}</pre>')
     notes = ('// new page [key] (claim)', '// new row on [page] in Reasons to agree', '// already on the page: nothing added',
              '// matched [key] (0.89): counted as your vote to agree', '// near: [key] 0.52',
-             '// opened [key], the relevance page of this row (its Linkage page)',
+             '// opened [key], the linkage page of this row',
              '// notice: ...', '// stop: ...', '// not read: ...')
     o.append('<p>The notes you will see: ' + ', '.join(f'<code>{esc(x)}</code>' for x in notes) + '. A near match is a claim '
              'that reads close, listed so the maintainer can decide whether yours is the same; a line that is not read is one that was not part '
@@ -6905,7 +6905,7 @@ def render_outline(c, title):
              'statements is Argdown&apos;s.</li>'
              '<li>What does not carry over: Argdown reads a label, a detail or a heading as part of a statement&apos;s words, so its tree is the '
              'same but it does not know what they say. Argdown&apos;s <code>_</code>, which attacks a step of reasoning, is read here and never '
-             'printed, because here it argues the row&apos;s relevance page, which a printout writes as a Relevance: list. Argdown&apos;s braces, '
+             'printed, because here it argues the row&apos;s linkage page, which a printout writes as a Linkage: list. Argdown&apos;s braces, '
              '#tags, block comments and argument names are only words here. And where Argdown merges every <code>[same title]</code> into one '
              'statement with several wordings, here a different wording under a key on the site is a correction request.</li></ul></section>')
     o.append('<section id="ai"><h2><span>Asking an AI to write one</span></h2><p>Any AI assistant can write an outline. Paste this '
@@ -6942,14 +6942,14 @@ def outline_spec(rev=None):
                       'disagree when the label decides it, extreme or moderate for a stronger or weaker version, xy when its brackets '
                       'decide, either when the sign or a for or against after the label decides, empty for none. target is the page it '
                       'files on, seen from the line it is under: page, the page above; claim, the row\'s own page; link, imp, uniq and '
-                      'equiv, the row\'s relevance, importance, uniqueness or sameness page. takes_ref: it names another row, as in '
+                      'equiv, the row\'s linkage, importance, uniqueness or equivalence page. takes_ref: it names another row, as in '
                       'Repeats [other]. detail: what its brackets or the words after it hold (term, kind, category, xy). request: it makes '
                       'no row, only a request. topic: a cell of a topic page. canonical: the label a printout writes for its kind.',
             'ids': 'Every kind of post in vocab.json but house.vote and house.new-belief is also a label, written as its id and a colon '
                    '(link.irrelevant:), matched exactly. Those two are lines of their own, written Vote: and Belief:.',
             'places': 'In <section> [<side>] [(<category>)]: names a place, not a kind, with a section from sections and a side from '
                       'side_words. It stores no tag.',
-            'headings': 'cell is the row cell the heading\'s page fills (Relevance under an At stake row fills bearing), kind the kind of page '
+            'headings': 'cell is the row cell the heading\'s page fills (Linkage under an At stake row fills bearing), kind the kind of page '
                         'it opens, target the kinds that file on that page, sections the rows it may sit under.',
             'fields': 'store is edge (an edges column), extra (a name in the row\'s extra cell), row (Own page) or page (a pages column, or a '
                       'topics column on a topic). sections are the rows a row field applies to, kinds the pages a page field applies to. '
@@ -6967,7 +6967,8 @@ def outline_spec(rev=None):
         'words': list(N.WORDS),
         'sign_words': [{'name': N.NAMES[f][0], 'side': s} for f, s in N.SIGNWORDS.items()],
         'votes': [{'name': k, 'vote': v.vote, 'on_row': v.on_row} for k, v in N.VOTES.items()],
-        'headings': [dict(h._asdict(), sections=list(h.sections)) for h in N.HEADS.values()],
+        'headings': [dict(h._asdict(), sections=list(h.sections), also=[a for a, n in N.HEAD_ALSO.items() if n == h.name])
+                     for f, h in N.HEADS.items() if f == N.fold(h.name)],
         'labels': [dict(r._asdict(), ids=list(r.ids)) for r in N.LABELS.values()],
         'fields': [dict(f._asdict(), sections=list(f.sections), kinds=list(f.kinds)) for f in N.FIELDS.values()],
         'sections': {'page': list(N.PAGE_SECTIONS), 'topic': list(N.TOPIC_SECTIONS), 'words_only': list(N.WORDS_ONLY)},

@@ -78,20 +78,23 @@ belief score        = POS - NEG   (open-ended)
 
 **The consequence nobody expected.** A claim nobody has argued sits at 0.5, and `(2 x 0.5 - 1)` is 0, so listing it is worth exactly nothing. That is the defence against padding, and it is deliberate. But follow it down: a page with no rows reads 0.50, so its parent reads 0.50, and by induction every page in an argument graph where nothing is cited reads 0.50 forever. Argument about argument never touches the world. A test pins this ([`test_engines.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/test_engines.py), `test_argument_alone_can_never_leave_the_neutral_point`), and if it ever fails, something has been added that lets a score move without evidence. The way out is evidence, which sets `p0`.
 
-### The rule printed beside it: counting every reason
+### The rule the Score is counted by: counting every reason
 
 The owner's October 2026 direction is that, for belief strength, the starting point is the quantity of truly independent reasons to agree and disagree, ranked by how valid they are against each other, with contributions counting from the moment they are posted and argued down from there. A rule under which work counts for nothing until somebody proves it tells contributors their effort is wasted.
 
-So every belief page now prints a second number beside the truth score, under the label "Counting every reason until it is argued down" (code: [`tally.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/tally.py); method: [method.html#tally](https://myklob.github.io/ideastockexchange/beliefs/method.html#tally)):
+So every belief page now leads with a second number, the Score, and shows the truth score beside it (the method page explains it under "Counting every reason until it is argued down"; code: [`tally.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/tally.py); method: [method.html#tally](https://myklob.github.io/ideastockexchange/beliefs/method.html#tally)):
 
 ```
-a reason or a prediction weighs   Truth x Linkage x Importance x Uniqueness
+a reason or a prediction weighs   (Truth + Argument score) x Linkage x Importance x Uniqueness
 a finding weighs                  the same, x (1 + ESIW x ERQ x ERP/100)    (uncapped)
 independent reasons on a side     the sum of Uniqueness over its reasons
+Score                             weight for - weight against: signed, with no ceiling and no floor
 share for                         (weight for + w x p0) / (weight for + weight against + w)
 ```
 
-It keeps every factor from the argued rule, so a reason argued false (Truth near 0) still weighs nearly nothing, and a duplicate argued redundant (Uniqueness near 0) adds nearly nothing. It drops the two things that hold the argued score at 0.50: the `(2 x Truth - 1)` that zeroes an unargued reason, and the confidence gate. No other number reads it yet. The owner's instruction is to publish a rule beside the current one and compare them on real pages before either leads, so the argued rule and its pinned test are unchanged.
+Argument score is the listed claim's own Score, read from its own page, so a claim with nothing filed under it adds its Truth alone. The Score is the number a belief or claim page leads with (the owner's direction, December 2026: signed and open ended, "not a percentage"); the share led the page until then. It is taken over each row's weight with nothing read from beneath it (Truth x Linkage x Importance x Uniqueness, a finding's times its strength), and is kept for the method page's comparison and read by no page's Score.
+
+It keeps every factor from the argued rule, so a reason argued false (Truth near 0) still weighs nearly nothing, and a duplicate argued redundant (Uniqueness near 0) adds nearly nothing. It drops the two things that hold the argued score at 0.50: the `(2 x Truth - 1)` that zeroes an unargued reason, and the confidence gate. No other number reads it. The owner's instruction was to publish a rule beside the current one and compare them on real pages; that was done in November 2026, and since December 2026 this rule leads the page as the Score. The argued rule and its pinned test are unchanged, and the truth score is still what a page passes up to its parents.
 
 ### The rule the app runs
 
@@ -106,7 +109,7 @@ belief truth = clamp(0.01, 0.99, ProRank / (ProRank + ConRank) + evidenceContrib
 evidenceContribution = (net evidence weight / number of evidence items) x 0.2
 ```
 
-Listing an unargued reason there raises the score, because its stored truth flows straight into ProRank. The two engines disagree about whether volume counts. CLAUDE.md records that as open decision 1, unresolved rather than accidental, to be settled by comparing the rules on real pages.
+Listing an unargued reason there raises the score, because its stored truth flows straight into ProRank. The two engines disagree about whether volume counts in the number a page passes up: the app's does, the site's truth score does not. The site settled what its own page leads with in December 2026, after comparing the rules on real pages: the Score, which counts volume as the app does.
 
 ### What reasons can include
 
@@ -406,7 +409,7 @@ These are built, they bear on how a public would reason together, and the 2025 p
 
 | Direction | What the site does today | Gap |
 |---|---|---|
-| **Volume:** count truly independent reasons, weigh pro against con, count contributions from the moment they are posted | The argued rule zeroes an unargued reason; `tally.py` counts it and is printed beside the truth score | The argued rule still leads; the comparison on real pages is pending (CLAUDE.md open decisions 1 and 6) |
+| **Volume:** count truly independent reasons, weigh pro against con, count contributions from the moment they are posted | The argued rule zeroes an unargued reason; `tally.py` counts it, and its signed sum is the Score a belief page leads with | Settled in December 2026: the Score leads the heading, and the argued truth score, shown beside it, is still what a page passes up to its parents |
 | **Choices of action:** cost and benefit across every legitimate interest | A priced section with `who` on every row, kept out of the truth score | No controlled dimension list; no ranges typed; no scoring of interests met under different validity assumptions |
 | **Votes:** attention, never validity; popular tracked apart from sound | Votes shown as a count beside each thumb and never scored; the vote-versus-truth gap card | Matches. The app's linkage votes and fallacy consensus do move numbers |
 | **Fallacies:** software may flag, nothing is final, a flag is argued and moves no score | `fallacy.py` flags with "It is" / "It is not" forms; no deduction | Matches. The app keeps a dormant penalty branch |
@@ -418,7 +421,7 @@ These are built, they bear on how a public would reason together, and the 2025 p
 ## Open questions for the owner
 
 1. **Cost-benefit dimensions.** Should there be a controlled list, and which: the 2025 seven, the app's four, or the site's free-text units? Options: adopt the seven in both engines and map the free-text units onto them (most live rows become "other"); keep "a row's unit is whatever it is measured in" and drop the list; or keep both and say which engine a reader is looking at.
-2. **Media: reason or container?** The 2025 page lists media among reasons. The site shows media rows and does not count them. Keep the one-way flow, or let `(2 x Quality - 1) x Linkage x Influence x Importance` enter the belief score (which moves every published number)?
+2. **Media: reason or container?** The 2025 page lists media among reasons. The site shows media rows and does not count them. Keep the one-way flow, or let `Quality x Linkage x Influence x Importance` enter the belief score (which moves every published number)?
 3. **Study rigor.** Keep the eighteen source types plus replication and agreement, add typed rigor fields (sample size, randomization, blinding, controls, setting) that adjust a study's starting point, and/or retire T1 to T4 from the app's CBA types to match the rules doc?
 4. **Influence: argued or measured?** Argued with reach shown and never multiplied (site), typed reach multiplied in (app), or both with reach typed for the site's works so the two agree?
 5. **Verdicts.** Remove the app's CBA verdict to match the site, keep it and document the difference, or restore a verdict on the site?
@@ -431,7 +434,7 @@ These are built, they bear on how a public would reason together, and the 2025 p
 
 <details><summary>Original sketch (2023), not what runs</summary>
 
-The 2025 page carried no sample code. Its only technical content was the prose kept above: two columns, three scores per argument, seven cost/benefit dimensions, rigor factors for studies, and four steps for scoring media. What runs instead is the signed five-factor rule in `tools/static-site/score_reference.py`, with the counting rule in `tally.py` printed beside it, and the app's ratio rule in `src/core/scoring/scoring-engine.ts`.
+The 2025 page carried no sample code. Its only technical content was the prose kept above: two columns, three scores per argument, seven cost/benefit dimensions, rigor factors for studies, and four steps for scoring media. What runs instead is the signed five-factor rule in `tools/static-site/score_reference.py`, with the counting rule in `tally.py`, which the Score a belief page leads with is counted by, and the app's ratio rule in `src/core/scoring/scoring-engine.ts`.
 
 </details>
 

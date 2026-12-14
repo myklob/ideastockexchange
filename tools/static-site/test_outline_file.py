@@ -219,7 +219,7 @@ class TestTheExamples(unittest.TestCase):
                              tables=without(fresh(), PROPERTY))
         row = next(e for e in t.edges if e.get('page') == BARRING and e.get('claim') == 'members-keep-property-rights')
         self.assertEqual(row['link'], 'argu-members-keep-property-barring-members')
-        self.assertIn('opened [argu-members-keep-property-barring-members], the relevance page of this row (its Linkage page)', f.notes[3])
+        self.assertIn('opened [argu-members-keep-property-barring-members], the linkage page of this row', f.notes[3])
 
     def test_4_an_email(self):
         pages = [dict(key='rural-post-offices-stay-open', kind='belief', text='Rural post offices should stay open six days a week.'),
@@ -335,14 +335,14 @@ class TestPrintouts(unittest.TestCase):
              [dict(key='most-committee-seats-change-hands', kind='claim', text='Most committee seats change hands every few years.',
                    parent='members-regularly-trade-industries', topic=TOPIC)],
              [dict(page='members-regularly-trade-industries', section='argument', side='disagree', claim='most-committee-seats-change-hands', extra=STAMP)], []),
-            ('a reason under a printed heading', add('Relevance: [argu-members-regularly-trade-barring-members]',
+            ('a reason under a printed heading', add('Linkage: [argu-members-regularly-trade-barring-members]',
                                                       ['      + Committee members see the rules before anyone else does.']),
              [dict(key='committee-members-see-rules-before', kind='claim', text='Committee members see the rules before anyone else does.',
                    parent='argu-members-regularly-trade-barring-members', topic=TOPIC)],
              [dict(page='argu-members-regularly-trade-barring-members', section='argument', side='agree', claim='committee-members-see-rules-before',
                    extra=STAMP)], []),
             ('a new heading and a reason under it', add('- [members-keep-property-rights]',
-                                                         ['    Relevance:', '      - The office is voluntary, so no right is taken.']),
+                                                         ['    Linkage:', '      - The office is voluntary, so no right is taken.']),
              [dict(key='argu-members-keep-property-barring-members', kind='linkage', parent=BARRING, x='members-keep-property-rights', y=BARRING,
                    type='Argument', direction='Weakens'),
               dict(key='office-voluntary-so-no-right', kind='claim', text='The office is voluntary, so no right is taken.',
@@ -543,7 +543,7 @@ class TestStops(unittest.TestCase):
                     "  + [picks]: Senators' stock picks beat the market in the 1990s.", 'E-NAME-EARLY',
              'Line 3: [picks] is used before line 4 defines it. Define a name before you point back at it.'),
             (HEAD + '  - [qualified-blind-trust-already-removes]\n    Relevance: [argu-disclosure-has-failed-barring-members]', 'E-ATTACH',
-             'Line 3: [argu-disclosure-has-failed-barring-members] is the relevance page of another row. Each row gets its own relevance page: leave the '
+             'Line 3: [argu-disclosure-has-failed-barring-members] is the linkage page of another row. Each row gets its own linkage page: leave the '
              'name out and an empty one is opened for this row.'),
             (HEAD + '  Matters less: Most trades are small.', 'E-NEEDS-ROW', 'Line 2: Matters less: is about one row. Put it under the row it is about.'),
             (HEAD + '  + [timing]: Members buy shares just before their committees act.\n    Repeats [nine-events-which-who]: Same records.', 'E-NOT-A-ROW',
@@ -573,7 +573,7 @@ class TestStops(unittest.TestCase):
             (f'Page: [{TOPIC}]\n  Vote: agree', 'E-VOTE-PLACE',
              'Line 2: a topic is not a claim, so there is nothing to vote on. Put the vote under a belief or a row.'),
             (HEAD + '  + [members-regularly-trade-industries]\n    Relevance: [members-keep-property-rights]', 'E-ATTACH',
-             "Line 3: this row's relevance page is [argu-members-regularly-trade-barring-members], and the line names [members-keep-property-rights]. "
+             "Line 3: this row's linkage page is [argu-members-regularly-trade-barring-members], and the line names [members-keep-property-rights]. "
              'Write [argu-members-regularly-trade-barring-members], or leave the name out.'),
             (HEAD + '  + A reason nobody wrote before today.\n    Units: dollars', 'E-FIELD-PLACE', 'Line 3: Units: is not a detail of a reason to agree.'),
             (HEAD + '  + A reason nobody wrote before today.\n    Kind: link.irelevant-ish', 'E-NOT-A-KIND',
@@ -816,7 +816,7 @@ class TestWhatAReviewFound(unittest.TestCase):
         post, f, _ = file(text, without(fresh(), PROPERTY))
         self.assertFalse(f.filed)
         rep = F.reply(post, f)
-        self.assertIn('\n    Relevance:\n', rep)
+        self.assertIn('\n    Linkage:\n', rep)
         _, g, _ = file('\n'.join(x for x in rep.split('\n') if 'Sorce' not in x), without(fresh(), PROPERTY))
         self.assertEqual((g.stops, len(g.pages), len(g.edges), len(g.changed)), ([], 2, 1, 1))
 
@@ -1229,7 +1229,7 @@ class TestWhatAThirdReviewFound(unittest.TestCase):
         self.assertEqual([p['kind'] for p in f.pages], ['linkage', 'claim'])
         self.assertEqual([{k for k in a if a.get(k) != b.get(k)} for b, a in f.changed], [{'link'}])
         self.assertEqual([m.code for m in f.notices if m.code in ('N-EMPTY', 'N-MOVED')], ['N-EMPTY', 'N-MOVED'])
-        for head in ('Relevance:', 'Importance:'):
+        for head in ('Linkage:', 'Importance:'):
             for req in ('Needs a source: Which statute says so?', 'Correction: The trust rule dates from 1978.'):
                 with self.subTest(head=head, req=req):
                     _, f, _ = file(HEAD + f'  - [qualified-blind-trust-already-removes]\n    {head}\n      {req}\n')

@@ -214,7 +214,7 @@ class TestEveryPageAndTopicPrints(unittest.TestCase):
         self.assertIn('cells: words', lines)
         for want in ('  Question: Would barring members of Congress and the president from holding individual stocks reduce the use of office for private gain, or move the money somewhere the rule cannot see?',
                      '    Bottom line: The overlap is documented; what it causes is the contested part.',
-                     '    Relevance: [argu-members-regularly-trade-barring-members]',
+                     '    Linkage: [argu-members-regularly-trade-barring-members]',
                      '      Bridge: The overlap is the conflict the ban targets, so if it exists the ban has something to remove.',
                      '        Pattern: Mechanism',
                      '        Own page: no',
@@ -223,7 +223,7 @@ class TestEveryPageAndTopicPrints(unittest.TestCase):
                      '    + \\The STOCK Act is the precedent: Congress passed it, then weakened the disclosure provision a year later and left the penalty at $200.'):
             self.assertIn(want, lines)
         self.assertFalse(any(x.strip().startswith(('Tab:', 'Page kind:', 'Parent:', 'Positivity:', 'Strength:')) for x in lines))
-        self.assertTrue(lines[lines.index('    Relevance: [argu-members-regularly-trade-barring-members]') - 1].startswith('    Bottom line:'))
+        self.assertTrue(lines[lines.index('    Linkage: [argu-members-regularly-trade-barring-members]') - 1].startswith('    Bottom line:'))
 
 
 class TestDepth(unittest.TestCase):

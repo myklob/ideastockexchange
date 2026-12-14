@@ -160,11 +160,14 @@ A calculation, to see it move. One reason to agree, argued to truth 0.8, with co
 **"By quantity and quality" (from the linked page).** The published site's argued rule refuses quantity: an unargued reason is worth zero to the truth score. The Next.js engine counts it, because adding an unargued pro raises `ProRank`. The owner's direction (above) is to count truly independent reasons from the moment they are posted, and the published site now leads each belief page with that rule ([`tally.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/tally.py)), printing the argued score beside it:
 
 ```
-a reason or prediction weighs   Truth × Linkage × Importance × Uniqueness
+a reason or prediction weighs   (Truth + Argument score) × Linkage × Importance × Uniqueness
 a finding weighs                the same × (1 + ESIW × ERQ × ERP/100), uncapped
 independent reasons on a side   the sum of Uniqueness over its reasons
+Score                           weight for - weight against: signed, with no ceiling and no floor
 share for                       (weight for + w × p0) / (weight for + weight against + w)
 ```
+
+Argument score is the listed claim's own Score, read from its own page, so a claim with nothing filed under it adds its Truth alone. The Score is the number a belief or claim page leads with (the owner's direction, December 2026: signed and open ended, "not a percentage"); the share led the page until then. It is taken over each row's weight with nothing read from beneath it (Truth × Linkage × Importance × Uniqueness, a finding's times its strength), and is kept for the method page's comparison and read by no page's Score.
 
 **"User feedback (votes, credibility scores)" (from the linked page).** The published site refuses it: "A vote never moves a score" ([`intake.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/intake.py)), pinned by `test_no_vote_moves_any_score` in [`test_render.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/test_render.py). The Next.js app lets two kinds in: a weighted average of linkage votes (clamped to [−1, 1]) sets an argument's linkage when no linkage debate exists, and fallacy claims are confirmed by weighted consensus. The original sketch's mean-of-feedback multiplier exists in neither. The owner's direction sides with the published site: votes buy attention, not validity.
 

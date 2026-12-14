@@ -83,15 +83,16 @@ The findings include, for: "The UK's National Institute for Health and Care Exce
 | Status | **Draft** | Missing objective criteria and costs and benefits from the publish bar |
 | Largest single swing if settled | **0.33** | The sensitivity sweep, with that input's confidence held at 1 |
 
-The tally arithmetic, by hand. Under [`tally.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/tally.py) every row weighs Truth x Linkage x Importance x Uniqueness, and with nothing argued each factor reads its labelled default: 0.5 x 1 x 0.5 x 1 = 0.25. A finding weighs the same times (1 + ESIW x ERQ x ERP/100), and with no source type named ESIW is 0, so a finding is also 0.25.
+The tally arithmetic, by hand. Under [`tally.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/tally.py) every row weighs (Truth + Argument score) x Linkage x Importance x Uniqueness, and with nothing argued each factor reads its labelled default and the Argument score is 0: (0.5 + 0) x 1 x 0.5 x 1 = 0.25. A finding weighs the same times (1 + ESIW x ERQ x ERP/100), and with no source type named ESIW is 0, so a finding is also 0.25.
 
 - For: 5 reasons + 4 predictions + 3 findings = 12 rows x 0.25 = **3.0**
 - Against: 5 reasons + 3 predictions + 2 findings = 10 rows x 0.25 = **2.5**
-- Share for = (3.0 + 1 x 0.5) / (3.0 + 2.5 + 1) = 3.5 / 6.5 = **0.538**
+- Score = 3.0 - 2.5 = **+0.50**, the number the page leads with since December 2026
+- Share for = (3.0 + 1 x 0.5) / (3.0 + 2.5 + 1) = 3.5 / 6.5 = **0.538**, the reading that led the page until then, kept for comparison
 
 And the confidence, by hand, with the weights from [`confidence.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/confidence.py): 0.30 x 0 + 0.20 x 1.0 + 0.20 x 0 + 0.15 x 0.786 + 0.05 x 0.25 + 0.05 x 0.5 + 0.05 x 0 = **0.355**. Breadth is 22 rows and predictions saturated at 6, 22/28 = 0.786; depth is one level saturated at 3, 1/4 = 0.25.
 
-**What this example teaches.** The belief that policy should follow the evidence currently cites five findings and none of them has been classified, so under the argued rule it is exactly as settled as a coin. That is not a bug; it is the arithmetic being honest that nobody has yet done the work. Five classifications (say NICE as `record`, the clearinghouse as `statistics`, the Cochrane finding as `meta`, each with a replication count) would start moving it. Under the tally rule it already leans 0.54 toward agree, purely because more rows were filed on that side, which is precisely the property the owner wants compared against the argued rule before either one leads. Across the corpus, 179 of 196 beliefs read exactly 0.50 under the argued rule and 42 of 196 meet the publish bar (my count at the current revision).
+**What this example teaches.** The belief that policy should follow the evidence currently cites five findings and none of them has been classified, so under the argued rule it is exactly as settled as a coin. That is not a bug; it is the arithmetic being honest that nobody has yet done the work. Five classifications (say NICE as `record`, the clearinghouse as `statistics`, the Cochrane finding as `meta`, each with a replication count) would start moving it. Under the count-every-reason rule it already reads +0.50 (a share of 0.54 for), purely because more rows were filed on that side, which is the property the owner wanted compared against the argued rule; since December 2026 it is the number the page leads with. Across the corpus, 179 of 196 beliefs read exactly 0.50 under the argued rule and 42 of 196 meet the publish bar (my count at the current revision).
 
 ---
 
@@ -312,18 +313,19 @@ The rule the wiki asked for, "Uniqueness computed as one minus the highest simil
 
 The app runs it. [`propagate-belief-scores.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/lib/propagate-belief-scores.ts) compares each argument with its earlier same-side siblings by `mechanicalSimilarity` (Jaccard over normalised claim text) and sets `uniqueness = 1 - max similarity` (`uniquenessFromSimilarities` in [`duplication-scoring.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/core/scoring/duplication-scoring.ts)), with a mechanical duplicate declared at `MECHANICAL_EQUIVALENCE_THRESHOLD = 0.85`. So the two engines answer "is this the same point twice?" in opposite ways: the site waits for an argument, the app computes. See [[Equivalency Score:]] and [[The Redundancy Problem]].
 
-#### The owner's starting rule, printed beside the argued one
+#### The owner's starting rule, which the Score is counted by
 
 The owner's direction (October 2026) is that belief strength should start from the quantity of truly independent reasons on each side, weighted by validity, counting from the moment they are posted. [`tally.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/tally.py) does that and prints it on every belief page as "Counting every reason until it is argued down," read by no other number:
 
 | Under the tally rule | Total score |
 |---|---|
-| A reason or a prediction | Truth x Linkage x Importance x Uniqueness |
+| A reason or a prediction | (Truth + Argument score) x Linkage x Importance x Uniqueness, Argument score being the listed claim's own Score |
 | A finding | the same x (1 + ESIW x ERQ x ERP/100), its evidence strength, **uncapped** |
 | Independent reasons on a side | the sum of Uniqueness over its reasons |
-| Share for | (weight for + w x p0) / (weight for + weight against + w) |
+| Score | weight for less weight against: signed, with no ceiling and no floor. The number a belief or claim page leads with |
+| Share for | (weight for + w x p0) / (weight for + weight against + w). Kept for comparison; no page's Score reads it |
 
-It drops the two things that hold the argued rule at 0.50 (the `2 x Truth - 1` and the confidence gate) and keeps everything else. The uncapped evidence strength is the owner's preference: a published statistic replicated 17 times, all agreeing, weighs 1 + 0.90 x 17 x 1 = 16.3 times an otherwise identical reason (by calculation), and nothing stops it reaching 200. The argued rule and its pinned test are unchanged until the two have been compared on real pages. See the method page's [tally section](https://myklob.github.io/ideastockexchange/beliefs/method.html#tally).
+It drops the two things that hold the argued rule at 0.50 (the `2 x Truth - 1` and the confidence gate) and keeps everything else. The uncapped evidence strength is the owner's preference: a published statistic replicated 17 times, all agreeing, weighs 1 + 0.90 x 17 x 1 = 16.3 times an otherwise identical reason (by calculation), and nothing stops it reaching 200. The argued rule and its pinned test are unchanged, and the truth score is still what a page passes up to its parents. See the method page's [tally section](https://myklob.github.io/ideastockexchange/beliefs/method.html#tally).
 
 #### The app's scoring, where it differs
 
@@ -336,7 +338,7 @@ TruthScore = ProRank / (ProRank + ConRank)
 ReasonRank = (1 - d) x baseTruth + d x subArgScore,   d = 0.85
 ```
 
-Under this rule listing an unargued reason does raise the score, which the site's rule forbids. The project records that disagreement as unresolved (open decision 1 in CLAUDE.md), to be settled by comparing rules on real pages. The app also multiplies an argument's base truth by `(1 - sum of |impact|/100)` over its detected fallacies (`scoreArgument`), which the site refuses (see [Fallacies](#the-owners-direction-and-where-the-code-differs)).
+Under this rule listing an unargued reason does raise the score, which the site's truth score forbids and the site's Score allows. The site compared its two rules on real pages in November 2026 and has led with the Score since December 2026; the app still shows its share. The app also multiplies an argument's base truth by `(1 - sum of |impact|/100)` over its detected fallacies (`scoreArgument`), which the site refuses (see [Fallacies](#the-owners-direction-and-where-the-code-differs)).
 
 #### Visibility and credibility
 
@@ -611,7 +613,7 @@ From CLAUDE.md and [`docs/WIKI_AUDIT.md`](https://github.com/myklob/ideastockexc
 
 | Direction | The site today | The app today |
 |---|---|---|
-| **Volume.** Count truly independent reasons, weigh pro against con, count contributions from the moment they are posted. For choices of action, cost and benefit across every legitimate interest | The argued rule counts an unargued row as 0; `tally.py` follows the direction and is printed beside it, read by no other number. Cost and benefit by interest is the "Who gains, who pays" table | `ProRank / (ProRank + ConRank)` counts listed reasons |
+| **Volume.** Count truly independent reasons, weigh pro against con, count contributions from the moment they are posted. For choices of action, cost and benefit across every legitimate interest | The argued rule counts an unargued row as 0; `tally.py` follows the direction, and since December 2026 its signed sum is the Score a belief page leads with; no other number reads it. Cost and benefit by interest is the "Who gains, who pays" table | `ProRank / (ProRank + ConRank)` counts listed reasons |
 | **Votes.** Attention, never validity; popular tracked apart from what holds up | Matches: votes shown, never scored, gap card at 3 voters | Credibility-weighted fallacy votes decide whether a counter-argument is published, which reaches validity |
 | **Fallacies.** Software may flag; nothing is final; a flag is argued like any claim and moves no score | Matches: `fallacy.py` flags, forms argue, no score moves | `scoreArgument` multiplies base truth by `1 - sum of |impact|/100` over detected fallacies |
 | **Linkage.** Start trusting, fall when argued down, rise when argued well | Matches: `DEFLINK = 1`, a linkage page argued like any other | Defaults `linkageScore` to 0.1 |
@@ -623,7 +625,7 @@ From CLAUDE.md and [`docs/WIKI_AUDIT.md`](https://github.com/myklob/ideastockexc
 
 Calls rather than bugs. The owner asked not to be asked again at the level of detail the audit raised, so these are listed as what is unresolved, not as questions:
 
-1. **Which rule leads the page.** The site's signed rule, the tally rule printed beside it, or the app's `A / (A + D)`. To be settled by comparing them on real pages (CLAUDE.md open decision 1).
+1. **Which rule leads the page.** Settled for the site in December 2026, after the two rules were compared on every belief: the count-every-reason rule leads as the Score, and the argued truth score is shown beside it and is still what a page passes up. The app still shows `A / (A + D)`.
 2. **Dated evidence.** Keep "argue it false, or lower its `erp`," add a dated rule (a rule change: `conformance.py --write`, a reviewed diff, a pinned test), or add a structural check that names old findings and moves no score. The app's verification lifecycle is a fourth option, and the site has none of it.
 3. **Uniqueness.** Keep it argued-only with a lexical reading queue, wire the computed similarity in as the app does, or let a flagged and unargued pair cap the pair's combined weight as a middle rule.
 4. **Assumptions.** Keep the typed load-bearing flag, add an argued necessity page per premise (like a linkage page), or give assumption rows their own scored pages so "challenge an assumption" has a target.

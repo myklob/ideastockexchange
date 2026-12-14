@@ -13,7 +13,7 @@ Before the math, a warning that saves confusion later. The repository holds seve
 | Rule | Where it lives | How a sub-argument reaches its parent | Status |
 |---|---|---|---|
 | The signed row rule | [tools/static-site/score_reference.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/score_reference.py) lines 160-273 | Each row adds `sign × (2 × Truth − 1) × Confidence × Link × Imp × Uniq`; a claim repeated on one side counts once; the page's truth is `(POS + w × p0) / (POS + NEG + w)`, capped by the weakest load-bearing premise | **Built and published.** It sets the truth score on every page of [the live site](https://myklob.github.io/ideastockexchange/beliefs/index.html) |
-| Counting every reason until it is argued down | [tools/static-site/tally.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/tally.py) lines 30-66 | Each reason weighs `Truth × Link × Imp × Uniq`, each finding the same times `(1 + ESIW × ERQ × ERP/100)`, uncapped | **Built and published beside the truth score**, read by no other number, so the two can be compared ([method](https://myklob.github.io/ideastockexchange/beliefs/method.html#tally)) |
+| Counting every reason until it is argued down | [tools/static-site/tally.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/tally.py) lines 30-66 | Each reason weighs `(Truth + Argument score) × Linkage × Importance × Uniqueness`, each finding the same times `(1 + ESIW × ERQ × ERP/100)`, uncapped; the Score is the weight for less the weight against | **Built and published: the Score every belief and claim page leads with** since December 2026, read by no other number ([method](https://myklob.github.io/ideastockexchange/beliefs/method.html#tally)) |
 | Stored impact propagation, read by the app's belief page | [src/lib/propagate-belief-scores.ts](https://github.com/myklob/ideastockexchange/blob/master/src/lib/propagate-belief-scores.ts) with `computeArgumentImpactScore` (scoring-engine.ts lines 774-785) | `sign × childTruth × \|Link\| × Imp × Uniq × 100`, written to the database and pushed up to every parent; the page's headline is then `Σ pro \|impact\| / (Σ pro + Σ con)` | **Built; Next.js app, not published.** Runs when a belief changes |
 | The damped ReasonRank blend | `scoreArgument` in [src/core/scoring/scoring-engine.ts](https://github.com/myklob/ideastockexchange/blob/master/src/core/scoring/scoring-engine.ts) lines 430-512 | `0.15 × baseTruth + 0.85 × (0.5 + 0.5 × net / count)` | **Built; Next.js app, not published**, and only on its `/protocol` demo, not on its belief page |
 | The cost-benefit recursion | `calculateRecursiveArgumentScore` in [src/core/scoring/cba-scoring.ts](https://github.com/myklob/ideastockexchange/blob/master/src/core/scoring/cba-scoring.ts) lines 81-107 | `base + Σ subScore × 0.5^(depth − 1)` | **Built; Next.js app, not published**, on its `/cba` pages |
@@ -196,7 +196,7 @@ That is not a bug and it is pinned by a test: `test_argument_alone_can_never_lea
 
 What it does to the published numbers today (a calculation, run on `content/` on 27 November 2026): of 7,123 pages, 6,190 read exactly 0.50. Of the 245 beliefs, 183 read exactly 0.50, 12 read above it and 50 below. Fifty-two beliefs argue to above 0.50 on their own rows and are held at or below 0.50 by a load-bearing premise nobody has argued up. A worked case follows below.
 
-That is why the owner's starting rule is printed beside the truth score on every belief page: "Counting every reason until it is argued down". Under it, 87 of the 245 beliefs read above 0.50, 43 below and 114 at 0.50, and 1 lists nothing it could count (same calculation). The beliefs where the two rules differ most are ranked on [Where the two rules disagree](https://myklob.github.io/ideastockexchange/beliefs/compare.html).
+That is why the owner's starting rule is on every belief page, and since December 2026 leads it as the Score. Read as a share, which is how it led the page until then, 87 of the 245 beliefs read above 0.50, 43 below and 114 at 0.50, and 1 lists nothing it could count (same calculation). The beliefs where the two rules differ most are ranked on [Where the two rules disagree](https://myklob.github.io/ideastockexchange/beliefs/compare.html).
 
 ## Recursion: The Key to Scaling Reason
 
@@ -363,13 +363,16 @@ In the unpublished Next.js app, `A / (A + D)` over argument strengths means list
 That is what [tally.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/tally.py) is. It keeps every factor (so a reason argued false, Truth near 0, weighs nearly nothing, and a duplicate argued redundant, Uniqueness near 0, adds nearly nothing) and drops the two things that hold the argued score at 0.50: the `2 × Truth − 1` and the confidence gate.
 
 ```
-a reason or prediction weighs   Truth × Linkage × Importance × Uniqueness
+a reason or prediction weighs   (Truth + Argument score) × Linkage × Importance × Uniqueness
 a finding weighs                the same × (1 + ESIW × ERQ × ERP/100), uncapped
 independent reasons on a side   the sum of Uniqueness over its reasons
+Score                           weight for - weight against: signed, with no ceiling and no floor
 share for                       (weight for + w × p0) / (weight for + weight against + w)
 ```
 
-The evidence strength `ESIW × ERQ × ERP/100` has no ceiling, as the owner prefers: a statistic (0.90) replicated 20 times with 100% agreement weighs `1 + 18 = 19` times a bare reason. The argued truth score's own evidence prior is still bounded (replication capped at 2.0, p0 between 0.05 and 0.95), and changing that is a rule change with a conformance diff to review ([conformance.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/conformance.py), `python3 conformance.py --write`). The two rules have not yet been compared and neither leads; see the [method page](https://myklob.github.io/ideastockexchange/beliefs/method.html#tally).
+Argument score is the listed claim's own Score, read from its own page, so a claim with nothing filed under it adds its Truth alone. The Score is the number a belief or claim page leads with (the owner's direction, December 2026: signed and open ended, "not a percentage"); the share led the page until then. It is taken over each row's weight with nothing read from beneath it (Truth × Linkage × Importance × Uniqueness, a finding's times its strength), and is kept for the method page's comparison and read by no page's Score.
+
+The evidence strength `ESIW × ERQ × ERP/100` has no ceiling, as the owner prefers: a statistic (0.90) replicated 20 times with 100% agreement weighs `1 + 18 = 19` times a bare reason. The argued truth score's own evidence prior is still bounded (replication capped at 2.0, p0 between 0.05 and 0.95), and changing that is a rule change with a conformance diff to review ([conformance.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/conformance.py), `python3 conformance.py --write`). The two rules were compared on every belief in November 2026, and since December 2026 the count-every-reason rule leads each belief page as the Score; see the [method page](https://myklob.github.io/ideastockexchange/beliefs/method.html#tally).
 
 ## What Makes This Different
 
@@ -438,7 +441,7 @@ And the files this page quotes:
 | [tools/static-site/score_reference.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/score_reference.py) | The published row rule, page truth, load-bearing cap, constants |
 | [tools/static-site/evidence.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/evidence.py) | Where a page starts: ESIW tiers, `p0`, replication weight |
 | [tools/static-site/confidence.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/confidence.py) | How much a page's score is allowed to count |
-| [tools/static-site/tally.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/tally.py) | The owner's count-every-reason rule, printed beside the truth score |
+| [tools/static-site/tally.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/tally.py) | The owner's count-every-reason rule, which the Score on each belief and claim page is counted by |
 | [tools/static-site/sensitivity.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/sensitivity.py) | Which single input would change the answer |
 | [tools/static-site/reasonrank.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/reasonrank.py) | How much of the site rests on a page |
 | [tools/static-site/similarity.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/similarity.py) | Which claims say the same thing |

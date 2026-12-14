@@ -169,7 +169,7 @@ CODES = {
     'E-UNDER-VOTE': 'a line pushed in under a vote', 'E-TWO-PAGES': 'two site addresses on one line',
     'E-TWO-ADDRESSES': 'two web addresses for one line', 'E-DASH': 'a long or spaced dash, in strict mode',
     'E-SIDE': 'a side that cannot be settled, or a sign the label contradicts in strict mode',
-    'E-UNDERCUT': '_ with a label that is not about relevance', 'E-CATEGORY': 'a topic cell\'s bracket missing or wrong',
+    'E-UNDERCUT': '_ with a label that is not about linkage', 'E-CATEGORY': 'a topic cell\'s bracket missing or wrong',
     'E-TERM': 'a definition with no term', 'E-TOPIC-CELL': 'a topic cell away from a topic, or a page row on one',
     'E-SELF': 'a page listed as a row on itself', 'E-NEEDS-ROW': 'a factor line or heading with no row to argue',
     'E-WRONG-HEAD': 'a factor kind under another factor\'s heading', 'E-WRONG-ROW': 'a heading or kind under a row it does not fit',
@@ -227,8 +227,8 @@ for _f in N.FIELDS.values():
 del _f
 _THING = {'value': 'value', 'definition': 'definition', 'dispute': 'dispute', 'category': 'Filed under line', 'stack': 'Stack cell',
           'topic_values': 'Topic values cell'}
-_FAMILY = {'link': ('relevance', 'Relevance:'), 'imp': ('importance', 'Importance:'), 'uniq': ('uniqueness', 'Uniqueness vs [k]:'),
-           'equiv': ('sameness', 'Sameness:'), 'drives': ('the driver', 'Driver:')}
+_FAMILY = {'link': ('linkage', 'Linkage:'), 'imp': ('importance', 'Importance:'), 'uniq': ('uniqueness', 'Uniqueness vs [k]:'),
+           'equiv': ('equivalence', 'Equivalence:'), 'drives': ('the driver', 'Driver:')}
 
 
 class Node:
@@ -749,7 +749,7 @@ def _vote(n, rest, post):
     n.shape, n.label_text, n.value = 'vote', 'Vote', rest.strip()
     n.vote = N.VOTES.get(N.fold(rest))
     if n.vote is None:
-        post.stop(n.line_no, 'E-VOTE', f'Line {n.line_no}: Vote: takes agree, disagree, bears on it or does not bear on it.')
+        post.stop(n.line_no, 'E-VOTE', f'Line {n.line_no}: Vote: takes agree, disagree, strong linkage or weak linkage.')
         n.bad = True
 
 
@@ -1029,7 +1029,7 @@ def _k5(n, post):
                         f'Line {no}: {n.label_text}: questions the row\'s own claim, and _ says the row does not bear. In strict mode, write - instead.')
             n.sign = 'disagree'
         elif fam not in ('link', 'fallacy'):
-            post.stop(no, 'E-UNDERCUT', f'Line {no}: _ says the row above does not bear on its page, so a label with it must be a relevance '
+            post.stop(no, 'E-UNDERCUT', f'Line {no}: _ says the row above does not bear on its page, so a label with it must be a linkage '
                                         f'label or a fallacy, and {n.label_text}: is neither. Use - instead.')
             n.bad = True
             return
@@ -1183,7 +1183,7 @@ def _places(post):
                                                     f'which has no factors of its own.')
                 elif p.section not in head.sections:
                     if head.cell == 'equiv':
-                        post.stop(no, 'E-WRONG-ROW', f'Line {no}: Sameness: is for a Stronger version or Weaker version row, and line {p.line_no} is {_what(p)}.')
+                        post.stop(no, 'E-WRONG-ROW', f'Line {no}: Equivalence: is for a Stronger version or Weaker version row, and line {p.line_no} is {_what(p)}.')
                     elif head.cell == 'drives':
                         post.stop(no, 'E-WRONG-ROW', f'Line {no}: Driver: is for an Interest row: it argues whether that interest really drives the position.')
                     else:
