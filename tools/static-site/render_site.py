@@ -2660,22 +2660,46 @@ def respond_link(c, on, x, noun='argument', up='../'):
             f'Respond to this {noun}</a>')
 
 
+# the wording of a form that a link can hand its form: each changes words in a field the section's form already has
+SAID = ('hint', 'source', 'sides')
+
+
 def add_form(up, section, side='agree', page=None, topic=None, first=False, labelled=True, choose=None, choose_label=None, override=None):
     """One form of section E. `up` is how the page reaches the site root ('' at the root, '../' under p/ and
-    t/), which is where contribute.js finds data/claims_index.json. Without a script the form still works:
-    GitHub prefills the fields it knows from the query and ignores the rest. A topic page passes its key as
-    `page` and one of ise_tables.TOPIC_SECTIONS as `section`; the row then lands in that topic's cell.
+    t/), which is where contribute.js finds data/claims_index.json. A topic page passes its key as `page` and one
+    of ise_tables.TOPIC_SECTIONS as `section`; the row then lands in that topic's cell.
 
-    What the page shows is one line, the link that opens the form: a box per table was a quarter of a belief
-    page's height, spent on fields most readers never type in. The form is a popover, so the link opens it with
-    no script, and a browser that does not know the attribute shows the form in place as before. A link to the
-    form's id opens it too (contribute.js), or shows it in place when scripts are off. The link is the only
-    markup this adds, because every byte here is repeated on every form of every page; the close button is the
-    script's, and without it a click outside the form or the Escape key closes it.
+    What the page carries is one line, the link that opens the form, and not the form: a form under every table
+    was half of all the HTML on the site, every byte of it repeated on every page. The forms are written once, to
+    data/forms.html (forms_fragment), and contribute.js builds a link's form from there the first time the link is
+    used: the link names the section and the side, its address the page, its words the form's heading, and data-o
+    any wording `override` changed. The link's id is the id the form had, so a link to #add-... still lands. Its
+    address is GitHub's own form for the same table with the page, section and side filled in, which is where it
+    goes with scripts off or before the forms have arrived; the issue form supplies its own label, and intake
+    rebuilds a title that is only the form's prefix, so the address carries neither.
 
-    A list page that is not itself a page passes `choose`, the (key, label) pages the row could go on, and the
-    reader picks one; `override` replaces the wording of the form (label, hint, source, sides) where the same
-    section reads differently in a different place, as a prediction does on a work's page."""
+    Three forms stay whole on the page, a popover behind a button that opens it with no script: the one that
+    proposes a belief, which goes to another issue form; a list page's, which passes `choose`, the (key, label)
+    pages the row could go on, for the reader to pick one; and one with no visible heading. So does a form whose
+    `override` changes more than words (label, hint, source, sides), which a link cannot carry. `override` is for a
+    section that reads differently in a different place, as a prediction does on a work's page."""
+    base, said = FORMS[section], override or {}
+    fid, label, form = _form(up, section, side, page, topic, first, labelled, choose, choose_label, override)
+    words = all(k == 'label' or (k in SAID and bool(v) == bool(base[k])) for k, v in said.items())
+    if section == 'belief' or choose or not labelled or not page or not words:
+        return f'<button type="button" class="addlink" popovertarget="{fid}">{esc(label)}</button>' + form
+    from urllib.parse import quote
+    o = {k: said[k] for k in SAID if k in said and said[k] != base[k]}
+    # single quotes around the JSON, so its own double quotes cost a byte each and not six
+    o = (" data-o='" + html.escape(json.dumps(o, separators=(',', ':'), ensure_ascii=False), quote=False).replace("'", '&#39;') + "'") if o else ''
+    return (f'<a class="addlink" id="{fid}" href="{NEW_ISSUE}?template=contribute.yml&amp;page={quote(page, safe="")}&amp;section={section}&amp;side={side}" '
+            f'data-add="{section}"{"" if side == "agree" else f" data-side={chr(34)}{side}{chr(34)}"}{o} target="_blank" rel="nofollow noopener">{esc(label)}</a>')
+
+
+def _form(up, section, side='agree', page=None, topic=None, first=False, labelled=True, choose=None, choose_label=None, override=None):
+    """A form's id, its heading and its markup. Without a script the form still works: it is a GET to GitHub's
+    new-issue address, which prefills the fields it knows from the query and ignores the rest. The close button is
+    the script's, and without it a click outside the form or the Escape key closes it."""
     F = dict(FORMS[section], **(override or {}))
     label, hint, source, sides, cats = F['label'], F['hint'], F['source'], F['sides'], F['cats']
     belief = section == 'belief'
@@ -2683,8 +2707,7 @@ def add_form(up, section, side='agree', page=None, topic=None, first=False, labe
     if section == 'argument': label = label % side
     if first: label = re.sub(r'^Add an? ', 'Add the first ', label)
     if choose: page = choose[0][0]
-    o = [f'<button type="button" class="addlink" popovertarget="{fid}">{esc(label)}</button>'
-         f'<form class="add" id="{fid}" popover method="get" action="{NEW_ISSUE}" target="_blank" rel="noopener" '
+    o = [f'<form class="add" id="{fid}" popover method="get" action="{NEW_ISSUE}" target="_blank" rel="noopener" '
          f'data-index="{up}data/claims_index.json" data-page="{esc(page or "")}" data-section="{section}" data-side="{side}" data-repo="{REPO}">']
     # the title is what a submission with no script arrives under; the script rebuilds it with the first words typed
     hidden = [('template', 'belief.yml' if belief else 'contribute.yml'), ('labels', 'belief' if belief else 'contribution'),
@@ -2729,7 +2752,15 @@ def add_form(up, section, side='agree', page=None, topic=None, first=False, labe
     o.append('<p class="dup" aria-live="polite"></p>')
     o.append('<p class="fine">Submitting opens GitHub. As you type, claims already on the site that say the same thing are shown, '
              'and a duplicate becomes a vote for the one already here.</p></form>')
-    return ''.join(o)
+    return fid, label, ''.join(o)
+
+
+def forms_fragment():
+    """data/forms.html: every form an Add link can open, once, for contribute.js to build a link's form from. Each is
+    the form as a page used to carry it, with no page named and the site root as where it stands; a reason has one
+    for each side, because its heading and its title differ. It is a piece of markup and not a page: nothing links
+    it, and no reader opens it."""
+    return ''.join(_form('', s, side)[2] for s in FORMS if s != 'belief' for side in (('agree', 'disagree') if s == 'argument' else ('agree',)))
 
 
 def forms_grid(up, page, sections, first=True):
@@ -2745,7 +2776,7 @@ def take_part(up, page_kind='page', key=None):
     return (f'<p class="take" id="take-part"><strong>Add to this {esc(page_kind)}.</strong> Every table above that takes entries has an Add link that opens a '
             f'short form; submitting it opens a prefilled GitHub issue, which needs a free account (<a href="{SIGNUP}" rel="nofollow">sign up</a>). '
             f'<a href="{up}{GUIDE.PAGE}#take-part">What happens next, and other ways to take part</a>.</p>'
-            '<noscript><p class="fine">With scripts turned off, each form still opens GitHub with this page and its table filled in; '
+            '<noscript><p class="fine">With scripts turned off, each Add link opens the form on GitHub with this page and its table filled in; '
             'the check for a claim already on the site and the Copy as text button need scripts.</p></noscript>'
             + (outline_link(key, up) if key else ''))
 
@@ -5661,18 +5692,18 @@ textarea.share{display:block;width:100%;max-width:100%;box-sizing:border-box;fon
 .add button:hover{background:var(--navy2);border-color:var(--navy2)}.add button:focus-visible{outline:2px solid var(--navy2);outline-offset:2px}
 .add .lean{margin:6px 0 0;font-size:13px;color:var(--dis-ink)}.add .lean:empty{display:none}.add .dup{margin:8px 0 0;font-size:13px}.add .dup:empty{display:none}.add .dup ul{margin:4px 0 0;padding-left:18px}.add .dup li{margin:3px 0}
 .add .fine{margin:8px 0 0}.add .est{display:flex;gap:6px}.add .est input{min-width:0;flex:1}.side .add{margin-top:10px}
-.forms{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:12px}.forms .add{margin:0}.forms.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
-.addlink,.add .x{display:none}
+.forms{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:6px}.forms .add{flex:1 1 100%;margin:0}.forms.wide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:10px;margin-top:12px}
+.addlink{display:block;width:fit-content;max-width:100%;margin:6px 0 0;padding:5px 0;border:0;background:none;color:var(--navy);font:600 13px/1.3 var(--sans);text-align:left;cursor:pointer}
+.addlink::before{content:"+ "}.addlink:hover{text-decoration:underline}.addlink:focus-visible{outline:2px solid var(--navy2);outline-offset:2px}.forms .addlink{margin:0}
+button.addlink,.add .x{display:none}
 @supports selector(:popover-open){
-.addlink{display:block;max-width:100%;margin:6px 0 0;padding:5px 0;border:0;background:none;color:var(--navy);font:600 13px/1.3 var(--sans);text-align:left;cursor:pointer}
-.addlink::before{content:"+ "}.addlink:hover{text-decoration:underline}.addlink:focus-visible{outline:2px solid var(--navy2);outline-offset:2px}
+button.addlink{display:block}.forms.wide{display:flex;gap:0 22px;margin-top:6px}
 .add[popover]:not(:popover-open):not(:target),.add[data-wired]:not(:popover-open){display:none}
 .add[popover]:popover-open{position:fixed;inset:max(12px,10vh) 0 auto;margin:0 auto;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - max(12px,10vh) - 12px);overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:16px 18px;box-shadow:0 14px 44px rgba(0,0,0,.3)}
 .add[popover]:popover-open::backdrop{background:rgba(12,18,32,.5)}
 .add[popover]:popover-open>label:not(.lab){font-size:15px;margin:0 30px 8px 0}
 .add[popover]:popover-open .x{display:block;position:absolute;top:8px;right:8px;padding:2px 8px;border:0;background:none;color:var(--mute);font:400 22px/1 var(--sans)}
 .add[popover]:popover-open .x:hover{background:none;color:var(--ink)}
-.forms{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:6px}.forms .addlink{margin:0}.forms .add{flex:1 1 100%}
 .how[popover]:not(:popover-open){display:none}
 .how[popover]:popover-open{position:fixed;inset:max(12px,10vh) 0 auto;margin:0 auto;width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - max(12px,10vh) - 12px);overflow:auto;border-radius:8px;padding:16px 18px;box-shadow:0 14px 44px rgba(0,0,0,.3)}
 .how[popover]:popover-open::backdrop{background:rgba(12,18,32,.5)}
@@ -7117,6 +7148,8 @@ def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', 
     # and the script that runs it is copied beside the pages
     with open(os.path.join(outdir, 'data', 'claims_index.json'), 'w', encoding='utf-8') as fh:
         json.dump(claims_index(c, entry), fh, indent=1, ensure_ascii=False)
+    # every form an Add link opens, once: a page carries the link, and the script builds the form from this file
+    _write(os.path.join(outdir, 'data', 'forms.html'), forms_fragment())
     import vocab as V
     with open(os.path.join(outdir, 'data', 'vocab.json'), 'w', encoding='utf-8') as fh:
         json.dump(V.as_json(c.prov.get('rev')), fh, indent=1, ensure_ascii=False)

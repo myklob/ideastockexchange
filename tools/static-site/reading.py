@@ -462,7 +462,7 @@ def sections(min_voters=3):
             'If you would rather use git, everything here is stored in the '
             '<a href="https://github.com/myklob/ideastockexchange">repository</a>. Without an account, the Copy as text '
             'button in any form puts your submission on the clipboard so you can send it another way. With scripts turned '
-            'off, each form still opens GitHub with the page and its table filled in; the check for a claim already on the '
+            'off, each Add link opens the form on GitHub with the page and its table filled in; the check for a claim already on the '
             'site and the Copy as text button need scripts.',
             'Every page can also be copied as a Reason Outline, plain text that holds everything listed on it: copy it, add your own lines '
             'under the ones they are about, and post it back with the outline form '

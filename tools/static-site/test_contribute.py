@@ -6,7 +6,7 @@ round). So the port is held to intake.Matcher, the Python engine over the very l
 (data/claims_index.json), to 1e-9 on real pairs, and the URLs it opens are held to the issue-form field ids the
 Action parses.
 """
-import json, os, shutil, subprocess, sys, tempfile, unittest
+import html, json, os, re, shutil, subprocess, sys, tempfile, unittest
 from urllib.parse import parse_qs, urlsplit
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import similarity as S
@@ -38,11 +38,11 @@ process.stdout.write(JSON.stringify(out));
 """.replace('REPO', json.dumps(REPO))
 
 
-def run_node(job):
+def run_node(job, script=None):
     d = tempfile.mkdtemp(prefix='ise-contrib-')
     try:
         runner, inp = os.path.join(d, 'run.js'), os.path.join(d, 'job.json')
-        with open(runner, 'w', encoding='utf-8') as fh: fh.write(RUNNER)
+        with open(runner, 'w', encoding='utf-8') as fh: fh.write(script or RUNNER)
         with open(inp, 'w', encoding='utf-8') as fh: json.dump(job, fh)
         r = subprocess.run(['node', runner, JS, inp], capture_output=True, text=True, timeout=120)
         if r.returncode: raise AssertionError('node failed: ' + r.stderr)
@@ -246,9 +246,9 @@ process.stdout.write(JSON.stringify(out));
 
 
 class TestALinkToAFormOpensIt(unittest.TestCase):
-    """A form is a popover behind a one-line link, so a link to its id has nowhere on the page to scroll to.
-    The script opens the form instead, with the table the row would join behind it. It leaves alone a form it
-    has not wired (which the styles then show in place) and anything that is not a popover."""
+    """A form that stays whole on a page is a popover behind a one-line button, so a link to its id has nowhere on
+    the page to scroll to. The script opens the form instead, with the table the row would join behind it. It
+    leaves alone a form it has not wired (which the styles then show in place) and anything that is not a popover."""
 
     @classmethod
     def setUpClass(cls):
@@ -272,6 +272,308 @@ class TestALinkToAFormOpensIt(unittest.TestCase):
     def test_anything_else_is_left_to_the_browser(self):
         for case in ('unwired', 'notPopover', 'missing', 'empty'):
             self.assertFalse(self.out[case], f'{case}: the script claims a link it cannot serve, so the click goes nowhere')
+
+
+# A page small enough to hold in a test: elements, attributes, a reader for the markup render_site writes and the
+# few selectors contribute.js asks for. With it the script's own code runs on the build's own markup under node.
+PAGE = r"""
+var fs = require('fs'), job = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
+var VOID = {input: 1, br: 1, hr: 1, img: 1}, ENT = {amp: '&', lt: '<', gt: '>', quot: '"', apos: "'"};
+var shown = [], scrolled = [], opened = [], asked = [], later = [];
+function decode(s) {
+  return s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, function (m, e) {
+    if (e.charAt(0) !== '#') return ENT.hasOwnProperty(e) ? ENT[e] : m;
+    return String.fromCharCode(e.charAt(1).toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10));
+  });
+}
+function Node(tag, text) { this.tagName = tag; this.text = text; this.attrs = {}; this.order = []; this.childNodes = []; this.parentNode = null; this.handlers = {}; }
+var P = Node.prototype;
+P.getAttribute = function (k) { return this.attrs.hasOwnProperty(k) ? this.attrs[k] : null; };
+P.hasAttribute = function (k) { return this.attrs.hasOwnProperty(k); };
+P.setAttribute = function (k, v) { if (!this.attrs.hasOwnProperty(k)) this.order.push(k); this.attrs[k] = String(v); };
+P.appendChild = function (n) { return this.insertBefore(n, null); };
+P.insertBefore = function (n, ref) {
+  if (n.parentNode) n.parentNode.childNodes.splice(n.parentNode.childNodes.indexOf(n), 1);
+  n.parentNode = this;
+  if (ref) this.childNodes.splice(this.childNodes.indexOf(ref), 0, n); else this.childNodes.push(n);
+  return n;
+};
+P.cloneNode = function () {
+  var c = new Node(this.tagName, this.text), self = this;
+  this.order.forEach(function (k) { c.setAttribute(k, self.attrs[k]); });
+  this.childNodes.forEach(function (n) { c.appendChild(n.cloneNode(true)); });
+  return c;
+};
+P.walk = function (fn) { this.childNodes.forEach(function (n) { if (n.tagName) { fn(n); n.walk(fn); } }); };
+function simple(sel) {
+  var m = /^([a-z]*)((?:\.[\w-]+|\[[^\]]+\]|:not\(\.[\w-]+\))*)$/.exec(sel.trim());
+  if (!m) throw new Error('a selector this page cannot read: ' + sel);
+  return {tag: m[1], rest: m[2].match(/\.[\w-]+|\[[^\]]+\]|:not\(\.[\w-]+\)/g) || []};
+}
+P.matches = function (list) {
+  var self = this, cls = (this.attrs['class'] || '').split(' ');
+  if (list === ':popover-open') return !!this.open;
+  return list.split(',').some(function (sel) {
+    var s = simple(sel);
+    return (!s.tag || s.tag === self.tagName) && s.rest.every(function (r) {
+      if (r.charAt(0) === '.') return cls.indexOf(r.slice(1)) >= 0;
+      if (r.charAt(0) === ':') return cls.indexOf(r.slice(6, -1)) < 0;
+      var a = /^\[([\w-]+)(?:([\^$]?=)"?([^"\]]*)"?)?\]$/.exec(r), v = self.getAttribute(a[1]);
+      if (v === null) return false;
+      return !a[2] || (a[2] === '=' ? v === a[3] : a[2] === '^=' ? v.indexOf(a[3]) === 0 : v.slice(-a[3].length) === a[3]);
+    });
+  });
+};
+P.querySelectorAll = function (sel) { var out = []; this.walk(function (n) { if (n.matches(sel)) out.push(n); }); return out; };
+P.querySelector = function (sel) { return this.querySelectorAll(sel)[0] || null; };
+P.closest = function (sel) { for (var n = this; n && n.tagName; n = n.parentNode) if (n.matches(sel)) return n; return null; };
+P.addEventListener = function (type, fn) { (this.handlers[type] = this.handlers[type] || []).push(fn); };
+/* an event runs the element's own attribute (onchange) and listeners, then those of everything above it */
+P.fire = function (type, ev) {
+  ev = ev || {}; ev.target = this; ev.prevented = false; ev.preventDefault = function () { ev.prevented = true; };
+  if (this.attrs.hasOwnProperty('on' + type)) new Function(this.attrs['on' + type]).call(this);
+  for (var n = this; n; n = n.parentNode) (n.handlers[type] || []).forEach(function (fn) { fn.call(n, ev); });
+  return ev;
+};
+P.showPopover = function () { if (this.open) throw new Error('open already'); this.open = true; shown.push(this.id); this.fire('toggle', {newState: 'open'}); };
+P.hidePopover = function () { this.open = false; };
+P.scrollIntoView = function () { scrolled.push(this.id); };
+P.focus = function () {};
+function prop(name, get, set) { Object.defineProperty(P, name, {get: get || undefined, set: set || undefined}); }
+prop('id', function () { return this.attrs.id || ''; }, function (v) { this.setAttribute('id', v); });
+prop('name', function () { return this.attrs.name || ''; });
+prop('form', function () { return this.closest('form'); });
+prop('firstChild', function () { return this.childNodes[0] || null; });
+prop('nextSibling', function () { var s = this.parentNode.childNodes; return s[s.indexOf(this) + 1] || null; });
+prop('nextElementSibling', function () { for (var n = this.nextSibling; n; n = n.nextSibling) if (n.tagName) return n; return null; });
+prop('textContent', function () { return this.tagName ? this.childNodes.map(function (n) { return n.textContent; }).join('') : this.text; },
+  function (v) { this.childNodes = []; if (v) this.appendChild(new Node(null, String(v))); });
+/* what a field holds: a hidden field in its attribute, a typed one apart from it, a list by the option chosen */
+prop('value', function () {
+  if (this.tagName !== 'select') return this.typed !== undefined ? this.typed : (this.tagName === 'textarea' ? this.textContent : this.attrs.value || '');
+  var o = this.querySelectorAll('option'), i = this.chosen;
+  if (i === undefined) i = Math.max(0, o.findIndex(function (x) { return x.hasAttribute('selected'); }));
+  return o[i] ? o[i].attrs.value : '';
+}, function (v) {
+  if (this.tagName === 'select') this.chosen = this.querySelectorAll('option').findIndex(function (x) { return x.attrs.value === v; });
+  else if (this.attrs.type === 'hidden') this.setAttribute('value', v);
+  else this.typed = String(v);
+});
+prop('innerHTML', null, function (markup) {
+  var at = this, m, a, re = /<(\/?)([a-zA-Z][\w-]*)([^>]*)>|([^<]+)/g, attr = /([^\s=]+)(?:=(?:"([^"]*)"|'([^']*)'|(\S+)))?/g;
+  this.childNodes = [];
+  while ((m = re.exec(markup))) {
+    if (m[4] !== undefined) { at.appendChild(new Node(null, decode(m[4]))); continue; }
+    if (m[1]) { at = at.parentNode; continue; }
+    var n = new Node(m[2].toLowerCase());
+    while ((a = attr.exec(m[3]))) n.setAttribute(a[1], decode(a[2] !== undefined ? a[2] : a[3] !== undefined ? a[3] : a[4] || ''));
+    at.appendChild(n);
+    if (!VOID[n.tagName]) at = n;
+  }
+  if (at !== this) throw new Error('markup that does not close what it opens');
+});
+/* an element as markup, with what was typed or chosen in each field beside its attributes */
+function html(n) {
+  if (!n.tagName) return n.text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  var held = n.attrs.hasOwnProperty('name') && n.attrs.type !== 'hidden' ? ' {' + n.value + '}' : '';
+  return '<' + n.tagName + n.order.map(function (k) { return ' ' + k + '="' + n.attrs[k].replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '"'; }).join('') + held + '>' +
+    (VOID[n.tagName] ? '' : n.childNodes.map(html).join('') + '</' + n.tagName + '>');
+}
+var body = new Node('body');
+global.document = {
+  currentScript: {getAttribute: function () { return job.script; }}, readyState: 'complete',
+  createElement: function (t) { return new Node(t); }, createTextNode: function (t) { return new Node(null, t); },
+  getElementById: function (id) { return body.querySelector('[id="' + id + '"]'); },
+  querySelector: function (s) { return body.querySelector(s); }, querySelectorAll: function (s) { return body.querySelectorAll(s); },
+  addEventListener: function (type, fn) { body.addEventListener(type, fn); }
+};
+global.XMLHttpRequest = function () { var x = this; x.open = function (m, url) { x.url = url; }; x.send = function () { asked.push(x); }; };
+/* the window has no document of its own, so the script wires nothing until the test has put a page together */
+global.window = {open: function (url) { opened.push(url); }, location: {hash: ''}, handlers: {},
+  addEventListener: function (type, fn) { global.window.handlers[type] = fn; }, setTimeout: function (fn) { later.push(fn); }};
+/* the script afresh on an empty page: nothing fetched, nothing built, nobody listening */
+function load() {
+  body.childNodes = []; body.handlers = {}; asked.length = 0; later.length = 0; shown.length = 0; scrolled.length = 0;
+  delete require.cache[require.resolve(process.argv[2])];
+  return require(process.argv[2]);
+}
+function put(markup) { var host = new Node('div'); body.appendChild(host); host.innerHTML = markup; return host.firstChild; }
+function arrive(x, status, text) { x.status = status; x.responseText = text; x.onload(); }
+"""
+
+BUILDER = PAGE + r"""
+var out = {cases: []}, C = load();
+var TYPED = {text: 'Rainfall in the Cascades peaks in November & nobody disputes it.', source: 'GAO, "Stock trading", 2024', units: 'dollars per year',
+  magnitude: '20000', mag_low: '5000', mag_high: '60000', who: 'Officials need rules they can follow', url: 'https://example.org/s?a=1&b=2', date: '2026-12-01'};
+
+/* the form the script builds for a link, beside the form the page used to carry for it, each then filled in and sent */
+C.useForms(job.forms);
+job.cases.forEach(function (c, at) {
+  var link = put(c.link), built = C.formFor(link), ref = new Node('div'), fields = {};
+  var r = {id: link.id, after: link.nextElementSibling === built, again: C.formFor(link) === built};
+  ref.innerHTML = c.whole;
+  ref.firstChild.id = link.id + '-form';
+  C.wire(ref);
+  r.built = html(built); r.whole = html(ref.firstChild);
+  [built, ref.firstChild].forEach(function (form) {
+    form.querySelectorAll('[name]').forEach(function (n) {
+      if (n.attrs.type === 'hidden') { if (n.name === 'title') fields.title = n.value; return; }
+      if (n.tagName === 'select') { n.value = n.querySelectorAll('option')[n.name === 'side' ? at % 2 : 1].attrs.value; n.fire('change'); }
+      else n.value = n.name === 'category' ? 'A.1' : TYPED[n.name];
+      fields[n.name] = n.value;
+    });
+  });
+  r.side = built.getAttribute('data-side'); r.fields = fields;
+  built.fire('submit'); r.url = opened.pop();
+  ref.firstChild.fire('submit'); r.wholeUrl = opened.pop();
+  r.direct = C.issueUrl(job.repo, c.section, r.side, c.page, fields);
+  out.cases.push(r);
+});
+
+/* a click before the forms have arrived, a link to the form meanwhile, their arrival, and the clicks after it */
+C = load();
+var link = put(job.cases[0].link), other = put(job.cases[job.other].link), flow = out.flow = {};
+C.wire();
+flow.early = link.fire('click').prevented;
+flow.waits = C.openForm(link.id);
+flow.asked = asked.map(function (x) { return x.url; });
+later.forEach(function (fn) { fn(); });
+flow.askedOnce = asked.length;
+arrive(asked[0], 200, job.forms);
+flow.shown = shown.slice(); flow.scrolled = scrolled.slice();
+var form = link.nextElementSibling;
+flow.index = form.getAttribute('data-index');
+form.querySelector('[name=text]').value = 'kept';
+link.fire('pointerdown'); flow.second = link.fire('click').prevented; flow.shut = !form.open;
+link.fire('pointerdown'); flow.third = link.fire('click').prevented; flow.reopened = !!form.open;
+flow.kept = form.querySelector('[name=text]').value; flow.forms = body.querySelectorAll('form.add').length;
+flow.held = other.fire('click', {ctrlKey: true}).prevented; flow.heldBuilt = !!other.nextElementSibling;
+global.window.location.hash = '#' + other.id; global.window.handlers.hashchange();
+flow.byHash = !!(other.nextElementSibling && other.nextElementSibling.open);
+flow.unknown = C.openForm('add-nothing');
+
+/* the forms never arrive, refused by the server or lost on the way: every click is left to the link's own address */
+['refused', 'lost'].forEach(function (how) {
+  C = load();
+  var a = put(job.cases[0].link), r = out[how] = {};
+  C.wire();
+  later.forEach(function (fn) { fn(); });
+  if (how === 'refused') arrive(asked[0], 404, 'Not found');
+  r.asked = asked.length; r.click = a.fire('click').prevented; r.open = C.openForm(a.id); r.forms = body.querySelectorAll('form').length;
+});
+process.stdout.write(JSON.stringify(out));
+"""
+
+
+class TestAFormIsBuiltWhenItsLinkIsUsed(unittest.TestCase):
+    """A page carries a link under each table, and the forms are written once, to data/forms.html. The script
+    builds a link's form from that file the first time the link is used. Run here on the build's own markup: for
+    every table a page or a topic can take an entry in, each side of a reason, the first entry and the wording a
+    work's page gives its forms, the form the script builds is the form the page used to carry, and it sends
+    what that form sent. Until the forms have arrived, and if they never do, a click is left to the link's own
+    address, which is GitHub's form for the same table, so no click does nothing."""
+
+    PAGE_KEY = 'some-belief'
+    WORDED = [('prediction', True, {'label': 'Add a prediction the work made', 'hint': 'What the work said would happen, as one sentence',
+                                    'source': 'By when, and how it turned out (optional)', 'sides': ('borne out so far', 'not borne out')}),
+              ('interest', False, {'label': 'Add who gains or pays', 'sides': ('gains if the audience believes it', 'pays if the audience believes it')}),
+              ('obstacle', False, {'hint': 'It\'s "quoted" & <tagged>, in the reader\'s own words', 'sides': ('for A & B', "for 'them'")}),
+              ('criterion', True, {'label': 'Add a criterion for a great work'})]
+
+    @classmethod
+    def setUpClass(cls):
+        if not shutil.which('node'): raise unittest.SkipTest('node is not on PATH')
+        import render_site as RS
+        cls.RS = RS
+        made = [(s, side, first, None) for s in RS.FORMS if s != 'belief'
+                for side in (('agree', 'disagree') if s == 'argument' else ('agree',)) for first in (False, True)]
+        made += [(s, 'agree', first, o) for s, first, o in cls.WORDED]
+        cls.cases = []
+        for s, side, first, o in made:
+            fid, label, whole = RS._form('../', s, side, cls.PAGE_KEY, first=first, override=o)
+            cls.cases.append({'section': s, 'side': side, 'page': cls.PAGE_KEY, 'label': label, 'whole': whole, 'worded': bool(o),
+                              'link': RS.add_form('../', s, side, cls.PAGE_KEY, first=first, override=o)})
+        other = next(i for i, c in enumerate(cls.cases) if c['side'] == 'disagree')
+        cls.out = run_node({'script': '../contribute.js', 'forms': RS.forms_fragment(), 'repo': REPO, 'cases': cls.cases, 'other': other}, BUILDER)
+
+    def test_every_built_form_is_the_form_the_page_used_to_carry(self):
+        self.assertGreater(len(self.cases), 2 * (len(self.RS.FORMS) - 1))
+        self.assertEqual(len(self.out['cases']), len(self.cases))
+        for c, r in zip(self.cases, self.out['cases']):
+            what = f'{c["section"]} {c["side"]} "{c["label"]}"'
+            self.assertTrue(c['link'].startswith('<a class="addlink" id="'), f'{what}: the page would carry the form and not a link')
+            self.assertEqual(r['built'], r['whole'], f'{what}: the form built for the link is not the form the page carried')
+            self.assertIn(f'<label for="{r["id"]}-text">{html.escape(c["label"], quote=False)}</label>', r['built'], f"{what}: the form is not headed by its link's words")
+            self.assertIn('data-index="../data/claims_index.json"', r['built'], f'{what}: the duplicate check would look for the claims in the wrong place')
+            self.assertIn(f'data-page="{self.PAGE_KEY}"', r['built']); self.assertIn(f'<input type="hidden" name="page" value="{self.PAGE_KEY}">', r['built'])
+            self.assertIn(f'id="{r["id"]}-form"', r['built'], f'{what}: the form took the id of the link that opens it')
+            self.assertTrue(r['after'], f'{what}: the form is not put right after its link')
+            self.assertTrue(r['again'], f'{what}: a second use of the link built a second form')
+        worded = [r for c, r in zip(self.cases, self.out['cases']) if c['worded']]
+        self.assertIn('placeholder="What the work said would happen, as one sentence"', worded[0]['built'])
+        self.assertIn('aria-label="By when, and how it turned out (optional)"', worded[0]['built'])
+        self.assertIn('>borne out so far</option>', worded[0]['built']); self.assertIn('>not borne out</option>', worded[0]['built'])
+        self.assertIn('placeholder="It\'s &quot;quoted&quot; &amp; <tagged>, in the reader\'s own words"', worded[2]['built'], 'wording with a quote or an ampersand in it does not survive the link')
+
+    def test_a_built_form_opens_the_address_the_page_form_opened(self):
+        """Character for character: what the form sends is what the script's own issueUrl gives for the same fields,
+        and what the form the page used to carry sent. The page, the table and the side are the link's."""
+        sides = set()
+        for c, r in zip(self.cases, self.out['cases']):
+            what = f'{c["section"]} {c["side"]} "{c["label"]}"'
+            self.assertTrue(r['url'], f'{what}: submitting opened nothing')
+            self.assertEqual(r['url'], r['wholeUrl'], f'{what}: the built form and the form the page carried open different addresses')
+            self.assertEqual(r['url'], r['direct'], f'{what}: the form does not open what issueUrl gives for its fields')
+            u = urlsplit(r['url']); q = parse_qs(u.query)
+            self.assertEqual(u.scheme + '://' + u.netloc + u.path, REPO + '/issues/new')
+            title = self.RS.TITLES[c['section']]
+            if isinstance(title, dict): title = title[c['side']]
+            text = r['fields']['text']
+            self.assertEqual(q['title'], [f'{title}: {text[:60]}'], f'{what}: the issue arrives under the wrong title')
+            self.assertEqual((q['template'], q['labels'], q['page'], q['section'], q['text']),
+                             (['contribute.yml'], ['contribution'], [self.PAGE_KEY], [c['section']], [text]), what)
+            self.assertEqual(q['side'], [r['side']], what)
+            for name, typed in r['fields'].items():
+                if name not in ('title', 'side'): self.assertEqual(q[name], [typed], f'{what}: {name} did not reach the issue')
+            # with scripts off the link's own address opens the same issue form for the same page and table
+            link = parse_qs(urlsplit(html.unescape(re.search(r'href="([^"]+)"', c['link']).group(1))).query)
+            self.assertEqual(link, {'template': q['template'], 'page': q['page'], 'section': q['section'], 'side': [c['side']]}, what)
+            sides.add((c['side'], r['side']))
+        self.assertIn(('agree', 'disagree'), sides, 'no form had its side switched before it was sent, so the switch was not checked')
+        self.assertIn(('disagree', 'disagree'), sides, 'no reason to disagree was sent')
+
+    def test_until_the_forms_arrive_a_click_is_left_to_the_links_own_address(self):
+        flow = self.out['flow']
+        self.assertFalse(flow['early'], 'a click before the forms arrived was stopped, so it did nothing')
+        self.assertFalse(flow['waits'], 'the script claimed a link to a form it could not yet build')
+        self.assertEqual(flow['asked'], ['../data/forms.html'], 'the forms are not fetched from the site root, found from the script\'s own address')
+        self.assertEqual(flow['askedOnce'], 1, 'the forms were fetched twice')
+
+    def test_a_link_to_a_form_opens_it_when_the_forms_arrive(self):
+        flow = self.out['flow']
+        self.assertEqual(flow['shown'], ['add-argument-agree-form'], 'the form asked for while the forms were on their way did not open when they came')
+        self.assertIn('add-argument-agree', flow['scrolled'], 'the page did not move to the link whose form was asked for')
+        self.assertEqual(flow['index'], '../data/claims_index.json')
+        self.assertTrue(flow['byHash'], 'a link to #add-... did not open the form once the forms were in')
+        self.assertFalse(flow['unknown'], 'the script claims a link to a form that is not on the page')
+
+    def test_a_second_click_closes_the_form_and_a_third_brings_back_what_was_typed(self):
+        flow = self.out['flow']
+        self.assertTrue(flow['second']); self.assertTrue(flow['shut'], 'a click on the link of an open form left it open, where a button closes it')
+        self.assertTrue(flow['third']); self.assertTrue(flow['reopened'], 'the link did not open its form again')
+        self.assertEqual(flow['kept'], 'kept', 'what was typed was lost when the form was opened again')
+        self.assertEqual(flow['forms'], 1, 'a second form was built for the same link')
+
+    def test_a_click_with_a_key_held_is_left_to_the_browser(self):
+        self.assertFalse(self.out['flow']['held'], 'a click that asked for a new tab was stopped')
+        self.assertFalse(self.out['flow']['heldBuilt'])
+
+    def test_if_the_forms_never_arrive_every_click_still_goes_somewhere(self):
+        for how in ('refused', 'lost'):
+            r = self.out[how]
+            self.assertEqual(r['asked'], 1, how)
+            self.assertFalse(r['click'], f'{how}: with no forms to build from, a click was stopped and did nothing')
+            self.assertFalse(r['open'], f'{how}: the script claimed a link it could not serve'); self.assertEqual(r['forms'], 0, how)
 
 
 class TestTheIssueFormsLoad(unittest.TestCase):
@@ -309,8 +611,8 @@ class TestItIsPlainScript(unittest.TestCase):
         self.assertNotIn('\u2014', src)
         for token in ('=>', 'const ', 'let ', '`', 'class '):
             self.assertNotIn(token, src, f'{token!r} is not ES5')
-        self.assertLessEqual(src.count('\n'), 420)
-        for word in ('Copy as text', 'add it here as well', 'open it and vote'):
+        self.assertLessEqual(src.count('\n'), 520)
+        for word in ('Copy as text', 'add it here as well', 'open it and vote', 'data/forms.html'):
             self.assertIn(word, src, f'the script lost {word!r}')
         self.assertIn("voteUrl(repo, c.key, 'disagree', null, c.text)", src, 'a match offers no disagree link')
 
