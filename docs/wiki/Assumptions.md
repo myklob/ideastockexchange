@@ -334,7 +334,7 @@ These come from the wiki audit ([`docs/WIKI_AUDIT.md`](https://github.com/myklob
 2. **Can readers mark load-bearing premises through the forms, or is that author-only?** (audit question 92) Options: (a) author-only, and the page says a submitted component is marked by the maintainer before it can cap; (b) add `lb` to the contribution form and intake; (c) make it argued, which is option (b) of the first question.
 3. **Should an unargued load-bearing premise cap at 0.50?** (`CLAUDE.md` open decision 6) It is conservative and correct as probability, and it is what holds every capped belief at 0.50. The owner's direction on volume points toward counting contributions from the start; changing it is a rule change with a conformance diff, and waits on comparing `tally.py` against the argued rule on real pages.
 4. **Should the 233 "Required to accept / Required to reject" rows move anything?** Today they are read by no formula on the belief that lists them.
-5. **Should the app adopt the cap?** The app stores `survivesWithout` and ignores it, so the same belief scores differently in the two engines whenever a premise is weak. This is one face of `CLAUDE.md` open decision 1, which engine leads.
+5. **Should the app adopt the cap?** The app stores `survivesWithout` and ignores it, so the same belief scores differently in the two engines whenever a premise is weak. This is one face of the larger question of which engine the app ends up running (`CLAUDE.md`, "Scoring: which engine is which").
 
 ## Related pages
 

@@ -87,7 +87,7 @@ TruthScore = ProRank / (ProRank + ConRank)
 ProRank = Σ RR(arg) × linkage × importance × uniqueness   (pro arguments; ConRank likewise)
 ```
 
-There, listing an unargued reason raises the score. On the published site it does not. That disagreement about whether volume counts is open decision 1 in the project's notes, and the owner has asked for the two rules to be compared on real pages before either one leads. See [[ReasonRank]] and [[ReasonRank: Google's PageRank for Arguments]].
+There, listing an unargued reason raises the score. On the published site it raises the Score a page leads with and leaves the truth score, the number a page passes up to its parents, where it was. The owner asked for the two rules to be compared on real pages; that was done in November 2026, and the count-every-reason rule has led each belief page since December 2026. See [[ReasonRank]] and [[ReasonRank: Google's PageRank for Arguments]].
 
 ### Automatic recalculation
 
@@ -106,16 +106,19 @@ CONSTS = {'K': 1, 'UNARG': 0.5, 'DEFLINK': 1, 'DEFIMP': 0.5, 'DEFUNIQ': 1}
 
 A claim nobody has argued sits at 0.5, so (2 × 0.5 - 1) = 0 and it contributes exactly nothing. Ten refuted reasons to agree count *against* the belief instead of padding it. `p0` and `w` come from the evidence a page declares (`etype`, `erq`, `erp`): `p0 = 0.5 + 0.5 × ESIW × (2 × ERP/100 - 1)` and `w = k × 2.0 × ERQ / (ERQ + 1)`, so replication is capped at `REP_CAP = 2.0` × k (code: [`evidence.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/evidence.py); [the method page](https://myklob.github.io/ideastockexchange/beliefs/method.html#starts)). A page that declares nothing starts at 0.5 with weight 1. Confidence (0 to 1, from seven structural components, [`confidence.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/confidence.py)) says how much a page's score has earned the right to count.
 
-Beside that argued score, every belief page now prints the owner's starting rule, **"Counting every reason until it is argued down"** (code: [`tally.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/tally.py); [the method page](https://myklob.github.io/ideastockexchange/beliefs/method.html#tally)). It drops the (2 × Truth - 1) and the confidence gate, so a reason counts from the moment it is posted:
+Every belief page now leads with the owner's starting rule, **counting every reason until it is argued down**, as its Score, with the argued score beside it (code: [`tally.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/tally.py); [the method page](https://myklob.github.io/ideastockexchange/beliefs/method.html#tally)). It drops the (2 × Truth - 1) and the confidence gate, so a reason counts from the moment it is posted:
 
 ```
-a reason or prediction weighs   Truth × Linkage × Importance × Uniqueness
+a reason or prediction weighs   (Truth + Argument score) × Linkage × Importance × Uniqueness
 a finding weighs                the same, × (1 + ESIW × ERQ × ERP/100), uncapped
 independent reasons on a side   the sum of Uniqueness over its reasons
+Score                           weight for - weight against: signed, with no ceiling and no floor
 share for                       (weight for + w × p0) / (weight for + weight against + w)
 ```
 
-Nothing else reads the tally yet; the two rules are published side by side so they can be compared. See [[Truth Score]] and [[Evidence Verification Score (EVS)]].
+Argument score is the listed claim's own Score, read from its own page, so a claim with nothing filed under it adds its Truth alone. The Score is the number a belief or claim page leads with (the owner's direction, December 2026: signed and open ended, "not a percentage"); the share led the page until then. It is taken over each row's weight with nothing read from beneath it (Truth × Linkage × Importance × Uniqueness, a finding's times its strength), and is kept for the method page's comparison and read by no page's Score.
+
+Nothing else reads the Score; the two rules are published side by side, and since December 2026 this one leads the page. See [[Truth Score]] and [[Evidence Verification Score (EVS)]].
 
 ---
 

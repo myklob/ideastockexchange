@@ -166,18 +166,21 @@ The output lands on the belief page as the **Starts at** figure that opens the l
 
 Two things this is **not**. It is not a row multiplier: the finding's source quality sets the finding's own truth, and the row above reads that truth through the ordinary row rule. And it is not a property of the belief: the inputs belong to the finding's page, and a belief reads evidence only through its evidence rows, each counted as `sign x (2 x Truth - 1) x Confidence x Link x Imp x Uniq`, so a finding at 0.50 contributes nothing however often it is listed. This replaces the 2025 framing of EVS as something a belief has. The 2025 page's intro sentence is kept at the top of this page because it still says what the inputs are for; the thing it describes is now located one level down.
 
-### The owner's starting rule (tally.py): counted beside the truth score
+### The owner's starting rule (tally.py): the rule the Score is counted by
 
-The owner's October 2026 direction asked for a rule under which contributions count from the moment they are posted and evidence can weigh more than any argument without a ceiling. [`tally.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/tally.py) is that rule, printed on every belief page beside the argued truth score under the heading "Counting every reason until it is argued down" and read by no other number (code: `tally.py` lines 11 to 25 and `finding_strength()` at lines 30 to 34; method page anchor [#tally](https://myklob.github.io/ideastockexchange/beliefs/method.html#tally)):
+The owner's October 2026 direction asked for a rule under which contributions count from the moment they are posted and evidence can weigh more than any argument without a ceiling. [`tally.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/tally.py) is that rule. Since December 2026 its signed sum is the Score every belief and claim page leads with, the argued truth score beside it, and no other number reads it (the method page explains it under "Counting every reason until it is argued down"; code: `tally.py` lines 11 to 25 and `finding_strength()` at lines 30 to 34; method page anchor [#tally](https://myklob.github.io/ideastockexchange/beliefs/method.html#tally)):
 
 ```
-a reason or a prediction weighs    Truth x Linkage x Importance x Uniqueness
+a reason or a prediction weighs    (Truth + Argument score) x Linkage x Importance x Uniqueness
 a finding weighs                   the same, x (1 + ESIW x ERQ x ERP/100)        uncapped
 independent reasons on a side      the sum of Uniqueness over its reasons
+Score                              weight for - weight against: signed, with no ceiling and no floor
 share for                          (weight for + w x p0) / (weight for + weight against + w)
 ```
 
-`ESIW x ERQ x ERP/100` is the 2025 EVS product without the relevance factor (relevance enters once, as the row's Linkage), with **no cap**: `finding_strength()` is zero when no source type is named, "so an unclassified finding weighs exactly what a reason does", and grows linearly with replications. The `p0` and `w` are the same starting point and weight the truth score uses, so one unanswered reason moves a page part of the way and not to certainty. What this rule drops from the argued rule is the `(2 x Truth - 1)` that makes an unargued reason worth exactly zero and the confidence gate that zeroes a row whose page has no work behind it; those two are why most argued truth scores in the corpus read 0.50. A vote enters neither rule.
+Argument score is the listed claim's own Score, read from its own page, so a claim with nothing filed under it adds its Truth alone. The Score is the number a belief or claim page leads with (the owner's direction, December 2026: signed and open ended, "not a percentage"); the share led the page until then. It is taken over each row's weight with nothing read from beneath it (Truth x Linkage x Importance x Uniqueness, a finding's times its strength), and is kept for the method page's comparison and read by no page's Score.
+
+`ESIW x ERQ x ERP/100` is the 2025 EVS product without the relevance factor (relevance enters once, as the row's Linkage), with **no cap**: `finding_strength()` is zero when no source type is named, "so an unclassified finding weighs exactly what a reason does", and grows linearly with replications. The `p0` and `w` in the share are the same starting point and weight the truth score uses, so in that reading one unanswered reason moves a page part of the way and not to certainty. What this rule drops from the argued rule is the `(2 x Truth - 1)` that makes an unargued reason worth exactly zero and the confidence gate that zeroes a row whose page has no work behind it; those two are why most argued truth scores in the corpus read 0.50. A vote enters neither rule.
 
 ### The Next.js app: a different EVS
 
@@ -336,7 +339,7 @@ Four other tables in this repository assign numbers to kinds of evidence, and a 
 
 From CLAUDE.md, October 2026, as it bears on evidence:
 
-- **Volume.** Count truly independent reasons, weigh pro against con, count contributions from the moment they are posted. The site's argued rule does the opposite for an unargued row (it counts zero); `tally.py` does what the direction says and is printed beside it. Comparison on real pages decides.
+- **Volume.** Count truly independent reasons, weigh pro against con, count contributions from the moment they are posted. The site's argued rule does the opposite for an unargued row (it counts zero); `tally.py` does what the direction says. The two were compared on real pages in November 2026, and since December 2026 its signed sum is the Score a belief page leads with.
 - **Evidence weight.** Prefer no ceiling, so a body of replicated work can outweigh opinion by 15 or 200 times. `tally.py` uses `ESIW x ERQ x ERP/100` uncapped for that reason. The site's starting point is capped at weight `2k` and p0 in [0.05, 0.95]; the app's `log2` is uncapped but slow. The direction and the site's bound are in open conflict and that is recorded, not hidden.
 - **Votes.** Attention, never validity. Both engines' evidence paths agree; the 2025 page's "with voting" is the only place this page disagreed, and it is labelled above.
 - **Linkage with no argument.** Start trusting (the site's `DEFLINK = 1`) and lower it when argued. The site's ECRS-as-linkage already does this; the app's default `linkageScore 0.5` does not.
