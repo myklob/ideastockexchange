@@ -64,7 +64,7 @@ That rule governs the truth score, the number pages pass up. Since November 2026
 4. **POS and NEG** over argument, evidence and prediction rows together, each row landing on the side its sign puts it. A claim read by more than one row on the same page and filed side counts once, at the contribution largest in magnitude.
 5. **Argued truth** = (POS + w x p0) / (POS + NEG + w). **Belief score** = POS - NEG.
 6. **Truth** = min(argued truth, the smallest truth among load-bearing components that name a page and have something behind them). A premise at exactly 0.5 with no source tier and nothing contributing either way caps nothing; one at 0.5 because its source is split still caps.
-7. **An importance page** reads the max over its listed interests of Truth x Bears, or its own starting point when none is listed.
+7. **An importance page** reads the max over its listed interests of Truth x Linkage, or its own starting point when none is listed.
 8. **A media page** computes quality from its argument rows by rule 5 and impact from its impact rows the same way.
 
 **Compare to 1e-9** (`TOL`, `conformance.py:82`). Every number is a short chain of multiplications and one division, so any IEEE 754 double implementation lands within that.

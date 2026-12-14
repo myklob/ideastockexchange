@@ -8,8 +8,8 @@ Evidence can weigh more than any argument, without a ceiling: a body of replicat
 pile of opinion by 15 or 200 times. The owner also said to change the inputs and see whether volume counts, so this
 is published next to the argued truth score, and the two can be compared on real pages before either one leads.
 
-    a reason or a prediction weighs   (Truth + Score) x Linkage x Importance x Uniqueness, Score being the listed
-                                      claim's own net, below
+    a reason or a prediction weighs   (Truth + Argument score) x Linkage x Importance x Uniqueness, Argument score
+                                      being the listed claim's own Score, its net, below
     a finding weighs                  the same, x (1 + ESIW x ERQ x ERP/100), its uncapped evidence strength
     independent reasons on a side     the sum of Uniqueness over its reasons: two reasons that say the same thing
                                       count as one once a uniqueness page says so

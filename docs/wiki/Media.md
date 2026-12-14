@@ -92,23 +92,23 @@ Impact Score = Sales Data Score × Engagement Score × UGC Score × Citation Sco
 | **Citation Score** | Frequency in academic/media citations. | **Replaced twice, neither a citation frequency.** (1) "Most cited here" counts the belief pages on this site that list the work, "a count of where the work is used here, not of how good it is". (2) "Widely cited" and "Rarely cited" are starter patterns for argued reasons in the Influence Arguments table, so citation evidence moves Influence only through a reason row that wins its argument. External citation counts feed nothing. |
 | **Viewership Score** | Audience reach (for video/live content). | **Not implemented as a factor.** Same fate as Sales: the app's `reach` is the only audience figure. The site's engine table prints Reach as "not recorded ... No work here has one yet, so nothing is multiplied by it". |
 | **Validity Score** | Argument strength from our forum. | **Split in two, neither called Validity.** Craft became the argued **Quality** score; the truth of the message became **carried truth**, read from the belief pages (below). There is no forum: argument rows arrive through GitHub issue forms. |
-| **Linkage Score** | Confidence that the media truly supports/opposes the belief. | **Built, as Bears (site) and centrality (app).** The meaning shifted from "does it support or oppose?" (now the side column) to "how much of the work rides on this belief?". The site defaults to 1 when nobody has argued it; the app defaults to 0.5. See [[Linkage Scores]]. |
+| **Linkage Score** | Confidence that the media truly supports/opposes the belief. | **Built, as Linkage (site) and centrality (app).** The meaning shifted from "does it support or oppose?" (now the side column) to "how much of the work rides on this belief?". The site defaults to 1 when nobody has argued it; the app defaults to 0.5. See [[Linkage Scores]]. |
 | **Unique Score** | Avoids double-counting redundant arguments. | **Not implemented for works.** No media row in either engine has a uniqueness factor. Uniqueness pages exist on the site only for ordinary argument rows (`DEFUNIQ = 1`), so the reason rows on a work's own page can carry one, but the work itself cannot. See [[The Redundancy Problem]]. |
 
 Why the popularity factors were refused, on the site's own stated reasoning (code: the `works-important` entry in `render_site.py`): "How many people a work reached is recorded separately and is not this number: a huge audience that already agreed changes little." Multiplying sales into a score measures how good a work was at finding customers. Ten million copies sold to people who already agreed is a choir hearing its own sermon. The site would rather argue whether a work changed anyone's mind, and keep the head count beside it as a fact.
 
 ### What the published site computes: the row on a belief page
 
-Each belief page has a **Media Resources** section with two tables, **Supporting** on the left and **Weakening** on the right (one above the other, Supporting first, in a window narrower than about 1,136 pixels), each work on its own row with one line under it giving its Type (when typed), Bears, Quality, Influence and Importance, with its Score at the end (code: `media_table` in `render_site.py`):
+Each belief page has a **Media Resources** section with two tables, **Supporting** on the left and **Weakening** on the right (one above the other, Supporting first, in a window narrower than about 1,136 pixels), each work on its own row with one line under it giving its Type (when typed), Linkage, Quality, Influence and Importance, with its Total score at the end (code: `media_table` in `render_site.py`):
 
 ```
-Score = (2 × Quality - 1) × Bears × Influence × Importance
+Total score = (2 × Quality - 1) × Linkage × Influence × Importance
 ```
 
 | Factor | Where it comes from | Default when nobody has argued it |
 |---|---|---|
 | Quality | The work page's truth score, from its Quality Arguments | 0.50 (the neutral starting point) |
-| Bears | The row's linkage page (a linkage page of Type Media) | `DEFLINK = 1` when no linkage page exists |
+| Linkage | The row's linkage page (a linkage page of Type Media) | `DEFLINK = 1` when no linkage page exists |
 | Influence | The work page's Influence score, from its Influence Arguments | `UNARG = 0.5` |
 | Importance | The row's importance page | `DEFIMP = 0.5` |
 
@@ -119,7 +119,7 @@ Two rules make this row behave very differently from the 2025 product:
 1. **It is signed.** Quality enters as `2 × Quality - 1`, on a scale from -1 to +1, so a work nobody has argued (Quality 0.50) scores exactly 0. Listing a book proves nothing until someone argues it is any good. That is the same rule every argument row on the site follows (see [[Truth Score]]).
 2. **It is shown, not counted.** The section says so in print, "These works are shown, not counted," and its guide gives the reason: "the belief score is arguments, evidence and predictions only, because a book is a container for reasons rather than a reason" ([reading.html#media](https://myklob.github.io/ideastockexchange/beliefs/reading.html#media)). The 2025 BAQS note below anticipated this; the site made it the rule for every media number.
 
-**Worked example** (calculation from the engine on the tables at revision `3eb69f1`, 28 November 2026): the site files 361 works. 357 of them have Quality 0.50 and the other four 0.49, and every one has Influence 0.50, because almost nobody has yet filed a quality or influence reason on any work page. So all 375 media rows on belief pages score 0.00 or within a hair of it. On the congressional-trading belief, the Ziobrowski row reads (2 x 0.50 - 1) x 1 x 0.50 x 0.50 = 0. That row has a linkage page of its own ([`medi-ziobrowski-cheng-boyd-barring-members`](https://myklob.github.io/ideastockexchange/beliefs/p/medi-ziobrowski-cheng-boyd-barring-members.html)) which nobody has argued yet, and an empty linkage page starts at `DEFLINK`, so Bears still reads 1.00: opening the page to question the row moved nothing (`FACTOR_START = {'linkage': 1.0, 'uniqueness': 1.0}`, `tools/static-site/evidence.py:106`). Only 3 of the 375 media rows have a linkage page; the other 372 read `DEFLINK = 1` directly. That is the honest state of the corpus: the works are filed, and the arguing about them has barely started.
+**Worked example** (calculation from the engine on the tables at revision `3eb69f1`, 28 November 2026): the site files 361 works. 357 of them have Quality 0.50 and the other four 0.49, and every one has Influence 0.50, because almost nobody has yet filed a quality or influence reason on any work page. So all 375 media rows on belief pages score 0.00 or within a hair of it. On the congressional-trading belief, the Ziobrowski row reads (2 x 0.50 - 1) x 1 x 0.50 x 0.50 = 0. That row has a linkage page of its own ([`medi-ziobrowski-cheng-boyd-barring-members`](https://myklob.github.io/ideastockexchange/beliefs/p/medi-ziobrowski-cheng-boyd-barring-members.html)) which nobody has argued yet, and an empty linkage page starts at `DEFLINK`, so Linkage still reads 1.00: opening the page to question the row moved nothing (`FACTOR_START = {'linkage': 1.0, 'uniqueness': 1.0}`, `tools/static-site/evidence.py:106`). Only 3 of the 375 media rows have a linkage page; the other 372 read `DEFLINK = 1` directly. That is the honest state of the corpus: the works are filed, and the arguing about them has barely started.
 
 ### What the published site computes: Quality and Influence on a work's own page
 
@@ -149,18 +149,18 @@ Notice where sales and citations went. They did not vanish; they became *reasons
 
 The spreadsheet tooling (`build_subpages.py`) still calls the second table "Impact Arguments"; the rendered site calls it "Influence Arguments". Same table, same numbers.
 
-### What the published site computes: Accuracy of what it backs
+### What the published site computes: the Media truth score
 
 The site never argues a work's truth on the work's page. It reads it from the belief pages that cite the work (code: `carried_truth` and `work_accuracy` in `render_site.py`):
 
 ```
 carried truth = 2 × Truth(belief) - 1,   turned around (negated) when the work weakens the belief
-Accuracy of what it backs = Σ(carried truth × Bears) / Σ(Bears)   over the belief pages that cite the work
+Media truth score = Σ(carried truth × Linkage) / Σ(Linkage)   over the belief pages that cite the work
 ```
 
-It is blank ("none yet") until some belief cites the work. A work that argues *against* a false belief scores well, which is the point. The work page's **Beliefs This Work Carries** table lists each citing belief with Bears, Centrality, the belief's truth and the carried truth, ranked by |carried truth × centrality|, largest either way first, with competition ranks; if every row reads the same, the rows are listed supports first rather than numbered.
+It is blank ("none yet") until some belief cites the work. A work that argues *against* a false belief scores well, which is the point. The work page's **Beliefs This Work Carries** table lists each citing belief with its Direction, Linkage, Truth and carried truth, ranked by |carried truth × linkage|, largest either way first, with competition ranks; if every row reads the same, the rows are listed supports first rather than numbered.
 
-**Worked example** (calculation, same build): [Some Exploratory Findings on the Development of Musical Tastes](https://myklob.github.io/ideastockexchange/beliefs/p/some-exploratory-findings-development.html) (Morris B. Holbrook and Robert M. Schindler, 1989, a study) weakens the belief [Popular music really was better in the 1970s and 1980s than it is today](https://myklob.github.io/ideastockexchange/beliefs/p/popular-music-really-was.html) (topic: [Popular music](https://myklob.github.io/ideastockexchange/beliefs/t/popular-music.html)), which reads 0.41. Carried truth = -(2 × 0.41 - 1) = +0.18, Bears = 1, so its Accuracy is +0.18 (calculation from the engine at revision `3eb69f1`). Across all 361 works, Accuracy runs from -0.26 to +0.26 (the top is [The Unwinnable War](https://myklob.github.io/ideastockexchange/beliefs/p/unwinnable-war-washington-needs.html), which weakens a belief on aid to Ukraine that reads 0.37), and 212 works read exactly 0.00, because the beliefs they back have not been argued off 0.50 either.
+**Worked example** (calculation, same build): [Some Exploratory Findings on the Development of Musical Tastes](https://myklob.github.io/ideastockexchange/beliefs/p/some-exploratory-findings-development.html) (Morris B. Holbrook and Robert M. Schindler, 1989, a study) weakens the belief [Popular music really was better in the 1970s and 1980s than it is today](https://myklob.github.io/ideastockexchange/beliefs/p/popular-music-really-was.html) (topic: [Popular music](https://myklob.github.io/ideastockexchange/beliefs/t/popular-music.html)), which reads 0.41. Carried truth = -(2 × 0.41 - 1) = +0.18, Linkage = 1, so its Media truth score is +0.18 (calculation from the engine at revision `3eb69f1`). Across all 361 works, Accuracy runs from -0.26 to +0.26 (the top is [The Unwinnable War](https://myklob.github.io/ideastockexchange/beliefs/p/unwinnable-war-washington-needs.html), which weakens a belief on aid to Ukraine that reads 0.37), and 212 works read exactly 0.00, because the beliefs they back have not been argued off 0.50 either.
 
 This is a weighted average, not a sum. A sum would grow with every belief a work is filed under, which is the padding the site exists to stop (method page: "a score that grows with listing is the padding this site exists to stop").
 
@@ -171,7 +171,7 @@ The best-works page (`media.html`, explained section by section on [lists.html#w
 | Yardstick | Column | How | Question it answers |
 |---|---|---|---|
 | Most accurate | Accuracy | computed | Does what it backs hold up? |
-| Most important | Influence | computed | Did it change what people think, say or do? |
+| Most influential | Influence | computed | Did it change what people think, say or do? |
 | Best made | Quality | computed | How well does it make its case? |
 | Most entertaining | Reading | typed | Does it hold the people it reaches? |
 | Most cited here | Beliefs | counted | How many beliefs on this site cite it? |
@@ -189,7 +189,7 @@ The current template for a work's page, [`templates/media-analysis-template.html
 | Quality Score | 0 to 1 | the Quality Arguments table | Runs: the work page's truth score |
 | Influence Score | 0 to 1 | the Influence Arguments table | Runs: the work page's Influence |
 | Reach | people | typed, with its source (admissions, copies sold, views or circulation) | Not recorded on any work yet; the Scoring Engine table says so, and nothing multiplies by it |
-| Media Truth Score | -1 to +1 | the Beliefs table: each belief's truth weighted by how central it is to the work | Runs as **Accuracy of what it backs**, above |
+| Media Truth Score | -1 to +1 | the Beliefs table: each belief's truth weighted by how central it is to the work | Runs under that name, above |
 | Epistemic Impact | signed | Media Truth Score x Reach | Not computed on the site (no Reach); computed in the app, below |
 
 None of the five enters any belief's score. **Directness of Advocacy**, a dimension of the v3 template, was dropped as a multiplier in v4; the retirement stub [`templates/media-belief-argument-template.html`](https://github.com/myklob/ideastockexchange/blob/master/templates/media-belief-argument-template.html) says how a work carries a claim "is now a description that points the centrality debate at the right evidence". Two places still list it as a dimension and are out of date: the explainer template `templates/why_pro_con_media_per_belief.html:27` and the app's page `src/app/media/why-pro-con-media/page.tsx:56`. The app's Prisma field `directnessOfAdvocacy` (below) is stored and read by no score.
@@ -255,10 +255,10 @@ The 2025 page promised:
 | Feature | Status |
 |---|---|
 | Submit media agreeing or disagreeing with a belief | **Built on the site only**, through the GitHub issue forms described above. `test_render.py` checks that every belief is an option in the best-works page's picker. Nothing in the app lets a visitor add media. |
-| Vote on media relevance and accuracy | **Built, and deliberately inert.** A work page has Agree and Disagree vote links on its heading; a work's row on a belief page carries the same plus "Relevant: yes / no" (a vote on relevance) and, where the row has an importance page, "Matters here: yes / no". Votes land in `content/votes.csv`, "one row per (page key, on, GitHub login), latest wins; shown on the page, never scored" (README). Every page prints: "Votes are shown as what people think, next to what the analysis says, and never move a score." The app has no media votes. |
+| Vote on media relevance and accuracy | **Built, and deliberately inert.** A work page has Agree and Disagree vote links on its heading; a work's row on a belief page carries the same plus "Linkage: strong / weak" (a vote on the row's linkage) and, where the row has an importance page, "Importance: high / low". Votes land in `content/votes.csv`, "one row per (page key, on, GitHub login), latest wins; shown on the page, never scored" (README). Every page prints: "Votes are shown as what people think, next to what the analysis says, and never move a score." The app has no media votes. |
 | Weigh credibility higher for readers, buyers, reviewers and essayists | **Not implemented.** No reader-status flag or credibility weight exists in either engine, and on the site the question is moot by design: votes carry zero weight whoever casts them, and contributions are reasons in tables, scored by argument rather than by contributor. The media template's header keeps a "Reviewed by [Name], [Date]" line as attribution, not weight. |
 
-**The owner's direction (October 2026) on votes:** there are many scores; track what is popular separately from what stands up to analysis. Votes may decide what is promoted and given attention, never what is valid, and the gap between the two is worth showing because it says where people need more time with the argument. The site already does this: a home-page card ranks the gap between vote share and truth score once anyone has voted. A credibility weight for people who have read the work would fit that direction as a weight on *attention* (which works to show first), never on a score. The direction also names "the contributor's record" as an acceptable starting guess for an unargued linkage, so a reader's history could one day seed where a Bears page starts. Neither is built.
+**The owner's direction (October 2026) on votes:** there are many scores; track what is popular separately from what stands up to analysis. Votes may decide what is promoted and given attention, never what is valid, and the gap between the two is worth showing because it says where people need more time with the argument. The site already does this: a home-page card ranks the gap between vote share and truth score once anyone has voted. A credibility weight for people who have read the work would fit that direction as a weight on *attention* (which works to show first), never on a score. The direction also names "the contributor's record" as an acceptable starting guess for an unargued linkage, so a reader's history could one day seed where a linkage page starts. Neither is built.
 
 ## Book scoring metrics (proposed 2025, superseded)
 
@@ -283,8 +283,8 @@ BTS = (Logical Soundness Score + Verifiability Score) / 2
 
 | 2025 metric | Status | What replaced it |
 |---|---|---|
-| BAS | **Superseded.** | Two weighted *averages*, not sums: the site's Accuracy of what it backs, Σ(carried truth × Bears) / Σ(Bears), and the app's Media Truth Score, Σ(signed truth × centrality) / Σ(centrality). Neither has a uniqueness or importance factor. The per-row product that does exist on the site, (2 × Quality - 1) × Bears × Influence × Importance, is one row per work per belief and is shown, not counted. |
-| BLS | **Superseded** by Bears (site) and centrality (app). | The 2025 sample computed an unbounded sum of pro minus con. A site linkage page scores the bounded share (agree + w × p0) / (agree + disagree + w), between 0 and 1, and reads `DEFLINK = 1` when no page exists; the app's centrality is a stored number defaulting to 0.5. |
+| BAS | **Superseded.** | Two weighted *averages*, not sums: the site's Media truth score, Σ(carried truth × Linkage) / Σ(Linkage), and the app's Media Truth Score, Σ(signed truth × centrality) / Σ(centrality). Neither has a uniqueness or importance factor. The per-row product that does exist on the site, (2 × Quality - 1) × Linkage × Influence × Importance, is one row per work per belief and is shown, not counted. |
+| BLS | **Superseded** by Linkage (site) and centrality (app). | The 2025 sample computed an unbounded sum of pro minus con. A site linkage page scores the bounded share (agree + w × p0) / (agree + disagree + w), between 0 and 1, and reads `DEFLINK = 1` when no page exists; the app's centrality is a stored number defaulting to 0.5. |
 | BTS | **Refused by design.** | Both engines refuse to argue a work's truth on the work's page. Site: "Is what it backs true? That is argued on the belief pages that cite it, and this page only reads their scores." App (`media-truth.ts`): "each claim is evaluated at its own belief page, across ALL sources that make it". The reason is the one-claim-one-page rule: if *Freakonomics* and a journal article both claim the same thing, that claim should have one truth score, not one per book that repeats it. The (validity + verification) / 2 shape survives only at the belief level, in the app's `calculateTruthScoreBreakdown` ("Truth Score = (Logical Validity + Verification) / 2"). The media template still names a "Media Logical Validity Score" and says it "has no route here yet"; nothing computes it. |
 | BUS | **Not implemented for works.** | Uniqueness pages exist as a kind on the site and multiply argument rows (default `DEFUNIQ = 1`), but no media row or media page carries one, and the app has no uniqueness field on media. Novelty of a work's claims is not measured. |
 | BIS | **Superseded**, split three ways. | (1) **Influence**, argued on the work page, starting at 0.50. (2) **Importance**, the row's importance page on a belief page, default `DEFIMP = 0.5`. (3) **Reach**, typed: an integer in the app, "not recorded" on the site, and the one typed number the media template allows ("The one typed number is Reach, and it carries its source"). No averaging of sales, reviews and citations exists. |
@@ -379,7 +379,7 @@ The fixed weights (0.2, 0.3, 0.15) and the "AI 0.3" share are exactly what the p
 
 Each work on the site gets one page, laid out in the order of [`templates/media-analysis-template.html`](https://github.com/myklob/ideastockexchange/blob/master/templates/media-analysis-template.html) (wiki twin: [[Template: Media Analysis]]), an order `test_render.py` pins. There is no score or verdict above the arguments; the scorecard is the Scoring Engine at the foot.
 
-1. **Beliefs This Work Carries**: each citing belief, its Bears, centrality, truth and carried truth, and the Accuracy line.
+1. **Beliefs This Work Carries**: each citing belief, its Direction, Linkage, Truth and carried truth, and the Media truth score line.
 2. **Quality Arguments**: craft only, "never about whether the beliefs it backs are true".
 3. **Influence Arguments**: effect only; "a bad book can be influential".
 4. **The Strongest Case Against What It Carries**: for each belief the work backs, the best-scoring reason on the other side, taken from that belief's own page, not written here. If the work leaves it out, that is a One-sided reason under Quality Arguments.
@@ -388,7 +388,7 @@ Each work on the site gets one page, laid out in the order of [`templates/media-
 7. **Is It a Great Work? Evidence and Objective Criteria**: findings about quality (awards, critical consensus, documented errors, staying power) and proposed yardsticks with their latest reading. Shown, not counted; a finding moves Quality only through a reason that cites it.
 8. **Predictions the Work Made**: borne out so far, and not borne out. A failed prediction is scored as a reason to disagree under Quality Arguments.
 9. **Hidden Assumptions and Bias Risks**: what must hold for the scores to hold, and biases inflating or deflating them. See [[Assumptions]].
-10. **Definitions**, then the **Scoring Engine** (Quality score, Influence score, Accuracy of what it backs, Beliefs citing it, Reach "not recorded", ReasonRank and Work value), then **Contribute**.
+10. **Definitions**, then the **Scoring Engine** (Quality score, Influence score, Media truth score, Beliefs citing it, Reach "not recorded", ReasonRank and Work value), then **Contribute**.
 
 ## Mechanisms the 2025 page never named
 
@@ -425,7 +425,7 @@ The owner's count-every-reason rule ([`tally.py`](https://github.com/myklob/idea
 | **Volume**: count truly independent reasons, weigh pro against con, count contributions from the moment they are posted. | A work is "a container for reasons rather than a reason", so the work itself counts nowhere; the reasons it carries count when filed as reasons, evidence or predictions on the belief page. Reasons on a work's own page count under the argued rule (zero until argued). | The owner's judgment would apply the count-from-posting rule to the reason rows on work pages; `tally.py` does not read work pages yet. Whether a work's row should ever count is open (below). |
 | **Votes**: attention, never validity. | Matches: votes shown, never scored. | None. |
 | **Fallacies**: flag, argue, never final. | Matches: persuasion patterns are reasons with no automatic penalty. | None. |
-| **Linkage with no argument**: start trusting, fall when argued down, rise when argued well. | Bears reads `DEFLINK = 1` with no linkage page, which matches, and an opened linkage page nobody has argued also reads 1 (`FACTOR_START`, `tools/static-site/evidence.py:106`), so a row falls only by being argued down. | None on the site. The app starts centrality at 0.5. |
+| **Linkage with no argument**: start trusting, fall when argued down, rise when argued well. | Linkage reads `DEFLINK = 1` with no linkage page, which matches, and an opened linkage page nobody has argued also reads 1 (`FACTOR_START`, `tools/static-site/evidence.py:106`), so a row falls only by being argued down. | None on the site. The app starts centrality at 0.5. |
 | **Evidence weight**: prefer no ceiling. | A work page may declare `etype`/`erq`/`erp`, which sets where Quality and Influence start, with replication capped at `REP_CAP = 2.0` × k. | `tally.py` uses ESIW × ERQ × ERP/100 uncapped for findings, but it does not read work pages. |
 | **Choices of action**: cost and benefit across every legitimate interest. | Who Gains if the Audience Believes It reads the interests from the belief pages. | No cost-benefit of a work's effect exists. |
 
@@ -433,7 +433,7 @@ The owner's count-every-reason rule ([`tally.py`](https://github.com/myklob/idea
 
 By linking media to the beliefs they support or challenge, and scoring them across **accuracy, truthfulness, uniqueness and importance**, we create a transparent, balanced and evidence-based framework for public discourse.
 
-What that means in the code today: accuracy and truthfulness became one number, read from the belief pages a work backs (site: Accuracy of what it backs; app: Media Truth Score). Importance became argued Influence plus a typed Reach (site) or a typed reach multiplied into Epistemic Impact (app). Craft became its own argued Quality score. Uniqueness is absent from both engines for works. And every work, however famous, starts at the neutral point and has to be argued up from there, which is what turns a reading list into an argument.
+What that means in the code today: accuracy and truthfulness became one number, read from the belief pages a work backs (the Media truth score, on the site and in the app). Importance became argued Influence plus a typed Reach (site) or a typed reach multiplied into Epistemic Impact (app). Craft became its own argued Quality score. Uniqueness is absent from both engines for works. And every work, however famous, starts at the neutral point and has to be argued up from there, which is what turns a reading list into an argument.
 
 ## Open questions for the owner
 
@@ -452,7 +452,7 @@ What that means in the code today: accuracy and truthfulness became one number, 
 ## Related pages
 
 - [[Template: Media Analysis]] (one work, one page), [[Template: Media Index]] (the shelf of works), [[Template: Why Pro and Con Media per Belief]] (the case for this page in template form), [[Templates]]
-- [[Linkage Scores]] for Bears and centrality; [[Truth Score]] and [[Quantifying Reason: The Power of Truth Scores]] for the signed row rule; [[The Redundancy Problem]] for uniqueness; [[Evidence Verification Score (EVS)]] for the one unbounded number; [[ReasonRank]] for work value; [[Pros and Cons on the Same Page]] for side-by-side tables; [[Likely Interests of Those Who Agree and Disagree]] for who gains
+- [[Linkage Scores]] for linkage on the site and centrality in the app; [[Truth Score]] and [[Quantifying Reason: The Power of Truth Scores]] for the signed row rule; [[The Redundancy Problem]] for uniqueness; [[Evidence Verification Score (EVS)]] for the one unbounded number; [[ReasonRank]] for work value; [[Pros and Cons on the Same Page]] for side-by-side tables; [[Likely Interests of Those Who Agree and Disagree]] for who gains
 - On the live site: [the best-works page](https://myklob.github.io/ideastockexchange/beliefs/media.html), [what each best-works yardstick means](https://myklob.github.io/ideastockexchange/beliefs/lists.html#works), [the starting values](https://myklob.github.io/ideastockexchange/beliefs/method.html#constants), [the home page](https://myklob.github.io/ideastockexchange/beliefs/index.html)
 - Code: [`render_site.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/render_site.py), [`score_reference.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/score_reference.py), [`media-truth.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/core/scoring/media-truth.ts), [`all-scores.ts`](https://github.com/myklob/ideastockexchange/blob/master/src/core/scoring/all-scores.ts), [`MediaResourcesSection.tsx`](https://github.com/myklob/ideastockexchange/blob/master/src/features/belief-analysis/components/MediaResourcesSection.tsx)
 - [[Home]]

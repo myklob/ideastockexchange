@@ -42,7 +42,7 @@ def equiv_verdict_formula(ref='@TRUTH@'):
 
 
 def _defs_linkage():
-    return ['Linkage score: this page\'s truth score, the agree share of the scored weight here, shrunk by weight k toward its starting point of 1, so a link nobody has argued counts in full until someone argues it down. Y\'s page reads it as the Link multiplier on X. The wiki\'s (A - D) / (A + D) form is 2 x this score - 1, once enough is argued here that the starting point no longer matters.',
+    return ['Linkage score: this page\'s truth score, the agree share of the scored weight here, shrunk by weight k toward its starting point of 1, so a link nobody has argued counts in full until someone argues it down. Y\'s page reads it as the Linkage of X. The wiki\'s (A - D) / (A + D) form is 2 x this score - 1, once enough is argued here that the starting point no longer matters.',
             'The Type field changes the question. Prediction asks "if it were observed" (diagnosticity: a result both sides expect scores low). Interest makes this a bearing page: whether the reason really speaks to an interest listed on its importance page. Media asks whether a work supports the conclusion at all.',
             'A relevance fallacy (straw man, whataboutism, ad hominem) is a reason to disagree on this page, scored like any other reason. An accusation with no support changes nothing.']
 
@@ -68,7 +68,7 @@ KINDS = {
   question=GUARD + f'"This "&IF($F$2="","row",$F$2)&": "&{QX}&{NL}&"addresses the most important interest at stake in the belief: "&{QY})',
   readout='="Importance "&TEXT(@TRUTH@,"0.00")&" on 0 to 1 = the largest of (interest validity x how far this row bears on it) over the interests listed below. Validity is argued on each interest\'s page; whether the row really speaks to it is presumed until a bearing page (Linkage, Type = Interest) says otherwise. Y\'s page reads this as Imp on this row."',
   section='Interests at stake in this reason', wiki=('Importance scores', WIKI['importance']),
-  blurb='Who is affected by what this reason says? List the interests it speaks to (up to five), each an Interest page from the belief\'s Interests table. Bears is presumed 1 until a bearing page argues it down. Effective = Validity x Bears; the reason\'s importance is the largest Effective. Nothing here is typed: every number is read from the page that argues it.',
+  blurb='Who is affected by what this reason says? List the interests it speaks to (up to five), each an Interest page from the belief\'s Interests table. Linkage is presumed 1 until a linkage page argues it down. Effective = Validity x Linkage; the reason\'s importance is the largest Effective. Nothing here is typed: every number is read from the page that argues it.',
   assume=('Required for this reason to speak to the interests listed', 'Required for it to miss them'),
   bias=('Biases that inflate this reason\'s importance', 'Biases that deflate this reason\'s importance'),
   defs=['Importance asks: if this reason is true, how much rides on it? It is answered through the interests it speaks to, so one interest page serves every reason that speaks to it and nobody argues importance twice.',
@@ -110,7 +110,7 @@ KINDS = {
   pattern_note='Same truth conditions: any world where one holds, the other holds. Same evidence settles both: no finding could split them. Interchangeable in arguments: swapping them changes no argument tree. Same scope: same people, place, time. Different scope / mechanism / magnitude: a nameable difference. One-way implication: X implies Y but not back. Different evidence: a finding would settle one and leave the other open. Different assumptions: one rests on a premise the other does not need. Different policy implication: holding one calls for a different action than holding the other.',
   assume=('Required for the two claims to be the same', 'Required for them to differ'),
   bias=('Biases toward merging', 'Biases toward splitting'),
-  defs=['Equivalence score: this page\'s truth score. The Similar Beliefs table on X\'s page shows it as Equiv. Near 1 marks a merge candidate, not a new page.']),
+  defs=['Equivalence score: this page\'s truth score. The Similar Beliefs table on X\'s page shows it as Equivalence. Near 1 marks a merge candidate, not a new page.']),
  'driver': dict(
   label='Driver', xlabel='Interest X', ylabel='Belief Y', ykey='y',
   fields=[('Direction', 'direction', 'Support,Opposition')],
@@ -123,7 +123,7 @@ KINDS = {
   pattern_note='Predicts who holds the position: people with this interest take this side. Named first by holders: the reason they give unprompted. Tracks intensity: the stronger the interest, the stronger the position. Money and turnout follow it: funding, testimony and votes line up with it. Decorative: stated, but predicts nothing. Minority of holders: most holders lack this interest. Tracks a different variable: something else predicts the position better. After-the-fact rationalization: adopted to justify a position already held.',
   assume=('Required for X to drive the position', 'Required for X to be decorative'),
   bias=('Biases that inflate this driver', 'Biases that deflate this driver'),
-  defs=['Driver score: this page\'s truth score. Y\'s page reads it as Drives on the interest and as claim strength in the primary conflict pair.',
+  defs=['Driver score: this page\'s truth score. Y\'s page reads it as Drives on the interest, and its primary conflict pair takes the highest Validity x Drives on each side.',
         'Validity is decided by argument, never by power. How much an interest drives a position, and how negotiable that position is, are separate tracks; this page is on the driver track.']),
  'media': dict(
   label='Media', xlabel='Where to find it', ylabel='Belief Y', ykey='y', typed_x='where',
@@ -138,7 +138,7 @@ KINDS = {
   agree2='Reasons to agree that the work has shaped the debate', disagree2='Reasons to disagree',
   patterns2=(['Widely cited', 'Changed minds on record', 'Reached a broad audience', 'Shaped policy'], ['Rarely cited', 'Preaching to the converted', 'Small audience', 'No trace in policy']),
   pattern_note2='Widely cited: other work builds on it. Changed minds on record: people say it moved them. Reached a broad audience: sales, views, coverage. Shaped policy: laws or rulings cite it. Rarely cited: little follows from it. Preaching to the converted: read only by those who already agreed. Small audience: few reached. No trace in policy: no decision cites it.',
-  assume=('Required for the quality and impact scores to hold', 'Required for them to fail'),
+  assume=('Required for the quality and influence scores to hold', 'Required for them to fail'),
   bias=('Biases that inflate this work\'s scores', 'Biases that deflate them'),
   defs=['Quality: this page\'s truth score. Impact: the second score below. Y\'s page shows both on the work\'s row and multiplies them by Bears (a Type Media linkage page) and Imp (the work\'s importance page).',
         'Truth of what the work says is not scored here: each finding it reports gets its own page in the Evidence Ledger.']),
