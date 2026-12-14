@@ -279,7 +279,7 @@ Build the page only when the connection is contested or load-bearing; a routine 
 1. **The question as the heading**, built from X and Y, with the score badge and the relevance vote.
 2. **The two pages it connects**, X ("Argument X") and Y ("Conclusion Y"), each with its own truth score. The linkage page never argues whether X or Y is true; each has its own page for that.
 3. **Linkage Arguments**, reasons to agree and to disagree that X bears on Y, each ranked by its score, with the pattern as a lead-in. Then the totals: "Total agree · total disagree · linkage score".
-4. **The check table**, five steps:
+4. **The check table**, one numbered step per row:
    1. Exact wording of Y, read from its page.
    2. Exact wording of X, read from its page.
    3. How X bears on Y, in one sentence.

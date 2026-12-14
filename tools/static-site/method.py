@@ -170,7 +170,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
              'zeroes a reason with no work behind it. A truth score never reads this number: what a page passes up to the truth score of '
              f'a page that lists it is its own truth score. As a share, it moves {moved} of the {len(shares)} beliefs with anything listed '
              'away from an even split. Which choices to act on is a different question, answered by costs and benefits across the '
-             'interests at stake, in each page&rsquo;s cost-benefit section. <a href="compare.html">The beliefs where the two rules disagree most</a>.</p>')
+             'interests at stake, in each page&rsquo;s cost-benefit section. <a href="compare.html">Where counting every reason and the truth score disagree</a>.</p>')
     pairs = [(c.stats(b)['truth'], c.stats(b)['tally']['share']) for b in c.beliefs if c.stats(b)['tally']['share'] is not None]
     off = lambda v: abs(v - 0.5) > 0.005
     flat = sum(1 for t, _ in pairs if not off(t))

@@ -443,6 +443,9 @@ Carries, because his "Leaves Out" would claim something nobody checks. "Interest
 from his wiki page "Focusing on Interests, Not Positions". A link says the heading of what it opens, and a list is headed
 by the words every link to it uses (the predictions list is Predictions, the method page Method;
 `test_render.py::test_a_list_is_headed_by_the_words_every_link_to_it_uses`).
+A label says what it holds (the same instruction, read for labels): no slogan or teaser, no count built into a fixed
+name ("in three parts", "The five steps" over six rows), no metaphor the note under it has to decode, no two look-alike
+labels doing different things, and a finding, prediction or work is never labelled an argument or a reason.
 `test_render.py::TestNothingIsSaidTwiceAtTheTopOfAPage` holds the top of every page to it. A printed page ends with the
 site's name and address and no sentence about the site.
 On a topic page each section's caption

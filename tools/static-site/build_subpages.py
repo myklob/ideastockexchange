@@ -48,7 +48,7 @@ def _defs_linkage():
 
 KINDS = {
  'linkage': dict(
-  label='Linkage', xlabel='Argument X', ylabel='Conclusion Y (or the interest, when Type is Interest)', ykey='y',
+  label='Linkage', xlabel='Argument X', ylabel='Conclusion Y', ykey='y',
   fields=[('Type', 'typ', 'Argument,Evidence,Prediction,Interest,Media'), ('Direction', 'direction', 'Supports,Weakens')],
   question=GUARD + f'IF($F$2="Media","The work: "&{QX}&{NL}&IF($I$2="Weakens","weakens","supports")&" the conclusion that: "&{QY},'
                    f'IF($F$2="Interest","If it were true that: "&{QX}&","&{NL}&"it would matter to the interest: "&{QY},'
@@ -67,7 +67,7 @@ KINDS = {
   fields=[('This row is a', 'rowkind', 'reason to agree,reason to disagree,supporting finding,weakening finding,prediction if the belief is true,prediction if the belief is false,work')],
   question=GUARD + f'"This "&IF($F$2="","row",$F$2)&": "&{QX}&{NL}&"addresses the most important interest at stake in the belief: "&{QY})',
   readout='="Importance "&TEXT(@TRUTH@,"0.00")&" on 0 to 1 = the largest of (interest validity x how far this row bears on it) over the interests listed below. Validity is argued on each interest\'s page; whether the row really speaks to it is presumed until a bearing page (Linkage, Type = Interest) says otherwise. Y\'s page reads this as Imp on this row."',
-  section='Interests at stake in this reason', wiki=('Importance scores', WIKI['importance']),
+  section='Interests at stake', wiki=('Importance scores', WIKI['importance']),
   blurb='Who is affected by what this reason says? List the interests it speaks to (up to five), each an Interest page from the belief\'s Interests table. Linkage is presumed 1 until a linkage page argues it down. Effective = Validity x Linkage; the reason\'s importance is the largest Effective. Nothing here is typed: every number is read from the page that argues it.',
   assume=('Required for this reason to speak to the interests listed', 'Required for it to miss them'),
   bias=('Biases that inflate this reason\'s importance', 'Biases that deflate this reason\'s importance'),
@@ -90,7 +90,7 @@ KINDS = {
   label='Uniqueness', xlabel='Reason X', ylabel='Other reason Z', ykey='z', fields=[],
   question=GUARD + f'"The reason: "&{QX}&{NL}&"makes a different point from: "&{QY})',
   readout='="Uniqueness "&TEXT(@TRUTH@,"0.00")&" on 0 to 1: 1 = fully distinct, near 0 = a paraphrase. X keeps "&TEXT(@TRUTH@,"0%")&" of its score on the parent page; the overlap discount is "&TEXT(1-@TRUTH@,"0%")&"."',
-  section='Uniqueness Arguments', wiki=('Reasons and redundancy', WIKI['reasons']),
+  section='Uniqueness Arguments', wiki=('The one formula', WIKI['reasons']),
   blurb='Nobody wins by making one point five ways. Reasons here are about what X adds beyond Z, never about whether either is true. Several sources for one finding are evidence volume, not redundancy.',
   agree='Reasons to agree that X is a distinct point from Z', disagree='Reasons to disagree (X restates Z)',
   patterns=(['Different conclusion', 'Different mechanism', 'Independent failure', 'Different evidence'], ['Shared premise', 'Stand or fall together', 'Same evidence base', 'Paraphrase']),
@@ -103,7 +103,7 @@ KINDS = {
   label='Equivalence', xlabel='Belief X', ylabel='Belief Y', ykey='y', fields=[],
   question=GUARD + f'"The belief: "&{QX}&{NL}&"makes the same claim as: "&{QY})',
   readout='="Equivalence "&TEXT(@TRUTH@,"0.00")&" on 0 to 1.   "&' + equiv_verdict_formula() + '&"."',
-  section='Equivalence Arguments', wiki=('One page per belief', WIKI['one_page']),
+  section='Equivalence Arguments', wiki=('Computed equivalency', WIKI['one_page']),
   blurb='One page per belief. Reasons here are about whether the two claims have the same truth conditions, never about whether either is true.',
   agree='Reasons to agree that X and Y are the same claim', disagree='Reasons to disagree (X and Y differ)',
   patterns=(['Same truth conditions', 'Same evidence settles both', 'Interchangeable in arguments', 'Same scope'], ['Different scope', 'Different mechanism', 'One-way implication', 'Different magnitude', 'Different evidence', 'Different assumptions', 'Different policy implication']),
@@ -116,7 +116,7 @@ KINDS = {
   fields=[('Direction', 'direction', 'Support,Opposition')],
   question=GUARD + f'"The interest: "&{QX}&{NL}&"is what actually drives "&IF($F$2="Opposition","opposition to","support for")&" the belief that: "&{QY})',
   readout='="Two numbers kept apart on purpose: validity of the interest (X\'s page) "&TEXT($K$4,"0.00")&"  |  how much it drives this position (this page) "&TEXT(@TRUTH@,"0.00")&".   Interest score on Y\'s page = Validity x Drives = "&TEXT($K$4*@TRUTH@,"0.00")&"."',
-  section='Driver Arguments', wiki=('Interests, not positions', WIKI['conflict']),
+  section='Driver Arguments', wiki=('The one formula', WIKI['conflict']),
   blurb='Positions are what people say they want; interests are why. Reasons here are about who holds the position and what predicts that they hold it, never about whether the interest is legitimate (that is X\'s own page).',
   agree='Reasons to agree that X drives the position', disagree='Reasons to disagree that X drives the position',
   patterns=(['Predicts who holds the position', 'Named first by holders', 'Tracks intensity', 'Money and turnout follow it'], ['Decorative', 'Minority of holders', 'Tracks a different variable', 'After-the-fact rationalization']),
