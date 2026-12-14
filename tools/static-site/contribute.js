@@ -475,6 +475,12 @@
     root.addEventListener('hashchange', function () { openForm(root.location.hash.slice(1)); });
     /* A link whose form is open closes it, as a button that opens a popover does. The browser has already closed
        the form by the time the click arrives, because the press landed outside it, so the press is what is asked. */
+    /* A thumb opens its filled-in vote on GitHub in a new tab, as a form does, so the page being read is kept. It
+       is set as the thumb is used and not written on every thumb, which a page can carry hundreds of. */
+    document.addEventListener('click', function (ev) {
+      var thumb = ev.target && ev.target.closest ? ev.target.closest('a.vote') : null;
+      if (thumb && !thumb.getAttribute('target')) { thumb.setAttribute('target', '_blank'); thumb.setAttribute('rel', 'nofollow noopener'); }
+    }, true);
     var closing = null;
     document.addEventListener('pointerdown', function (ev) {
       var a = ev.target && ev.target.closest ? ev.target.closest('a.addlink[data-add]') : null;

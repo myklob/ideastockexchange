@@ -1,0 +1,588 @@
+{
+ "batch": 1,
+ "pages": [
+  {
+   "parent": "traditional-publishers-still-generally",
+   "parent_kind": "belief",
+   "parent_text": "Traditional publishers still generally produce better books for readers than self-publishing does.",
+   "parent_findings": [],
+   "rows": [
+    {
+     "id": "publisher-s-editors-designers",
+     "edge": 978,
+     "side": "agree",
+     "text": "A publisher's editors, designers and fact-checkers catch problems an author working alone cannot see, and readers get a cleaner book as a result.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [
+      {
+       "page": "publishing",
+       "page_text": "Topic page: Publishing",
+       "section": "rung",
+       "side": "agree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "publishers-pay-authors-advance",
+     "edge": 979,
+     "side": "agree",
+     "text": "Publishers pay authors in advance, which lets writers spend a year or more on a book instead of rushing out whatever sells fastest.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "when-publisher-has-invest",
+     "edge": 980,
+     "side": "agree",
+     "text": "When a publisher has to invest its own money in a book, it must judge whether the book is worth a reader's time, and that judgment filters out a great deal of weak work.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "publishers-pick-books-think",
+     "edge": 981,
+     "side": "disagree",
+     "text": "Publishers pick books they think will sell, not books that are good, so their filter favors the familiar and rejects much that readers would love.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "online-reviews-recommendations-now",
+     "edge": 982,
+     "side": "disagree",
+     "text": "Online reviews and recommendations now do the sorting that publishers once did, and they do it with far more readers weighing in.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [
+      {
+       "page": "publishing",
+       "page_text": "Topic page: Publishing",
+       "section": "rung",
+       "side": "disagree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "self-published-authors-can",
+     "edge": 983,
+     "side": "disagree",
+     "text": "Self-published authors can hire the same editors and designers publishers use, so the quality gap comes down to money, not to who owns the imprint.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [
+      {
+       "page": "publishing",
+       "page_text": "Topic page: Publishing",
+       "section": "rung",
+       "side": "disagree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    }
+   ]
+  },
+  {
+   "parent": "most-working-authors-better",
+   "parent_kind": "belief",
+   "parent_text": "Most working authors are better off self-publishing than signing with a traditional publisher.",
+   "parent_findings": [],
+   "rows": [
+    {
+     "id": "self-publishing-turns-writer",
+     "edge": 987,
+     "side": "disagree",
+     "text": "Self-publishing turns a writer into a small business owner who must handle editing, design, marketing and taxes, and most writers are neither good at that nor want to be.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Self-publishing turns a writer into a small business owner who must handle editing, design, marketing and taxes."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "bookstores-libraries-prizes-review",
+     "edge": 988,
+     "side": "disagree",
+     "text": "Bookstores, libraries, prizes and review pages still mostly deal with traditional publishers, so self-published books are shut out of the places where readers browse.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Bookstores, libraries, prizes and review pages still mostly deal with traditional publishers."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "publishing",
+       "page_text": "Topic page: Publishing",
+       "section": "rung",
+       "side": "agree"
+      }
+     ],
+     "cites_url": true,
+     "linkage_page": ""
+    }
+   ]
+  },
+  {
+   "parent": "governments-generally-require-proven",
+   "parent_kind": "belief",
+   "parent_text": "Governments should generally require proven childhood vaccines for school attendance.",
+   "parent_findings": [],
+   "rows": [
+    {
+     "id": "schools-gather-many-children",
+     "edge": 991,
+     "side": "agree",
+     "text": "Schools gather many children in close quarters every day, which is exactly the setting where an outbreak spreads fastest.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "requirement-tied-school-attendance",
+     "edge": 992,
+     "side": "agree",
+     "text": "A vaccine requirement tied to school attendance reaches almost every family, while a purely voluntary approach leaves gaps that a disease can find.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "parents-school-administrators-responsible",
+     "edge": 993,
+     "side": "disagree",
+     "text": "Parents, not school administrators, are responsible for a child's body and should make medical decisions for that child.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "mandates-breed-resentment-distrust",
+     "edge": 994,
+     "side": "disagree",
+     "text": "Mandates breed resentment and distrust of public health, which can lower vaccination rates over time more than persuasion would.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "most-vaccine-preventable-diseases",
+     "edge": 995,
+     "side": "disagree",
+     "text": "Most vaccine-preventable diseases are already rare, so the added benefit of forcing the last holdouts is small compared with the cost to liberty.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Most vaccine-preventable diseases are already rare."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    }
+   ]
+  },
+  {
+   "parent": "routine-cancer-screening-healthy",
+   "parent_kind": "belief",
+   "parent_text": "Routine cancer screening of healthy adults with no symptoms generally does more harm than good.",
+   "parent_findings": [],
+   "rows": [
+    {
+     "id": "patients-can-told-risks",
+     "edge": 1000,
+     "side": "disagree",
+     "text": "Patients can be told the risks of overdiagnosis and choose for themselves; the answer to false alarms is better counseling, not fewer tests.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "harms-screening-mostly-temporary",
+     "edge": 1001,
+     "side": "disagree",
+     "text": "The harms of screening are mostly temporary anxiety and minor procedures, while the harm of a missed cancer is death.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    }
+   ]
+  },
+  {
+   "parent": "adults-generally-allowed-buy",
+   "parent_kind": "belief",
+   "parent_text": "Adults should generally be allowed to buy common prescription drugs from a pharmacist without a doctor's visit.",
+   "parent_findings": [],
+   "rows": [
+    {
+     "id": "many-prescriptions-refills-medicines",
+     "edge": 1002,
+     "side": "agree",
+     "text": "Many prescriptions are refills of medicines a person has taken for years, and requiring an appointment to renew them adds cost and delay without adding safety.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "doctor-s-visit-catches",
+     "edge": 1005,
+     "side": "disagree",
+     "text": "A doctor's visit catches problems the patient did not come in for; the refill is often the excuse that gets a person examined at all.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "pharmacists-work-stores-profit",
+     "edge": 1006,
+     "side": "disagree",
+     "text": "Pharmacists work for stores that profit from selling drugs, which puts them in a poor position to tell a customer not to buy one.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Pharmacists work for stores that profit from selling drugs."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "antibiotic-resistance-dependence-some",
+     "edge": 1007,
+     "side": "disagree",
+     "text": "Antibiotic resistance and dependence on some medicines grow when access loosens, and those harms fall on everyone, not just the buyer.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    }
+   ]
+  },
+  {
+   "parent": "governments-generally-set-maximum",
+   "parent_kind": "belief",
+   "parent_text": "Governments should generally set a maximum price for medicines that are still under patent.",
+   "parent_findings": [],
+   "rows": [
+    {
+     "id": "patent-already-gives-company",
+     "edge": 1008,
+     "side": "agree",
+     "text": "A patent already gives a company a monopoly, and a monopoly seller with sick customers will charge whatever the desperate will pay unless someone stops it.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "much-basic-research-behind",
+     "edge": 1009,
+     "side": "agree",
+     "text": "Much of the basic research behind new drugs is paid for by taxpayers, so the public has already bought a share of the result.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Much of the basic research behind new drugs is paid for by taxpayers."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "patients-who-skip-doses",
+     "edge": 1010,
+     "side": "agree",
+     "text": "Patients who skip doses or split pills because of cost end up sicker and in hospitals, and that bill lands on everyone.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Patients skip doses or split pills because of cost."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "companies-invest-research-because",
+     "edge": 1011,
+     "side": "disagree",
+     "text": "Companies invest in research because a successful drug earns a large return; cap the return and the riskiest, most valuable research is the first to be cut.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "cap-set-officials-will",
+     "edge": 1012,
+     "side": "disagree",
+     "text": "A cap set by officials will be wrong in both directions, too high for cheap-to-make drugs and too low for hard ones, because no committee knows the true cost of discovery.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "prices-already-bargained-down",
+     "edge": 1013,
+     "side": "disagree",
+     "text": "Prices of patented medicines are already bargained down by insurers and public programs; a legal cap adds a blunt tool where negotiation is already doing the work.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Prices of patented medicines are already bargained down by insurers and public programs."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    }
+   ]
+  },
+  {
+   "parent": "law-enforcement-able-read",
+   "parent_kind": "belief",
+   "parent_text": "Law enforcement should be able to read encrypted messages when it has a warrant.",
+   "parent_findings": [],
+   "rows": [
+    {
+     "id": "warrant-already-lets-police",
+     "edge": 1192,
+     "side": "agree",
+     "text": "A warrant already lets police search a home or open a safe, and a message on a phone should not be more protected than a letter in a drawer.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "people-who-plan-serious",
+     "edge": 1193,
+     "side": "agree",
+     "text": "People who plan serious harm use encrypted apps precisely because they know no one can look, and society should not build them a guaranteed hiding place.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "letting-police-read-encrypted",
+     "edge": 1194,
+     "side": "agree",
+     "text": "Letting police read an encrypted message only after a judge finds there is cause keeps the decision to look with a court rather than with the officers who want to look.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "there-no-way-build",
+     "edge": 1195,
+     "side": "disagree",
+     "text": "There is no way to build a way into encrypted messages that only the police can use; any built-in opening can be found and used by criminals and hostile governments.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "warrants-issued-one-country",
+     "edge": 1196,
+     "side": "disagree",
+     "text": "Warrants are issued in one country, but the same software runs everywhere, so a way in created for one government becomes available to all of them.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "ordinary-people-businesses-journalists",
+     "edge": 1197,
+     "side": "disagree",
+     "text": "Ordinary people, businesses and journalists rely on encryption for their safety, and weakening it for everyone in order to catch a few makes the whole population less secure.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    }
+   ]
+  },
+  {
+   "parent": "new-movies-generally-open",
+   "parent_kind": "belief",
+   "parent_text": "New movies should generally open in theaters for a period before they reach streaming services.",
+   "parent_findings": [],
+   "rows": [
+    {
+     "id": "theater-run-gives-movie",
+     "edge": 1198,
+     "side": "agree",
+     "text": "A theater run gives a movie a single shared moment when people talk about it, which builds interest that a quiet streaming release rarely matches.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [
+      {
+       "page": "movies",
+       "page_text": "Topic page: Movies",
+       "section": "rung",
+       "side": "agree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "seeing-film-big-screen",
+     "edge": 1199,
+     "side": "agree",
+     "text": "Seeing a film on a big screen with a crowd is a different and richer experience, and a period when a new film is only in theaters is the only way to keep that as the default way to see a movie.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [
+      {
+       "page": "movies",
+       "page_text": "Topic page: Movies",
+       "section": "rung",
+       "side": "agree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "theaters-local-businesses-employ",
+     "edge": 1200,
+     "side": "agree",
+     "text": "Theaters are local businesses that employ people and anchor downtowns, and they cannot survive if every film is available at home on the day it opens.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [
+      {
+       "page": "movies",
+       "page_text": "Topic page: Movies",
+       "section": "rung",
+       "side": "agree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "families-rural-viewers-people",
+     "edge": 1201,
+     "side": "disagree",
+     "text": "Families, rural viewers and people with disabilities find theaters costly or hard to reach, and a forced wait before new films reach home screens treats them as second-class audiences.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [
+      {
+       "page": "movies",
+       "page_text": "Topic page: Movies",
+       "section": "rung",
+       "side": "disagree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "piracy-fills-any-gap",
+     "edge": 1202,
+     "side": "disagree",
+     "text": "Piracy fills any gap between a movie's release and its availability at home, so delays mostly push viewers toward illegal copies.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [
+      {
+       "page": "movies",
+       "page_text": "Topic page: Movies",
+       "section": "rung",
+       "side": "disagree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "streaming-lets-small-unusual",
+     "edge": 1203,
+     "side": "disagree",
+     "text": "Streaming lets small and unusual films find their audience without fighting for a limited number of screens, so a theater-first rule protects blockbusters more than it protects film as a whole.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [
+      {
+       "page": "movies",
+       "page_text": "Topic page: Movies",
+       "section": "rung",
+       "side": "disagree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    }
+   ]
+  }
+ ]
+}

@@ -160,7 +160,11 @@ class Corpus:
         """Only for places that cannot wrap (breadcrumbs, the browser tab): a wording cut if still too long.
         `full` picks the standalone wording, for the places where the parent is not on screen to supply context."""
         t = self.standalone(pid) if full else self.brief(pid)[0]
-        return t if len(t) <= n else t[:n - 1].rstrip() + '…'
+        if len(t) <= n: return t
+        cut = t[:n - 1]
+        # at a word, as clip() cuts: "...should be barred from own…" read as a typing mistake
+        if ' ' in cut and not t[n - 1].isspace(): cut = cut.rsplit(' ', 1)[0]
+        return cut.rstrip(' ,;:') + '…'
 
     # the formula-built question of a specialized page, exactly as the workbook words it
     def question(self, pid, plain=False):
@@ -2578,6 +2582,11 @@ def votes_search(key):
 
 
 VOTE_GO = 'Opens a filled-in vote on GitHub, which needs a free account.'
+# what a page whose links leave for GitHub says once, at its foot, with the links it means in front
+GITHUB_FORM = '%s opens a filled-in form on GitHub, which needs a free account.'
+# on a link that files something on GitHub from a list: the form opens in a new tab, so the list being read is kept.
+# A thumb gets the same from contribute.js and not from its markup, because a page can carry hundreds of them.
+LEAVES = ' target="_blank" rel="nofollow noopener"'
 
 
 def thumb(url, vote, word, tip, count):
@@ -4775,14 +4784,14 @@ def stake_url(key, kind, side, text=None):
 
 def stake_links(c, pid, kind, words):
     key = c.key[pid]
-    return ' · '.join(f'<a href="{esc(stake_url(key, kind, s, c.standalone(pid)))}" rel="nofollow">{esc(w)}</a>' for s, w in zip(('agree', 'disagree'), words))
+    return ' · '.join(f'<a href="{esc(stake_url(key, kind, s, c.standalone(pid)))}"{LEAVES}>{esc(w)}</a>' for s, w in zip(('agree', 'disagree'), words))
 
 def sell_links(c, pid, held):
     """The way back out of a holding, offered only for a side somebody holds."""
     key = c.key[pid]
     sides = [(s, w) for s, w in (('agree', 'for'), ('disagree', 'against')) if held[s] > 0]
     if not sides: return ''
-    return ' Sell shares back: ' + ' · '.join(f'<a href="{esc(stake_url(key, "sell", s, c.standalone(pid)))}" rel="nofollow">{w}</a>' for s, w in sides) + '.'
+    return ' Sell shares back: ' + ' · '.join(f'<a href="{esc(stake_url(key, "sell", s, c.standalone(pid)))}"{LEAVES}>{w}</a>' for s, w in sides) + '.'
 
 def book_of(c):
     """The ledger against this build's scores, made once. A build with no ledger has an empty book."""
@@ -4857,6 +4866,7 @@ def render_invest(c, title):
         ('How to profit', 'Spot an argument the page has not caught up with, add it, and sell when the truth score has moved.'
                           + ('' if tot['invested'] else ' The beliefs still at 0.50 are waiting for an argument that settles something, which is where the first investor has the most to gain.')),
         ('Play money', f'Every account starts with {play(MARKET.START)} play dollars. Nothing can be paid in or taken out, and no amount invested or bet moves a score.'),
+        ('Buying and selling', GITHUB_FORM % 'Each for, against and sell link' + ' An account here is that GitHub login.'),
         ('What this is not', 'The price says what the argument on the page is worth, not what people expect. What people expect is on '
                              '<a href="bets.html">Betting</a>, where the money sets the odds.')])
     return list_files(c, pages, 'Investing', 'Investing', deck(VIEW_ASKS['invest.html']), section, about, view=True, last_only=''.join(tail), facts=facts)
@@ -4908,7 +4918,8 @@ def render_bets(c, title):
                      'that was right, split in proportion to what each person put in.'),
         ('When nobody was right', 'If nobody backed the right side, every stake is returned.'),
         ('The pool and the analysis', 'The pool says what people expect. The truth score says what the analysis has established. They are listed side by side.'),
-        ('Play money', f'Every account starts with {play(MARKET.START)} play dollars. No amount invested or bet moves a score.')],
+        ('Play money', f'Every account starts with {play(MARKET.START)} play dollars. No amount invested or bet moves a score.'),
+        ('Placing a bet', GITHUB_FORM % 'Each link that places a bet' + ' An account here is that GitHub login.')],
         [('predictions.html', 'Record what happened')])
     heads = {key: (head, blurb) for key, _, head, blurb in parts}
     out = {}
@@ -5069,7 +5080,7 @@ def render_predictions(c, title):
                 elif col == 'Truth': cells.append(f'<td>{f2(r["truth"])}</td>')
                 elif col == 'Record it':
                     yes, no = outcome_urls(c, r['page'], r['belief'])
-                    cells.append(f'<td class="u"><a href="{esc(yes)}" rel="nofollow">It happened</a><br><a href="{esc(no)}" rel="nofollow">It did not</a></td>')
+                    cells.append(f'<td class="u"><a href="{esc(yes)}"{LEAVES}>It happened</a><br><a href="{esc(no)}"{LEAVES}>It did not</a></td>')
             h.append(f'<tr><td class="t"><a href="p/{c.href(r["page"])}">{esc(c.standalone(r["page"]))}</a>{under}</td>{"".join(cells)}</tr>')
         return ''.join(h) + '</tbody></table>'
     parts = (
@@ -5085,7 +5096,8 @@ def render_predictions(c, title):
     heads = {key: (head, blurb, cols) for key, head, blurb, cols in parts}
     about = about_list('predictions', [
         ('Why keep the dates', 'A belief that names a date can be caught out on it, and this list holds the site to those dates.'),
-        ('Recording what happened', 'It takes one form, which files a finding, with its source, on the prediction&rsquo;s own page.'),
+        ('Recording what happened', 'It takes one form, which files a finding, with its source, on the prediction&rsquo;s own page. '
+                                    + GITHUB_FORM % 'Each It happened and It did not link'),
         ('What a record does', 'The finding moves the prediction&rsquo;s truth score, and the belief above it, by the ordinary rules. Nobody types in a verdict.'),
         ('Play money', 'What is riding on each prediction is on <a href="bets.html">Betting</a>.')],
         [('method.html#outcome', 'How a record is weighed')])
@@ -5673,7 +5685,7 @@ table.tpl td.branch{text-align:center;font-size:12px;color:var(--mute)}table.tpl
 .b-n100{background:#ffcccc;color:#3a1010}.b-n50{background:#ffe6e6;color:#3a1010}.b-0{background:#ffffcc;color:#3a3410}.b-p50{background:#e6ffe6;color:#0f3a14}.b-p100{background:#ccffcc;color:#0f3a14}
 .more{margin:6px 0 0;font-size:13px;text-align:right}.more a{border:none;font-weight:600}
 .xt{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.xl{display:block;font-size:12px;color:var(--navy);cursor:pointer;margin:4px 0 0;font-weight:600}
-.xl::before{content:"▸ "}.xt:checked+.xl::before{content:"▾ "}.xt:checked+.xl{color:var(--mute)}.xt:focus-visible+.xl{outline:2px solid var(--navy2);outline-offset:2px}
+.xl::before{content:"▸ "}.xt:checked+.xl{color:var(--mute);font-size:0}.xt:checked+.xl::before{content:"▾ All shown. Show fewer";font-size:12px}.xt:focus-visible+.xl{outline:2px solid var(--navy2);outline-offset:2px}
 table:has(+.xt:not(:checked)) tr.xtra{display:none}
 @supports not selector(:has(*)){.xl,.xt{display:none}}
 @media print{tr.xtra{display:table-row!important}.xl,.xt{display:none}}
@@ -5714,7 +5726,7 @@ button.addlink{display:block}.forms.wide{display:flex;gap:0 22px;margin-top:6px}
 .take{font-size:13.5px;color:var(--ink2);border-left:3px solid var(--navy);padding:6px 10px;margin:10px 0}
 .votes .vl{color:var(--mute);font-weight:400}td .votes+.votes{margin-top:2px}.add button.copy{background:var(--paper);color:var(--navy);margin-left:6px}
 .votes{display:inline-block;vertical-align:middle;margin-left:.3em;font:500 .5em/1 var(--sans);white-space:normal}
-.votes .vote{display:inline-flex;align-items:center;gap:.35em;padding:.3em .6em;margin-right:.2em;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink2);font-variant-numeric:tabular-nums}
+.votes .vote{display:inline-flex;align-items:center;min-height:24px;box-sizing:border-box;gap:.35em;padding:.3em .6em;margin-right:.2em;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink2);font-variant-numeric:tabular-nums}
 .votes .vote::before{content:"";width:1.2em;height:1.2em;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3'/%3E%3C/svg%3E") center/contain no-repeat}
 .votes .vote.down::before{transform:rotate(180deg)}
 .votes .vote.up:hover{color:var(--agree-ink);border-color:var(--agree-ink);background:var(--agree)}.votes .vote.down:hover{color:var(--dis-ink);border-color:var(--dis-ink);background:var(--dis)}

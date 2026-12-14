@@ -1,0 +1,553 @@
+{
+ "batch": 2,
+ "pages": [
+  {
+   "parent": "studios-let-viewers-choose",
+   "parent_kind": "belief",
+   "parent_text": "Studios should let viewers choose to watch new movies at home on the same day they open in theaters.",
+   "parent_findings": [],
+   "rows": [
+    {
+     "id": "viewers-studios-decide-where",
+     "edge": 1204,
+     "side": "agree",
+     "text": "Viewers, not studios, should decide where they watch a film they are paying for.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [
+      {
+       "page": "movies",
+       "page_text": "Topic page: Movies",
+       "section": "rung",
+       "side": "disagree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "tickets-parking-babysitting-make",
+     "edge": 1205,
+     "side": "agree",
+     "text": "Tickets, parking and babysitting make a night out expensive, and a home option puts new films within reach of people on tight budgets.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "same-day-home-release",
+     "edge": 1206,
+     "side": "agree",
+     "text": "A same-day home release lets a film reach people who live far from any theater, so its audience grows instead of shrinking.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [
+      {
+       "page": "movies",
+       "page_text": "Topic page: Movies",
+       "section": "rung",
+       "side": "disagree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "same-day-home-release-2",
+     "edge": 1207,
+     "side": "disagree",
+     "text": "A same-day home release cuts theater attendance in the very weeks a film needs it most, and the lost ticket income is not replaced by streaming fees.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "movies-watched-home-compete",
+     "edge": 1208,
+     "side": "disagree",
+     "text": "Movies watched at home compete with phones and interruptions, so filmmakers lose the focused attention their work was made for.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [
+      {
+       "page": "movies",
+       "page_text": "Topic page: Movies",
+       "section": "rung",
+       "side": "agree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "once-viewers-expect-every",
+     "edge": 1209,
+     "side": "disagree",
+     "text": "Once viewers expect every film at home on opening day, studios have less reason to spend on the large-scale pictures that only make sense on a big screen.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [
+      {
+       "page": "movies",
+       "page_text": "Topic page: Movies",
+       "section": "rung",
+       "side": "agree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    }
+   ]
+  },
+  {
+   "parent": "cities-generally-redesign-streets",
+   "parent_kind": "belief",
+   "parent_text": "Cities should generally redesign streets to slow cars down, even when that lengthens drive times.",
+   "parent_findings": [],
+   "rows": [
+    {
+     "id": "whether-crash-kills-someone",
+     "edge": 1210,
+     "side": "agree",
+     "text": "Whether a crash kills someone depends mostly on speed, so a street built for slower driving saves lives without relying on drivers choosing to behave better.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Whether a crash kills someone depends mostly on speed."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "streets-where-cars-move",
+     "edge": 1211,
+     "side": "agree",
+     "text": "Streets where cars move slowly are streets where children, old people and cyclists can safely be, which gives everyone a choice besides driving.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "redesigning-street-slow-cars",
+     "edge": 1212,
+     "side": "agree",
+     "text": "Redesigning a street to slow cars costs each driver a small amount of time on each trip, while the safety gained is shared by every person who uses the street.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "longer-trips-cost-workers",
+     "edge": 1213,
+     "side": "disagree",
+     "text": "Longer trips cost workers, deliveries and emergency vehicles real time every single day, and those costs add up across a whole city.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "slowing-main-road-pushes",
+     "edge": 1214,
+     "side": "disagree",
+     "text": "Slowing a main road pushes drivers onto neighborhood side streets, moving the danger to places that were quiet before.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "most-places-most-people",
+     "edge": 1215,
+     "side": "disagree",
+     "text": "In most places most people have no practical alternative to driving, so making driving worse punishes them without giving them a better option.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    }
+   ]
+  },
+  {
+   "parent": "banning-sale-new-gasoline",
+   "parent_kind": "belief",
+   "parent_text": "Banning the sale of new gasoline cars by a fixed date is generally a mistake.",
+   "parent_findings": [],
+   "rows": [
+    {
+     "id": "electric-cars-still-out",
+     "edge": 1216,
+     "side": "agree",
+     "text": "Electric cars are still out of reach for many buyers, and people in apartments and rural areas often have nowhere to charge one.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "ban-new-gasoline-cars",
+     "edge": 1217,
+     "side": "agree",
+     "text": "A ban on new gasoline cars locks in one technology when hybrids, cleaner fuels or something not yet invented might turn out to be a better path.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "mandates-get-ahead-what",
+     "edge": 1218,
+     "side": "agree",
+     "text": "Mandates that get ahead of what people are ready to buy provoke a political backlash that can set the shift to electric cars back.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "automakers-charging-companies-only",
+     "edge": 1219,
+     "side": "disagree",
+     "text": "Automakers and charging companies only invest at full scale when the end date for gasoline car sales is certain, so a firm deadline is what makes the switch to electric cars happen.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "every-gasoline-car-sold",
+     "edge": 1220,
+     "side": "disagree",
+     "text": "Every gasoline car sold today will be on the road for many years, so the cheapest way to cut future emissions is to stop adding new ones.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "past-safety-emissions-standards",
+     "edge": 1221,
+     "side": "disagree",
+     "text": "Past safety and emissions standards for cars were routinely called impossible when announced, and the car industry usually found a way once the deadline was firm.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    }
+   ]
+  },
+  {
+   "parent": "long-prison-sentences-generally",
+   "parent_kind": "belief",
+   "parent_text": "Long prison sentences generally do little to reduce crime compared with raising the odds of being caught.",
+   "parent_findings": [],
+   "rows": [
+    {
+     "id": "most-people-who-commit",
+     "edge": 1222,
+     "side": "agree",
+     "text": "Most people who commit crimes do not expect to be caught, so the length of a sentence they never expect to serve does not enter their thinking.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Most people who commit crimes do not expect to be caught."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "young-men-commit-most",
+     "edge": 1223,
+     "side": "agree",
+     "text": "Young men commit most crimes and stop on their own as they get older, so years added to the end of a sentence hold people who would have quit anyway.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "In the FBI's national arrest data for 2024, males under 25 made up about 16% of all arrests (1,145,901 of 7,035,510) and males under 30 about 26%, and men aged 30 to 34 had more arrests than men in any other five-year age group, so men in their teens and twenties account for a minority of arrests, not most, though arrests do fall with every older age group after 30 to 34."
+      }
+     ],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "money-spent-extra-years",
+     "edge": 1224,
+     "side": "agree",
+     "text": "Money spent on extra years in prison could instead hire investigators and patrol officers, which raises the chance of being caught and does change behavior.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "person-prison-cannot-commit",
+     "edge": 1225,
+     "side": "disagree",
+     "text": "A person in prison cannot commit crimes against the public, so every added year prevents whatever that person would have done outside.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "small-number-repeat-offenders",
+     "edge": 1226,
+     "side": "disagree",
+     "text": "A small number of repeat offenders commit a large share of all serious crime and keep at it well into middle age, so long sentences hold exactly the people who would not have quit on their own.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "A small number of repeat offenders commit a large share of all serious crime and keep at it well into middle age."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "being-caught-only-deters",
+     "edge": 1227,
+     "side": "disagree",
+     "text": "Being caught only deters people if what follows is serious, so more arrests paired with short sentences give offenders little to fear.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    }
+   ]
+  },
+  {
+   "parent": "judges-allowed-keep-suspects",
+   "parent_kind": "belief",
+   "parent_text": "Judges should be allowed to keep suspects they consider dangerous in jail before trial, even when those suspects could afford bail.",
+   "parent_findings": [],
+   "rows": [
+    {
+     "id": "someone-arrested-violent-act",
+     "edge": 1228,
+     "side": "agree",
+     "text": "Someone arrested for a violent act and released the same day can go after the same victim or witness before the trial ever happens.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "bail-based-money-frees",
+     "edge": 1229,
+     "side": "agree",
+     "text": "Bail based on money frees the wealthy and holds the poor, so a judgment about danger is fairer than a judgment about cash.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Bail based on money frees the wealthy and holds the poor."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "public-confidence-courts-falls",
+     "edge": 1230,
+     "side": "agree",
+     "text": "Public confidence in the courts falls when people see a suspect walk out hours after a serious arrest.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "person-who-has-been",
+     "edge": 1231,
+     "side": "disagree",
+     "text": "A person who has not been convicted is presumed innocent, and jailing that person is punishment before any trial.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "predicting-who-dangerous-guesswork",
+     "edge": 1232,
+     "side": "disagree",
+     "text": "Predicting who is dangerous is guesswork, and a judge facing public pressure will err toward holding people who would have caused no harm.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "even-few-weeks-jail",
+     "edge": 1233,
+     "side": "disagree",
+     "text": "Even a few weeks in jail can cost a person their job, housing, and custody of their children, so detention harms whole families whether or not the charge holds up.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Even a few weeks in jail can cost a person their job, housing, and custody of their children."
+      }
+     ],
+     "also_used": [],
+     "cites_url": true,
+     "linkage_page": ""
+    }
+   ]
+  },
+  {
+   "parent": "governments-put-protecting-environment",
+   "parent_kind": "belief",
+   "parent_text": "Governments should put protecting the environment ahead of economic growth when the two conflict.",
+   "parent_findings": [],
+   "rows": [
+    {
+     "id": "damage-nature-often-cannot",
+     "edge": 1234,
+     "side": "agree",
+     "text": "Damage to nature often cannot be undone, while lost growth can be made up later, so the cautious choice is to protect what cannot be replaced.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "growth-uses-up-resources",
+     "edge": 1235,
+     "side": "agree",
+     "text": "Growth that uses up resources is borrowed from future generations who never agreed to the loan.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [
+      {
+       "page": "environment",
+       "page_text": "Topic page: Environment",
+       "section": "rung",
+       "side": "agree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "markets-reward-growth-but",
+     "edge": 1236,
+     "side": "agree",
+     "text": "Markets reward growth but give nobody a reason to pay for clean air, so when growth and clean air collide only a government rule keeps the air clean.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [
+      {
+       "page": "environment",
+       "page_text": "Topic page: Environment",
+       "section": "rung",
+       "side": "agree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "countries-clean-today-mostly",
+     "edge": 1237,
+     "side": "disagree",
+     "text": "Countries that are clean today mostly got rich first and then paid for cleanup, so growth is the path to protection rather than its enemy.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "evidence",
+       "side": "agree",
+       "text": "Countries that are clean today mostly got rich first and then paid for cleanup."
+      }
+     ],
+     "also_used": [
+      {
+       "page": "environment",
+       "page_text": "Topic page: Environment",
+       "section": "rung",
+       "side": "disagree"
+      }
+     ],
+     "cites_url": true,
+     "linkage_page": ""
+    },
+    {
+     "id": "strict-environmental-limits-one",
+     "edge": 1238,
+     "side": "disagree",
+     "text": "Strict environmental limits in one country push dirty production to places with weaker rules, so the harm moves instead of shrinking.",
+     "has_page": true,
+     "own_page_rows": [
+      {
+       "section": "argument",
+       "side": "disagree",
+       "text": "Stricter rules do push some dirty production abroad, but in the United States shifting polluting industries overseas explains less than 10 percent of the cleanup of manufacturing pollution (Levinson, American Economic Review, 2009), and tighter regulation rather than trade accounts for most of the 60 percent fall in manufacturing air emissions from 1990 to 2008 (Shapiro and Walker, American Economic Review, 2018, doi 10.1257/aer.20151272), so in that case the harm mostly shrank rather than moved."
+      }
+     ],
+     "also_used": [],
+     "cites_url": false,
+     "linkage_page": ""
+    },
+    {
+     "id": "rules-put-environment-ahead",
+     "edge": 1239,
+     "side": "disagree",
+     "text": "Rules that put the environment ahead of growth raise prices and cut jobs for the people least able to absorb either.",
+     "has_page": true,
+     "own_page_rows": [],
+     "also_used": [
+      {
+       "page": "environment",
+       "page_text": "Topic page: Environment",
+       "section": "rung",
+       "side": "disagree"
+      }
+     ],
+     "cites_url": false,
+     "linkage_page": ""
+    }
+   ]
+  }
+ ]
+}

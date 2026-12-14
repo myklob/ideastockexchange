@@ -1,73 +1,82 @@
 # Session handoff
 
-Written 2026-11-28 and updated 2026-12-06 at the end of the audit session (branches `claude/gifted-edison-*`). Replace this file at the
-end of each session rather than appending to it.
+Written 2026-12-14 at the end of the "do everything you can to improve the site" session (branch
+`claude/upbeat-knuth-4wifzo`). Replace this file at the end of each session rather than appending to it.
 
 ## Shipped and verified
 
-- **Master builds again.** The merge of PR #266 kept both sides of two conflicts in `tools/static-site/render_site.py`
-  and `predictions.py`, so `render_site.py` did not parse and `Publish site` failed from 2026-11-22. PR #275 combined
-  them; run 100 published.
-- **Belief pages follow the PBWorks Belief Template** wherever that takes no decision (PR #275): section order,
-  spelled-out factor headers, a How to read this page box, a Contribute footer, a gap and a structural check when no
-  criterion fails, four typed Interests fields, the template's prompts in the first-row forms, a Score column on
-  Definitions, `method.html#criteria`, and an unfolded "Not filled in yet" list. No truth or confidence value moved on
-  any of 7,123 pages; conformance passes; all 21 static-site test modules passed.
-- **Intake answers a post it cannot read** on the issue itself (`intake.py` `tell_the_sender`, two tests).
-- **The front page** (`index.html`) no longer claims five beliefs, and its method links resolve.
-- **The audit** is in `docs/audit-2026-11/`; its README says what is complete and what is not.
-- **To-do lists re-checked against the code:** `docs/ISSUES_ROADMAP.md`, `docs/TAXONOMY_ROADMAP.md`, `FEATURES.md`,
-  `scripts/create-issues.sh`.
-- **Topic and equivalence pages follow their PBWorks templates** (PR #303): five assumption bands, See: lines, a Media
-  column in Direction, more rungs, folding ranked tables, criteria sorted by score; Similar Beliefs says "not argued
-  yet" instead of printing 0.50, and equivalence pages show wording similarity and network overlap. No score moved on
-  any of 7,141 pages; all 22 test modules passed.
-- **The wiki is published from `docs/wiki/`** by `.github/workflows/wiki.yml` on every merge that changes it (the
-  owner's go-ahead, 2026-11-28). It adds and updates pages and never deletes one. Every Priority 1 and 2 item of the
-  wiki-coverage checklist is written, with Home naming every engine and the sidebar listing every reader page.
-- **The PBWorks audit is complete:** all 17 batches, 1,056 rows, b1 to b7 second-read (`docs/audit-2026-11/pbworks/`).
-- **Issue #252** is filed as the submitter's agree vote on the carbon-pricing reason it restates (PR #288).
-- **Linkage pages** say an unargued link starts at 1, where the engine starts it (PR #290).
+- **A page carries a link under each table, not a form.** A hidden form under every table was half of all the HTML
+  on the site. The forms are now written once, to `data/forms.html`, and `contribute.js` builds a link's form the
+  first time the link is used. The built site went from 667 MB to 451 MB, with four more beliefs finished in between.
+  Checked in a browser at 1280 and 390 pixels: a link builds and opens its form filled in for the page, table and
+  side; the duplicate check answers as before; a link to `#add-...` opens the form; with scripts off the link goes to
+  GitHub's issue form with page, section and side filled in. `CLAUDE.md` and the static-site README say how it works.
+- **Four draft beliefs are complete** (95 complete of 246, 151 drafts): energy research, congressional term limits,
+  data-driven policy, ranked-choice voting. Each gained three objective criteria, three benefits, three costs, and a
+  hook, question and ask. Every figure with an address was read back against its source before filing.
+- **Small confirmed fixes from the audit:** a page name cut for the tab or the trail ends at a word (`Corpus.short`);
+  the fold under a ranked table reads "All shown. Show fewer" once opened; Investing, Betting and Predictions say that
+  their links open a form on GitHub and that an account is a GitHub login, and those links open a new tab; a vote
+  thumb opens its GitHub form in a new tab (set by `contribute.js`, so no page grew) and is 24 pixels tall; the front
+  page no longer says "the five real belief pages" or "twenty-four pages".
+- `.claude/worktrees/` is ignored, so an isolated agent's working copy no longer shows as untracked.
 
-## Added 2026-11-21 and 22 (fact-check branch, merged 2026-11-28)
+## Started and not finished
 
-- **Every published row now has a verdict.** The 1,166 rows on the 49 newer beliefs were checked on Fable 5.2 with the
-  `fact-checker` agent type in 216 batches of six: 811 confirmed against a source read, 322 opinion, 17 unverifiable and
-  16 corrections, each filed as a sourced reason to disagree. `factcheck/judged.json` holds 4,322 verdicts; `batches.py`
-  finds no row without one.
-- **The small agent type is measured and adopted.** Its starting context is about 16,600 tokens, not 80,000. On the
-  calibration batches that survived a full disk, Fable 5.2 caught 24 of 26 known corrections and flagged 0 of 155 settled
-  rows; Opus caught 18 of 20 and flagged 2 of 141. The November two-pass method flagged 24 settled rows. Per agent it cost
-  about 2.5 million input tokens on Opus and 5.4 million on Fable, so the saving is in false alarms (second looks not
-  owed), not in the first check itself.
-- **Counting what has happened** (`outcome.py`): a third reading printed beside the truth score once a prediction has a
-  report of its outcome (`test.came-true` or `test.came-false`). Reviewed by three independent agents; their fixes are in.
-  The House belief reads 0.50 by the truth score and 65% by this reading; the Senate belief 0.45 and 32%.
-- **Senate results** reported by the AP, and South Carolina's certification of November 11, are filed as `news` findings.
-  No other state had certified by November 21.
-- **The full assertion audit passes:** all 2,613 assertions run across 830 tests.
+A usage limit stopped every background run twice. What survived is in the repository, so none of it has to be redone.
 
-## Closed on 2026-12-06
+- **Splitting compound reasons (Rule 3).** `atomic/batches.py` finds 1,650 reasons on 345 pages not yet judged, 46
+  batches. Eleven batches had their first reading (387 reasons: 313 rewrites, 74 kept) and **none had a second
+  reader**, so nothing was filed. The batches and the first reader's decisions are in
+  `tools/static-site/atomic/first_pass/` (`decisions.json` is `{batch: [decisions]}`). To finish them, run a second
+  reader over each batch against its decisions (the Verify stage of `atomic/atomic.js`), then
+  `python3 atomic/apply.py atomic/first_pass --decisions <the second reader's file>`. A reason whose words changed
+  since the batch was cut is held by `apply.py`, so stale batches are safe to file. Delete the folder once filed.
+- **Finishing drafts.** The method that worked: one writer per belief produces a Reason Outline of only the missing
+  parts; a second reader opens every address and confirms each figure; the outline is filed the way intake files one
+  (`outline_file.file`), then Hook, Question and Ask are stored where the page had none. An outline must put its
+  Interest lines first and name them (`[name]`), because a cost or benefit's `Who:` has to name an interest by key.
+  Three of four first-draft hooks stated facts no source had been opened for; hold a hook to the same check as a
+  finding. 151 drafts remain: 123 need evidence, criteria, predictions, costs and benefits, and interests; the rest
+  need only criteria and costs and benefits, with or without predictions.
+- **Fact-check.** `factcheck/batches.py` finds 217 published entries with no verdict (14 batches of six). Not started.
+  The 36 entries added this session are opinion (criteria, costs, benefits) or carry a source that was read.
+- **The audit.** Two of thirteen readers finished (first visit, wording): 29 findings in
+  `docs/audit-2026-12/findings.json`, with evidence and a proposed fix each. No second reader tried to refute them;
+  the ones fixed above were confirmed in the code first. Phone, clicking through, accessibility, lists, desktop,
+  content, rendering, security, exports and search-engine readers did not run.
 
-Every item the audit left open is closed:
+## Audit findings still open
 
-- **Owner decisions, decided from the project's goals** and recorded in each template report and in
-  `docs/BELIEF_PAGE_RULES.md`:
-  - The argued equivalence page stays the published score, with the PBWorks scorecard printed beside it for
-    comparison. The verdict bands are the PBWorks 90/75/50 (`EQUIV_BANDS`).
-  - Topic Importance is computed from the interests of the beliefs beneath it.
-  - Every topic carries a Dewey number, printed on topic and belief pages.
-  - The rules doc wins on criteria columns, the values model, the T1 to T4 tiers, topic media order and the ladder's
-    place.
-- **Fallacy flags carry to near-duplicate claims** as a question that moves no score (issue #8 step 4).
-- **The front page's links are checked in CI** (`tools/check_front_page.py`).
-- **Every PBWorks batch is second-read**, and every item of the wiki-coverage checklist is written and published.
-- **Generated template placeholders** no longer render as broken wiki links.
+Confirmed in the code, not fixed:
 
-Not defects, so not owed:
-- Seven topics fill their cells from the beliefs beneath them, by design.
-- Certified 2026 election tallies can be added as `record` findings as they publish. The called results are already
-  filed.
-- Seed scripts never write scores (`CLAUDE.md`).
+- **`journey-1` / `copy-1`, the largest.** The home page's first two cards, `best.html`, `short.html` and every topic
+  page show and rank by the belief score (the argued sum), while each belief's own page leads with Score (every
+  reason counted). Die Hard reads +0.30 on the home card and +3.06 on its page, and the two lists order beliefs
+  differently. The owner's direction is that a page leads with Score and one number has one name. Recommended: show
+  and rank by Score in those places, and keep the argued sum in the Scoring Engine and on the method page's
+  comparison. It touches `render_index`, `best_beliefs`, `short_table`, the topic renderer, `lists.html` and their
+  tests, so it is its own change.
+- **`journey-5`.** No page but a topic page offers the propose-a-belief form: not the home page, the topics list, the
+  about page or a search with no match. `CLAUDE.md` said the home page had one; it does not.
+- **`journey-4` / `copy-2`.** The front page (`index.html` at the repository root) still describes the row rule as the
+  rule a reader meets, never uses the word Score, and shows two mock-up beliefs with invented scores.
+
+Not yet checked against the code (see the file for each): `journey-6` to `journey-14` except 8, and `copy-3` to
+`copy-15` except 6. `copy-7` (half of all findings name a web host as their source and are typed as news) and
+`copy-8` (a draft says "Still needs: evidence" above a ledger that lists findings) look the most worth a reader.
+
+## Learned this session
+
+- Seven Workflow runs at once reached the usage limit in twenty minutes and lost every agent in flight, twice. Run
+  one or two, file what they return, then start the next.
+- `factcheck/batches.py` and `atomic/batches.py` take an output folder as their first argument and nothing else:
+  `--help` creates a folder named `--help` and fills it.
+- A test that looks for a file's name in a page must anchor it: `'forms.html' in page` matched
+  `advertisers-left-online-platforms.html`.
+- A site build is 451 MB. GitHub's documented limit for a published Pages site is 1 GB (from memory of GitHub's
+  documentation, not re-read this session). Finishing the 151 drafts adds roughly 3,000 pages at about 30 KB each, so
+  the forms change bought the room for them. The next largest repeated block on a page is the GitHub address written
+  into every vote thumb, about 30 MB across the site.
 
 `CLAUDE.md` lists no open decisions.
