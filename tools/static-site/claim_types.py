@@ -16,7 +16,7 @@ neither reads 0.50 forever, which score_reference.py already enforces; this file
 Three questions are kept apart on purpose, because one sentence can pass one and fail another. Is it true? That is
 the claim's own page. Is what it describes good, and for whom? That is a value claim, argued once and inherited by
 every claim that produces the same outcome. How much does it matter here, and for what? That is the importance page
-of the row it sits on, the most valid need it bears on, Validity x Bears. A claim can be true, bad and trivial at
+of the row it sits on, the most valid need it bears on, Validity x Linkage. A claim can be true, bad and trivial at
 once, and a page that mixes the three counts a cost as evidence that a cause does not work.
 
 Nothing here scores. A claim's kind says which questions its page is held to; no scorer reads it, and
@@ -383,8 +383,8 @@ KINDS = [
     dict(id='importance', name='Importance', asks='How much does it matter here?',
          says='A row carries a lot of weight in the claim it is filed under, or little, because of the needs it bears on.',
          forms=['[Row] matters to [the claim above] because it bears on [what a group needs]'],
-         settles='The most valid need the row bears on, Validity x Bears, where Validity is argued on the need&apos;s own page and '
-                 'Bears on a page of its own.',
+         settles='The most valid need the row bears on, Validity x Linkage, where Validity is argued on the need&apos;s own page and '
+                 'Linkage on a linkage page of its own.',
          ends=['interest', 'evidence'], schemes=[], example='', template='importance-evaluation-template.html', moves='imp',
          truth=[
              Q('needs', 'Which needs does the row bear on?', '[Group] needs [what]', 'interest', 'importance', 'imp.interest',
@@ -393,7 +393,7 @@ KINDS = [
              Q('honoured', 'Should each need be honoured?', '[The need] passes [a mirror-test criterion]', 'interest', 'interest',
                'interest.valid', 'Validity is argued once, on the need&apos;s own page, and read by every row that bears on the need.'),
              Q('bears', 'How far does the row bear on each need?', '[Row] [protects / threatens] [the need]', 'causal', 'bearing',
-               'link.interest-bears', 'The causal half of the pair. The row counts at its largest Validity x Bears.'),
+               'link.interest-bears', 'The causal half of the pair. The row counts at its largest Validity x Linkage.'),
              Q('size', 'How big is the effect?', '[Row] changes [the need] by [amount]', 'empirical', 'importance', 'imp.more',
                'A need that is real and valid can be touched only slightly.'),
              Q('reach', 'How many people does it touch?', '[Row] affects [number] people', 'empirical', 'importance', 'imp.many-people',
@@ -771,7 +771,7 @@ def lead_text(kid):
             'column says; a yes is a row on the agree side or a load-bearing component.' if kid in CLAIMS else
             f'These questions are argued on this page, and what they settle moves one factor of one row: {MOVES[k["moves"]]}.')
     if kid == 'importance':
-        lead += (' In the published engine the number is the strongest Validity x Bears among the needs listed (questions 1 to 3). '
+        lead += (' In the published engine the number is the strongest Validity x Linkage among the needs listed (questions 1 to 3). '
                  'Questions 4 to 7 are argued here and read by nothing yet, so a reason filed under them moves no score until the '
                  'engine reads them.')
     return lead

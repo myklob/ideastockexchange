@@ -186,7 +186,7 @@ ReasonRank performance of that row's own pro/con sub-debate. Tables sort by thei
 rank key, descending, highest-scoring content first, and the software shows each
 table's top five rows and collapses the rest until expanded. The rank key is the
 rightmost score column: **Impact** for arguments and evidence, **Expected Value**
-for costs and benefits, **Gap** for Core Values Conflict, **Equiv** for similar beliefs, and
+for costs and benefits, **Gap** for Core Values Conflict, **Equivalence** for similar beliefs, and
 **Score** everywhere else. Rows enter and rank only by how their sub-arguments
 perform, never by editorial placement.
 
@@ -250,7 +250,7 @@ anything, a row's position always traces to its score.
   the page prints them after a part on how every table is ranked, and each section's
   heading links to its part ("How to read this"). A column heading or figure whose name does
   not say what it measures (the What Would Change the Answer columns, and Validity, Drives
-  and Score under each interest) and the phrases in What Would Change the Answer's last
+  and Interest score under each interest) and the phrases in What Would Change the Answer's last
   column carry their meaning as hover text. A grey number on a list page does not: its key
   is printed once where grey numbers appear, because a list page carries thousands of them. The guide never
   calls an entry a row, as no page a reader meets does. Each part of the guide that has a
@@ -267,6 +267,18 @@ anything, a row's position always traces to its score.
   (`reading.html#linkage-page` and its five twins, and `#work-page`, with one sub-part for
   each of those sections). The wiki template and the React page still print their longer
   captions.
+- **A label is the score's own name, and one number has one name** (the owner's direction,
+  December 2026: "Linkage here" was turned down for plain Linkage, then "fix all these types
+  of problems"). A column heading, a figure on a row's line, and the word in front of a pair
+  of thumbs each use the established name of the score they show or vote on: Truth,
+  Argument score, Linkage, Importance, Uniqueness, Total score, Equivalence, Validity,
+  Interest score, Media truth score. No qualifier is glued onto the name (not "Its truth",
+  "Linkage here", "Linkage to that conclusion"), no second word stands for the same number
+  on another page (not "Bears" or "Centrality" for a work's Linkage, "Weighs" for a Total
+  score, "Same claim?" or "Equiv" for Equivalence, "Accuracy of what it backs" for the Media
+  truth score), and a vote is led by the score it votes on (`Truth:`, `Linkage:`,
+  `Importance:`). Whatever a qualifier was trying to say (whose truth, linkage to which
+  claim) goes in the label's hover text.
 - **Underscored [Bracketed_Tokens]** in the wiki template are machine-replaceable
   substitution slots: keep the underscores so a script can find them, but keep
   every word readable.
@@ -388,7 +400,7 @@ feed it. Renders nothing when no open contract exists.
    by the truth score's rule read 0 under every reason nobody had argued, beneath a belief
    whose Score read 56% (December 2026). A page whose Score is its truth score (linkage,
    uniqueness, equivalence, driver and interest pages) keeps that rule's line, `Truth /
-   Confidence / Linkage / Importance / Uniqueness` with the row's Score at its end (the
+   Confidence / Linkage / Importance / Uniqueness` with the row's `Total score` at its end (the
    Rule 8 corollary says when either may shrink to initials). **Every score
    cell is a doorway** (a blank cell is never a link, per Rule 6): Score opens the
    child belief's own page, Linkage opens the edge's linkage debate, Importance
@@ -436,7 +448,7 @@ feed it. Renders nothing when no open contract exists.
 1d. **What Would Change the Answer** *(only when something sits beneath the page)*: the
    sensitivity sweep: which single input, moved alone, would change this belief's
    score. Every claim beneath the page is held at false and then at true, one at a
-   time, and the whole graph is recomputed. One row per input (`# / Input / Its truth /
+   time, and the whole graph is recomputed. One row per input (`# / Input / Truth /
    Confidence / If false / If true / Move / If settled / What it does here`), ranked by
    Move descending. **If false** and **If true** are where this page's truth lands;
    **Move** is the distance between them; **If settled** is the same distance with the
@@ -476,10 +488,10 @@ feed it. Renders nothing when no open contract exists.
    full; its ledger prints no Standing column rather than a column that reads
    Unrecorded on every row. Under each finding a Bears on line names its target, then it
    carries the factor line `Starts at / Truth / Linkage / Importance / Uniqueness /
-   Strength`, with `Weighs` and `EVS` at its end, every factor of the Score's rule shown so
+   Strength`, with `Total score` and `EVS` at its end, every factor of the Score's rule shown so
    the row can be multiplied out: a finding weighs what a reason does times its Strength,
    `1 + ESIW x ERQ x ERP/100`, with no ceiling. Testable Predictions carries a reason's
-   line, Uniqueness included, ending in `Weighs`.
+   line, Uniqueness included, ending in `Total score`.
 3. **Objective Criteria** (`Criterion / Score / Validity / Reliability / Linkage / Importance /
    Latest Reading`, with how it is measured, the Reading That Would Strengthen and the Reading That
    Would Weaken printed under the criterion; the published static site sets those two readings side by
@@ -512,7 +524,7 @@ feed it. Renders nothing when no open contract exists.
    load-bearing truths is read by nothing; then **Foundational Assumptions**, the owner's
    heading, two-sided: `Required to Accept This Belief / Score / Required to Reject This
    Belief / Score`, his words for the two sides, each claim with its Score (the built site's
-   narrow Its truth column). On the built site
+   narrow Truth column). On the built site
    Foundational Assumptions is a sub-heading carrying `id="assumptions"`, which the Assumptions
    link in the line of links opens; until December 2026 the two sides sat there with no heading,
    as "Required to accept the belief" and "Required to reject the belief"
@@ -583,7 +595,7 @@ feed it. Renders nothing when no open contract exists.
      the supporters' interests on the left and the opponents' on the right, under the one
      sub-heading Interests and Motivations with the sides Supporters and Opponents, each side
      strongest first by Validity x Drives, prints the value under the interest as "Value it
-     serves", and prints `Validity` and `Drives` as a line under it, with `Weighs` (their
+     serves", and prints `Validity` and `Drives` as a line under it, with `Interest score` (their
      product) at its end: not Score, because a page's one Score is the number on its heading.
    - 7c. Interests and Motivations, the Opponents side (same columns, symmetric)
    - 7d. Shared and Conflicting Interests (the built site's sub-heading too): Shared Interests
@@ -610,14 +622,17 @@ feed it. Renders nothing when no open contract exists.
      - 7h. Primary Obstacles to Resolution (`For Supporters / Score / For Opponents / Score`;
        the heading already says obstacles, so the sides do not repeat it)
      - 7i. Biases (`Affecting Supporters / Score / Affecting Opponents / Score`)
-8. **Media Resources** (two-sided: `Work (Author, Year) / Type / Bears / Quality / Influence /
-   Importance / Score`, Score = (2 x Quality - 1) x Bears x Influence x Importance). The rows
+8. **Media Resources** (two-sided: `Work (Author, Year) / Type / Linkage / Quality / Influence /
+   Importance / Total score`, Total score = Quality x Linkage x Influence x Importance). The rows
    are **shown, not counted**: the belief score is arguments, evidence and predictions only,
    because a book is a container for reasons rather than a reason. The published static site
-   puts Supporting on the left and Weakening on the right and prints `Type`, `Bears`,
-   `Quality`, `Influence` and `Importance` as a line under each work, with `Weighs` at its end.
-   On a belief or claim page, whose Score counts every reason, a work weighs the way a reason
-   does, Quality x Bears x Influence x Importance, and each side ranks its works by it.
+   puts Supporting on the left and Weakening on the right and prints `Type`, `Linkage`,
+   `Quality`, `Influence` and `Importance` as a line under each work, with `Total score` at its end.
+   Linkage is the work's linkage to this belief, the same number the work's own page shows as
+   Linkage beside the belief. On a belief or claim page, whose Score counts every reason, a
+   work's Total score is counted the way a reason's is, Quality x Linkage x Influence x
+   Importance, and each side ranks its works by it; on a page the row rule scores it is
+   (2 x Quality - 1) x Linkage x Influence x Importance.
 9. **Legal Framework** (`Supporting Laws / Score / Contradicting Laws / Score`, the owner's
    words for the two sides, where the built site had said "Supporting" and "Complicating"), with
    the caption "These laws are shown, not counted; a statute filed as a finding counts as a
@@ -626,15 +641,15 @@ feed it. Renders nothing when no open contract exists.
     "General to Specific"): the sub-headings **Upstream (More General)** and **Downstream (More
     Specific)**, the owner's words from his template of 2026-03-30, each `Support / Score /
     Oppose / Score`
-11. **Similar Beliefs** (`More Extreme / Equiv / More Moderate / Equiv`, Equiv the truth
-    of an equivalence page). Rows rank by Equiv, highest first, with unargued rows last.
-    A row with no equivalence page prints no number: its Equiv cell says "not argued yet"
+11. **Similar Beliefs** (`More Extreme / Equivalence / More Moderate / Equivalence`, Equivalence the truth
+    of an equivalence page). Rows rank by Equivalence, highest first, with unargued rows last.
+    A row with no equivalence page prints no number: its Equivalence cell says "not argued yet"
     and links the post that would open one (Rule 6). Same-strength paraphrases
     (equivalency 0.90 or more, the merge band) render as prose merge candidates above the
     table, not as table rows; the React page's `PARAPHRASE_THRESHOLD` still reads 0.95
     until it is migrated.
 11a. **Ways of Saying the Same Thing** *(built site; renders only when an equivalence page
-    connects this belief to another wording)*: `Wording / Characters / Equiv / Verdict`; the
+    connects this belief to another wording)*: `Wording / Characters / Equivalence / Verdict`; the
     shortest wording whose equivalence scores at least 0.90 stands in where space is short.
     Every verdict on the site reads an equivalence score on the same four bands (decided
     2026-12-05): 0.90 or more, "Merge candidate: the arguments should live on one page";
@@ -780,7 +795,7 @@ Before outputting any ISE belief page, verify:
 - [ ] Column headers are spelled out (Linkage, Importance, Confidence, Uniqueness, Standing, Source type), no abbreviations; a factor line shrinks to initials only where each shows its word on hover and on keyboard focus, drawn by the page and not by a `title`, and keeps it for screen readers
 - [ ] All evidence lives in the Evidence Ledger as Finding (Producer, Year) with one of the eighteen Source types named and a Bears On target (an argument's opening words or "this belief")
 - [ ] Every evidence row shows its Standing, and the retraction-exposure line appears whenever points are at risk
-- [ ] Every table sorts by its rank key descending (Impact / Expected Value / Gap / Equiv / Score), unscored rows sink to the bottom, and the software shows the top five rows
+- [ ] Every table sorts by its rank key descending (Impact / Expected Value / Gap / Equivalence / Score), unscored rows sink to the bottom, and the software shows the top five rows
 - [ ] Objective Criteria has Criterion (how measured, strengthen and weaken readings under it) / Score / Validity / Reliability / Linkage / Importance / Latest Reading, and says the four labels are typed
 - [ ] Falsifiability Test rows are bet-specific score-movers with per-row Scores (plus the nothing-could-falsify note row); Testable Predictions are split into Follows If True and Follows If False, with Result So Far and At Stake
 - [ ] Logical Anatomy decomposes the belief (logical form + component claims with Load Bearing (typed))
