@@ -439,13 +439,20 @@ table, findings and yardsticks for a great work, predictions it made, who gains,
 first row from a form, and `media.html` takes a proposed yardstick for best (filed on the work picked from a list) and a
 proposed work (filed on the belief picked from a list). Every topic page carries a
 form under each of its cell tables that files a row with the topic as its page, plus the propose-a-belief form.
-A form takes one line of the page until someone wants it: what shows under a table is a link ("Add a reason to
-agree"), and the form is a popover the link opens over the page, with no script. A box per table had been a quarter
-of a belief page's height. A link to a form's id (the gaps table, the invitation, the comment intake leaves on a
-vote) opens it through `contribute.js`, or shows it in place when scripts are off, and a browser that does not know
-popovers shows every form in place, because the styles that hide a closed one sit behind an `@supports` check.
+A page carries no form until someone wants one: what shows under a table is a link ("Add a reason to agree"), and
+the forms are written once, to `data/forms.html` (`forms_fragment()`). `contribute.js` fetches that file when the
+page has loaded and is idle, and builds a link's form from it the first time the link is used, as a popover over the
+page, or in place under the link in a browser that does not know popovers. A form under every table had been half of
+all the HTML on the site. The link names the table and the side (`data-add`, `data-side`), its address the page, its
+words the form's heading, and `data-o` any wording that differs on that page. It keeps the id the form had
+(`add-argument-agree`), so a link to that id (the gaps table, the invitation, the comment intake leaves on a vote)
+still lands, and `contribute.js` opens the form. The link's own address is GitHub's issue form with the page, section
+and side filled in, which is where it goes with scripts off or before the forms have arrived. Three forms stay whole
+on the page, each a popover behind a button that opens it with no script: the one that proposes a belief, and the two
+on `media.html` that pick their page from a list; a browser that does not know popovers shows those in place, because
+the styles that hide a closed one sit behind an `@supports` check.
 Each form is a plain GET to GitHub's new-issue address, prefilled from the fields the issue forms in
-`.github/ISSUE_TEMPLATE/` declare, so it works with no script; a form whose source is a work also takes an address
+`.github/ISSUE_TEMPLATE/` declare; a form whose source is a work also takes an address
 and the date it was checked, and the cost or benefit form takes a best estimate, a low and a high end, the units
 and who gains or pays (each optional; intake copies a number onto the row only when it is one, the units into
 `category`, and who pays into `who` when it names an interest page). Every row a submission adds carries named
