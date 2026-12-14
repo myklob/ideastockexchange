@@ -186,16 +186,16 @@ class TestWhoHasAStakeIsCut(Built):
             g = htmlmod.unescape(t)
             self.assertEqual(href, ('' if self.where[g] == 'interests.html' else self.where[g]) + '#' + self.RS.group_anchor(g))
         self.assertTrue(any(h.startswith('interests-') for h, _ in links), 'every group opens on the first file, so no link in the index was seen to reach a later one')
-        self.assertIn('<a href="#groups">and', home)
+        self.assertIn('<a href="#groups">every group, A to Z', home)
         for name, h in self.files[1:]:
             self.assertNotIn('id="groups"', h, f'{name} repeats the index')
-            self.assertIn('<a href="interests.html#groups">and', h, f'{name} does not lead to the index of every group')
+            self.assertIn('<a href="interests.html#groups">every group, A to Z', h, f'{name} does not lead to the index of every group')
 
     def test_each_file_stands_on_its_own(self):
         for i, (name, h) in enumerate(self.files):
             self.assertIn('<h1>Who has a stake' + (f': Interests, page {i + 1}' if i else '') + '</h1>', h, name)
             self.assertIn('<p class="deck">The people with something at stake in the beliefs here', h, name)
-            self.assertRegex(h, r'<p class="facts"><b>\d+</b> groups, those with a stake in the most beliefs first: ', name)
+            self.assertIn('<p class="facts">The groups with a stake in the most beliefs: <a href="', h, name)
             self.assertIn('<section class="about" id="about">', h, name)
             self.assertIn('Contribute: an interest is added', h, name)
             self.assertIn('>Built from ', h, name)

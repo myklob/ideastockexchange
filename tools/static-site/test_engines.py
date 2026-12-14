@@ -237,12 +237,27 @@ class TestOnTheCorpus(unittest.TestCase):
                 self.assertIn('neutral line', c.sens.headline(pid))
 
     def test_settling_an_input_can_only_widen_what_it_can_do(self):
-        """Confidence gates a row down, never up, so the settled sweep is never narrower than the live one."""
+        """Confidence gates a row down, never up, so the settled sweep is never narrower than the live one. From end
+        to end is how wide a sweep is while the input pushes its belief one way. An importance page takes the most
+        valid need at stake, so a reason under a need pushes one way until that need overtakes another and both ways
+        after it: the belief bends partway through the sweep, both ends land on the same side of where it stands, and
+        the gap between them says nothing of the width. A sweep that bends is held to how far it takes the belief
+        from where it stands, and only a bend the live sweep shows is let through to that."""
         c = self.c
+        swept = 0
         for pid in sorted(c.beliefs):
-            for r in c.sens.of(pid)['all']:
-                self.assertGreaterEqual(r['settled_swing'] + 1e-9, r['swing'],
-                                        f'{r["page"]} shrank when its confidence was settled')
+            a = c.sens.of(pid)
+            base = a['base']
+            for r in a['all']:
+                swept += 1
+                if r['settled_swing'] + 1e-9 >= r['swing']: continue
+                self.assertGreater((r['lo'] - base) * (r['hi'] - base), 0.0,
+                                   f'{r["page"]} shrank when its confidence was settled, and its belief does not bend')
+                live = max(abs(r['lo'] - base), abs(r['hi'] - base))
+                settled = max(abs(r['settled_lo'] - base), abs(r['settled_hi'] - base))
+                self.assertGreaterEqual(settled + 1e-9, live,
+                                        f'{r["page"]} can move its belief less far once its confidence is settled')
+        self.assertGreater(swept, 1000, 'hardly any input was swept')
 
     def test_the_joint_move_is_at_least_as_bad_as_the_worst_single_one(self):
         c = self.c

@@ -21,7 +21,7 @@ The outside names, so a port or another site can line up with this one:
 """
 
 FAMILIES = [
-    ('truth', 'Is it true?', 'Reasons for and against the claim on the page you are reading.'),
+    ('truth', 'Is it true?', 'Reasons a claim is true or false: the claim on the page you are reading, or an argument listed on it, whose truth is argued on its own page.'),
     ('scheme', 'What kind of reason is it?', 'The recognized patterns a reason can follow. Each comes with the questions that test it; a "no" to one of them is a post of its own.'),
     ('link', 'Does it bear on the conclusion?', 'Whether a reason, if true, would really move the claim it is listed under. Filed on that reason\'s linkage page.'),
     ('imp', 'How much does it matter?', 'Whether a reason carries a lot of weight or a little. Filed on that reason\'s importance page.'),
@@ -31,8 +31,8 @@ FAMILIES = [
     ('test', 'How would we know?', 'Measures that would settle the question, and predictions that could come true or false.'),
     ('cba', 'What does it cost, and who gains?', 'Costs and benefits if the belief is true and people act on it, and who pays or gains.'),
     ('interest', 'Whose interests and which values?', 'The people with something at stake, what they need, and the values each side ranks highest.'),
-    ('meaning', 'What does it mean?', 'Definitions, the premises a belief is made of, what it takes for granted, and stronger or weaker versions of it.'),
-    ('source', 'Who said it, and where?', 'Works, people on the record, and laws or rulings that bear on the claim.'),
+    ('meaning', 'What does it mean?', 'Definitions, the premises a belief is made of, what it takes for granted, and the stronger, weaker, broader and narrower versions of it.'),
+    ('source', 'Who said it, and where?', 'Works, people on the record, laws or rulings that bear on the claim, and how much influence a work or a person has had.'),
     ('fallacy', 'Is the reasoning flawed?', 'An accusation that a reason commits a named mistake. It is a claim like any other: filed on the reason\'s linkage page as a reason to disagree, it moves nothing until it is argued.'),
     ('house', 'Keeping the site in order', 'Votes, duplicates, corrections and proposals. None of these moves a score.'),
 ]
@@ -50,71 +50,71 @@ _T = [
      'Finland cut class sizes and its test scores fell anyway.'),
     ('truth.exception', 'truth', 'An exception that limits a claim', 'page', 'argument', 'disagree', 'truth', 'CA', 'rebut', 'Claim',
      'The rule does not hold for towns under 2,000 people, where one store serves everyone.'),
-    ('truth.premise-false', 'truth', 'A reason a listed belief is false', 'claim', 'argument', 'disagree', 'truth', 'CA', 'undermine', 'Claim',
+    ('truth.premise-false', 'truth', 'A reason a listed argument is false', 'claim', 'argument', 'disagree', 'truth', 'CA', 'undermine', 'Claim',
      'The 2019 survey cited for this reason asked only urban households.'),
-    ('truth.premise-true', 'truth', 'A reason a listed belief is true', 'claim', 'argument', 'agree', 'truth', 'RA', '', 'Claim',
+    ('truth.premise-true', 'truth', 'A reason a listed argument is true', 'claim', 'argument', 'agree', 'truth', 'RA', '', 'Claim',
      'Three later surveys with rural samples found the same share.'),
-    ('truth.impact-for', 'truth', 'A reason a work or a person has had real influence', 'page', 'impact', 'agree', 'truth', 'RA', '', 'Claim',
+    ('truth.impact-for', 'source', 'A reason a work or a person has had real influence', 'page', 'impact', 'agree', 'truth', 'RA', '', 'Claim',
      'The report is cited in the committee\'s final bill text.'),
-    ('truth.impact-against', 'truth', 'A reason a work or a person has had little influence', 'page', 'impact', 'disagree', 'truth', 'CA', 'rebut', 'Claim',
+    ('truth.impact-against', 'source', 'A reason a work or a person has had little influence', 'page', 'impact', 'disagree', 'truth', 'CA', 'rebut', 'Claim',
      'No court or agency has cited the study since it was published.'),
-    ('truth.upstream', 'truth', 'A broader belief this one follows from', 'page', 'upstream', 'either', '', 'RA', '', 'Claim',
+    ('truth.upstream', 'meaning', 'A broader belief this one follows from', 'page', 'upstream', 'either', '', 'RA', '', 'Claim',
      'Governments should provide services markets will not reach.'),
-    ('truth.downstream', 'truth', 'A narrower belief that follows from this one', 'page', 'downstream', 'either', '', 'RA', '', 'Claim',
+    ('truth.downstream', 'meaning', 'A narrower belief that follows from this one', 'page', 'downstream', 'either', '', 'RA', '', 'Claim',
      'Rural post offices should stay open six days a week.'),
 
     # -------------------------------------------------------------------------------------- does it bear on it?
-    ('link.relevant', 'link', 'A reason a listed belief bears on the conclusion', 'link', 'argument', 'agree', 'link', 'RA', '', 'Claim',
+    ('link.relevant', 'link', 'A reason a listed argument bears on the conclusion', 'link', 'argument', 'agree', 'link', 'RA', '', 'Claim',
      'If trading on committee information is common, a ban removes exactly the conflict at issue.'),
-    ('link.irrelevant', 'link', 'A reason a listed belief does not bear on the conclusion', 'link', 'argument', 'disagree', 'link', 'CA', 'undercut', 'Claim',
+    ('link.irrelevant', 'link', 'A reason a listed argument does not bear on the conclusion', 'link', 'argument', 'disagree', 'link', 'CA', 'undercut', 'Claim',
      'Even if members trade often, that says nothing about whether they trade on what they learn in committee.'),
-    ('link.weaker-only', 'link', 'A listed belief supports only a weaker version of the claim', 'link', 'argument', 'disagree', 'link', 'CA', 'undercut', 'Claim',
+    ('link.weaker-only', 'link', 'A listed argument supports only a weaker version of the claim', 'link', 'argument', 'disagree', 'link', 'CA', 'undercut', 'Claim',
      'The finding shows prices rose, not that they will keep rising.'),
-    ('link.wrong-side', 'link', 'A listed belief actually supports the other side', 'link', 'argument', 'disagree', 'link', 'CA', 'undercut', 'Claim',
+    ('link.wrong-side', 'link', 'A listed argument actually supports the other side', 'link', 'argument', 'disagree', 'link', 'CA', 'undercut', 'Claim',
      'Lower turnout among young voters helps the incumbent, so this reason counts against the belief it is filed for.'),
-    ('link.does-not-follow', 'link', 'The conclusion does not follow from the listed belief', 'link', 'argument', 'disagree', 'link', 'CA', 'undercut', 'Claim',
+    ('link.does-not-follow', 'link', 'The conclusion does not follow from the listed argument', 'link', 'argument', 'disagree', 'link', 'CA', 'undercut', 'Claim',
      'A company being profitable does not show its prices are fair.'),
-    ('link.other-explanation', 'link', 'Something else explains what the listed belief points to', 'link', 'argument', 'disagree', 'link', 'CA', 'undercut', 'Claim',
+    ('link.other-explanation', 'link', 'Something else explains what the listed argument points to', 'link', 'argument', 'disagree', 'link', 'CA', 'undercut', 'Claim',
      'The drop in crime also happened in cities that never adopted the program.'),
-    ('link.only-in-some-cases', 'link', 'A listed belief holds only in cases the claim does not cover', 'link', 'argument', 'disagree', 'link', 'CA', 'undercut', 'Claim',
+    ('link.only-in-some-cases', 'link', 'A listed argument holds only in cases the claim does not cover', 'link', 'argument', 'disagree', 'link', 'CA', 'undercut', 'Claim',
      'The study covered hospitals with more than 500 beds; the belief is about all hospitals.'),
     ('link.diagnostic', 'link', 'A prediction or test really tells the two sides apart', 'link', 'argument', 'agree', 'link', 'RA', '', 'Claim',
      'Only a real El Nino of this size would push the January index above 2.0.'),
     ('link.not-diagnostic', 'link', 'A prediction would come true either way', 'link', 'argument', 'disagree', 'link', 'CA', 'undercut', 'Claim',
      'Prices rise most years, so a rise next year would not show the policy worked.'),
-    ('link.interest-bears', 'link', 'A reason an interest really is at stake in a listed belief', 'link', 'argument', 'agree', 'link', 'RA', '', 'Claim',
+    ('link.interest-bears', 'link', 'A reason an interest listed for a belief really is at stake', 'link', 'argument', 'agree', 'link', 'RA', '', 'Claim',
      'Renters pay the tax through higher rents, so their budgets are at stake.'),
     ('link.interest-does-not-bear', 'link', 'A reason an interest listed for a belief is not really at stake', 'link', 'argument', 'disagree', 'link', 'CA', 'undercut', 'Claim',
      'The rule exempts owner-occupied homes, so homeowners are not affected by it.'),
 
     # ------------------------------------------------------------------------------------------- how much?
-    ('imp.interest', 'imp', 'An interest a listed belief bears on', 'imp', 'interest_listing', '', 'imp', 'PA', '', 'Claim',
+    ('imp.interest', 'imp', 'An interest a listed argument bears on', 'imp', 'interest_listing', '', 'imp', 'PA', '', 'Claim',
      'Voters need to know whether an official holds a stake in the decisions they make.'),
-    ('imp.more', 'imp', 'A reason a listed belief matters more than it looks', 'imp', 'argument', 'agree', 'imp', 'PA', '', 'Claim',
+    ('imp.more', 'imp', 'A reason a listed argument matters more than it looks', 'imp', 'argument', 'agree', 'imp', 'PA', '', 'Claim',
      'The cost falls on the poorest tenth of households, who have the least slack.'),
-    ('imp.less', 'imp', 'A reason a listed belief matters less than it looks', 'imp', 'argument', 'disagree', 'imp', 'PA', '', 'Claim',
+    ('imp.less', 'imp', 'A reason a listed argument matters less than it looks', 'imp', 'argument', 'disagree', 'imp', 'PA', '', 'Claim',
      'The effect is under a dollar a month for the typical household.'),
-    ('imp.many-people', 'imp', 'A listed belief affects many people', 'imp', 'argument', 'agree', 'imp', 'PA', '', 'Claim',
+    ('imp.many-people', 'imp', 'A listed argument affects many people', 'imp', 'argument', 'agree', 'imp', 'PA', '', 'Claim',
      'The rule covers every one of the 140 million taxpayers.'),
-    ('imp.few-people', 'imp', 'A listed belief affects few people', 'imp', 'argument', 'disagree', 'imp', 'PA', '', 'Claim',
+    ('imp.few-people', 'imp', 'A listed argument affects few people', 'imp', 'argument', 'disagree', 'imp', 'PA', '', 'Claim',
      'Fewer than 300 firms meet the size threshold.'),
-    ('imp.lasting', 'imp', 'A listed belief\'s effect lasts or cannot be undone', 'imp', 'argument', 'agree', 'imp', 'PA', '', 'Claim',
+    ('imp.lasting', 'imp', 'A listed argument\'s effect lasts or cannot be undone', 'imp', 'argument', 'agree', 'imp', 'PA', '', 'Claim',
      'A species that goes extinct does not come back.'),
-    ('imp.brief', 'imp', 'A listed belief\'s effect is brief or easy to reverse', 'imp', 'argument', 'disagree', 'imp', 'PA', '', 'Claim',
+    ('imp.brief', 'imp', 'A listed argument\'s effect is brief or easy to reverse', 'imp', 'argument', 'disagree', 'imp', 'PA', '', 'Claim',
      'The next legislature can repeal the rule with a simple majority.'),
-    ('imp.central', 'imp', 'A listed belief goes to the heart of the decision', 'imp', 'argument', 'agree', 'imp', 'PA', '', 'Claim',
+    ('imp.central', 'imp', 'A listed argument goes to the heart of the decision', 'imp', 'argument', 'agree', 'imp', 'PA', '', 'Claim',
      'Whether the program works at all is the whole question; cost comes second.'),
-    ('imp.side-issue', 'imp', 'A listed belief is a side issue', 'imp', 'argument', 'disagree', 'imp', 'PA', '', 'Claim',
+    ('imp.side-issue', 'imp', 'A listed argument is a side issue', 'imp', 'argument', 'disagree', 'imp', 'PA', '', 'Claim',
      'The logo redesign is a few thousand dollars in a ten-billion-dollar budget.'),
 
     # ----------------------------------------------------------------------------------------- a new point?
-    ('uniq.duplicate', 'uniq', 'A listed belief makes the same point as another one', 'uniq', 'argument', 'disagree', 'uniq', 'MA', '', 'Claim',
+    ('uniq.duplicate', 'uniq', 'A listed argument makes the same point as another one', 'uniq', 'argument', 'disagree', 'uniq', 'MA', '', 'Claim',
      'Both reasons rest on the same 2019 survey, so counting both counts it twice.'),
-    ('uniq.overlap', 'uniq', 'A listed belief overlaps another one in part', 'uniq', 'argument', 'disagree', 'uniq', 'MA', '', 'Claim',
+    ('uniq.overlap', 'uniq', 'A listed argument overlaps another one in part', 'uniq', 'argument', 'disagree', 'uniq', 'MA', '', 'Claim',
      'The finding adds dates to the argument above it but no new reason.'),
-    ('uniq.same-cause', 'uniq', 'Two listed beliefs are one cause counted twice', 'uniq', 'argument', 'disagree', 'uniq', 'MA', '', 'Claim',
+    ('uniq.same-cause', 'uniq', 'Two listed arguments are one cause counted twice', 'uniq', 'argument', 'disagree', 'uniq', 'MA', '', 'Claim',
      'Higher rents and longer commutes are both the housing shortage, listed twice.'),
-    ('uniq.distinct', 'uniq', 'A listed belief makes a different point from another one', 'uniq', 'argument', 'agree', 'uniq', 'MA', '', 'Claim',
+    ('uniq.distinct', 'uniq', 'A listed argument makes a different point from another one', 'uniq', 'argument', 'agree', 'uniq', 'MA', '', 'Claim',
      'One is about what the rule covers and the other about whether it is enforced.'),
     ('uniq.same-claim', 'uniq', 'Two pages say the same thing in other words', 'equiv', 'argument', 'agree', '', 'MA', '', 'Claim',
      '"Tariffs raise prices" and "import taxes cost consumers" are the same claim.'),
@@ -480,10 +480,86 @@ TYPES = types()
 BY_ID = {t['id']: t for t in TYPES}
 
 
+# Kinds that answer the same question, shown together, and kinds that answer different questions kept apart (the owner,
+# December 2026: a reason to agree, a counterexample, a reason a listed argument is false, a reason a work has had
+# influence and a broader belief, listed one to a row under "Is it true?", read as a pile of unrelated things).
+# Each group is one question; its kinds differ only in the side they take, how specific they are, or where they are
+# filed, and the vocabulary page shows a group's kinds for on the left and against on the right. Every kind is in
+# exactly one group, in its own family (test_vocab). A family is the question its heading asks, so "Is it true?" holds
+# only reasons a claim is true or false: a work's influence is listed with the works, and broader and narrower beliefs
+# with the other versions of a claim. Their ids keep the truth. prefix, which rows already on the site carry.
+# Grouping changes how the list reads, not what a post is.
+# family, the question the group answers, its kinds
+GROUPS = [
+    ('truth', 'Is the claim true?', ('truth.reason-for', 'truth.reason-against', 'truth.counterexample', 'truth.exception')),
+    ('truth', 'Is a listed argument true?', ('truth.premise-true', 'truth.premise-false')),
+    ('scheme', 'Reasons that rest on a source', ('scheme.expert-opinion', 'scheme.position-to-know', 'scheme.popular-opinion', 'scheme.bias')),
+    ('scheme', 'Reasons that rest on other cases', ('scheme.analogy', 'scheme.example', 'scheme.precedent', 'scheme.fairness')),
+    ('scheme', 'Reasons from what is observed', ('scheme.cause-to-effect', 'scheme.correlation-to-cause', 'scheme.sign',
+                                                'scheme.evidence-to-hypothesis', 'scheme.best-explanation', 'scheme.lack-of-evidence')),
+    ('scheme', 'Reasons from rules and meanings', ('scheme.rule', 'scheme.classification', 'scheme.definition', 'scheme.commitment',
+                                                  'scheme.composition')),
+    ('scheme', 'Reasons about what to do', ('scheme.consequences', 'scheme.practical', 'scheme.waste', 'scheme.slippery-slope',
+                                           'scheme.values', 'scheme.alternatives')),
+    ('link', 'Does a listed argument bear on the claim?', ('link.relevant', 'link.irrelevant', 'link.weaker-only', 'link.wrong-side',
+                                                          'link.does-not-follow', 'link.other-explanation', 'link.only-in-some-cases')),
+    ('link', 'Does a prediction tell the two sides apart?', ('link.diagnostic', 'link.not-diagnostic')),
+    ('link', 'Is an interest really at stake?', ('link.interest-bears', 'link.interest-does-not-bear')),
+    ('imp', 'Does a listed argument matter more or less than it looks?', ('imp.more', 'imp.less', 'imp.many-people', 'imp.few-people',
+                                                                         'imp.lasting', 'imp.brief', 'imp.central', 'imp.side-issue')),
+    ('imp', 'Which interests does a listed argument bear on?', ('imp.interest',)),
+    ('uniq', 'Does a listed argument make a new point?', ('uniq.distinct', 'uniq.duplicate', 'uniq.overlap', 'uniq.same-cause')),
+    ('uniq', 'Are two pages the same claim?', ('uniq.same-claim', 'uniq.different-claim')),
+    ('evidence', 'What kind of source does a finding rest on?', tuple(t[0] for t in _T if t[1] == 'evidence' and t[0] != 'evidence.replication')),
+    ('evidence', 'Has a finding been repeated?', ('evidence.replication',)),
+    ('challenge', 'Does a finding hold up?', tuple(['challenge.sound'] + [t[0] for t in _T if t[1] == 'challenge' and t[0] != 'challenge.sound'])),
+    ('test', 'What would settle the question?', ('test.criterion', 'test.criterion-invalid')),
+    ('test', 'What will happen if it is true, or false?', ('test.prediction-if-true', 'test.prediction-if-false')),
+    ('test', 'What would confirm it or refute it?', ('test.would-confirm', 'test.would-refute')),
+    ('test', 'Did a prediction come true?', ('test.came-true', 'test.came-false')),
+    ('cba', 'What does it gain, and what does it cost?', ('cba.benefit', 'cba.cost', 'cba.side-effect', 'cba.opportunity-cost',
+                                                         'cba.estimate', 'cba.who-pays')),
+    ('cba', 'Will a cost or benefit happen?', ('cba.likely', 'cba.unlikely')),
+    ('cba', 'Is a cost or benefit as large as claimed?', ('cba.larger', 'cba.smaller')),
+    ('cba', 'When does an effect come?', ('cba.short-term', 'cba.long-term')),
+    ('cba', 'What stands in the way, and what would both sides accept?', ('cba.obstacle', 'cba.compromise')),
+    ('interest', 'Who has something at stake?', ('interest.served', 'interest.harmed', 'interest.at-stake', 'interest.shared')),
+    ('interest', 'Is an interest legitimate?', ('interest.valid', 'interest.not-valid')),
+    ('interest', 'Which values, motives and biases are in play?', ('interest.value', 'interest.motive', 'interest.bias')),
+    ('meaning', 'What do its words mean?', ('meaning.definition', 'meaning.ambiguous')),
+    ('meaning', 'What is it made of, and what does it take for granted?', ('meaning.component', 'meaning.assumption-for',
+                                                                          'meaning.assumption-against')),
+    ('meaning', 'Is there another version of the claim?', ('meaning.stronger', 'meaning.weaker', 'meaning.opposite', 'meaning.compound')),
+    ('meaning', 'Which broader or narrower beliefs go with it?', ('truth.upstream', 'truth.downstream')),
+    ('meaning', 'Where do the two sides really disagree?', ('meaning.dispute',)),
+    ('source', 'Which works bear on it?', tuple(f'source.{w}' for w in ('book', 'study', 'article', 'report', 'film', 'podcast', 'video'))),
+    ('source', 'Who is on the record, and which laws apply?', ('source.person', 'source.law')),
+    ('source', 'Has a work or a person had real influence?', ('truth.impact-for', 'truth.impact-against')),
+    ('source', 'Is someone quoted wrongly?', ('source.misquote',)),
+    ('fallacy', 'Answering the source instead of the claim', tuple(f'fallacy.{k}' for k in (
+        'ad-hominem', 'tu-quoque', 'genetic', 'poisoning-the-well', 'guilt-by-association', 'authority'))),
+    ('fallacy', 'Something else in place of evidence', tuple(f'fallacy.{k}' for k in (
+        'popularity', 'tradition', 'emotion', 'fear', 'pity', 'nature', 'novelty', 'consequences-of-belief', 'incredulity', 'sunk-cost'))),
+    ('fallacy', 'Generalizing from the wrong cases', tuple(f'fallacy.{k}' for k in (
+        'sweeping', 'hasty', 'anecdotal', 'cherry-picking', 'sharpshooter', 'survivorship', 'base-rate', 'composition', 'division',
+        'special-pleading', 'no-true-scotsman'))),
+    ('fallacy', 'Mistaking chance or sequence for cause', tuple(f'fallacy.{k}' for k in ('post-hoc', 'correlation', 'slippery-slope', 'gamblers'))),
+    ('fallacy', 'Answering a different question', tuple(f'fallacy.{k}' for k in (
+        'straw-man', 'red-herring', 'false-choice', 'loaded-question', 'equivocation', 'middle-ground', 'false-equivalence',
+        'motte-and-bailey', 'perfect-solution'))),
+    ('fallacy', 'Rigging who has to prove what', tuple(f'fallacy.{k}' for k in ('circular', 'ignorance', 'burden', 'goalposts'))),
+    ('house', 'Votes', ('house.vote',)),
+    ('house', 'Proposals', ('house.new-belief', 'house.new-topic')),
+    ('house', 'Fixes', ('house.duplicate', 'house.correction', 'house.loaded-wording', 'house.missing-source', 'house.broken-link')),
+]
+GROUP_OF = {i: g for g in GROUPS for i in g[2]}
+
+
 def as_json(version):
     """The vocabulary as data, for anyone building against it: a program, another site, another AI."""
     return {'version': version, 'about': __doc__.split('\n\n')[0].replace('\n', ' '),
-            'families': [dict(id=f, name=n, about=a) for f, n, a in FAMILIES], 'types': TYPES}
+            'families': [dict(id=f, name=n, about=a) for f, n, a in FAMILIES],
+            'groups': [dict(family=f, question=q, types=list(ids)) for f, q, ids in GROUPS], 'types': TYPES}
 
 
 # JSON-LD terms. Each maps to schema.org where schema.org has the idea, and to a term of this site's own where it

@@ -166,6 +166,18 @@ def sections(min_voters=3):
             'no vote moves a score. The line under the tables gives what the reasons on each side weigh. A Wording overlap '
             'line names two claims filed on the same side, as reasons, findings or predictions, that read alike; it is a '
             'flag for somebody to argue on a uniqueness page, and it moves nothing until they do.',
+            '<strong>On a claim page</strong> this section is headed Is it true?, because that is the one thing a claim '
+            'page asks, and what is listed in it are arguments for and against the claim. Under the two sides it lists '
+            'the questions a claim of its kind has to answer (an empirical claim: who observed it, and does what was '
+            'counted match the words; a causal claim: did the cause come first, and what else could explain it), each '
+            'with where its answer is filed and a link that posts one. A no to any of them is a reason to disagree. '
+            'Whether the claim bears on a page that lists it, how much it matters there and whether it makes a new '
+            'point there are asked about that listing, not about the claim, so they are answered from the Respond link '
+            'beside each listing under Where This Page Is Used.',
+            '<strong>Respond to this argument</strong>, under each reason with a page of its own, opens one page that '
+            'names the argument and asks what can be asked of it: is it true, does it bear on this page, how much does '
+            'it matter here, does it repeat another reason here, and is its reasoning flawed. Each answer is a post, '
+            'for or against. A finding, a prediction and a work have the same link, with the questions that fit them.',
         ], ('counting every reason', 'method.html#tally')),
         ('change', 'What Would Change the Answer', [
             'Every claim beneath this page held at false and then at true, one at a time, with the whole graph recomputed '
@@ -316,7 +328,7 @@ def sections(min_voters=3):
         ('similar', 'Similar Beliefs', [
             'More extreme and more moderate wordings of the same idea. Equivalence is the truth score of an equivalence page, the '
             'page that argues whether two wordings make the same claim. Near 1 means a merge candidate, not a new page. A '
-            'wording nobody has opened an equivalence page for says not argued yet, with a link to argue it.',
+            'wording nobody has opened an equivalence page for says not argued yet, with a link to post whether it is the same claim.',
         ], ('equivalence pages and their four bands', 'grouping.html#wordings')),
         ('wordings', 'Ways of Saying the Same Thing', [
             'Each wording is a claim with its own page; Equivalence is the truth score of the equivalence page that says it makes the '
@@ -327,7 +339,9 @@ def sections(min_voters=3):
         ], ('equivalence pages and their four bands', 'grouping.html#wordings')),
         ('used', 'Where This Page Is Used', [
             'Every page that reads this one, which table it sits in, and as what: a reason, the linkage of a reason, its '
-            'importance, and so on. One claim, one home, every use visible.',
+            'importance, and so on. One claim, one home, every use visible. Where the page is listed as a reason, a '
+            'finding, a prediction or a work, the Respond link on that line asks the three things that belong to that '
+            'listing alone: does it bear on that page, how much does it matter there, and is it a new point there.',
         ], None),
         ('definitions', 'Definitions', [
             'Terms the debate turns on, defined operationally (how would you measure it?), not philosophically. A '
@@ -341,7 +355,8 @@ def sections(min_voters=3):
             'Parts of the template nobody has filled in here. They are named rather than shown, because an empty table is '
             'not a finding. Of the parts that can be listed here, only the Evidence Ledger and Testable Predictions feed '
             'the confidence score; the rest are parts of the page nobody has done yet. A part that takes entries has an Add '
-            'link for its first one.',
+            'link for its first one. A claim page lists only the parts its kind of claim is asked for, and evidence, which '
+            'any claim can be given; the Add links under the list still cover every part.',
         ], None),
         ('needs', 'What this page needs right now', [
             'Named gaps, read off the tables above, so a newcomer can see exactly where a contribution goes. None of them '
@@ -437,9 +452,11 @@ def sections(min_voters=3):
             'works out for itself. Submitting a form opens a prefilled GitHub issue; you '
             'need a free account (<a href="https://github.com/signup" rel="nofollow">sign up</a>). As you type, claims '
             'already on the site that say the same thing are shown, and a duplicate becomes a vote for the one already here.',
-            'To question a reason, finding, prediction or work that has a page of its own (its linkage to this claim, '
-            'its importance, whether it repeats another, or a mistake in its reasoning), use the <em>argue about '
-            'this belief</em> link under it; <a href="vocab.html">every kind of post</a> is listed with what it can move.',
+            'To answer a reason, finding, prediction or work that has a page of its own (whether it is true, its linkage '
+            'to this claim, its importance, whether it repeats another, or a mistake in its reasoning), use the '
+            '<em>Respond to this argument</em> link under it (finding, prediction or work, for those): it opens a page that '
+            'asks those questions about that one row, with a form for and a form against each. <a href="vocab.html">Every kind '
+            'of post</a> is listed, grouped by the question it answers, with what it can move.',
             'What happens next: a check runs for a claim already saying the same thing, then your submission either counts '
             'as your vote for that claim or opens a pull request with your post for the maintainer to merge.',
             'If you would rather use git, everything here is stored in the '
