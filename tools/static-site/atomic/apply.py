@@ -29,7 +29,7 @@ usage: python3 apply.py BATCHDIR [JOURNAL ...] [--decisions FILE] [--content DIR
                        [--report FILE] [--dry]
   JOURNAL is a Workflow run's journal.jsonl. A batch is filed from its second reader's decisions; --first-pass also
   files a batch only the first editor finished. --decisions FILE is {batch name: [decisions]} from a second reading
-  made some other way, and files exactly the reasons it lists.
+  made some other way, and files exactly the reasons it lists; with --first-pass they are recorded as one reader's.
 """
 import json, os, re, sys
 
@@ -231,7 +231,7 @@ def main(argv=None):
     for name in sorted(os.listdir(batch_dir)):
         if not name.endswith('.json'): continue
         with open(os.path.join(batch_dir, name), encoding='utf-8') as fh: batch = json.load(fh)
-        rows, second = (read[name[:-5]], True) if name[:-5] in read else decisions(results, batch, first)
+        rows, second = (read[name[:-5]], not first) if name[:-5] in read else decisions(results, batch, first)
         if rows is None: unread.append(name[:-5]); continue
         filer.batch(batch, rows, second)
     text = filer.report() + (f'\n\n{len(unread)} batches have no decision to file yet.' if unread else '')

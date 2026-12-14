@@ -338,7 +338,8 @@ own page, a "so" half the one sentence on its linkage page (opened empty, which 
 reason beside it, and a poll or figure a finding on its own page. Nothing argued is deleted, new rows are appended because
 `factcheck/judged.json` names rows by position, and a rewrite that fails `standalone.py` or carries a number the reason did
 not have is held and listed. `atomic/judged.json` records every reason judged with the words it was judged in, so a rerun
-hands out only what is left. A correction a fact-check filed is never handed out: its words were checked as they stand.
+hands out only what is left (1,827 reasons on 358 pages when the first run stopped). A reason one reader kept as it was, which no second reader saw,
+is marked `second_reader: false`, and `batches.py --all` hands every reason out again. A correction a fact-check filed is never handed out: its words were checked as they stand.
 Splitting barely moves a truth score, because nothing split off is argued yet: the first 259 rewrites moved eight
 beliefs' truth, none by more than 0.004, all through confidence (a reason with more filed on its own page counts a little
 more). A Score moves by what each new reason weighs (32 of 246 beliefs, 0.75 at most). An argument already on a reason's

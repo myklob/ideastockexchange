@@ -94,6 +94,7 @@ def cut(gs, size):
 
 def main():
     a = sys.argv[1:]
+    if not a or a[0].startswith('-'): sys.exit(__doc__[__doc__.index('usage:'):].rstrip())
     out = a[0]
     content = a[a.index('--content') + 1] if '--content' in a else os.path.join(os.path.dirname(HERE), 'content')
     size = int(a[a.index('--size') + 1]) if '--size' in a else 40

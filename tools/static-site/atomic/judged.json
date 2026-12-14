@@ -9,6 +9,36 @@
   "verdict": "rewrite",
   "was": "The Wall Street Journal's 2021 investigation of federal judges' stock holdings matched financial disclosures against case dockets, and the paper published the case list."
  },
+ "131-federal-judges-heard|row:315": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Congress responded within a year with the Courthouse Ethics and Transparency Act, which suggests the finding on federal judges' stock conflicts was accepted as accurate."
+ },
+ "131-federal-judges-heard|row:316": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Judges are bound by a recusal statute Congress is not, so what the finding on judges' stock conflicts shows is that disclosure without a holding rule fails in a different institution."
+ },
+ "58-percent-americans-said|row:570": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The figures on public opinion of pardons come from a standard national survey with published crosstabs."
+ },
+ "58-percent-americans-said|row:571": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The partisan split on limiting the pardon power is enormous, so the majority is not the cross-party consensus a constitutional amendment would require."
+ },
+ "58-percent-americans-said|row:572": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Polling measures preference, not whether the change would work."
+ },
+ "78-members-117th-congress|row:312": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The count of 78 members who missed STOCK Act deadlines comes from the filings themselves, which are public and checkable."
+ },
  "78-members-117th-congress|row:313": {
   "core": "The count of 78 STOCK Act violations counts late paperwork rather than improper trading.",
   "problem": "(a) two claims joined by 'and'",
@@ -19,6 +49,71 @@
   "verdict": "rewrite",
   "was": "The count of 78 STOCK Act violations counts late paperwork rather than improper trading, and the two are being conflated by everyone who cites it."
  },
+ "advertised-reason-what-actually-2|row:382": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Opposition to a congressional stock ban tracks portfolio activity more closely than any stated principle."
+ },
+ "advertised-reason-what-actually-2|row:383": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Several members with no individual stock holdings have raised the same constitutional objection to a stock ban, so financial interest does not predict the position perfectly."
+ },
+ "advertised-reason-what-actually|row:380": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The ETHICS Act was reported out of committee in December 2024 and died without a floor vote."
+ },
+ "advertised-reason-what-actually|row:381": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The House actually passed a stock trading ban in July 2026, which is not the behavior of a caucus looking for a symbolic vote."
+ },
+ "after-bar-takes-effect|row:449": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Appointments are public, so compliance with a bar on relatives holding official posts is directly observable."
+ },
+ "after-bar-takes-effect|row:450": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Informal roles leave no record, so a count of relatives in official posts would show compliance whether or not behavior changed."
+ },
+ "all-senior-federal-officials|row:539": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The conflict logic for publishing a president's tax returns applies to anyone with decision authority."
+ },
+ "all-senior-federal-officials|row:540": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Requiring all senior federal officials to publish their tax returns multiplies the privacy cost across thousands of people for conflicts that recusal rules already handle."
+ },
+ "anti-nepotism-statute-stops|row:414": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The Office of Legal Counsel concluded in January 2017 that 3 U.S.C. 105, which lets the president appoint White House staff \"without regard to any other provision of law,\" exempts those appointments from the anti-nepotism statute."
+ },
+ "anti-nepotism-statute-stops|row:415": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The D.C. Circuit said in 1993 that it doubted Congress meant to include the White House in the anti-nepotism statute at all."
+ },
+ "anti-nepotism-statute-stops|row:416": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The D.C. Circuit's 1993 statement on the anti-nepotism statute was dicta in a case about something else, and the 2017 Office of Legal Counsel opinion binds only the executive branch, so the White House gap in the statute is arguable rather than settled."
+ },
+ "argu-article-ii-grants-letting-congress|row:764": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "If a congressional override of pardons cannot be created, the claim that it would reduce private-gain pardons cannot be true of any actual arrangement."
+ },
+ "argu-article-ii-grants-letting-congress|row:765": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The Article II argument identifies the specific legal barrier to a congressional override and the cases that impose it."
+ },
  "argu-article-ii-grants-letting-congress|row:766": {
   "core": "The proposal to let Congress overturn pardons does not specify a statute.",
   "problem": "(a) two separate claims joined by 'and'",
@@ -28,6 +123,61 @@
   ],
   "verdict": "rewrite",
   "was": "The proposal to let Congress overturn pardons does not specify a statute, and the constitutional amendment route is unaffected by Garland and Schick."
+ },
+ "argu-ban-official-leaves-barring-members|row:709": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "If the conflict relocates rather than disappearing, the claim that a stock ban reduces the use of office for private gain fails on its own terms."
+ },
+ "argu-ban-official-leaves-barring-members|row:710": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Substitution is the specific way a structural remedy fails."
+ },
+ "argu-ban-official-leaves-barring-members|row:711": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Partial coverage that removes the largest channel still reduces the conflict, so complete substitution has to be shown rather than asserted."
+ },
+ "argu-best-identified-studies-barring-members|row:706": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "If there is no trading advantage at all, one of the two mechanisms the case for a congressional stock ban relies on does not exist."
+ },
+ "argu-best-identified-studies-barring-members|row:707": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Portfolio returns bear on whether members trade profitably, not on whether holdings bias votes, and the case for a congressional stock ban rests on both."
+ },
+ "argu-best-identified-studies-barring-members|row:708": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Average portfolio performance cannot detect a small number of well-timed trades, which is the conduct a stock ban targets."
+ },
+ "argu-congress-will-enforce-barring-members|row:715": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A rule nobody enforces reduces nothing, so Congress not enforcing a stock ban on itself strikes directly at the ban's claimed effect."
+ },
+ "argu-congress-will-enforce-barring-members|row:716": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The argument that Congress will not enforce a ban on itself names the precedent and the mechanism by which the statute would be hollowed out."
+ },
+ "argu-congress-will-enforce-barring-members|row:717": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A holdings rule is checkable from a filing by any citizen, unlike a reporting rule, so the STOCK Act precedent may not transfer."
+ },
+ "argu-disclosure-has-failed-barring-members|row:695": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "If the alternative to a stock ban is disclosure, then disclosure failing is what makes the ban the remaining option."
+ },
+ "argu-disclosure-has-failed-barring-members|row:696": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The argument that disclosure has failed runs through the comparison a stock ban proposal implies: ban versus the status quo."
  },
  "argu-disclosure-has-failed-barring-members|row:697": {
   "core": "The failure of disclosure as a check on congressional stock trading does not establish that a stock ban would succeed.",
@@ -49,6 +199,41 @@
   "verdict": "rewrite",
   "was": "The Fed rule against policymakers holding individual stocks is the same restriction on the same kind of asset as the proposed ban for Congress and the president, adopted for the same stated reason."
  },
+ "argu-federal-reserve-barred-barring-members|row:701": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Fed officials are appointed and have no constituents or campaigns, so the workability finding may not transfer to elected members."
+ },
+ "argu-federal-reserve-barred-barring-members|row:702": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "An institution surviving a rule is not evidence that the rule achieved anything."
+ },
+ "argu-forced-divestiture-imposes-barring-members|row:712": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Who can afford to serve is part of what a stock ban does, so the cost of divestiture belongs in the same analysis."
+ },
+ "argu-forced-divestiture-imposes-barring-members|row:713": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The cost of forced divestiture is a cost of a stock ban, which belongs in the cost-benefit table, not a reason a ban fails to reduce conflicts."
+ },
+ "argu-forced-divestiture-imposes-barring-members|row:714": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A rule can be expensive for officials and still do exactly what it claims."
+ },
+ "argu-formal-appointment-what-barring-president|row:752": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "If formal appointment is what triggers disclosure and conflict rules, removing the appointment removes them, which is the reverse of what a bar on relatives in official roles is supposed to achieve."
+ },
+ "argu-formal-appointment-what-barring-president|row:753": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The point that appointment is what triggers the ethics rules attacks the load-bearing causal component of the case for barring relatives rather than the premise."
+ },
  "argu-formal-appointment-what-barring-president|row:754": {
   "core": "The objection that a bar on relatives holding official roles pushes influence outside the ethics rules assumes the bar is written around job titles.",
   "problem": "(a) two separate claims joined by a semicolon",
@@ -58,6 +243,31 @@
   ],
   "verdict": "rewrite",
   "was": "The objection that a bar pushes influence outside the ethics rules assumes the bar is written around job titles; a rule reaching anyone performing an official function does not have that consequence."
+ },
+ "argu-holdings-ban-removes-barring-members|row:698": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Changing what has to be proven is the operative difference between a stock ownership ban and every other remedy on offer."
+ },
+ "argu-holdings-ban-removes-barring-members|row:699": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A rule that is easier to enforce still has to be enforced, and the argument for a holdings ban assumes the enforcement follows."
+ },
+ "argu-members-regularly-trade-barring-members|row:692": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A holding in an industry a member regulates is the conflict that barring members from owning individual stocks proposes to remove, so the argument about committee-overseen trading is about the ban's own subject matter."
+ },
+ "argu-members-regularly-trade-barring-members|row:693": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The trading in committee-overseen industries and the proposed stock ban concern the same people, the same decisions and the same period."
+ },
+ "argu-members-regularly-trade-barring-members|row:694": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Owning stock in a regulated industry and being influenced by it are different claims, and only the first is established."
  },
  "argu-most-states-already-letting-congress|every-state-example-prior-check": {
   "bridge": "An appointed board's prior check on clemency and an elected legislature's subsequent veto of a pardon face different incentives, so working state clemency checks say little about whether a congressional override would reduce pardons for private gain.",
@@ -76,6 +286,156 @@
   ],
   "verdict": "rewrite",
   "was": "More than a dozen working state clemency systems is stronger evidence than one, and they vary in design."
+ },
+ "argu-most-states-already-letting-congress|row:771": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "State clemency boards show that clemency with a structural check still functions."
+ },
+ "argu-most-states-already-letting-congress|row:773": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "State constitutions are amended by ordinary process; the federal one is not, so transplanting the states' clemency design is the hard part."
+ },
+ "argu-problem-people-actually-barring-president|row:755": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The point about relatives' private business identifies what a bar on official functions does not reach, which bears on how much of the problem the bar solves."
+ },
+ "argu-problem-people-actually-barring-president|row:756": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The point about relatives' private business argues that a bar on official functions is incomplete, not that it fails; those are different conclusions."
+ },
+ "argu-problem-people-actually-barring-president|row:757": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Family business dealings are governed by other rules entirely and would be unaffected by a bar on relatives holding official government functions."
+ },
+ "argu-return-shows-tax-requiring-president|row:758": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "If the financial disclosure form already carries the conflict-relevant content, the first premise of requiring published tax returns, that returns show what the form does not, is false."
+ },
+ "argu-return-shows-tax-requiring-president|row:759": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A tax return and a financial disclosure form cover the same officials and the same finances."
+ },
+ "argu-return-shows-tax-requiring-president|row:760": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A tax return and a financial disclosure form can be compared directly, and the 2022 release of the president's returns showed content in the return that the form does not carry."
+ },
+ "argu-route-constitutionally-narrow-requiring-president|row:761": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "If a requirement to publish tax returns cannot be enacted, the premise that it can be enacted and survive review fails."
+ },
+ "argu-route-constitutionally-narrow-requiring-president|row:762": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The California decision striking a tax-return condition on ballot access rested on a state constitution and expressly did not reach federal questions, so it does not govern a federal duty on officeholders."
+ },
+ "argu-route-constitutionally-narrow-requiring-president|row:763": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The constitutional narrowness of the route bears on how a tax return requirement must be drafted, not on whether publication would reduce private gain."
+ },
+ "argu-trading-closed-briefing-barring-members|row:703": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "If intent cannot be proven, no intent-based rule can bind, and only a status rule is left."
+ },
+ "argu-trading-closed-briefing-barring-members|row:704": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The difficulty of prosecuting trades made on closed briefings explains why the alternative remedy to a stock ban is unavailable rather than merely unattractive."
+ },
+ "argu-trading-closed-briefing-barring-members|row:705": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Unprovability is consistent with innocence, so the lack of prosecutions for briefing trades may describe an absence of wrongdoing rather than an absence of enforcement."
+ },
+ "article-ii-grants-power|row:554": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Ex parte Garland (1866) held that Congress \"can neither limit the effect of his pardon, nor exclude from its exercise any class of offenders.\""
+ },
+ "article-ii-grants-power|row:555": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Schick v. Reed (1974) held the pardon power flows from the Constitution and cannot be modified by Congress."
+ },
+ "article-ii-grants-power|row:556": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The proposals actually introduced to let Congress overturn pardons are constitutional amendments, not statutes, which concedes that a statute cannot do it."
+ },
+ "article-ii-grants-power|row:557": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The proposal to let Congress overturn a pardon by a two-thirds vote does not specify a statute, so the amendment route satisfies it."
+ },
+ "article-ii-grants-power|row:558": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Some scholars argue Congress may criminalize corrupt pardon transactions without limiting the pardon power itself."
+ },
+ "audit-president-stops-depending|row:521": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Published tax returns are reviewed by everyone whether or not the IRS acts."
+ },
+ "audit-president-stops-depending|row:522": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Public review of a published tax return is not an audit and cannot compel production of anything."
+ },
+ "ban-official-leaves-conflict|row:296": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Most introduced congressional stock ban bills cover the member, the spouse and dependent children but not privately held partnerships or trusts whose holdings are not itemized."
+ },
+ "ban-official-leaves-conflict|row:297": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The 2022 Federal Reserve rule covers the official and immediate family and does reach crypto and derivatives, so the gap in what a stock ban reaches is a drafting choice rather than a limit of the approach."
+ },
+ "bar-individual-stocks-sector|row:377": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Each element of a stock ban that covers families, defers capital gains and scales its penalty already exists somewhere in federal practice: the Fed rule, certificates of divestiture, and scaled securities penalties."
+ },
+ "bar-individual-stocks-sector|row:378": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A stock ban that covers spouses and dependent children and defers capital gains answers the two strongest objections, the drafting gaps and the divestiture cost, without weakening the rule."
+ },
+ "bar-individual-stocks-sector|row:379": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Extending a stock ban to spouses is the provision most likely to be stripped, and it is the one that does the work."
+ },
+ "bar-relatives-senate-confirmed|row:477": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Barring relatives from Senate-confirmed and envoy posts while requiring disclosure from anyone performing official functions takes the strongest argument from each side: the structural bar where confirmation applies, and the disclosure regime everywhere else."
+ },
+ "bar-relatives-senate-confirmed|row:478": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A function test invites litigation over every conversation, which is why no statute has tried it."
+ },
+ "bar-removes-influence-rather|row:470": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A rule reaching anyone who performs an official function does not depend on a title."
+ },
+ "bar-removes-influence-rather|row:471": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Advice given privately is not an official function by any definition a statute could enforce."
  },
  "beatles-overrated|beatles-changed-about-seven": {
   "second_reader": true,
@@ -185,6 +545,61 @@
   "verdict": "rewrite",
   "was": "Several innovations popularly credited to the Beatles were done first by others, such as Frank Sinatra's 1955 album In the Wee Small Hours as an early concept album, and Paul McCartney has said the Beach Boys' Pet Sounds pushed the Beatles toward Sgt. Pepper."
  },
+ "best-identified-studies-actual|row:293": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Eggers and Hainmueller (2013) found underperformance of roughly 2 to 3 percent a year over 2004 to 2008."
+ },
+ "best-identified-studies-actual|row:294": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Belmont and coauthors (2022) found no evidence of superior performance over 2012 to 2020."
+ },
+ "best-identified-studies-actual|row:295": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Average congressional portfolio returns can be mediocre while a small number of trades around specific votes are highly abnormal, which is what the 2025 study of trades placed before legislative events reports."
+ },
+ "both-sides-agree-selling|row:615": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Opponents of an override themselves propose prosecuting pardon bribery and publishing the review file, so checking whether a pardon was sold is common ground rather than a concession."
+ },
+ "both-sides-agree-selling|row:616": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Supporters of an override regard publication after the fact as no remedy at all."
+ },
+ "both-sides-want-conflicts|row:535": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Opponents of publishing tax returns defend the financial disclosure form, which means they accept the underlying goal of making conflicts visible."
+ },
+ "both-sides-want-conflicts|row:536": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Some opposition to publishing officials' tax returns is to disclosure generally rather than to the choice of document."
+ },
+ "both-sides-want-officials|row:375": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Even opponents of a stock ban argue about the means, not about whether self-dealing is acceptable."
+ },
+ "both-sides-want-officials|row:376": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Some officials have defended trading stocks while in office on the merits, so agreement that officials should not be, or appear to be, for sale is not universal."
+ },
+ "both-sides-want-relatives|row:475": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The disclosure argument is made by opponents of a bar on relatives, which means both sides want the disclosure."
+ },
+ "both-sides-want-relatives|row:476": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Supporters of a bar want the relative out of government, not merely disclosed, so the agreement is narrower than it looks."
+ },
  "california-generally-override-local|local-communities-understand-own": {
   "core": "Local communities understand their own roads, schools, water supplies, and fire risks.",
   "problem": "(a) two claims joined by 'and'",
@@ -245,6 +660,56 @@
   "verdict": "rewrite",
   "was": "Teachers, nurses, and service workers in California commute for hours because they cannot afford to live near their jobs, and that cost falls on the whole state."
  },
+ "career-staff-can-raise|row:460": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Federal employee viewpoint surveys already measure willingness to report without fear."
+ },
+ "career-staff-can-raise|row:461": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The federal employee viewpoint survey has never been run on White House staff, so the baseline does not exist."
+ },
+ "citizens-keep-ordinary-rights|row:398": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Constitutional rights are not forfeited by public employment."
+ },
+ "citizens-keep-ordinary-rights|row:399": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Conditions attached to a voluntary office are not a forfeiture of rights."
+ },
+ "citizens-need-government-decisions|criminal-conflict-interest-statute-already": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The criminal conflict-of-interest statute already requires of every executive branch employee below the president exactly what citizens need of all officials: decisions made on the merits rather than on what enriches the decider."
+ },
+ "citizens-need-government-decisions|row:625": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A government whose decisions track what enriches the decider is not a government its citizens own, whatever else it does well."
+ },
+ "citizens-need-government-decisions|row:627": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "86 percent of registered voters backed a congressional stock trading ban, including 87 percent of Republicans and 88 percent of Democrats (Program for Public Consultation, 2023)."
+ },
+ "citizens-need-government-decisions|row:628": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Enforced strictly, a demand for decisions made on the merits would bar any official who owns anything from voting on anything that touches it, which is a claim on what officials may own."
+ },
+ "citizens-need-government-decisions|row:629": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The demand for decisions made on the merits is usually raised against the other party's officials, which suggests the operative interest is partisan advantage."
+ },
+ "claims-apes-parrots-understand|demanding-full-human-grammar": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Demanding full human grammar before counting anything as understanding sets a bar designed so that only humans can clear it."
+ },
  "claims-apes-parrots-understand|no-animal-has-been": {
   "bridge": "Combining signs into new sentences with grammar is the part of language that separates language from a vocabulary of signals, so an animal not shown to do so has not been shown to understand language.",
   "core": "No animal has been shown to combine signs into new sentences with grammar.",
@@ -287,6 +752,11 @@
   "verdict": "rewrite",
   "was": "Wild animals already use different calls for different dangers and answer accordingly, so a foundation for meaningful communication exists without any human trainer."
  },
+ "clemency-decisions-return-justice|row:594": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A record of Justice Department review is the natural defense against an override vote."
+ },
  "clemency-decisions-return-justice|row:595": {
   "core": "The Justice Department's clemency review process has a five-year waiting rule that many meritorious petitioners cannot satisfy.",
   "problem": "(a) two claims joined",
@@ -296,6 +766,26 @@
   ],
   "verdict": "rewrite",
   "was": "The Justice Department's clemency review process is slow and has a five-year waiting rule that many meritorious petitioners cannot satisfy."
+ },
+ "clemency-exists-correct-injustices|row:559": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The pardon power was designed for the case where the law has worked an injustice that the majority is content with."
+ },
+ "clemency-exists-correct-injustices|row:560": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Mass commutations of drug sentences were unpopular when granted and are now widely defended."
+ },
+ "clemency-exists-correct-injustices|row:561": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A two-thirds bar protects unpopular mercy: a simple majority could not reverse it."
+ },
+ "clemency-exists-correct-injustices|row:562": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The pardons that prompt calls for a congressional override are not unpopular mercy; they are grants to the president's own circle."
  },
  "clemency-only-executive-power|row:541": {
   "core": "A pardon cannot be undone by anyone.",
@@ -316,6 +806,11 @@
   ],
   "verdict": "rewrite",
   "was": "Impeachment has never been used to address a pardon, and it would not void one if it were."
+ },
+ "clemency-only-executive-power|row:543": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Finality is the design, not an oversight: a pardon that could be revisited would not settle anything."
  },
  "comedians-generally-able-joke|audiences-already-control-comedy": {
   "bridge": "If audiences already control comedy by laughing or not, a joke that lands badly punishes itself without anyone needing to end a comedian's career.",
@@ -482,6 +977,36 @@
   "verdict": "rewrite",
   "was": "Profit is a signal that a company is making something people want at a price they will pay, which is itself a public service."
  },
+ "competence-neither-inherited-nor|row:436": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Some relatives of officials have relevant qualifications independent of the relationship."
+ },
+ "competence-neither-inherited-nor|row:437": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A bar on relatives in official roles is not a judgment about ability; it is a rule about the structural problem of an unsupervisable subordinate."
+ },
+ "competence-neither-inherited-nor|row:438": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Anyone qualified can serve in any administration other than their relative's."
+ },
+ "conflict-complaints-shift-trading|row:354": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Whatever a stock ban leaves uncovered becomes the new focus of conflict-of-interest complaints."
+ },
+ "conflict-complaints-shift-trading|row:355": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Complaints shifting away from stock trading are a sign the ban worked on what it covered."
+ },
+ "congress-can-impose-bar|ambassadors-envoys-require-senate-confirmation": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Ambassadors and envoys require Senate confirmation or are creatures of statute."
+ },
  "congress-can-impose-bar|president-likely-assert-choice-personal": {
   "core": "A president would likely assert that the choice of personal advisers is beyond congressional reach.",
   "problem": "(a) joins two separate claims",
@@ -491,6 +1016,31 @@
   ],
   "verdict": "rewrite",
   "was": "A president would likely assert that the choice of personal advisers is beyond congressional reach, and the question has never been litigated."
+ },
+ "congress-can-impose-bar|row:472": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Congress wrote 3 U.S.C. 105 and can amend it."
+ },
+ "congress-will-enforce-ban|row:304": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The STOCK Act is the precedent: Congress passed it, then weakened the disclosure provision a year later and left the penalty at $200."
+ },
+ "congress-will-enforce-ban|row:305": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A stock ownership ban can be enforced by anyone reading an ownership list, unlike a reporting rule that depends on the ethics committees."
+ },
+ "congress-will-enforce-ban|row:306": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A penalty scaled to the value of the trade, rather than a flat fee, removes the discretion that made the STOCK Act toothless."
+ },
+ "congressional-override-deter-reverse|row:606": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The states that gate clemency do see it exercised more procedurally."
  },
  "congressional-override-deter-reverse|row:607": {
   "core": "Pardons of a president's allies are defended by that president's party.",
@@ -502,6 +1052,11 @@
   "verdict": "rewrite",
   "was": "Pardons of a president's allies are defended by that president's party, which holds well over a third of at least one chamber in every recent Congress."
  },
+ "congressional-override-deter-reverse|row:608": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A check that can never be exercised deters only a president who believes it might be."
+ },
  "congressional-portfolios-underperformed-market|row:319": {
   "core": "The 2004 to 2008 study of congressional portfolios has a larger sample and better matched benchmarks than the earlier Senate study.",
   "problem": "(a) two claims about the study joined by 'and'",
@@ -512,6 +1067,11 @@
   "verdict": "rewrite",
   "was": "The 2004 to 2008 study of congressional portfolios has a larger sample and better matched benchmarks than the earlier Senate study, and it also reexamined the earlier period."
  },
+ "congressional-portfolios-underperformed-market|row:320": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Average returns can hide a small set of well-timed trades, and well-timed trades are what the case for a congressional stock ban is actually about."
+ },
  "congressional-staff-access-nonpublic|row:402": {
   "core": "Congressional staff see the same nonpublic information as members of Congress.",
   "problem": "(a) joins two separate claims",
@@ -521,6 +1081,31 @@
   ],
   "verdict": "rewrite",
   "was": "Congressional staff see the same nonpublic information as members and face weaker disclosure."
+ },
+ "congressional-staff-access-nonpublic|row:403": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Congressional staff are paid far less than members and rely on savings a stock ban would restrict."
+ },
+ "country-needs-capable-people|row:655": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A government drawn only from people with nothing to divest or everything already in a blind trust is not representative."
+ },
+ "country-needs-capable-people|row:656": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The country's need for capable people of ordinary means in office is the shared premise of every argument about who can afford to run."
+ },
+ "country-needs-capable-people|row:657": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Congress is already much wealthier than the country, so a restriction on officials' holdings mainly inconveniences people who are not of ordinary means."
+ },
+ "country-needs-capable-people|row:658": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The argument that ethics rules keep people of ordinary means from serving is made almost entirely by incumbents who already hold the restricted assets."
  },
  "country-protect-its-key|country-cannot-make-its": {
   "bridge": "Being at the mercy of whoever makes a country's steel, chips or medicine is a matter of security rather than price, so the case for protecting the industries that make them holds even when imports are cheaper.",
@@ -554,6 +1139,11 @@
   "verdict": "rewrite",
   "was": "Manufacturers who use the protected good as an input pay more, so protecting one industry weakens the ones that depend on it."
  },
+ "country-protect-its-key|manufacturing-jobs-offer-steady": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Manufacturing jobs offer steady middle-class pay to people without college degrees in a way that few service jobs do."
+ },
  "country-protect-its-key|new-industries-need-time": {
   "bridge": "A tariff buys new industries the time they need to grow before they can compete with established foreign rivals.",
   "core": "New industries need time to grow before they can compete with established foreign rivals.",
@@ -561,6 +1151,11 @@
   "second_reader": true,
   "verdict": "rewrite",
   "was": "New industries need time to grow before they can compete with established foreign rivals, and a tariff buys that time."
+ },
+ "courthouse-ethics-transparency-act|row:395": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The Courthouse Ethics and Transparency Act requires reporting, not a holdings ban, and a holdings ban is what is proposed for Congress."
  },
  "courthouse-ethics-transparency-act|signed-may-13-2022-ten": {
   "core": "The Courthouse Ethics and Transparency Act was signed May 13, 2022.",
@@ -579,6 +1174,46 @@
   ],
   "verdict": "rewrite",
   "was": "A sentence that can be erased for a price is not a sentence, and the people it was imposed for have no other recourse."
+ },
+ "crime-victims-public-need|row:641": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The Justice Department's clemency regulations set published criteria precisely because the power is otherwise unreviewable."
+ },
+ "crime-victims-public-need|row:642": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "58 percent of Americans say the president grants too many pardons (Economist and YouGov, December 2025)."
+ },
+ "crime-victims-public-need|row:643": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Review of clemency by the legislature is a claim on a power the Constitution gives to one person alone."
+ },
+ "crime-victims-public-need|row:644": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Support for review of pardons rises and falls with which party holds the presidency, which is what a pretext looks like."
+ },
+ "criminal-conflict-interest-statute|row:396": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "18 U.S.C. 202(c) excludes the president, the vice president, members of Congress and federal judges from the definition of officer and employee for the criminal conflict-of-interest statute."
+ },
+ "criminal-conflict-interest-statute|row:397": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The criminal conflict-of-interest statute's exemption of the president and Congress is the gap that barring them from owning individual stocks proposes to close, so the exemption is an argument for the proposal rather than against it."
+ },
+ "decade-after-override-mechanism|row:581": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A president facing possible reversal of a pardon has a reason to build a record that survives review."
+ },
+ "decade-after-override-mechanism|row:582": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The number of clemency grants and the number that went through Justice Department review are both already published, so the measurement needs no new data collection."
  },
  "decade-after-override-mechanism|row:583": {
   "core": "Rates at which clemency grants bypass Justice Department review track the individual president more than the rules.",
@@ -659,6 +1294,11 @@
   "verdict": "rewrite",
   "was": "A summer release date does not stop a film from being a Christmas movie, since 20th Century Fox also opened Miracle on 34th Street in May 1947."
  },
+ "disclosure-alone-sufficient-when|row:373": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Enforced disclosure works in other professions, such as securities analysts."
+ },
  "disclosure-alone-sufficient-when|stock-act-has-been-enforced": {
   "bridge": "If the STOCK Act has not been enforced in fourteen years, disclosure of officials' stock trades that is actually enforced describes no regime that exists.",
   "core": "The STOCK Act has not been enforced in fourteen years.",
@@ -666,6 +1306,46 @@
   "second_reader": true,
   "verdict": "rewrite",
   "was": "The STOCK Act has not been enforced in fourteen years, so \"actually enforced\" disclosure of officials' stock trades describes no regime that exists."
+ },
+ "disclosure-has-failed-check|row:282": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Insider counted 78 members of the 117th Congress in violation of the STOCK Act's reporting deadline (tally published January 2023)."
+ },
+ "disclosure-has-failed-check|row:283": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Congress removed the searchable online database requirement for staff filings in April 2013, a year after creating it."
+ },
+ "disclosure-has-failed-check|row:284": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A late filing is a paperwork failure, which is not the same as trading on inside information."
+ },
+ "documented-contacts-which-foreign|row:451": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Oversight letters and inspector general referrals about foreign contacts with a president's relatives are a countable record."
+ },
+ "documented-contacts-which-foreign|row:452": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A count of oversight letters and referrals measures oversight activity, which tracks which party holds the majority more than it tracks conduct."
+ },
+ "drives-citizens-need-government-barring-members|row:667": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Support for a congressional stock ban is close to uniform across parties and ideologies, which is what an interest in clean decisions predicts and what no partisan interest predicts."
+ },
+ "drives-citizens-need-government-barring-members|row:668": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Conflict of interest is the reason supporters of a congressional stock ban give first, before any claim about returns."
+ },
+ "drives-citizens-need-government-barring-members|row:669": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Support for a congressional stock ban also tracks general distrust of Congress, which would produce the same polling without any specific interest in decision quality."
  },
  "drives-country-needs-capable-barring-members|row:680": {
   "core": "The recruitment argument is the second thing opponents of a congressional stock ban say.",
@@ -687,6 +1367,61 @@
   "verdict": "rewrite",
   "was": "No member has left office over a proposed stock ban, and the claim that a ban deters candidates has no evidence behind it."
  },
+ "drives-country-needs-capable-barring-members|row:682": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The claim that a stock ban keeps people of ordinary means from serving is argued mostly by members who are themselves wealthy, for the benefit of hypothetical members who are not."
+ },
+ "drives-crime-victims-public-letting-congress|row:686": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Supporters of a congressional override of pardons lead with pardons granted to relatives and associates, not with clemency policy generally."
+ },
+ "drives-crime-victims-public-letting-congress|row:687": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Support for a congressional override of pardons spikes immediately after each controversial grant."
+ },
+ "drives-crime-victims-public-letting-congress|support-tracks-which-party-holds": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Support for letting Congress overturn presidential pardons tracks which party holds the presidency far more than it tracks any stable interest in reviewable clemency."
+ },
+ "drives-investors-need-markets-barring-members|interest-cited-bill-findings-almost": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The interest of investors in markets free of trading on unreleased government information is cited in bill findings and almost never in the arguments people actually make about a congressional stock ban."
+ },
+ "drives-investors-need-markets-barring-members|row:670": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Market integrity groups and securities lawyers have backed the congressional stock ban bills consistently."
+ },
+ "drives-investors-need-markets-barring-members|row:671": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Almost nobody in the public coalition for a congressional stock ban is thinking about market integrity; they are thinking about fairness."
+ },
+ "drives-officials-families-need-barring-members|opposition-strongest-among-members-most": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Opposition to a congressional stock ban is strongest among the members of Congress with the most active portfolios."
+ },
+ "drives-officials-families-need-barring-members|row:677": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The property-rights framing is the first response opponents of a congressional stock ban give."
+ },
+ "drives-officials-families-need-barring-members|row:679": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Members who invoke property rights against a stock ban accept restrictions on gifts, outside income and travel without invoking property rights, which suggests the principle is selected for the case of stock ownership."
+ },
+ "drives-officials-need-rules-barring-members|row:675": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The officials who support a stock ban most often are the ones who describe the current reporting regime as a trap."
+ },
  "drives-officials-need-rules-barring-members|row:676": {
   "core": "Most supporters of a congressional stock ban have no interest in how easy the ban is to follow.",
   "problem": "(a) joins two separate claims",
@@ -696,6 +1431,46 @@
   ],
   "verdict": "rewrite",
   "was": "Most supporters of a congressional stock ban are not officials and have no interest in how easy the rule is to follow."
+ },
+ "drives-president-needs-clemency-letting-congress|row:689": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Opponents of a congressional override of pardons lead with Article II and the two Supreme Court cases."
+ },
+ "drives-president-needs-clemency-letting-congress|row:690": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Constitutional scholars of both parties hold that the legislature cannot veto a pardon, regardless of who holds the presidency."
+ },
+ "drives-president-needs-clemency-letting-congress|row:691": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Among elected officials rather than scholars, opposition to a congressional override of pardons tracks the president's party almost perfectly."
+ },
+ "drives-some-officeholders-want-barring-members|members-who-trade-most-members": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The members of Congress who trade stocks most are the members who object most to a stock ban."
+ },
+ "drives-some-officeholders-want-barring-members|row:683": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The intensity of opposition to a congressional stock ban tracks portfolio activity more closely than any stated principle."
+ },
+ "drives-some-officeholders-want-barring-members|row:685": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Most opponents of a congressional stock ban hold few or no individual stocks, so whatever drives them is not a wish to keep making money from their position."
+ },
+ "drives-voters-need-enough-barring-members|row:673": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The demand that officials be checkable is the framing of nearly every editorial supporting a congressional stock ban."
+ },
+ "drives-voters-need-enough-barring-members|row:674": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Voters' demand to be able to check officials may be a restatement of general distrust rather than an independent driver of support for a stock ban."
  },
  "eggers-hainmueller-capitol-losses|better-matched-benchmarks-larger-sample": {
   "core": "Eggers and Hainmueller's Capitol Losses uses better matched benchmarks than the study it responds to.",
@@ -717,6 +1492,11 @@
   ],
   "verdict": "rewrite",
   "was": "Portfolio averages cannot detect the small number of well-timed trades that the conflict claim is actually about, and Capitol Losses does not engage that objection at length."
+ },
+ "eggers-hainmueller-capitol-losses|same-filings-independently-coded": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Eggers and Hainmueller's Capitol Losses works from the same filings as the earlier study of senators' stock returns, independently coded."
  },
  "employers-generally-free-fire|employer-who-knows-firing": {
   "because": [
@@ -746,6 +1526,11 @@
   "verdict": "rewrite",
   "was": "Rules against unfair dismissal push employers to hire more carefully and manage better, which improves the workplace for everyone."
  },
+ "employers-generally-free-fire|small-businesses-cannot-afford": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Small businesses cannot afford the lawyers and paperwork needed to build a case for every dismissal."
+ },
  "employers-generally-free-fire|workers-can-quit-job": {
   "bridge": "Fairness requires that if workers can quit a job without giving a reason, employers be able to end the same working relationship without giving one.",
   "core": "Workers can quit a job without giving a reason.",
@@ -753,6 +1538,21 @@
   "second_reader": true,
   "verdict": "rewrite",
   "was": "Workers can quit a job without giving a reason, so fairness requires that employers be able to end the same working relationship without giving one."
+ },
+ "employers-generally-free-fire|workers-who-can-fired": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Workers who can be fired at any moment are afraid to report safety problems, harassment or fraud."
+ },
+ "equiv-barring-members-congress-members-congress-2|row:854": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A stock ban and a qualified blind trust both remove the official's ability to act on a holding while in office."
+ },
+ "equiv-barring-members-congress-members-congress-2|row:855": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Evidence about whether conflicts persist would bear on a stock ban and a blind trust requirement identically."
  },
  "equiv-barring-members-congress-members-congress-2|row:856": {
   "core": "A blind trust leaves an asset in place and removes control of it, while a stock ban removes the asset.",
@@ -764,6 +1564,51 @@
   "verdict": "rewrite",
   "was": "A blind trust leaves the asset in place and removes control; a ban removes the asset. The Congressional Research Service notes a trust is not blind at inception, which is a difference in effect rather than in wording."
  },
+ "equiv-barring-members-congress-members-congress|row:851": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Every argument about removing conflicts applies to both a stock ban and a ban on every asset except Treasuries and diversified funds."
+ },
+ "equiv-barring-members-congress-members-congress|row:852": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A stock ban bars individual stocks; a Treasuries-and-funds-only rule bars family businesses, farms and rental property, which is a far larger policy with different costs."
+ },
+ "equiv-barring-members-congress-members-congress|row:853": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The candidate-pool objection is weak against a stock ban and strong against a ban on every asset except Treasuries and diversified funds."
+ },
+ "equiv-letting-congress-overturn-president-barred|row:857": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A congressional override and a bar on pardoning relatives both turn on whether grants to the president's circle are the problem worth solving."
+ },
+ "equiv-letting-congress-overturn-president-barred|row:858": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A categorical bar on pardoning relatives reaches a defined class before the fact; an override reaches any grant after it."
+ },
+ "equiv-letting-congress-overturn-president-barred|row:859": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "An override would cover the relative cases; a bar on relatives would not cover a pardon sold to a stranger."
+ },
+ "every-controversial-clemency-decision|row:600": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Anything that can be voted on will be, particularly in an election year."
+ },
+ "every-controversial-clemency-decision|row:601": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "An override vote that cannot reach two thirds dies quickly, and the floor time is small."
+ },
+ "every-federal-ethics-statute|row:268": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The criminal conflict-of-interest statute, the Ethics in Government Act, the Hatch Act and the emoluments clauses all presuppose that public office should not be usable for private gain."
+ },
  "every-federal-ethics-statute|row:269": {
   "core": "Shared premises of a body of law can still be wrong.",
   "problem": "(a) two claims joined by a semicolon",
@@ -774,6 +1619,21 @@
   "verdict": "rewrite",
   "was": "Shared premises of a body of law can still be wrong; longevity is not an argument."
  },
+ "every-president-carter-through|norm-survived-nine-presidencies-then": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A norm of releasing tax returns that survived nine presidencies and then failed is the standard case for codifying it."
+ },
+ "every-president-carter-through|row:487": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The practice of presidents releasing their tax returns began after Nixon released his returns in December 1973 and the Joint Committee on Taxation found roughly $465,000 in back taxes owed."
+ },
+ "every-president-carter-through|row:489": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A voluntary norm that a president may decline is different in kind from a legal command, and the case for the first is not automatically a case for the second."
+ },
  "evid-131-federal-judges-barring-members|disclosure-only-regime-failing-nearby": {
   "bridge": "Barring members of Congress and the president from owning individual stocks is a proposal to replace a disclosure regime, so evidence about disclosure regimes generally bears on that proposal.",
   "core": "A disclosure-only regime failing in a nearby institution is evidence about disclosure regimes generally.",
@@ -781,6 +1641,41 @@
   "second_reader": true,
   "verdict": "rewrite",
   "was": "A disclosure-only regime failing in a nearby institution is evidence about disclosure regimes generally, and barring members of Congress and the president from owning individual stocks is a proposal to replace one."
+ },
+ "evid-131-federal-judges-barring-members|row:728": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Judges are bound by a recusal statute Congress is not, so the comparison is to a stricter regime that still failed, or to a different one entirely."
+ },
+ "evid-78-members-117th-barring-members|row:724": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Widespread non-compliance with the STOCK Act's reporting rule is what makes the case for replacing it."
+ },
+ "evid-78-members-117th-barring-members|row:725": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Late filing is a paperwork failure and says nothing about whether any trade was improper."
+ },
+ "evid-78-members-117th-barring-members|row:726": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The count of 78 late filers supports \"the current rule is unenforced,\" which is a different claim from \"a ban would reduce conflicts.\""
+ },
+ "evid-congressional-portfolios-underperformed-barring-members|row:731": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "If congressional portfolios underperformed in 2004 to 2008, the trading-advantage mechanism is absent for that period."
+ },
+ "evid-congressional-portfolios-underperformed-barring-members|row:732": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Portfolio underperformance bears on trading advantage, not on whether holdings bias votes."
+ },
+ "evid-congressional-portfolios-underperformed-barring-members|row:733": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Portfolio averages cannot detect the small number of well-timed trades that the case for a stock ban is about."
  },
  "evid-federal-reserve-officials-barring-members|row:730": {
   "core": "The Federal Reserve's 2022 rule establishes that a ban on holding individual stocks can exist, not that it reduces conflicts.",
@@ -792,6 +1687,56 @@
   "verdict": "rewrite",
   "was": "The Federal Reserve's 2022 rule establishes that a ban on holding individual stocks can exist, not that it reduces conflicts, and four years is short."
  },
+ "evid-federal-reserve-officials-barring-members|shows-exact-rule-belief-proposes": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The Federal Reserve's 2022 holdings rule shows the exact rule proposed for members of Congress and the president, a ban on owning or trading individual stocks, operating in a federal institution."
+ },
+ "evid-no-evidence-members-barring-members|row:734": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The 2012 to 2020 finding covers exactly the post-STOCK Act disclosure regime that a stock ban would replace."
+ },
+ "evid-no-evidence-members-barring-members|row:735": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "If disclosure already removed members' trading advantage, the marginal benefit of a stock ban on that channel is zero."
+ },
+ "evid-no-evidence-members-barring-members|row:736": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The 2012 to 2020 finding shows disclosure may have worked on trading, which is an argument for keeping disclosure, not evidence that ownership does not bias votes."
+ },
+ "evid-proposals-let-congress-letting-congress|row:767": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Whether Congress will act bears on whether a congressional override of pardons will ever exist."
+ },
+ "evid-proposals-let-congress-letting-congress|row:768": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The claim is that a congressional override would reduce private gain, not that it will be adopted; adoption is a separate question with a separate page."
+ },
+ "evid-proposals-let-congress-letting-congress|row:769": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A proposal stalling in committee says nothing about what it would do if enacted."
+ },
+ "evid-senators-stock-purchases-barring-members|row:718": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Abnormal returns on officials' trades are the trading advantage that a stock ban is said to remove."
+ },
+ "evid-senators-stock-purchases-barring-members|row:719": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The 1993 to 1998 study period ends fourteen years before the STOCK Act and twenty-eight years before the proposed stock ban, so the regime it measures no longer exists."
+ },
+ "evid-senators-stock-purchases-barring-members|row:720": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Returns show trading advantage, not voting conflict, which is the other half of the case for a stock ban."
+ },
  "evid-trades-placed-before-barring-members|row:721": {
   "core": "The 2014 to 2021 study covers the post-STOCK Act period.",
   "problem": "(a) joins two independent claims about the study",
@@ -801,6 +1746,21 @@
   ],
   "verdict": "rewrite",
   "was": "The 2014 to 2021 study covers the post-STOCK Act period, and it measures trades around the events officials control."
+ },
+ "evid-trades-placed-before-barring-members|row:722": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Returns conditional on legislative events are the cleanest observable form of the conflict."
+ },
+ "evid-trades-placed-before-barring-members|row:723": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A single unreplicated study conditioned on chosen events is weak support for a general claim."
+ },
+ "federal-candidates-paid-combined|row:447": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The $1.3 million figure for wages paid to people sharing a candidate's surname was compiled from Federal Election Commission disbursement filings."
  },
  "federal-candidates-paid-combined|row:448": {
   "core": "Campaign payments for real work at market rates are lawful.",
@@ -812,6 +1772,16 @@
   "verdict": "rewrite",
   "was": "Campaign payments for real work at market rates are lawful and are a different practice from performing government functions."
  },
+ "federal-judge-unsealed-redacted|row:573": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The unsealed opinion on the alleged bribery-for-pardon scheme is a court document describing an actual federal investigation."
+ },
+ "federal-judge-unsealed-redacted|row:574": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Nobody was charged and no names emerged in the bribery-for-pardon inquiry, so the unsealed opinion establishes an investigation rather than a scheme."
+ },
  "federal-publication-requirement-officeholders|row:533": {
   "core": "Congress already requires extensive financial disclosure from federal officeholders.",
   "problem": "(a): two claims joined by 'and'",
@@ -821,6 +1791,11 @@
   ],
   "verdict": "rewrite",
   "was": "Congress already requires extensive financial disclosure from the same officials and no court has disturbed it."
+ },
+ "federal-publication-requirement-officeholders|row:534": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A tax return requirement reaching candidates rather than officeholders runs into the qualifications problem the California case flagged."
  },
  "federal-reserve-barred-its|row:288": {
   "core": "The Federal Reserve's trading rules, which took effect in May 2022, cover individual stocks, sector funds, individual bonds, crypto and derivatives.",
@@ -841,6 +1816,31 @@
   ],
   "verdict": "rewrite",
   "was": "Two regional Fed presidents resigned in 2021 over trading, and the institution adopted the stricter rule rather than a disclosure rule."
+ },
+ "federal-reserve-barred-its|row:290": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Fed officials are appointed technocrats with no constituents and no campaigns; the comparison to elected members is imperfect."
+ },
+ "federal-reserve-officials-have|row:317": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The text of the Federal Reserve's trading rule is published and its effective dates are documented."
+ },
+ "federal-reserve-officials-have|row:318": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Four years is not long enough to show the Federal Reserve's 2022 trading rule did not deter qualified candidates from Fed positions."
+ },
+ "filing-volume-falls-because|row:352": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Fewer holdings means fewer periodic transaction reports."
+ },
+ "filing-volume-falls-because|row:353": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Under a stock ban, preclearance filings replace transaction filings."
  },
  "fish-clearly-feel-pain|avoiding-place-where-you": {
   "because": [
@@ -876,6 +1876,11 @@
   "verdict": "rewrite",
   "was": "Fish lack the outer brain layer that in mammals turns damage signals into conscious suffering, so the signals may never become an experience."
  },
+ "fish-clearly-feel-pain|judging-animal-s-inner": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Judging an animal's inner life from behavior that looks like ours projects human experience onto a creature built very differently."
+ },
  "fish-clearly-feel-pain|pain-relief-drugs-return": {
   "bridge": "Pain relief drugs returning injured fish to normal behavior is what would be expected if fish felt the injury rather than just detecting it.",
   "core": "Pain relief drugs return injured fish to normal behavior.",
@@ -883,6 +1888,71 @@
   "second_reader": true,
   "verdict": "rewrite",
   "was": "Pain relief drugs return injured fish to normal behavior, which is what you would expect if the injury was being felt rather than just detected."
+ },
+ "five-years-after-ban|row:323": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Compliance with holding rules is high in the executive branch and at the Fed, where the rule is checkable."
+ },
+ "five-years-after-ban|row:324": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Members' holdings can move to entities that report as a single line item, so \"near zero\" may measure reporting rather than ownership."
+ },
+ "forced-divestiture-imposes-real|row:298": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Selling on a schedule set by law rather than by the holder can realize gains at a bad time and trigger tax."
+ },
+ "forced-divestiture-imposes-real|row:299": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Executive branch appointees already use certificates of divestiture to defer capital gains on forced sales, so the tax cost is a solved problem."
+ },
+ "forced-divestiture-imposes-real|row:300": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Congress is already far wealthier than the country it represents, so forced divestiture mainly inconveniences people who are not of ordinary means."
+ },
+ "foreign-governments-lose-contact|row:458": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Removing a relative's official role removes the official reason for a foreign government's contact."
+ },
+ "foreign-governments-lose-contact|row:459": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A former relative-adviser remains a known channel whether or not they hold a post."
+ },
+ "foreign-income-lender-relationships|returns-report-foreign-income-foreign": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Tax returns report foreign income and foreign tax credits that the financial disclosure form does not."
+ },
+ "foreign-income-lender-relationships|row:518": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Entity-level tax returns, not personal ones, carry the detail that matters."
+ },
+ "formal-appointment-what-brings|row:426": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Ivanka Trump and Jared Kushner became subject to the criminal conflict-of-interest statute, the Hatch Act, the Presidential Records Act and public financial disclosure only when they became federal employees in 2017."
+ },
+ "formal-appointment-what-brings|row:427": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Ivanka Trump and Jared Kushner's July 2017 disclosures reported assets of up to roughly $762 million, which no rule would have required of a private adviser."
+ },
+ "formal-appointment-what-brings|row:428": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "An informal adviser leaves no record, takes no oath and files nothing."
+ },
+ "formal-appointment-what-brings|row:429": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The choice is not between a formal role and an informal one; a bar on relatives could reach anyone performing official functions regardless of title, which is what the proposal to bar relatives from official government functions says."
  },
  "historians-generally-judge-people|declining-judge-neutral-because": {
   "because": [
@@ -939,6 +2009,16 @@
   "verdict": "rewrite",
   "was": "People in the past could not know what later generations would learn, and blaming them for not seeing it is like blaming a doctor of an earlier century for not using medicine that had not been invented."
  },
+ "holdings-ban-can-enacted|row:364": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The House passed a congressional stock trading ban 232 to 198 in July 2026, the first time either chamber has voted one through."
+ },
+ "holdings-ban-can-enacted|row:365": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The Fed, the judiciary and the executive branch all operate under holding or recusal rules today."
+ },
  "holdings-ban-can-enacted|senate-has-voted-stock-act": {
   "core": "The Senate has not voted on a ban on members of Congress holding individual stocks.",
   "problem": "(a) joins two separate claims with and",
@@ -948,6 +2028,21 @@
   ],
   "verdict": "rewrite",
   "was": "The Senate has not voted on a ban on members of Congress holding individual stocks, and the STOCK Act precedent is that Congress weakens its own ethics rules after passing them."
+ },
+ "holdings-ban-removes-conflict|row:285": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A rule that can be checked from an ownership list needs no investigation of intent."
+ },
+ "holdings-ban-removes-conflict|row:286": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Prosecutors closed every 2020 briefing-trade investigation without charges, which is what intent-based rules produce."
+ },
+ "holdings-ban-removes-conflict|row:287": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Removing an official's conflict of interest at the personal level leaves it at the household and partnership level, so what is removed is the visible part."
  },
  "hot-dog-sandwich|any-definition-sandwich-broad": {
   "bridge": "Because most people do not call tacos and burritos sandwiches, a definition of a sandwich that takes them in does not show that a hot dog is a sandwich.",
@@ -1019,6 +2114,36 @@
   "verdict": "keep",
   "was": "A test for what counts as a sandwich based on structure (bread wrapped around a filling and eaten by hand) sorts foods more consistently than a test based on what people happen to call them."
  },
+ "if-office-can-used|row:270": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Comparative work on state capture finds that where officials profit from decisions, investment and growth fall."
+ },
+ "if-office-can-used|row:271": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The step from \"some officials profit\" to \"decisions are for sale\" is a long one that is asserted rather than shown."
+ },
+ "independent-boards-hold-gate|row:575": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The count of states with independent clemency boards comes from a comprehensive survey of every state's clemency structure."
+ },
+ "independent-boards-hold-gate|row:576": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "State constitutions are amended easily and federal practice is not, so transplanting the states' clemency board design is the hard part."
+ },
+ "influence-moves-informal-channels|row:466": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Influence moving to informal channels is the documented consequence of the pre-2017 arrangement."
+ },
+ "influence-moves-informal-channels|row:467": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A rule written around function rather than title reaches informal advisers too."
+ },
  "insider-conflicted-congress-2021|row:867": {
   "core": "Insider's Conflicted Congress was compiled from the periodic transaction reports themselves.",
   "problem": "(a) two claims: built from the reports themselves, and published them",
@@ -1028,6 +2153,46 @@
   ],
   "verdict": "rewrite",
   "was": "Insider's Conflicted Congress was compiled from the periodic transaction reports themselves, which the series published."
+ },
+ "insider-conflicted-congress-2021|row:868": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The Conflicted Congress database was searchable and the methodology was stated, which is why other outlets could check it."
+ },
+ "insider-conflicted-congress-2021|row:869": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Insider's Conflicted Congress counts filing failures without distinguishing a clerical late filing from a concealed trade, and the headline number is used for both."
+ },
+ "insider-conflicted-congress-2021|row:870": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The framing of Conflicted Congress invites the inference that 78 members traded improperly, which the data do not support."
+ },
+ "inte-78-members-117th-investors-need|row:774": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Late filings are failures of the disclosure regime that exists to protect market integrity, so the two are about the same system."
+ },
+ "inte-78-members-117th-investors-need|row:775": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A missed deadline tells an investor nothing about whether anyone traded on nonpublic information, which is what investors' interest in clean markets is about."
+ },
+ "inte-forced-divestiture-imposes-country-needs|row:776": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Divestiture cost falling on officials of ordinary means bears directly on the country's need for capable people of ordinary means willing to serve."
+ },
+ "inte-forced-divestiture-imposes-country-needs|row:777": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The need for people of ordinary means in office is about who can afford to run; forced divestiture is a one-time cost to people already in office."
+ },
+ "internal-check-failed-one|only-one-six-years-was": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Only one of the six years of IRS audits of the president's tax returns was completed while the president was in office."
  },
  "internal-check-failed-one|row:486": {
   "core": "The mandatory presidential audit program has no statutory backing to fail against.",
@@ -1111,6 +2276,31 @@
   "verdict": "rewrite",
   "was": "Internet providers rarely block or throttle in practice because customers and the press notice quickly, so a rule against blocking and throttling solves a problem that mostly does not occur."
  },
+ "investors-need-markets-where|row:630": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Insider trading law protects the interest in markets free of trading on nonpublic information for every other participant in the market."
+ },
+ "investors-need-markets-where|row:631": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A market in which nobody trades on nonpublic government information costs nobody anything they were entitled to."
+ },
+ "investors-need-markets-where|row:632": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Everyone with a retirement account is on the other side of trades made on nonpublic government information."
+ },
+ "investors-need-markets-where|row:633": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The STOCK Act made insider trading law explicitly applicable to Congress in 2012, so the legal interest is already recognized."
+ },
+ "investors-need-markets-where|row:634": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The measurable harm to any individual investor from officials' trades is close to zero, which is why nobody sues."
+ },
  "jokes-mock-people-race|comedians-within-group-often": {
   "bridge": "If comedians from within a group often tell the sharpest jokes about it, a blanket rule against jokes about groups would silence those comedians first.",
   "core": "Comedians from within a group often tell the sharpest jokes about it.",
@@ -1191,6 +2381,16 @@
   "verdict": "rewrite",
   "was": "Students arrive with wildly different home lives and prior learning, and a single year's scores cannot cleanly separate the teacher's effect from everything else."
  },
+ "judging-teachers-partly-students|teachers-who-consistently-help": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Teachers who consistently help students grow deserve recognition and pay that a system without measurement cannot give them."
+ },
+ "judging-teachers-partly-students|when-jobs-depend-scores": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "When jobs depend on scores, teaching narrows to what is tested, and subjects, projects and habits that are not tested get pushed aside."
+ },
  "judging-teachers-partly-students|without-measure-results-teacher": {
   "core": "Without a measure of student results, teacher ratings rest on a principal's impression.",
   "problem": "(a) two claims joined by 'and'",
@@ -1201,6 +2401,16 @@
   "verdict": "rewrite",
   "was": "Without a measure of results, teacher ratings rest on a principal's impression, and nearly everyone ends up rated the same."
  },
+ "jurisdiction-adopts-holdings-ban|row:328": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A comparison of conflicted votes with and without a holdings ban is possible today with state legislature data, where holding rules already vary."
+ },
+ "jurisdiction-adopts-holdings-ban|row:329": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "No one has yet assembled matched holdings and roll-call data across states, so the study comparing conflicted votes under different holding rules does not exist."
+ },
  "justice-department-concluded-federal|row:439": {
   "core": "The Justice Department's opinion on the anti-nepotism statute is published.",
   "problem": "(a): joins two separate facts (published; relied upon)",
@@ -1210,6 +2420,16 @@
   ],
   "verdict": "rewrite",
   "was": "The Justice Department's opinion on the anti-nepotism statute is published and was relied upon for an actual appointment."
+ },
+ "justice-department-concluded-federal|row:440": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "An OLC opinion is the executive branch's view of its own powers, not a judicial holding."
+ },
+ "large-companies-required-law|board-answers-only-shareholders": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A board that answers only to shareholders tends to chase short-term stock gains at the expense of the company's long-term health."
  },
  "large-companies-required-law|boards-two-sets-loyalties": {
   "bridge": "Slow companies lose to faster rivals, so if worker seats give a board two sets of loyalties, its slower decisions would leave its company behind those rivals.",
@@ -1226,6 +2446,11 @@
   "second_reader": true,
   "verdict": "rewrite",
   "was": "Owners put their money at risk, and the people who bear the financial risk should be the ones who control the company."
+ },
+ "large-companies-required-law|worker-directors-face-conflict": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Worker directors face a conflict of interest whenever the board must cut jobs or close a site to keep the company alive."
  },
  "large-companies-required-law|workers-bear-costs-bad": {
   "bridge": "Workers who bear the costs of a company's bad decisions deserve a voice in making those decisions, which a seat on the company's board would give them.",
@@ -1294,6 +2519,61 @@
   "verdict": "rewrite",
   "was": "Society already requires proof of age for alcohol, gambling and driving, and there is no principled reason that products children use heavily and that are built to hold their attention should be exempt."
  },
+ "laws-require-people-prove|teenagers-who-blocked-mainstream": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Teenagers who are blocked from mainstream sites do not stop going online; they move to smaller, less moderated places where the risks are greater."
+ },
+ "mandatory-irs-audit-presidential|row:505": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The Ways and Means Committee obtained the president's tax returns under 26 U.S.C. 6103(f) and published its findings with them."
+ },
+ "mandatory-irs-audit-presidential|row:506": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A Ways and Means Committee report by the party opposing the president is an interested source, though the audit dates are documentary."
+ },
+ "medi-eggers-hainmueller-capitol-barring-members|row:883": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Capitol Losses is about the same officials, the same holdings and the same question a congressional stock ban raises."
+ },
+ "medi-eggers-hainmueller-capitol-barring-members|row:884": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Capitol Losses measures trading returns, and the case for barring officials from owning individual stocks also rests on whether holdings bias votes."
+ },
+ "medi-insider-conflicted-congress-barring-members|measures-trading-returns-belief-also": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Insider's Conflicted Congress measures trading returns, and the case for barring officials from owning individual stocks also rests on whether holdings bias votes."
+ },
+ "medi-insider-conflicted-congress-barring-members|row:881": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Insider's Conflicted Congress is about the same officials, the same holdings and the same question a congressional stock ban raises."
+ },
+ "medi-ziobrowski-cheng-boyd-barring-members|row:879": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Ziobrowski and coauthors' 2004 Senate study is about the same officials, the same holdings and the same question a congressional stock ban raises."
+ },
+ "medi-ziobrowski-cheng-boyd-barring-members|row:880": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Ziobrowski and coauthors' 2004 Senate study measures trading returns, and the case for barring officials from owning individual stocks also rests on whether holdings bias votes."
+ },
+ "members-congress-barred-owning|row:404": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Barring members of Congress from every asset except Treasury securities and diversified funds closes the private-partnership and real-estate gaps that a stock-only ban leaves open."
+ },
+ "members-congress-barred-owning|row:405": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Barring members of Congress from every asset except Treasury securities and diversified funds would force members to sell family businesses and farms, which is a different and much larger policy."
+ },
  "members-congress-required-place|blind-trust-blind-inception-official": {
   "because": [
    "An official knows which assets went into a blind trust until the trustee reports their sale."
@@ -1307,6 +2587,21 @@
   "verdict": "rewrite",
   "was": "A blind trust is not blind at inception: the official knows the assets that went in until the trustee reports their sale, which the Congressional Research Service identifies as the central weakness."
  },
+ "members-congress-required-place|row:406": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A qualified blind trust preserves the holding while removing the official's control over trades."
+ },
+ "members-divest-move-holdings|row:350": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Officials divesting or moving holdings into diversified funds within a compliance window is what happened at the Fed in 2022."
+ },
+ "members-divest-move-holdings|row:351": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Some officials will hold assets that cannot be sold quickly, such as private partnership interests."
+ },
  "members-keep-property-rights|every-federal-employee-below-president": {
   "core": "Every federal employee below the president is already subject to the criminal conflict-of-interest statute.",
   "problem": "(a) two separate claims joined by \"and\"",
@@ -1317,6 +2612,11 @@
   "verdict": "rewrite",
   "was": "Every federal employee below the president is already subject to the criminal conflict-of-interest statute, and judges, military officers and Fed officials accept holding restrictions."
  },
+ "members-keep-property-rights|row:301": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "No court has held that taking office forfeits ordinary property rights."
+ },
  "members-keep-property-rights|row:303": {
   "core": "A ban on members of Congress owning individual stocks attaches to the office rather than to the person.",
   "problem": "(a) two separate claims joined by \"and\"",
@@ -1326,6 +2626,41 @@
   ],
   "verdict": "rewrite",
   "was": "Nobody is compelled to take a seat in Congress, and a ban on owning individual stocks attaches to the office rather than to the person."
+ },
+ "members-regularly-trade-industries|row:279": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Committee assignments are public and so are members' stock transaction reports, so the overlap between the two is directly observable."
+ },
+ "members-regularly-trade-industries|row:280": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A member's conflict of interest does not require proving intent: owning stock in an industry the member's committee oversees is what creates it."
+ },
+ "members-regularly-trade-industries|row:281": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Overlap between a member's portfolio and a committee's jurisdiction is not evidence that either the trade or the vote moved."
+ },
+ "members-stop-voting-industries|row:336": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "If a member's holding in an industry is gone, the specific conflict on a vote affecting that industry is gone by construction."
+ },
+ "members-stop-voting-industries|row:337": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Members of Congress may still hold the interest through a spouse or a fund, so the reduction in conflicted votes is smaller than the holdings change suggests."
+ },
+ "mid-career-professionals-savings|row:346": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Any added cost of holding office deters at the margin."
+ },
+ "mid-career-professionals-savings|row:347": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Diversified funds remain permitted under every serious stock ban proposal, so the deterred group is people who specifically want to pick stocks while legislating."
  },
  "most-people-depression-anxiety|many-people-recover-fully": {
   "core": "Many people recover fully from depression or anxiety through exercise, sleep, friendship, and time.",
@@ -1383,6 +2718,21 @@
   "verdict": "rewrite",
   "was": "The very symptoms of depression, low energy and hopelessness, make self-help unlikely to succeed, because the illness attacks the will needed to fight it."
  },
+ "most-states-already-put|row:551": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Independent boards hold the clemency power outright in Alabama, Connecticut, Georgia, Idaho, South Carolina and Utah."
+ },
+ "most-states-already-put|row:553": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "State clemency boards are prior checks by an appointed board, not a subsequent veto by the legislature, which is a different mechanism with different incentives."
+ },
+ "most-states-already-put|texas-pennsylvania-arizona-delaware-oklahoma": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Texas, Pennsylvania, Arizona, Delaware, Oklahoma and Massachusetts require a favorable board recommendation before the governor can act on clemency."
+ },
  "narrower-fix-reaches-actual|row:566": {
   "core": "Accepting payment for a pardon is already prosecutable under the federal bribery statute.",
   "problem": "(a) two claims joined by and; (c) court opinion carried as evidence",
@@ -1392,6 +2742,46 @@
   ],
   "verdict": "rewrite",
   "was": "Accepting payment for a pardon is already prosecutable under the federal bribery statute, and a court described such an investigation in an opinion unsealed in December 2020."
+ },
+ "narrower-fix-reaches-actual|row:567": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Publishing the Pardon Attorney's file would expose the grants that bypassed review without altering the pardon power."
+ },
+ "narrower-fix-reaches-actual|row:568": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "No bribery-for-pardon prosecution has ever been brought, so \"already prosecutable\" describes a theory rather than a practice."
+ },
+ "narrower-fix-reaches-actual|row:569": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Publication of the Pardon Attorney's file exposes a grant after it is final and reverses nothing."
+ },
+ "nixon-released-his-returns|row:507": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A nonpartisan committee of Congress reviewed Nixon's tax returns and published the result."
+ },
+ "nixon-released-his-returns|row:508": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Nixon's 1973 release shows that voluntary release plus expert review worked, which is an argument for the norm rather than for a statute."
+ },
+ "no-evidence-members-congress|row:321": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The 2012 to 2020 study covers exactly the post-STOCK Act period that the debate over a congressional stock ban is about, using the transaction reports the STOCK Act created."
+ },
+ "no-evidence-members-congress|row:322": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "If disclosure already ended members' trading advantage, that is an argument for keeping disclosure, not evidence that ownership creates no conflict in voting."
+ },
+ "officeholders-lose-income-currently|row:348": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "If the trading advantage documented for senators in 1993 to 1998 still exists at any scale, a ban on owning individual stocks removes it."
  },
  "officeholders-lose-income-currently|two-three-post-2012-studies": {
   "bridge": "If members of Congress have no advantage when trading stocks, the income officeholders would lose under a stock ban may be near zero.",
@@ -1404,6 +2794,21 @@
   "verdict": "rewrite",
   "was": "Two of three post-2012 studies of congressional stock trading find no advantage, so the income officeholders would lose under a stock ban may be near zero."
  },
+ "official-decisions-stop-being|row:456": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The number of relatives in official roles is observable from staff lists."
+ },
+ "official-decisions-stop-being|row:457": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Presidential advisers are all removable at will, so the ordinary chain of command is already thin."
+ },
+ "official-role-gives-family|row:420": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A relative in an envoy or ambassadorial post is a point of contact whose family holds private business interests in the same regions."
+ },
  "official-role-gives-family|row:421": {
   "core": "A government receiving a president's relative as envoy cannot separate the official role from the family relationship.",
   "problem": "(a) joins two separate claims: cannot separate, and has no reason to try",
@@ -1413,6 +2818,41 @@
   ],
   "verdict": "rewrite",
   "was": "A government receiving a president's relative as envoy cannot separate the official role from the family relationship, and has no reason to try."
+ },
+ "official-role-gives-family|row:422": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A relative's official role carrying private family interests is a conflict-of-interest problem that divestiture and recusal rules address directly, without a bar on service."
+ },
+ "officials-families-need-same|row:650": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Property and privacy are not privileges of private life that public service is expected to purchase."
+ },
+ "officials-families-need-same|row:652": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "No court has held that taking office forfeits ordinary property rights."
+ },
+ "officials-families-need-same|row:653": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Nobody is compelled to take public office, and a restriction on officials' holdings attaches to a job that is voluntary and temporary."
+ },
+ "officials-families-need-same|row:654": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The right to property and privacy is invoked to protect one specific income stream and not the many other restrictions officials accept without complaint."
+ },
+ "officials-families-need-same|two-thirds-households-hold-kind": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Two thirds of households hold the kind of assets that a ban on officials owning individual stocks restricts."
+ },
+ "officials-financial-holdings-currently|members-hold-stock-industries-committees": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Members of Congress hold stock in industries their committees oversee at rates higher than chance."
  },
  "officials-financial-holdings-currently|no-study-has-shown-member": {
   "core": "No study has shown a member's vote in Congress changing with their stock holdings after controlling for party and constituency.",
@@ -1424,6 +2864,61 @@
   "verdict": "rewrite",
   "was": "No study has shown a member's vote in Congress changing with their stock holdings after controlling for party and constituency, which are the dominant predictors."
  },
+ "officials-financial-holdings-currently|row:359": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The 2025 event study of congressional stock trades finds abnormal returns concentrated around legislative events, which is influence running in the other direction."
+ },
+ "officials-get-one-rule|row:342": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "78 members of one Congress missed a deadline under the current stock disclosure regime, which is evidence that the regime is hard to comply with or easy to ignore."
+ },
+ "officials-get-one-rule|row:343": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A stock ownership ban adds preclearance and divestiture paperwork of its own, as the Fed rule shows."
+ },
+ "officials-need-rules-can|row:645": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Every official and every staffer subject to financial ethics rules has an interest in rules they can follow without a lawyer, across both parties."
+ },
+ "officials-need-rules-can|row:646": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Fair notice of what a rule requires is a general principle of law, not a favor to officials."
+ },
+ "officials-need-rules-can|row:647": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A clearer rule costs nobody anything; it is a drafting question."
+ },
+ "officials-need-rules-can|row:648": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The current stock reporting rule for Congress is not complex: report a transaction within 45 days."
+ },
+ "officials-need-rules-can|row:649": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Complexity is invoked to explain violations that were not accidents, which is why the late filings cluster among active traders."
+ },
+ "officials-respond-financial-incentives|row:371": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The assumption that officials respond to financial incentives like anyone else is behind every conflict-of-interest rule in federal law."
+ },
+ "officials-respond-financial-incentives|row:372": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Most officials appear to vote their party and their district regardless of holdings."
+ },
+ "officials-sell-holdings-schedule|row:344": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Forced sales realize gains that a holder would otherwise defer."
+ },
  "officials-sell-holdings-schedule|row:345": {
   "core": "Certificates of divestiture can be extended to let officials covered by a stock ban defer the gains on forced sales.",
   "problem": "(a) precedent and extension joined by 'and'",
@@ -1434,6 +2929,36 @@
   "verdict": "rewrite",
   "was": "Certificates of divestiture already let executive branch appointees defer the gains on forced sales, and the same mechanism can be extended to officials covered by a stock ban."
  },
+ "officials-stop-placing-trades|row:338": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "You cannot trade what you cannot own."
+ },
+ "officials-stop-placing-trades|row:339": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The studies disagree about how much trading ahead of government announcements is happening now, so the base the reduction applies to is uncertain."
+ },
+ "officials-structure-finances-look|row:525": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Anticipated publication changes behavior, which is the standard finding on disclosure regimes."
+ },
+ "officials-structure-finances-look|row:526": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Structuring affairs to withstand publication is most of what a tax return publication rule is trying to achieve."
+ },
+ "opponents-cannot-point-benefit|row:386": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Every stated benefit of officials owning individual stocks, savings and market participation, is available through index funds."
+ },
+ "opponents-cannot-point-benefit|row:387": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Picking individual stocks is a lawful activity that does not require a justification to be permitted."
+ },
  "override-mechanism-can-enacted|row:609": {
   "core": "A route to a congressional override of pardons exists through a constitutional amendment.",
   "dropped": "\"which is what the introduced proposals are\": already a separate reason on this page (row:610 says bipartisan sponsors introduced the override as a constitutional amendment), so a sibling would duplicate it",
@@ -1441,6 +2966,11 @@
   "second_reader": true,
   "verdict": "rewrite",
   "was": "The route to a congressional override of pardons exists: a constitutional amendment, which is what the introduced proposals are."
+ },
+ "override-mechanism-can-enacted|row:610": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Bipartisan sponsors introduced a congressional override of pardons as a constitutional amendment in December 2025."
  },
  "override-mechanism-can-enacted|row:611": {
   "core": "Polling on an amendment limiting the pardon power shows 76 percent support among Democrats against 34 percent among Republicans, nowhere near three quarters of the states.",
@@ -1452,6 +2982,56 @@
   "verdict": "rewrite",
   "was": "No amendment has been ratified since 1992, and polling on an amendment limiting the pardon power shows 76 percent support among Democrats against 34 percent among Republicans, which is nowhere near three quarters of the states."
  },
+ "override-mechanism-can-enacted|row:612": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Ex parte Garland forecloses the statutory route to a congressional override of pardons entirely, so nothing short of an amendment will do."
+ },
+ "override-never-used-because|row:584": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Veto overrides, which need the same two-thirds margin a pardon override would, succeed a few times a decade at most."
+ },
+ "override-never-used-because|row:585": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Pardons of a president's allies are defended by that president's party, which is exactly the third needed to block a two-thirds override."
+ },
+ "override-never-used-because|row:586": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "An unused check can still deter, which is how most constitutional checks work."
+ },
+ "pardon-power-abolished-replaced|row:620": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A clemency commission is the state model, which operates in several states today."
+ },
+ "pardon-power-abolished-replaced|row:621": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Replacing the pardon power with a clemency commission removes the power entirely rather than checking it, which is a far larger change than an override."
+ },
+ "pardons-granted-president-s-2|row:590": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Review of a pardon is the thing that does not currently exist at all."
+ },
+ "pardons-granted-president-s-2|row:591": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A pardon being reviewable in theory and reversible in practice are different things, given the two-thirds threshold."
+ },
+ "pardons-granted-president-s|about-93-percent-one-administration": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "About 93 percent of one administration's first-term clemency grants bypassed the Justice Department review process that exists to screen petitions on the merits."
+ },
+ "pardons-granted-president-s|row:544": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Presidents of both parties have pardoned relatives and close associates, including in December 2020, December 2024 and January 2025."
+ },
  "pardons-granted-president-s|row:546": {
   "core": "The private benefit attributed to a president's pardon of a relative is inferred from the relationship rather than shown.",
   "problem": "(a) two claims joined by and",
@@ -1461,6 +3041,16 @@
   ],
   "verdict": "rewrite",
   "was": "A pardon of a relative may still be within the pardon power's legitimate scope, and \"private benefit\" is being inferred from the relationship rather than shown."
+ },
+ "people-who-bound-people|row:385": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The House vote for a stock trading ban shows that the barrier of members voting on their own restrictions is not absolute."
+ },
+ "people-who-bound-people|senate-has-scheduled-vote-bill": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The Senate has not scheduled a vote on the congressional stock trading bill the House passed in July 2026."
  },
  "pineapple-belongs-pizza|italian-pizzerias-already-serve": {
   "bridge": "If Italian pizzerias already serve pizzas with sweet fruit, a ban on fruit as a pizza topping is not a real Italian rule and gives no reason to keep pineapple off pizza.",
@@ -1625,6 +3215,106 @@
   "verdict": "rewrite",
   "was": "Whether one decade's music is better than another's is a matter of taste, so no claim that 1970s and 1980s pop really was better can be shown true."
  },
+ "post-reform-studies-continue|row:334": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Two of the three post-2012 studies of congressional stock trading already find no advantage."
+ },
+ "post-reform-studies-continue|row:335": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A finding of no trading advantage would leave the voting-conflict argument untouched, so it cannot settle whether a congressional stock ban would reduce the use of office for private gain."
+ },
+ "pred-five-years-after-barring-members|row:737": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Holdings falling to zero with no scandal is what supporters of a congressional stock ban predict the ban produces."
+ },
+ "pred-five-years-after-barring-members|row:738": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Both sides expect members' reported holdings to fall under a stock ban, since that is what compliance means, so the observation is only diagnostic through the scandal half."
+ },
+ "pred-jurisdiction-adopts-holdings-barring-members|row:13117": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "If a scandal brings a stock ban together with other ethics reforms and closer press scrutiny, a fall in conflicted votes after the ban cannot be credited to the ban alone."
+ },
+ "pred-jurisdiction-adopts-holdings-barring-members|row:13118": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "If legislatures where conflicted trading is already falling are the ones that pass stock bans, a before-and-after comparison will credit the bans with a decline that began before them."
+ },
+ "pred-jurisdiction-adopts-holdings-barring-members|row:742": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A difference-in-differences result on conflicted votes is the direct test of the claim that a ban on stock holdings reduces conflicted decisions."
+ },
+ "pred-jurisdiction-adopts-holdings-barring-members|row:743": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A comparison of conflicted votes across jurisdictions measures votes, which is where the conflict from stock holdings is said to operate."
+ },
+ "pred-jurisdiction-adopts-holdings-barring-members|row:744": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The study comparing conflicted votes across jurisdictions has not been run, so the prediction is about a design rather than a result."
+ },
+ "pred-post-reform-studies-barring-members|row:750": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Continued findings of no trading advantage would remove one of the two mechanisms the case for a stock ban rests on."
+ },
+ "pred-post-reform-studies-barring-members|row:751": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A finding of no abnormal returns reaches the trading branch only, and the voting branch of the case for a stock ban would stand untouched."
+ },
+ "pred-public-trust-congress-barring-members|row:739": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Restored confidence is the benefit claimed for a congressional stock ban beyond the conflicts themselves."
+ },
+ "pred-public-trust-congress-barring-members|row:740": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Congressional approval moves with the economy and partisan control, so the reading would be dominated by other causes."
+ },
+ "pred-public-trust-congress-barring-members|row:741": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Neither side of the congressional stock ban debate predicts an increase in trust in Congress with any confidence, so a trust reading would not separate them."
+ },
+ "pred-reported-conflicts-migrate-barring-members|row:745": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Complete substitution into spouse accounts and partnerships is exactly the way a stock ban would fail to reduce the use of office for private gain."
+ },
+ "pred-reported-conflicts-migrate-barring-members|row:746": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The total number of conflict complaints measures the load-bearing component of the case for a stock ban directly."
+ },
+ "pred-reported-conflicts-migrate-barring-members|row:747": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Complaint counts measure attention as much as conduct, so an unchanged count is ambiguous."
+ },
+ "pred-share-incoming-members-barring-members|row:748": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The share of incoming members in the top 1 percent of wealth measures the candidate-pool cost that opponents of a stock ban claim."
+ },
+ "pred-share-incoming-members-barring-members|row:749": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A wealth shift among incoming members would be a cost of a stock ban, not evidence that the ban failed to reduce conflicts."
+ },
+ "president-barred-pardoning-relatives|row:622": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Barring a president from pardoning relatives, donors and co-defendants reaches the private-gain cases directly and leaves ordinary clemency untouched."
+ },
  "president-barred-pardoning-relatives|row:624": {
   "core": "Barring a president from pardoning relatives, donors and co-defendants still requires a constitutional amendment, just as a general congressional override of pardons would.",
   "problem": "(a)+(b): so-chain with a second claim (narrower benefit) attached",
@@ -1635,6 +3325,21 @@
   "verdict": "rewrite",
   "was": "Barring a president from pardoning relatives, donors and co-defendants still requires a constitutional amendment, so it carries the same enactment problem as an override with a narrower benefit."
  },
+ "president-barred-pardoning-relatives|what-one-two-introduced-amendments": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Barring a president from pardoning relatives, donors and co-defendants, with no general override, is what one of the two constitutional amendments introduced in Congress actually does."
+ },
+ "president-entitled-advisers-he|row:433": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The 2017 OLC opinion rests on a statute Congress wrote giving the president unusually free rein over White House staffing."
+ },
+ "president-entitled-advisers-he|row:434": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Courts have been reluctant to police the president's choice of advisers."
+ },
  "president-entitled-advisers-he|row:435": {
   "core": "Congress created the president's latitude over White House staffing and can narrow it.",
   "problem": "(a): joins Congress's power over staffing to Senate confirmation of ambassadors",
@@ -1644,6 +3349,16 @@
   ],
   "verdict": "rewrite",
   "was": "Congress created the president's latitude over White House staffing and can narrow it, and ambassadors require Senate confirmation regardless."
+ },
+ "president-loses-advisers-he|row:462": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Trust between a principal and an adviser has real value that is hard to replace."
+ },
+ "president-loses-advisers-he|row:463": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Trust that cannot survive being unrelated to the president is not obviously the kind worth protecting."
  },
  "president-needs-clemency-power|row:659": {
   "core": "Article II grants the president the clemency power without a congressional role.",
@@ -1665,6 +3380,36 @@
   "verdict": "rewrite",
   "was": "Mercy that requires majority approval is not mercy: the power exists for the person the majority will not forgive."
  },
+ "president-needs-clemency-power|row:661": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The design of the pardon power assumed a president who would answer politically for abuse, and impeachment has never once been used against a pardon."
+ },
+ "president-needs-clemency-power|row:662": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The separation-of-powers argument is pressed hardest for the pardons that benefit the president personally."
+ },
+ "presidents-shift-pre-emptive|row:587": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Controversial pardons already cluster at the end of terms in both parties."
+ },
+ "presidents-shift-pre-emptive|row:588": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A successor Congress reversing the previous president's last-day pardons is the scenario most likely to be read as partisan."
+ },
+ "presidents-shift-pre-emptive|row:589": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Last-day pardons are precisely the ones a sixty-day override window would still reach."
+ },
+ "problem-people-actually-point|row:430": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The recurring controversies over officials' relatives in both parties involve relatives' private ventures, consulting and board seats, not official duties."
+ },
  "problem-people-actually-point|row:431": {
   "core": "Campaign committees may pay a candidate's relatives at fair market value, outside any official-duty rule.",
   "problem": "(a)+(c): joins the legal rule on paying relatives to a count of 2020 payments",
@@ -1674,6 +3419,11 @@
   ],
   "verdict": "rewrite",
   "was": "Campaign committees may pay relatives at fair market value, and 81 federal candidates paid a combined $1.3 million in wages to people sharing their surname in the 2020 cycle, all outside any official-duty rule."
+ },
+ "problem-people-actually-point|row:432": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A proposal's failure to solve every adjacent problem is not an argument that it solves nothing."
  },
  "proposals-let-congress-nullify|row:579": {
   "core": "Bipartisan proposals to let Congress nullify pardons exist.",
@@ -1685,6 +3435,26 @@
   "verdict": "rewrite",
   "was": "The proposals to let Congress nullify pardons exist, are bipartisan, and have not advanced."
  },
+ "proposals-let-congress-nullify|row:580": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Whether Congress will adopt a pardon override says nothing about whether an override would reduce the use of the pardon power for private gain."
+ },
+ "prospect-vote-deters-grants|row:592": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Deterrence is how most constitutional checks operate."
+ },
+ "prospect-vote-deters-grants|row:593": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "An unusable check deters nobody, and the two-thirds threshold may make a congressional override unusable."
+ },
+ "public-financial-disclosure-form|row:509": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The public financial disclosure form and its instructions are published by the agency that administers it."
+ },
  "public-financial-disclosure-form|row:510": {
   "core": "Value ranges are the whole objection to the financial disclosure form.",
   "problem": "(a): two claims joined by 'and'",
@@ -1694,6 +3464,21 @@
   ],
   "verdict": "rewrite",
   "was": "Value ranges are the whole objection to the financial disclosure form, and the top range is open-ended above $50 million."
+ },
+ "public-trust-congress-five|row:325": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Trust in Congress is measured the same way annually, so a trend break is detectable."
+ },
+ "public-trust-congress-five|row:326": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Congressional approval is driven by partisan control and the economy, which would swamp an ethics rule."
+ },
+ "public-trust-congress-five|row:327": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Higher public trust in Congress is the prediction most likely to fail even if a stock ban does reduce the use of office for private gain."
  },
  "publication-changes-what-officials|nothing-followed-no-rule-changed": {
   "because": [
@@ -1705,6 +3490,61 @@
   "second_reader": true,
   "verdict": "rewrite",
   "was": "Nothing followed from the 2022 release of the president's tax returns: no rule changed and no official was sanctioned."
+ },
+ "publication-changes-what-officials|row:531": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Journalists and committees acted on the 2022 release of the president's tax returns immediately."
+ },
+ "publication-exposes-spouses-children|row:497": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A joint tax return contains the spouse's complete finances."
+ },
+ "publication-exposes-spouses-children|row:498": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The pass-through entities on an official's tax return name partners who hold no office."
+ },
+ "publication-exposes-spouses-children|row:499": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Filing separately, or redacting identified third parties, answers most of the exposure of family members and partners without giving up the publication of officials' tax returns."
+ },
+ "published-return-can-checked|row:490": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The IRS commissioner is a presidential appointee, which is the structural problem the dormant presidential audit illustrates."
+ },
+ "published-return-can-checked|row:491": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Journalists and accountants found the significant items in the 2022 release of the president's tax returns within days."
+ },
+ "published-return-can-checked|row:492": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Public review of a published tax return is not adjudication; it produces contested interpretations rather than findings."
+ },
+ "published-returns-add-nothing|2022-release-contained-foreign-income": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The 2022 release of the president's tax returns contained foreign income and loss carryforwards the financial disclosure form did not carry."
+ },
+ "published-returns-add-nothing|row:515": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The financial disclosure form is designed for conflict screening and the tax return is not."
+ },
+ "qualified-people-excluded-public|row:464": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A bar on relatives holding official functions is categorical and takes no account of qualifications."
+ },
+ "qualified-people-excluded-public|row:465": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Qualified relatives remain eligible for every administration other than their relative's."
  },
  "raising-minimum-wage-generally|low-paid-workers-spend": {
   "because": [
@@ -1766,6 +3606,11 @@
   "verdict": "rewrite",
   "was": "When wages are too low to live on, taxpayers end up topping them up through public benefits, which is a subsidy to low-paying employers."
  },
+ "rare-principle-supermajority-agreement|row:272": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The 86 percent figure for a congressional stock trading ban comes from the Program for Public Consultation, University of Maryland, fielded May 2023, n = 2,625 registered voters."
+ },
  "rare-principle-supermajority-agreement|row:273": {
   "core": "Agreement on one application of a principle does not establish agreement on the principle.",
   "problem": "(a) two separate claims joined by \"and\"",
@@ -1775,6 +3620,11 @@
   ],
   "verdict": "rewrite",
   "was": "Agreement on one application does not establish agreement on the principle, and polling majorities are not evidence that a claim is true."
+ },
+ "recipients-cannot-rely-pardon|row:598": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Reliance is the entire legal effect of a pardon."
  },
  "recipients-cannot-rely-pardon|row:599": {
   "core": "A fixed override window of sixty days bounds the period in which a pardon is uncertain.",
@@ -1786,6 +3636,116 @@
   "verdict": "rewrite",
   "was": "A fixed override window of sixty days bounds the period in which a pardon is uncertain, and no proposal has to leave it open-ended."
  },
+ "reducing-conflicts-worth-narrower|row:369": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The cost of a stock ban falls on a few hundred officials and the benefit is claimed for the public."
+ },
+ "reducing-conflicts-worth-narrower|row:370": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Whether a stock ban is worth its cost depends on how large the effect of holdings on officials' decisions is, which is exactly what is disputed."
+ },
+ "relative-cannot-supervised-disciplined|row:417": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Every other federal employee has a chain of command that ends somewhere other than a parent or a spouse."
+ },
+ "relative-cannot-supervised-disciplined|row:418": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Career staff who would challenge another adviser face a different calculation when the adviser is the president's family."
+ },
+ "relative-cannot-supervised-disciplined|row:419": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "White House advisers serve at the president's pleasure regardless of relation, so no adviser is really supervised in the ordinary sense."
+ },
+ "relative-official-role-creates|row:468": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "No chain of command reaches a president's child or in-law."
+ },
+ "relative-official-role-creates|row:469": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Formal appointment brought the ordinary ethics rules into play for the president's relatives in 2017, which is evidence the rules can reach the conflict."
+ },
+ "relatives-continue-shape-policy|row:453": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Nothing prevents a president from taking advice from a relative at dinner."
+ },
+ "relatives-continue-shape-policy|row:454": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Relatives shaping policy as private, informal advisers is what the 2017 arrangement was designed to avoid, and it is what a bar would restore."
+ },
+ "relatives-continue-shape-policy|row:455": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A rule written around function rather than title reaches an informal adviser who performs official duties."
+ },
+ "relatives-marriage-have-held|row:441": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The nominations and envoy designations of the president's relatives by marriage are documented in the public record."
+ },
+ "relatives-marriage-have-held|row:442": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Ambassadorships and envoy posts sit outside the White House Office, so the 2017 staffing rationale does not cover them."
+ },
+ "relatives-marriage-have-held|row:443": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Senate confirmation is itself a check that White House staffing lacks, so the clearest cases of relatives in official posts are the ones with the most oversight."
+ },
+ "relatives-president-barred-senate|row:479": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Barring the president's relatives from Senate-confirmed posts while allowing disclosed unpaid advising keeps the disclosure benefit while removing the posts that carry independent authority."
+ },
+ "relatives-president-barred-senate|row:480": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Unpaid relatives advising the president with full access are the arrangement that caused the original objection."
+ },
+ "relatives-who-became-federal|row:444": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The financial disclosure filings of presidential relatives are public and the amendments are on the record."
+ },
+ "relatives-who-became-federal|row:445": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "None of the assets that presidential relatives reported as federal employees would have been disclosed by a private adviser with the same access."
+ },
+ "relatives-who-became-federal|row:446": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The fact that disclosure was necessary at all is a point about the size of the relatives' conflict, not an argument for keeping relatives inside government."
+ },
+ "removing-holding-removes-influence|row:361": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The Federal Reserve's trading rule covers immediate family, which closes the largest substitution channel."
+ },
+ "removing-holding-removes-influence|row:362": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The revolving door is the largest uncovered channel, and no holdings rule touches it."
+ },
+ "removing-holding-removes-influence|row:363": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Every previous financial restriction on officials has produced substitution into less visible vehicles."
+ },
+ "reported-conflicts-migrate-spouse|row:330": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Every previous restriction on officials' finances has produced substitution into less visible vehicles."
+ },
  "reported-conflicts-migrate-spouse|row:331": {
   "core": "Stock ban bills that cover officials' spouses and dependent children remove the easiest substitution (moving holdings to a spouse or child).",
   "problem": "(a) two separate reasons joined by 'and'",
@@ -1796,6 +3756,26 @@
   "verdict": "rewrite",
   "was": "Bills that cover spouses and dependent children remove the easiest substitution, and the Fed rule shows the drafting can be tightened further."
  },
+ "representatives-chip-roy-seth|restore-trust-congress-act-trust": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The Restore Trust in Congress Act and the TRUST in Congress Act together carry more than 200 cosponsors from both parties."
+ },
+ "representatives-chip-roy-seth|row:411": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Cosponsorship of a stock ban bill is cheap; the July 2026 House floor vote is the meaningful datum."
+ },
+ "require-exact-values-rather|row:537": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Adding exact values, foreign income and lender identity to the financial disclosure form targets the specific gaps a tax return fills rather than publishing a document built for another purpose."
+ },
+ "require-exact-values-rather|row:538": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "An enhanced financial disclosure form preserves the audit problem, since the form is still self-reported."
+ },
  "require-pardon-attorney-s|row:617": {
   "core": "A sixty-day window for Congress to reverse a pardon answers the objection that nobody could rely on a pardon.",
   "problem": "(a) two claims joined",
@@ -1805,6 +3785,16 @@
   ],
   "verdict": "rewrite",
   "was": "A sixty-day window for Congress to reverse a pardon answers the objection that nobody could rely on a pardon, and publishing the Pardon Attorney's file answers the process objection without an amendment."
+ },
+ "require-pardon-attorney-s|row:618": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Splitting publication of the pardon file from the override lets the publication half proceed by statute while the amendment is debated."
+ },
+ "require-pardon-attorney-s|row:619": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Publication of the pardon file, the half that needs no amendment, is the half that reverses nothing."
  },
  "return-shows-tax-positions|form-does-show-foreign-income": {
   "bridge": "Foreign income and the identity of lenders are the two conflicts people most want to see, so a federal financial disclosure form that does not show them falls short as a tool for conflict screening.",
@@ -1824,6 +3814,21 @@
   "verdict": "rewrite",
   "was": "The Ethics in Government Act disclosure form was designed for conflict screening and is filed annually by every senior official."
  },
+ "return-shows-tax-positions|row:494": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Nothing on a tax return identifies which decisions an official participates in."
+ },
+ "return-shows-tax-positions|row:495": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The value ranges on the financial disclosure form hide magnitude, and magnitude is what distinguishes a nominal interest from a controlling one."
+ },
+ "return-shows-what-financial|row:481": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The federal financial disclosure form reports assets and income in broad ranges, with a top band of \"over $50,000,000.\""
+ },
  "return-shows-what-financial|row:482": {
   "core": "The financial disclosure form does not carry character of income.",
   "problem": "(a) joins two separate claims",
@@ -1833,6 +3838,86 @@
   ],
   "verdict": "rewrite",
   "was": "Character of income is what revealed how one presidential candidate's wealth was structured in 2012, and the financial disclosure form does not carry it."
+ },
+ "return-shows-what-financial|row:483": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Conflict screening needs to know what an official owns, which the financial disclosure form does carry, more than it needs to know what rate they paid."
+ },
+ "returns-read-scandal-rather|row:527": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The 2022 release of the president's tax returns produced immediate disputes over items that were lawful."
+ },
+ "returns-read-scandal-rather|row:528": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Public argument over lawful tax positions is a legitimate subject for voters."
+ },
+ "reversible-pardon-pardon-nobody|row:563": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Recipients of a reversible pardon would face an indefinite period in which their conviction could be restored."
+ },
+ "reversible-pardon-pardon-nobody|row:564": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Under a congressional override, amnesties covering thousands of people would become provisional, which defeats their purpose."
+ },
+ "reversible-pardon-pardon-nobody|row:565": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A time limit on a congressional override, for example sixty days from the grant, removes the indefinite exposure while keeping the check."
+ },
+ "route-constitutionally-narrow-disclosure|row:500": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The California Supreme Court struck the state's five-year tax return requirement for presidential primary candidates in November 2019."
+ },
+ "route-constitutionally-narrow-disclosure|row:501": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The California Supreme Court's 2019 decision striking the state's tax return requirement rested on the California constitution's ballot-access provision and expressly did not reach federal questions, so it says little about a federal statute imposing a duty on officeholders rather than a condition on candidates."
+ },
+ "rule-already-applies-every|row:423": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "5 U.S.C. 3110 has barred officials from appointing relatives in the agencies they control since 1967."
+ },
+ "rule-already-applies-every|row:424": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "House rules separately bar a member from keeping a spouse in a paid position on official staff."
+ },
+ "rule-already-applies-every|row:425": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Ambassadorships and envoy posts sit outside the White House Office, so they are already covered by the existing anti-nepotism statute if anything is, which means the gap is in enforcement rather than in coverage."
+ },
+ "rule-becomes-unremarkable-judicial|row:356": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Restrictions on judges and executive appointees are no longer politically contested."
+ },
+ "rule-becomes-unremarkable-judicial|row:357": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Holding restrictions on judges and executive appointees apply to appointed officials, not to elected ones who can repeal them."
+ },
+ "scandal-salience-handful-vivid|row:388": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The 2020 briefing trades by senators are cited far more often than any systematic finding."
+ },
+ "scandal-salience-handful-vivid|row:389": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Vivid cases can also be the first observation of a real pattern."
+ },
+ "self-interest-status-quo|row:390": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The people arguing against a stock ban are the people who hold the assets."
  },
  "self-interest-status-quo|row:391": {
   "core": "An argument is not refuted by who makes it.",
@@ -1844,10 +3929,50 @@
   "verdict": "rewrite",
   "was": "An argument is not refuted by who makes it, and the property-rights objection to a stock ban stands on its own."
  },
+ "senators-jeff-merkley-josh|row:408": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The ETHICS Act, S.1171 in the 118th Congress, was reported out of the Homeland Security Committee in December 2024."
+ },
+ "senators-jeff-merkley-josh|row:409": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Sponsorship of a stock ban bill is a public position, not evidence about whether a ban would reduce the use of office for private gain."
+ },
+ "senators-stock-purchases-beat|row:307": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The 1993 to 1998 finding on senators' stock purchases comes from a portfolio-level calendar-time analysis of Senate disclosure filings, published in a peer-reviewed finance journal."
+ },
+ "senators-stock-purchases-beat|row:308": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The study period for senators' stock purchases ends in 1998, long before the STOCK Act, so the finding describes a regime that no longer exists."
+ },
+ "senators-stock-purchases-beat|row:309": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Senate disclosure filings that give ranges rather than exact amounts force assumptions about position size."
+ },
+ "senior-executive-branch-officials|row:400": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Senior executive branch officials already face the criminal conflict-of-interest statute, so a holding rule is a smaller step for them than for Congress."
+ },
+ "senior-executive-branch-officials|row:401": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Appointees serve at will and can be removed, which is a check elected members do not face."
+ },
  "share-incoming-members-whose|row:332": {
   "second_reader": true,
   "verdict": "keep",
   "was": "A rule that forces divestiture is cheapest for people who hold no individual stocks, which includes both the very wealthy with diversified funds and people with nothing."
+ },
+ "share-incoming-members-whose|row:333": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Congress is already far wealthier than the country, so there is little headroom for the share of members in the top 1 percent to rise."
  },
  "some-officeholders-want-keep|row:663": {
   "core": "Wanting to profit from one's position in office is common.",
@@ -1859,6 +3984,11 @@
   "verdict": "rewrite",
   "was": "Wanting to profit from one's position is common enough that every ethics statute since 1962 is written on the assumption that someone will."
  },
+ "some-officeholders-want-keep|row:664": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The wish to profit from public office can only be satisfied by using decisions that belong to the public as private property."
+ },
  "some-officeholders-want-keep|row:665": {
   "core": "The paid form of profiting from public office is bribery.",
   "problem": "(a) joins two separate claims",
@@ -1868,6 +3998,21 @@
   ],
   "verdict": "rewrite",
   "was": "The paid form of profiting from public office is bribery, and the rest is what the conflict-of-interest statutes exist to prevent."
+ },
+ "some-officeholders-want-keep|row:666": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The wish to profit from public office is never stated in its own name: it travels as property rights, privacy or presidential discretion."
+ },
+ "some-pardons-granted-president|row:602": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Presidents of both parties have pardoned relatives, donors and co-defendants, and the grants are documented."
+ },
+ "some-pardons-granted-president|row:603": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A federal court described an investigation into an alleged bribery-for-pardon scheme in 2020."
  },
  "some-pardons-granted-president|row:604": {
   "core": "Motive is inferred from the relationship in every cited case of a pardon for private benefit.",
@@ -1888,6 +4033,16 @@
   ],
   "verdict": "rewrite",
   "was": "The 2022 release of the president's tax returns required the related business returns to be informative, and business returns are not what any proposal would publish."
+ },
+ "sophisticated-wealth-sits-pass|row:502": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A personal tax return reports a distributive share of a pass-through entity's income, not the entity's transactions or counterparties."
+ },
+ "sophisticated-wealth-sits-pass|row:504": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A tax return publication proposal can require the related entity returns, as the Ways and Means Committee obtained them in 2022."
  },
  "sopranos-best-television-drama|all-time-television-rankings": {
   "because": [
@@ -1949,6 +4104,51 @@
   "verdict": "keep",
   "was": "The Wire portrays the institutions of a whole city (police, schools, docks, newspapers, City Hall) with a breadth that The Sopranos, centered on one family, does not attempt."
  },
+ "speaker-nancy-pelosi-said|row:412": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Pelosi's statement that members should be able to participate in the free-market economy was made at a press conference on December 15, 2021 and is on the record."
+ },
+ "speaker-nancy-pelosi-said|row:413": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Pelosi subsequently supported bringing a stock ban bill forward, so her December 2021 statement does not describe a settled position."
+ },
+ "spouses-children-business-partners|row:523": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Joint tax returns and pass-through schedules name spouses, children and business partners."
+ },
+ "spouses-children-business-partners|row:524": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Separate filing and redaction substantially reduce the exposure of family members and partners in a published tax return."
+ },
+ "state-law-requiring-five|row:511": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The ruling against California's tax return requirement for primary candidates is a unanimous state supreme court decision, published."
+ },
+ "state-law-requiring-five|row:512": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The California ruling on candidates' tax returns turned on a state ballot-access clause and expressly did not reach the federal constitutional questions, so it does not govern a federal disclosure duty."
+ },
+ "stated-level-principle-decides|row:274": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A member of Congress who owns a farm and votes on farm policy gains, and nobody thinks that is corruption."
+ },
+ "stated-level-principle-decides|row:275": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Every official gains from a healthy economy their votes affect."
+ },
+ "stated-level-principle-decides|row:276": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A principle that does not resolve hard cases still rules out easy ones, and the easy ones are most of the caseload."
+ },
  "statues-honoring-historical-figures|decisions-about-which-statues": {
   "bridge": "If decisions about which statues fall become contests of political power, each side then tears down what the other side put up.",
   "core": "Decisions about which statues fall become contests of political power rather than judgments about history.",
@@ -1956,6 +4156,11 @@
   "second_reader": true,
   "verdict": "rewrite",
   "was": "Decisions about which statues fall become contests of political power rather than judgments about history, and each side then tears down what the other side put up."
+ },
+ "statues-honoring-historical-figures|moving-statue-museum-explanation": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Moving a statue to a museum with an explanation preserves the history better than leaving it on a pedestal with no context at all."
  },
  "statues-honoring-historical-figures|nearly-everyone-honored-past": {
   "bridge": "If nearly everyone honored in the past fails some test of the present, a rule of statue removal has no natural stopping point and ends up emptying the public squares.",
@@ -1992,6 +4197,11 @@
   ],
   "verdict": "rewrite",
   "was": "A statue in a public square is an honor paid by the community, not a history lesson, and a community is entitled to stop honoring someone whose deeds it now finds shameful."
+ },
+ "stock-act-2012-made|row:392": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The STOCK Act was signed April 4, 2012."
  },
  "stock-act-2012-made|row:393": {
   "core": "The STOCK Act's disclosure provision for staff was repealed in April 2013.",
@@ -2164,6 +4374,11 @@
   "verdict": "rewrite",
   "was": "Low per-play rates reflect what listeners will pay for unlimited music, and forcing rates higher would shrink the audience rather than raise incomes."
  },
+ "streaming-services-generally-pay|money-split-so-most": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The money from streaming is split so that most of it flows to labels, publishers and the platforms before any reaches the person who wrote or performed the song."
+ },
  "streaming-services-generally-pay|musicians-now-depend-touring": {
   "core": "Musicians now depend on touring and merchandise to survive.",
   "problem": "(a)/(b) claim plus a separate consequence",
@@ -2204,6 +4419,21 @@
   ],
   "verdict": "rewrite",
   "was": "Ex parte Garland is a Supreme Court holding that has stood for 160 years and was reaffirmed in Schick v. Reed (1974)."
+ },
+ "supreme-court-held-pardon|row:578": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Ex parte Garland forecloses a statute, not a constitutional amendment, and the proposal to let Congress overturn pardons does not specify which."
+ },
+ "taken-literally-bar-anyone|row:277": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Legislators are supposed to represent constituents whose interests they often share, including financial ones."
+ },
+ "taken-literally-bar-anyone|row:278": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Every version of the rule against using office for private gain that has actually been proposed distinguishes a general stake shared with constituents from a specific stake in a decision the official controls."
  },
  "tariffs-imported-goods-generally|country-lets-its-factories": {
   "bridge": "No price saving is worth losing the skills and supply chains a country would need in a war or a crisis.",
@@ -2249,6 +4479,16 @@
   "second_reader": true,
   "verdict": "rewrite",
   "was": "When a tariff is removed, importers and retailers often keep much of the price difference for themselves rather than passing it on, so the saving that reaches shoppers is smaller than the wages that were lost."
+ },
+ "tax-returns-contain-conflict|row:529": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A tax return and a financial disclosure form can be compared directly, and they were in 2022."
+ },
+ "tax-returns-contain-conflict|row:530": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The financial disclosure form carries assets and positions, which is what recusal rules actually operate on."
  },
  "taylor-swift-most-important|beyonc-has-stronger-claim": {
   "because": [
@@ -2381,6 +4621,11 @@
   "verdict": "rewrite",
   "was": "Professionals who are trusted stay in the job longer, and turnover harms students more than any curriculum choice."
  },
+ "teachers-generally-do-best|teacher-sees-each-child": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A teacher sees each child's confusion in real time and can change course, while a script written far away cannot."
+ },
  "teachers-generally-do-best|well-designed-materials-carry": {
   "because": [
    "Well-designed teaching materials carry the judgment of many experts."
@@ -2449,6 +4694,11 @@
   "verdict": "rewrite",
   "was": "Connecting the Texas grid to the national grids brings federal oversight of prices and rules, and the state's freedom to run its own market is the reason it has been able to build so much new generation so quickly."
  },
+ "texas-connect-its-separate|investors-more-willing-build": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Investors are more willing to build power plants and transmission lines where they can reach a bigger market."
+ },
  "texas-connect-its-separate|lines-needed-connect-grids": {
   "core": "The lines needed to connect the Texas and national grids would cost an enormous amount and take many years.",
   "problem": "(a) two claims joined by 'and'",
@@ -2513,6 +4763,11 @@
   "verdict": "rewrite",
   "was": "The Justice Department closed the Loeffler, Feinstein and Inhofe inquiries in May 2020 and the Burr inquiry in January 2021; the SEC ended its Burr matter in January 2023. No charges were brought in any of them."
  },
+ "trading-closed-briefing-almost|row:292": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The absence of charges after the 2020 investigations of senators' trades is consistent with there having been nothing to charge."
+ },
  "two-thirds-threshold-means|row:547": {
   "core": "Two thirds of both chambers of Congress is a bar that is rarely met.",
   "problem": "(a) two claims joined by and",
@@ -2523,12 +4778,52 @@
   "verdict": "rewrite",
   "was": "Two thirds of both chambers is the same bar as a veto override and a constitutional amendment proposal, and it is rarely met."
  },
+ "two-thirds-threshold-means|row:548": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A two-thirds threshold cannot be reached on a party-line vote in any recent Congress."
+ },
+ "two-thirds-threshold-means|row:549": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A threshold that can never be met is not a check; it is a symbol that would sit unused."
+ },
+ "two-thirds-threshold-means|row:550": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A two-thirds threshold for overturning a pardon could be met against a president whose party has just lost badly, which is precisely when passions are highest."
+ },
  "uniq-congress-will-enforce-ban-official|row:847": {
   "core": "The objection that a stock ban moves the conflict to uncovered vehicles and the objection that the ban is never enforced can each be false independently.",
   "problem": "(b) two sentences: what each objection says, then the independence drawn from that",
   "second_reader": true,
   "verdict": "rewrite",
   "was": "One objection to a stock ban says the conflict moves to uncovered vehicles; the other says the rule is never enforced. Both can be false independently."
+ },
+ "uniq-congress-will-enforce-ban-official|row:848": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Substitution is settled by looking at where assets go; non-enforcement is settled by looking at what the ethics committees do."
+ },
+ "uniq-congress-will-enforce-ban-official|row:849": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A perfectly enforced rule could still be evaded by substitution, and an unenforced rule could have no substitution to worry about."
+ },
+ "uniq-congress-will-enforce-ban-official|row:850": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The substitution and non-enforcement objections to a stock ban both assume officials want to keep the benefit and will find a way."
+ },
+ "uniq-federal-reserve-officials-federal-reserve|row:843": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The finding on the Federal Reserve's rule carries the rule text and effective dates; the argument from the Fed's experience carries the institutional outcome."
+ },
+ "uniq-federal-reserve-officials-federal-reserve|row:844": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The Federal Reserve's rule could exist exactly as described and the Fed could still have lost staff, which would refute the argument that the Fed kept functioning and not the finding that the rule exists."
  },
  "uniq-federal-reserve-officials-federal-reserve|row:845": {
   "core": "A reader who accepts either the finding or the argument about the Federal Reserve's stock rule has already accepted most of the other.",
@@ -2547,6 +4842,36 @@
   "verdict": "rewrite",
   "was": "The argument states that the Fed adopted the rule and kept functioning; the finding states that the Fed adopted the rule. The second sentence is contained in the first."
  },
+ "unpopular-but-just-clemency|mass-commutations-were-unpopular-when": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Presidential mass commutations were unpopular when granted."
+ },
+ "unpopular-but-just-clemency|row:597": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A two-thirds bar cannot be met against merely unpopular clemency grants."
+ },
+ "voters-can-judge-official|row:519": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Publication of a candidate's tax returns precedes the election; investigations follow it by years."
+ },
+ "voters-can-judge-official|row:520": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Most voters will never read a tax return, so the benefit of publication runs through intermediaries."
+ },
+ "voters-can-tell-compromised|row:340": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "A bright-line ownership rule is checkable by any citizen reading a filing."
+ },
+ "voters-can-tell-compromised|row:341": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Trust in Congress has fallen through four decades of ethics reforms, so the historical link between rules and trust is weak."
+ },
  "voters-need-enough-information|ethics-government-act-1978-was": {
   "core": "The Ethics in Government Act of 1978 was passed to give voters enough information to judge whether an official is compromised.",
   "note": "The correction filed on this reason (Morrison v. Olson) answers the half that became the separate reason \"The Ethics in Government Act of 1978 has never been seriously challenged.\", so it was refiled there.",
@@ -2557,6 +4882,51 @@
   ],
   "verdict": "rewrite",
   "was": "The Ethics in Government Act of 1978 was passed to give voters enough information to judge whether an official is compromised, and it has never been seriously challenged."
+ },
+ "voters-need-enough-information|row:635": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Self-government requires knowing whether the person deciding has been bought, and no other mechanism supplies it."
+ },
+ "voters-need-enough-information|row:637": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Voters' need to judge whether an official is compromised is the shared premise of every disclosure rule in federal, state and local government."
+ },
+ "voters-need-enough-information|row:638": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Satisfying voters' need for information fully means publishing the finances of spouses, children and business partners who hold no office."
+ },
+ "voters-need-enough-information|row:639": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Officials already file annual public disclosures listing assets, income sources, liabilities and positions."
+ },
+ "we-support-strengthen-democracy|campaign-finance-restrictions-collide": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Campaign finance restrictions collide with the First Amendment's protection of political spending as speech."
+ },
+ "we-support-strengthen-democracy|campaign-finance-structures-make": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Campaign finance structures make candidates dependent on a donor class whose interests differ from those of their constituents."
+ },
+ "we-support-strengthen-democracy|gerrymandering-lets-legislators-choose": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Gerrymandering lets legislators choose their voters instead of voters choosing their legislators."
+ },
+ "we-support-strengthen-democracy|nonpartisan-primaries-may-weaken": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Nonpartisan primaries may weaken party accountability rather than strengthen the voter's voice."
+ },
+ "we-support-strengthen-democracy|partisan-primaries-let-small": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Partisan primaries let a small and unrepresentative group of voters pick the choices everyone else gets in the general election."
  },
  "we-support-strengthen-democracy|ranked-choice-voting-produces": {
   "core": "Ranked-choice voting produces winners with broader support.",
@@ -2576,6 +4946,26 @@
   "verdict": "rewrite",
   "was": "Restoring the voter's voice assumes there is a single coherent will of the voters to restore, but on many issues public opinion contradicts itself."
  },
+ "we-support-strengthen-democracy|specific-electoral-reforms-have": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Specific electoral reforms have real implementation problems and unintended consequences."
+ },
+ "we-support-strengthen-democracy|third-parties-independents-kept": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Third parties and independents are kept out by structural election rules, not because they are unpopular."
+ },
+ "we-support-strengthen-democracy|two-party-system-has": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The two-party system has stabilizing effects that alternative systems may not replicate."
+ },
+ "within-two-election-cycles|row:513": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "The 2022 release of the president's tax returns produced findings within days of publication."
+ },
  "within-two-election-cycles|row:514": {
   "core": "Officials who expect their tax returns to be published will structure their affairs to be unremarkable.",
   "dropped": "'which is partly the point and partly a reason a prediction of new findings fails': the rule's aim does not bear on whether findings appear, and that the core works against the prediction is already what its side says.",
@@ -2583,5 +4973,25 @@
   "second_reader": true,
   "verdict": "rewrite",
   "was": "Officials who expect their tax returns to be published will structure their affairs to be unremarkable, which is partly the point and partly a reason a prediction of new findings fails."
+ },
+ "ziobrowski-cheng-boyd-ziobrowski|reports-buy-portfolio-s-abnormal": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Ziobrowski, Cheng, Boyd and Ziobrowski's 2004 study of senators' stock returns reports the buy portfolio's abnormal returns and says much less about the sell side."
+ },
+ "ziobrowski-cheng-boyd-ziobrowski|row:860": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Ziobrowski and coauthors' 2004 Senate study is built from the Senate's own disclosure filings rather than from secondary summaries."
+ },
+ "ziobrowski-cheng-boyd-ziobrowski|row:861": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Calendar-time portfolio analysis against matched benchmarks is the standard method for the question."
+ },
+ "ziobrowski-cheng-boyd-ziobrowski|row:863": {
+  "second_reader": false,
+  "verdict": "keep",
+  "was": "Disclosure ranges rather than exact amounts force assumptions about position size that Ziobrowski and coauthors' 2004 Senate study cannot verify."
  }
 }
