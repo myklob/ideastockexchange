@@ -12,6 +12,10 @@ every batch, and decides each row the way the script does:
   refute check keeps or rewords it      -> wrong: file it as a reason to disagree
   refute check drops it                 -> disputed: file nothing
 
+A settled answer keeps the source the checker read (source_url) and what kind of source it is (source_kind), which
+apply.py files as the claim's evidence tier. A reworded correction carries the refute check's source, so the first
+checker's source_kind is dropped and apply.py reads the tier from the new source's host.
+
 An answer that says it was cut short (by a deadline or usage limit it read in the session, or by the search allowance
 running out before it could settle the row) counts as no answer, so the row is owed that step again.
 
@@ -86,7 +90,7 @@ def decide(batches, got):
             elif verdict['verdict'] == 'keep':
                 final[i] = dict(y, n=n, stage='refute')
             elif verdict['verdict'] == 'revise' and verdict.get('correct') and str(verdict.get('source_url', '')).startswith('http'):
-                final[i] = dict(y, n=n, stage='refute', correct=verdict['correct'], source_url=verdict['source_url'])
+                final[i] = dict(y, n=n, stage='refute', correct=verdict['correct'], source_url=verdict['source_url'], source_kind='')
             else:
                 final[i] = dict(y, n=n, stage='refute', verdict='disputed', why=verdict.get('reason', ''))
     return final, owed_looks, owed_refutes, checks

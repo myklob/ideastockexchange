@@ -27,7 +27,8 @@ Python 3.11 or newer and `openpyxl` (`requirements.txt`); CI compiles every scri
                           page names a source and in logical validity otherwise, so the argued truth is their
                           average weighted by what stands behind each (score_reference.truth_parts, combine)
     page truth          = that average, with logical validity held at the weakest load-bearing component that
-                          has its own page and something behind it (weight at least k while that lowers the score), so
+                          has its own page and something behind it (weight from held_weight, which never grows with the
+                          side the hold would reward, so more support never lowers a score), so
                           truth always lies between its two parts and a hold can only lower it
     cost or benefit     = expected value = magnitude x the claim's truth, with the range magnitude_low to
                           magnitude_high carried through where one is stated; the worst case is every benefit

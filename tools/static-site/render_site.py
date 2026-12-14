@@ -1640,7 +1640,7 @@ def engine_table(H, c, pid):
         r('Logical validity', f2(s['validity']), ('reasons for / reasons for and against' if src else '(reasons for + weight x starting point) / (reasons for and against + weight)')
           + ', and no higher than the weakest load-bearing component that has its own page and has been argued or sourced')
         r('Weight of logical validity', f2(s['w_validity']), 'the weight of the reasons for and against' + ('' if src else ', plus the weight of the starting point, which sits in this part because the claim names no source')
-          + '; at least k while a load-bearing component holds validity down')
+          + '; while a load-bearing component holds validity down, support is trimmed to what that component allows when it sits below verification, and doubt is added when it sits above, so more support never lowers the score')
         r('Verification', f2(s['verification']), '(findings and predictions for + weight x starting point) / (findings and predictions for and against + weight)' if src else 'findings and predictions for / findings and predictions for and against')
         r('Weight of verification', f2(s['w_verification']), 'the weight of the findings and predictions' + (', plus the weight of the starting point, which sits in this part because the claim names a source' if src else ''))
         r('Truth score, argued', f2(s['raw']), '(positive + weight x starting point) / (positive + negative + weight), which is the average of the two parts by their weights before any component holds validity down')
