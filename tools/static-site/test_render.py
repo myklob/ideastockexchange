@@ -28,6 +28,39 @@ def strip(h):
     return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h))
 
 
+def scores_list(folder):
+    """Every file of the Scores list as (name, html), in order, read the way a reader without scripts reads it: from
+    all.html, following Next until a file has none."""
+    out, name = [], 'all.html'
+    while name and name not in [n for n, _ in out]:
+        with open(os.path.join(folder, name), encoding='utf-8') as fh: h = fh.read()
+        out.append((name, h))
+        m = re.search(r'<a rel="next" href="([^"]+)"', h)
+        name = m.group(1) if m else None
+    return out
+
+
+def works_list(folder):
+    """The list of works as one string: media.html, which ranks the best of each kind, and every file of each kind's
+    list by title (media-<kind>.html, media-<kind>-2.html and on), followed from media.html's own links."""
+    with open(os.path.join(folder, 'media.html'), encoding='utf-8') as fh: h = fh.read()
+    parts = [h]
+    from test_paging import follow
+    for first in sorted({m.group(1) for m in re.finditer(r'href="(media-[a-z]+\.html)"', h)}):
+        parts += [page for _, page in follow(folder, first)]
+    return ''.join(parts)
+
+
+def scores_rows(h):
+    """The pages one file of the Scores list holds, as (kind, href, words, draft, score) in the order it lists them."""
+    body = re.search(r'<table\b[^>]*id="all"[^>]*>.*?<tbody>(.*?)</tbody>', h, re.S).group(1)
+    out = []
+    for row in body.split('</tr>'):
+        m = re.match(r'<tr><td class="u"[^>]*>([^<]*)</td><td class="t"><a href="p/([^"]+)">(.*?)</a>(.*?)</td><td class="sc"[^>]*>([^<]*)</td>', row, re.S)
+        if m: out.append((m.group(1), m.group(2), htmlmod.unescape(m.group(3)), 'class="dm"' in m.group(4), m.group(5)))
+    return out
+
+
 def readable(h):
     """strip(), plus the entities resolved, so a test can look for the sentence an author typed."""
     return re.sub(r'\s+', ' ', htmlmod.unescape(re.sub(r'<[^>]+>', ' ', h)))
@@ -255,16 +288,18 @@ class TestTheRenderedSite(unittest.TestCase):
                          f'the front page says {said} limits and the method page lists {listed}')
 
     def test_finding_a_page_is_an_enhancement_and_not_a_requirement(self):
-        """261 pages with no way to look one up is a filing cabinet with no drawer labels. The search box is
-        created by script, so a reader without JavaScript sees the whole table and nothing missing, which is
-        this site's rule everywhere else."""
-        with open(os.path.join(self.dir, 'all.html')) as fh: h = fh.read()
-        self.assertIn('Find a page', h, 'no way to look a page up')
-        self.assertIn('id="all"', h, 'the table the search filters has no id')
-        rows = re.findall(r'<tr><td class="u"[^>]*>[^<]*</td><td class="t"><a href="p/', h)
-        self.assertEqual(len(rows), len(self.c.specs),
-                         'the all-pages table must list every page in the static HTML, before any script runs')
-        self.assertNotIn('<noscript', h, 'nothing here should require a script to read')
+        """Thousands of pages with no way to look one up is a filing cabinet with no drawer labels. The search box is
+        created by script, so a reader without JavaScript still has every page and nothing missing, which is this
+        site's rule everywhere else: the list is in the static HTML, a hundred pages to a file, and Next leads from
+        each file to the one after it."""
+        files = scores_list(self.dir)
+        self.assertIn('Find a page', files[0][1], 'no way to look a page up')
+        self.assertIn('id="all"', files[0][1], 'the table the search reads has no id')
+        listed = [r[1] for _, h in files for r in scores_rows(h)]
+        self.assertEqual(sorted(listed), sorted(self.c.href(p) for p in self.c.specs),
+                         'following Next from all.html must reach every page once, in the static HTML, before any script runs')
+        for name, h in files:
+            self.assertNotIn('<noscript', h, f'{name}: nothing here should require a script to read')
 
     def test_every_page_can_be_cited(self):
         """A score with no way to name the version it came from cannot be quoted in anything anybody has to
@@ -818,7 +853,9 @@ class TestTheInterestsAreFiledByParty(unittest.TestCase):
         cls.parent = TestTheRenderedSite
         if not hasattr(cls.parent, 'html') or not os.path.isdir(cls.parent.dir): cls.parent.setUpClass()
         cls.c = cls.parent.c
-        with open(os.path.join(cls.parent.dir, 'interests.html')) as fh: cls.page = fh.read()
+        # every file of the list, from interests.html on through Next
+        from test_paging import follow
+        cls.page = ''.join(h for _, h in follow(cls.parent.dir, 'interests.html'))
 
     def test_near_duplicate_groups_share_a_heading(self):
         import render_site as RS
@@ -1224,6 +1261,151 @@ class TestTheRankedListsStayReadable(unittest.TestCase):
         if total > RS.RELIED_SHOWN: self.assertIn('href="all.html"', h, 'the page drops rows without saying where they are')
 
 
+class TestTheScoresListComesAHundredAtATime(unittest.TestCase):
+    """The Scores list was one table of every page on the site: 6 MB and 115,000 elements at 7,144 pages, which a
+    mid-range phone took twelve seconds to lay out (the owner, December 2026: "the page has so much stuff it would
+    take too long to load", and "bring in the top pages and have you push next"). It is a hundred pages to a file
+    now, each kind of page in a list of its own with the highest Score first, and the search box reads an index,
+    so it still reaches every page."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.parent = TestTheRenderedSite
+        if not hasattr(cls.parent, 'html'): cls.parent.setUpClass()
+        import render_site as RS
+        cls.RS, cls.c, cls.dir = RS, cls.parent.c, cls.parent.dir
+        cls.files = scores_list(cls.dir)
+        cls.rows = {name: scores_rows(h) for name, h in cls.files}
+
+    def test_no_file_of_the_list_holds_more_than_a_hundred_pages_or_more_than_one_kind(self):
+        self.assertGreater(len(self.files), 1, 'the list is one file, so nothing here is tested')
+        for name, _ in self.files:
+            rows = self.rows[name]
+            self.assertTrue(rows, f'{name} lists nothing')
+            self.assertLessEqual(len(rows), self.RS.LIST_PER, f'{name} has grown past what a phone lays out at once')
+            self.assertEqual(len({r[0] for r in rows}), 1, f'{name} mixes kinds of page')
+
+    def test_next_reaches_every_file_and_previous_leads_back(self):
+        names = [n for n, _ in self.files]
+        written = sorted(f for f in os.listdir(self.dir) if re.fullmatch(r'all(-[a-z]+)?(-\d+)?\.html', f))
+        self.assertEqual(sorted(names), written, 'a file of the Scores list is written that Next never reaches')
+        back = [re.search(r'<a rel="prev" href="([^"]+)"', h) for _, h in self.files]
+        self.assertIsNone(back[0], 'the first file of the list leads back to something')
+        self.assertEqual([m.group(1) for m in back[1:]], names[:-1], 'Previous does not lead back the way Next came')
+        for name, h in self.files:
+            navs = re.findall(r'<nav class="pager"[^>]*>.*?</nav>', h, re.S)
+            self.assertEqual(len(navs), 2, f'{name}: the ways on are not both above the table and under it')
+            self.assertLess(h.find('</nav>'), h.find('<table'), f'{name}: no way on above the table')
+            self.assertGreater(h.rfind('<nav class="pager"'), h.rfind('</table>'), f'{name}: no way on under the table, where a reader finishes')
+
+    def test_every_file_says_which_pages_it_holds_and_links_each_kind_of_list(self):
+        kinds = {}
+        for name, _ in self.files: kinds.setdefault(self.rows[name][0][0], []).append(name)
+        total = {k: sum(len(self.rows[n]) for n in ns) for k, ns in kinds.items()}
+        self.assertEqual(sum(total.values()), len(self.c.specs))
+        for kind, ns in kinds.items():
+            at = 0
+            for name in ns:
+                h = dict(self.files)[name]
+                said = re.search(r'<span class="at"><b>[^<]*? ([\d,]+) to ([\d,]+)</b> of ([\d,]+)', h)
+                self.assertIsNotNone(said, f'{name} does not say which pages of the list it holds')
+                first, last, of = (int(x.replace(',', '')) for x in said.groups())
+                self.assertEqual((first, last, of), (at + 1, at + len(self.rows[name]), total[kind]), name)
+                at = last
+        for name, h in self.files:
+            # two lines of links sit under the heading: the views, and the kinds of page, each with how many it holds
+            line = next((l for l in re.findall(r'<p class="views">(.*?)</p>', h, re.S) if re.search(r'&nbsp;[\d,]+</', l)), None)
+            self.assertIsNotNone(line, f'{name} does not offer the other kinds of page')
+            linked = re.findall(r'<a href="([^"]+)">', line)
+            mine = self.rows[name][0][0]
+            self.assertEqual(sorted(linked), sorted(ns[0] for k, ns in kinds.items() if k != mine),
+                             f'{name}: the line of kinds does not lead to where each other kind opens')
+            self.assertEqual(len(re.findall(r'<strong>', line)), 1, f'{name} does not name the kind a reader is on')
+            rest = re.sub(r'<a\b[^>]*>.*?</a>|<strong>.*?</strong>', '', line, flags=re.S)
+            self.assertEqual(rest.replace('·', '').strip(), '', f'{name} puts something besides links in its line of kinds')
+
+    def test_each_list_runs_from_the_highest_score_down_with_complete_beliefs_first(self):
+        def shown(s): return float(s.rstrip('%')) if s else 0.0
+        by, moved = {}, 0
+        for name, _ in self.files:
+            for kind, _, _, draft, score in self.rows[name]: by.setdefault(kind, []).append((draft, shown(score)))
+        for kind, rows in by.items():
+            drafts = [d for d, _ in rows]
+            self.assertEqual(drafts, sorted(drafts), f'{kind}: a draft is listed before a complete belief')
+            for part in (False, True):
+                scores = [s for d, s in rows if d is part]
+                self.assertEqual(scores, sorted(scores, reverse=True), f'{kind}: a lower Score is listed above a higher one')
+                moved += len(set(scores)) > 1
+        self.assertGreater(moved, 0, 'every Score on the list is the same, so the order was not tested')
+
+    def test_the_search_reads_an_index_that_says_where_every_page_sits(self):
+        """The box cannot search a list that is not on the screen, so it reads this file and fetches the files of the
+        list its matches sit on. Each entry has to name the file and, by its place among that file's entries, the
+        position its page really has there, or the box shows the wrong page under a reader's words."""
+        with open(os.path.join(self.dir, 'data', 'scores_index.json'), encoding='utf-8') as fh: idx = json.load(fh)
+        self.assertEqual(idx['per'], self.RS.LIST_PER)
+        self.assertEqual([f for f, _ in idx['files']], [n for n, _ in self.files], 'the index names the files in another order than Next visits them')
+        self.assertEqual(len(idx['pages']), len(self.c.specs), 'the index leaves a page out, so the box cannot find it')
+        at = {}
+        for f, words, key, *draft in idx['pages']:
+            name, kind = idx['files'][f]
+            self.assertIn(key, self.c.key.values(), f'{key} is not a page')
+            self.assertEqual(bool(draft), key in {self.c.key[b] for b in self.c.beliefs if not self.c.complete(b)}, f'{key}: the index is wrong about it being a draft')
+            i = at.get(f, 0); at[f] = i + 1
+            row = self.rows[name][i]
+            self.assertEqual(re.sub(r'\s+', ' ', row[2]).strip(), re.sub(r'\s+', ' ', words).strip(), f'{name}, place {i + 1}: the index and the list disagree')
+            self.assertEqual(row[0], kind, f'{name}: the index gives its pages another kind than the list does')
+        self.assertEqual({k for k, _ in idx['kinds']}, {k for _, k in idx['files']})
+        for name, h in self.files:
+            self.assertIn("fetch('data/scores_index.json')", h, f'{name}: the box does not read the index, so it can only search what is on the screen')
+            self.assertIn(f'data-file="{name}"', h, f'{name}: the table does not say which file of the list it is')
+
+
+
+
+class TestNoPageGrowsWithTheSite(unittest.TestCase):
+    """The owner (December 2026) on the Scores list, then one table of every page: "Isn't the page too big. Too many
+    arguments? Wouldn't you just bring in the top pages and have you push next", and then "fix all these types of
+    problems". Every list that names every belief, claim, interest, work or prediction is now cut into files of
+    LIST_PER (render_site.chain) and each has a test of its own. This one is the backstop over the whole built site:
+    any page that is not a claim's own page, holding more than a file of a list may, or weighing more than a phone
+    should parse at once, is a list that grows with the site and was never cut. The reference pages are written from
+    the rules and not from what is filed (every kind of post, every kind of claim, the method), so their length moves
+    only when the code does."""
+
+    REFERENCE = ('vocab.html', 'types.html', 'method.html')
+    MOST_KB = 250
+
+    @classmethod
+    def setUpClass(cls):
+        cls.parent = TestTheRenderedSite
+        if not hasattr(cls.parent, 'html'): cls.parent.setUpClass()
+        import render_site as RS
+        cls.per, cls.dir = RS.LIST_PER, cls.parent.dir
+        cls.files = []
+        for sub in ('', 't', 'u'):
+            folder = os.path.join(cls.dir, sub)
+            for f in sorted(os.listdir(folder)):
+                if f.endswith('.html') and (sub or f not in cls.REFERENCE):
+                    cls.files.append((os.path.join(sub, f) if sub else f, os.path.join(folder, f)))
+
+    def test_no_page_holds_more_than_a_file_of_a_list(self):
+        over, most = [], 0
+        for name, path in self.files:
+            with open(path, encoding='utf-8') as fh: h = fh.read()
+            n = sum(body.count('<tr') for body in re.findall(r'<tbody>(.*?)</tbody>', h, re.S))
+            most = max(most, n)
+            # half a file again for a page's fixed tables beside its list (the categories on the costs view, the accounts on betting)
+            if n > self.per * 3 // 2: over.append(f'{name}: {n}')
+        self.assertGreaterEqual(most, self.per // 2, 'no page holds even half a file of a list, so nothing here is tested')
+        self.assertEqual(over, [], 'pages that list more than a file of a list may, so they grow with the site:\n  ' + '\n  '.join(over))
+
+    def test_no_page_weighs_more_than_a_phone_should_parse_at_once(self):
+        heavy = [f'{name}: {os.path.getsize(path) // 1024} KB' for name, path in self.files if os.path.getsize(path) > self.MOST_KB * 1024]
+        self.assertGreater(len(self.files), 100, 'the pages were not found, so nothing here is tested')
+        self.assertEqual(heavy, [], 'pages too heavy to load quickly on a phone:\n  ' + '\n  '.join(heavy))
+
+
 class TestTheHomePageIsAWayInAndNotADump(unittest.TestCase):
     """The home page used to list all 261 pages, the whole tree and the interest registry on one page. It is a
     way in now: topics, four short lists, and one line for everything else. Each list ranks something the
@@ -1239,6 +1421,8 @@ class TestTheHomePageIsAWayInAndNotADump(unittest.TestCase):
         cls.root = {}
         for name in ('all', 'next', 'interests', 'media', 'topics'):
             with open(os.path.join(cls.parent.dir, name + '.html')) as fh: cls.root[name] = fh.read()
+        from test_paging import follow
+        cls.stake = dict(follow(cls.parent.dir, 'interests.html'))
 
     def test_the_home_page_is_a_directory_of_every_category_and_sub_topic(self):
         """Like the old web directories: every top-level category with its sub-topics on one line beneath it,
@@ -1313,14 +1497,14 @@ class TestTheHomePageIsAWayInAndNotADump(unittest.TestCase):
         never leads the card."""
         import render_site as RS
         h = self.c['index.html']; i = h.find('<span>Who has a stake</span>'); card = h[i:h.find('</section>', i)]
-        rows = re.findall(r'<td class="t"><a href="interests.html#(g-[a-z0-9-]+)">([^<]+)</a><div class="src">', card)
+        rows = re.findall(r'<td class="t"><a href="(interests(?:-\d+)?\.html)#(g-[a-z0-9-]+)">([^<]+)</a><div class="src">', card)
         self.assertGreaterEqual(len(rows), 1, 'the stake card has no group rows')
-        for anchor, name in rows:
+        for file, anchor, name in rows:
             self.assertFalse(RS.GENERIC.match(name), f'{name} leads the stake card but is only a side of the argument')
-            self.assertIn(f'id="{anchor}"', self.root['interests'], f'{name} has no anchor on the stake page')
+            self.assertIn(f'id="{anchor}"', self.stake.get(file, ''), f'{name} has no anchor on the file of the stake list the card links')
             self.assertNotRegex(name, r'\b(need|needs|want|wants)\b', f'{name} is a sentence, not a group')
         named, generic = RS.stake_groups(self.corpus)
-        self.assertEqual([g for g, _ in named[:len(rows)]], [n for _, n in rows], 'the card does not follow the group ranking')
+        self.assertEqual([g for g, _ in named[:len(rows)]], [n for _, _, n in rows], 'the card does not follow the group ranking')
         ints = [p for p in self.corpus.specs if self.corpus.kind(p) == 'interest']
         self.assertEqual(sum(len(ps) for _, ps in named + generic), len(ints), 'an interest belongs to no group')
 
@@ -1329,12 +1513,12 @@ class TestTheHomePageIsAWayInAndNotADump(unittest.TestCase):
         every work on the card sits what it is and the belief it bears on most, and every work's own page opens
         with the beliefs it bears on before the argument about how good it is."""
         import render_site as RS
-        page = self.root['media']
+        page = self.root['media']; every = works_list(self.parent.dir)
         groups = RS.works_by_kind(self.corpus)
         self.assertGreaterEqual(len(groups), 2, 'the works page has fewer than two kinds to rank')
         for k, heading, ps in groups:
             self.assertIn(f'<span>{heading}</span>', page, f'{heading} is not a section of the works page')
-            for mp in ps: self.assertIn(f'href="p/{self.corpus.href(mp)}"', page)
+            for mp in ps: self.assertIn(f'href="p/{self.corpus.href(mp)}"', every)
         h = self.c['index.html']; i = h.find('<span>Best books, studies and reports</span>'); card = h[i:h.find('</section>', i)]
         self.assertRegex(card, r'<div class="src">(Book|Study|Report|Article|Film|Podcast|Video|Work)', 'a work on the card does not say what kind it is')
         self.assertIn('yardstick', card, 'the card does not say that best is a yardstick anyone can argue')
@@ -1382,8 +1566,9 @@ class TestTheHomePageIsAWayInAndNotADump(unittest.TestCase):
             self.assertIn(h, keys, f'{h} is in the best-beliefs list and is not a belief')
         scores = [float(x) for x in re.findall(r'<td class="sc">([+-][0-9.]+)</td>', block)]
         self.assertEqual(scores, sorted(scores, reverse=True), 'best beliefs are not in belief-score order')
-        with open(os.path.join(self.parent.dir, 'best.html')) as fh: full = fh.read()
-        self.assertEqual(len(re.findall(r'href="p/', full)), len(self.corpus.beliefs), 'best.html does not list every belief exactly once')
+        from test_paging import follow
+        full = ''.join(h for _, h in follow(self.parent.dir, 'best.html'))
+        self.assertEqual(len(re.findall(r'href="p/', full)), len(self.corpus.beliefs), 'best.html and its later files do not list every belief exactly once')
 
     def test_each_home_list_is_short_and_links_to_the_full_ranking(self):
         """Three rows a list on the home page; the whole ranking lives on its own page. A home page that
@@ -1411,12 +1596,14 @@ class TestTheHomePageIsAWayInAndNotADump(unittest.TestCase):
             self.assertNotIn(faked, self.c['index.html'], f'the home page prints a "{faked}" list it cannot compute')
 
     def test_each_split_off_page_exists_and_carries_what_it_took(self):
-        self.assertEqual(len(re.findall(r'<tr><td class="u"[^>]*>[^<]*</td><td class="t"><a href="p/', self.root['all'])),
-                         len(self.corpus.specs), 'all.html does not list every page')
+        self.assertEqual(sum(len(scores_rows(h)) for _, h in scores_list(self.parent.dir)),
+                         len(self.corpus.specs), 'the Scores list does not list every page')
         ints = [p for p in self.corpus.specs if self.corpus.kind(p) == 'interest']
-        for p in ints: self.assertIn(self.corpus.href(p), self.root['interests'], 'an interest is missing from the stake page')
+        stake = ''.join(self.stake.values())
+        for p in ints: self.assertIn(self.corpus.href(p), stake, 'an interest is missing from the stake list')
         works = [p for p in self.corpus.specs if self.corpus.kind(p) == 'media']
-        for p in works: self.assertIn(self.corpus.href(p), self.root['media'], 'a work is missing from the media page')
+        every = works_list(self.parent.dir)
+        for p in works: self.assertIn(self.corpus.href(p), every, 'a work is missing from the list of works')
         self.assertRegex(re.sub(r'<[^>]+>', ' ', self.root['next']), r'\b1\b', 'the what-to-argue-next page has no ranked rows')
 
 
@@ -1469,10 +1656,19 @@ class TestTheBestWorksAreBestByAYardstick(unittest.TestCase):
                 else:
                     self.assertNotIn(card, sec, f'{a}: {name} is numbered although every work reads the same')
                     if vals: self.assertIn(f'>{name.lower()}</a> (all ', sec, f'{a}: the tie on {name} is not named')
-            # the table by title is not a ranking, and carries no rank column
-            t = sec[sec.find('by title</h3>'):]
-            self.assertNotRegex(t[:t.find('</thead>')], r'<th\b[^>]*class="rk"', f'{a}: the list by title is numbered')
-            for mp in ps: self.assertIn(f'href="p/{self.c.href(mp)}"', t, f'{a}: a work is missing from the list by title')
+            # the list by title is not a ranking, carries no rank column, and is a hundred works to a file of its own
+            from test_paging import follow
+            self.assertIn(f'href="media-{a}.html"', sec, f'{a}: the section does not lead to the list by title')
+            files = follow(self.dir, f'media-{a}.html')
+            self.assertEqual(len(files), -(-len(ps) // RS.LIST_PER), f'{a}: the list by title is not cut a hundred to a file')
+            for name, t in files:
+                self.assertNotRegex(t[:t.find('</thead>')], r'<th\b[^>]*class="rk"', f'{name}: the list by title is numbered')
+                self.assertLessEqual(t.count('<tr>') - 1, RS.LIST_PER, f'{name} holds more than a file of the list may')
+                self.assertIn(f'href="media.html#{a}"', t, f'{name} does not lead back to its kind on the list of works')
+            every = ''.join(t for _, t in files)
+            for mp in ps: self.assertIn(f'href="p/{self.c.href(mp)}"', every, f'{a}: a work is missing from the list by title')
+            for m in re.finditer(r'<table\b[^>]*class="scored mini"[^>]*>.*?</table>', sec, re.S):
+                self.assertLessEqual(m.group(0).count('<tr>') - 1, RS.YARD_SHOWN, f'{a}: a card ranks more than the {RS.YARD_SHOWN} best')
 
     def test_works_that_tie_share_a_rank(self):
         self.assertEqual(self.RS.comp_ranks([3, 1, 1, 0]), [1, 2, 2, 4])
@@ -1841,6 +2037,12 @@ class TestThePagesSpeakPlainly(unittest.TestCase):
         for name in ('all', 'next', 'interests', 'media', 'topics', 'outline', 'vocab', 'types', 'costs', 'invest', 'bets', 'resolve',
                      'motives', 'gain', 'factors', 'contributors', 'reading'):
             with open(os.path.join(cls.parent.dir, name + '.html')) as fh: cls.pages[name + '.html'] = fh.read()
+        # a list cut a hundred to a file (all, bets, interests, and any other): every later file of it is read as its first is
+        listed = tuple(n[:-5] for n in cls.pages if isinstance(n, str) and n.endswith('.html')) + ('predictions',)
+        for name in sorted(os.listdir(cls.parent.dir)):
+            stem = name[:-5]
+            if name.endswith('.html') and name not in cls.pages and (stem == 'predictions' or any(stem.startswith(l + '-') for l in listed)):
+                with open(os.path.join(cls.parent.dir, name)) as fh: cls.pages[name] = fh.read()
         for k in cls.corpus.topics:
             with open(os.path.join(cls.parent.dir, 't', cls.corpus.topic_href(k))) as fh: cls.pages['t/' + k] = fh.read()
 
