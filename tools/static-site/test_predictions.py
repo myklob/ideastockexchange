@@ -151,7 +151,7 @@ class TestTracker(unittest.TestCase):
 
     def test_the_page_lists_every_prediction_with_forms_to_record_it(self):
         c = corpus()
-        h = RS.render_predictions(c, 'x')
+        h = ''.join(RS.render_predictions(c, 'x').values())   # every file of the list, which is cut a hundred to a file
         for k in ('p1', 'p2', 'p3'):
             self.assertIn(c.href(c.tabs[k]), h)
         self.assertIn('It%20happened', h)

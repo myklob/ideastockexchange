@@ -60,6 +60,11 @@ def corpus(*a, **k):
 def read(c): return c.stats(c.tabs['b'])['outcome']
 
 
+def predictions_page(c):
+    """Every file of the predictions list, read as one: it is cut a hundred to a file."""
+    return ''.join(RS.render_predictions(c, 'x').values())
+
+
 class TestCountingWhatHasHappened(unittest.TestCase):
 
     def test_with_nothing_recorded_there_is_no_reading_and_the_page_prints_none(self):
@@ -276,7 +281,7 @@ class TestTheReadingReachesThePages(unittest.TestCase):
     def test_a_prediction_that_failed_reads_against_on_both_pages(self):
         c = corpus([('p1', 'disagree', 'record')])
         self.assertIn('settles 0.90 of the question against this belief', self.block(c))
-        self.assertIn('What is recorded weighs 0.90 toward it did not', RS.render_predictions(c, 'x'))
+        self.assertIn('What is recorded weighs 0.90 toward it did not', predictions_page(c))
         self.assertEqual(RS.page_json(c, c.tabs['b'])['counting_what_happened']['predictions'][0]['finding'], 'o0')
 
     def test_records_both_ways_are_both_named_and_the_sentence_adds_up(self):
@@ -298,13 +303,13 @@ class TestTheReadingReachesThePages(unittest.TestCase):
         block = self.block(c)
         self.assertIn('weighs nothing yet (a record weighs once its finding names the kind of source it rests on)', block)
         self.assertIn(f'so this reading is the truth score, {RS.f2(c.truth(c.tabs["b"]))}', block)
-        self.assertIn('What is recorded weighs nothing yet: its finding names no kind of source', RS.render_predictions(c, 'x'))
+        self.assertIn('What is recorded weighs nothing yet: its finding names no kind of source', predictions_page(c))
         cancel = corpus([('p1', 'agree', 'news'), ('p1', 'disagree', 'news')])
         self.assertIn('the records for and against cancel', self.block(cancel))
-        self.assertIn('The records that it happened and that it did not cancel', RS.render_predictions(cancel, 'x'))
+        self.assertIn('The records that it happened and that it did not cancel', predictions_page(cancel))
 
     def test_the_predictions_page_puts_the_weight_under_the_prediction_and_its_forms_post_outcome_reports(self):
-        h = RS.render_predictions(self.c, 'x')
+        h = predictions_page(self.c)
         i = h.find('What is recorded weighs 0.90 toward it happened')
         self.assertGreater(i, 0)
         self.assertLess(h.rfind('<td', 0, i), h.rfind('<td class="t">', 0, i) + 1, 'the sentence sits under the prediction, not in a number column')
