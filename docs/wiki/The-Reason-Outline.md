@@ -23,7 +23,7 @@ Page: https://myklob.github.io/ideastockexchange/beliefs/p/barring-members-congr
 - `Page:` and the page's address say which page the lines under it are about.
 - `+ [members-regularly-trade-industries]` names a reason already on that page by its key. It adds nothing; it is there so the next two lines can sit under it.
 - `- Matters less:` argues that the reason matters less than it looks. It is filed on the reason's importance page, which is opened, empty, when the reason has none.
-- `Does not follow:` argues that the reason does not carry the conclusion even if it is true. It is filed on the reason's relevance (linkage) page. The label says which side it is on, so it needs no sign.
+- `Does not follow:` argues that the reason does not carry the conclusion even if it is true. It is filed on the reason's linkage page. The label says which side it is on, so it needs no sign.
 - `+ Statistics:` is a new finding for the page. It gets a page of its own.
 - `Source:` and `Checked:`, pushed in under the finding, are details of that row.
 
@@ -33,7 +33,7 @@ Page: https://myklob.github.io/ideastockexchange/beliefs/p/barring-members-congr
 2. **One claim per line, pushed in two spaces** under the line it is about. `+` is a reason to agree with the line above and `-` a reason to disagree; `Agree:`, `Disagree:`, `Pro:`, `Con:`, `For:` and `Against:` mean the same.
 3. **A label after the sign** says what kind of post the line is and so where it is filed: `Statistics:`, `Counterexample:`, `Prediction:`, `Cost:`, `Straw man:` and so on. Any of the 197 kinds on [[What a Post Can Be]] can be written by its label or by its id and a colon (`link.irrelevant:`), except a vote, written `Vote:`, and a new belief, written `Belief:`. **A label only says where the line is filed; it never changes a score.**
 4. **Details go on lines of their own**, pushed in under the line they describe: `Source:`, `Address:`, `Checked:` (YYYY-MM-DD), `Settled by:` for a prediction, and `Estimate:`, `Low end:`, `High end:`, `Units:` and `Who:` for a cost or benefit.
-5. **Headings under a row argue that row's factors**: `Relevance:` (does it bear on the page?), `Importance:` (how much does it matter? with `At stake:` lines naming the interests), and `Uniqueness vs [other]:` (is it a repeat of another row?). The lines under a heading are filed on that row's linkage, importance or uniqueness page, which is opened, empty, for the first line filed under it. Headings nest to any depth.
+5. **Headings under a row argue that row's factors**: `Linkage:` (how strongly does it bear on the page? `Relevance:`, the word this heading was first written in, is still read), `Importance:` (how much does it matter? with `At stake:` lines naming the interests), and `Uniqueness vs [other]:` (is it a repeat of another row?). The lines under a heading are filed on that row's linkage, importance or uniqueness page, which is opened, empty, for the first line filed under it. Headings nest to any depth.
 
 A claim already on the site is **named, never retyped**: by `[key]` (the last part of its address, before `.html`), by its pasted address, or by a name given earlier in the same post with `[name]: words`. Words typed after a `[key]` that differ from the page's words become a correction request for the maintainer, never an edit. A line typed without a key is checked against every claim first: one that says the same thing names that page and counts as your vote to agree.
 

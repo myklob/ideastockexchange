@@ -372,11 +372,22 @@ class TestNamesCannotBeConfused(unittest.TestCase):
         self.assertEqual(N.HEADS['driver'].sections, ('interest',))
         for section in N.WORDS_ONLY: self.assertNotIn(section, N.HEADS['relevance'].sections)
 
+    def test_a_heading_is_named_for_its_score_and_its_older_word_still_reads(self):
+        """Linkage: and Equivalence: are the names every page of the site uses for those two scores. Relevance: and
+        Sameness:, the words the headings were first written in, read as the same headings, so an old post or printout
+        still reads back; the heading's own name, which the printer writes, is the score's."""
+        self.assertEqual(N.HEAD_ALSO, {'Relevance': 'Linkage', 'Sameness': 'Equivalence'})
+        for old, new in N.HEAD_ALSO.items():
+            self.assertIs(N.read_head(old)[0], N.read_head(new)[0])
+            self.assertEqual(N.read_head(old)[0].name, new)
+        self.assertEqual({h.name for h in N.HEADS.values()}, {'Linkage', 'Importance', 'Uniqueness vs', 'Equivalence', 'Driver'})
+
     def test_sign_words_and_votes(self):
         self.assertEqual(N.SIGNWORDS['pros'], 'agree')
         self.assertEqual(N.SIGNWORDS['reason to disagree'], 'disagree')
         self.assertEqual(len(N.SIGNWORDS), 10)
         self.assertEqual(N.VOTES['does not bear on it'], ('disagree', True))
+        self.assertEqual((N.VOTES['strong linkage'], N.VOTES['weak linkage']), (N.VOTES['bears on it'], N.VOTES['does not bear on it']))
         self.assertEqual(N.VOTES['agree'], ('agree', False))
 
 

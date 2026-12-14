@@ -82,8 +82,8 @@ WORD_CELLS = ('standalone', 'hook', 'question', 'ask', 'form', 'bridge', 'bottom
               'measured_by', 'if_true', 'if_false', 'latest')
 ROW_CELLS = ('source', 'pattern', 'category', 'magnitude', 'mag_low', 'mag_high', 'deadline', 'who')
 # a row's factor cells, each under its heading, in the order P4 (e) prints them
-HEADINGS = (('link', 'relevance'), ('bearing', 'relevance'), ('imp', 'importance'), ('uniq', 'uniqueness vs'),
-            ('equiv', 'sameness'), ('drives', 'driver'))
+HEADINGS = (('link', 'linkage'), ('bearing', 'linkage'), ('imp', 'importance'), ('uniq', 'uniqueness vs'),
+            ('equiv', 'equivalence'), ('drives', 'driver'))
 _NO_TERM = {'Definition of': 'Definition', 'Two senses of': 'Two senses'}
 _LEAD = ('\\', '[', ']', '@', '+', '-', '_', '<', '>', '*', '\u2022', '\u00b7', '/', '.', '=', '#',
          '\u2013', '\u2212', '\ufe63', '\uff0d', '\u2010', '\u2011', '\uff0b', '\ufe62', '\u2795', '\u2796', '\u2014', '\u2015')
@@ -349,7 +349,7 @@ class Printer:
                 self.rows(claim, cp, cp.get('kind') or 'claim', d + 2, level + 1, 'row')
 
     def heading(self, e, col, head, fk, d, level, topic):
-        """P4 (e): Relevance:, Importance:, Uniqueness vs [y]:, Sameness: or Driver: with the factor page's [key], and
+        """P4 (e): Linkage:, Importance:, Uniqueness vs [y]:, Equivalence: or Driver: with the factor page's [key], and
         that page's cells and rows two steps deeper when it is followed."""
         section = e.get('section') or ''
         if topic or section not in head.sections or N.head_cell(head, section) != col:

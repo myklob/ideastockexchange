@@ -43,7 +43,7 @@ Two things the list does not promise, on purpose. Two different claims that say 
 
 The first guarantee is the one that matters most. A row contributes `sign x (2 x Truth - 1) x Conf x Link x Imp x Uniq`, so a page with no rows reads 0.50 and contributes nothing, so its parent reads 0.50, and by induction every page of an argument graph in which nothing is cited reads exactly 0.50 forever. Argument about argument never touches the world; only evidence does, by setting where a page's truth starts ([[Evidence Verification Score (EVS)]]). `test_argument_alone_can_never_leave_the_neutral_point` pins it. If it ever fails, something has been added that lets a score move without evidence, and CLAUDE.md asks for a reason, not a change to the test.
 
-That rule governs the truth score, the number pages pass up. Since November 2026 the belief page leads with a second reading, the owner's count-every-reason share, printed beside it and read by nothing else (CLAUDE.md, "The rule that keeps being rediscovered").
+That rule governs the truth score, the number pages pass up. Since December 2026 the belief page leads with a second reading, the Score: the owner's count-every-reason rule as a signed sum, everything filed for less everything filed against, with the truth score beside it and read by nothing else (CLAUDE.md, "The rule that keeps being rediscovered").
 
 ## The conformance contract
 

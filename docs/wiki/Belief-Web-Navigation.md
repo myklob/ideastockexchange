@@ -82,7 +82,7 @@ The app in `src/` sorts arguments by a stored `impactScore`, highest first ([fet
 impact = sign x truth x |linkage| x importance x uniqueness x 100     (rounded to one decimal)
 ```
 
-and the belief's own score is `TruthScore = ProRank / (ProRank + ConRank)`, where each side sums `RR(arg) x linkage x importance x uniqueness`. Two differences from the published site, both unresolved by design (CLAUDE.md lists this as open decision 1):
+and the belief's own score is `TruthScore = ProRank / (ProRank + ConRank)`, where each side sums `RR(arg) x linkage x importance x uniqueness`. Two differences from the published site's truth score, both deliberate:
 
 | | Published site | Next.js app |
 |---|---|---|
@@ -90,18 +90,19 @@ and the belief's own score is `TruthScore = ProRank / (ProRank + ConRank)`, wher
 | An unargued reason | Contributes 0 | Contributes, so listing more reasons raises the score |
 | Confidence factor | Yes | No |
 
-### The owner's direction on volume, and the rule printed beside the score
+### The owner's direction on volume, and the rule the Score is counted by
 
 The owner (October 2026, in CLAUDE.md and [WIKI_AUDIT.md](https://github.com/myklob/ideastockexchange/blob/master/docs/WIKI_AUDIT.md)) wants belief strength to start from the quantity of truly independent reasons to agree and disagree, rank how valid they are against each other, and let the weight of pro against con decide. Contributions count from the moment they are posted and are argued down from there, because a rule under which work counts for nothing until someone proves it tells contributors their effort is wasted.
 
-That differs from the argued rule above, where an unargued reason counts zero. The site does not pick a winner unseen. It prints the owner's rule beside the argued truth score on every belief page, under the label "Counting every reason until it is argued down", computed by [tally.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/tally.py) and read by no other number ([method.html#tally](https://myklob.github.io/ideastockexchange/beliefs/method.html#tally)):
+That differs from the argued rule above, where an unargued reason counts zero. The site did not pick a winner unseen. It showed the owner's rule beside the argued truth score on every belief page, compared the two on every belief in November 2026, and since December 2026 leads the page with the owner's rule as the Score, computed by [tally.py](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/tally.py) and read by no other number ([method.html#tally](https://myklob.github.io/ideastockexchange/beliefs/method.html#tally)):
 
 | Under the tally rule | Formula (the code, `tally.py`) |
 |---|---|
-| A reason or prediction weighs | `Truth x Linkage x Importance x Uniqueness` |
+| A reason or prediction weighs | `(Truth + Argument score) x Linkage x Importance x Uniqueness`, Argument score being the listed claim's own Score |
 | A finding weighs | the same, `x (1 + ESIW x ERQ x ERP/100)`, uncapped |
 | Independent reasons on a side | the sum of Uniqueness over its reasons, so two reasons that say the same thing count as one once a uniqueness page says so |
-| Share for | `(weight for + w x p0) / (weight for + weight against + w)`, where `p0` and `w` are the page's own evidence starting point and weight |
+| Score | weight for less weight against: signed, with no ceiling and no floor. The number a belief or claim page leads with |
+| Share for | `(weight for + w x p0) / (weight for + weight against + w)`, where `p0` and `w` are the page's own evidence starting point and weight. Kept for comparison; no page's Score reads it |
 
 It drops exactly two things from the argued rule: the `2 x Truth - 1` and the confidence gate. Those two are why most argued truth scores in the corpus read 0.50 (next section). For choices of action (should we do X?) the owner's question is different: costs and benefits across every stakeholder with a legitimate interest, under different assumptions about which interests are valid. That is scored in the cost-benefit section of the page, not in the reason tables (see [[Likelihood of Costs and Benefits]] and [[Likely Interests of Those Who Agree and Disagree]]).
 
@@ -125,7 +126,7 @@ Take [Barring members of Congress and the president from owning or trading indiv
 
 Eleven reasons, and all but one score +0.00 to two places, because almost nothing beneath them has been argued off 0.50. The exception is instructive: the blind-trust reason was filed to disagree, has been argued down to 0.44, and so scores +0.01 *for* the belief, because a reason argued false counts against the side it was filed on. Notice the Link and Uniq columns: every cell reads 1.00 (or 0.99 where a linkage page has been argued a little), including the rows that have a linkage or uniqueness page nobody has argued yet. An empty linkage or uniqueness page starts at `DEFLINK` or `DEFUNIQ` (`FACTOR_START = {'linkage': 1.0, 'uniqueness': 1.0}`, `tools/static-site/evidence.py:106`), so opening one to question a row moves nothing until somebody argues there. That is the owner's direction on linkage: start trusting, lower it as people show a reason is unrelated, and let a well-argued link rise.
 
-The evidence ledger on the same page does carry weight. The page's Scoring Engine table prints an argument score of +0.01, an evidence score of +0.76, a positive total of 0.97 and a negative total of 0.20, so the argued reading is `(0.97 + 1 x 0.50) / (0.97 + 0.20 + 1) = 0.68`. The page still reads **0.50**, because two load-bearing components ("Officials' financial holdings currently influence how they vote and what they say" and one other) each sit at 0.50, and the code caps a page at its weakest load-bearing part: `truth = min(raw, min(lb))`. Meanwhile the owner's count-every-reason rule, printed beside it, counts 5 independent reasons for and 6 against, weighs 5.86 for against 3.41 against, and reads **62% for**. Same page, two rules, both shown. That is the comparison the owner asked for, and [compare.html](https://myklob.github.io/ideastockexchange/beliefs/compare.html) ranks every belief by the gap between the two.
+The evidence ledger on the same page does carry weight. The page's Scoring Engine table prints an argument score of +0.01, an evidence score of +0.76, a positive total of 0.97 and a negative total of 0.20, so the argued reading is `(0.97 + 1 x 0.50) / (0.97 + 0.20 + 1) = 0.68`. The page still reads **0.50**, because two load-bearing components ("Officials' financial holdings currently influence how they vote and what they say" and one other) each sit at 0.50, and the code caps a page at its weakest load-bearing part: `truth = min(raw, min(lb))`. Meanwhile the owner's count-every-reason rule counted 5 independent reasons for and 6 against and weighed 5.86 for against 3.41 against, which it then showed as a share, **62% for**. Since December 2026 that rule leads the page as the Score, everything filed for less everything filed against, with the truth score beside it. Same page, two rules, both shown. That is the comparison the owner asked for, and [compare.html](https://myklob.github.io/ideastockexchange/beliefs/compare.html) ranks every belief by the gap between the two.
 
 ## 2. Upstream beliefs: what this belief depends on
 
@@ -221,7 +222,7 @@ Starts at = 0.5 + 0.5 x ESIW x (2 x ERP/100 - 1)
 weight    = k x 2 x ERQ / (ERQ + 1)          k = 1, so replication is worth at most REP_CAP = 2.0
 ```
 
-ESIW runs from 0.90 for statistics with a cited source (and for a primary official record) down to 0.10 for a historical artifact, eighteen tiers in all; no source type named gives 0.0, the coin flip exactly ([method.html#starts](https://myklob.github.io/ideastockexchange/beliefs/method.html#starts); [[Evidence Verification Score (EVS)]]). The argued rule caps replication at double weight, which is a ceiling; the owner prefers an evidence weight with no ceiling, so a body of replicated work can outweigh opinion by 15 or 200 times, and that is what the tally rule printed beside the score uses (`ESIW x ERQ x ERP/100`, uncapped). Both are on the page; the comparison decides which leads. Load-bearing components holding a page at 0.50 is open decision 6 in CLAUDE.md, waiting on the same comparison.
+ESIW runs from 0.90 for statistics with a cited source (and for a primary official record) down to 0.10 for a historical artifact, eighteen tiers in all; no source type named gives 0.0, the coin flip exactly ([method.html#starts](https://myklob.github.io/ideastockexchange/beliefs/method.html#starts); [[Evidence Verification Score (EVS)]]). The argued rule caps replication at double weight, which is a ceiling; the owner prefers an evidence weight with no ceiling, so a body of replicated work can outweigh opinion by 15 or 200 times, and that is what the count-every-reason rule uses (`ESIW x ERQ x ERP/100`, uncapped). Both are on the page, and since December 2026 the count-every-reason rule leads it as the Score. The load-bearing hold was settled in the same round: it now holds down logical validity and not the total, and only for a premise something stands behind.
 
 ## Getting around the site
 

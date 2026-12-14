@@ -54,22 +54,25 @@ Calculation, to watch it move. A belief lists one reason to agree whose own page
 
 A page to see all of this on: [Barring members of Congress and the president from owning or trading individual stocks](https://myklob.github.io/ideastockexchange/beliefs/p/barring-members-congress-president.html), under the topic [Government ethics](https://myklob.github.io/ideastockexchange/beliefs/t/government-ethics.html). Every number on it is a link to the page that argues it. In the 27 November 2026 build only one of its eleven reasons has been argued more than a hundredth off 0.50 (an objection, down to 0.44, so it now counts slightly in the belief's favour), so the reasons contribute almost nothing; its rows, nearly all of the weight from findings, argue it to 0.68; and it reads 0.50, because two of the three premises it marks load-bearing have not been argued at all. That is the rule working as written: the evidence leans one way, the argument has not been done, and the number says so.
 
-### The owner's direction, and the rule printed beside the score
+### The owner's direction, and the rule the Score is counted by
 
 The anti-padding rule has a cost, and the owner has named it. A rule under which a reason counts for nothing until somebody does the work of proving it tells contributors their effort is wasted. The owner's direction (October 2026) is that for belief strength you start from the quantity of truly independent reasons to agree and disagree, rank how valid they are against each other, and let the weight of pro against con decide; that a contribution counts from the moment it is posted and is argued down from there; and that evidence should be able to outweigh opinion without a ceiling, by 15 or 200 times if the replicated work is there. For choices of action the question is different: costs and benefits across every stakeholder with a legitimate interest, the quantity and the quality of interests met, under different assumptions about which interests are valid.
 
-Rather than replace the argued rule unseen, the site publishes the owner's starting rule beside it and lets the two be compared on real pages (code: [`tally.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/tally.py); prose: [method page, tally](https://myklob.github.io/ideastockexchange/beliefs/method.html#tally)). Status: runs on the published site, printed on every belief page as "Counting every reason until it is argued down", read by no other number.
+Rather than replace the argued rule unseen, the site published the owner's starting rule beside it and compared the two on real pages (code: [`tally.py`](https://github.com/myklob/ideastockexchange/blob/master/tools/static-site/tally.py); prose: [method page, tally](https://myklob.github.io/ideastockexchange/beliefs/method.html#tally)). Status: runs on the published site, where since December 2026 its signed sum is the Score every belief and claim page leads with; read by no other number.
 
 ```
-a reason or a prediction weighs    Truth x Linkage x Importance x Uniqueness
+a reason or a prediction weighs    (Truth + Argument score) x Linkage x Importance x Uniqueness
 a finding weighs                   the same, x (1 + ESIW x ERQ x ERP/100), uncapped
 independent reasons on a side      the sum of Uniqueness over its reasons
+Score                              weight for - weight against: signed, with no ceiling and no floor
 share for                          (weight for + w x p0) / (weight for + weight against + w)
 ```
 
-Calculation, same page as above but with the reason *unargued*: under the tally it weighs `0.5 x 1 x 0.5 x 1 = 0.25` and the belief reads `(0.25 + 0.5) / (0.25 + 1) = 0.60`; under the argued rule it reads 0.50. That gap, printed on every page, is the volume question made visible. The evidence term `ESIW x ERQ x ERP/100` has no cap, which is the owner's preference built: four confirming statistics weigh `1 + 0.90 x 4 x 1 = 4.6` times a bare reason (`tally.py:30-39`). A vote enters neither rule.
+Argument score is the listed claim's own Score, read from its own page, so a claim with nothing filed under it adds its Truth alone. The Score is the number a belief or claim page leads with (the owner's direction, December 2026: signed and open ended, "not a percentage"); the share led the page until then. It is taken over each row's weight with nothing read from beneath it (Truth x Linkage x Importance x Uniqueness, a finding's times its strength), and is kept for the method page's comparison and read by no page's Score.
 
-Across the whole site (calculation, from a build of `content/` on 27 November 2026, 245 beliefs): the argued truth score puts 183 beliefs at exactly 0.50, 12 above and 50 below; the count-every-reason rule puts 87 above, 43 below and 114 at 0.50, with 1 listing nothing. The beliefs where the two differ most are ranked on [Where the two rules disagree](https://myklob.github.io/ideastockexchange/beliefs/compare.html).
+Calculation, same page as above but with the reason *unargued*: under the tally it weighs `(0.5 + 0) x 1 x 0.5 x 1 = 0.25`, so the belief's Score reads +0.25 (as a share, which is how the rule led the page until December 2026, `(0.25 + 0.5) / (0.25 + 1) = 0.60`); under the argued rule the truth score reads 0.50. That gap, shown on every page, is the volume question made visible. The evidence term `ESIW x ERQ x ERP/100` has no cap, which is the owner's preference built: four confirming statistics weigh `1 + 0.90 x 4 x 1 = 4.6` times a bare reason (`tally.py:30-39`). A vote enters neither rule.
+
+Across the whole site (calculation, from a build of `content/` on 27 November 2026, 245 beliefs): the argued truth score puts 183 beliefs at exactly 0.50, 12 above and 50 below; the count-every-reason rule, read as a share, puts 87 above, 43 below and 114 at 0.50, with 1 listing nothing. The beliefs where the two differ most are ranked on [Where the two rules disagree](https://myklob.github.io/ideastockexchange/beliefs/compare.html).
 
 ## Why this matters
 
@@ -98,7 +101,7 @@ The 2025 page said the Truth Score integrates two metrics. The repository now wr
 
 A seventh, `src/lib/truth-score.ts` (`LogicalValidity x EvidenceQuality`), is unwired: only firewall tests import it.
 
-Only the two-channel average has the 2025 shape, and it kept the shape and nothing else of the content: on every belief page the `fallacyPenalty` is not passed, so the "logical" half is the pro share of argued weight, full stop (`fetch-belief.ts:382-389`). The app's engines do not share the published site's zero rule at all: they score `A / (A + D)` over argument strengths, so an unargued reason raises the score. CLAUDE.md lists that disagreement as open decision 1 and the owner's direction is to settle it by comparing on real pages, which the tally is the first step of. The ALGORITHMS.md formula is listed on the method page under [rules this site does not run](https://myklob.github.io/ideastockexchange/beliefs/method.html#notrun).
+Only the two-channel average has the 2025 shape, and it kept the shape and nothing else of the content: on every belief page the `fallacyPenalty` is not passed, so the "logical" half is the pro share of argued weight, full stop (`fetch-belief.ts:382-389`). The app's engines do not share the published site's zero rule at all: they score `A / (A + D)` over argument strengths, so an unargued reason raises the score. The owner's direction was to settle it by comparing on real pages. The site did that for its own two rules in November 2026 and has led each belief page with the count-every-reason Score since December 2026; the app still shows the share. The ALGORITHMS.md formula is listed on the method page under [rules this site does not run](https://myklob.github.io/ideastockexchange/beliefs/method.html#notrun).
 
 ## The fallacy half
 

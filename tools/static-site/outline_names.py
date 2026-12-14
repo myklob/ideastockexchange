@@ -123,13 +123,13 @@ RULES = {
     'P5': 'A printout writes no dots, bullets, _, wraps or repairs, so it is valid strict input.',
     'P6': "'-' as a value means the cell is empty.",
     'P7': 'A printout sent back adds nothing; an added line adds its rows; a line taken out takes nothing out; an edited line asks for a correction.',
-    'T1': 'A kind whose target is the page or the claim files here.', 'T2': "A relevance kind files on the nearest row's relevance page.",
+    'T1': 'A kind whose target is the page or the claim files here.', 'T2': "A linkage kind files on the nearest row's linkage page.",
     'T3': "An importance kind files on the nearest row's importance page.",
     'T4': "A uniqueness kind files on the nearest row's uniqueness page against the row it names.",
-    'T5': "A sameness kind files on a stronger or weaker version's equivalence page.",
+    'T5': "An equivalence kind files on a stronger or weaker version's equivalence page.",
     'T6': 'Directly under a header, a factor kind needs the header to be that kind of factor page.',
     'T7': "Under a factor heading, its own family files on its page; another factor's is a stop.",
-    'T8': 'A fallacy goes where its attack picks: an undercut to the relevance page, an undermine to the row\'s own page.',
+    'T8': 'A fallacy goes where its attack picks: an undercut to the linkage page, an undermine to the row\'s own page.',
     'T9': 'A kind with no section makes a request, not a row.',
     'T10': 'A vote is on the page above it, or on whether the row above bears on its page.',
     'W1': 'Words exactly equal to a page of a kind the line can point at are that page.',
@@ -342,23 +342,29 @@ _SIGNWORDS = [('Agree', 'agree'), ('Pro', 'agree'), ('Pros', 'agree'), ('For', '
               ('Disagree', 'disagree'), ('Con', 'disagree'), ('Cons', 'disagree'), ('Against', 'disagree'),
               ('Reason to disagree', 'disagree')]
 Head = namedtuple('Head', 'name cell kind target sections takes_ref')
-Head.__doc__ = """A factor heading: the row cell its page fills (Relevance: fills bearing under an At stake row, see
+Head.__doc__ = """A factor heading: the row cell its page fills (Linkage: fills bearing under an At stake row, see
 head_cell), the kind of page it opens, the vocab target whose kinds file on that page, the row sections it may sit
 under, and whether it names the other row ('Uniqueness vs [k]')."""
-_HEADS = [Head('Relevance', 'link', 'linkage', 'link', HOLDS_PAGES, False),
+_HEADS = [Head('Linkage', 'link', 'linkage', 'link', HOLDS_PAGES, False),
           Head('Importance', 'imp', 'importance', 'imp', HOLDS_PAGES, False),
           Head('Uniqueness vs', 'uniq', 'uniqueness', 'uniq', HOLDS_PAGES, True),
-          Head('Sameness', 'equiv', 'equivalence', 'equiv', ('similar',), False),
+          Head('Equivalence', 'equiv', 'equivalence', 'equiv', ('similar',), False),
           Head('Driver', 'drives', 'driver', 'drives', ('interest',), False)]
+# A heading is named for the score its page sets, the name every page of the site uses. The words these two were first
+# written in are still read, so a post or a printout written before the names changed reads back to the same rows;
+# the printer writes the name.
+HEAD_ALSO = {'Relevance': 'Linkage', 'Sameness': 'Equivalence'}
 FACTOR_KIND = {h.target: h.kind for h in _HEADS}
 WORDS = ('Belief', 'Page', 'Vote')
 Vote = namedtuple('Vote', 'vote on_row')
+# the vote on a row's linkage is written as the thumbs say it, strong or weak; the two older wordings are still read
 VOTES = {'agree': Vote('agree', False), 'disagree': Vote('disagree', False),
+         'strong linkage': Vote('agree', True), 'weak linkage': Vote('disagree', True),
          'bears on it': Vote('agree', True), 'does not bear on it': Vote('disagree', True)}
 
 
 def head_cell(head, section):
-    """The row cell a heading's page fills: an At stake row's relevance page is its bearing page."""
+    """The row cell a heading's page fills: an At stake row's linkage page is its bearing page."""
     return 'bearing' if head.cell == 'link' and section == 'interest_listing' else head.cell
 
 
@@ -486,13 +492,14 @@ def check_names(names, either=(), terms=()):
     return seen
 
 
-NAMES = check_names([(n, 'signword') for n, _ in _SIGNWORDS] + [(h.name, 'heading') for h in _HEADS]
+NAMES = check_names([(n, 'signword') for n, _ in _SIGNWORDS] + [(h.name, 'heading') for h in _HEADS] + [(a, 'heading') for a in HEAD_ALSO]
                     + [(fl.name, 'field') for fl in _FIELDS] + [(w, 'word') for w in WORDS]
                     + [(rec.name, 'label') for rec in _LABELS],
                     either=[rec.name for rec in _LABELS if rec.detail != 'term'],
                     terms=[rec.name for rec in _LABELS if rec.detail == 'term'])
 SIGNWORDS = {fold(n): side for n, side in _SIGNWORDS}
 HEADS = {fold(h.name): h for h in _HEADS}
+HEADS.update({fold(a): HEADS[fold(n)] for a, n in HEAD_ALSO.items()})
 FIELDS = {fold(fl.name): fl for fl in _FIELDS}
 LABELS = {fold(rec.name): rec for rec in _LABELS}
 LABELS_BY_ID = {}

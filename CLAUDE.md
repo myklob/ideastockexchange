@@ -204,7 +204,10 @@ ends in Total score on every kind of page (an interest in Interest score, the in
 being its Validity score), a work's linkage is Linkage on the belief's page and on the work's own (it had
 been Bears on one and Centrality on the other), the average on a work's page is the Media truth score, the
 Similar Beliefs column is Equivalence, a column of truth scores is headed Truth (never "Its truth"), and the
-thumbs read `Truth:`, `Linkage:`, `Importance:`. `docs/BELIEF_PAGE_RULES.md` lists the names. The line under the
+thumbs read `Truth:`, `Linkage:`, `Importance:`. The Reason Outline's headings follow: `Linkage:` and `Equivalence:`
+are the names it prints, and `Relevance:`, `Sameness:` and the votes `bears on it` / `does not bear on it` are still read
+(`outline_names.HEAD_ALSO`, `VOTES`), because a stored format cannot drop a word people have already written.
+`docs/BELIEF_PAGE_RULES.md` lists the names. The line under the
 reasons shows the factor weights for the page's kind of question. Uniqueness is automatic
 for the Score until a uniqueness page is argued: reasons on one side whose wording reaches
 `similarity.MERGE` share the worth of one, so two count half each and three a third each
