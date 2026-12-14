@@ -79,10 +79,12 @@ class TestSplittingAReason(unittest.TestCase):
         # the reason keeps its key, its page and its side, and reads the core
         self.assertEqual(text('r1'), 'Most residents like shaded streets.')
         self.assertEqual([e.get('claim') or e.get('text') for e in on('a', 'argument', 'agree')][:3], ['r1', 'r2', 'r3'])
-        # the finding sits in the reason's own Evidence Ledger, with the source the sentence was checked against
+        # the finding sits in the reason's own Evidence Ledger with the source the sentence cited, and without the date
+        # a fact-check stamped on the sentence: the finding's own words were never checked, and a row that says it
+        # was is never handed out to be
         found = on('r1', 'evidence', 'agree')
         self.assertEqual([text(e['claim']) for e in found], ['In a 2023 city survey, most residents said they like shaded streets.'])
-        self.assertEqual(IT.parse_extra(found[0]['extra']), {'url': 'https://example.org/survey', 'checked': '2026-11-01'})
+        self.assertEqual(IT.parse_extra(found[0]['extra']), {'url': 'https://example.org/survey'})
         # the "so" half is the one sentence on a linkage page opened for the reason
         link = next(e for e in t.edges if e.get('page') == 'a' and e.get('claim') == 'r1')['link']
         self.assertEqual((by[link]['kind'], by[link]['x'], by[link]['y']), ('linkage', 'r1', 'a'))
@@ -146,6 +148,17 @@ class TestSplittingAReason(unittest.TestCase):
         f, t = self.file([copy.deepcopy(GOOD[2])])
         self.assertEqual(f.count['held'], 1)
         self.assertEqual(t.by_key['r3']['text'], 'Street trees raise home prices.')
+
+    def test_a_reason_whose_page_says_what_it_rests_on_keeps_its_words(self):
+        """A fact-check gives a reason that states only facts its source's strength, for the sentence as it reads. Reworded,
+        the strength could be left on an inference: "A dictionary defines a sandwich as a filling in a split roll, and
+        a hot dog is one" became "A hot dog fits the dictionary's definition" with the dictionary's strength still on it."""
+        t = K.Tables(self.d)
+        t.by_key['r3']['etype'] = 'news'; t.write()
+        self.assertNotIn('r3', [r['id'] for g in B.groups(K.Tables(self.d)) for r in g['rows']], 'a grounded reason was handed out to be reworded')
+        f, t = self.file([copy.deepcopy(GOOD[2])])
+        self.assertEqual(f.count['held'], 1)
+        self.assertEqual((t.by_key['r3']['text'], t.by_key['r3']['etype']), (CHAIN, 'news'))
 
     def test_a_correction_a_fact_check_filed_keeps_the_words_that_were_checked(self):
         t = K.Tables(self.d)

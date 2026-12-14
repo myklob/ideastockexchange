@@ -227,8 +227,11 @@ starting point sits in verification when the page names a source and in logical
 validity otherwise (`score_reference.truth_parts`), so the average weighted by what
 stands behind each part is exactly `(POS + w x p0) / (POS + NEG + w)` and no number
 moved when the parts were introduced. A load-bearing premise now holds logical
-validity down, with a weight of at least k where that lowers the score, and not the total, which is the one thing
-that changed a score: before, the cap put four beliefs below both of their parts.
+validity down, and not the total, which is the one thing
+that changed a score: before, the cap put four beliefs below both of their parts. Under a
+hold the weight of validity comes from `score_reference.held_weight`, which never grows
+with the side the hold would reward, so more support for a reason never lowers its belief
+(test_engines checks this on every input of every belief).
 `PART_WEIGHTING = 'equal'` is the plain midpoint the owner also named; measured on
 6,059 claims it halves the average distance from 0.50, because a part nobody has
 filled in still counts as 0.50, and any rule that shrinks both parts and weights them
@@ -340,6 +343,13 @@ reason beside it, and a poll or figure a finding on its own page. Nothing argued
 not have is held and listed. `atomic/judged.json` records every reason judged with the words it was judged in, so a rerun
 hands out only what is left (1,827 reasons on 358 pages when the first run stopped). A reason one reader kept as it was, which no second reader saw,
 is marked `second_reader: false`, and `batches.py --all` hands every reason out again. A correction a fact-check filed is never handed out: its words were checked as they stand.
+Nor is a reason whose page says what it rests on (an `etype`): a fact-check gives a reason that states only facts its source's
+strength for the sentence as it reads, and reworded, two of them had left a dictionary's and a court's strength on the inference
+drawn from them. A part split off keeps the source its sentence cited and not the date a fact-check stamped on the sentence,
+because its own words were never checked and a row that says it was is not handed out to be. The fact-check splits the same
+sentences another way (`factcheck/split.json`: the fact a confirmed reason rests on, filed as a sourced finding under it), so
+where a reason was reworded to exactly that fact the reason holds the tier itself (`whole` in `split.json`) and no second page
+says the same words, and where a split-off part said what a sourced finding on that page already said, the finding stands alone.
 Splitting barely moves a truth score, because nothing split off is argued yet: the first 259 rewrites moved eight
 beliefs' truth, none by more than 0.004, all through confidence (a reason with more filed on its own page counts a little
 more). A Score moves by what each new reason weighs (32 of 246 beliefs, 0.75 at most). An argument already on a reason's
@@ -464,6 +474,9 @@ Carries, because his "Leaves Out" would claim something nobody checks. "Interest
 from his wiki page "Focusing on Interests, Not Positions". A link says the heading of what it opens, and a list is headed
 by the words every link to it uses (the predictions list is Predictions, the method page Method;
 `test_render.py::test_a_list_is_headed_by_the_words_every_link_to_it_uses`).
+A label says what it holds (the same instruction, read for labels): no slogan or teaser, no count built into a fixed
+name ("in three parts", "The five steps" over six rows), no metaphor the note under it has to decode, no two look-alike
+labels doing different things, and a finding, prediction or work is never labelled an argument or a reason.
 `test_render.py::TestNothingIsSaidTwiceAtTheTopOfAPage` holds the top of every page to it. A printed page ends with the
 site's name and address and no sentence about the site.
 On a topic page each section's caption

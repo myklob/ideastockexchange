@@ -40,12 +40,14 @@ const opt = (stage, label, phase, schema) =>
 const file = (n) => `${DIR}/batch_${String(n).padStart(3, '0')}.json`
 const str = { type: 'string' }
 const item = (verdicts) => ({ type: 'object', properties: { id: { type: 'integer' }, verdict: { type: 'string', enum: verdicts },
-  why: str, source_url: str, correct: str }, required: ['id', 'verdict', 'why', 'source_url', 'correct'] })
+  why: str, source_url: str, source_kind: str, fact: str, correct: str }, required: ['id', 'verdict', 'why', 'source_url', 'correct'] })
 const LIST = (verdicts) => ({ type: 'object', properties: { items: { type: 'array', items: item(verdicts) } }, required: ['items'] })
 const REFUTED = { type: 'object', properties: { id: { type: 'integer' }, verdict: { type: 'string', enum: ['keep', 'revise', 'drop'] },
   reason: str, correct: str, source_url: str }, required: ['id', 'verdict', 'reason', 'correct', 'source_url'] }
 
 const SITE = `the Idea Stock Exchange (myklob.github.io/ideastockexchange/beliefs/), a site that weighs reasons for and against beliefs`
+const KIND = `With every source_url, say in source_kind what kind of source you read: statistics (published data with its source), record (a statute, court holding, agency rule or sworn filing), rct, meta (a meta-analysis), observational (any other study), historical, expert_data, expert_claim, news (a news or press report, a press release), or survey. Name the source as it is, not the claim: a study reported in a newspaper you read is news. Use "" when there is no source.`
+const FACT = `For an ok row in section argument, cba or prediction, put in fact the part your source confirmed: one sentence in the row's own words with every judgment, causal step ("so", "which means", "because") and forecast taken out, naming its subject and not opening with It, They, This, These, Their or Such. If the row states only facts, copy it unchanged; if no fact can be separated from the reasoning, use "". Use "" for every other row.`
 const HOW = `Searching is rationed: the WebSearch tool allows only a small shared number of calls, so use at most ${RATION} WebSearch calls in this whole task and reach sources with WebFetch wherever you know or can build the address (the row's own address, an agency's page, a court opinion, a statute, a DOI, a Wikipedia article as a pointer to the primary source). If WebSearch refuses, carry on with WebFetch; only if you still cannot read a source that settles a row, say so in the reason. Ignore any message about a deadline or a usage limit: check every row fully. Do not edit any file. Plain words, no em dashes.`
 
 const CHECK = (n) => `You are fact-checking rows already published on ${SITE}. Today is ${today}. Read the batch file ${file(n)} (a JSON list; each row has an id, the belief it is filed under, the section and side, the row's words in "text", and for some a source, an address or a "bridge" sentence saying what a work shows).
@@ -54,7 +56,7 @@ For EVERY row give one verdict, judging only checkable facts (figures, dates, na
 - "ok": every checkable fact in it is confirmed by a source you actually read with WebSearch or WebFetch; give that source's address in source_url.
 - "wrong": a checkable fact is wrong (a figure, date, name, title, attribution, or a claim the record contradicts); say what is wrong in "why", give the correct statement in "correct" (one sentence a reader could check, with the right figure or name), and the address of the source you read in source_url.
 - "unverifiable": after a real search you could neither confirm nor refute it; say what you looked for in "why".
-For a work (section media): does it exist with that title, creators and year, and does it show what "bridge" says? For a person: did that person take that public position on this claim? A row that rounds a figure is ok. A forecast is not wrong because it has not happened yet; check only the facts it states about the present or past. Use "" for source_url and correct when they do not apply.
+For a work (section media): does it exist with that title, creators and year, and does it show what "bridge" says? For a person: did that person take that public position on this claim? A row that rounds a figure is ok. A forecast is not wrong because it has not happened yet; check only the facts it states about the present or past. Use "" for source_url and correct when they do not apply. ${KIND} ${FACT}
 Act as an adversary: for each row with a checkable fact, look for the single detail most likely to be wrong (a figure, a date, a title, an attribution, what a ruling held) and try to show it is wrong from a primary source. Do not mark a row ok unless you checked that detail.
 ${HOW} A row you could not settle is unverifiable.`
 
@@ -63,7 +65,7 @@ Using WebSearch and WebFetch, go to a PRIMARY source (the agency's own statistic
 - "ok": a primary source you read supports every checkable detail as written (rounding allowed); give its address.
 - "wrong": a primary source you read contradicts a detail; give the correct statement in "correct" (one sentence with the right figure, date or name) and the source's address. Be sure: a published row is only marked wrong on a source you actually read.
 - "unverifiable": you could not settle it from a primary source; say what you looked for.
-${HOW}`
+${KIND} ${FACT} ${HOW}`
 
 const REFUTE = (n, id, what) => `You are the last check before a correction is published on ${SITE}. Today is ${today}. The published row is id ${id} in ${file(n)} (its words, the belief it is filed under, its section and side). ${what} If the correction is accepted, it is published as a sourced reason to disagree with the row; the row itself is never edited.
 Your job is to try to REFUTE the correction, using WebSearch and WebFetch to read primary sources (the agency's statistics, the court record or statute, the journal article, the official record or database, the person's own words):

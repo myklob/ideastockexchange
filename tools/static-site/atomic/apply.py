@@ -12,14 +12,17 @@ that argued something is filed where that kind of thing is argued; nothing argue
   findings  each becomes a finding in the Evidence Ledger of the reason's own page
   dropped   a detail that claimed nothing: kept in judged.json with why, filed nowhere
 
-A part split off a sentence that was checked against a source keeps that source and the date it was checked. New rows
+A part split off a sentence that cited a source keeps that source, and not the date a fact-check stamped on the
+sentence: the part's own words were never checked, and a row that says it was is not handed out to be. New rows
 are appended, never inserted, because other records name a row by where it sits in edges.csv. A reason that is words
 only has no page to hold a because, a bridge or a finding, so it takes a core and siblings or is left as it is.
 
 A decision is held, and its reason left exactly as it was, when any sentence in it fails the stand-alone rule
 (standalone.py), carries a number the reason and its page did not, or repeats another part; when the reason's words
-have changed since its batch was cut; when it is words only and the decision needs a page; or when it is a correction
-a fact-check filed, whose words were checked against its source as they stand. Held decisions are listed in the report
+have changed since its batch was cut; when it is words only and the decision needs a page; when it is a correction
+a fact-check filed, whose words were checked against its source as they stand; or when its page says what it rests
+on (an evidence type), because that strength was given to the sentence as it reads and a rewrite could leave it on
+an inference the source never stated. Held decisions are listed in the report
 and not recorded.
 
 judged.json records every reason judged, with the words it was judged in. It is read first and written after, so
@@ -42,7 +45,7 @@ import standalone as STANDALONE
 import batches as B
 
 LISTS = ('because', 'siblings', 'findings')
-SOURCE = ('url', 'checked')
+SOURCE = ('url',)
 NUMBER = re.compile(r'\d+(?:[.,]\d+)*')
 
 
@@ -167,6 +170,8 @@ class Filer:
             wrong.append('its page is not a plain claim page, or carries a stand-alone wording typed by hand')
         if B.correction(e):
             wrong.append('it is a correction a fact-check filed, in words that were checked against its source')
+        if k and B.grounded(t.by_key[k]):
+            wrong.append('its page says what it rests on, a strength given to the sentence as it reads')
         if page not in t.by_key and (d['bridge'] or d['siblings']):
             wrong.append('it is listed on a topic page, which takes no linkage page and no reason of its own')
         if wrong: return self.hold(page, rid, '; '.join(wrong))
