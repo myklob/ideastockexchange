@@ -796,6 +796,17 @@ class TheEdits(unittest.TestCase):
         self.assertEqual(refused, [], 'the second round reads the words the first round left')
         self.assertTrue(done['research']['needs'][0]['tie_claim'].endswith('in the 2023 city poll.'))
 
+    def test_the_second_readers_objection_to_a_tie_can_be_reworded_and_never_dropped(self):
+        frm = FOUND['verdicts']['ties'][0]['objection']
+        out, done, refused = self.A.apply_edits(FOUND, [
+            {'path': 'verdicts.ties[0].objection', 'action': 'reword', 'from': frm, 'to': 'A 2023 Denver city poll of 300 bike commuters cannot show a gap of three points.'},
+            {'path': 'verdicts.ties[0].objection', 'action': 'drop', 'from': 'A 2023 Denver city poll of 300 bike commuters cannot show a gap of three points.', 'to': ''},
+            {'path': 'verdicts.ties[0].tie', 'action': 'reword', 'from': 'shown', 'to': 'not shown'}])
+        self.assertEqual(len(done), 1)
+        self.assertTrue(out['verdicts']['ties'][0]['objection'].endswith('three points.'))
+        self.assertEqual(out['verdicts']['ties'][0]['tie'], 'shown', 'only the objection is the second reader\'s sentence')
+        self.assertEqual(len(refused), 2)
+
     def test_a_sentence_the_filing_held_back_goes_to_the_editor_once(self):
         import collect as C
         rep, out = os.path.join(self.dir, 'held.json'), os.path.join(self.dir, 'faults')

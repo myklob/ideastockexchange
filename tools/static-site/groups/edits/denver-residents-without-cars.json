@@ -758,6 +758,18 @@
    "why": "Working from home was listed as a way of getting to work. It is now its own clause, and the figures are unchanged.",
    "check": "The from text matches. All four figures and the year are unchanged (r2 confirmed), and working from home is no longer listed as a way of getting to work.",
    "round": 2
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[5].against[0].point",
+   "action": "reword",
+   "from": "No published table was found that crosses disability with vehicle availability for Denver, and three in four car-free householders are under 65, so age is only a proxy for this need.",
+   "to": "No published table was found that crosses disability with vehicle availability for Denver, and three in four Denver households without a vehicle are headed by someone under 65, so householder age is only a stand-in for which Denver residents without cars need door-to-door paratransit to reach medical appointments.",
+   "why": "\"this need\" pointed at the paratransit need without naming it, so the point was held back from the page. The new wording names the need and the population the age figure measures. It keeps the source's figures and adds no new claim.",
+   "check": "The 'from' matches needs[5].against[0].point exactly. The new wording names the paratransit need in place of 'this need'. Its figure matches the second reader's note on n5.a0: 27,705 of Denver's 37,150 households without a vehicle (74.6%) have a householder under 65, which is about three in four. 'Denver households without a vehicle are headed by someone under 65' is narrower and more exact than 'car-free householders', and every figure and source stays as it was. The edit makes no broader claim, has no pointing words, no first person and no em dashes, and it fixes the fault.",
+   "round": 3
   }
  ],
  "turned_down": [

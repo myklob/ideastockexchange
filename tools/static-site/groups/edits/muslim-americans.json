@@ -731,6 +731,18 @@
    "why": "The headline repeated the finding's 38%, 21% and 6%, and called a group Black that the finding, following Pew's table, calls African American. The figures now appear only in the finding, and the headline uses the source's name for the group, so the group has one name on the row.",
    "check": "The from text matches. The figures now appear only in the finding, the year is kept, and the group has the source's single name (African American, as in Pew's table and the finding), so the row no longer gives one group two names. 'Far more likely' is unchanged from the research.",
    "round": 2
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[5].against[0].point",
+   "action": "reword",
+   "from": "Jews and the non-affiliated (61% each) oppose these deportations at nearly the Muslim rate, so the gap is with Christian groups and may follow party more than religion.",
+   "to": "In the 2025 American Muslim Poll, 61% of Jews and 61% of the non-affiliated opposed deporting students who protested the war in Gaza, close to the 64% of Muslims, so on deporting student protesters Muslims differ mainly from Christian groups.",
+   "why": "\"these deportations\" pointed at a question the sentence never named. The new wording names it (deporting students who protested the war in Gaza) and adds the Muslim 64% from the item's own quoted table row, plus the poll year and name from its source title. The clause \"may follow party more than religion\" is cut because the second reader's note says it is the researcher's own guess and the source does not say it. Cutting it makes the claim narrower, not broader.",
+   "check": "The 'from' text matches research.needs[5].against[0].point exactly. Every figure in the new text is in the confirmed Table A12j note: Jewish 61%, non-affiliated 61%, Muslim 64%, with Catholic 44%, Protestant 37% and white evangelical 15% as the Christian groups. The poll name and year come from the source title. The sentence now says what was asked (deporting students who protested the war in Gaza), so it stands on its own and the fault is fixed. The 'may follow party' clause was cut because the second reader flagged it as the researcher's guess that the source does not state, so cutting it narrows the claim and loses nothing the evidence supports. No em dashes, no first person, plain words.",
+   "round": 3
   }
  ],
  "turned_down": [],

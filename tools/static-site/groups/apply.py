@@ -220,9 +220,12 @@ def apply_edits(found, edits):
         if not steps or steps[0] not in ('research', 'verdicts') or ''.join(f'[{s}]' if isinstance(s, int) else f'.{s}' for s in steps).lstrip('.') != path:
             no('no such place'); continue
         if steps[0] == 'verdicts':
+            # the second reader's own sentences (a corrected item, an objection to a tie) can be reworded; a confirmed
+            # item shows the researcher's words, which are edited in the research
             items = (out.get('verdicts') or {}).get('items') or []
             item = items[steps[2]] if len(steps) == 4 and steps[1] == 'items' and isinstance(steps[2], int) and steps[2] < len(items) else None
-            if action != 'reword' or not item or item.get('verdict') != 'corrected':
+            own = (item or {}).get('verdict') == 'corrected' or (len(steps) == 4 and steps[1] == 'ties' and steps[3] == 'objection')
+            if action != 'reword' or not own:
                 no("a confirmed item shows the researcher's words, and a verdict is never dropped: edit the research"); continue
         at, ok = out, True
         for s in steps[:-1]:

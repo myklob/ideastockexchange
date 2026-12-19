@@ -563,6 +563,18 @@
    "why": "The figures show what share of each age group calls itself Reform, not a division of views inside the group, and 'cohorts' is not a plain word. The figures now sit in Who They Are.",
    "check": "The from text matches the split. The row described the group's age makeup, not a division of views, and used 'cohorts'. Its figures survive in the definition through edit 20. A drop only marks the row, so the verdict ids stay aligned.",
    "round": 2
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[8].against[0].point",
+   "action": "reword",
+   "from": "Orthodox Jews say this more often (86%), and the item measures meaning, not support for any family policy such as child care or leave.",
+   "to": "A larger share of Orthodox Jews (86%) than of Reform Jews (about three-quarters) say they find spending time with family very meaningful, and Pew's question on time with family measures meaning, not support for any family policy such as child care or leave.",
+   "why": "\"this\" and \"the item\" pointed at the need's survey question without naming it, so the objection was held off the page. The new wording names what Orthodox Jews say (from the source's own words in the quote) and which question measures only meaning. The 86% and the source are unchanged, and \"three-quarters\" of Reform Jews comes from the same quote.",
+   "check": "The 'from' text matches research.needs[8].against[0].point exactly. The new wording names both things the old one pointed at: Orthodox Jews against Reform Jews, and Pew's question on time with family. That fixes the held-back fault. Orthodox 86%, 'three-quarters' of Reform Jews and 'very meaningful' are the source's own words in the quote, which the second reader confirmed word for word. The 75% in the confirmed finding n8.e0 supports the Reform figure too. The point that the item measures meaning and not support for any family policy is backed by the second reader's note: the item 'says nothing about family policy'. The comparison is kept as 'a larger share of ... than of ...'. Nothing is broader, no number, date or source changed, nothing was dropped, and the sentence has no first person, no em dash and no pointing word.",
+   "round": 3
   }
  ],
  "turned_down": [

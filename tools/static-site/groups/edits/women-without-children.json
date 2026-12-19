@@ -684,6 +684,66 @@
    "why": "Plain words in place of a note about a refused request.",
    "check": "The from text matches. n4.a2 confirms the Trustees' summary could not be opened (ssa.gov refused the request). The new wording uses the rule's plain phrase and keeps what is missing.",
    "round": 2
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[2].against[0].point",
+   "action": "reword",
+   "from": "Most employed adults 50 and older without children say these things have not happened to them because they have no children.",
+   "to": "Most employed adults 50 and older without children say they have not been given less flexibility at work than parents because they have no children, and most say they have not been expected to take on extra work for that reason.",
+   "why": "\"these things\" named nothing. The sentence now names the two workplace experiences the need is about. Each is a minority answer in Pew's survey (30% less flexibility and 33% extra work among employed adults 50 and older, per the confirmed notes on n2.e0 and s4), so it says \"most\" for each one separately. That matches Pew's \"Majorities say they haven't had these experiences\" and does not claim most people had neither.",
+   "check": "The 'from' text matches needs[2].against[0].point exactly. The new sentence names the two workplace experiences, so 'these things' no longer points at nothing. It is supported by the confirmed n2.a0 (Pew p.21, 'Majorities say they haven't had these experiences', about employed adults 50 and older). The confirmed notes give 30% for less flexibility (n2.e0) and 33% for extra work (s4), so a majority answered no to each one. Stating the two separately avoids claiming that most had neither. No number, name or source changes, and the claim is not broader.",
+   "round": 3
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.stories[4].rejected_by",
+   "action": "reword",
+   "from": "Majorities of employed adults without children, who say these things have not happened to them because they have no children.",
+   "to": "Majorities of employed adults without children, who say they have not been given less flexibility at work than parents because they have no children, and majorities who say they have not been expected to take on extra work for that reason.",
+   "why": "The same \"these things\" wording, in the story's Mostly rejected by line. It now names the two experiences, item by item. The confirmed figures (39% and 35% under 50, 30% and 33% at 50 and older) leave a majority saying no to each one in both age groups.",
+   "check": "The 'from' text matches stories[4].rejected_by exactly. The new line names both experiences, one at a time. The confirmed figures leave a majority saying no to each in both age groups: 39% and 35% under 50 (n2.e1), 30% and 33% at 50 and older (n2.e0 note, s4 note). The population stays as the original gave it. The second 'majorities who say' is a little awkward but reads clearly within the sentence. 'For that reason' points back to 'because they have no children' in the same sentence.",
+   "round": 3
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[2].against[1].point",
+   "action": "reword",
+   "from": "Some report advantages at work: 35% of employed adults 50 and older without children and 45% of the younger group say they had more chances to network outside work hours. Pew does not compare these women with mothers.",
+   "to": "Some employed adults without children report an advantage at work: 35% of employed adults 50 and older without children and 45% of employed adults under 50 who say they are unlikely to have children say they had more chances to network outside work hours because they have no children. Pew does not compare women without children with mothers on networking.",
+   "why": "\"these women\" and \"the younger group\" pointed outside the sentence. The rewrite names the younger group as the confirmed note (n2.a1, Pew p.25) and the need's second finding describe it. It names who the opening \"Some\" refers to and says what Pew does not compare. It keeps 35% and 45%, and it adds \"because they have no children\" from Pew's question for these workplace items.",
+   "check": "The 'from' text matches needs[2].against[1].point exactly. 'The younger group' becomes 'employed adults under 50 who say they are unlikely to have children', the population of Pew p.25 (n2.a1 and n2.e1 notes). 'These women' becomes 'women without children'. The 35% and 45% figures are kept. 'Because they have no children' comes from the question in n2.e1. 'Pew does not compare women without children with mothers on networking' is narrower than the n2.a1 note (Pew asked parents none of the workplace questions), so it is true. The sentence stands on its own.",
+   "round": 3
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "verdicts.ties[9].objection",
+   "action": "reword",
+   "from": "Women without children are not separated out in the Pew figures, which compare adults under 50 who are unlikely to have children with adults 50 and older without children and find women and men under 50 citing these reasons at similar rates, so the 26% against 6% gap reflects age, not anything particular to women without children.",
+   "to": "Women without children are not separated out in Pew's figures comparing adults under 50 who are unlikely to have children with adults 50 and older without children on concerns about the environment, including climate change, as a major reason for not having children, and Pew finds women and men under 50 citing those concerns at similar rates, so the 26% against 6% gap reflects age, not anything particular to women without children.",
+   "why": "\"these reasons\" named nothing. The objection now says which figures it means. The corrected item n9.a0 confirms that women and men 18 to 49 cite environmental concerns at similar rates, and the 26% against 6% is kept. Note: the current filer (apply.py apply_edits) accepts an edit under verdicts only on a corrected item in verdicts.items, so it will refuse this edit until it accepts a tie objection.",
+   "check": "The 'from' text matches verdicts.ties[9].objection exactly, and the edit is right to name the environment, which n9.a0's corrected finding supports ('women and men 18 to 49 ... cite concerns about the environment ... at similar rates'). But the wording broadens the first clause. 'Pew's figures on concerns about the environment, including climate change', followed by a non-restrictive 'which', now covers all of Pew's figures on that reason, including the chart by sex for adults 18 to 49 (n9.a0 note, chart p.11). That chart does separate women, and the same sentence goes on to say Pew compares women and men on these concerns. The original meant only the age comparison behind 26% against 6%. The corrected words below limit the clause to that comparison and keep 26% against 6%, the populations and the finding. Separately, apply.py's apply_edits refuses every edit under verdicts except a reword of a corrected item in verdicts.items, so this path (verdicts.ties[9].objection) will be refused as 'no such place'-style until the filer accepts tie objections.",
+   "round": 3
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.conclusions[4]",
+   "action": "drop",
+   "from": "The Democratic Party better fits my politics than the Republican Party does.",
+   "to": "",
+   "why": "Besides speaking in the first person, the row does not belong under Conclusions Others Do Not Share. Its finding measures single women, a look-alike group, against married women, not women without children against mothers, so nothing supports a third-person wording about women without children. On the closest measures of the group, only 40% of cat-owning women with no children at home identify as Democrats (Ipsos), which is not most. And mothers with children under 18 voted 51% Harris to 47% Trump in NBC News's 2024 exit poll, the same way women without children under 18 voted. The section's test fails on both counts.",
+   "check": "The 'from' text matches conclusions[4].conclusion, and the drop marks the entry without removing it. Besides speaking in the first person, the row does not fit Conclusions Others Do Not Share. Its confirmed evidence (c4) measures single women, a stand-in group, against married women. Where the page can compare with mothers it shows the view shared: NBC 2024 exit poll, mothers 51% Harris to 47% Trump (r0 confirmed), the same reasoning that dropped conclusions[2]. The closest direct measure, Ipsos (sp3 corrected), puts Democratic identification at 40%. A third-person rewording would be a claim about single women, not a conclusion of this group that others reject. The party divide already appears under Divisions Inside the Group. The facts in the editor's reason match the confirmed items.",
+   "round": 3
   }
  ],
  "turned_down": [],
@@ -728,6 +788,11 @@
    "fault_id": 12,
    "reason": "The Common Ground caption ('Needs this group holds at about the rate most people do') is fixed page text written by the site's code, not research wording.",
    "round": 2
+  },
+  {
+   "fault_id": 2,
+   "reason": "The held objection is the second reader's tie objection, stored at verdicts.ties[9].objection, not in the research. A reworded version is given as an edit at that path. But the filer's apply_edits refuses every edit under verdicts except a reword of a corrected item in verdicts.items: a dry run returned \"a confirmed item shows the researcher's words, and a verdict is never dropped: edit the research\". The objection stays held until the filer accepts an edit to a tie objection.",
+   "round": 3
   }
  ]
 }
