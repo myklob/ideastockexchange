@@ -80,7 +80,8 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
    (13:35 UTC) is their tie audit. Run `wf_f72a60b4-7f4` (13:36 UTC, resumed 15:43 after a usage limit) is researching
    the first half of wave B (anti-abortion activists, white evangelical Protestants, religiously unaffiliated adults,
    progressive activists, adults 65 and older); run `wf_592ae61e-637` (15:50 UTC, with `"style": 2`, the researcher
-   rules readers asked for) the second half (parents, independents, rural residents, Democrats, Republicans). A group
+   rules readers asked for) the second half (parents, independents, rural residents, Democrats, Republicans). The first
+   half finished at 16:20 UTC (its five `found/` files are committed) and run `wf_ec80974d-1f6` is its tie audit. A group
    already in `groups.csv` is skipped
    by `apply.py` (only its tie marks, below, are added), so refiling everything is safe.
 2b. [x] Tie audit. Three readers judge whether each need's tie shows the need moves this group more than its
@@ -100,7 +101,8 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
    files the group (an edit whose words are no longer there is refused; a drop marks and never removes; a whole need is
    never dropped). Faults in the layout are fixed in `render_site.py` instead. Run `wf_75d2dd27-cf8` reviewed the five
    groups researched in `wf_1d3da436-f5a` (95 real faults: 87 wording, 8 layout, all 8 layout faults fixed); run
-   `wf_0b15b339-7f5` is writing their edits. Revert the scratch filing before the real one.
+   `wf_0b15b339-7f5` wrote their edits (161 of 162 kept, in `groups/edits/`), and run `wf_eebe4b76-763` is a second
+   review of the pages as filed with them. Revert the scratch filing before the real one.
 3. [x] Tables: `GROUP_SECTIONS`, `GROUP_COLS`, `group_rows()`, `read_groups()`, the skip in `tables_to_specs`, the
    workbook sheet (`write_entry`, including `wb._sheets`), `write_csv`, `sync_content.py` in all three modes,
    `intake.Tables.keys`, `publish.py` (needed nothing: the gated build stages no `groups.csv`, so its site has no
