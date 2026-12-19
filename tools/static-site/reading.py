@@ -549,10 +549,12 @@ GROUP_PARTS = [
      'from a source and shown only with it.'),
     ('group-likely', 'Likely Needs, If Things Change',
      'Needs the group does not press today but would under a named scenario, each with the scenario, the reasoning from '
-     'what it needs now, and the observation that would show it. Scored the same way as the needs above.'),
+     'what it needs now (typed by the researcher and marked so), and the observation that would show it. Scored the same '
+     'way as the needs above.'),
     ('group-common', 'Common Ground',
      'Needs the group holds at about the rate the comparison group does, so they are not what sets it apart. They are where '
-     'a compromise with other groups can start.'),
+     'a compromise with other groups can start. Here Drives is the truth score of the claim that the group and the '
+     'comparison group hold the need about equally.'),
     ('group-conflicts', 'Where Each Need Is at Stake',
      'Each need names the one conflict it is most at stake in. The Conflicts list gathers every group&rsquo;s needs in each '
      'conflict, so the needs that clash and the ones two sides share can be read beside each other.'),

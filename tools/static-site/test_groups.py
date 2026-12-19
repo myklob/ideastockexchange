@@ -293,3 +293,183 @@ class TheLiveTables(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def _ev(finding, url, kind='survey', gr='', cr='', cg=''):
+    return dict(kind=kind, finding=finding, group_reading=gr, comparison_reading=cr, comparison_group=cg, question='',
+                source_title='City poll', publisher='City of Denver', year='2023', url=url, quote='as the source says it')
+
+
+FOUND = {'key': 'riders', 'research': {
+    'name': 'Riders', 'aka': ['bike riders'], 'definition': 'People in Denver who ride a bicycle to work at least weekly.',
+    'size': 'About 9,000 commuters in 2023', 'size_evidence': _ev('About 9,000 Denver workers rode a bicycle to work in 2023.', 'https://data.census.gov/a', 'statistics'),
+    'organised': 'Through advocacy groups.', 'speaks_for': 'Local advocacy groups.', 'record_note': 'One small city poll.', 'comparison': 'Denver adults',
+    'needs': [
+        {'need': 'Denver bike commuters need streets where a driver cannot hit them.', 'rung': 'safety', 'value': 'Safety', 'measured_by': 'Cyclist deaths a year',
+         'conflict': 'Transportation (cars, transit, streets)', 'status': 'current', 'tie_claim': 'A larger share of Denver bike commuters than of other Denver adults rank traffic safety first.',
+         'shared_with_most': False, 'prevalence': '61%',
+         'evidence': [_ev('In a 2023 city poll, 61% of Denver bike commuters ranked traffic safety first, against 30% of other adults.', 'https://denvergov.org/poll', gr='61%', cr='30%', cg='other Denver adults'),
+                      _ev('In a 2023 city poll, 55% of Denver bike commuters called crashes their top worry.', 'https://denvergov.org/poll2'),
+                      _ev('Every Denver bike commuter wears a helmet.', 'https://example.org/made-up')],
+         'against': [{'point': 'The 2023 Denver city poll reached 300 bike commuters, too few to split by neighborhood.', 'source_title': 'City poll', 'url': 'https://denvergov.org/poll', 'quote': '300'}]},
+        {'need': 'Denver bike commuters need secure places to lock a bike.', 'rung': 'safety', 'conflict': 'race, policing and criminal justice', 'status': 'current',
+         'tie_claim': 'Denver bike commuters report theft more often than other Denver adults.', 'evidence': [_ev('Theft is common.', 'https://example.org/gone')], 'against': []},
+        {'need': 'Denver bike commuters need lanes kept clear of snow.', 'rung': 'safety', 'conflict': 'transportation', 'status': 'likely',
+         'scenario': 'If Denver cuts its snow budget, the bike lanes stay buried from December to March.', 'reasoning': 'Denver bike commuters already ride in winter.',
+         'would_confirm': 'Denver bike commuters testify at the snow budget hearing.',
+         'tie_claim': 'If Denver cuts its snow budget, Denver bike commuters would object more than other Denver adults.',
+         'evidence': [_ev('In 2023, 40% of Denver bike commuters said they ride through the winter.', 'https://denvergov.org/poll')], 'against': []},
+        {'need': 'They need a city that listens.', 'rung': 'esteem', 'conflict': 'election rules', 'status': 'current', 'tie_claim': 'They vote.',
+         'evidence': [_ev('In 2023, 80% of Denver bike commuters voted in the city election.', 'https://denvergov.org/poll')], 'against': []},
+        {'need': 'Denver bike commuters need a city budget that holds.', 'rung': 'esteem', 'conflict': 'taxes and the size of government', 'status': 'current',
+         'shared_with_most': True, 'tie_claim': 'Denver bike commuters and other Denver adults rank a balanced city budget about equally.',
+         'evidence': [_ev('In 2023, 50% of Denver bike commuters and 52% of other adults ranked a balanced budget as important.', 'https://denvergov.org/poll')], 'against': []}],
+    'stories': [{'story': 'Many Denver bike commuters hold that the streets were built for cars and nobody else.', 'rejected_by': 'Most drivers',
+                 'evidence': _ev('A Denver bike advocacy group says the streets were built for cars.', 'https://example.org/story', 'platform')},
+                {'story': 'Many Denver bike commuters hold that drivers hate them.', 'evidence': _ev('Drivers hate riders.', 'https://example.org/no')}],
+    'arguments': [{'premise': 'Crash counts outweigh anecdotes about traffic.', 'weighed_less_by': 'Drivers', 'evidence': _ev('The group cites crash counts.', 'https://example.org/premise', 'platform')}],
+    'conclusions': [{'conclusion': 'Protected lanes make streets safer for everyone.', 'stance': 'accepts',
+                     'evidence': _ev('In 2023, 80% of riders and 40% of other adults said lanes make streets safer.', 'https://denvergov.org/poll', gr='80%', cr='40%', cg='other adults')},
+                    {'conclusion': 'Bike lanes slow emergency vehicles.', 'stance': 'rejects', 'evidence': _ev('In 2023, 10% of riders said lanes slow ambulances.', 'https://denvergov.org/poll')}],
+    'record': [{'did': 'Denver bike commuters filled the 2023 council hearing on the Broadway lanes.', 'predicts': [0, 1], 'contradicts': [4],
+                'evidence': _ev('The council minutes list 120 speakers for the Broadway lanes.', 'https://denvergov.org/minutes', 'record')}],
+    'splits': [{'split': 'Commuters and weekend riders want different routes.', 'evidence': _ev('Commuters and weekend riders answered differently.', 'https://denvergov.org/poll')}],
+    'not_found': ['No count of Denver bike commuters by income.']},
+    'verdicts': {'items': [
+        {'id': 'size', 'verdict': 'confirmed', 'note': ''},
+        {'id': 'n0.e0', 'verdict': 'confirmed', 'note': ''},
+        {'id': 'n0.e1', 'verdict': 'corrected', 'note': 'the poll says 52%', 'finding': 'In a 2023 city poll, 52% of Denver bike commuters called crashes their top worry | a bar.',
+         'url': 'https://denvergov.org/poll2', 'quote': '52%'},
+        {'id': 'n0.e2', 'verdict': 'unsupported', 'note': 'not there'},
+        {'id': 'n0.a0', 'verdict': 'confirmed', 'note': ''},
+        {'id': 'n1.e0', 'verdict': 'unreachable', 'note': ''},
+        {'id': 'n2.e0', 'verdict': 'confirmed', 'note': ''},
+        {'id': 'n3.e0', 'verdict': 'confirmed', 'note': ''},
+        {'id': 'n4.e0', 'verdict': 'confirmed', 'note': ''},
+        {'id': 's0', 'verdict': 'confirmed', 'note': ''}, {'id': 's1', 'verdict': 'unsupported', 'note': ''},
+        {'id': 'a0', 'verdict': 'confirmed', 'note': ''}, {'id': 'c0', 'verdict': 'confirmed', 'note': ''}, {'id': 'c1', 'verdict': 'confirmed', 'note': ''},
+        {'id': 'r0', 'verdict': 'confirmed', 'note': ''}, {'id': 'sp0', 'verdict': 'confirmed', 'note': ''}],
+        'ties': [{'need': 0, 'tie': 'shown', 'objection': 'A 2023 Denver city poll of 300 bike commuters cannot show a gap of a few points.', 'objection_url': 'https://denvergov.org/poll'},
+                 {'need': 2, 'tie': 'not_shown', 'objection': 'Riding in winter does not show that Denver bike commuters would object to a snow budget cut.'},
+                 {'need': 4, 'tie': 'shown', 'objection': 'Denver bike commuters and other Denver adults may read the word budget differently.'}]}}
+WAVE = {'key': 'riders', 'name': 'Denver bike commuters', 'aka': 'cyclists, bike people', 'comparison': 'Denver adults'}
+
+
+class TheFiler(unittest.TestCase):
+    """groups/apply.py files only what a second reader confirmed, ties findings to a need only where the tie was
+    shown, holds back sentences that cannot stand alone, and leaves a group already filed as it is."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.dir = tempfile.mkdtemp()
+        cls.content = write(os.path.join(cls.dir, 'content'), with_group=False)
+        for sub in ('found', 'waves'): os.makedirs(os.path.join(cls.dir, sub))
+        json.dump(FOUND, open(os.path.join(cls.dir, 'found', 'riders.json'), 'w'))
+        json.dump({'groups': [WAVE]}, open(os.path.join(cls.dir, 'waves', 'wave_x.json'), 'w'))
+        cls.run_filer()
+        cls.pages, cls.edges = IT.read_csv(cls.content)
+        cls.groups = IT.read_groups(cls.content)
+        cls.by = {p['key']: p for p in cls.pages}
+        cls.key = {p['text']: p['key'] for p in cls.pages}
+
+    @classmethod
+    def run_filer(cls):
+        import subprocess
+        here = os.path.dirname(os.path.abspath(__file__))
+        out = subprocess.run([sys.executable, os.path.join(here, 'groups', 'apply.py'), '--today', '2026-12-19', '--content', cls.content,
+                              '--found', os.path.join(cls.dir, 'found'), '--waves', os.path.join(cls.dir, 'waves')], capture_output=True, text=True)
+        assert out.returncode == 0, out.stderr
+        return out.stdout
+
+    @classmethod
+    def tearDownClass(cls): shutil.rmtree(cls.dir, ignore_errors=True)
+
+    def rows(self, section): return [e for e in self.edges if e.get('page') == 'riders' and e.get('section') == section]
+
+    def test_the_group_row_keeps_the_neutral_name_and_every_other_name(self):
+        g, = self.groups
+        self.assertEqual(g['name'], 'Denver bike commuters')
+        self.assertEqual(g['also'], 'cyclists; bike people; bike riders')
+        self.assertEqual(g['size'], 'About 9,000 commuters in 2023')
+        self.assertEqual(g['size_url'], 'https://data.census.gov/a')
+
+    def test_only_a_need_with_a_confirmed_finding_and_words_that_stand_alone_is_filed(self):
+        needs = self.rows('group_need')
+        names = [self.by[e['claim']]['text'] for e in needs]
+        self.assertEqual(names, ['Denver bike commuters need streets where a driver cannot hit them.',
+                                 'Denver bike commuters need lanes kept clear of snow.',
+                                 'Denver bike commuters need a city budget that holds.'])
+        self.assertTrue(all(self.by[e['claim']]['kind'] == 'interest' for e in needs))
+        self.assertNotIn('They need a city that listens.', self.key)
+        self.assertNotIn('Denver bike commuters need secure places to lock a bike.', self.key)
+
+    def test_a_need_row_carries_its_tie_conflict_and_typed_readings(self):
+        first, likely, shared = self.rows('group_need')
+        x = IT.parse_extra(first['extra'])
+        self.assertEqual(self.by[first['drives']]['text'], 'A larger share of Denver bike commuters than of other Denver adults rank traffic safety first.')
+        self.assertEqual(first['category'], 'Transportation (cars, transit, streets)')
+        self.assertEqual(x['reading'], '61% against 30% (other Denver adults)')
+        self.assertEqual(x['reading_source'], 'City of Denver, City poll (2023)')
+        self.assertEqual(likely['side'], 'likely')
+        self.assertEqual(likely['text'], 'If Denver cuts its snow budget, the bike lanes stay buried from December to March.')
+        self.assertEqual(likely['category'], 'Transportation (cars, transit, streets)')
+        lx = IT.parse_extra(likely['extra'])
+        self.assertEqual(lx['confirm'], 'Denver bike commuters testify at the snow budget hearing.')
+        self.assertEqual(lx['why'], 'Denver bike commuters already ride in winter.')
+        self.assertEqual(IT.parse_extra(shared['extra'])['shared'], 'yes')
+
+    def test_only_confirmed_findings_go_under_a_tie_and_only_where_the_tie_was_shown(self):
+        first, likely, _ = self.rows('group_need')
+        under = [e for e in self.edges if e['page'] == first['drives']]
+        agree = [self.by[e['claim']]['text'] for e in under if e['section'] == 'evidence' and e['side'] == 'agree']
+        self.assertEqual(agree, ['In a 2023 city poll, 61% of Denver bike commuters ranked traffic safety first, against 30% of other adults.',
+                                 'In a 2023 city poll, 52% of Denver bike commuters called crashes their top worry %7C a bar.'.replace('%7C', '|')])
+        for e in under:
+            if e['section'] == 'evidence' and e['side'] == 'agree':
+                self.assertEqual(self.by[e['claim']]['etype'], 'statistics', 'a poll figure the pollster published starts as data')
+                self.assertEqual(IT.parse_extra(e['extra'])['checked'], '2026-12-19')
+        against = [e for e in under if e['section'] == 'evidence' and e['side'] == 'disagree']
+        self.assertEqual(len(against), 1, 'the confirmed reason to doubt the tie is not filed against it')
+        obj, = [e for e in under if e['section'] == 'argument']
+        self.assertEqual((obj['side'], self.by[obj['claim']]['etype']), ('disagree', 'news'), 'an objection with a source starts from its host')
+        self.assertEqual([e['section'] for e in self.edges if e['page'] == likely['drives']], ['argument'],
+                         'findings were filed under a tie the second reader found not shown')
+        self.assertNotIn('Every Denver bike commuter wears a helmet.', self.key)
+
+    def test_the_said_rows_need_a_confirmed_source(self):
+        stories = self.rows('group_story')
+        self.assertEqual([e['text'] for e in stories], ['Many Denver bike commuters hold that the streets were built for cars and nobody else.'])
+        self.assertEqual(IT.parse_extra(stories[0]['extra'])['url'], 'https://example.org/story')
+        self.assertEqual([e['side'] for e in self.rows('group_conclusion')], ['accepts', 'rejects'])
+        self.assertEqual(IT.parse_extra(self.rows('group_conclusion')[0]['extra'])['reading'], '80% against 40% (other adults)')
+        rec, = self.rows('group_record')
+        x = IT.parse_extra(rec['extra'])
+        first, _, shared = self.rows('group_need')
+        self.assertEqual((x['fits'], x['cuts']), (first['claim'], shared['claim']), 'a need that was not filed is named on the record')
+        self.assertEqual([e['text'] for e in self.rows('group_gap')], ['No count of Denver bike commuters by income.'])
+        self.assertEqual(len(self.rows('group_split')), 1)
+
+    def test_every_new_page_stands_alone(self):
+        import standalone as S
+        for p in self.pages:
+            if p['key'] not in ('b', 'r', 'n1', 'n2', 'n3', 'n4', 't1', 'f1', 'f2', 't2', 'o1'):
+                self.assertIsNone(S.why(p['text']), p['text'])
+                self.assertNotIn('\u2014', p['text'])
+
+    def test_the_page_builds_and_reads_the_numbers_from_the_pages(self):
+        import render_site as RS
+        c = RS.Corpus(self.content, 'x')
+        needs = {c.key[n['pid']]: n for n in RS.group_needs(c, 'riders')}
+        first, likely, shared = self.rows('group_need')
+        self.assertGreater(needs[first['claim']]['drives'], 0.55)
+        self.assertAlmostEqual(needs[likely['claim']]['drives'], 0.5, places=9)
+        c.prov = {}  # set by build(), which this does not run
+        h = RS.render_group(c, 'riders', 'x')
+        self.assertIn('Why it would follow (typed): Denver bike commuters already ride in winter.', text(h))
+        common = h[h.index('id="common"'):]
+        self.assertIn(RS.DRIVES_SHARED_TIP[:40], common, 'Drives in Common Ground says the need moves the group more than others')
+
+    def test_filing_again_changes_nothing(self):
+        with open(os.path.join(self.content, 'edges.csv')) as fh: before = fh.read()
+        self.assertIn('already filed', self.run_filer())
+        with open(os.path.join(self.content, 'edges.csv')) as fh: self.assertEqual(fh.read(), before)

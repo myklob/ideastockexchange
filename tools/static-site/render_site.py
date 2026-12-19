@@ -5388,6 +5388,8 @@ GROUP_PARTS = [('who', 'Who They Are'), ('needs', 'What This Group Needs'), ('li
 GROUP_PART = dict(GROUP_PARTS)
 DRIVES_GROUP_TIP = ('How sure the site is that this need moves this group more than it moves other people: the truth '
                     'score of the claim that says so, argued on its own page with the findings beneath it')
+DRIVES_SHARED_TIP = ('How sure the site is that this group holds this need about as much as most people do: the truth '
+                     'score of the claim that says so, argued on its own page')
 VALIDITY_TIP = 'Whether the need should be honored, argued on its own page. Who holds it, and how many, never counts'
 GROUP_TOTAL_TIP = 'Validity x Drives: how much this need weighs for this group. The needs are ranked by it'
 # progressive enhancement: buttons that re-rank a table of needs by any of its three numbers. With scripts off the
@@ -5475,12 +5477,13 @@ def need_cell(H, c, n):
         lines.append(f'Share of the group (typed): {esc(x["prevalence"])} ({esc(x["prevalence_source"])})')
     if (x.get('reading') or '').strip() and (x.get('reading_source') or '').strip():
         lines.append(f'Measured (typed): {esc(x["reading"])} ({esc(x["reading_source"])})')
+    if n['side'] == 'likely' and (x.get('why') or '').strip(): lines.append(f'Why it would follow (typed): {esc(x["why"])}')
     if n['side'] == 'likely' and (x.get('confirm') or '').strip(): lines.append(f'What would show it: {esc(x["confirm"])}')
     if n['tie']: lines.append(f'Tied to this group by: {H.a(n["tie"], strip_period(c.text(n["tie"])))}')
     o += [f'<div class="src">{l}</div>' for l in lines]
     tie_num = H.num(n['drives'], n['tie'], const_label='No page argues the tie yet, so it reads 0.5')
     o.append(figure_line(fact('Validity', H.num(n['validity'], n['pid']), tip=VALIDITY_TIP)
-                         + fact('Drives', tie_num, tip=DRIVES_GROUP_TIP),
+                         + fact('Drives', tie_num, tip=DRIVES_SHARED_TIP if n['shared'] else DRIVES_GROUP_TIP),
                          fact('Interest score', f'<b class="sc">{f2(n["score"])}</b>', tip=GROUP_TOTAL_TIP)))
     return ''.join(o)
 

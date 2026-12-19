@@ -76,7 +76,8 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
    file with `one_list`), the conflicts view, links from `interests.html`, the interest page and the site map; the
    build's link check and `TestNoPageGrowsWithTheSite` must learn the `g/` folder. Guide parts in `reading.py`,
    an entry in `lists.html`, the method page's list of tables.
-5. [ ] `groups/apply.py`: file `found/*.json` into `groups.csv`, `pages.csv` and `edges.csv` (new rows appended at
+5. [x] `groups/apply.py` (written and tested in `test_groups.py::TheFiler`; run it once `found/` holds groups with
+   verdicts): file `found/*.json` into `groups.csv`, `pages.csv` and `edges.csv` (new rows appended at
    the end, because `factcheck/judged.json` names rows by position), every sentence held to `standalone.py`; then
    `python3 sync_content.py --to-workbook` and `--check` (never run it with no flag).
 6. [ ] Bring `templates/stakeholder-profile.html`, `templates/stakeholder-index.html`, `docs/BELIEF_PAGE_RULES.md`,
