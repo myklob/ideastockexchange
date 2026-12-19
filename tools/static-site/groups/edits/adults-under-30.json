@@ -1,0 +1,319 @@
+{
+ "key": "adults-under-30",
+ "edits": [
+  {
+   "fault_ids": [
+    0,
+    17
+   ],
+   "path": "research.needs[12].evidence[1].group_reading",
+   "action": "reword",
+   "from": "34% (millennials)",
+   "to": "34% of millennials (2025 Nationwide and Harris Poll survey; no figure for adults under 30 was reported)",
+   "why": "The Measured line now says the figure is for millennials, a stand-in population, and that no under-30 figure exists (the second reader: the article gives no Gen Z or under-30 figure). It also credits the 2025 Nationwide and Harris Poll survey named in the finding, so the Nationwide/Harris reading mentioned in Who They Are appears on the page.",
+   "check": "The 'from' text matches. The finding names 'a 2025 Nationwide and Harris Poll survey', and the second reader's note on n12.e1 says the article gives no Gen Z or under-30 figure. The Measured line now names its stand-in population and credits the poll, which fixes faults 0 and 17."
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.needs[12].evidence[1].year",
+   "action": "reword",
+   "from": "2025",
+   "to": "2026",
+   "why": "The citation is the Fortune article, dated 7 October 2026 by its address and by the second reader. 2025 is the poll's year, and the finding still gives it.",
+   "check": "The 'from' text matches. The URL and the second reader (n12.e0: 'Fortune, Oct. 7, 2026') date the article 2026, and the research already gives 2026 for the same article on n12.e0. The poll's 2025 date stays in the finding."
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.conclusions[3].evidence.year",
+   "action": "reword",
+   "from": "2025",
+   "to": "2026",
+   "why": "Same Fortune article, dated 2026. The finding keeps the poll's date (December 2025).",
+   "check": "The 'from' text matches. Same Fortune article, dated 2026 by its URL and by the second reader. The finding keeps 'December 2025' for the Cato poll."
+  },
+  {
+   "fault_ids": [
+    17,
+    20
+   ],
+   "path": "research.record_note",
+   "action": "reword",
+   "from": "The record is strong on surveys and thin on comparisons. The Harvard Youth Poll and CIRCLE survey only young people, so many youth readings here have no older comparison; Gallup reports 18 to 34 and generation bands rather than 18 to 29. Pew Research Center pages, AP VoteCast's own tables, Cato, AARP and the Social Security Administration refused access in this task, so the Social Security readings (Cato, Nationwide/Harris, the 2026 Trustees date) come through a Fortune news report. Gallup's depression reading is from 2023.",
+   "to": "The record is strong on surveys and thin on comparisons. The Harvard Youth Poll and CIRCLE survey only young people, so many youth readings here have no older comparison; Gallup reports 18 to 34 and generation bands rather than 18 to 29. The Social Security readings (a Cato Institute poll, a 2025 Nationwide and Harris Poll survey and the 2026 Trustees Report's depletion date) come through a 2026 Fortune news report. Gallup's depression reading is from 2023.",
+   "why": "Removes 'refused access in this task' and the second list of sources that could not be opened, which Looked For and Not Found already gives. It names each Social Security reading plainly and dates the Fortune report 2026, matching the corrected citations.",
+   "check": "The 'from' text matches exactly. It removes 'refused access in this task' and the duplicate list. Pew, AP VoteCast, Cato, AARP and the SSA all remain in not_found[0], [1] and [5], so nothing is lost. Each Social Security reading is named from its finding, and the 2026 date is the article's own."
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[7].evidence[0].group_reading",
+   "action": "reword",
+   "from": "53% Palestinians, 23% Israelis",
+   "to": "53% Palestinians, 23% Israelis (ages 18 to 34)",
+   "why": "The group-side figures are for Gallup's 18 to 34 band, as the finding states. The Measured line now names that population.",
+   "check": "The 'from' text matches. The finding and the second reader (n7.e0) give the figures for ages 18 to 34. This is the fault's own fix."
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.arguments[3]",
+   "action": "drop",
+   "from": "Government violation of individual rights can justify political violence.",
+   "to": "",
+   "why": "Only 28% of adults 18 to 29 accept the argument, 61% say political violence is never acceptable, and there is no older comparison. It is not an argument that carries weight with the group, and no narrower wording fits the section.",
+   "check": "The row says 61% of the group call political violence never acceptable, and no older comparison was read. No narrower wording can make it an argument that carries weight with the group. Under the rules a misplaced row is dropped, and moving it to Divisions would mean writing a new row."
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.arguments[2]",
+   "action": "drop",
+   "from": "A leader is judged by whether one's own household finances got better or worse under that leader.",
+   "to": "",
+   "why": "The row's own note says the argument is common at every age and that no source shows it weighs more with the young. Its evidence measures how finances went, not how leaders are judged. It does not belong in a section of arguments the group weighs more heavily.",
+   "check": "The row's own note says no source shows the argument weighs more with the young, and its evidence measures how finances went, not how leaders are judged. No narrower wording fits the section, so dropping it follows the rule for an argument the group weighs no more than others."
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.arguments[0].premise",
+   "action": "reword",
+   "from": "Corruption in government is a reason to vote against those who hold power.",
+   "to": "Corruption in government is an important factor in deciding how to vote.",
+   "why": "Narrowed to what the poll measured (88% of young voters call corruption important to their midterm vote). Voting against those in power is not shown.",
+   "check": "The 'from' text matches. The new premise is narrower and matches what the poll measured (88% call corruption important to their midterm vote, confirmed a0). It no longer claims they vote against those in power."
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "research.conclusions[5]",
+   "action": "drop",
+   "from": "The United States should expand oil and gas production.",
+   "to": "",
+   "why": "The only figure is for Republicans 18 to 29 against older Republicans, which does not show that most adults under 30 reject the conclusion. No wording of the conclusion can fit 'Most of the group rejects' on that evidence. The climate need keeps the same figure, labelled as Republicans 18 to 29 in its tie and Measured line.",
+   "check": "The only figure is for Republicans 18 to 29 against Republicans 60 and older (c5). That cannot show most of the group rejects the conclusion, even for that subgroup (39% support does not make a majority who reject). No wording fits 'Most of the group rejects', so the drop is right. The climate need keeps the figure."
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.splits[4].split",
+   "action": "reword",
+   "from": "Party divides the group on Israel and on abortion as sharply as it divides older adults.",
+   "to": "Party divides adults under 30 on ending U.S. military aid to Israel.",
+   "why": "Narrowed to what the evidence line shows (65% of young Democrats, 47% of independents, 44% of Republicans). 'On abortion' and 'as sharply as it divides older adults' had no figure behind them in the row.",
+   "check": "The 'from' text matches. The new text is narrowed to what the row's finding shows (65%, 47% and 44%, confirmed sp4). Keeping abortion would need the abortion figure in this row's finding, and n6.a2's against-point is not on the page, so dropping it is the faithful fix."
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.splits[2].split",
+   "action": "reword",
+   "from": "Race divides the group's vote: white voters under 30 chose Trump, while Black, Asian and Hispanic voters under 30 chose Harris.",
+   "to": "Race divides the vote of adults under 30: white voters under 30 chose Trump in 2024, while Black and Hispanic voters under 30 chose Harris.",
+   "why": "Narrowed to the races the finding gives figures for: white, Black and Hispanic. The Asian figure is only in the second reader's note, not in the finding or its quote. The sentence now names the group, and the year comes from the source title.",
+   "check": "The 'from' text matches. The Asian figure is only in the second reader's note, and the rules let a finding take only dates, populations or source words that are already there. Narrowing the split to the races the finding covers is therefore correct. '2024' comes from the source title, and naming the group removes the bare 'the group's'."
+  },
+  {
+   "fault_ids": [
+    12
+   ],
+   "path": "research.aka[1]",
+   "action": "drop",
+   "from": "young voters",
+   "to": "",
+   "why": "'Young voters' names only the members who vote, a smaller population than adults under 30.",
+   "check": "The 'from' text matches. 'Young voters' names only the members who vote, a smaller population, and the rules say to drop such a name."
+  },
+  {
+   "fault_ids": [
+    12
+   ],
+   "path": "research.aka[4]",
+   "action": "drop",
+   "from": "Generation Z adults and the youngest Millennials",
+   "to": "",
+   "why": "A birth-cohort description that does not match the 18 to 29 age band. The page shortened it to 'Generation Z', which includes teenagers under 18. The definition already explains how the cohorts relate to the group.",
+   "check": "The 'from' text matches. It is a birth-cohort description, not a name for the 18 to 29 band, and by 2026 the youngest Millennials are about 30. The page showed it as 'Generation Z', which takes in teenagers. The definition still explains the cohorts, so nothing is lost."
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.record[3].did",
+   "action": "reword",
+   "from": "Named the economy and jobs (40%), abortion (13%) and immigration (11%) as the issues that most decided the 2024 vote.",
+   "to": "Named the economy and jobs (40%), abortion (13%) and immigration (11%) as the most important issue facing the country in 2024.",
+   "why": "The figures answer AP VoteCast's 'most important issue facing the country' item (second reader on r3, n4.a1 and n6.e0), not which issue decided the vote. The 13% is now described the same way everywhere.",
+   "check": "The 'from' text matches. The record's question, the r3 note and the corrected n4.a1 and n6.e0 all give the item as 'most important issue facing the country'. The figures are unchanged."
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[6].tie_claim",
+   "action": "reword",
+   "from": "About the same share of voters under 30 as of older voters named abortion as their top issue in 2024.",
+   "to": "About the same share of voters under 30 as of older voters named abortion as the most important issue facing the country in 2024.",
+   "why": "The tie now uses the same wording as the corrected Measured line and the What They Did row, and it keeps its comparison.",
+   "check": "The 'from' text matches. The tie keeps its 'About the same share of X as of Y' comparison and now uses the item wording from the corrected n6.e0."
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[6].evidence[0].question",
+   "action": "reword",
+   "from": "Most important issue in deciding your 2024 vote",
+   "to": "Most important issue facing the country",
+   "why": "The question typed for the 13% described a different survey item. The corrected verdict says the figure answers 'most important issue facing the country'.",
+   "check": "The 'from' text matches. The corrected n6.e0 says the 13% answers 'most important issue facing the country', so the question field now agrees with it."
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "verdicts.items[22].comparison_reading",
+   "action": "reword",
+   "from": "Slightly lower (figure not given on the page)",
+   "to": "Slightly lower (the source gives no figure)",
+   "why": "'The page' meant the CIRCLE source page but reads as this page. The new wording says the source gives no figure.",
+   "check": "The 'from' text matches. items[22] is n6.e0, a corrected item, so it can be reworded. This is the fault's own fix wording."
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.needs[6].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "Slightly lower (figure not given on the page)",
+   "to": "Slightly lower (the source gives no figure)",
+   "why": "The researcher's copy of the same reading has the same wording, so it is changed to match the corrected one.",
+   "check": "The 'from' text matches. It makes the researcher's copy agree with the corrected reading and adds no claim."
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.not_found[0]",
+   "action": "reword",
+   "from": "Pew Research Center pages (January 2025 issue priorities, views of Israel by age, housing, Social Security, social media use) refused access with HTTP 403, so no Pew figure is used.",
+   "to": "Pew Research Center pages (January 2025 issue priorities, views of Israel by age, housing, Social Security, social media use) could not be opened, so no Pew figure is used.",
+   "why": "Replaces 'refused access with HTTP 403' with plain words.",
+   "check": "The 'from' text matches. 'Refused access with HTTP 403' becomes 'could not be opened', as the rules ask. Nothing else changes."
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.not_found[5]",
+   "action": "reword",
+   "from": "The Cato Institute Social Security poll, AARP's survey of younger adults' confidence in Social Security, and the Social Security Administration's Trustees Report pages refused access; those readings come through a Fortune report.",
+   "to": "The Cato Institute Social Security poll, AARP's survey of younger adults' confidence in Social Security, and the Social Security Administration's Trustees Report pages could not be opened; those readings come through a Fortune report.",
+   "why": "The same research wording in a third place, changed to 'could not be opened'. This is now the one list of the Social Security sources that could not be opened.",
+   "check": "The 'from' text matches. 'Refused access' becomes 'could not be opened', and this is now the only list of those sources."
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.not_found[8]",
+   "action": "reword",
+   "from": "Gallup's reading on younger U.S. women wanting to leave the country was not located within the search ration.",
+   "to": "Gallup's reading on younger U.S. women wanting to leave the country was not located.",
+   "why": "Removes 'within the search ration', which describes the research run, not the source.",
+   "check": "The 'from' text matches. It removes 'within the search ration', which describes the research run."
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "verdicts.items[6].group_reading",
+   "action": "reword",
+   "from": "25% (Table 43, ages 18 to 29, any student loans)",
+   "to": "25% with any student loans (ages 18 to 29)",
+   "why": "Removes the table number inside the source, which means nothing to a general reader. The figure and the corrected 'any student loans' scope are kept.",
+   "check": "The 'from' text matches. items[6] is n1.e0, a corrected item. The 25%, the ages and the corrected 'any student loans' scope are all kept, and the table reference is gone. This is the fault's own fix."
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "verdicts.items[6].comparison_reading",
+   "action": "reword",
+   "from": "16% (all adults)",
+   "to": "16%",
+   "why": "The line printed the comparison group twice ('(all adults) (All U.S. adults)'). The comparison group field already names it.",
+   "check": "The 'from' text matches on the corrected item. The comparison group field already prints 'All U.S. adults', so the repetition goes."
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.needs[0].evidence[0].group_reading",
+   "action": "reword",
+   "from": "24% own, 44% rent (Table 45, ages 18 to 29)",
+   "to": "24% own, 44% rent (ages 18 to 29)",
+   "why": "Removes the table number inside the source from the housing Measured line, as the fault asks.",
+   "check": "The 'from' text matches. n0.e0 is confirmed, so the researcher's reading is the one shown. The table number goes and the figures and ages stay."
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.needs[1].evidence[0].question",
+   "action": "reword",
+   "from": "Has outstanding student loans for own education (Table 43)",
+   "to": "Has outstanding student loans",
+   "why": "The question typed for the same figure also carries the table number. It said 'own education', which the corrected reading (any student loans) does not limit it to. It would print beside the Measured line once each figure shows its question.",
+   "check": "The 'from' text matches. The corrected n1.e0 says Table 43 counts all student loans, not only loans for one's own education, so the wider wording is what the corrected item states. The table number goes, consistent with fault 21."
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.splits[1].evidence.source_title",
+   "action": "reword",
+   "from": "Gallup analysis of liberal identification by age and gender (2024)",
+   "to": "Analysis of liberal identification by age and gender",
+   "why": "The publisher (Gallup) is already printed before the title, and the year belongs in the year field. The citation now names Gallup once and gives one year.",
+   "check": "The 'from' text matches. The publisher is already printed before the title, so 'Gallup' and the stray '(2024)' go and the citation names Gallup once. The article's own title cannot be checked without the web, so keeping the researcher's descriptive words is the safe choice."
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.splits[1].evidence.year",
+   "action": "reword",
+   "from": "2023",
+   "to": "2024",
+   "why": "2024 is the year the research gave for the Gallup analysis. The finding already says the figures are from 2023, so the citation carries only the publication year.",
+   "check": "The 'from' text matches. The research itself dated the Gallup analysis 2024 in its title, so the year field takes the research's own publication year. The finding and the sp1 note keep the 2023 data year."
+  }
+ ],
+ "turned_down": [],
+ "unfixed": [
+  {
+   "fault_id": 12,
+   "reason": "Partly fixed: 'young voters' and the Generation Z name are dropped from the research. 'Young people' stays on the page because it comes from the group's list of other names in the wave file (the owner's word), not from the research, so a research edit cannot reach it. Dropping it from the research's own list would not change the page."
+  },
+  {
+   "fault_id": 14,
+   "reason": "A layout fault: 'Share of the group' and 'Measured' lines print a bare figure without the question it answers. It is being fixed in the site's code, which gives each typed figure its question. The research already holds the population label ('likely voters 18 to 29') and the question for the 94%."
+  },
+  {
+   "fault_id": 15,
+   "reason": "A layout fault: the caption defining Drives sits under the first table and does not fit Common Ground. Captions are site code, not research wording."
+  }
+ ]
+}

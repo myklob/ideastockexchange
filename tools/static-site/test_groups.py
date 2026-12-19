@@ -670,12 +670,15 @@ EDITS = [
     {'path': 'research.stories[0]', 'action': 'drop', 'from': 'Many Denver bike commuters hold that the streets were built for cars and nobody else.', 'to': '',
      'why': 'an advocacy group said it, not the riders'},
     {'path': 'research.aka[0]', 'action': 'drop', 'from': 'bike riders', 'to': '', 'why': 'a wider population'},
+    {'path': 'research.splits[0]', 'action': 'reword', 'from': 'Commuters and weekend riders want different routes.',
+     'to': 'Commuters and weekend riders want different bike routes.', 'why': 'an entry named whole stands for its sentence'},
     {'path': 'research.not_found[0]', 'action': 'drop', 'from': 'No count of Denver bike commuters by income.', 'to': '', 'why': 'said twice'},
     {'path': 'verdicts.items[2].finding', 'action': 'reword', 'from': 'In a 2023 city poll, 52% of Denver bike commuters called crashes their top worry | a bar.',
      'to': 'In a 2023 city poll, 52% of Denver bike commuters called crashes their top worry.', 'why': 'a stray bar'},
     # each of these is refused, and filing goes on without it
     {'path': 'research.needs[1]', 'action': 'drop', 'from': 'Denver bike commuters need secure places to lock a bike.', 'to': '', 'why': 'weak'},
     {'path': 'research.splits[0].split', 'action': 'reword', 'from': 'Commuters and weekend riders want other routes.', 'to': 'Anything.', 'why': 'stale words'},
+    {'path': 'research.record[0]', 'action': 'reword', 'from': 'Something the entry never said.', 'to': 'Anything.', 'why': 'no sentence of the entry'},
     {'path': 'verdicts.items[1].finding', 'action': 'reword', 'from': '', 'to': 'Anything.', 'why': 'a confirmed item'},
     {'path': 'research.needs[40].need', 'action': 'reword', 'from': 'x', 'to': 'y', 'why': 'no such need'},
 ]
@@ -729,13 +732,13 @@ class TheEdits(unittest.TestCase):
         self.assertEqual(g['also'], 'cyclists; bike people', 'a dropped name is left out and no name the reader never saw takes its place')
 
     def test_an_edit_that_does_not_fit_is_refused_and_filing_goes_on(self):
-        self.assertEqual(self.report['edits'], 5)
+        self.assertEqual(self.report['edits'], 6)
         self.assertEqual(sorted(e['refused'] for e in self.report['edits_refused']),
-                         sorted(['a whole need is never dropped', 'the words are no longer there', 'no such place',
+                         sorted(['a whole need is never dropped', 'the words are no longer there', 'no such place', 'only a sentence can be reworded',
                                  "a confirmed item shows the researcher's words, and a verdict is never dropped: edit the research"]))
-        self.assertIn('5 wording edits applied, 4 refused', self.out.stdout)
-        self.assertEqual(len(self.rows('group_split')), 1, 'the split refused an edit is filed in its own words')
-        self.assertEqual(self.rows('group_split')[0]['text'], 'Commuters and weekend riders want different routes.')
+        self.assertIn('6 wording edits applied, 5 refused', self.out.stdout)
+        self.assertEqual([e['text'] for e in self.rows('group_split')], ['Commuters and weekend riders want different bike routes.'],
+                         'the edit naming the whole entry lands on its sentence, and the one written for other words is refused')
 
     def test_the_research_file_is_never_changed(self):
         self.assertEqual(json.load(open(self.found_file)), json.loads(json.dumps(FOUND)))

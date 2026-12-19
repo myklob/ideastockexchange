@@ -1,0 +1,432 @@
+{
+ "key": "denver-residents-without-cars",
+ "edits": [
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[11].evidence[0].group_reading",
+   "action": "reword",
+   "from": "63% under $50,000",
+   "to": "63% of RTD bus riders report household incomes under $50,000",
+   "why": "The figure belongs to RTD bus riders, a stand-in population. The Measured line must say so, or a reader takes it as the group's own income profile.",
+   "check": "The from text matches. The finding and its quote give 63% of bus riders reporting household incomes under $50,000, so the new line names the stand-in population and fixes fault 0. The verb-clause form matches other Measured lines such as '21% commute by public transportation'."
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[11].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "40% under $50,000",
+   "to": "40% of RTD rail riders report household incomes under $50,000",
+   "why": "Matches the group reading, so both sides name who they measure and what.",
+   "check": "The from text matches. The finding gives 40% of rail riders, the wording mirrors edit 0, and no number changes."
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[6].evidence[0].group_reading",
+   "action": "reword",
+   "from": "32 miles per week",
+   "to": "income-qualified rebate recipients: 32 miles per week",
+   "why": "The figure belongs to income-qualified e-bike rebate recipients, not to residents without cars, and the line did not say so.",
+   "check": "The from text matches. The finding and its quote say the 32 miles a week belongs to income-qualified voucher recipients, so the line now names them, as fault 1 asks."
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[9].evidence[1].group_reading",
+   "action": "reword",
+   "from": "over 60% of prior ridership retained",
+   "to": "Colfax corridor bus ridership: over 60% of prior levels retained",
+   "why": "The figure belongs to one corridor's bus ridership, not to the group, and the line did not say so.",
+   "check": "The from text matches. The quote reads 'Colfax corridor bus ridership remained at over 60% of prior ridership levels', so the new wording is supported and names whose figure it is, as fault 1 asks."
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[8].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "RTD rail riders (54% with household incomes under $50,000, against 62% of bus riders)",
+   "to": "RTD rail riders",
+   "why": "A comparison label names only who the comparison is. The income figures do not belong in it.",
+   "check": "The from text matches and the edit applies fault 2's fix. The income figures have nothing to do with the safety need, and the same 54% against 62% split stays in the research's corrected finding n0.a1. Nothing relevant to this row is lost."
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.conclusions[2]",
+   "action": "drop",
+   "from": "Driving alone is the usual way to get to work in Denver.",
+   "to": "",
+   "why": "The Census figures show how car-free workers commute, not what they believe. As worded, the statement about Denver is one the page's own figures support, so the group cannot be said to reject it. Commute shares are already given under the needs and in the record.",
+   "check": "The from text matches. Census commute shares show behaviour, not belief, and no rewording (such as 'Getting to work requires a car') could show that most car-owning workers hold the opposite view. The section requires that, so no narrower wording fits. The commute shares stay in record[2] and under the needs."
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.conclusions[1]",
+   "action": "drop",
+   "from": "RTD is a transit service worth recommending to friends.",
+   "to": "",
+   "why": "A Net Promoter Score is promoters minus detractors, so +13 cannot show that most bus riders accept the statement. The research has no promoter or detractor shares to replace it with. The same scores remain as evidence under the transit-revenue need.",
+   "check": "The from text matches. A Net Promoter Score cannot show what most of either group holds, and the research has no promoter or detractor shares, so no narrower 'most accept' wording is possible. The same scores remain as n10.e1 under the revenue need, which is the alternative fault 5 offered."
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "research.conclusions[3].evidence.comparison_group",
+   "action": "reword",
+   "from": "bus riders in ETC Institute's national benchmark",
+   "to": "ETC Institute's national average, from household surveys in hundreds of cities",
+   "why": "The corrected item says the benchmark comes from household surveys, not bus riders. The label now names it once, the way the source describes it.",
+   "check": "The from text matches. The c3 note quotes the source: 'collected from household surveys that are conducted in hundreds of cities nationwide'. The new label names the benchmark once in the source's own terms and removes the unsupported 'bus riders', fixing fault 6."
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "verdicts.items[58].comparison_reading",
+   "action": "reword",
+   "from": "35% (ETC Institute national average, from household surveys)",
+   "to": "35%",
+   "why": "The comparison label now names the benchmark, so the reading gives the figure alone and no longer carries a second, conflicting label.",
+   "check": "The from text matches verdicts.items[58] (c3). Cutting it to '35%' leaves one label, carried by comparison_group, which is exactly fault 6's fix. The corrected finding still describes the benchmark."
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.record[0]",
+   "action": "drop",
+   "from": "Denver voters passed Initiated Ordinance 307 in November 2022, making the city responsible for building and repairing sidewalks and funding it with a fee on property owners; the citywide vote was about 56% yes.",
+   "to": "",
+   "why": "A citywide vote is not something the group did, and no source breaks the vote out by car ownership. The 56% result stays on the page under the sidewalk story.",
+   "check": "The from text matches. A citywide vote is not an act of the group, and no source breaks it out by car ownership, so no narrower true wording fits What They Did. The 56% and the 55-45 count stay in story[4] and n1.e1."
+  },
+  {
+   "fault_ids": [
+    7,
+    23
+   ],
+   "path": "research.record[1]",
+   "action": "drop",
+   "from": "Voters across the RTD district approved Ballot Issue 7A in November 2024 with 79% support, letting RTD keep revenue that TABOR would otherwise refund.",
+   "to": "",
+   "why": "A district-wide vote is not something the group did, and no source breaks the vote out by car ownership. The 7A result stays as evidence under the RTD funding need.",
+   "check": "The from text matches. The same reasoning applies to a district-wide vote. The 7A result stays as n7.e1 under the funding need, which edit 29 also explains."
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.record[5]",
+   "action": "drop",
+   "from": "Income-qualified Denver residents took 49% of the city's 4,734 e-bike vouchers and 67% of the funding in 2022, though most survey respondents also had a gas vehicle.",
+   "to": "",
+   "why": "The actors are income-qualified voucher recipients, a different population, and the sentence itself notes that most survey respondents had a car. The e-bike need already carries the survey figures.",
+   "check": "The from text matches. The actors are income-qualified voucher recipients, a different population, as fault 8 says. The 49% and 67% figures stay in n6.e0's finding."
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.stories[2]",
+   "action": "drop",
+   "from": "Many hold that people walking die on Denver streets because of vehicle speed and the design of wide arterial roads rather than their own behavior.",
+   "to": "",
+   "why": "The only evidence is the city's Vision Zero plan, which shows the city's view, not a story the group tells. No source in the research shows car-free residents or their advocates telling it.",
+   "check": "The from text matches. The only evidence is the city's Vision Zero plan. Nothing in the research, including the Denver Streets Partnership's mission quote, shows the group telling this story, so no wording that names a holder could be supported."
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.stories[3]",
+   "action": "drop",
+   "from": "Many hold that requiring parking in every new building makes people who do not own cars pay for parking through their rent.",
+   "to": "",
+   "why": "The only evidence is what city planners told the council, which is the city's view, not the group's. The planners' argument stays as evidence under the rental housing need.",
+   "check": "The from text matches. The only evidence is the city planners' staff report, which is the city's view. That argument stays as n3.e2 under the rental housing need."
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.arguments[1]",
+   "action": "drop",
+   "from": "Traffic danger should be judged against each mode's share of trips, which shows people walking carry far more risk than people in cars.",
+   "to": "",
+   "why": "The only evidence is the city's Vision Zero plan. Nothing shows the group weighs this argument more than others do. The trip and death shares stay as evidence under the street safety need.",
+   "check": "The from text matches. The argument rests only on the city's plan, and nothing shows the group weighs it more than others do. The trip and death shares stay in n2.e0."
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.arguments[4]",
+   "action": "drop",
+   "from": "Transportation spending should favor the communities that have borne the costs of a car-based system.",
+   "to": "",
+   "why": "The only evidence is the city's own adoption of mobility justice in its Vision Zero plan. Nothing shows the group weighs this argument more than others do.",
+   "check": "The from text matches. The argument rests only on the city's own adoption of mobility justice, and no source shows the group weighing it more than others do."
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.aka[2]",
+   "action": "drop",
+   "from": "transit-dependent riders in Denver",
+   "to": "",
+   "why": "Transit-dependent riders are a different population. They include riders in households with a car and leave out car-free residents who do not ride transit.",
+   "check": "The from text matches research.aka[2]. It names a different population, and the rules say to drop such a name."
+  },
+  {
+   "fault_ids": [
+    12
+   ],
+   "path": "research.splits[0]",
+   "action": "reword",
+   "from": "Young renters and older residents: about 35% of car-free householders are 15 to 34 and 25% are 65 or older, so priorities split between commuting to jobs and reaching medical care.",
+   "to": "Younger and older householders: about 35% of car-free householders are 15 to 34 and 25% are 65 or older, so priorities split between commuting to jobs and reaching medical care.",
+   "why": "The figures count householders by age whether they rent or own, so the label cannot claim renters.",
+   "check": "The from text matches. The figures count householders by age whatever their tenure, so 'Younger and older householders' says what the row holds. Nothing else changes."
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.stories[0].rejected_by",
+   "action": "reword",
+   "from": "No organised rejection was found in the sources read; three Denver council members voted against ending parking minimums in 2025, one of them on local-control grounds.",
+   "to": "No organised rejection was found in the sources read.",
+   "why": "A vote against ending parking minimums does not reject the story that streets were built around cars. The clause also repeated the rejecters listed under the parking story.",
+   "check": "The from text matches and the edit applies fault 14's fix. A vote against ending parking minimums does not reject the streets story. The council votes stay in n3.a1."
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.stories[4].rejected_by",
+   "action": "reword",
+   "from": "Some lower-income homeowners on fixed incomes, who said they could not afford the fee.",
+   "to": "Some lower-income Denver residents on fixed incomes, who said they could not afford the fee Initiated Ordinance 307 charges property owners to fund sidewalk repair.",
+   "why": "'The fee' pointed at something this row never names. The fee is now named, and 'residents' follows the corrected source reading (Denver7 says residents, not homeowners).",
+   "check": "The from text matches. The corrected n1.a1 and the Denver7 quote ('on fixed incomes and can't afford the extra fees') say 'residents'. n1.e1 confirms the measure is funded by a fee on property owners. The row now names the fee and stands on its own, fixing fault 15."
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.comparison",
+   "action": "reword",
+   "from": "Denver households with at least one vehicle (Census). Where no source splits people by vehicle ownership, the comparison is named in each finding: households across the RTD district (RTD's community survey), RTD rail riders, people in vehicles, or Denver workers who drive alone.",
+   "to": "Denver households with at least one vehicle (Census). Where no source splits people by vehicle ownership, the comparison is named in each finding: households across the RTD district (RTD's community survey), RTD rail riders, people traveling in motor vehicles, standard e-bike rebate recipients, U.S. transit ridership, or ETC Institute's national average from household surveys.",
+   "why": "No finding compares with Denver workers who drive alone. The list now names the comparisons the findings actually use.",
+   "check": "The from text matches. No finding compares with Denver workers who drive alone. The new list names the comparisons the findings actually use: n2.e0, n6.e0, n9.e1 and c3, as well as the RTD district households and rail riders."
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.needs[5].evidence[0].group_reading",
+   "action": "reword",
+   "from": "25% of householders 65 or older",
+   "to": "25% of car-free householders are 65 or older",
+   "why": "The old wording read as 25% of all householders aged 65 or older, which reverses what the figure measures.",
+   "check": "The from text matches. 9,445 of 37,150 car-free households have a householder 65 or older, so the new wording states the figure correctly and removes the reversed reading."
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.needs[5].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "18% of householders 65 or older",
+   "to": "18% of householders with a vehicle are 65 or older",
+   "why": "Same ambiguity on the comparison side. The new wording says what share of which householders are 65 or older.",
+   "check": "The from text matches. 55,035 of 312,635 households with a vehicle gives 18%, and the wording now says what the share is of."
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[10].evidence[1].group_reading",
+   "action": "reword",
+   "from": "+13 (bus riders, 2024)",
+   "to": "RTD bus riders: Net Promoter Score +13",
+   "why": "The line gave a bare signed number with no measure. It now names the score and the stand-in population, and the source gives the year once.",
+   "check": "The from text matches. The quote gives '2024Bus NPS Score: +13', so naming the measure and the population is supported. The year still shows once, in the source line."
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[10].evidence[1].comparison_reading",
+   "action": "reword",
+   "from": "-22 (2024)",
+   "to": "Net Promoter Score -22",
+   "why": "Names what the comparison figure measures and drops the year that was repeated.",
+   "check": "The from text matches. The line now names the measure and drops the repeated year, and the -22 is unchanged."
+  },
+  {
+   "fault_ids": [
+    22,
+    23
+   ],
+   "path": "research.definition",
+   "action": "reword",
+   "from": "Denver residents without cars are the people in the roughly one Denver household in ten that the Census Bureau counts as having no vehicle available. Most of these households rent, and their workers commute by bus, train or on foot far more often than other Denver workers. They are not organised as a membership group; advocacy nonprofits, rider groups and individual riders speak on the issues that touch them. They overlap with RTD riders as a whole, many of whom have cars, and with e-bike riders, most of whom in Denver's 2022 rebate survey said they drove their gas vehicles less, which means they owned one.",
+   "to": "Denver residents without cars are the people in the roughly one Denver household in ten that the Census Bureau counts as having no vehicle available. Most of these households rent, and their workers commute by bus, train or on foot far more often than other Denver workers. They overlap with Regional Transportation District (RTD) riders as a whole, many of whom have cars, and with e-bike riders, most of whom in Denver's 2022 rebate survey said they drove their gas vehicles less, which means they owned one.",
+   "why": "The sentence on how the group is organised was said a third time here, and How they are organised already says it. RTD is now spelled out where it first appears.",
+   "check": "The from text matches. Removing the repeated organisation sentence and spelling out RTD at its first appearance fixes faults 22 and 23. The edit also turns 'RTD riders' into 'RTD bus and rail riders', which no listed fault asks for. Paratransit riders, also covered by RTD's surveys, would drop out of the overlap. The corrected text keeps 'riders' as it was."
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.organised",
+   "action": "reword",
+   "from": "Not organised as a membership group. Their interests are carried by advocacy nonprofits such as the Denver Streets Partnership (which gathered the signatures for the 2022 sidewalk ordinance), rider groups such as Greater Denver Transit, and public comment by riders at RTD board and Denver City Council meetings. Paratransit riders are heard mainly through RTD's own surveys.",
+   "to": "Not organised as a membership group. Their interests are carried by advocacy nonprofits, rider groups and public comment by riders at RTD board and Denver City Council meetings. Paratransit riders are heard mainly through RTD's own surveys.",
+   "why": "The named speakers and their details move to Who speaks for them, so the same list is no longer given twice.",
+   "check": "The from text matches and the edit applies fault 22's fix. The named organisations and their details move to speaks_for (edit 27), so nothing is lost."
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.speaks_for",
+   "action": "reword",
+   "from": "No body speaks for car-free households as such. On the record: the Denver Streets Partnership, whose stated mission is to reduce the city's dependence on cars; Greater Denver Transit, quoted on RTD budget deficits; and individual riders who testify at RTD board meetings.",
+   "to": "No organisation speaks for car-free households as such. On the record: the Denver Streets Partnership, which gathered the signatures for the 2022 sidewalk ordinance and states its mission as reducing the city's dependence on cars; Greater Denver Transit, a rider group quoted on RTD budget deficits; and individual riders who testify at RTD board meetings.",
+   "why": "'No body' read as a typo. The speakers' details that were in How they are organised are kept here, in one place.",
+   "check": "The from text matches. The s0 note confirms the signature drive ('submitted petition signatures'). The mission is the quoted 'reduce our city's unsustainable dependence on cars', and 'rider group' comes from the research's own organised text. 'No organisation' fixes the typo-like 'No body'."
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.stories[1].rejected_by",
+   "action": "reword",
+   "from": "Some taxpayer-minded critics, such as a former RTD board member who opposed 7A, who say transit spending gives poor return.",
+   "to": "Some taxpayer-minded critics who say transit spending gives poor return, such as a former RTD board member who opposed Ballot Issue 7A, the 2024 measure letting RTD keep revenue that would otherwise have been refunded to taxpayers.",
+   "why": "'7A' was used here before anything defined it. The measure is now explained where it first appears on the page.",
+   "check": "The from text matches. The n7.e1 and r1 notes support the gloss: 7A passed in November 2024 and lets RTD keep money 'that would otherwise be returned to taxpayers'. 7A is now explained where it first appears on the page."
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.needs[7].evidence[1].finding",
+   "action": "reword",
+   "from": "In November 2024, 79% of voters approved Ballot Issue 7A, letting RTD keep revenue that TABOR would otherwise have refunded, about $60 million a year.",
+   "to": "In November 2024, 79% of voters approved Ballot Issue 7A, letting RTD keep about $60 million a year in revenue that Colorado's Taxpayer's Bill of Rights (TABOR) would otherwise have refunded to taxpayers.",
+   "why": "TABOR was never explained. The second reader's note confirms the measure exempts RTD from the Taxpayer's Bill of Rights limits.",
+   "check": "The from text matches. The n7.e1 note confirms that the measure 'exempts RTD from the Taxpayer's Bill of Rights limits' and the '$60 million each year that would otherwise be returned to taxpayers'. No number or date changes, and 'Colorado's' only places the RTD measure's law."
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "verdicts.items[46].finding",
+   "action": "reword",
+   "from": "When RTD's board approved its 2026 budget, one rider, Darrin Alvarez, who relies on the W Line to reach medical appointments and pick up prescriptions, told Denver7 that RTD was his lifeline and that without it and the rail he would be totally out.",
+   "to": "When RTD's board approved its 2026 budget, one rider, Darrin Alvarez, who relies on the W Line, an RTD rail line, to reach medical appointments and pick up prescriptions, told Denver7 that RTD was his lifeline and that without it and the rail he would be totally out.",
+   "why": "The W Line was not explained. The rider's own words ('RTD and the rail') support calling it an RTD rail line.",
+   "check": "The from text matches verdicts.items[46] (s1). The rider's quoted words, 'If it wasn't for RTD and the rail', support calling the W Line an RTD rail line. Nothing else changes."
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "verdicts.items[50].finding",
+   "action": "reword",
+   "from": "At the July 2026 meeting where RTD's board voted 9-6 to plan service cuts, one rider who uses RTD's Access-a-Ride to get to work said that without public transportation the rider would have to rely on family and friends for rides to work.",
+   "to": "At the July 2026 meeting where RTD's board voted 9-6 to plan service cuts, one rider who uses Access-a-Ride, one of RTD's paratransit services, to get to work said that without public transportation the rider would have to rely on family and friends for rides to work.",
+   "why": "Access-a-Ride first appears on the page here without explanation. RTD's survey reports Access-a-Ride among its paratransit services.",
+   "check": "The from text matches verdicts.items[50] (a0). n5.e1, from RTD's paratransit customer survey, lists Access-a-Ride among RTD's paratransit services, so the gloss is supported."
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.needs[5].evidence[1].finding",
+   "action": "reword",
+   "from": "In RTD's 2024 survey of paratransit customers, 43% used the services for medical appointments and 43% used Access-a-Ride for most of their trips.",
+   "to": "In RTD's 2024 survey of paratransit customers, 43% used the services for medical appointments and 43% used Access-a-Ride, one of RTD's paratransit services, for most of their trips.",
+   "why": "Explains Access-a-Ride where it first appears in the need's own evidence.",
+   "check": "The from text matches. The finding itself is about RTD's paratransit customers using Access-a-Ride, so the gloss is supported, and the figures are unchanged."
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.needs[11].would_confirm",
+   "action": "reword",
+   "from": "Ridership and LiVE discount enrollment among low-income riders after any fare increase, or rider surveys ranking fare price higher.",
+   "to": "Ridership and enrollment in LiVE, RTD's income-based fare discount, among low-income riders after any fare increase, or rider surveys ranking fare price higher.",
+   "why": "LiVE first appears here without explanation. The research describes it as a fare discount with a dollar income limit.",
+   "check": "The from text matches. n11.a0 confirms that LiVE gives discount fares, and the research notes a dollar income limit for it, which supports 'income-based fare discount'. LiVE is explained where it first appears."
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.not_found[6]",
+   "action": "reword",
+   "from": "DRCOG regional travel survey results for zero-vehicle households.",
+   "to": "Regional travel survey results from the Denver Regional Council of Governments (DRCOG) for zero-vehicle households.",
+   "why": "DRCOG was never spelled out.",
+   "check": "The from text matches. The edit spells out DRCOG correctly and makes no new claim."
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.not_found[7]",
+   "action": "reword",
+   "from": "RTD's Title VI fare equity analysis and the dollar income limit for the LiVE discount.",
+   "to": "RTD's fare equity analysis under Title VI of the Civil Rights Act, and the dollar income limit for the LiVE discount.",
+   "why": "Title VI was not explained for a general reader.",
+   "check": "The from text matches. Title VI of the Civil Rights Act is what the acronym refers to for a transit fare equity analysis, and the rest is unchanged."
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.needs[7].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "households across the RTD district (mail, email and text sample of 770)",
+   "to": "households across the RTD district",
+   "why": "A comparison label names only who the comparison is, with no sample size. The sample moves into the finding.",
+   "check": "The from text matches. The label now names only who the comparison is, with the sample size removed, as fault 24 asks."
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.needs[7].evidence[0].finding",
+   "action": "reword",
+   "from": "In RTD's April 2025 surveys, 84.6% of bus riders agreed RTD provides value to the community, and 86% of households across the district rated RTD valuable to the greater Denver region.",
+   "to": "In RTD's April 2025 surveys, 84.6% of bus riders agreed RTD provides value to the community, and 86% of households across the district, in a mail, email and text survey of 770, rated RTD valuable to the greater Denver region.",
+   "why": "Keeps the sample size, which the second reader confirmed, now that it is out of the comparison label.",
+   "check": "The from text matches. The n7.e0 note confirms the mail, email and text survey of 770, so the sample size is kept in the finding rather than lost."
+  }
+ ],
+ "turned_down": [],
+ "unfixed": [
+  {
+   "fault_id": 17,
+   "reason": "The phrase 'like an age profile offered for a pension need' is not in the group's research or verdicts. It is the reviewers' reason for rejecting the tie, stored in tools/static-site/groups/audit.json (the unfit_why text for the paratransit and fare needs), so no edit to this file can change it. The fix has to be made in that audit record: 'An older age profile among car-free householders does not show that they rely on paratransit for medical trips more than car households do.' and 'Bus riders having lower incomes than rail riders does not show that fares weigh more on car-free residents than on car households.'"
+  }
+ ]
+}

@@ -1,0 +1,321 @@
+{
+ "key": "reform-jews",
+ "edits": [
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[6].tie_claim",
+   "action": "reword",
+   "from": "A smaller share of Reform Jews than of Orthodox Jews rated Donald Trump's handling of immigration as excellent or good.",
+   "to": "A smaller share of Reform Jews than of Orthodox Jews rated Donald Trump's handling of immigration in his first term as excellent or good when Pew asked in 2019-20.",
+   "why": "The tie named no term or date, so in December 2026 it read as a rating of the current administration; the Pew figure is from 2019-20, Trump's first term.",
+   "check": "The from text matches. Pew's survey (finding n6.e1, confirmed) ran in 2019-20, inside Trump's first term, so adding the term and the date is a narrowing the finding states. The tie keeps its comparison, stands on its own, and fixes fault 2."
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.arguments[0].premise",
+   "action": "reword",
+   "from": "An appeal to Jewish ethics of working for justice and equality, rather than to binding Jewish ritual law, carries the most weight with Reform Jews.",
+   "to": "An appeal to the Jewish ethic of working for justice and equality carries more weight with Reform Jews than with Orthodox Jews, and more weight with Reform Jews than an appeal to observing Jewish law.",
+   "why": "'The most weight' ranks the appeal above all others, which the evidence does not show and the Holocaust row (79%) contradicts; the evidence supports only the comparison with Jewish law (64% against 5%) and with Orthodox Jews (43%).",
+   "check": "The from text matches. The new wording drops the unsupported 'most weight' and keeps only the two comparisons the confirmed a0 finding shows: 64% against 43% of Orthodox Jews, and 64% against 5% for observing Jewish law. It is narrower, uses the source's words ('observing Jewish law') and passes the standalone check."
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.conclusions[3]",
+   "action": "drop",
+   "from": "Benjamin Netanyahu should be replaced as Israel's prime minister.",
+   "to": "",
+   "why": "Only 24% of Orthodox Jews (and 21% of Conservative Jews) wanted Netanyahu re-elected, so most of the comparison group does not hold the opposite and the row fails its section's test; no narrower wording fits. The same figure stays on the page as the tie under the Israel annexation need.",
+   "check": "The from text matches the main sentence. Only 24% of Orthodox Jews (and 21% of Conservative Jews) want Netanyahu re-elected, so the row fails the section's test that most of the comparison group does the opposite. Flipping it to 'should be re-elected' fails the same test, so no narrower wording fits. The figure stays on the page as the tie under need 11."
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.conclusions[7].evidence.comparison_reading",
+   "action": "reword",
+   "from": "Orthodox 81% approved; U.S. adults 40% approved",
+   "to": "81% approved",
+   "why": "The Measured line held two comparisons under a label naming only Orthodox Jews; Orthodox Jews are the row's comparison group, and the U.S. adults figure stays in the finding.",
+   "check": "The from text matches. The line now reads '18% approved, 82% disapproved against 81% approved (Orthodox Jews)', so the label names the only comparison in the line. The U.S. adults figure stays in the confirmed finding. With Orthodox Jews (81% approved) as the comparison, the row still fits its section. No number changes."
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "research.stories[4].rejected_by",
+   "action": "reword",
+   "from": "Not documented by a survey; Orthodox Jews rated Trump's first-term immigration handling far more favorably (68% excellent or good, against 17% of Reform Jews).",
+   "to": "No group documented; no survey was found that asked whether Jewish history obliges Jews to protect immigrants.",
+   "why": "The Trump immigration rating says nothing about whether anyone rejects the story, and the Needs table on the same page dismisses that rating as a broad partisan judgment.",
+   "check": "The from text matches. It drops the Trump immigration rating, which says nothing about who rejects the story and which the Needs table dismisses, and it states that no rejecting group is documented. That matches the researcher's own 'Not documented by a survey'. 'Was found' claims only what the research shows, which is that no such survey is on file. This fixes fault 6."
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.stories[1].evidence.finding",
+   "action": "reword",
+   "from": "In the Jewish Electorate Institute's August-September 2026 survey, 64% of Reform Jews were greatly concerned that Israel's actions under Netanyahu increased antisemitism in the U.S., against 33% of Orthodox and 44% of Conservative Jews.",
+   "to": "In the Jewish Electorate Institute's August-September 2026 survey, 64% of Reform Jews were greatly concerned that Israel's actions under Netanyahu increased antisemitism and anti-Israel sentiment in the U.S., against 33% of Orthodox and 44% of Conservative Jews.",
+   "why": "The survey item, as quoted, covers 'Antisemitism & Anti-Israel Sentiment'; the finding named only antisemitism, leaving half the story without evidence on the page.",
+   "check": "The from text matches. The confirmed s1 quote names the item 'Israel's Actions Under Netanyahu Have Increased Antisemitism & Anti-Israel Sentiment In The U.S.', so adding 'and anti-Israel sentiment' uses the source's own words. All numbers are unchanged, and the finding now supports the whole story (fault 8)."
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.arguments[1]",
+   "action": "drop",
+   "from": "An appeal to Jews' history as a persecuted religious minority and as immigrants carries extra weight in Reform arguments on church-state separation and immigration.",
+   "to": "",
+   "why": "The section holds arguments the group weighs more heavily than others do, but the row's own evidence shows Conservative and Reconstructionist leaders making the same appeal in the same lawsuit, and nothing supports the church-state half; no narrower wording fits the section.",
+   "check": "The from text matches the premise. The section holds arguments the group weighs more heavily than others do. The row's only evidence is Jacobs's testimonial in a suit that Conservative and Reconstructionist bodies also joined, and nothing compares how much weight Reform Jews give the appeal with how much others give it. A version narrowed to immigration would still fail the section. The immigration theme survives in need 6 and story 4."
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.arguments[3]",
+   "action": "drop",
+   "from": "An appeal to individual dignity and conscience in medical decisions, framed as a Jewish value and as religious freedom, carries weight in Reform arguments on abortion.",
+   "to": "",
+   "why": "The evidence is one rabbinical statement on religious freedom, with nothing on dignity or conscience, nothing on Reform laypeople, and no comparison showing Reform Jews weigh the appeal more than others; the Orthodox Union's policy says nothing about how much weight it gives the appeal. No narrower wording fits a section of arguments weighed more heavily than others do.",
+   "check": "The from text matches the premise. The second reader's a3 note says the CCAR statement speaks of bodily autonomy, not dignity or conscience. Nothing compares Reform Jews' weighting of the religious-freedom appeal with anyone else's, so even a version narrowed to religious freedom would not fit a section of arguments weighed more heavily than others do. The CCAR point survives as evidence n1.e1 under the abortion need."
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.aka[0]",
+   "action": "drop",
+   "from": "members of Reform Judaism",
+   "to": "",
+   "why": "Names formal members, a narrower population than the group: identifying as Reform needs no synagogue membership.",
+   "check": "The from text matches aka[0]. With 'members of Reform congregations' gone from the wave list, this is the name that would take its place on the page. It invites the same reading of formal membership, a narrower population than people who identify as Reform. Dropping it leaves 'Reform Jewish Americans', which is what fault 11's fix asks for."
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.aka[2]",
+   "action": "drop",
+   "from": "the Reform Movement",
+   "to": "",
+   "why": "Names the movement and its bodies, an organisation, not these people.",
+   "check": "The from text matches aka[2]. 'The Reform Movement' names the movement and its bodies, not the people, so the rule on organisation names applies."
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.needs[0].tie_claim",
+   "action": "reword",
+   "from": "A smaller share of Jewish Americans than of U.S. adults qualify as Christian nationalism adherents or sympathizers on PRRI's scale.",
+   "to": "A smaller share of Jewish Americans than of U.S. adults qualify as Christian nationalists on a Public Religion Research Institute scale whose five questions include whether the U.S. government should declare America a Christian nation.",
+   "why": "'PRRI's scale' was an unexplained acronym pointing at a scale nothing on the page described; the scale's five items and its sample item come from the evidence's own question field, and 'qualify as Christian nationalists' is the source's wording.",
+   "check": "The from text matches. 'Qualify as Christian nationalists' is the source's wording, and the second reader's n0.e0 note defines it as adherents plus sympathizers. The five-item scale and its sample item come from the evidence's question field. Spelling out PRRI as Public Religion Research Institute is a plain-words fix and does not change the name. The tie keeps 'A smaller share of Jewish Americans than of U.S. adults', stands on its own, and fixes fault 13."
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.needs[0].evidence[0].group_reading",
+   "action": "reword",
+   "from": "8% of Jewish Americans are adherents or sympathizers",
+   "to": "8% of Jewish Americans qualify as Christian nationalists",
+   "why": "The Measured line said 'adherents or sympathizers' without saying of what.",
+   "check": "The from text matches. It uses the source's 'qualify as Christian nationalists', so the line now says of what. It renders as '8% of Jewish Americans qualify as Christian nationalists against 30% of U.S. adults'."
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[12].evidence[0].group_reading",
+   "action": "reword",
+   "from": "80% Democratic, 15% Republican",
+   "to": "Reform Jewish voters 80% Democratic, 15% Republican",
+   "why": "The line never said whose 80% it was, and the figure is of Reform Jewish voters, not all Reform Jews.",
+   "check": "The from text matches. The finding and the r0 note say these are Reform voters' House votes, so naming 'Reform Jewish voters' is a population the finding states and the rule asks for. The numbers are unchanged."
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[12].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "29% Democratic, 61% Republican",
+   "to": "Orthodox Jewish voters 29% Democratic, 61% Republican (small sample)",
+   "why": "Names the comparison population beside its own figures and carries the small-sample caveat out of the group name, so no bracket nests.",
+   "check": "The from text matches. The figures are unchanged and the n12.e0 note marks the Orthodox row as a small sample. The line renders as '... against Orthodox Jewish voters 29% Democratic, 61% Republican (small sample)' with no nested brackets."
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[12].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "Orthodox Jewish voters (small sample)",
+   "to": "Orthodox Jewish voters",
+   "why": "A comparison group names only who the comparison is; the sample note moved into the reading, which ends the nested brackets.",
+   "check": "The from text matches. A comparison group names only who the comparison is, and the sample note moves into the reading (edit 14). The rendered line is unchanged apart from losing the nested bracket."
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.needs[5].evidence[0].group_reading",
+   "action": "reword",
+   "from": "84% of Reform Jews say rabbis should",
+   "to": "84% of Reform Jews say rabbis should perform same-sex marriage ceremonies",
+   "why": "'Say rabbis should' never said should what.",
+   "check": "The from text matches. It completes the clause with the survey's own question ('should perform same-sex marriage ceremonies'). 84% is unchanged."
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.needs[5].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "9% of Orthodox Jews say rabbis should; 63% of Conservative Jews",
+   "to": "9% of Orthodox Jews and 63% of Conservative Jews",
+   "why": "The line did not parse ('should against 9% ... say rabbis should') and the Conservative figure had no verb.",
+   "check": "The from text matches. 9% and 63% are unchanged and confirmed (n5.e0 note), and with edit 16 the line parses: '... against 9% of Orthodox Jews and 63% of Conservative Jews'."
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.needs[11].evidence[1].group_reading",
+   "action": "reword",
+   "from": "70% of Reform Jews want him replaced (12% re-elected)",
+   "to": "70% of Reform Jews want Benjamin Netanyahu replaced as Israel's prime minister (12% re-elected)",
+   "why": "'Him' pointed at Netanyahu, whom the line never named.",
+   "check": "The from text matches. It replaces 'him' with Benjamin Netanyahu, named as the tie_claim and the survey question name him. The figures are unchanged."
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.needs[11].evidence[1].comparison_reading",
+   "action": "reword",
+   "from": "26% of Orthodox (24% re-elected); 49% of Conservative Jews",
+   "to": "26% of Orthodox Jews (24% re-elected; small sample) and 49% of Conservative Jews",
+   "why": "'Orthodox' lacked 'Jews', and the small-sample note now sits beside the Orthodox figure it belongs to.",
+   "check": "The from text matches. It adds 'Jews', and puts the small-sample note, which the n11.e1 note confirms, beside the Orthodox figure. 26%, 24% and 49% are unchanged, and the line renders with no nested brackets."
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.needs[11].evidence[1].comparison_group",
+   "action": "reword",
+   "from": "Orthodox Jews (small sample)",
+   "to": "Orthodox Jews",
+   "why": "A comparison group carries no sample note; with the note in the reading, the trailing nested bracket after the Conservative figure goes.",
+   "check": "The from text matches. The comparison group now carries no sample note, as the rule asks. The note sits in the reading (edit 19), so nothing is lost."
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.needs[3].evidence[0].group_reading",
+   "action": "reword",
+   "from": "65% of Reform Jews say yes",
+   "to": "65% of Reform Jews say a way can be found for Israel and an independent Palestinian state to coexist peacefully",
+   "why": "'Say yes' answered a question the line never asked.",
+   "check": "The from text matches. It names the survey's question, in the finding's own words, in place of 'say yes'. 65% is unchanged."
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.needs[3].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "55% of U.S. adults; 29% of Orthodox Jews",
+   "to": "55% of U.S. adults and 29% of Orthodox Jews",
+   "why": "Lets the line read as one sentence once the question is named.",
+   "check": "The from text matches. 55% and 29% are unchanged and confirmed, and the line renders as one sentence: '... against 55% of U.S. adults and 29% of Orthodox Jews'."
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.splits[1].evidence.finding",
+   "action": "reword",
+   "from": "In Pew's 2019-20 survey, 23% of Reform Jews were very and 36% somewhat attached to Israel (58% net), while 41% were not too or not at all attached.",
+   "to": "In Pew's 2019-20 survey, 23% of Reform Jews were very and 36% somewhat attached to Israel (58% in all; the parts are rounded), while 41% were not too or not at all attached.",
+   "why": "'Net' reads as a difference to a general reader, and 23% and 36% add to 59%, not 58%, with nothing saying the gap is rounding.",
+   "check": "The from text matches. The sp1 note gives Pew's net as 58 with parts of 23 and 36, so the one-point gap can only be rounding. 'In all' replaces the jargon 'net', and no number changes."
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.not_found[0]",
+   "action": "reword",
+   "from": "Pew's 2024 and 2025 reports on U.S. Jews and the Israel-Hamas war: pewresearch.org web pages returned 403 to the fetch tool, and search results showed no Reform, Conservative or Orthodox breakdown, so none of their figures are used.",
+   "to": "Pew's 2024 and 2025 reports on U.S. Jews and the Israel-Hamas war: the reports' pages on Pew's website could not be opened, and search results showed no Reform, Conservative or Orthodox breakdown, so none of their figures are used.",
+   "why": "'Returned 403 to the fetch tool' is research-tool jargon on a page for general readers.",
+   "check": "The aim is right: the jargon goes. But the bare 'Pew's pages could not be opened' reads as covering all of Pew's site, and the page cites Pew's 2020 report from that site with 'read the source' throughout. The original said only the web pages for these reports failed. Narrower words keep that scope."
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.not_found[1]",
+   "action": "reword",
+   "from": "AJC's 2025 State of Antisemitism in America report and Survey of American Jewish Opinion: ajc.org returned 403, so no denominational tables from AJC were read.",
+   "to": "AJC's 2025 State of Antisemitism in America report and Survey of American Jewish Opinion: AJC's pages could not be opened, so no figures by branch of Judaism from AJC were read.",
+   "why": "'ajc.org returned 403' is research-tool jargon; 'denominational tables' is put in plain words.",
+   "check": "The from text matches. 'AJC's pages could not be opened' covers exactly what 'ajc.org returned 403' did, and 'figures by branch of Judaism' is a plain rendering of 'denominational tables'. Nothing is broadened."
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.size",
+   "action": "reword",
+   "from": "About 2.1 million U.S. adults in 2019-20 (Pew found 37% of an estimated 5.8 million Jewish adults identify as Reform; the 2.1 million is computed from those two figures). The movement's own count is about 2 million Reform Jews in 825 congregations across North America.",
+   "to": "About 2.1 million U.S. adults in 2019-20 (Pew found 37% of an estimated 5.8 million Jewish adults identify as Reform; the 2.1 million is computed from those two figures).",
+   "why": "How they are organised repeats the movement's count of about 2 million in 825 congregations; it stays there only.",
+   "check": "The from text matches. The movement's count of about 2 million in 825 congregations stays under How they are organised, and the size note says that count was not checked. Ending How many with the computed Pew estimate removes the repetition (fault 23) without dropping any figure from the page."
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[6]",
+   "action": "drop",
+   "from": "The current status or outcome of Mennonite Church USA v. DHS was not checked.",
+   "to": "",
+   "why": "The section lists what was looked for and not found; this line records something never looked for.",
+   "check": "The from text matches. The line records something that was never looked for, under a heading for what was looked for and not found. No rewording would make it fit that section, and fault 24's own fix is to drop it."
+  }
+ ],
+ "turned_down": [
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.aka[3]",
+   "action": "drop",
+   "from": "Reform Jewish community",
+   "to": "",
+   "why": "Would move up onto the page once the other two names go; it names the organised community of congregations, which the page says reaches only part of the group. The proposed fix leaves Reform Jewish Americans alone.",
+   "check": "The drop fixes nothing in fault 11. 'Reform Jewish community' is not on the page, and it would not move up. The filer takes the first three entries of the aka list after a dropped name has been left blank (apply_edits sets a dropped string to empty, and group() slices [:3] before skipping blanks). After edits 8 and 9 the first three are blank, 'Reform Jewish Americans', blank, so the edit's stated reason is wrong. The name also refers to these same people as a body, not to an organisation or a narrower population, and the rules ask to fix only the listed faults."
+  }
+ ],
+ "unfixed": [
+  {
+   "fault_id": 14,
+   "reason": "A display fault: the definition of Drives under the Needs table and the Common Ground caption come from the site's code, not from the group's research, so the wording is being fixed in the renderer."
+  }
+ ]
+}

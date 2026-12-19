@@ -446,10 +446,11 @@ def provenance_line(d, up='../'):
 
 
 def strip_period(t):
-    """A sentence without its closing full stop, which stays only where it ends an abbreviation (U.S., D.C.). An
-    acronym written without stops (IVF, NATO) ends a sentence like any other word."""
+    """A sentence without its closing full stop, which stays only where it ends an abbreviation written with stops
+    (U.S., D.C., Ph.D.). An acronym written without them (IVF, NATO) or a web address (LIGA.net) ends a sentence like
+    any other word."""
     t = (t or '').strip()
-    if t.endswith('.') and not re.search(r'(?:^|[\s(])(?:[A-Za-z]+\.){2,}$', t): return t[:-1]
+    if t.endswith('.') and not re.search(r'(?:^|[\s(])(?:[A-Za-z][a-z]?\.){2,}$', t): return t[:-1]
     return t
 
 # ------------------------------------------------------------------------------------------------ html helpers

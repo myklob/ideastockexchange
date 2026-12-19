@@ -3983,7 +3983,8 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
                     if stop < 0: continue
                     for name in re.findall(r'<a\b[^>]*>(.*?)</a>', h[m.end():stop + 4], re.S):
                         name = htmlmod.unescape(re.sub(r'<[^>]+>', '', name)).strip()
-                        self.assertNotRegex(name, r'(?<![A-Z])\.$', f'{self.c.key[pid]}: "{name}" is named with its own stop before the line\'s')
+                        self.assertFalse(name.endswith('.') and not re.search(r'(?:^|[\s(])(?:[A-Za-z][a-z]?\.){2,}$', name),
+                                         f'{self.c.key[pid]}: "{name}" is named with its own stop before the line\'s')
                         names += 1
         self.assertGreater(names, 0, 'no line naming claims was found, so a doubled stop could not be seen')
 

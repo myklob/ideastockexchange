@@ -233,6 +233,10 @@ def apply_edits(found, edits):
         if not ok or (isinstance(last, int) and not (isinstance(at, list) and last < len(at))) or (isinstance(last, str) and not (isinstance(at, dict) and last in at)):
             no('no such place'); continue
         cur = at[last]
+        if action == 'reword' and isinstance(cur, dict):
+            # an entry named whole stands for its sentence, as a drop's does, when exactly one of its sentences is the words
+            hit = [k for k in MAIN if isinstance(cur.get(k), str) and same_words(cur.get(k), frm)]
+            if len(hit) == 1: at, last, cur = cur, hit[0], cur[hit[0]]
         if action == 'reword':
             if not isinstance(cur, str): no('only a sentence can be reworded'); continue
             if not same_words(cur, frm): no('the words are no longer there'); continue
@@ -409,7 +413,9 @@ class Filer:
         for gtext in gaps: self.row(page=key, section='group_gap', text=gtext)
         rep['rows'] = sum(1 for e in self.edges if e.get('page') == key)
         mine = [e for e in self.edges if e.get('page') == key]
-        rep['first_person'] += sorted({e['section'] for e in mine if speaks((e.get('text') or '') + ' ' + (e.get('extra') or ''))})
+        # a survey's question is the source's own words, shown in quotation marks, so it may say I or our
+        said_by_page = lambda e: ' '.join([e.get('text') or ''] + [v for k, v in IT.parse_extra(e.get('extra')).items() if not k.endswith('_question')])
+        rep['first_person'] += sorted({e['section'] for e in mine if speaks(said_by_page(e))})
 
 
 def mark_filed(tables, key, found, audit):
