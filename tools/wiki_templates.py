@@ -96,9 +96,10 @@ CATALOGUE = [
      'tools/static-site/render_site.py (an interest page); the interests page of the built site',
      ''),
     ('stakeholder-profile.html', 'Stakeholder Profile', 'Page template',
-     'One group of people with a stake: who they are, the three scores every need carries, what the group needs, the alibi and mirror tests, '
-     'the beliefs the group has a stake in. Interests are named for concrete groups of people, never "supporters" or "opponents".',
-     'tools/static-site/render_site.py (the interests page); the Interests sections of a belief page',
+     'One group of people with a stake: who they are, what the group needs now and under named scenarios, common ground, where each need is '
+     'at stake, the stories, arguments and conclusions that set the group apart, what it did, how it divides, what could not be found, and '
+     'how the needs are scored (Validity, Drives, Interest score; the alibi and mirror tests). Groups are named the way a neutral survey names them.',
+     'tools/static-site/render_site.py (render_group, a page per group in g/, from content/groups.csv); the Interests sections of a belief page',
      ''),
     ('belief-equivalence-scorecard-template.html', 'Belief Equivalence Scorecard', 'Special analysis',
      'Two wordings of what may be one claim: the equivalence arguments, the check table, hidden assumptions and bias risks, definitions. '

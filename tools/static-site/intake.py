@@ -217,7 +217,7 @@ def today(): return datetime.date.today().isoformat()
 
 # ------------------------------------------------------------------------------------------- the tables
 class Tables:
-    """The three tables from a content folder, with what appending a row needs to know: which keys are taken,
+    """The tables from a content folder, with what appending a row needs to know: which keys are taken,
     which belief a page sits under, and the topic that belief is filed under."""
 
     def __init__(self, content, rows=None):
@@ -226,7 +226,9 @@ class Tables:
         self.content = content
         self.pages, self.edges, self.topics = rows if rows is not None else (*IT.read_csv(content), IT.read_topics(content))
         self.by_key = {p['key']: p for p in self.pages}
-        self.keys = set(self.by_key) | {t['key'] for t in self.topics}
+        # a group's key is taken too: a page and a group with one key would make a row's `page` ambiguous
+        self.groups = IT.read_groups(content) if content and os.path.exists(content) else []
+        self.keys = set(self.by_key) | {t['key'] for t in self.topics} | {g['key'] for g in self.groups}
 
     def has(self, key): return key in self.by_key
 

@@ -1,0 +1,1174 @@
+{
+ "key": "latter-day-saints",
+ "research": {
+  "name": "Latter-day Saints",
+  "aka": [
+   "Mormons",
+   "members of The Church of Jesus Christ of Latter-day Saints",
+   "LDS"
+  ],
+  "definition": "Latter-day Saints are members of The Church of Jesus Christ of Latter-day Saints, a single church led from Salt Lake City, Utah, that meets in local congregations called wards and branches. Pew classifies as Latter-day Saints adults who choose the option \"Mormon (Church of Jesus Christ of Latter-day Saints or LDS).\" The group is distinct from smaller churches with historic ties to Joseph Smith, such as the Community of Christ, and from fundamentalist groups. The church stopped using the name Mormon in 2018 and asks others not to use it.",
+  "size": "About 6.9 million church members in the United States at the end of 2025 by the church's own count; by self-identification, between 1% and 2% of U.S. adults (Pew, 2023-24).",
+  "size_evidence": {
+   "kind": "statistics",
+   "finding": "The church counted 6,929,770 members and 14,641 congregations (12,821 wards and 1,820 branches) in the United States, figures last updated December 31, 2025.",
+   "source_title": "Facts and Statistics: United States",
+   "publisher": "The Church of Jesus Christ of Latter-day Saints",
+   "year": "2025",
+   "url": "https://www.churchofjesuschrist.org/learn/facts-statistics/united-states-of-america?lang=eng",
+   "quote": "6,929,770",
+   "group_reading": "6,929,770 members"
+  },
+  "organised": "One hierarchical church. At the end of 2025 it had 14,641 U.S. congregations (12,821 wards and 1,820 branches). Pew reports that most adult members hold a role in their congregation, called a calling, and are assigned specific people or families to serve and support. The church runs its own welfare and self-reliance system, which includes 121 bishops' storehouses, and says it spent US$1.58 billion caring for people in need in 2025. Members are concentrated geographically: about half live in the eight Mountain states and 31% in Utah.",
+  "speaks_for": "The church states its positions through official statements in its newsroom, including on marriage, abortion, immigration, gambling and religious freedom. It says it does not \"Endorse, promote or oppose political parties and their platforms or candidates for political office.\" No separate membership organisation speaks for Latter-day Saints in politics, and church statements are the institution's positions, not a poll of members.",
+  "record_note": "The survey record is good for a group this small. Pew's 2023-24 Religious Landscape Study interviewed 565 Latter-day Saints (margin of error 6.2 points), and Pew's 2026 report analyzes them in depth. PRRI's 2022 and 2023 American Values Atlas surveys also report the group separately. The weak spots: PRRI's 2024 immigration figures rest on 97 Latter-day Saint cases. Vote shares come from news reports of exit polls and of one analyst's work, not from AP VoteCast or Cooperative Election Study tables read directly. The gambling and deportation polls cover only Utah. Church statements give the institution's stance, and on immigration and same-sex marriage members' answers differ from it. Pew did not ask about LGBTQ nondiscrimination laws or religious exemptions, so those positions rest on PRRI and church statements.",
+  "comparison": "U.S. adults in the same survey wherever it reports Latter-day Saints separately (Pew's 2023-24 Religious Landscape Study, PRRI's American Values Atlas and American Values Survey). Where a source gives only another benchmark, the comparison is to other religious groups, to all Republicans, to all 2018 midterm voters or to all Utah voters, and each finding says which.",
+  "needs": [
+   {
+    "need": "Latter-day Saints need the freedom to run their congregations, schools and charities by the teachings of their faith, including on marriage and sexuality.",
+    "rung": "safety",
+    "value": "religious freedom",
+    "measured_by": "Whether state and federal civil rights laws carry exemptions for religious organizations, and whether church schools and charities face legal penalties for teachings on marriage and sexuality.",
+    "conflict": "religion in public life and religious liberty",
+    "status": "current",
+    "tie_claim": "A smaller share of Latter-day Saints than of U.S. adults oppose religiously based refusals to serve gay and lesbian people.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2023 American Values Atlas, 41% of Latter-day Saints opposed religiously based refusals to serve gay and lesbian people, a minority of the group, against 60% of U.S. adults who opposed such refusals.",
+      "source_title": "Views on LGBTQ Rights in All 50 States",
+      "publisher": "PRRI",
+      "year": "2023",
+      "url": "https://www.prri.org/research/views-on-lgbtq-rights-in-all-50-states/",
+      "quote": "Among adherents of three religious traditions, white evangelical Protestants (30%), Latter-day Saints (41%), and Jehovah's Witnesses (45%), a minority opposes while the majority stands in support.",
+      "question": "Opposition to religiously based service refusals to gay and lesbian people",
+      "group_reading": "41% oppose",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "60% oppose"
+     },
+     {
+      "kind": "platform",
+      "finding": "In May 2019 the church said it backs a 'fairness for all' approach and objected that the federal Equality Act provides no protections for religious freedom.",
+      "source_title": "Church expresses support for 'fairness for all' approach",
+      "publisher": "The Church of Jesus Christ of Latter-day Saints Newsroom",
+      "year": "2019",
+      "url": "https://newsroom.churchofjesuschrist.org/article/church-expresses-support-fairness-for-all-approach",
+      "quote": "provides no protections for religious freedom"
+     },
+     {
+      "kind": "platform",
+      "finding": "In November 2022 the church backed the Respect for Marriage Act on the ground that it included religious freedom protections.",
+      "source_title": "Statement on the United States Congress Respect for Marriage Act",
+      "publisher": "The Church of Jesus Christ of Latter-day Saints Newsroom",
+      "year": "2022",
+      "url": "https://newsroom.churchofjesuschrist.org/article/respect-for-marriage-act-statement",
+      "quote": "We are grateful for the continuing efforts of those who work to ensure the Respect for Marriage Act includes appropriate religious freedom protections while respecting the law and preserving the rights of our LGBTQ brothers and sisters."
+     }
+    ],
+    "against": [
+     {
+      "point": "PRRI reports that a majority of every major religious group except Jehovah's Witnesses, Latter-day Saints included, supports LGBTQ nondiscrimination protections. The church also backed Utah's 2015 law barring job and housing discrimination. The need is therefore for exemptions, not for a general freedom to refuse service.",
+      "quote": "The majority of most religious groups support nondiscrimination protections, the only exception being Jehovah's Witnesses (40% in favor).",
+      "source_title": "Views on LGBTQ Rights in All 50 States",
+      "url": "https://www.prri.org/research/views-on-lgbtq-rights-in-all-50-states/"
+     },
+     {
+      "point": "The 41% figure rests on a single PRRI question, and the page does not give the Latter-day Saint sample size."
+     }
+    ]
+   },
+   {
+    "need": "Latter-day Saints need the law to leave their church free to teach and practice marriage as the union of a man and a woman.",
+    "rung": "self-actualization",
+    "value": "religious conscience",
+    "measured_by": "Whether church teaching and temple marriage practice on marriage between a man and a woman carry any legal or tax penalty.",
+    "conflict": "LGBTQ rights and gender",
+    "status": "current",
+    "tie_claim": "A smaller share of Latter-day Saints than of U.S. adults favor allowing same-sex couples to marry legally.",
+    "shared_with_most": false,
+    "prevalence": "56%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2023-24 Religious Landscape Study, 41% of Latter-day Saints favored allowing gay and lesbian couples to marry legally and 56% opposed it, against 67% of U.S. adults in favor.",
+      "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+      "publisher": "Pew Research Center",
+      "year": "2023-24",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+      "quote": "At the same time, the survey shows that most evangelical Protestants (62%) continue to oppose same-sex marriage, as do 56% of Latter-day Saints.",
+      "question": "Favor or oppose allowing gay and lesbian couples to marry legally",
+      "group_reading": "41% favor, 56% oppose",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "67% favor"
+     },
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2023 American Values Atlas, 47% of Latter-day Saints favored allowing gay and lesbian couples to marry, against 67% of U.S. adults.",
+      "source_title": "Views on LGBTQ Rights in All 50 States",
+      "publisher": "PRRI",
+      "year": "2023",
+      "url": "https://www.prri.org/research/views-on-lgbtq-rights-in-all-50-states/",
+      "quote": "Hispanic protestants (44%), 40% of Muslims, and 47% of Latter-day Saints favor allowing gay and lesbian couples to marry.",
+      "group_reading": "47% favor",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "67% favor"
+     },
+     {
+      "kind": "platform",
+      "finding": "When it backed the Respect for Marriage Act in 2022, the church restated that its doctrine holds marriage to be between a man and a woman.",
+      "source_title": "Statement on the United States Congress Respect for Marriage Act",
+      "publisher": "The Church of Jesus Christ of Latter-day Saints Newsroom",
+      "year": "2022",
+      "url": "https://newsroom.churchofjesuschrist.org/article/respect-for-marriage-act-statement",
+      "quote": "The doctrine of The Church of Jesus Christ of Latter-day Saints related to marriage between a man and a woman is well known"
+     }
+    ],
+    "against": [
+     {
+      "point": "Latter-day Saint opinion is shifting. The share saying homosexuality should be accepted by society rose from 24% in 2007 to 46% in 2023-24. PRRI measured support for same-sex marriage at 27% in 2014 and 47% in 2023. The church itself backed the 2022 law that wrote recognition of same-sex marriages into federal statute.",
+      "quote": "Yet the share of Latter-day Saints who say homosexuality should be socially accepted has nearly doubled since 2007, when it was 24%.",
+      "source_title": "Tradition and Change Among Latter-day Saints in the U.S.",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/09/PR_26.09.22_lds_report.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Latter-day Saints need abortion law to protect unborn life while leaving room for exceptions for rape, incest and grave threats to the mother's life or health.",
+    "rung": "safety",
+    "value": "sanctity of life",
+    "measured_by": "Whether state abortion laws limit elective abortion while allowing exceptions for rape, incest, serious danger to the mother and fatal fetal defects.",
+    "conflict": "abortion and reproductive rights",
+    "status": "current",
+    "tie_claim": "A larger share of Latter-day Saints than of U.S. adults say abortion should be illegal in all or most cases.",
+    "shared_with_most": false,
+    "prevalence": "69%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2023-24 Religious Landscape Study, 69% of Latter-day Saints said abortion should be illegal in all or most cases, against 35% of U.S. adults.",
+      "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+      "publisher": "Pew Research Center",
+      "year": "2023-24",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+      "quote": "In the new survey, roughly two-thirds of Latter-day Saints (69%) and evangelical Protestants (65%) say abortion should be illegal in most or all cases.",
+      "question": "Abortion should be legal or illegal in all or most cases",
+      "group_reading": "69% illegal, 31% legal",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "35% illegal, 64% legal"
+     },
+     {
+      "kind": "platform",
+      "finding": "The church opposes elective abortion for personal or social convenience. It allows possible exceptions for its members in cases of rape or incest, when the mother's life or health is in serious jeopardy, and when the fetus cannot survive beyond birth.",
+      "source_title": "Abortion (official statement)",
+      "publisher": "The Church of Jesus Christ of Latter-day Saints Newsroom",
+      "year": "2024",
+      "url": "https://newsroom.churchofjesuschrist.org/official-statement/abortion",
+      "quote": "The Church of Jesus Christ of Latter-day Saints believes in the sanctity of human life. Therefore, the Church opposes elective abortion for personal or social convenience,"
+     },
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2022 American Values Atlas, 32% of Latter-day Saints said abortion should be legal in most or all cases, against 64% of U.S. adults.",
+      "source_title": "Abortion Attitudes in a Post-Roe World: Findings From the 50-State 2022 American Values Atlas",
+      "publisher": "PRRI",
+      "year": "2022",
+      "url": "https://www.prri.org/research/abortion-attitudes-in-a-post-roe-world-findings-from-the-50-state-2022-american-values-atlas/",
+      "quote": "White evangelical Protestants (27%), Jehovah's Witnesses (27%) Latter-day Saints (32%), and Hispanic Protestants (44%) are the only major religious groups in which less than half of adherents say that abortion should be legal in most or all cases.",
+      "group_reading": "32% legal",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "64% legal"
+     }
+    ],
+    "against": [
+     {
+      "point": "Latter-day Saints are split by region. Outside the Mountain states, 41% of Latter-day Saints say abortion should be legal in all or most cases, against 22% inside them.",
+      "quote": "Views about abortion among Latter-day Saints",
+      "source_title": "Tradition and Change Among Latter-day Saints in the U.S. (appendix table)",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/09/PR_26.09.22_lds_report.pdf"
+     },
+     {
+      "point": "The survey question does not separate people who want the church's exceptions from people who want none, so the 69% cannot show how many members share the church's stated exceptions."
+     }
+    ]
+   },
+   {
+    "need": "Latter-day Saints need the United States to stay open to people from all over the world.",
+    "rung": "belonging",
+    "value": "neighborliness",
+    "measured_by": "The share who say America's openness to people from around the world is essential to national identity, and the share who see a growing immigrant population as a change for the better.",
+    "conflict": "immigration",
+    "status": "current",
+    "tie_claim": "A larger share of Latter-day Saints than of U.S. adults say America's openness to people from all over the world is essential to who we are as a nation.",
+    "shared_with_most": true,
+    "prevalence": "69%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2023-24 Religious Landscape Study, 69% of Latter-day Saints said America's openness to people from all over the world is essential to who we are as a nation, the same as U.S. adults (69%).",
+      "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+      "publisher": "Pew Research Center",
+      "year": "2023-24",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+      "quote": "Likewise, upward of half of people in every religious group in this analysis view America's openness as essential to the country's national identity.",
+      "question": "America's openness to people from all over the world is essential to who we are as a nation, or too much openness risks losing our identity",
+      "group_reading": "69%",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "69%"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same study, 38% of Latter-day Saints called a growing population of immigrants a change for the better and 38% a change for the worse, against 35% and 38% of U.S. adults.",
+      "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+      "publisher": "Pew Research Center",
+      "year": "2023-24",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+      "quote": "U.S. adults as a whole are split on whether a growing population of immigrants has been good for the country (35%), bad for the country (38%), or not made much difference (26%).",
+      "group_reading": "38% better, 38% worse",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "35% better, 38% worse"
+     },
+     {
+      "kind": "platform",
+      "finding": "The church's stated principles on immigration begin with loving one's neighbor, which it says includes all of God's children.",
+      "source_title": "Immigration (official statement)",
+      "publisher": "The Church of Jesus Christ of Latter-day Saints Newsroom",
+      "year": "2018",
+      "url": "https://newsroom.churchofjesuschrist.org/official-statement/immigration",
+      "quote": "We follow Jesus Christ by loving our neighbors."
+     }
+    ],
+    "against": [
+     {
+      "point": "On concrete policy, Latter-day Saints are less open than U.S. adults: in PRRI's 2024 American Values Survey, 41% supported a pathway to citizenship, against 56% of Americans. That figure rests on 97 Latter-day Saint cases.",
+      "quote": "Latter-day Saints (41%) and white evangelical Protestants (40%) stand out as the only religious groups in which a majority opposes a pathway to citizenship, and their support has declined significantly since 2013, from 63% and 56%, respectively.",
+      "source_title": "Understanding the Drivers of Americans' Views on Immigration Policy",
+      "url": "https://prri.org/spotlight/understanding-the-drivers-of-americans-views-on-immigration-policy/"
+     }
+    ]
+   },
+   {
+    "need": "Latter-day Saints need the nation's immigration laws enforced and its borders secured.",
+    "rung": "safety",
+    "value": "rule of law",
+    "measured_by": "Support for border barriers and for deportation of immigrants living in the country illegally, compared with U.S. adults.",
+    "conflict": "immigration",
+    "status": "current",
+    "tie_claim": "A larger share of Latter-day Saints than of U.S. adults favor building a wall along the U.S. border with Mexico.",
+    "shared_with_most": false,
+    "prevalence": "71%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2024 American Values Survey, 71% of Latter-day Saints supported building a wall on the southern border, against 51% of Americans.",
+      "source_title": "Understanding the Drivers of Americans' Views on Immigration Policy",
+      "publisher": "PRRI",
+      "year": "2024",
+      "url": "https://prri.org/spotlight/understanding-the-drivers-of-americans-views-on-immigration-policy/",
+      "quote": "White evangelical Protestants show the highest support for building a wall on the Southern border (82%), followed by Latter-day Saints (71%) and white Catholics (68%).",
+      "question": "Favor or oppose building a wall along the U.S. border with Mexico",
+      "group_reading": "71% favor",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "51% favor"
+     },
+     {
+      "kind": "platform",
+      "finding": "The church's immigration principles say every nation has the right to enforce its laws and secure its borders.",
+      "source_title": "Immigration (official statement)",
+      "publisher": "The Church of Jesus Christ of Latter-day Saints Newsroom",
+      "year": "2018",
+      "url": "https://newsroom.churchofjesuschrist.org/official-statement/immigration",
+      "quote": "every nation has the right to enforce its laws and secure its borders"
+     },
+     {
+      "kind": "news",
+      "finding": "In an October 2026 Deseret News/Hinckley Institute poll by Morning Consult, Latter-day Saint Utahns were 15 points more supportive than the national average of deporting immigrants who entered illegally but committed no crimes; 48% of U.S. adults supported such deportations.",
+      "source_title": "A new poll shows Utah mirrors the nation on attitudes toward deportation",
+      "publisher": "Deseret News",
+      "year": "2026",
+      "url": "https://www.deseret.com/utah/2026/11/08/faith-and-gender-divides-immigration-issues",
+      "quote": "Latter-day Saint Utahns were more supportive of deportations by 15 percentage points.",
+      "group_reading": "15 points above the national figure",
+      "comparison_group": "U.S. adults (national poll)",
+      "comparison_reading": "48%"
+     }
+    ],
+    "against": [
+     {
+      "point": "PRRI's Latter-day Saint estimates rest on 97 cases in 2024, so the margin of error is large.",
+      "quote": "Though the number of cases for Latter-day Saints in 2013 and 2024 are under 100 at 97 in each year",
+      "source_title": "Understanding the Drivers of Americans' Views on Immigration Policy",
+      "url": "https://prri.org/spotlight/understanding-the-drivers-of-americans-views-on-immigration-policy/"
+     },
+     {
+      "point": "Pew finds Latter-day Saints no more negative about immigrants than U.S. adults (38% of each call a growing immigrant population a change for the worse). Latter-day Saints under 50 are much warmer toward immigrants (47% change for the better) than those 50 and older (26%).",
+      "source_title": "Tradition and Change Among Latter-day Saints in the U.S. (appendix table)",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/09/PR_26.09.22_lds_report.pdf",
+      "quote": "Views on immigrants among Latter-day Saints"
+     }
+    ]
+   },
+   {
+    "need": "Latter-day Saints need family incomes and family policy that let one parent stay home to raise young children.",
+    "rung": "belonging",
+    "value": "family",
+    "measured_by": "Whether two-parent families who want one parent home can afford it, and the share of members who say children are better off with a parent home.",
+    "conflict": "family policy (child care, parental leave, the child tax credit)",
+    "status": "current",
+    "tie_claim": "A larger share of Latter-day Saints than of U.S. adults say children with two parents are better off when one parent stays home.",
+    "shared_with_most": false,
+    "prevalence": "79%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2023-24 Religious Landscape Study, 79% of Latter-day Saints said children with two parents are better off when one parent stays home, more than evangelical Protestants (67%), Muslims (63%) or Catholics (58%).",
+      "source_title": "Tradition and Change Among Latter-day Saints in the U.S.",
+      "publisher": "Pew Research Center",
+      "year": "2023-24",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/09/PR_26.09.22_lds_report.pdf",
+      "quote": "Nearly eight-in-ten Latter-day Saints say this. Smaller majorities of evangelical Protestants (67%), Muslims (63%) and Catholics (58%) say children are better off with a parent staying home rather than with both parents working outside the home.",
+      "group_reading": "79%",
+      "comparison_group": "evangelical Protestants",
+      "comparison_reading": "67%"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same study, 55% of U.S. adults said a child with two parents is better off with one at home, against 79% of Latter-day Saints, and 41% of Latter-day Saints said the mother should be the one at home, against 22% of U.S. adults.",
+      "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+      "publisher": "Pew Research Center",
+      "year": "2023-24",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+      "quote": "A majority of U.S. adults (55%) say it's better for a child with two parents to have one stay at home to focus on the family, according to the 2023-24 Religious Landscape Study (RLS).",
+      "question": "Children with two parents are better off when a parent stays home, or just as well off when both work outside the home",
+      "group_reading": "79%",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "55%"
+     }
+    ],
+    "against": [
+     {
+      "point": "Views of working women are changing: 61% of Latter-day Saints now call more women in the workforce a change for the better, up from 49% in 2014, though still below U.S. adults (73%). Latter-day Saint women (70%) are less likely than men (86%) to say a parent should stay home.",
+      "quote": "For example, 61% of Latter-day Saints say that more women in the workforce is a change for the better, compared with 73% of U.S. adults overall.",
+      "source_title": "Tradition and Change Among Latter-day Saints in the U.S.",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/09/PR_26.09.22_lds_report.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Latter-day Saints need help for people in need to come first through work, family and church, with government in a smaller role.",
+    "rung": "esteem",
+    "value": "self-reliance",
+    "measured_by": "Preferences for government size and for government aid to the needy, and church welfare spending and volunteer hours.",
+    "conflict": "taxes and the size of government",
+    "status": "current",
+    "tie_claim": "A larger share of Latter-day Saints than of U.S. adults would rather have a smaller government providing fewer services.",
+    "shared_with_most": false,
+    "prevalence": "63%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2023-24 Religious Landscape Study, 63% of Latter-day Saints preferred a smaller government providing fewer services, against 42% of U.S. adults.",
+      "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+      "publisher": "Pew Research Center",
+      "year": "2023-24",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+      "quote": "On the other hand, majorities of Latter-day Saints (63%) and evangelical Protestants (60%) say they would rather have a smaller government providing fewer services.",
+      "question": "Would rather have a bigger government providing more services or a smaller government providing fewer services",
+      "group_reading": "63% smaller",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "42% smaller"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same study, 27% of Latter-day Saints said government should provide more assistance to people in need and 37% less, against 46% and 27% of U.S. adults.",
+      "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+      "publisher": "Pew Research Center",
+      "year": "2023-24",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+      "quote": "Among evangelical Protestants and members of the Church of Jesus Christ of Latter-day Saints (widely known as Mormons), greater numbers say the government should provide less assistance to those in need than say it should provide more assistance.",
+      "group_reading": "27% more, 37% less",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "46% more, 27% less"
+     },
+     {
+      "kind": "statistics",
+      "finding": "The church reported spending US$1.58 billion in 2025 on welfare, self-reliance, humanitarian aid and emergency relief, and members gave 7.4 million volunteer hours at its welfare and self-reliance facilities.",
+      "source_title": "Caring report 2025 (news release)",
+      "publisher": "The Church of Jesus Christ of Latter-day Saints Newsroom",
+      "year": "2025",
+      "url": "https://newsroom.churchofjesuschrist.org/article/caring-report-2025-church-jesus-christ-latter-day-saints",
+      "quote": "with expenditures totaling US$1.58 billion"
+     }
+    ],
+    "against": [
+     {
+      "point": "Pew cautions that the size-of-government result in this study differs from its other surveys because the question followed one on aid to the needy. The gap also tracks party, since 73% of Latter-day Saints are Republicans or lean Republican.",
+      "quote": "Recent waves of our American Trends Panel find a roughly equal balance of opinion on the question of a bigger or smaller government.",
+      "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Latter-day Saints need state law to keep lotteries, sports betting and other gambling out of the communities where Latter-day Saint families live.",
+    "rung": "safety",
+    "value": "temperance",
+    "measured_by": "Whether states with many Latter-day Saints legalize lotteries, online sports betting or prediction markets, and member support for or opposition to legalization.",
+    "conflict": "religion in public life and religious liberty",
+    "status": "current",
+    "tie_claim": "A larger share of Latter-day Saint voters in Utah than of all Utah voters oppose legalizing online sports betting.",
+    "shared_with_most": false,
+    "prevalence": "59%",
+    "evidence": [
+     {
+      "kind": "news",
+      "finding": "In a Deseret News/Hinckley Institute poll of 815 Utah registered voters by Morning Consult (Nov. 25 to Dec. 3, 2026), 59% of Latter-day Saints opposed legalizing online sports betting, against 44% of all Utah voters.",
+      "source_title": "Deseret News/Hinckley Institute poll on legalizing online sports betting",
+      "publisher": "Deseret News",
+      "year": "2026",
+      "url": "https://www.deseret.com/utah/2026/12/09/utah-legalized-sport-betting-gambling-ban-prediction-market-deseret-news-poll/",
+      "quote": "Among members of The Church of Jesus Christ of Latter-day Saints polled, 32% favor legalization, while 59% oppose it.",
+      "question": "Legalizing online sports betting for adults 21 and older",
+      "group_reading": "59% oppose, 32% favor",
+      "comparison_group": "all Utah registered voters",
+      "comparison_reading": "44% oppose, 42% favor"
+     },
+     {
+      "kind": "platform",
+      "finding": "The church says it opposes gambling, including government-run lotteries, and its leaders have urged members to work against legalizing it.",
+      "source_title": "Gambling (Gospel Topics)",
+      "publisher": "The Church of Jesus Christ of Latter-day Saints",
+      "year": "2024",
+      "url": "https://www.churchofjesuschrist.org/study/manual/gospel-topics/gambling?lang=eng",
+      "quote": "The Church of Jesus Christ of Latter-day Saints is opposed to gambling, including lotteries sponsored by governments."
+     },
+     {
+      "kind": "platform",
+      "finding": "The church's health code, the Word of Wisdom, a revelation dated February 27, 1833, names alcoholic drinks, tobacco, and tea and coffee as harmful.",
+      "source_title": "Word of Wisdom (Gospel Topics)",
+      "publisher": "The Church of Jesus Christ of Latter-day Saints",
+      "year": "2024",
+      "url": "https://www.churchofjesuschrist.org/study/manual/gospel-topics/word-of-wisdom?lang=eng",
+      "quote": "Alcoholic drinks"
+     }
+    ],
+    "against": [
+     {
+      "point": "The only member poll found covers Utah, and the comparison group of all Utah voters is itself about half Latter-day Saint, so the gap from U.S. adults is unknown. Almost a third of Latter-day Saints polled (32%) favor legal online sports betting.",
+      "quote": "The survey found 42% would support legalization, while 44% would oppose it.",
+      "source_title": "Deseret News/Hinckley Institute poll on legalizing online sports betting",
+      "url": "https://www.deseret.com/utah/2026/12/09/utah-legalized-sport-betting-gambling-ban-prediction-market-deseret-news-poll/"
+     }
+    ]
+   },
+   {
+    "need": "Latter-day Saints need churches and other religious organizations to keep a trusted, respected place in American community life.",
+    "rung": "belonging",
+    "value": "community",
+    "measured_by": "The share holding mostly positive views of religious institutions, social trust, and volunteering rates.",
+    "conflict": "religion in public life and religious liberty",
+    "status": "current",
+    "tie_claim": "A larger share of Latter-day Saints than of U.S. adults hold mostly positive views of churches and other religious organizations.",
+    "shared_with_most": false,
+    "prevalence": "79%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2023-24 Religious Landscape Study, 79% of Latter-day Saints expressed mostly positive views of churches and other religious organizations on a six-question scale, against 51% of U.S. adults.",
+      "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+      "publisher": "Pew Research Center",
+      "year": "2023-24",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+      "quote": "When we combine these questions into a scale, it shows that 51% of U.S. adults express a positive view of religion",
+      "group_reading": "79% net positive",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "51% net positive"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same study, 48% of Latter-day Saints said most people can be trusted, against 34% of U.S. adults.",
+      "source_title": "Tradition and Change Among Latter-day Saints in the U.S.",
+      "publisher": "Pew Research Center",
+      "year": "2023-24",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/09/PR_26.09.22_lds_report.pdf",
+      "quote": "Compared with other religious groups, Latter-day Saints are especially likely to say most people can be trusted",
+      "question": "Most people can be trusted, or you can't be too careful in dealing with people",
+      "group_reading": "48%",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "34%"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same study, 72% of Latter-day Saints said they volunteered in the past 12 months, against 41% of U.S. adults.",
+      "source_title": "Tradition and Change Among Latter-day Saints in the U.S.",
+      "publisher": "Pew Research Center",
+      "year": "2023-24",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/09/PR_26.09.22_lds_report.pdf",
+      "quote": "While 41% of all U.S. adults say they spent time in the previous year volunteering, 72% of Latter-day Saints say this.",
+      "group_reading": "72%",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "41%"
+     }
+    ],
+    "against": [
+     {
+      "point": "Attachment is weakening. Only 54% of Americans raised Latter-day Saint still identify with the church, down from 70% in 2007. Among Latter-day Saints, mostly positive views of religious institutions fell from 85% in 2014 to 79%.",
+      "quote": "About half of Americans who say they were raised as Latter-day Saints still identify as members of the church in adulthood (54%), according to the 2023-24 RLS.",
+      "source_title": "Tradition and Change Among Latter-day Saints in the U.S.",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/09/PR_26.09.22_lds_report.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Latter-day Saints need environmental rules that protect the land without costing the jobs and local economies Latter-day Saint families depend on.",
+    "rung": "safety",
+    "value": "economic security",
+    "measured_by": "The share who say stricter environmental laws cost too many jobs, against the share who say they are worth the cost.",
+    "conflict": "climate and energy",
+    "status": "current",
+    "tie_claim": "A larger share of Latter-day Saints than of U.S. adults say stricter environmental laws and regulations cost too many jobs and hurt the economy.",
+    "shared_with_most": false,
+    "prevalence": "51%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2023-24 Religious Landscape Study, 51% of Latter-day Saints said stricter environmental laws and regulations cost too many jobs and hurt the economy and 46% said they are worth the cost, against 38% and 60% of U.S. adults.",
+      "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+      "publisher": "Pew Research Center",
+      "year": "2023-24",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+      "quote": "Evangelical Protestants (44%) and Latter-day Saints (46%) are among the least likely to say regulations are worth the cost.",
+      "question": "Stricter environmental laws and regulations are worth the cost, or cost too many jobs and hurt the economy",
+      "group_reading": "51% cost too many jobs, 46% worth the cost",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "38% cost too many jobs, 60% worth the cost"
+     }
+    ],
+    "against": [
+     {
+      "point": "Latter-day Saints are more likely than U.S. adults to say God gave humans a duty to protect and care for the Earth (90% against 66%). Pew ties the regulation gap to partisanship, not to indifference about the environment.",
+      "quote": "These differences correspond to broader political differences between these groups.",
+      "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Latter-day Saints need a country where people of every race and ethnicity are accepted as full members of American society.",
+    "rung": "belonging",
+    "value": "equal dignity",
+    "measured_by": "The share who say the country's racial and ethnic diversity strengthens American society.",
+    "conflict": "race, policing and criminal justice",
+    "status": "current",
+    "tie_claim": "A larger share of Latter-day Saints than of U.S. adults say the country's racial and ethnic diversity strengthens American society.",
+    "shared_with_most": true,
+    "prevalence": "76%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2023-24 Religious Landscape Study, 76% of Latter-day Saints said the country's racial and ethnic diversity strengthens American society, against 71% of U.S. adults.",
+      "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+      "publisher": "Pew Research Center",
+      "year": "2023-24",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+      "quote": "Among Christian groups, the share saying the country's racial and ethnic diversity is a strength ranges from 61% among evangelical Protestants to 76% among members of the Church of Jesus Christ of Latter-day Saints (widely known as Mormons).",
+      "question": "The U.S. population being made up of people of many different races and ethnicities strengthens or weakens American society",
+      "group_reading": "76% strengthens",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "71% strengthens"
+     },
+     {
+      "kind": "survey",
+      "finding": "Among Republicans and Republican leaners, 75% of Latter-day Saints said racial and ethnic diversity strengthens American society, against 60% of all Republicans.",
+      "source_title": "Tradition and Change Among Latter-day Saints in the U.S.",
+      "publisher": "Pew Research Center",
+      "year": "2023-24",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/09/PR_26.09.22_lds_report.pdf",
+      "quote": "And Latter-day Saint Republicans are more open than their national counterparts to racial and religious diversity.",
+      "group_reading": "75%",
+      "comparison_group": "all Republicans and Republican leaners",
+      "comparison_reading": "60%"
+     }
+    ],
+    "against": [
+     {
+      "point": "The gap from U.S. adults is five points, so this is common ground, not a distinctive need. The question measures a general sentiment and says nothing about policies on race or policing."
+     }
+    ]
+   },
+   {
+    "need": "Latter-day Saints need any federal LGBTQ nondiscrimination law to carry religious exemptions like those in Utah's 2015 law.",
+    "rung": "safety",
+    "value": "fairness for all",
+    "measured_by": "Church statements and member support for or opposition to a federal nondiscrimination bill, with and without religious exemptions.",
+    "conflict": "LGBTQ rights and gender",
+    "status": "likely",
+    "scenario": "If Congress moves a federal LGBTQ nondiscrimination bill in the next five years.",
+    "reasoning": "The church backed Utah's 2015 law because it paired job and housing protections for LGBT people with religious protections. In 2019 it opposed the Equality Act for lacking such protections, and in 2022 it backed the Respect for Marriage Act once that bill carried them. A federal bill would test the same pairing.",
+    "would_confirm": "A church statement on a new federal bill that conditions support on religious exemptions, or a survey of members showing majority support for protections paired with exemptions.",
+    "tie_claim": "A smaller share of Latter-day Saints than of U.S. adults would support a federal LGBTQ nondiscrimination law that carries no religious exemptions.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "platform",
+      "finding": "In March 2015 the church publicly backed Utah Senate Bill 296, saying it meant LGBT people could not be fired or denied housing for being gay while religious conscience was protected.",
+      "source_title": "Utah lawmakers introduce bill balancing religious freedom and nondiscrimination protections",
+      "publisher": "The Church of Jesus Christ of Latter-day Saints Newsroom",
+      "year": "2015",
+      "url": "https://newsroom.churchofjesuschrist.org/article/utah-lawmakers-introduce-bill-balancing-religious-freedom-and-nondiscrimination-protections",
+      "quote": "LGBT people cannot be fired or denied housing just for being gay."
+     },
+     {
+      "kind": "platform",
+      "finding": "In May 2019 the church said the Equality Act provides no protections for religious freedom and pointed to Utah's 2015 approach as its model.",
+      "source_title": "Church expresses support for 'fairness for all' approach",
+      "publisher": "The Church of Jesus Christ of Latter-day Saints Newsroom",
+      "year": "2019",
+      "url": "https://newsroom.churchofjesuschrist.org/article/church-expresses-support-fairness-for-all-approach",
+      "quote": "provides no protections for religious freedom"
+     },
+     {
+      "kind": "platform",
+      "finding": "In November 2022 the church backed the Respect for Marriage Act once it carried religious freedom protections.",
+      "source_title": "Statement on the United States Congress Respect for Marriage Act",
+      "publisher": "The Church of Jesus Christ of Latter-day Saints Newsroom",
+      "year": "2022",
+      "url": "https://newsroom.churchofjesuschrist.org/article/respect-for-marriage-act-statement",
+      "quote": "We are grateful for the continuing efforts of those who work to ensure the Respect for Marriage Act includes appropriate religious freedom protections while respecting the law and preserving the rights of our LGBTQ brothers and sisters."
+     }
+    ],
+    "against": [
+     {
+      "point": "The evidence is the institution's positions. No survey found asks members about religious exemptions, and PRRI finds most Latter-day Saints support LGBTQ nondiscrimination protections, so members might back a bill with or without exemptions.",
+      "quote": "The majority of most religious groups support nondiscrimination protections, the only exception being Jehovah's Witnesses (40% in favor).",
+      "source_title": "Views on LGBTQ Rights in All 50 States",
+      "url": "https://www.prri.org/research/views-on-lgbtq-rights-in-all-50-states/"
+     }
+    ]
+   },
+   {
+    "need": "Latter-day Saints need immigration enforcement that does not separate working parents from their children, including families in Latter-day Saint congregations.",
+    "rung": "belonging",
+    "value": "family unity",
+    "measured_by": "Church statements on deportations that split families, and member support for or opposition to deporting parents with no criminal record.",
+    "conflict": "immigration",
+    "status": "likely",
+    "scenario": "If federal deportations of long-settled immigrants with no criminal record expand over the next five years.",
+    "reasoning": "The church has said since 2011 that forcibly separating working parents from their children weakens families, and in 2018 it called border family separations harmful. Pew finds 12% of U.S. Latter-day Saints are Hispanic and 11% were born outside the U.S., so wider enforcement would reach church members' own families.",
+    "would_confirm": "A new church statement opposing deportations that split families, or a member survey showing Latter-day Saints oppose deporting parents with no criminal record at a higher rate than U.S. adults.",
+    "tie_claim": "A larger share of Latter-day Saints than of U.S. adults would oppose deportations that separate parents from their children.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "platform",
+      "finding": "The church's immigration principles say families are meant to be together and that forced separation of working parents from children damages society.",
+      "source_title": "Immigration (official statement)",
+      "publisher": "The Church of Jesus Christ of Latter-day Saints Newsroom",
+      "year": "2018",
+      "url": "https://newsroom.churchofjesuschrist.org/official-statement/immigration",
+      "quote": "Forced separation of working parents from their children weakens families and damages society."
+     },
+     {
+      "kind": "platform",
+      "finding": "On June 18, 2018 the church said the separation of children from parents at the U.S.-Mexico border was harmful to families.",
+      "source_title": "Church statement on separation of families at US-Mexico border",
+      "publisher": "The Church of Jesus Christ of Latter-day Saints Newsroom",
+      "year": "2018",
+      "url": "https://newsroom.churchofjesuschrist.org/article/church-statement-separation-of-families-at-us-mexico-border",
+      "quote": "The forced separation of children from their parents now occurring at the US-Mexico border is harmful to families, especially to young children."
+     },
+     {
+      "kind": "survey",
+      "finding": "Pew finds 12% of U.S. Latter-day Saints are Hispanic and 11% were born outside the U.S. in 2023-24, up from 6% and 7% in 2007.",
+      "source_title": "Tradition and Change Among Latter-day Saints in the U.S.",
+      "publisher": "Pew Research Center",
+      "year": "2023-24",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/09/PR_26.09.22_lds_report.pdf",
+      "quote": "While most Latter-day Saints today are White, the church's members have grown more racially and ethnically diverse in recent decades.",
+      "group_reading": "12% Hispanic, 11% first generation"
+     }
+    ],
+    "against": [
+     {
+      "point": "Members lean the other way. In an October 2026 Deseret News/Hinckley Institute poll, Latter-day Saint Utahns were 15 points more supportive than the national average of deporting immigrants with no criminal record. In 2024 only 41% of Latter-day Saints backed a pathway to citizenship, against 56% of Americans (PRRI).",
+      "quote": "Latter-day Saint Utahns were more supportive of deportations by 15 percentage points.",
+      "source_title": "A new poll shows Utah mirrors the nation on attitudes toward deportation",
+      "url": "https://www.deseret.com/utah/2026/11/08/faith-and-gender-divides-immigration-issues"
+     }
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "story": "Many Latter-day Saints hold that churches and other religious organizations protect and strengthen morality in society.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2023-24 Religious Landscape Study, 92% of Latter-day Saints agreed that churches and other religious organizations protect and strengthen morality in society, against 64% of U.S. adults.",
+     "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+     "publisher": "Pew Research Center",
+     "year": "2023-24",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+     "quote": "Additionally, 64% of U.S. adults say religious organizations help protect and strengthen morality in society.",
+     "group_reading": "92% agree",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "64% agree"
+    },
+    "rejected_by": "Religiously unaffiliated adults, of whom 36% agree (atheists 17%)."
+   },
+   {
+    "story": "Many Latter-day Saints hold that religion does more good than harm in American society.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2023-24 Religious Landscape Study, 72% of Latter-day Saints said religion does more good than harm in American society, against 44% of U.S. adults.",
+     "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+     "publisher": "Pew Research Center",
+     "year": "2023-24",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+     "quote": "Among Christians, members of the Church of Jesus Christ of Latter-day Saints (widely known as Mormons) and evangelical Protestants are most strongly inclined to say religion does more good than harm (72% and 68%, respectively).",
+     "group_reading": "72%",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "44%"
+    },
+    "rejected_by": "Religiously unaffiliated adults, 40% of whom say religion does more harm than good and 16% more good than harm."
+   },
+   {
+    "story": "Many Latter-day Saints hold that a country made up of people of many different religions, including people who are not religious, is stronger for it.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2023-24 Religious Landscape Study, 65% of Latter-day Saints said religious diversity strengthens American society, against 52% of U.S. adults; Pew notes the group is itself a religious minority of roughly 2%.",
+     "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+     "publisher": "Pew Research Center",
+     "year": "2023-24",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+     "quote": "Latter-day Saints are more likely than other Christians to view religious diversity as strengthening society. Latter-day Saints are themselves a minority religious group in America, making up roughly 2% of the population.",
+     "group_reading": "65%",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "52%"
+    },
+    "rejected_by": "Evangelical Protestants, 38% of whom say religious diversity weakens American society."
+   },
+   {
+    "story": "Many Latter-day Saints hold that God gave humans the right to use the Earth, including the plants and animals, for humanity's benefit.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2023-24 Religious Landscape Study, 83% of Latter-day Saints said God gave humans the right to use the Earth for humanity's benefit, against 57% of U.S. adults; 80% of Latter-day Saints affirmed both that right and a God-given duty to protect the Earth, against 54% of U.S. adults.",
+     "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+     "publisher": "Pew Research Center",
+     "year": "2023-24",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+     "quote": "Slightly fewer (57%) say the notion that God gave humans the right to use the Earth completely or mostly describes their views.",
+     "group_reading": "83%",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "57%"
+    },
+    "rejected_by": "Religiously unaffiliated adults (22%) and Jews (34%)."
+   },
+   {
+    "story": "Many Latter-day Saints hold that the best help for people in need is a hand up toward self-reliance rather than a handout.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The church describes its welfare work as supporting self-reliance by giving people a hand up rather than a handout, so that those helped can help others in turn.",
+     "source_title": "The Church cares for those in need by giving people a hand up",
+     "publisher": "The Church of Jesus Christ of Latter-day Saints Newsroom",
+     "year": "2026",
+     "url": "https://newsroom.churchofjesuschrist.org/article/the-church-cares-for-those-in-need-by-giving-people-a-hand-up",
+     "quote": "giving people a hand up, rather than a handout"
+    },
+    "rejected_by": "Most historically Black Protestants (69%) and religiously unaffiliated adults (60%), who say government should provide more assistance to people in need (Pew, 2023-24), against 27% of Latter-day Saints."
+   }
+  ],
+  "arguments": [
+   {
+    "premise": "Religious teachings and beliefs are an extremely or very important guide when deciding between right and wrong.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2023-24 Religious Landscape Study, 81% of Latter-day Saints called religious teachings and beliefs extremely or very important for decisions about right and wrong, against 53% of U.S. adults.",
+     "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+     "publisher": "Pew Research Center",
+     "year": "2023-24",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+     "quote": "Slightly more than half of Americans (53%) say religious teachings and beliefs are extremely important or very important when making decisions between right and wrong.",
+     "group_reading": "81%",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "53%"
+    },
+    "weighed_less_by": "Religiously unaffiliated adults (16%) and atheists (2%)."
+   },
+   {
+    "premise": "There are clear and absolute standards for what is right and wrong, so a moral rule does not change with the situation.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2023-24 Religious Landscape Study, 67% of Latter-day Saints said there are clear and absolute standards for right and wrong, against 44% of U.S. adults.",
+     "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+     "publisher": "Pew Research Center",
+     "year": "2023-24",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+     "quote": "Evangelical Protestants and members of the Church of Jesus Christ of Latter-day Saints (widely known as Mormons) are the only religious groups analyzed in which a majority of adults say there are clear and absolute standards for what is right and wrong.",
+     "group_reading": "67%",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "44%"
+    },
+    "weighed_less_by": "Religiously unaffiliated adults (30%), Hindus (25%) and Buddhists (29%)."
+   },
+   {
+    "premise": "On questions of right and wrong, religious principles count for more than scientific information.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2023-24 Religious Landscape Study, 81% of Latter-day Saints rated religious teachings and 68% rated scientific information as extremely or very important for moral decisions, while U.S. adults rated them 53% and 75%.",
+     "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+     "publisher": "Pew Research Center",
+     "year": "2023-24",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+     "quote": "The exceptions are evangelical Protestants, members of the historically Black Protestant tradition and Latter-day Saints. More people in those three groups consider religious principles than scientific information to be important in discerning right from wrong.",
+     "group_reading": "81% religious teachings, 68% scientific information",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "53% religious teachings, 75% scientific information"
+    },
+    "weighed_less_by": "U.S. adults overall and atheists, 92% of whom rate scientific information important against 2% for religious teachings."
+   },
+   {
+    "premise": "God gave humans a duty to protect and care for the Earth, including the plants and animals.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2023-24 Religious Landscape Study, 90% of Latter-day Saints said God gave humans a duty to protect and care for the Earth, against 66% of U.S. adults.",
+     "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+     "publisher": "Pew Research Center",
+     "year": "2023-24",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+     "quote": "Two-thirds of U.S. adults say the notion that God gave humans a duty to protect the Earth completely or mostly describes their views.",
+     "group_reading": "90%",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "66%"
+    },
+    "weighed_less_by": "Religiously unaffiliated adults (31%), Buddhists (38%) and Jews (45%)."
+   }
+  ],
+  "conclusions": [
+   {
+    "conclusion": "The federal government should declare the United States a Christian nation.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2023-24 Religious Landscape Study, 65% of Latter-day Saints favored the federal government declaring the U.S. a Christian nation, against 47% of U.S. adults (50% of U.S. adults opposed).",
+     "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+     "publisher": "Pew Research Center",
+     "year": "2023-24",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+     "quote": "About two-thirds of Latter-day Saints and six-in-ten members of historically Black Protestant churches also take this position.",
+     "group_reading": "65% favor",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "47% favor"
+    }
+   },
+   {
+    "conclusion": "Same-sex couples should be allowed to marry legally.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In PRRI's 2023 American Values Atlas, 47% of Latter-day Saints favored allowing gay and lesbian couples to marry, against 67% of U.S. adults; Pew's 2023-24 figure for Latter-day Saints is 41%.",
+     "source_title": "Views on LGBTQ Rights in All 50 States",
+     "publisher": "PRRI",
+     "year": "2023",
+     "url": "https://www.prri.org/research/views-on-lgbtq-rights-in-all-50-states/",
+     "quote": "Hispanic protestants (44%), 40% of Muslims, and 47% of Latter-day Saints favor allowing gay and lesbian couples to marry.",
+     "group_reading": "47% favor",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "67% favor"
+    }
+   },
+   {
+    "conclusion": "Abortion should be legal in all or most cases.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In PRRI's 2022 American Values Atlas, 32% of Latter-day Saints said abortion should be legal in most or all cases, against 64% of Americans.",
+     "source_title": "Abortion Attitudes in a Post-Roe World: Findings From the 50-State 2022 American Values Atlas",
+     "publisher": "PRRI",
+     "year": "2022",
+     "url": "https://www.prri.org/research/abortion-attitudes-in-a-post-roe-world-findings-from-the-50-state-2022-american-values-atlas/",
+     "quote": "White evangelical Protestants (27%), Jehovah's Witnesses (27%) Latter-day Saints (32%), and Hispanic Protestants (44%) are the only major religious groups in which less than half of adherents say that abortion should be legal in most or all cases.",
+     "group_reading": "32% legal",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "64% legal"
+    }
+   },
+   {
+    "conclusion": "Immigrants living in the United States illegally should be given a way to become citizens if they meet certain requirements.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In PRRI's 2024 American Values Survey, 41% of Latter-day Saints supported a pathway to citizenship, down from 63% in 2013, against 56% of Americans; the Latter-day Saint sample was 97 cases.",
+     "source_title": "Understanding the Drivers of Americans' Views on Immigration Policy",
+     "publisher": "PRRI",
+     "year": "2024",
+     "url": "https://prri.org/spotlight/understanding-the-drivers-of-americans-views-on-immigration-policy/",
+     "quote": "Latter-day Saints (41%) and white evangelical Protestants (40%) stand out as the only religious groups in which a majority opposes a pathway to citizenship, and their support has declined significantly since 2013, from 63% and 56%, respectively.",
+     "group_reading": "41% support",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "56% support"
+    }
+   },
+   {
+    "conclusion": "A smaller government providing fewer services is better than a bigger government providing more services.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2023-24 Religious Landscape Study, 63% of Latter-day Saints preferred a smaller government providing fewer services, against 42% of U.S. adults.",
+     "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+     "publisher": "Pew Research Center",
+     "year": "2023-24",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+     "quote": "On the other hand, majorities of Latter-day Saints (63%) and evangelical Protestants (60%) say they would rather have a smaller government providing fewer services.",
+     "group_reading": "63%",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "42%"
+    }
+   },
+   {
+    "conclusion": "Greater social acceptance of transgender people has been a change for the worse.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2023-24 Religious Landscape Study, 55% of Latter-day Saints called greater social acceptance of transgender people a change for the worse, against 38% of U.S. adults.",
+     "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+     "publisher": "Pew Research Center",
+     "year": "2023-24",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+     "quote": "Taking the other position, 47% of U.S. Christians and 48% of Muslims say that increasing acceptance of transgender people is a “change for the worse.” Among Christians, this includes: 64% of evangelical Protestants 55% of Latter-day Saints",
+     "group_reading": "55%",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "38%"
+    }
+   },
+   {
+    "conclusion": "Stricter environmental laws and regulations are worth the cost.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2023-24 Religious Landscape Study, 46% of Latter-day Saints said stricter environmental laws and regulations are worth the cost and 51% said they cost too many jobs, against 60% and 38% of U.S. adults.",
+     "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+     "publisher": "Pew Research Center",
+     "year": "2023-24",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+     "quote": "Evangelical Protestants (44%) and Latter-day Saints (46%) are among the least likely to say regulations are worth the cost.",
+     "group_reading": "46% worth the cost",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "60% worth the cost"
+    }
+   },
+   {
+    "conclusion": "Donald Trump was handling his job as president well in 2018.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "news",
+     "finding": "In AP VoteCast's 2018 midterm survey, 56% of Mormon voters approved of Trump's handling of the presidency, against 45% of all voters, though 67% of Mormon voters backed Republicans.",
+     "source_title": "AP Exclusive: Mormons support GOP but Trump approval lags",
+     "publisher": "Fox News (Associated Press)",
+     "year": "2018",
+     "url": "https://www.foxnews.com/us/ap-exclusive-mormons-support-gop-but-trump-approval-lags",
+     "quote": "67 percent voted for Republicans, but 56 percent said they approve of the way Trump is handling his job as president.",
+     "group_reading": "56% approve",
+     "comparison_group": "all 2018 midterm voters",
+     "comparison_reading": "45% approve"
+    }
+   }
+  ],
+  "record": [
+   {
+    "did": "In March 2015 the church publicly backed Utah Senate Bill 296, which barred job and housing discrimination against LGBT people and added religious freedom protections, and senior church leaders attended its launch.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "On March 4, 2015 the church said the Utah legislature had struck the right balance between religious freedom and nondiscrimination in Senate Bill 296.",
+     "source_title": "Utah lawmakers introduce bill balancing religious freedom and nondiscrimination protections",
+     "publisher": "The Church of Jesus Christ of Latter-day Saints Newsroom",
+     "year": "2015",
+     "url": "https://newsroom.churchofjesuschrist.org/article/utah-lawmakers-introduce-bill-balancing-religious-freedom-and-nondiscrimination-protections",
+     "quote": "After a considerable amount of hard work, we believe that the Utah legislature has wisely struck that balance."
+    },
+    "predicts": [
+     0,
+     11
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "In November 2022 the church backed the federal Respect for Marriage Act after it gained religious freedom protections, while restating its doctrine on marriage.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "On November 15, 2022 the church thanked those working to add religious freedom protections to the Respect for Marriage Act while preserving the rights of LGBTQ people.",
+     "source_title": "Statement on the United States Congress Respect for Marriage Act",
+     "publisher": "The Church of Jesus Christ of Latter-day Saints Newsroom",
+     "year": "2022",
+     "url": "https://newsroom.churchofjesuschrist.org/article/respect-for-marriage-act-statement",
+     "quote": "We are grateful for the continuing efforts of those who work to ensure the Respect for Marriage Act includes appropriate religious freedom protections while respecting the law and preserving the rights of our LGBTQ brothers and sisters."
+    },
+    "predicts": [
+     0,
+     1,
+     11
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "In November 2010 the church endorsed the principles of the Utah Compact on immigration, and in 2011 it said immigrants without legal status should be able to square themselves with the law and keep working.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "On November 11, 2010 the church called the Utah Compact a responsible approach to immigration, stressing love of neighbor, keeping families together and a nation's right to secure its borders.",
+     "source_title": "Church supports principles of Utah Compact on immigration",
+     "publisher": "The Church of Jesus Christ of Latter-day Saints Newsroom",
+     "year": "2010",
+     "url": "https://newsroom.churchofjesuschrist.org/article/church-supports-principles-of-utah-compact-on-immigration",
+     "quote": "The Church regards the declaration of the Utah Compact as a responsible approach"
+    },
+    "predicts": [
+     3,
+     12
+    ],
+    "contradicts": [
+     4
+    ]
+   },
+   {
+    "did": "In 2025 the church spent US$1.58 billion caring for people in need, and members volunteered 7.4 million hours at its welfare and self-reliance facilities.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "The church's 2025 caring report, released March 10, 2026, counted US$1.58 billion in expenditures and 7.4 million volunteer hours, plus more than 37 million pounds of food from 121 bishops' storehouses.",
+     "source_title": "Caring report 2025 (news release)",
+     "publisher": "The Church of Jesus Christ of Latter-day Saints Newsroom",
+     "year": "2025",
+     "url": "https://newsroom.churchofjesuschrist.org/article/caring-report-2025-church-jesus-christ-latter-day-saints",
+     "quote": "Church members volunteered 7.4 million hours of service at Church Welfare and Self-reliance facilities,"
+    },
+    "predicts": [
+     6,
+     8
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "In the 2018 midterms, Mormon voters backed Republican candidates at a higher rate than they approved of President Trump, a gap white evangelical voters did not show.",
+    "evidence": {
+     "kind": "news",
+     "finding": "AP VoteCast found that 67% of 1,528 Mormon voters nationally backed Republicans but 56% approved of Trump, while 79% of white evangelicals approved of Trump and about 8 in 10 voted Republican.",
+     "source_title": "AP Exclusive: Mormons support GOP but Trump approval lags",
+     "publisher": "Fox News (Associated Press)",
+     "year": "2018",
+     "url": "https://www.foxnews.com/us/ap-exclusive-mormons-support-gop-but-trump-approval-lags",
+     "quote": "67 percent voted for Republicans, but 56 percent said they approve of the way Trump is handling his job as president.",
+     "group_reading": "67% Republican vote, 56% Trump approval",
+     "comparison_group": "Republican voters nationwide",
+     "comparison_reading": "85% Trump approval"
+    },
+    "predicts": [],
+    "contradicts": []
+   },
+   {
+    "did": "Latter-day Saint voters gave Trump less of their vote than their Republican identification in 2016, then more than it in 2024, after giving Romney 84% in 2012.",
+    "evidence": {
+     "kind": "news",
+     "finding": "Political scientist Ryan Burge's analysis, reported by Fox 13, found that 64% of Latter-day Saints identified as Republicans in 2016 while Trump won 52% of their votes. In 2024, 58% identified as Republicans and Trump won 66%.",
+     "source_title": "LDS voters are getting less Republican but they like Trump more than ever",
+     "publisher": "Fox 13 Salt Lake City",
+     "year": "2024",
+     "url": "https://www.fox13now.com/news/politics/lds-voters-are-getting-less-republican-but-they-like-trump-more-than-ever",
+     "quote": "In 2016, 64% of LDS were Republicans but Trump only got 52% of their votes,",
+     "group_reading": "Trump 52% (2016), 66% (2024)",
+     "comparison_group": "Latter-day Saint Republican identification",
+     "comparison_reading": "64% (2016), 58% (2024)"
+    },
+    "predicts": [],
+    "contradicts": []
+   }
+  ],
+  "splits": [
+   {
+    "split": "Lifelong members and converts differ on party: 77% of lifelong Latter-day Saints identify as or lean Republican, against 62% of converts. Members in the Mountain states (84%) are far more Republican than those elsewhere (61%).",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2023-24 Religious Landscape Study, 77% of lifelong Latter-day Saints and 62% of converts identified as or leaned Republican, with no significant gaps by age, gender or education.",
+     "source_title": "Tradition and Change Among Latter-day Saints in the U.S.",
+     "publisher": "Pew Research Center",
+     "year": "2023-24",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/09/PR_26.09.22_lds_report.pdf",
+     "quote": "There are no significant differences by age, gender or education in the percentage of Latter-day Saints who identify with the GOP, though lifelong Latter-day Saints are notably more likely than converts to the church to identify as Republican (77% vs. 62%).",
+     "group_reading": "lifelong 77%",
+     "comparison_group": "converts",
+     "comparison_reading": "62%"
+    }
+   },
+   {
+    "split": "Region divides views on abortion: 41% of Latter-day Saints outside the Mountain states say abortion should be legal in all or most cases, against 22% inside them.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Pew's appendix tables show 22% of Mountain-region Latter-day Saints and 41% of those in other regions saying abortion should be legal in most or all cases.",
+     "source_title": "Tradition and Change Among Latter-day Saints in the U.S. (appendix table)",
+     "publisher": "Pew Research Center",
+     "year": "2023-24",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/09/PR_26.09.22_lds_report.pdf",
+     "quote": "Views about abortion among Latter-day Saints",
+     "group_reading": "Mountain region 22% legal",
+     "comparison_group": "Latter-day Saints in other regions",
+     "comparison_reading": "41% legal"
+    }
+   },
+   {
+    "split": "Age divides views on immigration: 47% of Latter-day Saints ages 18 to 49 call a growing immigrant population a change for the better, against 26% of those 50 and older, of whom 53% call it a change for the worse.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Pew's appendix tables show 47% of Latter-day Saints ages 18 to 49 and 26% of those 50 and older saying a growing population of immigrants is a change for the better.",
+     "source_title": "Tradition and Change Among Latter-day Saints in the U.S. (appendix table)",
+     "publisher": "Pew Research Center",
+     "year": "2023-24",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/09/PR_26.09.22_lds_report.pdf",
+     "quote": "Views on immigrants among Latter-day Saints",
+     "group_reading": "ages 18-49: 47% better",
+     "comparison_group": "Latter-day Saints 50 and older",
+     "comparison_reading": "26% better, 53% worse"
+    }
+   },
+   {
+    "split": "Latter-day Saint Republicans divide between traditional Republicans and MAGA Republicans, and in Utah's 2026 midterm, Latter-day Saint votes for Democratic House candidates more than doubled.",
+    "evidence": {
+     "kind": "news",
+     "finding": "A BYU Center for the Study of Elections and Democracy survey of 5,230 Utah voters found active Latter-day Saints were 60% traditional Republicans and 29% MAGA. Their votes for Democratic congressional candidates rose from 13% to 28%.",
+     "source_title": "Latter-day Saint Republicans crossed over to vote Democratic in Utah but are not leaving the GOP",
+     "publisher": "Deseret News",
+     "year": "2026",
+     "url": "https://deseret.com/politics/2026/11/23/latter-day-saint-republicans-crossed-over-to-vote-democratic-in-utah-but-are-not-leaving-the-gop/",
+     "quote": "Active Latter-day Saints were 60% traditional Republicans and 29% MAGA.",
+     "group_reading": "60% traditional Republican, 29% MAGA"
+    }
+   },
+   {
+    "split": "Ideological moderates in the church split almost evenly in the 2024 presidential vote, unlike the group as a whole.",
+    "evidence": {
+     "kind": "news",
+     "finding": "Ryan Burge's analysis, reported by Fox 13, found moderate Latter-day Saints voted 46% for Trump and 50% for Harris in 2024, after voting 32% Trump and 59% Biden in 2020.",
+     "source_title": "LDS voters are getting less Republican but they like Trump more than ever",
+     "publisher": "Fox 13 Salt Lake City",
+     "year": "2024",
+     "url": "https://www.fox13now.com/news/politics/lds-voters-are-getting-less-republican-but-they-like-trump-more-than-ever",
+     "quote": "Latter-day Saints who identify as ideologically moderate, meanwhile, split almost evenly in 2024, as 46% voted for Trump and 50% voted for Democratic nominee Kamala Harris.",
+     "group_reading": "Trump 46%, Harris 50%"
+    }
+   }
+  ],
+  "not_found": [
+   "Pew's 2012 'Mormons in America' report and the Pew Religious Landscape Study web pages: pewresearch.org and pewforum.org returned HTTP 403 to every page request, so the 2012 report was not read. Pew's 2025 Religious Landscape Study report and its 2026 Latter-day Saint report were read as PDFs instead.",
+   "AP VoteCast or Cooperative Election Study 2024 tables for Latter-day Saints read directly. The 2024 vote shares used here come from news reports: the Deseret News and KSL attribute 64% for Trump to the Fox News exit poll, and Fox 13 reports Ryan Burge's analysis without naming his data source.",
+   "A specific Latter-day Saint figure for support of LGBTQ nondiscrimination protections. PRRI's 2023 text says only that a majority of every major religious group except Jehovah's Witnesses supports them, and the chart with group figures was not readable.",
+   "Any survey of Latter-day Saints on religious exemptions in nondiscrimination law, on the 2015 Utah law, or on the church's 2022 Respect for Marriage Act stance.",
+   "Any survey of Latter-day Saints on alcohol policy, such as liquor laws. Only the church's Word of Wisdom teaching was found.",
+   "A national survey of Latter-day Saints on lotteries or gambling. The only poll found covers online sports betting in Utah (Deseret News/Hinckley Institute, December 2026).",
+   "Latter-day Saint trust in the federal government, courts, elections or news media. Pew's social trust and views of religious institutions were used instead.",
+   "Any survey of Latter-day Saints on refugees specifically. The newsroom 'refugees' official statement address returned 404.",
+   "The Latter-day Saint percentage in the October 2026 Deseret News/Hinckley Institute deportation poll. The article gives only the 15-point gap over the national average.",
+   "Deseret News/HarrisX polls with Latter-day Saint breakouts on the listed topics.",
+   "The full text of the Utah Compact's five principles. theutahcompact.com shows only the 2019 reaffirmation date."
+  ]
+ },
+ "verdicts": null,
+ "parts": {}
+}

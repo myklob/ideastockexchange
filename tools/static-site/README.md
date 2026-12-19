@@ -127,6 +127,14 @@ discount and is meant to be.
                          words; a "because" half becomes a reason on its own page, a "so" half the sentence on its linkage
                          page, a second claim a new reason beside it, a poll or figure a finding on its own page. Nothing
                          argued is deleted; judged.json records every reason judged, in the words it was judged in
+    groups/              a page for each group of people with a stake (g/<key>.html, groups.html, conflicts.html):
+                         research.js has one researcher per group find sourced needs, stories, arguments, conclusions,
+                         record and divisions, then a second reader open every source in three parts; collect.py
+                         rebuilds found/<key>.json from the run journals; apply.py files only what the second reader
+                         confirmed. A group is a row of content/groups.csv and its cells are edge rows in
+                         ise_tables.GROUP_SECTIONS, which no scorer reads. A need is an interest page (its truth is
+                         Validity); the claim tying it to the group is a claim page with the findings beneath it (its
+                         truth is Drives); Interest score = Validity x Drives
     views.py             what each view of the beliefs reads off the tables: the two parts of a truth score (logical
                          validity and verification, each the truth rule run on part of a page's rows), a belief's
                          importance, linkage per use, the category a cost or benefit is filed under by its unit, the
@@ -176,7 +184,7 @@ discount and is meant to be.
     content/user_links.csv  where to reach each one, grouped as on their own contact page; every login that proposes
                          a belief, adds a row or votes gets a page at u/<login>.html, listed on contributors.html;
                          never scored
-    ise_tables.py        the table format: pages, edges and topics; specs_to_tables / tables_to_specs, and both read surfaces
+    ise_tables.py        the table format: pages, edges, topics and groups; specs_to_tables / tables_to_specs, and both read surfaces
     export_db.py         SQL schema and data, a loaded SQLite database, JSON and XML, plus the analyst views
     build_pages.py       the Excel belief-page renderer (also supplies the constants and wiki link map to the site)
     build_subpages.py    the Excel renderer for linkage, importance, interest, uniqueness, equivalence, driver, media

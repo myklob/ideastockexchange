@@ -23,6 +23,12 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 > needs, then by how many needs they have; under each group, needs by how
 > valid each is argued to be on its own page.
 >
+> Brought to the site's names on 2026-12-19, when groups got pages of their
+> own: Linkage Accuracy is Drives, Interest Validity is Validity, and the
+> product (Drive) is Interest score, all 0 to 1, as on belief pages. The need
+> tables show what the built list shows (need, value, Validity, where it is
+> listed); a group with a page of its own links it from its heading.
+>
 > Brought to the Interest Scoring Methodology (owner's page, 2026-10-03).
 > Retired by that methodology, and gone from this template: the Power column
 > and the Primary Power Lever column (power never sets a score and never
@@ -50,7 +56,7 @@ Square-bracketed text is a placeholder for the author to fill; a token with unde
 >   Contribute
 >   Version line
 
-AUTHORING RULES (hidden text; leave in place, readers never see this). This page is the way into every group with a stake. 1. A group is the subject of its needs. Every need is written as who needs what, and the group is read off the sentence; a page is never added to this list by hand without a need to put under it. 2. Groups rank by how many beliefs list one of their needs, then by how many needs they have, then alphabetically. A group that is only a belief's supporters or opponents is a side rather than a party, so it is kept but listed last under "Supporters and opponents, as such". 3. Under each group, needs rank by Validity, highest first, so the need that holds up best leads; the Drive and Linkage Accuracy columns are shown beside it and never reorder the list. 4. Power, size and volume never rank anything on this page. There is no power column; a group of five with a valid need outranks nobody and is outranked by nobody on that account. 5. Scores stay [bracketed] until the engine reads them from the tables. Never fill a score cell for an empty row, never freeze a live score into prose, and no step on this page asks anyone to type a score. 6. A need that is real and fails the mirror test stays listed with its low validity. It is scored, not deleted. 7. No em dashes. No empty anchors and no links to pages that do not exist: link this site's own routes and use plain text until a target exists. Contact routes to /contact or the GitHub repository, never an email address. 8. Inline styles only, no scripts, so the markup survives any renderer it is pasted into. Table header rows are #f0f3f6.
+AUTHORING RULES (hidden text; leave in place, readers never see this). This page is the way into every group with a stake. 1. A group is the subject of its needs. Every need is written as who needs what, and the group is read off the sentence; a page is never added to this list by hand without a need to put under it. 2. Groups rank by how many beliefs list one of their needs, then by how many needs they have, then alphabetically. A group that is only a belief's supporters or opponents is a side rather than a party, so it is kept but listed last under "Supporters and opponents, as such". 3. Under each group, needs rank by Validity, highest first, so the need that holds up best leads; a group's own page shows Drives and Interest score beside it. 4. Power, size and volume never rank anything on this page. There is no power column; a group of five with a valid need outranks nobody and is outranked by nobody on that account. 5. Scores stay [bracketed] until the engine reads them from the tables. Never fill a score cell for an empty row, never freeze a live score into prose, and no step on this page asks anyone to type a score. 6. A need that is real and fails the mirror test stays listed with its low validity. It is scored, not deleted. 7. No em dashes. No empty anchors and no links to pages that do not exist: link this site's own routes and use plain text until a target exists. Contact routes to /contact or the GitHub repository, never an email address. 8. Inline styles only, no scripts, so the markup survives any renderer it is pasted into. Table header rows are #f0f3f6.
 
 *Home (`/`)*
 
@@ -71,15 +77,15 @@ People often assume the worst about the other side's motives, then treat the ass
 
 | Score | The question | What settles it |
 |---|---|---|
-| Linkage Accuracy (0 to 100)<br>The Drives column on belief pages | Is this really why they hold the position, or a cover story? | Behavior: the alibi test. The candidate motive that best predicts what the group actually does wins, argued pro and con on the need's own page. |
-| Interest Validity (0 to 100) | Even if it is real, should it be honored, and how far? | The mirror test: reciprocity, the universal test, asks no loss from others, alternative satisfaction, scope and reversibility, unmet and shared. Argued pro and con on the need's validity page. Never the holder's power. |
-| Drive (0 to 100) | What is actually powering this side? | Linkage Accuracy x Validity / 100. Computed, never typed. The engine uses it to name the one conflict that matters on each belief page. |
+| Drives (0 to 1)<br>Linkage Accuracy, in the Interest Scoring Methodology | Is this really what moves the group, or a cover story? | Behavior: the alibi test. The candidate motive that best predicts what the group actually does wins. On a group's own page it is the truth score of the claim that the need moves the group more than other people, with the findings beneath it. |
+| Validity (0 to 1) | Even if it is real, should it be honored, and how far? | The mirror test: reciprocity, the universal test, asks no loss from others, alternative satisfaction, scope and reversibility, unmet and shared. Argued pro and con on the need's own page. Never the holder's power. |
+| Interest score (0 to 1) | What is actually powering this side? | Validity x Drives. Computed, never typed. It names the one conflict that matters on each belief page and ranks a group's needs on its own page. |
 
 ---
 
 ## The Groups
 
-Ranked by how many beliefs list one of the group's needs, then by how many needs the group has. Under each group its needs rank by Validity, so the need that holds up best leads; Linkage Accuracy and Drive sit beside it and reorder nothing here. Copy the group block once per group.
+Ranked by how many beliefs list one of the group's needs, then by how many needs the group has. Under each group its needs rank by Validity, so the need that holds up best leads. A group with a page of its own (the [Groups](https://myklob.github.io/ideastockexchange/beliefs/groups.html) list) links it from its heading; that page ranks the group's needs by Interest score and shows Drives beside Validity. Copy the group block once per group.
 
 | # | Group | Kind | Beliefs | Needs | Best argued need (highest Validity) |
 |---|---|---|---|---|---|
@@ -89,27 +95,27 @@ Ranked by how many beliefs list one of the group's needs, then by how many needs
 
 Kind is a label for finding a group, never a ranking. A government and a household with the same stake sit where their stake puts them.
 
-### [Group name] [N] needs · [N] beliefs · profile page: [link when it exists]
+### [Group name] [N] needs · [N] beliefs · Group page → [a link, for a group with a page of its own]
 
-| The need (who needs what) | Value it serves | Validity | Linkage Accuracy | Drive | Listed on |
-|---|---|---|---|---|---|
-| [need, as a complete sentence]<br>Measured by: [the reading that would show it met or unmet] | [e.g. security] | [Score] | [Score] | [Score] | [belief] (`/beliefs/[slug]`) (supporters); [belief] (`/beliefs/[slug]`) (opponents) |
-| [need]<br>Measured by: [reading] | [value] | [Score] | [Score] | [Score] | [beliefs and sides] |
-| [a need that is real and fails the mirror test, written as plainly as the others]<br>Measured by: [reading] | [value] | [Score] | [Score] | [Score] | [beliefs and sides] |
+| The need (who needs what) | Value it serves | Validity | Listed on |
+|---|---|---|---|
+| [need, as a complete sentence]<br>Measured by: [the reading that would show it met or unmet] | [e.g. security] | [Score] | [belief] (`/beliefs/[slug]`) (supporters); [belief] (`/beliefs/[slug]`) (opponents) |
+| [need]<br>Measured by: [reading] | [value] | [Score] | [beliefs and sides] |
+| [a need that is real and fails the mirror test, written as plainly as the others]<br>Measured by: [reading] | [value] | [Score] | [beliefs and sides] |
 
 ### [Group name] [N] needs · [N] beliefs
 
-| The need (who needs what) | Value it serves | Validity | Linkage Accuracy | Drive | Listed on |
-|---|---|---|---|---|---|
-| [need]<br>Measured by: [reading] | [value] | [Score] | [Score] | [Score] | [beliefs and sides] |
+| The need (who needs what) | Value it serves | Validity | Listed on |
+|---|---|---|---|
+| [need]<br>Measured by: [reading] | [value] | [Score] | [beliefs and sides] |
 
 ### Supporters and opponents, as such
 
 Needs written for a belief's own supporters or opponents rather than for a named group of people. They count like any other, and each is a page waiting for a better name: who, exactly, needs this?
 
-| The need | Value it serves | Validity | Linkage Accuracy | Drive | Listed on |
-|---|---|---|---|---|---|
-| [e.g. "supporters of the ordinance need the vote held before the election"] | [value] | [Score] | [Score] | [Score] | [belief and side] |
+| The need | Value it serves | Validity | Listed on |
+|---|---|---|---|
+| [e.g. "supporters of the ordinance need the vote held before the election"] | [value] | [Score] | [belief and side] |
 
 ---
 
@@ -125,9 +131,9 @@ Needs listed on opposite sides of a belief whose statements say the same thing. 
 
 ## The Primary Conflict Pair on Each Belief
 
-On every belief page, the highest-Drive need on each side that is not shared, staged head to head: the one disagreement actually driving the debate. Drive uses validity on purpose, so a pretext cannot be the primary conflict, and neither can a saintly need nobody is moved by. Ranked by the smaller of the two Drives, so the beliefs where both sides are strongly driven lead.
+On every belief page, the need with the highest Interest score on each side that is not shared, staged head to head: the one disagreement actually driving the debate. The Interest score uses validity on purpose, so a pretext cannot be the primary conflict, and neither can a saintly need nobody is moved by. Ranked by the smaller of the two Interest scores, so the beliefs where both sides are strongly driven lead.
 
-| Belief | Supporters' need (Drive) | Opponents' need (Drive) | Share of the paired weight on the supporting side |
+| Belief | Supporters' need (Interest score) | Opponents' need (Interest score) | Share of the paired weight on the supporting side |
 |---|---|---|---|
 | [belief] (`/beliefs/[slug]`) | [need] ([Score]) | [need] ([Score]) | [percent] |
 
@@ -137,7 +143,7 @@ On every belief page, the highest-Drive need on each side that is not shared, st
 
 Power never counts. Validity is never set by who holds a need, how many of them there are, or how much power they have, and it never absorbs feasibility: how hard a need is to satisfy, and what each side can do without a deal, are read on their own track. There is no power column on this page because a power column would rebuild "might makes right" inside the machine built to replace it. The groups with the least ability to force an outcome often hold the needs that hold up best; this page lets that show rather than averaging it away.
 
-Bad motives are scored, not deleted. The most useful row in any interest table is the one that is real and illegitimate. In the government-ethics beliefs the opponents' list includes "some officeholders want to keep using their position and their families to make money." Its Drive ties for highest on that side; its validity is the lowest on the page. It ranks first as an explanation of behavior and last as something a resolution should honor. That is the information. The same move must be made against your own side, or it is propaganda: "our side needs to win the next election" belongs on both lists of any partisan belief, with the same low validity on both.
+Bad motives are scored, not deleted. The most useful row in any interest table is the one that is real and illegitimate. In the government-ethics beliefs the opponents' list includes "some officeholders want to keep using their position and their families to make money." Its Drives ties for highest on that side; its validity is the lowest on the page. It ranks first as an explanation of behavior and last as something a resolution should honor. That is the information. The same move must be made against your own side, or it is propaganda: "our side needs to win the next election" belongs on both lists of any partisan belief, with the same low validity on both.
 
 ---
 
@@ -146,7 +152,7 @@ Bad motives are scored, not deleted. The most useful row in any interest table i
 | Output | How the scores set it |
 |---|---|
 | Shared interests | The table above: opposite-side needs that say the same thing, both at or above the Resolution Floor of 70, combined by the harmonic mean. Compromise is built here first. |
-| Primary Conflict Pair | The table above: the highest-Drive need on each side that is not shared. |
+| Primary Conflict Pair | The table above: the need with the highest Interest score on each side that is not shared. |
 | Solution scores | A candidate solution earns, for each need it satisfies, the fraction of the need it meets (0 to 1) times the need's validity, summed per side; the overall score is 2 x S x O / (S + O). Two sisters want the same orange: half each scores 0.40; peel to the baker and juice to the drinker scores 0.80; the whole orange to one sister scores zero, because a solution that satisfies only one side has resolved nothing. Needs below the floor earn a solution nothing even when it satisfies them. No need counts extra because its holders are powerful. |
 | Argument importance | Every reason on a belief page speaks to one or more needs, and its importance (`/algorithms/importance-score`) is set by the most valid need it genuinely bears on: validity x how directly the reason bears on it, taking the largest. A true fact that matters to nobody weighs nothing. |
 | Who gains, who pays | Every cost and benefit on a belief page names the need that collects it or pays it. A cost always has an address, and the groups on this page are where the addresses resolve. |

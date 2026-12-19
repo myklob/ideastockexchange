@@ -332,7 +332,16 @@ No scorer reads it (`test_claim_types.py::test_the_kind_moves_no_score`), with o
 `outline_names.py`, `outline_read.py`, `outline_print.py` and `outline_file.py` are the Reason Outline, a plain-text post of any
 number of rows (its names, its reader, the printer behind every page's `p/<key>.txt`, and the filer intake's `outline` form
 uses, explained on `outline.html`); a printout reads back to exactly the rows it was printed from, so sending one back adds
-nothing. `factcheck/` re-checks published rows with a Workflow run (`batches.py` cuts the rows not yet judged,
+nothing. `groups/` gives each group of people with a stake a page, `g/<key>.html` (the owner, December 2026: "a better page for
+interest groups, with an analysis of their current and likely interests across different scenarios and conflicts", sortable
+by how confidently a need belongs to the group and by how valid it is). A group is a row of `content/groups.csv` and its
+cells are edge rows in `ise_tables.GROUP_SECTIONS`, skipped by `tables_to_specs` like topic cells, so no scorer reads them
+(`test_groups.py::test_group_rows_reach_no_scorer`). A need is an interest page, whose truth is its Validity; the claim that
+the need moves the group more than the group it is compared with is a claim page, whose truth is Drives, with the sourced
+findings beneath it; Interest score = Validity x Drives ranks the needs, and buttons re-rank by either. `research.js` (one
+researcher, then a second reader in three parts), `collect.py` (rebuilds `found/` from run journals) and `apply.py` (files
+only what the second reader confirmed, and findings under a tie only where the tie was shown) fill it.
+`factcheck/` re-checks published rows with a Workflow run (`batches.py` cuts the rows not yet judged,
 `factcheck.js` runs one adversarial check, a primary-source second look and a refute check, `verdicts.py` rebuilds every
 verdict from the run journals, `apply.py` files them); `factcheck/judged.json` is the record of every row's verdict, and a
 correction is only ever filed as a sourced reason to disagree, never as an edit. `atomic/` splits compound reasons into

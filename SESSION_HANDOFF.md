@@ -1,5 +1,114 @@
 # Session handoff
 
+## In progress: a page for each group with a stake (started 2026-12-19, branch `claude/wonderful-turing-vtdyto`)
+
+Replace this section when the work is merged. The notes from the session before it follow below, unchanged.
+
+### What the owner asked for (his words)
+
+"I need a better page for interest groups, with an analysis of their current and likely interests across different
+scenarios and conflicts." For each group ("billionaires, tech-bros, Mormons, reform jews, Catholics, Muslim Americans,
+pro-abortion rights activists, MAGA, Denver residents without cars, young people, childless women, and every other
+group we can") the page lists "the interests and motivations that are more confidently associated with distinctly
+being something motivating that group with regard to the important conflicts". "What are the interests of the Forward
+Party members? What are things that would cause them to be different than other groups? ... the things that motivate
+them, the stories they would accept, the arguments they would accept, and the conclusions other groups don't accept?"
+"You can sort by the confidence that the interest is particularly associated with that group, and by how important or
+valid that interest is."
+
+He also said, later the same night: "When you run out of tokens, restart when the tokens reset. When you run out of
+weekly fable tokens, switch to Opus 5.5 and keep going until all this week's tokens are gone." The weekly allowance
+resets 2026-12-20 08:00 UTC (1:00 AM Mountain).
+
+### What his own writing says (read from his Drive copies of the wiki; the wiki host turned a direct read away)
+
+An interest is "the underlying need, desire, fear, or concern that drives someone to hold a position", scored as a
+claim about motivation, "not mind-reading". Two scores: Linkage Accuracy ("Are we right about which interests motivate
+which groups?", moved by surveys, public statements, and revealed preferences such as votes, donations and spending)
+and Interest Validity (how legitimate the need is; his Maslow ranges are the opening guess). "Invalid interests get low
+scores, not ignored." "Each stakeholder has a dedicated profile tracking their behavior across multiple conflicts."
+`templates/stakeholder-profile.html` (2026-10-04) is the repository's form of that page and nothing renders it yet.
+
+### What was decided, and why
+
+- **The pages go on the static site** (`tools/static-site/`), the one live site.
+- **A group is not a page in `pages`.** It is a row of a fourth table, `content/groups.csv`, and its cells are rows of
+  `edges.csv` whose `page` is the group's key and whose section is in `ise_tables.GROUP_SECTIONS`. That is how topics
+  work (`TOPIC_SECTIONS`), so a group gets no truth score, no place on the Scores list, and no scorer reads its rows.
+  Do not add group sections to `TOPIC_SECTIONS` (the outline and intake modules derive from it and their tests pin
+  it), and keep `Corpus.rows` a 3-tuple (it is unpacked in two places).
+- **No number is typed or asserted by a model.** A need is an interest page ("Latter-day Saints need ..."); its
+  Validity is that page's own number, as on every belief page. The tie is an ordinary claim page ("A larger share of
+  Latter-day Saints than of U.S. adults say ..."), named in the group row's `drives` column; each finding a second
+  reader confirmed is filed under it as evidence, on a page that says what kind of source it rests on (`etype`), and
+  the second reader's objection is filed as a reason to disagree. The page's truth score is the confidence, shown as
+  **Drives**, the name belief pages already use for "does this need really move these people". **Interest score** =
+  Validity x Drives, as on a belief page. The Maslow rung is a typed label that breaks ties and is never a number; a
+  share of the group ("62%") is a typed reading with its source.
+- **Sorting:** needs rank by Interest score; the reader can re-sort by Drives or by Validity.
+- **Neutral names**, the owner's own words kept as other names: "Technology founders, executives and venture
+  investors" (tech-bros), "Latter-day Saints" (Mormons), "Abortion-rights activists", "MAGA Republicans", "Adults under
+  30" (young people), "Women without children" (childless women). Every side gets the same test, so the second wave
+  researches the counterparts (anti-abortion activists, white evangelical Protestants, the religiously unaffiliated,
+  progressive activists, adults 65 and older, parents, independents, rural residents, Democrats, Republicans).
+- **Nothing a researcher wrote is filed until a second reader opened its source.** A finding corrected by the second
+  reader is filed as corrected; one it could not support or reach is left out and listed under what was not found.
+
+### The plan, step by step (tick these off here as they land)
+
+1. [x] Research tool in `tools/static-site/groups/`: `research.js` (the Workflow script: one researcher per group,
+   then a second reader on every source), `wave_a.json` and `wave_b.json` (its args), `collect.py` (rebuilds
+   `found/<key>.json` from run journals; prints which groups are still owed a researcher or a second reader).
+2. [ ] Research: wave A (12 groups) is running in two Workflow runs whose journals are under
+   `~/.claude/projects/-home-user-ideastockexchange/424c30b3-681a-5aa5-afb5-9df4d396a1ab/subagents/workflows/`
+   (`wf_bf6fd00b-a29`: Forward Party, MAGA, Latter-day Saints, Catholics, abortion-rights activists, adults under 30;
+   `wf_f5a915a2-acd`: billionaires, tech founders, Reform Jews, Muslim Americans, Denver residents without cars, women
+   without children). Both runs were cut off by the 5-hour usage limit at about 07:00 UTC: billionaires and tech
+   founders finished research (now in `found/`), the other ten did not. The second reading is now cut in three parts
+   (a, b, c; see `collect.py`), and `python3 groups/collect.py --checks key,key` writes each part a group is owed to
+   `checks/` and prints the groups to pass to `research.js` with `"dir"` set to the absolute path of `groups/`, so the
+   run's arguments stay small. Run `wf_7344fb1e-d9a` (10:45 UTC) is the Forward Party's research plus the second
+   reading of billionaires and tech founders. Those journals live only in the first session's container; run `python3 groups/collect.py <journal dir>`
+   and commit `found/` whenever a group finishes. A group with `"verdicts": null` is owed a second reader: pass it
+   to `research.js` with its `research` object in the args and the script skips straight to the second reader.
+   Then wave B. Agents use `agentType: 'fact-checker'`; WebSearch is capped at about 200 calls a turn across all
+   agents, so run one wave per turn.
+   Filed so far (2026-12-19, `groups/apply.py`): billionaires, technology founders and investors, Forward Party
+   members. Run `wf_b33c4a3e-d28` (11:15 UTC) is researching MAGA Republicans, Latter-day Saints, Catholics and
+   abortion-rights activists. Still owed a researcher: Reform Jews, Muslim Americans, Denver residents without cars,
+   adults under 30, women without children, and all of wave B. A group already in `groups.csv` is skipped by
+   `apply.py`, so file each new group with `--only key` and never refile a filed one without reverting it first.
+3. [x] Tables: `GROUP_SECTIONS`, `GROUP_COLS`, `group_rows()`, `read_groups()`, the skip in `tables_to_specs`, the
+   workbook sheet (`write_entry`, including `wb._sheets`), `write_csv`, `sync_content.py` in all three modes,
+   `intake.Tables.keys`, `publish.py` (needed nothing: the gated build stages no `groups.csv`, so its site has no
+   group pages), `export_db.py` (`stake_group` and `stake_group_row`, in JSON, XML, SQL and SQLite), `test_content.py` header pin, `test_outline_names.py` (two tests that walk every stored row).
+4. [x] Pages (`test_groups.py` holds them; the method page's list of tables is still to do, in step 6): `render_group` (one file per group in `g/`), `render_groups` (`groups.html`, cut a hundred to a
+   file with `one_list`), the conflicts view, links from `interests.html`, the interest page and the site map; the
+   build's link check and `TestNoPageGrowsWithTheSite` must learn the `g/` folder. Guide parts in `reading.py`,
+   an entry in `lists.html`, the method page's list of tables.
+5. [x] `groups/apply.py` (written and tested in `test_groups.py::TheFiler`; run it once `found/` holds groups with
+   verdicts): file `found/*.json` into `groups.csv`, `pages.csv` and `edges.csv` (new rows appended at
+   the end, because `factcheck/judged.json` names rows by position), every sentence held to `standalone.py`; then
+   `python3 sync_content.py --to-workbook` and `--check` (never run it with no flag).
+6. [x] Bring `templates/stakeholder-profile.html`, `templates/stakeholder-index.html`, `docs/BELIEF_PAGE_RULES.md`,
+   the wiki copies (`tools/wiki_templates.py --check`), the static-site README and `CLAUDE.md` into step.
+7. [ ] Checks: `python3 tools/static-site/run_tests.py`, `python3 tools/check_templates.py`, a full build with its
+   link check (0 broken), a look in a browser at 1280 and 390 pixels (done 2026-12-19: no overflow, no script errors,
+   axe clean on a group page, `groups.html`, `conflicts.html`, a need page, a tie page and `interests.html`). Then merge `master` in, open a pull request, and merge it
+   once its checks pass.
+8. [ ] Tell the owner in plain words what was built and decided, and answer the Forward Party questions directly
+   from `found/forward-party-members.json` (needs, what sets members apart, stories, arguments, conclusions others
+   reject), saying what could not be sourced.
+
+### If you are picking this up in another session
+
+Fetch the branch and read `git log` first: the list above is only as current as its last commit. Commit and push
+after every step that passes its tests, so the next session can carry on. Do not start a second copy of work another
+session is still doing on this branch.
+
+---
+
+## The session before (2026-12-14)
 Written 2026-12-14 at the end of the "do everything you can to improve the site" session (branch
 `claude/upbeat-knuth-4wifzo`). Replace this file at the end of each session rather than appending to it.
 

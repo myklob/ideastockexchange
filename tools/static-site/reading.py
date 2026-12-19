@@ -529,6 +529,52 @@ WORK_PARTS = [
     ('work-bottom', 'Bottom Line',
      'One sentence typed by the author after the tables above. It is not computed from them and moves no score.'),
 ]
+# A group page (g/<key>.html) keeps one line under each section and links that section's account here.
+GROUP_PARTS = [
+    ('group-who', 'Who They Are',
+     'Who the group is, how many of them there are and who counted, how they are organised, who speaks for them on the '
+     'record, and how well that record speaks for all of them. A group is named the way a neutral survey names it; the '
+     'other names people use are on the line under its heading, with the group it is compared with.'),
+    ('group-needs', 'What This Group Needs',
+     'Each need is an interest with its own page, written as who needs what. Three numbers sit under it. '
+     '<strong>Validity</strong> is the interest page&rsquo;s truth score: whether the need should be honored, held to the '
+     'mirror test (would the group accept the same need honored for its opponents, and what happens if everyone pursues it?). '
+     'Who holds the need, how many of them there are and how much power they have never count. <strong>Drives</strong> is the '
+     'truth score of the claim, linked under the need, that the need moves this group more than it moves the group it is '
+     'compared with. The findings that show it are filed beneath that claim, each typed by the kind of source it rests on, '
+     'and the strongest objection a second reader could find is filed against it; argue either there. <strong>Interest '
+     'score</strong> is Validity x Drives, and the needs are ranked by it, the lower rung of Maslow&rsquo;s ladder first '
+     'where two tie. The buttons above the table re-rank it by Drives or by Validity. A need nobody has argued reads 0.50 '
+     'for Validity, and a tie nothing stands behind reads 0.50 for Drives. A share of the group and a measured gap are typed '
+     'from a source and shown only with it.'),
+    ('group-likely', 'Likely Needs, If Things Change',
+     'Needs the group does not press today but would under a named scenario, each with the scenario, the reasoning from '
+     'what it needs now (typed by the researcher and marked so), and the observation that would show it. Scored the same '
+     'way as the needs above.'),
+    ('group-common', 'Common Ground',
+     'Needs the group holds at about the rate the comparison group does, so they are not what sets it apart. They are where '
+     'a compromise with other groups can start. Here Drives is the truth score of the claim that the group and the '
+     'comparison group hold the need about equally.'),
+    ('group-conflicts', 'Where Each Need Is at Stake',
+     'Each need names the one conflict it is most at stake in. The Conflicts list gathers every group&rsquo;s needs in each '
+     'conflict, so the needs that clash and the ones two sides share can be read beside each other.'),
+    ('group-stories', 'Stories They Tell',
+     'Accounts of what went wrong or how the world works that the group widely tells, attributed to it, with what shows that '
+     'it holds them and who mostly does not. A story is not endorsed by being listed.'),
+    ('group-premises', 'Arguments That Carry Weight With Them',
+     'Kinds of argument the group weighs more heavily than others do: an appeal to scripture, to founders&rsquo; intent, to '
+     'lived experience, to market outcomes, to peer-reviewed data. Knowing them says which reasons can reach the group.'),
+    ('group-conclusions', 'Conclusions Others Do Not Share',
+     'Conclusions most of the group accepts, on the left, or rejects, on the right, where most of the comparison group does '
+     'the opposite, with the readings that show the gap.'),
+    ('group-record', 'What They Did',
+     'Votes, spending, ballot measures, lawsuits and decisions, each beside the needs it fits and the needs it cuts against. '
+     'A record that cuts against a need is a reason to doubt the need moves the group, and belongs on the page of its tie.'),
+    ('group-splits', 'Divisions Inside the Group',
+     'Documented divisions a reader should know before treating the group as one bloc.'),
+    ('group-gaps', 'Looked For and Not Found',
+     'What the research looked for and could not source. A missing figure is reported here and never filled in.'),
+]
 # the two parts every page in OTHER_TITLES can carry after its arguments, said once here rather than on each page
 CHECK_TABLE = ('<strong>Check table.</strong> The page&rsquo;s questions in order, each answered from the pages above it; '
                'the line under it says which answers an author typed. <strong>Hidden assumptions and bias risks</strong>, '
@@ -551,6 +597,10 @@ def other_pages():
     for a, t, text in WORK_PARTS:
         work += [f'<h3 class="sub" id="{a}">{t}</h3>', text]
     out.append(('work-page', 'A page for a book, study or other work', work, exact_for('media')))
+    group = []
+    for a, t, text in GROUP_PARTS:
+        group += [f'<h3 class="sub" id="{a}">{t}</h3>', text]
+    out.append(('group-page', 'A page for a group of people', group, FORMULA))
     return out
 
 

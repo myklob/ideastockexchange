@@ -1,0 +1,2081 @@
+{
+ "key": "billionaires",
+ "research": {
+  "name": "Billionaires",
+  "aka": [
+   "the ultra-wealthy",
+   "the very wealthy",
+   "ultra-high-net-worth individuals",
+   "the roughly 900 U.S. billionaires"
+  ],
+  "definition": "U.S. billionaires are people living in the United States whose net worth Forbes and similar trackers estimate at $1 billion or more. They are not a membership group: they act as individuals and families through their companies, private foundations, super PACs and a few networks such as the Giving Pledge. They are easily confused with millionaires and the top 1 percent: Patriotic Millionaires admits members with $5 million in assets, and the best survey of the very wealthy (SESA, 2011) measured top-1-percent households whose mean wealth was about $14 million, far below a billion.",
+  "size": "About 900: Forbes counted a record 902 U.S. billionaires worth $6.8 trillion combined in its 2025 list (prices as of March 7, 2025).",
+  "size_evidence": {
+   "kind": "statistics",
+   "finding": "Forbes' 2025 World's Billionaires list counted a record 902 U.S. billionaires, up from 813 a year earlier, with a combined net worth of $6.8 trillion.",
+   "source_title": "The countries with the most billionaires 2025",
+   "publisher": "Forbes Australia (reporting the Forbes World's Billionaires list)",
+   "year": "2025",
+   "url": "https://www.forbes.com.au/news/billionaires/the-countries-with-the-most-billionaires-2025/",
+   "quote": "A record 902 American billionaires made the ranking (up from 813 last year), worth a record $6.8 trillion combined.",
+   "group_reading": "902 U.S. billionaires; $6.8 trillion combined"
+  },
+  "organised": "Not as a membership body. Billionaires act through family offices, their companies, private foundations, super PACs and donor networks. The Giving Pledge (founded 2010) has 194 U.S. signers. Patriotic Millionaires, which asks for higher taxes on the rich, admits anyone with $5 million in assets or $1 million in yearly income, so it is mostly millionaires. Technology investors organise through firms such as Andreessen Horowitz and super PACs such as Leading the Future.",
+  "speaks_for": "No body speaks for U.S. billionaires as a whole; on the record they speak as individuals and through what they fund. The Giving Pledge (founded by Bill Gates, Melinda French Gates and Warren Buffett) speaks for its signers. Patriotic Millionaires, chaired by Morris Pearl, and the Proud to Pay More letter speak for a small set of wealthy people asking to be taxed more. Marc Andreessen and Ben Horowitz's Little Tech Agenda speaks for one camp of technology investors.",
+  "record_note": "Every quantitative reading of billionaires' own views comes from proxies: SESA (2011, 83 top-1-percent Chicago-area households, mean wealth about $14 million), UBS's 2025 survey of 87 billionaire clients worldwide, and a content analysis of the 100 richest Americans' public statements up to 2013. Election money figures come from Americans for Tax Fairness, an advocacy group for higher taxes on the rich, working from public filings without a published method; Forbes' endorsement count reached us through Fortune. Patriotic Millionaires and the Giving Pledge speak only for their signers, and Patriotic Millionaires is mostly millionaires, not billionaires.",
+  "comparison": "U.S. adults. For the SESA findings, the general public in national polls from 2000 to 2011; for election money, all federal election spending and general-population donors (ANES 2008).",
+  "needs": [
+   {
+    "need": "Billionaires need federal tax rules that let large fortunes grow and pass to heirs without heavy taxes on wealth or estates.",
+    "rung": "safety",
+    "conflict": "taxes and the size of government",
+    "status": "current",
+    "tie_claim": "Very wealthy Americans favor a lower tax rate on $100 million estates than U.S. adults do.",
+    "value": "secure property",
+    "measured_by": "The effective federal tax rate on billionaires' wealth growth, and the estate tax exemption and rates in force.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In the 2011 SESA pilot survey of top-1-percent wealth-holders in the Chicago area, respondents preferred an average estate tax rate of 19.2% on $100 million estates, against an average of 28.2% preferred by the general public (Inequality Survey, 2007).",
+      "source_title": "Democracy and the Policy Preferences of Wealthy Americans (Perspectives on Politics 11(1), 2013)",
+      "publisher": "Perspectives on Politics, American Political Science Association (author copy, Northwestern University)",
+      "year": "2011",
+      "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf",
+      "quote": "Our limited comparative data on the general public indicate that most Americans preferred a significantly higher tax rate on $100 million estates: an average of 28.2 percent, rather than the 19.2 percent rate favored by our wealthy respondents (refer to Table 9).",
+      "group_reading": "19.2% average preferred rate",
+      "comparison_group": "general public (Inequality Survey, June 2007)",
+      "comparison_reading": "28.2% average preferred rate",
+      "question": "What tax rate should apply to estates worth $100 million?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In a February 2026 national survey of 2,509 U.S. adults by the University of Maryland's Program for Public Consultation, about eight in ten favored an annual federal wealth tax of 2% on wealth over $50 million and 3% over $1 billion, including 88% of Democrats and 72% of Republicans.",
+      "source_title": "Raise Federal Taxes on the Super Wealthy and High Incomes, Say Bipartisan Majorities in the Battlegrounds",
+      "publisher": "Program for Public Consultation, University of Maryland",
+      "year": "2026",
+      "url": "https://publicconsultation.org/common-ground/raise-federal-taxes-on-the-super-wealthy-and-high-incomes-say-bipartisan-majorities-in-the-battlegrounds/",
+      "quote": "Nationally, eight in ten are in favor (Democrats 88%, Republicans 72%).",
+      "comparison_group": "U.S. adults (online opt-in panels, February 11-26, 2026)",
+      "comparison_reading": "about 80% favor",
+      "question": "Annual federal wealth tax of 2% on wealth over $50 million and 3% on wealth over $1 billion"
+     },
+     {
+      "kind": "news",
+      "finding": "ProPublica's analysis of IRS records found the 25 richest Americans paid $13.6 billion in federal income taxes from 2014 to 2018 while their wealth rose $401 billion, a 'true tax rate' of 3.4%; the median household paid 14% of its income in federal taxes, a different measure.",
+      "source_title": "The Secret IRS Files: Trove of Never-Before-Seen Records Reveal How the Wealthiest Avoid Income Tax",
+      "publisher": "ProPublica",
+      "year": "2014-2018",
+      "url": "https://www.propublica.org/article/the-secret-irs-files-trove-of-never-before-seen-records-reveal-how-the-wealthiest-avoid-income-tax",
+      "quote": "That's a staggering sum, but it amounts to a true tax rate of only 3.4%.",
+      "group_reading": "3.4% of wealth growth paid in federal income tax (25 richest)",
+      "comparison_group": "median U.S. household",
+      "comparison_reading": "14% of income paid in federal taxes (conventional rate, not comparable)"
+     }
+    ],
+    "against": [
+     {
+      "point": "Some very wealthy people ask to be taxed more: the Proud to Pay More letter, run with Patriotic Millionaires and partners, tells elected leaders to tax the super rich.",
+      "quote": "Elected leaders must tax us, the super rich.",
+      "source_title": "Proud to Pay More",
+      "url": "https://proudtopaymore.org/"
+     },
+     {
+      "point": "SESA measured top-1-percent households in 2011, not billionaires, and two-thirds of them, like 61% of the public, accepted that high earners should pay a larger share of income in taxes.",
+      "quote": "Two-thirds (66 percent) of the wealthy, like 61 percent of the general public, say that people with high incomes should pay a larger share of their incomes in taxes than those with low incomes.",
+      "source_title": "Democracy and the Policy Preferences of Wealthy Americans",
+      "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf"
+     },
+     {
+      "point": "By headcount more billionaires publicly backed the Democratic nominee than the Republican in 2024 (Forbes, 81 to 51), so the tax preference is not uniform across the group.",
+      "quote": "Tracking the movements of the rich, Forbes found that 81 billionaires support Harris and some 51 back former president Donald Trump, as of publication.",
+      "source_title": "Fortune report on Forbes' count of billionaires backing Harris and Trump",
+      "url": "https://fortune.com/2024/10/23/billioniares-back-harris-more-than-trump-musk-cuban/"
+     }
+    ]
+   },
+   {
+    "need": "Billionaires need federal deficits brought down by restraining spending on Social Security, Medicare and other domestic programs.",
+    "rung": "safety",
+    "conflict": "Social Security, Medicare and the national debt",
+    "status": "current",
+    "tie_claim": "A larger share of very wealthy Americans than of U.S. adults favor cutting domestic programs such as Medicare, education and highways to reduce federal deficits.",
+    "value": "fiscal stability",
+    "measured_by": "Whether deficit-reduction laws cut Social Security, Medicare and domestic spending rather than raising revenue.",
+    "shared_with_most": false,
+    "prevalence": "58%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In SESA (2011), 58% of top-1-percent wealth-holders in the Chicago area favored cutting domestic programs like Medicare, education and highways to cut the federal deficit, against 27% of the general public in a January 2011 CBS poll.",
+      "source_title": "Democracy and the Policy Preferences of Wealthy Americans (Perspectives on Politics 11(1), 2013)",
+      "publisher": "Perspectives on Politics, American Political Science Association (author copy, Northwestern University)",
+      "year": "2011",
+      "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf",
+      "quote": "Likewise, a majority (58 percent) of the wealthy, unlike most of the general public, favored “cuts in spending on domestic programs like Medicare, education, and highways in order to cut the federal budget deficit.”",
+      "group_reading": "58% favor",
+      "comparison_group": "general public (CBS, January 2011)",
+      "comparison_reading": "27% favor"
+     },
+     {
+      "kind": "survey",
+      "finding": "SESA's wealthy respondents tilted toward cutting Social Security by a net 33 points (cut minus expand), while the general public favored expanding it 59% to 10% (Chicago Council, June 2010).",
+      "source_title": "Democracy and the Policy Preferences of Wealthy Americans (Perspectives on Politics 11(1), 2013)",
+      "publisher": "Perspectives on Politics, American Political Science Association (author copy, Northwestern University)",
+      "year": "2011",
+      "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf",
+      "quote": "Crucially, substantial majorities of the public favored expanding (59 percent) rather than cutting back (10 percent) Social Security and expanding (59 percent) rather than cutting back (15 percent) federal health care programs.",
+      "group_reading": "net -33 (expand minus cut back)",
+      "comparison_group": "general public (Chicago Council on Global Affairs, June 2010)",
+      "comparison_reading": "net +46; 59% expand, 10% cut back",
+      "question": "Should Social Security spending be expanded, cut back or kept about the same?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In SESA (2011), 87% of the wealthy respondents called budget deficits a very important problem, while in a March 2011 CBS poll only 7% of the public named deficits or the debt as the most important problem.",
+      "source_title": "Democracy and the Policy Preferences of Wealthy Americans (Perspectives on Politics 11(1), 2013)",
+      "publisher": "Perspectives on Politics, American Political Science Association (author copy, Northwestern University)",
+      "year": "2011",
+      "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf",
+      "quote": "Fully 87 percent of our wealthy respondents said deficits are a “very important” problem facing the country.",
+      "group_reading": "87% very important",
+      "comparison_group": "general public (CBS, March 2011, open-ended most important problem)",
+      "comparison_reading": "7% named deficits or the debt (different question)"
+     }
+    ],
+    "against": [
+     {
+      "point": "The same wealthy respondents were more willing than the public to pay more taxes to cut deficits (65% against 34%), so they did not rule out revenue.",
+      "quote": "A majority (65 percent) of the wealthy said they would be “willing to pay more taxes in order to reduce federal budget deficits,” while only 34 percent of the general public expressed such willingness.",
+      "source_title": "Democracy and the Policy Preferences of Wealthy Americans",
+      "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf"
+     },
+     {
+      "point": "About half of SESA's wealthy favored raising the Social Security payroll tax cap, near the public's 60%.",
+      "quote": "roughly half (47 percent) of the wealthy actually favored raising the “cap” on wages and salaries subject to Social Security payroll taxes, so that high-income people would pay higher payroll taxes than they now do.",
+      "source_title": "Democracy and the Policy Preferences of Wealthy Americans",
+      "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf"
+     },
+     {
+      "point": "The data are from 2011 and cover top-1-percent households in one metro area, with 83 respondents, not billionaires nationally."
+     }
+    ]
+   },
+   {
+    "need": "Billionaires need the legal freedom to spend large sums through super PACs and other political committees to elect the candidates they favor.",
+    "rung": "esteem",
+    "conflict": "election rules and democracy reform",
+    "status": "current",
+    "tie_claim": "Billionaire families supplied about one of every six dollars spent in 2024 federal elections, and a far larger share of very wealthy Americans than of U.S. adults give money to campaigns.",
+    "value": "political voice",
+    "measured_by": "Whether federal law keeps unlimited independent election spending legal, and billionaires' share of federal election money.",
+    "shared_with_most": false,
+    "prevalence": "68%",
+    "evidence": [
+     {
+      "kind": "expert_data",
+      "finding": "Americans for Tax Fairness found that 100 billionaire families gave a record $2.6 billion to 2024 federal elections, about one of every six dollars spent by all candidates, parties and committees.",
+      "source_title": "Billionaires Buying Elections: They've Come to Collect",
+      "publisher": "Americans for Tax Fairness",
+      "year": "2024",
+      "url": "https://americansfortaxfairness.org/?p=10025355",
+      "quote": "Just 100 billionaire families poured a record-breaking $2.6 billion into federal elections in 2024,",
+      "group_reading": "$2.6 billion, about one-sixth of all federal election spending",
+      "comparison_group": "all federal candidates, parties and committees",
+      "comparison_reading": "the other five-sixths"
+     },
+     {
+      "kind": "survey",
+      "finding": "In SESA (2011), 68% of top-1-percent wealth-holders had given money to politics in the prior twelve months, against 14% of general-population respondents in the 2008 American National Election Study.",
+      "source_title": "Democracy and the Policy Preferences of Wealthy Americans (Perspectives on Politics 11(1), 2013)",
+      "publisher": "Perspectives on Politics, American Political Science Association (author copy, Northwestern University)",
+      "year": "2011",
+      "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf",
+      "quote": "(By comparison, in the American National Election Study survey conducted shortly after the 2008 presidential election, just 14 percent of the general-population respondents reported having contributed money to a candidate, party, or Political Action Committee.)",
+      "group_reading": "68% contributed",
+      "comparison_group": "general population (ANES 2008)",
+      "comparison_reading": "14% contributed"
+     },
+     {
+      "kind": "survey",
+      "finding": "In a February 2026 national survey, 82% of U.S. adults (85% of Democrats, 82% of Republicans) favored a constitutional amendment letting Congress and states restrict or prohibit corporations and PACs from spending to influence elections.",
+      "source_title": "Major Political Reforms Favored by Both Democrats and Republicans in the Battlegrounds",
+      "publisher": "Program for Public Consultation, University of Maryland",
+      "year": "2026",
+      "url": "https://publicconsultation.org/redistricting/major-political-reforms-favored-by-both-democrats-and-republicans-in-the-battlegrounds/",
+      "quote": "Nationally, over eight in ten are in favor (Democrats 85%, Republicans 82%, overall 82%).",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "82% favor allowing limits",
+      "question": "Constitutional amendment to allow Congress and state legislatures to restrict or prohibit corporations and PACs from spending money to influence elections"
+     }
+    ],
+    "against": [
+     {
+      "point": "Americans for Tax Fairness campaigns for higher taxes on the rich, and its page gives no method for how billionaire donors were identified."
+     },
+     {
+      "point": "No survey asks billionaires whether they oppose limits on election spending; the need is inferred from spending, and many billionaires give modestly or not at all (Forbes found only 26 had given $1 million or more to Trump and 28 to Harris by October 2024).",
+      "quote": "All in all, 26 billionaires have donated at least $1 million to Trump, estimates Forbes.",
+      "source_title": "Fortune report on Forbes' count of billionaires backing Harris and Trump",
+      "url": "https://fortune.com/2024/10/23/billioniares-back-harris-more-than-trump-musk-cuban/"
+     }
+    ]
+   },
+   {
+    "need": "Billionaires need to fund their policy goals while keeping their own positions on unpopular issues out of public view.",
+    "rung": "below-floor",
+    "conflict": "election rules and democracy reform",
+    "status": "current",
+    "tie_claim": "The 100 richest Americans contribute to politics at a far higher rate than U.S. adults, yet 96% of them said nothing in public about Social Security over a decade.",
+    "value": "discretion",
+    "measured_by": "The share of the richest Americans who state public positions on the policies their money supports.",
+    "shared_with_most": false,
+    "prevalence": "96%",
+    "evidence": [
+     {
+      "kind": "expert_data",
+      "finding": "Page, Seawright and Lacombe found that 96% of Forbes' 100 richest Americans (as of 2013) said nothing in public about Social Security over a ten-year period.",
+      "source_title": "The Ultra-Rich Are Ultra-Conservative (interview with Matthew Lacombe on Billionaires and Stealth Politics)",
+      "publisher": "Jacobin",
+      "year": "2004-2013",
+      "url": "https://jacobin.com/2019/07/billionaires-and-stealth-politics",
+      "quote": "96 percent of Forbes’s one hundred richest Americans (as of 2013) said nothing in public about Social Security.",
+      "group_reading": "96% silent on Social Security"
+     },
+     {
+      "kind": "expert_data",
+      "finding": "The same study found that from 2001 to the end of 2012, 92% of the 100 richest U.S. billionaires contributed to a political cause, and 36% bundled others' contributions or hosted fundraisers.",
+      "source_title": "The Ultra-Rich Are Ultra-Conservative (interview with Matthew Lacombe on Billionaires and Stealth Politics)",
+      "publisher": "Jacobin",
+      "year": "2001-2012",
+      "url": "https://jacobin.com/2019/07/billionaires-and-stealth-politics",
+      "quote": "92 percent of the country’s hundred richest billionaires (combined wealth: $2.2 trillion) contributed to a political cause.",
+      "group_reading": "92% contributed",
+      "comparison_group": "general population (ANES 2008, from SESA paper)",
+      "comparison_reading": "14% contributed"
+     },
+     {
+      "kind": "expert_claim",
+      "finding": "Page, Seawright and Lacombe conclude that many or most billionaires quietly work for policies opposed by large majorities, naming cuts to Social Security, lower taxes on the rich and freezing or scrapping the minimum wage.",
+      "source_title": "The Ultra-Rich Are Ultra-Conservative (interview with Matthew Lacombe on Billionaires and Stealth Politics)",
+      "publisher": "Jacobin",
+      "year": "2019",
+      "url": "https://jacobin.com/2019/07/billionaires-and-stealth-politics",
+      "quote": "many or most billionaires appear to favor, and quietly work for, policies that are opposed by large majorities of Americans"
+     }
+    ],
+    "against": [
+     {
+      "point": "The statement data end in 2013; since then some of the richest Americans have spent in full public view, such as Elon Musk, the largest spender of 2024 at over $278 million.",
+      "quote": "Elon Musk was the largest political spender of the 2024 election cycle, contributing over $278 million",
+      "source_title": "Billionaires Buying Elections: They've Come to Collect",
+      "url": "https://americansfortaxfairness.org/?p=10025355"
+     },
+     {
+      "point": "Silence may reflect privacy or personal security rather than a strategy to avoid opposition; the motive is inferred from silence, not stated by billionaires."
+     }
+    ]
+   },
+   {
+    "need": "Billionaires who build and invest in technology companies need one uniform set of federal rules for artificial intelligence instead of differing state laws.",
+    "rung": "self-actualization",
+    "conflict": "technology, AI and platform regulation",
+    "status": "current",
+    "tie_claim": "Technology billionaires and their firms have committed more than $100 million to elect candidates who favor uniform federal AI rules, while 80% of U.S. adults want AI safety rules kept even if development slows.",
+    "value": "innovation",
+    "measured_by": "Whether Congress passes a federal AI standard that overrides state AI laws, and how strict it is.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "news",
+      "finding": "In August 2025 technology donors including Andreessen Horowitz, Greg Brockman, Joe Lonsdale and Ron Conway launched the Leading the Future super PAC with more than $100 million committed, aiming to back candidates who support uniform federal AI regulations.",
+      "source_title": "NBC News on the Leading the Future AI super PAC (October 24, 2025)",
+      "publisher": "NBC News",
+      "year": "2025",
+      "url": "https://www.nbcnews.com/politics/trump-administration/white-house-irked-leading-future-new-100m-ai-super-pac-rcna239392",
+      "quote": "the only underlying goal of politically backing candidates who support uniform federal AI regulations",
+      "group_reading": "more than $100 million committed"
+     },
+     {
+      "kind": "platform",
+      "finding": "Andreessen Horowitz's founders wrote in July 2024 that regulators had been cleared to hobble new industries such as blockchain and were being given the same green light on AI.",
+      "source_title": "The Little Tech Agenda",
+      "publisher": "Andreessen Horowitz",
+      "year": "2024",
+      "url": "https://a16z.com/the-little-tech-agenda/",
+      "quote": "Regulatory agencies are being green lit in real time to do the same to Artificial Intelligence"
+     },
+     {
+      "kind": "survey",
+      "finding": "In a Gallup survey of April 25 to May 5, 2025, 80% of U.S. adults said the government should maintain rules for AI safety and data security even if it means developing AI more slowly; 9% preferred faster development with fewer rules.",
+      "source_title": "Americans Prioritize AI Safety and Data Security",
+      "publisher": "Gallup",
+      "year": "2025",
+      "url": "https://news.gallup.com/poll/694685/americans-prioritize-safety-data-security.aspx",
+      "quote": "80% of U.S. adults believe the government should maintain rules for AI safety and data security",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "80% keep safety rules even if slower; 9% faster with fewer rules"
+     }
+    ],
+    "against": [
+     {
+      "point": "The named donors are a handful of technology investors and executives, not billionaires as a class; no record shows billionaires outside technology backing this goal."
+     },
+     {
+      "point": "Andreessen Horowitz says it backs or opposes politicians of either party on technology alone, so the need does not track party, and a uniform federal rule is still a rule, not deregulation.",
+      "quote": "We support or oppose politicians regardless of party and regardless of their positions on other issues.",
+      "source_title": "The Little Tech Agenda",
+      "url": "https://a16z.com/the-little-tech-agenda/"
+     }
+    ]
+   },
+   {
+    "need": "Billionaires need public schools improved through competition, charter schools and merit pay rather than through large increases in public spending.",
+    "rung": "esteem",
+    "conflict": "education and schools",
+    "status": "current",
+    "tie_claim": "A larger share of very wealthy Americans than of U.S. adults favor charter schools, and a far smaller share favor spending whatever is necessary for good public schools.",
+    "value": "merit",
+    "measured_by": "Charter school enrollment and merit pay rules, against public school spending per pupil.",
+    "shared_with_most": false,
+    "prevalence": "90%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In SESA (2011), 90% of top-1-percent wealth-holders favored charter schools, against 71% of the general public (Gallup, June 2010).",
+      "source_title": "Democracy and the Policy Preferences of Wealthy Americans (Perspectives on Politics 11(1), 2013)",
+      "publisher": "Perspectives on Politics, American Political Science Association (author copy, Northwestern University)",
+      "year": "2011",
+      "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf",
+      "quote": "A similarly overwhelming majority of the wealthy (90 percent), agreeing with a large majority of the public (71 percent), favored schools that operate under a charter or contract",
+      "group_reading": "90% favor",
+      "comparison_group": "general public (Gallup, June 2010)",
+      "comparison_reading": "71% favor"
+     },
+     {
+      "kind": "survey",
+      "finding": "In SESA (2011), 35% of the wealthy said the federal government should spend whatever is necessary so all children have really good public schools, against 87% of the general public (Inequality Survey, 2007).",
+      "source_title": "Democracy and the Policy Preferences of Wealthy Americans (Perspectives on Politics 11(1), 2013)",
+      "publisher": "Perspectives on Politics, American Political Science Association (author copy, Northwestern University)",
+      "year": "2011",
+      "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf",
+      "quote": "Crucially, only about one-third (35 percent) of the wealthy said that the federal government should “spend whatever is necessary to ensure that all children have really good public schools they can go to,” while 87 percent of the public said this.",
+      "group_reading": "35% agree",
+      "comparison_group": "general public (Inequality Survey, June 2007)",
+      "comparison_reading": "87% agree"
+     }
+    ],
+    "against": [
+     {
+      "point": "On vouchers the wealthy and the public were nearly level (55% against 52%).",
+      "quote": "About half of the wealthy (55 percent) and of the general public (52 percent) favored vouchers",
+      "source_title": "Democracy and the Policy Preferences of Wealthy Americans",
+      "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf"
+     },
+     {
+      "point": "A majority of the wealthy would pay more taxes for early childhood education, close to the public's level.",
+      "quote": "As Table 7 indicates, a majority (58 percent) of our wealthy respondents also said they would be willing to pay more taxes for early childhood education in kindergarten and nursery school, which is comparable to the 66% level of willingness among the general public.",
+      "source_title": "Democracy and the Policy Preferences of Wealthy Americans",
+      "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf"
+     },
+     {
+      "point": "SESA is a 2011 Chicago-area survey of 83 top-1-percent households, not billionaires."
+     }
+    ]
+   },
+   {
+    "need": "Billionaires need well-maintained public infrastructure such as highways, bridges and airports.",
+    "rung": "safety",
+    "conflict": "transportation (cars, transit, streets)",
+    "status": "current",
+    "tie_claim": "Very wealthy Americans favor expanding federal infrastructure spending by about the same net margin as U.S. adults.",
+    "value": "public goods",
+    "measured_by": "Federal spending on highways, bridges and airports and the condition of that infrastructure.",
+    "shared_with_most": true,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In SESA (2011), the wealthy tilted toward expanding public infrastructure by a net 50 points, close to the general public's net 44 points (Chicago Council, June 2010); infrastructure was one of only three of twelve programs the wealthy wanted expanded.",
+      "source_title": "Democracy and the Policy Preferences of Wealthy Americans (Perspectives on Politics 11(1), 2013)",
+      "publisher": "Perspectives on Politics, American Political Science Association (author copy, Northwestern University)",
+      "year": "2011",
+      "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf",
+      "quote": "Our wealthy respondents leaned toward expanding rather than cutting back only three of the twelve federal government programs we asked about: “improving public infrastructure such as highways, bridges and airports”; scientific research; and aid to education.",
+      "group_reading": "net +50 (expand minus cut back)",
+      "comparison_group": "general public (Chicago Council on Global Affairs, June 2010)",
+      "comparison_reading": "net +44",
+      "question": "Should spending on improving public infrastructure such as highways, bridges and airports be expanded, cut back or kept the same?"
+     }
+    ],
+    "against": [
+     {
+      "point": "In a deficit context, 58% of the same wealthy respondents, against 27% of the public, favored cutting domestic programs including highways.",
+      "quote": "Likewise, a majority (58 percent) of the wealthy, unlike most of the general public, favored “cuts in spending on domestic programs like Medicare, education, and highways in order to cut the federal budget deficit.”",
+      "source_title": "Democracy and the Policy Preferences of Wealthy Americans",
+      "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf"
+     },
+     {
+      "point": "The data are from 2011 and one metro area; no newer reading of billionaires on infrastructure was found."
+     }
+    ]
+   },
+   {
+    "need": "Billionaires need room to run businesses free of federal regulation that interferes with the free enterprise system.",
+    "rung": "self-actualization",
+    "conflict": "wealth, inequality and antitrust",
+    "status": "current",
+    "tie_claim": "About the same share of very wealthy Americans as of U.S. adults say the federal government has gone too far in regulating business.",
+    "value": "economic freedom",
+    "measured_by": "The volume and reach of federal business regulation and antitrust enforcement.",
+    "shared_with_most": true,
+    "prevalence": "69%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In SESA (2011), 69% of the wealthy said the federal government has gone too far in regulating business and interfering with free enterprise, close to 65% of the general public (Washington Post, October 2000).",
+      "source_title": "Democracy and the Policy Preferences of Wealthy Americans (Perspectives on Politics 11(1), 2013)",
+      "publisher": "Perspectives on Politics, American Political Science Association (author copy, Northwestern University)",
+      "year": "2011",
+      "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf",
+      "quote": "But a large majority of the wealthy (69 percent), like a similar proportion of the public (65 percent), said that “the federal government has gone too far in regulating business and interfering with the free enterprise system” (refer to Table 8).",
+      "group_reading": "69% agree",
+      "comparison_group": "general public (Washington Post, October 2000)",
+      "comparison_reading": "65% agree"
+     }
+    ],
+    "against": [
+     {
+      "point": "On specific sectors the gap is wide: the public wanted more regulation of big corporations (net +33) and the oil industry (net +50), where the wealthy wanted less (net -20) or only slightly more (net +5).",
+      "quote": "In every one of the five specific cases for which we have comparable data, the general public leaned more toward increased regulation than the wealthy did.",
+      "source_title": "Democracy and the Policy Preferences of Wealthy Americans",
+      "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf"
+     },
+     {
+      "point": "The public comparison is from 2000 and the wealthy reading from 2011, so the two were not asked at the same time."
+     }
+    ]
+   },
+   {
+    "need": "Billionaires need income differences in America to stay within bounds that most people regard as fair.",
+    "rung": "belonging",
+    "conflict": "wealth, inequality and antitrust",
+    "status": "current",
+    "tie_claim": "About the same share of very wealthy Americans as of U.S. adults say income differences in America are too large.",
+    "value": "fairness",
+    "measured_by": "Measured income inequality and the share of people who say income differences are too large.",
+    "shared_with_most": true,
+    "prevalence": "62%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In SESA (2011), 62% of the wealthy said differences in income in America are too large, against 63% of the general public (General Social Survey, 2008).",
+      "source_title": "Democracy and the Policy Preferences of Wealthy Americans (Perspectives on Politics 11(1), 2013)",
+      "publisher": "Perspectives on Politics, American Political Science Association (author copy, Northwestern University)",
+      "year": "2011",
+      "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf",
+      "quote": "About two-thirds (62 percent) said that “differences in income in America are too large.” In all these respects, the views of the wealthy are rather close to those of the general public as a whole (refer to Table 10).",
+      "group_reading": "62% agree",
+      "comparison_group": "general public (GSS 2008)",
+      "comparison_reading": "63% agree"
+     }
+    ],
+    "against": [
+     {
+      "point": "The agreement stops at remedies: 87% of the wealthy said reducing income differences is not the government's responsibility, while 46% of the public said it is.",
+      "quote": "A very large majority (87 percent) of the wealthy said it is not “the responsibility of the government to reduce the differences in income between people with high incomes and those with low incomes.”",
+      "source_title": "Democracy and the Policy Preferences of Wealthy Americans",
+      "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf"
+     },
+     {
+      "point": "SESA respondents averaged about $14 million in wealth in 2011; billionaires were not measured."
+     }
+    ]
+   },
+   {
+    "need": "Billionaires need the freedom to direct their fortunes to charitable causes of their own choosing through private foundations and public pledges.",
+    "rung": "self-actualization",
+    "conflict": "taxes and the size of government",
+    "status": "current",
+    "tie_claim": "Billionaires who signed the Giving Pledge have sent most of their giving to private foundations they set up rather than to other charities.",
+    "value": "legacy",
+    "measured_by": "The share of billionaire giving that goes to private foundations, and the share of pledged wealth actually given.",
+    "shared_with_most": false,
+    "prevalence": "13%",
+    "evidence": [
+     {
+      "kind": "platform",
+      "finding": "The Giving Pledge, founded in 2010 by Bill Gates, Melinda French Gates and Warren Buffett, is a public promise by very wealthy people to give the majority of their wealth to charity in their lifetimes or wills.",
+      "source_title": "About the Giving Pledge",
+      "publisher": "The Giving Pledge",
+      "year": "2026",
+      "url": "https://givingpledge.org/about",
+      "quote": "a promise by the world's wealthiest philanthropists to give the majority of their wealth to charitable causes"
+     },
+     {
+      "kind": "expert_data",
+      "finding": "The Institute for Policy Studies counted 194 U.S. Giving Pledge signers; 110 are still billionaires, holding $1.7 trillion, almost 13% of the 876 U.S. billionaires.",
+      "source_title": "The Giving Pledge at 15",
+      "publisher": "Institute for Policy Studies",
+      "year": "2025",
+      "url": "https://ips-dc.org/report-giving-pledge-at-15/",
+      "quote": "Together, they account for almost 13 percent of the total 876 billionaires in the United States.",
+      "group_reading": "about 13% of U.S. billionaires are signers who remain billionaires"
+     },
+     {
+      "kind": "expert_data",
+      "finding": "The Institute for Policy Studies estimates that the original 2010 pledgers gave about $206 billion, of which $164 billion, or 80%, went to private foundations.",
+      "source_title": "The Giving Pledge at 15",
+      "publisher": "Institute for Policy Studies",
+      "year": "2025",
+      "url": "https://ips-dc.org/report-giving-pledge-at-15/",
+      "quote": "Of that amount, Pledgers donated an estimated $164 billion, or 80 percent, to private foundations.",
+      "group_reading": "80% of giving to private foundations"
+     }
+    ],
+    "against": [
+     {
+      "point": "Pledged giving has not kept pace with wealth: the 32 original U.S. pledgers still worth over $1 billion grew their combined net worth 283% since 2010, and only one living 2010 couple has fulfilled the pledge.",
+      "quote": "Their combined net worth has grown by 283 percent since 2010 (166 percent when adjusted for inflation).",
+      "source_title": "The Giving Pledge at 15",
+      "url": "https://ips-dc.org/report-giving-pledge-at-15/"
+     },
+     {
+      "point": "About 87% of U.S. billionaires are not among the signers who remain billionaires, and no comparison with other donors' use of private foundations was found."
+     },
+     {
+      "point": "Some wealthy signers of Proud to Pay More say taxes, not chosen charity, should carry the load.",
+      "quote": "Not only do we want to be taxed more but we believe we must be taxed more.",
+      "source_title": "Proud to Pay More",
+      "url": "https://proudtopaymore.org/"
+     }
+    ]
+   },
+   {
+    "need": "Billionaires need the freedom to move their homes and fortunes to places that tax wealth more lightly.",
+    "rung": "safety",
+    "conflict": "taxes and the size of government",
+    "status": "likely",
+    "scenario": "If Congress or a populous state enacts an annual tax on billionaires' wealth within the next five years.",
+    "reasoning": "UBS reports that 36% of its billionaire clients have relocated at least once and that 35% cite organising tax affairs more efficiently as a top reason, while about 80% of U.S. adults favor an annual wealth tax, so a wealth tax that prompts moves is a live prospect.",
+    "would_confirm": "A measurable rise in billionaires changing their state or country of residence within two years of such a tax taking effect.",
+    "tie_claim": "A larger share of billionaires than of U.S. adults have changed residence partly to organise their tax affairs.",
+    "value": "mobility",
+    "measured_by": "Changes in billionaires' state or country of residence after a wealth tax is enacted.",
+    "shared_with_most": false,
+    "prevalence": "36%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In UBS's 2025 survey of 87 billionaire clients in Switzerland, Europe, Asia and the United States, 36% said they had relocated at least once and 9% were considering it.",
+      "source_title": "UBS Billionaire Ambitions Report 2025 (press release, December 4, 2025)",
+      "publisher": "UBS",
+      "year": "2025",
+      "url": "https://www.ubs.com/global/en/media/display-page-ndp/en-20251204-billionaire-ambitions-report-2025.html",
+      "quote": "with 36% saying they have relocated at least once",
+      "group_reading": "36% relocated at least once; 9% considering"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same UBS survey, 35% of billionaires who relocated named the ability to organise tax affairs more efficiently as a reason, alongside quality of life (36%) and geopolitical concerns (36%).",
+      "source_title": "UBS Billionaire Ambitions Report 2025 (press release, December 4, 2025)",
+      "publisher": "UBS",
+      "year": "2025",
+      "url": "https://www.ubs.com/global/en/media/display-page-ndp/en-20251204-billionaire-ambitions-report-2025.html",
+      "quote": "the ability to organize tax affairs more efficiently (35%)",
+      "group_reading": "35% cite tax"
+     },
+     {
+      "kind": "survey",
+      "finding": "In a February 2026 national survey by the Program for Public Consultation, about eight in ten U.S. adults favored an annual federal wealth tax of 2% over $50 million and 3% over $1 billion.",
+      "source_title": "Raise Federal Taxes on the Super Wealthy and High Incomes, Say Bipartisan Majorities in the Battlegrounds",
+      "publisher": "Program for Public Consultation, University of Maryland",
+      "year": "2026",
+      "url": "https://publicconsultation.org/common-ground/raise-federal-taxes-on-the-super-wealthy-and-high-incomes-say-bipartisan-majorities-in-the-battlegrounds/",
+      "quote": "Nationally, eight in ten are in favor (Democrats 88%, Republicans 72%).",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "about 80% favor"
+     }
+    ],
+    "against": [
+     {
+      "point": "UBS's sample is 87 of its own clients worldwide, not a sample of U.S. billionaires, and quality of life and geopolitics were cited as often as tax.",
+      "quote": "The total sample size was 87 respondents.",
+      "source_title": "UBS Billionaire Ambitions Report 2025",
+      "url": "https://www.ubs.com/global/en/media/display-page-ndp/en-20251204-billionaire-ambitions-report-2025.html"
+     },
+     {
+      "point": "No comparable figure for U.S. adults moving for tax reasons was found, so the gap is assumed rather than measured."
+     }
+    ]
+   },
+   {
+    "need": "Billionaires need stable and predictable trade rules so that tariffs do not disrupt the companies and investments their fortunes rest on.",
+    "rung": "safety",
+    "conflict": "trade, jobs and wages",
+    "status": "likely",
+    "scenario": "If high U.S. tariffs remain in place through the late 2020s.",
+    "reasoning": "Tariffs topped the list of worries for the coming year among billionaires in UBS's 2025 survey (66%), with policy uncertainty also high, so lasting tariffs would keep both concerns live for owners of global companies.",
+    "would_confirm": "Billionaires' public statements, lobbying or election giving shifting toward candidates who promise lower or more predictable tariffs.",
+    "tie_claim": "A larger share of billionaires than of U.S. adults name tariffs as a top worry for the coming year.",
+    "value": "predictability",
+    "measured_by": "Average U.S. tariff rates and how often they change, and billionaires' stated worry about tariffs in repeat surveys.",
+    "shared_with_most": false,
+    "prevalence": "66%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In UBS's 2025 survey of 87 billionaire clients, tariffs topped the list of worries for the next year at 66%, ahead of major geopolitical conflict (63%) and policy uncertainty (59%).",
+      "source_title": "UBS Billionaire Ambitions Report 2025 (press release, December 4, 2025)",
+      "publisher": "UBS",
+      "year": "2025",
+      "url": "https://www.ubs.com/global/en/media/display-page-ndp/en-20251204-billionaire-ambitions-report-2025.html",
+      "quote": "Topping the list of worries in the next year are tariffs (66%)",
+      "group_reading": "66% name tariffs"
+     }
+    ],
+    "against": [
+     {
+      "point": "The UBS sample is global and small (87 clients), so the share of U.S. billionaires worried about tariffs is not reported separately, and no U.S. adult comparison was found."
+     },
+     {
+      "point": "Worry in a survey is not action: no record was found of U.S. billionaires shifting election money over tariffs, and most 2024 billionaire money backed Republican candidates.",
+      "quote": "Over two-thirds (70%) of billionaire-family contributions went in support of GOP candidates and conservative causes.",
+      "source_title": "Billionaires Buying Elections: They've Come to Collect",
+      "url": "https://americansfortaxfairness.org/?p=10025355"
+     }
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "story": "Many very wealthy Americans hold that federal budget deficits are among the most important problems facing the country.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In SESA (2011), 87% of top-1-percent wealth-holders called budget deficits a very important problem, the highest of eleven problems, while a March 2011 CBS poll found only 7% of the public naming deficits or the debt as the most important problem.",
+     "source_title": "Democracy and the Policy Preferences of Wealthy Americans (Perspectives on Politics 11(1), 2013)",
+     "publisher": "Perspectives on Politics, American Political Science Association (author copy, Northwestern University)",
+     "year": "2011",
+     "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf",
+     "quote": "Only 7 percent mentioned deficits or the national debt, and only 3 percent cited education.",
+     "group_reading": "87% very important",
+     "comparison_group": "general public (CBS, March 2011)",
+     "comparison_reading": "7% named deficits as most important problem"
+    },
+    "rejected_by": "Most U.S. adults in 2011, who put jobs and the economy first."
+   },
+   {
+    "story": "Many very wealthy Americans hold that jobs and skills come from private enterprise and that government job and retraining programs do not work well.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In SESA (2011), 70% of the wealthy said federal worker retraining efforts just create big government programs that do not work very well, while 57% of the public favored investing more in retraining.",
+     "source_title": "Democracy and the Policy Preferences of Wealthy Americans (Perspectives on Politics 11(1), 2013)",
+     "publisher": "Perspectives on Politics, American Political Science Association (author copy, Northwestern University)",
+     "year": "2011",
+     "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf",
+     "quote": "a large majority (70 percent) of the wealthy took the opposite stand, that “such efforts just create big government programs that do not work very well.”",
+     "group_reading": "70% say retraining programs do not work well",
+     "comparison_group": "general public (Inequality Survey, June 2007)",
+     "comparison_reading": "57% favor more federal retraining"
+    },
+    "rejected_by": "Most U.S. adults, 68% of whom said government should see to it that people can find jobs."
+   },
+   {
+    "story": "Many billionaires in the Giving Pledge hold that the wealthiest should give the majority of their wealth to charitable causes in their lifetimes or wills.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The Giving Pledge, signed by more than 250 philanthropists including 194 from the U.S., describes itself as a promise by the world's wealthiest to give the majority of their wealth to charity.",
+     "source_title": "About the Giving Pledge",
+     "publisher": "The Giving Pledge",
+     "year": "2026",
+     "url": "https://givingpledge.org/about",
+     "quote": "a promise by the world's wealthiest philanthropists to give the majority of their wealth to charitable causes"
+    },
+    "rejected_by": "The Institute for Policy Studies, which calls the pledge unfulfilled and unfulfillable, and Proud to Pay More signers, who say the rich must be taxed."
+   },
+   {
+    "story": "A minority of wealthy Americans in Patriotic Millionaires hold that concentrated wealth and power destabilize the country and that the rich should pay more tax.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "Patriotic Millionaires, formed in 2010 to protest extending the Bush tax cuts on incomes over $1 million, describes itself as wealthy Americans fighting the destabilizing concentration of wealth and power.",
+     "source_title": "About Patriotic Millionaires",
+     "publisher": "Patriotic Millionaires",
+     "year": "2026",
+     "url": "https://patrioticmillionaires.org/about/",
+     "quote": "fighting against the destabilizing concentration of wealth and power"
+    },
+    "rejected_by": "Most billionaire political money: 70% of 2024 billionaire-family contributions backed GOP candidates and conservative causes, per Americans for Tax Fairness."
+   },
+   {
+    "story": "Many technology investors hold that regulators have been allowed to hobble new industries such as blockchain and artificial intelligence.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "Marc Andreessen and Ben Horowitz's Little Tech Agenda (July 2024) says agencies were licensed to hobble blockchain and are being green lit to do the same to AI.",
+     "source_title": "The Little Tech Agenda",
+     "publisher": "Andreessen Horowitz",
+     "year": "2024",
+     "url": "https://a16z.com/the-little-tech-agenda/",
+     "quote": "Regulatory agencies are being green lit in real time to do the same to Artificial Intelligence"
+    },
+    "rejected_by": "Most U.S. adults: 80% say government should keep AI safety and data security rules even if AI develops more slowly (Gallup, 2025)."
+   }
+  ],
+  "arguments": [
+   {
+    "premise": "Balancing the federal budget and cutting deficits should come before new public spending.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In SESA (2011), 87% of top-1-percent wealth-holders called deficits a very important problem, and one-third of open-ended answers named deficits or excessive spending as the most important problem.",
+     "source_title": "Democracy and the Policy Preferences of Wealthy Americans (Perspectives on Politics 11(1), 2013)",
+     "publisher": "Perspectives on Politics, American Political Science Association (author copy, Northwestern University)",
+     "year": "2011",
+     "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf",
+     "quote": "Fully 87 percent of our wealthy respondents said deficits are a “very important” problem facing the country.",
+     "group_reading": "87% very important",
+     "comparison_group": "general public (CBS, March 2011)",
+     "comparison_reading": "7% named deficits as most important problem"
+    },
+    "weighed_less_by": "U.S. adults, who in 2011 named jobs and the economy far more often than deficits."
+   },
+   {
+    "premise": "Private markets, not government programs, should provide jobs and income.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In SESA (2011), 8% of the wealthy said the federal government should provide jobs for everyone able and willing to work who cannot find private work, against 53% of the general public (Inequality Survey, 2007).",
+     "source_title": "Democracy and the Policy Preferences of Wealthy Americans (Perspectives on Politics 11(1), 2013)",
+     "publisher": "Perspectives on Politics, American Political Science Association (author copy, Northwestern University)",
+     "year": "2011",
+     "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf",
+     "quote": "A bare 8 percent said the federal government should provide jobs [presumably public jobs] for everyone able and willing to work who cannot find a job in private employment.",
+     "group_reading": "8% agree",
+     "comparison_group": "general public (Inequality Survey, June 2007)",
+     "comparison_reading": "53% agree"
+    },
+    "weighed_less_by": "U.S. adults, a bare majority of whom backed government jobs as a last resort."
+   },
+   {
+    "premise": "Competition and pay for performance improve public institutions such as schools.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In SESA (2011), 93% of the wealthy favored merit pay for teachers, against 77% of the general public (Gallup, June 2009).",
+     "source_title": "Democracy and the Policy Preferences of Wealthy Americans (Perspectives on Politics 11(1), 2013)",
+     "publisher": "Perspectives on Politics, American Political Science Association (author copy, Northwestern University)",
+     "year": "2011",
+     "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf",
+     "quote": "An overwhelming majority of the wealthy (93 percent), like a large majority of the general public (77 percent), favored the idea of merit pay for teachers.",
+     "group_reading": "93% favor",
+     "comparison_group": "general public (Gallup, June 2009)",
+     "comparison_reading": "77% favor"
+    },
+    "weighed_less_by": "U.S. adults, by a 16-point smaller margin."
+   },
+   {
+    "premise": "Technological innovation and new industries are harmed when regulators move first.",
+    "evidence": {
+     "kind": "news",
+     "finding": "Technology donors behind the Leading the Future super PAC committed more than $100 million in 2025 to elect candidates who support uniform federal AI regulations.",
+     "source_title": "NBC News on the Leading the Future AI super PAC (October 24, 2025)",
+     "publisher": "NBC News",
+     "year": "2025",
+     "url": "https://www.nbcnews.com/politics/trump-administration/white-house-irked-leading-future-new-100m-ai-super-pac-rcna239392",
+     "quote": "With more than $100 million in initial funding already committed",
+     "group_reading": "more than $100 million committed"
+    },
+    "weighed_less_by": "U.S. adults, 80% of whom put AI safety rules ahead of speed (Gallup, 2025)."
+   },
+   {
+    "premise": "The wealthy can repay society through personal philanthropy they direct themselves.",
+    "evidence": {
+     "kind": "expert_data",
+     "finding": "The Institute for Policy Studies counted 194 U.S. signers and 62 from other countries of the Giving Pledge, a promise to give away most of one's wealth.",
+     "source_title": "The Giving Pledge at 15",
+     "publisher": "Institute for Policy Studies",
+     "year": "2025",
+     "url": "https://ips-dc.org/report-giving-pledge-at-15/",
+     "quote": "This includes 194 signers from the U.S. and 62 signers from other countries.",
+     "group_reading": "194 U.S. signers"
+    },
+    "weighed_less_by": "Patriotic Millionaires and Proud to Pay More signers, who argue the rich must be taxed rather than trusted to give."
+   }
+  ],
+  "conclusions": [
+   {
+    "conclusion": "The government should redistribute wealth by heavy taxes on the rich.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In SESA (2011), 17% of top-1-percent wealth-holders agreed the government should redistribute wealth by heavy taxes on the rich, against 52% of the general public (Gallup, March 2009).",
+     "source_title": "Democracy and the Policy Preferences of Wealthy Americans (Perspectives on Politics 11(1), 2013)",
+     "publisher": "Perspectives on Politics, American Political Science Association (author copy, Northwestern University)",
+     "year": "2011",
+     "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf",
+     "quote": "Likewise, 83 percent said that our government should not redistribute wealth by heavy taxes on the rich (refer to Table 10).",
+     "group_reading": "17% agree",
+     "comparison_group": "general public (Gallup, March 2009)",
+     "comparison_reading": "52% agree",
+     "question": "Our government should redistribute wealth by heavy taxes on the rich."
+    }
+   },
+   {
+    "conclusion": "The federal government should see to it that everyone who wants to work can find a job.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In SESA (2011), 19% of the wealthy agreed the government in Washington ought to see to it that everyone who wants to work can find a job, against 68% of the general public (Inequality Survey, 2007).",
+     "source_title": "Democracy and the Policy Preferences of Wealthy Americans (Perspectives on Politics 11(1), 2013)",
+     "publisher": "Perspectives on Politics, American Political Science Association (author copy, Northwestern University)",
+     "year": "2011",
+     "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf",
+     "quote": "Only 19 percent of the wealthy said that the government in Washington ought to “see to it” that everyone who wants to work can find a job [presumably a private job].",
+     "group_reading": "19% agree",
+     "comparison_group": "general public (Inequality Survey, June 2007)",
+     "comparison_reading": "68% agree"
+    }
+   },
+   {
+    "conclusion": "Spending on domestic programs like Medicare, education and highways should be cut to reduce the federal budget deficit.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In SESA (2011), 58% of the wealthy favored cutting domestic programs like Medicare, education and highways to cut the deficit, against 27% of the general public (CBS, January 2011).",
+     "source_title": "Democracy and the Policy Preferences of Wealthy Americans (Perspectives on Politics 11(1), 2013)",
+     "publisher": "Perspectives on Politics, American Political Science Association (author copy, Northwestern University)",
+     "year": "2011",
+     "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf",
+     "quote": "Likewise, a majority (58 percent) of the wealthy, unlike most of the general public, favored “cuts in spending on domestic programs like Medicare, education, and highways in order to cut the federal budget deficit.”",
+     "group_reading": "58% favor",
+     "comparison_group": "general public (CBS, January 2011)",
+     "comparison_reading": "27% favor"
+    }
+   },
+   {
+    "conclusion": "Tax-financed national health insurance should pay for most forms of health care.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In SESA (2011), 32% of the wealthy favored tax-financed national health insurance, against 61% of the general public (Harvard/RWJ, March 2008).",
+     "source_title": "Democracy and the Policy Preferences of Wealthy Americans (Perspectives on Politics 11(1), 2013)",
+     "publisher": "Perspectives on Politics, American Political Science Association (author copy, Northwestern University)",
+     "year": "2011",
+     "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf",
+     "quote": "At the same time, the public has expressed much more support for tax-financed national health insurance (61 percent in favor) than our wealthy respondents did (just 32 percent).",
+     "group_reading": "32% favor",
+     "comparison_group": "general public (Harvard/RWJ, March 2008)",
+     "comparison_reading": "61% favor"
+    }
+   },
+   {
+    "conclusion": "The minimum wage should be high enough that no family with a full-time worker falls below the official poverty line.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In SESA (2011), 40% of the wealthy favored a minimum wage high enough to keep full-time workers' families above the poverty line, against 78% of the general public (Inequality Survey, 2007).",
+     "source_title": "Democracy and the Policy Preferences of Wealthy Americans (Perspectives on Politics 11(1), 2013)",
+     "publisher": "Perspectives on Politics, American Political Science Association (author copy, Northwestern University)",
+     "year": "2011",
+     "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf",
+     "quote": "nearly as many (40 percent) said the minimum wage should be set “high enough so that no family with a full-time worker falls below the official poverty line.”",
+     "group_reading": "40% favor",
+     "comparison_group": "general public (Inequality Survey, June 2007)",
+     "comparison_reading": "78% favor"
+    }
+   },
+   {
+    "conclusion": "The federal government should spend whatever is necessary so that all children have really good public schools.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In SESA (2011), 35% of the wealthy agreed the federal government should spend whatever is necessary for really good public schools, against 87% of the general public (Inequality Survey, 2007).",
+     "source_title": "Democracy and the Policy Preferences of Wealthy Americans (Perspectives on Politics 11(1), 2013)",
+     "publisher": "Perspectives on Politics, American Political Science Association (author copy, Northwestern University)",
+     "year": "2011",
+     "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf",
+     "quote": "Crucially, only about one-third (35 percent) of the wealthy said that the federal government should “spend whatever is necessary to ensure that all children have really good public schools they can go to,” while 87 percent of the public said this.",
+     "group_reading": "35% agree",
+     "comparison_group": "general public (Inequality Survey, June 2007)",
+     "comparison_reading": "87% agree"
+    }
+   },
+   {
+    "conclusion": "The federal government should make sure that everyone who wants to go to college can do so.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In SESA (2011), 28% of the wealthy agreed the federal government should make sure everyone who wants to go to college can, against 78% of the general public (Inequality Survey, 2007).",
+     "source_title": "Democracy and the Policy Preferences of Wealthy Americans (Perspectives on Politics 11(1), 2013)",
+     "publisher": "Perspectives on Politics, American Political Science Association (author copy, Northwestern University)",
+     "year": "2011",
+     "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf",
+     "quote": "Only a small minority (28 percent) of the wealthy agreed that the federal government should “make sure that everyone who wants to go to college can do so,” while more than three-quarters (78 percent) of the general public expressed that view.",
+     "group_reading": "28% agree",
+     "comparison_group": "general public (Inequality Survey, June 2007)",
+     "comparison_reading": "78% agree"
+    }
+   },
+   {
+    "conclusion": "The government should run a budget deficit when necessary during a recession or war.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In SESA (2011), 73% of the wealthy accepted running a deficit when the country is in recession and at war, against 31% of the general public (CNN, November 2009).",
+     "source_title": "Democracy and the Policy Preferences of Wealthy Americans (Perspectives on Politics 11(1), 2013)",
+     "publisher": "Perspectives on Politics, American Political Science Association (author copy, Northwestern University)",
+     "year": "2011",
+     "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf",
+     "quote": "our wealthy respondents were actually much more likely than the general public (73 percent of the former, only 31 percent of the latter), to accept the Keynesian argument that “the government should run a [budget] deficit if necessary",
+     "group_reading": "73% agree",
+     "comparison_group": "general public (CNN, November 2009)",
+     "comparison_reading": "31% agree"
+    }
+   }
+  ],
+  "record": [
+   {
+    "did": "In 2024, 100 billionaire families gave about $2.6 billion to federal elections, about one of every six dollars spent, with 70% backing GOP candidates and conservative causes and 23% backing Democrats and progressive causes.",
+    "evidence": {
+     "kind": "expert_data",
+     "finding": "Americans for Tax Fairness found that 70% of 2024 billionaire-family contributions supported GOP candidates and conservative causes and 23% backed Democratic hopefuls and progressive causes.",
+     "source_title": "Billionaires Buying Elections: They've Come to Collect",
+     "publisher": "Americans for Tax Fairness",
+     "year": "2024",
+     "url": "https://americansfortaxfairness.org/?p=10025355",
+     "quote": "Over two-thirds (70%) of billionaire-family contributions went in support of GOP candidates and conservative causes.",
+     "group_reading": "70% Republican and conservative; 23% Democratic and progressive"
+    },
+    "predicts": [
+     0,
+     2
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "In October 2024, Forbes counted 81 billionaires publicly supporting Kamala Harris and 51 supporting Donald Trump, with 28 giving Harris and 26 giving Trump at least $1 million.",
+    "evidence": {
+     "kind": "news",
+     "finding": "Fortune, citing Forbes, reported that 81 billionaires supported Harris and 51 backed Trump as of October 23, 2024.",
+     "source_title": "Fortune report on Forbes' count of billionaires backing Harris and Trump",
+     "publisher": "Fortune",
+     "year": "2024",
+     "url": "https://fortune.com/2024/10/23/billioniares-back-harris-more-than-trump-musk-cuban/",
+     "quote": "Tracking the movements of the rich, Forbes found that 81 billionaires support Harris and some 51 back former president Donald Trump, as of publication.",
+     "group_reading": "81 for Harris, 51 for Trump"
+    },
+    "predicts": [
+     2
+    ],
+    "contradicts": [
+     0
+    ]
+   },
+   {
+    "did": "From 2001 to 2012, 92% of the 100 richest U.S. billionaires contributed to a political cause, while over a decade 96% of them said nothing in public about Social Security.",
+    "evidence": {
+     "kind": "expert_data",
+     "finding": "Page, Seawright and Lacombe found 92% of the 100 richest U.S. billionaires contributed to a political cause between 2001 and 2012.",
+     "source_title": "The Ultra-Rich Are Ultra-Conservative (interview with Matthew Lacombe on Billionaires and Stealth Politics)",
+     "publisher": "Jacobin",
+     "year": "2001-2012",
+     "url": "https://jacobin.com/2019/07/billionaires-and-stealth-politics",
+     "quote": "92 percent of the country’s hundred richest billionaires (combined wealth: $2.2 trillion) contributed to a political cause.",
+     "group_reading": "92% contributed"
+    },
+    "predicts": [
+     1,
+     2,
+     3
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Since 2010, 194 U.S. individuals, couples or families have signed the Giving Pledge; 110 remain billionaires, almost 13% of the 876 U.S. billionaires.",
+    "evidence": {
+     "kind": "expert_data",
+     "finding": "The Institute for Policy Studies found 110 U.S. Giving Pledge signers are still billionaires, with combined wealth of $1.7 trillion.",
+     "source_title": "The Giving Pledge at 15",
+     "publisher": "Institute for Policy Studies",
+     "year": "2025",
+     "url": "https://ips-dc.org/report-giving-pledge-at-15/",
+     "quote": "110 of the U.S. signers are still billionaires today, and they have a combined wealth of $1.7 trillion.",
+     "group_reading": "110 signers still billionaires"
+    },
+    "predicts": [
+     9
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "In August 2025, technology donors including Andreessen Horowitz, Greg Brockman, Joe Lonsdale and Ron Conway launched the Leading the Future super PAC with more than $100 million committed to backing candidates who favor uniform federal AI rules.",
+    "evidence": {
+     "kind": "news",
+     "finding": "NBC News reported that a group of technology donors launched Leading the Future in August 2025 with more than $100 million in initial funding committed.",
+     "source_title": "NBC News on the Leading the Future AI super PAC (October 24, 2025)",
+     "publisher": "NBC News",
+     "year": "2025",
+     "url": "https://www.nbcnews.com/politics/trump-administration/white-house-irked-leading-future-new-100m-ai-super-pac-rcna239392",
+     "quote": "In August, the group of donors launched a super PAC called Leading the Future.",
+     "group_reading": "more than $100 million committed"
+    },
+    "predicts": [
+     2,
+     4
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "In 2010 a group of wealthy Americans formed Patriotic Millionaires to protest extending the Bush tax cuts on incomes over $1 million; it admits members with $5 million in assets or $1 million in yearly income.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "Patriotic Millionaires says it first came together in 2010 to protest President Obama's support for extending the Bush tax cuts on incomes over $1 million.",
+     "source_title": "About Patriotic Millionaires",
+     "publisher": "Patriotic Millionaires",
+     "year": "2010",
+     "url": "https://patrioticmillionaires.org/about/",
+     "quote": "The Patriotic Millionaires first came together in 2010 to protest President Obama's support for extending the Bush tax cuts"
+    },
+    "predicts": [
+     8
+    ],
+    "contradicts": [
+     0
+    ]
+   }
+  ],
+  "splits": [
+   {
+    "split": "Party: by headcount more billionaires publicly backed the Democratic nominee in 2024 (81 to 51 in Forbes' October count), but by dollars 70% of billionaire-family money backed Republican candidates and conservative causes and 23% Democrats (Americans for Tax Fairness).",
+    "evidence": {
+     "kind": "news",
+     "finding": "Fortune, citing Forbes, reported 81 billionaires supporting Harris and 51 backing Trump as of October 23, 2024.",
+     "source_title": "Fortune report on Forbes' count of billionaires backing Harris and Trump",
+     "publisher": "Fortune",
+     "year": "2024",
+     "url": "https://fortune.com/2024/10/23/billioniares-back-harris-more-than-trump-musk-cuban/",
+     "quote": "Tracking the movements of the rich, Forbes found that 81 billionaires support Harris and some 51 back former president Donald Trump, as of publication.",
+     "group_reading": "81 Harris, 51 Trump"
+    }
+   },
+   {
+    "split": "Taxes: a minority of the very wealthy, organised through Patriotic Millionaires and the Proud to Pay More letter, ask to be taxed more, against the majority of billionaire money that backs lower taxes.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The Proud to Pay More letter, run with Patriotic Millionaires, Oxfam and others, asks elected leaders to tax the super rich and says they must be taxed more.",
+     "source_title": "Proud to Pay More",
+     "publisher": "Proud to Pay More (Patriotic Millionaires and partners)",
+     "year": "undated page, read 2026",
+     "url": "https://proudtopaymore.org/",
+     "quote": "Not only do we want to be taxed more but we believe we must be taxed more."
+    }
+   },
+   {
+    "split": "Level of wealth: among the very wealthy, views harden as wealth rises; in SESA those near $40 million leaned toward less regulation and toward cutting social programs more than those under $5 million.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In SESA (2011), respondents worth $5 million or less leaned slightly toward more regulation, while those near $40 million leaned distinctly toward less.",
+     "source_title": "Democracy and the Policy Preferences of Wealthy Americans (Perspectives on Politics 11(1), 2013)",
+     "publisher": "Perspectives on Politics, American Political Science Association (author copy, Northwestern University)",
+     "year": "2011",
+     "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf",
+     "quote": "As Figure 2 indicates, respondents with $5 million or less in net worth tended to lean slightly toward more regulation, but those with $40 million leaned distinctly toward less regulation."
+    }
+   },
+   {
+    "split": "Philanthropy: most U.S. billionaires have not taken the Giving Pledge; signers who remain billionaires are almost 13% of them.",
+    "evidence": {
+     "kind": "expert_data",
+     "finding": "The Institute for Policy Studies found that the 110 U.S. Giving Pledge signers who remain billionaires account for almost 13% of the 876 U.S. billionaires.",
+     "source_title": "The Giving Pledge at 15",
+     "publisher": "Institute for Policy Studies",
+     "year": "2025",
+     "url": "https://ips-dc.org/report-giving-pledge-at-15/",
+     "quote": "Together, they account for almost 13 percent of the total 876 billionaires in the United States.",
+     "group_reading": "about 13%"
+    }
+   }
+  ],
+  "not_found": [
+   "Any survey of U.S. billionaires themselves; SESA covers top-1-percent households (2011) and UBS a global sample of 87 clients, with no U.S.-only breakdown.",
+   "OpenSecrets top individual donor tables for 2024 (the site refused the fetch), so individual totals such as those of Miriam Adelson, Ken Griffin or Michael Bloomberg are not sourced.",
+   "Forbes' own pages (403 refused); the U.S. count came from Forbes Australia and the 2024 endorsement count from Fortune's report of Forbes.",
+   "Pew Research Center data on billionaires or a wealth tax (pewresearch.org refused fetches).",
+   "Billionaires' record on immigration, such as high-skilled visas; the FWD.us page did not name its founders or funders.",
+   "Billionaires' giving or positions on Israel, Gaza and the Middle East, and on Ukraine and China.",
+   "Tables from Page, Seawright and Lacombe's book itself; only an interview with Matthew Lacombe and a 2014 draft working paper (marked not for quotation) were read.",
+   "A comparison of how often U.S. adults move for tax reasons, worry about tariffs, or give through private foundations, to set against the billionaire readings.",
+   "Warren Buffett's 2011 'Stop Coddling the Super-Rich' op-ed (nytimes.com refused) and the signatory count of the Proud to Pay More letter.",
+   "Americans for Tax Fairness's method for identifying billionaire donors and the split of billionaire money in 2020 and 2022 for a trend."
+  ]
+ },
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "confirmed",
+    "note": "Forbes Australia's 2025 countries article says a record 902 American billionaires made the list, up from 813 the year before, worth a record $6.8 trillion combined. It also says net worths are as of March 7, 2025."
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "confirmed",
+    "note": "Read the Perspectives on Politics article (Page, Bartels and Seawright, March 2013). Table 9 gives a mean preferred estate tax of 19.2% on $100 million estates for the wealthy and 28.2% for the public, footnoted to the Inequality Survey of 6/07. The quote is on page 62. The sample is 83 Chicago-area respondents interviewed in winter and spring 2011, most of them in or near the top 1 percent, with a median wealth of $7.5 million. They are not billionaires."
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "confirmed",
+    "note": "The PPC release describes 'an annual federal tax of 2% on wealth over $50 million and 3% over $1 billion'. The national survey ran February 11-26, 2026, with 2,509 adults drawn from online opt-in panels. The release says: 'Nationally, eight in ten are in favor (Democrats 88%, Republicans 72%).'"
+   },
+   {
+    "id": "n0.e2",
+    "verdict": "confirmed",
+    "note": "ProPublica says the 25 richest Americans' worth rose $401 billion from 2014 to 2018, that they paid $13.6 billion in federal income taxes, and that this is a 3.4% true tax rate. It also says the median household earned about $70,000 and paid 14% in federal taxes. The finding rightly calls this a different measure."
+   },
+   {
+    "id": "n0.a0",
+    "verdict": "confirmed",
+    "note": "The quote is on proudtopaymore.org. The campaign is run by Patriotic Millionaires, Patriotic Millionaires UK, TaxMeNow, Millionaires For Humanity and Oxfam."
+   },
+   {
+    "id": "n0.a1",
+    "verdict": "confirmed",
+    "note": "The quote is on page 61. Table 9 gives 66% of the wealthy and 61% of the public (GSS spring 2008). The sample's median wealth was $7.5 million, so these are not billionaires."
+   },
+   {
+    "id": "n0.a2",
+    "verdict": "confirmed",
+    "note": "Fortune (October 23, 2024) says Forbes found 81 billionaires supporting Harris and some 51 backing Trump, as of publication."
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "corrected",
+    "finding": "In the 2011 SESA survey, 58% of Chicago-area wealth-holders in or near the top 1 percent favored cuts in spending on domestic programs like Medicare, education and highways to cut the federal deficit. By comparison, 27% of the public in a differently worded January 2011 CBS poll said they were willing to decrease spending in areas such as health care or education to reduce the deficit.",
+    "group_reading": "58% favor cuts in domestic programs like Medicare, education and highways",
+    "comparison_reading": "27% willing to decrease spending in areas such as health care or education (different wording)",
+    "quote": "CBS 1/11. In deficit context, “willing to . . . decrease spending in areas such as health care or education.”",
+    "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf",
+    "note": "Both figures are right, but the public was asked a different question. Footnote f to Table 8 says the 27% answered whether people were willing to 'decrease spending in areas such as health care or education' in a deficit context. They were not asked whether they favored cuts to Medicare, education and highways. The paper says its comparisons use identical wording 'except where otherwise noted', and this one is noted."
+   },
+   {
+    "id": "n1.e1",
+    "verdict": "confirmed",
+    "note": "Table 4 gives Social Security a net -33 for the wealthy and +46 for the public (CCGA 6/10). The text gives the public as 59% expand and 10% cut back. The paper's own net figure (+46) differs slightly from 59 minus 10 (49), but both numbers appear in the source as quoted."
+   },
+   {
+    "id": "n1.e2",
+    "verdict": "confirmed",
+    "note": "Table 3 and page 55 give 87% of the wealthy rating deficits 'very important'. Page 56 says that in a March 2011 CBS open-ended question, 'Only 7 percent mentioned deficits or the national debt.' The finding rightly treats these as different questions."
+   },
+   {
+    "id": "n1.a0",
+    "verdict": "confirmed",
+    "note": "Table 8 and page 60 give 65% of the wealthy against 34% of the public (CBS 3/11) willing to pay more taxes to reduce deficits. The quote matches."
+   },
+   {
+    "id": "n1.a1",
+    "verdict": "confirmed",
+    "note": "Table 6 and page 58 give 47% of the wealthy and 60% of the public (Inequality Survey 6/07) for raising the payroll tax cap. In the public question the cap was stated as about $97,000. The quote matches."
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "confirmed",
+    "note": "The ATF release (April 2, 2025) says 'Just 100 billionaire families poured a record-breaking $2.6 billion into federal elections in 2024', which it calls 'one of every six dollars spent altogether by all candidates, parties and committees.' The underlying data is a linked spreadsheet, and ATF is an advocacy group."
+   },
+   {
+    "id": "n2.e1",
+    "verdict": "confirmed",
+    "note": "Table 2 gives 68% of SESA respondents contributing money, and page 54 says they gave an average of $4,633 over the previous twelve months. The paper cites ANES 2008 at 14% contributing to a candidate, party or PAC. The quote matches."
+   },
+   {
+    "id": "n2.e2",
+    "verdict": "confirmed",
+    "note": "The PPC release describes a constitutional amendment allowing Congress and state legislatures to 'restrict or prohibit corporations and PACs from spending money to influence elections.' It says: 'Nationally, over eight in ten are in favor (Democrats 85%, Republicans 82%, overall 82%).' The national sample was 2,509 adults, surveyed February 11-26, 2026."
+   },
+   {
+    "id": "n2.a1",
+    "verdict": "confirmed",
+    "note": "Fortune says Forbes estimates 26 billionaires donated at least $1 million to Trump. It also says '28 billionaires have donated $1 million to Harris since August, per Forbes.' The opening claim that no survey asks billionaires about spending limits is the researcher's own inference, not something this source says."
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "confirmed",
+    "note": "Jacobin's 2019 interview with Lacombe says '96 percent of Forbes's one hundred richest Americans (as of 2013) said nothing in public about Social Security' over the ten-year period studied. The page does not give the years, so the 2004-2013 in the year field is not stated there."
+   },
+   {
+    "id": "n3.e1",
+    "verdict": "corrected",
+    "finding": "Page, Seawright and Lacombe found that between 2001 and the end of 2012, 92% of the 100 richest U.S. billionaires contributed to a political cause, and 36% bundled others' contributions or hosted political fundraisers.",
+    "group_reading": "92% contributed (2001 to end of 2012); 36% bundled or hosted fundraisers",
+    "comparison_reading": "",
+    "quote": "92 percent of the country’s hundred richest billionaires (combined wealth: $2.2 trillion) contributed to a political cause.",
+    "url": "https://jacobin.com/2019/07/billionaires-and-stealth-politics",
+    "note": "The finding's figures are right, but the attached comparison is not from this page. Jacobin gives no contribution rate for ordinary Americans. The 14% figure is ANES 2008 as cited in the separate SESA paper, and it covers giving in one election cycle. Setting it against a 92% rate built up over 12 years makes the gap look larger than any like-for-like comparison would show. The comparison fields are cleared."
+   },
+   {
+    "id": "n3.e2",
+    "verdict": "confirmed",
+    "note": "Jacobin quotes the line 'many or most billionaires appear to favor, and quietly work for, policies that are opposed by large majorities of Americans'. It names cutting Social Security, reducing taxes on the rich, and freezing or scrapping the minimum wage."
+   },
+   {
+    "id": "n3.a0",
+    "verdict": "confirmed",
+    "note": "ATF says 'Elon Musk was the largest political spender of the 2024 election cycle, contributing over $278 million to Republican candidates.' That the statement data end in 2013 is the researcher's inference from the Jacobin piece."
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "confirmed",
+    "note": "NBC News (October 24, 2025) says the donors launched Leading the Future in August. It names Andreessen Horowitz, Greg Brockman, Joe Lonsdale and Ron Conway, quotes 'more than $100 million in initial funding already committed', and gives the stated goal of backing candidates who support uniform federal AI regulations rather than state-by-state laws."
+   },
+   {
+    "id": "n4.e1",
+    "verdict": "confirmed",
+    "note": "Marc Andreessen and Ben Horowitz, 'The Little Tech Agenda', posted July 5, 2024. It says regulators have been green lit to use investigations, prosecutions and threats 'to hobble new industries, such as Blockchain', and are 'being green lit in real time to do the same to Artificial Intelligence.'"
+   },
+   {
+    "id": "n4.e2",
+    "verdict": "confirmed",
+    "note": "In the Gallup-SCSP survey of April 25 to May 5, 2025, 80% of U.S. adults said the government should maintain rules for AI safety and data security even if that means developing AI more slowly. 9% said it should prioritize developing AI as quickly as possible and reduce those rules."
+   },
+   {
+    "id": "n4.a1",
+    "verdict": "confirmed",
+    "note": "The a16z post says 'We support or oppose politicians regardless of party and regardless of their positions on other issues.' The point that a uniform federal rule is still a rule is the researcher's reasoning."
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "confirmed",
+    "note": "Table 7 gives charter schools 90% among the wealthy and 71% among the public (Gallup 6/10). The quote is on page 59."
+   },
+   {
+    "id": "n5.e1",
+    "verdict": "confirmed",
+    "note": "Table 7 and page 60 give 35% of the wealthy and 87% of the public (Inequality Survey 6/07) for spending whatever is necessary so all children have really good public schools. The quote matches."
+   },
+   {
+    "id": "n5.a0",
+    "verdict": "confirmed",
+    "note": "Table 7 gives vouchers 55% among the wealthy and 52% among the public (Greenberg 7/05). The quote is on page 59."
+   },
+   {
+    "id": "n5.a1",
+    "verdict": "confirmed",
+    "note": "Table 7 and page 59 give 58% of the wealthy and 66% of the public (Inequality Survey 6/07) willing to pay more taxes for early childhood education. The quote matches."
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "confirmed",
+    "note": "Page, Bartels and Seawright, Perspectives on Politics March 2013 (p. 56, Table 4): improving public infrastructure +50 among the wealthy (SESA, N=83) against +44 for the general public (CCGA 6/10), and the quoted sentence about three of twelve programs appears verbatim. Caveat for the page: SESA respondents are 83 Chicago-area wealthy households interviewed in 2011, with mean wealth $14.0 million and median $7.5 million. They are not billionaires."
+   },
+   {
+    "id": "n6.a0",
+    "verdict": "corrected",
+    "note": "The 58% and 27% figures are right (Table 8, p. 61), but the public figure comes from a different question. Note f says CBS 1/11 asked, in a deficit context, about willingness to 'decrease spending in areas such as health care or education', with no mention of highways. So the public was never asked about cutting highways.",
+    "finding": "In SESA (2011), 58% of the wealthy favored cuts in spending on domestic programs like Medicare, education and highways to cut the federal budget deficit, against 27% of the general public in a January 2011 CBS poll that asked, in a deficit context, about willingness to decrease spending in areas such as health care or education.",
+    "group_reading": "58% favor cuts",
+    "comparison_reading": "27% (CBS, January 2011, differently worded question without highways)",
+    "quote": "Likewise, a majority (58 percent) of the wealthy, unlike most of the general public, favored “cuts in spending on domestic programs like Medicare, education, and highways in order to cut the federal budget deficit.”",
+    "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf"
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "confirmed",
+    "note": "Page 60 and Table 8 (p. 61) give 69% of the wealthy and 65% of the public, with the public figure footnoted WP 10/00 (Washington Post, October 2000). The quote appears verbatim. The public comparison is about eleven years older than the 2011 SESA interviews."
+   },
+   {
+    "id": "n7.a0",
+    "verdict": "confirmed",
+    "note": "Table 8: big corporations -20 wealthy vs +33 public, oil industry +5 wealthy vs +50 public (public from WSJ 6/10). The quoted sentence appears verbatim on p. 60."
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "confirmed",
+    "note": "Table 10 (p. 63): 'Differences in income in America are too large' 62% wealthy vs 63% general public (footnote c, GSS 2008). The quote matches the text on p. 63."
+   },
+   {
+    "id": "n8.a0",
+    "verdict": "confirmed",
+    "note": "Table 10: 13% of the wealthy vs 46% of the public (GSS 2008) say it is the government's responsibility to reduce income differences. The p. 64 text says 87 percent of the wealthy said it is not, verbatim as quoted."
+   },
+   {
+    "id": "n9.e0",
+    "verdict": "confirmed",
+    "note": "givingpledge.org/about describes the Pledge as 'a promise by the world's wealthiest philanthropists to give the majority of their wealth to charitable causes in their lifetime or wills' and names founders Bill Gates, Melinda French Gates and Warren Buffett. The founding year of 2010 is not on that page. The IPS report confirms 2010 was 'the year it was founded'."
+   },
+   {
+    "id": "n9.e1",
+    "verdict": "confirmed",
+    "note": "IPS, 'Giving Pledge at 15' (July 30, 2025): 194 of 256 signers are from the U.S., and 110 of them are still billionaires with a combined $1.7 trillion. That is almost 13 percent of the 876 U.S. billionaires (110/876 = 12.6%)."
+   },
+   {
+    "id": "n9.e2",
+    "verdict": "confirmed",
+    "note": "IPS: 'The original 2010 Pledgers have given an estimated $206 billion to charity to date' and 'Of that amount, Pledgers donated an estimated $164 billion, or 80 percent, to private foundations.' The report does not say whether the foundations were ones the pledgers set up themselves."
+   },
+   {
+    "id": "n9.a0",
+    "verdict": "confirmed",
+    "note": "IPS: '32 of these original 2010 U.S. Pledgers still have more than a billion dollars' and their combined net worth grew 283 percent since 2010 (166 percent adjusted for inflation). By IPS estimates only one set of living 2010 U.S. pledgers, Laura and John Arnold, has 'technically fulfilled' the pledge."
+   },
+   {
+    "id": "n9.a2",
+    "verdict": "confirmed",
+    "note": "proudtopaymore.org carries the quoted sentence verbatim. The letter also says 'The solution to this cannot be found in one-off donations or in philanthropy.' The campaign is run by Patriotic Millionaires, TaxMeNow, Millionaires For Humanity and Oxfam, and its signers are described as the wealthiest members of society. The page does not say they are billionaires."
+   },
+   {
+    "id": "n10.e0",
+    "verdict": "confirmed",
+    "note": "UBS Billionaire Ambitions 2025 press page: an online survey of the firm's billionaire clients booked in Switzerland, Europe (excl. Switzerland), Singapore, Hong Kong SAR and the United States, run 10 July to 25 September 2025 with 87 respondents. It found '36% saying they have relocated at least once, and 9% indicating that they are considering it.' Calling Singapore and Hong Kong 'Asia' is a fair summary."
+   },
+   {
+    "id": "n10.e1",
+    "verdict": "corrected",
+    "note": "The page does not say the 35% is a share of billionaires who relocated. It calls tax, quality of life and geopolitics 'the top reasons cited as to why billionaires might decide to relocate', and it never states the base.",
+    "finding": "In UBS's 2025 survey of 87 billionaire clients, the ability to organise tax affairs more efficiently (35%) was among the top reasons cited for why billionaires might decide to relocate, alongside a better quality of life (36%) and major geopolitical concerns (36%).",
+    "group_reading": "35% cite tax as a reason billionaires might relocate (base not stated)",
+    "comparison_reading": "",
+    "quote": "the ability to organize tax affairs more efficiently (35%), were the top reasons cited as to why billionaires might decide to relocate",
+    "url": "https://www.ubs.com/global/en/media/display-page-ndp/en-20251204-billionaire-ambitions-report-2025.html"
+   },
+   {
+    "id": "n10.e2",
+    "verdict": "confirmed",
+    "note": "Program for Public Consultation: national survey fielded February 11-26, 2026, with 2,509 adults. The summary describes 'an annual federal tax of 2% on wealth over $50 million and 3% over $1 billion', and the page says 'Nationally, eight in ten are in favor (Democrats 88%, Republicans 72%).' The detailed section drops the word 'annual'. PPC surveys put arguments for and against to respondents before they answer."
+   },
+   {
+    "id": "n10.a0",
+    "verdict": "confirmed",
+    "note": "UBS: 'The total sample size was 87 respondents', all UBS billionaire clients booked in five regions, so the sample is not a sample of U.S. billionaires. Quality of life (36%) and geopolitical concerns (36%) were cited about as often as tax (35%)."
+   },
+   {
+    "id": "n11.e0",
+    "verdict": "confirmed",
+    "note": "UBS: 'Topping the list of worries in the next year are tariffs (66%), major geopolitical conflict (63%), and policy uncertainty (59%).' The sample is 87 UBS billionaire clients worldwide."
+   },
+   {
+    "id": "n11.a1",
+    "verdict": "corrected",
+    "note": "The ATF page (April 2, 2025) supports the 70% figure, but for the top 100 billionaire families, and for 'GOP candidates and conservative causes', not Republican candidates alone. The page does not discuss tariffs, and I could not check the claim that 'no record was found' from this source.",
+    "finding": "Americans for Tax Fairness found that 100 billionaire families gave a record $2.6 billion to 2024 federal elections and that 70% of billionaire-family contributions went in support of GOP candidates and conservative causes, a report that does not discuss tariffs.",
+    "group_reading": "70% of top-100 billionaire-family 2024 contributions to GOP candidates and conservative causes",
+    "comparison_reading": "",
+    "quote": "Over two-thirds (70%) of billionaire-family contributions went in support of GOP candidates and conservative causes.",
+    "url": "https://americansfortaxfairness.org/?p=10025355",
+    "kind": "expert_data"
+   },
+   {
+    "id": "s0",
+    "verdict": "confirmed",
+    "note": "Read the PDF (Page, Bartels and Seawright, Perspectives on Politics, March 2013). Table 3 has budget deficits first of eleven problems at 87% very important. Page 56 says a March 2011 CBS 'most important problem' question found 'Only 7 percent mentioned deficits or the national debt, and only 3 percent cited education.' The two figures answer different questions (rated very important vs. named as the single most important), and the finding states each one correctly."
+   },
+   {
+    "id": "s1",
+    "verdict": "confirmed",
+    "note": "Page 60: 'a large majority (70 percent) of the wealthy took the opposite stand, that \"such efforts just create big government programs that do not work very well.\"' Table 7: 30% of the wealthy and 57% of the public favored more investment in worker retraining, with the public figure taken from the Inequality Survey of 6/07."
+   },
+   {
+    "id": "s2",
+    "verdict": "corrected",
+    "note": "givingpledge.org/about carries the quoted description but no count of signers. The givingpledge.org home page says the community 'has grown to more than 250 philanthropists'. The figure of 194 U.S. signers is on no Giving Pledge page I read; it comes from the Institute for Policy Studies (item a4).",
+    "finding": "The Giving Pledge, which says its community has grown to more than 250 philanthropists, describes itself as a promise by the world's wealthiest philanthropists to give the majority of their wealth to charitable causes in their lifetimes or in their wills.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "a promise by the world's wealthiest philanthropists to give the majority of their wealth to charitable causes",
+    "url": "https://givingpledge.org/"
+   },
+   {
+    "id": "s3",
+    "verdict": "confirmed",
+    "note": "The About page says the group is 'fighting against the destabilizing concentration of wealth and power in the United States' and that it 'first came together in 2010 to protest President Obama's support for extending the Bush tax cuts on incomes over $1 million.'"
+   },
+   {
+    "id": "s4",
+    "verdict": "confirmed",
+    "note": "The page is by Marc Andreessen and Ben Horowitz, dated July 5, 2024. It says agencies 'have been green lit' to use investigations and prosecutions to 'hobble new industries, such as Blockchain', and the quoted AI sentence appears word for word. The finding's 'licensed' paraphrases 'green lit', which is fair."
+   },
+   {
+    "id": "a0",
+    "verdict": "confirmed",
+    "note": "Page 55: 'Fully 87 percent of our wealthy respondents said deficits are a \"very important\" problem facing the country' and 'One-third (32 percent) of all open-ended responses mentioned budget deficits or excessive government spending, far more than mentioned any other issue.' The 7% comparison is the March 2011 CBS question on page 56."
+   },
+   {
+    "id": "a1",
+    "verdict": "confirmed",
+    "note": "Table 5 and page 57: 8% of the wealthy and 53% of the public, the public figure from the 6/07 Inequality Survey (CSRA, University of Connecticut). The quote appears word for word."
+   },
+   {
+    "id": "a2",
+    "verdict": "confirmed",
+    "note": "Table 7 shows merit pay for teachers at 93% of the wealthy and 77% of the public (Gallup 6/09). The quote is on page 59."
+   },
+   {
+    "id": "a3",
+    "verdict": "confirmed",
+    "note": "The NBC News article of October 24, 2025 quotes the PAC's release, 'With more than $100 million in initial funding already committed', and says the PAC backs candidates of both parties who support uniform federal AI regulation over state-by-state rules. It names a16z, Greg Brockman, Joe Lonsdale and Ron Conway as donors, and notes that no campaign finance reports had been filed yet."
+   },
+   {
+    "id": "a4",
+    "verdict": "confirmed",
+    "note": "The IPS report of July 30, 2025 says '256 individuals, couples, or families have signed' and 'This includes 194 signers from the U.S. and 62 signers from other countries.' IPS describes the pledge as a promise to give 'at least half' of one's wealth, which is close to the finding's 'most'."
+   },
+   {
+    "id": "c0",
+    "verdict": "confirmed",
+    "note": "Table 10 gives 17% of the wealthy and 52% of the public (Gallup 3/09) for 'Our government should redistribute wealth by heavy taxes on the rich'. The 83% quote is on page 64."
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "note": "Table 5 gives 19% of the wealthy and 68% of the public (Inequality Survey 6/07). The quote is on page 57."
+   },
+   {
+    "id": "c2",
+    "verdict": "corrected",
+    "note": "The 58% and 27% figures are right, but the public question was not the same one. Table 8, note f, says the CBS 1/11 item asked whether people were 'willing to . . . decrease spending in areas such as health care or education' to cut the deficit; it did not name Medicare or highways. The paper says its comparisons use identically worded questions except where noted, and this one is noted.",
+    "finding": "In SESA (2011), 58% of the wealthy favored cutting spending on domestic programs like Medicare, education and highways to cut the federal deficit, while in a differently worded January 2011 CBS poll 27% of the general public said they were willing to decrease spending in areas such as health care or education to reduce the deficit.",
+    "group_reading": "58% favor cuts to Medicare, education and highways",
+    "comparison_reading": "27% willing to decrease spending on health care or education (different wording)",
+    "quote": "CBS 1/11. In deficit context, “willing to . . . decrease spending in areas such as health care or education.”",
+    "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf"
+   },
+   {
+    "id": "c3",
+    "verdict": "confirmed",
+    "note": "Table 6 gives 32% of the wealthy and 61% of the public (Harvard/RWJ 3/08) for national health insurance financed by tax money. The quote is on page 58."
+   },
+   {
+    "id": "c4",
+    "verdict": "confirmed",
+    "note": "Table 5 gives 40% of the wealthy and 78% of the public (Inequality Survey 6/07). The quote is on page 57."
+   },
+   {
+    "id": "c5",
+    "verdict": "confirmed",
+    "note": "Table 7 gives 35% of the wealthy and 87% of the public (Inequality Survey 6/07). The quote is on page 60."
+   },
+   {
+    "id": "c6",
+    "verdict": "confirmed",
+    "note": "Table 7 gives 28% of the wealthy and 78% of the public (Inequality Survey 6/07). The quote is on page 60."
+   },
+   {
+    "id": "c7",
+    "verdict": "confirmed",
+    "note": "Table 8 gives 73% of the wealthy and 31% of the public (CNN 11/09) for running a deficit if necessary when the country is in a recession and at war. No wording difference is noted for this item. The quote is on page 60."
+   },
+   {
+    "id": "r0",
+    "verdict": "confirmed",
+    "note": "Americans for Tax Fairness, 'Billionaires Buying Elections: They've Come to Collect', April 2, 2025: '$2.6 billion' from 100 families in 2024, 'one of every six dollars'. It reads 'Over two-thirds (70%) of billionaire-family contributions went in support of GOP candidates and conservative causes' and 'Less than a quarter (23%) backed Democratic hopefuls and progressive causes.'"
+   },
+   {
+    "id": "r1",
+    "verdict": "confirmed",
+    "note": "Fortune, October 23, 2024: 'Forbes found that 81 billionaires support Harris and some 51 back former president Donald Trump, as of publication.' The article also gives 28 billionaires giving Harris at least $1 million since August and 26 giving Trump the same."
+   },
+   {
+    "id": "r2",
+    "verdict": "confirmed",
+    "note": "The Jacobin page is an interview with Matthew Lacombe about 'Billionaires and Stealth Politics' (Page, Seawright and Lacombe). It gives 92% of the hundred richest billionaires contributing to a political cause from 2001 through 2012, and 96% saying nothing in public about Social Security. The source is an interview summarising the book, closer to expert_claim or news than expert_data."
+   },
+   {
+    "id": "r3",
+    "verdict": "confirmed",
+    "note": "IPS report, July 30, 2025: '110 of the U.S. signers are still billionaires today, and they have a combined wealth of $1.7 trillion.'"
+   },
+   {
+    "id": "r4",
+    "verdict": "confirmed",
+    "note": "NBC News, October 24, 2025: 'In August, the group of donors launched a super PAC called Leading the Future.' Elsewhere in the article: 'With more than $100 million in initial funding already committed.'"
+   },
+   {
+    "id": "r5",
+    "verdict": "confirmed",
+    "note": "The About page says 'first came together in 2010 to protest President Obama's support for extending the Bush tax cuts on incomes over $1 million.' The membership thresholds in the row's 'what' line ($5 million in assets or $1 million a year in income) are not on this page, but the finding does not state them."
+   },
+   {
+    "id": "sp0",
+    "verdict": "confirmed",
+    "note": "Fortune, October 23, 2024: 'Forbes found that 81 billionaires support Harris and some 51 back former president Donald Trump, as of publication.'"
+   },
+   {
+    "id": "sp1",
+    "verdict": "confirmed",
+    "note": "proudtopaymore.org names Patriotic Millionaires, Patriotic Millionaires UK, TaxMeNow, Millionaires For Humanity and Oxfam as organisers. Its heading reads 'Elected leaders must tax us, the super rich', and the quoted sentence appears word for word. The letter is addressed to leaders at Davos and the page carries no date."
+   },
+   {
+    "id": "sp2",
+    "verdict": "confirmed",
+    "note": "Page 64, Figure 2: 'respondents with $5 million or less in net worth tended to lean slightly toward more regulation, but those with $40 million leaned distinctly toward less regulation.' The figure is a regression (b=-.055, p=.002, n=84)."
+   },
+   {
+    "id": "sp3",
+    "verdict": "confirmed",
+    "note": "IPS: 'Together, they account for almost 13 percent of the total 876 billionaires in the United States.' Here 'they' means the 110 U.S. signers who are still billionaires."
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "weak",
+    "objection": "Billionaires were never surveyed in SESA: its 83 Chicago-area respondents in 2011 had a median net worth of $7.5 million, and the 28.2% public average it compares them with comes from a different survey four years earlier, so a 19.2% versus 28.2% estate tax gap among multimillionaires says little about billionaires today.",
+    "objection_url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf"
+   },
+   {
+    "need": 1,
+    "tie": "weak",
+    "objection": "Billionaires were not in the 2011 SESA sample of Chicago-area households (median net worth $7.5 million). The 27% public figure answered a differently worded CBS question about being willing to cut health care or education spending, and the same wealthy respondents were nearly twice as willing as the public to pay more taxes to cut deficits (65% against 34%).",
+    "objection_url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf"
+   },
+   {
+    "need": 2,
+    "tie": "shown",
+    "objection": "Billionaire election spending comes from a few donors, not the whole group: the record $2.6 billion came from 100 of roughly 900 U.S. billionaires, and by October 2024 Forbes counted only 26 billionaires who had given at least $1 million to Trump and 28 who had given $1 million to Harris.",
+    "objection_url": "https://fortune.com/2024/10/23/billioniares-back-harris-more-than-trump-musk-cuban/"
+   },
+   {
+    "need": 3,
+    "tie": "weak",
+    "objection": "Billionaires are not shown to be any quieter than other Americans, since the 96% silence on Social Security has no comparison group and few people of any wealth make public statements on it in a given decade, and Elon Musk's open spending of over $278 million in 2024 shows the richest also act in full public view.",
+    "objection_url": "https://americansfortaxfairness.org/?p=10025355"
+   },
+   {
+    "need": 4,
+    "tie": "weak",
+    "objection": "Billionaires as a group are not shown to want uniform federal AI rules more than other Americans: Leading the Future speaks for a handful of technology investors and firms, and the Gallup question on keeping AI safety rules even if development slows never asked whether those rules should be federal or state.",
+    "objection_url": "https://news.gallup.com/poll/694685/americans-prioritize-safety-data-security.aspx"
+   },
+   {
+    "need": 5,
+    "tie": "weak",
+    "objection": "Billionaires were not surveyed in SESA, whose 2011 Chicago-area respondents had a median net worth of $7.5 million, and its public comparisons come from Gallup in 2010 and the Inequality Survey in 2007, so a 16-to-19-year-old gap among multimillionaires is thin ground for what billionaires need from schools today.",
+    "objection_url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf"
+   },
+   {
+    "need": 6,
+    "tie": "weak",
+    "objection": "Billionaires were never measured on infrastructure in the 2011 SESA survey, which interviewed 83 Chicago-area wealthy households with a median net worth of $7.5 million, and 58% of those wealthy respondents also favored cutting domestic spending including highways to reduce the deficit.",
+    "objection_url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf"
+   },
+   {
+    "need": 7,
+    "tie": "weak",
+    "objection": "Billionaires are not shown to share the public's view on regulation, because the 69% figure comes from 83 Chicago-area wealthy households (median net worth $7.5 million) in 2011, the 65% public figure comes from a Washington Post poll in October 2000, and on big corporations and the oil industry the public wanted far more regulation (net +33 and +50) than the wealthy did (net -20 and +5).",
+    "objection_url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf"
+   },
+   {
+    "need": 8,
+    "tie": "weak",
+    "objection": "Agreement between billionaires and the public that income differences are too large rests on 83 Chicago-area wealthy households (median net worth $7.5 million) interviewed in 2011, and 87% of those wealthy respondents said reducing income differences is not the government's responsibility while 46% of the public said it is.",
+    "objection_url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf"
+   },
+   {
+    "need": 9,
+    "tie": "weak",
+    "objection": "The Institute for Policy Studies estimate that 80% of Giving Pledge giving went to private foundations covers only the original 2010 U.S. signers, many of whom are no longer billionaires, gives no comparison with how other donors give, and does not say the foundations were ones the billionaires set up themselves.",
+    "objection_url": "https://ips-dc.org/report-giving-pledge-at-15/"
+   },
+   {
+    "need": 10,
+    "tie": "weak",
+    "objection": "UBS's survey of 87 billionaire clients booked in Switzerland, Europe, Singapore, Hong Kong and the United States gives no figure for U.S. adults who moved home to organise their tax affairs, and it never says what share of billionaires actually relocated for tax reasons, only that 35% cited tax as a reason billionaires might relocate.",
+    "objection_url": "https://www.ubs.com/global/en/media/display-page-ndp/en-20251204-billionaire-ambitions-report-2025.html"
+   },
+   {
+    "need": 11,
+    "tie": "weak",
+    "objection": "U.S. adults worry about tariffs at least as much as billionaires appear to: a Marist poll of 2,011 adults in May 2025 found 81% of Americans very or somewhat concerned about the impact of tariffs on their personal finances, against 66% of UBS's 87 billionaire clients naming tariffs as a worry for the next year.",
+    "objection_url": "https://maristpoll.marist.edu/polls/tariffs-signal-a-frugal-summer-ahead-july-2025/"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "confirmed",
+     "note": "Forbes Australia's 2025 countries article says a record 902 American billionaires made the list, up from 813 the year before, worth a record $6.8 trillion combined. It also says net worths are as of March 7, 2025."
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "confirmed",
+     "note": "Read the Perspectives on Politics article (Page, Bartels and Seawright, March 2013). Table 9 gives a mean preferred estate tax of 19.2% on $100 million estates for the wealthy and 28.2% for the public, footnoted to the Inequality Survey of 6/07. The quote is on page 62. The sample is 83 Chicago-area respondents interviewed in winter and spring 2011, most of them in or near the top 1 percent, with a median wealth of $7.5 million. They are not billionaires."
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "confirmed",
+     "note": "The PPC release describes 'an annual federal tax of 2% on wealth over $50 million and 3% over $1 billion'. The national survey ran February 11-26, 2026, with 2,509 adults drawn from online opt-in panels. The release says: 'Nationally, eight in ten are in favor (Democrats 88%, Republicans 72%).'"
+    },
+    {
+     "id": "n0.e2",
+     "verdict": "confirmed",
+     "note": "ProPublica says the 25 richest Americans' worth rose $401 billion from 2014 to 2018, that they paid $13.6 billion in federal income taxes, and that this is a 3.4% true tax rate. It also says the median household earned about $70,000 and paid 14% in federal taxes. The finding rightly calls this a different measure."
+    },
+    {
+     "id": "n0.a0",
+     "verdict": "confirmed",
+     "note": "The quote is on proudtopaymore.org. The campaign is run by Patriotic Millionaires, Patriotic Millionaires UK, TaxMeNow, Millionaires For Humanity and Oxfam."
+    },
+    {
+     "id": "n0.a1",
+     "verdict": "confirmed",
+     "note": "The quote is on page 61. Table 9 gives 66% of the wealthy and 61% of the public (GSS spring 2008). The sample's median wealth was $7.5 million, so these are not billionaires."
+    },
+    {
+     "id": "n0.a2",
+     "verdict": "confirmed",
+     "note": "Fortune (October 23, 2024) says Forbes found 81 billionaires supporting Harris and some 51 backing Trump, as of publication."
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "corrected",
+     "finding": "In the 2011 SESA survey, 58% of Chicago-area wealth-holders in or near the top 1 percent favored cuts in spending on domestic programs like Medicare, education and highways to cut the federal deficit. By comparison, 27% of the public in a differently worded January 2011 CBS poll said they were willing to decrease spending in areas such as health care or education to reduce the deficit.",
+     "group_reading": "58% favor cuts in domestic programs like Medicare, education and highways",
+     "comparison_reading": "27% willing to decrease spending in areas such as health care or education (different wording)",
+     "quote": "CBS 1/11. In deficit context, “willing to . . . decrease spending in areas such as health care or education.”",
+     "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf",
+     "note": "Both figures are right, but the public was asked a different question. Footnote f to Table 8 says the 27% answered whether people were willing to 'decrease spending in areas such as health care or education' in a deficit context. They were not asked whether they favored cuts to Medicare, education and highways. The paper says its comparisons use identical wording 'except where otherwise noted', and this one is noted."
+    },
+    {
+     "id": "n1.e1",
+     "verdict": "confirmed",
+     "note": "Table 4 gives Social Security a net -33 for the wealthy and +46 for the public (CCGA 6/10). The text gives the public as 59% expand and 10% cut back. The paper's own net figure (+46) differs slightly from 59 minus 10 (49), but both numbers appear in the source as quoted."
+    },
+    {
+     "id": "n1.e2",
+     "verdict": "confirmed",
+     "note": "Table 3 and page 55 give 87% of the wealthy rating deficits 'very important'. Page 56 says that in a March 2011 CBS open-ended question, 'Only 7 percent mentioned deficits or the national debt.' The finding rightly treats these as different questions."
+    },
+    {
+     "id": "n1.a0",
+     "verdict": "confirmed",
+     "note": "Table 8 and page 60 give 65% of the wealthy against 34% of the public (CBS 3/11) willing to pay more taxes to reduce deficits. The quote matches."
+    },
+    {
+     "id": "n1.a1",
+     "verdict": "confirmed",
+     "note": "Table 6 and page 58 give 47% of the wealthy and 60% of the public (Inequality Survey 6/07) for raising the payroll tax cap. In the public question the cap was stated as about $97,000. The quote matches."
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "confirmed",
+     "note": "The ATF release (April 2, 2025) says 'Just 100 billionaire families poured a record-breaking $2.6 billion into federal elections in 2024', which it calls 'one of every six dollars spent altogether by all candidates, parties and committees.' The underlying data is a linked spreadsheet, and ATF is an advocacy group."
+    },
+    {
+     "id": "n2.e1",
+     "verdict": "confirmed",
+     "note": "Table 2 gives 68% of SESA respondents contributing money, and page 54 says they gave an average of $4,633 over the previous twelve months. The paper cites ANES 2008 at 14% contributing to a candidate, party or PAC. The quote matches."
+    },
+    {
+     "id": "n2.e2",
+     "verdict": "confirmed",
+     "note": "The PPC release describes a constitutional amendment allowing Congress and state legislatures to 'restrict or prohibit corporations and PACs from spending money to influence elections.' It says: 'Nationally, over eight in ten are in favor (Democrats 85%, Republicans 82%, overall 82%).' The national sample was 2,509 adults, surveyed February 11-26, 2026."
+    },
+    {
+     "id": "n2.a1",
+     "verdict": "confirmed",
+     "note": "Fortune says Forbes estimates 26 billionaires donated at least $1 million to Trump. It also says '28 billionaires have donated $1 million to Harris since August, per Forbes.' The opening claim that no survey asks billionaires about spending limits is the researcher's own inference, not something this source says."
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "confirmed",
+     "note": "Jacobin's 2019 interview with Lacombe says '96 percent of Forbes's one hundred richest Americans (as of 2013) said nothing in public about Social Security' over the ten-year period studied. The page does not give the years, so the 2004-2013 in the year field is not stated there."
+    },
+    {
+     "id": "n3.e1",
+     "verdict": "corrected",
+     "finding": "Page, Seawright and Lacombe found that between 2001 and the end of 2012, 92% of the 100 richest U.S. billionaires contributed to a political cause, and 36% bundled others' contributions or hosted political fundraisers.",
+     "group_reading": "92% contributed (2001 to end of 2012); 36% bundled or hosted fundraisers",
+     "comparison_reading": "",
+     "quote": "92 percent of the country’s hundred richest billionaires (combined wealth: $2.2 trillion) contributed to a political cause.",
+     "url": "https://jacobin.com/2019/07/billionaires-and-stealth-politics",
+     "note": "The finding's figures are right, but the attached comparison is not from this page. Jacobin gives no contribution rate for ordinary Americans. The 14% figure is ANES 2008 as cited in the separate SESA paper, and it covers giving in one election cycle. Setting it against a 92% rate built up over 12 years makes the gap look larger than any like-for-like comparison would show. The comparison fields are cleared."
+    },
+    {
+     "id": "n3.e2",
+     "verdict": "confirmed",
+     "note": "Jacobin quotes the line 'many or most billionaires appear to favor, and quietly work for, policies that are opposed by large majorities of Americans'. It names cutting Social Security, reducing taxes on the rich, and freezing or scrapping the minimum wage."
+    },
+    {
+     "id": "n3.a0",
+     "verdict": "confirmed",
+     "note": "ATF says 'Elon Musk was the largest political spender of the 2024 election cycle, contributing over $278 million to Republican candidates.' That the statement data end in 2013 is the researcher's inference from the Jacobin piece."
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "confirmed",
+     "note": "NBC News (October 24, 2025) says the donors launched Leading the Future in August. It names Andreessen Horowitz, Greg Brockman, Joe Lonsdale and Ron Conway, quotes 'more than $100 million in initial funding already committed', and gives the stated goal of backing candidates who support uniform federal AI regulations rather than state-by-state laws."
+    },
+    {
+     "id": "n4.e1",
+     "verdict": "confirmed",
+     "note": "Marc Andreessen and Ben Horowitz, 'The Little Tech Agenda', posted July 5, 2024. It says regulators have been green lit to use investigations, prosecutions and threats 'to hobble new industries, such as Blockchain', and are 'being green lit in real time to do the same to Artificial Intelligence.'"
+    },
+    {
+     "id": "n4.e2",
+     "verdict": "confirmed",
+     "note": "In the Gallup-SCSP survey of April 25 to May 5, 2025, 80% of U.S. adults said the government should maintain rules for AI safety and data security even if that means developing AI more slowly. 9% said it should prioritize developing AI as quickly as possible and reduce those rules."
+    },
+    {
+     "id": "n4.a1",
+     "verdict": "confirmed",
+     "note": "The a16z post says 'We support or oppose politicians regardless of party and regardless of their positions on other issues.' The point that a uniform federal rule is still a rule is the researcher's reasoning."
+    },
+    {
+     "id": "n5.e0",
+     "verdict": "confirmed",
+     "note": "Table 7 gives charter schools 90% among the wealthy and 71% among the public (Gallup 6/10). The quote is on page 59."
+    },
+    {
+     "id": "n5.e1",
+     "verdict": "confirmed",
+     "note": "Table 7 and page 60 give 35% of the wealthy and 87% of the public (Inequality Survey 6/07) for spending whatever is necessary so all children have really good public schools. The quote matches."
+    },
+    {
+     "id": "n5.a0",
+     "verdict": "confirmed",
+     "note": "Table 7 gives vouchers 55% among the wealthy and 52% among the public (Greenberg 7/05). The quote is on page 59."
+    },
+    {
+     "id": "n5.a1",
+     "verdict": "confirmed",
+     "note": "Table 7 and page 59 give 58% of the wealthy and 66% of the public (Inequality Survey 6/07) willing to pay more taxes for early childhood education. The quote matches."
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "weak",
+     "objection": "Billionaires were never surveyed in SESA: its 83 Chicago-area respondents in 2011 had a median net worth of $7.5 million, and the 28.2% public average it compares them with comes from a different survey four years earlier, so a 19.2% versus 28.2% estate tax gap among multimillionaires says little about billionaires today.",
+     "objection_url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf"
+    },
+    {
+     "need": 1,
+     "tie": "weak",
+     "objection": "Billionaires were not in the 2011 SESA sample of Chicago-area households (median net worth $7.5 million). The 27% public figure answered a differently worded CBS question about being willing to cut health care or education spending, and the same wealthy respondents were nearly twice as willing as the public to pay more taxes to cut deficits (65% against 34%).",
+     "objection_url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf"
+    },
+    {
+     "need": 2,
+     "tie": "shown",
+     "objection": "Billionaire election spending comes from a few donors, not the whole group: the record $2.6 billion came from 100 of roughly 900 U.S. billionaires, and by October 2024 Forbes counted only 26 billionaires who had given at least $1 million to Trump and 28 who had given $1 million to Harris.",
+     "objection_url": "https://fortune.com/2024/10/23/billioniares-back-harris-more-than-trump-musk-cuban/"
+    },
+    {
+     "need": 3,
+     "tie": "weak",
+     "objection": "Billionaires are not shown to be any quieter than other Americans, since the 96% silence on Social Security has no comparison group and few people of any wealth make public statements on it in a given decade, and Elon Musk's open spending of over $278 million in 2024 shows the richest also act in full public view.",
+     "objection_url": "https://americansfortaxfairness.org/?p=10025355"
+    },
+    {
+     "need": 4,
+     "tie": "weak",
+     "objection": "Billionaires as a group are not shown to want uniform federal AI rules more than other Americans: Leading the Future speaks for a handful of technology investors and firms, and the Gallup question on keeping AI safety rules even if development slows never asked whether those rules should be federal or state.",
+     "objection_url": "https://news.gallup.com/poll/694685/americans-prioritize-safety-data-security.aspx"
+    },
+    {
+     "need": 5,
+     "tie": "weak",
+     "objection": "Billionaires were not surveyed in SESA, whose 2011 Chicago-area respondents had a median net worth of $7.5 million, and its public comparisons come from Gallup in 2010 and the Inequality Survey in 2007, so a 16-to-19-year-old gap among multimillionaires is thin ground for what billionaires need from schools today.",
+     "objection_url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n6.e0",
+     "verdict": "confirmed",
+     "note": "Page, Bartels and Seawright, Perspectives on Politics March 2013 (p. 56, Table 4): improving public infrastructure +50 among the wealthy (SESA, N=83) against +44 for the general public (CCGA 6/10), and the quoted sentence about three of twelve programs appears verbatim. Caveat for the page: SESA respondents are 83 Chicago-area wealthy households interviewed in 2011, with mean wealth $14.0 million and median $7.5 million. They are not billionaires."
+    },
+    {
+     "id": "n6.a0",
+     "verdict": "corrected",
+     "note": "The 58% and 27% figures are right (Table 8, p. 61), but the public figure comes from a different question. Note f says CBS 1/11 asked, in a deficit context, about willingness to 'decrease spending in areas such as health care or education', with no mention of highways. So the public was never asked about cutting highways.",
+     "finding": "In SESA (2011), 58% of the wealthy favored cuts in spending on domestic programs like Medicare, education and highways to cut the federal budget deficit, against 27% of the general public in a January 2011 CBS poll that asked, in a deficit context, about willingness to decrease spending in areas such as health care or education.",
+     "group_reading": "58% favor cuts",
+     "comparison_reading": "27% (CBS, January 2011, differently worded question without highways)",
+     "quote": "Likewise, a majority (58 percent) of the wealthy, unlike most of the general public, favored “cuts in spending on domestic programs like Medicare, education, and highways in order to cut the federal budget deficit.”",
+     "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf"
+    },
+    {
+     "id": "n7.e0",
+     "verdict": "confirmed",
+     "note": "Page 60 and Table 8 (p. 61) give 69% of the wealthy and 65% of the public, with the public figure footnoted WP 10/00 (Washington Post, October 2000). The quote appears verbatim. The public comparison is about eleven years older than the 2011 SESA interviews."
+    },
+    {
+     "id": "n7.a0",
+     "verdict": "confirmed",
+     "note": "Table 8: big corporations -20 wealthy vs +33 public, oil industry +5 wealthy vs +50 public (public from WSJ 6/10). The quoted sentence appears verbatim on p. 60."
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "confirmed",
+     "note": "Table 10 (p. 63): 'Differences in income in America are too large' 62% wealthy vs 63% general public (footnote c, GSS 2008). The quote matches the text on p. 63."
+    },
+    {
+     "id": "n8.a0",
+     "verdict": "confirmed",
+     "note": "Table 10: 13% of the wealthy vs 46% of the public (GSS 2008) say it is the government's responsibility to reduce income differences. The p. 64 text says 87 percent of the wealthy said it is not, verbatim as quoted."
+    },
+    {
+     "id": "n9.e0",
+     "verdict": "confirmed",
+     "note": "givingpledge.org/about describes the Pledge as 'a promise by the world's wealthiest philanthropists to give the majority of their wealth to charitable causes in their lifetime or wills' and names founders Bill Gates, Melinda French Gates and Warren Buffett. The founding year of 2010 is not on that page. The IPS report confirms 2010 was 'the year it was founded'."
+    },
+    {
+     "id": "n9.e1",
+     "verdict": "confirmed",
+     "note": "IPS, 'Giving Pledge at 15' (July 30, 2025): 194 of 256 signers are from the U.S., and 110 of them are still billionaires with a combined $1.7 trillion. That is almost 13 percent of the 876 U.S. billionaires (110/876 = 12.6%)."
+    },
+    {
+     "id": "n9.e2",
+     "verdict": "confirmed",
+     "note": "IPS: 'The original 2010 Pledgers have given an estimated $206 billion to charity to date' and 'Of that amount, Pledgers donated an estimated $164 billion, or 80 percent, to private foundations.' The report does not say whether the foundations were ones the pledgers set up themselves."
+    },
+    {
+     "id": "n9.a0",
+     "verdict": "confirmed",
+     "note": "IPS: '32 of these original 2010 U.S. Pledgers still have more than a billion dollars' and their combined net worth grew 283 percent since 2010 (166 percent adjusted for inflation). By IPS estimates only one set of living 2010 U.S. pledgers, Laura and John Arnold, has 'technically fulfilled' the pledge."
+    },
+    {
+     "id": "n9.a2",
+     "verdict": "confirmed",
+     "note": "proudtopaymore.org carries the quoted sentence verbatim. The letter also says 'The solution to this cannot be found in one-off donations or in philanthropy.' The campaign is run by Patriotic Millionaires, TaxMeNow, Millionaires For Humanity and Oxfam, and its signers are described as the wealthiest members of society. The page does not say they are billionaires."
+    },
+    {
+     "id": "n10.e0",
+     "verdict": "confirmed",
+     "note": "UBS Billionaire Ambitions 2025 press page: an online survey of the firm's billionaire clients booked in Switzerland, Europe (excl. Switzerland), Singapore, Hong Kong SAR and the United States, run 10 July to 25 September 2025 with 87 respondents. It found '36% saying they have relocated at least once, and 9% indicating that they are considering it.' Calling Singapore and Hong Kong 'Asia' is a fair summary."
+    },
+    {
+     "id": "n10.e1",
+     "verdict": "corrected",
+     "note": "The page does not say the 35% is a share of billionaires who relocated. It calls tax, quality of life and geopolitics 'the top reasons cited as to why billionaires might decide to relocate', and it never states the base.",
+     "finding": "In UBS's 2025 survey of 87 billionaire clients, the ability to organise tax affairs more efficiently (35%) was among the top reasons cited for why billionaires might decide to relocate, alongside a better quality of life (36%) and major geopolitical concerns (36%).",
+     "group_reading": "35% cite tax as a reason billionaires might relocate (base not stated)",
+     "comparison_reading": "",
+     "quote": "the ability to organize tax affairs more efficiently (35%), were the top reasons cited as to why billionaires might decide to relocate",
+     "url": "https://www.ubs.com/global/en/media/display-page-ndp/en-20251204-billionaire-ambitions-report-2025.html"
+    },
+    {
+     "id": "n10.e2",
+     "verdict": "confirmed",
+     "note": "Program for Public Consultation: national survey fielded February 11-26, 2026, with 2,509 adults. The summary describes 'an annual federal tax of 2% on wealth over $50 million and 3% over $1 billion', and the page says 'Nationally, eight in ten are in favor (Democrats 88%, Republicans 72%).' The detailed section drops the word 'annual'. PPC surveys put arguments for and against to respondents before they answer."
+    },
+    {
+     "id": "n10.a0",
+     "verdict": "confirmed",
+     "note": "UBS: 'The total sample size was 87 respondents', all UBS billionaire clients booked in five regions, so the sample is not a sample of U.S. billionaires. Quality of life (36%) and geopolitical concerns (36%) were cited about as often as tax (35%)."
+    },
+    {
+     "id": "n11.e0",
+     "verdict": "confirmed",
+     "note": "UBS: 'Topping the list of worries in the next year are tariffs (66%), major geopolitical conflict (63%), and policy uncertainty (59%).' The sample is 87 UBS billionaire clients worldwide."
+    },
+    {
+     "id": "n11.a1",
+     "verdict": "corrected",
+     "note": "The ATF page (April 2, 2025) supports the 70% figure, but for the top 100 billionaire families, and for 'GOP candidates and conservative causes', not Republican candidates alone. The page does not discuss tariffs, and I could not check the claim that 'no record was found' from this source.",
+     "finding": "Americans for Tax Fairness found that 100 billionaire families gave a record $2.6 billion to 2024 federal elections and that 70% of billionaire-family contributions went in support of GOP candidates and conservative causes, a report that does not discuss tariffs.",
+     "group_reading": "70% of top-100 billionaire-family 2024 contributions to GOP candidates and conservative causes",
+     "comparison_reading": "",
+     "quote": "Over two-thirds (70%) of billionaire-family contributions went in support of GOP candidates and conservative causes.",
+     "url": "https://americansfortaxfairness.org/?p=10025355",
+     "kind": "expert_data"
+    }
+   ],
+   "ties": [
+    {
+     "need": 6,
+     "tie": "weak",
+     "objection": "Billionaires were never measured on infrastructure in the 2011 SESA survey, which interviewed 83 Chicago-area wealthy households with a median net worth of $7.5 million, and 58% of those wealthy respondents also favored cutting domestic spending including highways to reduce the deficit.",
+     "objection_url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf"
+    },
+    {
+     "need": 7,
+     "tie": "weak",
+     "objection": "Billionaires are not shown to share the public's view on regulation, because the 69% figure comes from 83 Chicago-area wealthy households (median net worth $7.5 million) in 2011, the 65% public figure comes from a Washington Post poll in October 2000, and on big corporations and the oil industry the public wanted far more regulation (net +33 and +50) than the wealthy did (net -20 and +5).",
+     "objection_url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf"
+    },
+    {
+     "need": 8,
+     "tie": "weak",
+     "objection": "Agreement between billionaires and the public that income differences are too large rests on 83 Chicago-area wealthy households (median net worth $7.5 million) interviewed in 2011, and 87% of those wealthy respondents said reducing income differences is not the government's responsibility while 46% of the public said it is.",
+     "objection_url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf"
+    },
+    {
+     "need": 9,
+     "tie": "weak",
+     "objection": "The Institute for Policy Studies estimate that 80% of Giving Pledge giving went to private foundations covers only the original 2010 U.S. signers, many of whom are no longer billionaires, gives no comparison with how other donors give, and does not say the foundations were ones the billionaires set up themselves.",
+     "objection_url": "https://ips-dc.org/report-giving-pledge-at-15/"
+    },
+    {
+     "need": 10,
+     "tie": "weak",
+     "objection": "UBS's survey of 87 billionaire clients booked in Switzerland, Europe, Singapore, Hong Kong and the United States gives no figure for U.S. adults who moved home to organise their tax affairs, and it never says what share of billionaires actually relocated for tax reasons, only that 35% cited tax as a reason billionaires might relocate.",
+     "objection_url": "https://www.ubs.com/global/en/media/display-page-ndp/en-20251204-billionaire-ambitions-report-2025.html"
+    },
+    {
+     "need": 11,
+     "tie": "weak",
+     "objection": "U.S. adults worry about tariffs at least as much as billionaires appear to: a Marist poll of 2,011 adults in May 2025 found 81% of Americans very or somewhat concerned about the impact of tariffs on their personal finances, against 66% of UBS's 87 billionaire clients naming tariffs as a worry for the next year.",
+     "objection_url": "https://maristpoll.marist.edu/polls/tariffs-signal-a-frugal-summer-ahead-july-2025/"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "confirmed",
+     "note": "Read the PDF (Page, Bartels and Seawright, Perspectives on Politics, March 2013). Table 3 has budget deficits first of eleven problems at 87% very important. Page 56 says a March 2011 CBS 'most important problem' question found 'Only 7 percent mentioned deficits or the national debt, and only 3 percent cited education.' The two figures answer different questions (rated very important vs. named as the single most important), and the finding states each one correctly."
+    },
+    {
+     "id": "s1",
+     "verdict": "confirmed",
+     "note": "Page 60: 'a large majority (70 percent) of the wealthy took the opposite stand, that \"such efforts just create big government programs that do not work very well.\"' Table 7: 30% of the wealthy and 57% of the public favored more investment in worker retraining, with the public figure taken from the Inequality Survey of 6/07."
+    },
+    {
+     "id": "s2",
+     "verdict": "corrected",
+     "note": "givingpledge.org/about carries the quoted description but no count of signers. The givingpledge.org home page says the community 'has grown to more than 250 philanthropists'. The figure of 194 U.S. signers is on no Giving Pledge page I read; it comes from the Institute for Policy Studies (item a4).",
+     "finding": "The Giving Pledge, which says its community has grown to more than 250 philanthropists, describes itself as a promise by the world's wealthiest philanthropists to give the majority of their wealth to charitable causes in their lifetimes or in their wills.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "a promise by the world's wealthiest philanthropists to give the majority of their wealth to charitable causes",
+     "url": "https://givingpledge.org/"
+    },
+    {
+     "id": "s3",
+     "verdict": "confirmed",
+     "note": "The About page says the group is 'fighting against the destabilizing concentration of wealth and power in the United States' and that it 'first came together in 2010 to protest President Obama's support for extending the Bush tax cuts on incomes over $1 million.'"
+    },
+    {
+     "id": "s4",
+     "verdict": "confirmed",
+     "note": "The page is by Marc Andreessen and Ben Horowitz, dated July 5, 2024. It says agencies 'have been green lit' to use investigations and prosecutions to 'hobble new industries, such as Blockchain', and the quoted AI sentence appears word for word. The finding's 'licensed' paraphrases 'green lit', which is fair."
+    },
+    {
+     "id": "a0",
+     "verdict": "confirmed",
+     "note": "Page 55: 'Fully 87 percent of our wealthy respondents said deficits are a \"very important\" problem facing the country' and 'One-third (32 percent) of all open-ended responses mentioned budget deficits or excessive government spending, far more than mentioned any other issue.' The 7% comparison is the March 2011 CBS question on page 56."
+    },
+    {
+     "id": "a1",
+     "verdict": "confirmed",
+     "note": "Table 5 and page 57: 8% of the wealthy and 53% of the public, the public figure from the 6/07 Inequality Survey (CSRA, University of Connecticut). The quote appears word for word."
+    },
+    {
+     "id": "a2",
+     "verdict": "confirmed",
+     "note": "Table 7 shows merit pay for teachers at 93% of the wealthy and 77% of the public (Gallup 6/09). The quote is on page 59."
+    },
+    {
+     "id": "a3",
+     "verdict": "confirmed",
+     "note": "The NBC News article of October 24, 2025 quotes the PAC's release, 'With more than $100 million in initial funding already committed', and says the PAC backs candidates of both parties who support uniform federal AI regulation over state-by-state rules. It names a16z, Greg Brockman, Joe Lonsdale and Ron Conway as donors, and notes that no campaign finance reports had been filed yet."
+    },
+    {
+     "id": "a4",
+     "verdict": "confirmed",
+     "note": "The IPS report of July 30, 2025 says '256 individuals, couples, or families have signed' and 'This includes 194 signers from the U.S. and 62 signers from other countries.' IPS describes the pledge as a promise to give 'at least half' of one's wealth, which is close to the finding's 'most'."
+    },
+    {
+     "id": "c0",
+     "verdict": "confirmed",
+     "note": "Table 10 gives 17% of the wealthy and 52% of the public (Gallup 3/09) for 'Our government should redistribute wealth by heavy taxes on the rich'. The 83% quote is on page 64."
+    },
+    {
+     "id": "c1",
+     "verdict": "confirmed",
+     "note": "Table 5 gives 19% of the wealthy and 68% of the public (Inequality Survey 6/07). The quote is on page 57."
+    },
+    {
+     "id": "c2",
+     "verdict": "corrected",
+     "note": "The 58% and 27% figures are right, but the public question was not the same one. Table 8, note f, says the CBS 1/11 item asked whether people were 'willing to . . . decrease spending in areas such as health care or education' to cut the deficit; it did not name Medicare or highways. The paper says its comparisons use identically worded questions except where noted, and this one is noted.",
+     "finding": "In SESA (2011), 58% of the wealthy favored cutting spending on domestic programs like Medicare, education and highways to cut the federal deficit, while in a differently worded January 2011 CBS poll 27% of the general public said they were willing to decrease spending in areas such as health care or education to reduce the deficit.",
+     "group_reading": "58% favor cuts to Medicare, education and highways",
+     "comparison_reading": "27% willing to decrease spending on health care or education (different wording)",
+     "quote": "CBS 1/11. In deficit context, “willing to . . . decrease spending in areas such as health care or education.”",
+     "url": "https://faculty.wcas.northwestern.edu/~jnd260/cab/CAB2012%20-%20Page1.pdf"
+    },
+    {
+     "id": "c3",
+     "verdict": "confirmed",
+     "note": "Table 6 gives 32% of the wealthy and 61% of the public (Harvard/RWJ 3/08) for national health insurance financed by tax money. The quote is on page 58."
+    },
+    {
+     "id": "c4",
+     "verdict": "confirmed",
+     "note": "Table 5 gives 40% of the wealthy and 78% of the public (Inequality Survey 6/07). The quote is on page 57."
+    },
+    {
+     "id": "c5",
+     "verdict": "confirmed",
+     "note": "Table 7 gives 35% of the wealthy and 87% of the public (Inequality Survey 6/07). The quote is on page 60."
+    },
+    {
+     "id": "c6",
+     "verdict": "confirmed",
+     "note": "Table 7 gives 28% of the wealthy and 78% of the public (Inequality Survey 6/07). The quote is on page 60."
+    },
+    {
+     "id": "c7",
+     "verdict": "confirmed",
+     "note": "Table 8 gives 73% of the wealthy and 31% of the public (CNN 11/09) for running a deficit if necessary when the country is in a recession and at war. No wording difference is noted for this item. The quote is on page 60."
+    },
+    {
+     "id": "r0",
+     "verdict": "confirmed",
+     "note": "Americans for Tax Fairness, 'Billionaires Buying Elections: They've Come to Collect', April 2, 2025: '$2.6 billion' from 100 families in 2024, 'one of every six dollars'. It reads 'Over two-thirds (70%) of billionaire-family contributions went in support of GOP candidates and conservative causes' and 'Less than a quarter (23%) backed Democratic hopefuls and progressive causes.'"
+    },
+    {
+     "id": "r1",
+     "verdict": "confirmed",
+     "note": "Fortune, October 23, 2024: 'Forbes found that 81 billionaires support Harris and some 51 back former president Donald Trump, as of publication.' The article also gives 28 billionaires giving Harris at least $1 million since August and 26 giving Trump the same."
+    },
+    {
+     "id": "r2",
+     "verdict": "confirmed",
+     "note": "The Jacobin page is an interview with Matthew Lacombe about 'Billionaires and Stealth Politics' (Page, Seawright and Lacombe). It gives 92% of the hundred richest billionaires contributing to a political cause from 2001 through 2012, and 96% saying nothing in public about Social Security. The source is an interview summarising the book, closer to expert_claim or news than expert_data."
+    },
+    {
+     "id": "r3",
+     "verdict": "confirmed",
+     "note": "IPS report, July 30, 2025: '110 of the U.S. signers are still billionaires today, and they have a combined wealth of $1.7 trillion.'"
+    },
+    {
+     "id": "r4",
+     "verdict": "confirmed",
+     "note": "NBC News, October 24, 2025: 'In August, the group of donors launched a super PAC called Leading the Future.' Elsewhere in the article: 'With more than $100 million in initial funding already committed.'"
+    },
+    {
+     "id": "r5",
+     "verdict": "confirmed",
+     "note": "The About page says 'first came together in 2010 to protest President Obama's support for extending the Bush tax cuts on incomes over $1 million.' The membership thresholds in the row's 'what' line ($5 million in assets or $1 million a year in income) are not on this page, but the finding does not state them."
+    },
+    {
+     "id": "sp0",
+     "verdict": "confirmed",
+     "note": "Fortune, October 23, 2024: 'Forbes found that 81 billionaires support Harris and some 51 back former president Donald Trump, as of publication.'"
+    },
+    {
+     "id": "sp1",
+     "verdict": "confirmed",
+     "note": "proudtopaymore.org names Patriotic Millionaires, Patriotic Millionaires UK, TaxMeNow, Millionaires For Humanity and Oxfam as organisers. Its heading reads 'Elected leaders must tax us, the super rich', and the quoted sentence appears word for word. The letter is addressed to leaders at Davos and the page carries no date."
+    },
+    {
+     "id": "sp2",
+     "verdict": "confirmed",
+     "note": "Page 64, Figure 2: 'respondents with $5 million or less in net worth tended to lean slightly toward more regulation, but those with $40 million leaned distinctly toward less regulation.' The figure is a regression (b=-.055, p=.002, n=84)."
+    },
+    {
+     "id": "sp3",
+     "verdict": "confirmed",
+     "note": "IPS: 'Together, they account for almost 13 percent of the total 876 billionaires in the United States.' Here 'they' means the 110 U.S. signers who are still billionaires."
+    }
+   ],
+   "ties": []
+  }
+ }
+}

@@ -1,0 +1,1955 @@
+{
+ "key": "forward-party-members",
+ "research": {
+  "name": "Forward Party members",
+  "aka": [
+   "Forwardists",
+   "Forward Party supporters",
+   "registered Forward voters",
+   "Forward"
+  ],
+  "definition": "Forward Party members are people who register with, volunteer for or sign up as supporters of the Forward Party, a U.S. political party Andrew Yang started in 2021. In July 2022 it merged with the Renew America Movement and the Serve America Movement. The party sets no national issue platform. It asks its candidates to pledge support for election changes such as open primaries and ranked choice voting, and it endorses candidates of any party alongside its own. Members are not the same as political independents, most of whom lean toward one of the two major parties, or as supporters of third parties that run on a full issue platform. Most of the people the party counts as supporters are not registered under its label.",
+  "size": "More than 254,000 supporters by the party's own count in 2026, but only a few thousand registered Forward voters where states record the label: 2,918 in Utah (December 2026) and 2,265 in Florida (September 2026).",
+  "size_evidence": {
+   "kind": "platform",
+   "finding": "In a release dated November 3, 2026, the Forward Party claimed more than 254,000 supporters and more than 25,500 volunteers, and said it was backing 31 official Forward Party candidates on the November ballot.",
+   "source_title": "Forward Party CEO Looks Back on Progress for Independent Movement on Election Day 2026",
+   "publisher": "Forward Party",
+   "year": "2026",
+   "url": "https://www.forwardparty.com/media/press_release/forward-party-ceo-looks-back-on-progress-for-independent-movement-on-election-day-2026/",
+   "quote": "We're also thrilled to have over 254,000 supporters and over 25,500 volunteers",
+   "group_reading": "254,000+ supporters (party claim); 2,918 registered in Utah and 2,265 in Florida on state rolls"
+  },
+  "organised": "The Forward Party is a national party. Lindsey Williams Drath is CEO, Kerry Healey is executive chair, and Andrew Yang and Christine Todd Whitman are vice-chairs. Under it sit state parties and partners, among them the Forward Party of Utah, the Colorado Forward Party (a recognised minor party since January 2024), the New Mexico Forward Party and the Arizona Independent Party, a partner since November 2025. KJZZ reported in November 2025 that Forward had full or partial ballot access in eight states. Candidates sign a pledge. Committees exist for AAPI, Black, Hispanic and Latino, LGBTQ+, Native American, veteran, women and young members. Alongside 31 official Forward candidates in 2026, the party ran a \"Fulcrum Strategy\" of endorsing candidates from any party.",
+  "speaks_for": "CEO Lindsey Williams Drath speaks in the party's press releases. Executive Chair Kerry Healey and Vice-Chairs Andrew Yang and Christine Todd Whitman also speak for it. The party publishes no internal vote or member survey method, so how closely these leaders reflect what members want is unknown.",
+  "record_note": "The record list holds the party's own actions and the state voter rolls. Ballot measure results (Colorado Proposition 131, Arizona 2024) appear as evidence on how other voters behaved, because I found no source confirming that the Forward Party formally campaigned for them.",
+  "comparison": "The comparison group is U.S. adults, with Democrats, Republicans and political independents shown separately where Gallup, Pew and the University of Maryland report them. No survey covers Forward members, so political independents (a record 45% of U.S. adults in 2025, per Gallup) serve as the closest look-alike population, with each finding saying so. For the reform measures themselves, the comparison is the statewide electorates of Colorado and Arizona in 2024.",
+  "needs": [
+   {
+    "need": "Forward Party members need voting methods, such as ranked choice or approval voting, that let a vote for a candidate outside the two major parties still count.",
+    "rung": "esteem",
+    "value": "voter choice",
+    "measured_by": "Number of U.S. jurisdictions using ranked choice or approval voting, and whether Forward-backed candidates win under them.",
+    "conflict": "election rules and democracy reform",
+    "status": "current",
+    "tie_claim": "A larger share of Forward Party members than of U.S. adults favor ranked-choice voting.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "platform",
+      "finding": "The Forward Party's candidate pledge commits signers to support nonpartisan and open primaries, ranked choice voting and an end to gerrymandering.",
+      "source_title": "Forward Party Candidate Pledge",
+      "publisher": "Forward Party",
+      "year": "2026",
+      "url": "https://www.forwardparty.com/pledge/",
+      "quote": "Supporting policies such as nonpartisan and open primaries, ranked choice voting, an end to gerrymandering",
+      "group_reading": "Pledged by Forward candidates (no member survey)"
+     },
+     {
+      "kind": "survey",
+      "finding": "In a University of Maryland Program for Public Consultation survey of 1,296 voters fielded July to September 2021, 61% favored ranked choice voting in general federal elections, including 73% of Democrats, 55% of independents and 49% of Republicans.",
+      "source_title": "Six in Ten Favor Ranked Choice Voting in Federal Elections",
+      "publisher": "University of Maryland Program for Public Consultation (via PR Newswire)",
+      "year": "2021",
+      "url": "https://prnewswire.com/news-releases/six-in-ten-favor-ranked-choice-voting-in-federal-elections-301528902.html",
+      "quote": "Republicans are divided, 49% in favor and 50% opposed.",
+      "question": "Favor or oppose ranked choice voting in general federal elections",
+      "group_reading": "55% of independents (look-alike population)",
+      "comparison_group": "Voters overall; Democrats; Republicans",
+      "comparison_reading": "61% of voters; 73% of Democrats; 49% of Republicans"
+     },
+     {
+      "kind": "news",
+      "finding": "In December 2025 the Forward Party of Utah filled a state Senate vacancy by an approval-voting preference poll in which 1,324 voters cast 2,308 approvals.",
+      "source_title": "Utah Forward Party's first-of-its-kind preference poll picks a winner to replace Sen. Thatcher",
+      "publisher": "Standard-Examiner",
+      "year": "2025",
+      "url": "https://www.standard.net/news/2025/dec/13/utah-forward-partys-first-of-its-kind-preference-poll-picks-a-winner-to-replace-sen-thatcher/",
+      "quote": "A total of 2,308 votes were cast in the election by 1,324 voters."
+     }
+    ],
+    "against": [
+     {
+      "point": "No survey of Forward members on ranked choice voting exists. The pledge binds candidates, not members, and the nearest look-alike population, independents, backed ranked choice voting less (55%) than Democrats did (73%) in 2021 data.",
+      "quote": "Republicans are divided, 49% in favor and 50% opposed.",
+      "source_title": "Six in Ten Favor Ranked Choice Voting in Federal Elections",
+      "url": "https://prnewswire.com/news-releases/six-in-ten-favor-ranked-choice-voting-in-federal-elections-301528902.html"
+     },
+     {
+      "point": "Colorado voters rejected Proposition 131, which paired an all-candidate primary with ranked voting, by 1,595,256 to 1,385,060 in 2024. Unaffiliated voters there did not carry the reform.",
+      "quote": "Proposition 131 (STATUTORY) ... Total 4,583,280 3,241,155 1,385,060 1,595,256 2,980,316 70.72%",
+      "source_title": "2024 Abstract of Votes Cast",
+      "url": "https://www.sos.state.co.us/pubs/elections/Results/2024/2024BiennialAbstract.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Forward Party members need primary elections open to every registered voter, whatever their party, so that unaffiliated voters help choose who reaches the general election.",
+    "rung": "belonging",
+    "value": "inclusion",
+    "measured_by": "Number of states with nonpartisan or open primaries, and the share of unaffiliated voters able to vote in the primary that decides a seat.",
+    "conflict": "election rules and democracy reform",
+    "status": "current",
+    "tie_claim": "A larger share of Forward Party members than of U.S. adults favor primaries open to all voters regardless of party.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "news",
+      "finding": "When the Arizona Independent Party partnered with the Forward Party in November 2025, candidates seeking its endorsement had to pledge support for future open primary efforts.",
+      "source_title": "Arizona Independent Party partners with Andrew Yang's Forward Party to field candidates",
+      "publisher": "KJZZ",
+      "year": "2025",
+      "url": "https://www.kjzz.org/politics/2025-11-06/arizona-independent-party-partners-with-andrew-yangs-forward-party-to-field-candidates",
+      "quote": "candidates seeking the Arizona Independent Party's endorsement must pledge to support future open primary efforts."
+     },
+     {
+      "kind": "news",
+      "finding": "To choose a replacement state senator in December 2025, the Forward Party of Utah let every registered voter in Senate District 11 vote, whatever their party.",
+      "source_title": "Utah Forward Party's first-of-its-kind preference poll picks a winner to replace Sen. Thatcher",
+      "publisher": "Standard-Examiner",
+      "year": "2025",
+      "url": "https://www.standard.net/news/2025/dec/13/utah-forward-partys-first-of-its-kind-preference-poll-picks-a-winner-to-replace-sen-thatcher/",
+      "quote": "allowing all registered voters in District 11 to vote, regardless of their party affiliation."
+     },
+     {
+      "kind": "record",
+      "finding": "Colorado's Proposition 131 of 2024, which would have replaced party primaries with an all-candidate primary sending four candidates to a ranked general election, failed with 1,385,060 yes votes (46.5%) to 1,595,256 no votes (53.5%).",
+      "source_title": "2024 Abstract of Votes Cast",
+      "publisher": "Colorado Secretary of State",
+      "year": "2024",
+      "url": "https://www.sos.state.co.us/pubs/elections/Results/2024/2024BiennialAbstract.pdf",
+      "quote": "creating a new all-candidate primary election for U.S. Senate, U.S. House of Representatives, governor, attorney general, secretary of state, treasurer, CU board of regents, state board of education, and the Colorado state legislature",
+      "comparison_group": "Colorado voters, November 2024",
+      "comparison_reading": "46.5% yes, 53.5% no"
+     }
+    ],
+    "against": [
+     {
+      "point": "Arizona voters also rejected an open primary measure in 2024, 59% to 41%, so the reform lacks majority support even where independents are about a third of the electorate.",
+      "quote": "which votes shot down by a 59%-41% margin",
+      "source_title": "Arizona Independent Party partners with Andrew Yang's Forward Party to field candidates",
+      "url": "https://www.kjzz.org/politics/2025-11-06/arizona-independent-party-partners-with-andrew-yangs-forward-party-to-field-candidates"
+     },
+     {
+      "point": "Most independents lean toward a major party, so the number of unaffiliated voters overstates how many feel shut out of primaries.",
+      "quote": "An overwhelming majority of independents (81%) continue to “lean” toward either the Republican Party or the Democratic Party",
+      "source_title": "Political Independents: Who They Are, What They Think",
+      "url": "https://www.pewresearch.org/politics/2019/03/14/political-independents-who-they-are-what-they-think/"
+     }
+    ]
+   },
+   {
+    "need": "Forward Party members need ballot access rules that let new parties and independent candidates qualify with no more difficulty than major-party candidates face.",
+    "rung": "esteem",
+    "value": "fair competition",
+    "measured_by": "Signature and registration thresholds for minor-party and independent candidates compared with major-party candidates, state by state.",
+    "conflict": "election rules and democracy reform",
+    "status": "current",
+    "tie_claim": "Forward Party members are more likely than U.S. adults to say a third major party is needed.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "platform",
+      "finding": "In September 2026 the Forward Party said a federal appeals court (the Tenth Circuit) had denied injunctive relief in New Mexico Forward Party v. Toulouse Oliver, a suit over minor-party signature rules, leaving candidates Bob Perls and Michael Vigil off the November 3 ballot.",
+      "source_title": "Forward Party CEO, Lindsey Williams Drath, Vows Pursuit of Equity in Ballot Access After Supreme Court Petition Denial",
+      "publisher": "Forward Party",
+      "year": "2026",
+      "url": "https://www.forwardparty.com/media/press_release/forward-party-ceo-lindsey-williams-drath-vows-pursuit-of-equity-in-ballot-access-after-supreme-court-petition-denial/",
+      "quote": "Though we are disappointed in the court’s decision to not add Perls and Vigil to the ballot"
+     },
+     {
+      "kind": "platform",
+      "finding": "The Forward Party's candidate pledge commits signers to lowering barriers for new parties and independent candidates.",
+      "source_title": "Forward Party Candidate Pledge",
+      "publisher": "Forward Party",
+      "year": "2026",
+      "url": "https://www.forwardparty.com/pledge/",
+      "quote": "Lowering barriers for new political parties and independent candidates."
+     },
+     {
+      "kind": "survey",
+      "finding": "In Gallup's September 2025 Governance survey, 62% of U.S. adults said the two major parties do such a poor job that a third major party is needed, including 74% of independents, 58% of Democrats and 43% of Republicans.",
+      "source_title": "Gallup News: need for a third party and soft support for one (2025)",
+      "publisher": "Gallup",
+      "year": "2025",
+      "url": "https://news.gallup.com/poll/696521/americans-need-third-party-offer-soft-support.aspx",
+      "quote": "This year, 74% of independents, 58% of Democrats and 43% of Republicans hold that view.",
+      "question": "Do the two major parties do an adequate job, or do they do such a poor job that a third major party is needed?",
+      "group_reading": "74% of independents (look-alike population)",
+      "comparison_group": "U.S. adults; Democrats; Republicans",
+      "comparison_reading": "62% of U.S. adults; 58% of Democrats; 43% of Republicans"
+     }
+    ],
+    "against": [
+     {
+      "point": "Support for a third party is soft. If a preferred third-party candidate looked unlikely to win, 54% of U.S. adults said they would switch to a major-party candidate, so wanting a third party does not mean wanting easier ballot access for one.",
+      "quote": "54% say they would switch their vote to the Republican or Democratic candidate.",
+      "source_title": "Gallup News: need for a third party and soft support for one (2025)",
+      "url": "https://news.gallup.com/poll/696521/americans-need-third-party-offer-soft-support.aspx"
+     },
+     {
+      "point": "The party already had full or partial ballot access in eight states by late 2025, and in Colorado it qualified by petition, so how much the barrier binds varies by state.",
+      "quote": "which has gained full or partial ballot access in eight states",
+      "source_title": "Arizona Independent Party partners with Andrew Yang's Forward Party to field candidates",
+      "url": "https://www.kjzz.org/politics/2025-11-06/arizona-independent-party-partners-with-andrew-yangs-forward-party-to-field-candidates"
+     }
+    ]
+   },
+   {
+    "need": "Forward Party members need a political home that does not require agreeing with a party line on every issue to belong.",
+    "rung": "belonging",
+    "value": "independence",
+    "measured_by": "Share of Forward supporters who say a party represents them well; retention of supporters who disagree with each other on major issues.",
+    "conflict": "election rules and democracy reform",
+    "status": "current",
+    "tie_claim": "A larger share of Forward Party members than of U.S. adults say neither major party represents people like them well.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "platform",
+      "finding": "On Election Day 2026 the Forward Party's CEO called for an end to an era of divisiveness and power hoarding made worse by the major parties' purity tests.",
+      "source_title": "Forward Party CEO Looks Back on Progress for Independent Movement on Election Day 2026",
+      "publisher": "Forward Party",
+      "year": "2026",
+      "url": "https://www.forwardparty.com/media/press_release/forward-party-ceo-looks-back-on-progress-for-independent-movement-on-election-day-2026/",
+      "quote": "This recent era of political divisiveness and power hoarding, exacerbated by legacy party purity tests, must come to an end."
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's July 2023 survey, 41% of independents and other-party identifiers said neither major party represents people like them well, against 25% of U.S. adults.",
+      "source_title": "How well the major parties represent Americans, the public's feelings about more political parties",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/politics/2023/09/19/how-well-the-major-parties-represent-americans-the-publics-feelings-about-more-political-parties/",
+      "quote": "About four-in-ten independents and those who identify with other parties (41%) say neither major party",
+      "question": "How well the Republican and Democratic parties represent people like you",
+      "group_reading": "41% of independents and other-party identifiers (look-alike population)",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "25%"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same 2023 Pew survey, 47% of independents said they wish there were more political parties to choose from, against 37% of U.S. adults.",
+      "source_title": "How well the major parties represent Americans, the public's feelings about more political parties",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/politics/2023/09/19/how-well-the-major-parties-represent-americans-the-publics-feelings-about-more-political-parties/",
+      "quote": "Nearly half of all independents (47%) say they wish for more parties.",
+      "question": "'I wish there were more political parties to choose from' describes my views extremely or very well",
+      "group_reading": "47% of independents (look-alike population)",
+      "comparison_group": "U.S. adults; Democrats; Republicans",
+      "comparison_reading": "37% of U.S. adults; 35% of Democrats; 25% of Republicans"
+     }
+    ],
+    "against": [
+     {
+      "point": "Few of the people Forward counts as supporters take its label. Utah listed 2,918 Forward registrants in December 2026, against more than 254,000 supporters the party claims nationally, so most supporters keep another party home or none.",
+      "quote": "Forward 2,122 796 2,918",
+      "source_title": "Current Voter Registration Statistics (Utah)",
+      "url": "https://vote.utah.gov/current-voter-registration-statistics/"
+     },
+     {
+      "point": "The Pew figures describe independents and other-party identifiers, not Forward members.",
+      "quote": "Nearly half of all independents (47%) say they wish for more parties.",
+      "source_title": "How well the major parties represent Americans, the public's feelings about more political parties",
+      "url": "https://www.pewresearch.org/politics/2023/09/19/how-well-the-major-parties-represent-americans-the-publics-feelings-about-more-political-parties/"
+     }
+    ]
+   },
+   {
+    "need": "Forward Party members need a party that leaves stances on contested issues such as abortion to each candidate and community instead of one national platform.",
+    "rung": "self-actualization",
+    "value": "local choice",
+    "measured_by": "Whether the national party adopts issue positions on abortion and similar questions, and whether its endorsed candidates differ on them.",
+    "conflict": "abortion and reproductive rights",
+    "status": "current",
+    "tie_claim": "A smaller share of Forward Party members than of Democrats or Republicans want their party to set one national position on abortion.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "platform",
+      "finding": "The Forward Party's stated values say it will not impose a top-down national policy platform and will instead empower voters and local leaders.",
+      "source_title": "Forward Party home page: values",
+      "publisher": "Forward Party",
+      "year": "2026",
+      "url": "https://www.forwardparty.com/",
+      "quote": "Forward won’t dictate a rigid, top-down policy platform and expect it to work for every community across the country."
+     },
+     {
+      "kind": "platform",
+      "finding": "The Republican Party's 2024 national platform, adopted July 15, 2024, takes a national position on abortion.",
+      "source_title": "2024 Republican Party Platform",
+      "publisher": "The American Presidency Project, UC Santa Barbara",
+      "year": "2024",
+      "url": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform",
+      "quote": "We proudly stand for families and Life.",
+      "comparison_group": "Republican Party",
+      "comparison_reading": "National platform states a position on abortion"
+     },
+     {
+      "kind": "platform",
+      "finding": "The Democratic Party's 2024 national platform, dated August 19, 2024, takes a national position on abortion.",
+      "source_title": "2024 Democratic Party Platform",
+      "publisher": "The American Presidency Project, UC Santa Barbara",
+      "year": "2024",
+      "url": "https://www.presidency.ucsb.edu/documents/2024-democratic-party-platform",
+      "quote": "We will restore the right to choose.",
+      "comparison_group": "Democratic Party",
+      "comparison_reading": "National platform states a position on abortion"
+     }
+    ],
+    "against": [
+     {
+      "point": "No survey asks Forward members whether a party should take national positions. Of the 76 officials and candidates on Forward's affiliates page, 22 are labelled Democrat and 10 Republican, and they run under national platforms that do take a position on abortion.",
+      "quote": "Pennsylvania | Bucks County Sheriff | Democrat",
+      "source_title": "Forward Party Elected Affiliates",
+      "url": "https://www.forwardparty.com/electeds/"
+     },
+     {
+      "point": "Critics and reporters say the absence of positions leaves voters unsure what the party stands for, which may cost it supporters who want clear stands.",
+      "quote": "The party’s actual platform is still somewhat unclear",
+      "source_title": "Arizona Independent Party partners with Andrew Yang's Forward Party to field candidates",
+      "url": "https://www.kjzz.org/politics/2025-11-06/arizona-independent-party-partners-with-andrew-yangs-forward-party-to-field-candidates"
+     }
+    ]
+   },
+   {
+    "need": "Forward Party members need political campaigns that argue over issues without personal attacks, threats or language that dehumanizes opponents.",
+    "rung": "esteem",
+    "value": "respect",
+    "measured_by": "Share of U.S. adults who say political debate has become less respectful; number of candidates who sign and keep civility pledges.",
+    "conflict": "free speech and the press",
+    "status": "current",
+    "tie_claim": "A larger share of Forward Party members than of U.S. adults say conflicts between Republicans and Democrats get too much attention.",
+    "shared_with_most": true,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "platform",
+      "finding": "The Forward Party's candidate pledge asks for positive, issues-based campaigns with no personal attacks, threats or dehumanizing language.",
+      "source_title": "Forward Party Candidate Pledge",
+      "publisher": "Forward Party",
+      "year": "2026",
+      "url": "https://www.forwardparty.com/pledge/",
+      "quote": "and never engaging in personal attacks or threats, or dehumanizing individuals or groups."
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's July 2023 survey, 57% of U.S. adults said conflicts between Republicans and Democrats receive too much attention, and 65% said they always or often feel exhausted thinking about politics.",
+      "source_title": "Americans' Dismal Views of the Nation's Politics",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/politics/2023/09/19/americans-dismal-views-of-the-nations-politics/",
+      "quote": "Most people (57%) also believe that conflicts between Republicans and Democrats receive too much attention these days.",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "57%"
+     },
+     {
+      "kind": "survey",
+      "finding": "In More in Common's 2018 Hidden Tribes survey of more than 8,000 U.S. adults, 77% said the country's differences are not so great that people cannot work together.",
+      "source_title": "Hidden Tribes: A Study of America's Polarized Landscape",
+      "publisher": "More in Common",
+      "year": "2018",
+      "url": "https://hiddentribes.us/",
+      "quote": "more than three in four Americans also believe that our differences aren't so great that we can't work together.",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "77%"
+     }
+    ],
+    "against": [
+     {
+      "point": "Most U.S. adults share this need, so it is common ground and does not set Forward members apart. The Hidden Tribes data are from 2018.",
+      "quote": "nearly two-thirds of Americans (65%) say they always or often feel exhausted when thinking about politics",
+      "source_title": "Americans' Dismal Views of the Nation's Politics",
+      "url": "https://www.pewresearch.org/politics/2023/09/19/americans-dismal-views-of-the-nations-politics/"
+     }
+    ]
+   },
+   {
+    "need": "Forward Party members need elected officials who cannot profit from their office through stock trades in industries they regulate or lobbying jobs after leaving.",
+    "rung": "safety",
+    "value": "integrity",
+    "measured_by": "Laws restricting stock trading and post-office lobbying by legislators; share of officials who keep such pledges.",
+    "conflict": "election rules and democracy reform",
+    "status": "current",
+    "tie_claim": "A larger share of Forward Party members than of U.S. adults favor limits on money in politics.",
+    "shared_with_most": true,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "platform",
+      "finding": "The Forward Party's candidate pledge asks officeholders not to trade individual stocks in industries they regulate.",
+      "source_title": "Forward Party Candidate Pledge",
+      "publisher": "Forward Party",
+      "year": "2026",
+      "url": "https://www.forwardparty.com/pledge/",
+      "quote": "Not trading individual stocks for industries over which you have regulatory power while in office."
+     },
+     {
+      "kind": "platform",
+      "finding": "The same pledge asks signers not to join a lobbying firm for at least three years after leaving office.",
+      "source_title": "Forward Party Candidate Pledge",
+      "publisher": "Forward Party",
+      "year": "2026",
+      "url": "https://www.forwardparty.com/pledge/",
+      "quote": "Not taking a position with a lobbying firm for at least 3 years after leaving office."
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's July 2023 survey, 72% of U.S. adults, with comparable majorities in both parties, supported limits on what individuals and organizations can spend on political campaigns.",
+      "source_title": "Americans' Dismal Views of the Nation's Politics",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/politics/2023/09/19/americans-dismal-views-of-the-nations-politics/",
+      "quote": "A sizable majority (72%) ... including comparable majorities in both parties ... support limits",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "72%, with comparable majorities among Democrats and Republicans"
+     }
+    ],
+    "against": [
+     {
+      "point": "Pew's item measures campaign spending limits, not stock trading or lobbying, and finds comparable majorities in both parties, so any gap between Forward members and other groups is probably small. The pledge also asks candidates only to do their best.",
+      "quote": "A sizable majority (72%) ... including comparable majorities in both parties ... support limits",
+      "source_title": "Americans' Dismal Views of the Nation's Politics",
+      "url": "https://www.pewresearch.org/politics/2023/09/19/americans-dismal-views-of-the-nations-politics/"
+     }
+    ]
+   },
+   {
+    "need": "Forward Party members need a guaranteed income floor for workers whose jobs are lost to automation and artificial intelligence.",
+    "rung": "safety",
+    "value": "economic security",
+    "measured_by": "Whether the party or its endorsed candidates back a basic income or income floor; share of Forward supporters favoring one in a member survey.",
+    "conflict": "trade, jobs and wages",
+    "status": "likely",
+    "scenario": "If artificial intelligence and automation displace large numbers of U.S. workers over the next five years, Forward Party members would press for the universal basic income that headed the party's 2021 platform.",
+    "reasoning": "The party's October 2021 platform listed universal basic income, and Andrew Yang, who campaigned on it, is still vice-chair. The 2022 merger dropped the platform, so the need is documented for the founding membership and would likely return under a jobs shock.",
+    "would_confirm": "A Forward member survey, or a national Forward statement, backing a basic income in response to job losses from AI.",
+    "tie_claim": "A larger share of Forward Party members than of U.S. adults support a universal basic income.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "news",
+      "finding": "Writing in October 2021, Zeeshan Aleem listed universal basic income among the six top-line items of the newly launched Forward Party's platform, alongside open primaries and ranked-choice voting.",
+      "source_title": "Andrew Yang's Forward Party is directionless",
+      "publisher": "MS NOW (formerly MSNBC)",
+      "year": "2021",
+      "url": "https://www.ms.now/opinion/andrew-yang-s-forward-party-directionless-n1280961",
+      "quote": "Universal basic income"
+     },
+     {
+      "kind": "platform",
+      "finding": "The Forward Party's leadership page lists Andrew Yang as vice-chair and says he formed the party with former Democrats, Republicans and independents in July 2022.",
+      "source_title": "Forward Party Leadership",
+      "publisher": "Forward Party",
+      "year": "2026",
+      "url": "https://www.forwardparty.com/leadership",
+      "quote": "In July 2022 Yang alongside former Democrats, Republicans and Independents formed the new political party Forward."
+     }
+    ],
+    "against": [
+     {
+      "point": "After the 2022 merger the party had no specific policies, so universal basic income is no longer a party position, and the former Republicans who joined through the Renew America Movement may not share it.",
+      "quote": "The party, which is centrist, has no specific policies yet.",
+      "source_title": "Former Republican and Democratic officials launch new political party",
+      "url": "https://www.nbcnews.com/politics/politics-news/former-republican-democratic-officials-launch-new-political-party-rcna40378"
+     }
+    ]
+   },
+   {
+    "need": "Forward Party members need U.S. alliances with other democracies kept strong as a safeguard of national security.",
+    "rung": "safety",
+    "value": "security",
+    "measured_by": "Votes by Forward-endorsed officials on alliance commitments such as NATO and aid to democratic allies.",
+    "conflict": "Ukraine, China and America's role abroad",
+    "status": "likely",
+    "scenario": "If Congress votes over the next five years on cutting U.S. commitments to NATO or support for democratic allies such as Ukraine, Forward Party members would side with keeping those alliances.",
+    "reasoning": "The party lists American leadership among its core values and says building alliances and stabilizing democracy abroad keeps the world safe. It takes no stand on specific votes, so the need is stated but untested.",
+    "would_confirm": "Forward-endorsed legislators voting to keep alliance commitments, or a survey of Forward members on NATO and aid to Ukraine.",
+    "tie_claim": "A larger share of Forward Party members than of Republicans favor keeping U.S. alliance commitments.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "platform",
+      "finding": "The Forward Party's 'American Leadership' value says building alliances and stabilizing democracy around the world is key to a safe world.",
+      "source_title": "Forward Party home page: values",
+      "publisher": "Forward Party",
+      "year": "2026",
+      "url": "https://www.forwardparty.com/",
+      "quote": "Building alliances and stabilizing democracy across the globe is key to maintaining a safe world"
+     },
+     {
+      "kind": "platform",
+      "finding": "The same value says America should serve as an example of democracy and individual freedoms.",
+      "source_title": "Forward Party home page: values",
+      "publisher": "Forward Party",
+      "year": "2026",
+      "url": "https://www.forwardparty.com/",
+      "quote": "It is necessary for America to serve as an example of democracy and individual freedoms."
+     }
+    ],
+    "against": [
+     {
+      "point": "The party says it will not set a top-down national platform, so its candidates may differ on alliances, and no member survey or comparison poll was found.",
+      "quote": "Forward won’t dictate a rigid, top-down policy platform and expect it to work for every community across the country.",
+      "source_title": "Forward Party home page: values",
+      "url": "https://www.forwardparty.com/"
+     }
+    ]
+   },
+   {
+    "need": "Forward Party members need governments that pass budgets on time and balance them, so public finances do not lurch from crisis to crisis.",
+    "rung": "safety",
+    "value": "fiscal responsibility",
+    "measured_by": "Whether Forward-endorsed officials back balanced-budget and on-time-budget rules; federal shutdowns and deficits over time.",
+    "conflict": "Social Security, Medicare and the national debt",
+    "status": "likely",
+    "scenario": "If the federal debt keeps rising and budget deadlines bring more shutdown fights over the next five years, Forward Party members would back candidates who promise balanced budgets and penalties for missed deadlines.",
+    "reasoning": "Forward's CEO and its Arizona partner named balancing government budgets as a goal, and the party praised Rep. Brian Fitzpatrick's proposals for changing the incentives behind Washington's dysfunction when it endorsed him.",
+    "would_confirm": "A Forward member survey ranking deficit reduction highly, or Forward endorsements conditioned on budget pledges.",
+    "tie_claim": "A larger share of Forward Party members than of U.S. adults name balancing government budgets as a priority.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "news",
+      "finding": "Announcing their Arizona partnership in November 2025, the Arizona Independent Party's Paul Johnson and Forward CEO Lindsey Drath named cost of living and balancing government budgets among their aims.",
+      "source_title": "Arizona Independent Party partners with Andrew Yang's Forward Party to field candidates",
+      "publisher": "KJZZ",
+      "year": "2025",
+      "url": "https://www.kjzz.org/politics/2025-11-06/arizona-independent-party-partners-with-andrew-yangs-forward-party-to-field-candidates",
+      "quote": "Johnson and Drath made general statements about addressing cost of living, balancing government budgets"
+     },
+     {
+      "kind": "platform",
+      "finding": "Endorsing Rep. Brian Fitzpatrick in October 2026, the Forward Party praised proposals it said aim at changing Washington's incentives toward dysfunction.",
+      "source_title": "Forward Party Endorses Congressional Candidate Rep. Brian Fitzpatrick in Pennsylvania's 1st District",
+      "publisher": "Forward Party",
+      "year": "2026",
+      "url": "https://www.forwardparty.com/media/press_release/forward-party-endorses-congressional-candidate-rep-brian-fitzpatrick-in-pennsylvanias-1st-district/",
+      "quote": "changing the incentives that drive Washington's persistent dysfunction."
+     }
+    ],
+    "against": [
+     {
+      "point": "Reporters found the party's actual platform unclear, and a 2025 Forward supporter survey on the debt was reported but could not be opened, so whether supporters agree on balancing budgets, or how, is unknown.",
+      "quote": "The party’s actual platform is still somewhat unclear",
+      "source_title": "Arizona Independent Party partners with Andrew Yang's Forward Party to field candidates",
+      "url": "https://www.kjzz.org/politics/2025-11-06/arizona-independent-party-partners-with-andrew-yangs-forward-party-to-field-candidates"
+     }
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "story": "Many Forward Party supporters hold that the two major parties hoard power and enforce purity tests that keep officials from solving problems.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "On Election Day 2026 the Forward Party's CEO blamed political divisiveness and power hoarding on the major parties' purity tests.",
+     "source_title": "Forward Party CEO Looks Back on Progress for Independent Movement on Election Day 2026",
+     "publisher": "Forward Party",
+     "year": "2026",
+     "url": "https://www.forwardparty.com/media/press_release/forward-party-ceo-looks-back-on-progress-for-independent-movement-on-election-day-2026/",
+     "quote": "This recent era of political divisiveness and power hoarding, exacerbated by legacy party purity tests, must come to an end."
+    },
+    "rejected_by": "Most Republicans: in Gallup's 2025 poll only 43% of Republicans said a third major party is needed, against 58% of Democrats and 74% of independents."
+   },
+   {
+    "story": "Many Forward Party supporters hold that the existing parties have failed by catering to their fringes rather than the moderate majority.",
+    "evidence": {
+     "kind": "news",
+     "finding": "CBS News reported in July 2022 that the founders' launch op-ed said the country needs a new party reflecting the moderate majority because the old parties cater to the fringes.",
+     "source_title": "Andrew Yang announces new political party with centrists",
+     "publisher": "CBS News",
+     "year": "2022",
+     "url": "https://www.cbsnews.com/news/andrew-yang-forward-party-centrists/",
+     "quote": "Today's outdated parties have failed by catering to the fringes."
+    },
+    "rejected_by": "Critics on the left, such as writers at The New Republic and MS NOW, who call the party vapid or directionless, and partisans who see it as a spoiler."
+   },
+   {
+    "story": "Many Forward Party supporters hold that most voters want a new political party.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The Forward Party's home page states that 60% of voters want a new political party, without naming a source; Gallup found 62% of U.S. adults said a third major party is needed in September 2025.",
+     "source_title": "Forward Party home page",
+     "publisher": "Forward Party",
+     "year": "2026",
+     "url": "https://www.forwardparty.com/",
+     "quote": "60% OF VOTERS WANT A NEW POLITICAL PARTY"
+    },
+    "rejected_by": "Gallup's own follow-up: only 15% of U.S. adults said they were very likely to vote for a third-party candidate, and 54% would switch to a major-party candidate if theirs looked unlikely to win."
+   },
+   {
+    "story": "Many Forward Party supporters hold that a bloc of officials willing to break with party leaders, from any party, can pull Congress toward problem solving.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "In October 2026 the Forward Party described its 'Fulcrum Strategy' as building a bloc of officials who act independently of party leadership on consequential votes.",
+     "source_title": "Forward Party Endorses Congressional Candidate Rep. Brian Fitzpatrick in Pennsylvania's 1st District",
+     "publisher": "Forward Party",
+     "year": "2026",
+     "url": "https://www.forwardparty.com/media/press_release/forward-party-endorses-congressional-candidate-rep-brian-fitzpatrick-in-pennsylvanias-1st-district/",
+     "quote": "a bloc of elected officials willing to act independently of party leadership on consequential votes."
+    },
+    "rejected_by": "Critics who see third parties as spoilers that help the other side, including the MS NOW columnist who wrote that many American voters view third parties as spoilers."
+   },
+   {
+    "story": "Many Forward Party supporters hold that voters often have no real choice because most down-ballot races go uncontested.",
+    "evidence": {
+     "kind": "news",
+     "finding": "Forward CEO Lindsey Drath told KJZZ in November 2025 that about 70% of down-ballot races go uncontested.",
+     "source_title": "Arizona Independent Party partners with Andrew Yang's Forward Party to field candidates",
+     "publisher": "KJZZ",
+     "year": "2025",
+     "url": "https://www.kjzz.org/politics/2025-11-06/arizona-independent-party-partners-with-andrew-yangs-forward-party-to-field-candidates",
+     "quote": "Drath, the Forward Party CEO, said around 70% of downballot races go uncontested."
+    },
+    "rejected_by": "No source found that disputes the figure; it rests on the CEO's own statement and was not checked against election data here."
+   }
+  ],
+  "arguments": [
+   {
+    "premise": "Polls showing a majority of U.S. adults want a third party show that the two-party system no longer serves voters.",
+    "evidence": {
+     "kind": "news",
+     "finding": "At the July 2022 launch, Forward's founders cited a Gallup poll in which a record two-thirds of U.S. adults said a third party is needed.",
+     "source_title": "Former Republican and Democratic officials launch new political party",
+     "publisher": "NBC News",
+     "year": "2022",
+     "url": "https://www.nbcnews.com/politics/politics-news/former-republican-democratic-officials-launch-new-political-party-rcna40378",
+     "quote": "The leaders cited a Gallup poll last year showing a record two-thirds of Americans believe a third party is needed."
+    },
+    "weighed_less_by": "Partisans and analysts who point to Gallup's 2025 follow-up, in which 54% of U.S. adults said they would abandon a third-party candidate unlikely to win."
+   },
+   {
+    "premise": "A policy should be judged by measurable outcomes and data, wherever the idea comes from, not by which side proposed it.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "Forward candidates pledge to use data to judge whether proposed solutions work.",
+     "source_title": "Forward Party Candidate Pledge",
+     "publisher": "Forward Party",
+     "year": "2026",
+     "url": "https://www.forwardparty.com/pledge/",
+     "quote": "I pledge to use data to form the basis for determining the effectiveness of proposed solutions,"
+    },
+    "weighed_less_by": "Critics such as The New Republic's Natalie Shure, who wrote in 2021 that the party was about projecting attitudes rather than solving problems."
+   },
+   {
+    "premise": "An official's record of working across party lines, as measured by bipartisanship indices, is a reason to back that official.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "Endorsing Republican Rep. Brian Fitzpatrick in October 2026, the Forward Party cited a Lugar Center and Georgetown index ranking him the most bipartisan member of the House in the 116th Congress.",
+     "source_title": "Forward Party Endorses Congressional Candidate Rep. Brian Fitzpatrick in Pennsylvania's 1st District",
+     "publisher": "Forward Party",
+     "year": "2026",
+     "url": "https://www.forwardparty.com/media/press_release/forward-party-endorses-congressional-candidate-rep-brian-fitzpatrick-in-pennsylvanias-1st-district/",
+     "quote": "the most bipartisan of 437 House members in the 116th Congress."
+    },
+    "weighed_less_by": "Partisan voters, who generally weigh agreement on issues above cross-party cosponsorship; no poll measuring this was found."
+   },
+   {
+    "premise": "Dysfunction comes from the incentives built into election rules, so changing the rules matters more than changing the people in office.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The Forward Party says term limits, open primaries and an end to partisan gerrymandering aim to change the incentives that drive dysfunction in Washington.",
+     "source_title": "Forward Party Endorses Congressional Candidate Rep. Brian Fitzpatrick in Pennsylvania's 1st District",
+     "publisher": "Forward Party",
+     "year": "2026",
+     "url": "https://www.forwardparty.com/media/press_release/forward-party-endorses-congressional-candidate-rep-brian-fitzpatrick-in-pennsylvanias-1st-district/",
+     "quote": "Term limits, open primaries and an end to partisan gerrymandering are not easy positions to take inside a major party."
+    },
+    "weighed_less_by": "The Republican National Committee, which unanimously opposed ranked-choice voting in 2023, and voters in Colorado and Arizona, who rejected primary reform measures in 2024."
+   }
+  ],
+  "conclusions": [
+   {
+    "conclusion": "The United States needs a third major political party.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's September 2025 survey, 74% of independents said a third major party is needed, against 58% of Democrats and 43% of Republicans; no figure exists for Forward members, whose party is founded on this claim.",
+     "source_title": "Gallup News: need for a third party and soft support for one (2025)",
+     "publisher": "Gallup",
+     "year": "2025",
+     "url": "https://news.gallup.com/poll/696521/americans-need-third-party-offer-soft-support.aspx",
+     "quote": "This year, 74% of independents, 58% of Democrats and 43% of Republicans hold that view.",
+     "question": "Do the two major parties do an adequate job, or do they do such a poor job that a third major party is needed?",
+     "group_reading": "74% of independents (look-alike population); Forward's home page claims 60% of voters",
+     "comparison_group": "Republicans",
+     "comparison_reading": "43% (Democrats 58%; U.S. adults 62%)"
+    }
+   },
+   {
+    "conclusion": "A vote for a third-party candidate who looks unlikely to win should be switched to a major-party candidate.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In a September 2025 Gallup Panel survey, 54% of U.S. adults said they would switch to the Republican or Democratic candidate if their preferred third-party candidate seemed unlikely to win; Forward fielded 31 official candidates in 2026 regardless.",
+     "source_title": "Gallup News: need for a third party and soft support for one (2025)",
+     "publisher": "Gallup",
+     "year": "2025",
+     "url": "https://news.gallup.com/poll/696521/americans-need-third-party-offer-soft-support.aspx",
+     "quote": "54% say they would switch their vote to the Republican or Democratic candidate.",
+     "question": "If your preferred third-party candidate seemed unlikely to win, would you switch your vote?",
+     "group_reading": "Party record: 31 official Forward candidates on the November 2026 ballot (no member survey)",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "54% would switch; 44% would stay"
+    }
+   },
+   {
+    "conclusion": "Ranked-choice voting should be used in U.S. elections.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "news",
+     "finding": "At its January 2023 winter meeting, the Republican National Committee unanimously passed a resolution rejecting ranked-choice voting in U.S. elections, while Forward's candidate pledge supports it.",
+     "source_title": "State Lawmakers Should Follow The RNC's Lead And Reject Ranked-Choice Voting",
+     "publisher": "The Federalist",
+     "year": "2023",
+     "url": "https://thefederalist.com/2023/02/01/state-lawmakers-should-follow-the-rncs-lead-and-reject-ranked-choice-voting/",
+     "quote": "RNC members unanimously passed a resolution last week rejecting ranked-choice voting in U.S. elections.",
+     "group_reading": "Forward pledge supports ranked choice voting",
+     "comparison_group": "Republican National Committee members",
+     "comparison_reading": "Unanimous resolution against ranked-choice voting; Republican voters split 49% for, 50% against (UMD, 2021)"
+    }
+   },
+   {
+    "conclusion": "Party primaries should be replaced by all-candidate primaries open to every voter regardless of party.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "record",
+     "finding": "Colorado voters rejected Proposition 131, an all-candidate primary with a ranked general election, by 1,595,256 votes (53.5%) to 1,385,060 (46.5%) in November 2024.",
+     "source_title": "2024 Abstract of Votes Cast",
+     "publisher": "Colorado Secretary of State",
+     "year": "2024",
+     "url": "https://www.sos.state.co.us/pubs/elections/Results/2024/2024BiennialAbstract.pdf",
+     "quote": "Proposition 131 (STATUTORY) ... Total 4,583,280 3,241,155 1,385,060 1,595,256 2,980,316 70.72%",
+     "group_reading": "Forward pledge supports nonpartisan and open primaries",
+     "comparison_group": "Colorado voters, November 2024",
+     "comparison_reading": "46.5% yes, 53.5% no"
+    }
+   },
+   {
+    "conclusion": "Having more political parties would make it easier to solve the country's problems.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew Research Center's July 2023 survey, 26% of U.S. adults said more parties would make it easier to solve problems, including 25% of Democrats and 15% of Republicans, while 24% said harder.",
+     "source_title": "Americans' Dismal Views of the Nation's Politics",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/politics/2023/09/19/americans-dismal-views-of-the-nations-politics/",
+     "quote": "About a quarter (26%) say it would make it easier to solve problems, while nearly as many (24%) say it would make it harder;",
+     "question": "Would having more political parties make it easier or harder to solve the country's problems?",
+     "group_reading": "Forward's founding claim; no member survey",
+     "comparison_group": "U.S. adults; Democrats; Republicans",
+     "comparison_reading": "26% of U.S. adults; 25% of Democrats; 15% of Republicans"
+    }
+   },
+   {
+    "conclusion": "A national party should leave positions on abortion to its individual candidates rather than set one in a national platform.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The Republican Party's 2024 national platform states a position on abortion, as does the Democratic Party's ('We will restore the right to choose'), while the Forward Party says it will not dictate a top-down policy platform.",
+     "source_title": "2024 Republican Party Platform",
+     "publisher": "The American Presidency Project, UC Santa Barbara",
+     "year": "2024",
+     "url": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform",
+     "quote": "We proudly stand for families and Life.",
+     "group_reading": "Forward: 'won't dictate a rigid, top-down policy platform'",
+     "comparison_group": "Republican and Democratic national parties",
+     "comparison_reading": "Both 2024 national platforms state a position on abortion"
+    }
+   }
+  ],
+  "record": [
+   {
+    "did": "In December 2025 the Forward Party of Utah replaced state Senator Daniel Thatcher, who had left the Republican Party for Forward, through an approval-voting poll open to every registered voter in District 11. 1,324 voters took part, and Emily Buss won with 625 approvals (47.21%).",
+    "evidence": {
+     "kind": "news",
+     "finding": "The Forward Party of Utah's open approval-voting poll for a state Senate vacancy drew 1,324 voters casting 2,308 approvals, against the up to 150 delegates a party caucus would have used.",
+     "source_title": "Utah Forward Party's first-of-its-kind preference poll picks a winner to replace Sen. Thatcher",
+     "publisher": "Standard-Examiner",
+     "year": "2025",
+     "url": "https://www.standard.net/news/2025/dec/13/utah-forward-partys-first-of-its-kind-preference-poll-picks-a-winner-to-replace-sen-thatcher/",
+     "quote": "A total of 2,308 votes were cast in the election by 1,324 voters."
+    },
+    "predicts": [
+     0,
+     1,
+     3
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "The Forward Party qualified as a recognised minor political party in Colorado in January 2024 by meeting petition requirements and registering enough voters.",
+    "evidence": {
+     "kind": "record",
+     "finding": "On January 25, 2024, the Colorado Secretary of State announced that the Colorado Forward Party had enough registered voters and had met petition requirements to be a minor party.",
+     "source_title": "Colorado Secretary of State press release, January 25, 2024 (Colorado Forward Party)",
+     "publisher": "Colorado Secretary of State",
+     "year": "2024",
+     "url": "https://www.sos.state.co.us/pubs/newsRoom/pressReleases/2024/PR20240125ColoradoForward.html",
+     "quote": "has attained a sufficient number of registered voters"
+    },
+    "predicts": [
+     2
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "The New Mexico Forward Party sued over New Mexico's minor-party signature requirements, and in 2026 it lost a bid for an injunction to put candidates Bob Perls and Michael Vigil on the November ballot.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The Forward Party reported in September 2026 that the Tenth Circuit denied injunctive relief in New Mexico Forward Party v. Toulouse Oliver.",
+     "source_title": "Forward Party CEO, Lindsey Williams Drath, Vows Pursuit of Equity in Ballot Access After Supreme Court Petition Denial",
+     "publisher": "Forward Party",
+     "year": "2026",
+     "url": "https://www.forwardparty.com/media/press_release/forward-party-ceo-lindsey-williams-drath-vows-pursuit-of-equity-in-ballot-access-after-supreme-court-petition-denial/",
+     "quote": "Though we are disappointed in the court’s decision to not add Perls and Vigil to the ballot"
+    },
+    "predicts": [
+     2
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "In 2026 the Forward Party endorsed candidates of both major parties, among them Republican Rep. Brian Fitzpatrick. Of the 76 officials and candidates on its affiliates page, 22 are labelled Democrat, 10 Republican, 6 Forward and 6 Independent, and the rest nonpartisan or unlabelled.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The Forward Party says it backs candidates regardless of party who put constituents ahead of party loyalty, and endorsed Republican Brian Fitzpatrick in October 2026 on that basis.",
+     "source_title": "Forward Party Endorses Congressional Candidate Rep. Brian Fitzpatrick in Pennsylvania's 1st District",
+     "publisher": "Forward Party",
+     "year": "2026",
+     "url": "https://www.forwardparty.com/media/press_release/forward-party-endorses-congressional-candidate-rep-brian-fitzpatrick-in-pennsylvanias-1st-district/",
+     "quote": "candidates who put constituents ahead of party loyalty"
+    },
+    "predicts": [
+     3
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Few of the people Forward counts as supporters register under its label. Utah listed 2,918 Forward registrants on December 14, 2026, and Florida 2,265 active Forward voters on September 15, 2026, against the more than 254,000 supporters the party claimed in November 2026.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "Utah's statewide voter rolls showed 2,122 active and 796 inactive Forward registrants (2,918 in all) on December 14, 2026, out of 1,770,520 active voters.",
+     "source_title": "Current Voter Registration Statistics (Utah)",
+     "publisher": "Utah Lieutenant Governor's Office, Elections",
+     "year": "2026",
+     "url": "https://vote.utah.gov/current-voter-registration-statistics/",
+     "quote": "Forward 2,122 796 2,918",
+     "group_reading": "2,918 registered Forward voters in Utah",
+     "comparison_group": "Utah active voters",
+     "comparison_reading": "1,770,520 active voters (Republican 898,605; Unaffiliated 507,356; Democratic 261,604)"
+    },
+    "predicts": [],
+    "contradicts": [
+     3
+    ]
+   },
+   {
+    "did": "In the November 2026 election the Forward Party backed 31 official Forward Party candidates and endorsed 176 more: 23 federal, 12 statewide, 72 state legislative and 69 local or county.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The Forward Party's Election Day 2026 release said it supported 31 official Forward Party candidates on the November ballot.",
+     "source_title": "Forward Party CEO Looks Back on Progress for Independent Movement on Election Day 2026",
+     "publisher": "Forward Party",
+     "year": "2026",
+     "url": "https://www.forwardparty.com/media/press_release/forward-party-ceo-looks-back-on-progress-for-independent-movement-on-election-day-2026/",
+     "quote": "Forward Party is proud to support 31 official Forward Party candidates on the ballot this November"
+    },
+    "predicts": [
+     2,
+     3
+    ],
+    "contradicts": []
+   }
+  ],
+  "splits": [
+   {
+    "split": "Members' prior loyalties differ. Founder Andrew Yang left the Democratic Party in 2021, while co-founder Christine Todd Whitman is a former Republican governor of New Jersey, and the 2022 merger brought in the Renew America Movement, formed by former officials. People reach Forward from opposite sides, which matters for any issue the party leaves to candidates.",
+    "evidence": {
+     "kind": "news",
+     "finding": "NBC News reported in July 2022 that the merged party joined Yang's Forward Party with the Renew America Movement and the Serve America Movement, a group of Democrats, Republicans and independents, under co-chairs Yang and Whitman.",
+     "source_title": "Former Republican and Democratic officials launch new political party",
+     "publisher": "NBC News",
+     "year": "2022",
+     "url": "https://www.nbcnews.com/politics/politics-news/former-republican-democratic-officials-launch-new-political-party-rcna40378",
+     "quote": "the Forward Party, founded by Yang, who left the Democratic Party in 2021"
+    }
+   },
+   {
+    "split": "Supporters differ from registered members. The party counts more than 254,000 supporters, but only a few thousand voters are registered as Forward in Utah and Florida, so most supporters keep a major-party or unaffiliated registration.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "Florida's active voter rolls listed 2,265 Forward voters on September 15, 2026, out of 13,582,929, up from 1,909 in May 2026.",
+     "source_title": "New Florida Registration Data",
+     "publisher": "Ballot Access News (reporting Florida Division of Elections data)",
+     "year": "2026",
+     "url": "https://ballot-access.org/2026/10/04/new-florida-registration-data-13/",
+     "quote": "Socialism & Liberation 2,324; Forward 2,265; Jeffersonian 128",
+     "group_reading": "2,265 registered Forward voters in Florida",
+     "comparison_group": "Florida active registered voters",
+     "comparison_reading": "13,582,929 total (Republican 5,650,359; Democratic 4,099,509)"
+    }
+   },
+   {
+    "split": "Two strategies run side by side. Under its 'Fulcrum Strategy' the party endorses independent-minded major-party officials, while it also runs official Forward candidates. Most officials on its affiliates page carry a Democratic, Republican or nonpartisan label, and only 6 of 76 carry the Forward label.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The Forward Party describes its Fulcrum Strategy as building a bloc of officials, of any party, who act independently of party leadership.",
+     "source_title": "Forward Party Endorses Congressional Candidate Rep. Brian Fitzpatrick in Pennsylvania's 1st District",
+     "publisher": "Forward Party",
+     "year": "2026",
+     "url": "https://www.forwardparty.com/media/press_release/forward-party-endorses-congressional-candidate-rep-brian-fitzpatrick-in-pennsylvanias-1st-district/",
+     "quote": "a bloc of elected officials willing to act independently of party leadership on consequential votes."
+    }
+   }
+  ],
+  "not_found": [
+   "Any public probability survey of Forward Party members or registered Forward voters: none found.",
+   "The Forward Party's own supporter surveys (the 'Forward Thinking' or 'Controlling What You Can' series on the national debt, spending cuts and Social Security, and a Massachusetts Forward ballot-question survey): reported in search results, but independentpoliticalreport.com refused access, so none of their figures are used.",
+   "Colorado's count of registered Forward voters: the Colorado Secretary of State publishes only XLSX files, which could not be read.",
+   "Ballotpedia pages on the Forward Party, Colorado Proposition 131 and the 2024 ranked-choice measures: access refused.",
+   "Whether the Forward Party formally endorsed or funded Colorado Proposition 131 or the other 2024 ranked-choice and open-primary measures: not found.",
+   "Official text of the RNC's 2023 resolution against ranked-choice voting: gop.com and state party copies refused access; only a news report (The Federalist) was read.",
+   "Primary or news sources on the United Utah Party merger (April 2025), the Minnesota Forward Independence merger (July 2025) and New Mexico minor-party status (May 2026): pages refused access, so none is relied on.",
+   "A source confirming the 2022 statement that Forward would take no position on abortion and guns (CBS 8): access refused; the party's own 'won't dictate a rigid, top-down policy platform' is used instead.",
+   "Donor data for the Forward Party (FEC, OpenSecrets): OpenSecrets refused access, and FEC filings were not reached.",
+   "The prior party registration of Forward candidates as a whole: only individual cases (Yang, Whitman, Thatcher) were found.",
+   "A national poll on open or nonpartisan primaries broken out by party: not found.",
+   "A national poll on ranked-choice voting by party from 2024 or later: only the 2021 University of Maryland survey was found.",
+   "Demographics of Forward supporters (age, race, income, education, region): not found.",
+   "Comparison polls on U.S. alliances, a universal basic income or balanced budgets that could be set against Forward members: not fetched, which is why those needs are marked likely.",
+   "Pew's chapter on reform proposals (term limits by party) and its chapter on tone and polarization: access refused on a second attempt.",
+   "More in Common's 'Exhausted Majority' figures date from 2018; no newer More in Common figures were read."
+  ]
+ },
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "corrected",
+    "note": "The November 3, 2026 release does say 'over 254,000 supporters and over 25,500 volunteers' and '31 official Forward Party candidates on the ballot this November'. The Utah figure checks: vote.utah.gov, last updated December 14, 2026, lists Forward at 2,122 active, 796 inactive, 2,918 total. The Florida figure of 2,265 (September 2026) could not be checked because the Florida Division of Elections pages and PDFs returned 403, so it is dropped from group_reading.",
+    "finding": "In a release dated November 3, 2026, the Forward Party claimed more than 254,000 supporters and more than 25,500 volunteers, and said it was backing 31 official Forward Party candidates on the November ballot.",
+    "group_reading": "254,000+ supporters (party claim, November 3, 2026); 2,918 registered Forward voters in Utah (state rolls, December 14, 2026)",
+    "comparison_reading": "",
+    "quote": "We're also thrilled to have over 254,000 supporters and over 25,500 volunteers",
+    "url": "https://www.forwardparty.com/media/press_release/forward-party-ceo-looks-back-on-progress-for-independent-movement-on-election-day-2026/",
+    "kind": "platform"
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "confirmed",
+    "note": "The pledge page lists 'Supporting policies such as nonpartisan and open primaries, ranked choice voting', followed by an end to gerrymandering through independent redistricting commissions. The page addresses Forward Party candidates. It does not mention members or supporters signing."
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "confirmed",
+    "note": "The PR Newswire release of April 20, 2022 says the University of Maryland Program for Public Consultation surveyed 1,296 voters online from July 13 to Sept. 15, 2021. It reports that '61% of voters favor using ranked choice voting in general federal elections', 'including 73% of Democrats and 55% of independents'. The quote 'Republicans are divided, 49% in favor and 50% opposed.' appears verbatim."
+   },
+   {
+    "id": "n0.e2",
+    "verdict": "corrected",
+    "note": "The article (December 13, 2025) gives 2,308 votes cast by 1,324 voters in an approval-voting preference poll for District 11. The winner, Emily Buss, took 625 approvals. The article does not say the party filled the vacancy itself. It says the party submitted her name to Gov. Spencer Cox for appointment.",
+    "finding": "In December 2025 the Forward Party of Utah chose a replacement for state Sen. Dan Thatcher in Senate District 11 by an approval-voting preference poll in which 1,324 voters cast 2,308 votes, and submitted the winner, Emily Buss, to Gov. Spencer Cox for appointment.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "A total of 2,308 votes were cast in the election by 1,324 voters.",
+    "url": "https://www.standard.net/news/2025/dec/13/utah-forward-partys-first-of-its-kind-preference-poll-picks-a-winner-to-replace-sen-thatcher/",
+    "kind": "news"
+   },
+   {
+    "id": "n0.a0",
+    "verdict": "confirmed",
+    "note": "The release gives 73% of Democrats and 55% of independents (and 61% of all voters) in favour. The quoted Republican sentence appears verbatim, although it does not carry the independents-versus-Democrats point. A better quote is 'including 73% of Democrats and 55% of independents'. The claim that no survey of Forward members exists is an absence claim that this source cannot confirm. The pledge page does address candidates only."
+   },
+   {
+    "id": "n0.a1",
+    "verdict": "corrected",
+    "note": "The Colorado 2024 Abstract of Votes Cast (pages 164 and 169) gives Proposition 131 with Yes 1,385,060, No 1,595,256, total 2,980,316 and turnout 70.72%. The ballot language creates an all-candidate primary, sends the top four to the general election, and lets voters rank candidates there. The abstract has no breakdown by affiliation, so the sentence about unaffiliated voters is not supported and is dropped.",
+    "finding": "Colorado voters rejected Proposition 131, which would have created an all-candidate primary and ranked voting in the general election, by 1,595,256 no votes to 1,385,060 yes votes in November 2024.",
+    "group_reading": "",
+    "comparison_reading": "1,385,060 yes; 1,595,256 no",
+    "quote": "Proposition 131 (STATUTORY) ... Total 4,583,280 3,241,155 1,385,060 1,595,256 2,980,316 70.72%",
+    "url": "https://www.sos.state.co.us/pubs/elections/Results/2024/2024BiennialAbstract.pdf",
+    "kind": "record"
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "confirmed",
+    "note": "The KJZZ article of November 6, 2025 contains the quoted sentence verbatim and reports the Arizona Independent Party's partnership with the Forward Party."
+   },
+   {
+    "id": "n1.e1",
+    "verdict": "confirmed",
+    "note": "The Standard-Examiner article of December 13, 2025 says the poll was open to all registered District 11 voters, 'regardless of their party affiliation'. The seat is Sen. Dan Thatcher's state Senate District 11."
+   },
+   {
+    "id": "n1.e2",
+    "verdict": "confirmed",
+    "note": "The abstract's ballot language for Proposition 131 contains the quoted words and the top-four and ranked general election provisions. The result row shows Yes 1,385,060 and No 1,595,256 out of 2,980,316 votes on the measure, which is 46.5% to 53.5%."
+   },
+   {
+    "id": "n1.a0",
+    "verdict": "confirmed",
+    "note": "KJZZ says last year's measure to create open primaries was shot down by a 59%-41% margin. It does not name the measure, but related links identify it as Prop. 140 of 2024. The article says independents 'make up about 34% of Arizona's electorate', which supports 'about a third'. The conclusion about majority support is the researcher's inference."
+   },
+   {
+    "id": "n1.a1",
+    "verdict": "confirmed",
+    "note": "Pew (March 14, 2019) says 'An overwhelming majority of independents (81%) continue to lean toward either the Republican Party or the Democratic Party'. These are self-identified independents, not registered unaffiliated voters, and the article does not mention primaries, so the second clause is inference."
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "corrected",
+    "note": "The release is dated September 17, 2026 and is headed as a response to a Supreme Court petition denial. Its body garbles the court as 'the United States Supreme Court's Tenth Circuit'. The Supreme Court docket 26A357 shows an application for writ of injunction pending appeal, from Tenth Circuit case 26-2145, 'denied by Justice Gorsuch' on Sep 17, 2026 (https://www.supremecourt.gov/docket/docketfiles/html/public/26A357.html). So the release responds to the Supreme Court denial, not to a federal appeals court ruling as the finding says. The release says the suit challenged 'unconstitutional signature requirements in the state of New Mexico'.",
+    "finding": "In a September 17, 2026 release the Forward Party responded to the denial of its request for injunctive relief in New Mexico Forward Party v. Toulouse Oliver, a challenge to New Mexico's signature requirements that left candidates Bob Perls and Michael Vigil off the November 3 ballot, and the U.S. Supreme Court docket shows Justice Gorsuch denied the party's application that day.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "Though we are disappointed in the court’s decision to not add Perls and Vigil to the ballot",
+    "url": "https://www.forwardparty.com/media/press_release/forward-party-ceo-lindsey-williams-drath-vows-pursuit-of-equity-in-ballot-access-after-supreme-court-petition-denial/",
+    "kind": "platform"
+   },
+   {
+    "id": "n2.e1",
+    "verdict": "confirmed",
+    "note": "The pledge page lists 'Lowering barriers for new political parties and independent candidates.' among the commitments for Forward Party candidates."
+   },
+   {
+    "id": "n2.e2",
+    "verdict": "confirmed",
+    "note": "Gallup's article of October 20, 2025 cites its Governance survey of Sept. 2-16, 2025: 62% of U.S. adults say the parties do such a poor job that a third party is needed. It also says 'This year, 74% of independents, 58% of Democrats and 43% of Republicans hold that view.'"
+   },
+   {
+    "id": "n2.a0",
+    "verdict": "confirmed",
+    "note": "Gallup reports that when Americans are asked how they would vote if a third-party candidate were the best person running but had little chance of winning, '54% say they would switch their vote to the Republican or Democratic candidate' and 44% would stay. These figures come from a separate Gallup Panel web survey of Sept. 2-15, 2025. The last clause of the finding is inference."
+   },
+   {
+    "id": "n2.a1",
+    "verdict": "corrected",
+    "note": "KJZZ says the Forward Party 'has gained full or partial ballot access in eight states'. The article does not mention Colorado, so the claim that the party qualified there by petition is unsupported by this source and is dropped.",
+    "finding": "By November 2025 the Forward Party had gained full or partial ballot access in eight states, according to a KJZZ report.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "which has gained full or partial ballot access in eight states",
+    "url": "https://www.kjzz.org/politics/2025-11-06/arizona-independent-party-partners-with-andrew-yangs-forward-party-to-field-candidates",
+    "kind": "news"
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "confirmed",
+    "note": "The November 3, 2026 release quotes CEO Lindsey Williams Drath with the sentence verbatim."
+   },
+   {
+    "id": "n3.e1",
+    "verdict": "confirmed",
+    "note": "Pew (September 19, 2023) says 41% of independents and those who identify with other parties say neither major party represents people like them well, and 25% of all U.S. adults say so. The topline puts the representation questions in Wave 130, July 10-16, 2023. Independents who lean to either party give 38% each."
+   },
+   {
+    "id": "n3.e2",
+    "verdict": "confirmed",
+    "note": "Pew says 'Nearly half of all independents (47%) say they wish for more parties' and 37% of U.S. adults say the statement describes them extremely or very well. The 35% and 25% comparison figures are for Democratic and Republican identifiers. The report's main survey was July 10-16, 2023, with some analysis from June 5-11, 2023."
+   },
+   {
+    "id": "n3.a0",
+    "verdict": "confirmed",
+    "note": "vote.utah.gov, last updated December 14, 2026, shows 'Forward | 2,122 | 796 | 2,918'. The comparison with 254,000 national supporters sets one state's rolls against a national claim, which is reasoning rather than a checked fact."
+   },
+   {
+    "id": "n3.a1",
+    "verdict": "confirmed",
+    "note": "The Pew report's figures are for independents and other-party identifiers and never mention the Forward Party. The quoted sentence appears verbatim."
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "confirmed",
+    "note": "The forwardparty.com home page reads 'Forward is building an organization designed to empower voters and local leaders. Forward won't dictate a rigid, top-down policy platform and expect it to work for every community across the country.'"
+   },
+   {
+    "id": "n4.e1",
+    "verdict": "corrected",
+    "note": "The American Presidency Project dates the document July 08, 2024, not July 15. The quoted sentence 'We proudly stand for families and Life.' is there. The platform's abortion position is that the 14th Amendment protects life, that 'the States are, therefore, free to pass Laws protecting those Rights', and that the power 'has been given to the States and to a vote of the People'. It also pledges to oppose late-term abortion. It does not set one national abortion rule, so 'takes a national position on abortion' overstates it.",
+    "finding": "The Republican Party's 2024 national platform, dated July 8, 2024 in the American Presidency Project, says the 14th Amendment guarantees that no person can be denied Life without due process, says the states are free to pass laws protecting those rights, and pledges to oppose late-term abortion.",
+    "group_reading": "",
+    "comparison_reading": "National platform leaves abortion law to the states while opposing late-term abortion",
+    "quote": "and that the States are, therefore, free to pass Laws protecting those Rights.",
+    "url": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform",
+    "kind": "platform"
+   },
+   {
+    "id": "n4.e2",
+    "verdict": "confirmed",
+    "note": "The American Presidency Project dates the platform August 19, 2024. It contains 'We will restore the right to choose.' It also contains 'With a Democratic Congress, we will pass national legislation to make Roe the law of the land again.', a clearer quote for a national position."
+   },
+   {
+    "id": "n4.a0",
+    "verdict": "confirmed",
+    "note": "The electeds page lists 76 entries. Counting the listing gives 22 labelled Democrat and 10 Republican, with the rest Nonpartisan, Independent, Forward or unlabelled. The entry 'Pennsylvania | Bucks County Sheriff | Democrat' (Danny Ceisler) is present. The absence of a member survey cannot be confirmed from the page. Note that the Republican platform's abortion position is to leave the law to the states (see n4.e1)."
+   },
+   {
+    "id": "n4.a1",
+    "verdict": "corrected",
+    "note": "KJZZ (November 6, 2025) says only that 'The party’s actual platform is still somewhat unclear', and adds that leaders made general statements about cost of living, budgets, public safety and education. The article does not cite critics, does not say voters are unsure, and does not say the vagueness may cost the party supporters.",
+    "finding": "A KJZZ report of November 6, 2025 said the Forward Party's actual platform was still somewhat unclear, though its leaders made general statements about cost of living, balanced government budgets, public safety and education.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "The party’s actual platform is still somewhat unclear",
+    "url": "https://www.kjzz.org/politics/2025-11-06/arizona-independent-party-partners-with-andrew-yangs-forward-party-to-field-candidates",
+    "kind": "news"
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "confirmed",
+    "note": "The pledge page says candidates commit to 'running a positive, issues-based campaign with a positive vision for my community' and 'never engaging in personal attacks or threats, or dehumanizing individuals or groups.' The quote appears as written.",
+    "url": "https://www.forwardparty.com/pledge/",
+    "quote": "and never engaging in personal attacks or threats, or dehumanizing individuals or groups."
+   },
+   {
+    "id": "n5.e1",
+    "verdict": "confirmed",
+    "note": "The Pew overview gives 57% for too much attention to conflicts between Republicans and Democrats, and 65% for always or often feeling exhausted. The main survey ran July 10-16, 2023 among 8,480 adults, with a supplementary June 2023 wave. The polarization chapter gives 59% of Republicans and 55% of Democrats on the attention item.",
+    "url": "https://www.pewresearch.org/politics/2023/09/19/americans-dismal-views-of-the-nations-politics/",
+    "quote": "Most people (57%) also believe that conflicts between Republicans and Democrats receive too much attention these days."
+   },
+   {
+    "id": "n5.e2",
+    "verdict": "confirmed",
+    "note": "The Hidden Tribes site describes a survey of more than 8,000 Americans by More in Common (2018). Its chart shows 77% agreeing that differences 'are not so big that we cannot come together' and 23% disagreeing. The quote appears as written.",
+    "url": "https://hiddentribes.us/",
+    "quote": "more than three in four Americans also believe that our differences aren't so great that we can't work together."
+   },
+   {
+    "id": "n5.a0",
+    "verdict": "confirmed",
+    "note": "The 65% exhaustion quote appears on the Pew overview page, and Hidden Tribes is dated 2018 on its own site. 'Most U.S. adults share this need' is an inference from majority figures, not a measured fact about the need itself.",
+    "url": "https://www.pewresearch.org/politics/2023/09/19/americans-dismal-views-of-the-nations-politics/",
+    "quote": "nearly two-thirds of Americans (65%) say they always or often feel exhausted when thinking about politics"
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "confirmed",
+    "note": "The pledge's ethics section lists this example word for word.",
+    "url": "https://www.forwardparty.com/pledge/",
+    "quote": "Not trading individual stocks for industries over which you have regulatory power while in office."
+   },
+   {
+    "id": "n6.e1",
+    "verdict": "confirmed",
+    "note": "The pledge's ethics section lists this example word for word.",
+    "url": "https://www.forwardparty.com/pledge/",
+    "quote": "Not taking a position with a lobbying firm for at least 3 years after leaving office."
+   },
+   {
+    "id": "n6.e2",
+    "verdict": "confirmed",
+    "note": "The overview gives 72% with 'comparable majorities in both parties'. Chapter 5 (money-power-and-the-influence-of-ordinary-people-in-american-politics) gives the party figures: 76% of Democrats and 71% of Republicans. The quote is an ellipsis condensation of the overview sentence 'A sizable majority (72%) - including comparable majorities in both parties - support limits on the amounts of money individuals and organizations can spend on political campaigns'.",
+    "url": "https://www.pewresearch.org/politics/2023/09/19/americans-dismal-views-of-the-nations-politics/",
+    "quote": "A sizable majority (72%) ... including comparable majorities in both parties ... support limits"
+   },
+   {
+    "id": "n6.a0",
+    "verdict": "confirmed",
+    "note": "The Pew item is about campaign spending limits (76% of Democrats, 71% of Republicans in chapter 5). The pledge page says: 'We expect candidates to do their best to adhere to this pledge and to act in a way that demonstrates our shared values.' 'Any gap is probably small' is inference.",
+    "url": "https://www.pewresearch.org/politics/2023/09/19/americans-dismal-views-of-the-nations-politics/",
+    "quote": "A sizable majority (72%) ... including comparable majorities in both parties ... support limits"
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "confirmed",
+    "note": "Zeeshan Aleem's piece is dated October 6, 2021. It lists six bullets: Open primaries and ranked-choice voting; Universal basic income; Human-centered economy; Fact-based governance; Modern and effective government; Grace and tolerance. It is an MSNBC opinion column, not a news report. The finding only reports what the column listed, so the label 'news' is tolerable.",
+    "url": "https://www.ms.now/opinion/andrew-yang-s-forward-party-directionless-n1280961",
+    "quote": "Universal basic income"
+   },
+   {
+    "id": "n7.e1",
+    "verdict": "confirmed",
+    "note": "The leadership page lists Andrew Yang as Vice-Chair and carries the sentence word for word. July 2022 was the merger. Yang had launched the original Forward Party in October 2021.",
+    "url": "https://www.forwardparty.com/leadership",
+    "quote": "In July 2022 Yang alongside former Democrats, Republicans and Independents formed the new political party Forward."
+   },
+   {
+    "id": "n7.a0",
+    "verdict": "confirmed",
+    "note": "NBC News (July 27, 2022) carries the quoted sentence. It names the merger of the Forward Party, the Renew America Movement (formed in 2021 by former officials from the Reagan, both Bush and Trump administrations) and the Serve America Movement. The article does not mention universal basic income. 'Universal basic income is no longer a party position' is the researcher's inference from 'no specific policies yet'. The party's current home page backs that inference by saying it will not dictate a top-down platform.",
+    "url": "https://www.nbcnews.com/politics/politics-news/former-republican-democratic-officials-launch-new-political-party-rcna40378",
+    "quote": "The party, which is centrist, has no specific policies yet."
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "confirmed",
+    "note": "The home page's American Leadership value reads: 'Building alliances and stabilizing democracy across the globe is key to maintaining a safe world for ourselves and our children.'",
+    "url": "https://www.forwardparty.com/",
+    "quote": "Building alliances and stabilizing democracy across the globe is key to maintaining a safe world"
+   },
+   {
+    "id": "n8.e1",
+    "verdict": "confirmed",
+    "note": "The same American Leadership value opens with this sentence word for word.",
+    "url": "https://www.forwardparty.com/",
+    "quote": "It is necessary for America to serve as an example of democracy and individual freedoms."
+   },
+   {
+    "id": "n8.a0",
+    "verdict": "confirmed",
+    "note": "The sentence appears on the home page. 'No member survey or comparison poll was found' describes the researcher's search, and I found none either.",
+    "url": "https://www.forwardparty.com/",
+    "quote": "Forward won't dictate a rigid, top-down policy platform and expect it to work for every community across the country."
+   },
+   {
+    "id": "n9.e0",
+    "verdict": "confirmed",
+    "note": "KJZZ (November 6, 2025) says former Phoenix Mayor Paul Johnson rebranded the No Labels Party as the Arizona Independent Party, and names Forward Party CEO Lindsey Drath. The full sentence: the platform is 'still somewhat unclear, though Johnson and Drath made general statements about addressing cost of living, balancing government budgets and supporting public safety and education.' The article calls these general statements, not set aims.",
+    "url": "https://www.kjzz.org/politics/2025-11-06/arizona-independent-party-partners-with-andrew-yangs-forward-party-to-field-candidates",
+    "quote": "Johnson and Drath made general statements about addressing cost of living, balancing government budgets"
+   },
+   {
+    "id": "n9.e1",
+    "verdict": "confirmed",
+    "note": "The release is dated October 26, 2026. It lists Fitzpatrick's proposals: term limits, 'withhold pay from members when no budget passes', 'balance the federal budget', open primaries for unaffiliated voters and ending partisan gerrymandering. It then says 'Each proposal is aimed at changing the incentives that drive Washington's persistent dysfunction.' CEO Lindsey Drath praises him for 'fixing the system rather than defending it.' The finding is accurate but leaves out the two budget proposals, which tie it most directly to need 9. The phrase 'incentives toward dysfunction' reads more clearly as 'incentives that drive dysfunction'.",
+    "url": "https://www.forwardparty.com/media/press_release/forward-party-endorses-congressional-candidate-rep-brian-fitzpatrick-in-pennsylvanias-1st-district/",
+    "quote": "changing the incentives that drive Washington's persistent dysfunction."
+   },
+   {
+    "id": "n9.a0",
+    "verdict": "corrected",
+    "finding": "KJZZ reported in November 2025 that the platform of the Arizona Independent Party, the former No Labels Party that had just partnered with the Forward Party, was still somewhat unclear, with Paul Johnson and Forward CEO Lindsey Drath making only general statements about cost of living, balancing government budgets, public safety and education.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "The party's actual platform is still somewhat unclear",
+    "url": "https://www.kjzz.org/politics/2025-11-06/arizona-independent-party-partners-with-andrew-yangs-forward-party-to-field-candidates",
+    "kind": "news",
+    "note": "In KJZZ's text, 'the party' whose platform is unclear is the new Arizona Independent Party, not the Forward Party. The sentence follows Jackie Salit's remarks on joining that party's board. KJZZ says nothing about the Forward Party's own platform and does not mention a supporter survey on the debt. The 2025 debt survey part is the researcher's process note and cannot be checked at this address. The nearest thing I found is the Forward Party's own 'Forward Thinking' recap (June 4, 2025, https://www.forwardparty.com/media/forward-thinking/forward-thinking-national-economics/). It reports an informal April 2025 reader poll sent by email and X, with no sample size, saying the national debt 'looms large on Forwardists minds' and wage stagnation was 'a fairly close second'. It mentions no balancing of budgets."
+   },
+   {
+    "id": "s0",
+    "verdict": "corrected",
+    "finding": "In a statement released on Election Day, November 3, 2026, Forward Party CEO Lindsey Williams Drath said the recent era of political divisiveness and power hoarding, exacerbated by legacy party purity tests, must come to an end.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "This recent era of political divisiveness and power hoarding, exacerbated by legacy party purity tests, must come to an end.",
+    "url": "https://www.forwardparty.com/media/press_release/forward-party-ceo-looks-back-on-progress-for-independent-movement-on-election-day-2026/",
+    "note": "The quote and the November 3, 2026 date are right. The statement says purity tests made divisiveness and power hoarding worse ('exacerbated by'). It does not say they caused them, so 'blamed on' overstates it. The release is a quoted statement under the CEO headline with Drath's bio, but no sentence in the text says 'said Drath'."
+   },
+   {
+    "id": "s1",
+    "verdict": "confirmed",
+    "note": "CBS News, July 28, 2022, quotes the Washington Post op-ed by Yang, Jolly and Whitman: 'The United States badly needs a new political party, one that reflects the moderate, common-sense majority' and 'Today's outdated parties have failed by catering to the fringes.'"
+   },
+   {
+    "id": "s2",
+    "verdict": "confirmed",
+    "note": "The home page reads '60% OF VOTERS WANT A NEW POLITICAL PARTY' and names no source. Gallup's October 20, 2025 release, from a telephone survey taken September 2-16, 2025, gives 62% of U.S. adults saying a third party is needed."
+   },
+   {
+    "id": "s3",
+    "verdict": "confirmed",
+    "note": "The October 26, 2026 Fitzpatrick endorsement says Forward's 'broader Fulcrum Strategy' means 'building a bloc of elected officials willing to act independently of party leadership on consequential votes'."
+   },
+   {
+    "id": "s4",
+    "verdict": "confirmed",
+    "note": "KJZZ, November 6, 2025: 'Drath, the Forward Party CEO, said around 70% of downballot races go uncontested.'"
+   },
+   {
+    "id": "a0",
+    "verdict": "confirmed",
+    "note": "NBC News, July 27, 2022, carries the quote word for word. This only reports what the leaders cited. 'Record two-thirds' is NBC's wording for the Gallup figure, and the Gallup poll itself was not checked here."
+   },
+   {
+    "id": "a1",
+    "verdict": "confirmed",
+    "note": "Item 2 of the pledge commits candidates to 'use data to form the basis for determining the effectiveness of proposed solutions'. Item 1 lists nonpartisan and open primaries and ranked choice voting."
+   },
+   {
+    "id": "a2",
+    "verdict": "confirmed",
+    "note": "The October 26, 2026 release says the Lugar Center and Georgetown University's Bipartisan Index ranked Fitzpatrick 'the most bipartisan of 437 House members in the 116th Congress (2019-2020)'."
+   },
+   {
+    "id": "a3",
+    "verdict": "corrected",
+    "finding": "In its October 2026 endorsement of Rep. Brian Fitzpatrick, the Forward Party said his proposals in Congress for term limits, withholding members' pay when no budget passes, a balanced budget, letting unaffiliated voters vote in primaries and tackling partisan gerrymandering are each aimed at changing the incentives that drive Washington's persistent dysfunction.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "Each proposal is aimed at changing the incentives that drive Washington's persistent dysfunction.",
+    "url": "https://www.forwardparty.com/media/press_release/forward-party-endorses-congressional-candidate-rep-brian-fitzpatrick-in-pennsylvanias-1st-district/",
+    "note": "The 'incentives' sentence is about Fitzpatrick's five proposals, opening 'In Congress, Fitzpatrick has also introduced plans'. It is not about the three reforms the finding names. The quote given ('Term limits, open primaries and an end to partisan gerrymandering are not easy positions to take inside a major party') is from CEO Lindsey Drath, sits in a different paragraph, and says nothing about incentives."
+   },
+   {
+    "id": "c0",
+    "verdict": "confirmed",
+    "note": "Gallup, October 20, 2025, from a telephone survey taken September 2-16, 2025: 'This year, 74% of independents, 58% of Democrats and 43% of Republicans hold that view.' The same release gives 62% of U.S. adults. Forward's home page claims 60%."
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "note": "Gallup Panel web survey, September 2-15, 2025, 2,136 adults. Respondents were asked to suppose a third-party candidate was the best person running but polls or experts suggested little chance of victory: 54% would switch to the Republican or Democratic candidate and 44% would still back the third-party candidate. The 31 official Forward candidates figure is from Forward's November 3, 2026 release."
+   },
+   {
+    "id": "c2",
+    "verdict": "confirmed",
+    "note": "The Federalist, February 1, 2023, by Shawn Fleetwood, is an advocacy piece: 'RNC members unanimously passed a resolution last week rejecting ranked-choice voting in U.S. elections.' It says 'last week', which fits late January 2023, but not 'winter meeting'. The UMD figure in comparison_reading is not on this page. I checked it in the University of Maryland Program for Public Consultation release (https://prnewswire.com/news-releases/six-in-ten-favor-ranked-choice-voting-in-federal-elections-301528902.html): 'Republicans are divided, 49% in favor and 50% opposed.' That survey was fielded July 13 to September 15, 2021 and released April 20, 2022."
+   },
+   {
+    "id": "c3",
+    "verdict": "confirmed",
+    "note": "I read the Proposition 131 (STATUTORY) table in the Colorado 2024 Abstract of Votes Cast, page 164. Totals: registered 4,583,280; ballots cast 3,241,155; Yes 1,385,060; No 1,595,256; total votes 2,980,316; turnout 70.72%. That is 46.47% yes and 53.53% no. The ballot language on page 169 describes an all-candidate primary with the top four going to a ranked general election."
+   },
+   {
+    "id": "c4",
+    "verdict": "corrected",
+    "finding": "In Pew Research Center's July 2023 survey, 26% of U.S. adults said having more political parties would make the country's problems easier to solve and 24% said harder; a quarter of Democratic identifiers and 15% of Republican identifiers said easier, against 44% of Democratic-leaning and 29% of Republican-leaning independents.",
+    "group_reading": "Forward's founding claim; no member survey",
+    "comparison_reading": "26% of U.S. adults; Democratic identifiers about 25%, Republican identifiers 15%; Democratic leaners 44%, Republican leaners 29%",
+    "quote": "This compares with a quarter of those who identify as Democrats and 15% of Republican identifiers.",
+    "url": "https://www.pewresearch.org/politics/2023/09/19/how-well-the-major-parties-represent-americans-the-publics-feelings-about-more-political-parties/",
+    "kind": "survey",
+    "note": "The overview page given carries only the 26% and 24% figures, with no partisan breakdown. Chapter 9 has the breakdown. Pew's partisan figures are for party identifiers only ('a quarter', not '25%'). The leaners who say easier (44% and 29%) are the higher groups, and the finding left them out. Field dates are July 10-16, 2023."
+   },
+   {
+    "id": "c5",
+    "verdict": "confirmed",
+    "note": "The 2024 Republican platform (July 8, 2024) includes 'We proudly stand for families and Life.' It says states are free to protect life and that it will oppose late-term abortion. The 2024 Democratic platform (August 19, 2024) preamble contains 'We will restore the right to choose.' Forward's home page says 'Forward won't dictate a rigid, top-down policy platform'."
+   },
+   {
+    "id": "r0",
+    "verdict": "confirmed",
+    "note": "Standard-Examiner, December 13, 2025: 2,308 votes cast by 1,324 voters; Emily Buss won 625 approvals (47.21%); the poll was open to all registered voters in District 11. The 'up to 150 delegates' is an estimate by Boileau, not a count. The article names the senator Dan Thatcher and says he left the Republican Party."
+   },
+   {
+    "id": "r1",
+    "verdict": "confirmed",
+    "note": "Colorado Secretary of State press release, January 25, 2024: the Colorado Forward Party 'has attained a sufficient number of registered voters' and 'met petition requirements to become a minor party in the state.'"
+   },
+   {
+    "id": "r2",
+    "verdict": "corrected",
+    "finding": "On September 17, 2026, Justice Neil Gorsuch denied the New Mexico Forward Party's application for a writ of injunction pending its Tenth Circuit appeal (No. 26A357, Tenth Circuit No. 26-2145) against New Mexico Secretary of State Maggie Toulouse Oliver.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "Application (26A357) denied by Justice Gorsuch.",
+    "url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26A357.html",
+    "kind": "record",
+    "note": "Forward's September 17, 2026 release (headline: 'Supreme Court Petition Denial') says 'the United States Supreme Court's Tenth Circuit' denied relief. That mixes up two courts. The Supreme Court docket shows the denial announced that day came from Justice Gorsuch, on an application from the Tenth Circuit. The release says the ruling kept Bob Perls and Michael Vigil off the November 3 ballot. Search results report that a district court and the Tenth Circuit had denied relief earlier, but I did not open those filings."
+   },
+   {
+    "id": "r3",
+    "verdict": "confirmed",
+    "note": "The October 26, 2026 release says the party 'supports candidates regardless of affiliation whose approach to governing aligns with its principles'. It calls the endorsement 'continuing the party's support for candidates who put constituents ahead of party loyalty'. The affiliates page counts in 'what' were not checked here."
+   },
+   {
+    "id": "r4",
+    "verdict": "confirmed",
+    "note": "Utah voter registration statistics, last updated December 14, 2026: Forward Active 2,122, Inactive 796, Total 2,918. Statewide active voters 1,770,520 (Republican 898,605; Unaffiliated 507,356; Democratic 261,604)."
+   },
+   {
+    "id": "r5",
+    "verdict": "confirmed",
+    "note": "November 3, 2026 release: '31 official Forward Party candidates on the ballot this November, along with 23 federal endorsed candidates, 12 endorsed statewide candidates, 72 state legislative candidates and 69 local or county candidates totaling 176'."
+   },
+   {
+    "id": "sp0",
+    "verdict": "confirmed",
+    "note": "NBC News, July 27, 2022. The merger joined the Renew America Movement (formed in 2021 by former Republican administration officials), the Forward Party ('founded by Yang, who left the Democratic Party in 2021') and the Serve America Movement ('a group of Democrats, Republicans and independents'). Yang and Christine Todd Whitman were the first co-chairs."
+   },
+   {
+    "id": "sp1",
+    "verdict": "confirmed",
+    "note": "Ballot Access News, October 4, 2026, gives active registered voters as of September 15, 2026: total 13,582,929; Republican 5,650,359; Democratic 4,099,509; Forward 2,265, up from 1,909 on May 12, 2026. The quoted line appears as given. Kind: a news blog reporting state figures."
+   },
+   {
+    "id": "sp2",
+    "verdict": "confirmed",
+    "note": "The same October 26, 2026 release describes the Fulcrum Strategy as 'building a bloc of elected officials willing to act independently of party leadership on consequential votes'. The release does not say 'of any party' in that sentence. That reading comes from its line that the party 'supports candidates regardless of affiliation'."
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "weak",
+    "objection": "In the 2021 University of Maryland survey, independents, the nearest population to Forward Party members with any published data, favored ranked choice voting at 55%, below the 61% of all voters, and no survey of Forward Party members on ranked choice voting has been published.",
+    "objection_url": "https://prnewswire.com/news-releases/six-in-ten-favor-ranked-choice-voting-in-federal-elections-301528902.html"
+   },
+   {
+    "need": 1,
+    "tie": "weak",
+    "objection": "No published survey compares Forward Party members with U.S. adults on open primaries, and the only evidence offered is the party's own endorsement pledge and nominating practice, while Colorado and Arizona voters both rejected open-primary measures in 2024.",
+    "objection_url": "https://www.sos.state.co.us/pubs/elections/Results/2024/2024BiennialAbstract.pdf"
+   },
+   {
+    "need": 2,
+    "tie": "weak",
+    "objection": "Gallup's 74% reading in 2025 describes independents, not Forward Party members, and Gallup found that 54% of U.S. adults would abandon a preferred third-party candidate who looked unlikely to win, so wanting a third party is a soft and borrowed measure of what Forward Party members need from ballot access rules.",
+    "objection_url": "https://news.gallup.com/poll/696521/americans-need-third-party-offer-soft-support.aspx"
+   },
+   {
+    "need": 3,
+    "tie": "weak",
+    "objection": "Pew's 41% reading in 2023 describes independents and other-party identifiers, not Forward Party members, and with 22 Democrats and 10 Republicans among the 76 officials and candidates on the Forward Party's own affiliates page, many people in the Forward Party's orbit still find a home in a major party.",
+    "objection_url": "https://www.forwardparty.com/electeds/"
+   },
+   {
+    "need": 4,
+    "tie": "weak",
+    "objection": "The Republican Party's 2024 platform itself leaves abortion law to the states and a vote of the people, and no survey measures how many Forward Party members, Democrats or Republicans want their party to set one national abortion position, so the contrast rests on party platforms rather than on what members want.",
+    "objection_url": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"
+   },
+   {
+    "need": 5,
+    "tie": "weak",
+    "objection": "Pew Research Center's 2023 question asked whether conflicts between Republicans and Democrats get too much attention, not whether campaigns should avoid personal attacks, and with 59% of Republicans and 55% of Democrats agreeing and no survey of Forward Party members found, nothing shows Forward Party members differ from other U.S. adults on either point.",
+    "objection_url": "https://www.pewresearch.org/politics/2023/09/19/americans-feelings-about-politics-polarization-and-the-tone-of-political-discourse/"
+   },
+   {
+    "need": 6,
+    "tie": "weak",
+    "objection": "Pew Research Center found campaign spending limits favored by 76% of Democrats and 71% of Republicans in 2023, no poll of Forward Party members on money in politics was found, and the Forward Party pledge on stock trading and lobbying binds only candidates, who are asked merely to do their best, so nothing shows Forward Party members want these limits more than other U.S. adults.",
+    "objection_url": "https://www.pewresearch.org/politics/2023/09/19/money-power-and-the-influence-of-ordinary-people-in-american-politics/markdown"
+   },
+   {
+    "need": 7,
+    "tie": "weak",
+    "objection": "Universal basic income was a plank of Andrew Yang's 2021 Forward Party, but the July 2022 merger with the Renew America Movement of former Republican officials produced a party that NBC News reported had no specific policies, and no poll of Forward Party members on universal basic income was found.",
+    "objection_url": "https://www.nbcnews.com/politics/politics-news/former-republican-democratic-officials-launch-new-political-party-rcna40378"
+   },
+   {
+    "need": 8,
+    "tie": "weak",
+    "objection": "The Forward Party says it won't dictate a top-down policy platform, and no survey compares Forward Party members with Republicans on alliance commitments, so the American Leadership value on the party's home page shows what the Forward Party organisation states, not whether Forward Party members value alliances more than Republicans do.",
+    "objection_url": "https://www.forwardparty.com/"
+   },
+   {
+    "need": 9,
+    "tie": "weak",
+    "objection": "Statements by leaders, not answers from members, are all that tie Forward Party members to balanced budgets: KJZZ called the platform of Forward's new Arizona partner still somewhat unclear, and the Forward Party's own 2025 reader poll on economic issues, sent by email and X with no stated sample, gave no comparison with U.S. adults.",
+    "objection_url": "https://www.kjzz.org/politics/2025-11-06/arizona-independent-party-partners-with-andrew-yangs-forward-party-to-field-candidates"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "corrected",
+     "note": "The November 3, 2026 release does say 'over 254,000 supporters and over 25,500 volunteers' and '31 official Forward Party candidates on the ballot this November'. The Utah figure checks: vote.utah.gov, last updated December 14, 2026, lists Forward at 2,122 active, 796 inactive, 2,918 total. The Florida figure of 2,265 (September 2026) could not be checked because the Florida Division of Elections pages and PDFs returned 403, so it is dropped from group_reading.",
+     "finding": "In a release dated November 3, 2026, the Forward Party claimed more than 254,000 supporters and more than 25,500 volunteers, and said it was backing 31 official Forward Party candidates on the November ballot.",
+     "group_reading": "254,000+ supporters (party claim, November 3, 2026); 2,918 registered Forward voters in Utah (state rolls, December 14, 2026)",
+     "comparison_reading": "",
+     "quote": "We're also thrilled to have over 254,000 supporters and over 25,500 volunteers",
+     "url": "https://www.forwardparty.com/media/press_release/forward-party-ceo-looks-back-on-progress-for-independent-movement-on-election-day-2026/",
+     "kind": "platform"
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "confirmed",
+     "note": "The pledge page lists 'Supporting policies such as nonpartisan and open primaries, ranked choice voting', followed by an end to gerrymandering through independent redistricting commissions. The page addresses Forward Party candidates. It does not mention members or supporters signing."
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "confirmed",
+     "note": "The PR Newswire release of April 20, 2022 says the University of Maryland Program for Public Consultation surveyed 1,296 voters online from July 13 to Sept. 15, 2021. It reports that '61% of voters favor using ranked choice voting in general federal elections', 'including 73% of Democrats and 55% of independents'. The quote 'Republicans are divided, 49% in favor and 50% opposed.' appears verbatim."
+    },
+    {
+     "id": "n0.e2",
+     "verdict": "corrected",
+     "note": "The article (December 13, 2025) gives 2,308 votes cast by 1,324 voters in an approval-voting preference poll for District 11. The winner, Emily Buss, took 625 approvals. The article does not say the party filled the vacancy itself. It says the party submitted her name to Gov. Spencer Cox for appointment.",
+     "finding": "In December 2025 the Forward Party of Utah chose a replacement for state Sen. Dan Thatcher in Senate District 11 by an approval-voting preference poll in which 1,324 voters cast 2,308 votes, and submitted the winner, Emily Buss, to Gov. Spencer Cox for appointment.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "A total of 2,308 votes were cast in the election by 1,324 voters.",
+     "url": "https://www.standard.net/news/2025/dec/13/utah-forward-partys-first-of-its-kind-preference-poll-picks-a-winner-to-replace-sen-thatcher/",
+     "kind": "news"
+    },
+    {
+     "id": "n0.a0",
+     "verdict": "confirmed",
+     "note": "The release gives 73% of Democrats and 55% of independents (and 61% of all voters) in favour. The quoted Republican sentence appears verbatim, although it does not carry the independents-versus-Democrats point. A better quote is 'including 73% of Democrats and 55% of independents'. The claim that no survey of Forward members exists is an absence claim that this source cannot confirm. The pledge page does address candidates only."
+    },
+    {
+     "id": "n0.a1",
+     "verdict": "corrected",
+     "note": "The Colorado 2024 Abstract of Votes Cast (pages 164 and 169) gives Proposition 131 with Yes 1,385,060, No 1,595,256, total 2,980,316 and turnout 70.72%. The ballot language creates an all-candidate primary, sends the top four to the general election, and lets voters rank candidates there. The abstract has no breakdown by affiliation, so the sentence about unaffiliated voters is not supported and is dropped.",
+     "finding": "Colorado voters rejected Proposition 131, which would have created an all-candidate primary and ranked voting in the general election, by 1,595,256 no votes to 1,385,060 yes votes in November 2024.",
+     "group_reading": "",
+     "comparison_reading": "1,385,060 yes; 1,595,256 no",
+     "quote": "Proposition 131 (STATUTORY) ... Total 4,583,280 3,241,155 1,385,060 1,595,256 2,980,316 70.72%",
+     "url": "https://www.sos.state.co.us/pubs/elections/Results/2024/2024BiennialAbstract.pdf",
+     "kind": "record"
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "confirmed",
+     "note": "The KJZZ article of November 6, 2025 contains the quoted sentence verbatim and reports the Arizona Independent Party's partnership with the Forward Party."
+    },
+    {
+     "id": "n1.e1",
+     "verdict": "confirmed",
+     "note": "The Standard-Examiner article of December 13, 2025 says the poll was open to all registered District 11 voters, 'regardless of their party affiliation'. The seat is Sen. Dan Thatcher's state Senate District 11."
+    },
+    {
+     "id": "n1.e2",
+     "verdict": "confirmed",
+     "note": "The abstract's ballot language for Proposition 131 contains the quoted words and the top-four and ranked general election provisions. The result row shows Yes 1,385,060 and No 1,595,256 out of 2,980,316 votes on the measure, which is 46.5% to 53.5%."
+    },
+    {
+     "id": "n1.a0",
+     "verdict": "confirmed",
+     "note": "KJZZ says last year's measure to create open primaries was shot down by a 59%-41% margin. It does not name the measure, but related links identify it as Prop. 140 of 2024. The article says independents 'make up about 34% of Arizona's electorate', which supports 'about a third'. The conclusion about majority support is the researcher's inference."
+    },
+    {
+     "id": "n1.a1",
+     "verdict": "confirmed",
+     "note": "Pew (March 14, 2019) says 'An overwhelming majority of independents (81%) continue to lean toward either the Republican Party or the Democratic Party'. These are self-identified independents, not registered unaffiliated voters, and the article does not mention primaries, so the second clause is inference."
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "corrected",
+     "note": "The release is dated September 17, 2026 and is headed as a response to a Supreme Court petition denial. Its body garbles the court as 'the United States Supreme Court's Tenth Circuit'. The Supreme Court docket 26A357 shows an application for writ of injunction pending appeal, from Tenth Circuit case 26-2145, 'denied by Justice Gorsuch' on Sep 17, 2026 (https://www.supremecourt.gov/docket/docketfiles/html/public/26A357.html). So the release responds to the Supreme Court denial, not to a federal appeals court ruling as the finding says. The release says the suit challenged 'unconstitutional signature requirements in the state of New Mexico'.",
+     "finding": "In a September 17, 2026 release the Forward Party responded to the denial of its request for injunctive relief in New Mexico Forward Party v. Toulouse Oliver, a challenge to New Mexico's signature requirements that left candidates Bob Perls and Michael Vigil off the November 3 ballot, and the U.S. Supreme Court docket shows Justice Gorsuch denied the party's application that day.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "Though we are disappointed in the court’s decision to not add Perls and Vigil to the ballot",
+     "url": "https://www.forwardparty.com/media/press_release/forward-party-ceo-lindsey-williams-drath-vows-pursuit-of-equity-in-ballot-access-after-supreme-court-petition-denial/",
+     "kind": "platform"
+    },
+    {
+     "id": "n2.e1",
+     "verdict": "confirmed",
+     "note": "The pledge page lists 'Lowering barriers for new political parties and independent candidates.' among the commitments for Forward Party candidates."
+    },
+    {
+     "id": "n2.e2",
+     "verdict": "confirmed",
+     "note": "Gallup's article of October 20, 2025 cites its Governance survey of Sept. 2-16, 2025: 62% of U.S. adults say the parties do such a poor job that a third party is needed. It also says 'This year, 74% of independents, 58% of Democrats and 43% of Republicans hold that view.'"
+    },
+    {
+     "id": "n2.a0",
+     "verdict": "confirmed",
+     "note": "Gallup reports that when Americans are asked how they would vote if a third-party candidate were the best person running but had little chance of winning, '54% say they would switch their vote to the Republican or Democratic candidate' and 44% would stay. These figures come from a separate Gallup Panel web survey of Sept. 2-15, 2025. The last clause of the finding is inference."
+    },
+    {
+     "id": "n2.a1",
+     "verdict": "corrected",
+     "note": "KJZZ says the Forward Party 'has gained full or partial ballot access in eight states'. The article does not mention Colorado, so the claim that the party qualified there by petition is unsupported by this source and is dropped.",
+     "finding": "By November 2025 the Forward Party had gained full or partial ballot access in eight states, according to a KJZZ report.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "which has gained full or partial ballot access in eight states",
+     "url": "https://www.kjzz.org/politics/2025-11-06/arizona-independent-party-partners-with-andrew-yangs-forward-party-to-field-candidates",
+     "kind": "news"
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "confirmed",
+     "note": "The November 3, 2026 release quotes CEO Lindsey Williams Drath with the sentence verbatim."
+    },
+    {
+     "id": "n3.e1",
+     "verdict": "confirmed",
+     "note": "Pew (September 19, 2023) says 41% of independents and those who identify with other parties say neither major party represents people like them well, and 25% of all U.S. adults say so. The topline puts the representation questions in Wave 130, July 10-16, 2023. Independents who lean to either party give 38% each."
+    },
+    {
+     "id": "n3.e2",
+     "verdict": "confirmed",
+     "note": "Pew says 'Nearly half of all independents (47%) say they wish for more parties' and 37% of U.S. adults say the statement describes them extremely or very well. The 35% and 25% comparison figures are for Democratic and Republican identifiers. The report's main survey was July 10-16, 2023, with some analysis from June 5-11, 2023."
+    },
+    {
+     "id": "n3.a0",
+     "verdict": "confirmed",
+     "note": "vote.utah.gov, last updated December 14, 2026, shows 'Forward | 2,122 | 796 | 2,918'. The comparison with 254,000 national supporters sets one state's rolls against a national claim, which is reasoning rather than a checked fact."
+    },
+    {
+     "id": "n3.a1",
+     "verdict": "confirmed",
+     "note": "The Pew report's figures are for independents and other-party identifiers and never mention the Forward Party. The quoted sentence appears verbatim."
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "confirmed",
+     "note": "The forwardparty.com home page reads 'Forward is building an organization designed to empower voters and local leaders. Forward won't dictate a rigid, top-down policy platform and expect it to work for every community across the country.'"
+    },
+    {
+     "id": "n4.e1",
+     "verdict": "corrected",
+     "note": "The American Presidency Project dates the document July 08, 2024, not July 15. The quoted sentence 'We proudly stand for families and Life.' is there. The platform's abortion position is that the 14th Amendment protects life, that 'the States are, therefore, free to pass Laws protecting those Rights', and that the power 'has been given to the States and to a vote of the People'. It also pledges to oppose late-term abortion. It does not set one national abortion rule, so 'takes a national position on abortion' overstates it.",
+     "finding": "The Republican Party's 2024 national platform, dated July 8, 2024 in the American Presidency Project, says the 14th Amendment guarantees that no person can be denied Life without due process, says the states are free to pass laws protecting those rights, and pledges to oppose late-term abortion.",
+     "group_reading": "",
+     "comparison_reading": "National platform leaves abortion law to the states while opposing late-term abortion",
+     "quote": "and that the States are, therefore, free to pass Laws protecting those Rights.",
+     "url": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform",
+     "kind": "platform"
+    },
+    {
+     "id": "n4.e2",
+     "verdict": "confirmed",
+     "note": "The American Presidency Project dates the platform August 19, 2024. It contains 'We will restore the right to choose.' It also contains 'With a Democratic Congress, we will pass national legislation to make Roe the law of the land again.', a clearer quote for a national position."
+    },
+    {
+     "id": "n4.a0",
+     "verdict": "confirmed",
+     "note": "The electeds page lists 76 entries. Counting the listing gives 22 labelled Democrat and 10 Republican, with the rest Nonpartisan, Independent, Forward or unlabelled. The entry 'Pennsylvania | Bucks County Sheriff | Democrat' (Danny Ceisler) is present. The absence of a member survey cannot be confirmed from the page. Note that the Republican platform's abortion position is to leave the law to the states (see n4.e1)."
+    },
+    {
+     "id": "n4.a1",
+     "verdict": "corrected",
+     "note": "KJZZ (November 6, 2025) says only that 'The party’s actual platform is still somewhat unclear', and adds that leaders made general statements about cost of living, budgets, public safety and education. The article does not cite critics, does not say voters are unsure, and does not say the vagueness may cost the party supporters.",
+     "finding": "A KJZZ report of November 6, 2025 said the Forward Party's actual platform was still somewhat unclear, though its leaders made general statements about cost of living, balanced government budgets, public safety and education.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "The party’s actual platform is still somewhat unclear",
+     "url": "https://www.kjzz.org/politics/2025-11-06/arizona-independent-party-partners-with-andrew-yangs-forward-party-to-field-candidates",
+     "kind": "news"
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "weak",
+     "objection": "In the 2021 University of Maryland survey, independents, the nearest population to Forward Party members with any published data, favored ranked choice voting at 55%, below the 61% of all voters, and no survey of Forward Party members on ranked choice voting has been published.",
+     "objection_url": "https://prnewswire.com/news-releases/six-in-ten-favor-ranked-choice-voting-in-federal-elections-301528902.html"
+    },
+    {
+     "need": 1,
+     "tie": "weak",
+     "objection": "No published survey compares Forward Party members with U.S. adults on open primaries, and the only evidence offered is the party's own endorsement pledge and nominating practice, while Colorado and Arizona voters both rejected open-primary measures in 2024.",
+     "objection_url": "https://www.sos.state.co.us/pubs/elections/Results/2024/2024BiennialAbstract.pdf"
+    },
+    {
+     "need": 2,
+     "tie": "weak",
+     "objection": "Gallup's 74% reading in 2025 describes independents, not Forward Party members, and Gallup found that 54% of U.S. adults would abandon a preferred third-party candidate who looked unlikely to win, so wanting a third party is a soft and borrowed measure of what Forward Party members need from ballot access rules.",
+     "objection_url": "https://news.gallup.com/poll/696521/americans-need-third-party-offer-soft-support.aspx"
+    },
+    {
+     "need": 3,
+     "tie": "weak",
+     "objection": "Pew's 41% reading in 2023 describes independents and other-party identifiers, not Forward Party members, and with 22 Democrats and 10 Republicans among the 76 officials and candidates on the Forward Party's own affiliates page, many people in the Forward Party's orbit still find a home in a major party.",
+     "objection_url": "https://www.forwardparty.com/electeds/"
+    },
+    {
+     "need": 4,
+     "tie": "weak",
+     "objection": "The Republican Party's 2024 platform itself leaves abortion law to the states and a vote of the people, and no survey measures how many Forward Party members, Democrats or Republicans want their party to set one national abortion position, so the contrast rests on party platforms rather than on what members want.",
+     "objection_url": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n5.e0",
+     "verdict": "confirmed",
+     "note": "The pledge page says candidates commit to 'running a positive, issues-based campaign with a positive vision for my community' and 'never engaging in personal attacks or threats, or dehumanizing individuals or groups.' The quote appears as written.",
+     "url": "https://www.forwardparty.com/pledge/",
+     "quote": "and never engaging in personal attacks or threats, or dehumanizing individuals or groups."
+    },
+    {
+     "id": "n5.e1",
+     "verdict": "confirmed",
+     "note": "The Pew overview gives 57% for too much attention to conflicts between Republicans and Democrats, and 65% for always or often feeling exhausted. The main survey ran July 10-16, 2023 among 8,480 adults, with a supplementary June 2023 wave. The polarization chapter gives 59% of Republicans and 55% of Democrats on the attention item.",
+     "url": "https://www.pewresearch.org/politics/2023/09/19/americans-dismal-views-of-the-nations-politics/",
+     "quote": "Most people (57%) also believe that conflicts between Republicans and Democrats receive too much attention these days."
+    },
+    {
+     "id": "n5.e2",
+     "verdict": "confirmed",
+     "note": "The Hidden Tribes site describes a survey of more than 8,000 Americans by More in Common (2018). Its chart shows 77% agreeing that differences 'are not so big that we cannot come together' and 23% disagreeing. The quote appears as written.",
+     "url": "https://hiddentribes.us/",
+     "quote": "more than three in four Americans also believe that our differences aren't so great that we can't work together."
+    },
+    {
+     "id": "n5.a0",
+     "verdict": "confirmed",
+     "note": "The 65% exhaustion quote appears on the Pew overview page, and Hidden Tribes is dated 2018 on its own site. 'Most U.S. adults share this need' is an inference from majority figures, not a measured fact about the need itself.",
+     "url": "https://www.pewresearch.org/politics/2023/09/19/americans-dismal-views-of-the-nations-politics/",
+     "quote": "nearly two-thirds of Americans (65%) say they always or often feel exhausted when thinking about politics"
+    },
+    {
+     "id": "n6.e0",
+     "verdict": "confirmed",
+     "note": "The pledge's ethics section lists this example word for word.",
+     "url": "https://www.forwardparty.com/pledge/",
+     "quote": "Not trading individual stocks for industries over which you have regulatory power while in office."
+    },
+    {
+     "id": "n6.e1",
+     "verdict": "confirmed",
+     "note": "The pledge's ethics section lists this example word for word.",
+     "url": "https://www.forwardparty.com/pledge/",
+     "quote": "Not taking a position with a lobbying firm for at least 3 years after leaving office."
+    },
+    {
+     "id": "n6.e2",
+     "verdict": "confirmed",
+     "note": "The overview gives 72% with 'comparable majorities in both parties'. Chapter 5 (money-power-and-the-influence-of-ordinary-people-in-american-politics) gives the party figures: 76% of Democrats and 71% of Republicans. The quote is an ellipsis condensation of the overview sentence 'A sizable majority (72%) - including comparable majorities in both parties - support limits on the amounts of money individuals and organizations can spend on political campaigns'.",
+     "url": "https://www.pewresearch.org/politics/2023/09/19/americans-dismal-views-of-the-nations-politics/",
+     "quote": "A sizable majority (72%) ... including comparable majorities in both parties ... support limits"
+    },
+    {
+     "id": "n6.a0",
+     "verdict": "confirmed",
+     "note": "The Pew item is about campaign spending limits (76% of Democrats, 71% of Republicans in chapter 5). The pledge page says: 'We expect candidates to do their best to adhere to this pledge and to act in a way that demonstrates our shared values.' 'Any gap is probably small' is inference.",
+     "url": "https://www.pewresearch.org/politics/2023/09/19/americans-dismal-views-of-the-nations-politics/",
+     "quote": "A sizable majority (72%) ... including comparable majorities in both parties ... support limits"
+    },
+    {
+     "id": "n7.e0",
+     "verdict": "confirmed",
+     "note": "Zeeshan Aleem's piece is dated October 6, 2021. It lists six bullets: Open primaries and ranked-choice voting; Universal basic income; Human-centered economy; Fact-based governance; Modern and effective government; Grace and tolerance. It is an MSNBC opinion column, not a news report. The finding only reports what the column listed, so the label 'news' is tolerable.",
+     "url": "https://www.ms.now/opinion/andrew-yang-s-forward-party-directionless-n1280961",
+     "quote": "Universal basic income"
+    },
+    {
+     "id": "n7.e1",
+     "verdict": "confirmed",
+     "note": "The leadership page lists Andrew Yang as Vice-Chair and carries the sentence word for word. July 2022 was the merger. Yang had launched the original Forward Party in October 2021.",
+     "url": "https://www.forwardparty.com/leadership",
+     "quote": "In July 2022 Yang alongside former Democrats, Republicans and Independents formed the new political party Forward."
+    },
+    {
+     "id": "n7.a0",
+     "verdict": "confirmed",
+     "note": "NBC News (July 27, 2022) carries the quoted sentence. It names the merger of the Forward Party, the Renew America Movement (formed in 2021 by former officials from the Reagan, both Bush and Trump administrations) and the Serve America Movement. The article does not mention universal basic income. 'Universal basic income is no longer a party position' is the researcher's inference from 'no specific policies yet'. The party's current home page backs that inference by saying it will not dictate a top-down platform.",
+     "url": "https://www.nbcnews.com/politics/politics-news/former-republican-democratic-officials-launch-new-political-party-rcna40378",
+     "quote": "The party, which is centrist, has no specific policies yet."
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "confirmed",
+     "note": "The home page's American Leadership value reads: 'Building alliances and stabilizing democracy across the globe is key to maintaining a safe world for ourselves and our children.'",
+     "url": "https://www.forwardparty.com/",
+     "quote": "Building alliances and stabilizing democracy across the globe is key to maintaining a safe world"
+    },
+    {
+     "id": "n8.e1",
+     "verdict": "confirmed",
+     "note": "The same American Leadership value opens with this sentence word for word.",
+     "url": "https://www.forwardparty.com/",
+     "quote": "It is necessary for America to serve as an example of democracy and individual freedoms."
+    },
+    {
+     "id": "n8.a0",
+     "verdict": "confirmed",
+     "note": "The sentence appears on the home page. 'No member survey or comparison poll was found' describes the researcher's search, and I found none either.",
+     "url": "https://www.forwardparty.com/",
+     "quote": "Forward won't dictate a rigid, top-down policy platform and expect it to work for every community across the country."
+    },
+    {
+     "id": "n9.e0",
+     "verdict": "confirmed",
+     "note": "KJZZ (November 6, 2025) says former Phoenix Mayor Paul Johnson rebranded the No Labels Party as the Arizona Independent Party, and names Forward Party CEO Lindsey Drath. The full sentence: the platform is 'still somewhat unclear, though Johnson and Drath made general statements about addressing cost of living, balancing government budgets and supporting public safety and education.' The article calls these general statements, not set aims.",
+     "url": "https://www.kjzz.org/politics/2025-11-06/arizona-independent-party-partners-with-andrew-yangs-forward-party-to-field-candidates",
+     "quote": "Johnson and Drath made general statements about addressing cost of living, balancing government budgets"
+    },
+    {
+     "id": "n9.e1",
+     "verdict": "confirmed",
+     "note": "The release is dated October 26, 2026. It lists Fitzpatrick's proposals: term limits, 'withhold pay from members when no budget passes', 'balance the federal budget', open primaries for unaffiliated voters and ending partisan gerrymandering. It then says 'Each proposal is aimed at changing the incentives that drive Washington's persistent dysfunction.' CEO Lindsey Drath praises him for 'fixing the system rather than defending it.' The finding is accurate but leaves out the two budget proposals, which tie it most directly to need 9. The phrase 'incentives toward dysfunction' reads more clearly as 'incentives that drive dysfunction'.",
+     "url": "https://www.forwardparty.com/media/press_release/forward-party-endorses-congressional-candidate-rep-brian-fitzpatrick-in-pennsylvanias-1st-district/",
+     "quote": "changing the incentives that drive Washington's persistent dysfunction."
+    },
+    {
+     "id": "n9.a0",
+     "verdict": "corrected",
+     "finding": "KJZZ reported in November 2025 that the platform of the Arizona Independent Party, the former No Labels Party that had just partnered with the Forward Party, was still somewhat unclear, with Paul Johnson and Forward CEO Lindsey Drath making only general statements about cost of living, balancing government budgets, public safety and education.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "The party's actual platform is still somewhat unclear",
+     "url": "https://www.kjzz.org/politics/2025-11-06/arizona-independent-party-partners-with-andrew-yangs-forward-party-to-field-candidates",
+     "kind": "news",
+     "note": "In KJZZ's text, 'the party' whose platform is unclear is the new Arizona Independent Party, not the Forward Party. The sentence follows Jackie Salit's remarks on joining that party's board. KJZZ says nothing about the Forward Party's own platform and does not mention a supporter survey on the debt. The 2025 debt survey part is the researcher's process note and cannot be checked at this address. The nearest thing I found is the Forward Party's own 'Forward Thinking' recap (June 4, 2025, https://www.forwardparty.com/media/forward-thinking/forward-thinking-national-economics/). It reports an informal April 2025 reader poll sent by email and X, with no sample size, saying the national debt 'looms large on Forwardists minds' and wage stagnation was 'a fairly close second'. It mentions no balancing of budgets."
+    }
+   ],
+   "ties": [
+    {
+     "need": 5,
+     "tie": "weak",
+     "objection": "Pew Research Center's 2023 question asked whether conflicts between Republicans and Democrats get too much attention, not whether campaigns should avoid personal attacks, and with 59% of Republicans and 55% of Democrats agreeing and no survey of Forward Party members found, nothing shows Forward Party members differ from other U.S. adults on either point.",
+     "objection_url": "https://www.pewresearch.org/politics/2023/09/19/americans-feelings-about-politics-polarization-and-the-tone-of-political-discourse/"
+    },
+    {
+     "need": 6,
+     "tie": "weak",
+     "objection": "Pew Research Center found campaign spending limits favored by 76% of Democrats and 71% of Republicans in 2023, no poll of Forward Party members on money in politics was found, and the Forward Party pledge on stock trading and lobbying binds only candidates, who are asked merely to do their best, so nothing shows Forward Party members want these limits more than other U.S. adults.",
+     "objection_url": "https://www.pewresearch.org/politics/2023/09/19/money-power-and-the-influence-of-ordinary-people-in-american-politics/markdown"
+    },
+    {
+     "need": 7,
+     "tie": "weak",
+     "objection": "Universal basic income was a plank of Andrew Yang's 2021 Forward Party, but the July 2022 merger with the Renew America Movement of former Republican officials produced a party that NBC News reported had no specific policies, and no poll of Forward Party members on universal basic income was found.",
+     "objection_url": "https://www.nbcnews.com/politics/politics-news/former-republican-democratic-officials-launch-new-political-party-rcna40378"
+    },
+    {
+     "need": 8,
+     "tie": "weak",
+     "objection": "The Forward Party says it won't dictate a top-down policy platform, and no survey compares Forward Party members with Republicans on alliance commitments, so the American Leadership value on the party's home page shows what the Forward Party organisation states, not whether Forward Party members value alliances more than Republicans do.",
+     "objection_url": "https://www.forwardparty.com/"
+    },
+    {
+     "need": 9,
+     "tie": "weak",
+     "objection": "Statements by leaders, not answers from members, are all that tie Forward Party members to balanced budgets: KJZZ called the platform of Forward's new Arizona partner still somewhat unclear, and the Forward Party's own 2025 reader poll on economic issues, sent by email and X with no stated sample, gave no comparison with U.S. adults.",
+     "objection_url": "https://www.kjzz.org/politics/2025-11-06/arizona-independent-party-partners-with-andrew-yangs-forward-party-to-field-candidates"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "corrected",
+     "finding": "In a statement released on Election Day, November 3, 2026, Forward Party CEO Lindsey Williams Drath said the recent era of political divisiveness and power hoarding, exacerbated by legacy party purity tests, must come to an end.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "This recent era of political divisiveness and power hoarding, exacerbated by legacy party purity tests, must come to an end.",
+     "url": "https://www.forwardparty.com/media/press_release/forward-party-ceo-looks-back-on-progress-for-independent-movement-on-election-day-2026/",
+     "note": "The quote and the November 3, 2026 date are right. The statement says purity tests made divisiveness and power hoarding worse ('exacerbated by'). It does not say they caused them, so 'blamed on' overstates it. The release is a quoted statement under the CEO headline with Drath's bio, but no sentence in the text says 'said Drath'."
+    },
+    {
+     "id": "s1",
+     "verdict": "confirmed",
+     "note": "CBS News, July 28, 2022, quotes the Washington Post op-ed by Yang, Jolly and Whitman: 'The United States badly needs a new political party, one that reflects the moderate, common-sense majority' and 'Today's outdated parties have failed by catering to the fringes.'"
+    },
+    {
+     "id": "s2",
+     "verdict": "confirmed",
+     "note": "The home page reads '60% OF VOTERS WANT A NEW POLITICAL PARTY' and names no source. Gallup's October 20, 2025 release, from a telephone survey taken September 2-16, 2025, gives 62% of U.S. adults saying a third party is needed."
+    },
+    {
+     "id": "s3",
+     "verdict": "confirmed",
+     "note": "The October 26, 2026 Fitzpatrick endorsement says Forward's 'broader Fulcrum Strategy' means 'building a bloc of elected officials willing to act independently of party leadership on consequential votes'."
+    },
+    {
+     "id": "s4",
+     "verdict": "confirmed",
+     "note": "KJZZ, November 6, 2025: 'Drath, the Forward Party CEO, said around 70% of downballot races go uncontested.'"
+    },
+    {
+     "id": "a0",
+     "verdict": "confirmed",
+     "note": "NBC News, July 27, 2022, carries the quote word for word. This only reports what the leaders cited. 'Record two-thirds' is NBC's wording for the Gallup figure, and the Gallup poll itself was not checked here."
+    },
+    {
+     "id": "a1",
+     "verdict": "confirmed",
+     "note": "Item 2 of the pledge commits candidates to 'use data to form the basis for determining the effectiveness of proposed solutions'. Item 1 lists nonpartisan and open primaries and ranked choice voting."
+    },
+    {
+     "id": "a2",
+     "verdict": "confirmed",
+     "note": "The October 26, 2026 release says the Lugar Center and Georgetown University's Bipartisan Index ranked Fitzpatrick 'the most bipartisan of 437 House members in the 116th Congress (2019-2020)'."
+    },
+    {
+     "id": "a3",
+     "verdict": "corrected",
+     "finding": "In its October 2026 endorsement of Rep. Brian Fitzpatrick, the Forward Party said his proposals in Congress for term limits, withholding members' pay when no budget passes, a balanced budget, letting unaffiliated voters vote in primaries and tackling partisan gerrymandering are each aimed at changing the incentives that drive Washington's persistent dysfunction.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "Each proposal is aimed at changing the incentives that drive Washington's persistent dysfunction.",
+     "url": "https://www.forwardparty.com/media/press_release/forward-party-endorses-congressional-candidate-rep-brian-fitzpatrick-in-pennsylvanias-1st-district/",
+     "note": "The 'incentives' sentence is about Fitzpatrick's five proposals, opening 'In Congress, Fitzpatrick has also introduced plans'. It is not about the three reforms the finding names. The quote given ('Term limits, open primaries and an end to partisan gerrymandering are not easy positions to take inside a major party') is from CEO Lindsey Drath, sits in a different paragraph, and says nothing about incentives."
+    },
+    {
+     "id": "c0",
+     "verdict": "confirmed",
+     "note": "Gallup, October 20, 2025, from a telephone survey taken September 2-16, 2025: 'This year, 74% of independents, 58% of Democrats and 43% of Republicans hold that view.' The same release gives 62% of U.S. adults. Forward's home page claims 60%."
+    },
+    {
+     "id": "c1",
+     "verdict": "confirmed",
+     "note": "Gallup Panel web survey, September 2-15, 2025, 2,136 adults. Respondents were asked to suppose a third-party candidate was the best person running but polls or experts suggested little chance of victory: 54% would switch to the Republican or Democratic candidate and 44% would still back the third-party candidate. The 31 official Forward candidates figure is from Forward's November 3, 2026 release."
+    },
+    {
+     "id": "c2",
+     "verdict": "confirmed",
+     "note": "The Federalist, February 1, 2023, by Shawn Fleetwood, is an advocacy piece: 'RNC members unanimously passed a resolution last week rejecting ranked-choice voting in U.S. elections.' It says 'last week', which fits late January 2023, but not 'winter meeting'. The UMD figure in comparison_reading is not on this page. I checked it in the University of Maryland Program for Public Consultation release (https://prnewswire.com/news-releases/six-in-ten-favor-ranked-choice-voting-in-federal-elections-301528902.html): 'Republicans are divided, 49% in favor and 50% opposed.' That survey was fielded July 13 to September 15, 2021 and released April 20, 2022."
+    },
+    {
+     "id": "c3",
+     "verdict": "confirmed",
+     "note": "I read the Proposition 131 (STATUTORY) table in the Colorado 2024 Abstract of Votes Cast, page 164. Totals: registered 4,583,280; ballots cast 3,241,155; Yes 1,385,060; No 1,595,256; total votes 2,980,316; turnout 70.72%. That is 46.47% yes and 53.53% no. The ballot language on page 169 describes an all-candidate primary with the top four going to a ranked general election."
+    },
+    {
+     "id": "c4",
+     "verdict": "corrected",
+     "finding": "In Pew Research Center's July 2023 survey, 26% of U.S. adults said having more political parties would make the country's problems easier to solve and 24% said harder; a quarter of Democratic identifiers and 15% of Republican identifiers said easier, against 44% of Democratic-leaning and 29% of Republican-leaning independents.",
+     "group_reading": "Forward's founding claim; no member survey",
+     "comparison_reading": "26% of U.S. adults; Democratic identifiers about 25%, Republican identifiers 15%; Democratic leaners 44%, Republican leaners 29%",
+     "quote": "This compares with a quarter of those who identify as Democrats and 15% of Republican identifiers.",
+     "url": "https://www.pewresearch.org/politics/2023/09/19/how-well-the-major-parties-represent-americans-the-publics-feelings-about-more-political-parties/",
+     "kind": "survey",
+     "note": "The overview page given carries only the 26% and 24% figures, with no partisan breakdown. Chapter 9 has the breakdown. Pew's partisan figures are for party identifiers only ('a quarter', not '25%'). The leaners who say easier (44% and 29%) are the higher groups, and the finding left them out. Field dates are July 10-16, 2023."
+    },
+    {
+     "id": "c5",
+     "verdict": "confirmed",
+     "note": "The 2024 Republican platform (July 8, 2024) includes 'We proudly stand for families and Life.' It says states are free to protect life and that it will oppose late-term abortion. The 2024 Democratic platform (August 19, 2024) preamble contains 'We will restore the right to choose.' Forward's home page says 'Forward won't dictate a rigid, top-down policy platform'."
+    },
+    {
+     "id": "r0",
+     "verdict": "confirmed",
+     "note": "Standard-Examiner, December 13, 2025: 2,308 votes cast by 1,324 voters; Emily Buss won 625 approvals (47.21%); the poll was open to all registered voters in District 11. The 'up to 150 delegates' is an estimate by Boileau, not a count. The article names the senator Dan Thatcher and says he left the Republican Party."
+    },
+    {
+     "id": "r1",
+     "verdict": "confirmed",
+     "note": "Colorado Secretary of State press release, January 25, 2024: the Colorado Forward Party 'has attained a sufficient number of registered voters' and 'met petition requirements to become a minor party in the state.'"
+    },
+    {
+     "id": "r2",
+     "verdict": "corrected",
+     "finding": "On September 17, 2026, Justice Neil Gorsuch denied the New Mexico Forward Party's application for a writ of injunction pending its Tenth Circuit appeal (No. 26A357, Tenth Circuit No. 26-2145) against New Mexico Secretary of State Maggie Toulouse Oliver.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "Application (26A357) denied by Justice Gorsuch.",
+     "url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26A357.html",
+     "kind": "record",
+     "note": "Forward's September 17, 2026 release (headline: 'Supreme Court Petition Denial') says 'the United States Supreme Court's Tenth Circuit' denied relief. That mixes up two courts. The Supreme Court docket shows the denial announced that day came from Justice Gorsuch, on an application from the Tenth Circuit. The release says the ruling kept Bob Perls and Michael Vigil off the November 3 ballot. Search results report that a district court and the Tenth Circuit had denied relief earlier, but I did not open those filings."
+    },
+    {
+     "id": "r3",
+     "verdict": "confirmed",
+     "note": "The October 26, 2026 release says the party 'supports candidates regardless of affiliation whose approach to governing aligns with its principles'. It calls the endorsement 'continuing the party's support for candidates who put constituents ahead of party loyalty'. The affiliates page counts in 'what' were not checked here."
+    },
+    {
+     "id": "r4",
+     "verdict": "confirmed",
+     "note": "Utah voter registration statistics, last updated December 14, 2026: Forward Active 2,122, Inactive 796, Total 2,918. Statewide active voters 1,770,520 (Republican 898,605; Unaffiliated 507,356; Democratic 261,604)."
+    },
+    {
+     "id": "r5",
+     "verdict": "confirmed",
+     "note": "November 3, 2026 release: '31 official Forward Party candidates on the ballot this November, along with 23 federal endorsed candidates, 12 endorsed statewide candidates, 72 state legislative candidates and 69 local or county candidates totaling 176'."
+    },
+    {
+     "id": "sp0",
+     "verdict": "confirmed",
+     "note": "NBC News, July 27, 2022. The merger joined the Renew America Movement (formed in 2021 by former Republican administration officials), the Forward Party ('founded by Yang, who left the Democratic Party in 2021') and the Serve America Movement ('a group of Democrats, Republicans and independents'). Yang and Christine Todd Whitman were the first co-chairs."
+    },
+    {
+     "id": "sp1",
+     "verdict": "confirmed",
+     "note": "Ballot Access News, October 4, 2026, gives active registered voters as of September 15, 2026: total 13,582,929; Republican 5,650,359; Democratic 4,099,509; Forward 2,265, up from 1,909 on May 12, 2026. The quoted line appears as given. Kind: a news blog reporting state figures."
+    },
+    {
+     "id": "sp2",
+     "verdict": "confirmed",
+     "note": "The same October 26, 2026 release describes the Fulcrum Strategy as 'building a bloc of elected officials willing to act independently of party leadership on consequential votes'. The release does not say 'of any party' in that sentence. That reading comes from its line that the party 'supports candidates regardless of affiliation'."
+    }
+   ],
+   "ties": []
+  }
+ }
+}

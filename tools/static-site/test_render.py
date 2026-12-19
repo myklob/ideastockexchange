@@ -1404,7 +1404,7 @@ class TestNoPageGrowsWithTheSite(unittest.TestCase):
         import render_site as RS
         cls.per, cls.dir = RS.LIST_PER, cls.parent.dir
         cls.files = []
-        for sub in ('', 't', 'u'):
+        for sub in ('', 't', 'u', 'g'):
             folder = os.path.join(cls.dir, sub)
             for f in sorted(os.listdir(folder)):
                 if f.endswith('.html') and (sub or f not in cls.REFERENCE):
@@ -2612,7 +2612,7 @@ class TestNothingIsSaidTwiceAtTheTopOfAPage(unittest.TestCase):
         self.assertGreaterEqual(len(kinds), 5, 'the trail was checked on too few kinds of page')
         roots = sorted(f for f in os.listdir(self.dir) if f.endswith('.html') and f != 'index.html')
         self.assertGreater(len(roots), 20)
-        for sub in ('t', 'u'):
+        for sub in ('t', 'u', 'g'):
             roots += [f'{sub}/{f}' for f in sorted(os.listdir(os.path.join(self.dir, sub)))[:5] if f.endswith('.html')]
         for name in roots:
             h = self.root(name); t = self.trail(h)
@@ -3172,7 +3172,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
                 with open(path, encoding='utf-8') as fh: h = fh.read()
                 opens[path] = set(add_links(h)) | {'add-' + k for k in forms_in(h)}
             return opens[path]
-        for sub in ('', 'p', 't', 'u'):
+        for sub in ('', 'p', 't', 'u', 'g'):
             for fn in sorted(os.listdir(os.path.join(self.dir, sub))):
                 if not fn.endswith('.html'): continue
                 path = os.path.join(self.dir, sub, fn)
@@ -3204,7 +3204,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(self.dir, 'forms.html')), 'the forms were written among the pages')
         # the file by its own name, and not a page whose name ends in the same letters (online-platforms.html)
         the_forms, named = re.compile(r'(?<![\w-])forms\.html'), []
-        for sub in ('', 't', 'u'):
+        for sub in ('', 't', 'u', 'g'):
             for fn in os.listdir(os.path.join(self.dir, sub)):
                 if fn.endswith('.html'):
                     with open(os.path.join(self.dir, sub, fn), encoding='utf-8') as fh: named += [fn] * bool(the_forms.search(fh.read()))
@@ -3508,7 +3508,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
         self.assertTrue(os.path.exists(os.path.join(self.dir, 'contribute.js')), 'contribute.js was not copied beside the pages')
         with open(os.path.join(self.dir, 'contribute.js')) as fh: self.assertIn('ISEContribute', fh.read())
         seen = 0
-        for sub in ('', 'p', 't'):
+        for sub in ('', 'p', 't', 'g'):
             for fn in os.listdir(os.path.join(self.dir, sub)):
                 if not fn.endswith('.html'): continue
                 with open(os.path.join(self.dir, sub, fn)) as fh: h = fh.read()

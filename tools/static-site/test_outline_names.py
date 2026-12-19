@@ -290,6 +290,8 @@ class TestPrintedLabelsReadBack(unittest.TestCase):
         by = {p['key']: p for p in pages}
         topics = {t['key'] for t in IT.read_topics(os.path.join(HERE, 'content'))}
         for e in edges:
+            # a group's cells are not printed as a Reason Outline: a group is not a page (ise_tables.GROUP_SECTIONS)
+            if e['section'] in IT.GROUP_SECTIONS: continue
             kind = 'topic' if e['page'] in topics else by[e['page']]['kind']
             ltype = by.get(e['page'], {}).get('type') if kind == 'linkage' else None
             wtype = by.get(e.get('claim') or '', {}).get('type') if e['section'] == 'media' else None
@@ -458,6 +460,7 @@ class TestEveryCellHasAName(unittest.TestCase):
         topics = {t['key'] for t in IT.read_topics(os.path.join(HERE, 'content'))}
         for e in edges:
             s, topic = e['section'], e['page'] in topics
+            if s in IT.GROUP_SECTIONS: continue
             main = N.main_words(s)
             for col in IT.EDGE_COLS[3:-1]:
                 if not str(e.get(col) or '').strip() or col in self.HEADING_CELLS or col == 'claim': continue

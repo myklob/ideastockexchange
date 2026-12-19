@@ -49,7 +49,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 FLAG = 0.45      # worth a human reading the pair; tuned so the list stays short enough to actually be read
 IDF_FLOOR = 0.05   # a word this common carries no weight in the score, so pairing on it cannot find anything
 JMIN = 0.05        # weighted word overlap below which the character half cannot carry a pair on its own
-PAIRCAP = 1_500_000  # candidate pairs held at once, rarest word first, with what it could not reach reported
+PAIRCAP = 60_000_000  # candidate pairs counted before the pass stops (the corpus had 6.8 million), with what it did not reach reported
 MERGE = 0.70     # near-identical wording: the two pages are probably one page
 NGRAM = 4
 STOP = {'the', 'a', 'an', 'of', 'to', 'in', 'on', 'and', 'or', 'that', 'is', 'are', 'be', 'been', 'being',
@@ -307,58 +307,51 @@ class Similarity:
         it. Informative words are never skipped for being common, because that is exactly the case a missed
         duplicate hides in.
 
-        Two limits remain and both are stated rather than silent. A pair whose weighted word overlap is under
-        JMIN is not scored in full, because the character half catches different forms of the same words and
-        cannot carry a pair that shares none. And candidate pairs are opened rarest word first up to PAIRCAP;
-        a word too common to open more still adds its weight to every candidate already held, so the overlap
-        of a candidate is always exact and only a pair sharing nothing rarer than such a word goes unexamined.
-        `report()` names the claims that happened to, rather than presenting a short list as a clean bill of
-        health. (Before the weight was added, "s" from "U.S." hit the cap once the prediction pages landed, and
-        eight pairs just over the flag dropped out by exactly its weight.)"""
+        The overlaps are added up one page at a time, against every later page that shares a word with it, and
+        dropped once that page's pairs are scored, so what is held at once is one page's candidates and not the
+        corpus's. (They used to be pooled for the whole corpus under a cap, rarest word first. Once the pool was
+        full, a pair whose rarest shared word sat on more than about a hundred pages was never opened: two
+        Forward Party beliefs, 0.55 alike, dropped out that way when the group pages added their own sentences
+        about the party, and only this check noticed.) Two limits remain and both are stated rather than silent.
+        A pair whose weighted word overlap is under JMIN is not scored in full, because the character half
+        catches different forms of the same words and cannot carry a pair that shares none. And the pass stops
+        at PAIRCAP candidate pairs, far above the corpus; `report()` names the claims it did not get to compare
+        with the ones after them, rather than presenting a short list as a clean bill of health."""
         if self._pairs is not None: return self._pairs
         mass = {p: sum(self.widf.get(w, 0.0) for w in set(ws)) for p, ws in self._w.items()}
         index = {}
         for p, ws in self._w.items():
             for w in set(ws):
                 if self.widf.get(w, 0.0) > IDF_FLOOR: index.setdefault(w, []).append(p)
-        shared, unreached, full = {}, set(), 0
-        for w in sorted(index, key=lambda x: (len(index[x]), x)):
-            ps, wt = index[w], self.widf[w]
-            if len(shared) + len(ps) * (len(ps) - 1) // 2 > self.paircap:
-                # whichever is cheaper: the word's own pairs, or one pass over the candidates held
-                if len(ps) * (len(ps) - 1) // 2 < len(shared):
-                    for i, a in enumerate(ps):
-                        for b in ps[i + 1:]:
-                            k = (a, b) if a < b else (b, a)
-                            if k in shared: shared[k] += wt
-                else:
-                    sps = set(ps)
-                    for k in shared:
-                        if k[0] in sps and k[1] in sps: shared[k] += wt
-                unreached.update(ps); continue
-            for i, a in enumerate(ps):
-                for b in ps[i + 1:]:
-                    k = (a, b) if a < b else (b, a)
-                    shared[k] = shared.get(k, 0.0) + wt
-        out = []
-        for (a, b), sh in shared.items():
-            if self.finding_on(a, b): continue
-            union = mass[a] + mass[b] - sh
-            wj = (sh / union) if union > 0 else 0.0
-            if wj < JMIN: continue
-            full += 1
-            sc = 0.5 * wj + 0.5 * self._gcos(a, b)
-            if sc < self.flag: continue
-            out.append({'a': a, 'b': b, 'ces': sc,
-                        'equiv': self.equivalence(a, b), 'uniq': self.uniqueness(a, b),
-                        'shared_parent': self.shared_parent(a, b), 'scored_parent': self.scored_parent(a, b),
-                        'opposite': opposite(self.texts[a], self.texts[b]),
-                        'verdict': ('may be the opposite claim' if opposite(self.texts[a], self.texts[b])
-                                    else 'probably one page' if sc >= MERGE else 'worth arguing the overlap')})
+        ids = sorted(self._w)
+        out, unreached, cands, full = [], set(), 0, 0
+        for n, a in enumerate(ids):
+            shared = {}
+            for w in set(self._w[a]):
+                wt = self.widf.get(w, 0.0)
+                if wt <= IDF_FLOOR: continue
+                for b in index[w]:
+                    if b > a: shared[b] = shared.get(b, 0.0) + wt
+            if cands + len(shared) > self.paircap:
+                unreached.update(ids[n:]); break
+            cands += len(shared)
+            for b, sh in shared.items():
+                union = mass[a] + mass[b] - sh
+                wj = (sh / union) if union > 0 else 0.0
+                if wj < JMIN or self.finding_on(a, b): continue
+                full += 1
+                sc = 0.5 * wj + 0.5 * self._gcos(a, b)
+                if sc < self.flag: continue
+                out.append({'a': a, 'b': b, 'ces': sc,
+                            'equiv': self.equivalence(a, b), 'uniq': self.uniqueness(a, b),
+                            'shared_parent': self.shared_parent(a, b), 'scored_parent': self.scored_parent(a, b),
+                            'opposite': opposite(self.texts[a], self.texts[b]),
+                            'verdict': ('may be the opposite claim' if opposite(self.texts[a], self.texts[b])
+                                        else 'probably one page' if sc >= MERGE else 'worth arguing the overlap')})
         out.sort(key=lambda r: (-r['ces'], r['a'], r['b']))
         self._pairs = out
-        self._unreached = unreached - {p for pair in shared for p in pair}
-        self._candidates, self._scored = len(shared), full
+        self._unreached = unreached
+        self._candidates, self._scored = cands, full
         return out
 
     def finding_on(self, a, b):
