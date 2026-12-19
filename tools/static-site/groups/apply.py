@@ -93,12 +93,33 @@ def cell(v): return K._cell(clean(v))
 def extra(d): return IT.fmt_extra({k: cell(v) for k, v in d.items() if str(v or '').strip()})
 
 
+def more_than(short, how):
+    """What the researcher's account of the comparison adds to the line under the title, as whole sentences: its
+    first sentence is left out when it only names the group the title line names (readers found it repeated there,
+    as a fragment, on every page), and a first sentence that names more is made a sentence of its own."""
+    if not how or how == short: return ''
+    m = re.match(r'(.*?[a-z0-9)%]\.)\s+(?=[A-Z])', how)
+    first, rest = (m.group(1), how[m.end():]) if m else (how, '')
+    hedge = {'where', 'source', 'sources', 'allows', 'allow', 'it', 'them', 'gives', 'give', 'reports', 'splits', 'split', 'otherwise'}
+    words = lambda t: set(re.findall(r"[a-z0-9]+", (t or '').lower())) - FILLER - hedge
+    w = words(re.sub(r'(?i)^compared with\s+', '', first))
+    if w and len(w & words(short)) >= 0.6 * len(w): first = ''
+    elif not first.lower().startswith(('the comparison', 'figures', 'where', 'most', 'each', 'every')):
+        first = re.sub(r'(?i)^compared with\s+', '', first)
+        # a common noun that opened the researcher's sentence is not capitalised in the middle of this one
+        first = re.sub(r'^(Women|Men|People|Adults|Households|Voters|Parents|Those|Workers|Residents)\b', lambda m: m.group(1).lower(), first)
+        first = 'Figures on this page compare the group with ' + first
+    return ' '.join(x for x in (first, rest) if x)
+
+
 def source_of(ev, corrected_host=False):
     """The source in words: who published it, what it is called and the year, or the address's host when the second
     reader found the finding somewhere other than where the researcher said."""
     if corrected_host: return host(ev.get('url') or '')
     pub, title, year = clean(ev.get('publisher')), clean(ev.get('source_title')), clean(ev.get('year'))
     words = ', '.join(x for x in (pub, title) if x) or host(ev.get('url') or '')
+    # a year the researcher could not find is said plainly, not as a note about the field
+    if re.fullmatch(r'(?i)(?:not stated|n\.?\s?d\.?|unknown|no date|undated)', year or ''): year = 'undated'
     return f'{words} ({year})' if year and year not in words else words
 
 
@@ -322,9 +343,7 @@ class Filer:
         # the line under the title names the comparison group; the researcher's account of which figures compare
         # with whom goes with the note on how well the record speaks for the group
         short = clean(g.get('compare') or g.get('comparison') or r.get('comparison'))
-        how = clean(r.get('comparison'))
-        if how == short: how = ''
-        elif how and not how.lower().startswith('the comparison'): how = 'Compared with ' + how
+        how = more_than(short, clean(r.get('comparison')))
         record = impersonal(' '.join(x for x in (clean(r.get('record_note')), how) if x))
         row = {'key': key, 'name': name, 'also': '; '.join(also), 'definition': impersonal(clean(r.get('definition'))),
                'compare': short, 'organised': impersonal(clean(r.get('organised'))),
@@ -440,6 +459,24 @@ def mark_filed(tables, key, found, audit):
     return n
 
 
+def restate_record(tables, key, found):
+    """Restate the record note of a group filed when it ended in "Compared with" and the researcher's account of the
+    comparison, which repeated the line under the title as a fragment. Only a note that is word for word what that
+    filing wrote is restated, so a note anyone has edited since is left alone. Returns whether it changed."""
+    r = found.get('research') or {}
+    g = next((g for g in tables.groups if g.get('key') == key), None)
+    if not g: return False
+    short, how = clean(g.get('compare')), clean(r.get('comparison'))
+    if not how or how == short or how.lower().startswith('the comparison'): return False
+    note = clean(r.get('record_note'))
+    old = impersonal(' '.join(x for x in (note, 'Compared with ' + how) if x))
+    if clean(g.get('record')) != old: return False
+    new = impersonal(' '.join(x for x in (note, more_than(short, how)) if x))
+    if new == old: return False
+    g['record'] = new
+    return True
+
+
 def question_of(ev):
     """What a figure answers, as the source words it, without a researcher's note on the table it came from."""
     return re.sub(r'\s*\((?:columns?|rows?|table|crosstabs?)\b[^)]*\)', '', clean(ev.get('question'))).strip()
@@ -470,7 +507,9 @@ def ask_filed(tables, key, found):
                                 ('prevalence', 'prevalence_question', lambda ev, t: re.sub(r'[^\d.]', '', t) and re.sub(r'[^\d.]', '', t) in re.sub(r'[^\d.%]', ' ', clean(ev.get('group_reading'))))):
             t = clean(x.get(col)).replace('%7C', '|')
             if not t or x.get(ask): continue
-            ev = next((ev for ev in evs if clean(ev.get('group_reading')) and shows(ev, t)), None)
+            # of two findings whose figures the row shows, the one whose words it shows more of is the one it came from
+            ev = max((ev for ev in evs if clean(ev.get('group_reading')) and shows(ev, t)), default=None,
+                     key=lambda ev: len(clean(ev.get('group_reading'))) + len(clean(ev.get('comparison_reading'))))
             if ev and question_of(ev): x[ask] = cell(question_of(ev)); got = True
         if got: e['extra'] = IT.fmt_extra(x); n += 1
     return n
@@ -495,15 +534,20 @@ def main():
         found = json.load(open(f))
         key = found['key']
         if only and key not in only: continue
+        ef = os.path.join(get('--edits', os.path.join(HERE, 'edits')), key + '.json')
         if key in have:
+            # a filed group's own rows take no edits, but what is read from its research to mark them is read as edited,
+            # so a question an editor dropped is not put back
+            found = apply_edits(found, json.load(open(ef)).get('edits') if os.path.exists(ef) else [])[0]
             marked = mark_filed(tables, key, found, {i: v for i, v in (audits.get(key) or {}).items() if v.get('unfit')})
             asked = ask_filed(tables, key, found)
+            restated = restate_record(tables, key, found)
             print(f'{key}: already filed, left as it is' + (f'; {marked} unfit ties marked on its rows' if marked else '')
-                  + (f'; {asked} typed figures given the question they answer' if asked else '')); changed |= bool(marked or asked)
+                  + (f'; {asked} typed figures given the question they answer' if asked else '')
+                  + ('; its record note no longer repeats the comparison' if restated else '')); changed |= bool(marked or asked or restated)
             continue
         if not found.get('verdicts'): print(f'{key}: owed a second reader, not filed'); continue
         if key not in waves: print(f'{key}: in no wave file, not filed'); continue
-        ef = os.path.join(get('--edits', os.path.join(HERE, 'edits')), key + '.json')
         found, done, refused = apply_edits(found, json.load(open(ef)).get('edits') if os.path.exists(ef) else [])
         filer.group(waves[key], found, {i: v for i, v in (audits.get(key) or {}).items() if v.get('unfit')})
         rep = filer.report[key]

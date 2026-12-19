@@ -212,11 +212,30 @@ class ThePages(unittest.TestCase):
         self.assertNotIn('10% against 45%', con, 'a reading that shares a figure with the finding above it is left off, even with one more')
         self.assertIn('10% of cyclists and 45% of other adults', con)
 
-    def test_a_line_that_names_no_one_outside_the_group_is_not_headed_as_if_it_did(self):
+    def test_who_rejects_a_story_is_asked_and_not_answered_by_its_label(self):
         said = text(self.page.split('id="stories"')[1].split('id="conclusions"')[0])
-        self.assertIn('Mostly rejected by: Most drivers', said)
-        self.assertIn('Outside the group: Not measured among drivers in any survey found.', said)
-        self.assertNotIn('Weighed less by: Not', said)
+        self.assertIn('Who rejects it: Most drivers', said)
+        self.assertIn('Who weighs it less: Not measured among drivers in any survey found.', said)
+        self.assertNotIn('Mostly rejected by', said, 'a label that says "mostly" is wrong under a line that names a split or no one')
+
+    def test_a_need_says_what_its_kind_is_and_the_captions_name_the_comparison(self):
+        needs = self.page.split('id="needs"')[1].split('</section>')[0]
+        self.assertRegex(needs, r'<abbr title="[^"]*Maslow[^"]*">Kind of need</abbr>: ')
+        self.assertIn('more than the people it is compared with', text(needs))
+        self.assertNotIn('other people', text(needs))
+
+    def test_the_record_note_does_not_repeat_the_comparison_under_the_title(self):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'groups'))
+        import apply as A
+        short = 'Denver households with at least one vehicle'
+        self.assertEqual(A.more_than(short, 'Denver households with at least one vehicle (Census). Where no source splits them, each finding names its comparison.'),
+                         'Where no source splits them, each finding names its comparison.')
+        self.assertEqual(A.more_than('U.S. adults, and Republicans', 'Republicans and Republican-leaning independents, and U.S. adults where a source reports only the national figure.'),
+                         'Figures on this page compare the group with Republicans and Republican-leaning independents, and U.S. adults where a source reports only the national figure.')
+        self.assertEqual(A.more_than('U.S. adults under 65', 'U.S. adults under 65 where a source allows it.'), '',
+                         'a first sentence that only names the title line\'s group is left out')
+        self.assertEqual(A.more_than(short, short), '')
+        self.assertEqual(A.source_of({'publisher': 'Pew', 'source_title': 'A survey', 'year': 'not stated'}), 'Pew, A survey (undated)')
 
     def test_the_conflicts_table_marks_a_need_that_follows_a_scenario_or_is_shared(self):
         at = text(self.page.split('id="conflicts"')[1].split('</section>')[0])
@@ -458,11 +477,10 @@ class TheFiler(unittest.TestCase):
         self.assertEqual(g['size'], 'About 9,000 commuters in 2023')
         self.assertEqual(g['size_url'], 'https://data.census.gov/a')
 
-    def test_the_line_under_the_title_names_the_comparison_group_and_the_record_says_how(self):
+    def test_the_line_under_the_title_names_the_comparison_group_and_the_record_does_not_say_it_again(self):
         g, = self.groups
         self.assertEqual(g['compare'], 'Denver adults who do not ride')
-        self.assertIn('One small city poll.', g['record'])
-        self.assertIn('Denver adults', g['record'])
+        self.assertEqual(g['record'], 'One small city poll.', 'the researcher\'s comparison only named the title line\'s group')
 
     def test_a_need_whose_tie_two_readers_found_unfit_is_filed_with_the_fault_and_a_reason(self):
         shop = next(e for e in self.rows('group_need') if self.by[e['claim']]['text'] == 'Denver bike commuters need bike shops close to home.')
@@ -675,6 +693,54 @@ class TheFiler(unittest.TestCase):
                 self.assertEqual(list(ask), ['reading_question'])
             self.assertEqual(sorted(IT.parse_extra(b['extra'])['reading_question'] for _, b in changed),
                              ['Do protected lanes make streets safer?', 'Which worry about city streets comes first?'])
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+    def refile(self, d, found=None, edits=None):
+        import subprocess
+        here = os.path.dirname(os.path.abspath(__file__))
+        fd = os.path.join(self.dir, 'found')
+        if found is not None:
+            fd = os.path.join(d, 'found'); os.makedirs(fd); json.dump(found, open(os.path.join(fd, 'riders.json'), 'w'))
+        ed = os.path.join(d, 'edits'); os.makedirs(ed, exist_ok=True)
+        if edits is not None: json.dump({'edits': edits}, open(os.path.join(ed, 'riders.json'), 'w'))
+        out = subprocess.run([sys.executable, os.path.join(here, 'groups', 'apply.py'), '--today', '2026-12-19', '--content', os.path.join(d, 'content'),
+                              '--found', fd, '--waves', os.path.join(self.dir, 'waves'), '--edits', ed,
+                              '--audit', os.path.join(self.dir, 'audit.json')], capture_output=True, text=True)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        return out.stdout
+
+    def test_a_group_filed_when_its_record_repeated_the_comparison_is_restated_and_an_edited_note_is_not(self):
+        import csv
+        for note, want in (('One small city poll. Compared with Denver adults', 'One small city poll.'),
+                           ('One small city poll, read by hand. Compared with Denver adults', 'One small city poll, read by hand. Compared with Denver adults')):
+            d = tempfile.mkdtemp()
+            try:
+                content = os.path.join(d, 'content'); shutil.copytree(self.content, content)
+                path = os.path.join(content, 'groups.csv')
+                with open(path, newline='') as fh: rows = list(csv.DictReader(fh)); cols = list(rows[0])
+                rows[0]['record'] = note
+                with open(path, 'w', newline='') as fh: w = csv.DictWriter(fh, cols); w.writeheader(); w.writerows(rows)
+                out = self.refile(d)
+                self.assertEqual(want != note, 'no longer repeats the comparison' in out, out)
+                g, = IT.read_groups(content)
+                self.assertEqual(g['record'], want)
+                self.assertEqual(IT.read_csv(content), (self.pages, self.edges), 'only the note moves')
+            finally:
+                shutil.rmtree(d, ignore_errors=True)
+
+    def test_a_question_an_editor_dropped_is_not_put_back_on_a_group_already_filed(self):
+        d = tempfile.mkdtemp()
+        try:
+            content = os.path.join(d, 'content'); shutil.copytree(self.content, content)
+            found = json.loads(json.dumps(FOUND))
+            found['research']['needs'][0]['evidence'][0]['question'] = 'Crashes'
+            drop = [{'path': 'research.needs[0].evidence[0].question', 'action': 'drop', 'from': 'Crashes', 'to': '', 'why': 'a topic, not a question'}]
+            self.assertIn('1 typed figures given the question they answer', self.refile(d, found))
+            shutil.rmtree(content); shutil.copytree(self.content, content); shutil.rmtree(os.path.join(d, 'found'))
+            out = self.refile(d, found, drop)
+            self.assertNotIn('given the question', out)
+            self.assertEqual(IT.read_csv(content)[1], self.edges)
         finally:
             shutil.rmtree(d, ignore_errors=True)
 

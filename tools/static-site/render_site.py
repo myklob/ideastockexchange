@@ -5383,6 +5383,8 @@ def render_interests(c, title):
 # people, argued on its own page with the findings that show it filed beneath it. Interest score is Validity x Drives,
 # as on a belief page.
 RUNGS = ['physiological', 'safety', 'belonging', 'esteem', 'self-actualization', 'below-floor']
+RUNG_TIP = ('The need&rsquo;s rung on Maslow&rsquo;s ladder, from physical survival up through safety, belonging and esteem '
+            'to self-actualization; where two needs tie, the lower rung comes first')
 RUNG_NAME = {'physiological': 'Physical survival', 'safety': 'Safety', 'belonging': 'Belonging', 'esteem': 'Esteem',
              'self-actualization': 'Self-actualization', 'below-floor': 'Asks others to lose'}
 GROUP_PARTS = [('who', 'Who They Are'), ('needs', 'What This Group Needs'), ('likely', 'Likely Needs, If Things Change'),
@@ -5391,8 +5393,8 @@ GROUP_PARTS = [('who', 'Who They Are'), ('needs', 'What This Group Needs'), ('li
                ('record', 'What They Did'), ('splits', 'Divisions Inside the Group'), ('gaps', 'Looked For and Not Found')]
 GROUP_PART = dict(GROUP_PARTS)
 NEED_MARK = {'likely': ' (if things change)', 'common': ' (common ground)'}
-DRIVES_GROUP_TIP = ('How sure the site is that this need moves this group more than it moves other people: the truth '
-                    'score of the claim that says so, argued on its own page with the findings beneath it')
+DRIVES_GROUP_TIP = ('How sure the site is that this need moves this group more than it moves the people it is compared '
+                    'with: the truth score of the claim that says so, argued on its own page with the findings beneath it')
 DRIVES_SHARED_TIP = ('How sure the site is that this group holds this need about as much as the people it is compared with '
                      'do: the truth score of the claim that says so, argued on its own page')
 VALIDITY_TIP = 'Whether the need should be honored, argued on its own page. Who holds it, and how many, never counts'
@@ -5488,7 +5490,7 @@ def need_cell(H, c, n):
     if n['side'] == 'likely' and (e.get('text') or '').strip(): lines.append(f'Scenario: {esc(e["text"])}')
     isp = c.specs[n['pid']]
     if (isp.get('value') or '').strip(): lines.append(f'Value it serves: {esc(isp["value"])}')
-    if n['rung'] in RUNG_NAME: lines.append(f'Kind of need: {esc(RUNG_NAME[n["rung"]])}')
+    if n['rung'] in RUNG_NAME: lines.append(f'<abbr title="{RUNG_TIP}">Kind of need</abbr>: {esc(RUNG_NAME[n["rung"]])}')
     # typed by a person, so shown only with its source (Rule 6)
     if (x.get('prevalence') or '').strip() and (x.get('prevalence_source') or '').strip():
         lines.append(f'Share of the group (typed): {esc(x["prevalence"])}{asked(x, "prevalence_question")} ({esc(x["prevalence_source"])})')
@@ -5525,16 +5527,12 @@ def need_table(H, c, needs):
 def conflict_anchor(name): return 'c-' + (IT.slug(name, 6) or 'conflict')
 
 
-# a line that says nobody outside the group was measured names no one, so it is not headed as if it did
-NAMES_NO_ONE = re.compile(r'^(?:no|not|none)\b', re.I)
-
-
 def against_line(x, col, label):
-    """Who rejects a story or weighs an argument less, under the label that names them; a line that says nobody outside
-    the group was measured is headed Outside the group, since it names no one."""
+    """Who rejects a story or weighs an argument less. The label asks the question and does not answer it, because
+    the line under it may name a group that mostly rejects the story, one that is split on it, part of the group
+    itself, or say that nobody else was measured."""
     t = (x.get(col) or '').strip()
-    if not t: return ''
-    return f'<div class="src">{"Outside the group" if NAMES_NO_ONE.match(t) else label}: {esc(t)}</div>'
+    return f'<div class="src">{label}: {esc(t)}</div>' if t else ''
 
 
 def said_table(H, rows, head, extra=None):
@@ -5588,7 +5586,7 @@ def render_group(c, gkey, title):
     if facts: o.append('<dl class="who">' + ''.join(f'<dt>{lab}</dt><dd>{v}</dd>' for lab, v in facts) + '</dl>')
     o.append('</section>')
 
-    cap = 'Drives is how sure the site is that a need moves this group more than other people; Validity, whether the need should be honored.'
+    cap = 'Drives is how sure the site is that a need moves this group more than the people it is compared with; Validity, whether the need should be honored.'
     for part, ns, blurb in (('needs', now, cap),
                             ('likely', likely, 'What this group would need under a named scenario, read from what it needs now.'),
                             ('common', common, 'Needs this group holds about as often as the people each one compares it with: ground for a compromise. Here Drives is how sure the site is of that.')):
@@ -5610,10 +5608,10 @@ def render_group(c, gkey, title):
 
     if has['stories']:
         o.append(H.section(GROUP_PART['stories'], 'Accounts of what went wrong, or how the world works, that this group widely tells.', GUIDE.link('group-stories'), anchor='stories'))
-        o.append(said_table(H, by['group_story'], 'Story', lambda e, x: against_line(x, 'rejected_by', 'Mostly rejected by')) + '</section>')
+        o.append(said_table(H, by['group_story'], 'Story', lambda e, x: against_line(x, 'rejected_by', 'Who rejects it')) + '</section>')
     if has['premises']:
         o.append(H.section(GROUP_PART['premises'], 'Kinds of argument that carry weight with this group, each with who weighs it less where a source shows that.', GUIDE.link('group-premises'), anchor='premises'))
-        o.append(said_table(H, by['group_premise'], 'Argument', lambda e, x: against_line(x, 'weighed_less_by', 'Weighed less by')) + '</section>')
+        o.append(said_table(H, by['group_premise'], 'Argument', lambda e, x: against_line(x, 'weighed_less_by', 'Who weighs it less')) + '</section>')
     if has['conclusions']:
         o.append(H.section(GROUP_PART['conclusions'], 'Conclusions most of this group accepts or rejects where most of the comparison group does the opposite.', GUIDE.link('group-conclusions'), anchor='conclusions'))
         def reading(e, x):
