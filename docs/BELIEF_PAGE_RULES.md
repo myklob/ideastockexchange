@@ -274,7 +274,9 @@ anything, a row's position always traces to its score.
   of problems"). A column heading, a figure on a row's line, and the word in front of a pair
   of thumbs each use the established name of the score they show or vote on: Truth,
   Argument score, Linkage, Importance, Uniqueness, Total score, Equivalence, Validity,
-  Interest score, Media truth score. No qualifier is glued onto the name (not "Its truth",
+  Drives, Interest score, Media truth score. On a group's own page (`g/<key>.html`)
+  Drives is the truth score of the claim that ties a need to the group, so it keeps
+  its name there too. No qualifier is glued onto the name (not "Its truth",
   "Linkage here", "Linkage to that conclusion"), no second word stands for the same number
   on another page (not "Bears" or "Centrality" for a work's Linkage, "Weighs" for a Total
   score, "Same claim?" or "Equiv" for Equivalence, "Accuracy of what it backs" for the Media

@@ -5480,6 +5480,8 @@ def need_cell(H, c, n):
     if n['side'] == 'likely' and (x.get('why') or '').strip(): lines.append(f'Why it would follow (typed): {esc(x["why"])}')
     if n['side'] == 'likely' and (x.get('confirm') or '').strip(): lines.append(f'What would show it: {esc(x["confirm"])}')
     if n['tie']: lines.append(f'Tied to this group by: {H.a(n["tie"], strip_period(c.text(n["tie"])))}')
+    beliefs = sorted(stake_beliefs(c, n['pid']), key=lambda b: c.text(b).lower())
+    if beliefs: lines.append('Listed on: ' + '; '.join(H.a(b, strip_period(c.text(b))) for b in beliefs))
     o += [f'<div class="src">{l}</div>' for l in lines]
     tie_num = H.num(n['drives'], n['tie'], const_label='No page argues the tie yet, so it reads 0.5')
     o.append(figure_line(fact('Validity', H.num(n['validity'], n['pid']), tip=VALIDITY_TIP)

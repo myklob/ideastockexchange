@@ -225,6 +225,11 @@ class ThePages(unittest.TestCase):
         self.assertIn('<p class="kind">Group</p><h1>Denver cyclists</h1>', self.page)
         self.assertIn('Also called bike commuters; people who ride to work. Compared with Denver adults who do not ride.', text(self.page))
 
+    def test_a_need_names_the_beliefs_that_list_it(self):
+        row = self.page[self.page.index('href="../p/n1.html"'):]
+        row = row[:row.index('</tr>')]
+        self.assertIn('Listed on: <a href="../p/b.html">Denver should build protected bike lanes on every arterial street</a>', row)
+
     def test_the_interest_page_names_the_groups_that_hold_it(self):
         self.assertRegex(self.read('p/n1.html'), r'Held by</td><td class="t"><a href="../g/cyclists.html">Denver cyclists</a>')
 
@@ -463,6 +468,7 @@ class TheFiler(unittest.TestCase):
         c.prov = {}  # set by build(), which this does not run
         h = RS.render_group(c, 'riders', 'x')
         self.assertIn('Why it would follow (typed): Denver bike commuters already ride in winter.', text(h))
+        self.assertNotIn('Listed on:', text(h), 'a need no belief lists names a belief')
         common = h[h.index('id="common"'):]
         self.assertIn(RS.DRIVES_SHARED_TIP[:40], common, 'Drives in Common Ground says the need moves the group more than others')
 

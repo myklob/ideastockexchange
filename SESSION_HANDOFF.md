@@ -85,7 +85,7 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
    verdicts): file `found/*.json` into `groups.csv`, `pages.csv` and `edges.csv` (new rows appended at
    the end, because `factcheck/judged.json` names rows by position), every sentence held to `standalone.py`; then
    `python3 sync_content.py --to-workbook` and `--check` (never run it with no flag).
-6. [ ] Bring `templates/stakeholder-profile.html`, `templates/stakeholder-index.html`, `docs/BELIEF_PAGE_RULES.md`,
+6. [x] Bring `templates/stakeholder-profile.html`, `templates/stakeholder-index.html`, `docs/BELIEF_PAGE_RULES.md`,
    the wiki copies (`tools/wiki_templates.py --check`), the static-site README and `CLAUDE.md` into step.
 7. [ ] Checks: `python3 tools/static-site/run_tests.py`, `python3 tools/check_templates.py`, a full build with its
    link check, a look in a browser at 1280 and 390 pixels. Then merge `master` in, open a pull request, and merge it
