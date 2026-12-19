@@ -550,7 +550,8 @@ GROUP_PARTS = [
      'comparison of the group with itself. Three readers judge every tie for that, and where two of them find it does not '
      'bear on the need, the claim is shown as the tie offered, with a reader&rsquo;s reason, and Drives and the Interest '
      'score read <em>not shown</em>, so the need is listed last. A share of the group and a measured gap are typed '
-     'from a source and shown only with it.'),
+     'from a source and shown only with it, with the question the source asked in quotation marks, or, where only a '
+     'name for what it measured was recorded, that name as the measure.'),
     ('group-likely', 'Likely Needs, If Things Change',
      'Needs the group does not press today but would under a named scenario, each with the scenario, the reasoning from '
      'what it needs now (typed by the researcher and marked so), and the observation that would show it. Scored the same '
@@ -561,7 +562,8 @@ GROUP_PARTS = [
      'comparison group hold the need about equally.'),
     ('group-conflicts', 'Where Each Need Is at Stake',
      'Each need names the one conflict it is most at stake in. The Conflicts list gathers every group&rsquo;s needs in each '
-     'conflict, so the needs that clash and the ones two sides share can be read beside each other.'),
+     'conflict, so the needs that clash and the ones two sides share can be read beside each other. A need is marked where '
+     'it follows a scenario, where it is common ground, and where its tie does not show it.'),
     ('group-stories', 'Stories They Tell',
      'Accounts of what went wrong or how the world works that the group widely tells, attributed to it, with what shows that '
      'it holds them and who mostly does not. A story is not endorsed by being listed.'),

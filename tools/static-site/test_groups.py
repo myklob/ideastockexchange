@@ -242,6 +242,17 @@ class ThePages(unittest.TestCase):
         self.assertIn('Denver cyclists need lanes kept clear of snow (if things change)', at)
         self.assertIn('Denver cyclists need a city budget that holds (common ground)', at)
         self.assertRegex(at, r'Denver cyclists need streets where a driver cannot hit them ?;', 'a current need carries no mark')
+        both = text(self.read('conflicts.html'))
+        self.assertIn('Denver cyclists need lanes kept clear of snow. (if things change)', both, 'the list of conflicts marks it too')
+        self.assertEqual(self.RS.need_mark({'side': 'current', 'shared': False, 'unfit': 'backwards'}), ' (its tie does not show it)')
+        self.assertEqual(self.RS.need_mark({'side': 'likely', 'shared': False, 'unfit': 'elsewhere'}), ' (if things change; its tie does not show it)')
+
+    def test_a_name_for_what_was_measured_is_not_shown_as_the_sources_words(self):
+        asked = self.RS.asked
+        self.assertEqual(asked({'q': 'Which worry comes first?'}, 'q'), ', on “Which worry comes first?”')
+        self.assertEqual(asked({'q': 'Free trade agreements are a good thing.'}, 'q'), ', on “Free trade agreements are a good thing”')
+        self.assertEqual(asked({'q': 'Respondent age'}, 'q'), '; measure: Respondent age')
+        self.assertEqual(asked({}, 'q'), '')
 
     def test_the_duplicate_list_leaves_out_two_cells_of_one_group_that_nothing_weighs_together(self):
         import similarity as SIM

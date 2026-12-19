@@ -5392,7 +5392,13 @@ GROUP_PARTS = [('who', 'Who They Are'), ('needs', 'What This Group Needs'), ('li
                ('premises', 'Arguments That Carry Weight With Them'), ('conclusions', 'Conclusions Others Do Not Share'),
                ('record', 'What They Did'), ('splits', 'Divisions Inside the Group'), ('gaps', 'Looked For and Not Found')]
 GROUP_PART = dict(GROUP_PARTS)
-NEED_MARK = {'likely': ' (if things change)', 'common': ' (common ground)'}
+def need_mark(n):
+    """What a need's name carries where it is listed away from its own section: that it follows a scenario or is common
+    ground, and that the tie offered for it does not show it, so it is never read as an established need."""
+    m = ['if things change' if n['side'] == 'likely' else 'common ground' if n['shared'] else '',
+         'its tie does not show it' if n.get('unfit') else '']
+    m = [x for x in m if x]
+    return f' ({"; ".join(m)})' if m else ''
 DRIVES_GROUP_TIP = ('How sure the site is that this need moves this group more than it moves the people it is compared '
                     'with: the truth score of the claim that says so, argued on its own page with the findings beneath it')
 DRIVES_SHARED_TIP = ('How sure the site is that this group holds this need about as much as the people it is compared with '
@@ -5473,9 +5479,13 @@ def source_line(e, x):
 
 
 def asked(x, col):
-    """What a typed figure answers, in the source's own words, so a bare share says what it is a share of."""
+    """What a typed figure answers, so a bare share says what it is a share of. A question or statement the source put
+    to people is shown in quotation marks; a name for what was measured ("Respondent age", "Favor or oppose a border
+    wall") is not the source's words, so it is shown as a measure, without them."""
     q = (x.get(col) or '').strip()
-    return f', on “{esc(strip_period(q))}”' if q else ''
+    if not q: return ''
+    if re.search(r'[?.]["”’]?$', q): return f', on “{esc(strip_period(q))}”'
+    return f'; measure: {esc(q)}'
 
 
 def figures(t): return [f.rstrip('.,') for f in re.findall(r'\d[\d,.]*', t or '')]
@@ -5602,7 +5612,7 @@ def render_group(c, gkey, title):
         o.append('<table class="plain whole"><thead><tr><th>Conflict</th><th>Needs of this group</th></tr></thead><tbody>')
         for k in sorted(at, key=lambda k: (-len(at[k]), k.lower())):
             o.append(f'<tr><td class="t"><a href="../{conflict_href(c, k)}">{esc(k)}</a></td><td class="u">'
-                     + '; '.join(H.a(n['pid'], strip_period(c.text(n['pid']))) + NEED_MARK.get('likely' if n['side'] == 'likely' else 'common' if n['shared'] else '', '')
+                     + '; '.join(H.a(n['pid'], strip_period(c.text(n['pid']))) + need_mark(n)
                                  for n in sorted(at[k], key=need_order)) + '</td></tr>')
         o.append('</tbody></table></section>')
 
@@ -5741,7 +5751,7 @@ def render_conflicts(c, title):
             for g, n in gns:
                 d = NOT_SHOWN if n['drives'] is None else H.num(n['drives'], n['tie'], const_label='No page argues the tie yet, so it reads 0.5')
                 total = NOT_SHOWN if n['score'] is None else f'<b class="sc">{f2(n["score"])}</b>'
-                o.append(f'<tr><td class="u"><a href="g/{group_href(g)}">{esc(group_name(c, g))}</a></td><td class="t">{H.a(n["pid"])}'
+                o.append(f'<tr><td class="u"><a href="g/{group_href(g)}">{esc(group_name(c, g))}</a></td><td class="t">{H.a(n["pid"])}{need_mark(n)}'
                          + figure_line(fact('Validity', H.num(n['validity'], n['pid']), tip=VALIDITY_TIP) + fact('Drives', d, tip=DRIVES_GROUP_TIP),
                                        fact('Interest score', total, tip=GROUP_TOTAL_TIP)) + '</td></tr>')
             o.append('</tbody></table></section>')

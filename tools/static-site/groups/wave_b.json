@@ -13,7 +13,7 @@
     "pro-life activists"
    ],
    "stem": "pro-life",
-   "compare": "U.S. adults, and people who oppose legal abortion but are not active"
+   "compare": "U.S. adults, with people who oppose legal abortion standing in for the activists"
   },
   {
    "key": "white-evangelical-protestants",
@@ -66,7 +66,7 @@
     "older adults"
    ],
    "stem": "over-65",
-   "compare": "U.S. adults under 65"
+   "compare": "U.S. adults under 65, or the younger age group each source uses"
   },
   {
    "key": "parents-of-children-under-18",
@@ -106,7 +106,7 @@
     "people in rural areas"
    ],
    "stem": "rural",
-   "compare": "U.S. adults in cities and suburbs"
+   "compare": "U.S. adults in cities, and in suburbs where a source splits them"
   },
   {
    "key": "democrats",
@@ -117,7 +117,7 @@
    "leads": "Pew Research Center annual 'public's policy priorities' report (2024, 2025, 2026 if out), Pew 'Changing Partisan Coalitions in a Politically Divided Nation' (2024), Pew validated voters 2024, Gallup party identification and most-important-problem trends, AP VoteCast 2024, the 2024 Democratic Party platform, Chicago Council on Global Affairs surveys, KFF",
    "also": [],
    "stem": "democrats",
-   "compare": "U.S. adults, and Republicans"
+   "compare": "Republicans, and U.S. adults where a source gives only totals"
   },
   {
    "key": "republicans",
@@ -128,7 +128,7 @@
    "leads": "Pew Research Center annual 'public's policy priorities' report (2024, 2025, 2026 if out), Pew 'Changing Partisan Coalitions in a Politically Divided Nation' (2024), Pew validated voters 2024, Gallup party identification and most-important-problem trends, AP VoteCast 2024, the 2024 Republican Party platform, Chicago Council on Global Affairs surveys, KFF, Echelon Insights and other published Republican-electorate typologies",
    "also": [],
    "stem": "republicans",
-   "compare": "U.S. adults, and Democrats"
+   "compare": "Democrats, and U.S. adults where a source gives only totals"
   }
  ]
 }
