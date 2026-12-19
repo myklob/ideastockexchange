@@ -73,6 +73,11 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
    to `research.js` with its `research` object in the args and the script skips straight to the second reader.
    Then wave B. Agents use `agentType: 'fact-checker'`; WebSearch is capped at about 200 calls a turn across all
    agents, so run one wave per turn.
+   Filed so far (2026-12-19, `groups/apply.py`): billionaires, technology founders and investors, Forward Party
+   members. Run `wf_b33c4a3e-d28` (11:15 UTC) is researching MAGA Republicans, Latter-day Saints, Catholics and
+   abortion-rights activists. Still owed a researcher: Reform Jews, Muslim Americans, Denver residents without cars,
+   adults under 30, women without children, and all of wave B. A group already in `groups.csv` is skipped by
+   `apply.py`, so file each new group with `--only key` and never refile a filed one without reverting it first.
 3. [x] Tables: `GROUP_SECTIONS`, `GROUP_COLS`, `group_rows()`, `read_groups()`, the skip in `tables_to_specs`, the
    workbook sheet (`write_entry`, including `wb._sheets`), `write_csv`, `sync_content.py` in all three modes,
    `intake.Tables.keys`, `publish.py` (needed nothing: the gated build stages no `groups.csv`, so its site has no
@@ -88,7 +93,8 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
 6. [x] Bring `templates/stakeholder-profile.html`, `templates/stakeholder-index.html`, `docs/BELIEF_PAGE_RULES.md`,
    the wiki copies (`tools/wiki_templates.py --check`), the static-site README and `CLAUDE.md` into step.
 7. [ ] Checks: `python3 tools/static-site/run_tests.py`, `python3 tools/check_templates.py`, a full build with its
-   link check, a look in a browser at 1280 and 390 pixels. Then merge `master` in, open a pull request, and merge it
+   link check (0 broken), a look in a browser at 1280 and 390 pixels (done 2026-12-19: no overflow, no script errors,
+   axe clean on a group page, `groups.html`, `conflicts.html`, a need page, a tie page and `interests.html`). Then merge `master` in, open a pull request, and merge it
    once its checks pass.
 8. [ ] Tell the owner in plain words what was built and decided, and answer the Forward Party questions directly
    from `found/forward-party-members.json` (needs, what sets members apart, stories, arguments, conclusions others
