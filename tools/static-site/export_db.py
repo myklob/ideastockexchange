@@ -148,6 +148,38 @@ CREATE TABLE IF NOT EXISTS topic_row (
   attrs        TEXT                    -- JSON: the named extras (branch, argument, advertised, critics, validity, ...)
 );
 
+-- A group of people with a stake scores nothing either: it is who a need belongs to. A group's cells (the needs it
+-- is tied to, its record, the stories and conclusions it accepts, its divisions) are rows in stake_group_row, keyed
+-- by the group's text key. What carries a number is what a row points at: claim_id is the need (an interest page)
+-- and drives_id the claim page that argues the need moves this group more than it moves other people.
+CREATE TABLE IF NOT EXISTS stake_group (
+  key          VARCHAR(64) PRIMARY KEY,
+  name         TEXT NOT NULL,
+  also         TEXT,                   -- other names people use
+  definition   TEXT,
+  compare      TEXT,                   -- who the group is compared with
+  size         TEXT,
+  size_source  TEXT,
+  size_url     TEXT,
+  organised    TEXT,
+  speaks_for   TEXT,
+  record       TEXT,                   -- how well the available record speaks for the whole group
+  heading      TEXT
+);
+
+CREATE TABLE IF NOT EXISTS stake_group_row (
+  id           INTEGER PRIMARY KEY,
+  group_key    VARCHAR(64) NOT NULL REFERENCES stake_group(key),
+  section      VARCHAR(24) NOT NULL,   -- group_need, group_story, group_premise, group_conclusion, group_record, group_split, group_gap
+  side         VARCHAR(8),             -- current or likely (a need); accepts or rejects (a conclusion)
+  category     TEXT,                   -- a need: the conflict it is most at stake in
+  claim_id     INTEGER REFERENCES page(id),   -- the need, or the belief a conclusion is about
+  drives_id    INTEGER REFERENCES page(id),   -- a need: the page that argues the tie to this group
+  text         TEXT,
+  source       TEXT,
+  attrs        TEXT                    -- JSON: the named extras (rung, prevalence, finding, fits, cuts, url, checked, ...)
+);
+
 -- What people said, kept apart from what the analysis says. One row per (page key, on_page, GitHub login), the
 -- latest vote by that login on that question; the issue is where it was cast. Nothing reads this into a score.
 CREATE TABLE IF NOT EXISTS vote (
@@ -305,6 +337,8 @@ def build_sqlite(path, data_sql, schema=None):
 
 TOPIC_COLS = ['key', 'name', 'parent', 'definition', 'scope', 'axis']
 TOPIC_ROW_COLS = ['id', 'topic', 'section', 'category', 'side', 'claim_id', 'text', 'source', 'attrs']
+GROUP_COLS = ['key', 'name', 'also', 'definition', 'compare', 'size', 'size_source', 'size_url', 'organised', 'speaks_for', 'record', 'heading']
+GROUP_ROW_COLS = ['id', 'group_key', 'section', 'side', 'category', 'claim_id', 'drives_id', 'text', 'source', 'attrs']
 VOTE_COLS = ['key', 'on_page', 'login', 'vote', 'issue', 'date']
 PROPOSAL_COLS = ['key', 'login', 'date', 'issue']
 
@@ -323,16 +357,32 @@ def topic_tables(topics, topic_rows, tabs):
                          'source': e.get('source') or None, 'attrs': parse_extra(e.get('extra')) if e.get('extra') else None})
     return ts, rows
 
-def export(specs, consts, outdir, stem='ise_zoning', const_meanings=None, beliefs=None, topics=None, topic_rows=None, tabs=None, votes=None, proposals=None):
+def group_tables(groups, group_rows, tabs):
+    """The groups table and a group's rows in the export's shape, as topic_tables does for topics."""
+    from ise_tables import parse_extra
+    gs = [{c: ((groups[k].get(c) or None) if c != 'key' else k) for c in GROUP_COLS} for k in sorted(groups or {})]
+    rows, i = [], 0
+    for k in sorted(group_rows or {}):
+        for e in group_rows[k]:
+            i += 1
+            cid, did = ((tabs or {}).get(e.get(c)) if e.get(c) else None for c in ('claim', 'drives'))
+            rows.append({'id': i, 'group_key': k, 'section': e.get('section'), 'side': e.get('side') or None,
+                         'category': (str(e['category']) if e.get('category') not in (None, '') else None),
+                         'claim_id': cid, 'drives_id': did, 'text': e.get('text') or None, 'source': e.get('source') or None,
+                         'attrs': parse_extra(e.get('extra')) if e.get('extra') else None})
+    return gs, rows
+
+def export(specs, consts, outdir, stem='ise_zoning', const_meanings=None, beliefs=None, topics=None, topic_rows=None, tabs=None, votes=None, proposals=None, groups=None, group_rows=None):
     pages, edges = normalize(specs, beliefs)
     ts, trows = topic_tables(topics, topic_rows, tabs)
+    gs, grows = group_tables(groups, group_rows, tabs)
     vs = [{'key': v['key'], 'on_page': v.get('on') or '', 'login': v['login'], 'vote': v['vote'],
            'issue': (int(v['issue']) if str(v.get('issue') or '').isdigit() else None), 'date': v.get('date') or None} for v in (votes or [])]
     ps = [{'key': r['key'], 'login': r['login'], 'date': r.get('date') or None,
            'issue': (int(r['issue']) if str(r.get('issue') or '').isdigit() else None)} for r in sorted(proposals or [], key=lambda r: r['key'])]
     constants = [{'name': k, 'value': v, 'meaning': (const_meanings or {}).get(k, '')} for k, v in consts.items()]
     os.makedirs(outdir, exist_ok=True)
-    data = {'constants': constants, 'pages': pages, 'edges': edges, 'topics': ts, 'topic_rows': trows, 'votes': vs, 'proposals': ps}
+    data = {'constants': constants, 'pages': pages, 'edges': edges, 'topics': ts, 'topic_rows': trows, 'stake_groups': gs, 'stake_group_rows': grows, 'votes': vs, 'proposals': ps}
     _write(os.path.join(outdir, stem + '.json'), json.dumps(data, indent=1, ensure_ascii=False))
     # XML
     def el(tag, d, cols):
@@ -341,7 +391,8 @@ def export(specs, consts, outdir, stem='ise_zoning', const_meanings=None, belief
         return f'  <{tag}{attrs}>{inner}</{tag}>' if inner else f'  <{tag}{attrs}/>'
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<ise>', ' <constants>'] + [el('constant', c, ['name', 'value', 'meaning']) for c in constants] + [' </constants>', ' <pages>'] \
         + [el('page', p, PAGE_COLS) for p in pages] + [' </pages>', ' <edges>'] + [el('edge', e, EDGE_COLS) for e in edges] + [' </edges>', ' <topics>'] \
-        + [el('topic', t, TOPIC_COLS) for t in ts] + [' </topics>', ' <topic_rows>'] + [el('topic_row', r, TOPIC_ROW_COLS) for r in trows] + [' </topic_rows>', ' <votes>'] \
+        + [el('topic', t, TOPIC_COLS) for t in ts] + [' </topics>', ' <topic_rows>'] + [el('topic_row', r, TOPIC_ROW_COLS) for r in trows] + [' </topic_rows>', ' <stake_groups>'] \
+        + [el('stake_group', g, GROUP_COLS) for g in gs] + [' </stake_groups>', ' <stake_group_rows>'] + [el('stake_group_row', r, GROUP_ROW_COLS) for r in grows] + [' </stake_group_rows>', ' <votes>'] \
         + [el('vote', v, VOTE_COLS) for v in vs] + [' </votes>', ' <proposals>'] + [el('proposal', r, PROPOSAL_COLS) for r in ps] + [' </proposals>', '</ise>']
     _write(os.path.join(outdir, stem + '.xml'), '\n'.join(xml))
     # SQL
@@ -362,6 +413,12 @@ def export(specs, consts, outdir, stem='ise_zoning', const_meanings=None, belief
     for r in trows:
         cols = [c for c in TOPIC_ROW_COLS if r.get(c) is not None]
         lines.append(f"INSERT INTO topic_row ({', '.join(cols)}) VALUES ({', '.join(sqlval(json.dumps(r[c], ensure_ascii=False) if c == 'attrs' else r[c]) for c in cols)});")
+    for g in gs:
+        cols = [c for c in GROUP_COLS if g.get(c) is not None]
+        lines.append(f"INSERT INTO stake_group ({', '.join(cols)}) VALUES ({', '.join(sqlval(g[c]) for c in cols)});")
+    for r in grows:
+        cols = [c for c in GROUP_ROW_COLS if r.get(c) is not None]
+        lines.append(f"INSERT INTO stake_group_row ({', '.join(cols)}) VALUES ({', '.join(sqlval(json.dumps(r[c], ensure_ascii=False) if c == 'attrs' else r[c]) for c in cols)});")
     for v in vs:
         cols = [c for c in VOTE_COLS if v.get(c) is not None]
         lines.append(f"INSERT INTO vote ({', '.join(cols)}) VALUES ({', '.join(sqlval(v[c]) for c in cols)});")

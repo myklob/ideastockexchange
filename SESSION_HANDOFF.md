@@ -59,16 +59,20 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
 1. [x] Research tool in `tools/static-site/groups/`: `research.js` (the Workflow script: one researcher per group,
    then a second reader on every source), `wave_a.json` and `wave_b.json` (its args), `collect.py` (rebuilds
    `found/<key>.json` from run journals; prints which groups are still owed a researcher or a second reader).
-2. [ ] Research: wave A (12 groups) was running in the first session; run `python3 groups/collect.py <journal dir>`
+2. [ ] Research: wave A (12 groups) is running in two Workflow runs whose journals are under
+   `~/.claude/projects/-home-user-ideastockexchange/424c30b3-681a-5aa5-afb5-9df4d396a1ab/subagents/workflows/`
+   (`wf_bf6fd00b-a29`: Forward Party, MAGA, Latter-day Saints, Catholics, abortion-rights activists, adults under 30;
+   `wf_f5a915a2-acd`: billionaires, tech founders, Reform Jews, Muslim Americans, Denver residents without cars, women
+   without children). Those journals live only in the first session's container; run `python3 groups/collect.py <journal dir>`
    and commit `found/` whenever a group finishes. A group with `"verdicts": null` is owed a second reader: pass it
    to `research.js` with its `research` object in the args and the script skips straight to the second reader.
    Then wave B. Agents use `agentType: 'fact-checker'`; WebSearch is capped at about 200 calls a turn across all
    agents, so run one wave per turn.
-3. [ ] Tables: `GROUP_SECTIONS`, `GROUP_COLS`, `group_rows()`, `read_groups()`, the skip in `tables_to_specs`, the
+3. [x] Tables: `GROUP_SECTIONS`, `GROUP_COLS`, `group_rows()`, `read_groups()`, the skip in `tables_to_specs`, the
    workbook sheet (`write_entry`, including `wb._sheets`), `write_csv`, `sync_content.py` in all three modes,
-   `intake.Tables.keys`, `publish.py` (`split`, `staged`), `export_db.py` (`group` and `group_row` tables in JSON,
-   XML, SQL), `test_content.py` header pin, `test_outline_names.py` (two tests that walk every stored row).
-4. [ ] Pages: `render_group` (one file per group in `g/`), `render_groups` (`groups.html`, cut a hundred to a
+   `intake.Tables.keys`, `publish.py` (needed nothing: the gated build stages no `groups.csv`, so its site has no
+   group pages), `export_db.py` (`stake_group` and `stake_group_row`, in JSON, XML, SQL and SQLite), `test_content.py` header pin, `test_outline_names.py` (two tests that walk every stored row).
+4. [x] Pages (`test_groups.py` holds them; the method page's list of tables is still to do, in step 6): `render_group` (one file per group in `g/`), `render_groups` (`groups.html`, cut a hundred to a
    file with `one_list`), the conflicts view, links from `interests.html`, the interest page and the site map; the
    build's link check and `TestNoPageGrowsWithTheSite` must learn the `g/` folder. Guide parts in `reading.py`,
    an entry in `lists.html`, the method page's list of tables.

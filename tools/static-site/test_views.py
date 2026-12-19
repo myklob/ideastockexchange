@@ -505,7 +505,7 @@ class TestAPageShowsFirstAndExplainsAtItsFoot(Site):
     table is in the way of the table, and one held narrower than the page leaves the right side of the screen blank."""
 
     LISTS = ('all', 'costs', 'invest', 'bets', 'resolve', 'motives', 'gain', 'factors', 'best', 'contested', 'relied', 'short',
-             'hardest', 'next', 'predictions', 'compare', 'interests', 'media', 'topics', 'contributors')
+             'hardest', 'next', 'predictions', 'compare', 'interests', 'media', 'topics', 'contributors', 'groups', 'conflicts')
     REFERENCE = ('lists', 'vocab', 'types')
 
     def top(self, h):

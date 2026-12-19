@@ -78,6 +78,22 @@ PAGE_COLS = ['key', 'tab', 'kind', 'text', 'standalone', 'topic', 'parent', 'x',
              'measured_by', 'where_found', 'etype', 'erq', 'erp', 'if_true', 'if_false', 'latest', 'bridge',
              'bottom_line', 'hook', 'question', 'ask', 'positivity', 'strength', 'form']
 TOPIC_COLS = ['key', 'name', 'parent', 'definition', 'scope', 'axis', 'dewey']
+# The fourth table: one row per group of people with a stake. A group is not a claim, so it is not a page: it
+# gets no truth score and no place on the Scores list. Its cells are rows of `edges` whose page is the group's key
+# and whose section is one of these, exactly as a topic's are, and the scorer never sees them (tables_to_specs skips
+# them). What is scored is what a row points at: the need is an interest page, and the claim that the need moves
+# this group more than it moves other people is a claim page argued like any other.
+GROUP_SECTIONS = {
+ 'group_need':       'A need the group is tied to. claim = the need (an interest page). drives = the claim page that argues the tie. side = current or likely. category = the conflict it is most at stake in. text = for a likely need, the scenario it depends on. extra: rung, prevalence, prevalence_source, compare, confirm, shared.',
+ 'group_story':      'An account of what went wrong or how the world works that the group widely tells. text = the story. source. extra: finding (what shows the group holds it), rejected_by.',
+ 'group_premise':    'A kind of argument that carries more weight with the group than with others. text. source. extra: finding, weighed_less_by.',
+ 'group_conclusion': 'A conclusion most of the group accepts and most of the comparison group does not (side = accepts), or the reverse (side = rejects). text; claim = the belief page when the site has one. source. extra: finding, reading, compare.',
+ 'group_record':     'Something the group did. text = what it did. source. extra: fits (keys of the needs that predict it), cuts (keys of the needs that predict the opposite).',
+ 'group_split':      'A division inside the group. text. source. extra: finding.',
+ 'group_gap':        'Something that was looked for and could not be sourced. text.',
+}
+GROUP_COLS = ['key', 'name', 'also', 'definition', 'compare', 'size', 'size_source', 'size_url', 'organised', 'speaks_for', 'record', 'heading']
+GROUP_SIDES = ['current', 'likely', 'accepts', 'rejects']
 EDGE_COLS = ['page', 'section', 'side', 'claim', 'text', 'source', 'link', 'imp', 'uniq', 'drives', 'equiv',
              'who', 'bearing', 'pattern', 'category', 'magnitude', 'mag_low', 'mag_high', 'deadline', 'extra']
 # spec field <-> pages column, for the fields that live on a page rather than on a row
@@ -211,12 +227,21 @@ def topic_rows(edges, topic_keys):
     return out
 
 
+def group_rows(edges, group_keys):
+    """The rows that belong to group pages, keyed by group, in sheet order."""
+    out = {k: [] for k in group_keys}
+    for e in edges:
+        if e.get('page') in out and e.get('section') in GROUP_SECTIONS: out[e['page']].append(e)
+    return out
+
+
 def tables_to_specs(pages, edges):
     """Rebuild the spec dicts the workbook builder consumes. Tab numbers come from the `tab` column when it is
     filled and are assigned in row order otherwise, so an author only ever types keys.
 
     A row in a topic section whose page is not a page is a topic row (see TOPIC_SECTIONS) and is left for
-    topic_rows(); any other row naming an unknown page is still an error, because that is a typo."""
+    topic_rows(); a row in a group section is a group row (GROUP_SECTIONS), left for group_rows(). Any other row
+    naming an unknown page is still an error, because that is a typo."""
     used = {int(p['tab']) for p in pages if str(p.get('tab') or '').strip().isdigit()}
     nxt = _free_ids(used)
     tabs = {}
@@ -250,7 +275,7 @@ def tables_to_specs(pages, edges):
         if sp.get('supports'): sp['used_in'] = [{'tab': sp['supports'], 'side': 'Agree'}]
         specs[pid] = sp
     for e in edges:
-        if e['page'] not in tabs and e.get('section') in TOPIC_SECTIONS: continue
+        if e['page'] not in tabs and (e.get('section') in TOPIC_SECTIONS or e.get('section') in GROUP_SECTIONS): continue
         pid = tabs[e['page']]; sp = specs[pid]; kind = sp.get('kind') or ('belief' if pid in beliefs else 'claim')
         section, side = e['section'], (e.get('side') or None)
         if section == 'dispute':
@@ -314,7 +339,15 @@ HELP = {
  'definition': 'topic: one sentence naming what the topic covers, written so a reader can tell whether a given belief belongs here.',
  'scope': 'topic: what sits inside this page and what belongs to a neighbouring topic with its own page.',
  'axis': 'topic: what a positive position means on this topic and what a negative one means, so a reader can place a belief on Continuum 1 without guessing. Blank means the site says only Oppose and Support.',
- 'page': 'The page this row sits on (its key).',
+ 'also': 'group: the other names people use for the group, separated by semicolons.',
+ 'compare': 'group: who the group is compared with when a need is called distinctive ("U.S. adults").',
+ 'size': 'group: how many people, in words, with the year.', 'size_source': 'group: who counted, and when.',
+ 'size_url': 'group: where that count can be read.',
+ 'organised': 'group: how the group is organised, and which bodies act in its name.',
+ 'speaks_for': 'group: who speaks for the group on the record.',
+ 'record': 'group: how well the available record speaks for the whole group. Say plainly when the only evidence is an organisation\'s platform or a small or old survey.',
+ 'heading': 'group: the heading the Interests list files this group\'s interests under, when it differs from the name.',
+ 'page': 'The page this row sits on (its key). A topic\'s cells name the topic\'s key and a group\'s cells the group\'s.',
  'section': 'Which table on that page: argument, evidence, prediction, cba, component, interest, media, law, and so on.',
  'side': 'agree or disagree (extreme or moderate for similar beliefs; x or y for related linkages).',
  'claim': 'The page that argues this row. Its text is what the row displays.',
@@ -335,12 +368,12 @@ HELP = {
           'can be read), checked (the day that was checked), added_by (who added the row) and added (the day it was added).',
 }
 LISTS = {'etype': sorted(__import__('evidence').ESIW), 'kind': ['belief', 'claim', 'linkage', 'importance', 'interest', 'uniqueness', 'equivalence', 'driver', 'media'],
-         'section': sorted(set(SECTIONS) | set(SPLIT) | set(TOPIC_SECTIONS)), 'side': ['agree', 'disagree', 'extreme', 'moderate', 'x', 'y'],
+         'section': sorted(set(SECTIONS) | set(SPLIT) | set(TOPIC_SECTIONS) | set(GROUP_SECTIONS)), 'side': ['agree', 'disagree', 'extreme', 'moderate', 'x', 'y'] + GROUP_SIDES,
          'type': ['Argument', 'Evidence', 'Prediction', 'Interest', 'Media', 'Book', 'Study', 'Article', 'Report', 'Film', 'Podcast', 'Video'],
          'direction': ['Supports', 'Weakens', 'Support', 'Opposition'],
          'strength': ['Modest', 'Moderate', 'Strong', 'Total']}
 
-def write_entry(pages, edges, path, topics=None):
+def write_entry(pages, edges, path, topics=None, groups=None):
     from openpyxl import Workbook
     from openpyxl.styles import Font, PatternFill, Alignment
     from openpyxl.worksheet.datavalidation import DataValidation
@@ -352,6 +385,7 @@ def write_entry(pages, edges, path, topics=None):
             'uniq': 26, 'drives': 26, 'equiv': 26, 'who': 26, 'bearing': 26, 'pattern': 22, 'rowkind': 26}
     sheets = [('pages', PAGE_COLS, pages), ('edges', EDGE_COLS, edges)]
     if topics is not None: sheets.append(('topics', TOPIC_COLS, topics))
+    if groups is not None: sheets.append(('groups', GROUP_COLS, groups))
     for name, cols, rows in sheets:
         ws = wb.create_sheet(name)
         for i, c in enumerate(cols, 1):
@@ -381,6 +415,7 @@ def write_entry(pages, edges, path, topics=None):
         '',
         'Three sheets. One row in "pages" per page. One row in "edges" per row of every table on every page.',
         'One row in "topics" per topic page; a belief names its topic in the "topic" column of "pages".',
+        'One row in "groups" per group of people with a stake; a group\'s needs and record are rows of "edges" that name its key.',
         'Pages point at each other by key, never by tab number, so nothing has to be renumbered when content is added.',
         '',
         'To add a reason to a belief: add a row to "pages" (kind = claim, key, text), then a row to "edges" with',
@@ -395,7 +430,7 @@ def write_entry(pages, edges, path, topics=None):
     ], 1):
         ws.cell(row=i, column=1, value=line).font = Font(size=11, bold=i in (1, 3, 11))
     ws.column_dimensions['A'].width = 120
-    wb._sheets = [wb['how to use'], wb['pages'], wb['edges']] + ([wb['topics']] if topics is not None else [])
+    wb._sheets = [wb['how to use'], wb['pages'], wb['edges']] + ([wb['topics']] if topics is not None else []) + ([wb['groups']] if groups is not None else [])
     wb.save(path)
     return path
 
@@ -406,7 +441,7 @@ def write_entry(pages, edges, path, topics=None):
 # tool meant for one has to be reviewable. The same two tables are therefore also kept as CSV, which diffs line
 # by line, so a change to an argument reads as a change to an argument.
 CSV_NUMERIC = ('tab', 'positivity', 'erq', 'erp', 'magnitude', 'mag_low', 'mag_high')
-CSV_NAMES = {'pages': PAGE_COLS, 'edges': EDGE_COLS, 'topics': TOPIC_COLS}
+CSV_NAMES = {'pages': PAGE_COLS, 'edges': EDGE_COLS, 'topics': TOPIC_COLS, 'groups': GROUP_COLS}
 
 
 def _csvnum(v):
@@ -428,11 +463,13 @@ def _csvnum(v):
     except (ValueError, OverflowError): return v
 
 
-def write_csv(pages, edges, outdir, topics=None):
+def write_csv(pages, edges, outdir, topics=None, groups=None):
     import csv, os
     os.makedirs(outdir, exist_ok=True)
     tables = [('pages', pages), ('edges', edges)]
     if topics is not None: tables.append(('topics', topics))
+    # a surface with no group writes no groups table, so a corpus that never had one reads back as it was
+    if groups: tables.append(('groups', groups))
     for name, rows in tables:
         cols = CSV_NAMES[name]
         with open(os.path.join(outdir, name + '.csv'), 'w', newline='', encoding='utf-8') as fh:
@@ -465,24 +502,33 @@ def read_source(path):
     return read_csv(path) if os.path.isdir(path) else read_entry(path)
 
 
-def read_topics(path):
-    """The third table from either surface, or [] when the surface has none. Separate from read_source so the
-    many callers that want the two scored tables do not all have to learn about a third that scores nothing."""
+def _read_table(path, name):
     import csv, os
     if os.path.isdir(path):
-        fn = os.path.join(path, 'topics.csv')
+        fn = os.path.join(path, name + '.csv')
         if not os.path.exists(fn): return []
         with open(fn, newline='', encoding='utf-8') as fh:
             return [{k: v for k, v in d.items() if k and v not in (None, '')} for d in csv.DictReader(fh) if any(d.values())]
     from openpyxl import load_workbook
     wb = load_workbook(path, data_only=True)
-    if 'topics' not in wb.sheetnames: return []
-    ws = wb['topics']; head = [c.value for c in ws[1]]
+    if name not in wb.sheetnames: return []
+    ws = wb[name]; head = [c.value for c in ws[1]]
     rows = []
     for r in ws.iter_rows(min_row=2, values_only=True):
         d = {h: v for h, v in zip(head, r) if h and v not in (None, '')}
         if d: rows.append(d)
     return rows
+
+
+def read_topics(path):
+    """The third table from either surface, or [] when the surface has none. Separate from read_source so the
+    many callers that want the two scored tables do not all have to learn about a third that scores nothing."""
+    return _read_table(path, 'topics')
+
+
+def read_groups(path):
+    """The fourth table, one row per group of people with a stake, from either surface; [] when there is none."""
+    return _read_table(path, 'groups')
 
 
 def read_users(path):
