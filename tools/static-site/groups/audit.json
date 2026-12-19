@@ -183,6 +183,190 @@
    ]
   }
  },
+ "adults-65-and-older": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "If more retirees than nonretirees count Social Security as a major source of income, that gives a reason to think full, on-time benefits matter more to this group.",
+    "If more retirees than nonretirees count Social Security as a major income source, the group depends on full, on-time benefits more than younger adults do.",
+    "Retirees, standing in for adults 65 and older, rely on Social Security as a major income source far more often than nonretirees expect to, which bears directly on needing full, on-time benefits."
+   ]
+  },
+  "1": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Older adults opposing benefit cuts more than younger adults bears directly on a need to keep benefits at full scheduled levels; over-45 is a stand-in population.",
+    "Wider opposition to benefit cuts among adults over 45 than under 45 bears directly on wanting benefits kept at scheduled levels, with older adults standing in for the 65-plus group.",
+    "Adults over 45, standing in for those 65 and older, oppose cutting Social Security benefits more than younger adults do, which bears directly on keeping benefits at scheduled levels."
+   ]
+  },
+  "10": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Far more older householders than young householders own their homes, so more of them face the property taxes and upkeep the need is about, which is a reason the need applies to this group more.",
+    "A far higher homeownership rate than householders under 35 means more of this group are exposed to property taxes and upkeep on homes they already own.",
+    "A much larger share of householders 65 and older own their homes than householders under 35 do, so the need to stay in an owned home with affordable taxes and upkeep applies to far more of them."
+   ]
+  },
+  "11": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "For a shared need, about the same support among older adults and adults under 30 is a reason older adults hold it about as much as most people do.",
+    "About equal support among adults 65 and older and adults 18 to 29 for LGBTQ nondiscrimination protections fits a need shared with most people.",
+    "For this shared need, the tie shows adults 65 and older favor LGBTQ nondiscrimination protections at about the same rate as adults under 30."
+   ]
+  },
+  "12": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "For a shared need, older adults backing legal same-sex marriage at about the national rate is a reason they hold it about as much as most people do.",
+    "Support for legal same-sex marriage among adults 65 and older that is about the same as among all adults (61% against 65%) fits a need shared with most people.",
+    "For this shared need, the tie shows adults 65 and older favor legal same-sex marriage at about the same rate as all U.S. adults."
+   ]
+  },
+  "2": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Taking four or more prescription medicines more often than younger adults shows this group is more exposed to drug prices, which is a reason affordable drugs and care matter more to it.",
+    "Taking four or more prescriptions more often than younger adults shows drug prices weigh more heavily on this group, which is a revealed exposure with a clear comparison.",
+    "Taking four or more prescription medicines more often than younger adults gives older adults a larger stake in affordable drug and medical prices, compared with an obvious group."
+   ]
+  },
+  "3": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Adults 50 and older backing Medicare paying for long-term care more than younger adults bears on a need for affordable daily-living help; 50 and older is a stand-in population the second reader already marked weak.",
+    "Wider support among adults 50 and older for Medicare paying for long-term care bears on the need to pay for care at home, with 50-plus standing in for 65-plus.",
+    "If adults 50 and older back Medicare paying for long-term care more than younger adults do, that bears on needing affordable help with daily living, although the confirmed findings give no figures by age."
+   ]
+  },
+  "4": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "The oldest adults losing more money to fraud than any younger age group is a reason protection from scams matters more to this group.",
+    "Higher median fraud losses for the oldest adults than for any younger age group show scams cost this group more, so the need for protection weighs on it more.",
+    "Older fraud victims lose a higher median amount than any younger age group, so protection from scams that drain savings matters more to them."
+   ]
+  },
+  "5": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Older adults using AI far less than adults under 30 is a reason they would need non-AI routes to services more than younger people.",
+    "Much lower AI use among adults 60 and older than among adults under 30 is a revealed preference that suggests they would rely more on non-AI routes to services.",
+    "Older adults use AI far less than adults under 30, which gives a reason to think they depend more on routes to service that do not need AI tools."
+   ]
+  },
+  "6": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More older than younger adults backing detention until deportation shows they favor stricter immigration enforcement more, which bears on a need for orderly, lawful entry.",
+    "Wider support among older than younger adults for detaining people in the country illegally until deportation shows a stronger wish for strict immigration enforcement.",
+    "More support among adults 65 and older than among adults under 30 for detaining people in the country illegally shows they care more about strict immigration enforcement, which is what this need is about."
+   ]
+  },
+  "7": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Older adults sympathizing more with Israelis than young adults do bears on a need to keep US support for Israel; 55 and older is a stand-in population.",
+    "More sympathy for Israelis among adults 55 and older than among adults 18 to 34 bears directly on wanting continued U.S. support for Israel.",
+    "Adults 55 and older, standing in for those 65 and older, sympathize more with Israelis than adults 18 to 34 do, which bears on wanting the U.S. to keep supporting Israel."
+   ]
+  },
+  "8": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "Trusting the media more measures whether this group thinks the media already reports fairly, not how much it needs fair reporting, so the tie could be true while the need moves it no more than younger people, who trust the media less.",
+    "Trusting the media now is a view that the media already report fairly, not a sign that accurate reporting matters more to this group, so the tie could hold while the need moves them no more than anyone.",
+    "Trusting the media more is a judgment that the media already do the job, not a sign that accurate, fair reporting matters more to older adults, so the tie could be true while everyone wants such reporting equally."
+   ]
+  },
+  "9": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Older nonvoters naming illness or disability as their reason far more often than young nonvoters is a reason voting by mail or early when ill matters more to this group.",
+    "Older nonvoters name illness or disability as their reason far more often than young nonvoters, so ways to vote that do not need a trip to the polls matter more to them.",
+    "Far more older registered nonvoters than young ones say illness or disability kept them from voting, which bears directly on needing mail or early voting when they cannot get to the polls."
+   ]
+  }
+ },
  "adults-under-30": {
   "0": {
    "fault": "none",
@@ -364,6 +548,190 @@
     "For a shared need, young adults and all adults naming rising prices as a concern at about the same rate bears directly on pay keeping pace with prices.",
     "Young adults and adults overall voicing concern about rising prices at about the same rate fits a need shared with most people for pay that keeps pace with prices.",
     "For a shared need, young adults and adults overall naming rising prices as a concern at about the same rate fits a need for pay that keeps up with prices."
+   ]
+  }
+ },
+ "anti-abortion-activists": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "If people who want abortion illegal in all cases say a fetus is a person with rights far more often than U.S. adults, that bears directly on the need for the law to protect unborn children as persons.",
+    "People who want abortion illegal in all cases (a stand-in for activists) saying more often than U.S. adults that a fetus is a person with rights bears directly on legal personhood from conception.",
+    "Saying a fetus is a person with rights is the core of a need for legal protection from conception, and the tie compares a stand-in population (people who say abortion should be illegal in all cases) with U.S. adults."
+   ]
+  },
+  "1": {
+   "fault": "institutional",
+   "unfit": true,
+   "votes": [
+    "institutional",
+    "institutional",
+    "institutional"
+   ],
+   "why": [
+    "The tie compares organisations' positions with a party platform, a strategic document, so it does not show that activists want a national limit more than U.S. adults or inactive pro-life people do.",
+    "The tie compares anti-abortion organisations with a party platform, and that does not show that activists themselves want a national limit more than U.S. adults do.",
+    "The tie compares anti-abortion organisations with a party platform, both institutions, so it does not show that activists themselves want a national limit more than U.S. adults or than inactive opponents of abortion."
+   ]
+  },
+  "10": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "elsewhere",
+    "none"
+   ],
+   "why": [
+    "White evangelicals stand in for activists here, and believing as often as U.S. adults that support during pregnancy reduces abortions bears on a need for that support that is shared with most people.",
+    "Believing that support for pregnant women would reduce abortions is a view about cause and effect, not a wish for that help, so the tie could hold while the need moves the two groups unequally.",
+    "For a group that wants fewer abortions, believing as often as most adults that support during pregnancy would reduce abortions bears on a shared need for that support, with White evangelicals as a stand-in."
+   ]
+  },
+  "11": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "elsewhere",
+    "none"
+   ],
+   "why": [
+    "White evangelicals stand in for activists here, and believing as often as U.S. adults that paid leave and child care reduce abortions bears on a need for that support that is shared with most people.",
+    "Believing that paid leave and child care would reduce abortions is a view about cause and effect, not a wish for that support, so the tie could hold while the need moves the two groups unequally.",
+    "For a group that wants fewer abortions, believing as often as most adults that paid leave and child care would reduce abortions bears on a shared need for that support, with White evangelicals as a stand-in."
+   ]
+  },
+  "12": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Opponents of legal abortion insisting on a like-minded candidate about as often as U.S. adults do bears on a need for like-minded officials that is shared with most people.",
+    "For a shared need, about the same share as U.S. adults saying they vote only for candidates who share their abortion view bears directly on wanting officials who share that view.",
+    "The same share as U.S. adults saying they will vote only for candidates who share their abortion views bears directly on a shared need for like-minded elected officials."
+   ]
+  },
+  "2": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Republicans stand in for activists here, and wanting medication abortion illegal in one's own state bears on the need for state limits to hold against abortion pills mailed in from elsewhere.",
+    "Republicans (a stand-in) saying more often than U.S. adults that medication abortion should be illegal in their state bears on wanting state limits to hold against abortion pills.",
+    "Wanting medication abortion illegal in one's own state bears directly on wanting state limits to hold against mailed pills, and Republicans are a weak stand-in for activists, which is not a fault by itself."
+   ]
+  },
+  "3": {
+   "fault": "institutional",
+   "unfit": true,
+   "votes": [
+    "none",
+    "institutional",
+    "institutional"
+   ],
+   "why": [
+    "The activists' own organisations calling the federal funding ban non-negotiable, while U.S. adults back it more weakly, bears on how strongly activists hold the need to keep tax money from paying for abortion.",
+    "The tie is about the stance of anti-abortion organisations on the Hyde Amendment, not about whether activists themselves hold this need more than U.S. adults.",
+    "The tie counts organisations against U.S. adults, so what the movement's groups declare non-negotiable does not show that activists themselves hold the need more than other people."
+   ]
+  },
+  "4": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "White evangelicals stand in for activists here, and religion shaping one's abortion views far more often than for U.S. adults bears on the need to act on religious teaching about unborn life.",
+    "White evangelicals (a stand-in) saying religion shapes their abortion views far more often than U.S. adults bears on acting on religious teaching about unborn life.",
+    "A larger share saying religion shapes their abortion views bears on a need to act on religious teaching about unborn life in law, with White evangelicals as a weak stand-in population."
+   ]
+  },
+  "5": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "White evangelicals stand in for activists here, and backing parental notification more often than U.S. adults bears directly on the need.",
+    "White evangelicals (a stand-in) backing parental notification more often than U.S. adults bears directly on the need for parents to be told before a minor's abortion.",
+    "A larger share backing parental notification for minors' abortions bears directly on the need, with White evangelicals as a stand-in population."
+   ]
+  },
+  "6": {
+   "fault": "institutional",
+   "unfit": true,
+   "votes": [
+    "institutional",
+    "institutional",
+    "institutional"
+   ],
+   "why": [
+    "Pregnancy centres won the case only because California's notice law applied to them, so the ruling is a fact about the organisations that does not show activists hold the need more than other people do.",
+    "That pregnancy centres won a Supreme Court case is a fact about organisations and a court outcome, and it does not show that activists want this freedom more than others do.",
+    "Winning a court case is something the pregnancy centres did as organisations, compared with health providers in general, so it does not show that activists hold this need more than U.S. adults."
+   ]
+  },
+  "7": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Supporting some penalty for a woman who has an illegal abortion more often than U.S. adults do bears on the abolitionist need for women to face criminal law, though it is a weaker form of that need.",
+    "People who want abortion illegal in all cases (a stand-in) saying more often than U.S. adults that a woman should be penalised bears on wanting criminal law applied to women who have abortions.",
+    "A larger share of people who want abortion illegal in all cases saying women who have illegal abortions should face a penalty bears on the abolitionist need to punish women under the criminal law."
+   ]
+  },
+  "8": {
+   "fault": "institutional",
+   "unfit": true,
+   "votes": [
+    "institutional",
+    "institutional",
+    "institutional"
+   ],
+   "why": [
+    "The tie compares organisations' positions with a party platform, so it does not show that activists want IVF embryos protected more than U.S. adults or inactive pro-life people do.",
+    "The tie compares what anti-abortion organisations seek with a party platform, and that does not show that activists themselves want embryo protection more than others do.",
+    "The tie compares anti-abortion organisations with a party platform, so it does not show that activists themselves want IVF embryos protected more than U.S. adults do."
+   ]
+  },
+  "9": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "The Missouri yes voters stand in for activists, and their favouring repeal of an abortion-rights amendment far more than Missouri voters overall bears on the need for a route to restore protection.",
+    "Missouri yes-voters on the repeal (a stand-in) backing repeal far more than voters overall bears on wanting a way to restore protection after an abortion-rights amendment, though the comparison is close to circular.",
+    "Voters who backed repealing Missouri's abortion-rights amendment favouring repeal more than Missouri voters overall bears, through a stand-in population, on a need to restore protection after such an amendment passes."
    ]
   }
  },
@@ -1571,6 +1939,190 @@
    ]
   }
  },
+ "progressive-activists": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More of the Progressive Left than other Democratic-oriented groups want fossil fuels phased out completely, which is the need, compared with others.",
+    "More of the Progressive Left than of other Democratic groups wanting fossil fuels phased out completely bears directly on a need for a rapid move to renewables.",
+    "A larger share than other Democratic-leaning groups wanting fossil fuels phased out completely matches the need for a rapid move to renewables."
+   ]
+  },
+  "1": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More of the Progressive Left than Establishment Liberals say laws and institutions need rebuilding because of racial bias, which is the need, compared with others.",
+    "More of the Progressive Left than of Establishment Liberals saying laws and institutions must be rebuilt because of racial bias bears directly on the need.",
+    "A larger share than Establishment Liberals saying laws and institutions must be completely rebuilt because of racial bias matches the need directly."
+   ]
+  },
+  "10": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "Saying the Democratic Party represents them well measures whether the need is met rather than how much it moves them, so it could be true while the need weighs very differently on them than on others.",
+    "Whether the Progressive Left feels the Democratic Party represents it well shows whether the need is met, not how much the group holds it compared with most people.",
+    "Whether the Democratic Party represents them well measures how well the need is met, not how much it moves them, so it could be true whether they hold the need more, less or as much as most people."
+   ]
+  },
+  "11": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More of the Progressive Left than Democratic Mainstays prefer dense neighborhoods within walking distance of schools and stores, which bears directly on the kind of home the need describes, though it does not address the rent part.",
+    "More of the Progressive Left than of Democratic Mainstays preferring dense, walkable communities bears on the dense-neighborhood housing at the core of the need.",
+    "A larger share than Democratic Mainstays preferring walkable communities with smaller, closer houses bears directly on the dense, walkable part of the need, though not on affordable rent."
+   ]
+  },
+  "12": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More of the Progressive Left than U.S. adults would back canceling student debt, which is the need, compared with others.",
+    "More of the Progressive Left than of U.S. adults backing student debt cancellation bears directly on a need for relief from student debt.",
+    "A larger share than of all adults backing student debt cancellation bears directly on the need for loan relief, though the confirmed findings do not show that share."
+   ]
+  },
+  "2": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More of the Progressive Left than U.S. adults say undocumented immigrants improve their communities, which bears directly on treating them as community members.",
+    "More of the Progressive Left than of U.S. adults seeing undocumented immigrants as making communities better bears on treating them as community members.",
+    "A larger share than of all adults saying immigrants here illegally make their communities better bears on treating them as community members."
+   ]
+  },
+  "3": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More of the Progressive Left than U.S. adults favor greatly expanding government services, which bears directly on the need for guaranteed services.",
+    "More of the Progressive Left than of U.S. adults favoring greatly expanded government services bears on a need for guaranteed coverage and basic services.",
+    "A larger share than of all adults favoring greatly expanded government services bears on wanting guaranteed coverage and basic services."
+   ]
+  },
+  "4": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More of the Progressive Left than Establishment Liberals say billionaires are bad for the country, which bears directly on not wanting them to dominate.",
+    "More of the Progressive Left than of Establishment Liberals calling billionaires bad for the country bears on a need for an economy billionaires cannot dominate.",
+    "A larger share than of Establishment Liberals calling billionaires bad for the country bears on wanting an economy and politics they cannot dominate."
+   ]
+  },
+  "5": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More of the Progressive Left than other Democratic-oriented groups favor a $15 federal minimum wage, which bears directly on the wage part of the need.",
+    "Greater support in the Progressive Left than in other Democratic groups for a $15 minimum wage bears on a need for wages people can live on.",
+    "A larger share than other Democratic-leaning groups backing a $15 minimum wage bears on wanting wages people can live on."
+   ]
+  },
+  "6": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More liberal Democrats, a stand-in population, than U.S. adults said Israel was going too far against Hamas, which bears on wanting U.S. policy to protect Gaza civilians.",
+    "Liberal Democrats, standing in for activists, saying more often than U.S. adults that Israel went too far bears on a need for U.S. policy that protects Gaza civilians.",
+    "Liberal Democrats, a stand-in for the group, being more likely than all adults to say Israel went too far bears on wanting U.S. policy to protect Palestinian civilians."
+   ]
+  },
+  "7": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More of the Progressive Left than other Democratic-oriented groups say voting should not be restricted in any way, which is the need, compared with others.",
+    "More of the Progressive Left than of other Democratic groups calling voting a right that should not be restricted at all bears directly on the need.",
+    "A larger share than other Democratic-leaning groups saying voting should not be restricted in any way matches the need directly."
+   ]
+  },
+  "8": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "The Progressive Left's own rating of Republicans is the coldest of any typology group, which gives a reason to think defeating that party moves them more than others.",
+    "The Progressive Left rating Republicans more coldly than any other group gives a reason to think it wants that party defeated more than others do.",
+    "Rating Republicans more coldly than any other group is the group's own view, and it bears on wanting that party kept out of power."
+   ]
+  },
+  "9": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Progressive Activists and all respondents say belief in freedom and equality matters to being American at the same rate, which fits a shared need.",
+    "About the same share of Progressive Activists as of all adults calling freedom and equality important to being American fits a need that most people share.",
+    "The same share as all adults calling belief in freedom and equality important to being American fits a need held about equally with most people."
+   ]
+  }
+ },
  "reform-jews": {
   "0": {
    "fault": "none",
@@ -1755,6 +2307,176 @@
    ]
   }
  },
+ "religiously-unaffiliated-adults": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Fewer nones than U.S. adults hold Christian nationalist views, which bears directly on their wanting a government that favors no faith.",
+    "Far fewer of the unaffiliated than of all adults holding Christian nationalist views gives a reason to think they want a government that favors no faith more than others do.",
+    "If fewer of them than of all adults are Christian nationalists, they are less supportive than others of a government that favors one faith."
+   ]
+  },
+  "1": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More nones than U.S. adults reject teacher-led classroom prayer, which is the need itself, compared with others.",
+    "More of the unaffiliated than of all adults saying teachers should never lead class prayer bears directly on the need.",
+    "A larger share than of all adults saying teachers should not lead class prayer at all bears directly on wanting classrooms without teacher-led prayer."
+   ]
+  },
+  "10": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Nones report loneliness more often than affiliated adults, a felt lack of the friendship and community the need describes, compared with others.",
+    "More of the unaffiliated than of other adults feeling lonely shows a greater unmet need for friendship and community outside a congregation.",
+    "Feeling lonely more often than affiliated adults suggests friendship and community outside a congregation weighs more on them, though the lower volunteering finding does not support the part of the need about serving others."
+   ]
+  },
+  "11": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More nones than affiliated adults say people can be moral without believing in God, which matches the need to be accepted as moral without that belief.",
+    "More of the unaffiliated than of affiliated adults saying people can be moral without God bears on a need to be accepted as moral without belief.",
+    "Being more likely than affiliated adults to hold that people can be moral without God is the group's own view, and it bears on wanting to be accepted as moral without believing."
+   ]
+  },
+  "2": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Fewer nones than U.S. adults favor Ten Commandments classroom displays, which bears directly on the need to keep such displays out of classrooms.",
+    "Fewer of the unaffiliated than of all adults favoring Ten Commandments displays in classrooms bears directly on the need.",
+    "A smaller share than of all adults favoring Ten Commandments displays in classrooms bears directly on wanting classrooms free of them, even though the one confirmed finding is about an advocacy group."
+   ]
+  },
+  "3": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More nones than U.S. adults say abortion should be legal in all or most cases, which is the need, compared with others.",
+    "More of the unaffiliated than of all adults saying abortion should be legal in all or most cases bears directly on the need.",
+    "A larger share than of all adults saying abortion should be legal in all or most cases matches the need directly."
+   ]
+  },
+  "4": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More nones than U.S. adults oppose religious-exemption refusals of service to LGBTQ people, which is the need, compared with others.",
+    "More of the unaffiliated than of all adults opposing religious refusals of service to LGBTQ people bears directly on the need.",
+    "A larger share than of all adults opposing religious refusals of service to LGBTQ people matches the need for protection from such discrimination."
+   ]
+  },
+  "5": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More nones than U.S. adults call climate change a very serious problem, which gives a reason to think climate policy grounded in that evidence matters more to them.",
+    "More of the unaffiliated than of all adults calling climate change a very serious problem bears on a need for climate policy built on the science of warming.",
+    "A larger share than of all adults calling climate change very serious, with more of them accepting that warming is human-caused, bears on wanting climate policy built on that evidence."
+   ]
+  },
+  "6": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Nones and U.S. adults rate democracy's health as a critical issue at the same rate, which fits a need shared with most people.",
+    "About the same share of the unaffiliated as of all adults calling the health of democracy a critical issue fits a need shared with most people.",
+    "The same share as all adults rating the health of democracy a critical issue fits a need held about equally with most people."
+   ]
+  },
+  "7": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Nones contact elected officials at about the same rate as affiliated adults, a revealed reliance on officials' responsiveness that fits a shared need.",
+    "The unaffiliated contacting elected officials about as often as affiliated adults is a revealed preference that fits a shared need for officials who respond.",
+    "Contacting elected officials at about the same rate as affiliated adults shows they act on wanting officials who respond about as much as others do."
+   ]
+  },
+  "8": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "How few nones sit in Congress describes their situation rather than their own views or actions, so it could be true while they care no more than anyone about electing nonreligious representatives.",
+    "How few nones sit in Congress is a fact about Congress, and it could be true while nones care no more than anyone about electing openly nonreligious representatives.",
+    "That few members of Congress are unaffiliated is a fact about representation, not the group's own views, and it could be true even if nones care no more than anyone about their representatives' religious outlook."
+   ]
+  },
+  "9": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More nones than U.S. adults would oppose exemptions that let hospitals refuse emergency abortion care, which bears directly on the need.",
+    "More of the unaffiliated than of all adults opposing exemptions that let hospitals refuse emergency abortion care bears directly on the need.",
+    "A larger share than of all adults opposing exemptions that let hospitals refuse emergency abortion care bears directly on the need, even though the one confirmed finding is about an advocacy group."
+   ]
+  }
+ },
  "technology-founders-and-investors": {
   "0": {
    "fault": "none",
@@ -1936,6 +2658,190 @@
     "Putting more weight than U.S. adults on the U.S. leading rivals in AI bears on this need, although the tie claims more where the need is marked as shared with most people.",
     "The group caring at least as much as U.S. adults about America leading rivals in AI bears on a shared need to stay ahead in technology, though the tie claims more where the need is marked as shared.",
     "The tie bears on the United States staying ahead of rivals and compares the group with adults, but it says founders weigh it more where this shared slot asks whether they hold it about as much."
+   ]
+  }
+ },
+ "white-evangelical-protestants": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Seeing discrimination against Christians as a big problem far more often than U.S. adults do bears on the need to practise the faith without unfair treatment.",
+    "The tie compares the group's own view that discrimination against Christians is a serious problem with U.S. adults' view, and that bears on a need not to be treated unfairly for their faith.",
+    "A larger share than U.S. adults saying discrimination against Christians is a big problem bears directly on a need to practise their faith without unfair treatment."
+   ]
+  },
+  "1": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Saying abortion should be legal far less often than U.S. adults do bears directly on the need for laws that protect unborn life.",
+    "A smaller share than U.S. adults wanting abortion legal is the group's own position compared with others, and it bears directly on wanting laws to protect unborn life.",
+    "A smaller share than U.S. adults saying abortion should be legal bears directly on a need for laws that protect unborn life."
+   ]
+  },
+  "10": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Rating housing and living costs a critical issue about as often as U.S. adults do bears on a need for affordability that is shared with most people.",
+    "For a shared need, about the same share as U.S. adults rating housing and everyday costs a critical issue bears directly on the need for affordable living costs.",
+    "About the same share as U.S. adults rating housing and everyday costs a critical issue bears directly on a shared need for affordable living costs."
+   ]
+  },
+  "11": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Seeing themselves as a religious minority more often than U.S. adults do bears on the need for legal protection for conscience and worship as the group's share shrinks.",
+    "Seeing themselves as a religious minority more often than U.S. adults do gives a reason to think they want conscience protections that hold as their numbers fall, though the link is indirect.",
+    "A larger share than U.S. adults seeing themselves as a religious minority bears on a need for protection of conscience and worship that holds as their share of the population shrinks."
+   ]
+  },
+  "12": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Favouring laws that ban pornography more often than U.S. adults do bears on the need for the law to protect children from online pornography.",
+    "The tie compares how often the group and U.S. adults favor laws banning pornography, which bears on wanting children protected by law from online pornography.",
+    "A larger share than U.S. adults favouring laws that ban pornography bears on a need for legal protection of children from online pornography, including AI-made images."
+   ]
+  },
+  "2": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Opposing religiously based service refusals less often than U.S. adults do bears on the need to run businesses and ministries by the faith's teaching on marriage and sexuality.",
+    "Opposing religiously based service refusals less often than U.S. adults means the group backs faith-based refusals more, which bears on the freedom to run businesses by their faith's teaching.",
+    "A smaller share than U.S. adults opposing religiously based service refusals bears directly on a need to run businesses and ministries by their faith's teaching on marriage."
+   ]
+  },
+  "3": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Saying the Bible should outweigh the will of the people in law more often than U.S. adults do is the need itself, compared with the comparison group.",
+    "The tie compares how often the group and U.S. adults put the Bible over the will of the people in law, which is the need itself.",
+    "The tie states the need itself and compares the group with U.S. adults: the Bible should outweigh the will of the people in law."
+   ]
+  },
+  "4": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Favouring mass deportation more often than U.S. adults do bears on the need for immigration laws to be enforced and borders controlled.",
+    "Backing mass deportation more often than U.S. adults is the group's own stance on enforcement compared with others, so it bears on a need for enforced immigration laws.",
+    "A larger share than U.S. adults favouring mass deportation bears directly on a need for immigration laws to be enforced and borders controlled."
+   ]
+  },
+  "5": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Agreeing more often than U.S. adults that immigrants are replacing the country's cultural and ethnic background bears directly on the need for assurance against that change.",
+    "Agreeing more often than U.S. adults that immigrants are replacing the country's cultural and ethnic background bears directly on a need for assurance that immigration will not change that makeup.",
+    "A larger share than U.S. adults agreeing that immigrants are replacing the country's cultural and ethnic background bears directly on a need for assurance against that change."
+   ]
+  },
+  "6": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Sympathising with Israelis more often than U.S. adults do bears on the need for the United States to stand with Israel.",
+    "Siding with Israelis more often than U.S. adults do is the group's own view compared with others, and it is a reasonable sign that they want the U.S. to stand with Israel.",
+    "A larger share than U.S. adults sympathising more with Israelis bears on a need for the United States to stand with Israel."
+   ]
+  },
+  "7": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Saying secular liberals have gone too far in keeping religion out of government and schools, more often than U.S. adults do, bears directly on the need.",
+    "Saying more often than U.S. adults that secular liberals have gone too far in keeping religion out of government and schools bears directly on wanting room for religious values there.",
+    "A larger share than U.S. adults saying secular liberals have gone too far in keeping religion out of government and schools bears directly on this need."
+   ]
+  },
+  "8": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Evangelicals of all races stand in for the group here, and preferring smaller government more often than U.S. adults do bears directly on the need for limits on government.",
+    "Preferring smaller government more often than U.S. adults bears on a need to limit government; using evangelicals of all races as a stand-in is not a fault by itself.",
+    "A larger share than U.S. adults preferring smaller government bears directly on a need to limit government's size, with all evangelicals as a stand-in population."
+   ]
+  },
+  "9": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Valuing a president's personal morality about as often as U.S. adults do bears on a need for a moral president that is shared with most people.",
+    "For a shared need, about the same share as U.S. adults saying a moral president is important is exactly the kind of comparison that fits.",
+    "About the same share as U.S. adults valuing a president who lives a moral life bears directly on this shared need."
    ]
   }
  },
