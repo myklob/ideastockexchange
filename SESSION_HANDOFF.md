@@ -81,7 +81,9 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
    the first half of wave B (anti-abortion activists, white evangelical Protestants, religiously unaffiliated adults,
    progressive activists, adults 65 and older); run `wf_592ae61e-637` (15:50 UTC, with `"style": 2`, the researcher
    rules readers asked for) the second half (parents, independents, rural residents, Democrats, Republicans). The first
-   half finished at 16:20 UTC (its five `found/` files are committed) and run `wf_ec80974d-1f6` is its tie audit. A group
+   half finished at 16:20 UTC (its five `found/` files are committed) and run `wf_ec80974d-1f6` is its tie audit (7 of 64
+   ties unfit, in `audit.json`). The second half finished at 19:30 UTC (committed) and run `wf_27a761c3-135` is its tie
+   audit (cut off by a usage limit at 19:31, resumed 20:41). A group
    already in `groups.csv` is skipped
    by `apply.py` (only its tie marks, below, are added), so refiling everything is safe.
 2b. [x] Tie audit. Three readers judge whether each need's tie shows the need moves this group more than its
@@ -101,8 +103,14 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
    files the group (an edit whose words are no longer there is refused; a drop marks and never removes; a whole need is
    never dropped). Faults in the layout are fixed in `render_site.py` instead. Run `wf_75d2dd27-cf8` reviewed the five
    groups researched in `wf_1d3da436-f5a` (95 real faults: 87 wording, 8 layout, all 8 layout faults fixed); run
-   `wf_0b15b339-7f5` wrote their edits (161 of 162 kept, in `groups/edits/`), and run `wf_eebe4b76-763` is a second
-   review of the pages as filed with them. Revert the scratch filing before the real one.
+   `wf_0b15b339-7f5` wrote their edits (161 of 162 kept, in `groups/edits/`), and run `wf_eebe4b76-763` reviewed the
+   pages as filed with them (76 real faults: 69 wording, 7 layout; the layout ones that were layout are fixed). Run
+   `wf_1e4507e8-085` is the second round of edits, written against the research with the first round applied
+   (`apply.apply_edits` into a scratch folder, passed to `edit.js` as `found`); collect it with `collect.py --edits
+   --round 2 <run dir>`, which keeps it after the first round in the same file. The first half of wave B was reviewed in
+   run `wf_7acb2da6-a43` (95 real faults: 89 wording, 6 layout) and run `wf_3ce13ada-458` writes its edits (both
+   edit runs were cut off by the usage limit at 19:31 and resumed at 20:41). Revert the scratch filing before the real
+   one.
 3. [x] Tables: `GROUP_SECTIONS`, `GROUP_COLS`, `group_rows()`, `read_groups()`, the skip in `tables_to_specs`, the
    workbook sheet (`write_entry`, including `wb._sheets`), `write_csv`, `sync_content.py` in all three modes,
    `intake.Tables.keys`, `publish.py` (needed nothing: the gated build stages no `groups.csv`, so its site has no
