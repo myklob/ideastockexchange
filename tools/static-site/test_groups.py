@@ -52,10 +52,10 @@ def tables(with_group=True):
                        extra='rung: safety | confirm: Riders testify at the budget hearing on snow removal.'),
                   dict(page='cyclists', section='group_story', text='Many Denver cyclists hold that the streets were built for cars and nobody else.',
                        source='Bike advocacy group, 2024', extra='finding: The group says so on its own page. | rejected_by: Most drivers | url: https://example.org/story'),
-                  dict(page='cyclists', section='group_premise', text='Crash counts outweigh anecdotes about traffic.', extra='weighed_less_by: Drivers'),
+                  dict(page='cyclists', section='group_premise', text='Crash counts outweigh anecdotes about traffic.', extra='weighed_less_by: Not measured among drivers in any survey found.'),
                   dict(page='cyclists', section='group_conclusion', side='accepts', text='Protected lanes make streets safer for everyone.', extra='reading: 80% of cyclists, 40% of other adults'),
                   dict(page='cyclists', section='group_conclusion', side='rejects', text='Bike lanes slow emergency vehicles.',
-                       extra='reading: 10% against 45% (other adults) | finding: In 2023, 10% of cyclists and 45% of other adults said lanes slow ambulances.'),
+                       extra='reading: 10% against 45%, 30% unsure (other adults) | finding: In 2023, 10% of cyclists and 45% of other adults said lanes slow ambulances.'),
                   dict(page='cyclists', section='group_record', text='Riders filled the 2023 council hearing on the Broadway lanes.', extra='fits: n1 | cuts: n3'),
                   dict(page='cyclists', section='group_split', text='Commuters and weekend riders want different routes.'),
                   dict(page='cyclists', section='group_gap', text='No count of cyclists by income could be found.')]
@@ -209,8 +209,14 @@ class ThePages(unittest.TestCase):
         self.assertIn('Measured (typed): 61% of cyclists, 30% of other adults, on “Which worry about city streets comes first?” (City of Denver, 2023)', needs)
         con = text(self.page.split('id="conclusions"')[1].split('</section>')[0])
         self.assertIn('Measured (typed): 80% of cyclists, 40% of other adults', con, 'a reading the finding does not give is shown')
-        self.assertNotIn('10% against 45%', con, 'a reading whose figures the finding above it gives is left off')
+        self.assertNotIn('10% against 45%', con, 'a reading that shares a figure with the finding above it is left off, even with one more')
         self.assertIn('10% of cyclists and 45% of other adults', con)
+
+    def test_a_line_that_names_no_one_outside_the_group_is_not_headed_as_if_it_did(self):
+        said = text(self.page.split('id="stories"')[1].split('id="conclusions"')[0])
+        self.assertIn('Mostly rejected by: Most drivers', said)
+        self.assertIn('Outside the group: Not measured among drivers in any survey found.', said)
+        self.assertNotIn('Weighed less by: Not', said)
 
     def test_the_conflicts_table_marks_a_need_that_follows_a_scenario_or_is_shared(self):
         at = text(self.page.split('id="conflicts"')[1].split('</section>')[0])

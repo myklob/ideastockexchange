@@ -5525,6 +5525,18 @@ def need_table(H, c, needs):
 def conflict_anchor(name): return 'c-' + (IT.slug(name, 6) or 'conflict')
 
 
+# a line that says nobody outside the group was measured names no one, so it is not headed as if it did
+NAMES_NO_ONE = re.compile(r'^(?:no|not|none)\b', re.I)
+
+
+def against_line(x, col, label):
+    """Who rejects a story or weighs an argument less, under the label that names them; a line that says nobody outside
+    the group was measured is headed Outside the group, since it names no one."""
+    t = (x.get(col) or '').strip()
+    if not t: return ''
+    return f'<div class="src">{"Outside the group" if NAMES_NO_ONE.match(t) else label}: {esc(t)}</div>'
+
+
 def said_table(H, rows, head, extra=None):
     """A table of things a group says or did, each typed with its source: a story, a premise, a division."""
     o = [f'<table class="plain whole"><thead><tr><th>{esc(head)}</th></tr></thead><tbody>']
@@ -5598,16 +5610,17 @@ def render_group(c, gkey, title):
 
     if has['stories']:
         o.append(H.section(GROUP_PART['stories'], 'Accounts of what went wrong, or how the world works, that this group widely tells.', GUIDE.link('group-stories'), anchor='stories'))
-        o.append(said_table(H, by['group_story'], 'Story', lambda e, x: f'<div class="src">Mostly rejected by: {esc(x["rejected_by"])}</div>' if (x.get('rejected_by') or '').strip() else '') + '</section>')
+        o.append(said_table(H, by['group_story'], 'Story', lambda e, x: against_line(x, 'rejected_by', 'Mostly rejected by')) + '</section>')
     if has['premises']:
         o.append(H.section(GROUP_PART['premises'], 'Kinds of argument that carry weight with this group, each with who weighs it less where a source shows that.', GUIDE.link('group-premises'), anchor='premises'))
-        o.append(said_table(H, by['group_premise'], 'Argument', lambda e, x: f'<div class="src">Weighed less by: {esc(x["weighed_less_by"])}</div>' if (x.get('weighed_less_by') or '').strip() else '') + '</section>')
+        o.append(said_table(H, by['group_premise'], 'Argument', lambda e, x: against_line(x, 'weighed_less_by', 'Weighed less by')) + '</section>')
     if has['conclusions']:
         o.append(H.section(GROUP_PART['conclusions'], 'Conclusions most of this group accepts or rejects where most of the comparison group does the opposite.', GUIDE.link('group-conclusions'), anchor='conclusions'))
         def reading(e, x):
-            # a reading whose figures the finding above it already gives says nothing the reader has not read
+            # the finding above a conclusion already sets the group against its comparison; a reading that shares a
+            # figure with it is the same measure said twice, and only a reading the finding gives none of adds one
             r = (x.get('reading') or '').strip()
-            if not r or set(figures(r)) <= set(figures(x.get('finding'))): return ''
+            if not r or set(figures(r)) & set(figures(x.get('finding'))): return ''
             return f'<div class="src">Measured (typed): {esc(r)}{asked(x, "reading_question")}</div>'
         acc = [e for e in by['group_conclusion'] if (e.get('side') or 'accepts') == 'accepts']
         rej = [e for e in by['group_conclusion'] if e.get('side') == 'rejects']
