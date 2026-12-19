@@ -322,7 +322,12 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, JS, foot=''):
                    f'{rep["compared"]:,} of them were scored in full'
                  + (f'; {len(rep["unreached"])} claims were left unexamined at the working limit of '
                     f'{rep["paircap"]:,} candidate pairs' if rep['unreached'] else ', which covered every claim')
-                 + '.</p>')
+                 + '.'
+                 + (f' {rep["one_group"]:,} more pairs above the flag are two parts of one group&rsquo;s page (two of its needs, '
+                    'the claims tying them to the group, or findings under two different ties) and are not listed: they read alike '
+                    'because each names the group and the people it is compared with, and no page weighs them side by side.'
+                    if rep.get('one_group') else '')
+                 + '</p>')
     else:
         o.append('<p class="tot">Nothing in this corpus is above the flag.</p>')
     o.append('</section>')

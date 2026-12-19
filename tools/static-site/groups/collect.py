@@ -25,9 +25,10 @@ site), and its wording is corrected where the page misleads:
   writes checks/page/<key>.txt, the text of SITEDIR/g/<key>.html, and prints review.js's arguments
        python3 collect.py --review JOURNALDIR [JOURNALDIR ...]
   writes checks/faults/<key>.json, the faults review.js's second reader found real, and prints edit.js's arguments
-       python3 collect.py --edits JOURNALDIR [JOURNALDIR ...]
+       python3 collect.py --edits [--round N] JOURNALDIR [JOURNALDIR ...]
   writes edits/<key>.json, the rewrites edit.js's third reader let stand (in its corrected words where it gave them),
-  which apply.py applies before it files the group
+  which apply.py applies before it files the group. A second review of the page as edited gets a second round, edited
+  from the research with the first round applied (apply.apply_edits): --round 2 keeps it after the first in that file
 """
 import json, os, re, sys
 
@@ -263,10 +264,13 @@ def review_faults(dirs, out=os.path.join(HERE, 'checks', 'faults')):
     return {'keys': sorted(keys), 'in_dir': out, 'found': FOUND, 'pages': os.path.join(os.path.dirname(out), 'page')}
 
 
-def kept_edits(dirs, out=os.path.join(HERE, 'edits')):
+def kept_edits(dirs, out=os.path.join(HERE, 'edits'), rnd=1):
     """Write edits/<key>.json from edit.js's journals (an editor labelled edit:<key>, a checker labelled check:<key>):
     the edits the checker let stand, in its corrected words where it gave them, then the ones it turned down and the
-    faults the editor could not fix, so each decision can be traced. Returns {key: (kept, turned down)}."""
+    faults the editor could not fix, so each decision can be traced. Returns {key: (kept, turned down)}.
+    A later round (rnd 2, 3, ...) was edited from the research with the earlier rounds applied, so its words are only
+    there after them: it is kept after the earlier rounds' edits in the same file, never in their place, and running a
+    round again replaces only that round."""
     got, done = journals(dirs), {}
     for lab, res in got.items():
         if not (lab or '').startswith('edit:'): continue
@@ -276,12 +280,18 @@ def kept_edits(dirs, out=os.path.join(HERE, 'edits')):
         for i, e in enumerate(res.get('edits') or []):
             c = checks.get(i)
             if c and c.get('ok'):
-                kept.append(dict(e, to=c['to'] if str(c.get('to') or '').strip() and e.get('action') == 'reword' else e.get('to'), check=c.get('reason')))
-            else: turned.append(dict(e, check=(c or {}).get('reason') or 'no checker read it'))
+                kept.append(dict(e, to=c['to'] if str(c.get('to') or '').strip() and e.get('action') == 'reword' else e.get('to'), check=c.get('reason'), round=rnd))
+            else: turned.append(dict(e, check=(c or {}).get('reason') or 'no checker read it', round=rnd))
+        unfixed = [dict(u, round=rnd) for u in res.get('unfixed') or []]
+        path = os.path.join(out, key + '.json')
+        if rnd > 1 and os.path.exists(path):
+            with open(path, encoding='utf-8') as fh: was = json.load(fh)
+            before = lambda xs: [x for x in xs or [] if (x.get('round') or 1) < rnd]
+            kept, turned, unfixed = before(was.get('edits')) + kept, before(was.get('turned_down')) + turned, before(was.get('unfixed')) + unfixed
         os.makedirs(out, exist_ok=True)
-        with open(os.path.join(out, key + '.json'), 'w', encoding='utf-8') as fh:
-            json.dump({'key': key, 'edits': kept, 'turned_down': turned, 'unfixed': res.get('unfixed') or []}, fh, indent=1, ensure_ascii=False)
-        done[key] = (len(kept), len(turned))
+        with open(path, 'w', encoding='utf-8') as fh:
+            json.dump({'key': key, 'edits': kept, 'turned_down': turned, 'unfixed': unfixed}, fh, indent=1, ensure_ascii=False)
+        done[key] = (sum(1 for x in kept if (x.get('round') or 1) == rnd), len([x for x in turned if (x.get('round') or 1) == rnd]))
     return done
 
 
@@ -292,7 +302,10 @@ if __name__ == '__main__':
     if '--review' in sys.argv:
         print(json.dumps(review_faults([a for a in sys.argv[1:] if not a.startswith('--')]))); sys.exit(0)
     if '--edits' in sys.argv:
-        for key, (k, t) in sorted(kept_edits([a for a in sys.argv[1:] if not a.startswith('--')]).items()):
+        # python3 collect.py --edits [--round N] JOURNALDIR ...: round 2 on is kept after the rounds before it
+        rnd = int(sys.argv[sys.argv.index('--round') + 1]) if '--round' in sys.argv else 1
+        dirs = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith('--') and sys.argv[i - 1] != '--round']
+        for key, (k, t) in sorted(kept_edits(dirs, rnd=rnd).items()):
             print(f'{key}: {k} edits kept, {t} turned down')
         sys.exit(0)
     if '--audit' in sys.argv:

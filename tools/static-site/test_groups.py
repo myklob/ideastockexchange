@@ -218,6 +218,17 @@ class ThePages(unittest.TestCase):
         self.assertIn('Denver cyclists need a city budget that holds (common ground)', at)
         self.assertRegex(at, r'Denver cyclists need streets where a driver cannot hit them ?;', 'a current need carries no mark')
 
+    def test_the_duplicate_list_leaves_out_two_cells_of_one_group_that_nothing_weighs_together(self):
+        import similarity as SIM
+        sim, pid = SIM.Similarity(self.c), {self.c.key[p]: p for p in self.c.specs}
+        self.assertTrue(sim.one_groups_cells(pid['n1'], pid['n2']), 'two needs of one group')
+        self.assertTrue(sim.one_groups_cells(pid['t1'], pid['t2']), 'the claims tying two needs to the group')
+        self.assertTrue(sim.one_groups_cells(pid['f1'], pid['t2']), 'a finding under one tie and another tie')
+        self.assertFalse(sim.one_groups_cells(pid['f1'], pid['f2']), 'two findings under one tie are weighed together')
+        self.assertFalse(sim.one_groups_cells(pid['n1'], pid['r']), 'a page outside the group')
+        sim.pairs()
+        self.assertIn('one_group', sim.report())
+
     def test_the_record_names_the_needs_it_fits_and_cuts_against(self):
         rec = text(self.page.split('id="record"')[1].split('</section>')[0])
         self.assertIn('Fits: Denver cyclists need streets where a driver cannot hit them', rec)
@@ -502,6 +513,9 @@ class TheFiler(unittest.TestCase):
         for said, reads in (('No group speaks for them in any source I opened.', 'No group speaks for them in any source consulted.'),
                             ('I read the poll only through a news report.', 'The poll was read only through a news report.'),
                             ('The record is thin because I found no survey.', 'The record is thin because no survey was found.'),
+                            ('Two polls are old. I found no newer survey that reports the same segments.',
+                             'Two polls are old. No newer survey was found that reports the same segments.'),
+                            ('I found no source confirming that the party campaigned.', 'No source was found confirming that the party campaigned.'),
                             ('I opened no source on IVF costs, so it rests on reasons.', 'No source was found on IVF costs, so it rests on reasons.')):
             self.assertEqual(A.cap(said), reads)
             self.assertIsNone(A.bad_words(A.cap(said)))
@@ -751,6 +765,30 @@ class TheEdits(unittest.TestCase):
         self.assertEqual(FOUND['research']['needs'][0]['tie_claim'], EDITS[0]['from'])
         _, _, refused = self.A.apply_edits(FOUND, [EDITS[0], EDITS[0]])
         self.assertEqual([r['refused'] for r in refused], ['the words are no longer there'], 'an edit written for words already changed is refused')
+
+    def test_a_second_round_of_edits_is_kept_after_the_first_and_a_rerun_replaces_only_its_own_round(self):
+        import collect as C
+        def run(d, edits, ok):
+            os.makedirs(d, exist_ok=True)
+            with open(os.path.join(d, 'journal.jsonl'), 'w') as fh:
+                for i, (lab, res) in enumerate((('edit:riders', {'edits': edits, 'unfixed': [{'fault_id': 9, 'reason': 'no figure'}]}),
+                                                ('check:riders', {'checks': [{'n': j, 'ok': o, 'reason': 'r', 'to': ''} for j, o in enumerate(ok)]}))):
+                    fh.write(json.dumps({'type': 'started', 'key': str(i), 'label': lab}) + '\n')
+                    fh.write(json.dumps({'type': 'result', 'key': str(i), 'result': res}) + '\n')
+            return d
+        out = os.path.join(self.dir, 'rounds')
+        first = run(os.path.join(self.dir, 'r1'), [EDITS[0], EDITS[1]], [True, False])
+        second = [dict(EDITS[0], **{'from': EDITS[0]['to'], 'to': EDITS[0]['to'].replace('2023', 'the 2023 city poll')})]
+        C.kept_edits([first], out=out)
+        C.kept_edits([run(os.path.join(self.dir, 'r2'), second, [True])], out=out, rnd=2)
+        C.kept_edits([run(os.path.join(self.dir, 'r2'), second, [True])], out=out, rnd=2)
+        got = json.load(open(os.path.join(out, 'riders.json')))
+        self.assertEqual([(e['round'], e['to']) for e in got['edits']], [(1, EDITS[0]['to']), (2, second[0]['to'])])
+        self.assertEqual([e['round'] for e in got['turned_down']], [1])
+        self.assertEqual([u['round'] for u in got['unfixed']], [1, 2])
+        done, _, refused = self.A.apply_edits(FOUND, got['edits'])
+        self.assertEqual(refused, [], 'the second round reads the words the first round left')
+        self.assertTrue(done['research']['needs'][0]['tie_claim'].endswith('in the 2023 city poll.'))
 
 
 if __name__ == '__main__':

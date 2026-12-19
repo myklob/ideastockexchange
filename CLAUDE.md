@@ -348,7 +348,8 @@ itself or with no one, or is about an institution and not its members) is record
 the reason. The need and its tie stay on the page. Before a new group is filed its page is read the way a visitor reads
 it: `review.js` has a reader list faults on a trial build and a second reader keep the real ones, `edit.js` has an editor
 rewrite the research's words for each and a third reader try to break each rewrite, and `collect.py --page-text`,
-`--review` and `--edits` carry each step to the next; `apply.py` applies `edits/<key>.json` to a copy of the research
+`--review` and `--edits` carry each step to the next (a second review of the page as edited gets a second round,
+`--edits --round 2`, kept after the first); `apply.py` applies `edits/<key>.json` to a copy of the research
 (an edit whose words are no longer there is refused, a drop marks and never removes, a whole need is never dropped, a
 group already filed takes none). A fault in the layout is fixed in `render_site.py` for every group instead.
 `factcheck/` re-checks published rows with a Workflow run (`batches.py` cuts the rows not yet judged,

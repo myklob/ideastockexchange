@@ -566,8 +566,9 @@ GROUP_PARTS = [
      'Accounts of what went wrong or how the world works that the group widely tells, attributed to it, with what shows that '
      'it holds them and who mostly does not. A story is not endorsed by being listed.'),
     ('group-premises', 'Arguments That Carry Weight With Them',
-     'Kinds of argument the group weighs more heavily than others do: an appeal to scripture, to founders&rsquo; intent, to '
-     'lived experience, to market outcomes, to peer-reviewed data. Knowing them says which reasons can reach the group.'),
+     'Kinds of argument that carry weight with the group: an appeal to scripture, to founders&rsquo; intent, to lived '
+     'experience, to market outcomes, to peer-reviewed data. Where a source shows who weighs one less, the page names them; '
+     'where none was read, the line says so. Knowing them says which reasons can reach the group.'),
     ('group-conclusions', 'Conclusions Others Do Not Share',
      'Conclusions most of the group accepts, on the left, or rejects, on the right, where most of the comparison group does '
      'the opposite, with the readings that show the gap.'),

@@ -121,7 +121,7 @@ def judged(verdicts, iid, ev):
 
 
 # the researcher's notes on the record are written in the first person; a page is not
-IMPERSONAL = [(r'\bI (?:found|opened) no (\w+)', r'no \1 was found'), (r'\breached us through (\w+)', r'is known only through \1'),
+IMPERSONAL = [(r"\bI (?:found|opened) no ((?:[\w'-]+ ){0,3}?[\w'-]+?)(?=(?: that| which| on| for| about| in| to| from| with| of| \w+ing)\b|[,.;:)]|$)", r'no \1 was found'), (r'\breached us through (\w+)', r'is known only through \1'),
               (r'\b(\w+) I (?:opened|checked|consulted)\b', r'\1 consulted'), (r'\bI read the ([^.]*?) only through\b', r'the \1 was read only through')]
 
 

@@ -3751,7 +3751,7 @@ EXPLAIN = [
      'Positions are what people say they want; interests are why. A compromise is built out of interests, so knowing who has a stake, what they actually need, and which of those needs hold up is where a way through starts.',
      None),
     ('groups', 'Groups',
-     'Each group of people with a stake, such as a faith, a party, an age group or the people of a city, with what it needs now, what it would need if things changed, and what it shares with most people.',
+     'Each group of people with a stake, such as a faith, a party, an age group or the people of a city, with what it needs now, what it would need if things changed, and what it shares with others.',
      'A group is named the way a neutral survey names it. Each need is written as "<who> need <what>" and is an interest with its own page, where its Validity is argued. Beside it sits a claim that the need moves this group more than it moves the group it is compared with, with the findings that show it filed beneath it, each typed by the kind of source it rests on; that claim\'s truth score is the need\'s Drives. A need nobody has argued reads 0.50 for Validity, and a tie nothing stands behind reads 0.50 for Drives. Interest score is Validity x Drives, and each group\'s needs are ranked by it; a reader can re-rank them by Drives or by Validity. Among needs that tie, the one lower on Maslow\'s ladder comes first. The list ranks groups by how many of their needs have a finding behind the tie. Stories, arguments, conclusions, the group\'s record and its divisions are shown with their sources and move no score.',
      'Positions are what people say they want; interests are why. Knowing which needs really move which people, and which hold up, is where a way through a conflict starts. Treating a motive as a claim that needs evidence keeps the page from turning into a list of stereotypes.',
      None),
@@ -5393,8 +5393,8 @@ GROUP_PART = dict(GROUP_PARTS)
 NEED_MARK = {'likely': ' (if things change)', 'common': ' (common ground)'}
 DRIVES_GROUP_TIP = ('How sure the site is that this need moves this group more than it moves other people: the truth '
                     'score of the claim that says so, argued on its own page with the findings beneath it')
-DRIVES_SHARED_TIP = ('How sure the site is that this group holds this need about as much as most people do: the truth '
-                     'score of the claim that says so, argued on its own page')
+DRIVES_SHARED_TIP = ('How sure the site is that this group holds this need about as much as the people it is compared with '
+                     'do: the truth score of the claim that says so, argued on its own page')
 VALIDITY_TIP = 'Whether the need should be honored, argued on its own page. Who holds it, and how many, never counts'
 GROUP_TOTAL_TIP = 'Validity x Drives: how much this need weighs for this group. The needs are ranked by it'
 # progressive enhancement: buttons that re-rank a table of needs by any of its three numbers. With scripts off the
@@ -5539,7 +5539,7 @@ def said_table(H, rows, head, extra=None):
 
 def render_group(c, gkey, title):
     """One group of people with a stake: who they are, what they need (now, under named scenarios, and in common with
-    most people), where each need is at stake, the stories, arguments and conclusions that set them apart, what they
+    the people it is compared with), where each need is at stake, the stories, arguments and conclusions that set them apart, what they
     did, how they divide, and what could not be found. Everything typed carries its source; every number is a page's."""
     g = c.groups[gkey]; name = g.get('name') or gkey
     H = Html(c, '../p/', up='../')
@@ -5579,7 +5579,7 @@ def render_group(c, gkey, title):
     cap = 'Drives is how sure the site is that a need moves this group more than other people; Validity, whether the need should be honored.'
     for part, ns, blurb in (('needs', now, cap),
                             ('likely', likely, 'What this group would need under a named scenario, read from what it needs now.'),
-                            ('common', common, 'Needs this group holds at about the rate most people do: ground a compromise can be built on. Here Drives is how sure the site is of that.')):
+                            ('common', common, 'Needs this group holds about as often as the people each one compares it with: ground for a compromise. Here Drives is how sure the site is of that.')):
         if not ns: continue
         o.append(H.section(GROUP_PART[part], blurb, GUIDE.link('group-' + part), anchor=part))
         o.append(need_table(H, c, ns) + '</section>')
@@ -5600,7 +5600,7 @@ def render_group(c, gkey, title):
         o.append(H.section(GROUP_PART['stories'], 'Accounts of what went wrong, or how the world works, that this group widely tells.', GUIDE.link('group-stories'), anchor='stories'))
         o.append(said_table(H, by['group_story'], 'Story', lambda e, x: f'<div class="src">Mostly rejected by: {esc(x["rejected_by"])}</div>' if (x.get('rejected_by') or '').strip() else '') + '</section>')
     if has['premises']:
-        o.append(H.section(GROUP_PART['premises'], 'Kinds of argument this group weighs more heavily than others do.', GUIDE.link('group-premises'), anchor='premises'))
+        o.append(H.section(GROUP_PART['premises'], 'Kinds of argument that carry weight with this group, each with who weighs it less where a source shows that.', GUIDE.link('group-premises'), anchor='premises'))
         o.append(said_table(H, by['group_premise'], 'Argument', lambda e, x: f'<div class="src">Weighed less by: {esc(x["weighed_less_by"])}</div>' if (x.get('weighed_less_by') or '').strip() else '') + '</section>')
     if has['conclusions']:
         o.append(H.section(GROUP_PART['conclusions'], 'Conclusions most of this group accepts or rejects where most of the comparison group does the opposite.', GUIDE.link('group-conclusions'), anchor='conclusions'))

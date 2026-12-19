@@ -3469,7 +3469,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
             self.assertNotIn(RS.VOTE_NOTE, h, f'{key}: the longer account of a vote is back on the page')
             n = self.c.votes.get(key)
             self.assertEqual(thumbs(h1)[0], (n['agree'], n['disagree']) if n else (0, 0), f'{key}: the thumbs show the wrong counts')
-            if not n: self.assertNotIn('who voted', h1, f'{key} links to votes it does not have')
+            if not n: self.assertNotIn('class="vn"', h1, f'{key} links to votes it does not have')
 
     def test_every_argument_row_that_is_a_page_carries_its_own_two_vote_links(self):
         """The brief asks for a small agree/disagree on each argument row, not only on the heading line."""

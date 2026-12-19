@@ -84,7 +84,7 @@ class TestOnTheCorpus(unittest.TestCase):
         full = set()
         for i, a in enumerate(ids):
             for b in ids[i + 1:]:
-                if self.s.between(a, b) >= self.s.flag and not self.s.finding_on(a, b): full.add((a, b))
+                if self.s.between(a, b) >= self.s.flag and not self.s.finding_on(a, b) and not self.s.one_groups_cells(a, b): full.add((a, b))
         got = {(r['a'], r['b']) for r in self.s.pairs()}
         self.assertEqual(got, full, 'the index and the full sweep disagree')
 
