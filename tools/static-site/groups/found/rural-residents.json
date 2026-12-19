@@ -1,0 +1,1955 @@
+{
+ "key": "rural-residents",
+ "research": {
+  "name": "Rural residents",
+  "aka": [
+   "rural Americans",
+   "people in rural counties",
+   "small-town residents",
+   "nonmetropolitan residents"
+  ],
+  "definition": "Rural residents are U.S. residents who live outside cities and their suburbs, in small towns, open country and farm areas. Sources draw the line differently: the Census Bureau counts as rural everyone outside an urban area of at least 5,000 people or 2,000 housing units, USDA's Economic Research Service uses Office of Management and Budget nonmetropolitan counties, the 2026 KFF and Associated Press survey used census tracts with rural commuting codes 5 to 10, and Pew Research Center lets people describe their own community as rural. Rural residents are not the same group as farmers, who ran nearly 1.9 million farms in 2024 and are a small minority of rural people, and the Census count runs about 20 million higher than the county count because many people in Census-rural areas live inside metropolitan counties.",
+  "size": "About 66.3 million people, 20.0 percent of U.S. residents, lived in Census-defined rural areas in 2020; under the nonmetropolitan county definition, 46.2 million people (14 percent) did in July 2024.",
+  "size_evidence": {
+   "kind": "statistics",
+   "finding": "The 2020 Census counted 66,300,254 people, 20.0% of the U.S. population, living in rural areas.",
+   "source_title": "2020 Census Urban Areas Facts",
+   "publisher": "U.S. Census Bureau",
+   "year": "2020",
+   "url": "https://www.census.gov/programs-surveys/geography/guidance/geo-areas/urban-rural/2020-ua-facts.html",
+   "quote": "Total rural population 66,300,254",
+   "group_reading": "66,300,254 people (20.0%)"
+  },
+  "organised": "No single body organises rural residents. They act through county, township and small-town governments, school districts, churches, cooperatives and farm groups, and through state and federal lawmakers elected from rural districts.",
+  "speaks_for": "No organisation speaks for rural residents as a whole on the record. Farm organisations speak for farm operators, who are a small minority of rural people; hospital and rural health associations speak for providers; elected officials speak for their districts. This page relies instead on surveys of rural people by Pew Research Center and by KFF with the Associated Press, and on federal statistics.",
+  "record_note": "The newest broad survey of rural people is the KFF and Associated Press survey of 2,241 rural registered voters in August 2026, which has no urban comparison group. Most side-by-side comparisons of rural and urban needs and values come from Pew Research Center's survey of 2018, now eight years old; newer Pew data compare the groups only on guns (2023), local wind and solar projects (2024) and the 2016 to 2024 vote. Pew counts people who call their community rural, KFF and AP use census tracts, and federal agencies use nonmetropolitan counties, so figures from different sources are not strictly comparable.",
+  "comparison": "U.S. adults who describe their community as urban (Pew surveys), with suburban adults where a source gives them; agency figures compare nonmetropolitan with metropolitan counties or with all U.S. residents.",
+  "needs": [
+   {
+    "need": "Rural residents need hospitals, doctors and clinics close enough to reach when they are sick or injured.",
+    "rung": "safety",
+    "conflict": "health care",
+    "status": "current",
+    "value": "health",
+    "measured_by": "Share of rural residents who say their community lacks enough hospitals or doctors, and the count of rural hospital closures.",
+    "shared_with_most": false,
+    "prevalence": "35%",
+    "tie_claim": "A larger share of rural adults than suburban adults said in 2018 that access to good doctors and hospitals is a problem where they live.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's 2018 survey, about two-thirds of rural adults said access to health care was a major or minor problem where they live, while 64% of suburban adults said it was not a problem.",
+      "source_title": "What Unites and Divides Urban, Suburban and Rural Communities",
+      "publisher": "Pew Research Center",
+      "year": "2018",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf",
+      "quote": "When it comes to access to health care, two-thirds of rural residents say this is either a major or minor problem where they live. By comparison, roughly the same share of suburbanites (64%) say this is not a problem where they live.",
+      "group_reading": "about two-thirds call it a problem",
+      "comparison_reading": "64% call it not a problem",
+      "comparison_group": "suburban adults",
+      "question": "Whether access to good doctors and hospitals is a problem in the local community"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the KFF and Associated Press survey of rural registered voters in August 2026, 35% said their community does not have enough hospitals, up from 21% of rural voters in 2017.",
+      "source_title": "KFF/AP Rural Voters Survey (August 2026)",
+      "publisher": "KFF",
+      "year": "2026",
+      "url": "https://www.kff.org/public-opinion/kff-ap-rural-voters-survey/",
+      "quote": "a notable share (35%) say their communities do not have enough hospitals",
+      "group_reading": "35%",
+      "comparison_reading": "21%",
+      "comparison_group": "rural voters in 2017",
+      "question": "Whether the local community has enough hospitals"
+     },
+     {
+      "kind": "statistics",
+      "finding": "The Sheps Center at the University of North Carolina counts 198 rural hospital closures and conversions since January 2005, 110 complete closures and 88 hospitals that stopped inpatient care, not counting conversions to Rural Emergency Hospitals.",
+      "source_title": "Rural Hospital Closures",
+      "publisher": "Cecil G. Sheps Center for Health Services Research, University of North Carolina",
+      "year": "2026",
+      "url": "https://www.shepscenter.unc.edu/programs-projects/rural-health/rural-hospital-closures/",
+      "quote": "198 Rural Hospital Closures and Conversions since January 2005",
+      "group_reading": "198 closures and conversions since 2005"
+     }
+    ],
+    "against": [
+     {
+      "point": "In the 2018 Pew survey the gap with urban adults on calling access to good doctors and hospitals a major problem was only five points (23% of rural against 18% of urban adults).",
+      "source_title": "What Unites and Divides Urban, Suburban and Rural Communities",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+     },
+     {
+      "point": "The 2026 KFF and AP survey asked only rural voters, so it shows a rise over time but gives no urban comparison."
+     }
+    ]
+   },
+   {
+    "need": "Rural residents need fast, reliable home internet service where they live.",
+    "rung": "safety",
+    "conflict": "technology, AI and platform regulation",
+    "status": "current",
+    "value": "connection",
+    "measured_by": "Share of rural residents with access to fixed broadband at 100/20 Mbps, and the share who call internet access a local problem.",
+    "shared_with_most": false,
+    "prevalence": "58%",
+    "tie_claim": "A larger share of rural adults than urban adults said in 2018 that access to high-speed internet is a problem where they live.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2018 survey, 58% of rural adults said access to high-speed internet was a problem where they live, including 24% who called it a major problem, against 43% of urban adults.",
+      "source_title": "What Unites and Divides Urban, Suburban and Rural Communities",
+      "publisher": "Pew Research Center",
+      "year": "2018",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf",
+      "quote": "Similarly, while 58% of adults in rural areas say access to high-speed internet is a problem for them ... smaller shares of urban (43%) and suburban (36%) residents say this is a problem where they live.",
+      "group_reading": "58%",
+      "comparison_reading": "43%",
+      "comparison_group": "urban adults",
+      "question": "Whether access to high-speed internet is a problem in the local community"
+     },
+     {
+      "kind": "statistics",
+      "finding": "The FCC's 2024 broadband report found about 28% of people in rural areas and about 23% of people on Tribal lands lacked access to fixed broadband at 100/20 Mbps, against about 7% of all Americans.",
+      "source_title": "2024 Section 706 Report (FCC 24-27)",
+      "publisher": "Federal Communications Commission",
+      "year": "2024",
+      "url": "https://docs.fcc.gov/public/attachments/FCC-24-27A1.pdf",
+      "quote": "Rural areas and Tribal lands significantly trail more urban areas, with approximately 28% of people living in rural areas and approximately 23% of people living on Tribal lands lacking access to 100/20 Mbps fixed broadband services.",
+      "group_reading": "about 28% without 100/20 Mbps access",
+      "comparison_reading": "about 7%",
+      "comparison_group": "all U.S. residents",
+      "question": "Availability of fixed terrestrial broadband at 100 Mbps download and 20 Mbps upload"
+     }
+    ],
+    "against": [
+     {
+      "point": "The FCC expects the federal BEAD program and state programs to narrow the rural gap in the coming years, so the need may shrink.",
+      "quote": "While we expect the Broadband Equity, Access, and Deployment (BEAD) Program and other federal and state programs will narrow these divides in the coming years",
+      "source_title": "2024 Section 706 Report (FCC 24-27)",
+      "url": "https://docs.fcc.gov/public/attachments/FCC-24-27A1.pdf"
+     },
+     {
+      "point": "The survey comparison of rural and urban adults dates from 2018."
+     }
+    ]
+   },
+   {
+    "need": "Rural residents need good-paying jobs in or near the communities where they live.",
+    "rung": "safety",
+    "conflict": "trade, jobs and wages",
+    "status": "current",
+    "value": "economic security",
+    "measured_by": "Share of rural residents rating local job opportunities as poor, and rural employment against its 2000 level.",
+    "shared_with_most": false,
+    "prevalence": "72%",
+    "tie_claim": "A larger share of rural adults than urban adults said in 2018 that the availability of jobs is a major problem in their community.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2018 survey, 42% of rural adults called the availability of jobs a major problem in their community, against 34% of urban adults and 22% of suburban adults.",
+      "source_title": "What Unites and Divides Urban, Suburban and Rural Communities",
+      "publisher": "Pew Research Center",
+      "year": "2018",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf",
+      "quote": "Rural residents are significantly more likely than those living in urban or suburban areas to say the availability of jobs: 42% of rural residents say this is a major problem in their community, compared with 34% of urban and 22% of suburban residents.",
+      "group_reading": "42%",
+      "comparison_reading": "34%",
+      "comparison_group": "urban adults",
+      "question": "Whether the availability of jobs is a major problem in the local community"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the August 2026 KFF and Associated Press survey, 72% of rural registered voters rated job opportunities in their communities negatively.",
+      "source_title": "KFF/AP Rural Voters Survey (August 2026)",
+      "publisher": "KFF",
+      "year": "2026",
+      "url": "https://www.kff.org/public-opinion/kff-ap-rural-voters-survey/",
+      "quote": "Seven in ten rural voters (72%) also rate job opportunities in their communities negatively",
+      "group_reading": "72%",
+      "question": "Rating of job opportunities in the local community"
+     },
+     {
+      "kind": "statistics",
+      "finding": "USDA's Economic Research Service reports that by 2025 U.S. employment was about 23% above its 2000 level, while rural (nonmetropolitan) employment was still slightly below its 2000 level.",
+      "source_title": "Webinar Transcript: Rural America at a Glance, 2026 Edition",
+      "publisher": "USDA Economic Research Service",
+      "year": "2025",
+      "url": "https://www.ers.usda.gov/sites/default/files/Webinar%20Transcript_RAaaG%2026.pdf",
+      "quote": "By 2025, national employment was about 23 percent higher than in 2000, while rural employment remained slightly below its 2000 level.",
+      "group_reading": "slightly below the 2000 level",
+      "comparison_reading": "about 23% above the 2000 level",
+      "comparison_group": "all U.S. employment"
+     }
+    ],
+    "against": [
+     {
+      "point": "Pew found that worry about jobs tracks race and income more than place: in 2018, rural nonwhite adults (53%) were far more likely than rural white adults (38%) to call jobs a major problem.",
+      "quote": "In some cases, such as drug addiction and jobs, views about the severity of local problems are more strongly linked to race and socio-economic status than they are to the type of community one lives in",
+      "source_title": "What Unites and Divides Urban, Suburban and Rural Communities",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+     },
+     {
+      "point": "The rural-urban gap in 2018 was eight points, and the 2026 figures have no urban comparison."
+     }
+    ]
+   },
+   {
+    "need": "Rural residents need to be able to own guns to protect themselves and their families.",
+    "rung": "safety",
+    "conflict": "guns",
+    "status": "current",
+    "value": "self-protection",
+    "measured_by": "Share of rural adults who see gun ownership as a safety measure, and rural gun ownership rates.",
+    "shared_with_most": false,
+    "prevalence": "65%",
+    "tie_claim": "A larger share of rural adults than urban adults say gun ownership does more to increase safety than to reduce it.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's June 2023 survey, 65% of rural adults said gun ownership does more to increase safety by letting law-abiding citizens protect themselves, against 34% of urban adults.",
+      "source_title": "Gun Violence Widely Viewed as a Major and Growing National Problem",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/06/PP_2023.06.28_gun-violence_REPORT.pdf",
+      "quote": "Views of gun ownership are also closely tied to where one lives, with those who say they live in rural areas about twice as likely as those who live in urban areas to say that gun ownership increases safety (65% vs. 34%).",
+      "group_reading": "65%",
+      "comparison_reading": "34%",
+      "comparison_group": "urban adults",
+      "question": "Does gun ownership do more to increase safety or to reduce safety?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's June 2023 survey, 47% of rural adults said they own a gun, against 30% of suburban adults and 20% of urban adults.",
+      "source_title": "For Most U.S. Gun Owners, Protection Is the Main Reason They Own a Gun",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/08/PP_2023.08.16_gun-owners_REPORT.pdf",
+      "quote": "Gun ownership is far more common among residents of rural areas (47%) than among people living in suburbs (30%) or urban areas (20%).",
+      "group_reading": "47%",
+      "comparison_reading": "20%",
+      "comparison_group": "urban adults",
+      "question": "Personally own a gun"
+     }
+    ],
+    "against": [
+     {
+      "point": "Party divides views of guns more than place does, and a third of rural adults (33%) say gun ownership does more to reduce safety.",
+      "quote": "79% of Republicans and independents who lean toward the Republican Party say that gun ownership increases safety, while a nearly identical share of Democrats and Democratic leaners (78%) say it decreases safety.",
+      "source_title": "Gun Violence Widely Viewed as a Major and Growing National Problem",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/06/PP_2023.06.28_gun-violence_REPORT.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Rural residents need a fair share of federal money and attention for rural communities.",
+    "rung": "esteem",
+    "conflict": "taxes and the size of government",
+    "status": "current",
+    "value": "fairness",
+    "measured_by": "Share of rural residents who say rural areas get less than their fair share of federal money.",
+    "shared_with_most": false,
+    "prevalence": "71%",
+    "tie_claim": "A larger share of rural adults than urban adults said in 2018 that rural areas receive less than their fair share of federal dollars.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2018 survey, 71% of rural adults said rural areas receive less than their fair share of federal dollars, against 61% of suburban adults and 57% of urban adults.",
+      "source_title": "What Unites and Divides Urban, Suburban and Rural Communities",
+      "publisher": "Pew Research Center",
+      "year": "2018",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf",
+      "quote": "About seven-in-ten rural residents (71%), and somewhat narrower majorities in suburban (61%) and urban (57%) communities, say rural areas receive less than their fair share of federal dollars.",
+      "group_reading": "71%",
+      "comparison_reading": "57%",
+      "comparison_group": "urban adults",
+      "question": "When it comes to federal money, do rural areas receive more than, less than, or about their fair share?"
+     }
+    ],
+    "against": [
+     {
+      "point": "Majorities in every community type agreed in 2018, and Pew found the view barely varied by party or demographics, so it is widely shared rather than distinctly rural.",
+      "quote": "These views don't vary considerably across demographic or partisan lines.",
+      "source_title": "What Unites and Divides Urban, Suburban and Rural Communities",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+     },
+     {
+      "point": "No figures on federal spending per person in rural against urban counties were found to test whether the belief is accurate, and the survey is from 2018."
+     }
+    ]
+   },
+   {
+    "need": "Rural residents need the customs and values of their communities to carry on as newcomers from other countries arrive.",
+    "rung": "belonging",
+    "conflict": "immigration",
+    "status": "current",
+    "value": "tradition",
+    "measured_by": "Share of rural residents who see newcomers from abroad as a threat to American customs and values.",
+    "shared_with_most": false,
+    "prevalence": "57%",
+    "tie_claim": "A larger share of rural adults than urban adults said in 2018 that the growing number of newcomers from other countries threatens traditional American customs and values.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2018 survey, 57% of rural adults said the growing number of newcomers from other countries threatens traditional American customs and values, against 35% of urban adults.",
+      "source_title": "What Unites and Divides Urban, Suburban and Rural Communities",
+      "publisher": "Pew Research Center",
+      "year": "2018",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf",
+      "quote": "% saying the growing number of newcomers from other countries ... Threatens traditional American customs and values 35 42 57",
+      "group_reading": "57%",
+      "comparison_reading": "35%",
+      "comparison_group": "urban adults",
+      "question": "Does the growing number of newcomers from other countries threaten traditional American customs and values or strengthen American society?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2018 survey, 65% of rural Democrats said newcomers from other countries strengthen American society, against 75% of urban Democrats, so the rural difference held within one party.",
+      "source_title": "What Unites and Divides Urban, Suburban and Rural Communities",
+      "publisher": "Pew Research Center",
+      "year": "2018",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf",
+      "quote": "Among Democrats, those in urban (75%) and suburban areas (81%) are more likely than those in rural areas (65%) to say the growing number of newcomers strengthens American society rather than threatening traditional American customs and values.",
+      "group_reading": "65% of rural Democrats say newcomers strengthen society",
+      "comparison_reading": "75%",
+      "comparison_group": "urban Democrats"
+     }
+    ],
+    "against": [
+     {
+      "point": "Among Republicans the gap by place was small in 2018 (78% of rural against 70% of urban Republicans saw a threat), so much of the rural-urban gap reflects party makeup.",
+      "quote": "Differences on this question within the Republican coalition are more modest: 78% of rural Republicans say the growing number of newcomers threatens traditional American customs and values.",
+      "source_title": "What Unites and Divides Urban, Suburban and Rural Communities",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+     },
+     {
+      "point": "Rural counties now depend on immigrants to grow: about half of nonmetro net migration gains between 2023 and 2024 came from international migration.",
+      "quote": "About half (48 percent) of net migration gains in nonmetro counties between 2023 and 2024 were",
+      "source_title": "Population & Migration",
+      "url": "https://ers.usda.gov/topics/rural-economy-population/population-migration"
+     },
+     {
+      "point": "No rural-urban comparison on immigration newer than 2018 was found."
+     }
+    ]
+   },
+   {
+    "need": "Rural residents need public transportation for neighbors who cannot drive or do not own a car.",
+    "rung": "safety",
+    "conflict": "transportation (cars, transit, streets)",
+    "status": "current",
+    "value": "mobility",
+    "measured_by": "Share of rural residents who call access to public transportation a major local problem.",
+    "shared_with_most": false,
+    "prevalence": "43%",
+    "tie_claim": "A larger share of rural adults than urban adults said in 2018 that access to public transportation is a major problem where they live.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2018 survey, 43% of rural adults called access to public transportation a major problem in their local community, against 19% of urban adults and 25% of suburban adults.",
+      "source_title": "What Unites and Divides Urban, Suburban and Rural Communities",
+      "publisher": "Pew Research Center",
+      "year": "2018",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf",
+      "quote": "Rural residents are also significantly more likely to say access to public transportation is a major problem where they live.",
+      "group_reading": "43%",
+      "comparison_reading": "19%",
+      "comparison_group": "urban adults",
+      "question": "Whether access to public transportation is a major problem in the local community"
+     }
+    ],
+    "against": [
+     {
+      "point": "The data are from 2018, and the question asked whether public transportation is a problem, not how many rural residents lack a car or cannot drive."
+     }
+    ]
+   },
+   {
+    "need": "Rural residents need their communities to be free of drug addiction and overdose deaths.",
+    "rung": "safety",
+    "conflict": "health care",
+    "status": "current",
+    "value": "health",
+    "measured_by": "Share of rural residents who call drug addiction a major local problem, and rural overdose death rates.",
+    "shared_with_most": true,
+    "prevalence": "46%",
+    "tie_claim": "About the same share of rural adults as urban adults said in 2018 that drug addiction is a major problem in their local community.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2018 survey, 46% of rural adults and 50% of urban adults said drug addiction is a major problem where they live.",
+      "source_title": "What Unites and Divides Urban, Suburban and Rural Communities",
+      "publisher": "Pew Research Center",
+      "year": "2018",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf",
+      "quote": "About half of urban (50%) and rural (46%) adults say drug addiction is a major problem where they live; a smaller but substantial share in the suburbs (35%) say the same about their local community.",
+      "group_reading": "46%",
+      "comparison_reading": "50%",
+      "comparison_group": "urban adults",
+      "question": "Whether drug addiction is a major problem in the local community"
+     },
+     {
+      "kind": "statistics",
+      "finding": "In 2020, the age-adjusted drug overdose death rate was 26.2 per 100,000 in rural (nonmetropolitan) counties and 28.6 in urban (metropolitan) counties.",
+      "source_title": "NCHS Data Brief No. 440: Urban-Rural Differences in Drug Overdose Death Rates, 2020",
+      "publisher": "National Center for Health Statistics, CDC",
+      "year": "2020",
+      "url": "https://www.cdc.gov/nchs/products/databriefs/db440.htm",
+      "quote": "In 2020, the age-adjusted rate of drug overdose deaths was 28.6 per 100,000 standard population in urban counties and 26.2 in rural counties.",
+      "group_reading": "26.2 per 100,000",
+      "comparison_reading": "28.6 per 100,000",
+      "comparison_group": "people in urban counties"
+     }
+    ],
+    "against": [
+     {
+      "point": "The shared concern hides different drug problems: in 2020 deaths involving methamphetamine and similar stimulants ran 31% higher in rural counties.",
+      "quote": "The rate of deaths involving psychostimulants with abuse potential was 31% higher in rural counties (9.4) than in urban counties (7.2).",
+      "source_title": "NCHS Data Brief No. 440",
+      "url": "https://www.cdc.gov/nchs/products/databriefs/db440.htm"
+     },
+     {
+      "point": "Both the survey (2018) and the death rates (2020) are several years old."
+     }
+    ]
+   },
+   {
+    "need": "Rural residents need roads and bridges kept in safe, usable repair.",
+    "rung": "safety",
+    "conflict": "transportation (cars, transit, streets)",
+    "status": "current",
+    "value": "mobility",
+    "measured_by": "Share of rural residents who call the condition of roads and bridges a major local problem.",
+    "shared_with_most": true,
+    "prevalence": "32%",
+    "tie_claim": "About the same share of rural adults as urban adults said in 2018 that the condition of roads and bridges is a major problem where they live.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2018 survey, 32% of rural adults and 36% of urban adults called the condition of roads, bridges and other infrastructure a major problem in their community.",
+      "source_title": "What Unites and Divides Urban, Suburban and Rural Communities",
+      "publisher": "Pew Research Center",
+      "year": "2018",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf",
+      "quote": "The condition of roads, bridges and other infrastructure is a major problem for 36% of urban, 27% of suburban and 32% of rural residents.",
+      "group_reading": "32%",
+      "comparison_reading": "36%",
+      "comparison_group": "urban adults",
+      "question": "Whether the condition of roads and bridges is a major problem in the local community"
+     }
+    ],
+    "against": [
+     {
+      "point": "Rural and urban travel worries differ in kind: in 2018 only 13% of rural adults called traffic a major problem, against 36% of urban adults.",
+      "quote": "Traffic, on the other hand, is a much bigger problem for those living in cities (36% say this is a major problem) or suburbs (29%) than it is for adults living in a rural area (13%).",
+      "source_title": "What Unites and Divides Urban, Suburban and Rural Communities",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Rural residents need Medicaid to keep paying for their care and for the hospitals and clinics that serve them.",
+    "rung": "safety",
+    "conflict": "health care",
+    "status": "likely",
+    "value": "health security",
+    "measured_by": "Medicaid coverage among rural residents and the number of rural hospital closures after federal Medicaid cuts.",
+    "shared_with_most": true,
+    "prevalence": "24%",
+    "tie_claim": "About the same share of rural residents as urban residents are covered by Medicaid.",
+    "scenario": "If federal Medicaid spending falls over the next five years, rural hospitals and clinics that rely on Medicaid payments will face cuts or closure.",
+    "reasoning": "Medicaid covers a slightly larger share of rural than urban people, pays for nearly half of rural births and a fifth of rural hospital stays, and KFF reports researchers' estimate that more than 300 rural hospitals could be put at risk by the 2025 House Medicaid cuts.",
+    "would_confirm": "A rise in rural hospital closures or conversions counted by the Sheps Center after Medicaid cuts take effect, or rural voters ranking Medicaid cuts among their top concerns.",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "KFF's analysis of 2023 Census survey data found Medicaid covered 24% of people in rural (nonmetropolitan) areas against 21% in urban areas, counting people with both Medicaid and Medicare.",
+      "source_title": "5 Key Facts About Medicaid Coverage for People Living in Rural Areas",
+      "publisher": "KFF",
+      "year": "2023",
+      "url": "https://www.kff.org/medicaid/issue-brief/5-key-facts-about-medicaid-coverage-for-people-living-in-rural-areas/",
+      "quote": "Medicaid covers a somewhat higher share of people",
+      "group_reading": "24%",
+      "comparison_reading": "21%",
+      "comparison_group": "people in urban (metropolitan) areas"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the August 2026 KFF and Associated Press survey, 92% of rural registered voters said Medicaid is important for people in their local community.",
+      "source_title": "KFF/AP Rural Voters Survey (August 2026)",
+      "publisher": "KFF",
+      "year": "2026",
+      "url": "https://www.kff.org/public-opinion/kff-ap-rural-voters-survey/",
+      "quote": "The overwhelming majority (92%) of rural voters say Medicaid is important for people in their local community",
+      "group_reading": "92%",
+      "question": "How important Medicaid is for people in the local community"
+     },
+     {
+      "kind": "expert_data",
+      "finding": "KFF reports that Medicaid pays for nearly half of all births in rural areas and one-fifth of inpatient discharges in rural hospitals.",
+      "source_title": "5 Key Facts About Medicaid Coverage for People Living in Rural Areas",
+      "publisher": "KFF",
+      "year": "2025",
+      "url": "https://www.kff.org/medicaid/issue-brief/5-key-facts-about-medicaid-coverage-for-people-living-in-rural-areas/",
+      "quote": "Medicaid covers nearly half of all births in rural areas and one-fifth of inpatient discharges in rural hospitals.",
+      "group_reading": "nearly half of rural births; one-fifth of rural hospital discharges"
+     }
+    ],
+    "against": [
+     {
+      "point": "KFF's 24% and 21% figures include people covered by both Medicaid and Medicare, and the gap between rural and urban coverage is only three points."
+     },
+     {
+      "point": "The 92% figure comes from a survey of rural voters only, so it does not show rural residents value Medicaid more than urban residents do."
+     }
+    ]
+   },
+   {
+    "need": "Rural residents who farm need crop and livestock prices and markets that let farming pay a living.",
+    "rung": "safety",
+    "conflict": "trade, jobs and wages",
+    "status": "likely",
+    "value": "livelihood",
+    "measured_by": "Net farm income, farm household income from farming, and population change in farming-dependent counties.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "tie_claim": "More people moved out of farming-dependent rural counties than moved in from 2020 to 2025, unlike most other types of rural counties.",
+    "scenario": "If net farm income keeps falling as USDA forecasts for 2026, rural residents who farm will need better prices or new markets to stay on the land.",
+    "reasoning": "USDA forecasts net farm income 11.8% lower in 2026 than in 2025, and the median farm household lost money from farming in 2025. Farming-dependent counties were already losing people to out-migration from 2020 to 2025 while most other rural county types grew.",
+    "would_confirm": "Surveys of rural farm households, or testimony by farm organisations, naming crop prices, export markets or farm aid as their top need.",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "USDA's Economic Research Service forecast in December 2026 that U.S. net farm income would be $143.6 billion in 2026, down $19.2 billion or 11.8% from 2025.",
+      "source_title": "Highlights From the Farm Income Forecast",
+      "publisher": "USDA Economic Research Service",
+      "year": "2026",
+      "url": "https://www.ers.usda.gov/topics/farm-economy/farm-sector-income-finances/highlights-from-the-farm-income-forecast",
+      "quote": "Net farm income, a broad measure of profits, is forecast at $143.6 billion for calendar year 2026.",
+      "group_reading": "$143.6 billion forecast for 2026",
+      "comparison_reading": "$19.2 billion (11.8%) higher in 2025",
+      "comparison_group": "U.S. farms in 2025"
+     },
+     {
+      "kind": "statistics",
+      "finding": "In 2025 the median U.S. farm household lost $478 from farming, while its median total household income was $103,495, most of it earned off the farm.",
+      "source_title": "Farm Household Income Estimates",
+      "publisher": "USDA Economic Research Service",
+      "year": "2025",
+      "url": "https://www.ers.usda.gov/topics/farm-economy/farm-household-well-being/farm-household-income-estimates",
+      "quote": "Median household income from farming was a $478 loss in 2025.",
+      "group_reading": "a $478 loss from farming"
+     },
+     {
+      "kind": "statistics",
+      "finding": "USDA's Economic Research Service found that farming- and mining-dependent rural counties lost population from 2020 to 2025 through both natural decrease and net out-migration, while most other rural county types grew modestly.",
+      "source_title": "Webinar Transcript: Rural America at a Glance, 2026 Edition",
+      "publisher": "USDA Economic Research Service",
+      "year": "2025",
+      "url": "https://www.ers.usda.gov/sites/default/files/Webinar%20Transcript_RAaaG%2026.pdf",
+      "quote": "Farming- and mining-dependent counties, by contrast, lost population due to both natural decrease and net out-migration.",
+      "group_reading": "population loss from net out-migration",
+      "comparison_reading": "modest growth",
+      "comparison_group": "most other types of rural counties"
+     }
+    ],
+    "against": [
+     {
+      "point": "Most rural residents do not farm: the U.S. had nearly 1.9 million farms in 2024 against 46.2 million nonmetro residents, and the typical farm household lives mainly on off-farm income.",
+      "source_title": "Webinar Transcript: America's Farms and Ranches at a Glance, 2025 Edition",
+      "url": "https://www.ers.usda.gov/sites/default/files/2026_02_10%20AFRG%20Webinar%20Transcript.pdf"
+     },
+     {
+      "point": "Out-migration from farming counties may reflect consolidation into larger farms and fewer farm jobs, not prices or markets alone."
+     }
+    ]
+   },
+   {
+    "need": "Rural residents need a say in whether large solar, wind and other energy projects are built on the land around them.",
+    "rung": "esteem",
+    "conflict": "climate and energy",
+    "status": "likely",
+    "value": "local control",
+    "measured_by": "Rural support for or opposition to nearby energy projects, and rural voters' backing for local siting rules.",
+    "shared_with_most": false,
+    "prevalence": "51%",
+    "tie_claim": "A larger share of rural adults than urban adults say a solar panel farm built near their community would make the landscape unattractive.",
+    "scenario": "If large solar, wind and power-line projects keep spreading onto rural land over the next five years, rural residents will need a real say in where they go.",
+    "reasoning": "Pew notes that most new wind and solar development is expected in rural areas, where land is cheaper. Rural adults are more likely than urban adults to expect a nearby solar farm to spoil the landscape and less likely to expect lower power bills.",
+    "would_confirm": "Rural voters supporting local approval votes or siting limits on large energy projects at higher rates than urban voters.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's May 2024 survey, 51% of rural adults said a solar panel farm near their community would make the landscape unattractive, against 37% of urban adults.",
+      "source_title": "How Americans View National, Local and Personal Energy Choices",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/06/PS_2024.6.27_energy_REPORT.pdf",
+      "quote": "About half say that a solar panel farm in their community would make the landscape ugly. By contrast, 37% of urban Americans say this.",
+      "group_reading": "51%",
+      "comparison_reading": "37%",
+      "comparison_group": "urban adults",
+      "question": "If a solar panel farm were built near your community, would it make the landscape unattractive?"
+     },
+     {
+      "kind": "expert_claim",
+      "finding": "Pew Research Center notes that many of the wind and solar developments needed for U.S. carbon goals are expected to be built in rural areas.",
+      "source_title": "How Americans View National, Local and Personal Energy Choices",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/06/PS_2024.6.27_energy_REPORT.pdf",
+      "quote": "Many of these wind and solar developments are expected to be in rural areas, where land is more available and cheaper."
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's May 2024 survey, 35% of rural adults said a nearby solar panel farm would lower the price they pay for electricity, against 51% of urban adults.",
+      "source_title": "How Americans View National, Local and Personal Energy Choices",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/06/PS_2024.6.27_energy_REPORT.pdf",
+      "quote": "For example, 35% of rural residents say a local solar panel farm would lower the price they pay for electricity, compared with 51% of urban residents.",
+      "group_reading": "35%",
+      "comparison_reading": "51%",
+      "comparison_group": "urban adults"
+     }
+    ],
+    "against": [
+     {
+      "point": "Party explains part of the gap, since rural adults lean Republican, although Pew finds rural Republicans more critical of these projects than urban Republicans.",
+      "quote": "Still, there are some differences in views among Republicans, with rural Republicans tending to be more critical of renewable energy developments than Republicans living in urban areas.",
+      "source_title": "How Americans View National, Local and Personal Energy Choices",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/06/PS_2024.6.27_energy_REPORT.pdf"
+     },
+     {
+      "point": "Rural adults were as likely as suburban adults (38% each) to expect a nearby solar farm to bring in more tax revenue, so some rural residents see gains from these projects.",
+      "source_title": "How Americans View National, Local and Personal Energy Choices",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/06/PS_2024.6.27_energy_REPORT.pdf"
+     }
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "story": "Many rural residents said in 2018 that people who live in other kinds of communities do not understand the problems rural communities face.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2018 survey, 70% of rural adults said people in other types of communities do not understand the problems their communities face, as did 65% of urban adults about their own communities.",
+     "source_title": "What Unites and Divides Urban, Suburban and Rural Communities",
+     "publisher": "Pew Research Center",
+     "year": "2018",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf",
+     "quote": "About two-thirds or more in urban and rural areas (65% and 70%, respectively) also say people in other types of communities don't understand the problems people in their communities face.",
+     "group_reading": "70%",
+     "comparison_reading": "65%",
+     "comparison_group": "urban adults (about their own communities)"
+    },
+    "rejected_by": "Most urban adults: in 2018, 59% of urban adults said they understand the problems faced by people in rural areas very or somewhat well."
+   },
+   {
+    "story": "Many rural residents said in 2018 that most people in cities have values different from their own.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2018 survey, 58% of rural adults said the values of most people in urban areas are very or somewhat different from theirs.",
+     "source_title": "What Unites and Divides Urban, Suburban and Rural Communities",
+     "publisher": "Pew Research Center",
+     "year": "2018",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf",
+     "quote": "For example, a majority of rural residents (58%) say the values of most people in urban areas are very or somewhat different from theirs.",
+     "group_reading": "58%"
+    },
+    "rejected_by": "About four in ten rural adults (41% in 2018) said most urban people share their values, and rural Democrats were evenly split."
+   },
+   {
+    "story": "Many rural residents said in 2018 that rural areas get less than their fair share of federal money.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2018 survey, 71% of rural adults said rural areas receive less than their fair share of federal dollars, against 57% of urban adults.",
+     "source_title": "What Unites and Divides Urban, Suburban and Rural Communities",
+     "publisher": "Pew Research Center",
+     "year": "2018",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf",
+     "quote": "About seven-in-ten rural residents (71%), and somewhat narrower majorities in suburban (61%) and urban (57%) communities, say rural areas receive less than their fair share of federal dollars.",
+     "group_reading": "71%",
+     "comparison_reading": "57%",
+     "comparison_group": "urban adults"
+    },
+    "rejected_by": "Few reject it outright: in 2018, 15% of urban adults and 7% of rural adults said rural areas get more than their fair share."
+   },
+   {
+    "story": "Many rural voters hold that irresponsible people getting government help they do not deserve is more common than needy people going without help.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the August 2026 KFF and Associated Press survey, 59% of rural registered voters said it is more common that irresponsible people get government help they do not deserve.",
+     "source_title": "KFF/AP Rural Voters Survey (August 2026)",
+     "publisher": "KFF",
+     "year": "2026",
+     "url": "https://www.kff.org/public-opinion/kff-ap-rural-voters-survey/",
+     "quote": "Six in ten (59%) rural voters say it’s more common in America that “irresponsible people get government help they don’t deserve”",
+     "group_reading": "59%"
+    },
+    "rejected_by": "41% of rural voters, a share up 10 points since 2017, say it is more common that needy people go without government help."
+   },
+   {
+    "story": "Many rural voters hold that the cost of living in their communities has become a serious problem.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the August 2026 KFF and Associated Press survey, three in four rural registered voters rated the cost of living in their community only fair or poor, up from half in 2017.",
+     "source_title": "KFF/AP Rural Voters Survey (August 2026)",
+     "publisher": "KFF",
+     "year": "2026",
+     "url": "https://www.kff.org/public-opinion/kff-ap-rural-voters-survey/",
+     "quote": "Three in four rural voters now say the cost of living in their community is “only fair” or “poor”",
+     "group_reading": "three in four"
+    },
+    "rejected_by": "No group of rural voters mostly rejects it; rural Republicans hold it least often (66%, against 85% of rural Democrats)."
+   }
+  ],
+  "arguments": [
+   {
+    "premise": "Gun ownership makes people safer by letting law-abiding citizens protect themselves.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's June 2023 survey, 65% of rural adults said gun ownership does more to increase safety, against 34% of urban adults.",
+     "source_title": "Gun Violence Widely Viewed as a Major and Growing National Problem",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/06/PP_2023.06.28_gun-violence_REPORT.pdf",
+     "quote": "Views of gun ownership are also closely tied to where one lives, with those who say they live in rural areas about twice as likely as those who live in urban areas to say that gun ownership increases safety (65% vs. 34%).",
+     "group_reading": "65%",
+     "comparison_reading": "34%",
+     "comparison_group": "urban adults"
+    },
+    "weighed_less_by": "Urban adults, 64% of whom said in 2023 that gun ownership does more to reduce safety."
+   },
+   {
+    "premise": "Public life should protect traditional American customs and values.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2018 survey, 57% of rural adults said newcomers from other countries threaten traditional American customs and values, against 35% of urban adults.",
+     "source_title": "What Unites and Divides Urban, Suburban and Rural Communities",
+     "publisher": "Pew Research Center",
+     "year": "2018",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf",
+     "quote": "% saying the growing number of newcomers from other countries ... Threatens traditional American customs and values 35 42 57",
+     "group_reading": "57%",
+     "comparison_reading": "35%",
+     "comparison_group": "urban adults"
+    },
+    "weighed_less_by": "Urban adults, 64% of whom said in 2018 that newcomers strengthen American society."
+   },
+   {
+    "premise": "Many tasks are better left to businesses and individuals than to government.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2018 survey, 49% of rural adults said government is doing too many things better left to businesses and individuals, against 28% of urban adults.",
+     "source_title": "What Unites and Divides Urban, Suburban and Rural Communities",
+     "publisher": "Pew Research Center",
+     "year": "2018",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf",
+     "quote": "Is doing too many things better left to businesses and individuals 28 47 49",
+     "group_reading": "49%",
+     "comparison_reading": "28%",
+     "comparison_group": "urban adults"
+    },
+    "weighed_less_by": "Urban adults, 70% of whom said in 2018 that government should do more to solve problems."
+   },
+   {
+    "premise": "The look of the local landscape is a good reason to accept or reject a development.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's May 2024 survey, 51% of rural adults said a nearby solar panel farm would make the landscape unattractive, against 37% of urban adults.",
+     "source_title": "How Americans View National, Local and Personal Energy Choices",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/06/PS_2024.6.27_energy_REPORT.pdf",
+     "quote": "About half say that a solar panel farm in their community would make the landscape ugly. By contrast, 37% of urban Americans say this.",
+     "group_reading": "51%",
+     "comparison_reading": "37%",
+     "comparison_group": "urban adults"
+    },
+    "weighed_less_by": "Urban adults, who are more likely to weigh a project's effect on the local economy and power bills."
+   }
+  ],
+  "conclusions": [
+   {
+    "conclusion": "Gun ownership does more to increase safety than to reduce it.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's June 2023 survey, 65% of rural adults said gun ownership does more to increase safety, against 34% of urban adults.",
+     "source_title": "Gun Violence Widely Viewed as a Major and Growing National Problem",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/06/PP_2023.06.28_gun-violence_REPORT.pdf",
+     "quote": "Views of gun ownership are also closely tied to where one lives, with those who say they live in rural areas about twice as likely as those who live in urban areas to say that gun ownership increases safety (65% vs. 34%).",
+     "group_reading": "65%",
+     "comparison_reading": "34%",
+     "comparison_group": "urban adults"
+    }
+   },
+   {
+    "conclusion": "The growing number of newcomers from other countries threatens traditional American customs and values (2018 survey).",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2018 survey, 57% of rural adults agreed that newcomers from other countries threaten traditional American customs and values, against 35% of urban adults.",
+     "source_title": "What Unites and Divides Urban, Suburban and Rural Communities",
+     "publisher": "Pew Research Center",
+     "year": "2018",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf",
+     "quote": "% saying the growing number of newcomers from other countries ... Threatens traditional American customs and values 35 42 57",
+     "group_reading": "57%",
+     "comparison_reading": "35%",
+     "comparison_group": "urban adults"
+    }
+   },
+   {
+    "conclusion": "Abortion should be legal in all or most cases (2018 survey).",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2018 survey, 46% of rural adults said abortion should be legal in all or most cases, with 52% saying illegal, against 61% of urban adults who said legal.",
+     "source_title": "What Unites and Divides Urban, Suburban and Rural Communities",
+     "publisher": "Pew Research Center",
+     "year": "2018",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf",
+     "quote": "61% of those in urban areas compared with 46% in rural areas say abortion should be legal in all or most cases",
+     "group_reading": "46% legal; 52% illegal",
+     "comparison_reading": "61% legal",
+     "comparison_group": "urban adults"
+    }
+   },
+   {
+    "conclusion": "The legalization of same-sex marriage is a good thing for society (2018 survey).",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2018 survey, 46% of rural adults called legal same-sex marriage a good thing for society and 52% a bad thing, against 63% of urban adults who called it good.",
+     "source_title": "What Unites and Divides Urban, Suburban and Rural Communities",
+     "publisher": "Pew Research Center",
+     "year": "2018",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf",
+     "quote": "Very/somewhat good thing 63 59 46",
+     "group_reading": "46% good thing; 52% bad thing",
+     "comparison_reading": "63% good thing",
+     "comparison_group": "urban adults"
+    }
+   },
+   {
+    "conclusion": "White people benefit a great deal or a fair amount from advantages in society that Black people do not have (2018 survey).",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2018 survey, 52% of rural adults said whites benefit not too much or not at all from such advantages and 47% said a great deal or fair amount, against 69% of urban adults who said they benefit.",
+     "source_title": "What Unites and Divides Urban, Suburban and Rural Communities",
+     "publisher": "Pew Research Center",
+     "year": "2018",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf",
+     "quote": "Americans living in rural areas are roughly evenly divided: 52% say whites do not benefit too much or at all from advantages in society that black people do not have, and 47% say they benefit a great deal or a fair amount.",
+     "group_reading": "47% benefit; 52% do not",
+     "comparison_reading": "69% benefit",
+     "comparison_group": "urban adults"
+    }
+   },
+   {
+    "conclusion": "A large solar panel farm built near a community would make the landscape unattractive.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's May 2024 survey, 51% of rural adults said a nearby solar panel farm would make the landscape unattractive, against 37% of urban adults.",
+     "source_title": "How Americans View National, Local and Personal Energy Choices",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/06/PS_2024.6.27_energy_REPORT.pdf",
+     "quote": "About half say that a solar panel farm in their community would make the landscape ugly. By contrast, 37% of urban Americans say this.",
+     "group_reading": "51%",
+     "comparison_reading": "37%",
+     "comparison_group": "urban adults"
+    }
+   }
+  ],
+  "record": [
+   {
+    "did": "Voters who describe their communities as rural gave Donald Trump 59% of their votes in 2016, 65% in 2020 and 69% in 2024.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Pew's validated voter studies found rural voters backed Trump 59% to 34% in 2016, 65% to 34% in 2020 and 69% to 29% in 2024, while urban voters backed Harris 65% to 33% in 2024.",
+     "source_title": "Behind Trump's 2024 Victory, a More Racially and Ethnically Diverse Voter Coalition",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PP-2025.6.26_validated-voters_report.pdf",
+     "quote": "Nearly seven-in-ten validated voters who describe their communities as rural (69%) voted for Trump in 2024, while 29% voted for Harris. In 2020, 65% of rural voters favored Trump and 34% favored Biden. In 2016, 59% voted for Trump and 34% cast ballots for Clinton.",
+     "group_reading": "69% Trump in 2024",
+     "comparison_reading": "33% Trump in 2024",
+     "comparison_group": "urban voters"
+    },
+    "predicts": [
+     3,
+     5
+    ]
+   },
+   {
+    "did": "Among rural voters who voted in both 2020 and 2024, 7% of Biden's voters switched to Trump, while 3% of Trump's voters switched to Harris.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Pew found that 7% of rural voters who backed Biden in 2020 and voted again in 2024 switched to Trump, against 3% of rural Trump voters who switched to Harris.",
+     "source_title": "Behind Trump's 2024 Victory, a More Racially and Ethnically Diverse Voter Coalition",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PP-2025.6.26_validated-voters_report.pdf",
+     "quote": "7% of Biden's rural 2020 voters who voted in both elections converted into Trump voters in 2024, while just 3% of Trump's rural 2020 voters switched to Harris.",
+     "group_reading": "7% of rural Biden voters switched",
+     "comparison_reading": "3%",
+     "comparison_group": "rural Trump voters who switched to Harris"
+    },
+    "predicts": [
+     3,
+     5
+    ]
+   },
+   {
+    "did": "In 2023, 47% of rural adults said they own a gun, against 20% of urban adults.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's June 2023 survey, 47% of rural adults reported owning a gun, against 30% of suburban adults and 20% of urban adults.",
+     "source_title": "For Most U.S. Gun Owners, Protection Is the Main Reason They Own a Gun",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/08/PP_2023.08.16_gun-owners_REPORT.pdf",
+     "quote": "Gun ownership is far more common among residents of rural areas (47%) than among people living in suburbs (30%) or urban areas (20%).",
+     "group_reading": "47%",
+     "comparison_reading": "20%",
+     "comparison_group": "urban adults"
+    },
+    "predicts": [
+     3
+    ]
+   },
+   {
+    "did": "More people moved out of farming- and mining-dependent rural counties than moved in between 2020 and 2025.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "USDA's Economic Research Service found that farming- and mining-dependent rural counties lost population from 2020 to 2025 through both natural decrease and net out-migration.",
+     "source_title": "Webinar Transcript: Rural America at a Glance, 2026 Edition",
+     "publisher": "USDA Economic Research Service",
+     "year": "2025",
+     "url": "https://www.ers.usda.gov/sites/default/files/Webinar%20Transcript_RAaaG%2026.pdf",
+     "quote": "Farming- and mining-dependent counties, by contrast, lost population due to both natural decrease and net out-migration.",
+     "group_reading": "net out-migration"
+    },
+    "predicts": [
+     2,
+     10
+    ]
+   },
+   {
+    "did": "In 2026, 38% of rural voters said they or a family member currently get coverage through Medicaid.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the August 2026 KFF and Associated Press survey, 38% of rural registered voters said they or a family member currently receive some form of Medicaid coverage.",
+     "source_title": "KFF/AP Rural Voters Survey (August 2026)",
+     "publisher": "KFF",
+     "year": "2026",
+     "url": "https://www.kff.org/public-opinion/kff-ap-rural-voters-survey/",
+     "quote": "four in ten (38%) who say they or a family member currently receives some form of coverage through the program.",
+     "group_reading": "38%"
+    },
+    "predicts": [
+     9
+    ]
+   }
+  ],
+  "splits": [
+   {
+    "split": "Black and Hispanic rural voters report a sharper shortage of hospitals than rural voters as a whole.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the August 2026 KFF and Associated Press survey, 52% of Black rural voters and 52% of Hispanic rural voters said their community lacks enough hospitals, against 35% of all rural voters.",
+     "source_title": "KFF/AP Rural Voters Survey (August 2026)",
+     "publisher": "KFF",
+     "year": "2026",
+     "url": "https://www.kff.org/public-opinion/kff-ap-rural-voters-survey/",
+     "quote": "rising to half among Black (52%) and Hispanic (52%) rural voters.",
+     "group_reading": "52% of Black and 52% of Hispanic rural voters",
+     "comparison_reading": "35%",
+     "comparison_group": "all rural voters"
+    }
+   },
+   {
+    "split": "Rural Democrats and rural Republicans read the local economy in opposite ways, and Republicans outnumber Democrats among rural voters by 54% to 32%.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the August 2026 KFF and Associated Press survey, 82% of Democratic rural voters said their local economy had gotten worse in Donald Trump's second term, against 19% of Republican rural voters.",
+     "source_title": "KFF/AP Rural Voters Survey (August 2026)",
+     "publisher": "KFF",
+     "year": "2026",
+     "url": "https://www.kff.org/public-opinion/kff-ap-rural-voters-survey/",
+     "quote": "eight in ten (82%) Democratic rural voters ... one in five (19%) Republican rural voters.",
+     "group_reading": "82% of rural Democrats",
+     "comparison_reading": "19%",
+     "comparison_group": "rural Republicans"
+    }
+   },
+   {
+    "split": "Rural regions are moving in different directions: parts of the West gained people from 2020 to 2025 while the Great Plains, Appalachia, the Southern Coastal Plains and Alaska more often lost them.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "USDA's Economic Research Service found rural population growth from 2020 to 2025 concentrated in parts of the West, with losses more common in the Great Plains, Appalachia, the Southern Coastal Plains and Alaska.",
+     "source_title": "Webinar Transcript: Rural America at a Glance, 2026 Edition",
+     "publisher": "USDA Economic Research Service",
+     "year": "2025",
+     "url": "https://www.ers.usda.gov/sites/default/files/Webinar%20Transcript_RAaaG%2026.pdf",
+     "quote": "Population growth was concentrated in parts of the West, including Idaho, Montana, and Utah, while population losses were more common across portions of the Great Plains, Appalachia, the Southern Coastal Plains, and Alaska."
+    }
+   },
+   {
+    "split": "Farm households are a small and unequal part of rural America, and commodity payments flow mostly to the largest farms.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "In 2024, large-scale family farms, 5% of U.S. farms with 50% of production value, received 46% of counter-cyclical-type commodity payments, while small family farms, 86% of farms, received 20%.",
+     "source_title": "Webinar Transcript: America's Farms and Ranches at a Glance, 2025 Edition",
+     "publisher": "USDA Economic Research Service",
+     "year": "2024",
+     "url": "https://www.ers.usda.gov/sites/default/files/2026_02_10%20AFRG%20Webinar%20Transcript.pdf",
+     "quote": "Large-scale family farms received the largest share of counter-cyclical-type payments at 46%.",
+     "group_reading": "46% of counter-cyclical-type payments to 5% of farms",
+     "comparison_reading": "20% to small family farms (86% of farms)",
+     "comparison_group": "small family farms"
+    }
+   },
+   {
+    "split": "Young rural adults were far readier to leave their communities than rural adults overall in 2018.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2018 survey, 39% of rural adults under 30 said they would move if they could, against 25% of all rural adults.",
+     "source_title": "What Unites and Divides Urban, Suburban and Rural Communities",
+     "publisher": "Pew Research Center",
+     "year": "2018",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf",
+     "quote": "One-in-four rural residents say they would move if given the chance, compared with 37% of those in urban areas and 34% of suburbanites. Among adults younger than 30, however, about an equal share in urban (42%) and rural (39%) areas say they would move if they could",
+     "group_reading": "39% of rural adults under 30",
+     "comparison_reading": "25%",
+     "comparison_group": "all rural adults"
+    }
+   }
+  ],
+  "not_found": [
+   "No survey since 2022 comparing rural and urban adults' views of climate change was found.",
+   "No survey since 2018 comparing rural and urban adults on immigration, abortion or same-sex marriage was found.",
+   "No survey comparing rural and urban adults' trust in government or the news media was found.",
+   "No recent survey measuring rural resentment (the sense that government and media overlook or look down on rural people) with an urban comparison was found; the latest is Pew's 2018 survey.",
+   "No figures on federal spending per person in rural against urban counties were found.",
+   "No national data on rural school consolidation or school closures were found.",
+   "No national figure on travel distance or time to the nearest hospital for rural residents was found.",
+   "No comparison of rural and urban household energy costs or energy burden was found.",
+   "No urban-rural overdose death rates after 2020 were found.",
+   "No survey of rural Native American residents' own priorities was found; the only figure is the FCC's broadband availability on Tribal lands.",
+   "AP VoteCast 2024 results by area type could not be opened."
+  ]
+ },
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "confirmed",
+    "note": "The Census Bureau's 2020 urban area facts page lists the total rural population as 66,300,254, which is 20.0% of the population. The finding covers only the 2020 Census figure. The nonmetro figure for 2024 in 'what' was not part of the finding and was not checked.",
+    "quote": "Total rural population 66,300,254",
+    "url": "https://www.census.gov/programs-surveys/geography/guidance/geo-areas/urban-rural/2020-ua-facts.html"
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "confirmed",
+    "note": "Pew's 2018 report, page 46, has the quoted text word for word. The survey ran Feb. 26 to March 11, 2018, and 'rural' means respondents who described their community as rural. The 64% is the share of suburban adults who said access to health care is NOT a problem, which is how the finding words it.",
+    "quote": "When it comes to access to health care, two-thirds of rural residents say this is either a major or minor problem where they live. By comparison, roughly the same share of suburbanites (64%) say this is not a problem where they live.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "confirmed",
+    "note": "KFF surveyed 2,241 registered voters in rural areas, Aug. 12-24, 2026. The page says 'a notable share (35%) say their communities do not have enough hospitals', and the Key Takeaways give 'hospitals (35%, up from 21%)'. The 2017 comparison is the KFF/Washington Post Survey of Rural America, and the trend chart note says 'Among rural registered voters'.",
+    "quote": "a notable share (35%) say their communities do not have enough hospitals",
+    "url": "https://www.kff.org/public-opinion/kff-ap-rural-voters-survey/"
+   },
+   {
+    "id": "n0.e2",
+    "verdict": "confirmed",
+    "note": "The Sheps Center page reads '198 Rural Hospital Closures and Conversions' since January 2005: 110 complete closures plus 88 converted closures. Converted closures are hospitals that stopped inpatient care. The page also says the counts do not include conversions to Rural Emergency Hospitals.",
+    "quote": "198 Rural Hospital Closures and Conversions since January 2005",
+    "url": "https://www.shepscenter.unc.edu/programs-projects/rural-health/rural-hospital-closures/"
+   },
+   {
+    "id": "n0.a0",
+    "verdict": "confirmed",
+    "note": "In Pew's 2018 report, the chart on page 45 ('% saying each is a major problem in their local community') shows access to good doctors and hospitals at 18 for urban, 9 for suburban and 23 for rural. That is a five-point gap between rural and urban adults.",
+    "quote": "Access to good doctors and hospitals 18 9 23",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "confirmed",
+    "note": "Pew 2018, page 46: 58% of rural adults say access to high-speed internet is a problem for them, including 24% who call it a major problem. The figures for urban and suburban adults are 43% and 36%. The quote matches, ellipsis included.",
+    "quote": "while 58% of adults in rural areas say access to high-speed internet is a problem for them - including 24% who say it is a major problem - smaller shares of urban (43%) and suburban (36%) residents say this is a problem where they live.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+   },
+   {
+    "id": "n1.e1",
+    "verdict": "confirmed",
+    "note": "The FCC's 2024 Section 706 Report (FCC 24-27, adopted March 14, 2024), paragraph 4, has the quoted sentence. The comparison figure comes from the sentence before it: 100/20 Mbps terrestrial fixed broadband 'has not been physically deployed to approximately 7% of Americans'. That 7% covers all Americans, rural residents included.",
+    "quote": "Rural areas and Tribal lands significantly trail more urban areas, with approximately 28% of people living in rural areas and approximately 23% of people living on Tribal lands lacking access to 100/20 Mbps fixed broadband services.",
+    "url": "https://docs.fcc.gov/public/attachments/FCC-24-27A1.pdf"
+   },
+   {
+    "id": "n1.a0",
+    "verdict": "confirmed",
+    "note": "FCC 24-27, paragraph 4, has the quoted clause word for word. That the need 'may shrink' is the researcher's inference from the FCC's stated expectation.",
+    "quote": "While we expect the Broadband Equity, Access, and Deployment (BEAD) Program and other federal and state programs will narrow these divides in the coming years",
+    "url": "https://docs.fcc.gov/public/attachments/FCC-24-27A1.pdf"
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "confirmed",
+    "note": "Pew 2018, page 46, has the quoted sentence word for word, including Pew's own garbled phrasing. The figures are 42% rural, 34% urban and 22% suburban, and the chart on page 45 matches.",
+    "quote": "Rural residents are significantly more likely than those living in urban or suburban areas to say the availability of jobs: 42% of rural residents say this is a major problem in their community, compared with 34% of urban and 22% of suburban residents.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+   },
+   {
+    "id": "n2.e1",
+    "verdict": "confirmed",
+    "note": "KFF/AP, August 2026, rural registered voters. The page reads 'Seven in ten rural voters (72%) also rate job opportunities in their communities negatively', a slight increase from 67% in 2017. The survey gives no urban comparison.",
+    "quote": "Seven in ten rural voters (72%) also rate job opportunities in their communities negatively",
+    "url": "https://www.kff.org/public-opinion/kff-ap-rural-voters-survey/"
+   },
+   {
+    "id": "n2.e2",
+    "verdict": "confirmed",
+    "note": "This is the transcript of the ERS webinar on Rural America at a Glance: 2026 Edition, held November 18, 2026. The transcript defines rural as OMB nonmetropolitan counties under the 2023 classifications, and the quoted sentence appears word for word.",
+    "quote": "By 2025, national employment was about 23 percent higher than in 2000, while rural employment remained slightly below its 2000 level.",
+    "url": "https://www.ers.usda.gov/sites/default/files/Webinar%20Transcript_RAaaG%2026.pdf"
+   },
+   {
+    "id": "n2.a0",
+    "verdict": "confirmed",
+    "note": "Pew 2018, page 45, has the quoted sentence. Page 48 gives 53% of rural nonwhite adults against 38% of rural white adults calling jobs a major problem. The same page gives the income gap: 43% of adults with household incomes under $30,000 against 20% of those at $75,000 or more. Within each race, rural adults still exceed urban adults (whites 38 vs 23, nonwhites 53 vs 45).",
+    "quote": "In some cases, such as drug addiction and jobs, views about the severity of local problems are more strongly linked to race and socio-economic status than they are to the type of community one lives in",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "confirmed",
+    "note": "Pew, June 28, 2023 report, survey of 5,115 adults June 5-11, 2023. Page 5 has the quoted sentence. The chart on page 9 shows 'increase safety by allowing law-abiding citizens to protect themselves' at 65 for rural and 34 for urban adults.",
+    "quote": "Views of gun ownership are also closely tied to where one lives, with those who say they live in rural areas about twice as likely as those who live in urban areas to say that gun ownership increases safety (65% vs. 34%).",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/06/PP_2023.06.28_gun-violence_REPORT.pdf"
+   },
+   {
+    "id": "n3.e1",
+    "verdict": "confirmed",
+    "note": "Pew's report was released August 16, 2023, from the same June 5-11, 2023 survey. Page 4 has the quoted sentence word for word.",
+    "quote": "Gun ownership is far more common among residents of rural areas (47%) than among people living in suburbs (30%) or urban areas (20%).",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/08/PP_2023.08.16_gun-owners_REPORT.pdf"
+   },
+   {
+    "id": "n3.a0",
+    "verdict": "confirmed",
+    "note": "Page 5 has the partisan sentence (79% of Republicans say increases safety, 78% of Democrats say decreases). The chart and text on page 9 give 33% of rural adults saying gun ownership does more to decrease safety. The party gap (79 vs 21 on 'increases') is wider than the place gap (65 vs 34).",
+    "quote": "79% of Republicans and independents who lean toward the Republican Party say that gun ownership increases safety, while a nearly identical share of Democrats and Democratic leaners (78%) say it decreases safety.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/06/PP_2023.06.28_gun-violence_REPORT.pdf"
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "confirmed",
+    "note": "Pew 2018, page 9, has the quoted sentence. The chart shows 'less than their fair share' at 57 for urban, 61 for suburban and 71 for rural adults.",
+    "quote": "About seven-in-ten rural residents (71%), and somewhat narrower majorities in suburban (61%) and urban (57%) communities, say rural areas receive less than their fair share of federal dollars.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+   },
+   {
+    "id": "n4.a0",
+    "verdict": "confirmed",
+    "note": "Pew 2018, page 9, under the heading 'Across community types, majorities say rural areas get less than their fair share of federal dollars', has the quoted sentence word for word.",
+    "quote": "These views don't vary considerably across demographic or partisan lines.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "confirmed",
+    "note": "The table on page 30 of Pew 2018 ('% saying the growing number of newcomers from other countries ...') shows 'Threatens traditional American customs and values' at 35 for urban, 42 for suburban and 57 for rural adults, with a U-R gap of -22. The quote is a transcription of the table.",
+    "quote": "Threatens traditional American customs and values 35 42 57",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+   },
+   {
+    "id": "n5.e1",
+    "verdict": "confirmed",
+    "note": "Pew 2018, page 33, has the quoted sentence word for word. The chart on page 34 shows Democrats saying 'strengthens' at 75 for urban, 81 for suburban and 65 for rural, and 'threatens' at 24, 18 and 33.",
+    "quote": "Among Democrats, those in urban (75%) and suburban areas (81%) are more likely than those in rural areas (65%) to say the growing number of newcomers strengthens American society rather than threatening traditional American customs and values.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+   },
+   {
+    "id": "n5.a0",
+    "verdict": "confirmed",
+    "note": "Pew 2018, page 33: 78% of rural Republicans say newcomers threaten traditional American customs and values, compared with 74% of suburban and 70% of urban Republicans. The submitted quote is the first part of that passage.",
+    "quote": "Differences on this question within the Republican coalition are more modest: 78% of rural Republicans say the growing number of newcomers threatens traditional American customs and values.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+   },
+   {
+    "id": "n5.a1",
+    "verdict": "confirmed",
+    "note": "The ERS Population and Migration page, updated 2/13/2026, says about half (48 percent) of net migration gains in nonmetro counties between 2023 and 2024 were because of international migration. The same page says nonmetro growth comes from migration, which has offset more deaths than births. 'Depend on immigrants to grow' is a fair reading of that, though the page itself says migration of both kinds.",
+    "quote": "About half (48 percent) of net migration gains in nonmetro counties between 2023 and 2024 were because of international migration.",
+    "url": "https://ers.usda.gov/topics/rural-economy-population/population-migration"
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "confirmed",
+    "note": "Pew 2018 report, chapter 4 chart (report page 45): access to public transportation is a major problem for 19% urban, 25% suburban and 43% rural. The quote is on report page 46 word for word. The survey ran Feb. 26 to March 11, 2018, and urban, suburban and rural are what respondents called their own community, not county types."
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "confirmed",
+    "note": "The quote is word for word on report page 12 of the Pew 2018 PDF. The chart on page 45 gives drug addiction as a major problem for 50% urban, 35% suburban and 46% rural, and page 7 calls these 'roughly equal shares.'"
+   },
+   {
+    "id": "n7.e1",
+    "verdict": "confirmed",
+    "note": "NCHS Data Brief 440, key finding 1: 28.6 per 100,000 in urban counties and 26.2 in rural counties in 2020, age-adjusted. The quote matches."
+   },
+   {
+    "id": "n7.a0",
+    "verdict": "confirmed",
+    "note": "NCHS Data Brief 440: psychostimulants with abuse potential, 9.4 rural against 7.2 urban, 31% higher, in 2020. The quote matches. The same brief puts synthetic opioid (fentanyl) deaths higher in urban counties (18.3) than rural (14.3), which supports the 'different drug problems' reading."
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "confirmed",
+    "note": "Pew 2018, report page 46: 'The condition of roads, bridges and other infrastructure is a major problem for 36% of urban, 27% of suburban and 32% of rural residents.' The quote matches word for word."
+   },
+   {
+    "id": "n8.a0",
+    "verdict": "confirmed",
+    "note": "Pew 2018, report page 46: traffic is a major problem for 36% in cities, 29% in suburbs and 13% in rural areas. The quote matches word for word."
+   },
+   {
+    "id": "n9.e0",
+    "verdict": "confirmed",
+    "note": "KFF issue brief of June 26, 2025: Medicaid covers 24% of people in rural areas and 21% in urban areas, 'including those who have both Medicaid and Medicare coverage.' The source is KFF's analysis of the 2023 American Community Survey 1-year estimates, with rural meaning nonmetropolitan. The quoted phrase 'covers a somewhat higher share of people' appears."
+   },
+   {
+    "id": "n9.e1",
+    "verdict": "confirmed",
+    "note": "KFF/AP rural voters survey, fielded Aug. 12-24, 2026 and published Sept. 23, 2026, among 2,241 rural registered voters (RUCA codes 5-10). The quote appears word for word under Key Takeaways. The report also says the 92% is 'similar to sentiments held by the general population,' but this survey gives no urban figure."
+   },
+   {
+    "id": "n9.e2",
+    "verdict": "confirmed",
+    "note": "KFF brief of June 26, 2025: 'Medicaid covers nearly half of all births in rural areas and one-fifth of inpatient discharges in rural hospitals.' The quote matches."
+   },
+   {
+    "id": "n10.e0",
+    "verdict": "confirmed",
+    "note": "ERS farm income forecast page, updated Dec. 2, 2026: net farm income is forecast at $143.6 billion for 2026, 'a decrease of $19.2 billion (11.8 percent) relative to 2025' in nominal dollars. In inflation-adjusted dollars the fall is $24.9 billion (14.8%). The quote matches."
+   },
+   {
+    "id": "n10.e1",
+    "verdict": "confirmed",
+    "note": "ERS farm household income estimates, updated Dec. 2, 2026: 'Median household income from farming was a $478 loss in 2025.' Median total household income was $103,495 and median off-farm income $90,909. 'Most of it earned off the farm' is a fair reading of those medians, though medians do not add."
+   },
+   {
+    "id": "n10.e2",
+    "verdict": "confirmed",
+    "note": "Transcript of the ERS webinar 'Rural America at a Glance: 2026 Edition' (Nov. 18, 2026) covering 2020 to 2025. Recreation-dependent counties grew most, farming- and mining-dependent counties lost population, and 'The remaining county types generally experienced modest growth.' The quote matches word for word. ERS states farming and mining together and gives no separate figures. The data run through 2025 and were published in 2026."
+   },
+   {
+    "id": "n10.a0",
+    "verdict": "corrected",
+    "finding": "USDA's Economic Research Service counted nearly 1.9 million U.S. farms in 2024, and in 86% of family farm households more than half of total household income came from off-farm sources.",
+    "group_reading": "86% of family farm households earn most of their income off the farm",
+    "comparison_reading": "",
+    "quote": "Off-farm income accounted for more than half of household income for 86% of family-farmed households.",
+    "url": "https://www.ers.usda.gov/sites/default/files/2026_02_10%20AFRG%20Webinar%20Transcript.pdf",
+    "kind": "statistics",
+    "note": "The cited transcript (America's Farms and Ranches at a Glance, 2025 Edition, Feb. 10, 2026) supports nearly 1.9 million farms in 2024 and the off-farm income point. It never mentions 46.2 million nonmetro residents. That figure is real but comes from a different ERS page: 'The total U.S. population in nonmetro counties stood at 46.2 million in July 2024' (https://www.ers.usda.gov/topics/rural-economy-population/population-migration). Comparing a count of farms with a count of residents also mixes units, and the farm count includes farms in metro counties."
+   },
+   {
+    "id": "n11.e0",
+    "verdict": "confirmed",
+    "note": "Pew, June 27, 2024 report (survey May 13-19, 2024). The chart on page 19 gives 'make the landscape unattractive' as rural 51, suburban 46, urban 37. The quote is on page 20 word for word."
+   },
+   {
+    "id": "n11.e1",
+    "verdict": "confirmed",
+    "note": "Pew 2024, page 19: the U.S. would need to vastly expand wind and solar to be carbon neutral by 2050, and 'Many of these wind and solar developments are expected to be in rural areas, where land is more available and cheaper.' The quote matches."
+   },
+   {
+    "id": "n11.e2",
+    "verdict": "confirmed",
+    "note": "Pew 2024: the chart on page 19 gives 'lower the price you pay for electricity' as rural 35, suburban 46, urban 51. The quote is on page 20 word for word."
+   },
+   {
+    "id": "n11.a0",
+    "verdict": "confirmed",
+    "note": "Pew 2024, page 20: rural Americans are more likely to lean Republican, and 'rural Republicans tending to be more critical of renewable energy developments than Republicans living in urban areas.' The quote matches. 'Party explains part of the gap' is the researcher's inference from that passage, since Pew does not measure how much of the gap party accounts for. Page 18 adds that Republicans are more likely than Democrats to expect a harm to the landscape."
+   },
+   {
+    "id": "n11.a1",
+    "verdict": "confirmed",
+    "note": "Pew 2024, chart on page 19, 'Bring in more tax revenue': rural 38, suburban 38, urban 45. The figure comes only from the chart, with no sentence to quote. Urban adults were more likely (45%) to expect more tax revenue."
+   },
+   {
+    "id": "s0",
+    "verdict": "confirmed",
+    "note": "Pew report p.38 (survey Feb 26 to March 11, 2018): rural 70% and urban 65% say people who don't live in their type of community don't understand the problems those who do face; suburban 52%. The quoted sentence appears word for word."
+   },
+   {
+    "id": "s1",
+    "verdict": "confirmed",
+    "note": "Pew report p.9: 'a majority of rural residents (58%) say the values of most people in urban areas are very or somewhat different from theirs.' The chart on p.10 shows 58 different and 41 similar."
+   },
+   {
+    "id": "s2",
+    "verdict": "confirmed",
+    "note": "Pew report p.9 text and chart: rural 71%, suburban 61%, urban 57% say rural areas receive less than their fair share of federal dollars. The quote matches."
+   },
+   {
+    "id": "s3",
+    "verdict": "confirmed",
+    "note": "KFF/AP survey of 2,241 rural registered voters, August 12 to 24, 2026: 59% say it is more common that irresponsible people get government help they don't deserve, and 41% say needy people go without help."
+   },
+   {
+    "id": "s4",
+    "verdict": "confirmed",
+    "note": "KFF page: 'Three in four rural voters now say the cost of living in their community is only fair or poor', a 25-point rise since 2017, when half said so. The sample is registered voters in rural areas, August 2026."
+   },
+   {
+    "id": "a0",
+    "verdict": "confirmed",
+    "note": "Pew gun violence report p.5 (survey June 5 to 11, 2023): the quoted sentence appears word for word. The chart on p.9 shows rural 65% and urban 34% saying gun ownership increases safety; suburban 47%."
+   },
+   {
+    "id": "a1",
+    "verdict": "confirmed",
+    "note": "Pew report p.30 table: the growing number of newcomers from other countries 'Threatens traditional American customs and values', urban 35, suburban 42, rural 57."
+   },
+   {
+    "id": "a2",
+    "verdict": "confirmed",
+    "note": "Pew report p.30 table: government 'Is doing too many things better left to businesses and individuals', urban 28, suburban 47, rural 49. Rural adults split evenly, with 49% also saying government should do more."
+   },
+   {
+    "id": "a3",
+    "verdict": "confirmed",
+    "note": "Pew energy report (survey May 13 to 19, 2024), p.19 chart: 'make the landscape unattractive', rural 51, suburban 46, urban 37. The quoted sentence appears on p.20."
+   },
+   {
+    "id": "c0",
+    "verdict": "confirmed",
+    "note": "Same source and page as a0. Pew June 5 to 11, 2023 survey: rural 65% versus urban 34% say gun ownership does more to increase safety."
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "note": "Pew report p.30 table: newcomers threaten traditional American customs and values, rural 57 and urban 35 (suburban 42)."
+   },
+   {
+    "id": "c2",
+    "verdict": "confirmed",
+    "note": "Pew report p.30 text and table: abortion legal in all or most cases, urban 61 and rural 46; illegal in all or most cases, rural 52 and urban 36."
+   },
+   {
+    "id": "c3",
+    "verdict": "confirmed",
+    "note": "Pew report p.30 table: legal same-sex marriage is a very or somewhat good thing for society, urban 63, suburban 59, rural 46; a bad thing, rural 52."
+   },
+   {
+    "id": "c4",
+    "verdict": "confirmed",
+    "note": "Pew report p.34: the quoted sentence appears word for word. The p.30 table shows urban 69% saying whites benefit a great deal or a fair amount."
+   },
+   {
+    "id": "c5",
+    "verdict": "confirmed",
+    "note": "Same source and pages as a3. Pew May 2024 survey: rural 51% and urban 37% say a nearby solar panel farm would make the landscape unattractive."
+   },
+   {
+    "id": "r0",
+    "verdict": "confirmed",
+    "note": "Pew validated voters report p.32 (survey Nov 12 to 17, 2024): the quoted sentence appears word for word. The table shows rural Trump 59/65/69 and urban Harris 65 to Trump 33 in 2024."
+   },
+   {
+    "id": "r1",
+    "verdict": "confirmed",
+    "note": "Pew validated voters report p.32: '7% of Biden's rural 2020 voters who voted in both elections converted into Trump voters in 2024, while just 3% of Trump's rural 2020 voters switched to Harris.'"
+   },
+   {
+    "id": "r2",
+    "verdict": "confirmed",
+    "note": "Pew gun owners report p.4 (survey June 5 to 11, 2023): the quoted sentence appears word for word. The p.8 chart shows rural 47, suburban 30, urban 20 personally owning a gun."
+   },
+   {
+    "id": "r3",
+    "verdict": "confirmed",
+    "note": "Transcript of the ERS Rural America at a Glance 2026 webinar (Nov 18, 2026), p.3: the quote appears word for word in the passage grouping rural counties by economic type for 2020 to 2025."
+   },
+   {
+    "id": "r4",
+    "verdict": "confirmed",
+    "note": "KFF page: 'including four in ten (38%) who say they or a family member currently receives some form of coverage through the program.' 49% say they or a family member have ever had Medicaid support."
+   },
+   {
+    "id": "sp0",
+    "verdict": "confirmed",
+    "note": "KFF page: 35% of rural voters say their communities do not have enough hospitals, rising to half among Black (52%) and Hispanic (52%) rural voters. The question asks about the respondent's own local community."
+   },
+   {
+    "id": "sp1",
+    "verdict": "confirmed",
+    "note": "KFF page: 44% of rural voters say their local economy has gotten worse during the second Trump presidency, including 82% of Democratic and 19% of Republican rural voters. 54% of rural voters are Republican or lean Republican and 32% Democratic or lean Democratic."
+   },
+   {
+    "id": "sp2",
+    "verdict": "confirmed",
+    "note": "ERS webinar transcript p.3: on the 2020 to 2025 rural county map, nearly half of rural counties gained population. The quoted sentence about the West and the Great Plains, Appalachia, Southern Coastal Plains and Alaska appears word for word."
+   },
+   {
+    "id": "sp3",
+    "verdict": "confirmed",
+    "note": "ERS America's Farms and Ranches at a Glance webinar transcript (Feb 10, 2026; 2024 ARMS data): large-scale family farms are 5% of farms with 50% of production value (p.3) and got 46% of counter-cyclical-type payments; small family farms are 86% of farms and got 20% (p.5)."
+   },
+   {
+    "id": "sp4",
+    "verdict": "confirmed",
+    "note": "Pew report p.14: the quoted sentence appears word for word. Rural 25%, urban 37%, suburban 34% would move; among adults under 30, urban 42% and rural 39% (suburban 48%)."
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "shown",
+    "objection": "Only 23% of rural adults in Pew's 2018 survey called access to good doctors and hospitals a major problem where they live, five points above urban adults (18%), so most rural residents did not rank reaching health care as a serious local problem.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+   },
+   {
+    "need": 1,
+    "tie": "shown",
+    "objection": "Pew's 2018 comparison of rural and urban adults predates years of federal broadband spending, and the FCC itself expected the BEAD Program and state programs to narrow the rural broadband gap, so the 2018 readings may overstate how much more rural residents lack home internet today.",
+    "objection_url": "https://docs.fcc.gov/public/attachments/FCC-24-27A1.pdf"
+   },
+   {
+    "need": 2,
+    "tie": "shown",
+    "objection": "Pew's own 2018 report says views on jobs as a local problem are more strongly linked to race and socio-economic status than to the type of community, and urban nonwhite adults (45%) were more likely than rural white adults (38%) to call the availability of jobs a major problem.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+   },
+   {
+    "need": 3,
+    "tie": "shown",
+    "objection": "Party divides views on gun ownership and safety more sharply than place does (79% of Republicans against 21% of Democrats say it increases safety), so the gap between rural adults (65%) and urban adults (34%) may largely reflect how many rural residents are Republicans.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/06/PP_2023.06.28_gun-violence_REPORT.pdf"
+   },
+   {
+    "need": 4,
+    "tie": "shown",
+    "objection": "Majorities of urban adults (57%) and suburban adults (61%) also said in 2018 that rural areas receive less than their fair share of federal dollars, and Pew found the view did not vary much across demographic or partisan lines, so the concern is broadly shared rather than distinctly held by rural residents.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+   },
+   {
+    "need": 5,
+    "tie": "shown",
+    "objection": "Rural Republicans (78%) were only modestly more likely than urban Republicans (70%) in Pew's 2018 survey to say newcomers from other countries threaten traditional American customs and values, so much of the 22-point gap between rural and urban adults reflects the larger share of Republicans among rural residents.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+   },
+   {
+    "need": 6,
+    "tie": "shown",
+    "objection": "Pew's 2018 survey asked whether access to public transportation is a major problem in the local community, not whether Rural residents need transit for neighbors who cannot drive, and the reading is now eight years old.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+   },
+   {
+    "need": 7,
+    "tie": "shown",
+    "objection": "Pew's 2018 survey found only 35% of suburban adults calling drug addiction a major local problem, against 46% of Rural residents and 50% of urban adults, so the concern is shared with city dwellers but not with the suburbs.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+   },
+   {
+    "need": 8,
+    "tie": "shown",
+    "objection": "Only 32% of Rural residents in Pew's 2018 survey called the condition of roads, bridges and other infrastructure a major local problem, so about two-thirds did not treat road repair as pressing, and the reading is eight years old.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+   },
+   {
+    "need": 9,
+    "tie": "shown",
+    "objection": "KFF itself says Medicaid covers a somewhat higher share of people in rural areas (24%) than urban areas (21%) and pays for nearly half of rural births, so Rural residents may depend on Medicaid more than urban residents, not about the same.",
+    "objection_url": "https://www.kff.org/medicaid/issue-brief/5-key-facts-about-medicaid-coverage-for-people-living-in-rural-areas/"
+   },
+   {
+    "need": 10,
+    "tie": "shown",
+    "objection": "USDA's Economic Research Service names no cause for net out-migration from farming- and mining-dependent rural counties, and in 86% of family farm households more than half of income came from off the farm, so the population loss does not show that crop and livestock prices are what moves Rural residents who farm.",
+    "objection_url": "https://www.ers.usda.gov/sites/default/files/2026_02_10%20AFRG%20Webinar%20Transcript.pdf"
+   },
+   {
+    "need": 11,
+    "tie": "shown",
+    "objection": "Pew notes that Rural residents lean Republican and that Republicans are more likely than Democrats to expect wind and solar projects to spoil the landscape, so part of the 51% to 37% rural-urban gap may reflect party rather than place.",
+    "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/06/PS_2024.6.27_energy_REPORT.pdf"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "confirmed",
+     "note": "The Census Bureau's 2020 urban area facts page lists the total rural population as 66,300,254, which is 20.0% of the population. The finding covers only the 2020 Census figure. The nonmetro figure for 2024 in 'what' was not part of the finding and was not checked.",
+     "quote": "Total rural population 66,300,254",
+     "url": "https://www.census.gov/programs-surveys/geography/guidance/geo-areas/urban-rural/2020-ua-facts.html"
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "confirmed",
+     "note": "Pew's 2018 report, page 46, has the quoted text word for word. The survey ran Feb. 26 to March 11, 2018, and 'rural' means respondents who described their community as rural. The 64% is the share of suburban adults who said access to health care is NOT a problem, which is how the finding words it.",
+     "quote": "When it comes to access to health care, two-thirds of rural residents say this is either a major or minor problem where they live. By comparison, roughly the same share of suburbanites (64%) say this is not a problem where they live.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "confirmed",
+     "note": "KFF surveyed 2,241 registered voters in rural areas, Aug. 12-24, 2026. The page says 'a notable share (35%) say their communities do not have enough hospitals', and the Key Takeaways give 'hospitals (35%, up from 21%)'. The 2017 comparison is the KFF/Washington Post Survey of Rural America, and the trend chart note says 'Among rural registered voters'.",
+     "quote": "a notable share (35%) say their communities do not have enough hospitals",
+     "url": "https://www.kff.org/public-opinion/kff-ap-rural-voters-survey/"
+    },
+    {
+     "id": "n0.e2",
+     "verdict": "confirmed",
+     "note": "The Sheps Center page reads '198 Rural Hospital Closures and Conversions' since January 2005: 110 complete closures plus 88 converted closures. Converted closures are hospitals that stopped inpatient care. The page also says the counts do not include conversions to Rural Emergency Hospitals.",
+     "quote": "198 Rural Hospital Closures and Conversions since January 2005",
+     "url": "https://www.shepscenter.unc.edu/programs-projects/rural-health/rural-hospital-closures/"
+    },
+    {
+     "id": "n0.a0",
+     "verdict": "confirmed",
+     "note": "In Pew's 2018 report, the chart on page 45 ('% saying each is a major problem in their local community') shows access to good doctors and hospitals at 18 for urban, 9 for suburban and 23 for rural. That is a five-point gap between rural and urban adults.",
+     "quote": "Access to good doctors and hospitals 18 9 23",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "confirmed",
+     "note": "Pew 2018, page 46: 58% of rural adults say access to high-speed internet is a problem for them, including 24% who call it a major problem. The figures for urban and suburban adults are 43% and 36%. The quote matches, ellipsis included.",
+     "quote": "while 58% of adults in rural areas say access to high-speed internet is a problem for them - including 24% who say it is a major problem - smaller shares of urban (43%) and suburban (36%) residents say this is a problem where they live.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+    },
+    {
+     "id": "n1.e1",
+     "verdict": "confirmed",
+     "note": "The FCC's 2024 Section 706 Report (FCC 24-27, adopted March 14, 2024), paragraph 4, has the quoted sentence. The comparison figure comes from the sentence before it: 100/20 Mbps terrestrial fixed broadband 'has not been physically deployed to approximately 7% of Americans'. That 7% covers all Americans, rural residents included.",
+     "quote": "Rural areas and Tribal lands significantly trail more urban areas, with approximately 28% of people living in rural areas and approximately 23% of people living on Tribal lands lacking access to 100/20 Mbps fixed broadband services.",
+     "url": "https://docs.fcc.gov/public/attachments/FCC-24-27A1.pdf"
+    },
+    {
+     "id": "n1.a0",
+     "verdict": "confirmed",
+     "note": "FCC 24-27, paragraph 4, has the quoted clause word for word. That the need 'may shrink' is the researcher's inference from the FCC's stated expectation.",
+     "quote": "While we expect the Broadband Equity, Access, and Deployment (BEAD) Program and other federal and state programs will narrow these divides in the coming years",
+     "url": "https://docs.fcc.gov/public/attachments/FCC-24-27A1.pdf"
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "confirmed",
+     "note": "Pew 2018, page 46, has the quoted sentence word for word, including Pew's own garbled phrasing. The figures are 42% rural, 34% urban and 22% suburban, and the chart on page 45 matches.",
+     "quote": "Rural residents are significantly more likely than those living in urban or suburban areas to say the availability of jobs: 42% of rural residents say this is a major problem in their community, compared with 34% of urban and 22% of suburban residents.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+    },
+    {
+     "id": "n2.e1",
+     "verdict": "confirmed",
+     "note": "KFF/AP, August 2026, rural registered voters. The page reads 'Seven in ten rural voters (72%) also rate job opportunities in their communities negatively', a slight increase from 67% in 2017. The survey gives no urban comparison.",
+     "quote": "Seven in ten rural voters (72%) also rate job opportunities in their communities negatively",
+     "url": "https://www.kff.org/public-opinion/kff-ap-rural-voters-survey/"
+    },
+    {
+     "id": "n2.e2",
+     "verdict": "confirmed",
+     "note": "This is the transcript of the ERS webinar on Rural America at a Glance: 2026 Edition, held November 18, 2026. The transcript defines rural as OMB nonmetropolitan counties under the 2023 classifications, and the quoted sentence appears word for word.",
+     "quote": "By 2025, national employment was about 23 percent higher than in 2000, while rural employment remained slightly below its 2000 level.",
+     "url": "https://www.ers.usda.gov/sites/default/files/Webinar%20Transcript_RAaaG%2026.pdf"
+    },
+    {
+     "id": "n2.a0",
+     "verdict": "confirmed",
+     "note": "Pew 2018, page 45, has the quoted sentence. Page 48 gives 53% of rural nonwhite adults against 38% of rural white adults calling jobs a major problem. The same page gives the income gap: 43% of adults with household incomes under $30,000 against 20% of those at $75,000 or more. Within each race, rural adults still exceed urban adults (whites 38 vs 23, nonwhites 53 vs 45).",
+     "quote": "In some cases, such as drug addiction and jobs, views about the severity of local problems are more strongly linked to race and socio-economic status than they are to the type of community one lives in",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "confirmed",
+     "note": "Pew, June 28, 2023 report, survey of 5,115 adults June 5-11, 2023. Page 5 has the quoted sentence. The chart on page 9 shows 'increase safety by allowing law-abiding citizens to protect themselves' at 65 for rural and 34 for urban adults.",
+     "quote": "Views of gun ownership are also closely tied to where one lives, with those who say they live in rural areas about twice as likely as those who live in urban areas to say that gun ownership increases safety (65% vs. 34%).",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/06/PP_2023.06.28_gun-violence_REPORT.pdf"
+    },
+    {
+     "id": "n3.e1",
+     "verdict": "confirmed",
+     "note": "Pew's report was released August 16, 2023, from the same June 5-11, 2023 survey. Page 4 has the quoted sentence word for word.",
+     "quote": "Gun ownership is far more common among residents of rural areas (47%) than among people living in suburbs (30%) or urban areas (20%).",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/08/PP_2023.08.16_gun-owners_REPORT.pdf"
+    },
+    {
+     "id": "n3.a0",
+     "verdict": "confirmed",
+     "note": "Page 5 has the partisan sentence (79% of Republicans say increases safety, 78% of Democrats say decreases). The chart and text on page 9 give 33% of rural adults saying gun ownership does more to decrease safety. The party gap (79 vs 21 on 'increases') is wider than the place gap (65 vs 34).",
+     "quote": "79% of Republicans and independents who lean toward the Republican Party say that gun ownership increases safety, while a nearly identical share of Democrats and Democratic leaners (78%) say it decreases safety.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/06/PP_2023.06.28_gun-violence_REPORT.pdf"
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "confirmed",
+     "note": "Pew 2018, page 9, has the quoted sentence. The chart shows 'less than their fair share' at 57 for urban, 61 for suburban and 71 for rural adults.",
+     "quote": "About seven-in-ten rural residents (71%), and somewhat narrower majorities in suburban (61%) and urban (57%) communities, say rural areas receive less than their fair share of federal dollars.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+    },
+    {
+     "id": "n4.a0",
+     "verdict": "confirmed",
+     "note": "Pew 2018, page 9, under the heading 'Across community types, majorities say rural areas get less than their fair share of federal dollars', has the quoted sentence word for word.",
+     "quote": "These views don't vary considerably across demographic or partisan lines.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+    },
+    {
+     "id": "n5.e0",
+     "verdict": "confirmed",
+     "note": "The table on page 30 of Pew 2018 ('% saying the growing number of newcomers from other countries ...') shows 'Threatens traditional American customs and values' at 35 for urban, 42 for suburban and 57 for rural adults, with a U-R gap of -22. The quote is a transcription of the table.",
+     "quote": "Threatens traditional American customs and values 35 42 57",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+    },
+    {
+     "id": "n5.e1",
+     "verdict": "confirmed",
+     "note": "Pew 2018, page 33, has the quoted sentence word for word. The chart on page 34 shows Democrats saying 'strengthens' at 75 for urban, 81 for suburban and 65 for rural, and 'threatens' at 24, 18 and 33.",
+     "quote": "Among Democrats, those in urban (75%) and suburban areas (81%) are more likely than those in rural areas (65%) to say the growing number of newcomers strengthens American society rather than threatening traditional American customs and values.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+    },
+    {
+     "id": "n5.a0",
+     "verdict": "confirmed",
+     "note": "Pew 2018, page 33: 78% of rural Republicans say newcomers threaten traditional American customs and values, compared with 74% of suburban and 70% of urban Republicans. The submitted quote is the first part of that passage.",
+     "quote": "Differences on this question within the Republican coalition are more modest: 78% of rural Republicans say the growing number of newcomers threatens traditional American customs and values.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+    },
+    {
+     "id": "n5.a1",
+     "verdict": "confirmed",
+     "note": "The ERS Population and Migration page, updated 2/13/2026, says about half (48 percent) of net migration gains in nonmetro counties between 2023 and 2024 were because of international migration. The same page says nonmetro growth comes from migration, which has offset more deaths than births. 'Depend on immigrants to grow' is a fair reading of that, though the page itself says migration of both kinds.",
+     "quote": "About half (48 percent) of net migration gains in nonmetro counties between 2023 and 2024 were because of international migration.",
+     "url": "https://ers.usda.gov/topics/rural-economy-population/population-migration"
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "shown",
+     "objection": "Only 23% of rural adults in Pew's 2018 survey called access to good doctors and hospitals a major problem where they live, five points above urban adults (18%), so most rural residents did not rank reaching health care as a serious local problem.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+    },
+    {
+     "need": 1,
+     "tie": "shown",
+     "objection": "Pew's 2018 comparison of rural and urban adults predates years of federal broadband spending, and the FCC itself expected the BEAD Program and state programs to narrow the rural broadband gap, so the 2018 readings may overstate how much more rural residents lack home internet today.",
+     "objection_url": "https://docs.fcc.gov/public/attachments/FCC-24-27A1.pdf"
+    },
+    {
+     "need": 2,
+     "tie": "shown",
+     "objection": "Pew's own 2018 report says views on jobs as a local problem are more strongly linked to race and socio-economic status than to the type of community, and urban nonwhite adults (45%) were more likely than rural white adults (38%) to call the availability of jobs a major problem.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+    },
+    {
+     "need": 3,
+     "tie": "shown",
+     "objection": "Party divides views on gun ownership and safety more sharply than place does (79% of Republicans against 21% of Democrats say it increases safety), so the gap between rural adults (65%) and urban adults (34%) may largely reflect how many rural residents are Republicans.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/06/PP_2023.06.28_gun-violence_REPORT.pdf"
+    },
+    {
+     "need": 4,
+     "tie": "shown",
+     "objection": "Majorities of urban adults (57%) and suburban adults (61%) also said in 2018 that rural areas receive less than their fair share of federal dollars, and Pew found the view did not vary much across demographic or partisan lines, so the concern is broadly shared rather than distinctly held by rural residents.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+    },
+    {
+     "need": 5,
+     "tie": "shown",
+     "objection": "Rural Republicans (78%) were only modestly more likely than urban Republicans (70%) in Pew's 2018 survey to say newcomers from other countries threaten traditional American customs and values, so much of the 22-point gap between rural and urban adults reflects the larger share of Republicans among rural residents.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n6.e0",
+     "verdict": "confirmed",
+     "note": "Pew 2018 report, chapter 4 chart (report page 45): access to public transportation is a major problem for 19% urban, 25% suburban and 43% rural. The quote is on report page 46 word for word. The survey ran Feb. 26 to March 11, 2018, and urban, suburban and rural are what respondents called their own community, not county types."
+    },
+    {
+     "id": "n7.e0",
+     "verdict": "confirmed",
+     "note": "The quote is word for word on report page 12 of the Pew 2018 PDF. The chart on page 45 gives drug addiction as a major problem for 50% urban, 35% suburban and 46% rural, and page 7 calls these 'roughly equal shares.'"
+    },
+    {
+     "id": "n7.e1",
+     "verdict": "confirmed",
+     "note": "NCHS Data Brief 440, key finding 1: 28.6 per 100,000 in urban counties and 26.2 in rural counties in 2020, age-adjusted. The quote matches."
+    },
+    {
+     "id": "n7.a0",
+     "verdict": "confirmed",
+     "note": "NCHS Data Brief 440: psychostimulants with abuse potential, 9.4 rural against 7.2 urban, 31% higher, in 2020. The quote matches. The same brief puts synthetic opioid (fentanyl) deaths higher in urban counties (18.3) than rural (14.3), which supports the 'different drug problems' reading."
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "confirmed",
+     "note": "Pew 2018, report page 46: 'The condition of roads, bridges and other infrastructure is a major problem for 36% of urban, 27% of suburban and 32% of rural residents.' The quote matches word for word."
+    },
+    {
+     "id": "n8.a0",
+     "verdict": "confirmed",
+     "note": "Pew 2018, report page 46: traffic is a major problem for 36% in cities, 29% in suburbs and 13% in rural areas. The quote matches word for word."
+    },
+    {
+     "id": "n9.e0",
+     "verdict": "confirmed",
+     "note": "KFF issue brief of June 26, 2025: Medicaid covers 24% of people in rural areas and 21% in urban areas, 'including those who have both Medicaid and Medicare coverage.' The source is KFF's analysis of the 2023 American Community Survey 1-year estimates, with rural meaning nonmetropolitan. The quoted phrase 'covers a somewhat higher share of people' appears."
+    },
+    {
+     "id": "n9.e1",
+     "verdict": "confirmed",
+     "note": "KFF/AP rural voters survey, fielded Aug. 12-24, 2026 and published Sept. 23, 2026, among 2,241 rural registered voters (RUCA codes 5-10). The quote appears word for word under Key Takeaways. The report also says the 92% is 'similar to sentiments held by the general population,' but this survey gives no urban figure."
+    },
+    {
+     "id": "n9.e2",
+     "verdict": "confirmed",
+     "note": "KFF brief of June 26, 2025: 'Medicaid covers nearly half of all births in rural areas and one-fifth of inpatient discharges in rural hospitals.' The quote matches."
+    },
+    {
+     "id": "n10.e0",
+     "verdict": "confirmed",
+     "note": "ERS farm income forecast page, updated Dec. 2, 2026: net farm income is forecast at $143.6 billion for 2026, 'a decrease of $19.2 billion (11.8 percent) relative to 2025' in nominal dollars. In inflation-adjusted dollars the fall is $24.9 billion (14.8%). The quote matches."
+    },
+    {
+     "id": "n10.e1",
+     "verdict": "confirmed",
+     "note": "ERS farm household income estimates, updated Dec. 2, 2026: 'Median household income from farming was a $478 loss in 2025.' Median total household income was $103,495 and median off-farm income $90,909. 'Most of it earned off the farm' is a fair reading of those medians, though medians do not add."
+    },
+    {
+     "id": "n10.e2",
+     "verdict": "confirmed",
+     "note": "Transcript of the ERS webinar 'Rural America at a Glance: 2026 Edition' (Nov. 18, 2026) covering 2020 to 2025. Recreation-dependent counties grew most, farming- and mining-dependent counties lost population, and 'The remaining county types generally experienced modest growth.' The quote matches word for word. ERS states farming and mining together and gives no separate figures. The data run through 2025 and were published in 2026."
+    },
+    {
+     "id": "n10.a0",
+     "verdict": "corrected",
+     "finding": "USDA's Economic Research Service counted nearly 1.9 million U.S. farms in 2024, and in 86% of family farm households more than half of total household income came from off-farm sources.",
+     "group_reading": "86% of family farm households earn most of their income off the farm",
+     "comparison_reading": "",
+     "quote": "Off-farm income accounted for more than half of household income for 86% of family-farmed households.",
+     "url": "https://www.ers.usda.gov/sites/default/files/2026_02_10%20AFRG%20Webinar%20Transcript.pdf",
+     "kind": "statistics",
+     "note": "The cited transcript (America's Farms and Ranches at a Glance, 2025 Edition, Feb. 10, 2026) supports nearly 1.9 million farms in 2024 and the off-farm income point. It never mentions 46.2 million nonmetro residents. That figure is real but comes from a different ERS page: 'The total U.S. population in nonmetro counties stood at 46.2 million in July 2024' (https://www.ers.usda.gov/topics/rural-economy-population/population-migration). Comparing a count of farms with a count of residents also mixes units, and the farm count includes farms in metro counties."
+    },
+    {
+     "id": "n11.e0",
+     "verdict": "confirmed",
+     "note": "Pew, June 27, 2024 report (survey May 13-19, 2024). The chart on page 19 gives 'make the landscape unattractive' as rural 51, suburban 46, urban 37. The quote is on page 20 word for word."
+    },
+    {
+     "id": "n11.e1",
+     "verdict": "confirmed",
+     "note": "Pew 2024, page 19: the U.S. would need to vastly expand wind and solar to be carbon neutral by 2050, and 'Many of these wind and solar developments are expected to be in rural areas, where land is more available and cheaper.' The quote matches."
+    },
+    {
+     "id": "n11.e2",
+     "verdict": "confirmed",
+     "note": "Pew 2024: the chart on page 19 gives 'lower the price you pay for electricity' as rural 35, suburban 46, urban 51. The quote is on page 20 word for word."
+    },
+    {
+     "id": "n11.a0",
+     "verdict": "confirmed",
+     "note": "Pew 2024, page 20: rural Americans are more likely to lean Republican, and 'rural Republicans tending to be more critical of renewable energy developments than Republicans living in urban areas.' The quote matches. 'Party explains part of the gap' is the researcher's inference from that passage, since Pew does not measure how much of the gap party accounts for. Page 18 adds that Republicans are more likely than Democrats to expect a harm to the landscape."
+    },
+    {
+     "id": "n11.a1",
+     "verdict": "confirmed",
+     "note": "Pew 2024, chart on page 19, 'Bring in more tax revenue': rural 38, suburban 38, urban 45. The figure comes only from the chart, with no sentence to quote. Urban adults were more likely (45%) to expect more tax revenue."
+    }
+   ],
+   "ties": [
+    {
+     "need": 6,
+     "tie": "shown",
+     "objection": "Pew's 2018 survey asked whether access to public transportation is a major problem in the local community, not whether Rural residents need transit for neighbors who cannot drive, and the reading is now eight years old.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+    },
+    {
+     "need": 7,
+     "tie": "shown",
+     "objection": "Pew's 2018 survey found only 35% of suburban adults calling drug addiction a major local problem, against 46% of Rural residents and 50% of urban adults, so the concern is shared with city dwellers but not with the suburbs.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+    },
+    {
+     "need": 8,
+     "tie": "shown",
+     "objection": "Only 32% of Rural residents in Pew's 2018 survey called the condition of roads, bridges and other infrastructure a major local problem, so about two-thirds did not treat road repair as pressing, and the reading is eight years old.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/3/2018/05/Pew-Research-Center-Community-Type-Full-Report-FINAL.pdf"
+    },
+    {
+     "need": 9,
+     "tie": "shown",
+     "objection": "KFF itself says Medicaid covers a somewhat higher share of people in rural areas (24%) than urban areas (21%) and pays for nearly half of rural births, so Rural residents may depend on Medicaid more than urban residents, not about the same.",
+     "objection_url": "https://www.kff.org/medicaid/issue-brief/5-key-facts-about-medicaid-coverage-for-people-living-in-rural-areas/"
+    },
+    {
+     "need": 10,
+     "tie": "shown",
+     "objection": "USDA's Economic Research Service names no cause for net out-migration from farming- and mining-dependent rural counties, and in 86% of family farm households more than half of income came from off the farm, so the population loss does not show that crop and livestock prices are what moves Rural residents who farm.",
+     "objection_url": "https://www.ers.usda.gov/sites/default/files/2026_02_10%20AFRG%20Webinar%20Transcript.pdf"
+    },
+    {
+     "need": 11,
+     "tie": "shown",
+     "objection": "Pew notes that Rural residents lean Republican and that Republicans are more likely than Democrats to expect wind and solar projects to spoil the landscape, so part of the 51% to 37% rural-urban gap may reflect party rather than place.",
+     "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/06/PS_2024.6.27_energy_REPORT.pdf"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "confirmed",
+     "note": "Pew report p.38 (survey Feb 26 to March 11, 2018): rural 70% and urban 65% say people who don't live in their type of community don't understand the problems those who do face; suburban 52%. The quoted sentence appears word for word."
+    },
+    {
+     "id": "s1",
+     "verdict": "confirmed",
+     "note": "Pew report p.9: 'a majority of rural residents (58%) say the values of most people in urban areas are very or somewhat different from theirs.' The chart on p.10 shows 58 different and 41 similar."
+    },
+    {
+     "id": "s2",
+     "verdict": "confirmed",
+     "note": "Pew report p.9 text and chart: rural 71%, suburban 61%, urban 57% say rural areas receive less than their fair share of federal dollars. The quote matches."
+    },
+    {
+     "id": "s3",
+     "verdict": "confirmed",
+     "note": "KFF/AP survey of 2,241 rural registered voters, August 12 to 24, 2026: 59% say it is more common that irresponsible people get government help they don't deserve, and 41% say needy people go without help."
+    },
+    {
+     "id": "s4",
+     "verdict": "confirmed",
+     "note": "KFF page: 'Three in four rural voters now say the cost of living in their community is only fair or poor', a 25-point rise since 2017, when half said so. The sample is registered voters in rural areas, August 2026."
+    },
+    {
+     "id": "a0",
+     "verdict": "confirmed",
+     "note": "Pew gun violence report p.5 (survey June 5 to 11, 2023): the quoted sentence appears word for word. The chart on p.9 shows rural 65% and urban 34% saying gun ownership increases safety; suburban 47%."
+    },
+    {
+     "id": "a1",
+     "verdict": "confirmed",
+     "note": "Pew report p.30 table: the growing number of newcomers from other countries 'Threatens traditional American customs and values', urban 35, suburban 42, rural 57."
+    },
+    {
+     "id": "a2",
+     "verdict": "confirmed",
+     "note": "Pew report p.30 table: government 'Is doing too many things better left to businesses and individuals', urban 28, suburban 47, rural 49. Rural adults split evenly, with 49% also saying government should do more."
+    },
+    {
+     "id": "a3",
+     "verdict": "confirmed",
+     "note": "Pew energy report (survey May 13 to 19, 2024), p.19 chart: 'make the landscape unattractive', rural 51, suburban 46, urban 37. The quoted sentence appears on p.20."
+    },
+    {
+     "id": "c0",
+     "verdict": "confirmed",
+     "note": "Same source and page as a0. Pew June 5 to 11, 2023 survey: rural 65% versus urban 34% say gun ownership does more to increase safety."
+    },
+    {
+     "id": "c1",
+     "verdict": "confirmed",
+     "note": "Pew report p.30 table: newcomers threaten traditional American customs and values, rural 57 and urban 35 (suburban 42)."
+    },
+    {
+     "id": "c2",
+     "verdict": "confirmed",
+     "note": "Pew report p.30 text and table: abortion legal in all or most cases, urban 61 and rural 46; illegal in all or most cases, rural 52 and urban 36."
+    },
+    {
+     "id": "c3",
+     "verdict": "confirmed",
+     "note": "Pew report p.30 table: legal same-sex marriage is a very or somewhat good thing for society, urban 63, suburban 59, rural 46; a bad thing, rural 52."
+    },
+    {
+     "id": "c4",
+     "verdict": "confirmed",
+     "note": "Pew report p.34: the quoted sentence appears word for word. The p.30 table shows urban 69% saying whites benefit a great deal or a fair amount."
+    },
+    {
+     "id": "c5",
+     "verdict": "confirmed",
+     "note": "Same source and pages as a3. Pew May 2024 survey: rural 51% and urban 37% say a nearby solar panel farm would make the landscape unattractive."
+    },
+    {
+     "id": "r0",
+     "verdict": "confirmed",
+     "note": "Pew validated voters report p.32 (survey Nov 12 to 17, 2024): the quoted sentence appears word for word. The table shows rural Trump 59/65/69 and urban Harris 65 to Trump 33 in 2024."
+    },
+    {
+     "id": "r1",
+     "verdict": "confirmed",
+     "note": "Pew validated voters report p.32: '7% of Biden's rural 2020 voters who voted in both elections converted into Trump voters in 2024, while just 3% of Trump's rural 2020 voters switched to Harris.'"
+    },
+    {
+     "id": "r2",
+     "verdict": "confirmed",
+     "note": "Pew gun owners report p.4 (survey June 5 to 11, 2023): the quoted sentence appears word for word. The p.8 chart shows rural 47, suburban 30, urban 20 personally owning a gun."
+    },
+    {
+     "id": "r3",
+     "verdict": "confirmed",
+     "note": "Transcript of the ERS Rural America at a Glance 2026 webinar (Nov 18, 2026), p.3: the quote appears word for word in the passage grouping rural counties by economic type for 2020 to 2025."
+    },
+    {
+     "id": "r4",
+     "verdict": "confirmed",
+     "note": "KFF page: 'including four in ten (38%) who say they or a family member currently receives some form of coverage through the program.' 49% say they or a family member have ever had Medicaid support."
+    },
+    {
+     "id": "sp0",
+     "verdict": "confirmed",
+     "note": "KFF page: 35% of rural voters say their communities do not have enough hospitals, rising to half among Black (52%) and Hispanic (52%) rural voters. The question asks about the respondent's own local community."
+    },
+    {
+     "id": "sp1",
+     "verdict": "confirmed",
+     "note": "KFF page: 44% of rural voters say their local economy has gotten worse during the second Trump presidency, including 82% of Democratic and 19% of Republican rural voters. 54% of rural voters are Republican or lean Republican and 32% Democratic or lean Democratic."
+    },
+    {
+     "id": "sp2",
+     "verdict": "confirmed",
+     "note": "ERS webinar transcript p.3: on the 2020 to 2025 rural county map, nearly half of rural counties gained population. The quoted sentence about the West and the Great Plains, Appalachia, Southern Coastal Plains and Alaska appears word for word."
+    },
+    {
+     "id": "sp3",
+     "verdict": "confirmed",
+     "note": "ERS America's Farms and Ranches at a Glance webinar transcript (Feb 10, 2026; 2024 ARMS data): large-scale family farms are 5% of farms with 50% of production value (p.3) and got 46% of counter-cyclical-type payments; small family farms are 86% of farms and got 20% (p.5)."
+    },
+    {
+     "id": "sp4",
+     "verdict": "confirmed",
+     "note": "Pew report p.14: the quoted sentence appears word for word. Rural 25%, urban 37%, suburban 34% would move; among adults under 30, urban 42% and rural 39% (suburban 48%)."
+    }
+   ],
+   "ties": []
+  }
+ }
+}

@@ -1,0 +1,1955 @@
+{
+ "key": "democrats",
+ "research": {
+  "name": "Democrats",
+  "aka": [
+   "Democratic voters",
+   "Democrats and Democratic leaners",
+   "Democrats and Democratic-leaning independents"
+  ],
+  "definition": "Democrats, as used here, are U.S. adults who call themselves Democrats or lean toward the Democratic Party when surveys ask. They are the rank and file, not party officials, officeholders or activists. In 2023 they were about half of registered voters, and in 2025 about half of them called themselves liberal while most of the rest called themselves moderate. They are not the same as independents in general, many of whom lean to neither party, and not the same as the party's progressive wing, which is one part of the coalition.",
+  "size": "About half of U.S. registered voters: 49% identified as Democrats or leaned Democratic in 2023.",
+  "size_evidence": {
+   "kind": "survey",
+   "finding": "In Pew Research Center's 2023 annual profile survey, 49% of registered voters identified as Democrats or leaned Democratic, against 48% who identified as Republicans or leaned Republican.",
+   "source_title": "Changing Partisan Coalitions in a Politically Divided Nation",
+   "publisher": "Pew Research Center",
+   "year": "2023",
+   "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/04/PP_2024.4.9_partisan-coalitions_REPORT.pdf",
+   "quote": "About half of registered voters (49%) identify as Democrats or lean toward the Democratic Party, while 48% identify as Republicans or lean Republican.",
+   "group_reading": "49% of registered voters",
+   "comparison_reading": "48% of registered voters",
+   "comparison_group": "Republicans and Republican-leaning registered voters",
+   "question": "Party identification and leaning among registered voters"
+  },
+  "organised": "Rank-and-file Democrats are not members of a dues-paying body. They register with the party in states that register voters by party, vote in its primaries and caucuses, and give money and time to its candidates. The Democratic National Committee and the state parties run the party, and delegates to the national convention adopt its platform.",
+  "speaks_for": "The Democratic National Committee and the 2024 Democratic National Convention, which adopted the party platform, speak for the party on the record. Democratic officeholders speak for the voters who elected them. No body speaks for rank-and-file Democrats as such, so their own views are known from surveys and from how they vote.",
+  "record_note": "The record speaks well for the whole group on views and less well on action. Large probability surveys (Pew Research Center's American Trends Panel, the AP-NORC AmeriSpeak panel, Gallup) report Democrats directly, but Gallup's Democratic subsamples are small, about 440 people with a margin near plus or minus 6 points. Many readings shift with which party holds the White House, so gaps measured in 2025 and 2026, during President Trump's second term, may shrink or reverse later. Vote records describe the Democratic candidate's voters rather than Democrats as such, and the 2024 platform speaks for the party's convention, not its voters.",
+  "comparison": "Republicans and Republican-leaning independents, and U.S. adults where a source reports only the national figure.",
+  "needs": [
+   {
+    "need": "Democrats need health care that they and their families can afford.",
+    "rung": "safety",
+    "value": "health security",
+    "measured_by": "Share of Democrats who call the affordability of health care a very big problem for the country.",
+    "conflict": "health care",
+    "status": "current",
+    "tie_claim": "A larger share of Democrats than of Republicans say the affordability of health care is a very big problem for the country.",
+    "shared_with_most": false,
+    "prevalence": "85%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's April 2026 survey of 5,103 U.S. adults, 85% of Democrats and Democratic leaners called the affordability of health care a very big problem for the country, against 60% of Republicans and Republican leaners.",
+      "source_title": "Americans See Health Care Costs, Deficit, Inflation as Big Problems Facing the Nation",
+      "publisher": "Pew Research Center",
+      "year": "2026",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/05/PP_2026.5.11_national-problems_report.pdf",
+      "quote": "Most Democrats and Democratic-leaning independents (85%) say the affordability of health care is a very big problem for the country – up 12 points since February 2025.",
+      "group_reading": "85%",
+      "comparison_reading": "60%",
+      "comparison_group": "Republicans and Republican-leaning independents",
+      "question": "Is the affordability of health care a very big problem for the country today?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In an AP-NORC poll of 1,146 adults in December 2025, 50% of Democrats named at least one health care issue as a priority for the government in 2026, against 32% of Republicans.",
+      "source_title": "2026: The Public's Priorities and Expectations",
+      "publisher": "The Associated Press-NORC Center for Public Affairs Research",
+      "year": "2025",
+      "url": "https://apnorc.org/wp-content/uploads/2025/12/2026-Priorities-Brief-FINAL.pdf",
+      "quote": "41% mention at least one health care related issue as a priority, including 50% of Democrats, 41% of independents, and 32% of Republicans.",
+      "group_reading": "50%",
+      "comparison_reading": "32%",
+      "comparison_group": "Republicans",
+      "question": "Which problems would you like the government to be working on in 2026? (up to five, in respondents' own words)"
+     }
+    ],
+    "against": [
+     {
+      "point": "Most Republicans also call health care affordability a very big problem, so the need is widely held even though the gap is 25 points.",
+      "quote": "A smaller majority of Republicans and GOP leaners (60%) call this a very big problem, essentially unchanged from last year.",
+      "source_title": "Americans See Health Care Costs, Deficit, Inflation as Big Problems Facing the Nation",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/05/PP_2026.5.11_national-problems_report.pdf"
+     },
+     {
+      "point": "Democrats' concern rose 12 points after their party left the White House in 2025, so part of the gap may follow which party holds power rather than a lasting difference."
+     }
+    ]
+   },
+   {
+    "need": "Democrats need protection from gun violence in the places where they live.",
+    "rung": "safety",
+    "value": "public safety",
+    "measured_by": "Share of Democrats who call gun violence a very big problem, and rates of gun deaths.",
+    "conflict": "guns",
+    "status": "current",
+    "tie_claim": "A larger share of Democrats than of Republicans say gun violence is a very big problem for the country.",
+    "shared_with_most": false,
+    "prevalence": "68%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's April 2026 survey, 68% of Democrats and Democratic leaners called gun violence a very big problem for the country, against 27% of Republicans and Republican leaners.",
+      "source_title": "Americans See Health Care Costs, Deficit, Inflation as Big Problems Facing the Nation",
+      "publisher": "Pew Research Center",
+      "year": "2026",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/05/PP_2026.5.11_national-problems_report.pdf",
+      "quote": "Gun violence (68%) and climate change (63%) rank among the top concerns for Democrats and Democratic leaners. But these are among the lowest ranked problems by Republicans.",
+      "group_reading": "68%",
+      "comparison_reading": "27%",
+      "comparison_group": "Republicans and Republican-leaning independents",
+      "question": "Is gun violence a very big problem for the country today?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Gallup's October 2024 crime poll, 89% of Democrats favored stricter gun laws, against 25% of Republicans and 56% of U.S. adults.",
+      "source_title": "Majorities Still Back Stricter Gun Laws, Assault Weapons Ban",
+      "publisher": "Gallup",
+      "year": "2024",
+      "url": "https://news.gallup.com/poll/653489/majorities-back-stricter-gun-laws-assault-weapons-ban.aspx",
+      "quote": "89% of Democrats supporting stricter gun laws compared with 56% of independents and 25% of Republicans.",
+      "group_reading": "89%",
+      "comparison_reading": "25%",
+      "comparison_group": "Republicans",
+      "question": "Should laws covering the sale of firearms be made more strict, less strict or kept as they are?"
+     }
+    ],
+    "against": [
+     {
+      "point": "Democrats stop short of the broadest limits: their support for a handgun ban fell to 33% in October 2024, a new low.",
+      "quote": "has fallen by 16 points since 2023 to 33%",
+      "source_title": "Majorities Still Back Stricter Gun Laws, Assault Weapons Ban",
+      "url": "https://news.gallup.com/poll/653489/majorities-back-stricter-gun-laws-assault-weapons-ban.aspx"
+     },
+     {
+      "point": "The gun-law reading is from October 2024, before President Trump's second term, and has not been checked against a later Gallup reading here."
+     }
+    ]
+   },
+   {
+    "need": "Democrats need a government that acts to slow climate change.",
+    "rung": "safety",
+    "value": "environmental protection",
+    "measured_by": "Share of Democrats who call climate change a very big problem, and U.S. greenhouse gas emissions.",
+    "conflict": "climate and energy",
+    "status": "current",
+    "tie_claim": "A larger share of Democrats than of Republicans say climate change is a very big problem for the country.",
+    "shared_with_most": false,
+    "prevalence": "63%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's April 2026 survey, 63% of Democrats and Democratic leaners called climate change a very big problem for the country, against 14% of Republicans and Republican leaners.",
+      "source_title": "Americans See Health Care Costs, Deficit, Inflation as Big Problems Facing the Nation",
+      "publisher": "Pew Research Center",
+      "year": "2026",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/05/PP_2026.5.11_national-problems_report.pdf",
+      "quote": "Gun violence (68%) and climate change (63%) rank among the top concerns for Democrats and Democratic leaners. But these are among the lowest ranked problems by Republicans.",
+      "group_reading": "63%",
+      "comparison_reading": "14%",
+      "comparison_group": "Republicans and Republican-leaning independents",
+      "question": "Is climate change a very big problem for the country today?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In AP-NORC's December 2025 poll, 22% of Democrats named the environment as a problem for the government to work on in 2026, against 5% of Republicans.",
+      "source_title": "2026: The Public's Priorities and Expectations",
+      "publisher": "The Associated Press-NORC Center for Public Affairs Research",
+      "year": "2025",
+      "url": "https://apnorc.org/wp-content/uploads/2025/12/2026-Priorities-Brief-FINAL.pdf",
+      "quote": "Democrats are more likely than Republicans to cite the environment (22% vs 5%) as a top problem",
+      "group_reading": "22%",
+      "comparison_reading": "5%",
+      "comparison_group": "Republicans",
+      "question": "Which problems would you like the government to be working on in 2026? (up to five, in respondents' own words)"
+     }
+    ],
+    "against": [
+     {
+      "point": "Democrats' mentions of the environment as a top problem fell from 36% in December 2024 to 22% in December 2025, so the need has lost ground to health care and immigration.",
+      "quote": "Though environmental concerns slipped in rankings of Democrats' top issues, it remains within the top five and Democrats are four times as likely to mention the environment as a top problem compared with Republicans (22% vs 5%).",
+      "source_title": "2026: The Public's Priorities and Expectations",
+      "url": "https://apnorc.org/wp-content/uploads/2025/12/2026-Priorities-Brief-FINAL.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Democrats need women to keep the freedom to decide for themselves whether to continue a pregnancy.",
+    "rung": "safety",
+    "value": "bodily autonomy",
+    "measured_by": "Share of Democrats saying abortion should be legal in all or most circumstances, and the number of states where it is legal.",
+    "conflict": "abortion and reproductive rights",
+    "status": "current",
+    "tie_claim": "A larger share of Democrats than of Republicans say abortion should be legal in all or most circumstances.",
+    "shared_with_most": false,
+    "prevalence": "75%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Gallup's May 2026 Values and Beliefs poll, 75% of Democrats said abortion should be legal in all or most circumstances, against 15% of Republicans.",
+      "source_title": "Dobbs' Lasting Impact on Abortion",
+      "publisher": "Gallup",
+      "year": "2026",
+      "url": "https://news.gallup.com/poll/711401/dobbs-lasting-impact-abortion.aspx",
+      "quote": "75% of Democrats versus 15% of Republicans saying abortion should be legal in all or most circumstances.",
+      "group_reading": "75%",
+      "comparison_reading": "15%",
+      "comparison_group": "Republicans",
+      "question": "Should abortion be legal in all, most, only a few or no circumstances?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Gallup's May 2026 poll, 81% of Democrats identified as pro-choice, against 17% of Republicans and 54% of independents.",
+      "source_title": "Dobbs' Lasting Impact on Abortion",
+      "publisher": "Gallup",
+      "year": "2026",
+      "url": "https://news.gallup.com/poll/711401/dobbs-lasting-impact-abortion.aspx",
+      "quote": "More than four in five Democrats (81%) identify as pro-choice, compared with 17% of Republicans and 54% of independents.",
+      "group_reading": "81%",
+      "comparison_reading": "17%",
+      "comparison_group": "Republicans",
+      "question": "Do you consider yourself pro-choice or pro-life on abortion?"
+     }
+    ],
+    "against": [
+     {
+      "point": "Abortion has faded as a stated priority: in December 2025 only 4% of U.S. adults named women's rights or abortion as a top issue for the government, down from 16% a year earlier.",
+      "quote": "And only 4% mention women's rights or abortion as specific issues this year, down from 16% last year.",
+      "source_title": "2026: The Public's Priorities and Expectations",
+      "url": "https://apnorc.org/wp-content/uploads/2025/12/2026-Priorities-Brief-FINAL.pdf"
+     },
+     {
+      "point": "One Democrat in four did not say abortion should be legal in all or most circumstances in May 2026."
+     }
+    ]
+   },
+   {
+    "need": "Democrats need a country that welcomes immigrants as neighbors and fellow residents.",
+    "rung": "belonging",
+    "value": "inclusion",
+    "measured_by": "Share of Democrats who call immigration a good thing for the country.",
+    "conflict": "immigration",
+    "status": "current",
+    "tie_claim": "A larger share of Democrats than of Republicans say immigration is a good thing for the country.",
+    "shared_with_most": false,
+    "prevalence": "91%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Gallup's June 2026 poll, 91% of Democrats said immigration is a good thing for the country, against 50% of Republicans and 73% of U.S. adults.",
+      "source_title": "Americans' Support for Immigration Down, Still Strong",
+      "publisher": "Gallup",
+      "year": "2026",
+      "url": "https://news.gallup.com/poll/712289/americans-support-immigration-down-strong.aspx",
+      "quote": "The current 91% reading among Democrats ties last year's as the highest for the group.",
+      "group_reading": "91%",
+      "comparison_reading": "50%",
+      "comparison_group": "Republicans",
+      "question": "On the whole, do you think immigration is a good thing or a bad thing for this country today?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's April 2026 survey, 17% of Democrats and Democratic leaners called illegal immigration a very big problem for the country, against 60% of Republicans and Republican leaners.",
+      "source_title": "Americans See Health Care Costs, Deficit, Inflation as Big Problems Facing the Nation",
+      "publisher": "Pew Research Center",
+      "year": "2026",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/05/PP_2026.5.11_national-problems_report.pdf",
+      "quote": "Republicans continue to be far more likely than Democrats to view illegal immigration as a very big problem for the country (60% vs. 17%.)",
+      "group_reading": "17%",
+      "comparison_reading": "60%",
+      "comparison_group": "Republicans and Republican-leaning independents",
+      "question": "Is illegal immigration a very big problem for the country today?"
+     }
+    ],
+    "against": [
+     {
+      "point": "Only a plurality of Democrats, 47% in June 2026, wanted immigration increased, so most Democrats do not ask for more immigration.",
+      "quote": "a plurality of Democrats favoring an increase in immigration (47%)",
+      "source_title": "Americans' Support for Immigration Down, Still Strong",
+      "url": "https://news.gallup.com/poll/712289/americans-support-immigration-down-strong.aspx"
+     },
+     {
+      "point": "Immigration was still the top issue Democrats named for the government in December 2025, at 37%, and the poll does not say whether they wanted more enforcement or less.",
+      "quote": "Immigration issues are mentioned by 44%, including 60% of Republicans, 37% of Democrats, 32% of independents.",
+      "source_title": "2026: The Public's Priorities and Expectations",
+      "url": "https://apnorc.org/wp-content/uploads/2025/12/2026-Priorities-Brief-FINAL.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Democrats need U.S. policy toward Israel and Gaza to protect Palestinians as well as Israelis.",
+    "rung": "self-actualization",
+    "value": "human rights",
+    "measured_by": "Share of Democrats whose Middle East sympathies lie more with the Palestinians, and U.S. support for a two-state settlement.",
+    "conflict": "Israel, Gaza and the Middle East",
+    "status": "current",
+    "tie_claim": "A larger share of Democrats than of Republicans say their sympathies in the Middle East lie more with the Palestinians than with the Israelis.",
+    "shared_with_most": false,
+    "prevalence": "65%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Gallup's February 2026 poll, 65% of Democrats said their sympathies in the Middle East lie more with the Palestinians and 17% more with the Israelis, against 13% and 70% of Republicans.",
+      "source_title": "Israelis No Longer Ahead in Americans' Middle East Sympathies",
+      "publisher": "Gallup",
+      "year": "2026",
+      "url": "https://news.gallup.com/poll/702440/israelis-no-longer-ahead-americans-middle-east-sympathies.aspx",
+      "quote": "Currently, 65% of Democrats say their sympathies lie more with the Palestinians.",
+      "group_reading": "65%",
+      "comparison_reading": "13%",
+      "comparison_group": "Republicans",
+      "question": "In the Middle East situation, are your sympathies more with the Israelis or more with the Palestinians?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Gallup's February 2026 poll, 77% of Democrats supported a two-state solution, against 33% of Republicans.",
+      "source_title": "Israelis No Longer Ahead in Americans' Middle East Sympathies",
+      "publisher": "Gallup",
+      "year": "2026",
+      "url": "https://news.gallup.com/poll/702440/israelis-no-longer-ahead-americans-middle-east-sympathies.aspx",
+      "quote": "Support for a two-state solution is highest among Democrats, at 77%.",
+      "group_reading": "77%",
+      "comparison_reading": "33%",
+      "comparison_group": "Republicans",
+      "question": "Support for a two-state solution"
+     }
+    ],
+    "against": [
+     {
+      "point": "In Michigan's 2024 Democratic presidential primary, a Gaza protest vote drew close to 13% of the vote, so most Democratic primary voters there did not cast one.",
+      "quote": "Unofficial results put the \"uncommitted\" total at close to 13% of overall vote in the Democratic primary.",
+      "source_title": "'Uncommitted' wins 2 Democratic delegates in Michigan, a victory for Biden's anti-war opponents",
+      "url": "https://www.michiganpublic.org/politics-government/2024-02-28/uncommitted-wins-2-democratic-delegates-in-michigan-a-victory-for-bidens-anti-war-opponents"
+     },
+     {
+      "point": "Gallup's poll had 1,001 adults in all, so the Democratic figure rests on a few hundred people, and 17% of Democrats still sympathized more with the Israelis."
+     }
+    ]
+   },
+   {
+    "need": "Democrats need a tax system in which upper-income people and corporations pay a fair share.",
+    "rung": "esteem",
+    "value": "fairness",
+    "measured_by": "Share of Democrats saying upper-income people pay too little in taxes, and effective tax rates on high incomes.",
+    "conflict": "wealth, inequality and antitrust",
+    "status": "current",
+    "tie_claim": "A larger share of Democrats than of Republicans say upper-income people pay too little in federal taxes.",
+    "shared_with_most": false,
+    "prevalence": "87%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Gallup's March 2025 poll, 87% of Democrats said upper-income people pay too little in taxes, against 34% of Republicans and 57% of independents.",
+      "source_title": "U.S. Perceptions of 'Fair' Income Taxes Hold Near Record Low",
+      "publisher": "Gallup",
+      "year": "2025",
+      "url": "https://news.gallup.com/poll/659003/perceptions-fair-income-taxes-hold-near-record-low.aspx",
+      "quote": "In contrast, 57% of independents and 87% of Democrats think upper-income people pay too little in taxes.",
+      "group_reading": "87%",
+      "comparison_reading": "34%",
+      "comparison_group": "Republicans",
+      "question": "Do upper-income people pay their fair share in federal taxes, too much or too little?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Gallup's March 2025 poll, 95% of Democrats said corporations pay too little in taxes, against 48% of Republicans.",
+      "source_title": "U.S. Perceptions of 'Fair' Income Taxes Hold Near Record Low",
+      "publisher": "Gallup",
+      "year": "2025",
+      "url": "https://news.gallup.com/poll/659003/perceptions-fair-income-taxes-hold-near-record-low.aspx",
+      "quote": "Democrats (95%) are nearly unanimous in saying corporations pay too little in taxes",
+      "group_reading": "95%",
+      "comparison_reading": "48%",
+      "comparison_group": "Republicans",
+      "question": "Do corporations pay their fair share in federal taxes, too much or too little?"
+     }
+    ],
+    "against": [
+     {
+      "point": "When asked how to cut the deficit in September 2025, a 41% plurality of Democrats chose an equal mix of tax increases and spending cuts, and only 28% chose mostly tax increases.",
+      "quote": "a 41% plurality of Democrats now favor that approach",
+      "source_title": "Americans Favor Spending Cuts Over More Taxes to Cut Deficit",
+      "url": "https://news.gallup.com/poll/696416/americans-favor-spending-cuts-taxes-cut-deficit.aspx"
+     }
+    ]
+   },
+   {
+    "need": "Democrats need a Congress that checks how the president uses his power.",
+    "rung": "safety",
+    "value": "checks and balances",
+    "measured_by": "Share of Democrats who say it really matters which party controls Congress, and congressional oversight of the executive.",
+    "conflict": "election rules and democracy reform",
+    "status": "current",
+    "tie_claim": "A larger share of Democrats than of Republicans say it really matters which party controls Congress after the November 2026 elections.",
+    "shared_with_most": false,
+    "prevalence": "70%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's July 2026 survey of 3,554 U.S. adults, 70% of Democrats and Democratic leaners said it really matters which party controls Congress after November, against 60% of Republicans and Republican leaners.",
+      "source_title": "As the 2026 Midterms Approach, Economy Is Front and Center",
+      "publisher": "Pew Research Center",
+      "year": "2026",
+      "url": "https://www.pewresearch.org/politics/2026/07/23/as-the-2026-midterms-approach-economy-is-front-and-center/markdown",
+      "quote": "70% of Democrats and Democratic-leaning independents say \"it really matters\" which party controls Congress in November",
+      "group_reading": "70%",
+      "comparison_reading": "60%",
+      "comparison_group": "Republicans and Republican-leaning independents",
+      "question": "Does it really matter which party controls Congress after the November elections?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's July 2026 survey, 81% of Democrats said they consider their vote for Congress a vote against President Trump in his second term, while 44% of Republicans called their vote a vote for him.",
+      "source_title": "As the 2026 Midterms Approach, Economy Is Front and Center",
+      "publisher": "Pew Research Center",
+      "year": "2026",
+      "url": "https://www.pewresearch.org/politics/2026/07/23/as-the-2026-midterms-approach-economy-is-front-and-center/markdown",
+      "quote": "Democrats overwhelmingly say they consider their vote for Congress this fall a vote against Trump",
+      "group_reading": "81% say a vote against Trump",
+      "comparison_reading": "44% say a vote for Trump",
+      "comparison_group": "Republicans and Republican-leaning independents"
+     },
+     {
+      "kind": "survey",
+      "finding": "In AP-NORC's December 2025 poll, 4% of Democrats named upholding the Constitution as a top problem for the government, against 1% of Republicans.",
+      "source_title": "2026: The Public's Priorities and Expectations",
+      "publisher": "The Associated Press-NORC Center for Public Affairs Research",
+      "year": "2025",
+      "url": "https://apnorc.org/wp-content/uploads/2025/12/2026-Priorities-Brief-FINAL.pdf",
+      "quote": "Democrats are also more likely than Republicans to cite upholding the Constitution (4% vs 1%) and the Trump administration (8% vs 2%) as top issues.",
+      "group_reading": "4%",
+      "comparison_reading": "1%",
+      "comparison_group": "Republicans"
+     }
+    ],
+    "against": [
+     {
+      "point": "Most Republicans (60%) also say control of Congress really matters, so the gap is 10 points, and supporters of the party out of the White House usually feel this more."
+     },
+     {
+      "point": "Few Democrats name the Constitution itself as a top problem: 4% in December 2025."
+     }
+    ]
+   },
+   {
+    "need": "Democrats need easy access to voting by mail or absentee ballot.",
+    "rung": "esteem",
+    "value": "political voice",
+    "measured_by": "Share of Democratic voters casting ballots by mail, and state rules on mail and absentee voting.",
+    "conflict": "election rules and democracy reform",
+    "status": "current",
+    "tie_claim": "A larger share of 2024 voters for the Democratic presidential candidate than of 2024 voters for the Republican candidate cast their ballot by mail or absentee.",
+    "shared_with_most": false,
+    "prevalence": "43%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's validated-voter study of the 2024 election, 43% of voters who chose the Democratic candidate cast their ballot by mail or absentee, against 25% of voters who chose the Republican candidate.",
+      "source_title": "Behind Trump's 2024 Victory, a More Racially and Ethnically Diverse Voter Coalition",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PP-2025.6.26_validated-voters_report.pdf",
+      "quote": "Early in-person voting rose in 2024 % of validated voters who cast their ballot ... By mail or absentee ... Voted for Republican candidate ... Voted for Democratic candidate",
+      "group_reading": "43% of validated voters who chose the Democratic candidate",
+      "comparison_reading": "25%",
+      "comparison_group": "Validated voters who chose the Republican candidate",
+      "question": "How validated voters cast their ballot: by mail or absentee, in person early, or in person on Election Day"
+     }
+    ],
+    "against": [
+     {
+      "point": "The share of Democratic-candidate voters who voted by mail fell from 58% in 2020, a pandemic year, to 43% in 2024, so the habit may reflect convenience more than a lasting need.",
+      "source_title": "Behind Trump's 2024 Victory, a More Racially and Ethnically Diverse Voter Coalition",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PP-2025.6.26_validated-voters_report.pdf"
+     },
+     {
+      "point": "The figure describes the Democratic candidate's voters, not Democrats as such, and the reading comes from a chart rather than the report's text."
+     }
+    ]
+   },
+   {
+    "need": "Democrats need a federal budget that keeps the national debt under control.",
+    "rung": "safety",
+    "value": "fiscal stability",
+    "measured_by": "Share of Democrats who call the federal budget deficit a very big problem, and the deficit itself.",
+    "conflict": "Social Security, Medicare and the national debt",
+    "status": "current",
+    "tie_claim": "About the same share of Democrats as of Republicans say the federal budget deficit is a very big problem for the country.",
+    "shared_with_most": true,
+    "prevalence": "66%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's April 2026 survey, 66% of Democrats and Democratic leaners called the federal budget deficit a very big problem, the highest share since 2018.",
+      "source_title": "Americans See Health Care Costs, Deficit, Inflation as Big Problems Facing the Nation",
+      "publisher": "Pew Research Center",
+      "year": "2026",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/05/PP_2026.5.11_national-problems_report.pdf",
+      "quote": "66% of Democrats now say the federal budget deficit is a very big problem – the highest share since we began asking this question in 2018.",
+      "group_reading": "66%",
+      "comparison_reading": "62%",
+      "comparison_group": "Republicans and Republican-leaning independents",
+      "question": "Is the federal budget deficit a very big problem for the country today?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same April 2026 survey, 62% of Republicans and Republican leaners called the deficit a very big problem, down from 71% in May 2024.",
+      "source_title": "Americans See Health Care Costs, Deficit, Inflation as Big Problems Facing the Nation",
+      "publisher": "Pew Research Center",
+      "year": "2026",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/05/PP_2026.5.11_national-problems_report.pdf",
+      "quote": "In contrast, the share of Republicans saying the deficit is a very big problem has dropped by 9 points since May 2024 (from 71% to 62%).",
+      "group_reading": "66%",
+      "comparison_reading": "62%",
+      "comparison_group": "Republicans and Republican-leaning independents"
+     }
+    ],
+    "against": [
+     {
+      "point": "The sameness is new and follows the change in the White House: during President Biden's term Republicans were about twice as likely as Democrats to call the deficit a very big problem, and Democrats' share rose 31 points after May 2024.",
+      "quote": "During Joe Biden's presidency, Republicans were about twice as likely as Democrats to describe the federal deficit as a very big problem.",
+      "source_title": "Americans See Health Care Costs, Deficit, Inflation as Big Problems Facing the Nation",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/05/PP_2026.5.11_national-problems_report.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Democrats need a strong national economy.",
+    "rung": "safety",
+    "value": "economic security",
+    "measured_by": "Share of Democrats naming the economy as a problem for the government, and jobs and price figures.",
+    "conflict": "trade, jobs and wages",
+    "status": "current",
+    "tie_claim": "About the same share of Democrats as of Republicans name the economy in general as a problem the government should work on in 2026.",
+    "shared_with_most": true,
+    "prevalence": "18%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In AP-NORC's December 2025 poll, 18% of Democrats named the economy in general as a problem for the government to work on in 2026, against 22% of Republicans.",
+      "source_title": "2026: The Public's Priorities and Expectations",
+      "publisher": "The Associated Press-NORC Center for Public Affairs Research",
+      "year": "2025",
+      "url": "https://apnorc.org/wp-content/uploads/2025/12/2026-Priorities-Brief-FINAL.pdf",
+      "quote": "Democrats' top issues. Percent of Democrats ... Economy (general mentions) ... Republicans' top issues. Percent of Republicans ... Economy (general mentions)",
+      "group_reading": "18%",
+      "comparison_reading": "22%",
+      "comparison_group": "Republicans",
+      "question": "Which problems would you like the government to be working on in 2026? (up to five, in respondents' own words)"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same December 2025 poll, 44% of Democrats named at least one personal finance issue, such as the cost of living, against 37% of Republicans.",
+      "source_title": "2026: The Public's Priorities and Expectations",
+      "publisher": "The Associated Press-NORC Center for Public Affairs Research",
+      "year": "2025",
+      "url": "https://apnorc.org/wp-content/uploads/2025/12/2026-Priorities-Brief-FINAL.pdf",
+      "quote": "43% cite a personal finance issue, including 51% of independents, 44% of Democrats, and 37% of Republicans.",
+      "group_reading": "44%",
+      "comparison_reading": "37%",
+      "comparison_group": "Republicans"
+     }
+    ],
+    "against": [
+     {
+      "point": "On specific economic problems the parties differ: in April 2026, 74% of Democrats called inflation a very big problem, against 55% of Republicans.",
+      "quote": "About three-quarters of Democrats (74%) today rate inflation as a very big problem, compared with 55% of Republicans.",
+      "source_title": "Americans See Health Care Costs, Deficit, Inflation as Big Problems Facing the Nation",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/05/PP_2026.5.11_national-problems_report.pdf"
+     },
+     {
+      "point": "Fewer than a quarter of either party named the economy in general, so the shared reading is small."
+     }
+    ]
+   },
+   {
+    "need": "Democrats need protection for their jobs and incomes if artificial intelligence or a downturn pushes unemployment up.",
+    "rung": "safety",
+    "value": "job security",
+    "measured_by": "Share of Democrats who call unemployment a very big problem, and support for rules or aid for displaced workers.",
+    "conflict": "technology, AI and platform regulation",
+    "status": "likely",
+    "scenario": "If artificial intelligence or an economic slowdown pushes U.S. unemployment higher within the next five years, the protection of workers' jobs and incomes becomes a live question for Democrats.",
+    "reasoning": "Democrats' concern about unemployment rose from 27% to 47% between early 2025 and April 2026, while Republicans' barely moved, and 88% of Democrats want AI safety rules kept even if development slows. Democrats would likely look to government rules and support if job losses grow.",
+    "would_confirm": "A survey showing most Democrats, and more of them than of Republicans, backing rules or public support for workers who lose jobs to AI.",
+    "tie_claim": "A larger share of Democrats than of Republicans say unemployment is a very big problem for the country.",
+    "shared_with_most": false,
+    "prevalence": "47%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's April 2026 survey, 47% of Democrats called unemployment a very big problem for the country, up from 27% a year earlier, against 25% of Republicans.",
+      "source_title": "Americans See Health Care Costs, Deficit, Inflation as Big Problems Facing the Nation",
+      "publisher": "Pew Research Center",
+      "year": "2026",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/05/PP_2026.5.11_national-problems_report.pdf",
+      "quote": "A year ago, 21% of Republicans and 27% of Democrats said unemployment was a very big problem for the country. Today, 25% of Republicans – but 47% of Democrats – hold this view.",
+      "group_reading": "47%",
+      "comparison_reading": "25%",
+      "comparison_group": "Republicans and Republican-leaning independents",
+      "question": "Is unemployment a very big problem for the country today?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In a Gallup Panel survey of 3,128 adults in spring 2025, 88% of Democrats said the government should keep rules for AI safety and data security even if AI develops more slowly, against 79% of Republicans and independents combined.",
+      "source_title": "Americans Prioritize AI Safety and Data Security",
+      "publisher": "Gallup",
+      "year": "2025",
+      "url": "https://news.gallup.com/poll/694685/americans-prioritize-safety-data-security.aspx",
+      "quote": "with 88% of Democrats and 79% of Republicans and independents favoring maintaining rules for safety and security.",
+      "group_reading": "88%",
+      "comparison_reading": "79%",
+      "comparison_group": "Republicans and independents"
+     }
+    ],
+    "against": [
+     {
+      "point": "The same Pew report's chart shows 45% of Democrats rather than the 47% in its text, a small inconsistency."
+     },
+     {
+      "point": "Gallup reports Republicans and independents together, and the AI gap is only 9 points; no survey of AI job losses by party was found."
+     }
+    ]
+   },
+   {
+    "need": "Democrats need Social Security and Medicare benefits protected if Congress moves to cut the deficit.",
+    "rung": "safety",
+    "value": "retirement security",
+    "measured_by": "Share of Democrats supporting significant changes to Social Security and Medicare, and benefit levels after any deficit deal.",
+    "conflict": "Social Security, Medicare and the national debt",
+    "status": "likely",
+    "scenario": "If Congress takes up major changes to Social Security and Medicare to reduce the deficit within the next five years, Democrats will face proposals to change benefits they rely on.",
+    "reasoning": "In September 2025 no more than 26% of Democrats backed significant changes to Social Security and Medicare, against 56% of Republicans, and most Democrats backed higher taxes on upper-income Americans to cut the deficit. A deficit package that changed benefits would run against what most Democrats want.",
+    "would_confirm": "A poll taken during such a debate showing most Democrats opposing benefit changes and favoring new revenue instead.",
+    "tie_claim": "A smaller share of Democrats than of Republicans support making significant changes to Social Security and Medicare programs.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Gallup's September 2025 poll, no more than 26% of Democrats supported making significant changes to Social Security and Medicare programs, against 56% of Republicans.",
+      "source_title": "Americans Favor Spending Cuts Over More Taxes to Cut Deficit",
+      "publisher": "Gallup",
+      "year": "2025",
+      "url": "https://news.gallup.com/poll/696416/americans-favor-spending-cuts-taxes-cut-deficit.aspx",
+      "quote": "Each of these measures is supported by no more than half of independents and 26% of Democrats.",
+      "group_reading": "no more than 26%",
+      "comparison_reading": "56%",
+      "comparison_group": "Republicans",
+      "question": "Support for making significant changes to Social Security and Medicare programs to reduce the deficit"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same September 2025 poll, raising income tax rates on upper-income Americans to cut the deficit won majority support from Democrats and independents but not from Republicans.",
+      "source_title": "Americans Favor Spending Cuts Over More Taxes to Cut Deficit",
+      "publisher": "Gallup",
+      "year": "2025",
+      "url": "https://news.gallup.com/poll/696416/americans-favor-spending-cuts-taxes-cut-deficit.aspx",
+      "quote": "Both of these concepts earn majority support from Democrats and independents but not Republicans.",
+      "group_reading": "majority",
+      "comparison_reading": "less than a majority",
+      "comparison_group": "Republicans"
+     }
+    ],
+    "against": [
+     {
+      "point": "Two-thirds of Democrats called the deficit a very big problem in April 2026, so some may accept trade-offs they reject today.",
+      "source_title": "Americans See Health Care Costs, Deficit, Inflation as Big Problems Facing the Nation",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/05/PP_2026.5.11_national-problems_report.pdf"
+     },
+     {
+      "point": "Gallup gives only an upper bound for Democrats (no more than 26%), not an exact figure."
+     }
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "story": "Many Democrats hold that the federal government, under President Trump in his second term, cannot be counted on to make progress on the country's important problems.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In AP-NORC's December 2025 poll, 2% of Democrats were extremely or very confident in the federal government's ability to make progress on the country's important problems, against 25% of Republicans.",
+     "source_title": "2026: The Public's Priorities and Expectations",
+     "publisher": "The Associated Press-NORC Center for Public Affairs Research",
+     "year": "2025",
+     "url": "https://apnorc.org/wp-content/uploads/2025/12/2026-Priorities-Brief-FINAL.pdf",
+     "quote": "Republicans are more confident than independents or Democrats (25% vs 5% vs 2%) though Republicans' confidence has slipped compared with last year (25% vs 35%).",
+     "group_reading": "2%",
+     "comparison_reading": "25%",
+     "comparison_group": "Republicans",
+     "question": "How confident are you in the ability of the federal government to make progress on the important problems facing the country in 2026?"
+    },
+    "rejected_by": "Republicans, a quarter of whom were extremely or very confident in December 2025."
+   },
+   {
+    "story": "Many Democrats hold that climate change is one of the biggest problems the country faces.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew Research Center's April 2026 survey, 63% of Democrats and Democratic leaners called climate change a very big problem, against 14% of Republicans and Republican leaners.",
+     "source_title": "Americans See Health Care Costs, Deficit, Inflation as Big Problems Facing the Nation",
+     "publisher": "Pew Research Center",
+     "year": "2026",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/05/PP_2026.5.11_national-problems_report.pdf",
+     "quote": "Gun violence (68%) and climate change (63%) rank among the top concerns for Democrats and Democratic leaners. But these are among the lowest ranked problems by Republicans.",
+     "group_reading": "63%",
+     "comparison_reading": "14%",
+     "comparison_group": "Republicans and Republican-leaning independents"
+    },
+    "rejected_by": "Most Republicans; 14% called climate change a very big problem in April 2026."
+   },
+   {
+    "story": "Many Democrats hold that in the Middle East conflict their sympathies belong more with the Palestinians than with the Israelis.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's February 2026 poll, 65% of Democrats said their sympathies lie more with the Palestinians, against 13% of Republicans.",
+     "source_title": "Israelis No Longer Ahead in Americans' Middle East Sympathies",
+     "publisher": "Gallup",
+     "year": "2026",
+     "url": "https://news.gallup.com/poll/702440/israelis-no-longer-ahead-americans-middle-east-sympathies.aspx",
+     "quote": "Currently, 65% of Democrats say their sympathies lie more with the Palestinians.",
+     "group_reading": "65%",
+     "comparison_reading": "13%",
+     "comparison_group": "Republicans"
+    },
+    "rejected_by": "Most Republicans; 70% sympathized more with the Israelis in February 2026."
+   },
+   {
+    "story": "Many Democrats hold that the U.S. economy will not get better in 2026.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In AP-NORC's December 2025 poll, 6% of Democrats said the U.S. economy would be better in 2026 than in 2025, against about half of Republicans.",
+     "source_title": "2026: The Public's Priorities and Expectations",
+     "publisher": "The Associated Press-NORC Center for Public Affairs Research",
+     "year": "2025",
+     "url": "https://apnorc.org/wp-content/uploads/2025/12/2026-Priorities-Brief-FINAL.pdf",
+     "quote": "About half of Republicans say the economy will be better in 2026 than it was in 2025 compared with only 6% of Democrats.",
+     "group_reading": "6%",
+     "comparison_reading": "about half",
+     "comparison_group": "Republicans"
+    },
+    "rejected_by": "About half of Republicans, who expected the economy to be better in 2026."
+   },
+   {
+    "story": "Many Democrats hold that corporations pay too little in taxes.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's March 2025 poll, 95% of Democrats said corporations pay too little in taxes, against 48% of Republicans.",
+     "source_title": "U.S. Perceptions of 'Fair' Income Taxes Hold Near Record Low",
+     "publisher": "Gallup",
+     "year": "2025",
+     "url": "https://news.gallup.com/poll/659003/perceptions-fair-income-taxes-hold-near-record-low.aspx",
+     "quote": "Democrats (95%) are nearly unanimous in saying corporations pay too little in taxes",
+     "group_reading": "95%",
+     "comparison_reading": "48%",
+     "comparison_group": "Republicans"
+    },
+    "rejected_by": "About half of Republicans; 48% agreed in March 2025."
+   }
+  ],
+  "arguments": [
+   {
+    "premise": "An appeal to a woman's right to choose on abortion carries more weight with Democrats than with Republicans.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's May 2026 poll, 81% of Democrats identified as pro-choice, against 17% of Republicans.",
+     "source_title": "Dobbs' Lasting Impact on Abortion",
+     "publisher": "Gallup",
+     "year": "2026",
+     "url": "https://news.gallup.com/poll/711401/dobbs-lasting-impact-abortion.aspx",
+     "quote": "More than four in five Democrats (81%) identify as pro-choice, compared with 17% of Republicans and 54% of independents.",
+     "group_reading": "81%",
+     "comparison_reading": "17%",
+     "comparison_group": "Republicans"
+    },
+    "weighed_less_by": "Republicans, 17% of whom identified as pro-choice in May 2026."
+   },
+   {
+    "premise": "An appeal to raising taxes on upper-income Americans as the fair way to cut the deficit carries more weight with Democrats than with Republicans.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's September 2025 poll, raising income tax rates on upper-income Americans to cut the deficit won majority support from Democrats but not from Republicans.",
+     "source_title": "Americans Favor Spending Cuts Over More Taxes to Cut Deficit",
+     "publisher": "Gallup",
+     "year": "2025",
+     "url": "https://news.gallup.com/poll/696416/americans-favor-spending-cuts-taxes-cut-deficit.aspx",
+     "quote": "Both of these concepts earn majority support from Democrats and independents but not Republicans.",
+     "group_reading": "majority",
+     "comparison_reading": "less than a majority",
+     "comparison_group": "Republicans"
+    },
+    "weighed_less_by": "Republicans, most of whom preferred cutting the deficit mostly or only through spending cuts in September 2025."
+   },
+   {
+    "premise": "An appeal to acting together with a broad coalition of allies carries more weight with Democrats than with Republicans.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In a Gallup Panel survey in spring 2025, 58% of Democrats favored developing AI with a broad coalition of allies and friendly countries, against 30% of Republicans.",
+     "source_title": "Americans Prioritize AI Safety and Data Security",
+     "publisher": "Gallup",
+     "year": "2025",
+     "url": "https://news.gallup.com/poll/694685/americans-prioritize-safety-data-security.aspx",
+     "quote": "Democrats are nearly twice as likely as Republicans (58% vs. 30%, respectively)",
+     "group_reading": "58%",
+     "comparison_reading": "30%",
+     "comparison_group": "Republicans",
+     "question": "How should the United States develop AI: with a broad coalition of allies, a smaller group of close allies, or on its own?"
+    },
+    "weighed_less_by": "Republicans, 30% of whom favored working with a broad coalition of allies on AI in 2025."
+   },
+   {
+    "premise": "An appeal to checking President Trump in his second term carries more weight with Democrats than with Republicans.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew Research Center's July 2026 survey, 81% of Democrats said they consider their vote for Congress a vote against President Trump, while half of Republicans said he is not much of a factor in their vote.",
+     "source_title": "As the 2026 Midterms Approach, Economy Is Front and Center",
+     "publisher": "Pew Research Center",
+     "year": "2026",
+     "url": "https://www.pewresearch.org/politics/2026/07/23/as-the-2026-midterms-approach-economy-is-front-and-center/markdown",
+     "quote": "In contrast, half of Republicans say Trump is not much of a factor in their vote, while 44% say their vote is a vote for him.",
+     "group_reading": "81% a vote against Trump",
+     "comparison_reading": "about half say Trump is not much of a factor",
+     "comparison_group": "Republicans and Republican-leaning independents"
+    },
+    "weighed_less_by": "Republicans, half of whom said President Trump was not much of a factor in their 2026 vote."
+   },
+   {
+    "premise": "An appeal to the good that immigration does for the country carries more weight with Democrats than with Republicans.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's June 2026 poll, 91% of Democrats called immigration a good thing for the country, against 50% of Republicans.",
+     "source_title": "Americans' Support for Immigration Down, Still Strong",
+     "publisher": "Gallup",
+     "year": "2026",
+     "url": "https://news.gallup.com/poll/712289/americans-support-immigration-down-strong.aspx",
+     "quote": "The current 91% reading among Democrats ties last year's as the highest for the group.",
+     "group_reading": "91%",
+     "comparison_reading": "50%",
+     "comparison_group": "Republicans"
+    },
+    "weighed_less_by": "Republicans, whose share calling immigration a good thing fell 14 points to 50% in 2026."
+   }
+  ],
+  "conclusions": [
+   {
+    "conclusion": "Laws covering the sale of firearms should be made more strict.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's October 2024 poll, 89% of Democrats favored stricter gun laws, against 25% of Republicans.",
+     "source_title": "Majorities Still Back Stricter Gun Laws, Assault Weapons Ban",
+     "publisher": "Gallup",
+     "year": "2024",
+     "url": "https://news.gallup.com/poll/653489/majorities-back-stricter-gun-laws-assault-weapons-ban.aspx",
+     "quote": "89% of Democrats supporting stricter gun laws compared with 56% of independents and 25% of Republicans.",
+     "group_reading": "89%",
+     "comparison_reading": "25%",
+     "comparison_group": "Republicans"
+    }
+   },
+   {
+    "conclusion": "Abortion should be legal in all or most circumstances.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's May 2026 poll, 75% of Democrats said abortion should be legal in all or most circumstances, against 15% of Republicans.",
+     "source_title": "Dobbs' Lasting Impact on Abortion",
+     "publisher": "Gallup",
+     "year": "2026",
+     "url": "https://news.gallup.com/poll/711401/dobbs-lasting-impact-abortion.aspx",
+     "quote": "75% of Democrats versus 15% of Republicans saying abortion should be legal in all or most circumstances.",
+     "group_reading": "75%",
+     "comparison_reading": "15%",
+     "comparison_group": "Republicans"
+    }
+   },
+   {
+    "conclusion": "Illegal immigration is a very big problem for the United States today.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew Research Center's April 2026 survey, 17% of Democrats and Democratic leaners called illegal immigration a very big problem, against 60% of Republicans and Republican leaners.",
+     "source_title": "Americans See Health Care Costs, Deficit, Inflation as Big Problems Facing the Nation",
+     "publisher": "Pew Research Center",
+     "year": "2026",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/05/PP_2026.5.11_national-problems_report.pdf",
+     "quote": "Republicans continue to be far more likely than Democrats to view illegal immigration as a very big problem for the country (60% vs. 17%.)",
+     "group_reading": "17%",
+     "comparison_reading": "60%",
+     "comparison_group": "Republicans and Republican-leaning independents"
+    }
+   },
+   {
+    "conclusion": "A two-state solution to the Israeli-Palestinian conflict deserves support.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's February 2026 poll, 77% of Democrats supported a two-state solution, against 33% of Republicans.",
+     "source_title": "Israelis No Longer Ahead in Americans' Middle East Sympathies",
+     "publisher": "Gallup",
+     "year": "2026",
+     "url": "https://news.gallup.com/poll/702440/israelis-no-longer-ahead-americans-middle-east-sympathies.aspx",
+     "quote": "Support for a two-state solution is highest among Democrats, at 77%.",
+     "group_reading": "77%",
+     "comparison_reading": "33%",
+     "comparison_group": "Republicans"
+    }
+   },
+   {
+    "conclusion": "Upper-income people pay too little in federal taxes.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's March 2025 poll, 87% of Democrats said upper-income people pay too little in taxes, against 34% of Republicans.",
+     "source_title": "U.S. Perceptions of 'Fair' Income Taxes Hold Near Record Low",
+     "publisher": "Gallup",
+     "year": "2025",
+     "url": "https://news.gallup.com/poll/659003/perceptions-fair-income-taxes-hold-near-record-low.aspx",
+     "quote": "In contrast, 57% of independents and 87% of Democrats think upper-income people pay too little in taxes.",
+     "group_reading": "87%",
+     "comparison_reading": "34%",
+     "comparison_group": "Republicans"
+    }
+   },
+   {
+    "conclusion": "The manufacture, possession and sale of semiautomatic guns known as assault rifles should be banned.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's October 2024 poll, 82% of Democrats favored a ban on semiautomatic guns known as assault rifles, against 27% of Republicans.",
+     "source_title": "Majorities Still Back Stricter Gun Laws, Assault Weapons Ban",
+     "publisher": "Gallup",
+     "year": "2024",
+     "url": "https://news.gallup.com/poll/653489/majorities-back-stricter-gun-laws-assault-weapons-ban.aspx",
+     "quote": "Democrats (82%) steadily and broadly favor a ban on semiautomatic guns",
+     "group_reading": "82%",
+     "comparison_reading": "27%",
+     "comparison_group": "Republicans"
+    }
+   }
+  ],
+  "record": [
+   {
+    "did": "In Michigan's February 2024 Democratic presidential primary, close to 13% of voters chose \"uncommitted\" to protest President Biden's support for Israel's war against Hamas in Gaza.",
+    "evidence": {
+     "kind": "news",
+     "finding": "Unofficial results put the uncommitted share at close to 13% of the Michigan Democratic presidential primary vote on February 27, 2024, a protest against President Biden's support for Israel's war in Gaza.",
+     "source_title": "'Uncommitted' wins 2 Democratic delegates in Michigan, a victory for Biden's anti-war opponents",
+     "publisher": "Michigan Public",
+     "year": "2024",
+     "url": "https://www.michiganpublic.org/politics-government/2024-02-28/uncommitted-wins-2-democratic-delegates-in-michigan-a-victory-for-bidens-anti-war-opponents",
+     "quote": "Unofficial results put the \"uncommitted\" total at close to 13% of overall vote in the Democratic primary."
+    },
+    "predicts": [
+     5
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Of Joe Biden's 2020 voters, 85% turned out again in 2024, below the 89% of Donald Trump's 2020 voters.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew Research Center's validated-voter study, 85% of Joe Biden's 2020 voters voted in 2024, against 89% of Donald Trump's 2020 voters, and Harris received 79% of Biden's 2020 voters.",
+     "source_title": "Behind Trump's 2024 Victory, a More Racially and Ethnically Diverse Voter Coalition",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PP-2025.6.26_validated-voters_report.pdf",
+     "quote": "While most of those who voted in 2020 cast ballots again in 2024, a larger share of Trump's voters (89%) than Biden's (85%) turned out.",
+     "group_reading": "85% of Biden's 2020 voters",
+     "comparison_reading": "89%",
+     "comparison_group": "Donald Trump's 2020 voters"
+    },
+    "predicts": [],
+    "contradicts": []
+   },
+   {
+    "did": "In 2024, 43% of voters who chose the Democratic presidential candidate cast their ballot by mail or absentee, against 25% of those who chose the Republican.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew Research Center's validated-voter study, 43% of 2024 voters for the Democratic candidate voted by mail or absentee, against 25% of voters for the Republican candidate.",
+     "source_title": "Behind Trump's 2024 Victory, a More Racially and Ethnically Diverse Voter Coalition",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PP-2025.6.26_validated-voters_report.pdf",
+     "quote": "Early in-person voting rose in 2024 % of validated voters who cast their ballot ... By mail or absentee ... Voted for Republican candidate ... Voted for Democratic candidate",
+     "group_reading": "43% of validated voters for the Democratic candidate",
+     "comparison_reading": "25%",
+     "comparison_group": "Validated voters for the Republican candidate"
+    },
+    "predicts": [
+     8
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Among eligible adults who did not vote in 2024, 48% identified with or leaned to the Democratic Party, more than the 40% who said they would have voted for Harris.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew Research Center's validated-voter study, 48% of 2024 nonvoters identified with or leaned to the Democratic Party, while 40% said they would have voted for Harris.",
+     "source_title": "Behind Trump's 2024 Victory, a More Racially and Ethnically Diverse Voter Coalition",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PP-2025.6.26_validated-voters_report.pdf",
+     "quote": "More nonvoters identified as or leaned Democratic (48%) than said they would have voted for Harris (40%).",
+     "group_reading": "48% of nonvoters were Democrats or leaned Democratic",
+     "comparison_reading": "40% would have voted for Harris"
+    },
+    "predicts": [],
+    "contradicts": []
+   }
+  ],
+  "splits": [
+   {
+    "split": "Liberal Democrats and moderate Democrats disagree about whether the party should move left or toward the center.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's January 2025 poll, 45% of liberal Democrats wanted their party to become more liberal, against 14% of moderate Democrats, 62% of whom wanted it to become more moderate.",
+     "source_title": "Democrats Favor Party Moderation More Than in Past",
+     "publisher": "Gallup",
+     "year": "2025",
+     "url": "https://news.gallup.com/poll/656636/democrats-favor-party-moderation-past.aspx",
+     "quote": "Liberal Democrats would prefer that their party become more liberal (45%)",
+     "group_reading": "45% of liberal Democrats want a more liberal party",
+     "comparison_reading": "14% of moderate Democrats",
+     "comparison_group": "Moderate Democrats",
+     "question": "Should the Democratic Party become more liberal, more moderate, or stay about the same?"
+    }
+   },
+   {
+    "split": "Democratic voters divide about evenly between those who call themselves liberal and those who call themselves moderate or conservative.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew Research Center's 2023 survey, 23% of registered voters were liberal Democrats or Democratic leaners and 25% were moderate or conservative Democrats or leaners.",
+     "source_title": "Changing Partisan Coalitions in a Politically Divided Nation",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/04/PP_2024.4.9_partisan-coalitions_REPORT.pdf",
+     "quote": "A quarter of voters associate with the Democratic Party and describe their views as either conservative or moderate, and 14% identify as moderates or liberals and are Republicans or Republican leaners.",
+     "group_reading": "25% of registered voters are moderate or conservative Democrats",
+     "comparison_reading": "23% of registered voters are liberal Democrats",
+     "comparison_group": "Liberal Democrats and Democratic leaners"
+    }
+   },
+   {
+    "split": "The age gap among Democrats in views of Israel narrowed sharply between 2022 and 2025.",
+    "evidence": {
+     "kind": "expert_data",
+     "finding": "Brookings analysts, using Pew Research Center data, reported that unfavorable views of Israel rose from 62% in 2022 to 71% in 2025 among Democrats ages 18 to 49, and from 43% to 66% among Democrats 50 and older.",
+     "source_title": "Support for Israel continues to deteriorate, especially among Democrats and young people",
+     "publisher": "Brookings Institution",
+     "year": "2025",
+     "url": "https://www.brookings.edu/articles/support-for-israel-continues-to-deteriorate-especially-among-democrats-and-young-people",
+     "quote": "an increase of 62% to 71% in the 18 to 49-year-old demographic",
+     "group_reading": "71% of Democrats ages 18 to 49 (2025)",
+     "comparison_reading": "66% (2025)",
+     "comparison_group": "Democrats ages 50 and older"
+    }
+   },
+   {
+    "split": "Joe Biden's 2020 Hispanic voters stayed home in 2024 at a higher rate than his 2020 voters overall.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew Research Center's validated-voter study, 77% of Joe Biden's 2020 Hispanic voters turned out in 2024, against 85% of all his 2020 voters and 86% of Donald Trump's 2020 Hispanic voters.",
+     "source_title": "Behind Trump's 2024 Victory, a More Racially and Ethnically Diverse Voter Coalition",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PP-2025.6.26_validated-voters_report.pdf",
+     "quote": "The turnout difference was larger among Hispanic voters than among many other groups: 86% of Trump's 2020 Hispanic voters turned out in 2024, compared with 77% of Biden's Hispanic voters.",
+     "group_reading": "77% of Biden's 2020 Hispanic voters",
+     "comparison_reading": "85%",
+     "comparison_group": "All of Joe Biden's 2020 voters"
+    }
+   },
+   {
+    "split": "The Democratic Party's 2024 platform backed Israel's security more firmly than most Democratic voters' sympathies did by 2026, when 65% of Democrats sympathized more with the Palestinians.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The 2024 Democratic Party platform called the Biden-Harris commitment to Israel's security, its qualitative military edge and its right to defend itself ironclad.",
+     "source_title": "2024 Democratic Party Platform",
+     "publisher": "Democratic National Committee",
+     "year": "2024",
+     "url": "https://democrats.org/where-we-stand/party-platform/",
+     "quote": "Their commitment to Israel's security, its qualitative military edge, its right to defend itself, and the 2016 Memorandum of Understanding is ironclad."
+    }
+   }
+  ],
+  "not_found": [
+   "Pew Research Center's 2025 and 2026 rankings of top policy priorities by party could not be opened, so the priorities here rest on AP-NORC's December 2025 open-ended question and Pew's April 2026 list of national problems.",
+   "No Gallup most-important-problem readings broken down by party for 2025 or 2026 were found.",
+   "AP VoteCast's 2024 figures on Harris voters' top issues could not be opened.",
+   "No survey splitting Democrats' views on immigration enforcement or on crime and policing by age, race, education or ideology was found.",
+   "No survey splitting Democrats' views of Israel and Gaza by liberal and moderate identification was found; the age split rests on 2025 Pew data as reported by Brookings.",
+   "No certified official count of Michigan's 2024 uncommitted vote could be opened; the figure used is from unofficial results reported at the time.",
+   "No 2024 or 2025 ballot-measure results broken down by party identification were found.",
+   "No results of the November 2026 elections broken down by party identification were found.",
+   "No survey of Democrats' priorities on child care, paid leave or the child tax credit compared with Republicans' was found.",
+   "No 2025 or 2026 figure on Democrats' trust in scientists compared with Republicans' could be opened.",
+   "No source on Democratic primary results after 2024, such as the 2025 New York City mayoral primary, was opened."
+  ]
+ },
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "confirmed",
+    "note": "Pew report (April 9, 2024), overview page 4: quote appears word for word; the chart note gives the source as the 2023 American Trends Panel annual profile survey, Aug. 7-27, 2023, registered voters, 49 Dem/Lean Dem vs 48 Rep/Lean Rep."
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "confirmed",
+    "note": "Pew report released May 11, 2026, page 4: quote appears as written. Survey of 5,103 U.S. adults, April 20-26, 2026. The page 6 chart gives the affordability of health care as 85 Dem/Lean Dem vs 60 Rep/Lean Rep."
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "confirmed",
+    "note": "AP-NORC brief, page 1 box: quote appears as written. Poll ran Dec. 4-8, 2025 with 1,146 adults. The question was open-ended (up to five problems for the government to work on in 2026), and percentages are among those who named at least one problem."
+   },
+   {
+    "id": "n0.a0",
+    "verdict": "confirmed",
+    "note": "Pew May 2026 report, page 4: quote appears as written. 85% vs 60% is a 25-point gap, and 60% is a majority of Republicans."
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "confirmed",
+    "note": "Pew May 2026 report, page 6: the quote appears, and the chart gives gun violence as 68 Dem/Lean Dem vs 27 Rep/Lean Rep, from the April 20-26, 2026 survey."
+   },
+   {
+    "id": "n1.e1",
+    "verdict": "confirmed",
+    "note": "Gallup, Oct. 1-12, 2024 Crime poll: 56% of U.S. adults support stricter laws on the sale of firearms, and the article says 89% of Democrats support stricter gun laws compared with 56% of independents and 25% of Republicans."
+   },
+   {
+    "id": "n1.a0",
+    "verdict": "confirmed",
+    "note": "Gallup Oct. 2024: Democrats' support for a law banning handgun possession except by police and other authorized persons 'has fallen by 16 points since 2023 to 33% -- a new low.' Overall support was 20%, and Republicans' was 6%."
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "confirmed",
+    "note": "Pew May 2026 report, page 6: the quote appears, and the chart gives climate change as 63 Dem/Lean Dem vs 14 Rep/Lean Rep."
+   },
+   {
+    "id": "n2.e1",
+    "verdict": "confirmed",
+    "note": "AP-NORC brief, page 1: 'Democrats are more likely than Republicans to cite the environment (22% vs 5%) as a top problem'. Poll Dec. 4-8, 2025, open-ended question about problems for the government to work on in 2026."
+   },
+   {
+    "id": "n2.a0",
+    "verdict": "confirmed",
+    "note": "AP-NORC brief, page 4: quote appears as written. The Democrats' top issues chart gives environment/climate change as 22 (Dec 2025), 36 (Dec 2024) and 36 (Dec 2023). In Dec 2025 it ranks below immigration (37) and health care reform (27), both of which ranked below it in Dec 2024."
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "confirmed",
+    "note": "Gallup poll of May 1-17, 2026: '75% of Democrats versus 15% of Republicans saying abortion should be legal in all or most circumstances' appears as written."
+   },
+   {
+    "id": "n3.e1",
+    "verdict": "confirmed",
+    "note": "Gallup May 1-17, 2026: quote appears word for word: 81% of Democrats, 17% of Republicans and 54% of independents identify as pro-choice."
+   },
+   {
+    "id": "n3.a0",
+    "verdict": "confirmed",
+    "note": "AP-NORC brief, page 2: quote appears as written. The figure covers all U.S. adults, not Democrats alone. Page 4 adds that this returns to a level near 2020's 2%."
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "confirmed",
+    "note": "Gallup, June 1-15, 2026: 73% of Americans call immigration a good thing for the U.S. Republicans' positive view fell 14 points to 50%. The quoted sentence about Democrats' 91% appears."
+   },
+   {
+    "id": "n4.e1",
+    "verdict": "confirmed",
+    "note": "Pew May 2026 report, page 6: quote appears as written, and page 7 repeats 60% of Republicans and 17% of Democrats from the April 20-26, 2026 survey."
+   },
+   {
+    "id": "n4.a0",
+    "verdict": "confirmed",
+    "note": "Gallup June 2026: 'a plurality of Democrats favoring an increase in immigration (47%)' appears. The article gives no figures for Democrats wanting immigration kept at its present level or decreased, but 47% is less than half, so the inference that most Democrats did not choose an increase holds."
+   },
+   {
+    "id": "n4.a1",
+    "verdict": "corrected",
+    "finding": "In AP-NORC's December 2025 poll, immigration was the top issue Democrats named for the government to work on in 2026, at 37% (up from 32% in December 2024, when the environment led at 36%), and the brief does not say whether they wanted more enforcement or less.",
+    "group_reading": "37% of Democrats",
+    "comparison_reading": "60% of Republicans",
+    "quote": "Immigration issues are mentioned by 44%, including 60% of Republicans, 37% of Democrats, 32% of independents.",
+    "url": "https://apnorc.org/wp-content/uploads/2025/12/2026-Priorities-Brief-FINAL.pdf",
+    "note": "The figures and quote are right, but 'still the top issue' is wrong for Democrats. The page 4 chart shows that in December 2024 the environment/climate change (36) ranked above immigration (32) among Democrats, so immigration became their top issue in December 2025 rather than staying there. The brief gives no breakdown by direction of immigration policy."
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "confirmed",
+    "note": "Gallup, Feb. 2-16, 2026: 65% of Democrats sympathize more with the Palestinians and 17% more with the Israelis. Among Republicans, 70% sympathize more with the Israelis and 13% with the Palestinians. The quoted sentence appears."
+   },
+   {
+    "id": "n5.e1",
+    "verdict": "confirmed",
+    "note": "Gallup Feb. 2026: 'Support for a two-state solution is highest among Democrats, at 77%.' The article says Republican support declined again to 33% in 2026."
+   },
+   {
+    "id": "n5.a0",
+    "verdict": "confirmed",
+    "note": "Michigan Public, Feb. 28, 2024: quote appears as written. The uncommitted campaign protested President Biden's support for Israel's war against Hamas in Gaza. The results were unofficial."
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "confirmed",
+    "note": "Gallup, March 3-16, 2025: '57% of independents and 87% of Democrats think upper-income people pay too little in taxes', and 34% of Republicans think they pay too little."
+   },
+   {
+    "id": "n6.e1",
+    "verdict": "confirmed",
+    "note": "Gallup March 2025: 'Democrats (95%) are nearly unanimous in saying corporations pay too little in taxes', with 70% of independents and 48% of Republicans agreeing."
+   },
+   {
+    "id": "n6.a0",
+    "verdict": "corrected",
+    "finding": "In Gallup's September 2025 poll, a 41% plurality of Democrats preferred to cut the federal deficit through an equal mix of spending cuts and tax increases, 28% preferred to cut it mostly or only through tax increases, and 21% mostly or only through spending cuts.",
+    "group_reading": "41% equal mix; 28% at least mostly tax increases",
+    "comparison_reading": "",
+    "quote": "Another 28% favor cutting the deficit at least mostly through tax increases.",
+    "url": "https://news.gallup.com/poll/696416/americans-favor-spending-cuts-taxes-cut-deficit.aspx",
+    "note": "The 41% plurality is right, from the Sept. 2-16, 2025 poll. The 28% is Democrats favoring 'at least mostly' tax increases, meaning mostly or only, not 'mostly' alone. The finding now carries that wording and the 21% for spending cuts."
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "corrected",
+    "finding": "In Pew Research Center's July 6-12, 2026 survey of 3,554 U.S. adults, 70% of Democratic and Democratic-leaning registered voters said it really matters which party controls Congress in November, against 60% of Republican and Republican-leaning registered voters.",
+    "group_reading": "70% of Democratic and Democratic-leaning registered voters",
+    "comparison_reading": "60% of Republican and Republican-leaning registered voters",
+    "quote": "70% of Democrats and Democratic-leaning independents say \"it really matters\" which party controls Congress in November, while 60% of Republicans and Republican leaners say the same.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/07/PP_2026.7.23_midterms_report.pdf",
+    "kind": "survey",
+    "note": "The /markdown address returned 403, so I read the report PDF. The 70% and 60% figures are right, but Pew gives them under 'Among registered voters' (2,779 of the 3,554 adults), not for all adults in the sample. The correction names that base. The question refers to control 'in November'."
+   },
+   {
+    "id": "n7.e1",
+    "verdict": "corrected",
+    "finding": "In Pew Research Center's July 2026 survey, 81% of Democratic and Democratic-leaning registered voters said they think of their vote for Congress this fall as a vote against President Trump, while 44% of Republican and Republican-leaning registered voters called their vote a vote for him and 50% said Trump is not much of a factor.",
+    "group_reading": "81% say a vote against Trump",
+    "comparison_reading": "44% say a vote for Trump",
+    "quote": "Democrats overwhelmingly say they consider their vote for Congress this fall a vote against Trump – 81% view their vote this way.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/07/PP_2026.7.23_midterms_report.pdf",
+    "kind": "survey",
+    "note": "The figures match the PDF's page 4 chart (Dem/Lean Dem: 81 against, 1 for, 18 not a factor; Rep/Lean Rep: 5 against, 44 for, 50 not a factor). The chart note says 'Based on registered voters', so the correction names that base. I also dropped 'in his second term', which the source does not say."
+   },
+   {
+    "id": "n7.e2",
+    "verdict": "confirmed",
+    "note": "The AP-NORC brief (December 4-8, 2025, 1,146 adults) says word for word: 'Democrats are also more likely than Republicans to cite upholding the Constitution (4% vs 1%) and the Trump administration (8% vs 2%) as top issues.' The question was open-ended: up to five problems for the government to work on in 2026."
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "confirmed",
+    "note": "The PDF's page 12 chart, 'Early in-person voting rose in 2024', shows the share of validated voters who cast their ballot by mail or absentee in 2024: 25% of those who voted for the Republican candidate and 43% of those who voted for the Democratic candidate. The survey ran Nov. 12-17, 2024, and turnout was checked against voter files. The quote is stitched together from chart labels."
+   },
+   {
+    "id": "n8.a0",
+    "verdict": "confirmed",
+    "note": "The same page 12 chart shows Democratic-candidate voters casting mail or absentee ballots at 58% in 2020, 45% in 2022 and 43% in 2024. The figures are right. The claim that the habit reflects convenience is interpretation, not something the source says."
+   },
+   {
+    "id": "n9.e0",
+    "verdict": "confirmed",
+    "note": "The Pew report PDF (April 20-26, 2026, 5,103 adults), page 4, says: '66% of Democrats now say the federal budget deficit is a very big problem – the highest share since we began asking this question in 2018.' The page 6 chart gives Dem/Lean Dem 66 and Rep/Lean Rep 62."
+   },
+   {
+    "id": "n9.e1",
+    "verdict": "confirmed",
+    "note": "Page 5 of the PDF says word for word: 'In contrast, the share of Republicans saying the deficit is a very big problem has dropped by 9 points since May 2024 (from 71% to 62%).'"
+   },
+   {
+    "id": "n9.a0",
+    "verdict": "confirmed",
+    "note": "Page 4 of the PDF says: 'During Joe Biden's presidency, Republicans were about twice as likely as Democrats to describe the federal deficit as a very big problem.' It also says the Democratic share 'is up 19 points since last February, and 31 points since May 2024.'"
+   },
+   {
+    "id": "n10.e0",
+    "verdict": "confirmed",
+    "note": "The AP-NORC partisan charts for December 2025 show 'Economy (general mentions)' at 18% of Democrats (25% in December 2024) and 22% of Republicans (35% in December 2024). These are open-ended answers naming problems for the government to work on in 2026."
+   },
+   {
+    "id": "n10.e1",
+    "verdict": "confirmed",
+    "note": "The AP-NORC brief's 'Three Things You Should Know' box says word for word: '43% cite a personal finance issue, including 51% of independents, 44% of Democrats, and 37% of Republicans.'"
+   },
+   {
+    "id": "n10.a0",
+    "verdict": "confirmed",
+    "note": "Page 5 of the Pew April 2026 report says word for word: 'About three-quarters of Democrats (74%) today rate inflation as a very big problem, compared with 55% of Republicans.'"
+   },
+   {
+    "id": "n11.e0",
+    "verdict": "confirmed",
+    "note": "The quote is word for word on page 5 of the Pew PDF ('A year ago' means February 2025). One caution: the report's own page 6 chart shows unemployment at 45 for Dem/Lean Dem and 25 for Rep/Lean Rep, so the report puts the Democratic figure at 47% in its text and 45% in its chart. Either way the gap is about 20 points. Separately, Pew's July 2026 report (page 12) found 57% of Democrats and 29% of Republicans very concerned about people who want to work being unable to find jobs."
+   },
+   {
+    "id": "n11.e1",
+    "verdict": "confirmed",
+    "note": "Gallup Panel survey, April 25-May 5, 2025, 3,128 adults. The page says '88% of Democrats and 79% of Republicans and independents favoring maintaining rules for safety and security', with no separate figure for Republicans. The item weighs AI safety and data-security rules against faster AI development. It says nothing about jobs or unemployment."
+   },
+   {
+    "id": "n12.e0",
+    "verdict": "confirmed",
+    "note": "Gallup's September 2-16, 2025 poll lists 'making significant changes to Social Security and Medicare programs (56%)' among measures that majorities of Republicans support. It then says: 'Each of these measures is supported by no more than half of independents and 26% of Democrats.' So 26% is a ceiling for Democrats, not their exact figure, and the finding's 'no more than' wording handles that correctly. The item was one of seven possible actions to reduce the federal debt."
+   },
+   {
+    "id": "n12.e1",
+    "verdict": "confirmed",
+    "note": "The Gallup page says raising income tax rates on upper-income Americans (63% overall) and making major tax-code changes to raise revenue (54%) both 'earn majority support from Democrats and independents but not Republicans.' Gallup gives no percentages by party for these items."
+   },
+   {
+    "id": "n12.a0",
+    "verdict": "confirmed",
+    "note": "The 66% (about two-thirds) of Democrats calling the deficit a very big problem in April 2026 is confirmed on page 4 of the Pew report. The claim that some Democrats may accept trade-offs is inference, not a sourced fact."
+   },
+   {
+    "id": "s0",
+    "verdict": "confirmed",
+    "note": "Read the AP-NORC brief (poll fielded December 4-8, 2025, 1,146 adults). The chart on page 7 shows Democrats at 2% extremely or very confident, independents 5%, Republicans 25%. Page 2 carries the quote word for word. The question asks about the federal government's ability to make progress on the important problems facing the country."
+   },
+   {
+    "id": "s1",
+    "verdict": "confirmed",
+    "note": "Read the Pew report (survey April 20-26, 2026, 5,103 adults). The chart on page 6 shows climate change called a very big problem by 63% of Dem/Lean Dem and 14% of Rep/Lean Rep. The quoted sentence appears on page 6."
+   },
+   {
+    "id": "s2",
+    "verdict": "confirmed",
+    "note": "Gallup, Feb. 2-16, 2026. The article says 65% of Democrats sympathize more with the Palestinians (17% with the Israelis) and 13% of Republicans sympathize more with the Palestinians (70% with the Israelis). The quote appears in the article."
+   },
+   {
+    "id": "s3",
+    "verdict": "confirmed",
+    "note": "AP-NORC, December 4-8, 2025. Page 9 has the quoted sentence word for word. The chart on page 10 puts the U.S. economy being better in 2026 at 6% for Democrats and 53% for Republicans, so 'about half' is fair."
+   },
+   {
+    "id": "s4",
+    "verdict": "confirmed",
+    "note": "Gallup, March 3-16, 2025. 95% of Democrats, 70% of independents and 48% of Republicans say corporations pay too little in taxes. The quote matches."
+   },
+   {
+    "id": "a0",
+    "verdict": "confirmed",
+    "note": "Gallup Values and Beliefs poll, May 1-17, 2026. 81% of Democrats, 17% of Republicans and 54% of independents identify as pro-choice. The quote matches."
+   },
+   {
+    "id": "a1",
+    "verdict": "confirmed",
+    "note": "Gallup, September 2-16, 2025. 'Increasing income tax rates for upper-income Americans' (63% nationally) was one of two debt-reduction options with majority support from Democrats and independents but not from Republicans. The article gives no party percentages, so 'majority' and 'less than a majority' are the most it supports. The quote matches."
+   },
+   {
+    "id": "a2",
+    "verdict": "confirmed",
+    "note": "Gallup Panel web survey with SCSP, April 25-May 5, 2025, 3,128 adults. 42% overall favor developing AI 'in partnership with a broad coalition of allies and friendly countries'. Democrats favor it 58% to Republicans' 30%. The quoted fragment appears in the article."
+   },
+   {
+    "id": "a3",
+    "verdict": "confirmed",
+    "note": "The /markdown address and the .md address both returned 403 to me, so I read the same report as Pew's PDF (https://www.pewresearch.org/wp-content/uploads/sites/20/2026/07/PP_2026.7.23_midterms_report.pdf, survey July 6-12, 2026). Page 4 says 81% of Dem/Lean Dem registered voters call their congressional vote a vote against Trump. Among Rep/Lean Rep, 50% say Trump is not much of a factor and 44% call their vote a vote for him. The quoted sentence appears word for word. The figures are among registered voters."
+   },
+   {
+    "id": "a4",
+    "verdict": "confirmed",
+    "note": "Gallup, June 1-15, 2026. 91% of Democrats say immigration is a good thing for the country, tying last year's high. Republicans' positive view fell 14 points to 50%. The quote matches."
+   },
+   {
+    "id": "c0",
+    "verdict": "confirmed",
+    "note": "Gallup, Oct. 1-12, 2024. 89% of Democrats, 56% of independents and 25% of Republicans want stricter laws on the sale of firearms. The quote matches."
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "note": "Gallup, May 1-17, 2026. 75% of Democrats versus 15% of Republicans say abortion should be legal in all or most circumstances. The figure combines the 'legal under any circumstances' and 'legal in most circumstances' answers. The quote matches."
+   },
+   {
+    "id": "c2",
+    "verdict": "confirmed",
+    "note": "Pew, April 20-26, 2026. On page 6, 60% of Rep/Lean Rep and 17% of Dem/Lean Dem call illegal immigration a very big problem. The quote appears on page 6, and page 7 repeats the figures."
+   },
+   {
+    "id": "c3",
+    "verdict": "confirmed",
+    "note": "Gallup, Feb. 2-16, 2026. 77% of Democrats support a two-state solution. Republicans are at 33%, down from 41% in 2025. The quote matches."
+   },
+   {
+    "id": "c4",
+    "verdict": "confirmed",
+    "note": "Gallup, March 3-16, 2025. 87% of Democrats, 57% of independents and 34% of Republicans say upper-income people pay too little in taxes. The quote matches."
+   },
+   {
+    "id": "c5",
+    "verdict": "confirmed",
+    "note": "Gallup, Oct. 1-12, 2024. 82% of Democrats favor a ban on the manufacture, possession and sale of semiautomatic guns known as assault rifles. Republicans are at 27%, lower than in 2019. The quote matches."
+   },
+   {
+    "id": "r0",
+    "verdict": "confirmed",
+    "note": "This is an AP story by Joey Cappelletti, republished by Michigan Public on February 28, 2024, covering the February 27, 2024 primary. The quote is word for word. The story describes the uncommitted vote as a protest against Biden's support for Israel's war against Hamas in Gaza."
+   },
+   {
+    "id": "r1",
+    "verdict": "confirmed",
+    "note": "Pew validated-voter report, released June 26, 2025 (survey Nov. 12-17, 2024). Page 9 has the quote word for word and says Harris received 79% of Biden's 2020 voters. Page 16 repeats the 89% and 85%."
+   },
+   {
+    "id": "r2",
+    "verdict": "confirmed",
+    "note": "Pew validated-voter report, page 12 chart 'Early in-person voting rose in 2024'. In 2024, 43% of those who voted for the Democratic candidate and 25% of those who voted for the Republican cast their ballot by mail or absentee. The quote is the chart's text run together, and the figures match."
+   },
+   {
+    "id": "r3",
+    "verdict": "confirmed",
+    "note": "Pew validated-voter report, page 18. Among 2024 nonvoters, 48% identified as or leaned Democratic and 45% Republican, while 40% said they would have voted for Harris and 44% for Trump. The quoted sentence appears word for word."
+   },
+   {
+    "id": "sp0",
+    "verdict": "confirmed",
+    "note": "Gallup, January 21-27, 2025. Among liberal Democrats, 45% want the party more liberal, 22% want it to stay the same and 30% want it more moderate. Among moderate Democrats (the article's term, not 'moderate and conservative'), 62% want it more moderate, 22% no change and 14% more liberal. The quoted fragment appears."
+   },
+   {
+    "id": "sp1",
+    "verdict": "confirmed",
+    "note": "Pew 'Changing Partisan Coalitions', released April 9, 2024. The page 12 chart puts 2023 registered voters at 23% liberal Dem/Lean Dem and 25% conservative or moderate Dem/Lean Dem. The quoted sentence appears on page 12 word for word."
+   },
+   {
+    "id": "sp2",
+    "verdict": "confirmed",
+    "note": "Brookings piece by William Galston and Jordan Muchnick, August 6, 2025, citing a Pew short read of April 8, 2025. The paragraph opens 'Compared to 2022, negative views of Israel have risen across the board.' It gives 62% to 71% among Democrats ages 18 to 49 and 43% to 66% among those 50 and older. 'Unfavorable' matches the article's 'negative views'. The quote matches."
+   },
+   {
+    "id": "sp3",
+    "verdict": "confirmed",
+    "note": "Pew validated-voter report, page 16. 86% of Trump's 2020 Hispanic voters turned out in 2024, against 77% of Biden's 2020 Hispanic voters. Biden's 2020 voters overall turned out at 85%. The quote is word for word."
+   },
+   {
+    "id": "sp4",
+    "verdict": "confirmed",
+    "note": "The democrats.org address serves the 2024 platform PDF. Page 83, under 'Response to the October 7 Hamas attack on Israel', has the quoted sentence word for word. It follows 'President Biden and Vice President Harris believe a strong, secure, and democratic Israel is vital to the interests of the United States.' The American Presidency Project copy of the 2024 platform carries the same text."
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "shown",
+    "objection": "Pew asked whether the affordability of health care is a very big problem for the country, not whether Democrats can afford care for their own families, and 60% of Republicans and Republican leaners gave the same answer, so the survey shows a widely shared national worry more than a need that sets Democrats apart.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/05/PP_2026.5.11_national-problems_report.pdf"
+   },
+   {
+    "need": 1,
+    "tie": "shown",
+    "objection": "Pew asked whether gun violence is a very big problem for the country, which measures Democrats' national concern and not their exposure to gun violence where they live, and Gallup found Democrats' support for a handgun ban fell to a new low of 33% in October 2024.",
+    "objection_url": "https://news.gallup.com/poll/653489/majorities-back-stricter-gun-laws-assault-weapons-ban.aspx"
+   },
+   {
+    "need": 2,
+    "tie": "shown",
+    "objection": "Calling climate change a very big problem is not the same as demanding government action, and in AP-NORC's December 2025 poll only 22% of Democrats named the environment or climate change as a problem for the government to work on in 2026, down from 36% a year earlier.",
+    "objection_url": "https://apnorc.org/wp-content/uploads/2025/12/2026-Priorities-Brief-FINAL.pdf"
+   },
+   {
+    "need": 3,
+    "tie": "shown",
+    "objection": "Gallup measured Democrats' position on legal abortion, not how strongly the issue moves them, and in AP-NORC's December 2025 poll only 4% of U.S. adults named women's rights or abortion as a top issue for the government, down from 16% a year earlier.",
+    "objection_url": "https://apnorc.org/wp-content/uploads/2025/12/2026-Priorities-Brief-FINAL.pdf"
+   },
+   {
+    "need": 4,
+    "tie": "shown",
+    "objection": "Calling immigration a good thing in general is not a demand for a more welcoming country, and in Gallup's June 2026 poll only a 47% plurality of Democrats wanted immigration increased.",
+    "objection_url": "https://news.gallup.com/poll/712289/americans-support-immigration-down-strong.aspx"
+   },
+   {
+    "need": 5,
+    "tie": "shown",
+    "objection": "Sympathizing more with the Palestinians in a Gallup question is not a demand on U.S. policy, and in Michigan's 2024 Democratic presidential primary the uncommitted protest vote over Gaza drew close to 13% of the vote, so most Democratic primary voters there did not make the issue their vote.",
+    "objection_url": "https://www.michiganpublic.org/politics-government/2024-02-28/uncommitted-wins-2-democratic-delegates-in-michigan-a-victory-for-bidens-anti-war-opponents"
+   },
+   {
+    "need": 6,
+    "tie": "shown",
+    "objection": "Saying upper-income people pay too little in taxes is a judgment about fairness, not evidence that tax policy moves Democrats, and in AP-NORC's December 2025 poll Republicans named taxes as a top problem for the government about twice as often as Democrats did (19% vs 10%).",
+    "objection_url": "https://apnorc.org/wp-content/uploads/2025/12/2026-Priorities-Brief-FINAL.pdf"
+   },
+   {
+    "need": 7,
+    "tie": "shown",
+    "objection": "Democrats' edge in saying control of Congress really matters may simply be the usual engagement of the party out of the White House: Pew found Republicans held a modest edge on the same engagement measures at a similar stage of the 2022 midterm campaign under President Biden, and neither question asks about checking presidential power.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/07/PP_2026.7.23_midterms_report.pdf"
+   },
+   {
+    "need": 8,
+    "tie": "shown",
+    "objection": "Mail voting among Democratic-candidate voters fell from 58% in 2020 to 43% in 2024, and 28% of those 2024 voters went early in person, so Democrats' lead in mail ballots may reflect a pandemic-era habit and one convenient option among several, not a lasting need.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PP-2025.6.26_validated-voters_report.pdf"
+   },
+   {
+    "need": 9,
+    "tie": "shown",
+    "objection": "Asked in their own words in AP-NORC's December 2025 poll, Republicans were nearly three times as likely as Democrats to name the deficit as a top problem for the government (14% vs 5%), so the near-equal shares of Democrats and Republicans rating the deficit a very big problem may hide a large gap in priority.",
+    "objection_url": "https://apnorc.org/wp-content/uploads/2025/12/2026-Priorities-Brief-FINAL.pdf"
+   },
+   {
+    "need": 10,
+    "tie": "shown",
+    "objection": "Only 18% of Democrats and 22% of Republicans named the economy in general in AP-NORC's open-ended December 2025 question, down from 25% and 35% a year earlier, so near-equal small shares of one broad label say little about whether Democrats and Republicans weigh a strong national economy equally.",
+    "objection_url": "https://apnorc.org/wp-content/uploads/2025/12/2026-Priorities-Brief-FINAL.pdf"
+   },
+   {
+    "need": 11,
+    "tie": "shown",
+    "objection": "Democrats' lead over Republicans in calling unemployment a very big problem opened only after the change of administration, from 27% against 21% in February 2025, so the gap may track partisan views of the Trump economy more than a lasting Democratic need for job and income protection.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/05/PP_2026.5.11_national-problems_report.pdf"
+   },
+   {
+    "need": 12,
+    "tie": "shown",
+    "objection": "Gallup asked about significant changes to Social Security and Medicare as one of seven ways to reduce the federal debt and gave Democrats only a ceiling of 26%, so Democrats' lower support may reflect opposition to a debt plan identified with Republicans more than a greater need for the benefits.",
+    "objection_url": "https://news.gallup.com/poll/696416/americans-favor-spending-cuts-taxes-cut-deficit.aspx"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "confirmed",
+     "note": "Pew report (April 9, 2024), overview page 4: quote appears word for word; the chart note gives the source as the 2023 American Trends Panel annual profile survey, Aug. 7-27, 2023, registered voters, 49 Dem/Lean Dem vs 48 Rep/Lean Rep."
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "confirmed",
+     "note": "Pew report released May 11, 2026, page 4: quote appears as written. Survey of 5,103 U.S. adults, April 20-26, 2026. The page 6 chart gives the affordability of health care as 85 Dem/Lean Dem vs 60 Rep/Lean Rep."
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "confirmed",
+     "note": "AP-NORC brief, page 1 box: quote appears as written. Poll ran Dec. 4-8, 2025 with 1,146 adults. The question was open-ended (up to five problems for the government to work on in 2026), and percentages are among those who named at least one problem."
+    },
+    {
+     "id": "n0.a0",
+     "verdict": "confirmed",
+     "note": "Pew May 2026 report, page 4: quote appears as written. 85% vs 60% is a 25-point gap, and 60% is a majority of Republicans."
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "confirmed",
+     "note": "Pew May 2026 report, page 6: the quote appears, and the chart gives gun violence as 68 Dem/Lean Dem vs 27 Rep/Lean Rep, from the April 20-26, 2026 survey."
+    },
+    {
+     "id": "n1.e1",
+     "verdict": "confirmed",
+     "note": "Gallup, Oct. 1-12, 2024 Crime poll: 56% of U.S. adults support stricter laws on the sale of firearms, and the article says 89% of Democrats support stricter gun laws compared with 56% of independents and 25% of Republicans."
+    },
+    {
+     "id": "n1.a0",
+     "verdict": "confirmed",
+     "note": "Gallup Oct. 2024: Democrats' support for a law banning handgun possession except by police and other authorized persons 'has fallen by 16 points since 2023 to 33% -- a new low.' Overall support was 20%, and Republicans' was 6%."
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "confirmed",
+     "note": "Pew May 2026 report, page 6: the quote appears, and the chart gives climate change as 63 Dem/Lean Dem vs 14 Rep/Lean Rep."
+    },
+    {
+     "id": "n2.e1",
+     "verdict": "confirmed",
+     "note": "AP-NORC brief, page 1: 'Democrats are more likely than Republicans to cite the environment (22% vs 5%) as a top problem'. Poll Dec. 4-8, 2025, open-ended question about problems for the government to work on in 2026."
+    },
+    {
+     "id": "n2.a0",
+     "verdict": "confirmed",
+     "note": "AP-NORC brief, page 4: quote appears as written. The Democrats' top issues chart gives environment/climate change as 22 (Dec 2025), 36 (Dec 2024) and 36 (Dec 2023). In Dec 2025 it ranks below immigration (37) and health care reform (27), both of which ranked below it in Dec 2024."
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "confirmed",
+     "note": "Gallup poll of May 1-17, 2026: '75% of Democrats versus 15% of Republicans saying abortion should be legal in all or most circumstances' appears as written."
+    },
+    {
+     "id": "n3.e1",
+     "verdict": "confirmed",
+     "note": "Gallup May 1-17, 2026: quote appears word for word: 81% of Democrats, 17% of Republicans and 54% of independents identify as pro-choice."
+    },
+    {
+     "id": "n3.a0",
+     "verdict": "confirmed",
+     "note": "AP-NORC brief, page 2: quote appears as written. The figure covers all U.S. adults, not Democrats alone. Page 4 adds that this returns to a level near 2020's 2%."
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "confirmed",
+     "note": "Gallup, June 1-15, 2026: 73% of Americans call immigration a good thing for the U.S. Republicans' positive view fell 14 points to 50%. The quoted sentence about Democrats' 91% appears."
+    },
+    {
+     "id": "n4.e1",
+     "verdict": "confirmed",
+     "note": "Pew May 2026 report, page 6: quote appears as written, and page 7 repeats 60% of Republicans and 17% of Democrats from the April 20-26, 2026 survey."
+    },
+    {
+     "id": "n4.a0",
+     "verdict": "confirmed",
+     "note": "Gallup June 2026: 'a plurality of Democrats favoring an increase in immigration (47%)' appears. The article gives no figures for Democrats wanting immigration kept at its present level or decreased, but 47% is less than half, so the inference that most Democrats did not choose an increase holds."
+    },
+    {
+     "id": "n4.a1",
+     "verdict": "corrected",
+     "finding": "In AP-NORC's December 2025 poll, immigration was the top issue Democrats named for the government to work on in 2026, at 37% (up from 32% in December 2024, when the environment led at 36%), and the brief does not say whether they wanted more enforcement or less.",
+     "group_reading": "37% of Democrats",
+     "comparison_reading": "60% of Republicans",
+     "quote": "Immigration issues are mentioned by 44%, including 60% of Republicans, 37% of Democrats, 32% of independents.",
+     "url": "https://apnorc.org/wp-content/uploads/2025/12/2026-Priorities-Brief-FINAL.pdf",
+     "note": "The figures and quote are right, but 'still the top issue' is wrong for Democrats. The page 4 chart shows that in December 2024 the environment/climate change (36) ranked above immigration (32) among Democrats, so immigration became their top issue in December 2025 rather than staying there. The brief gives no breakdown by direction of immigration policy."
+    },
+    {
+     "id": "n5.e0",
+     "verdict": "confirmed",
+     "note": "Gallup, Feb. 2-16, 2026: 65% of Democrats sympathize more with the Palestinians and 17% more with the Israelis. Among Republicans, 70% sympathize more with the Israelis and 13% with the Palestinians. The quoted sentence appears."
+    },
+    {
+     "id": "n5.e1",
+     "verdict": "confirmed",
+     "note": "Gallup Feb. 2026: 'Support for a two-state solution is highest among Democrats, at 77%.' The article says Republican support declined again to 33% in 2026."
+    },
+    {
+     "id": "n5.a0",
+     "verdict": "confirmed",
+     "note": "Michigan Public, Feb. 28, 2024: quote appears as written. The uncommitted campaign protested President Biden's support for Israel's war against Hamas in Gaza. The results were unofficial."
+    },
+    {
+     "id": "n6.e0",
+     "verdict": "confirmed",
+     "note": "Gallup, March 3-16, 2025: '57% of independents and 87% of Democrats think upper-income people pay too little in taxes', and 34% of Republicans think they pay too little."
+    },
+    {
+     "id": "n6.e1",
+     "verdict": "confirmed",
+     "note": "Gallup March 2025: 'Democrats (95%) are nearly unanimous in saying corporations pay too little in taxes', with 70% of independents and 48% of Republicans agreeing."
+    },
+    {
+     "id": "n6.a0",
+     "verdict": "corrected",
+     "finding": "In Gallup's September 2025 poll, a 41% plurality of Democrats preferred to cut the federal deficit through an equal mix of spending cuts and tax increases, 28% preferred to cut it mostly or only through tax increases, and 21% mostly or only through spending cuts.",
+     "group_reading": "41% equal mix; 28% at least mostly tax increases",
+     "comparison_reading": "",
+     "quote": "Another 28% favor cutting the deficit at least mostly through tax increases.",
+     "url": "https://news.gallup.com/poll/696416/americans-favor-spending-cuts-taxes-cut-deficit.aspx",
+     "note": "The 41% plurality is right, from the Sept. 2-16, 2025 poll. The 28% is Democrats favoring 'at least mostly' tax increases, meaning mostly or only, not 'mostly' alone. The finding now carries that wording and the 21% for spending cuts."
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "shown",
+     "objection": "Pew asked whether the affordability of health care is a very big problem for the country, not whether Democrats can afford care for their own families, and 60% of Republicans and Republican leaners gave the same answer, so the survey shows a widely shared national worry more than a need that sets Democrats apart.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/05/PP_2026.5.11_national-problems_report.pdf"
+    },
+    {
+     "need": 1,
+     "tie": "shown",
+     "objection": "Pew asked whether gun violence is a very big problem for the country, which measures Democrats' national concern and not their exposure to gun violence where they live, and Gallup found Democrats' support for a handgun ban fell to a new low of 33% in October 2024.",
+     "objection_url": "https://news.gallup.com/poll/653489/majorities-back-stricter-gun-laws-assault-weapons-ban.aspx"
+    },
+    {
+     "need": 2,
+     "tie": "shown",
+     "objection": "Calling climate change a very big problem is not the same as demanding government action, and in AP-NORC's December 2025 poll only 22% of Democrats named the environment or climate change as a problem for the government to work on in 2026, down from 36% a year earlier.",
+     "objection_url": "https://apnorc.org/wp-content/uploads/2025/12/2026-Priorities-Brief-FINAL.pdf"
+    },
+    {
+     "need": 3,
+     "tie": "shown",
+     "objection": "Gallup measured Democrats' position on legal abortion, not how strongly the issue moves them, and in AP-NORC's December 2025 poll only 4% of U.S. adults named women's rights or abortion as a top issue for the government, down from 16% a year earlier.",
+     "objection_url": "https://apnorc.org/wp-content/uploads/2025/12/2026-Priorities-Brief-FINAL.pdf"
+    },
+    {
+     "need": 4,
+     "tie": "shown",
+     "objection": "Calling immigration a good thing in general is not a demand for a more welcoming country, and in Gallup's June 2026 poll only a 47% plurality of Democrats wanted immigration increased.",
+     "objection_url": "https://news.gallup.com/poll/712289/americans-support-immigration-down-strong.aspx"
+    },
+    {
+     "need": 5,
+     "tie": "shown",
+     "objection": "Sympathizing more with the Palestinians in a Gallup question is not a demand on U.S. policy, and in Michigan's 2024 Democratic presidential primary the uncommitted protest vote over Gaza drew close to 13% of the vote, so most Democratic primary voters there did not make the issue their vote.",
+     "objection_url": "https://www.michiganpublic.org/politics-government/2024-02-28/uncommitted-wins-2-democratic-delegates-in-michigan-a-victory-for-bidens-anti-war-opponents"
+    },
+    {
+     "need": 6,
+     "tie": "shown",
+     "objection": "Saying upper-income people pay too little in taxes is a judgment about fairness, not evidence that tax policy moves Democrats, and in AP-NORC's December 2025 poll Republicans named taxes as a top problem for the government about twice as often as Democrats did (19% vs 10%).",
+     "objection_url": "https://apnorc.org/wp-content/uploads/2025/12/2026-Priorities-Brief-FINAL.pdf"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n7.e0",
+     "verdict": "corrected",
+     "finding": "In Pew Research Center's July 6-12, 2026 survey of 3,554 U.S. adults, 70% of Democratic and Democratic-leaning registered voters said it really matters which party controls Congress in November, against 60% of Republican and Republican-leaning registered voters.",
+     "group_reading": "70% of Democratic and Democratic-leaning registered voters",
+     "comparison_reading": "60% of Republican and Republican-leaning registered voters",
+     "quote": "70% of Democrats and Democratic-leaning independents say \"it really matters\" which party controls Congress in November, while 60% of Republicans and Republican leaners say the same.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/07/PP_2026.7.23_midterms_report.pdf",
+     "kind": "survey",
+     "note": "The /markdown address returned 403, so I read the report PDF. The 70% and 60% figures are right, but Pew gives them under 'Among registered voters' (2,779 of the 3,554 adults), not for all adults in the sample. The correction names that base. The question refers to control 'in November'."
+    },
+    {
+     "id": "n7.e1",
+     "verdict": "corrected",
+     "finding": "In Pew Research Center's July 2026 survey, 81% of Democratic and Democratic-leaning registered voters said they think of their vote for Congress this fall as a vote against President Trump, while 44% of Republican and Republican-leaning registered voters called their vote a vote for him and 50% said Trump is not much of a factor.",
+     "group_reading": "81% say a vote against Trump",
+     "comparison_reading": "44% say a vote for Trump",
+     "quote": "Democrats overwhelmingly say they consider their vote for Congress this fall a vote against Trump – 81% view their vote this way.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/07/PP_2026.7.23_midterms_report.pdf",
+     "kind": "survey",
+     "note": "The figures match the PDF's page 4 chart (Dem/Lean Dem: 81 against, 1 for, 18 not a factor; Rep/Lean Rep: 5 against, 44 for, 50 not a factor). The chart note says 'Based on registered voters', so the correction names that base. I also dropped 'in his second term', which the source does not say."
+    },
+    {
+     "id": "n7.e2",
+     "verdict": "confirmed",
+     "note": "The AP-NORC brief (December 4-8, 2025, 1,146 adults) says word for word: 'Democrats are also more likely than Republicans to cite upholding the Constitution (4% vs 1%) and the Trump administration (8% vs 2%) as top issues.' The question was open-ended: up to five problems for the government to work on in 2026."
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "confirmed",
+     "note": "The PDF's page 12 chart, 'Early in-person voting rose in 2024', shows the share of validated voters who cast their ballot by mail or absentee in 2024: 25% of those who voted for the Republican candidate and 43% of those who voted for the Democratic candidate. The survey ran Nov. 12-17, 2024, and turnout was checked against voter files. The quote is stitched together from chart labels."
+    },
+    {
+     "id": "n8.a0",
+     "verdict": "confirmed",
+     "note": "The same page 12 chart shows Democratic-candidate voters casting mail or absentee ballots at 58% in 2020, 45% in 2022 and 43% in 2024. The figures are right. The claim that the habit reflects convenience is interpretation, not something the source says."
+    },
+    {
+     "id": "n9.e0",
+     "verdict": "confirmed",
+     "note": "The Pew report PDF (April 20-26, 2026, 5,103 adults), page 4, says: '66% of Democrats now say the federal budget deficit is a very big problem – the highest share since we began asking this question in 2018.' The page 6 chart gives Dem/Lean Dem 66 and Rep/Lean Rep 62."
+    },
+    {
+     "id": "n9.e1",
+     "verdict": "confirmed",
+     "note": "Page 5 of the PDF says word for word: 'In contrast, the share of Republicans saying the deficit is a very big problem has dropped by 9 points since May 2024 (from 71% to 62%).'"
+    },
+    {
+     "id": "n9.a0",
+     "verdict": "confirmed",
+     "note": "Page 4 of the PDF says: 'During Joe Biden's presidency, Republicans were about twice as likely as Democrats to describe the federal deficit as a very big problem.' It also says the Democratic share 'is up 19 points since last February, and 31 points since May 2024.'"
+    },
+    {
+     "id": "n10.e0",
+     "verdict": "confirmed",
+     "note": "The AP-NORC partisan charts for December 2025 show 'Economy (general mentions)' at 18% of Democrats (25% in December 2024) and 22% of Republicans (35% in December 2024). These are open-ended answers naming problems for the government to work on in 2026."
+    },
+    {
+     "id": "n10.e1",
+     "verdict": "confirmed",
+     "note": "The AP-NORC brief's 'Three Things You Should Know' box says word for word: '43% cite a personal finance issue, including 51% of independents, 44% of Democrats, and 37% of Republicans.'"
+    },
+    {
+     "id": "n10.a0",
+     "verdict": "confirmed",
+     "note": "Page 5 of the Pew April 2026 report says word for word: 'About three-quarters of Democrats (74%) today rate inflation as a very big problem, compared with 55% of Republicans.'"
+    },
+    {
+     "id": "n11.e0",
+     "verdict": "confirmed",
+     "note": "The quote is word for word on page 5 of the Pew PDF ('A year ago' means February 2025). One caution: the report's own page 6 chart shows unemployment at 45 for Dem/Lean Dem and 25 for Rep/Lean Rep, so the report puts the Democratic figure at 47% in its text and 45% in its chart. Either way the gap is about 20 points. Separately, Pew's July 2026 report (page 12) found 57% of Democrats and 29% of Republicans very concerned about people who want to work being unable to find jobs."
+    },
+    {
+     "id": "n11.e1",
+     "verdict": "confirmed",
+     "note": "Gallup Panel survey, April 25-May 5, 2025, 3,128 adults. The page says '88% of Democrats and 79% of Republicans and independents favoring maintaining rules for safety and security', with no separate figure for Republicans. The item weighs AI safety and data-security rules against faster AI development. It says nothing about jobs or unemployment."
+    },
+    {
+     "id": "n12.e0",
+     "verdict": "confirmed",
+     "note": "Gallup's September 2-16, 2025 poll lists 'making significant changes to Social Security and Medicare programs (56%)' among measures that majorities of Republicans support. It then says: 'Each of these measures is supported by no more than half of independents and 26% of Democrats.' So 26% is a ceiling for Democrats, not their exact figure, and the finding's 'no more than' wording handles that correctly. The item was one of seven possible actions to reduce the federal debt."
+    },
+    {
+     "id": "n12.e1",
+     "verdict": "confirmed",
+     "note": "The Gallup page says raising income tax rates on upper-income Americans (63% overall) and making major tax-code changes to raise revenue (54%) both 'earn majority support from Democrats and independents but not Republicans.' Gallup gives no percentages by party for these items."
+    },
+    {
+     "id": "n12.a0",
+     "verdict": "confirmed",
+     "note": "The 66% (about two-thirds) of Democrats calling the deficit a very big problem in April 2026 is confirmed on page 4 of the Pew report. The claim that some Democrats may accept trade-offs is inference, not a sourced fact."
+    }
+   ],
+   "ties": [
+    {
+     "need": 7,
+     "tie": "shown",
+     "objection": "Democrats' edge in saying control of Congress really matters may simply be the usual engagement of the party out of the White House: Pew found Republicans held a modest edge on the same engagement measures at a similar stage of the 2022 midterm campaign under President Biden, and neither question asks about checking presidential power.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/07/PP_2026.7.23_midterms_report.pdf"
+    },
+    {
+     "need": 8,
+     "tie": "shown",
+     "objection": "Mail voting among Democratic-candidate voters fell from 58% in 2020 to 43% in 2024, and 28% of those 2024 voters went early in person, so Democrats' lead in mail ballots may reflect a pandemic-era habit and one convenient option among several, not a lasting need.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PP-2025.6.26_validated-voters_report.pdf"
+    },
+    {
+     "need": 9,
+     "tie": "shown",
+     "objection": "Asked in their own words in AP-NORC's December 2025 poll, Republicans were nearly three times as likely as Democrats to name the deficit as a top problem for the government (14% vs 5%), so the near-equal shares of Democrats and Republicans rating the deficit a very big problem may hide a large gap in priority.",
+     "objection_url": "https://apnorc.org/wp-content/uploads/2025/12/2026-Priorities-Brief-FINAL.pdf"
+    },
+    {
+     "need": 10,
+     "tie": "shown",
+     "objection": "Only 18% of Democrats and 22% of Republicans named the economy in general in AP-NORC's open-ended December 2025 question, down from 25% and 35% a year earlier, so near-equal small shares of one broad label say little about whether Democrats and Republicans weigh a strong national economy equally.",
+     "objection_url": "https://apnorc.org/wp-content/uploads/2025/12/2026-Priorities-Brief-FINAL.pdf"
+    },
+    {
+     "need": 11,
+     "tie": "shown",
+     "objection": "Democrats' lead over Republicans in calling unemployment a very big problem opened only after the change of administration, from 27% against 21% in February 2025, so the gap may track partisan views of the Trump economy more than a lasting Democratic need for job and income protection.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/05/PP_2026.5.11_national-problems_report.pdf"
+    },
+    {
+     "need": 12,
+     "tie": "shown",
+     "objection": "Gallup asked about significant changes to Social Security and Medicare as one of seven ways to reduce the federal debt and gave Democrats only a ceiling of 26%, so Democrats' lower support may reflect opposition to a debt plan identified with Republicans more than a greater need for the benefits.",
+     "objection_url": "https://news.gallup.com/poll/696416/americans-favor-spending-cuts-taxes-cut-deficit.aspx"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "confirmed",
+     "note": "Read the AP-NORC brief (poll fielded December 4-8, 2025, 1,146 adults). The chart on page 7 shows Democrats at 2% extremely or very confident, independents 5%, Republicans 25%. Page 2 carries the quote word for word. The question asks about the federal government's ability to make progress on the important problems facing the country."
+    },
+    {
+     "id": "s1",
+     "verdict": "confirmed",
+     "note": "Read the Pew report (survey April 20-26, 2026, 5,103 adults). The chart on page 6 shows climate change called a very big problem by 63% of Dem/Lean Dem and 14% of Rep/Lean Rep. The quoted sentence appears on page 6."
+    },
+    {
+     "id": "s2",
+     "verdict": "confirmed",
+     "note": "Gallup, Feb. 2-16, 2026. The article says 65% of Democrats sympathize more with the Palestinians (17% with the Israelis) and 13% of Republicans sympathize more with the Palestinians (70% with the Israelis). The quote appears in the article."
+    },
+    {
+     "id": "s3",
+     "verdict": "confirmed",
+     "note": "AP-NORC, December 4-8, 2025. Page 9 has the quoted sentence word for word. The chart on page 10 puts the U.S. economy being better in 2026 at 6% for Democrats and 53% for Republicans, so 'about half' is fair."
+    },
+    {
+     "id": "s4",
+     "verdict": "confirmed",
+     "note": "Gallup, March 3-16, 2025. 95% of Democrats, 70% of independents and 48% of Republicans say corporations pay too little in taxes. The quote matches."
+    },
+    {
+     "id": "a0",
+     "verdict": "confirmed",
+     "note": "Gallup Values and Beliefs poll, May 1-17, 2026. 81% of Democrats, 17% of Republicans and 54% of independents identify as pro-choice. The quote matches."
+    },
+    {
+     "id": "a1",
+     "verdict": "confirmed",
+     "note": "Gallup, September 2-16, 2025. 'Increasing income tax rates for upper-income Americans' (63% nationally) was one of two debt-reduction options with majority support from Democrats and independents but not from Republicans. The article gives no party percentages, so 'majority' and 'less than a majority' are the most it supports. The quote matches."
+    },
+    {
+     "id": "a2",
+     "verdict": "confirmed",
+     "note": "Gallup Panel web survey with SCSP, April 25-May 5, 2025, 3,128 adults. 42% overall favor developing AI 'in partnership with a broad coalition of allies and friendly countries'. Democrats favor it 58% to Republicans' 30%. The quoted fragment appears in the article."
+    },
+    {
+     "id": "a3",
+     "verdict": "confirmed",
+     "note": "The /markdown address and the .md address both returned 403 to me, so I read the same report as Pew's PDF (https://www.pewresearch.org/wp-content/uploads/sites/20/2026/07/PP_2026.7.23_midterms_report.pdf, survey July 6-12, 2026). Page 4 says 81% of Dem/Lean Dem registered voters call their congressional vote a vote against Trump. Among Rep/Lean Rep, 50% say Trump is not much of a factor and 44% call their vote a vote for him. The quoted sentence appears word for word. The figures are among registered voters."
+    },
+    {
+     "id": "a4",
+     "verdict": "confirmed",
+     "note": "Gallup, June 1-15, 2026. 91% of Democrats say immigration is a good thing for the country, tying last year's high. Republicans' positive view fell 14 points to 50%. The quote matches."
+    },
+    {
+     "id": "c0",
+     "verdict": "confirmed",
+     "note": "Gallup, Oct. 1-12, 2024. 89% of Democrats, 56% of independents and 25% of Republicans want stricter laws on the sale of firearms. The quote matches."
+    },
+    {
+     "id": "c1",
+     "verdict": "confirmed",
+     "note": "Gallup, May 1-17, 2026. 75% of Democrats versus 15% of Republicans say abortion should be legal in all or most circumstances. The figure combines the 'legal under any circumstances' and 'legal in most circumstances' answers. The quote matches."
+    },
+    {
+     "id": "c2",
+     "verdict": "confirmed",
+     "note": "Pew, April 20-26, 2026. On page 6, 60% of Rep/Lean Rep and 17% of Dem/Lean Dem call illegal immigration a very big problem. The quote appears on page 6, and page 7 repeats the figures."
+    },
+    {
+     "id": "c3",
+     "verdict": "confirmed",
+     "note": "Gallup, Feb. 2-16, 2026. 77% of Democrats support a two-state solution. Republicans are at 33%, down from 41% in 2025. The quote matches."
+    },
+    {
+     "id": "c4",
+     "verdict": "confirmed",
+     "note": "Gallup, March 3-16, 2025. 87% of Democrats, 57% of independents and 34% of Republicans say upper-income people pay too little in taxes. The quote matches."
+    },
+    {
+     "id": "c5",
+     "verdict": "confirmed",
+     "note": "Gallup, Oct. 1-12, 2024. 82% of Democrats favor a ban on the manufacture, possession and sale of semiautomatic guns known as assault rifles. Republicans are at 27%, lower than in 2019. The quote matches."
+    },
+    {
+     "id": "r0",
+     "verdict": "confirmed",
+     "note": "This is an AP story by Joey Cappelletti, republished by Michigan Public on February 28, 2024, covering the February 27, 2024 primary. The quote is word for word. The story describes the uncommitted vote as a protest against Biden's support for Israel's war against Hamas in Gaza."
+    },
+    {
+     "id": "r1",
+     "verdict": "confirmed",
+     "note": "Pew validated-voter report, released June 26, 2025 (survey Nov. 12-17, 2024). Page 9 has the quote word for word and says Harris received 79% of Biden's 2020 voters. Page 16 repeats the 89% and 85%."
+    },
+    {
+     "id": "r2",
+     "verdict": "confirmed",
+     "note": "Pew validated-voter report, page 12 chart 'Early in-person voting rose in 2024'. In 2024, 43% of those who voted for the Democratic candidate and 25% of those who voted for the Republican cast their ballot by mail or absentee. The quote is the chart's text run together, and the figures match."
+    },
+    {
+     "id": "r3",
+     "verdict": "confirmed",
+     "note": "Pew validated-voter report, page 18. Among 2024 nonvoters, 48% identified as or leaned Democratic and 45% Republican, while 40% said they would have voted for Harris and 44% for Trump. The quoted sentence appears word for word."
+    },
+    {
+     "id": "sp0",
+     "verdict": "confirmed",
+     "note": "Gallup, January 21-27, 2025. Among liberal Democrats, 45% want the party more liberal, 22% want it to stay the same and 30% want it more moderate. Among moderate Democrats (the article's term, not 'moderate and conservative'), 62% want it more moderate, 22% no change and 14% more liberal. The quoted fragment appears."
+    },
+    {
+     "id": "sp1",
+     "verdict": "confirmed",
+     "note": "Pew 'Changing Partisan Coalitions', released April 9, 2024. The page 12 chart puts 2023 registered voters at 23% liberal Dem/Lean Dem and 25% conservative or moderate Dem/Lean Dem. The quoted sentence appears on page 12 word for word."
+    },
+    {
+     "id": "sp2",
+     "verdict": "confirmed",
+     "note": "Brookings piece by William Galston and Jordan Muchnick, August 6, 2025, citing a Pew short read of April 8, 2025. The paragraph opens 'Compared to 2022, negative views of Israel have risen across the board.' It gives 62% to 71% among Democrats ages 18 to 49 and 43% to 66% among those 50 and older. 'Unfavorable' matches the article's 'negative views'. The quote matches."
+    },
+    {
+     "id": "sp3",
+     "verdict": "confirmed",
+     "note": "Pew validated-voter report, page 16. 86% of Trump's 2020 Hispanic voters turned out in 2024, against 77% of Biden's 2020 Hispanic voters. Biden's 2020 voters overall turned out at 85%. The quote is word for word."
+    },
+    {
+     "id": "sp4",
+     "verdict": "confirmed",
+     "note": "The democrats.org address serves the 2024 platform PDF. Page 83, under 'Response to the October 7 Hamas attack on Israel', has the quoted sentence word for word. It follows 'President Biden and Vice President Harris believe a strong, secure, and democratic Israel is vital to the interests of the United States.' The American Presidency Project copy of the 2024 platform carries the same text."
+    }
+   ],
+   "ties": []
+  }
+ }
+}

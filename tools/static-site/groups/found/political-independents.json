@@ -1,0 +1,1896 @@
+{
+ "key": "political-independents",
+ "research": {
+  "name": "Political independents",
+  "aka": [
+   "independent voters",
+   "self-described independents",
+   "people who identify with neither major party"
+  ],
+  "definition": "Political independents are U.S. adults who, asked their party, call themselves independent rather than Republican or Democrat; Gallup counted 45% of adults this way in 2025. Most of them lean to one party when asked a follow-up question (20% of adults leaned Democratic and 15% Republican in Gallup's 2025 count) and tend to share that party's views, while about 10% of adults lean to neither party and take less part in politics. They are not a membership group, and they differ from registered unaffiliated voters, who are counted only in states that register voters by party, and from members of minor parties.",
+  "size": "About 45 percent of U.S. adults called themselves political independents in 2025 (Gallup); most lean to a party, and about 10 percent of adults lean to neither party.",
+  "size_evidence": {
+   "kind": "survey",
+   "finding": "Gallup's 2025 telephone polling of 13,454 U.S. adults found a record 45% identified as political independents, with 27% each identifying as Democrats and as Republicans.",
+   "source_title": "New High of 45% in U.S. Identify as Political Independents",
+   "publisher": "Gallup",
+   "year": "2025",
+   "url": "https://news.gallup.com/poll/700499/new-high-identify-political-independents.aspx",
+   "quote": "A record-high 45% of U.S. adults identified as political independents in 2025",
+   "group_reading": "45% of U.S. adults",
+   "comparison_reading": "27% Democrats; 27% Republicans",
+   "comparison_group": "Democrats and Republicans",
+   "question": "Party identification"
+  },
+  "organised": "Political independents have no membership body. In states that register voters by party, many register as unaffiliated; in Colorado, unaffiliated voters were 49.97% of active voters in November 2025. Advocacy groups such as Unite America and the Independent Center campaign for open primaries and publish polls of independents.",
+  "speaks_for": "No organisation is chosen by or answerable to political independents. Unite America and the Independent Center speak on their behalf in public, chiefly for open primaries, and the polls they cite were sponsored by Unite America, which campaigns for those changes.",
+  "record_note": "The record is mostly large national surveys (Gallup, Pew Research Center) that define independents by how people describe themselves, so most findings include leaners, who vote much like partisans; Pew often pools independents with people who identify with minor parties. Figures for independents who lean to neither party come from small subsamples, and the latest that report them separately on issues are from 2018. Polls of registered independents in closed-primary states were commissioned by Unite America, an advocacy group, and asked no partisans. Registered unaffiliated voters are a different population, counted only where states register by party (Colorado figures are used here).",
+  "comparison": "U.S. adults who identify as Democrats or Republicans. Where a source reports the two parties separately, both readings are given; where a single partisan figure is needed, the midpoint of the two is used, because Gallup found equal shares (27% each) identifying with each party in 2025.",
+  "needs": [
+   {
+    "need": "Political independents need a choice of parties beyond the Republican and Democratic parties when they vote.",
+    "rung": "belonging",
+    "value": "Choice",
+    "conflict": "election rules and democracy reform",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "74%",
+    "measured_by": "The share of independents who tell Gallup's annual Governance poll that a third major party is needed, and whether candidates outside the two major parties win office.",
+    "tie_claim": "A larger share of political independents than of Democrats or Republicans say a third major U.S. party is needed.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Gallup's September 2025 Governance poll, 74% of independents (including leaners) said the two major parties do such a poor job that a third major party is needed, against 58% of Democrats and 43% of Republicans.",
+      "source_title": "Americans See Need for Third Party, but Offer Soft Support",
+      "publisher": "Gallup",
+      "year": "2025",
+      "url": "https://news.gallup.com/poll/696521/americans-need-third-party-offer-soft-support.aspx",
+      "quote": "This year, 74% of independents, 58% of Democrats and 43% of Republicans hold that view.",
+      "group_reading": "74% of independents",
+      "comparison_reading": "58% of Democrats; 43% of Republicans",
+      "comparison_group": "Democrats and Republicans",
+      "question": "Whether the Republican and Democratic parties do such a poor job that a third major party is needed"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's July 2023 survey, 47% of independents and people who identify with other parties said 'I often wish there were more political parties to choose from' describes them extremely or very well, against 35% of Democrats and 25% of Republicans.",
+      "source_title": "Americans' Dismal Views of the Nation's Politics",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf",
+      "quote": "Nearly half of all independents (47%) say they wish for more parties.",
+      "group_reading": "47% of independents and others",
+      "comparison_reading": "35% of Democrats; 25% of Republicans",
+      "comparison_group": "Democratic and Republican identifiers",
+      "question": "How well 'I often wish there were more political parties to choose from in this country' describes your views"
+     }
+    ],
+    "against": [
+     {
+      "point": "Support for a third party is soft: only 29% of independents say they are very likely to vote for a third-party candidate.",
+      "quote": "Strong likelihood of voting for third-party candidates rises to 29% among political independents.",
+      "source_title": "Americans See Need for Third Party, but Offer Soft Support",
+      "url": "https://news.gallup.com/poll/696521/americans-need-third-party-offer-soft-support.aspx"
+     },
+     {
+      "point": "In the 2024 CBS News exit poll, independents gave 49% to Harris and 46% to Trump, leaving about one in twenty for anyone else.",
+      "quote": "Independent 34 49 46",
+      "source_title": "How Groups Voted 2024",
+      "url": "https://ropercenter.cornell.edu/how-groups-voted-2024"
+     }
+    ]
+   },
+   {
+    "need": "Political independents need at least one political party that represents the interests of people like them.",
+    "rung": "belonging",
+    "value": "Representation",
+    "conflict": "election rules and democracy reform",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "41%",
+    "measured_by": "The share who say neither party represents the interests of people like them well, in Pew Research Center surveys.",
+    "tie_claim": "A larger share of political independents than of Republican or Democratic identifiers say neither major party represents people like them well.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's July 2023 survey, 41% of independents and people who identify with other parties said neither major party represents the interests of people like them well, against 9% of strong and 26% of other Republicans and 7% of strong and 21% of other Democrats.",
+      "source_title": "Americans' Dismal Views of the Nation's Politics",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf",
+      "quote": "About four-in-ten independents and those who identify with other parties (41%) say neither major party represents people like them well.",
+      "group_reading": "41% of independents and others",
+      "comparison_reading": "9% of strong and 26% of not-strong Republicans; 7% of strong and 21% of not-strong Democrats",
+      "comparison_group": "Republican and Democratic identifiers",
+      "question": "Which party, if either, represents the interests of people like you well"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2023 surveys through June, 46% of independents and people who identify with other parties viewed both major parties unfavorably, against 15% of Republicans and 13% of Democrats.",
+      "source_title": "Americans' Dismal Views of the Nation's Politics",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf",
+      "quote": "Nearly half of those who identify as politically independent or with something other than the Democratic or Republican Party (46%) view both parties negatively.",
+      "group_reading": "46% of independents and others",
+      "comparison_reading": "15% of Republicans; 13% of Democrats",
+      "comparison_group": "Republican and Democratic identifiers",
+      "question": "Favorable or unfavorable view of each party"
+     }
+    ],
+    "against": [
+     {
+      "point": "Most independents who lean to a party still feel that party represents them: 58% of Democratic-leaning independents said so in 2023.",
+      "quote": "More than eight-in-ten Democrats (85%) say they feel well-represented, compared with 58% of Democratic-leaning independents.",
+      "source_title": "Americans' Dismal Views of the Nation's Politics",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf"
+     },
+     {
+      "point": "Pew's 41% figure pools independents with people who identify with minor parties, so it is not a reading of independents alone.",
+      "quote": "About four-in-ten independents and those who identify with other parties (41%) say neither major party represents people like them well.",
+      "source_title": "Americans' Dismal Views of the Nation's Politics",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Political independents need to see that votes cast by people like them can change the direction of the country.",
+    "rung": "esteem",
+    "value": "Political voice",
+    "conflict": "election rules and democracy reform",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "",
+    "measured_by": "The share of independents who say voting by people like them can affect the country's future direction, and turnout among independents.",
+    "tie_claim": "Smaller shares of independents who lean to a party than of Republican or Democratic identifiers say voting by people like them can affect the country's direction.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's July 2023 survey, 40% of Republican-leaning and 59% of Democratic-leaning independents said voting by people like them can affect the country's future direction at least some, against 60% of strong and 53% of other Republicans and 73% of strong and 62% of other Democrats.",
+      "source_title": "Americans' Dismal Views of the Nation's Politics",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf",
+      "quote": "Six-in-ten strong Republicans say that voting can have at least some effect; 53% of those who identify with the Republican Party, but not strongly and 40% of Republican leaners say the same.",
+      "group_reading": "40% of Republican-leaning independents; 59% of Democratic-leaning independents",
+      "comparison_reading": "60% of strong and 53% of not-strong Republicans; 73% of strong and 62% of not-strong Democrats",
+      "comparison_group": "Republican and Democratic identifiers",
+      "question": "How much voting by people like you can affect the future direction of the country"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same survey, 35% of U.S. adults who say neither party represents them well said their votes can affect the country's direction at least some, against 56% of adults represented by the Republican Party and 72% of adults represented by the Democratic Party.",
+      "source_title": "Americans' Dismal Views of the Nation's Politics",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf",
+      "quote": "At least half of those who feel represented by the GOP (56%) or the Democrats (72%) say that their votes can affect the direction of the country at least some. By contrast, a far smaller share (35%) of those who feel unrepresented say this.",
+      "group_reading": "35% of adults who say neither party represents them well",
+      "comparison_reading": "56% of adults represented by the Republican Party; 72% of adults represented by the Democratic Party",
+      "comparison_group": "Adults who feel represented by one of the two parties",
+      "question": "How much voting by people like you can affect the direction of the country"
+     }
+    ],
+    "against": [
+     {
+      "point": "The gap is mostly among Republican-leaning independents; Democratic-leaning independents (59%) were close to Democrats who do not identify strongly (62%).",
+      "quote": "Among Democrats, 73% of strong Democrats say this, compared with 62% of not strong Democrats and 59% of Democratic leaners.",
+      "source_title": "Americans' Dismal Views of the Nation's Politics",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf"
+     },
+     {
+      "point": "The second reading describes adults who feel unrepresented by both parties, a stand-in population that includes some partisans and leaves out most independents.",
+      "quote": "About four-in-ten independents and those who identify with other parties (41%) say neither major party represents people like them well.",
+      "source_title": "Americans' Dismal Views of the Nation's Politics",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Political independents need a vote in the primary elections that choose the candidates on the general-election ballot.",
+    "rung": "esteem",
+    "value": "Participation",
+    "conflict": "election rules and democracy reform",
+    "status": "current",
+    "shared_with_most": true,
+    "prevalence": "70%",
+    "measured_by": "Support for open primaries by party in national polls of registered voters, and unaffiliated voters' turnout where primaries are open to them.",
+    "tie_claim": "About the same share of registered independents as of registered Democrats and Republicans taken together support open primaries.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In a national RealClear Opinion Research survey of 1,500 registered voters, sponsored by Unite America, 70% of independents supported open primaries, against 79% of Democrats and 65% of Republicans.",
+      "source_title": "Polling Snapshot: Americans Across Party Lines Agree, Open Primaries Are the Fix for a Broken Political System",
+      "publisher": "Independent Center (reporting a RealClear Opinion Research survey for Unite America)",
+      "year": "not stated",
+      "url": "https://www.independentcenter.org/articles/polling-snapshot-americans-across-party-lines-agree----open-primaries-are-the-fix-for-a-broken-political-system",
+      "quote": "70% of independents support open primaries",
+      "group_reading": "70% of independents",
+      "comparison_reading": "79% of Democrats; 65% of Republicans",
+      "comparison_group": "Registered Democrats and Republicans",
+      "question": "Support for open primaries"
+     },
+     {
+      "kind": "survey",
+      "finding": "In a January 2024 Change Research poll of 2,224 registered independents in 20 closed-primary states, commissioned by the Unite America Institute, 86.5% supported letting independents vote in Democratic and Republican primaries.",
+      "source_title": "Research Brief: Independents Strongly Support Election Reform",
+      "publisher": "Unite America",
+      "year": "2024",
+      "url": "https://uniteamerica.org/articles/research-brief-independents-strongly-support-election-reform",
+      "quote": "Overall, 86.5% supported allowing independents to vote in the Democratic and Republican primaries",
+      "group_reading": "86.5% of registered independents in closed-primary states",
+      "question": "Support for allowing independents to vote in party primaries"
+     },
+     {
+      "kind": "expert_data",
+      "finding": "The Unite America Institute estimated that more than 23.5 million registered independents were shut out of closed presidential primaries in 22 states in 2024.",
+      "source_title": "Report: 23.5M Independent Voters Are Disenfranchised in 2024 Primaries",
+      "publisher": "Unite America",
+      "year": "2024",
+      "url": "https://uniteamerica.org/articles/report-23-5m-independent-voters-are-disenfranchised-in-2024-primaries",
+      "quote": "More than 23.5 million registered independent voters are disenfranchised by closed presidential primaries in 22 states"
+     }
+    ],
+    "against": [
+     {
+      "point": "Where voters were asked in 2024, measures to adopt ranked-choice voting, several paired with open top-four or top-five primaries, failed, with an average no vote of 58.5%.",
+      "quote": "The average “no” vote in states that voted against adopting RCV was 58.5%, with Idaho having the highest at 70.0%.",
+      "source_title": "Five states reject ranked-choice voting measures; Alaska retains system after recount",
+      "url": "https://news.ballotpedia.org/2024/12/10/five-states-reject-ranked-choice-voting-measures-alaska-retains-system-after-recount/"
+     },
+     {
+      "point": "Where Colorado lets unaffiliated voters into primaries, they turn out at lower rates: 28.13% in 2026, against 48.28% of Democrats and 40.81% of Republicans.",
+      "quote": "Ballots cast by Unaffiliated Voters: 582,786 40.35% of accepted ballots 28.13% active voter turnout",
+      "source_title": "Colorado Secretary of State Jena Griswold Certifies Statewide 2026 Primary Election",
+      "url": "https://www.sos.state.co.us/pubs/newsRoom/pressReleases/2026/PR20260724PrimaryCertified.html"
+     },
+     {
+      "point": "The 86.5% reading comes from a poll commissioned by Unite America, which campaigns for open primaries, and it asked no partisans.",
+      "quote": "Change Research surveyed 2,224 registered independent voters across 20 closed primary states, from January 10-20, 2024,",
+      "source_title": "Report: 23.5M Independent Voters Are Disenfranchised in 2024 Primaries",
+      "url": "https://uniteamerica.org/articles/report-23-5m-independent-voters-are-disenfranchised-in-2024-primaries"
+     }
+    ]
+   },
+   {
+    "need": "Political independents need the federal government to make sure every person in the United States has health coverage.",
+    "rung": "safety",
+    "value": "Health security",
+    "conflict": "health care",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "68%",
+    "measured_by": "Gallup's annual reading of the share who say ensuring health coverage for all is the federal government's responsibility, by party.",
+    "tie_claim": "A larger share of political independents than of Democrats and Republicans taken together say the federal government should make sure everyone in the United States has health coverage.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In the West Health-Gallup survey of November 2026, 68% of independents (including leaners) said it is the federal government's responsibility to make sure everyone in the country has health coverage, against 94% of Democrats and 19% of Republicans.",
+      "source_title": "Government-Run Healthcare Gains Majority Support in U.S.",
+      "publisher": "Gallup",
+      "year": "2026",
+      "url": "https://news.gallup.com/poll/717782/government-run-healthcare-gains-majority-support-in-us.aspx",
+      "quote": "About two-thirds of independents (68%) and one in five Republicans (19%) agree.",
+      "group_reading": "68% of independents",
+      "comparison_reading": "94% of Democrats; 19% of Republicans",
+      "comparison_group": "Democrats and Republicans",
+      "question": "Is it the federal government's responsibility to make sure all Americans have health care coverage?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same survey, 55% of independents preferred a government-run health care system, a record for the group, against 80% of Democrats and 12% of Republicans.",
+      "source_title": "Government-Run Healthcare Gains Majority Support in U.S.",
+      "publisher": "Gallup",
+      "year": "2026",
+      "url": "https://news.gallup.com/poll/717782/government-run-healthcare-gains-majority-support-in-us.aspx",
+      "quote": "Independents' support has also reached a new high of 55%.",
+      "group_reading": "55% of independents",
+      "comparison_reading": "80% of Democrats; 12% of Republicans",
+      "comparison_group": "Democrats and Republicans",
+      "question": "Preference for a government-run health care system or one based mostly on private insurance"
+     }
+    ],
+    "against": [
+     {
+      "point": "Gallup reports no single figure for Democrats and Republicans together; the gap depends on setting independents beside the midpoint of two party readings 75 points apart.",
+      "quote": "About two-thirds of independents (68%) and one in five Republicans (19%) agree.",
+      "source_title": "Government-Run Healthcare Gains Majority Support in U.S.",
+      "url": "https://news.gallup.com/poll/717782/government-run-healthcare-gains-majority-support-in-us.aspx"
+     },
+     {
+      "point": "Independents rate health care as extremely important to their vote (48%) no more often than the two parties do on average (68% of Democrats, 34% of Republicans).",
+      "quote": "Among independent voters, the economy (51%), healthcare (48%) and Iran (46%) rank highest.",
+      "source_title": "The Issues Voters Say Matter Most This Midterm",
+      "url": "https://news.gallup.com/poll/716333/issues-voters-say-matter-midterm.aspx"
+     }
+    ]
+   },
+   {
+    "need": "Political independents need laws on the sale of firearms that keep their communities safe from gun violence.",
+    "rung": "safety",
+    "value": "Public safety",
+    "conflict": "guns",
+    "status": "current",
+    "shared_with_most": true,
+    "prevalence": "54%",
+    "measured_by": "Gallup's October reading of support for stricter laws on firearm sales, by party.",
+    "tie_claim": "About the same share of political independents as of Democrats and Republicans taken together favor making laws on firearm sales more strict.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Gallup's October 2026 poll, 54% of independents (including leaners) said laws covering the sale of firearms should be made more strict, down from 63% a year earlier, against 89% of Democrats and 16% of Republicans.",
+      "source_title": "Majorities Favor Stricter Gun Laws, Assault Rifle Ban",
+      "publisher": "Gallup",
+      "year": "2026",
+      "url": "https://news.gallup.com/poll/716537/majorities-favor-stricter-gun-laws-assault-rifle-ban.aspx",
+      "quote": "Independents continue to favor stricter gun laws, although support has declined from 63% last year to 54% today.",
+      "group_reading": "54% of independents",
+      "comparison_reading": "89% of Democrats; 16% of Republicans",
+      "comparison_group": "Democrats and Republicans",
+      "question": "Should laws covering the sale of firearms be made more strict, less strict or kept as they are?"
+     }
+    ],
+    "against": [
+     {
+      "point": "Independents' support fell nine points in one year, so the reading may not hold.",
+      "quote": "Independents continue to favor stricter gun laws, although support has declined from 63% last year to 54% today.",
+      "source_title": "Majorities Favor Stricter Gun Laws, Assault Rifle Ban",
+      "url": "https://news.gallup.com/poll/716537/majorities-favor-stricter-gun-laws-assault-rifle-ban.aspx"
+     },
+     {
+      "point": "Sameness with partisans taken together hides a 73-point gap between the parties; independents match neither party.",
+      "quote": "Currently, 16% of Republicans favor stricter laws",
+      "source_title": "Majorities Favor Stricter Gun Laws, Assault Rifle Ban",
+      "url": "https://news.gallup.com/poll/716537/majorities-favor-stricter-gun-laws-assault-rifle-ban.aspx"
+     }
+    ]
+   },
+   {
+    "need": "Political independents need an immigration system that keeps admitting the immigrants most of them see as good for the country.",
+    "rung": "safety",
+    "value": "Prosperity",
+    "conflict": "immigration",
+    "status": "current",
+    "shared_with_most": true,
+    "prevalence": "73%",
+    "measured_by": "Gallup's annual reading of whether immigration is a good thing for the country, by party.",
+    "tie_claim": "About the same share of political independents as of Democrats and Republicans taken together say immigration is a good thing for the country.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Gallup's June 2026 poll, 73% of independents (including leaners) said immigration is a good thing for the country, down seven points in a year, against 91% of Democrats and 50% of Republicans.",
+      "source_title": "Americans' Support for Immigration Down, Still Strong",
+      "publisher": "Gallup",
+      "year": "2026",
+      "url": "https://news.gallup.com/poll/712289/americans-support-immigration-down-strong.aspx",
+      "quote": "Independents’ positive view of immigration also slipped this year and is down seven points to 73%",
+      "group_reading": "73% of independents",
+      "comparison_reading": "91% of Democrats; 50% of Republicans",
+      "comparison_group": "Democrats and Republicans",
+      "question": "Is immigration a good thing or a bad thing for this country today?"
+     }
+    ],
+    "against": [
+     {
+      "point": "Independents' positive view of immigration fell seven points in a year, so the reading is not settled.",
+      "quote": "Independents’ positive view of immigration also slipped this year and is down seven points to 73%",
+      "source_title": "Americans' Support for Immigration Down, Still Strong",
+      "url": "https://news.gallup.com/poll/712289/americans-support-immigration-down-strong.aspx"
+     },
+     {
+      "point": "On specific proposals Gallup places independents between the two parties rather than with either, so a shared average hides a middle position.",
+      "quote": "Independents' support for each proposal falls between the two major party groups on each measure.",
+      "source_title": "Americans' Support for Immigration Down, Still Strong",
+      "url": "https://news.gallup.com/poll/712289/americans-support-immigration-down-strong.aspx"
+     }
+    ]
+   },
+   {
+    "need": "Political independents who lean to a party need political conversations with people who disagree with them that leave them better informed.",
+    "rung": "self-actualization",
+    "value": "Open inquiry",
+    "conflict": "free speech and the press",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "42% to 44%",
+    "measured_by": "Pew's reading of the share who find political conversations with people they disagree with interesting and informative, by strength of partisanship.",
+    "tie_claim": "A larger share of independents who lean to a party than of Republican or Democratic identifiers say talking politics with people they disagree with is interesting and informative.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's June 2023 survey, 44% of Republican-leaning and 42% of Democratic-leaning independents said talking politics with people they disagree with is generally interesting and informative, against 33% of Republicans and 31% of Democrats.",
+      "source_title": "Americans' Dismal Views of the Nation's Politics",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf",
+      "quote": "By contrast, around four-in-ten leaners say these types of conversations are interesting, and more than half say they are stressful.",
+      "group_reading": "44% of Republican-leaning independents; 42% of Democratic-leaning independents",
+      "comparison_reading": "33% of Republicans; 31% of Democrats",
+      "comparison_group": "Republican and Democratic identifiers",
+      "question": "Is talking about politics with people you disagree with generally stressful and frustrating, or interesting and informative?"
+     }
+    ],
+    "against": [
+     {
+      "point": "More than half of leaners still find these conversations stressful, and Pew did not report independents who lean to neither party.",
+      "quote": "By contrast, around four-in-ten leaners say these types of conversations are interesting, and more than half say they are stressful.",
+      "source_title": "Americans' Dismal Views of the Nation's Politics",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Political independents who lean to neither party need an economic system that does not unfairly favor powerful interests, as 70% of them said in 2018 it does.",
+    "rung": "safety",
+    "value": "Fairness",
+    "conflict": "wealth, inequality and antitrust",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "70%",
+    "measured_by": "The share saying the U.S. economic system unfairly favors powerful interests, reported separately for independents who lean to neither party.",
+    "tie_claim": "In 2018, a larger share of independents who leaned to neither party than of Republicans and Democrats taken together said the U.S. economic system unfairly favors powerful interests.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's September 2018 survey, 70% of independents who lean to neither party said the U.S. economic system unfairly favors powerful interests, against 85% of Democrats and 29% of Republicans.",
+      "source_title": "Political Independents: Who They Are, What They Think",
+      "publisher": "Pew Research Center",
+      "year": "2018",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/4/2019/03/Independents-Report.pdf",
+      "quote": "Large majorities of both Democrats (85%) and Democratic leaners (81%) say the U.S. economic system unfairly favors powerful interests. Most independents who do not lean toward a party share this view (70%).",
+      "group_reading": "70% of independents who lean to neither party",
+      "comparison_reading": "85% of Democrats; 29% of Republicans",
+      "comparison_group": "Democrats and Republicans",
+      "question": "Does the economic system in this country unfairly favor powerful interests, or is it generally fair to most Americans?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Gallup's December 2025 survey, 26% of independents (including leaners), asked in their own words, said capitalism unfairly benefits the wealthy or adds to inequality, against 29% of Democrats and 13% of Republicans.",
+      "source_title": "How Americans View Capitalism, Socialism and Free Enterprise",
+      "publisher": "Gallup",
+      "year": "2025",
+      "url": "https://news.gallup.com/poll/713144/americans-view-capitalism-socialism-free-enterprise.aspx",
+      "quote": "Democrats (29%) and independents (26%) are much more likely than Republicans (13%) to say capitalism unfairly benefits the wealthy or contributes to economic inequality.",
+      "group_reading": "26% of independents",
+      "comparison_reading": "29% of Democrats; 13% of Republicans",
+      "comparison_group": "Democrats and Republicans",
+      "question": "What do you dislike about capitalism? (open-ended)"
+     }
+    ],
+    "against": [
+     {
+      "point": "The figures for independents who lean to neither party are from 2018, and Republican-leaning independents were split on the question.",
+      "quote": "GOP leaners are divided: 49% say the system is generally fair, while nearly as many (46%) say it unfairly favors powerful interests.",
+      "source_title": "Political Independents: Who They Are, What They Think",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/4/2019/03/Independents-Report.pdf"
+     },
+     {
+      "point": "The 2025 reading puts independents close to Democrats and only a few points above the midpoint of the two parties.",
+      "quote": "Democrats (29%) and independents (26%) are much more likely than Republicans (13%) to say capitalism unfairly benefits the wealthy or contributes to economic inequality.",
+      "source_title": "How Americans View Capitalism, Socialism and Free Enterprise",
+      "url": "https://news.gallup.com/poll/713144/americans-view-capitalism-socialism-free-enterprise.aspx"
+     }
+    ]
+   },
+   {
+    "need": "Political independents need ballot-access and debate rules that let an independent or third-party presidential candidate reach voters.",
+    "rung": "esteem",
+    "value": "Choice",
+    "conflict": "election rules and democracy reform",
+    "status": "likely",
+    "shared_with_most": false,
+    "prevalence": "29%",
+    "scenario": "If an independent or third-party candidate mounts a serious campaign for president in 2028, political independents would need rules that let that candidate onto ballots and debate stages.",
+    "reasoning": "In 2025, 29% of independents told Gallup they were very likely to vote for a third-party candidate, against 9% of Democrats and 7% of Republicans, and 74% of independents said a third major party is needed. Such a candidate can win those votes only if ballot and debate rules let voters see the candidate.",
+    "would_confirm": "Polls in 2027 or 2028 showing independents back such a candidate, or favor opening debates to candidates outside the two parties, at higher rates than partisans.",
+    "measured_by": "The share of independents very likely to vote for a third-party candidate, and the number of states where such a candidate qualifies for the ballot.",
+    "tie_claim": "A larger share of political independents than of Democrats or Republicans say they are very likely to vote for a third-party candidate.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Gallup's September 2025 polling, 29% of independents (including leaners) said they were very likely to vote for a third-party candidate, against 9% of Democrats, 7% of Republicans and 15% of all U.S. adults.",
+      "source_title": "Americans See Need for Third Party, but Offer Soft Support",
+      "publisher": "Gallup",
+      "year": "2025",
+      "url": "https://news.gallup.com/poll/696521/americans-need-third-party-offer-soft-support.aspx",
+      "quote": "Strong likelihood of voting for third-party candidates rises to 29% among political independents.",
+      "group_reading": "29% of independents",
+      "comparison_reading": "9% of Democrats; 7% of Republicans",
+      "comparison_group": "Democrats and Republicans",
+      "question": "How likely are you to vote for a third-party candidate?"
+     },
+     {
+      "kind": "survey",
+      "finding": "Gallup's September 2025 polling found independents less likely than partisans to worry that a third-party vote would be wasted or would help elect the candidate they like least.",
+      "source_title": "Americans See Need for Third Party, but Offer Soft Support",
+      "publisher": "Gallup",
+      "year": "2025",
+      "url": "https://news.gallup.com/poll/696521/americans-need-third-party-offer-soft-support.aspx",
+      "quote": "Independents are less likely to have concerns about adverse consequences of voting for a third-party candidate.",
+      "question": "Concern about wasting a vote or helping elect the least-favored candidate by voting third party"
+     }
+    ],
+    "against": [
+     {
+      "point": "Most independents doubt such a candidate could win: 62% of independents and others said in 2023 an independent is unlikely to win the presidency within 25 years.",
+      "quote": "Two-thirds in both partisan coalitions say this is unlikely, as do 62% of independents and those who identify with other parties",
+      "source_title": "Americans' Dismal Views of the Nation's Politics",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf"
+     },
+     {
+      "point": "In 2024, independents gave 49% of their votes to Harris and 46% to Trump in the CBS News exit poll.",
+      "quote": "Independent 34 49 46",
+      "source_title": "How Groups Voted 2024",
+      "url": "https://ropercenter.cornell.edu/how-groups-voted-2024"
+     }
+    ]
+   },
+   {
+    "need": "Political independents need immigration policy that keeps the number of immigrants admitted near present levels rather than sharply raising or cutting it.",
+    "rung": "safety",
+    "value": "Stability",
+    "conflict": "immigration",
+    "status": "likely",
+    "shared_with_most": false,
+    "prevalence": "37%",
+    "scenario": "If Congress takes up a major immigration bill before 2030, political independents would need one that holds admissions near present levels.",
+    "reasoning": "In Gallup's June 2026 poll a plurality of independents (37%) wanted immigration kept at its present level, while pluralities of Democrats wanted more and of Republicans less, and 79% of independents backed a pathway to citizenship. A bill that sharply raised or cut admissions would move away from the plurality view among independents.",
+    "would_confirm": "A published party breakdown showing more independents than Democrats or Republicans choosing 'kept at its present level', or independents backing such a bill in polls.",
+    "measured_by": "The share choosing 'kept at its present level' in Gallup's annual immigration question, by party.",
+    "tie_claim": "A larger share of political independents than of Democrats or Republicans want immigration kept at its present level.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Gallup's June 2026 poll, a plurality of independents (37%) wanted immigration kept at its present level, while a plurality of Democrats (47%) wanted it increased and a plurality of Republicans (48%) wanted it decreased.",
+      "source_title": "Americans' Support for Immigration Down, Still Strong",
+      "publisher": "Gallup",
+      "year": "2026",
+      "url": "https://news.gallup.com/poll/712289/americans-support-immigration-down-strong.aspx",
+      "quote": "A plurality of independents prefer that immigration be kept at its present level (37%).",
+      "group_reading": "37% of independents prefer the present level",
+      "comparison_reading": "47% of Democrats prefer an increase; 48% of Republicans prefer a decrease",
+      "comparison_group": "Democrats and Republicans",
+      "question": "Should immigration be kept at its present level, increased or decreased?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same poll, 79% of independents favored a pathway to citizenship for undocumented immigrants in general, and Gallup found independents' support for enforcement proposals fell between the two parties.",
+      "source_title": "Americans' Support for Immigration Down, Still Strong",
+      "publisher": "Gallup",
+      "year": "2026",
+      "url": "https://news.gallup.com/poll/712289/americans-support-immigration-down-strong.aspx",
+      "quote": "majorities support pathways to citizenship for undocumented immigrants in general (79%)",
+      "group_reading": "79% of independents",
+      "question": "Support for a pathway to citizenship for undocumented immigrants"
+     }
+    ],
+    "against": [
+     {
+      "point": "Only a plurality of independents, 37%, holds this view, and Gallup gives no present-level figure for Democrats or Republicans.",
+      "quote": "A plurality of independents prefer that immigration be kept at its present level (37%).",
+      "source_title": "Americans' Support for Immigration Down, Still Strong",
+      "url": "https://news.gallup.com/poll/712289/americans-support-immigration-down-strong.aspx"
+     }
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "story": "Many political independents hold that the Republican and Democratic parties do such a poor job of representing the public that a third major party is needed.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's September 2025 Governance poll, 74% of independents said a third major party is needed, against 58% of Democrats and 43% of Republicans.",
+     "source_title": "Americans See Need for Third Party, but Offer Soft Support",
+     "publisher": "Gallup",
+     "year": "2025",
+     "url": "https://news.gallup.com/poll/696521/americans-need-third-party-offer-soft-support.aspx",
+     "quote": "This year, 74% of independents, 58% of Democrats and 43% of Republicans hold that view.",
+     "group_reading": "74% of independents",
+     "comparison_reading": "58% of Democrats; 43% of Republicans",
+     "comparison_group": "Democrats and Republicans"
+    },
+    "rejected_by": "Most Republicans; 43% of Republicans agreed in 2025."
+   },
+   {
+    "story": "Many political independents hold that neither major party has good ideas.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's June 2023 survey, 39% of independents and people who identify with other parties said neither party has good ideas, against 15% of Republicans and 12% of Democrats.",
+     "source_title": "Americans' Dismal Views of the Nation's Politics",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf",
+     "quote": "Independents and others who don’t identify with the major parties are particularly likely to say that neither party has good ideas: 39% say this, including similar shares of Republican-leaning independents (35%) and Democratic-leaning independents (36%).",
+     "group_reading": "39% of independents and others",
+     "comparison_reading": "15% of Republicans; 12% of Democrats",
+     "comparison_group": "Republican and Democratic identifiers"
+    },
+    "rejected_by": "Republican and Democratic identifiers, of whom 15% and 12% agreed in 2023."
+   },
+   {
+    "story": "Many political independents hold that both major parties deserve an unfavorable rating.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2023 surveys through June, 46% of independents and people who identify with other parties viewed both parties unfavorably, against 15% of Republicans and 13% of Democrats.",
+     "source_title": "Americans' Dismal Views of the Nation's Politics",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf",
+     "quote": "Nearly half of those who identify as politically independent or with something other than the Democratic or Republican Party (46%) view both parties negatively.",
+     "group_reading": "46% of independents and others",
+     "comparison_reading": "15% of Republicans; 13% of Democrats",
+     "comparison_group": "Republican and Democratic identifiers"
+    },
+    "rejected_by": "Republican and Democratic identifiers, who mostly rate their own party favorably."
+   },
+   {
+    "story": "Many political independents who lean to neither party held in 2018 that the U.S. economic system unfairly favors powerful interests.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's September 2018 survey, 70% of independents who lean to neither party said the economic system unfairly favors powerful interests, against 29% of Republicans.",
+     "source_title": "Political Independents: Who They Are, What They Think",
+     "publisher": "Pew Research Center",
+     "year": "2018",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/4/2019/03/Independents-Report.pdf",
+     "quote": "A 63% majority of those who identify as Republicans say the U.S. economic system is fair to most Americans; fewer than half as many (29%) say the system unfairly favors powerful interests.",
+     "group_reading": "70% of independents who lean to neither party",
+     "comparison_reading": "29% of Republicans; 85% of Democrats",
+     "comparison_group": "Republicans and Democrats"
+    },
+    "rejected_by": "Most Republicans; 63% said in 2018 that the system is fair to most people."
+   },
+   {
+    "story": "Many political independents hold that the presidential candidate who wins the most votes nationwide should win the election.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's July 2023 survey, 66% of independents and people who identify with other parties favored electing the president by popular vote, against 82% of Democrats and Democratic leaners and 47% of Republicans and Republican leaners.",
+     "source_title": "Americans' Dismal Views of the Nation's Politics",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf",
+     "quote": "Among all political independents and others who don’t identify with a party, about two-thirds (66%) favor changing the current system so the candidate who receives the most votes wins, while 31% prefer to keep the current Electoral College system.",
+     "group_reading": "66% of independents and others",
+     "comparison_reading": "82% of Democrats and leaners; 47% of Republicans and leaners",
+     "comparison_group": "Democrats and Republicans, including leaners"
+    },
+    "rejected_by": "Republicans and Republican leaners, 52% of whom preferred keeping the Electoral College in 2023."
+   }
+  ],
+  "arguments": [
+   {
+    "premise": "The case for voting one's conscience for a third-party candidate, even one unlikely to win, carries more weight with political independents than with partisans.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Gallup's September 2025 polling found independents less worried than partisans that a third-party vote is wasted or helps elect the candidate they like least, and 29% of independents were very likely to vote third party, against 9% of Democrats and 7% of Republicans.",
+     "source_title": "Americans See Need for Third Party, but Offer Soft Support",
+     "publisher": "Gallup",
+     "year": "2025",
+     "url": "https://news.gallup.com/poll/696521/americans-need-third-party-offer-soft-support.aspx",
+     "quote": "Independents are less likely to have concerns about adverse consequences of voting for a third-party candidate.",
+     "group_reading": "29% of independents very likely to vote third party",
+     "comparison_reading": "9% of Democrats; 7% of Republicans",
+     "comparison_group": "Democrats and Republicans"
+    },
+    "weighed_less_by": "Democrats and Republicans, who more often fear a third-party vote is wasted."
+   },
+   {
+    "premise": "Arguments that both major parties have failed carry more weight with political independents than with party identifiers.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2023 surveys through June, 46% of independents and people who identify with other parties viewed both parties unfavorably, against 15% of Republicans and 13% of Democrats.",
+     "source_title": "Americans' Dismal Views of the Nation's Politics",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf",
+     "quote": "Nearly half of those who identify as politically independent or with something other than the Democratic or Republican Party (46%) view both parties negatively.",
+     "group_reading": "46% of independents and others",
+     "comparison_reading": "15% of Republicans; 13% of Democrats",
+     "comparison_group": "Republican and Democratic identifiers"
+    },
+    "weighed_less_by": "Republican and Democratic identifiers"
+   },
+   {
+    "premise": "Arguments heard from people on the other side of a political divide carry more weight with independents who lean to a party than with party identifiers.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's June 2023 survey, 44% of Republican-leaning and 42% of Democratic-leaning independents found talking politics with people they disagree with interesting and informative, against 33% of Republicans and 31% of Democrats.",
+     "source_title": "Americans' Dismal Views of the Nation's Politics",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf",
+     "quote": "By contrast, around four-in-ten leaners say these types of conversations are interesting, and more than half say they are stressful.",
+     "group_reading": "44% of Republican-leaning and 42% of Democratic-leaning independents",
+     "comparison_reading": "33% of Republicans; 31% of Democrats",
+     "comparison_group": "Republican and Democratic identifiers"
+    },
+    "weighed_less_by": "Republican and Democratic identifiers"
+   },
+   {
+    "premise": "Doubt about a party's ideas carries more weight with independents who lean to that party than with the party's own identifiers.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's June 2023 survey, 61% of Republican-leaning and 61% of Democratic-leaning independents said the party they lean to has at least some good ideas, against 84% of Republicans and 85% of Democrats.",
+     "source_title": "Americans' Dismal Views of the Nation's Politics",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf",
+     "quote": "About six-in-ten leaners in each party say the party has at least some good ideas, compared with more than eight-in-ten Republican and Democratic identifiers who say this.",
+     "group_reading": "61% of Republican-leaning and 61% of Democratic-leaning independents",
+     "comparison_reading": "84% of Republicans; 85% of Democrats",
+     "comparison_group": "Republican and Democratic identifiers"
+    },
+    "weighed_less_by": "Republican and Democratic identifiers"
+   }
+  ],
+  "conclusions": [
+   {
+    "conclusion": "The United States should have a government-run health care system.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the West Health-Gallup survey of November 2026, 55% of independents (including leaners) preferred a government-run health care system, against 80% of Democrats and 12% of Republicans.",
+     "source_title": "Government-Run Healthcare Gains Majority Support in U.S.",
+     "publisher": "Gallup",
+     "year": "2026",
+     "url": "https://news.gallup.com/poll/717782/government-run-healthcare-gains-majority-support-in-us.aspx",
+     "quote": "Independents' support has also reached a new high of 55%.",
+     "group_reading": "55% of independents",
+     "comparison_reading": "80% of Democrats; 12% of Republicans",
+     "comparison_group": "Democrats and Republicans",
+     "question": "Preference for a government-run health care system or one based mostly on private insurance"
+    }
+   },
+   {
+    "conclusion": "There is a great deal of difference between what the Republican and Democratic parties stand for.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's July 2023 survey, 43% of Republican-leaning and 42% of Democratic-leaning independents saw a great deal of difference between the parties, against 73% of strong and 49% of other Republicans and 72% of strong and 51% of other Democrats.",
+     "source_title": "Americans' Dismal Views of the Nation's Politics",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf",
+     "quote": "Nearly three-quarters of strong Republicans (73%) and 72% of strong Democrats say there is a great deal of difference between the parties, compared with smaller shares of those who affiliate with a party, but not strongly, and those who lean to a party.",
+     "group_reading": "43% of Republican-leaning and 42% of Democratic-leaning independents",
+     "comparison_reading": "73% of strong and 49% of not-strong Republicans; 72% of strong and 51% of not-strong Democrats",
+     "comparison_group": "Republican and Democratic identifiers",
+     "question": "How much difference is there in what the Democratic and Republican parties stand for?"
+    }
+   },
+   {
+    "conclusion": "Raising tariffs between the United States and its trading partners is bad for the country, as most independents said in 2018 during Donald Trump's first term.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's surveys of September 2018 and January 2019, during Donald Trump's first term, 53% of independents (including leaners) said increased tariffs would be bad for the U.S., against 81% of Democrats and 16% of Republicans.",
+     "source_title": "Political Independents: Who They Are, What They Think",
+     "publisher": "Pew Research Center",
+     "year": "2018-2019",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/4/2019/03/Independents-Report.pdf",
+     "quote": "Independents also have a negative view of increased tariffs between the U.S. and its trading partners (53% say they will be bad for the U.S., 36% good for the U.S.).",
+     "group_reading": "53% of independents",
+     "comparison_reading": "81% of Democrats; 16% of Republicans",
+     "comparison_group": "Democrats and Republicans",
+     "question": "Will increased tariffs between the U.S. and some of its trading partners be good or bad for the U.S.?"
+    }
+   },
+   {
+    "conclusion": "There is usually at least one candidate on the ballot who shares most of my views.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's July 2023 survey, 26% of U.S. adults who say neither party represents them well said there is usually at least one candidate who shares most of their views, against 70% of adults represented by the Republican Party, 65% represented by the Democratic Party and 59% represented by both.",
+     "source_title": "Americans' Dismal Views of the Nation's Politics",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf",
+     "quote": "About a quarter of those who say neither party represents them well (26%) say there is usually at least one candidate who shares their views.",
+     "group_reading": "26% of adults who say neither party represents them well (a stand-in in which 41% of independents and others fall)",
+     "comparison_reading": "70% of adults represented by the Republican Party; 65% by the Democratic Party; 59% by both",
+     "comparison_group": "Adults who feel represented by one or both parties",
+     "question": "Is there usually at least one candidate who shares most of your views?"
+    }
+   }
+  ],
+  "record": [
+   {
+    "did": "Independents (including leaners) were 34% of 2024 presidential voters and voted 49% for Kamala Harris and 46% for Donald Trump in the CBS News exit poll.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the CBS News 2024 exit poll compiled by the Roper Center, independents were 34% of voters and split 49% Harris, 46% Trump.",
+     "source_title": "How Groups Voted 2024",
+     "publisher": "Roper Center for Public Opinion Research (CBS News exit poll)",
+     "year": "2024",
+     "url": "https://ropercenter.cornell.edu/how-groups-voted-2024",
+     "quote": "Independent 34 49 46",
+     "group_reading": "49% Harris, 46% Trump",
+     "comparison_reading": "Democrats 95% Harris; Republicans 94% Trump",
+     "comparison_group": "Democratic and Republican voters"
+    },
+    "predicts": [],
+    "contradicts": [
+     0,
+     9
+    ]
+   },
+   {
+    "did": "Independents (including leaners) were 26% of 2020 presidential voters and voted 54% for Joe Biden and 41% for Donald Trump in the CBS News exit poll.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the CBS News 2020 exit poll compiled by the Roper Center, independents were 26% of voters and split 54% Biden, 41% Trump.",
+     "source_title": "How Groups Voted 2020",
+     "publisher": "Roper Center for Public Opinion Research (CBS News exit poll)",
+     "year": "2020",
+     "url": "https://ropercenter.cornell.edu/how-groups-voted-2020",
+     "quote": "Independent 26 54 41",
+     "group_reading": "54% Biden, 41% Trump",
+     "comparison_reading": "Democrats 94% Biden; Republicans 94% Trump",
+     "comparison_group": "Democratic and Republican voters"
+    },
+    "predicts": [],
+    "contradicts": [
+     0
+    ]
+   },
+   {
+    "did": "Independents (including leaners) were 31% of 2016 presidential voters and voted 46% for Donald Trump and 42% for Hillary Clinton in the national exit poll.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the 2016 national exit poll reported by CNN and compiled by the Roper Center, independents were 31% of voters and split 46% Trump, 42% Clinton.",
+     "source_title": "How Groups Voted 2016",
+     "publisher": "Roper Center for Public Opinion Research (CNN exit poll)",
+     "year": "2016",
+     "url": "https://ropercenter.cornell.edu/how-groups-voted-2016",
+     "quote": "Independent 31 42 46",
+     "group_reading": "42% Clinton, 46% Trump",
+     "comparison_reading": "Democrats 89% Clinton; Republicans 88% Trump",
+     "comparison_group": "Democratic and Republican voters"
+    },
+    "predicts": [],
+    "contradicts": []
+   },
+   {
+    "did": "Adults who lean to neither party made up 1% of validated 2024 voters but 8% of eligible nonvoters.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's study of validated 2024 voters, adults with no partisan lean were 1% of voters and 8% of nonvoters.",
+     "source_title": "Behind Trump's 2024 Victory, a More Racially and Ethnically Diverse Voter Coalition",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PP-2025.6.26_validated-voters_report.pdf",
+     "quote": "Party affiliation and vote preference among voters and nonvoters in 2024 ... Voters Non-voters ... No lean 1 8",
+     "group_reading": "1% of voters; 8% of nonvoters",
+     "comparison_reading": "Rep/lean Rep 51% of voters, 45% of nonvoters; Dem/lean Dem 48% of voters, 48% of nonvoters",
+     "comparison_group": "Republicans and Democrats, including leaners"
+    },
+    "predicts": [
+     2
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Registered unaffiliated voters in Colorado cast 582,786 ballots, 40.35% of all accepted ballots, in the state's 2026 primary.",
+    "evidence": {
+     "kind": "record",
+     "finding": "Colorado's certified 2026 primary results show unaffiliated voters cast 40.35% of accepted ballots, with turnout of 28.13% of active unaffiliated voters, against 48.28% for Democrats and 40.81% for Republicans.",
+     "source_title": "Colorado Secretary of State Jena Griswold Certifies Statewide 2026 Primary Election",
+     "publisher": "Colorado Secretary of State",
+     "year": "2026",
+     "url": "https://www.sos.state.co.us/pubs/newsRoom/pressReleases/2026/PR20260724PrimaryCertified.html",
+     "quote": "Ballots cast by Unaffiliated Voters: 582,786 40.35% of accepted ballots 28.13% active voter turnout",
+     "group_reading": "28.13% turnout of active unaffiliated voters",
+     "comparison_reading": "48.28% of active Democrats; 40.81% of active Republicans",
+     "comparison_group": "Registered Democrats and Republicans in Colorado"
+    },
+    "predicts": [
+     3
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Registered unaffiliated voters were 49.97% of Colorado's active voters in November 2025 and cast 42.9% of ballots returned in that month's coordinated election.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "Colorado's November 7, 2025 ballot-return report showed unaffiliated voters were 49.97% of 4,135,705 active voters but cast 742,435 (42.9%) of ballots returned, against 30.15% cast by Democrats, who were 24.98% of active voters.",
+     "source_title": "2025 Coordinated Election Ballot Return Reporting, November 7, 2025",
+     "publisher": "Colorado Secretary of State",
+     "year": "2025",
+     "url": "https://www.coloradosos.gov/pubs/newsRoom/pressReleases/2025/20251107CoordinatedElectionBallotReturnReport.pdf",
+     "quote": "Percent of Total Active Voters by Party Registration ... UAF 49.97% ... UAF 742,435 (42.9%)",
+     "group_reading": "49.97% of active voters; 42.9% of ballots returned",
+     "comparison_reading": "Democrats 24.98% of active voters, 30.15% of ballots; Republicans 22.63% of active voters, 25.67% of ballots",
+     "comparison_group": "Registered Democrats and Republicans in Colorado"
+    },
+    "predicts": [
+     1,
+     2
+    ],
+    "contradicts": []
+   }
+  ],
+  "record_note_unused": "none",
+  "splits": [
+   {
+    "split": "Most independents lean to a party: of the 45% of U.S. adults who called themselves independent in 2025, 20% leaned Democratic, 15% leaned Republican and 10% leaned to neither party.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Gallup's 2025 party identification data divided the 45% of adults who identified as independents into 20% Democratic leaners, 15% Republican leaners and 10% non-leaners.",
+     "source_title": "New High of 45% in U.S. Identify as Political Independents",
+     "publisher": "Gallup",
+     "year": "2025",
+     "url": "https://news.gallup.com/poll/700499/new-high-identify-political-independents.aspx",
+     "quote": "20% Democratic leaners, 15% Republican leaners and 10% non-leaners"
+    }
+   },
+   {
+    "split": "Republican-leaning and Democratic-leaning independents divide much as the parties do: in 2023, 81% of Democratic-leaning but 50% of Republican-leaning independents favored electing the president by popular vote.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's July 2023 survey, 81% of Democratic-leaning and 50% of Republican-leaning independents favored changing to a national popular vote for president.",
+     "source_title": "Americans' Dismal Views of the Nation's Politics",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf",
+     "quote": "However, Democratic-leaning independents are much more supportive of changing the Electoral College system than Republican-leaning independents.",
+     "group_reading": "81% of Democratic-leaning independents",
+     "comparison_reading": "50% of Republican-leaning independents",
+     "comparison_group": "Republican-leaning independents"
+    }
+   },
+   {
+    "split": "Democratic-leaning independents wish for more parties more often than Republican-leaning independents do: 56% against 43% in 2023.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's July 2023 survey, 56% of Democratic-leaning and 43% of Republican-leaning independents said they often wish there were more political parties to choose from.",
+     "source_title": "Americans' Dismal Views of the Nation's Politics",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf",
+     "quote": "However, a larger share of independents who lean toward the Democratic Party say this than among those who lean toward the Republican Party (56% vs. 43%, respectively).",
+     "group_reading": "56% of Democratic-leaning independents",
+     "comparison_reading": "43% of Republican-leaning independents",
+     "comparison_group": "Republican-leaning independents"
+    }
+   },
+   {
+    "split": "Younger adults are far more likely to be independents: 56% of Gen Z adults called themselves independent in 2025, against one-third or less of baby boomers and older adults.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Gallup's 2025 data found 56% of Gen Z adults identified as independents, while one-third or less of baby boomers and Silent Generation adults did.",
+     "source_title": "New High of 45% in U.S. Identify as Political Independents",
+     "publisher": "Gallup",
+     "year": "2025",
+     "url": "https://news.gallup.com/poll/700499/new-high-identify-political-independents.aspx",
+     "quote": "The 56% of Gen Z adults identifying as independents today compares with 47% of millennials in 2012",
+     "group_reading": "56% of Gen Z adults",
+     "comparison_reading": "One-third or less of baby boomers and Silent Generation adults",
+     "comparison_group": "Baby boomers and Silent Generation adults"
+    }
+   },
+   {
+    "split": "Independents who lean to neither party barely vote: in 2024 they were 1% of validated voters but 8% of nonvoters.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's study of validated 2024 voters, adults with no partisan lean were 1% of voters and 8% of nonvoters.",
+     "source_title": "Behind Trump's 2024 Victory, a More Racially and Ethnically Diverse Voter Coalition",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PP-2025.6.26_validated-voters_report.pdf",
+     "quote": "Party affiliation and vote preference among voters and nonvoters in 2024 ... Voters Non-voters ... No lean 1 8",
+     "group_reading": "1% of voters; 8% of nonvoters"
+    }
+   }
+  ],
+  "not_found": [
+   "No survey was found that reports independents' views of ranked-choice voting beside those of Democrats and Republicans.",
+   "No exit poll or survey was found showing how independents or registered unaffiliated voters voted on the 2024 open-primary and ranked-choice ballot measures.",
+   "Vote percentages for each 2024 open-primary and ranked-choice measure, other than the averages and the Idaho, Missouri and Alaska results, were not found.",
+   "No national survey from 2020 or later was found that reports issue positions separately for independents who lean to neither party; the latest such figures are from 2018.",
+   "AP VoteCast 2024 figures for independents could not be opened.",
+   "American National Election Studies tables on leaners could not be opened.",
+   "Colorado's 2026 voter registration counts by affiliation could not be read; the latest figure found is from November 2025.",
+   "Gallup's 2026 immigration report gives no share of Democrats or Republicans who want immigration kept at its present level.",
+   "The fieldwork dates of the RealClear Opinion Research survey on open primaries were not published on the page that reports it.",
+   "No comparison of turnout between registered independents and partisans in closed-primary states was found."
+  ]
+ },
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "confirmed",
+    "note": "Gallup page says: 'A record-high 45% of U.S. adults identified as political independents in 2025' and 'equal shares of U.S. adults, 27% each, identified as either Democrats or Republicans', from telephone interviews by ReconMR with 13,454 adults. The 45% splits into 20% Democratic leaners, 15% Republican leaners and 10% non-leaners, which matches the 'what' line."
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "confirmed",
+    "note": "Quote is on the page verbatim. Source is Gallup's annual Governance survey, September 2-16, 2025, 1,000 adults by telephone. The page does not say '(including leaners)' in so many words; Gallup's party ID counts leaners inside its independent category (the 2025 party ID article puts 20% Democratic leaners and 15% Republican leaners inside the 45% of independents), so the parenthetical is consistent but not stated on this page."
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "confirmed",
+    "note": "Pew report p.80: 'Nearly half of all independents (47%) say they wish for more parties.' The chart shows All Ind/Other 47% extremely/very well, Democrat identifiers 35%, Republican identifiers 25%. Survey of U.S. adults July 10-16, 2023. Full item wording ends 'to choose from in this country'."
+   },
+   {
+    "id": "n0.a0",
+    "verdict": "confirmed",
+    "note": "Gallup page: 'Strong likelihood of voting for third-party candidates rises to 29% among political independents, compared with 9% of Democrats and 7% of Republicans.' 'Strong likelihood' is the very-likely answer (15% of all adults said very likely). These figures come from the Gallup Panel web survey of September 2-15, 2025, not the Governance survey."
+   },
+   {
+    "id": "n0.a1",
+    "verdict": "confirmed",
+    "note": "Roper Center page, CBS News exit poll (dated December 13, 2024): row 'Independent 34 49 46', i.e. 34% of voters, 49% Harris, 46% Trump. The remaining 5% covers other candidates and no answer, which fits 'about one in twenty'."
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "confirmed",
+    "note": "Pew report p.78: the quote is there verbatim. Chart 'Neither party' column: All Ind/Other 41, Strong Rep 9, Not strong Rep 26, Strong Dem 7, Not strong Dem 21 (Lean Rep and Lean Dem 38 each). Survey July 10-16, 2023."
+   },
+   {
+    "id": "n1.e1",
+    "verdict": "confirmed",
+    "note": "Pew report p.43: the quote is there verbatim. Chart 'Unfavorable both parties': All Ind/Other 46, Republican 15, Democrat 13. Source note: 'Average from Pew Research Center surveys conducted in 2023 (through June).'"
+   },
+   {
+    "id": "n1.a0",
+    "verdict": "confirmed",
+    "note": "Pew report p.77: 'More than eight-in-ten Democrats (85%) say they feel well-represented, compared with 58% of Democratic-leaning independents.' The same page gives 55% for Republican leaners, so 'most' holds for both kinds of leaner."
+   },
+   {
+    "id": "n1.a1",
+    "verdict": "confirmed",
+    "note": "Pew report p.78 quote is verbatim, and the chart's footnote defines All Ind/Other as those who do not identify as Republican or Democratic, including leaners, so the 41% does pool independents with people who identify with other parties."
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "confirmed",
+    "note": "Pew report p.51: the quote is verbatim. Chart NET a lot/some: Strong Rep 60, Not strong Rep 53, Lean Rep 40; Strong Dem 73, Not strong Dem 62, Lean Dem 59. Survey July 10-16, 2023."
+   },
+   {
+    "id": "n2.e1",
+    "verdict": "confirmed",
+    "note": "Pew report p.84: the quote is verbatim. The chart groups are 'Rep Party, not Dem Party' (56), 'Dem Party, not Rep Party' (72) and 'Neither party' (35); 'Both parties' reads 67. July 10-16, 2023."
+   },
+   {
+    "id": "n2.a0",
+    "verdict": "confirmed",
+    "note": "Pew report p.51: 'Among Democrats, 73% of strong Democrats say this, compared with 62% of not strong Democrats and 59% of Democratic leaners.' The Republican leaners' 40% is 13 to 20 points below Republican identifiers, so the gap is mostly on the Republican side."
+   },
+   {
+    "id": "n2.a1",
+    "verdict": "confirmed",
+    "note": "Pew report p.78 shows the 'neither party' group (25% of adults) includes 9% of strong and 26% of not-strong Republicans and 7% of strong and 21% of not-strong Democrats, and only 41% of All Ind/Other, so most independents are outside the group. The quote is verbatim."
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "confirmed",
+    "note": "Independent Center page (dated June 23, 2026) says the RealClear Opinion Research poll of 1,500 registered voters was sponsored by Unite America and states '70% of independents support open primaries', with 79% of Democrats and 65% of Republicans. The item asked about requiring states to hold open primaries (71% overall). The page gives no fieldwork date, and party groups are groups of registered voters, not necessarily people registered with a party."
+   },
+   {
+    "id": "n3.e1",
+    "verdict": "confirmed",
+    "note": "Unite America research brief (November 14, 2024): 'Overall, 86.5% supported allowing independents to vote in the Democratic and Republican primaries, while only 8% opposed.' Change Research fieldwork January 10-20, 2024, registered independents in 20 closed-primary states. The brief says 'Unite America conducted a poll'. The sample of 2,224 is given on the companion February 13, 2024 Unite America Institute report, which rounds the figure to 87%."
+   },
+   {
+    "id": "n3.e2",
+    "verdict": "confirmed",
+    "note": "Unite America page (February 13, 2024): 'More than 23.5 million registered independent voters are disenfranchised by closed presidential primaries in 22 states', in a report 'released today by the Unite America Institute'."
+   },
+   {
+    "id": "n3.a0",
+    "verdict": "confirmed",
+    "note": "Ballotpedia (December 10, 2024): 'The average \"no\" vote in states that voted against adopting RCV was 58.5%, with Idaho having the highest at 70.0%.' Adoption measures failed in Arizona, Colorado (top-four), Idaho (top-four), Nevada (top-five) and Oregon; Alaska kept its system and Missouri banned RCV."
+   },
+   {
+    "id": "n3.a1",
+    "verdict": "confirmed",
+    "note": "Colorado Secretary of State release of July 24, 2026 certifying the 2026 primary: Democratic 486,531 ballots, 48.28% active voter turnout; Republican 371,181, 40.81%; Unaffiliated 582,786, 40.35% of accepted ballots, 28.13% active voter turnout. The quote matches."
+   },
+   {
+    "id": "n3.a2",
+    "verdict": "confirmed",
+    "note": "The Unite America report page has the quote verbatim ('Change Research surveyed 2,224 registered independent voters across 20 closed primary states, from January 10-20, 2024'), so the sample held no partisans. The research brief says Unite America ran the poll, and the report notes the LetUsVote campaign is launched 'in partnership with Unite America'."
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "confirmed",
+    "note": "Gallup page: West Health-Gallup Health and Healthcare survey, November 4-19, 2026. Democrats a record 94%; 'About two-thirds of independents (68%) and one in five Republicans (19%) agree.' The item reads 'make sure all Americans have healthcare coverage'. The page does not state '(including leaners)'; Gallup's independent category does take in leaners, but this page does not say so."
+   },
+   {
+    "id": "n4.e1",
+    "verdict": "confirmed",
+    "note": "Same Gallup page: Democrats' preference for a government-run system at a record 80%, 'Independents' support has also reached a new high of 55%', Republicans 12%."
+   },
+   {
+    "id": "n4.a0",
+    "verdict": "confirmed",
+    "note": "The Gallup page reports party figures only (94% Democrats, 68% independents, 19% Republicans; 64% of all adults) and no pooled partisan figure. The two party readings are 75 points apart."
+   },
+   {
+    "id": "n4.a1",
+    "verdict": "confirmed",
+    "note": "Gallup page (October 1-19, 2026, registered voters): 'Among independent voters, the economy (51%), healthcare (48%) and Iran (46%) rank highest.' Health care was extremely important to 68% of Democratic and 34% of Republican voters, an average of 51%, so 48% is no higher."
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "confirmed",
+    "note": "Gallup page (October 1-19, 2026): the quote is verbatim; Democrats 89%, Republicans 16% for stricter laws on firearm sales; 56% of all adults. The page does not state '(including leaners)'."
+   },
+   {
+    "id": "n5.a0",
+    "verdict": "confirmed",
+    "note": "Same quote is on the Gallup page: independents fell from 63% to 54% in one year."
+   },
+   {
+    "id": "n5.a1",
+    "verdict": "confirmed",
+    "note": "Gallup page: 'Currently, 16% of Republicans favor stricter laws', against 89% of Democrats, a 73-point gap. Independents at 54% are far from both."
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "confirmed",
+    "note": "Gallup article (fieldwork June 1-15, 2026, published July 9, 2026) gives independents 73%, down seven points, Democrats 91% and Republicans 50%. Gallup's own crosstabs (QN19) show the same 50/73/91. The page does not spell out that independents include leaners, but that is Gallup's standard party grouping.",
+    "quote": "Independents’ positive view of immigration also slipped this year and is down seven points to 73%",
+    "url": "https://news.gallup.com/poll/712289/americans-support-immigration-down-strong.aspx"
+   },
+   {
+    "id": "n6.a0",
+    "verdict": "confirmed",
+    "note": "The article says independents' positive view fell seven points to 73%. The topline also shows the national figure falling from 79% in 2025 to 73% in 2026.",
+    "quote": "Independents’ positive view of immigration also slipped this year and is down seven points to 73%",
+    "url": "https://news.gallup.com/poll/712289/americans-support-immigration-down-strong.aspx"
+   },
+   {
+    "id": "n6.a1",
+    "verdict": "confirmed",
+    "note": "The sentence is on the page. It goes on: \"and is generally in line with the national average.\" The five proposals cover deportation, border patrol hiring, sanctuary cities and two pathways to citizenship.",
+    "quote": "Independents' support for each proposal falls between the two major party groups on each measure.",
+    "url": "https://news.gallup.com/poll/712289/americans-support-immigration-down-strong.aspx"
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "confirmed",
+    "note": "In the Pew report (survey of June 5-11, 2023), the chart on page 101 gives interesting and informative at Lean Rep 44, Lean Dem 42, Republican 33 and Democrat 31. The quote is on page 102.",
+    "quote": "By contrast, around four-in-ten leaners say these types of conversations are interesting, and more than half say they are stressful.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf"
+   },
+   {
+    "id": "n7.a0",
+    "verdict": "confirmed",
+    "note": "On page 101, 54% of Republican leaners and 57% of Democratic leaners say these conversations are stressful and frustrating. The chart has no row for independents who lean to neither party.",
+    "quote": "By contrast, around four-in-ten leaners say these types of conversations are interesting, and more than half say they are stressful.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf"
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "confirmed",
+    "note": "Page 11 of the Pew report (survey of Sept. 18-24, 2018) shows unfairly favors powerful interests at No lean 70, Democrat 85, Republican 29, Lean Dem 81 and Lean Rep 46. All independents read 66. The quote is word for word.",
+    "quote": "Large majorities of both Democrats (85%) and Democratic leaners (81%) say the U.S. economic system unfairly favors powerful interests. Most independents who do not lean toward a party share this view (70%).",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/4/2019/03/Independents-Report.pdf"
+   },
+   {
+    "id": "n8.e1",
+    "verdict": "confirmed",
+    "note": "Gallup's fieldwork ran Dec. 1-14, 2025, and the article was published Aug. 6, 2026. Respondents answered open-ended questions in their own words about what they liked and disliked. The sample was split three ways, so each person was asked about only one system. Figures: Democrats 29%, independents 26%, Republicans 13%, all adults 23%.",
+    "quote": "Democrats (29%) and independents (26%) are much more likely than Republicans (13%) to say capitalism unfairly benefits the wealthy or contributes to economic inequality.",
+    "url": "https://news.gallup.com/poll/713144/americans-view-capitalism-socialism-free-enterprise.aspx"
+   },
+   {
+    "id": "n8.a0",
+    "verdict": "confirmed",
+    "note": "Page 11 says GOP leaners are divided, 49% generally fair against 46% unfairly favors powerful interests. The survey is from September 2018.",
+    "quote": "GOP leaners are divided: 49% say the system is generally fair, while nearly as many (46%) say it unfairly favors powerful interests.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/4/2019/03/Independents-Report.pdf"
+   },
+   {
+    "id": "n8.a1",
+    "verdict": "confirmed",
+    "note": "Independents read 26% against 29% for Democrats, 3 points apart. The midpoint of the two parties (29% and 13%) is 21%, so independents sit 5 points above it. That counts as a few points.",
+    "quote": "Democrats (29%) and independents (26%) are much more likely than Republicans (13%) to say capitalism unfairly benefits the wealthy or contributes to economic inequality.",
+    "url": "https://news.gallup.com/poll/713144/americans-view-capitalism-socialism-free-enterprise.aspx"
+   },
+   {
+    "id": "n9.e0",
+    "verdict": "confirmed",
+    "note": "Gallup Panel web survey of Sept. 2-15, 2025, published Oct. 20, 2025. Very likely to vote third party: 15% of adults overall, 29% of independents, 9% of Democrats and 7% of Republicans. The page does not define independents, which is Gallup's standard grouping including leaners.",
+    "quote": "Strong likelihood of voting for third-party candidates rises to 29% among political independents.",
+    "url": "https://news.gallup.com/poll/696521/americans-need-third-party-offer-soft-support.aspx"
+   },
+   {
+    "id": "n9.e1",
+    "verdict": "confirmed",
+    "note": "The sentence is on the page and goes on: \"but almost half of them still do.\" The article gives no party percentages for these concerns. Overall, 57% are extremely or very concerned about wasting their vote and 59% about helping their least favorite candidate win.",
+    "quote": "Independents are less likely to have concerns about adverse consequences of voting for a third-party candidate.",
+    "url": "https://news.gallup.com/poll/696521/americans-need-third-party-offer-soft-support.aspx"
+   },
+   {
+    "id": "n9.a0",
+    "verdict": "confirmed",
+    "note": "Pew report page 83 (survey of July 10-16, 2023): 62% of the All Ind/Other group say it is unlikely. That group includes leaners and people who identify with other parties. The same passage gives 66% of Republican-leaning and 64% of Democratic-leaning independents.",
+    "quote": "Two-thirds in both partisan coalitions say this is unlikely, as do 62% of independents and those who identify with other parties",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf"
+   },
+   {
+    "id": "n9.a1",
+    "verdict": "confirmed",
+    "note": "Roper Center's 2024 How Groups Voted page, citing the CBS News exit polls, shows Independent at 34% of the electorate, 49% Harris, 46% Trump.",
+    "quote": "Independent 34 49 46",
+    "url": "https://ropercenter.cornell.edu/how-groups-voted-2024"
+   },
+   {
+    "id": "n10.e0",
+    "verdict": "confirmed",
+    "note": "The article says this word for word. Adversarial caution: the comparison readings are for different answer options. Gallup's own crosstabs (QN18, in the topline and tabs PDF released with the article) show 36% of Republicans and 31% of Democrats also wanting the present level, against 36% of independents in the tables (37% in the article text).",
+    "quote": "A plurality of independents prefer that immigration be kept at its present level (37%).",
+    "url": "https://news.gallup.com/poll/712289/americans-support-immigration-down-strong.aspx"
+   },
+   {
+    "id": "n10.e1",
+    "verdict": "confirmed",
+    "note": "The full sentence reads: \"Similarly, when independents' 'strongly favor' and 'favor' percentages are combined, majorities support pathways to citizenship for undocumented immigrants in general (79%)\". The crosstabs (QN20C) agree: independents 43% strongly favor plus 36% favor. Gallup's between-the-parties sentence covers all five proposals, the enforcement ones included.",
+    "quote": "majorities support pathways to citizenship for undocumented immigrants in general (79%)",
+    "url": "https://news.gallup.com/poll/712289/americans-support-immigration-down-strong.aspx"
+   },
+   {
+    "id": "n10.a0",
+    "verdict": "corrected",
+    "note": "The first half holds: only a plurality of independents want the present level. The claim that Gallup gives no present-level figure for Democrats or Republicans is wrong. The article text gives none, but Gallup's topline and tabs PDF, released with the article, has a party breakdown (QN18): present level Republican 36%, Independent 36%, Democrat 31%.",
+    "finding": "In Gallup's June 2026 poll only a plurality of independents wanted immigration kept at its present level (36% in Gallup's tables, 37% in its article), and Gallup's tables show the same 36% of Republicans and 31% of Democrats wanting it kept there.",
+    "group_reading": "36% of independents (37% in the article text)",
+    "comparison_reading": "36% of Republicans; 31% of Democrats",
+    "quote": "QN18: View of Immigration Levels BY Total + Gender + Race I + Age + Education + Party I.D. + Household Income",
+    "url": "https://news.gallup.com/file/poll/712295/2026_07_09%20Immigration%20Topline%20and%20Tabs.pdf",
+    "kind": "survey"
+   },
+   {
+    "id": "s0",
+    "verdict": "confirmed",
+    "note": "Gallup's annual Governance survey, Sept. 2-16, 2025, reads 'This year, 74% of independents, 58% of Democrats and 43% of Republicans hold that view' (that a third major party is needed). Figures, groups, year and quote match."
+   },
+   {
+    "id": "s1",
+    "verdict": "confirmed",
+    "note": "Pew report of Sept. 19, 2023, p. 45 (survey June 5-11, 2023): independents and others 39% say neither party has good ideas (Republican-leaning 35%, Democratic-leaning 36%); 'just 15% of Republican and 12% of Democratic identifiers say neither party has good ideas.' Quote appears as given."
+   },
+   {
+    "id": "s2",
+    "verdict": "confirmed",
+    "note": "Pew report p. 43, chart source 'Average from Pew Research Center surveys conducted in 2023 (through June)': All Ind/Other 46% unfavorable to both parties, Republican identifiers 15%, Democratic identifiers 13%. Quote appears verbatim."
+   },
+   {
+    "id": "s3",
+    "verdict": "corrected",
+    "note": "The figures are right (Pew survey Sept. 18-24, 2018, report p. 11: No lean 70% say the system unfairly favors powerful interests, Republicans 29%, Democrats 85%, Democratic leaners 81%). But the finding names only the Republican comparison, while its own comparison group is Republicans and Democrats and Democrats held the view more often (85%) than non-leaners. The corrected finding carries both comparisons.",
+    "finding": "In Pew's September 2018 survey, 70% of independents who lean to neither party said the U.S. economic system unfairly favors powerful interests, more than the 29% of Republicans who said so but fewer than the 85% of Democrats.",
+    "group_reading": "70% of independents who lean to neither party",
+    "comparison_reading": "29% of Republicans; 85% of Democrats",
+    "quote": "Large majorities of both Democrats (85%) and Democratic leaners (81%) say the U.S. economic system unfairly favors powerful interests. Most independents who do not lean toward a party share this view (70%).",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/4/2019/03/Independents-Report.pdf"
+   },
+   {
+    "id": "s4",
+    "verdict": "confirmed",
+    "note": "Pew report p. 90, survey July 10-16, 2023: All Ind/Other 66% favor changing so the candidate with the most votes wins (31% keep Electoral College); Dem/Lean Dem 82%; Rep/Lean Rep 47%. Quote appears verbatim. Note that the comparison groups include leaners, who are also inside the independents group."
+   },
+   {
+    "id": "a0",
+    "verdict": "confirmed",
+    "note": "Gallup Governance survey, Sept. 2-16, 2025: 'Independents are less likely to have concerns about adverse consequences of voting for a third-party candidate' (almost half still do; the concerns measured are wasting a vote and helping elect the least preferred candidate). Strong likelihood ('very likely') of voting third party 'rises to 29% among political independents, compared with 9% of Democrats and 7% of Republicans.' The article gives no party figures for the two worries themselves."
+   },
+   {
+    "id": "a1",
+    "verdict": "confirmed",
+    "note": "Same Pew chart as s2 (p. 43, 2023 surveys through June): All Ind/Other 46%, Republican identifiers 15%, Democratic identifiers 13% view both parties unfavorably. Quote appears verbatim."
+   },
+   {
+    "id": "a2",
+    "verdict": "confirmed",
+    "note": "Pew report p. 101, survey June 5-11, 2023: talking politics with people they disagree with is 'interesting and informative' for Lean Rep 44%, Lean Dem 42%, Republican 33%, Democrat 31%. Quote appears on p. 102."
+   },
+   {
+    "id": "a3",
+    "verdict": "confirmed",
+    "note": "Pew report p. 45, survey June 5-11, 2023: own party has a lot or some good ideas for Lean Rep 61%, Lean Dem 61%, Republicans 84%, Democrats 85%. Quote appears verbatim."
+   },
+   {
+    "id": "c0",
+    "verdict": "confirmed",
+    "note": "Gallup article: 'These findings are from the annual West Health-Gallup Health and Healthcare survey, conducted Nov. 4-19, 2026.' Democrats a record 80%, independents 'a new high of 55%', Republicans 12% prefer a government-run system over one based mostly on private insurance. The article does not say whether independents include leaners. Under Gallup's practice (described in its party ID article), independents are everyone who first identifies as independent, leaners included, so the parenthetical is consistent but not stated on this page."
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "note": "Pew report p. 76, survey July 10-16, 2023: a great deal of difference for Strong Rep 73%, Not strong Rep 49%, Lean Rep 43%, Lean Dem 42%, Not strong Dem 51%, Strong Dem 72%. Quote appears verbatim."
+   },
+   {
+    "id": "c2",
+    "verdict": "confirmed",
+    "note": "Pew 'Political Independents' report (March 2019), pp. 8-9, surveys Sept. 18-24, 2018 and Jan. 9-14, 2019: increased tariffs bad for the U.S. for Independents (leaners included; Lean Rep and Lean Dem are shown as subgroups) 53% (36% good), Democrats 81%, Republicans 16%. Quote appears verbatim on p. 9."
+   },
+   {
+    "id": "c3",
+    "verdict": "confirmed",
+    "note": "Pew report p. 84, survey July 10-16, 2023: usually at least one candidate who shares most of their views for Neither party 26%, Rep Party only 70%, Dem Party only 65%, Both parties 59%. P. 78: 41% of All Ind/Other say neither party represents them well. Quote appears verbatim. The group reading is a stand-in, as stated."
+   },
+   {
+    "id": "r0",
+    "verdict": "confirmed",
+    "note": "Roper Center 'How Groups Voted 2024', citing CBS News exit polls (Dec. 13, 2024): Independent 34 / 49 Harris / 46 Trump; Democrat 31 / 95 / 4; Republican 35 / 5 / 94. The page does not define independents. The exit poll asks self-identified party with no leaner follow-up, so '(including leaners)' in the record wording is not something the source states."
+   },
+   {
+    "id": "r1",
+    "verdict": "confirmed",
+    "note": "Roper Center 'How Groups Voted 2020', citing the CBS News National Exit Poll (Dec. 14, 2020): Independent 26 / 54 Biden / 41 Trump; Democrat 37 / 94 / 5; Republican 36 / 6 / 94. The page does not define independents, and the leaner note under r0 applies here too."
+   },
+   {
+    "id": "r2",
+    "verdict": "confirmed",
+    "note": "Roper Center 'How Groups Voted 2016', citing CNN 'Exit Polls 2016' (Edison Research for the National Election Pool, 24,537 respondents): Independent 31 / 42 Clinton / 46 Trump; Democrat 37 / 89 / 8; Republican 33 / 8 / 88. The page does not define independents."
+   },
+   {
+    "id": "r3",
+    "verdict": "confirmed",
+    "note": "Pew validated voters report (June 26, 2025), p. 18 table 'Party affiliation and vote preference among voters and nonvoters in 2024' (survey Nov. 12-17, 2024): No lean 1% of voters, 8% of nonvoters; Rep/Lean Rep 51 and 45; Dem/Lean Dem 48 and 48."
+   },
+   {
+    "id": "r4",
+    "verdict": "confirmed",
+    "note": "Colorado Secretary of State release of July 24, 2026, 'Certifies Statewide 2026 Primary Election': Unaffiliated 582,786 ballots, 40.35% of accepted ballots, 28.13% active voter turnout; Democratic 48.28% turnout; Republican 40.81% turnout. 582,786 of 1,444,304 total ballots is 40.35%."
+   },
+   {
+    "id": "r5",
+    "verdict": "confirmed",
+    "note": "Colorado SOS ballot-return report dated Nov. 7, 2025 (counts as of 11:59 PM Nov. 6, 2025, so a return report, not a certified final count): UAF 742,435 (42.9%), DEM 521,746 (30.15%), REP 444,247 (25.67%) of 1,730,685 returned; active voters 4,135,705, of whom UAF 49.97%, DEM 24.98%, REP 22.63%."
+   },
+   {
+    "id": "sp0",
+    "verdict": "confirmed",
+    "note": "Gallup: 'A record-high 45% of U.S. adults identified as political independents in 2025', breaking down into '20% Democratic leaners, 15% Republican leaners and 10% non-leaners.'"
+   },
+   {
+    "id": "sp1",
+    "verdict": "confirmed",
+    "note": "Pew report p. 90, survey July 10-16, 2023: Lean Dem 81% and Lean Rep 50% favor changing the current system so the candidate who receives the most votes wins. Quote appears verbatim."
+   },
+   {
+    "id": "sp2",
+    "verdict": "confirmed",
+    "note": "Pew report p. 80, survey July 10-16, 2023: 'I often wish there were more political parties to choose from' describes their views extremely or very well for Lean Dem 56% and Lean Rep 43%. Quote appears verbatim. The finding's 'said they often wish' compresses the 'extremely or very well' measure but keeps its meaning."
+   },
+   {
+    "id": "sp3",
+    "verdict": "confirmed",
+    "note": "Gallup: 'In 2025, majorities of Gen Z adults and millennials identified as political independents... One-third or less of baby boomers and Silent Generation adults were politically independent.' The boomer and Silent figure is for 2025, not for those generations at a younger age. The 56% Gen Z quote appears as given."
+   },
+   {
+    "id": "sp4",
+    "verdict": "confirmed",
+    "note": "Same Pew validated voters table as r3 (p. 18, survey Nov. 12-17, 2024): No lean 1% of validated voters, 8% of nonvoters."
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "shown",
+    "objection": "Political independents who say a third major party is needed rarely commit to one: in Gallup's September 2025 panel only 29% of independents said they were very likely to vote for a third-party or independent candidate.",
+    "objection_url": "https://news.gallup.com/poll/696521/americans-need-third-party-offer-soft-support.aspx"
+   },
+   {
+    "need": 1,
+    "tie": "shown",
+    "objection": "Most political independents still feel represented by a major party: in Pew's July 2023 survey 54% of independents and others named at least one party as representing people like them well, and 58% of Democratic-leaning and 55% of Republican-leaning independents said the party they lean to does.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf"
+   },
+   {
+    "need": 2,
+    "tie": "shown",
+    "objection": "Among political independents who lean Democratic the gap almost disappears: in Pew's July 2023 survey 59% said voting by people like them can affect the country's direction at least some, against 62% of Democrats who do not identify strongly, so the shortfall sits mostly with Republican-leaning independents.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf"
+   },
+   {
+    "need": 3,
+    "tie": "shown",
+    "objection": "The only reading that sets political independents beside Democrats and Republicans on open primaries is an undated RealClear Opinion Research poll sponsored by Unite America, which campaigns for open primaries, and when voters were asked in 2024 they rejected every measure to adopt ranked-choice voting, several paired with top-four or top-five primaries, by an average no vote of 58.5%.",
+    "objection_url": "https://news.ballotpedia.org/2024/12/10/five-states-reject-ranked-choice-voting-measures-alaska-retains-system-after-recount/"
+   },
+   {
+    "need": 4,
+    "tie": "weak",
+    "objection": "Political independents back federal responsibility for health coverage far less than Democrats do (68% against 94% in November 2026), so the tie holds only against a pooled partisan figure Gallup never reports, and independent voters were no more likely than the parties' average to call health care extremely important to their 2026 vote (48% against 68% of Democrats and 34% of Republicans).",
+    "objection_url": "https://news.gallup.com/poll/716333/issues-voters-say-matter-midterm.aspx"
+   },
+   {
+    "need": 5,
+    "tie": "weak",
+    "objection": "Political independents' 54% for stricter gun sale laws in October 2026 matches only the midpoint of Democrats at 89% and Republicans at 16%, a 73-point split, so the reading puts independents between two parties that disagree rather than on common ground, and independents' support fell nine points from 63% in a single year.",
+    "objection_url": "https://news.gallup.com/poll/716537/majorities-favor-stricter-gun-laws-assault-rifle-ban.aspx"
+   },
+   {
+    "need": 6,
+    "tie": "shown",
+    "objection": "Political independents' 73% matches the common ground only as an average of Democrats at 91% and Republicans at 50%, two parties 41 points apart, so only half of Republicans share the view the need rests on.",
+    "objection_url": "https://news.gallup.com/file/poll/712295/2026_07_09%20Immigration%20Topline%20and%20Tabs.pdf"
+   },
+   {
+    "need": 7,
+    "tie": "shown",
+    "objection": "Most independents who lean to a party still call talking politics with people they disagree with stressful and frustrating (54% of Republican leaners and 57% of Democratic leaners in Pew's June 2023 survey), so finding it informative is a minority view within the group.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf"
+   },
+   {
+    "need": 8,
+    "tie": "weak",
+    "objection": "Independents who lean to neither party said so less often than Democrats in Pew's 2018 survey (70% against 85%), so their edge over the two parties pooled comes from Republicans' 29%, rests on an eight-year-old reading of a group the same report flags as a small sample on other questions, and shrinks to 26% against Democrats' 29% in Gallup's 2025 open-ended question.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/4/2019/03/Independents-Report.pdf"
+   },
+   {
+    "need": 9,
+    "tie": "shown",
+    "objection": "Political independents split 49% for Harris and 46% for Trump in the 2024 CBS News exit poll, leaving about 5% for anyone else, so saying they are very likely to vote third party has not turned into votes for such candidates.",
+    "objection_url": "https://ropercenter.cornell.edu/how-groups-voted-2024"
+   },
+   {
+    "need": 10,
+    "tie": "not_shown",
+    "objection": "Political independents wanted immigration kept at its present level no more often than Republicans in Gallup's June 2026 poll: Gallup's own tables show 36% of each (37% for independents in the article), with Democrats at 31%, so the preference does not set the group apart from Republicans.",
+    "objection_url": "https://news.gallup.com/file/poll/712295/2026_07_09%20Immigration%20Topline%20and%20Tabs.pdf"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "confirmed",
+     "note": "Gallup page says: 'A record-high 45% of U.S. adults identified as political independents in 2025' and 'equal shares of U.S. adults, 27% each, identified as either Democrats or Republicans', from telephone interviews by ReconMR with 13,454 adults. The 45% splits into 20% Democratic leaners, 15% Republican leaners and 10% non-leaners, which matches the 'what' line."
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "confirmed",
+     "note": "Quote is on the page verbatim. Source is Gallup's annual Governance survey, September 2-16, 2025, 1,000 adults by telephone. The page does not say '(including leaners)' in so many words; Gallup's party ID counts leaners inside its independent category (the 2025 party ID article puts 20% Democratic leaners and 15% Republican leaners inside the 45% of independents), so the parenthetical is consistent but not stated on this page."
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "confirmed",
+     "note": "Pew report p.80: 'Nearly half of all independents (47%) say they wish for more parties.' The chart shows All Ind/Other 47% extremely/very well, Democrat identifiers 35%, Republican identifiers 25%. Survey of U.S. adults July 10-16, 2023. Full item wording ends 'to choose from in this country'."
+    },
+    {
+     "id": "n0.a0",
+     "verdict": "confirmed",
+     "note": "Gallup page: 'Strong likelihood of voting for third-party candidates rises to 29% among political independents, compared with 9% of Democrats and 7% of Republicans.' 'Strong likelihood' is the very-likely answer (15% of all adults said very likely). These figures come from the Gallup Panel web survey of September 2-15, 2025, not the Governance survey."
+    },
+    {
+     "id": "n0.a1",
+     "verdict": "confirmed",
+     "note": "Roper Center page, CBS News exit poll (dated December 13, 2024): row 'Independent 34 49 46', i.e. 34% of voters, 49% Harris, 46% Trump. The remaining 5% covers other candidates and no answer, which fits 'about one in twenty'."
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "confirmed",
+     "note": "Pew report p.78: the quote is there verbatim. Chart 'Neither party' column: All Ind/Other 41, Strong Rep 9, Not strong Rep 26, Strong Dem 7, Not strong Dem 21 (Lean Rep and Lean Dem 38 each). Survey July 10-16, 2023."
+    },
+    {
+     "id": "n1.e1",
+     "verdict": "confirmed",
+     "note": "Pew report p.43: the quote is there verbatim. Chart 'Unfavorable both parties': All Ind/Other 46, Republican 15, Democrat 13. Source note: 'Average from Pew Research Center surveys conducted in 2023 (through June).'"
+    },
+    {
+     "id": "n1.a0",
+     "verdict": "confirmed",
+     "note": "Pew report p.77: 'More than eight-in-ten Democrats (85%) say they feel well-represented, compared with 58% of Democratic-leaning independents.' The same page gives 55% for Republican leaners, so 'most' holds for both kinds of leaner."
+    },
+    {
+     "id": "n1.a1",
+     "verdict": "confirmed",
+     "note": "Pew report p.78 quote is verbatim, and the chart's footnote defines All Ind/Other as those who do not identify as Republican or Democratic, including leaners, so the 41% does pool independents with people who identify with other parties."
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "confirmed",
+     "note": "Pew report p.51: the quote is verbatim. Chart NET a lot/some: Strong Rep 60, Not strong Rep 53, Lean Rep 40; Strong Dem 73, Not strong Dem 62, Lean Dem 59. Survey July 10-16, 2023."
+    },
+    {
+     "id": "n2.e1",
+     "verdict": "confirmed",
+     "note": "Pew report p.84: the quote is verbatim. The chart groups are 'Rep Party, not Dem Party' (56), 'Dem Party, not Rep Party' (72) and 'Neither party' (35); 'Both parties' reads 67. July 10-16, 2023."
+    },
+    {
+     "id": "n2.a0",
+     "verdict": "confirmed",
+     "note": "Pew report p.51: 'Among Democrats, 73% of strong Democrats say this, compared with 62% of not strong Democrats and 59% of Democratic leaners.' The Republican leaners' 40% is 13 to 20 points below Republican identifiers, so the gap is mostly on the Republican side."
+    },
+    {
+     "id": "n2.a1",
+     "verdict": "confirmed",
+     "note": "Pew report p.78 shows the 'neither party' group (25% of adults) includes 9% of strong and 26% of not-strong Republicans and 7% of strong and 21% of not-strong Democrats, and only 41% of All Ind/Other, so most independents are outside the group. The quote is verbatim."
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "confirmed",
+     "note": "Independent Center page (dated June 23, 2026) says the RealClear Opinion Research poll of 1,500 registered voters was sponsored by Unite America and states '70% of independents support open primaries', with 79% of Democrats and 65% of Republicans. The item asked about requiring states to hold open primaries (71% overall). The page gives no fieldwork date, and party groups are groups of registered voters, not necessarily people registered with a party."
+    },
+    {
+     "id": "n3.e1",
+     "verdict": "confirmed",
+     "note": "Unite America research brief (November 14, 2024): 'Overall, 86.5% supported allowing independents to vote in the Democratic and Republican primaries, while only 8% opposed.' Change Research fieldwork January 10-20, 2024, registered independents in 20 closed-primary states. The brief says 'Unite America conducted a poll'. The sample of 2,224 is given on the companion February 13, 2024 Unite America Institute report, which rounds the figure to 87%."
+    },
+    {
+     "id": "n3.e2",
+     "verdict": "confirmed",
+     "note": "Unite America page (February 13, 2024): 'More than 23.5 million registered independent voters are disenfranchised by closed presidential primaries in 22 states', in a report 'released today by the Unite America Institute'."
+    },
+    {
+     "id": "n3.a0",
+     "verdict": "confirmed",
+     "note": "Ballotpedia (December 10, 2024): 'The average \"no\" vote in states that voted against adopting RCV was 58.5%, with Idaho having the highest at 70.0%.' Adoption measures failed in Arizona, Colorado (top-four), Idaho (top-four), Nevada (top-five) and Oregon; Alaska kept its system and Missouri banned RCV."
+    },
+    {
+     "id": "n3.a1",
+     "verdict": "confirmed",
+     "note": "Colorado Secretary of State release of July 24, 2026 certifying the 2026 primary: Democratic 486,531 ballots, 48.28% active voter turnout; Republican 371,181, 40.81%; Unaffiliated 582,786, 40.35% of accepted ballots, 28.13% active voter turnout. The quote matches."
+    },
+    {
+     "id": "n3.a2",
+     "verdict": "confirmed",
+     "note": "The Unite America report page has the quote verbatim ('Change Research surveyed 2,224 registered independent voters across 20 closed primary states, from January 10-20, 2024'), so the sample held no partisans. The research brief says Unite America ran the poll, and the report notes the LetUsVote campaign is launched 'in partnership with Unite America'."
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "confirmed",
+     "note": "Gallup page: West Health-Gallup Health and Healthcare survey, November 4-19, 2026. Democrats a record 94%; 'About two-thirds of independents (68%) and one in five Republicans (19%) agree.' The item reads 'make sure all Americans have healthcare coverage'. The page does not state '(including leaners)'; Gallup's independent category does take in leaners, but this page does not say so."
+    },
+    {
+     "id": "n4.e1",
+     "verdict": "confirmed",
+     "note": "Same Gallup page: Democrats' preference for a government-run system at a record 80%, 'Independents' support has also reached a new high of 55%', Republicans 12%."
+    },
+    {
+     "id": "n4.a0",
+     "verdict": "confirmed",
+     "note": "The Gallup page reports party figures only (94% Democrats, 68% independents, 19% Republicans; 64% of all adults) and no pooled partisan figure. The two party readings are 75 points apart."
+    },
+    {
+     "id": "n4.a1",
+     "verdict": "confirmed",
+     "note": "Gallup page (October 1-19, 2026, registered voters): 'Among independent voters, the economy (51%), healthcare (48%) and Iran (46%) rank highest.' Health care was extremely important to 68% of Democratic and 34% of Republican voters, an average of 51%, so 48% is no higher."
+    },
+    {
+     "id": "n5.e0",
+     "verdict": "confirmed",
+     "note": "Gallup page (October 1-19, 2026): the quote is verbatim; Democrats 89%, Republicans 16% for stricter laws on firearm sales; 56% of all adults. The page does not state '(including leaners)'."
+    },
+    {
+     "id": "n5.a0",
+     "verdict": "confirmed",
+     "note": "Same quote is on the Gallup page: independents fell from 63% to 54% in one year."
+    },
+    {
+     "id": "n5.a1",
+     "verdict": "confirmed",
+     "note": "Gallup page: 'Currently, 16% of Republicans favor stricter laws', against 89% of Democrats, a 73-point gap. Independents at 54% are far from both."
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "shown",
+     "objection": "Political independents who say a third major party is needed rarely commit to one: in Gallup's September 2025 panel only 29% of independents said they were very likely to vote for a third-party or independent candidate.",
+     "objection_url": "https://news.gallup.com/poll/696521/americans-need-third-party-offer-soft-support.aspx"
+    },
+    {
+     "need": 1,
+     "tie": "shown",
+     "objection": "Most political independents still feel represented by a major party: in Pew's July 2023 survey 54% of independents and others named at least one party as representing people like them well, and 58% of Democratic-leaning and 55% of Republican-leaning independents said the party they lean to does.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf"
+    },
+    {
+     "need": 2,
+     "tie": "shown",
+     "objection": "Among political independents who lean Democratic the gap almost disappears: in Pew's July 2023 survey 59% said voting by people like them can affect the country's direction at least some, against 62% of Democrats who do not identify strongly, so the shortfall sits mostly with Republican-leaning independents.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf"
+    },
+    {
+     "need": 3,
+     "tie": "shown",
+     "objection": "The only reading that sets political independents beside Democrats and Republicans on open primaries is an undated RealClear Opinion Research poll sponsored by Unite America, which campaigns for open primaries, and when voters were asked in 2024 they rejected every measure to adopt ranked-choice voting, several paired with top-four or top-five primaries, by an average no vote of 58.5%.",
+     "objection_url": "https://news.ballotpedia.org/2024/12/10/five-states-reject-ranked-choice-voting-measures-alaska-retains-system-after-recount/"
+    },
+    {
+     "need": 4,
+     "tie": "weak",
+     "objection": "Political independents back federal responsibility for health coverage far less than Democrats do (68% against 94% in November 2026), so the tie holds only against a pooled partisan figure Gallup never reports, and independent voters were no more likely than the parties' average to call health care extremely important to their 2026 vote (48% against 68% of Democrats and 34% of Republicans).",
+     "objection_url": "https://news.gallup.com/poll/716333/issues-voters-say-matter-midterm.aspx"
+    },
+    {
+     "need": 5,
+     "tie": "weak",
+     "objection": "Political independents' 54% for stricter gun sale laws in October 2026 matches only the midpoint of Democrats at 89% and Republicans at 16%, a 73-point split, so the reading puts independents between two parties that disagree rather than on common ground, and independents' support fell nine points from 63% in a single year.",
+     "objection_url": "https://news.gallup.com/poll/716537/majorities-favor-stricter-gun-laws-assault-rifle-ban.aspx"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n6.e0",
+     "verdict": "confirmed",
+     "note": "Gallup article (fieldwork June 1-15, 2026, published July 9, 2026) gives independents 73%, down seven points, Democrats 91% and Republicans 50%. Gallup's own crosstabs (QN19) show the same 50/73/91. The page does not spell out that independents include leaners, but that is Gallup's standard party grouping.",
+     "quote": "Independents’ positive view of immigration also slipped this year and is down seven points to 73%",
+     "url": "https://news.gallup.com/poll/712289/americans-support-immigration-down-strong.aspx"
+    },
+    {
+     "id": "n6.a0",
+     "verdict": "confirmed",
+     "note": "The article says independents' positive view fell seven points to 73%. The topline also shows the national figure falling from 79% in 2025 to 73% in 2026.",
+     "quote": "Independents’ positive view of immigration also slipped this year and is down seven points to 73%",
+     "url": "https://news.gallup.com/poll/712289/americans-support-immigration-down-strong.aspx"
+    },
+    {
+     "id": "n6.a1",
+     "verdict": "confirmed",
+     "note": "The sentence is on the page. It goes on: \"and is generally in line with the national average.\" The five proposals cover deportation, border patrol hiring, sanctuary cities and two pathways to citizenship.",
+     "quote": "Independents' support for each proposal falls between the two major party groups on each measure.",
+     "url": "https://news.gallup.com/poll/712289/americans-support-immigration-down-strong.aspx"
+    },
+    {
+     "id": "n7.e0",
+     "verdict": "confirmed",
+     "note": "In the Pew report (survey of June 5-11, 2023), the chart on page 101 gives interesting and informative at Lean Rep 44, Lean Dem 42, Republican 33 and Democrat 31. The quote is on page 102.",
+     "quote": "By contrast, around four-in-ten leaners say these types of conversations are interesting, and more than half say they are stressful.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf"
+    },
+    {
+     "id": "n7.a0",
+     "verdict": "confirmed",
+     "note": "On page 101, 54% of Republican leaners and 57% of Democratic leaners say these conversations are stressful and frustrating. The chart has no row for independents who lean to neither party.",
+     "quote": "By contrast, around four-in-ten leaners say these types of conversations are interesting, and more than half say they are stressful.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf"
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "confirmed",
+     "note": "Page 11 of the Pew report (survey of Sept. 18-24, 2018) shows unfairly favors powerful interests at No lean 70, Democrat 85, Republican 29, Lean Dem 81 and Lean Rep 46. All independents read 66. The quote is word for word.",
+     "quote": "Large majorities of both Democrats (85%) and Democratic leaners (81%) say the U.S. economic system unfairly favors powerful interests. Most independents who do not lean toward a party share this view (70%).",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/4/2019/03/Independents-Report.pdf"
+    },
+    {
+     "id": "n8.e1",
+     "verdict": "confirmed",
+     "note": "Gallup's fieldwork ran Dec. 1-14, 2025, and the article was published Aug. 6, 2026. Respondents answered open-ended questions in their own words about what they liked and disliked. The sample was split three ways, so each person was asked about only one system. Figures: Democrats 29%, independents 26%, Republicans 13%, all adults 23%.",
+     "quote": "Democrats (29%) and independents (26%) are much more likely than Republicans (13%) to say capitalism unfairly benefits the wealthy or contributes to economic inequality.",
+     "url": "https://news.gallup.com/poll/713144/americans-view-capitalism-socialism-free-enterprise.aspx"
+    },
+    {
+     "id": "n8.a0",
+     "verdict": "confirmed",
+     "note": "Page 11 says GOP leaners are divided, 49% generally fair against 46% unfairly favors powerful interests. The survey is from September 2018.",
+     "quote": "GOP leaners are divided: 49% say the system is generally fair, while nearly as many (46%) say it unfairly favors powerful interests.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/4/2019/03/Independents-Report.pdf"
+    },
+    {
+     "id": "n8.a1",
+     "verdict": "confirmed",
+     "note": "Independents read 26% against 29% for Democrats, 3 points apart. The midpoint of the two parties (29% and 13%) is 21%, so independents sit 5 points above it. That counts as a few points.",
+     "quote": "Democrats (29%) and independents (26%) are much more likely than Republicans (13%) to say capitalism unfairly benefits the wealthy or contributes to economic inequality.",
+     "url": "https://news.gallup.com/poll/713144/americans-view-capitalism-socialism-free-enterprise.aspx"
+    },
+    {
+     "id": "n9.e0",
+     "verdict": "confirmed",
+     "note": "Gallup Panel web survey of Sept. 2-15, 2025, published Oct. 20, 2025. Very likely to vote third party: 15% of adults overall, 29% of independents, 9% of Democrats and 7% of Republicans. The page does not define independents, which is Gallup's standard grouping including leaners.",
+     "quote": "Strong likelihood of voting for third-party candidates rises to 29% among political independents.",
+     "url": "https://news.gallup.com/poll/696521/americans-need-third-party-offer-soft-support.aspx"
+    },
+    {
+     "id": "n9.e1",
+     "verdict": "confirmed",
+     "note": "The sentence is on the page and goes on: \"but almost half of them still do.\" The article gives no party percentages for these concerns. Overall, 57% are extremely or very concerned about wasting their vote and 59% about helping their least favorite candidate win.",
+     "quote": "Independents are less likely to have concerns about adverse consequences of voting for a third-party candidate.",
+     "url": "https://news.gallup.com/poll/696521/americans-need-third-party-offer-soft-support.aspx"
+    },
+    {
+     "id": "n9.a0",
+     "verdict": "confirmed",
+     "note": "Pew report page 83 (survey of July 10-16, 2023): 62% of the All Ind/Other group say it is unlikely. That group includes leaners and people who identify with other parties. The same passage gives 66% of Republican-leaning and 64% of Democratic-leaning independents.",
+     "quote": "Two-thirds in both partisan coalitions say this is unlikely, as do 62% of independents and those who identify with other parties",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf"
+    },
+    {
+     "id": "n9.a1",
+     "verdict": "confirmed",
+     "note": "Roper Center's 2024 How Groups Voted page, citing the CBS News exit polls, shows Independent at 34% of the electorate, 49% Harris, 46% Trump.",
+     "quote": "Independent 34 49 46",
+     "url": "https://ropercenter.cornell.edu/how-groups-voted-2024"
+    },
+    {
+     "id": "n10.e0",
+     "verdict": "confirmed",
+     "note": "The article says this word for word. Adversarial caution: the comparison readings are for different answer options. Gallup's own crosstabs (QN18, in the topline and tabs PDF released with the article) show 36% of Republicans and 31% of Democrats also wanting the present level, against 36% of independents in the tables (37% in the article text).",
+     "quote": "A plurality of independents prefer that immigration be kept at its present level (37%).",
+     "url": "https://news.gallup.com/poll/712289/americans-support-immigration-down-strong.aspx"
+    },
+    {
+     "id": "n10.e1",
+     "verdict": "confirmed",
+     "note": "The full sentence reads: \"Similarly, when independents' 'strongly favor' and 'favor' percentages are combined, majorities support pathways to citizenship for undocumented immigrants in general (79%)\". The crosstabs (QN20C) agree: independents 43% strongly favor plus 36% favor. Gallup's between-the-parties sentence covers all five proposals, the enforcement ones included.",
+     "quote": "majorities support pathways to citizenship for undocumented immigrants in general (79%)",
+     "url": "https://news.gallup.com/poll/712289/americans-support-immigration-down-strong.aspx"
+    },
+    {
+     "id": "n10.a0",
+     "verdict": "corrected",
+     "note": "The first half holds: only a plurality of independents want the present level. The claim that Gallup gives no present-level figure for Democrats or Republicans is wrong. The article text gives none, but Gallup's topline and tabs PDF, released with the article, has a party breakdown (QN18): present level Republican 36%, Independent 36%, Democrat 31%.",
+     "finding": "In Gallup's June 2026 poll only a plurality of independents wanted immigration kept at its present level (36% in Gallup's tables, 37% in its article), and Gallup's tables show the same 36% of Republicans and 31% of Democrats wanting it kept there.",
+     "group_reading": "36% of independents (37% in the article text)",
+     "comparison_reading": "36% of Republicans; 31% of Democrats",
+     "quote": "QN18: View of Immigration Levels BY Total + Gender + Race I + Age + Education + Party I.D. + Household Income",
+     "url": "https://news.gallup.com/file/poll/712295/2026_07_09%20Immigration%20Topline%20and%20Tabs.pdf",
+     "kind": "survey"
+    }
+   ],
+   "ties": [
+    {
+     "need": 6,
+     "tie": "shown",
+     "objection": "Political independents' 73% matches the common ground only as an average of Democrats at 91% and Republicans at 50%, two parties 41 points apart, so only half of Republicans share the view the need rests on.",
+     "objection_url": "https://news.gallup.com/file/poll/712295/2026_07_09%20Immigration%20Topline%20and%20Tabs.pdf"
+    },
+    {
+     "need": 7,
+     "tie": "shown",
+     "objection": "Most independents who lean to a party still call talking politics with people they disagree with stressful and frustrating (54% of Republican leaners and 57% of Democratic leaners in Pew's June 2023 survey), so finding it informative is a minority view within the group.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/09/PP_2023.09.19_views-of-politics_REPORT.pdf"
+    },
+    {
+     "need": 8,
+     "tie": "weak",
+     "objection": "Independents who lean to neither party said so less often than Democrats in Pew's 2018 survey (70% against 85%), so their edge over the two parties pooled comes from Republicans' 29%, rests on an eight-year-old reading of a group the same report flags as a small sample on other questions, and shrinks to 26% against Democrats' 29% in Gallup's 2025 open-ended question.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/4/2019/03/Independents-Report.pdf"
+    },
+    {
+     "need": 9,
+     "tie": "shown",
+     "objection": "Political independents split 49% for Harris and 46% for Trump in the 2024 CBS News exit poll, leaving about 5% for anyone else, so saying they are very likely to vote third party has not turned into votes for such candidates.",
+     "objection_url": "https://ropercenter.cornell.edu/how-groups-voted-2024"
+    },
+    {
+     "need": 10,
+     "tie": "not_shown",
+     "objection": "Political independents wanted immigration kept at its present level no more often than Republicans in Gallup's June 2026 poll: Gallup's own tables show 36% of each (37% for independents in the article), with Democrats at 31%, so the preference does not set the group apart from Republicans.",
+     "objection_url": "https://news.gallup.com/file/poll/712295/2026_07_09%20Immigration%20Topline%20and%20Tabs.pdf"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "confirmed",
+     "note": "Gallup's annual Governance survey, Sept. 2-16, 2025, reads 'This year, 74% of independents, 58% of Democrats and 43% of Republicans hold that view' (that a third major party is needed). Figures, groups, year and quote match."
+    },
+    {
+     "id": "s1",
+     "verdict": "confirmed",
+     "note": "Pew report of Sept. 19, 2023, p. 45 (survey June 5-11, 2023): independents and others 39% say neither party has good ideas (Republican-leaning 35%, Democratic-leaning 36%); 'just 15% of Republican and 12% of Democratic identifiers say neither party has good ideas.' Quote appears as given."
+    },
+    {
+     "id": "s2",
+     "verdict": "confirmed",
+     "note": "Pew report p. 43, chart source 'Average from Pew Research Center surveys conducted in 2023 (through June)': All Ind/Other 46% unfavorable to both parties, Republican identifiers 15%, Democratic identifiers 13%. Quote appears verbatim."
+    },
+    {
+     "id": "s3",
+     "verdict": "corrected",
+     "note": "The figures are right (Pew survey Sept. 18-24, 2018, report p. 11: No lean 70% say the system unfairly favors powerful interests, Republicans 29%, Democrats 85%, Democratic leaners 81%). But the finding names only the Republican comparison, while its own comparison group is Republicans and Democrats and Democrats held the view more often (85%) than non-leaners. The corrected finding carries both comparisons.",
+     "finding": "In Pew's September 2018 survey, 70% of independents who lean to neither party said the U.S. economic system unfairly favors powerful interests, more than the 29% of Republicans who said so but fewer than the 85% of Democrats.",
+     "group_reading": "70% of independents who lean to neither party",
+     "comparison_reading": "29% of Republicans; 85% of Democrats",
+     "quote": "Large majorities of both Democrats (85%) and Democratic leaners (81%) say the U.S. economic system unfairly favors powerful interests. Most independents who do not lean toward a party share this view (70%).",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/4/2019/03/Independents-Report.pdf"
+    },
+    {
+     "id": "s4",
+     "verdict": "confirmed",
+     "note": "Pew report p. 90, survey July 10-16, 2023: All Ind/Other 66% favor changing so the candidate with the most votes wins (31% keep Electoral College); Dem/Lean Dem 82%; Rep/Lean Rep 47%. Quote appears verbatim. Note that the comparison groups include leaners, who are also inside the independents group."
+    },
+    {
+     "id": "a0",
+     "verdict": "confirmed",
+     "note": "Gallup Governance survey, Sept. 2-16, 2025: 'Independents are less likely to have concerns about adverse consequences of voting for a third-party candidate' (almost half still do; the concerns measured are wasting a vote and helping elect the least preferred candidate). Strong likelihood ('very likely') of voting third party 'rises to 29% among political independents, compared with 9% of Democrats and 7% of Republicans.' The article gives no party figures for the two worries themselves."
+    },
+    {
+     "id": "a1",
+     "verdict": "confirmed",
+     "note": "Same Pew chart as s2 (p. 43, 2023 surveys through June): All Ind/Other 46%, Republican identifiers 15%, Democratic identifiers 13% view both parties unfavorably. Quote appears verbatim."
+    },
+    {
+     "id": "a2",
+     "verdict": "confirmed",
+     "note": "Pew report p. 101, survey June 5-11, 2023: talking politics with people they disagree with is 'interesting and informative' for Lean Rep 44%, Lean Dem 42%, Republican 33%, Democrat 31%. Quote appears on p. 102."
+    },
+    {
+     "id": "a3",
+     "verdict": "confirmed",
+     "note": "Pew report p. 45, survey June 5-11, 2023: own party has a lot or some good ideas for Lean Rep 61%, Lean Dem 61%, Republicans 84%, Democrats 85%. Quote appears verbatim."
+    },
+    {
+     "id": "c0",
+     "verdict": "confirmed",
+     "note": "Gallup article: 'These findings are from the annual West Health-Gallup Health and Healthcare survey, conducted Nov. 4-19, 2026.' Democrats a record 80%, independents 'a new high of 55%', Republicans 12% prefer a government-run system over one based mostly on private insurance. The article does not say whether independents include leaners. Under Gallup's practice (described in its party ID article), independents are everyone who first identifies as independent, leaners included, so the parenthetical is consistent but not stated on this page."
+    },
+    {
+     "id": "c1",
+     "verdict": "confirmed",
+     "note": "Pew report p. 76, survey July 10-16, 2023: a great deal of difference for Strong Rep 73%, Not strong Rep 49%, Lean Rep 43%, Lean Dem 42%, Not strong Dem 51%, Strong Dem 72%. Quote appears verbatim."
+    },
+    {
+     "id": "c2",
+     "verdict": "confirmed",
+     "note": "Pew 'Political Independents' report (March 2019), pp. 8-9, surveys Sept. 18-24, 2018 and Jan. 9-14, 2019: increased tariffs bad for the U.S. for Independents (leaners included; Lean Rep and Lean Dem are shown as subgroups) 53% (36% good), Democrats 81%, Republicans 16%. Quote appears verbatim on p. 9."
+    },
+    {
+     "id": "c3",
+     "verdict": "confirmed",
+     "note": "Pew report p. 84, survey July 10-16, 2023: usually at least one candidate who shares most of their views for Neither party 26%, Rep Party only 70%, Dem Party only 65%, Both parties 59%. P. 78: 41% of All Ind/Other say neither party represents them well. Quote appears verbatim. The group reading is a stand-in, as stated."
+    },
+    {
+     "id": "r0",
+     "verdict": "confirmed",
+     "note": "Roper Center 'How Groups Voted 2024', citing CBS News exit polls (Dec. 13, 2024): Independent 34 / 49 Harris / 46 Trump; Democrat 31 / 95 / 4; Republican 35 / 5 / 94. The page does not define independents. The exit poll asks self-identified party with no leaner follow-up, so '(including leaners)' in the record wording is not something the source states."
+    },
+    {
+     "id": "r1",
+     "verdict": "confirmed",
+     "note": "Roper Center 'How Groups Voted 2020', citing the CBS News National Exit Poll (Dec. 14, 2020): Independent 26 / 54 Biden / 41 Trump; Democrat 37 / 94 / 5; Republican 36 / 6 / 94. The page does not define independents, and the leaner note under r0 applies here too."
+    },
+    {
+     "id": "r2",
+     "verdict": "confirmed",
+     "note": "Roper Center 'How Groups Voted 2016', citing CNN 'Exit Polls 2016' (Edison Research for the National Election Pool, 24,537 respondents): Independent 31 / 42 Clinton / 46 Trump; Democrat 37 / 89 / 8; Republican 33 / 8 / 88. The page does not define independents."
+    },
+    {
+     "id": "r3",
+     "verdict": "confirmed",
+     "note": "Pew validated voters report (June 26, 2025), p. 18 table 'Party affiliation and vote preference among voters and nonvoters in 2024' (survey Nov. 12-17, 2024): No lean 1% of voters, 8% of nonvoters; Rep/Lean Rep 51 and 45; Dem/Lean Dem 48 and 48."
+    },
+    {
+     "id": "r4",
+     "verdict": "confirmed",
+     "note": "Colorado Secretary of State release of July 24, 2026, 'Certifies Statewide 2026 Primary Election': Unaffiliated 582,786 ballots, 40.35% of accepted ballots, 28.13% active voter turnout; Democratic 48.28% turnout; Republican 40.81% turnout. 582,786 of 1,444,304 total ballots is 40.35%."
+    },
+    {
+     "id": "r5",
+     "verdict": "confirmed",
+     "note": "Colorado SOS ballot-return report dated Nov. 7, 2025 (counts as of 11:59 PM Nov. 6, 2025, so a return report, not a certified final count): UAF 742,435 (42.9%), DEM 521,746 (30.15%), REP 444,247 (25.67%) of 1,730,685 returned; active voters 4,135,705, of whom UAF 49.97%, DEM 24.98%, REP 22.63%."
+    },
+    {
+     "id": "sp0",
+     "verdict": "confirmed",
+     "note": "Gallup: 'A record-high 45% of U.S. adults identified as political independents in 2025', breaking down into '20% Democratic leaners, 15% Republican leaners and 10% non-leaners.'"
+    },
+    {
+     "id": "sp1",
+     "verdict": "confirmed",
+     "note": "Pew report p. 90, survey July 10-16, 2023: Lean Dem 81% and Lean Rep 50% favor changing the current system so the candidate who receives the most votes wins. Quote appears verbatim."
+    },
+    {
+     "id": "sp2",
+     "verdict": "confirmed",
+     "note": "Pew report p. 80, survey July 10-16, 2023: 'I often wish there were more political parties to choose from' describes their views extremely or very well for Lean Dem 56% and Lean Rep 43%. Quote appears verbatim. The finding's 'said they often wish' compresses the 'extremely or very well' measure but keeps its meaning."
+    },
+    {
+     "id": "sp3",
+     "verdict": "confirmed",
+     "note": "Gallup: 'In 2025, majorities of Gen Z adults and millennials identified as political independents... One-third or less of baby boomers and Silent Generation adults were politically independent.' The boomer and Silent figure is for 2025, not for those generations at a younger age. The 56% Gen Z quote appears as given."
+    },
+    {
+     "id": "sp4",
+     "verdict": "confirmed",
+     "note": "Same Pew validated voters table as r3 (p. 18, survey Nov. 12-17, 2024): No lean 1% of validated voters, 8% of nonvoters."
+    }
+   ],
+   "ties": []
+  }
+ }
+}
