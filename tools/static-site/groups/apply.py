@@ -373,10 +373,10 @@ class Filer:
             if both:
                 cg = clean(both.get('comparison_group'))
                 x.update(reading=read_as(clean(both['group_reading']), clean(both['comparison_reading']), cg),
-                         reading_source=source_of(both, both['_moved']), reading_question=clean(both.get('question')))
+                         reading_source=source_of(both, both['_moved']), reading_question=question_of(both))
             prev = clean(n.get('prevalence'))
             at = next((e for e in evid if prev and re.sub(r'[^\d.]', '', prev) and re.sub(r'[^\d.]', '', prev) in re.sub(r'[^\d.%]', ' ', clean(e.get('group_reading')))), None)
-            if at and not both: x.update(prevalence=prev, prevalence_source=source_of(at, at['_moved']), prevalence_question=clean(at.get('question')))
+            if at and not both: x.update(prevalence=prev, prevalence_source=source_of(at, at['_moved']), prevalence_question=question_of(at))
             self.row(page=key, section='group_need', side='likely' if n.get('status') == 'likely' else 'current', claim=nk, drives=tk,
                      category=conflict(n.get('conflict')), text=cap(n.get('scenario')) if n.get('status') == 'likely' else None, extra=extra(x))
             rep['needs'] += 1
@@ -396,7 +396,7 @@ class Filer:
 
         def reading(it, ev):
             gr, cr, cg = clean(ev.get('group_reading')), clean(ev.get('comparison_reading')), clean(ev.get('comparison_group'))
-            return {'reading': read_as(gr, cr, cg), 'reading_question': clean(ev.get('question'))} if gr and cr else {}
+            return {'reading': read_as(gr, cr, cg), 'reading_question': question_of(ev)} if gr and cr else {}
         said('group_conclusion', r.get('conclusions'), 'c', 'conclusion', reading, side=lambda it: 'rejects' if it.get('stance') == 'rejects' else 'accepts')
 
         def fits(it, ev):
@@ -431,6 +431,42 @@ def mark_filed(tables, key, found, audit):
     return n
 
 
+def question_of(ev):
+    """What a figure answers, as the source words it, without a researcher's note on the table it came from."""
+    return re.sub(r'\s*\((?:columns?|rows?|table|crosstabs?)\b[^)]*\)', '', clean(ev.get('question'))).strip()
+
+
+def ask_filed(tables, key, found):
+    """Give the typed figures of a group filed before its readings carried their question the question each answers,
+    from the finding whose two figures the reading shows (or, for a share of the group, whose figure it shows). Only
+    that one field is added; a row that already has it, or whose figure no confirmed finding gives, is left alone.
+    Returns how many rows took a question."""
+    r, vs = found.get('research') or {}, found.get('verdicts') or {}
+    verdicts = {v['id']: v for v in vs.get('items', []) if v.get('id')}
+    text_of = {p['key']: clean(p.get('text')) for p in tables.pages}
+    cands = {}
+    for i, nd in enumerate(r.get('needs') or []):
+        cands[('group_need', cap(nd.get('need')))] = [e for e in (judged(verdicts, f'n{i}.e{j}', ev) for j, ev in enumerate(nd.get('evidence') or [])) if e]
+    for i, it in enumerate(r.get('conclusions') or []):
+        ev = judged(verdicts, f'c{i}', it.get('evidence'))
+        if ev: cands[('group_conclusion', cap(it.get('conclusion')))] = [ev]
+    n = 0
+    for e in tables.edges:
+        if e.get('page') != key or e.get('section') not in ('group_need', 'group_conclusion'): continue
+        evs = cands.get((e['section'], text_of.get(e.get('claim')) if e['section'] == 'group_need' else clean(e.get('text'))))
+        if not evs: continue
+        x = IT.parse_extra(e.get('extra'))
+        got = False
+        for col, ask, shows in (('reading', 'reading_question', lambda ev, t: clean(ev.get('group_reading')) in t and clean(ev.get('comparison_reading')) in t),
+                                ('prevalence', 'prevalence_question', lambda ev, t: re.sub(r'[^\d.]', '', t) and re.sub(r'[^\d.]', '', t) in re.sub(r'[^\d.%]', ' ', clean(ev.get('group_reading'))))):
+            t = clean(x.get(col)).replace('%7C', '|')
+            if not t or x.get(ask): continue
+            ev = next((ev for ev in evs if clean(ev.get('group_reading')) and shows(ev, t)), None)
+            if ev and question_of(ev): x[ask] = cell(question_of(ev)); got = True
+        if got: e['extra'] = IT.fmt_extra(x); n += 1
+    return n
+
+
 def main():
     a = sys.argv[1:]
     get = lambda flag, default=None: a[a.index(flag) + 1] if flag in a else default
@@ -452,7 +488,9 @@ def main():
         if only and key not in only: continue
         if key in have:
             marked = mark_filed(tables, key, found, {i: v for i, v in (audits.get(key) or {}).items() if v.get('unfit')})
-            print(f'{key}: already filed, left as it is' + (f'; {marked} unfit ties marked on its rows' if marked else '')); changed |= bool(marked)
+            asked = ask_filed(tables, key, found)
+            print(f'{key}: already filed, left as it is' + (f'; {marked} unfit ties marked on its rows' if marked else '')
+                  + (f'; {asked} typed figures given the question they answer' if asked else '')); changed |= bool(marked or asked)
             continue
         if not found.get('verdicts'): print(f'{key}: owed a second reader, not filed'); continue
         if key not in waves: print(f'{key}: in no wave file, not filed'); continue

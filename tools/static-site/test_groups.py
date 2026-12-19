@@ -630,6 +630,34 @@ class TheFiler(unittest.TestCase):
         finally:
             shutil.rmtree(d, ignore_errors=True)
 
+    def test_a_group_filed_before_its_figures_carried_their_question_takes_it_and_nothing_else(self):
+        d = tempfile.mkdtemp()
+        try:
+            content = os.path.join(d, 'content'); shutil.copytree(self.content, content)
+            found = json.loads(json.dumps(FOUND))
+            found['research']['needs'][0]['evidence'][0]['question'] = 'Which worry about city streets comes first?'
+            found['research']['conclusions'][0]['evidence']['question'] = 'Do protected lanes make streets safer?'
+            os.makedirs(os.path.join(d, 'found')); json.dump(found, open(os.path.join(d, 'found', 'riders.json'), 'w'))
+            import subprocess
+            here = os.path.dirname(os.path.abspath(__file__))
+            out = subprocess.run([sys.executable, os.path.join(here, 'groups', 'apply.py'), '--today', '2026-12-19', '--content', content,
+                                  '--found', os.path.join(d, 'found'), '--waves', os.path.join(self.dir, 'waves'),
+                                  '--audit', os.path.join(self.dir, 'audit.json')], capture_output=True, text=True)
+            self.assertEqual(out.returncode, 0, out.stderr)
+            self.assertIn('2 typed figures given the question they answer', out.stdout)
+            pages, edges = IT.read_csv(content)
+            changed = [(a, b) for a, b in zip(self.edges, edges) if a != b]
+            self.assertEqual((len(edges), len(pages), len(changed)), (len(self.edges), len(self.pages), 2))
+            for was, now in changed:
+                x, y = IT.parse_extra(was['extra']), IT.parse_extra(now['extra'])
+                ask = {k: v for k, v in y.items() if k not in x}
+                self.assertEqual({k: v for k, v in y.items() if k in x}, x, 'nothing else on the row moves')
+                self.assertEqual(list(ask), ['reading_question'])
+            self.assertEqual(sorted(IT.parse_extra(b['extra'])['reading_question'] for _, b in changed),
+                             ['Do protected lanes make streets safer?', 'Which worry about city streets comes first?'])
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
     def test_filing_again_changes_nothing(self):
         with open(os.path.join(self.content, 'edges.csv')) as fh: before = fh.read()
         self.assertIn('already filed', self.run_filer())
