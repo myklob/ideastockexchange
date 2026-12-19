@@ -1,0 +1,407 @@
+{
+ "key": "adults-65-and-older",
+ "edits": [
+  {
+   "fault_ids": [
+    0,
+    22
+   ],
+   "path": "research.conclusions[3]",
+   "action": "drop",
+   "from": "President Trump's immigration agenda deserves support.",
+   "to": "",
+   "why": "Under 'Most of the group accepts', but the corrected evidence (c3) gives 47% of adults 65 and older by August-September 2025, under half, and it measures approval of Trump's handling of immigration, not support for his agenda. No narrower wording would be held by most of the group.",
+   "check": "The from text matches. The corrected c3 item gives 47% approval of Trump's handling of immigration among adults 65 and older by Aug-Sep 2025. That is under half and measures something other than his agenda. Fewer than half of adults 18 to 29 approve, so the row cannot move to 'rejects' either. No narrower wording fits the section. Fixes faults 0 and 22.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    1,
+    22
+   ],
+   "path": "research.conclusions[2]",
+   "action": "drop",
+   "from": "In the Middle East conflict, Americans' sympathies should lie more with the Israelis than with the Palestinians.",
+   "to": "",
+   "why": "The evidence shows a plurality (49%) of adults 55 and older, not most of the group. The poll asked about sympathies, not about where sympathies should lie. The story and the Israel need already carry the same Gallup figure, and dropping the row also removes the repeated Measured line.",
+   "check": "The from text matches. 49% is a plurality of adults 55 and older, not most of the group, and the poll asked about sympathies, not where they should lie. The need, story and argument already carry the same Gallup figures, which is the fault 22 repeat. Fault 22's fix names this drop. Fixes faults 1 and 22.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    8,
+    22
+   ],
+   "path": "research.conclusions[0]",
+   "action": "drop",
+   "from": "Social Security will be there for retirees when they need it.",
+   "to": "",
+   "why": "The section needs most of the comparison group to hold the opposite view, but only about half of adults under 30 lack confidence. The conclusion also repeats the first story's AP-NORC finding and adds nothing.",
+   "check": "The from text matches. Only about half of adults under 30 lack confidence, so most of the comparison group does not hold the opposite view and the row fails its section's bar. It also repeats story s0's AP-NORC finding. Matches the fix for faults 8 and 22.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    10,
+    22
+   ],
+   "path": "research.conclusions[1]",
+   "action": "drop",
+   "from": "Retired people in the United States have enough money to live comfortably.",
+   "to": "",
+   "why": "Nonretirees forecasting their own finances are not rejecting the claim that retirees are comfortable, so the figures show no disagreement. The retirees story already carries the same Gallup figures in a form they support.",
+   "check": "The from text matches. Nonretirees forecasting their own finances are not rejecting a claim about retirees, so no disagreement is shown. The retirees story s1 carries the same Gallup figures in a form they support. Matches the fix for faults 10 and 22.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2,
+    22
+   ],
+   "path": "research.stories[3]",
+   "action": "drop",
+   "from": "Many adults 65 and older hold that newspapers, television and radio report the news fully, accurately and fairly.",
+   "to": "",
+   "why": "Its own evidence shows only 43% of the group trust the mass media, so a majority of the group rejects the story. A story has to be one the group holds. The argument about established newspapers, television and radio already carries the same Gallup finding.",
+   "check": "The from text matches. A story must be one the group holds, but its own evidence shows only 43% of the group trust the mass media. Argument a1 carries the same Gallup finding. Fault 2's fix asks for this drop and rules out a bare comparison, so no narrower wording keeps it.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.stories[0].rejected_by",
+   "action": "reword",
+   "from": "About half of U.S. adults under 30, and about half of Democrats 60 and older",
+   "to": "No group shown; about half of U.S. adults under 30 are not very or not at all confident that Social Security will be there when needed",
+   "why": "The line no longer suggests a majority the figures do not show. It drops Democrats 60 and older, who fall mostly inside the group's own age range and are already covered under Divisions.",
+   "check": "Right aim: the line stops promising a majority, keeps the under-30 figure from the confirmed s0 finding, and drops Democrats 60 and older, who fall mostly inside the group's ages and are already under Divisions. But 'No group shown by a majority' does not read clearly after the label 'Mostly rejected by:'. The corrected words follow fault 16's own fix.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.stories[4].rejected_by",
+   "action": "reword",
+   "from": "Younger U.S. adults, and the 57% of all U.S. adults who say the surge of ICE officers is making communities less safe",
+   "to": "Younger U.S. adults",
+   "why": "The 57% answered a different question and includes the group itself. PRRI gave no ages, so 'Younger U.S. adults' is as precise as the source allows.",
+   "check": "The from text matches. The 57% answered a different question and includes the group itself. Dropping that clause only narrows the line. PRRI gave no ages (s4 note), so 'Younger U.S. adults' is as precise as the source allows. Exactly fault 9's fix.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.needs[3].evidence[0].group_reading",
+   "action": "drop",
+   "from": "49% of adults 40 and older expect Medicare to pay",
+   "to": "",
+   "why": "This removes the Measured line, which set two answers to different questions from different populations side by side and compared the group with no one. Both figures stay in the finding and in 'Why it would follow'.",
+   "check": "The from text matches. Dropping the reading leaves n3 with no confirmed finding that has both readings, so the Measured line disappears (checked against apply.py). The n3.e0 note confirms the two figures answer different questions. Both figures stay in the finding and in 'Why it would follow'. Fixes fault 4.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.needs[3].evidence[0].comparison_reading",
+   "action": "drop",
+   "from": "88% prefer care at home",
+   "to": "",
+   "why": "This is the other half of the same Measured line. No sourced figure compares age groups on this need, so the tie is left without a Measured figure.",
+   "check": "The from text matches. This is the other half of the same Measured line, and with both halves gone nothing is left to pair. No sourced figure compares age groups on this need, so none can stand in. Fixes fault 4.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.record[2].did",
+   "action": "reword",
+   "from": "Through AARP, lobbied Congress on Medicare drug costs, family caregiving and fraud prevention, with about $19.9 million of in-house lobbying spending reported for 2024 ($4.37 million, $5.17 million, $4.82 million and $5.58 million by quarter).",
+   "to": "AARP lobbied Congress on Medicare drug costs, family caregiving and fraud prevention, with about $19.9 million of in-house lobbying spending reported for 2024 ($4.37 million, $5.17 million, $4.82 million and $5.58 million by quarter).",
+   "why": "The lobbying is now credited to AARP and not to adults 65 and older. The record note says how far AARP speaks for the group could not be shown. Every figure is unchanged.",
+   "check": "Right aim: crediting the lobbying to AARP fixes fault 5's main point, and every figure is kept. But the appositive 'a membership group for older adults' is not in the r2 finding, quote or note. The record note says AARP's membership and age range could not be sourced, so the words are dropped. The page's definition already names AARP as a membership group the group acts through. The Fits list naming the Social Security needs cannot be changed by an edit, so that part of fault 5 stays.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "research.record[4].did",
+   "action": "reword",
+   "from": "Voted early or by mail more than younger voters in each of the last three presidential elections, and kept doing so more in 2024 as these methods declined.",
+   "to": "Were more likely than younger voters to vote early in person or by mail in 2016, 2020 and 2024, and from 2020 to 2024 early in-person and mail voting fell less among voters 65 and older (8.1 points) than among voters 18 to 29 (10.9 points) or 30 to 44 (10.7 points).",
+   "why": "Replaces the hard-to-follow 'kept doing so more' with what the Census Bureau reports. 'Younger voters' in the second half is narrowed to the two age groups the source gives. The years come from the confirmed n9.e1 finding.",
+   "check": "The from text matches. Each claim is in the confirmed r4 quote and note or the n9.e1 finding: the group was more likely to vote early in person or by mail in the last three presidential elections (2016, 2020, 2024), and the declines were 8.1 against 10.9 and 10.7 points. 'Younger voters' in the second half is narrowed to the two age groups the source gives. The hard-to-follow phrasing is gone. Fixes fault 6.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "research.record[4].evidence.finding",
+   "action": "reword",
+   "from": "From 2020 to 2024, nontraditional voting fell 8.1 points among voters 65 and older, against 10.9 points among voters 18 to 29 and 10.7 points among voters 30 to 44.",
+   "to": "The Census Bureau found voters 65 and older more likely than younger voters to vote early in person or by mail in each of the last three presidential elections; from 2020 to 2024 early in-person and mail voting fell 8.1 points among voters 65 and older, against 10.9 points among voters 18 to 29 and 10.7 points among voters 30 to 44.",
+   "why": "The 'What shows it' line now shows the headline's first claim, which is the source's quoted sentence, as well as the declines. 'Nontraditional voting' is replaced with plain words.",
+   "check": "The from text matches. The first half is the r4 quote itself, so 'What shows it' now backs the headline's first claim. 'Nontraditional voting' becomes the source's own 'early in-person or by mail'. Every number is unchanged. Fixes fault 6.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.record[3].did",
+   "action": "reword",
+   "from": "Reported frauds they spotted but did not lose money to far more often than younger adults, filing no-loss reports to the FTC at a 62% higher rate per person in 2024.",
+   "to": "Adults 60 and older, the FTC's measure of older adults, filed reports of frauds they spotted but did not lose money to at a 62% higher rate per person than adults 18 to 59 in 2024.",
+   "why": "The headline now names the stand-in population (60 and older) and the comparison group (18 to 59) behind the 62% figure, so a reader does not take it as a figure for adults 65 and older.",
+   "check": "The from text matches. The headline now names the stand-in population and the comparison group behind the 62%. Both are confirmed by the r3 note and by the n4.e1 note on the FTC's definition of older adults. 'They' refers to adults 60 and older inside the same sentence. Fixes fault 7.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.needs[9].evidence[0].group_reading",
+   "action": "reword",
+   "from": "35.0%",
+   "to": "35.0% of registered nonvoters 65 and older",
+   "why": "The Measured figure now names its population, a small slice of the group, so a reader cannot take it as a share of all adults 65 and older.",
+   "check": "The from text matches. The population comes from the finding and the quote, and the figure is unchanged. The line now reads '35.0% of registered nonvoters 65 and older against 3.6% (registered nonvoters 18 to 29)' (checked). Fixes fault 13.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.needs[9].evidence[0].question",
+   "action": "reword",
+   "from": "Main reason registered citizens did not vote",
+   "to": "Main reason registered citizens did not vote in 2024: illness or disability",
+   "why": "The Measured line now says which reason the 35.0% and 3.6% count, as the finding states it.",
+   "check": "The from text matches. 'In 2024' and 'illness or disability' are both stated in the finding and quote, so the label now says which reason is counted. Fixes the rest of fault 13.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[10].evidence[0].group_reading",
+   "action": "reword",
+   "from": "79.1%",
+   "to": "79.1% of householders 65 and older own their home",
+   "why": "The Measured line now says what the percentages measure (homeownership) and whose figure it is. An edit cannot add a question field, so the measure goes into the reading. The line now reads '79.1% of householders 65 and older own their home against 36.6% (householders under 35)'.",
+   "check": "The from text matches. No question field exists, and an edit cannot add one. Putting the measure into the reading makes the line '79.1% of householders 65 and older own their home against 36.6% (householders under 35)' (checked), which the confirmed n10.e0 homeownership-rate finding supports. Fixes fault 14.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.needs[11].tie_claim",
+   "action": "reword",
+   "from": "About the same share of U.S. adults 65 and older as of adults 18 to 29 favor nondiscrimination protections for LGBTQ people.",
+   "to": "About the same share of U.S. adults 65 and older as of all U.S. adults favor nondiscrimination protections for LGBTQ people.",
+   "why": "Common Ground compares with most people. The research already has PRRI's all-adults figure (n11.e1, 72%, confirmed), and with this tie the Measured line picks that finding and reads '74% against 72% (all U.S. adults)'. The 18 to 29 trend stays in the evidence.",
+   "check": "The from text matches. 74% against 72% of all U.S. adults is confirmed (n11.e0, n11.e1), and the tie keeps its 'About the same share ... as of' comparison. With the new tie, the Measured line picks n11.e1 and reads '74% against 72% (all U.S. adults)' (checked), which is the line fault 18 asks for. That finding has no question field, so the line loses its 'on' label, but the tie directly below says what is measured.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.record[1]",
+   "action": "drop",
+   "from": "Split almost evenly in the 2024 presidential vote, 49% for Harris and 50% for Trump, after backing Trump 52% to 45% in 2016.",
+   "to": "",
+   "why": "The 49%-50% exit-poll split appears in nearly the same words under Divisions, which is the right place for a split. This row repeats it, and its 2016 figure was never checked.",
+   "check": "The from text matches. The 49%-50% split is repeated under Divisions (sp3), and the 2016 figure was never checked (r1 note). Fault 22's fix offers cutting this row. Fixing the vote to a need it 'fits' was also doubtful.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.record[0].did",
+   "action": "reword",
+   "from": "Made up a larger share of 2024 voters than of eligible citizens: adults 65 and older were 28.1% of voters against 24.6% of citizens of voting age, their largest share of voters in the CPS series since 1980.",
+   "to": "Made up a larger share of 2024 voters than of eligible citizens: adults 65 and older were 28.1% of voters against 24.6% of citizens of voting age, their largest share of voters in the Census Bureau's voting surveys since 1980.",
+   "why": "Replaces the acronym CPS with plain words.",
+   "check": "The from text matches. 'CPS series' becomes plain words with the same meaning (the Census Bureau's voting surveys, per the r0 note), and every number and year is unchanged. Fixes part of fault 23.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.record[0].evidence.finding",
+   "action": "reword",
+   "from": "In the November 2024 CPS Voting Supplement, 43.3 million of 58.0 million citizens 65 and older voted, making them 28.1% of voters against 24.6% of the citizen voting-age population, an overrepresentation of 3.5 points.",
+   "to": "In the Census Bureau's November 2024 voting survey, 43.3 million of 58.0 million citizens 65 and older voted, making them 28.1% of voters against 24.6% of the citizen voting-age population, an overrepresentation of 3.5 points.",
+   "why": "Replaces 'CPS Voting Supplement' with plain words. The quoted line on the page is this finding.",
+   "check": "The from text matches. Only the acronym is replaced, and every figure is unchanged. Fixes the quoted part of fault 23.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.record[2].evidence.finding",
+   "action": "reword",
+   "from": "AARP's 2024 quarterly LD-2 reports list in-house lobbying expenses of $4.37 million, $5.17 million, $4.82 million and $5.58 million, on issue codes including Medicare and Medicaid, pharmacy, taxes, family and consumer issues.",
+   "to": "AARP's 2024 quarterly lobbying reports list in-house lobbying expenses of $4.37 million, $5.17 million, $4.82 million and $5.58 million, on subjects including Medicare and Medicaid, pharmacy, taxes, family and consumer issues.",
+   "why": "Replaces 'LD-2' and 'issue codes' with plain words. The figures are unchanged.",
+   "check": "The from text matches. 'LD-2' and 'issue codes' become plain words, and the figures and subjects are unchanged. Fixes part of fault 23.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.speaks_for",
+   "action": "reword",
+   "from": "AARP speaks for older adults on the lobbying record. Its 2024 LD-2 filings cover the Medicare Prescription Payment Plan, the Connecting Family Caregivers to Medicare Act and fraud prevention. No single body speaks for all adults 65 and older, and the group's vote split almost evenly in 2024 (49% Harris, 50% Trump in the CBS News exit poll).",
+   "to": "AARP speaks for older adults on the lobbying record. Its 2024 quarterly lobbying reports cover the Medicare Prescription Payment Plan, the Connecting Family Caregivers to Medicare Act and fraud prevention. No single body speaks for all adults 65 and older, and the group's vote split almost evenly in 2024 (49% Harris, 50% Trump in the CBS News exit poll).",
+   "why": "Replaces 'LD-2 filings' with plain words.",
+   "check": "The from text matches. Only 'LD-2 filings' changes; everything else is word for word. Fixes part of fault 23.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.splits[0].split",
+   "action": "reword",
+   "from": "People in their late sixties and early seventies are wealthier than those 75 and older, and wealth inequality is widening among the oldest families (median net worth $409,900 for heads 65 to 74 against $335,600 for 75 or more in 2022).",
+   "to": "People in their late sixties and early seventies are wealthier than those 75 and older, and wealth inequality is widening among the oldest families (median net worth $409,900 for families headed by someone 65 to 74 against $335,600 for families headed by someone 75 or older in 2022).",
+   "why": "Replaces 'heads 65 to 74' with 'families headed by someone 65 to 74', the finding's own words.",
+   "check": "The from text matches. 'Heads 65 to 74' becomes the sp0 finding's own 'families headed by someone'. '75 or more' becomes '75 or older', which is no change in number. The figures and year are unchanged. Fixes part of fault 23.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.not_found[0]",
+   "action": "reword",
+   "from": "Pew Research Center pages (pewresearch.org) refused every request (HTTP 403), so no Pew generational data on immigration, climate, AI, Israel or institutional trust, and no Pew validated-voter vote shares by age for 2016 to 2024, are used. Vote shares come from exit polls via the Roper Center.",
+   "to": "Pew Research Center pages (pewresearch.org) could not be opened, so no Pew generational data on immigration, climate, AI, Israel or institutional trust, and no Pew validated-voter vote shares by age for 2016 to 2024, are used. Vote shares come from exit polls via the Roper Center.",
+   "why": "Drops the HTTP 403 code and says plainly that the source could not be opened.",
+   "check": "The from text matches. 'HTTP 403' and 'refused every request' become 'could not be opened', as the rules ask, and the rest is unchanged. Fixes part of fault 23.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.not_found[2]",
+   "action": "reword",
+   "from": "OpenSecrets could not be fetched. The AARP lobbying total is the sum of AARP's four self-filed 2024 LD-2 reports on lda.gov and leaves out outside lobbying firms AARP hired.",
+   "to": "OpenSecrets could not be opened. The AARP lobbying total is the sum of the four quarterly lobbying reports AARP filed itself for 2024 on lda.gov and leaves out outside lobbying firms AARP hired.",
+   "why": "Replaces 'LD-2' and the research-tool word 'fetched' with plain words.",
+   "check": "The from text matches. 'Fetched' and 'LD-2' become plain words, with the same meaning (four self-filed 2024 quarterly reports). Fixes part of fault 23.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.not_found[6]",
+   "action": "reword",
+   "from": "Loneliness: the University of Michigan National Poll on Healthy Aging refused access. CDC's 2022 BRFSS data show loneliness lower among adults 65 and older (23.8%) than among adults 18 to 34 (43.3%), so no loneliness need distinctive to older adults is listed.",
+   "to": "Loneliness: the University of Michigan National Poll on Healthy Aging refused access. Data from the CDC's 2022 Behavioral Risk Factor Surveillance System, a national health survey, show loneliness lower among adults 65 and older (23.8%) than among adults 18 to 34 (43.3%), so no loneliness need distinctive to older adults is listed.",
+   "why": "Spells out BRFSS and says what kind of source it is. The figures are unchanged.",
+   "check": "The from text matches. BRFSS is spelled out correctly with a plain description, and the figures and year are unchanged. Fixes part of fault 23.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.not_found[7]",
+   "action": "reword",
+   "from": "Age discrimination: EEOC charge tables are published only as spreadsheets that could not be read, ADEA covers workers 40 and older rather than 65 and older, and no survey of older workers could be opened.",
+   "to": "Age discrimination: the charge tables of the Equal Employment Opportunity Commission, the federal job-discrimination agency, are published only as spreadsheets that could not be read; federal age-discrimination law covers workers 40 and older rather than 65 and older; and no survey of older workers could be opened.",
+   "why": "Replaces the acronyms EEOC and ADEA with plain words.",
+   "check": "The from text matches. EEOC and ADEA are replaced with accurate plain descriptions, and the age thresholds are unchanged. Fixes part of fault 23.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.not_found[8]",
+   "action": "reword",
+   "from": "Driving and transport: no survey of older adults on driving or transit was found. The only figure is the CPS share of registered nonvoters citing transportation problems (3.8% at 65 and older, 2.0% at 18 to 29).",
+   "to": "Driving and transport: no survey of older adults on driving or transit was found. The only figure is the share of registered nonvoters in the Census Bureau's voting survey who cited transportation problems (3.8% at 65 and older, 2.0% at 18 to 29).",
+   "why": "Replaces the acronym CPS with plain words.",
+   "check": "The from text matches. 'CPS' becomes plain words, and the figures are unchanged. Fixes part of fault 23.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.not_found[11]",
+   "action": "reword",
+   "from": "Splits by race and by sex within adults 65 and older: the Census poverty pages read give SPM rates by race and sex for all ages, not for adults 65 and older. Homeownership by race is likewise for all ages.",
+   "to": "Splits by race and by sex within adults 65 and older: the Census poverty pages consulted give poverty rates under the Census Bureau's Supplemental Poverty Measure by race and sex for all ages, not for adults 65 and older. Homeownership by race is likewise for all ages.",
+   "why": "Replaces 'SPM rates' with the measure's full name.",
+   "check": "The from text matches. 'SPM rates' becomes the measure's full name, and the meaning is unchanged. Fixes part of fault 23.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.not_found[12]",
+   "action": "reword",
+   "from": "Census 2024 turnout for ages 65 to 74 against 75 and older: the CPS table is a spreadsheet that could not be read.",
+   "to": "Census 2024 turnout for ages 65 to 74 against 75 and older: the Census Bureau's voting survey table is a spreadsheet that could not be read.",
+   "why": "Replaces the acronym CPS with plain words.",
+   "check": "The from text matches. 'CPS table' becomes plain words. Fixes part of fault 23.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.needs[9].evidence[0].finding",
+   "action": "reword",
+   "from": "In the Census Bureau's November 2024 CPS Voting Supplement, 35.0% of registered nonvoters 65 and older gave illness or disability as the main reason they did not vote, against 3.6% of registered nonvoters 18 to 29.",
+   "to": "In the Census Bureau's November 2024 voting survey, 35.0% of registered nonvoters 65 and older gave illness or disability as the main reason they did not vote, against 3.6% of registered nonvoters 18 to 29.",
+   "why": "The same CPS acronym, in a finding published on this need's tie page. Replaced with plain words.",
+   "check": "The from text matches. This is the same unexplained acronym fault 23 names, in a finding this group publishes on its tie page. Only the acronym changes, and every figure is unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.needs[9].against[0].point",
+   "action": "reword",
+   "from": "The 35.0% is a share of about 3.1 million registered nonvoters 65 and older, not of all older adults. Adults 65 and older already turn out at a high rate (43.3 million of 58.0 million citizens in 2024), and CPS self-reports tend to overstate turnout.",
+   "to": "The 35.0% is a share of about 3.1 million registered nonvoters 65 and older, not of all older adults. Adults 65 and older already turn out at a high rate (43.3 million of 58.0 million citizens in 2024), and turnout reported in the Census Bureau's voting survey tends to run higher than official results.",
+   "why": "The same CPS acronym, in a finding published on the tie page. The new words follow the source as the second reader quotes it ('tend to yield higher voting rates than official results').",
+   "check": "The from text matches. The new words follow the n9.a0 note's quote from the source ('tend to yield higher voting rates than official results') more closely than 'overstate', and the figures are unchanged. Fixes the same acronym fault in a point published on the tie page.",
+   "round": 1
+  }
+ ],
+ "turned_down": [],
+ "unfixed": [
+  {
+   "fault_id": 5,
+   "reason": "Only partly fixed. The headline now credits the lobbying to AARP, but the Fits list comes from the record entry's 'predicts' list of need numbers (0, 1, 2, 3, 4). An edit can only reword or drop words, not remove numbers from that list, so both Social Security needs stay linked until 'predicts' is changed directly.",
+   "round": 1
+  },
+  {
+   "fault_id": 11,
+   "reason": "This is a layout fault. The line under the title comes from the wave file's short 'compare' value, not from the research, and the site's code adds the full comparison to the end of the record note. Which field shows where, and the repeated fragment, are being fixed in the site's code.",
+   "round": 1
+  }
+ ]
+}

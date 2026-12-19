@@ -1,0 +1,477 @@
+{
+ "key": "parents-of-children-under-18",
+ "edits": [
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.aka[1]",
+   "action": "drop",
+   "from": "mothers and fathers with children at home",
+   "to": "",
+   "why": "Says nothing of under 18, so it takes in parents of grown children at home and leaves out parents whose child lives with them part time.",
+   "check": "The from text matches aka[1]. The name says nothing of under 18 and leaves out parents whose child lives with them part time, so it names a different population (fault 23).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.aka[2]",
+   "action": "drop",
+   "from": "parents of minors",
+   "to": "",
+   "why": "Repeats \"parents of minor children\".",
+   "check": "The from text matches aka[2]. It repeats \"parents of minor children\" (fault 23).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    12
+   ],
+   "path": "research.definition",
+   "action": "reword",
+   "from": "Parents of children under 18 are U.S. adults raising at least one child under 18. They may be married, cohabiting or single, and the child may live with them full time or part of the time. They are not organised as one body; most meet through schools, parent-teacher groups and advocacy groups of every political leaning. They are distinct from adults whose children are grown and from adults who care for children who are not their own, and surveys draw the line in different places (parents of K-12 students, households with children, voters with a child at home).",
+   "to": "Parents of children under 18 are U.S. adults raising at least one child under 18. They may be married, cohabiting or single, and the child may live with them full time or part of the time. They are distinct from adults whose children are grown and from adults who care for children who are not their own, and surveys draw the line in different places (parents of K-12 students, households with children, voters with a child at home).",
+   "why": "The sentence on how parents meet contradicted How they are organised (a smaller number through advocacy groups) and repeated \"not organised as one body\"; that detail is left to How they are organised.",
+   "check": "The from text matches the definition exactly. Dropping the sentence removes both the contradiction with How they are organised and the repeated \"not organised as one body\" (fault 12). How they are organised still names schools and parent-teacher associations, so nothing is lost.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.record_note",
+   "action": "reword",
+   "from": "The record is uneven. Agency statistics from the Bureau of Labor Statistics and the Census Bureau cover mothers' and fathers' work, time spent on child care and the 2021 child tax credit well. Surveys that set parents beside adults without children are few: KFF polls from 2021 to 2023, a December 2025 Fox News poll, a tracking poll run for EdChoice (a school choice organisation) on an opt-in online panel, and the 2024 NBC News exit poll. Several of these have small parent samples, some key comparisons date from 2021 and 2022, and several sources compare parents only with all U.S. adults, a group that includes parents.",
+   "to": "The record is uneven. Agency statistics from the Bureau of Labor Statistics and the Census Bureau cover mothers' and fathers' work, time spent on child care and the 2021 child tax credit well. Surveys that set parents beside adults without children are few: KFF polls from 2021 and 2022 and the 2024 NBC News exit poll. A December 2025 Fox News poll, tracking polls run for EdChoice (a school choice organisation) on an opt-in online panel, Gallup's 2023 poll on schools and KFF's 2022 and 2023 polls on teenagers' mental health and gun violence compare parents only with all registered voters or all U.S. adults, groups that include parents. Several of these have small parent samples, and some key comparisons date from 2021 and 2022.",
+   "why": "The Fox News poll and the EdChoice tracker compare parents with registered voters and all U.S. adults, not with adults without children; the list now matches what each Measured line compares.",
+   "check": "The from text matches. The KFF 2021 survey (adults without children at home), the KFF 2022 debt survey (non-parents) and the NBC exit poll are the only ones that compare parents with people without children. Each of the others really compares with registered voters or all adults: Fox (registered voters), the EdChoice tracker, Gallup 2023 (36% of all adults), KFF/CNN 2022 and KFF 2023 on guns. That fixes fault 1, and no number or date is changed.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.comparison",
+   "action": "reword",
+   "from": "U.S. adults without children under 18, and women without children where a source allows it. Where a source compares parents only with all U.S. adults (who include parents), or with all registered voters, the finding says so.",
+   "to": "U.S. adults without children under 18. Mothers are set beside women without children only on their 2024 votes, in the NBC News exit poll. Where a source compares parents only with all U.S. adults (who include parents), or with all registered voters, the finding says so.",
+   "why": "The qualifier on women without children was a fragment repeating the header and promised a comparison the page makes only once; it is now a full sentence saying where that comparison is made.",
+   "check": "The from text matches. With the first sentence now exactly the header's group, more_than() drops it, so the fragment is gone. The new second sentence is narrower and true: only the splits row (sp0, the NBC exit poll) sets mothers beside women without children, and only on votes (fault 17).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[2].evidence[0].group_reading",
+   "action": "reword",
+   "from": "25% of parents of children under 18",
+   "to": "25% of parents of children under 18 say every day or almost every day",
+   "why": "The question asks how often; the Measured line now says which answer the 25% gave.",
+   "check": "The quote says parents of children under 18 \"say they worry 'every day' (12%) or 'almost every day' (13%)\". The Measured line now says which answer the 25% gave (fault 16).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.needs[3].tie_claim",
+   "action": "reword",
+   "from": "A larger share of K-12 school parents than of U.S. adults agree that education savings accounts should be available to all families regardless of income.",
+   "to": "A larger share of K-12 school parents than of U.S. adults agree that education savings accounts should be available to all families regardless of income and special needs.",
+   "why": "The question asked \"regardless of incomes and special needs\"; the shortened wording changed what was asked.",
+   "check": "The from text matches the tie. The question (n3.e0, confirmed) reads \"regardless of incomes and special needs\". The tie keeps its comparison and now quotes the question the way the Measured line does (fault 19).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    25
+   ],
+   "path": "research.needs[8].against[0].point",
+   "action": "reword",
+   "from": "These figures describe children's coverage, not what parents say they need, and private coverage of children rose in the same year that public coverage fell, so some children moved to private plans rather than losing coverage.",
+   "to": "Census Bureau figures for 2024 describe children's health coverage, not what parents say they need, and children's private coverage rose in the same year that their public coverage fell, so some children may have moved to private plans rather than losing coverage.",
+   "why": "Opened with \"These figures\", which names nothing on its own page; now names the Census Bureau figures, and the move to private plans is the row's own inference, so \"may have\".",
+   "check": "The from text matches. The row now names the Census Bureau 2024 figures in place of \"These figures\" (fault 25). n8.a0 confirms private coverage rose from 61.2% to 63.0% while public coverage fell. The second reader calls the move to private plans the row's own inference, so \"may have\" is narrower. The filer's standalone check passes.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.needs[8].evidence[1].group_reading",
+   "action": "reword",
+   "from": "63.0% of children under 19",
+   "to": "63.0% of children under 19 had private health coverage in 2024",
+   "why": "The Measured line now says what the percentage counts.",
+   "check": "The quote gives private coverage rates for children under 19 (63.0 percent), and the finding dates them to 2024. The Measured line now says what it counts (fault 11).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[9].conflict",
+   "action": "reword",
+   "from": "trade, jobs and wages",
+   "to": "family policy (child care, parental leave, the child tax credit)",
+   "why": "The current child care need sits under Family policy; the child care need for working mothers belongs with it.",
+   "check": "The from text matches the conflict. The new name is exactly the conflict string used by the current child care need (need 0), so both child care needs sit under one conflict (fault 15).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.needs[9].evidence[0].group_reading",
+   "action": "reword",
+   "from": "73.9% of mothers of children under 18",
+   "to": "73.9% of mothers of children under 18 took part in the labor force in 2025",
+   "why": "The Measured line now says what the percentage counts.",
+   "check": "The finding states that 73.9% of mothers of children under 18 took part in the labor force in 2025. The Measured line now says what it counts (fault 11).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "research.stories[0].rejected_by",
+   "action": "reword",
+   "from": "Republicans among U.S. adults are the least satisfied with schools nationally, at 25% in 2023, and are the readiest to say schools are failing.",
+   "to": "No group was shown to reject it; in the same 2023 Gallup poll, only 36% of all U.S. adults were satisfied with K-12 education nationally.",
+   "why": "Republicans' low satisfaction with schools nationally agrees with the national half of the story, and \"readiest to say schools are failing\" had no source.",
+   "check": "The Republicans figure had no source, and Republicans agree with the national half of the story. The 36% of all U.S. adults satisfied nationally is in the confirmed s0 quote. Nothing in the research shows a group rejecting the story (fault 6).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.stories[1].rejected_by",
+   "action": "reword",
+   "from": "About a third of parents (36%) and of all voters (35%) opposed a ban, with Democrats more opposed than Republicans.",
+   "to": "No group was shown to reject it; in the same December 2025 Fox News poll, 64% of all registered voters favored banning social media for children under 16 and 35% opposed it, with 73% of Republicans and 56% of Democrats in favor.",
+   "why": "A minority that includes parents themselves is not a group that mostly rejects the story; voters as a whole and both parties favored the ban.",
+   "check": "Right in aim, and the figures are confirmed (n4.e0: 64% for and 35% against overall; n4.a1: 73% of Republicans and 56% of Democrats). But the edit drops the 35% of voters who opposed the ban, which is the direct answer to who rejects the story and fits under the narrower wording. \"Including 73% of Republicans\" also reads oddly for shares.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.stories[2].rejected_by",
+   "action": "reword",
+   "from": "Teenagers are less united on it: nearly 80% of teens backed restrictions in the same survey.",
+   "to": "No group was shown to reject it; in the same University of Southern California survey, nearly 80% of teens backed phone restrictions, against 93% of adults answering about a student in grades 6 to 12 in their home.",
+   "why": "A group of whom nearly 80% back restrictions does not mostly reject the story.",
+   "check": "Right in aim: a group nearly 80% in favor does not reject the story (fault 5). But \"the 93% of adults\" is broader than the measured population. The corrected s2 item says the figure is adults answering about a student in grades 6 to 12 in their home. The corrected words name that population.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.stories[2].evidence.year",
+   "action": "reword",
+   "from": "2025",
+   "to": "2026",
+   "why": "The row says the survey was published by Brookings in January 2026; the citation said 2025.",
+   "check": "The corrected item s2 states the article was published by Brookings in January 2026. The second reader's note gives January 26, 2026. The citation now matches the line above it (fault 22).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.stories[4].rejected_by",
+   "action": "reword",
+   "from": "About a third of U.S. adults, and Democrats more than Republicans (41% against 60% favorable to school choice in 2022).",
+   "to": "About a third of U.S. adults did not agree in the same EdChoice tracker, and fewer Democrats than Republicans favored school choice: 41% of Democrats against 60% of Republicans among U.S. adults in the 2022 Education Next survey.",
+   "why": "The bracketed figures were shares in favour with no source or population named; they now say whose figures they are and where they come from.",
+   "check": "Right in aim: the figures now name their source and population (n3.a1: 2022 Education Next, U.S. adults, 60% of Republicans and 41% of Democrats favorable), and 66% agreeing leaves about a third not agreeing (fault 13). But \"Democrats favor school choice less often\" turns a 2022 reading into a present-tense general claim. The corrected words keep it in the past.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.stories[4].evidence.finding",
+   "action": "reword",
+   "from": "In EdChoice's 2026 tracking poll, 77% of K-12 school parents agreed that education savings accounts should be available to all families regardless of income, against 66% of all adults.",
+   "to": "In EdChoice's 2026 tracking poll, 77% of K-12 school parents agreed that education savings accounts should be available to all families regardless of income and special needs, against 66% of all adults.",
+   "why": "The same question is quoted the same way everywhere it appears.",
+   "check": "The from text matches. s4 is confirmed and quotes \"regardless of incomes and special needs\". The finding now quotes the question as the need and the argument do (fault 19).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.arguments[0].weighed_less_by",
+   "action": "reword",
+   "from": "U.S. adults without school-age children, and Democrats more than Republicans.",
+   "to": "U.S. adults as a whole, parents included (66% agreed).",
+   "why": "The figure compares parents with all U.S. adults, not adults without school-age children, and the party clause had no figure on this row.",
+   "check": "The row's figure compares school parents with all U.S. adults (66%, a0 confirmed). Nothing on the row supports the party clause, and the Education Next figure is about school choice in general, not this appeal. Dropping the clause fixes fault 8.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.arguments[1].premise",
+   "action": "reword",
+   "from": "An appeal to a child's physical safety carries more weight with parents than with other adults.",
+   "to": "An appeal to protecting oneself and loved ones from gun violence carries more weight with parents of children under 18 than with U.S. adults as a whole.",
+   "why": "The measure is worry that \"they or someone they love\" will be a victim of gun violence, compared with all U.S. adults, not worry for a child compared with other adults.",
+   "check": "The measure is worry that \"they or someone they love\" will be a victim of gun violence, set against all U.S. adults (a1, n2.a0). The premise now matches that measure and comparison in place of a child's safety against other adults (fault 4). It is not first person and passes the standalone check.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.arguments[1].weighed_less_by",
+   "action": "reword",
+   "from": "Adults without children at home.",
+   "to": "U.S. adults as a whole, parents included (18% worried every day or almost every day).",
+   "why": "The figure compares parents with all U.S. adults, not with adults without children at home.",
+   "check": "a1 confirms 18% of all adults (8% plus 10%) worry every day or almost every day, and that the comparison is all adults, parents included (fault 4).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.arguments[2].weighed_less_by",
+   "action": "reword",
+   "from": "Adults with no child in school, who judge schools from news and national reports.",
+   "to": "U.S. adults as a whole, parents included (26% positive about how K-12 education is going nationally).",
+   "why": "The figure compares school parents with all U.S. adults, and nothing on the row shows that others judge schools from news and national reports.",
+   "check": "a2 confirms 26% of all U.S. adults felt positive about how education is going nationally. The unsourced clause about news and national reports is dropped, and the measured comparison is named (fault 9).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.conclusions[0]",
+   "action": "drop",
+   "from": "K-12 education in the local school district is going in the right direction.",
+   "to": "",
+   "why": "Under 40% of all adults saying right direction does not show most of the comparison group saying wrong track, which the section requires, and the comparison includes parents.",
+   "check": "The section needs most of the comparison group to hold the opposite view. c0 shows only that under 40% of all adults (parents included) said right direction, with no wrong-track majority, so no narrower wording fits the section. The from text matches the conclusion (fault 3).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2,
+    20
+   ],
+   "path": "research.conclusions[1]",
+   "action": "drop",
+   "from": "Donald Trump was the better choice for president in 2024.",
+   "to": "",
+   "why": "Voters without children split 49% to 50%, not mostly the opposite; the same vote stays under What They Did.",
+   "check": "Voters without children split 49% to 50% (c1), which is not most of them doing the opposite. The same vote stays under What They Did. The from text matches (faults 2 and 20).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    26
+   ],
+   "path": "research.conclusions[2].conclusion",
+   "action": "reword",
+   "from": "The COVID-19 pandemic harmed my mental health.",
+   "to": "The COVID-19 pandemic harmed one's own mental health.",
+   "why": "Spoke in the first person, so it was held back from the page.",
+   "check": "This removes the first person that held the conclusion back (fault 26). It uses the impersonal form already used in other groups' conclusions, and passes the filer's first-person and standalone checks. The 54% against 37% (c2) still fits the section.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    27
+   ],
+   "path": "research.conclusions[3].conclusion",
+   "action": "reword",
+   "from": "Medical or dental bills have left my household in debt.",
+   "to": "Medical or dental bills have left one in debt.",
+   "why": "Spoke in the first person, so it was held back from the page.",
+   "check": "This removes the first person (fault 27). c3 defines the measure as money the respondent owes for their own or someone else's bills, so \"left one in debt\" is, if anything, narrower than \"my household\". It passes the filer's checks.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.record[0].did",
+   "action": "reword",
+   "from": "Voters with children under 18 at home backed Donald Trump over Kamala Harris 53% to 45% in 2024 and made up 27% of voters, while voters without children under 18 split 49% for Trump and 50% for Harris.",
+   "to": "Voters with children under 18 at home backed Donald Trump over Kamala Harris in 2024, while voters without children under 18 at home split almost evenly.",
+   "why": "The figures were said in the headline and again in What shows it; they now stand once, in What shows it.",
+   "check": "The from text matches. The figures move out of the headline, edit 27 keeps them in What shows it, and \"split almost evenly\" matches 49% to 50% (r0). The repetition named in fault 20 is gone, and the headline stands on its own.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.record[0].evidence.finding",
+   "action": "reword",
+   "from": "In the 2024 NBC News exit poll, voters with children under 18 at home were 27% of the electorate and voted 53% for Trump and 45% for Harris.",
+   "to": "In the 2024 NBC News exit poll, voters with children under 18 at home were 27% of the electorate and voted 53% for Trump and 45% for Harris, while voters without children under 18 at home voted 49% for Trump and 50% for Harris.",
+   "why": "Carries the comparison the headline no longer repeats.",
+   "check": "The from text matches. The added comparison (49% Trump, 50% Harris for voters without children under 18 at home) is in the r0 quote and note. No number changes.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.record[1].did",
+   "action": "reword",
+   "from": "About half of households with children reported receiving the monthly child tax credit in 2021, and recipients spent it on food, school costs and child care.",
+   "to": "Households with children that received the monthly child tax credit in 2021 used the payments for basic needs such as food and housing.",
+   "why": "Receiving the credit was done to them, and child care and school costs were not shown by the source on the row; the second reader found the source says recipients used the payments for basic needs such as food and housing.",
+   "check": "The r1 note says the Census story reports recipients used the payments for basic needs such as food and housing. The headline is now something the households did. Child care and school costs, which the row's source did not show, are gone (fault 14).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.record[1].evidence.finding",
+   "action": "reword",
+   "from": "In Census Bureau surveys in August, October and December 2021, about half of households with children said they had received a monthly child tax credit payment.",
+   "to": "In Census Bureau surveys in August, October and December 2021, about half of households with children said they had received a monthly child tax credit payment, and recipients used the payments for basic needs such as food and housing.",
+   "why": "What shows it now shows what recipients did with the payments.",
+   "check": "The from text matches. The added clause is the second reader's confirmed reading of the same Census story (r1 note). What shows it now supports the headline.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.record[2].did",
+   "action": "reword",
+   "from": "Mothers of children under 18 took part in the labor force at 73.9% in 2025, against 93.7% for fathers, and mothers of children under 6 at 68.0%.",
+   "to": "Mothers of children under 18 took part in the labor force at a lower rate than fathers of children under 18 in 2025, and mothers of children under 6 at a lower rate still.",
+   "why": "The figures were said in the headline and again in What shows it; they now stand once, in What shows it.",
+   "check": "73.9% is below 93.7% for fathers, and 68.0% for mothers of children under 6 is lower still. The headline holds without the figures, which now stand once, in What shows it (fault 21).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.record[2].evidence.finding",
+   "action": "reword",
+   "from": "In 2025, 73.9% of mothers of children under 18 took part in the labor force, little changed from 2024.",
+   "to": "In 2025, 73.9% of mothers of children under 18 took part in the labor force, little changed from 2024, against 93.7% of fathers of children under 18 and 68.0% of mothers of children under 6.",
+   "why": "Carries the figures the headline no longer repeats, all from the same BLS 2025 release.",
+   "check": "The from text matches. 93.7% for fathers is in the r2 note. 68.0% for mothers of children under 6 is confirmed from the same BLS 2025 release (sp3, n9.e1). No number changes.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    14,
+    21
+   ],
+   "path": "research.record[4]",
+   "action": "drop",
+   "from": "A middle-income married couple with two children was projected in 2022 to spend $310,605 raising a child born in 2015 through age 17, a Brookings update of a 2017 USDA estimate of $284,594.",
+   "to": "",
+   "why": "A researchers' projection of what raising a child costs is not something the group did.",
+   "check": "A researchers' projection of what a child costs to raise is not something the group did. No narrower wording turns it into a record entry. The from text matches the did sentence (fault 14).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.splits[1].split",
+   "action": "reword",
+   "from": "Married and single parents face very different child care burdens: the 2024 national average price took 10% of a married couple's median income but 35% of a single parent's.",
+   "to": "Married and single parents face very different child care burdens: the 2024 national average price of child care took a far larger share of a single parent's median household income than of a married couple's median income.",
+   "why": "The figures were said in the headline and again in What shows it; they now stand once, in What shows it.",
+   "check": "The corrected sp1 item gives 35% of a single parent's median household income and 10% of a married couple's median income. \"Far larger share\" holds, and the figures now stand once, in What shows it (fault 21).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.splits[2].split",
+   "action": "reword",
+   "from": "Hardship differs by race: in 2023, 61% of Black parents reported problems paying for food, housing, transportation or other necessities, against 36% of White parents.",
+   "to": "Hardship differs by race: in 2023, Black parents reported trouble paying for necessities far more often than White parents.",
+   "why": "The headline repeated What shows it almost word for word.",
+   "check": "61% against 36% (sp2) supports \"far more often\". The headline no longer repeats What shows it (fault 21).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.splits[3].split",
+   "action": "reword",
+   "from": "The child's age changes what parents need: mothers of children under 6 work for pay at a lower rate than mothers of older children, and adults with a child under 6 spend about three times as long each day on child care.",
+   "to": "The child's age changes what parents need: mothers of children under 6 work for pay at a lower rate than mothers whose youngest child is 6 to 17, and in the 2025 American Time Use Survey adults with a child under 6 spent 2.3 hours a day on primary child care, about three times the 47 minutes spent by adults whose youngest child was 6 to 17.",
+   "why": "\"About three times as long\" did not say compared with whom; the research has the comparison from the ATUS 2025 release.",
+   "check": "Both comparisons are now named and sourced. 68.0% against 78.2% compares with mothers whose youngest child was 6 to 17 (sp3). The 2.3 hours and 47 minutes (one-third as much) are from the ATUS 2025 release, confirmed in n0.a1 and n7.a1 (fault 10).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.splits[4].split",
+   "action": "reword",
+   "from": "Mothers and fathers report their children's troubles differently: in 2021, 47% of mothers but 37% of fathers said a child had developed a new problem since the pandemic began.",
+   "to": "Mothers and fathers report their children's troubles differently: in 2021, mothers were more likely than fathers to say a child had developed a new problem since the pandemic began.",
+   "why": "The figures were said in the headline and again in What shows it; they now stand once, in What shows it.",
+   "check": "47% against 37% (sp4) supports \"more likely\". The figures now stand once, in What shows it (fault 21).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.not_found[9]",
+   "action": "reword",
+   "from": "No figures were found that set women without children beside mothers on child care, schools or safety; only the 2024 exit poll does so.",
+   "to": "No figures were found that set women without children beside mothers on child care, schools or safety; the only such comparison found is of their votes in the 2024 NBC News exit poll.",
+   "why": "\"Only the 2024 exit poll does so\" read as if the exit poll compared them on child care, schools or safety.",
+   "check": "The exit poll sets mothers beside women without children only on votes (sp0). The new wording says so and no longer suggests a comparison on child care, schools or safety (fault 18).",
+   "round": 1
+  }
+ ],
+ "turned_down": [
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.needs[4].evidence[1].year",
+   "action": "reword",
+   "from": "2025",
+   "to": "2026",
+   "why": "Brookings published the article in January 2026, as the second reader found; the same citation year was wrong on the story row.",
+   "check": "No listed fault is about the need's Brookings finding, which this page does not show. Fault 22 is about the story citation, and edit 15 fixes it. n4.e1 is a confirmed item, so its date stays as the research gives it. Only the corrected item s2 states January 2026. The rule is to fix only the faults listed.",
+   "round": 1
+  }
+ ],
+ "unfixed": [
+  {
+   "fault_id": 0,
+   "reason": "The child care tie has no figure comparing parents with adults without children; the research has none to add (its own objection and Looked For line say so). Printing a 'no figure found' Measured line is a layout change, and moving the tie to 'Tie offered' is the audit's decision, not a rewording.",
+   "round": 1
+  },
+  {
+   "fault_id": 24,
+   "reason": "Layout only: the order in which the Measured line prints the group's reading, the comparison's reading and the comparison group (the repeated 'agree', the capitalised 'No change') comes from the page template, not the research's words.",
+   "round": 1
+  }
+ ]
+}

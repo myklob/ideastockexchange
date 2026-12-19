@@ -1,0 +1,545 @@
+{
+ "key": "progressive-activists",
+ "edits": [
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.splits[1]",
+   "action": "drop",
+   "from": "On electoral strategy the left flank splits in two: the Progressive Left mostly feels represented by the Democratic Party, while the younger Outsider Left mostly does not and votes less.",
+   "to": "",
+   "why": "The row sets the group against the Outsider Left, which Who They Are names as a separate neighbouring group, so it is not a division inside the group, and its 'mostly does not' contradicts its own 53% figure. No narrower wording would make it a division inside the group; Who They Are already says the Outsider Left is frustrated with the party and votes less often.",
+   "check": "The from text matches research.splits[1].split. The fault's own fix allows dropping the row from Divisions. The Outsider Left is a separate group, so no narrower wording makes the row a division inside this group. The 80% and 53% figures stay in need 10's finding, and Who They Are already describes the Outsider Left.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.record[3]",
+   "action": "drop",
+   "from": "Cast more than 100,000 uncommitted votes, close to 13%, in Michigan's February 2024 Democratic primary to protest President Biden's support for Israel's war in Gaza.",
+   "to": "",
+   "why": "The evidence says more than 100,000 Michigan Democratic primary voters voted uncommitted in a drive organised by Listen to Michigan; no confirmed source says progressive activists cast those votes (the second reader notes the article never uses the word progressive and names Arab American and Muslim American voters as the core of the effort). A What They Did row must be something the group did.",
+   "check": "The from text matches record[3].did. The confirmed evidence says Michigan primary voters cast the votes in a drive run by Listen to Michigan. The second reader's note on the same article says it never uses the word progressive. No confirmed source ties Listen to Michigan to this group, so the reword the fault suggests ('Listen to Michigan, which organises part of the group') would state something unsupported. Dropping the row is right, and the Michigan finding stays under the Israel need.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.record[4]",
+   "action": "drop",
+   "from": "Elected a democratic socialist as the Democratic nominee for mayor of New York City in June 2025, on a platform of a rent freeze, free buses and free child care paid for by taxes on the wealthy.",
+   "to": "",
+   "why": "The 573,169 votes are every New York City Democratic primary vote for Mamdani in the final round; no confirmed source says what progressive activists or an organisation of them did in that primary, so the row credits the group with an act the evidence does not give it.",
+   "check": "The from text matches record[4].did. The 573,169 votes are every final-round vote for Mamdani. No confirmed source says what the group or one of its organisations did in that primary, and the fault's fix says to mark the row in that case. Mamdani's win is still in need 11's evidence and in Who Speaks for Them.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.stories[3].story",
+   "action": "reword",
+   "from": "Many in the Progressive Left hold that the economy and the government answer to billionaires and large corporations instead of everyday people.",
+   "to": "Sunrise Movement, which organises some progressive activists, holds that the government answers more to billionaires and corporations than to everyday people.",
+   "why": "The only evidence is Sunrise Movement's own statement, so the story is now told as what that organisation holds, not what many in the group hold. 'The economy and' is dropped because the quote speaks only of government.",
+   "check": "The from text matches. The new words follow the Sunrise quote ('Our government answers more to billionaires and corporations than everyday people') and stay within it: 'the economy' and 'large' are gone. The phrase 'which organises some progressive activists' is what the fault's fix prescribes and what Who They Are already says. The sentence stands on its own, uses the group's name and passes the standalone check.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.stories[4].story",
+   "action": "reword",
+   "from": "Many progressive climate activists hold that fossil fuel executives and the politicians they employ drove the world into the climate crisis.",
+   "to": "Sunrise Movement, which organises some progressive activists, holds that fossil fuel executives and the politicians they employ have driven the world to climate catastrophe.",
+   "why": "The only evidence is Sunrise Movement's About page, so the story is told as what that organisation holds, and the undefined name 'progressive climate activists' is gone. The wording follows the quote ('have driven us to climate catastrophe').",
+   "check": "The from text matches. The story is now credited to Sunrise, which is all the evidence supports, and the undefined name 'progressive climate activists' is gone. 'Have driven the world to climate catastrophe' follows the quote ('have driven us to climate catastrophe'). Using 'the world' for 'us' avoids first person and keeps the researcher's original scope.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    3,
+    18
+   ],
+   "path": "research.arguments[4]",
+   "action": "drop",
+   "from": "What climate science says is required should set the pace of climate policy.",
+   "to": "",
+   "why": "The only evidence is Sunrise Movement framing its own demands as what science demands; nothing shows progressive activists weigh arguments from climate science more heavily than others do, and no narrower wording about Sunrise alone would show a group weighing an argument more than others.",
+   "check": "The from text matches arguments[4].premise. The only evidence is Sunrise framing its own demands as what science requires, with nothing to compare against, so no wording shows the group weighs the argument more than others do. Fault 3's fix allows marking the row, and the section rule says to drop such a row.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.stories[4].rejected_by",
+   "action": "reword",
+   "from": "Not measured in the sources opened; in Pew's 2021 survey 55% of Democratic Mainstays preferred a mix of energy sources including fossil fuels to a full phase-out",
+   "to": "Not measured.",
+   "why": "No source asked anyone about blaming fossil fuel executives and politicians; the energy-mix figure answers a different question and read as evidence of rejection. 'In the sources opened' described the research process.",
+   "check": "The from text matches stories[4].rejected_by. 'Not measured.' is exactly the fault's fix. It removes a figure that answers a different question, along with the process wording 'sources opened'. Nothing true about this story is lost.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "research.splits[2]",
+   "action": "drop",
+   "from": "Liberal and moderate Democrats want the party to move in opposite directions after the 2024 election.",
+   "to": "",
+   "why": "Liberal against moderate Democrats is a difference between the group's look-alike population and Democrats outside it, not a division inside the group; Looked For and Not Found says no split inside the group was documented.",
+   "check": "The from text matches. Liberal against moderate Democrats is a gap between the stand-in population and Democrats outside it, not a division inside the group. The fault's fix marks the row out of Divisions. The Gallup finding survives as the second reader's corrected point against need 10, and the record note already mentions party direction.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "research.splits[3]",
+   "action": "drop",
+   "from": "On Israel and Gaza, liberal Democrats broke early from moderate and conservative Democrats.",
+   "to": "",
+   "why": "Liberal against moderate and conservative Democrats is not a division inside the group, and the 61% against 31% already appears on the Israel need.",
+   "check": "The from text matches. The row is not a division inside the group, and the same 61% against 31% already appears in the Israel need's Measured line. The fault's fix says to drop it as a repeat.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.splits[4]",
+   "action": "drop",
+   "from": "The group is whiter, more educated and better off than the Democratic coalition it seeks to lead, and Black Democrats sit mostly in a less liberal group.",
+   "to": "",
+   "why": "A demographic gap between the group and the rest of the Democratic coalition is not a division inside the group; the Black Democrats clause has no figure on the row behind it (40% of Black Democrats are Mainstays, a plurality, not 'mostly'), and 'it seeks to lead' gives the group an aim no evidence states. The demographic figures move to Who They Are.",
+   "check": "The from text matches. The row compares the group with the rest of the coalition and is not a division inside it. Its Black Democrats clause goes beyond the source (40% is a plurality, per sp4's note), and 'it seeks to lead' has no evidence. The supported figures move to Who They Are in edit 10.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.definition",
+   "action": "reword",
+   "from": "Progressive activists are the most liberal and most politically engaged wing of the U.S. left. Surveys define the group by values, not by membership: Pew's Progressive Left and More in Common's Progressive Activists. They differ from Establishment Liberals, who hold many of the same liberal positions but are less convinced sweeping change is needed, and from the Outsider Left, who are younger and also very liberal but are frustrated with the Democratic Party and vote less often. Membership organisations such as the Democratic Socialists of America, Sunrise Movement, Working Families Party and Justice Democrats organise part of this group but enrol only a small fraction of it.",
+   "to": "Progressive activists are the most liberal and most politically engaged wing of the U.S. left. Surveys define the group by values, not by membership: Pew's Progressive Left and More in Common's Progressive Activists. They differ from Establishment Liberals, who hold many of the same liberal positions but are less convinced sweeping change is needed, and from the Outsider Left, who are younger and also very liberal but are frustrated with the Democratic Party and vote less often. Membership organisations such as the Democratic Socialists of America, Sunrise Movement, Working Families Party and Justice Democrats organise part of this group but enrol only a small fraction of it. In Pew's 2021 typology the Progressive Left was 68% White non-Hispanic, against 46% of Democratic Mainstays, and 25% had lower family incomes, against 36% of Mainstays and 31% of U.S. adults.",
+   "why": "Carries the confirmed demographic comparison from the dropped Divisions row into Who They Are, with the figures exactly as the confirmed finding gives them, and without the unsupported Black Democrats clause or the claim about leading the coalition.",
+   "check": "The from text matches the definition. The added sentence uses the confirmed sp4 finding's figures exactly: 68% White non-Hispanic against 46% of Democratic Mainstays, and 25% lower family incomes against 36% of Mainstays and 31% of U.S. adults. It names Pew's 2021 typology as the source and leaves out the unsupported clauses, as the fault's fix asks. The 48% degree figure is still on the page under the student debt need.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.needs[8].tie_claim",
+   "action": "reword",
+   "from": "The Progressive Left rates Republicans more coldly than any other group in Pew's 2021 typology does.",
+   "to": "The Progressive Left rates Republicans more coldly, on average, than U.S. adults do.",
+   "why": "The Measured line compares the group's mean of 10 with U.S. adults' mean of 42, so the tie now makes that same comparison.",
+   "check": "The from text matches. The tie now makes the Measured line's comparison: the group's mean of 10 against U.S. adults' mean of 42. Both figures are in the confirmed finding, and 'on average' fits a mean rating. This is the fault's first fix option. The tie still selects the same evidence for the Measured line, and the sentence passes the standalone check.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.needs[10].tie_claim",
+   "action": "reword",
+   "from": "About the same share of the Progressive Left as of Democratic Mainstays say the Democratic Party represents them well.",
+   "to": "About the same share of the Progressive Left as of Democratic Mainstays, another Democratic-oriented group, say the Democratic Party represents them well.",
+   "why": "Says on the row that the comparison is with another Democratic-oriented group, so a reader does not take the shared rate as one most people hold. The research has no measure of how strongly U.S. adults hold the need (46% of U.S. adults saying the Democratic Party represents them well measures how the Democratic Party serves them, not how much they need representation), so the row stays where the research put it.",
+   "check": "The from text matches. This is the fault's first fix option: the row now says the comparison is with another Democratic-oriented group. The sentence still matches the about-the-same pattern and still names Democratic Mainstays, so the Measured line is unchanged. Moving the need out of Common Ground on the 80% against 46% figure would measure the Democratic Party's appeal, not the need, so leaving the row in place is defensible.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.needs[0].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "51% of Establishment Liberals; 42% of Democratic Mainstays",
+   "to": "59% of the Outsider Left; 51% of Establishment Liberals; 42% of Democratic Mainstays",
+   "why": "The tie compares with other Democratic-oriented groups, which include the Outsider Left; its 59% is in the confirmed finding and quote, so the Measured line now covers every group the tie names.",
+   "check": "The from text matches. The Outsider Left's 59% is in the confirmed finding, the quote and the second reader's note. The Measured line now covers every Democratic-oriented group the tie names.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.needs[0].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "Establishment Liberals and Democratic Mainstays",
+   "to": "Outsider Left, Establishment Liberals and Democratic Mainstays",
+   "why": "Names the Outsider Left with the other two Democratic-oriented groups now in the comparison reading.",
+   "check": "The from text matches. The Outsider Left is now named in comparison_group, and the line renders as '78% say phase out completely against 59% of the Outsider Left; 51% of Establishment Liberals; 42% of Democratic Mainstays'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[0].evidence[0].group_reading",
+   "action": "reword",
+   "from": "78%",
+   "to": "78% say phase out completely",
+   "why": "Names the answer counted; the finding says 78% said the U.S. should phase out oil, coal and natural gas completely.",
+   "check": "The from text matches. 'Say phase out completely' names the answer the finding counts.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[1].evidence[0].group_reading",
+   "action": "reword",
+   "from": "71%",
+   "to": "71% say completely rebuilt",
+   "why": "Names the answer counted; the finding says 71% said most U.S. laws and institutions need to be completely rebuilt.",
+   "check": "The from text matches. 'Completely rebuilt' is the answer the 71% counts, matching the finding and the question.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[2].evidence[0].group_reading",
+   "action": "reword",
+   "from": "86%",
+   "to": "86% say better",
+   "why": "Names the answer counted on a better-or-worse question; the finding says 86% said they generally make their communities better.",
+   "check": "The from text matches. 'Better' is the answer the 86% counts on a better-or-worse question.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[3].evidence[0].group_reading",
+   "action": "reword",
+   "from": "63%",
+   "to": "63% say greatly expand",
+   "why": "Names the answer counted; the finding says 63% favored greatly expanding government services.",
+   "check": "The from text matches. 'Greatly expand' is the answer the finding counts ('favored greatly expanding government services').",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[4].evidence[0].group_reading",
+   "action": "reword",
+   "from": "73%",
+   "to": "73% say bad for the country",
+   "why": "Names the answer counted on a good-or-bad question; the finding says 73% said having billionaires is bad for the country.",
+   "check": "The from text matches. 'Bad for the country' is the answer the 73% counts.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16,
+    21
+   ],
+   "path": "research.needs[5].evidence[0].group_reading",
+   "action": "reword",
+   "from": "98% (chart label)",
+   "to": "98% favor (read from a Pew chart)",
+   "why": "Names the answer counted (the finding: 98% favoring a $15 federal minimum wage) and replaces the jargon 'chart label' with plain words.",
+   "check": "The from text matches. 'Favor' names the answer, and '(read from a Pew chart)' replaces the jargon 'chart label'. The second reader confirms the 98 is printed on Pew's chart.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.needs[5].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "85% to 91% (chart labels)",
+   "to": "85% to 91% (read from the same chart)",
+   "why": "Replaces the jargon 'chart labels' with plain words; the finding says the chart shows these figures.",
+   "check": "The from text matches. The range is unchanged and 'read from the same chart' replaces 'chart labels' in plain words.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[6].evidence[0].group_reading",
+   "action": "reword",
+   "from": "61% of liberal Democrats",
+   "to": "61% of liberal Democrats say going too far",
+   "why": "Names the answer counted on a three-answer question; the finding says 61% of liberal Democrats said Israel was going too far.",
+   "check": "The from text matches. 'Say going too far' names the answer counted, and the question printed right after it makes the answer clear. The population (liberal Democrats) is kept.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16,
+    21
+   ],
+   "path": "research.needs[7].evidence[0].group_reading",
+   "action": "reword",
+   "from": "91% (chart label)",
+   "to": "91% say a fundamental right (read from a Pew chart)",
+   "why": "Names the answer counted on a two-answer question (the finding: voting is a fundamental right that should not be restricted) and replaces the jargon 'chart label' with plain words.",
+   "check": "The from text matches. 'A fundamental right' names the answer, and the jargon is replaced. The second reader confirms the 91 is printed on Pew's p.29 chart.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.needs[7].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "79% to 83% (chart labels)",
+   "to": "79% to 83% (read from the same chart)",
+   "why": "Replaces the jargon 'chart labels' with plain words; the finding says Pew's chart shows these figures.",
+   "check": "The from text matches. The figures are unchanged and the jargon is replaced in plain words.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[9].evidence[0].group_reading",
+   "action": "reword",
+   "from": "91%",
+   "to": "91% say important",
+   "why": "Names the answer counted; the finding says 91% said believing in freedom and equality is important to being truly American.",
+   "check": "The from text matches. 'Important' is the answer the 91% counts.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[10].evidence[0].group_reading",
+   "action": "reword",
+   "from": "80%",
+   "to": "80% say very or somewhat well",
+   "why": "Names the answer counted; the finding says 80% said the Democratic Party represents them very or somewhat well.",
+   "check": "The from text matches. 'Very or somewhat well' is exactly the answer in the finding.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[11].evidence[0].group_reading",
+   "action": "reword",
+   "from": "68%",
+   "to": "68% prefer smaller houses closer together",
+   "why": "Names the answer counted on a two-answer question; the finding says 68% preferred a community of smaller houses closer together.",
+   "check": "The from text matches. 'Smaller houses closer together' is the answer the finding counts.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.not_found[1]",
+   "action": "reword",
+   "from": "Any survey of the group on student debt, rent burden or housing costs; both of those needs are marked likely for that reason.",
+   "to": "A survey of progressive activists on student debt, rent burden or housing costs, so the need for student debt relief and the need for affordable rent are listed only as likely needs, each under a named scenario, and not as current needs.",
+   "why": "Names both needs the line meant and says what the missing survey changes: they appear only under a named scenario, which is what the Likely Needs section holds, so 'likely' keeps one meaning.",
+   "check": "The from text matches. The line now names the group and both needs, and it ties 'likely' to the named-scenario meaning the section uses, as the fault's fix asks. The noun phrase followed by ', so' follows the section's existing pattern.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.arguments[0].premise",
+   "action": "reword",
+   "from": "Arguments from structural causes, such as luck, circumstance and biased institutions, outweigh arguments from individual effort.",
+   "to": "Progressive activists weigh arguments from structural causes, such as luck, circumstance and biased institutions, more heavily than arguments from individual effort.",
+   "why": "Names the group as the one weighing the argument, so the row reads as what the group holds and not as the site's own verdict.",
+   "check": "The from text matches. The group is now named as the one weighing the argument, which is the fault's fix word for word. The sentence passes the standalone and first-person checks.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.arguments[1].premise",
+   "action": "reword",
+   "from": "Arguments for rectifying historical injustice carry more weight than arguments from traditional authority.",
+   "to": "Progressive activists weigh arguments for rectifying historical injustice more heavily than arguments from traditional authority.",
+   "why": "Names the group as the one weighing the argument, so the row reads as what the group holds.",
+   "check": "The from text matches. The group is named, and the claim stays within the corrected Hidden Tribes finding (rejection of traditional authority, focus on rectifying historical injustices).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.arguments[2].premise",
+   "action": "reword",
+   "from": "Moral arguments on secular grounds carry more weight than arguments from religious authority.",
+   "to": "Progressive activists weigh moral arguments on secular grounds more heavily than arguments from religious authority.",
+   "why": "Names the group as the one weighing the argument, so the row reads as what the group holds.",
+   "check": "The from text matches. The group is named, and the claim is unchanged otherwise.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.stories[0]",
+   "action": "drop",
+   "from": "Many in the Progressive Left hold that most U.S. laws and institutions are so biased against some racial and ethnic groups that they need to be completely rebuilt.",
+   "to": "",
+   "why": "The story repeats the first conclusion and the race need with the same 71%, 29% and 38%, and no figure on the White-advantage question was found to give it evidence of its own.",
+   "check": "The from text matches stories[0].story. The rebuild story repeats conclusion 0 and the race need with the same 71%, 29% and 38%, and the fault's fix allows marking it as a repeat. Recasting it as a White-advantage story would be a different claim, not a narrower one. Its rejected_by figures (29%, 38%) answer the rebuild question, so that reword would leave a mismatched row. Nothing in the story's own claim is lost.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18,
+    20
+   ],
+   "path": "research.arguments[3]",
+   "action": "drop",
+   "from": "Comparisons with other countries where the United States falls short carry more weight than appeals to American exceptionalism.",
+   "to": "",
+   "why": "Its only evidence is the same 75% against 23% given under the conclusion that other countries are better than the United States; that shows the group holds the conclusion, not that it weighs comparisons with other countries more heavily than others do. The finding stays under the conclusion.",
+   "check": "The from text matches. The 75% against 23% shows the group holds the conclusion, not that it weighs such comparisons more, which is what the fault's fix says. The finding stays under conclusion 1.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.record_note",
+   "action": "reword",
+   "from": "The survey picture rests on two snapshots that are now old. One is Pew's 2021 typology (10,221 adults surveyed July 2021, with 2020 validated-vote data). The other is More in Common's Hidden Tribes (YouGov, 8,000 interviews, December 2017 to January 2018). I found no newer survey that reports the same segments. So the newer figures on Israel and Gaza and on party direction use liberal Democrats or all Democrats as a look-alike population. Liberal Democrats are about half of all Democrats (Gallup, January 2025), a much broader group. The organisations' platforms speak for their members, and those members are a small fraction of the segment: DSA had about 93,000 members in December 2025. Several Pew figures for this group appear only as unlabelled chart points. Where I used chart labels, the findings say so.",
+   "to": "The survey picture rests on two snapshots that are now old. One is Pew's 2021 typology (10,221 adults surveyed July 2021, with 2020 validated-vote data). The other is More in Common's Hidden Tribes (YouGov, 8,000 interviews, December 2017 to January 2018). No newer survey was found that reports the same segments. So the newer figures on Israel and Gaza and on party direction use liberal Democrats or all Democrats as a look-alike population. Liberal Democrats are about half of all Democrats (Gallup, January 2025), a much broader group. The organisations' platforms speak for their members, and those members are a small fraction of the segment: DSA had about 93,000 members in December 2025. Some Pew figures for this group appear only as unnumbered points on Pew's charts. Where a figure was read from a number printed on a Pew chart, the finding says so.",
+   "why": "Removes the first person ('I found', 'Where I used') and replaces 'unlabelled chart points' and 'chart labels' with plain words.",
+   "check": "The from text matches the record note. The first person is gone, matching what impersonal() already produces, and 'unlabelled chart points' and 'chart labels' are now plain words. 'Some' is narrower than 'Several'. The findings for the $15 wage and voting figures do say they come from Pew's chart, so the last sentence holds. Every number and date is kept.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.not_found[7]",
+   "action": "reword",
+   "from": "Exact Progressive Left figures for federal responsibility for health coverage and for labor unions; Pew shows them only as chart points, and the $15 minimum wage and voting-right figures used here are chart labels.",
+   "to": "Exact Progressive Left figures for federal responsibility for health coverage and for labor unions, which Pew shows only as unnumbered points on its charts; the Progressive Left's $15 minimum wage and voting-right figures were read from numbers printed on a Pew chart.",
+   "why": "The same 'chart points' and 'chart labels' jargon, in plain words.",
+   "check": "The from text matches. The same jargon is now in plain words, and 'its' refers to Pew, which the sentence names. Nothing is added or broadened.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.not_found[10]",
+   "action": "reword",
+   "from": "Labelled figures for protest or rally attendance by the Progressive Left; Pew shows 2020 rally attendance only as an unlabelled chart point.",
+   "to": "Exact figures for protest or rally attendance by the Progressive Left; Pew shows 2020 rally attendance only as an unnumbered point on a chart.",
+   "why": "The same 'labelled' and 'unlabelled chart point' jargon, in plain words.",
+   "check": "The from text matches. 'Labelled' and 'unlabelled chart point' are now plain words, and the claim is unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.arguments[0].evidence.finding",
+   "action": "reword",
+   "from": "In Pew's 2021 typology, 62% of the Progressive Left said success in life is pretty much determined by forces outside our control, the only group with a majority saying so, against 31% of Establishment Liberals and of Democratic Mainstays.",
+   "to": "In Pew's 2021 typology, 62% of the Progressive Left said success in life is pretty much determined by forces outside people's control, the only group with a majority saying so, against 31% of Establishment Liberals and of Democratic Mainstays.",
+   "why": "'Our' was Pew's survey wording given without quotation marks, so it read as the site speaking in the first person; paraphrased without it.",
+   "check": "The from text matches the a0 finding, a confirmed item, so the researcher's words are what the page shows. 'Outside people's control' paraphrases Pew's 'beyond our control' without first person. The 62% and 31% are kept.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[2]",
+   "action": "reword",
+   "from": "The Democratic Socialists of America platform (dsausa.org refused automated access with HTTP 403), so DSA's own positions on Medicare for All, housing, labour and Palestine are not quoted.",
+   "to": "The Democratic Socialists of America's platform could not be opened, so DSA's own positions on Medicare for All, housing, labour and Palestine are not quoted.",
+   "why": "Replaces 'refused automated access with HTTP 403' with plain words and keeps what is missing.",
+   "check": "The from text matches. The HTTP code is gone, replaced by 'could not be opened', which is the fault's fix word for word. What is missing is kept.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[3]",
+   "action": "reword",
+   "from": "Justice Democrats' platform text beyond plank titles, and its primary record in 2024 (the losses of Jamaal Bowman and Cori Bush) with outside spending against them; OpenSecrets could not be reached.",
+   "to": "Justice Democrats' platform text beyond plank titles, and its 2024 primary record (the losses of Jamaal Bowman and Cori Bush) with figures on outside spending against them; OpenSecrets could not be opened, so no such figures are given.",
+   "why": "Says what is missing (the spending figures) and replaces 'could not be reached' with plain words.",
+   "check": "The from text matches. 'Could not be reached' becomes 'could not be opened', and the line now says what is missing (the spending figures). The names are kept.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[4]",
+   "action": "reword",
+   "from": "MoveOn and Indivisible mission pages were not opened, so neither group is characterised here.",
+   "to": "Statements of MoveOn's and Indivisible's own aims, so neither organisation is described.",
+   "why": "Names what is missing rather than what was not done ('mission pages were not opened').",
+   "check": "The from text matches. The line now names what is missing rather than what was not done, close to the fault's fix. 'Organisation' avoids confusion with this page's group.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[5]",
+   "action": "reword",
+   "from": "AP VoteCast 2024 figures for very liberal or progressive voters were not retrieved.",
+   "to": "AP VoteCast 2024 figures for very liberal or progressive voters.",
+   "why": "Names what is missing rather than what was not done ('were not retrieved').",
+   "check": "The from text matches. The process wording 'were not retrieved' is dropped, and the line names what is missing.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[8]",
+   "action": "reword",
+   "from": "Certified Michigan Secretary of State totals for the 2024 uncommitted vote (the results site returned an error); the unofficial figures reported by Michigan Public are used.",
+   "to": "Certified Michigan Secretary of State totals for the 2024 uncommitted vote, which could not be opened; the unofficial figures reported by Michigan Public are used.",
+   "why": "Replaces '(the results site returned an error)' with plain words.",
+   "check": "The from text matches. '(the results site returned an error)' becomes 'could not be opened'. The unofficial Michigan Public figures are still used in the Israel need's evidence, so the rest of the line still holds.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[11]",
+   "action": "reword",
+   "from": "Gallup's long-run trend in the share of Democrats calling themselves liberal; only the January 2025 reading (49%) was opened.",
+   "to": "Gallup's long-run trend in the share of Democrats calling themselves liberal; only the January 2025 reading (49%) is given.",
+   "why": "Names what is given rather than what was opened, the same process wording as the other lines.",
+   "check": "The from text matches. 'Was opened' becomes 'is given', and the 49% and the January 2025 date are kept.",
+   "round": 1
+  }
+ ],
+ "turned_down": [],
+ "unfixed": [
+  {
+   "fault_id": 19,
+   "reason": "This is a layout fault in how the site prints a citation's year. The research follows its own rule and sets 'year' to the year the data were collected: 2020 for the three What They Did rows, whose findings say 2020. Changing those years to 2021 would make the citations wrong if the site's code labels the year as the data year, which is one of the two fixes proposed. The fix belongs in the renderer, which can print the data year as 'data from 2020' or show the report's year.",
+   "round": 1
+  }
+ ]
+}

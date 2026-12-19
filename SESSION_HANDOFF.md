@@ -83,7 +83,8 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
    rules readers asked for) the second half (parents, independents, rural residents, Democrats, Republicans). The first
    half finished at 16:20 UTC (its five `found/` files are committed) and run `wf_ec80974d-1f6` is its tie audit (7 of 64
    ties unfit, in `audit.json`). The second half finished at 19:30 UTC (committed) and run `wf_27a761c3-135` is its tie
-   audit (cut off by a usage limit at 19:31, resumed 20:41). A group
+   audit (cut off by a usage limit at 19:31, resumed 20:41). Filed after three rounds of page review and edits:
+   Reform Jews, Muslim Americans, Denver residents without cars, adults under 30 and women without children. A group
    already in `groups.csv` is skipped
    by `apply.py` (only its tie marks, below, are added), so refiling everything is safe.
 2b. [x] Tie audit. Three readers judge whether each need's tie shows the need moves this group more than its
@@ -108,9 +109,13 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
    `wf_1e4507e8-085` is the second round of edits, written against the research with the first round applied
    (`apply.apply_edits` into a scratch folder, passed to `edit.js` as `found`); collect it with `collect.py --edits
    --round 2 <run dir>`, which keeps it after the first round in the same file. The first half of wave B was reviewed in
-   run `wf_7acb2da6-a43` (95 real faults: 89 wording, 6 layout) and run `wf_3ce13ada-458` writes its edits (both
-   edit runs were cut off by the usage limit at 19:31 and resumed at 20:41). Revert the scratch filing before the real
-   one.
+   run `wf_7acb2da6-a43` (95 real faults: 89 wording, 6 layout) and run `wf_3ce13ada-458` wrote its edits (213 kept,
+   1 turned down); run `wf_a92b2355-df1` reviews those pages as edited (the second round). The second half of wave B was
+   reviewed in run `wf_f9afd65d-762` (114 real faults) and run `wf_6cbdda5b-687` writes its edits. A third round goes
+   to the sentences a filing held back: `collect.py --held <apply report> <faults dir>` adds each as a fault. Revert the
+   scratch filing before the real one. A group already filed takes no edits to its rows, but `apply.py` reads its
+   research as edited, so a question an editor dropped is never put back on it, and it restates a filed group's record
+   note only where the note is word for word what the old filing wrote.
 3. [x] Tables: `GROUP_SECTIONS`, `GROUP_COLS`, `group_rows()`, `read_groups()`, the skip in `tables_to_specs`, the
    workbook sheet (`write_entry`, including `wb._sheets`), `write_csv`, `sync_content.py` in all three modes,
    `intake.Tables.keys`, `publish.py` (needed nothing: the gated build stages no `groups.csv`, so its site has no

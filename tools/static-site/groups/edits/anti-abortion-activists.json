@@ -1,0 +1,628 @@
+{
+ "key": "anti-abortion-activists",
+ "edits": [
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[7].tie_claim",
+   "action": "reword",
+   "from": "A larger share of people who say abortion should be illegal in all cases than of U.S. adults say a woman who has an illegal abortion should face a penalty.",
+   "to": "A larger share of people who say abortion should be illegal in all cases than of U.S. adults say a woman who has an illegal abortion should face some kind of penalty.",
+   "why": "Pew asked about any penalty, not the homicide law the abolitionist need names, so the tie now says 'some kind of penalty' and keeps its population and comparison.",
+   "check": "The 'from' text matches. The second reader's note says Pew's 'penalty' is any penalty (14% jail, 16% fine or community service, 17% not sure), so 'some kind of penalty' is supported. The tie keeps its population and comparison. Whether the need's Drives should read not shown is for the audit.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    0,
+    2
+   ],
+   "path": "research.needs[7].evidence[0].group_reading",
+   "action": "reword",
+   "from": "78% (illegal in all cases); 73% (illegal, some exceptions)",
+   "to": "78% of people who say abortion should be illegal in all cases; 73% of those who say illegal with some exceptions",
+   "why": "The Measured line named no population on the group side, so 78% read as the activists' own figure; it now names the wider Pew population the finding measures.",
+   "check": "The 'from' text matches. Both populations are the finding's own, so the 78% no longer reads as the activists' figure. The rendered line reads cleanly against '47% of U.S. adults'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    0,
+    2
+   ],
+   "path": "research.needs[7].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "47%",
+   "to": "47% of U.S. adults",
+   "why": "Names the comparison in the same form as the group side, so the line reads as two named populations.",
+   "check": "The 'from' text matches. read_as sees that the figure already names U.S. adults, so the line does not print '(U.S. adults)' a second time.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.conclusions[4]",
+   "action": "drop",
+   "from": "A woman who has an abortion where it is illegal should face a legal penalty.",
+   "to": "",
+   "why": "Its only evidence is people who say abortion should be illegal, while the main organisations reject penalties for women and many activists call the woman a second victim, so 'most of the group accepts' is not shown; no narrower wording fits the section. The disagreement stays on the page in the record note and in the story rejected by the abolitionist wing.",
+   "check": "The only evidence is the wider population, which the page says the organisations differ from on exactly this point, so 'Most of the group accepts' is not shown. No wording about the group fits the accepts list, and an edit cannot move a row. The disagreement stays in the record note, story 0 and split 1.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[5].evidence[0].group_reading",
+   "action": "reword",
+   "from": "89%",
+   "to": "89% of White evangelical Protestants",
+   "why": "Names the stand-in population the finding measures, so 89% is not read as the activists' figure.",
+   "check": "Names the stand-in population exactly as the finding and the second reader's note give it (89% of White evangelical Protestants).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[5].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "70%",
+   "to": "70% of U.S. adults",
+   "why": "Names the comparison in the same form as the group side.",
+   "check": "Supported, and no duplicate name prints after it.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[4].evidence[0].group_reading",
+   "action": "reword",
+   "from": "73%",
+   "to": "73% of White evangelical Protestants",
+   "why": "Names the stand-in population the finding measures, so 73% is not read as the activists' figure.",
+   "check": "Names the stand-in population as the finding gives it (73% of White evangelical Protestants).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[4].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "36%",
+   "to": "36% of U.S. adults",
+   "why": "Names the comparison in the same form as the group side.",
+   "check": "Supported by the note (36% of all adults), and no duplicate name prints after it.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[2].evidence[2].group_reading",
+   "action": "reword",
+   "from": "32% illegal",
+   "to": "32% of Republicans say illegal",
+   "why": "Names the stand-in population the finding measures (Republicans), so 32% is not read as the activists' figure.",
+   "check": "The finding and the note give 32% of Republicans saying illegal. The population is now named on the group side.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[2].evidence[2].comparison_reading",
+   "action": "reword",
+   "from": "20% illegal",
+   "to": "20% of U.S. adults say illegal",
+   "why": "Names the comparison in the same form as the group side.",
+   "check": "Supported (20% of all adults say illegal). It matches the group side's form.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2,
+    10
+   ],
+   "path": "research.needs[10].evidence[0].group_reading",
+   "action": "reword",
+   "from": "70% reduce",
+   "to": "70% of White evangelical Protestants say more support would reduce abortions",
+   "why": "Names the stand-in population and writes out the clipped 'reduce', in the finding's own terms (more support would reduce the number of abortions).",
+   "check": "Names the stand-in and writes out 'reduce' in the finding's terms (more support would reduce the number of abortions). The point that a forecast is not a need is for the audit, not a wording edit.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2,
+    10
+   ],
+   "path": "research.needs[10].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "65% reduce",
+   "to": "65% of U.S. adults",
+   "why": "Names the comparison and drops the clipped shorthand.",
+   "check": "Drops the clipped shorthand. The figure and population are as the finding gives them.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2,
+    10
+   ],
+   "path": "research.needs[11].evidence[0].group_reading",
+   "action": "reword",
+   "from": "58% reduce",
+   "to": "58% of White evangelical Protestants say more support would reduce abortions",
+   "why": "Names the stand-in population and writes out the clipped 'reduce', in the finding's own terms.",
+   "check": "Names the stand-in and writes out 'reduce' as the finding states it (58% of White evangelical Protestants).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2,
+    10
+   ],
+   "path": "research.needs[11].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "58% reduce",
+   "to": "58% of U.S. adults",
+   "why": "Names the comparison and drops the clipped shorthand.",
+   "check": "Supported (58% of all U.S. adults).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2,
+    5
+   ],
+   "path": "research.needs[12].evidence[0].group_reading",
+   "action": "reword",
+   "from": "36%",
+   "to": "36% of people who say abortion should be illegal in all or most cases",
+   "why": "Names the stand-in population the PRRI finding measures, so 36% is not read as the activists' figure.",
+   "check": "The PRRI finding and the note give exactly this population and figure.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2,
+    5
+   ],
+   "path": "research.needs[12].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "36%",
+   "to": "36% of U.S. adults",
+   "why": "Names the comparison in the same form as the group side.",
+   "check": "Supported (36% of Americans).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.needs[9].evidence[0].comparison_reading",
+   "action": "drop",
+   "from": "58% oppose repeal",
+   "to": "",
+   "why": "The 58% is a share opposing repeal set against a share supporting it, so the Measured line compared two different measures; the finding gives no share of all Missouri voters supporting repeal, so no like-for-like comparison can be written and the line is left off. The finding itself, which says what each figure is, stays on the tie's page.",
+   "check": "The note confirms the KFF page gives no share of all voters supporting repeal, so 80% against 58% sets support against opposition. The 11% for no-voters is only in the note and would deepen the circular comparison, so dropping the comparison figure is right. With no pair of readings the Measured line drops out, and the 58% stays in the against point.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.needs[12].need",
+   "action": "reword",
+   "from": "Anti-abortion activists need elected officials who share the activists' view on abortion.",
+   "to": "Anti-abortion activists need elected officials who share their own view on abortion.",
+   "why": "The PRRI question asks whether people vote only for candidates who share their own view; 'the activists' view' made the shared row say most adults need officials who agree with the activists.",
+   "check": "This is the wording the fault proposed. 'Their own' binds to the activists named in the sentence, so the shared row no longer claims most adults want the activists' view. The sentence passes the standalone check.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.splits[3]",
+   "action": "drop",
+   "from": "Gender: men are far more likely than women to call themselves pro-life, a gap Gallup called historic in 2025.",
+   "to": "",
+   "why": "The Gallup gap is among U.S. adults, showing who calls themselves pro-life, not a division inside the activist group; no narrower wording fits Divisions Inside the Group.",
+   "check": "The Gallup figures say who among U.S. adults calls themselves pro-life. They show no division of views inside the activist group, so no narrower wording fits Divisions Inside the Group.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.needs[3].evidence[1].group_reading",
+   "action": "drop",
+   "from": "Treated as non-negotiable by the organisations",
+   "to": "",
+   "why": "An organisations' stance is not a measured figure, so the Measured line set a stance against a share of adults; with it left off the line no longer shows. The Knights of Columbus figure stays in the finding and the point against the tie.",
+   "check": "A stance is not a measured figure. Dropping the group side leaves no pair of readings, so the Measured line disappears. The Knights of Columbus figure stays in the finding and in the against point.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.needs[1].evidence[1].group_reading",
+   "action": "drop",
+   "from": "SBA: national standard needed",
+   "to": "",
+   "why": "Two stances (SBA and the platform) sat under the Measured label; with the group side left off the line no longer shows. Both stances stay in the findings on the tie's page.",
+   "check": "Two stances sat under the Measured label. Without the group side the line does not print, and both stances stay in the findings.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    13,
+    20,
+    21
+   ],
+   "path": "research.record_note",
+   "action": "reword",
+   "from": "The record speaks unevenly for the three populations. No survey of activists or members of the organised movement was found, so the movement's needs rest on its own platform pages, press releases, letters, testimony and self-reported spending. Gallup measures pro-life identification but published no breakdown of what pro-life identifiers want. Pew's March 2022 survey (before Dobbs) is the only source opened that breaks views down by people who say abortion should be illegal in all or most cases; later Pew web reports refused access. Where no source covers the group, White evangelical Protestants or Republicans are used as look-alike populations and are named as such. The organisations and their wider population disagree on at least one point the reader must know: most people who say abortion should be illegal would penalise women, and the main organisations reject that.",
+   "to": "The record speaks unevenly for the activists, for the U.S. adults who call themselves pro-life, and for those who say abortion should be illegal in all or most cases. No survey of activists or members of the organised movement was found, so the movement's needs rest on its own platform pages, press releases, letters, testimony and self-reported spending. Gallup measures pro-life identification but published no breakdown of what pro-life identifiers want. Pew's March 2022 survey, taken before the Supreme Court's Dobbs ruling ended the national right to abortion, is the only source read that breaks views down by people who say abortion should be illegal in all or most cases; later Pew web reports could not be opened. Where no source covers the group, White evangelical Protestants or Republicans are used as look-alike populations and are named as such. The organisations and their wider population disagree on at least one point the reader must know: most people who say abortion should be illegal would penalise women, and the main organisations reject that.",
+   "why": "Names the three populations instead of 'the three populations', explains Dobbs at its first use in running text, and replaces 'source opened' and 'refused access' with plain words.",
+   "check": "Names the three populations the definition describes and explains Dobbs at its first use in running text. It replaces 'opened' and 'refused access' with plain words. No number, date or source changes.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.comparison",
+   "action": "reword",
+   "from": "U.S. adults; where Pew allows it, people who say abortion should be illegal in all or most cases are set against U.S. adults, with White evangelical Protestants or Republicans as named look-alikes where no source separates the group. No source separated people who hold the view but are not active.",
+   "to": "The comparison never sets activists against people who oppose legal abortion but are not active, because no source separated them.",
+   "why": "The look-alike clause repeated the record note's sentence on White evangelical Protestants and Republicans, and the opening restated the header's 'Compared with U.S. adults'; what is left is the one point the note does not already make.",
+   "check": "The look-alike sentence and 'U.S. adults' repeated the record note and the header. The new sentence opens with 'The comparison', so apply.py does not prefix 'Compared with'. It is supported by 'No source separated people who hold the view but are not active.'",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    19,
+    23
+   ],
+   "path": "research.definition",
+   "action": "reword",
+   "from": "Anti-abortion activists are people in the United States who work through advocacy groups, campaigns, churches and pregnancy-help centres to end or limit legal abortion. The organised movement includes National Right to Life, SBA Pro-Life America, March for Life, Students for Life of America, Americans United for Life, the U.S. Conference of Catholic Bishops' pro-life office and pregnancy centre networks, plus a smaller abolitionist wing that wants abortion treated as homicide. The activists are a small, engaged part of two much larger populations that are easily confused with them: the 42% of U.S. adults who call themselves pro-life (Gallup, 2026) and the 36% who say abortion should be illegal in all or most cases (Pew, 2024). Those wider populations do not always share the organisations' positions, most clearly on penalties for women and on exceptions.",
+   "to": "Anti-abortion activists are people in the United States who work through advocacy groups, campaigns, churches and pregnancy-help centres to end or limit legal abortion. The organised movement includes National Right to Life, SBA Pro-Life America, March for Life, Students for Life of America, Americans United for Life, the U.S. Conference of Catholic Bishops' Committee on Pro-Life Activities and pregnancy centre networks, plus a smaller abolitionist wing that wants abortion treated as homicide. The activists are a small, engaged part of two much larger populations that are easily confused with them: U.S. adults who call themselves pro-life and U.S. adults who say abortion should be illegal in all or most cases. Those wider populations do not always share the organisations' positions, most clearly on penalties for women and on exceptions.",
+   "why": "The 42% and 36% are stated once, under How many, with their months; the bishops' body takes the one name used everywhere, spelled out at first use.",
+   "check": "Stating the 42% and 36% only under How many, with their months, is the fix the fault asked for. The bishops' body takes the name the research uses in speaks_for, spelled out at first use.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.size",
+   "action": "reword",
+   "from": "No count of activists exists. About 42 percent of U.S. adults called themselves pro-life in May 2026 (Gallup), and 36 percent said abortion should be illegal in all or most cases in April 2024 (Pew). The organised core is far smaller: SBA Pro-Life America claims over 1 million advocates and Students for Life of America over 1,500 student groups (2026 websites).",
+   "to": "No count of activists exists. About 42% of U.S. adults called themselves pro-life in May 2026 (Gallup), and 36% said abortion should be illegal in all or most cases in April 2024 (Pew). The organised core is far smaller: SBA Pro-Life America claims over 1 million advocates and Students for Life of America over 1,500 student groups (2026 websites).",
+   "why": "Writes the figures in the page's one style ('%'), now that the definition no longer repeats them.",
+   "check": "Changes only the style ('percent' to '%'). Numbers, months and sources are unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    19,
+    20
+   ],
+   "path": "research.organised",
+   "action": "reword",
+   "from": "National advocacy and lobbying groups (National Right to Life with state affiliates; SBA Pro-Life America with its Women Speak Out PAC and door-to-door voter-contact program; Americans United for Life writing model state laws and litigating), mass events (the annual March for Life in Washington and state marches), campus chapters (Students for Life of America, 1,500+ groups), the Catholic bishops' pro-life office and parish networks such as Walking with Moms in Need, and about 2,775 pregnancy centres. A smaller abolitionist wing works through state bills that would treat abortion as homicide, against the opposition of the main organisations.",
+   "to": "National advocacy and lobbying groups (National Right to Life with state affiliates; SBA Pro-Life America with its door-to-door voter-contact program and its political action committee, Women Speak Out PAC; Americans United for Life writing model state laws and litigating), mass events (the annual March for Life in Washington and state marches), campus chapters (Students for Life of America, 1,500+ groups), the Catholic bishops' Committee on Pro-Life Activities and parish networks such as Walking with Moms in Need, and about 2,775 pregnancy centres. A smaller abolitionist wing works through state bills that would treat abortion as homicide, against the opposition of the main organisations.",
+   "why": "Spells out PAC at its first use and gives the bishops' body its one name.",
+   "check": "Right aim, but 'its political action committee, Women Speak Out PAC, and door-to-door voter-contact program' can read as three separate items, making the PAC and Women Speak Out PAC look like two bodies. Putting the appositive last removes that reading.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    19,
+    20
+   ],
+   "path": "research.speaks_for",
+   "action": "reword",
+   "from": "On the record: SBA Pro-Life America (president Marjorie Dannenfelser), National Right to Life (president Carol Tobias), Students for Life of America (Kristan Hawkins), March for Life, Americans United for Life, and the USCCB Committee on Pro-Life Activities. More than 70 such leaders signed the May 2022 letter opposing penalties for women. State Catholic conferences and state right-to-life affiliates testify on state bills.",
+   "to": "On the record: SBA Pro-Life America (president Marjorie Dannenfelser), National Right to Life (president Carol Tobias), Students for Life of America (Kristan Hawkins), March for Life, Americans United for Life, and the Catholic bishops' Committee on Pro-Life Activities. More than 70 such leaders signed the May 2022 letter opposing penalties for women. State Catholic conferences and state right-to-life affiliates testify on state bills.",
+   "why": "Replaces the unexplained 'USCCB' with the bishops' body's one name.",
+   "check": "Replaces the unexplained 'USCCB' with the one name used elsewhere. Nothing else changes.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.record[5].evidence.finding",
+   "action": "reword",
+   "from": "The May 12, 2022 letter, signed by leaders of National Right to Life, SBA List, March for Life, Americans United for Life and the bishops' pro-life committee, called any measure punishing women not pro-life.",
+   "to": "The May 12, 2022 letter, signed by leaders of National Right to Life, SBA Pro-Life America (then the Susan B. Anthony List), March for Life, Americans United for Life and the Catholic bishops' Committee on Pro-Life Activities, called any measure punishing women not pro-life.",
+   "why": "'SBA List' and 'the bishops' pro-life committee' were second names for bodies named otherwise on the page; the second reader's note gives the Susan B. Anthony List as SBA Pro-Life America's earlier name and the signer as chair of the bishops' pro-life committee.",
+   "check": "The second reader's notes on the same EWTN article name Dannenfelser of the Susan B. Anthony List, now SBA Pro-Life America, and Archbishop Lori, chairman of the USCCB pro-life committee. Both names are supported, and the date and claim are unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    19,
+    20
+   ],
+   "path": "research.record[3].evidence.finding",
+   "action": "reword",
+   "from": "SBA's own 2024 election report says it and its PAC spent over $92 million, its largest investment ever.",
+   "to": "SBA Pro-Life America's own 2024 election report says it and its political action committee spent over $92 million, its largest investment ever.",
+   "why": "Uses the organisation's one name and spells out PAC.",
+   "check": "Uses the one name and spells out PAC. The figure and the claim are unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18,
+    19
+   ],
+   "path": "research.splits[2].split",
+   "action": "reword",
+   "from": "A federal standard against leaving abortion to the states: some leaders call any retreat from national protection a surrender, while the largest political group accepted the 2024 platform's states-first position.",
+   "to": "A federal standard against leaving abortion to the states: former Vice President Mike Pence called the 2024 Republican platform's dropping of its call for federal protection of the unborn a profound disappointment to pro-life Republicans, while SBA Pro-Life America accepted the platform.",
+   "why": "Names SBA Pro-Life America instead of 'the largest political group', and puts Pence's own words in place of 'surrender', which the evidence does not say.",
+   "check": "Naming SBA Pro-Life America and using Pence's own words fixes the fault. But the edit keeps 'accepted the platform's states-first position', which the evidence does not support. The confirmed record shows only that SBA's president accepted the platform and said the party remained strongly pro-life at the national level. The corrected a2 finding says she stopped short of endorsing the platform's view that abortion rests with the states. The narrower wording below says only what is shown.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.splits[2].evidence.finding",
+   "action": "reword",
+   "from": "Former Vice President Mike Pence called the 2024 platform change a profound disappointment to pro-life Republicans, while SBA's president said the party remained strongly pro-life at the national level.",
+   "to": "Former Vice President Mike Pence called the 2024 platform change a profound disappointment to pro-life Republicans, while SBA Pro-Life America's president said the Republican Party remained strongly pro-life at the national level.",
+   "why": "Uses the organisation's one name, and names the party the quote names.",
+   "check": "The second reader's note quotes 'The Republican Party remains strongly pro-life at the national level', so naming the party is supported, and SBA takes its one name.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.stories[0].evidence.finding",
+   "action": "reword",
+   "from": "The May 12, 2022 letter signed by more than 70 national and state pro-life leaders called the mother who aborts her child a victim of Roe and rejected penalties for women.",
+   "to": "The May 12, 2022 letter signed by more than 70 national and state pro-life leaders rejected penalties for women and called the mother who aborts her child a victim of Roe v. Wade, the Supreme Court ruling that set a national right to abortion.",
+   "why": "'Roe' was never explained for a general reader.",
+   "check": "Explaining Roe is right, but the appositive followed by 'and rejected penalties for women' lets a reader take the ruling as the thing that rejected penalties. Reordering keeps every word of substance and removes that reading.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.record[2].did",
+   "action": "reword",
+   "from": "Saw total abortion bans in force in 13 states and 6 to 12 week limits in 7 more by November 2026, the laws the movement lobbied for after Dobbs.",
+   "to": "Saw total abortion bans in force in 13 states and 6 to 12 week limits in 7 more by November 2026, the laws the movement lobbied for after the Supreme Court's Dobbs ruling.",
+   "why": "'Dobbs' alone is not plain words, and a record entry is read on its own.",
+   "check": "Names Dobbs as a Supreme Court ruling, so the entry can be read on its own. The record note explains what the ruling did. No number or date changes.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.stories[1].rejected_by",
+   "action": "reword",
+   "from": "Most U.S. adults: 61% favoured mifepristone being available as a prescription drug (Gallup, May 2024) and 54% said medication abortion should be legal against 20% illegal (Pew, April 2024).",
+   "to": "No survey of how safe U.S. adults judge abortion pills taken without an in-person visit was found; most U.S. adults favour access to the pills: 61% favoured mifepristone being available as a prescription drug (Gallup, May 2024) and 54% said medication abortion should be legal against 20% illegal (Pew, April 2024).",
+   "why": "Both figures measure support for access, not a judgment on safety or the in-person visit, so the line now says only what they show and that no measure of the story itself was found.",
+   "check": "Both figures measure support for access, not a judgment on safety, so the line now says only that. The renderer heads a line that opens with 'No' as 'Outside the group' (NAMES_NO_ONE), so the label no longer claims a rejecter. Figures, months and sources are unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    17,
+    21
+   ],
+   "path": "research.arguments[3].weighed_less_by",
+   "action": "reword",
+   "from": "No survey opened measures how far this argument moves U.S. adults.",
+   "to": "No survey was found on how far an appeal to international comparison moves U.S. adults.",
+   "why": "Replaces the research-log 'opened' with plain words; a line that names no one is now labelled by the site's code.",
+   "check": "Replaces 'opened' and the pointer 'this argument' with the argument's own name. Because the line opens with 'No', it renders under 'Outside the group' and not 'Weighed less by'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.arguments[2].premise",
+   "action": "reword",
+   "from": "An appeal to the Constitution and the founders: the 14th Amendment's guarantee that no person be denied life applies to the unborn.",
+   "to": "An appeal to the Constitution: the 14th Amendment's guarantee that no person be denied life applies to the unborn.",
+   "why": "Nothing in the argument or its evidence is about the founders.",
+   "check": "Nothing in the argument or its corrected evidence (a2) mentions the founders. The edit makes the label narrower and true.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.aka[1]",
+   "action": "drop",
+   "from": "the pro-life movement",
+   "to": "",
+   "why": "'The pro-life movement' names the movement with its organisations, not the people.",
+   "check": "'The pro-life movement' names the movement with its organisations, not the people. That fails the aka rule.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.aka[3]",
+   "action": "drop",
+   "from": "the anti-abortion movement",
+   "to": "",
+   "why": "'The anti-abortion movement' names the movement with its organisations, not the people (the same fault as 'the pro-life movement').",
+   "check": "The same fault as 'the pro-life movement', and the aka rule requires dropping it. The name was outside the three shown, so the page does not change.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    11,
+    20
+   ],
+   "path": "research.not_found[0]",
+   "action": "reword",
+   "from": "No survey of activists or members of the organised movement (National Right to Life, SBA Pro-Life America, March for Life, Students for Life, AUL) on their own needs or priorities was found.",
+   "to": "No survey of activists or members of the organised movement (National Right to Life, SBA Pro-Life America, March for Life, Students for Life, Americans United for Life) on their own needs or priorities was found.",
+   "why": "Spells out AUL.",
+   "check": "Spells out AUL. Nothing else changes.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20,
+    21
+   ],
+   "path": "research.not_found[2]",
+   "action": "reword",
+   "from": "Pew's web reports (2024 fact sheet, 2024 and 2026 reports) refused access; the only Pew breakdown by people who say abortion should be illegal is the March 2022 survey, taken before Dobbs. No post-Dobbs figures for that group on exceptions or penalties were opened.",
+   "to": "Pew's web reports (2024 fact sheet, 2024 and 2026 reports) could not be opened; the only Pew breakdown by people who say abortion should be illegal is the March 2022 survey, taken before the Supreme Court's Dobbs ruling. No figures from after the Dobbs ruling on exceptions or penalties were found for people who say abortion should be illegal.",
+   "why": "Plain words for 'refused access' and 'opened', and Dobbs named as the court's ruling.",
+   "check": "Plain words replace 'refused access' and 'opened'. 'That group' becomes the named population, and Dobbs is named as the court's ruling. No date or source changes.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    19,
+    20,
+    21
+   ],
+   "path": "research.not_found[4]",
+   "action": "reword",
+   "from": "No survey of the group on IVF; the USCCB page on reproductive technology refused access, so the Catholic bishops' teaching on IVF is not quoted.",
+   "to": "No survey of the group on IVF; the U.S. Conference of Catholic Bishops' page on reproductive technology could not be opened, so the Catholic bishops' teaching on IVF is not quoted.",
+   "why": "Spells out USCCB and says 'could not be opened' for 'refused access'.",
+   "check": "Spells out USCCB and says 'could not be opened'. Nothing else changes.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    11,
+    20,
+    21
+   ],
+   "path": "research.not_found[5]",
+   "action": "reword",
+   "from": "No survey breakdown of support for the Hyde Amendment by abortion view; AUL's 'nearly 6 in 10' figure is for U.S. adults from a Knights of Columbus survey not opened here.",
+   "to": "No survey breakdown of support for the Hyde Amendment, the ban on federal abortion funding, by abortion view was found; Americans United for Life's 'nearly 6 in 10' figure is for U.S. adults, from a Knights of Columbus survey that was not itself read.",
+   "why": "Explains Hyde at its first use on the page (in the research's own words for it, from the tie), spells out AUL, and drops 'not opened here'.",
+   "check": "Explains Hyde in the research's own words from the tie ('the ban on federal abortion funding') and spells out AUL. 'Not opened here' becomes plain words, and the figure and source are unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.not_found[6]",
+   "action": "reword",
+   "from": "nrlc.org refused access, so National Right to Life's mission statement and stated positions were read only through other sources.",
+   "to": "National Right to Life's website (nrlc.org) could not be opened, so its mission statement and stated positions were read only through other sources.",
+   "why": "Plain words for 'refused access'.",
+   "check": "Plain words for 'refused access'. 'Its' refers to National Right to Life, which the sentence names.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    19,
+    20,
+    21
+   ],
+   "path": "research.not_found[7]",
+   "action": "reword",
+   "from": "OpenSecrets refused access; no movement-wide totals for anti-abortion PAC contributions, outside spending or lobbying were found, only SBA's self-reported $92 million.",
+   "to": "OpenSecrets could not be opened; no movement-wide totals for anti-abortion political action committee contributions, outside spending or lobbying were found, only SBA Pro-Life America's self-reported $92 million.",
+   "why": "Plain words for 'refused access', PAC spelled out, and the organisation's one name.",
+   "check": "Plain words for 'refused access', PAC is spelled out and SBA takes its one name. The $92 million is unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.not_found[8]",
+   "action": "reword",
+   "from": "Ballotpedia result pages returned empty and Guttmacher refused access; the Kansas 2022 vote share and per-state 2022 results were not sourced.",
+   "to": "Ballotpedia's result pages and Guttmacher's site could not be opened; the Kansas 2022 vote share and per-state 2022 results were not sourced.",
+   "why": "Plain words for 'returned empty' and 'refused access'.",
+   "check": "Uses the plain 'could not be opened' that the rules ask for in place of the tool-log phrases. What was not sourced is unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.not_found[11]",
+   "action": "reword",
+   "from": "March for Life attendance figures were not on its home page; its mission page was not opened successfully.",
+   "to": "March for Life attendance figures were not on its home page, and its mission page could not be opened.",
+   "why": "Plain words for 'not opened successfully'.",
+   "check": "Plain words for 'not opened successfully'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.not_found[12]",
+   "action": "reword",
+   "from": "SBA Pro-Life America's site shows no position on the Comstock Act; only Students for Life's call for its enforcement was found.",
+   "to": "SBA Pro-Life America's site shows no position on the Comstock Act, a federal law against sending abortion drugs by mail; only Students for Life's call for its enforcement was found.",
+   "why": "Explains the Comstock Act for a general reader, as the research ties it to mailed pills.",
+   "check": "Explains the Comstock Act at its only use on the page, in line with how the research ties it to mailed pills (Students for Life's call for its enforcement against pills sent into states with bans). It adds no number or date.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.not_found[14]",
+   "action": "reword",
+   "from": "AP-NORC's abortion topic page returned not found, so no AP-NORC data were used.",
+   "to": "AP-NORC's abortion topic page could not be found, so no AP-NORC data were used.",
+   "why": "Plain words for 'returned not found'.",
+   "check": "Plain words for 'returned not found'.",
+   "round": 1
+  }
+ ],
+ "turned_down": [],
+ "unfixed": [
+  {
+   "fault_id": 3,
+   "reason": "Every figure the research has for this need picks its population out by the vote being measured (Missouri voters who voted yes on the repeal measure), so any tie written from it stays close to true by definition. Fixing it needs a stand-in population not defined by that vote, which the research does not have, or the tie audit marking the tie unfit so its Drives and Interest score read not shown.",
+   "round": 1
+  },
+  {
+   "fault_id": 6,
+   "reason": "The header's comparison line comes from the group's entry in the wave file (its compare field), not from the research, so no edit to the research changes it; that field should read 'U.S. adults'. The record paragraph now says that no source separated people who oppose legal abortion but are not active.",
+   "round": 1
+  },
+  {
+   "fault_id": 0,
+   "reason": "Partly fixed above: the tie and the Measured line now name the wider population and say 'some kind of penalty'. Whether a wider population's support for any penalty shows the abolitionist wing's need for the homicide law is a question for the tie audit, which rewording cannot settle.",
+   "round": 1
+  },
+  {
+   "fault_id": 10,
+   "reason": "Partly fixed above: the Measured lines now name White evangelical Protestants and write out 'reduce'. The figures still measure a forecast (more support would reduce abortions) and not a want for the support; no measure of support for the policies is in the research, so whether the two common-ground ties show their needs is for the tie audit.",
+   "round": 1
+  }
+ ]
+}

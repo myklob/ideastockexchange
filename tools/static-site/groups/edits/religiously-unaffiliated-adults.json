@@ -1,0 +1,790 @@
+{
+ "key": "religiously-unaffiliated-adults",
+ "edits": [
+  {
+   "fault_ids": [
+    0,
+    14
+   ],
+   "path": "research.needs[10].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "Other U.S. adults",
+   "to": "Religiously affiliated adults",
+   "why": "The second reader found that Pew's chart and table compare the 26% of nones with 17% of religiously affiliated adults, not with other U.S. adults, so the Measured line now names that group.",
+   "check": "The from text matches. The second reader's corrected n10.e0 gives 17% of religiously affiliated adults, so the comparison group is named correctly.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    0,
+    14
+   ],
+   "path": "verdicts.items[41].comparison_reading",
+   "action": "reword",
+   "from": "17%",
+   "to": "17% of religiously affiliated adults",
+   "why": "Names the comparison group beside its figure, so the Measured line reads '26% against 17% of religiously affiliated adults', in the same form as the other Measured lines.",
+   "check": "n10.e0 is a corrected item, so the second reader's comparison_reading can be edited. The new text names the group the corrected item gives. The line now reads '26% against 17% of religiously affiliated adults', which fixes the mixed format.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[10].tie_claim",
+   "action": "reword",
+   "from": "A larger share of religiously unaffiliated adults than of other U.S. adults said they had felt lonely in the preceding week.",
+   "to": "A larger share of religiously unaffiliated adults than of religiously affiliated adults said they had felt lonely at least occasionally in the past week.",
+   "why": "The corrected figures (26% against 17%) compare nones with religiously affiliated adults, and the question asked about feeling lonely at least occasionally, so the tie now names the same comparison and measure as the Measured line.",
+   "check": "The from text matches. The tie now names religiously affiliated adults and 'at least occasionally', both from the second reader's chart label. The tie matcher now picks this finding.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[10].evidence[0].question",
+   "action": "reword",
+   "from": "Felt lonely in the past week",
+   "to": "Felt lonely at least occasionally in last seven days",
+   "why": "The second reader found the figures under Pew's chart label 'Felt lonely at least occasionally in last seven days', so the Measured line's label now gives the measure the 26% and 17% count, as the tie does.",
+   "check": "The new label is Pew's own chart label, as the second reader quotes it.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.not_found[3]",
+   "action": "drop",
+   "from": "Percentages for loneliness among nones: Pew’s text says nones were more likely than other adults to report feeling lonely but gives no figures.",
+   "to": "",
+   "why": "The second reader found the loneliness percentages in Pew's own chart and table (26% of nones against 17% of religiously affiliated adults), and the page now shows them, so the gap was not a gap.",
+   "check": "The from text matches. The second reader found the figures, so the not-found entry contradicts the page and is rightly dropped.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.conclusions[0]",
+   "action": "drop",
+   "from": "Abortion should be legal in all or most cases.",
+   "to": "",
+   "why": "60% of U.S. adults also say abortion should be legal in all or most cases, so most of the comparison group shares the conclusion. Only white evangelical Protestants, who are not the page's main comparison, do the opposite. The group's view on abortion stays on the page as a need with its own Measured line.",
+   "check": "60% of U.S. adults hold the same conclusion, so the row does not fit the section. No narrower wording makes most of the comparison group do the opposite. The view stays on the page as need 3.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    1,
+    14
+   ],
+   "path": "research.conclusions[5]",
+   "action": "drop",
+   "from": "Same-sex couples should have the legal right to marry.",
+   "to": "",
+   "why": "65% of U.S. adults also support same-sex marriage, so most of the comparison group shares the conclusion, and no group in the research opposes it by a stated majority (37% of white evangelical Protestants support it, with no opposing share given). The figure still stands as a finding under the LGBTQ need.",
+   "check": "65% of U.S. adults share the conclusion, so the row does not fit the section, and no narrower wording fits. The figure stays as a finding under need 4.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    1,
+    16
+   ],
+   "path": "research.conclusions[6]",
+   "action": "drop",
+   "from": "The United States should be a Christian nation in its laws and identity.",
+   "to": "",
+   "why": "Only 30% of U.S. adults qualify as Christian nationalists, so most of the comparison group also rejects the conclusion. The row also repeated the Christian nation need's Measured line figure for figure (7%, 30%, 66%), which stays there.",
+   "check": "Most U.S. adults do not hold the opposite: 30% qualify as Christian nationalists, and Pew's RLS has 47% favoring a declaration. The row also repeated need 0's Measured line figure for figure.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    1,
+    16
+   ],
+   "path": "research.conclusions[7]",
+   "action": "drop",
+   "from": "Global climate change is an extremely or very serious problem.",
+   "to": "",
+   "why": "57% of U.S. adults also call climate change an extremely or very serious problem, so most of the comparison group shares the conclusion. The row also repeated the climate need's Measured line figure for figure (70%, 57%, 34%) under a second title for the same Pew report; the need keeps the figures under one title.",
+   "check": "57% of U.S. adults share the conclusion. The row also repeated the climate need's Measured line under a second title for the same source.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.conclusions[4]",
+   "action": "drop",
+   "from": "Science does more good than harm in society.",
+   "to": "",
+   "why": "The same claim and the same figures (56%, 16 points above religiously affiliated adults) already stand under Arguments That Carry Weight With Them, where the comparison fits. The science claim is kept in that one section.",
+   "check": "The same claim and figures (56%, 16 points) stand in arguments[1]. Dropping the conclusion removes the duplicate that fault 16 names.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2,
+    14
+   ],
+   "path": "research.needs[3].evidence[1].finding",
+   "action": "reword",
+   "from": "In PRRI’s 2024 American Values Survey, 83% of religiously unaffiliated Americans said abortion should be legal in most or all cases, against 29% of white evangelical Protestants.",
+   "to": "In PRRI’s 2024 American Values Survey, 83% of religiously unaffiliated Americans said abortion should be legal in most or all cases, against 62% of U.S. adults and 29% of white evangelical Protestants.",
+   "why": "Adds the figure for U.S. adults (62%) that the second reader found on the same PRRI page ('About six in ten Americans (62%) say abortion should be legal in most or all cases'), so the finding gives the comparison the tie names.",
+   "check": "The from text matches. The 62% is in the second reader's n3.e1 note ('About six in ten Americans (62%)...'), so the finding now gives the comparison the tie names.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[3].evidence[1].comparison_reading",
+   "action": "reword",
+   "from": "29%",
+   "to": "62% of U.S. adults; 29% of white evangelical Protestants",
+   "why": "The Measured line gave only white evangelical Protestants while the tie compares with U.S. adults. It now reads '83% against 62% of U.S. adults; 29% of white evangelical Protestants', with the 62% from the second reader's check of the same PRRI page.",
+   "check": "Gives the U.S. adults figure that the tie compares with. The 62% comes from the second reader's confirmed note on the same PRRI page.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[3].evidence[1].comparison_group",
+   "action": "reword",
+   "from": "White evangelical Protestants",
+   "to": "U.S. adults; white evangelical Protestants",
+   "why": "Names both comparison groups the reading now gives, so the Measured line and the tie compare the group with U.S. adults.",
+   "check": "Both parts are named in the reading, so the line reads '83% against 62% of U.S. adults; 29% of white evangelical Protestants' with no repeated parenthesis. The tie matcher still picks this finding.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.needs[0].evidence[0].question",
+   "action": "reword",
+   "from": "Agreement with five statements including “The U.S. government should declare America a Christian nation” and “U.S. laws should be based on Christian values”",
+   "to": "Qualify as Christian nationalists (adherents or sympathizers) on PRRI’s scale of five statements, such as ‘The U.S. government should declare America a Christian nation’",
+   "why": "The 7% is the share who qualify as Christian nationalists on PRRI's five-statement scale, not agreement with any one statement. The label now says so, and the statement inside it takes single quotation marks so the marks no longer nest.",
+   "check": "The label now says what the 7% is: the share who qualify as Christian nationalists, adherents or sympathizers, as in the finding and the second reader's note. The inner single quotation marks end the nesting.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[0].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "30% of all Americans; 66% of white evangelical Protestants",
+   "to": "30% of U.S. adults; 66% of white evangelical Protestants",
+   "why": "Calls the whole population 'U.S. adults', the name the tie and the other Measured lines use, instead of 'all Americans'.",
+   "check": "Calls the whole population by the name the tie uses, which fault 14 asks for. The figures are unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[0].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "All Americans; white evangelical Protestants",
+   "to": "U.S. adults; white evangelical Protestants",
+   "why": "Calls the whole population 'U.S. adults', as the tie does.",
+   "check": "Matches the new comparison_reading, so the Measured line stays free of a parenthesis.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[4].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "59% of all Americans; 31% of white evangelical Protestants",
+   "to": "59% of U.S. adults; 31% of white evangelical Protestants",
+   "why": "Calls the whole population 'U.S. adults', the name the tie under it uses, instead of 'all Americans'.",
+   "check": "Calls the whole population by one name. The figures are unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[4].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "All Americans; white evangelical Protestants",
+   "to": "U.S. adults; white evangelical Protestants",
+   "why": "Calls the whole population 'U.S. adults', as the tie does.",
+   "check": "Matches the reading and the tie.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[6].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "53%",
+   "to": "53% of U.S. adults",
+   "why": "The Measured line read '53% against 53% (All Americans)' over a tie that says 'U.S. adults'. It now reads '53% against 53% of U.S. adults'.",
+   "check": "Fixes the quoted line '53% against 53% (All Americans)' so the Measured line names U.S. adults, as the tie does.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[6].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "All Americans",
+   "to": "U.S. adults",
+   "why": "Calls the whole population 'U.S. adults', as the tie does.",
+   "check": "Matches the tie. The tie matcher now matches the comparison group exactly.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "verdicts.items[30].comparison_reading",
+   "action": "reword",
+   "from": "30%",
+   "to": "30% of religiously affiliated adults",
+   "why": "Names the comparison group beside its figure, so the Measured line reads '27% against 30% of religiously affiliated adults', in the same form as the other Measured lines.",
+   "check": "n7.e0 is a corrected item, so its comparison_reading can be edited. The corrected finding gives 30% of religiously affiliated Americans, so naming the group is supported.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[11].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "65%",
+   "to": "65% of religiously affiliated adults",
+   "why": "Names the comparison group beside its figure, so the Measured line reads 'against 65% of religiously affiliated adults', in the same form as the other Measured lines.",
+   "check": "n11.e0 is confirmed, so the research's words are the ones shown. Naming the group matches the comparison_group.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.arguments[2]",
+   "action": "drop",
+   "from": "The First Amendment requires a strict separation of government and religion.",
+   "to": "",
+   "why": "The only evidence is American Atheists' description of itself, which shows what one advocacy group holds, not that religiously unaffiliated adults weigh the argument more than others do; the row's own line says many ordinary nones care less about it. No figure for the group is attached to this row, so no narrower wording fits the section.",
+   "check": "The only evidence is American Atheists' self-description (a2), which cannot show the group weighs the argument more than others. A wording edit cannot swap in the RLS figure, because it would not match the confirmed source. No narrower wording fits the section.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "research.stories[0].rejected_by",
+   "action": "reword",
+   "from": "Most U.S. adults, 65% of whom told Gallup in May 2026 it would be positive for society if more Americans were religious.",
+   "to": "About half of religiously affiliated adults, who did not agree a great deal or a fair amount in Pew’s July-August 2023 survey (50% of religiously affiliated adults agreed, against eight in ten nones).",
+   "why": "The Gallup figure answered a different question (whether more religiousness would be good for society). The second reader found the same Pew table gives 50% of religiously affiliated adults agreeing that religion causes division and intolerance, so the line now gives that figure.",
+   "check": "The aim is right. The Gallup item answered a different question, and the s0 note gives 50% of religiously affiliated adults agreeing. As worded, though, '(50% of them agreed)' straight after 'About half of religiously affiliated adults' reads as if the rejecting half agreed. The corrected words say who the half is, in the pattern of stories[2].",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.needs[11].evidence[0].group_reading",
+   "action": "reword",
+   "from": "98% agnostics; 97% atheists; 83% nothing in particular",
+   "to": "89% (agnostics 98%, atheists 97%, nothing in particular 83%)",
+   "why": "The tie is about the whole group, and the second reader found the whole group's figure (89%) in the same Pew table. The parts follow in brackets.",
+   "check": "The n11.e0 note gives all nones 89%, with agnostics 98%, atheists 97% and nothing in particular 83%. The whole group's figure now leads, as the tie needs.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.needs[11].evidence[0].question",
+   "action": "reword",
+   "from": "Is it necessary to believe in God to be moral and have good values",
+   "to": "It is possible to be moral and have good values without believing in God",
+   "why": "The figures are shares saying it is possible to be moral without believing in God, in the source's words, so the label now names the answer counted, not a question whose 'yes' would mean the opposite.",
+   "check": "The label now names the answer counted, in the source's words from the quote. 'It' here is an empty subject and points at nothing.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.needs[11].evidence[0].finding",
+   "action": "reword",
+   "from": "In Pew’s 2023 survey, 98% of agnostics, 97% of atheists and 83% of the nothing-in-particular group said it is possible to be moral without believing in God, against 65% of religiously affiliated adults.",
+   "to": "In Pew’s 2023 survey, 89% of religious nones, including 98% of agnostics, 97% of atheists and 83% of the nothing-in-particular group, said it is possible to be moral without believing in God, against 65% of religiously affiliated adults.",
+   "why": "Adds the whole group's figure (89%), which the second reader found in the same Pew table, so the finding gives the figure the Measured line and the tie use.",
+   "check": "The from text matches. The 89% is in the second reader's n11.e0 note. All other figures are unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.needs[1].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "U.S. adults; white evangelical Protestants",
+   "to": "U.S. adults",
+   "why": "The second reader removed the white evangelical figure, so the comparison is U.S. adults alone; the Measured line no longer repeats 'U.S. adults' or names a group with no figure.",
+   "check": "The corrected n1.e0 removed the white evangelical figure, so naming that group left a group with no figure and repeated U.S. adults. The line now reads '59% against 37% of U.S. adults'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.needs[1].evidence[0].question",
+   "action": "reword",
+   "from": "Should teachers be allowed to lead their classes in prayer (required participation, optional participation, or not at all)",
+   "to": "Public school teachers should not be allowed to lead their classes in prayer at all",
+   "why": "The 59% and 37% are the shares choosing 'not at all', in the words of Pew's answer option as the second reader quotes it, so the label now names the answer counted.",
+   "check": "The label is the answer option from Pew's topline, as the second reader quotes it, so it says what the 59% and 37% count.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.needs[8].need",
+   "action": "reword",
+   "from": "Religiously unaffiliated adults need elected representatives who openly share a nonreligious outlook, in rough proportion to the group’s share of voters.",
+   "to": "Religiously unaffiliated adults need elected representatives who openly share a nonreligious outlook, in rough proportion to their share of U.S. adults.",
+   "why": "The figure is the group's share of U.S. adults (28%), not of voters, and nones turn out at lower rates (39% against 51%), so the need now names the share the figure measures.",
+   "check": "The figure is a share of U.S. adults (28%), not of voters. The need now names the benchmark the Measured line shows, and 'their' refers to the sentence's own subject.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.needs[8].evidence[0].group_reading",
+   "action": "reword",
+   "from": "under 1% of Congress (3 members)",
+   "to": "Religiously unaffiliated adults are under 1% of Congress (3 members)",
+   "why": "Says what the first figure is, so the Measured line reads 'Religiously unaffiliated adults are under 1% of Congress (3 members) against 28% of U.S. adults', two shares made up by the group, not a view 28% of U.S. adults hold.",
+   "check": "The Measured line now reads as two shares the group makes up: 'Religiously unaffiliated adults are under 1% of Congress (3 members) against 28% of U.S. adults'. The numbers are unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.needs[8].scenario",
+   "action": "reword",
+   "from": "If religiously unaffiliated adults stay near three in ten U.S. adults while openly unaffiliated members stay below 1% of Congress, nones will need candidates who share their outlook to win office.",
+   "to": "If the unaffiliated share of women aged 18 to 29 keeps rising, as it did from 29% in 2013 to 43% in 2025, while religiously unaffiliated members stay below 1% of Congress, religiously unaffiliated adults will need candidates who share their outlook to win office.",
+   "why": "The scenario described things staying as they are. It now names a change the research records (PRRI's 2025 census: young women's unaffiliated share up from 29% in 2013 to 43% in 2025), narrowed to young women because young men's share stayed at 35%.",
+   "check": "The from text matches. The scenario now names a change recorded in confirmed sp4: young women 18 to 29, 29% in 2013 and 43% in 2025. It is narrowed to women because young men stayed at 35%.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    12
+   ],
+   "path": "research.stories[1].rejected_by",
+   "action": "reword",
+   "from": "Not measured among religiously affiliated adults in the passage found; inside the group, the nothing-in-particular part holds it least.",
+   "to": "Most religiously affiliated adults (31% of them agreed a great deal or a fair amount in Pew’s 2023 survey, against 69% of nones).",
+   "why": "'In the passage found' described the research, not the group, and the line said no one outside the group was measured. The second reader found 31% of religiously affiliated adults agreeing in the same Pew table, so the line now names who mostly rejects the story.",
+   "check": "The s1 note gives 31% of religiously affiliated adults agreeing, so most of them do not agree. The edit removes the research-process words 'in the passage found' and names who rejects the story.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.arguments[3]",
+   "action": "drop",
+   "from": "The conduct of religious organizations and religious people is a reason to keep away from religion.",
+   "to": "",
+   "why": "The section holds arguments the group weighs more heavily than others do, and the row says itself that no comparison was found: the 47% is a reason nones give for being nonreligious, which religiously affiliated adults were not asked. A row cannot be moved to Stories, and no narrower wording fits this section.",
+   "check": "The row gives no comparison with others, so it does not fit a section of arguments weighed more than others. An edit cannot move a row, and no narrower wording fits.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[5].evidence[2].year",
+   "action": "reword",
+   "from": "2023",
+   "to": "2024",
+   "why": "Pew's report 'Religious Nones in America: Who They Are and What They Believe' and its chapters were published in January 2024 (the address carries 2024/01/24, and the second reader's corrected findings call it 'Pew's January 2024 report'). The source now carries that one year everywhere; the finding keeps the survey date.",
+   "check": "The source is a chapter of Pew's report dated 2024/01/24. The second reader's sp2 and n7.e1 corrections state it was published in January 2024.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[7].evidence[0].year",
+   "action": "reword",
+   "from": "2023",
+   "to": "2024",
+   "why": "Pew's report 'Religious Nones in America: Who They Are and What They Believe' and its chapters were published in January 2024 (the address carries 2024/01/24, and the second reader's corrected findings call it 'Pew's January 2024 report'). The source now carries that one year everywhere; the finding keeps the survey date.",
+   "check": "Same report, published January 2024 per the second reader's corrected items.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[7].evidence[1].year",
+   "action": "reword",
+   "from": "2023",
+   "to": "2024",
+   "why": "Pew's report 'Religious Nones in America: Who They Are and What They Believe' and its chapters were published in January 2024 (the address carries 2024/01/24, and the second reader's corrected findings call it 'Pew's January 2024 report'). The source now carries that one year everywhere; the finding keeps the survey date.",
+   "check": "Same report, published January 2024 per the second reader's corrected items.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[10].evidence[0].year",
+   "action": "reword",
+   "from": "2022",
+   "to": "2024",
+   "why": "Pew's report 'Religious Nones in America: Who They Are and What They Believe' and its chapters were published in January 2024 (the address carries 2024/01/24, and the second reader's corrected findings call it 'Pew's January 2024 report'). The source now carries that one year everywhere; the finding keeps the survey date.",
+   "check": "This chapter of the same report is dated 2024/01/24, and the 2022 survey date stays in the finding.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[10].evidence[1].year",
+   "action": "reword",
+   "from": "2023",
+   "to": "2024",
+   "why": "Pew's report 'Religious Nones in America: Who They Are and What They Believe' and its chapters were published in January 2024 (the address carries 2024/01/24, and the second reader's corrected findings call it 'Pew's January 2024 report'). The source now carries that one year everywhere; the finding keeps the survey date.",
+   "check": "This chapter of the same report is dated 2024/01/24.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[11].evidence[0].year",
+   "action": "reword",
+   "from": "2023",
+   "to": "2024",
+   "why": "Pew's report 'Religious Nones in America: Who They Are and What They Believe' and its chapters were published in January 2024 (the address carries 2024/01/24, and the second reader's corrected findings call it 'Pew's January 2024 report'). The source now carries that one year everywhere; the finding keeps the survey date.",
+   "check": "This chapter of the same report is dated 2024/01/24.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.stories[0].evidence.year",
+   "action": "reword",
+   "from": "2023",
+   "to": "2024",
+   "why": "Pew's report 'Religious Nones in America: Who They Are and What They Believe' and its chapters were published in January 2024 (the address carries 2024/01/24, and the second reader's corrected findings call it 'Pew's January 2024 report'). The source now carries that one year everywhere; the finding keeps the survey date.",
+   "check": "This chapter of the same report is dated 2024/01/24.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.stories[1].evidence.year",
+   "action": "reword",
+   "from": "2023",
+   "to": "2024",
+   "why": "Pew's report 'Religious Nones in America: Who They Are and What They Believe' and its chapters were published in January 2024 (the address carries 2024/01/24, and the second reader's corrected findings call it 'Pew's January 2024 report'). The source now carries that one year everywhere; the finding keeps the survey date.",
+   "check": "This chapter of the same report is dated 2024/01/24.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.stories[2].evidence.year",
+   "action": "reword",
+   "from": "2023",
+   "to": "2024",
+   "why": "Pew's report 'Religious Nones in America: Who They Are and What They Believe' and its chapters were published in January 2024 (the address carries 2024/01/24, and the second reader's corrected findings call it 'Pew's January 2024 report'). The source now carries that one year everywhere; the finding keeps the survey date.",
+   "check": "Same report, published January 2024.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.stories[3].evidence.year",
+   "action": "reword",
+   "from": "2023",
+   "to": "2024",
+   "why": "Pew's report 'Religious Nones in America: Who They Are and What They Believe' and its chapters were published in January 2024 (the address carries 2024/01/24, and the second reader's corrected findings call it 'Pew's January 2024 report'). The source now carries that one year everywhere; the finding keeps the survey date.",
+   "check": "This chapter of the same report is dated 2024/01/24.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.arguments[0].evidence.year",
+   "action": "reword",
+   "from": "2023",
+   "to": "2024",
+   "why": "Pew's report 'Religious Nones in America: Who They Are and What They Believe' and its chapters were published in January 2024 (the address carries 2024/01/24, and the second reader's corrected findings call it 'Pew's January 2024 report'). The source now carries that one year everywhere; the finding keeps the survey date.",
+   "check": "This chapter of the same report is dated 2024/01/24.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.arguments[1].evidence.year",
+   "action": "reword",
+   "from": "2023",
+   "to": "2024",
+   "why": "Pew's report 'Religious Nones in America: Who They Are and What They Believe' and its chapters were published in January 2024 (the address carries 2024/01/24, and the second reader's corrected findings call it 'Pew's January 2024 report'). The source now carries that one year everywhere; the finding keeps the survey date.",
+   "check": "This chapter of the same report is dated 2024/01/24.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.record[2].evidence.year",
+   "action": "reword",
+   "from": "2022",
+   "to": "2024",
+   "why": "Pew's report 'Religious Nones in America: Who They Are and What They Believe' and its chapters were published in January 2024 (the address carries 2024/01/24, and the second reader's corrected findings call it 'Pew's January 2024 report'). The source now carries that one year everywhere; the finding keeps the survey date.",
+   "check": "This chapter of the same report is dated 2024/01/24, and the 2022 midterm date stays in the text.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.splits[0].evidence.year",
+   "action": "reword",
+   "from": "2023",
+   "to": "2024",
+   "why": "Pew's report 'Religious Nones in America: Who They Are and What They Believe' and its chapters were published in January 2024 (the address carries 2024/01/24, and the second reader's corrected findings call it 'Pew's January 2024 report'). The source now carries that one year everywhere; the finding keeps the survey date.",
+   "check": "This chapter of the same report is dated 2024/01/24.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.splits[2].evidence.year",
+   "action": "reword",
+   "from": "2022",
+   "to": "2024",
+   "why": "Pew's report 'Religious Nones in America: Who They Are and What They Believe' and its chapters were published in January 2024 (the address carries 2024/01/24, and the second reader's corrected findings call it 'Pew's January 2024 report'). The source now carries that one year everywhere; the finding keeps the survey date.",
+   "check": "Fixes the quoted citation '(2022)' sitting under a finding that calls it Pew's January 2024 report. sp2 states the publication date.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.splits[3].evidence.year",
+   "action": "reword",
+   "from": "2023",
+   "to": "2024",
+   "why": "Pew's report 'Religious Nones in America: Who They Are and What They Believe' and its chapters were published in January 2024 (the address carries 2024/01/24, and the second reader's corrected findings call it 'Pew's January 2024 report'). The source now carries that one year everywhere; the finding keeps the survey date.",
+   "check": "This chapter of the same report is dated 2024/01/24.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.stories[4]",
+   "action": "drop",
+   "from": "Many religiously unaffiliated adults hold that the country would be worse off if more Americans were religious.",
+   "to": "",
+   "why": "The story and the rejected conclusion 'U.S. society would be better off if more Americans were religious' are the same claim from opposite sides, resting on the same Gallup figures. The claim is kept once, as the conclusion.",
+   "check": "The story and the rejected conclusion c3 are one claim from opposite sides, resting on the same Gallup figures. The claim is kept once.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.conclusions[3].evidence.finding",
+   "action": "reword",
+   "from": "In Gallup’s May 2026 poll, 27% of nonreligious adults said more religiousness would be positive for U.S. society and 55% negative, against 65% of U.S. adults saying positive.",
+   "to": "In Gallup’s May 2026 poll, 27% of nonreligious adults, Gallup’s term for adults with no religious preference, said more religiousness would be positive for U.S. society and 55% negative, against 65% of U.S. adults saying positive.",
+   "why": "Says that Gallup's 'nonreligious' means adults with no religious preference (the second reader's reading of Gallup's page), a different measure from the atheist, agnostic or 'nothing in particular' answer that defines the group; the record note already gives Gallup's lower estimate of the group's size (22%).",
+   "check": "The from text matches. The s4 note confirms Gallup's 'nonreligious' means people without a religious preference, so the reader can see the figure uses Gallup's own population.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.record[5].did",
+   "action": "reword",
+   "from": "Kept membership in the largest secular advocacy group, FFRF, at about 40,000 in 2024, a sliver of a population that is about three in ten U.S. adults, and FFRF says its members differ from nones in general.",
+   "to": "Rarely joined the Freedom From Religion Foundation, whose membership held at about 40,000 in 2024, a sliver of a population that is about three in ten U.S. adults.",
+   "why": "'Kept membership at about 40,000' described the organisation, not the group. The row now says what the group did (rarely joined), cites the membership once, and leaves the member profile to Who speaks for them.",
+   "check": "The row now says what the group did. About 40,000 members against a group of about three in ten U.S. adults supports 'rarely joined'. The member profile is left to Who speaks for them, and the unconfirmed 'largest secular advocacy group' is gone.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.record[5].evidence.finding",
+   "action": "reword",
+   "from": "FFRF reported in 2024 that its membership held at about 40,000, with an average member age of 66.6, and that its members are more liberal and more focused on state/church separation than nones as a whole.",
+   "to": "FFRF reported in 2024 that its membership held at about 40,000.",
+   "why": "Removes the member profile (average age, politics), which Who speaks for them already gives, so the row cites the membership once.",
+   "check": "Narrower. Keeps only the membership figure from the confirmed quote and drops the profile that is given elsewhere.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.record[2].did",
+   "action": "reword",
+   "from": "Turned out at lower rates than religiously affiliated citizens in the 2022 midterms (39% vs. 51%), with atheists and agnostics near the affiliated rate and the nothing-in-particular group below it.",
+   "to": "Turned out at lower rates than religiously affiliated citizens in the 2022 midterms (39% vs. 51%).",
+   "why": "The closing clause restated the Divisions row that gives the turnout of each part (atheists 50%, agnostics 49%), so it is left there.",
+   "check": "The from text matches. Dropping the closing clause removes the repeat of the Divisions row (sp2), which gives the figures for each part.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[7].need",
+   "action": "reword",
+   "from": "Religiously unaffiliated adults need elected officials who listen and respond when constituents contact them.",
+   "to": "Religiously unaffiliated adults need ways to make their views heard by elected officials and at government meetings.",
+   "why": "The figure counts people who contacted an elected official or attended a government meeting; nothing measured whether officials listen or respond. The need now matches what was measured.",
+   "check": "The need now matches what was measured: contacting officials or attending government meetings. Nothing measured whether officials respond. 'Their' refers to the sentence's own subject.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[7].tie_claim",
+   "action": "reword",
+   "from": "About the same share of religiously unaffiliated adults as of religiously affiliated adults say they have contacted an elected official in the past year.",
+   "to": "About the same share of religiously unaffiliated adults as of religiously affiliated adults say they have contacted an elected official or attended a government meeting in the past year.",
+   "why": "The second reader found that Pew's question covers contacting an elected official or attending a government meeting, so the tie now names the whole measure.",
+   "check": "The corrected n7.e0 shows the question combines contacting an official with attending a government meeting. The tie now names the whole measure and still matches the comparison group.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[7].evidence[0].question",
+   "action": "reword",
+   "from": "Contacted an elected official in the past year",
+   "to": "Contacted an elected official or attended a government meeting in the past year",
+   "why": "The label now names the whole measure the second reader found in Pew's question.",
+   "check": "The label now gives the whole measure, from the corrected quote.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[7].measured_by",
+   "action": "reword",
+   "from": "Share who contact an elected official and say they got a response.",
+   "to": "Share who contacted an elected official or attended a government meeting in the past year.",
+   "why": "The need is no longer about getting a response, which no survey asked; it is measured by what Pew asked.",
+   "check": "The old measure (got a response) belonged to the replaced need and was never asked. The new one is what Pew asked. This is part of fixing fault 20.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.definition",
+   "action": "reword",
+   "from": "Religiously unaffiliated adults are U.S. adults who, asked their present religion, answer atheist, agnostic or “nothing in particular”; in Pew’s 2023-24 Religious Landscape Study that was about 5%, 6% and 19% of adults. Most are not organized: about nine in ten seldom or never attend religious services, and secular advocacy groups such as the Freedom From Religion Foundation (about 40,000 members) reach a small fraction of them. They are not the same as nonbelievers, since most nones believe in God or another higher power, and the largest part, “nothing in particular”, is more moderate, less Democratic and less likely to vote than atheists and agnostics.",
+   "to": "Religiously unaffiliated adults are U.S. adults who, asked their present religion, answer atheist, agnostic or “nothing in particular”. They are not the same as nonbelievers, since most nones believe in God or another higher power, and the largest part, “nothing in particular”, is more moderate, less Democratic and less likely to vote than atheists and agnostics.",
+   "why": "The opening repeated the 5%, 6% and 19% split, the nine in ten who seldom attend services and FFRF's 40,000 members, which the How many and How they are organised lines give directly below. It now gives the definition and the point that most nones believe in God or a higher power.",
+   "check": "The from text matches. The opening no longer repeats the 5/6/19 split, the nine in ten and the 40,000, which the How many and How they are organised lines give. The definition and the higher-power point stay.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.organised",
+   "action": "reword",
+   "from": "Mostly unorganized. About 90% of nones seldom or never attend religious services, so most lack the congregational networks other religious groups organize through. A small minority belong to secular advocacy groups: the Freedom From Religion Foundation reported about 40,000 members in 2024; American Atheists (founded 1963) does not state its membership on its About page; the Secular Coalition for America is a Washington lobbying umbrella of 21 voting member organizations serving atheists, agnostics, humanists and freethinkers.",
+   "to": "Mostly unorganized. About 90% of nones seldom or never attend religious services, so most lack the congregational networks that religious groups organize through. A small minority belong to secular advocacy groups: the Freedom From Religion Foundation reported about 40,000 members in 2024; American Atheists (founded 1963) does not state its membership on its About page; the Secular Coalition for America is a Washington lobbying umbrella of 21 voting member organizations serving atheists, agnostics, humanists and freethinkers.",
+   "why": "'Other religious groups' presented the religiously unaffiliated as a religious group.",
+   "check": "Removes 'other', which presented the group as a religious group. Nothing else changes.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.not_found[1]",
+   "action": "reword",
+   "from": "Separate 2016 presidential vote figures for atheists and agnostics: Pew’s table marks them N/A, and Pew’s 2018 report on the 2016 electorate refused access (HTTP 403).",
+   "to": "Separate 2016 presidential vote figures for atheists and agnostics: Pew’s table marks them N/A, and Pew’s 2018 report on the 2016 electorate could not be opened.",
+   "why": "Plain words instead of 'refused access (HTTP 403)'.",
+   "check": "Plain words instead of an error code. Nothing else changes.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.not_found[7]",
+   "action": "reword",
+   "from": "Membership counts for American Atheists and individual supporters of the Secular Coalition for America: neither About page states one; FFRF’s own website refused access, so its figure comes from its 2024 report PDF.",
+   "to": "Membership counts for American Atheists and individual supporters of the Secular Coalition for America: neither About page states one; FFRF’s own website could not be opened, so its figure comes from its 2024 report.",
+   "why": "Plain words instead of 'refused access' and 'report PDF'.",
+   "check": "Plain words instead of 'refused access' and 'report PDF'. The source and figure are unchanged.",
+   "round": 1
+  }
+ ],
+ "turned_down": [],
+ "unfixed": [
+  {
+   "fault_id": 8,
+   "reason": "Partly fixed. The edits make U.S. adults the only comparison group and label the measure as the 'not at all' answer. The source still shows as 'adn.com'. The second reader's correction moved this finding to the Anchorage Daily News reprint of the Dallas Morning News report, and the site prints only the web address when a source has moved. A corrected item has no title or publisher field to reword. Naming the report and its headline needs a change to the site's code, or a source title field on the corrected item.",
+   "round": 1
+  },
+  {
+   "fault_id": 11,
+   "reason": "The line under the heading ('Compared with U.S. adults, and Christians where a source splits them') comes from the 'compare' field of this group's entry in the wave list (tools/static-site/groups/wave_b.json), not from the research file, so an edit here cannot change it. The fuller sentence at the end of the record note is the research's comparison field. Removing it would leave only the wrong line. The wave entry should match the research's comparison field ('U.S. adults; where a source allows it, religiously affiliated adults, Christians, and white evangelical Protestants ...'). Once the two match, the filer stops printing the sentence a second time.",
+   "round": 1
+  },
+  {
+   "fault_id": 12,
+   "reason": "Partly fixed. The superstition row now names who mostly rejects the story (31% of religiously affiliated adults agreed), and 'in the passage found' is gone. The 'Mostly rejected by' and 'Weighed less by' labels are still printed over a line that says nobody outside the group was measured; the doubt story still reads 'Not measured among others'. Those labels come from render_site.py and are fixed there.",
+   "round": 1
+  },
+  {
+   "fault_id": 24,
+   "reason": "Display only. The footer line is written by render_site.py on every page, not by the group's research.",
+   "round": 1
+  }
+ ]
+}
