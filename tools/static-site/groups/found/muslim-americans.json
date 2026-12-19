@@ -1,0 +1,2307 @@
+{
+ "key": "muslim-americans",
+ "research": {
+  "name": "Muslim Americans",
+  "aka": [
+   "American Muslims",
+   "U.S. Muslims",
+   "Muslims in the United States"
+  ],
+  "definition": "Muslim Americans are people living in the United States, adults and children, citizens and noncitizens, who identify their religion as Islam. No single race or national origin forms a majority. Pew's 2023-24 study counts the adults as 30% Asian, 30% White, 20% Black and 11% Hispanic, and 59% were born abroad. Most are Sunni or Shia or call themselves just Muslim. They have no shared hierarchy and gather in local mosques and national civic groups. Muslim is a religious identity, so the group overlaps with Arab Americans and South Asian Americans but is not the same as either.",
+  "size": "About 3.45 million Muslims of all ages, roughly 1.1% of the U.S. population (Pew Research Center estimate, 2017; no newer Pew estimate was found)",
+  "size_evidence": {
+   "kind": "statistics",
+   "finding": "Pew Research Center estimated 3.45 million Muslims of all ages in the U.S. in 2017, about 1.1% of the population, up from 2.35 million in 2007.",
+   "source_title": "U.S. Muslims Concerned About Their Place in Society, but Continue to Believe in the American Dream",
+   "publisher": "Pew Research Center",
+   "year": "2017",
+   "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2017/07/U.S.-MUSLIMS-FULL-REPORT-with-population-update-v2.pdf",
+   "quote": "Pew Research Center estimates that there are 3.45 million Muslims of all ages living in the U.S."
+  },
+  "organised": "Muslim Americans have no central hierarchy. In 2017, 55% were Sunni, 16% Shia and 14% called themselves just Muslim, and 43% said they attended a mosque weekly (Pew 2017). Nationally, nonprofits do different jobs. CAIR, with state chapters, takes civil rights complaints, files lawsuits and polls voters. Emgage registers and turns out voters. ISPU runs the main recurring survey of the group.",
+  "speaks_for": "No single body speaks for all Muslim Americans. The organizations on the record are CAIR, which publishes yearly civil rights complaint counts and a 2024 exit poll, and Emgage, which says it \"educates and mobilizes Muslim American voters.\" ISPU is a research institute; its American Muslim Poll is the newest survey of the group. Individual litigants also speak on the record, such as the Muslim parents who were lead petitioners in Mahmoud v. Taylor (2025).",
+  "record_note": "Three surveys carry most of this page. (1) Pew's 2017 survey of 1,001 Muslim adults by phone is Pew's last dedicated survey of the group and is now nine years old. (2) Pew's 2023-24 Religious Landscape Study has Muslim figures inside a 36,908-person sample, but it was run only in English and Spanish, so Muslims who speak neither are missed. (3) ISPU's 2025 American Muslim Poll, fielded by NORC, has 800 Muslim respondents and a margin of error of plus or minus 6.35 points for Muslims. ISPU's data tables compare Muslims only with Jews, Catholics, Protestants, white evangelicals and the non-affiliated, so several comparisons here are with other religious groups and not with U.S. adults. CAIR's exit poll is an advocacy group's text-message poll of registered Muslim voters. It differs sharply from ISPU on the third-party vote (53% against 12% for Jill Stein). Organizational platforms (CAIR, Emgage) speak for engaged members, not for a polled membership.",
+  "comparison": "U.S. adults (Pew 2023-24 Religious Landscape Study; Pew's 2017 general-public surveys; ISPU 2025 general-public sample), and U.S. Catholics, Protestants, white evangelicals and Jews where ISPU's 2025 data tables report only religious groups.",
+  "needs": [
+   {
+    "need": "Muslim Americans need to work, study, travel and worship in the United States without being treated worse because of their religion.",
+    "rung": "safety",
+    "conflict": "religion in public life and religious liberty",
+    "status": "current",
+    "value": "equal treatment",
+    "measured_by": "Share of Muslims reporting religious discrimination in the past year, against other faith groups and the general public",
+    "prevalence": "63%",
+    "shared_with_most": false,
+    "tie_claim": "A larger share of Muslim Americans than of U.S. adults report experiencing religious discrimination in the past year.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In ISPU's 2025 American Muslim Poll, 63% of Muslims reported religious discrimination in the past year, against 22% of the general public in the poll's chart.",
+      "source_title": "American Muslim Poll 2025: Evolving Electorate, Enduring Challenges",
+      "publisher": "Institute for Social Policy and Understanding (fielded by NORC)",
+      "year": "2025",
+      "url": "https://www.ispu.org/american-muslim-poll-2025/",
+      "quote": "63% of Muslims report experiencing religious discrimination",
+      "group_reading": "63%",
+      "comparison_reading": "22%",
+      "comparison_group": "general public in ISPU's sample",
+      "question": "Experienced religious discrimination in the past year"
+     },
+     {
+      "kind": "survey",
+      "finding": "After the 2024 election, 29% of Muslims said they had feared for their own or their family's safety from white supremacist groups, against 8% of Catholics and 7% of Protestants.",
+      "source_title": "American Muslim Poll 2025 Appendix III: Data Tables",
+      "publisher": "Institute for Social Policy and Understanding",
+      "year": "2025",
+      "url": "https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-III.-Data-tables-.pdf",
+      "quote": "Feared for your personal safety or that of your family from white supremacist groups 29% 23% 8% 7% 3% 20%",
+      "group_reading": "29%",
+      "comparison_reading": "8%",
+      "comparison_group": "U.S. Catholics",
+      "question": "As a result of the 2024 election outcome, have you done or experienced any of the following (columns: Muslim, Jewish, Catholic, Protestant, white evangelical, non-affiliated)"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2017 survey, 48% of U.S. Muslims said they had experienced at least one incident of discrimination in the past 12 months.",
+      "source_title": "U.S. Muslims Concerned About Their Place in Society, but Continue to Believe in the American Dream",
+      "publisher": "Pew Research Center",
+      "year": "2017",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2017/07/U.S.-MUSLIMS-FULL-REPORT-with-population-update-v2.pdf",
+      "quote": "And 48% say they have experienced at least one incident of discrimination in the past 12 months.",
+      "group_reading": "48%",
+      "question": "Experienced at least one of several kinds of discrimination because of being Muslim in the past 12 months"
+     }
+    ],
+    "against": [
+     {
+      "point": "In the same 2017 survey, most Muslims said the American public was friendly toward them, and discrimination in both surveys is self-reported.",
+      "quote": "And 55% think Americans in general are friendly toward U.S. Muslims, compared with just 14% who say they are unfriendly.",
+      "source_title": "U.S. Muslims Concerned About Their Place in Society, but Continue to Believe in the American Dream",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2017/07/U.S.-MUSLIMS-FULL-REPORT-with-population-update-v2.pdf"
+     },
+     {
+      "point": "The 22% general-public figure comes from an ISPU chart label. A text sentence on the report page may give 22% for the non-affiliated instead, and the Muslim margin of error is plus or minus 6.35 points.",
+      "source_title": "American Muslim Poll 2025: Islamophobia and Discrimination",
+      "url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-4/"
+     },
+     {
+      "point": "CAIR says many of its 2024 complaints came from people's views on Israel rather than from their religion, so some reported discrimination is not religious.",
+      "quote": "were often the result of viewpoint discrimination rather than religious identity",
+      "source_title": "CAIR 2025 Civil Rights Report Reveals Alarming Trends in Islamophobia, Anti-Muslim Discrimination",
+      "url": "https://ca.cair.com/press-release/cair-2025-civil-rights-report-reveals-alarming-trends-in-islamophobia-anti-muslim-discrimination/"
+     }
+    ]
+   },
+   {
+    "need": "Muslim Americans need airport screening, policing and government monitoring that do not single them out because of their faith.",
+    "rung": "safety",
+    "conflict": "race, policing and criminal justice",
+    "status": "current",
+    "value": "due process",
+    "measured_by": "Share of Muslims reporting being singled out by airport security or law enforcement, and worry about religion-based monitoring",
+    "prevalence": "18%",
+    "shared_with_most": false,
+    "tie_claim": "Muslim Americans who faced religious discrimination report it at airports far more often than members of other U.S. religious groups do.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "Among people who reported religious discrimination in ISPU's 2025 poll, 37% of Muslims said it happened at airports, against no more than 6% of any other group studied.",
+      "source_title": "American Muslim Poll 2025: Islamophobia and Discrimination",
+      "publisher": "Institute for Social Policy and Understanding (fielded by NORC)",
+      "year": "2025",
+      "url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-4/",
+      "quote": "Airports follow social media platforms as the most frequent settings where Muslims experience religious discrimination (37%)",
+      "group_reading": "37%",
+      "comparison_reading": "6% or less",
+      "comparison_group": "every other religious group and the general public in ISPU's sample",
+      "question": "Settings where religious discrimination was experienced, among those who reported it"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2017 survey, 18% of U.S. Muslims said they had been singled out by airport security in the past year because they are Muslim, and 10% by other law enforcement.",
+      "source_title": "U.S. Muslims Concerned About Their Place in Society, but Continue to Believe in the American Dream",
+      "publisher": "Pew Research Center",
+      "year": "2017",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2017/07/U.S.-MUSLIMS-FULL-REPORT-with-population-update-v2.pdf",
+      "quote": "Nearly one-in-five say they have been called offensive names or singled out by airport security, while one-in-ten say they have been singled out by other law enforcement officials.",
+      "group_reading": "18% airport security; 10% other law enforcement",
+      "question": "In the past 12 months, singled out because you are Muslim"
+     },
+     {
+      "kind": "survey",
+      "finding": "In 2017, 35% of U.S. Muslims were very or somewhat worried that the government monitors their phone calls and emails because of their religion.",
+      "source_title": "U.S. Muslims Concerned About Their Place in Society, but Continue to Believe in the American Dream",
+      "publisher": "Pew Research Center",
+      "year": "2017",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2017/07/U.S.-MUSLIMS-FULL-REPORT-with-population-update-v2.pdf",
+      "quote": "Meanwhile, about a third of Muslim Americans say they are either very worried (15%) or somewhat worried (20%) that the government monitors their phone calls and emails because of their religion.",
+      "group_reading": "35%",
+      "question": "Worried the government monitors your calls and emails because of your religion"
+     }
+    ],
+    "against": [
+     {
+      "point": "Asked without mention of religion, Muslims were less likely than the general public to think the government monitors their communications.",
+      "quote": "About six-in-ten Muslims (59%) say it is either very likely or somewhat likely that the government monitors their communications, compared with 70% of the general public.",
+      "source_title": "U.S. Muslims Concerned About Their Place in Society, but Continue to Believe in the American Dream",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2017/07/U.S.-MUSLIMS-FULL-REPORT-with-population-update-v2.pdf"
+     },
+     {
+      "point": "The only surveillance and airport-screening readings for all Muslims are from 2017. ISPU's 37% is a share of those who reported discrimination, not of all Muslims."
+     }
+    ]
+   },
+   {
+    "need": "Muslim Americans need their children to attend school without being bullied over their religion by classmates, teachers or staff.",
+    "rung": "safety",
+    "conflict": "education and schools",
+    "status": "current",
+    "value": "child safety",
+    "measured_by": "Share of Muslim parents of K-12 children reporting a child bullied for religion",
+    "prevalence": "47%",
+    "shared_with_most": false,
+    "tie_claim": "A larger share of Muslim parents of K-12 students than of all U.S. parents of K-12 students report a child bullied because of religion.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In ISPU's 2025 poll, 47% of Muslims with children in K-12 reported a child bullied for religion, against 23% of general-public families with K-12 children.",
+      "source_title": "American Muslim Poll 2025: Islamophobia and Discrimination",
+      "publisher": "Institute for Social Policy and Understanding (fielded by NORC)",
+      "year": "2025",
+      "url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-4/",
+      "quote": "Almost half (47%) of Muslims with children in grades K-12 report their child or children were bullied",
+      "group_reading": "47%",
+      "comparison_reading": "23%",
+      "comparison_group": "general-public families with K-12 children",
+      "question": "Child bullied because of religion"
+     },
+     {
+      "kind": "survey",
+      "finding": "Of Muslim families whose children were bullied for religion, 36% said the bully was a teacher or other school official.",
+      "source_title": "American Muslim Poll 2025: Islamophobia and Discrimination",
+      "publisher": "Institute for Social Policy and Understanding (fielded by NORC)",
+      "year": "2025",
+      "url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-4/",
+      "quote": "including 36% who said it was a teacher or other school official",
+      "group_reading": "36%",
+      "question": "Who did the bullying, among Muslim families reporting it"
+     }
+    ],
+    "against": [
+     {
+      "point": "Bullying is reported by parents in one advocacy-linked survey with a wide Muslim margin of error, and only 4% of Muslims said they had moved children out of public schools after the 2024 election.",
+      "quote": "Removed your children from public schools in favor of religious-based schools or homeschooling 4% 1% 2% 1% 3% 2%",
+      "source_title": "American Muslim Poll 2025 Appendix III: Data Tables",
+      "url": "https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-III.-Data-tables-.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Muslim Americans need to raise their children by their faith's teachings on sexuality and gender, including notice and opt-outs from public school lessons that conflict.",
+    "rung": "belonging",
+    "conflict": "LGBTQ rights and gender",
+    "status": "current",
+    "value": "religious upbringing",
+    "measured_by": "Whether public schools give notice and opt-outs for lessons on sexuality and gender; share of Muslims saying homosexuality should be discouraged",
+    "prevalence": "55%",
+    "shared_with_most": false,
+    "tie_claim": "A larger share of Muslim Americans than of U.S. adults say homosexuality should be discouraged by society.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2023-24 Religious Landscape Study, 55% of Muslims said homosexuality should be discouraged by society and 41% said it should be accepted, against 30% and 67% of U.S. adults.",
+      "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+      "publisher": "Pew Research Center",
+      "year": "2023-24",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+      "quote": "Muslim 38 45 41 55",
+      "group_reading": "55% discouraged; 41% accepted",
+      "comparison_reading": "30% discouraged; 67% accepted",
+      "comparison_group": "U.S. adults",
+      "question": "Homosexuality should be accepted or discouraged by society (row columns: accepted 2007, 2014, 2023-24; discouraged 2023-24)"
+     },
+     {
+      "kind": "record",
+      "finding": "The lead petitioners in Mahmoud v. Taylor, decided June 27, 2025, were Muslim parents who objected on religious grounds to LGBTQ-inclusive storybooks taught without notice or opt-outs.",
+      "source_title": "Mahmoud v. Taylor, No. 24-297 (U.S. Supreme Court)",
+      "publisher": "Supreme Court of the United States",
+      "year": "2025",
+      "url": "https://www.supremecourt.gov/opinions/24pdf/24-297_4f14.pdf",
+      "quote": "Mahmoud and Barakat are Muslims who believe “that mankind has been divinely created as male and female”"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the 2023-24 Religious Landscape Study, 48% of Muslims said greater acceptance of transgender people is a change for the worse, against 38% of U.S. adults.",
+      "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+      "publisher": "Pew Research Center",
+      "year": "2023-24",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+      "quote": "Taking the other position, 47% of U.S. Christians and 48% of Muslims say that increasing acceptance of transgender people is a “change for the worse.”",
+      "group_reading": "48%",
+      "comparison_reading": "38%",
+      "comparison_group": "U.S. adults",
+      "question": "Greater social acceptance of transgender people is a change for the better or worse"
+     }
+    ],
+    "against": [
+     {
+      "point": "Muslims are split and their answers vary by survey. In Pew's 2017 phone survey, more Muslims said homosexuality should be accepted than discouraged.",
+      "quote": "Today, Muslims who say homosexuality should be accepted by society clearly outnumber those who say it should be discouraged (52% vs. 33%).",
+      "source_title": "U.S. Muslims Concerned About Their Place in Society, but Continue to Believe in the American Dream",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2017/07/U.S.-MUSLIMS-FULL-REPORT-with-population-update-v2.pdf"
+     },
+     {
+      "point": "Only 3% of Muslim voters named preserving traditional values on gender and marriage a top 2024 priority, against 20% of white evangelicals, so the issue rarely drives their votes.",
+      "quote": "Preserving traditional values concerning gender and marriage 3% 3% 2% 10% 20% 1%",
+      "source_title": "American Muslim Poll 2025 Appendix III: Data Tables",
+      "url": "https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-III.-Data-tables-.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Muslim Americans need U.S. Middle East policy that protects Palestinian civilians in Gaza from violence and forced displacement.",
+    "rung": "belonging",
+    "conflict": "Israel, Gaza and the Middle East",
+    "status": "current",
+    "value": "justice",
+    "measured_by": "Share of Muslim voters ranking Gaza a top issue; U.S. position on displacement of Palestinians from Gaza",
+    "prevalence": "35%",
+    "shared_with_most": false,
+    "tie_claim": "A larger share of Muslim voters than of all U.S. voters ranked the war in Gaza a top issue in the 2024 presidential election.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In ISPU's 2025 poll, 35% of Muslim voters named the war in Gaza among their top 2024 policy priorities, against 5% of the general public.",
+      "source_title": "American Muslim Poll 2025: Evolving Electorate, Enduring Challenges",
+      "publisher": "Institute for Social Policy and Understanding (fielded by NORC)",
+      "year": "2025",
+      "url": "https://www.ispu.org/american-muslim-poll-2025/",
+      "quote": "War in Gaza (Muslims 35%, public 5%)",
+      "group_reading": "35%",
+      "comparison_reading": "5%",
+      "comparison_group": "general public in ISPU's sample",
+      "question": "Three most important policy priorities in judging 2024 presidential candidates"
+     },
+     {
+      "kind": "survey",
+      "finding": "In 2025, 63% of Muslims opposed the proposed forced displacement of Palestinians from Gaza, against 39% of Catholics and 32% of Protestants.",
+      "source_title": "American Muslim Poll 2025 Appendix III: Data Tables",
+      "publisher": "Institute for Social Policy and Understanding",
+      "year": "2025",
+      "url": "https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-III.-Data-tables-.pdf",
+      "quote": "The proposed forced displacement of Palestinians from Gaza 63% 52% 39% 32% 16% 55%",
+      "group_reading": "63%",
+      "comparison_reading": "39%",
+      "comparison_group": "U.S. Catholics",
+      "question": "Oppose the Trump administration's proposed forced displacement of Palestinians from Gaza (columns: Muslim, Jewish, Catholic, Protestant, white evangelical, non-affiliated)"
+     }
+    ],
+    "against": [
+     {
+      "point": "Black Muslims, a fifth of the group, rarely named Gaza as a priority.",
+      "quote": "Twelve percent of Black Muslim voters cited the war in Gaza as a policy priority in the 2024 presidential election.",
+      "source_title": "American Muslim Poll 2025: Muslim Voters",
+      "url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-3/"
+     },
+     {
+      "point": "The economy (41%) outranked Gaza (35%) among Muslim voters overall.",
+      "quote": "In 2024, the economy and jobs (41%) and the war in Gaza (35%) were the most salient issues",
+      "source_title": "American Muslim Poll 2025: Muslim Voters",
+      "url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-3/"
+     }
+    ]
+   },
+   {
+    "need": "Muslim Americans need to criticize Israel's government and protest U.S. Middle East policy without losing jobs, visas or places at school.",
+    "rung": "safety",
+    "conflict": "free speech and the press",
+    "status": "current",
+    "value": "free expression",
+    "measured_by": "Complaints of retaliation for speech on Israel; Muslim views on deporting student protesters",
+    "prevalence": "64%",
+    "shared_with_most": false,
+    "tie_claim": "A larger share of Muslim Americans than of U.S. Catholics oppose deporting students who protested the war in Gaza.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In 2025, 64% of Muslims opposed deporting students who protested the war in Gaza, against 44% of Catholics and 37% of Protestants.",
+      "source_title": "American Muslim Poll 2025 Appendix III: Data Tables",
+      "publisher": "Institute for Social Policy and Understanding",
+      "year": "2025",
+      "url": "https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-III.-Data-tables-.pdf",
+      "quote": "The deportation of students who participated in protests against the war in Gaza 64% 61% 44% 37% 15% 61%",
+      "group_reading": "64%",
+      "comparison_reading": "44%",
+      "comparison_group": "U.S. Catholics",
+      "question": "Oppose the deportation of students who protested the war in Gaza (columns: Muslim, Jewish, Catholic, Protestant, white evangelical, non-affiliated)"
+     },
+     {
+      "kind": "platform",
+      "finding": "CAIR's 2025 civil rights report says many complaints it received in 2024 came from people penalized for speaking against Israel's policies.",
+      "source_title": "CAIR 2025 Civil Rights Report Reveals Alarming Trends in Islamophobia, Anti-Muslim Discrimination",
+      "publisher": "CAIR California",
+      "year": "2024",
+      "url": "https://ca.cair.com/press-release/cair-2025-civil-rights-report-reveals-alarming-trends-in-islamophobia-anti-muslim-discrimination/",
+      "quote": "Speaking out against Israel's policies of apartheid, occupation and genocide came with a price."
+     }
+    ],
+    "against": [
+     {
+      "point": "Jews and the non-affiliated (61% each) oppose these deportations at nearly the Muslim rate, so the gap is with Christian groups and may follow party more than religion.",
+      "quote": "The deportation of students who participated in protests against the war in Gaza 64% 61% 44% 37% 15% 61%",
+      "source_title": "American Muslim Poll 2025 Appendix III: Data Tables",
+      "url": "https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-III.-Data-tables-.pdf"
+     },
+     {
+      "point": "CAIR's complaint counts are reports gathered by an advocacy group, not verified findings."
+     }
+    ]
+   },
+   {
+    "need": "Muslim Americans need visa and entry rules that do not bar people for being Muslim or for coming from Muslim-majority countries.",
+    "rung": "belonging",
+    "conflict": "immigration",
+    "status": "current",
+    "value": "family unity",
+    "measured_by": "Whether entry restrictions target Muslims or Muslim-majority countries; Muslim opposition to such bans",
+    "prevalence": "72%",
+    "shared_with_most": false,
+    "tie_claim": "A larger share of Muslim Americans than of U.S. Catholics oppose a ban on visas for Muslims wanting to enter the United States.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In 2025, 72% of Muslims opposed a ban on visas for Muslims (65% strongly), against 37% of Catholics and 36% of Protestants.",
+      "source_title": "American Muslim Poll 2025 Appendix III: Data Tables",
+      "publisher": "Institute for Social Policy and Understanding",
+      "year": "2025",
+      "url": "https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-III.-Data-tables-.pdf",
+      "quote": "Strongly oppose 65% 45% 21% 21% 11% 44%",
+      "group_reading": "72% oppose (65% strongly, 7% somewhat)",
+      "comparison_reading": "37% oppose (21% strongly, 16% somewhat)",
+      "comparison_group": "U.S. Catholics",
+      "question": "Would you support or oppose a ban on visas to Muslims wanting to enter the United States? (columns: Muslim, Jewish, Catholic, Protestant, white evangelical, non-affiliated)"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2023-24 study, 59% of Muslim adults were born outside the U.S., against 18% of U.S. adults.",
+      "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+      "publisher": "Pew Research Center",
+      "year": "2023-24",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+      "quote": "People born outside the United States account for notably large shares of Hindus (77%), Muslims (59%) and Buddhists (55%).",
+      "group_reading": "59%",
+      "comparison_reading": "18%",
+      "comparison_group": "U.S. adults",
+      "question": "Born outside the United States"
+     },
+     {
+      "kind": "survey",
+      "finding": "Among Muslims who reported religious discrimination in 2025, 29% said it happened when dealing with immigration officials.",
+      "source_title": "American Muslim Poll 2025: Islamophobia and Discrimination",
+      "publisher": "Institute for Social Policy and Understanding (fielded by NORC)",
+      "year": "2025",
+      "url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-4/",
+      "quote": "when interacting with immigration officials (29%)",
+      "group_reading": "29%",
+      "question": "Setting of religious discrimination, among Muslims who reported it"
+     }
+    ],
+    "against": [
+     {
+      "point": "14% of Muslims supported a visa ban on Muslims (8% strongly, 6% somewhat).",
+      "quote": "Strongly support 8% 6% 10% 10% 11% 3%",
+      "source_title": "American Muslim Poll 2025 Appendix III: Data Tables",
+      "url": "https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-III.-Data-tables-.pdf"
+     },
+     {
+      "point": "Muslims who accept anti-Muslim stereotypes were more likely to back the ban, and 31% of Muslim voters chose Trump in 2024, whose first-term order blocked travel from six Muslim-majority countries.",
+      "quote": "with Muslims who agree with any of five anti-Muslim tropes being 19% more likely to support",
+      "source_title": "American Muslim Poll 2025: Islamophobia and Discrimination",
+      "url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-4/"
+     }
+    ]
+   },
+   {
+    "need": "Muslim Americans need steady jobs and household incomes that keep up with the cost of living.",
+    "rung": "safety",
+    "conflict": "trade, jobs and wages",
+    "status": "current",
+    "value": "economic security",
+    "measured_by": "Share naming the economy a top issue; household income and fear of economic insecurity",
+    "prevalence": "41%",
+    "shared_with_most": true,
+    "tie_claim": "About the same share of Muslim voters as of all U.S. voters ranked the economy and jobs a top issue in the 2024 presidential election.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In ISPU's 2025 poll, 41% of Muslim voters named the economy and jobs a top 2024 priority, against 40% of the general public on ISPU's chart.",
+      "source_title": "American Muslim Poll 2025: Muslim Voters",
+      "publisher": "Institute for Social Policy and Understanding (fielded by NORC)",
+      "year": "2025",
+      "url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-3/",
+      "quote": "In 2024, the economy and jobs (41%) and the war in Gaza (35%) were the most salient issues",
+      "group_reading": "41%",
+      "comparison_reading": "40%",
+      "comparison_group": "general public in ISPU's sample",
+      "question": "Three most important policy priorities in judging 2024 presidential candidates"
+     },
+     {
+      "kind": "survey",
+      "finding": "After the 2024 election, 44% of Muslims reported fear of economic insecurity for themselves or their household, against 40% of Catholics and 27% of Protestants.",
+      "source_title": "American Muslim Poll 2025 Appendix III: Data Tables",
+      "publisher": "Institute for Social Policy and Understanding",
+      "year": "2025",
+      "url": "https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-III.-Data-tables-.pdf",
+      "quote": "Fear of economic insecurity for yourself or a member of your household 44% 45% 40% 27% 14% 51%",
+      "group_reading": "44%",
+      "comparison_reading": "40%",
+      "comparison_group": "U.S. Catholics",
+      "question": "As a result of the 2024 election outcome, experienced fear of economic insecurity"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2023-24 study, 23% of Muslims had family incomes under $30,000 and 35% over $100,000, against 20% and 30% of U.S. adults.",
+      "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+      "publisher": "Pew Research Center",
+      "year": "2023-24",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+      "quote": "Muslim 23 14 24 35 5",
+      "group_reading": "23% under $30K; 35% $100K or more",
+      "comparison_reading": "20% under $30K; 30% $100K or more",
+      "comparison_group": "U.S. adults",
+      "question": "Family income (row columns: under $30K, $30K-$49,999, $50K-$99,999, $100K+, no answer)"
+     }
+    ],
+    "against": [
+     {
+      "point": "In ISPU's own table, Catholics (51%) and Protestants (52%) named the economy more often than Muslims (41%), so the economy weighs less on Muslim votes than on Christian votes.",
+      "quote": "The economy and job creation 41% 41% 51% 52% 56% 44%",
+      "source_title": "American Muslim Poll 2025 Appendix III: Data Tables",
+      "url": "https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-III.-Data-tables-.pdf"
+     },
+     {
+      "point": "ISPU reports 35% of Muslims with household incomes of $30,000 or less, but Pew's 2023-24 study finds 23%, close to U.S. adults, so the surveys disagree on how economically pressed the group is.",
+      "quote": "When it comes to income, 35% of Muslims have a household income of $30,000 or less",
+      "source_title": "American Muslim Poll 2025: Demographic Context",
+      "url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-2/"
+     }
+    ]
+   },
+   {
+    "need": "Muslim Americans need a government that provides more services and more help to people in need.",
+    "rung": "safety",
+    "conflict": "taxes and the size of government",
+    "status": "current",
+    "value": "mutual aid",
+    "measured_by": "Share preferring a bigger government with more services, and more assistance to people in need",
+    "prevalence": "71%",
+    "shared_with_most": false,
+    "tie_claim": "A larger share of Muslim Americans than of U.S. adults prefer a bigger government that provides more services.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2023-24 study, 71% of Muslims said they would rather have a bigger government providing more services, against 55% of U.S. adults.",
+      "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+      "publisher": "Pew Research Center",
+      "year": "2023-24",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+      "quote": "Most Hindu (72%), Muslim (71%), Buddhist (68%), Jewish (63%) and religiously unaffiliated Americans (66%) also say they would rather have a bigger government providing more services.",
+      "group_reading": "71%",
+      "comparison_reading": "55%",
+      "comparison_group": "U.S. adults",
+      "question": "Would rather have a bigger government providing more services or a smaller government providing fewer services"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same study, 60% of Muslims said the government should provide more assistance to people in need, against 46% of U.S. adults.",
+      "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+      "publisher": "Pew Research Center",
+      "year": "2023-24",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+      "quote": "Muslim 60 14 26 <1",
+      "group_reading": "60%",
+      "comparison_reading": "46%",
+      "comparison_group": "U.S. adults",
+      "question": "Government should provide more / less / about the right amount of assistance to people in need (row columns in that order, then don't know)"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2017 survey, 67% of U.S. Muslims preferred a larger government providing more services.",
+      "source_title": "U.S. Muslims Concerned About Their Place in Society, but Continue to Believe in the American Dream",
+      "publisher": "Pew Research Center",
+      "year": "2017",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2017/07/U.S.-MUSLIMS-FULL-REPORT-with-population-update-v2.pdf",
+      "quote": "And two-thirds of Muslim Americans (67%) say they prefer a larger government that provides more services over a smaller government that provides fewer services.",
+      "group_reading": "67%",
+      "question": "Prefer bigger or smaller government"
+     }
+    ],
+    "against": [
+     {
+      "point": "Pew warns that the 2023-24 question came right after one on aid to the needy, which may have raised support for bigger government across all groups.",
+      "quote": "The different results may be caused by asking the same question in differing contexts.",
+      "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf"
+     },
+     {
+      "point": "Muslims are younger and more often immigrants than U.S. adults. No source read here holds age, income or party constant, so the gap may not be about religion."
+     }
+    ]
+   },
+   {
+    "need": "Muslim Americans need public schools that respect belief in God without leading children in the prayers of another faith.",
+    "rung": "belonging",
+    "conflict": "religion in public life and religious liberty",
+    "status": "current",
+    "value": "religious equality",
+    "measured_by": "Support for teacher-led prayer naming no religion, against prayer naming Jesus",
+    "prevalence": "55%",
+    "shared_with_most": true,
+    "tie_claim": "About the same share of Muslim Americans as of U.S. adults favor letting public school teachers lead prayers that refer to God but not to a specific religion.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2023-24 study, 55% of Muslims favored teacher-led public school prayers that refer to God but no specific religion, against 57% of U.S. adults; 74% of Muslims opposed prayers to Jesus, against 46% of U.S. adults.",
+      "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+      "publisher": "Pew Research Center",
+      "year": "2023-24",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+      "quote": "Muslim 23 11 13 74 55 25 30 44",
+      "group_reading": "55% favor nonsectarian prayer; 74% oppose prayer to Jesus",
+      "comparison_reading": "57% favor nonsectarian prayer; 46% oppose prayer to Jesus",
+      "comparison_group": "U.S. adults",
+      "question": "Allow public school teachers to lead classes in prayers that refer to Jesus (net favor, strongly favor, favor, net oppose) and that refer to God but not a specific religion (same four columns)"
+     }
+    ],
+    "against": [
+     {
+      "point": "44% of Muslims oppose even prayers naming no religion (same row), so the group is divided, and the common ground ends where prayers name Jesus.",
+      "quote": "Muslim 23 11 13 74 55 25 30 44",
+      "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf"
+     },
+     {
+      "point": "The study was run only in English and Spanish, so Muslims who speak neither are not in the sample.",
+      "quote": "The new RLS was conducted in English and Spanish from July 17, 2023, to March 4, 2024, among a nationally representative sample of 36,908 respondents.",
+      "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Muslim Americans need fair hearings and lawful-status protections for immigrant relatives who face detention or deportation.",
+    "rung": "safety",
+    "conflict": "immigration",
+    "status": "likely",
+    "scenario": "If immigration detention and deportations keep expanding through 2030, Muslim American households with noncitizen members will face enforcement more often than most U.S. households.",
+    "reasoning": "In Pew's 2023-24 study, 78% of Muslim adults were U.S. citizens, against 93% of all adults. After the 2024 election, 22% of Muslims reported fear tied to their own or a household member's immigration status. Wider enforcement would reach these households before most others.",
+    "would_confirm": "A rise in the share of Muslims reporting immigration-status fear, or in immigration and asylum complaints to CAIR, as enforcement grows.",
+    "value": "due process",
+    "measured_by": "Share of Muslims reporting fear tied to immigration status; access to hearings for detained relatives",
+    "prevalence": "22%",
+    "shared_with_most": false,
+    "tie_claim": "A larger share of Muslim Americans than of U.S. Catholics report fear tied to their own or a household member's immigration status.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "After the 2024 election, 22% of Muslims reported fear related to their own or a household member's immigration status, against 6% of Catholics and 3% of Protestants.",
+      "source_title": "American Muslim Poll 2025 Appendix III: Data Tables",
+      "publisher": "Institute for Social Policy and Understanding",
+      "year": "2025",
+      "url": "https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-III.-Data-tables-.pdf",
+      "quote": "Fear related to your immigration status or that of someone in your household 22% 2% 6% 3% 1% 8%",
+      "group_reading": "22%",
+      "comparison_reading": "6%",
+      "comparison_group": "U.S. Catholics",
+      "question": "As a result of the 2024 election outcome, experienced fear related to immigration status"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2023-24 study, 78% of Muslim adults were U.S. citizens, against 93% of U.S. adults.",
+      "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+      "publisher": "Pew Research Center",
+      "year": "2023-24",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+      "quote": "This includes majorities of Jews (98%), Christians (93%), Buddhists (89%) and Muslims (78%).",
+      "group_reading": "78% citizens",
+      "comparison_reading": "93% citizens",
+      "comparison_group": "U.S. adults",
+      "question": "Are you a citizen of the United States?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In 2025, 51% of Muslims opposed expanding DHS and ICE enforcement, detention and deportations, against 38% of Catholics and 27% of Protestants.",
+      "source_title": "American Muslim Poll 2025 Appendix III: Data Tables",
+      "publisher": "Institute for Social Policy and Understanding",
+      "year": "2025",
+      "url": "https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-III.-Data-tables-.pdf",
+      "quote": "Expansion of immigration enforcement, detention and deportations by the Department of Homeland Security (DHS) and Immigration and Customs Enforcement (ICE) 51% 60% 38% 27% 9% 56%",
+      "group_reading": "51%",
+      "comparison_reading": "38%",
+      "comparison_group": "U.S. Catholics",
+      "question": "Oppose expansion of DHS and ICE enforcement (columns: Muslim, Jewish, Catholic, Protestant, white evangelical, non-affiliated)"
+     }
+    ],
+    "against": [
+     {
+      "point": "26% of Muslims supported expanding ICE enforcement, so the group is not united on it.",
+      "quote": "Enforcement (ICE) 26% 29% 41% 55% 78% 25%",
+      "source_title": "American Muslim Poll 2025 Appendix III: Data Tables",
+      "url": "https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-III.-Data-tables-.pdf"
+     },
+     {
+      "point": "Most Muslim adults (78%) are citizens, so expanded enforcement would touch a minority of Muslim households directly."
+     }
+    ]
+   },
+   {
+    "need": "Muslim Americans need entry-level jobs and training paths that still lead to careers if artificial intelligence automates much early-career work.",
+    "rung": "safety",
+    "conflict": "technology, AI and platform regulation",
+    "status": "likely",
+    "scenario": "If AI tools take over a large share of entry-level office and service work by 2030, young Muslim American workers will feel it early.",
+    "reasoning": "ISPU found that 26% of Muslim adults are 18 to 24, against 10% of the public. In the same poll, 19% of Muslims said they feared AI would take their job, about twice the share of Catholics or Protestants.",
+    "would_confirm": "Muslim respondents naming AI job loss or retraining as a top concern in a later ISPU or Pew survey, or a Muslim civic group taking up AI labor policy.",
+    "value": "opportunity",
+    "measured_by": "Share of Muslims fearing AI job loss; entry-level employment among young Muslims",
+    "prevalence": "19%",
+    "shared_with_most": false,
+    "tie_claim": "A larger share of Muslim Americans than of U.S. Catholics say they fear artificial intelligence will take away their job.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "After the 2024 election, 19% of Muslims reported fear of AI taking away their job, against 10% of Catholics and 8% of Protestants.",
+      "source_title": "American Muslim Poll 2025 Appendix III: Data Tables",
+      "publisher": "Institute for Social Policy and Understanding",
+      "year": "2025",
+      "url": "https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-III.-Data-tables-.pdf",
+      "quote": "Fear of artificial intelligence (AI) taking away your job 19% 10% 10% 8% 6% 10%",
+      "group_reading": "19%",
+      "comparison_reading": "10%",
+      "comparison_group": "U.S. Catholics",
+      "question": "As a result of the 2024 election outcome, experienced fear of AI taking away your job"
+     },
+     {
+      "kind": "survey",
+      "finding": "ISPU found 26% of Muslim adults are 18 to 24, against 10% of the general public.",
+      "source_title": "American Muslim Poll 2025: Demographic Context",
+      "publisher": "Institute for Social Policy and Understanding (fielded by NORC)",
+      "year": "2025",
+      "url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-2/",
+      "quote": "Roughly one quarter of Muslims in the U.S. (26%) are between the ages of 18 and 24.",
+      "group_reading": "26%",
+      "comparison_reading": "10%",
+      "comparison_group": "general public in ISPU's sample",
+      "question": "Age 18 to 24"
+     }
+    ],
+    "against": [
+     {
+      "point": "The AI item is one tick-box after the election with no general-public reading, 81% of Muslims did not pick it, and no Muslim organization page read here takes a position on AI and jobs."
+     }
+    ]
+   },
+   {
+    "need": "Muslim Americans need presidential choices that let them vote their position on Gaza without giving up a say in who wins.",
+    "rung": "esteem",
+    "conflict": "election rules and democracy reform",
+    "status": "likely",
+    "scenario": "If both major parties nominate presidential candidates in 2028 who keep U.S. military support for Israel unchanged, Muslim voters who rank Gaza first will again face a choice between a major party and a protest vote.",
+    "reasoning": "In 2024, 12% of Muslim voters in ISPU's poll and 53% in CAIR's exit poll chose Jill Stein, and 78% of Muslim third-party voters ranked Gaza their top issue. Under the same conditions, these voters would need ballot rules or candidates that let a Gaza vote also count toward the outcome.",
+    "would_confirm": "Muslim civic groups backing ranked-choice or similar ballot reforms, or a survey showing Muslim voters favor them more than other voters do.",
+    "value": "political voice",
+    "measured_by": "Third-party vote share among Muslim voters; Muslim support for ballot reforms",
+    "prevalence": "12%",
+    "shared_with_most": false,
+    "tie_claim": "A larger share of Muslim voters than of all U.S. voters chose a third-party candidate for president in 2024.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In ISPU's 2025 poll, 12% of Muslim voters said they chose Jill Stein in 2024, against 1% or less of other groups.",
+      "source_title": "American Muslim Poll 2025: Muslim Voters",
+      "publisher": "Institute for Social Policy and Understanding (fielded by NORC)",
+      "year": "2025",
+      "url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-3/",
+      "quote": "Jill Stein's highest support was by far among Muslims (12%) compared to 1% or less of other groups in 2024",
+      "group_reading": "12%",
+      "comparison_reading": "1% or less",
+      "comparison_group": "other religious groups and the general public in ISPU's sample",
+      "question": "Who did you vote for in the 2024 presidential election?"
+     },
+     {
+      "kind": "survey",
+      "finding": "CAIR's text-message exit poll of 1,575 Muslim voters on Nov. 5-6, 2024 found 53.2% chose Jill Stein, 21.4% Donald Trump and 20.3% Kamala Harris.",
+      "source_title": "Stein and Trump gain surprising support among Muslim voters, CAIR poll",
+      "publisher": "TRT World (reporting CAIR's poll)",
+      "year": "2024",
+      "url": "https://trtworld.com/us-and-canada/stein-and-trump-gain-surprising-support-among-muslim-voters-cair-poll-18230222",
+      "quote": "53.2 percent casting ballots in her favour.",
+      "group_reading": "53.2% Stein",
+      "question": "2024 presidential vote, CAIR exit poll"
+     },
+     {
+      "kind": "survey",
+      "finding": "Among Muslims who voted third party or for another candidate in 2024, 78% named the war in Gaza a top priority.",
+      "source_title": "American Muslim Poll 2025: Muslim Voters",
+      "publisher": "Institute for Social Policy and Understanding (fielded by NORC)",
+      "year": "2025",
+      "url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-3/",
+      "quote": "For Muslims who voted third party or for another candidate, the top policy priorities were the war in Gaza (78%)",
+      "group_reading": "78%",
+      "question": "Top policy priorities among Muslim third-party voters"
+     }
+    ],
+    "against": [
+     {
+      "point": "Half of Muslim voters chose Harris in ISPU's poll, so third-party voters were a minority.",
+      "quote": "Our survey shows that 50% of Muslims (similar to the general public) voted for Kamala Harris",
+      "source_title": "American Muslim Poll 2025: Muslim Voters",
+      "url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-3/"
+     },
+     {
+      "point": "CAIR's and ISPU's Stein estimates differ more than fourfold (53% against 12%), so the size of this bloc is uncertain. No survey read here asks Muslims about ranked-choice or similar reforms."
+     }
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "story": "Many Muslim Americans hold that it has become harder to be Muslim in the United States in recent years.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2017 survey, 50% of U.S. Muslims said it had become more difficult to be Muslim in the U.S. in recent years, and 44% said it had not changed much.",
+     "source_title": "U.S. Muslims Concerned About Their Place in Society, but Continue to Believe in the American Dream",
+     "publisher": "Pew Research Center",
+     "year": "2017",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2017/07/U.S.-MUSLIMS-FULL-REPORT-with-population-update-v2.pdf",
+     "quote": "Fully half say that it has become more difficult to be Muslim in the U.S. in recent years, and an additional 44% say the difficulty or ease of being Muslim has not changed very much.",
+     "group_reading": "50%",
+     "question": "In recent years, being Muslim in the U.S. has gotten more difficult, easier, or not changed much"
+    },
+    "rejected_by": "Not asked of U.S. adults in this source. Within the group, the 44% who said it had not changed much."
+   },
+   {
+    "story": "Many Muslim Americans hold that most people who want to get ahead in America can make it if they are willing to work hard.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2017 survey, 70% of U.S. Muslims said most people who want to get ahead can make it in America if they work hard.",
+     "source_title": "U.S. Muslims Concerned About Their Place in Society, but Continue to Believe in the American Dream",
+     "publisher": "Pew Research Center",
+     "year": "2017",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2017/07/U.S.-MUSLIMS-FULL-REPORT-with-population-update-v2.pdf",
+     "quote": "And a large majority of U.S. Muslims continue to profess faith in the American dream, with 70% saying that most people who want to get ahead can make it in America if they are willing to work hard.",
+     "group_reading": "70%",
+     "question": "Most people can get ahead with hard work, or hard work is no guarantee of success"
+    },
+    "rejected_by": "The 29% of U.S. Muslims in the same survey who said hard work is no guarantee of success. The source gives no general-public reading."
+   },
+   {
+    "story": "Many Muslim Americans hold that there is little or no support for extremism among Muslims in the United States.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In 2017, 73% of U.S. Muslims said there is little or no support for extremism among U.S. Muslims, against 54% of U.S. adults.",
+     "source_title": "U.S. Muslims Concerned About Their Place in Society, but Continue to Believe in the American Dream",
+     "publisher": "Pew Research Center",
+     "year": "2017",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2017/07/U.S.-MUSLIMS-FULL-REPORT-with-population-update-v2.pdf",
+     "quote": "Nearly three-quarters of U.S. Muslims (73%) say there is little or no support for extremism among American Muslims",
+     "group_reading": "73%",
+     "comparison_reading": "54%",
+     "comparison_group": "U.S. adults",
+     "question": "How much support for extremism is there among Muslims living in the U.S.?"
+    },
+    "rejected_by": "About a third (35%) of U.S. adults, who said in 2017 that there is at least a fair amount of support for extremism among U.S. Muslims."
+   },
+   {
+    "story": "Many Muslim Americans hold that a growing population of immigrants has been good for the United States.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2023-24 study, 57% of Muslims said a growing population of immigrants has been a change for the better, against 35% of U.S. adults.",
+     "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+     "publisher": "Pew Research Center",
+     "year": "2023-24",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+     "quote": "In the U.S., about half or more of Buddhists (50%), Jews (50%), Muslims (57%) and Hindus (73%) say that a growing population of immigrants is a change for the better.",
+     "group_reading": "57%",
+     "comparison_reading": "35%",
+     "comparison_group": "U.S. adults",
+     "question": "A growing population of immigrants has been a change for the better, for the worse, or not much difference"
+    },
+    "rejected_by": "Evangelical Protestants, 55% of whom call it a change for the worse, and the 38% of U.S. adults who say the same (Pew 2023-24)."
+   },
+   {
+    "story": "Many Muslim Americans hold that the American public does not see Islam as part of mainstream U.S. society.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In 2017, 62% of U.S. Muslims said the American people do not see Islam as part of mainstream society, and 60% called media coverage of Muslims unfair.",
+     "source_title": "U.S. Muslims Concerned About Their Place in Society, but Continue to Believe in the American Dream",
+     "publisher": "Pew Research Center",
+     "year": "2017",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2017/07/U.S.-MUSLIMS-FULL-REPORT-with-population-update-v2.pdf",
+     "quote": "Most Muslims (60%) also perceive media coverage of Muslims and Islam as unfair, and a similar share (62%) think the American people as a whole do not see Islam as part of mainstream American society.",
+     "group_reading": "62%",
+     "comparison_reading": "50% of U.S. adults said they personally do not see Islam as mainstream; 43% said they do",
+     "comparison_group": "U.S. adults",
+     "question": "Do American people see Islam as part of mainstream society?"
+    },
+    "rejected_by": "The 43% of U.S. adults who told Pew in 2017 that they personally see Islam as part of mainstream American society."
+   }
+  ],
+  "arguments": [
+   {
+    "premise": "Guidance from national religious leaders carries more weight in Muslim Americans' vote choices than in those of Catholics, Protestants or Jews.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In ISPU's 2025 poll, 23% of Muslim voters said national religious leaders influenced their 2024 vote a great deal, against 4% of Catholics, 4% of Protestants and 3% of Jews.",
+     "source_title": "American Muslim Poll 2025 Appendix III: Data Tables",
+     "publisher": "Institute for Social Policy and Understanding",
+     "year": "2025",
+     "url": "https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-III.-Data-tables-.pdf",
+     "quote": "5 - A great deal 23% 3% 4% 4% 8% 1%",
+     "group_reading": "23%",
+     "comparison_reading": "4%",
+     "comparison_group": "U.S. Catholics",
+     "question": "Table A7f: How much did national religious leaders influence your 2024 presidential vote (1 to 5 scale)"
+    },
+    "weighed_less_by": "38% of Muslim voters said national religious leaders had no influence at all, and most other faith groups give these leaders little weight."
+   },
+   {
+    "premise": "The views of family and friends weigh more heavily in Muslim Americans' vote choices than in those of other faith groups.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "ISPU found family and friends were the top influence on Muslim voters in 2024, cited by 53%, against roughly a quarter of Jews, Catholics and Protestants (4 or 5 on a 5-point scale).",
+     "source_title": "American Muslim Poll 2025: Muslim Voters",
+     "publisher": "Institute for Social Policy and Understanding (fielded by NORC)",
+     "year": "2025",
+     "url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-3/",
+     "quote": "The most important factors that influenced American Muslims' vote choices were family and friends (53%)",
+     "group_reading": "53%",
+     "comparison_reading": "23% to 26%",
+     "comparison_group": "U.S. Jews, Catholics and Protestants",
+     "question": "Influence of family and friends on 2024 presidential vote"
+    },
+    "weighed_less_by": "Voters in other faiths lean more on party and mainstream media than on family and friends."
+   },
+   {
+    "premise": "Appeals to justice and equality as a duty of faith carry weight with Muslim Americans.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In 2017, 69% of U.S. Muslims said working for justice and equality is essential to being Muslim, and 62% said the same of protecting the environment, against 22% of Christians on a similar question about their faith.",
+     "source_title": "U.S. Muslims Concerned About Their Place in Society, but Continue to Believe in the American Dream",
+     "publisher": "Pew Research Center",
+     "year": "2017",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2017/07/U.S.-MUSLIMS-FULL-REPORT-with-population-update-v2.pdf",
+     "quote": "Roughly seven-in-ten, for instance, say “working for justice and equality in society” is an essential part of their Muslim identity, and 62% say the same about “working to protect the environment”",
+     "group_reading": "69% justice; 62% environment",
+     "comparison_reading": "22% environment",
+     "comparison_group": "U.S. Christians (similar question)",
+     "question": "Is this an essential part of what being Muslim means to you?"
+    },
+    "weighed_less_by": "People who do not see religion as a source of political duty, including the many U.S. adults who say religious groups are too involved with politics."
+   },
+   {
+    "premise": "Appeals to the Free Exercise Clause and to a parent's right to direct a child's religious upbringing carry weight with Muslim parents.",
+    "evidence": {
+     "kind": "record",
+     "finding": "The Supreme Court record in Mahmoud v. Taylor (2025) says many Muslim parents came to Montgomery County board meetings to ask for religious opt-outs, and Muslim parents were the lead petitioners in the free-exercise case they won.",
+     "source_title": "Mahmoud v. Taylor, No. 24-297 (U.S. Supreme Court)",
+     "publisher": "Supreme Court of the United States",
+     "year": "2025",
+     "url": "https://www.supremecourt.gov/opinions/24pdf/24-297_4f14.pdf",
+     "quote": "And hundreds of displeased parents, including many Muslim and Ethiopian Orthodox parents, appeared at the Board's public meetings and implored the Board to allow opt outs."
+    },
+    "weighed_less_by": "Most U.S. adults (67%) say homosexuality should be accepted by society, and three justices dissented in the case."
+   }
+  ],
+  "conclusions": [
+   {
+    "conclusion": "The federal government should not declare the United States a Christian nation.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2023-24 study, 81% of Muslims opposed the federal government declaring the U.S. a Christian nation, against 50% of U.S. adults.",
+     "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+     "publisher": "Pew Research Center",
+     "year": "2023-24",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+     "quote": "Muslim 16 5 11 81",
+     "group_reading": "81% oppose",
+     "comparison_reading": "50% oppose; 47% favor",
+     "comparison_group": "U.S. adults",
+     "question": "Favor or oppose the federal government declaring the U.S. a Christian nation (row columns: net favor, strongly favor, favor, net oppose)"
+    }
+   },
+   {
+    "conclusion": "A growing population of immigrants has been a change for the better for the United States.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2023-24 study, 57% of Muslims called a growing immigrant population a change for the better, against 35% of U.S. adults.",
+     "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+     "publisher": "Pew Research Center",
+     "year": "2023-24",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+     "quote": "Muslim 57 19 24 <1",
+     "group_reading": "57% better; 19% worse",
+     "comparison_reading": "35% better; 38% worse",
+     "comparison_group": "U.S. adults",
+     "question": "A growing population of immigrants has been a change for the better, the worse, or not much difference"
+    }
+   },
+   {
+    "conclusion": "Homosexuality should be accepted by society.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2023-24 study, 41% of Muslims said homosexuality should be accepted and 55% said discouraged, against 67% and 30% of U.S. adults.",
+     "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+     "publisher": "Pew Research Center",
+     "year": "2023-24",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+     "quote": "Muslim 38 45 41 55",
+     "group_reading": "41% accepted; 55% discouraged",
+     "comparison_reading": "67% accepted; 30% discouraged",
+     "comparison_group": "U.S. adults",
+     "question": "Homosexuality should be accepted or discouraged by society (row columns: accepted 2007, 2014, 2023-24; discouraged 2023-24)"
+    }
+   },
+   {
+    "conclusion": "Public school teachers should be allowed to lead their classes in prayers to Jesus.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2023-24 study, 74% of Muslims opposed teacher-led prayers to Jesus in public schools, against 46% of U.S. adults, 52% of whom favored them.",
+     "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+     "publisher": "Pew Research Center",
+     "year": "2023-24",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+     "quote": "Muslim 23 11 13 74 55 25 30 44",
+     "group_reading": "23% favor; 74% oppose",
+     "comparison_reading": "52% favor; 46% oppose",
+     "comparison_group": "U.S. adults",
+     "question": "Allow public school teachers to lead classes in prayers that refer to Jesus (first four row columns: net favor, strongly favor, favor, net oppose)"
+    }
+   },
+   {
+    "conclusion": "The government should provide more assistance to people in need.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2023-24 study, 60% of Muslims said the government should provide more assistance to people in need, against 46% of U.S. adults.",
+     "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+     "publisher": "Pew Research Center",
+     "year": "2023-24",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+     "quote": "Muslim 60 14 26 <1",
+     "group_reading": "60%",
+     "comparison_reading": "46%",
+     "comparison_group": "U.S. adults",
+     "question": "Government should provide more / less / about the right amount of assistance to people in need"
+    }
+   },
+   {
+    "conclusion": "The United States should ban visas for Muslims who want to enter the country.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In ISPU's 2025 poll, 72% of Muslims opposed a visa ban on Muslims, against 37% of Catholics, 42% of whom took no side.",
+     "source_title": "American Muslim Poll 2025 Appendix III: Data Tables",
+     "publisher": "Institute for Social Policy and Understanding",
+     "year": "2025",
+     "url": "https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-III.-Data-tables-.pdf",
+     "quote": "Strongly oppose 65% 45% 21% 21% 11% 44%",
+     "group_reading": "72% oppose; 14% support",
+     "comparison_reading": "37% oppose; 20% support; 42% neither",
+     "comparison_group": "U.S. Catholics",
+     "question": "Support or oppose a ban on visas to Muslims wanting to enter the United States"
+    }
+   },
+   {
+    "conclusion": "The United States should not back the forced displacement of Palestinians from Gaza.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In ISPU's 2025 poll, 63% of Muslims opposed the proposed forced displacement of Palestinians from Gaza, against 39% of Catholics and 32% of Protestants.",
+     "source_title": "American Muslim Poll 2025 Appendix III: Data Tables",
+     "publisher": "Institute for Social Policy and Understanding",
+     "year": "2025",
+     "url": "https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-III.-Data-tables-.pdf",
+     "quote": "The proposed forced displacement of Palestinians from Gaza 63% 52% 39% 32% 16% 55%",
+     "group_reading": "63%",
+     "comparison_reading": "39%",
+     "comparison_group": "U.S. Catholics",
+     "question": "Oppose the Trump administration's proposed forced displacement of Palestinians from Gaza"
+    }
+   }
+  ],
+  "record": [
+   {
+    "did": "In the 2024 presidential election, 31% of Muslim voters chose Donald Trump, against 45% of the general public, and 50% chose Kamala Harris, the same share as the general public.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "ISPU's 2025 poll found 31% of Muslim voters chose Trump in 2024, against 50% of Catholics and 45% of the general public.",
+     "source_title": "American Muslim Poll 2025: Muslim Voters",
+     "publisher": "Institute for Social Policy and Understanding (fielded by NORC)",
+     "year": "2025",
+     "url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-3/",
+     "quote": "Thirty-one percent of Muslims in the survey voted for Trump, less than Catholics (50%)",
+     "group_reading": "31%",
+     "comparison_reading": "45%",
+     "comparison_group": "general public in ISPU's sample",
+     "question": "2024 presidential vote"
+    },
+    "predicts": [
+     4,
+     12
+    ],
+    "contradicts": [
+     6
+    ]
+   },
+   {
+    "did": "Muslim voters who backed Joe Biden in 2020 scattered in 2024: only 55% chose Harris, 10% chose Trump, 16% voted third party and 19% did not vote for president.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "ISPU found only 55% of Muslims who voted for Biden in 2020 voted for Harris in 2024.",
+     "source_title": "American Muslim Poll 2025: Muslim Voters",
+     "publisher": "Institute for Social Policy and Understanding (fielded by NORC)",
+     "year": "2025",
+     "url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-3/",
+     "quote": "Among Muslims, however, only 55% of those who voted for Biden in 2020 reported voting for Harris in 2024",
+     "group_reading": "55% Harris; 10% Trump; 16% third party; 19% did not vote",
+     "question": "2024 vote among 2020 Biden voters"
+    },
+    "predicts": [
+     4,
+     12
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "In CAIR's Election Day text-message poll of 1,575 registered Muslim voters, a majority (53.2%) reported voting for Green Party candidate Jill Stein.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "CAIR's exit poll of 1,575 Muslim voters on Nov. 5-6, 2024 found 53.2% for Stein, 21.4% for Trump and 20.3% for Harris, with a margin of error of plus or minus 2.47 points.",
+     "source_title": "Stein and Trump gain surprising support among Muslim voters, CAIR poll",
+     "publisher": "TRT World (reporting CAIR's poll)",
+     "year": "2024",
+     "url": "https://trtworld.com/us-and-canada/stein-and-trump-gain-surprising-support-among-muslim-voters-cair-poll-18230222",
+     "quote": "President-elect Donald Trump received 21.4 percent of the Muslim vote.",
+     "group_reading": "53.2% Stein; 21.4% Trump; 20.3% Harris",
+     "question": "2024 presidential vote, CAIR exit poll"
+    },
+    "predicts": [
+     4,
+     12
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Muslim parents in Montgomery County, Maryland, led a free-exercise lawsuit to restore notice and opt-outs from LGBTQ-inclusive storybooks, and the Supreme Court ruled for them 6-3 on June 27, 2025.",
+    "evidence": {
+     "kind": "record",
+     "finding": "In Mahmoud v. Taylor, the Supreme Court held that the objecting parents were entitled to a preliminary injunction requiring notice and opt-outs; Justice Alito wrote for six justices and three dissented.",
+     "source_title": "Mahmoud v. Taylor, No. 24-297 (U.S. Supreme Court)",
+     "publisher": "Supreme Court of the United States",
+     "year": "2025",
+     "url": "https://www.supremecourt.gov/opinions/24pdf/24-297_4f14.pdf",
+     "quote": "Parents challenging the Board's introduction of the “LGBTQ+-inclusive” storybooks, along with its decision to withhold opt outs, are entitled to a preliminary injunction."
+    },
+    "predicts": [
+     3
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Muslims and Arabs filed 8,658 civil rights complaints with CAIR in 2024 and 8,683 in 2025, the highest yearly totals since CAIR's first report in 1996.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "CAIR received 8,683 complaints in 2025, a 0.3% increase from 8,658 in 2024.",
+     "source_title": "CAIR's 2026 Civil Rights Report Showing the 'Right to Be Different' Narrowed in the Past Year",
+     "publisher": "CAIR Pennsylvania",
+     "year": "2025",
+     "url": "https://pa.cair.com/pressrelease/2026-civil-rights-report/",
+     "quote": "This represents a 0.3% increase from the 8,658 complaints reported in 2024."
+    },
+    "predicts": [
+     0,
+     1,
+     5
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Muslim Americans took part in local and campaign politics at higher rates than Catholics or Protestants in the year before spring 2025.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In ISPU's 2025 poll, 23% of Muslims said they had attended a town hall meeting in the past 12 months, against 10% of Catholics and 7% of Protestants, and 15% had volunteered for a political campaign.",
+     "source_title": "American Muslim Poll 2025 Appendix III: Data Tables",
+     "publisher": "Institute for Social Policy and Understanding",
+     "year": "2025",
+     "url": "https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-III.-Data-tables-.pdf",
+     "quote": "Yes 23% 18% 10% 7% 4% 7%",
+     "group_reading": "23%",
+     "comparison_reading": "10%",
+     "comparison_group": "U.S. Catholics",
+     "question": "Table A14a: Attended a town hall meeting in the past 12 months (columns: Muslim, Jewish, Catholic, Protestant, white evangelical, non-affiliated)"
+    },
+    "predicts": [
+     12,
+     5
+    ],
+    "contradicts": []
+   }
+  ],
+  "splits": [
+   {
+    "split": "Race: Black, white and Asian Muslims voted very differently in 2024. Black Muslims mostly chose Harris, a plurality of white Muslims chose Trump, and Asian Muslims gave Stein her largest share. Gaza was a top issue for 59% of Asian Muslim voters but 12% of Black Muslim voters.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In ISPU's 2025 poll, 76% of Black Muslim voters chose Harris, 49% of white Muslim voters chose Trump, and 22% of Asian Muslim voters chose Stein.",
+     "source_title": "American Muslim Poll 2025: Muslim Voters",
+     "publisher": "Institute for Social Policy and Understanding (fielded by NORC)",
+     "year": "2025",
+     "url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-3/",
+     "quote": "Broken down by race and ethnicity, the majority of Black Muslims (76%) voted for Harris",
+     "group_reading": "76% of Black Muslim voters for Harris",
+     "question": "2024 presidential vote by race"
+    }
+   },
+   {
+    "split": "Gender: Muslim men were far more likely than Muslim women to vote for Trump, and in 2017 Muslim women voiced more concern than men about their place in U.S. society.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In ISPU's 2025 poll, 42% of Muslim men voted for Trump in 2024, against 17% of Muslim women.",
+     "source_title": "American Muslim Poll 2025: Muslim Voters",
+     "publisher": "Institute for Social Policy and Understanding (fielded by NORC)",
+     "year": "2025",
+     "url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-3/",
+     "quote": "Muslim men were far more likely than Muslim women to vote for Donald Trump (42% vs. 17%)",
+     "group_reading": "42% of men",
+     "comparison_reading": "17% of women",
+     "comparison_group": "Muslim women",
+     "question": "2024 presidential vote by gender"
+    }
+   },
+   {
+    "split": "Immigrant and U.S.-born: immigrant Muslims are far more likely to hold college degrees than U.S.-born Muslims, especially U.S.-born Black Muslims (38% against 21% and 6% in 2017).",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2017 survey, 38% of foreign-born Muslims were college graduates, against 21% of U.S.-born Muslims and 6% of U.S.-born African American Muslims.",
+     "source_title": "U.S. Muslims Concerned About Their Place in Society, but Continue to Believe in the American Dream",
+     "publisher": "Pew Research Center",
+     "year": "2017",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2017/07/U.S.-MUSLIMS-FULL-REPORT-with-population-update-v2.pdf",
+     "quote": "But Muslim immigrants are, on average, more highly educated than both U.S.-born Muslims and the U.S. public as a whole.",
+     "group_reading": "38% foreign-born college graduates",
+     "comparison_reading": "21% U.S.-born; 6% U.S.-born African American",
+     "comparison_group": "U.S.-born Muslims",
+     "question": "College graduate"
+    }
+   },
+   {
+    "split": "Party: surveys disagree on how Democratic the group is. Pew's 2023-24 study finds a 53% to 42% Democratic lean, ISPU's 2025 poll finds 58% aligned with Democrats, and Pew's 2017 survey found 66% to 13%. Many Muslims call themselves moderate.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2023-24 study, 53% of Muslims identified with or leaned toward the Democratic Party and 42% toward the Republican Party, against 46% each among U.S. adults.",
+     "source_title": "Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off: Findings from the 2023-24 Religious Landscape Study",
+     "publisher": "Pew Research Center",
+     "year": "2023-24",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+     "quote": "Muslim 42 53 6",
+     "group_reading": "53% Democratic/lean; 42% Republican/lean",
+     "comparison_reading": "46% each",
+     "comparison_group": "U.S. adults",
+     "question": "Party identification or lean (row columns: Republican/lean Rep, Democrat/lean Dem, no lean)"
+    }
+   },
+   {
+    "split": "Religious tradition: Sunni, Shia and nondenominational Muslims share no hierarchy, and the group divides on whether traditional understandings of Islam need reinterpretation.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2017 survey, 55% of U.S. Muslims were Sunni, 16% Shia and 14% called themselves just Muslim.",
+     "source_title": "U.S. Muslims Concerned About Their Place in Society, but Continue to Believe in the American Dream",
+     "publisher": "Pew Research Center",
+     "year": "2017",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2017/07/U.S.-MUSLIMS-FULL-REPORT-with-population-update-v2.pdf",
+     "quote": "Slightly more than half of U.S. Muslims are Sunnis (55%), but significant minorities identify as Shiite (16%) or as “just Muslim” (14%).",
+     "group_reading": "55% Sunni; 16% Shia; 14% just Muslim",
+     "question": "Religious tradition within Islam"
+    }
+   }
+  ],
+  "not_found": [
+   "Pew's 2024 reports on Muslim and Jewish Americans' views of the Israel-Hamas war and on discrimination: pewresearch.org web pages refused the fetch (HTTP 403). The only file that opened was the war survey's topline, which gives general-public figures only, so no Pew 2024 Muslim figures are used.",
+   "Pew's online Religious Landscape Study profile of Muslims refused the fetch (403). The 2023-24 figures come from the study's full report PDF instead.",
+   "CAIR's national site (cair.com) refused the fetch (403). The 2024 exit poll is cited through TRT World's report of it, and the civil rights complaint counts through CAIR's California and Pennsylvania chapter pages.",
+   "The page on ISPU's ceasefire survey gives 75% Muslim support for a Gaza ceasefire but no general-public figure, so it is not used as a tie.",
+   "No survey was found that asks Muslim Americans specifically about opt-outs from LGBTQ lessons. That need rests on the Mahmoud v. Taylor record and on general attitude questions.",
+   "No survey of Muslims on surveillance or profiling with a general-public comparison newer than Pew's 2017 survey was found.",
+   "No Pew estimate of the U.S. Muslim population newer than 2017 was found.",
+   "Emgage's 2024 endorsement decision and any Gaza position are not on its About page, and no other Emgage page was read.",
+   "Official vote returns from Muslim-majority places such as Dearborn or Hamtramck, Michigan, were not fetched.",
+   "ISPU's 2025 race breakdown of Muslims is internally inconsistent: the text and the pie chart assign the same percentages to different groups. Pew's 2023-24 breakdown is used instead.",
+   "ISPU's 2025 data tables report religious groups only. General-public figures for Gaza priority, discrimination and the economy come from chart labels and report text, and the 22% general-public discrimination figure may conflict with a text sentence.",
+   "No source was found on Muslim Americans' views of ranked-choice voting or of AI regulation."
+  ]
+ },
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "confirmed",
+    "note": "Pew 2017 report, page 22: 'Pew Research Center estimates that there are 3.45 million Muslims of all ages living in the U.S. - up from about 2.75 million in 2011 and 2.35 million in 2007. This means Muslims currently make up roughly 1.1% of the U.S. population.' A footnote says the estimates reflect a correction made Nov. 9, 2017."
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "corrected",
+    "finding": "In ISPU's 2025 American Muslim Poll, 63% of Muslims reported religious discrimination in the prior year, more than Jews (50%), Catholics (25%), Protestants (27%), white evangelicals (26%) and the non-affiliated (22%).",
+    "group_reading": "63%",
+    "comparison_reading": "25% of Catholics (22% to 50% across every other group in the report text)",
+    "quote": "Muslims are the most likely religious group to report having experienced religious discrimination in the prior year (63%)",
+    "url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-4/",
+    "kind": "survey",
+    "note": "The landing-page chart does label 22% 'General Public'. The report's own sentence instead gives 22% to the non-affiliated, and the chart leaves the non-affiliated out. Appendix III (Table A18) has no general-public column, and its non-affiliated row sums to about 22-23%. The 22% figure is probably the non-affiliated mislabelled, so the finding now uses the groups the text names. The tie still holds against every group."
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "confirmed",
+    "note": "Appendix III, Table A11 ('as a result of the outcome of the 2024 presidential election have you done or experienced any of the following?'). The row reads Muslim 29%, Jewish 23%, Catholic 8%, Protestant 7%, white evangelical 3%, non-affiliated 20%. Jews (23%) and the non-affiliated (20%) are much closer to Muslims than Christians are."
+   },
+   {
+    "id": "n0.e2",
+    "verdict": "confirmed",
+    "note": "Pew 2017 report, page 6, verbatim. Page 76 gives the 48% as having experienced at least one of five specific incidents in the past 12 months, up from 43% (2011) and 40% (2007). No comparison group was asked."
+   },
+   {
+    "id": "n0.a0",
+    "verdict": "confirmed",
+    "note": "Pew 2017 report, page 7, verbatim: 55% friendly vs 14% unfriendly (30% neutral). Both surveys rely on respondents' own reports."
+   },
+   {
+    "id": "n0.a1",
+    "verdict": "corrected",
+    "finding": "ISPU's 2025 report text gives 22% for the non-affiliated, the same figure its chart labels General Public, and its data tables carry no general-public column; NORC's methodology puts the Muslim margin of error at plus or minus 6.35 points.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "more so than Jews (50%), Catholics (25%), Protestants (27%), white Evangelicals (26%), and the non-affiliated (22%)",
+    "url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-4/",
+    "note": "The report text does assign 22% to the non-affiliated, so there is no need to hedge with 'may'. The plus or minus 6.35% Muslim margin of error is not on this page. It is in Appendix I (NORC methodology, https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-I.-Methodology.pdf): 'Muslim: Study design effect: 2.89 Study margin of error: +/- 6.35%' (800 Muslim completes, 195 of them from a non-probability panel)."
+   },
+   {
+    "id": "n0.a2",
+    "verdict": "confirmed",
+    "note": "CAIR-SFBA press release on CAIR's national 2025 civil rights report (8,658 complaints in 2024). Corey Saylor is quoted: 'For the first time in our report's nearly 30-year history, complaints reported to us were often the result of viewpoint discrimination rather than religious identity.' These are complaints filed with CAIR, not survey answers."
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "confirmed",
+    "note": "The report-4 text says airports come at 37% and 'no more than 6% of all other groups studied reported the same'. Appendix III Table A19c (base: respondents who experienced discrimination): Muslim 37%, Jewish 4%, Catholic 6%, Protestant 3%, white evangelical 0%, non-affiliated 5%. For non-Muslims the base is small, because only about a quarter of them reported any discrimination."
+   },
+   {
+    "id": "n1.e1",
+    "verdict": "confirmed",
+    "note": "Pew 2017 report, pages 13 and 76. The table 'Share of U.S. Muslims who report discriminatory treatment' gives 18% singled out by airport security and 10% singled out by other law enforcement officers in the past 12 months, asked 'because they are Muslim'. The quoted sentence on page 13 is verbatim."
+   },
+   {
+    "id": "n1.e2",
+    "verdict": "confirmed",
+    "note": "Pew 2017 report, page 12, verbatim. The page 78 table gives NET very/somewhat worried at 35% (15% very, 20% somewhat), with 53% not at all worried."
+   },
+   {
+    "id": "n1.a0",
+    "verdict": "confirmed",
+    "note": "Pew 2017 report, page 12, verbatim; page 78 says the question 'did not mention religion'. Muslims 59% likely vs general public 70% (survey of Feb. 7-12, 2017)."
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "confirmed",
+    "note": "Report-4 text: 'Almost half (47%) of Muslims with children in grades K-12 report their child or children were bullied for their religious identity in the past year. This far exceeds the 23% of families with K-12 children among the general public...' Appendix III Table A21 shows the Muslim answers summing to about 48%; the tables print no general-public column. Only about 37% of Muslim respondents have K-12 children (Table A20), so the subsample is small."
+   },
+   {
+    "id": "n2.e1",
+    "verdict": "confirmed",
+    "note": "Report-4: 'More than half (55%) said the bully was another student. Additionally, 49% named an adult as the bully, including 36% who said it was a teacher or other school official.' The 36% is a share of Muslim families whose child was bullied. Table A22 splits it into 25% at school and 16% online."
+   },
+   {
+    "id": "n2.a0",
+    "verdict": "corrected",
+    "finding": "In ISPU's 2025 poll, 4% of all Muslim respondents said they had removed their children from public schools for religious schools or homeschooling after the 2024 election, against 1% to 3% of other groups, while only 22% of Muslim respondents had a child in public school.",
+    "group_reading": "4% of all Muslim respondents",
+    "comparison_reading": "1% to 3% of other groups",
+    "quote": "Removed your children from public schools in favor of religious-based schools or homeschooling 4% 1% 2% 1% 3% 2%",
+    "url": "https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-III.-Data-tables-.pdf",
+    "kind": "survey",
+    "note": "The row is verbatim (Table A11), but its base is all respondents, not parents. Table A20 shows only 22% of Muslim respondents with a child in public school. So 4% is a large share of Muslim public-school parents, not a sign that 'only' a few acted, and it is the highest of any group. Calling ISPU 'advocacy-linked' is a characterization, not a checkable fact. The Muslim margin of error is plus or minus 6.35 points (Appendix I)."
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "confirmed",
+    "note": "Pew RLS report, page 240 table: Muslim 2007 38, 2014 45, 2023-24 accepted 41 and discouraged 55. All U.S. adults: 67 accepted, 30 discouraged."
+   },
+   {
+    "id": "n3.e1",
+    "verdict": "confirmed",
+    "note": "The syllabus says decided June 27, 2025. Opinion page 11: 'Mahmoud and Barakat are Muslims who believe \"that mankind has been divinely created as male and female\"...' The case is captioned Mahmoud et al. The other petitioners include Catholic and Ukrainian Orthodox parents and a parents' association, so the record does not show that Muslims alone objected. Opinion page 10 notes 'many Muslim and Ethiopian Orthodox parents' among those who protested."
+   },
+   {
+    "id": "n3.e2",
+    "verdict": "confirmed",
+    "note": "Pew RLS report, page 242, verbatim. The table gives Muslim 48% change for the worse vs all U.S. adults 38%. U.S. Christians are at 47%, about the Muslim level."
+   },
+   {
+    "id": "n3.a0",
+    "verdict": "confirmed",
+    "note": "Pew 2017 report, page 26: 'Today, Muslims who say homosexuality should be accepted by society clearly outnumber those who say it should be discouraged (52% vs. 33%).' The 2017 survey was by phone; the 2023-24 RLS was mostly online and on paper, and Pew warns of mode effects."
+   },
+   {
+    "id": "n3.a1",
+    "verdict": "confirmed",
+    "note": "Appendix III, Table A6b (three most important policy priorities; base: voted for a presidential candidate in 2024). Muslim 3%, Jewish 3%, Catholic 2%, Protestant 10%, white evangelical 20%, non-affiliated 1%."
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "corrected",
+    "finding": "In ISPU's 2025 poll, 35% of Muslim voters named the war in Gaza among their three top 2024 policy priorities, against 10% of Jewish voters and 3% to 4% of every other group, including the general public.",
+    "group_reading": "35%",
+    "comparison_reading": "3% to 4% (general public)",
+    "quote": "all other groups including the general public (3%–4%)",
+    "url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-3/",
+    "kind": "survey",
+    "note": "The landing-page chart alt text does read 'War in Gaza (Muslims 35%, public 5%)'. But the Muslim Voters section's text gives the general public 3% to 4%, and its Gaza chart gives 4% for the general public. Appendix III Table A6b shows Catholic 4%, Protestant 4%, white evangelical 3% and non-affiliated 4%. Two of ISPU's three statements say 3-4%, so 5% is the outlier."
+   },
+   {
+    "id": "n4.e1",
+    "verdict": "confirmed",
+    "note": "Appendix III, Table A12j (summary of 'Oppose'): Muslim 63%, Jewish 52%, Catholic 39%, Protestant 32%, white evangelical 16%, non-affiliated 55%. Table A12c gives the Muslim strongly oppose 54% and somewhat oppose 10%. This is a policy of the Trump administration, asked in 2025."
+   },
+   {
+    "id": "n4.a0",
+    "verdict": "corrected",
+    "finding": "In ISPU's 2025 poll, 12% of Black Muslim voters named the war in Gaza a 2024 policy priority, against 35% of Muslim voters overall and 3% to 4% of the general public.",
+    "group_reading": "12% of Black Muslim voters",
+    "comparison_reading": "35% of all Muslim voters",
+    "quote": "Twelve percent of Black Muslim voters cited the war in Gaza as a policy priority in the 2024 presidential election.",
+    "url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-3/",
+    "kind": "survey",
+    "note": "The 12% is verbatim on the page. 'A fifth of the group' is not on this page; Pew's 2023-24 RLS (report page 308) says 20% of U.S. Muslims are Black. 'Rarely' overstates: 12% is about three times the general public's 3-4%."
+   },
+   {
+    "id": "n4.a1",
+    "verdict": "confirmed",
+    "note": "Report-3, verbatim. Appendix III Table A6b: economy and job creation 41%, war in Gaza 35% among Muslim voters."
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "confirmed",
+    "note": "Appendix III, Table A12j (summary of 'Oppose'): Muslim 64%, Jewish 61%, Catholic 44%, Protestant 37%, white evangelical 15%, non-affiliated 61%."
+   },
+   {
+    "id": "n5.e1",
+    "verdict": "confirmed",
+    "note": "The CAIR-SFBA release quotes CAIR Research and Advocacy Director Corey Saylor: 'Speaking out against Israel's policies of apartheid, occupation and genocide came with a price.' The report was published by CAIR's national office and covers 8,658 complaints in 2024. It is the organization's statement, not a member survey."
+   },
+   {
+    "id": "n5.a0",
+    "verdict": "confirmed",
+    "note": "Table A12j figures are as stated: Jewish 61% and non-affiliated 61%, against Muslim 64%. That the gap 'may follow party' is the researcher's inference, not something the source says."
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "confirmed",
+    "note": "Appendix III, Table A13 ('a ban on visas to Muslims wanting to enter the United States'). Strongly oppose: Muslim 65%, Catholic 21%, Protestant 21%. Somewhat oppose: Muslim 7%, Catholic 16%, Protestant 15%. Totals: Muslim 72%, Catholic 37%, Protestant 36%. Catholics are mostly neutral (42%), not in favor (20%)."
+   },
+   {
+    "id": "n6.e1",
+    "verdict": "confirmed",
+    "note": "Pew RLS report, page 309, verbatim. The page 310 table gives first generation (born outside the U.S.) as Muslim 59% vs all U.S. adults 18%; people born in Puerto Rico and other territories are counted as first generation."
+   },
+   {
+    "id": "n6.e2",
+    "verdict": "confirmed",
+    "note": "Report-4 text. Appendix III Table A19e (base: respondents who experienced discrimination): Muslim 29%, Jewish 2%, Catholic 10%, Protestant 2%, white evangelical 2%, non-affiliated 10%."
+   },
+   {
+    "id": "n6.a0",
+    "verdict": "confirmed",
+    "note": "Appendix III, Table A13. Muslims: strongly support 8%, somewhat support 6% (14% in all); 14% neither oppose nor support."
+   },
+   {
+    "id": "n6.a1",
+    "verdict": "confirmed",
+    "note": "Report-4 says support for the 'Muslim ban' rises 'with Muslims who agree with any of five anti-Muslim tropes being 19% more likely to support.' The 31% Trump vote is not on this page. It is in report-3 ('Thirty-one percent of Muslims in the survey voted for Trump') and Table A6a, based on those who voted for a presidential candidate. Pew 2017 (page 16) describes Trump's 'executive order blocking travel from six Muslim-majority countries'; the January 2017 original named seven."
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "corrected",
+    "note": "ISPU's text gives the general public at 50% on the economy, not 40%, and says Muslims were less likely than the general public to name it. The quoted 41% and 35% line is on the page. A 40% figure does appear on the page, but for Catholics' fear of economic insecurity, which is probably where the wrong number came from. Fieldwork ran April 2 to May 8, 2025. The appendix tables have no general-public column, so the 50% rests on ISPU's report text.",
+    "finding": "In ISPU's 2025 poll, 41% of Muslim voters named the economy and job creation a top policy priority in the 2024 presidential election, fewer than the general public (50%), Protestants (52%) and white Evangelicals (56%).",
+    "group_reading": "41%",
+    "comparison_reading": "50%",
+    "quote": "Muslims (41%) are less likely than the general public (50%), Protestants (52%), and white Evangelicals (56%)",
+    "url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-3/"
+   },
+   {
+    "id": "n7.e1",
+    "verdict": "confirmed",
+    "note": "Appendix III, Table A11, which asks what respondents had done or experienced as a result of the 2024 election outcome (mark all that apply). The row reads Muslim 44%, Jewish 45%, Catholic 40%, Protestant 27%, white Evangelical 14%, non-affiliated 51%. The figures are right, but Jews (45%) and the non-affiliated (51%) were higher than Muslims, so the Catholic comparison is a favourable choice. The table has no general-public column."
+   },
+   {
+    "id": "n7.e2",
+    "verdict": "confirmed",
+    "note": "Pew RLS report, printed page 322, family income table. Muslims: under $30K 23%, $30K to $49,999 14%, $50K to $99,999 24%, $100K+ 35%, no answer 5%. All U.S. adults: 20, 18, 25, 30, 7. The top bracket is $100,000 or more, which matches group_reading. Fieldwork July 17, 2023 to March 4, 2024."
+   },
+   {
+    "id": "n7.a0",
+    "verdict": "confirmed",
+    "note": "Appendix III, Table A6b (base: respondents who voted for a presidential candidate in November 2024). The economy row reads Muslim 41%, Jewish 41%, Catholic 51%, Protestant 52%, white Evangelical 56%, non-affiliated 44%. The figures are right. The conclusion that the economy weighs less on Muslim votes is the researcher's inference, not something the table says."
+   },
+   {
+    "id": "n7.a1",
+    "verdict": "confirmed",
+    "note": "The ISPU 2025 report says 35% of Muslims have a household income of $30,000 or less, against 20% of the general public. Pew's RLS (printed page 322) gives 23% of Muslims under $30K against 20% of U.S. adults. Both surveys put the general public at 20%, so the disagreement is in the Muslim estimate itself."
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "confirmed",
+    "note": "Pew RLS, printed page 274. The quoted sentence appears verbatim. The table gives Muslims 71% for a bigger government and all U.S. adults 55%. Hindus (72%) and atheists (77%) were as high or higher."
+   },
+   {
+    "id": "n8.e1",
+    "verdict": "confirmed",
+    "note": "Pew RLS, printed page 273. The Muslim row reads 60 (provide more), 14 (less), 26 (about right), <1 (don't know). All U.S. adults: 46%, 27%, 26%, 1%."
+   },
+   {
+    "id": "n8.e2",
+    "verdict": "confirmed",
+    "note": "The Pew 2017 report has the quoted sentence verbatim on printed page 26. The page 95 table gives U.S. Muslims 67% for a bigger government with more services in 2017 (survey Jan. 23 to May 2, 2017), against 48% of the U.S. general public (April 2017). The 48% comparison could be added to the finding."
+   },
+   {
+    "id": "n8.a0",
+    "verdict": "corrected",
+    "note": "Pew does say the size-of-government question came right after the question on aid to the needy, that this may have influenced answers, and that the RLS found more support for bigger government than other recent Pew surveys. Pew does not say the effect applied across all groups. It says only that the order may have influenced how some respondents thought about the question. The rewrite drops 'across all groups'.",
+    "finding": "Pew warns that in its 2023-24 study the question on the size of government came right after one on assistance to people in need, which may have influenced some answers, and that the study's 55% of U.S. adults favoring a bigger government differs from the roughly even split in Pew's other recent surveys.",
+    "group_reading": "55% of U.S. adults favor a bigger government (2023-24 RLS)",
+    "comparison_reading": "roughly equal balance in recent American Trends Panel waves",
+    "quote": "In the 2023-24 Religious Landscape Study, the question about the size of government came immediately after the question about assistance to people in need, which may have influenced how some respondents thought about the size of government.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf"
+   },
+   {
+    "id": "n9.e0",
+    "verdict": "confirmed",
+    "note": "Pew RLS, printed page 296. The Muslim row is 23 11 13 74 for prayers referring to Jesus (net favor, strongly favor, favor, net oppose) and 55 25 30 44 for prayers to God naming no religion. All U.S. adults: 52 and 46 for Jesus prayers, 57 and 41 for nonsectarian prayers. All four readings in the finding are right."
+   },
+   {
+    "id": "n9.a0",
+    "verdict": "confirmed",
+    "note": "Same Pew table (printed page 296): 44% of Muslims oppose teacher-led prayers that refer to God but no specific religion, and 74% oppose prayers to Jesus."
+   },
+   {
+    "id": "n9.a1",
+    "verdict": "confirmed",
+    "note": "Pew RLS 'How we did this' page (printed page 2) has the quoted sentence verbatim. Pew's tables also note that estimates for Asian adults are representative of English speakers only."
+   },
+   {
+    "id": "n10.e0",
+    "verdict": "confirmed",
+    "note": "Appendix III, Table A11 (mark all that apply, as a result of the 2024 election outcome). The immigration-status row reads Muslim 22%, Jewish 2%, Catholic 6%, Protestant 3%, white Evangelical 1%, non-affiliated 8%. 17% of Muslims gave no answer to the list."
+   },
+   {
+    "id": "n10.e1",
+    "verdict": "confirmed",
+    "note": "Pew RLS, printed page 312. Muslims are 78% net U.S. citizens and all U.S. adults 93%. The quoted sentence appears verbatim; its 93% refers to Christians, but the table gives all U.S. adults 93% too. 21% of Muslims said they are not citizens."
+   },
+   {
+    "id": "n10.e2",
+    "verdict": "confirmed",
+    "note": "Appendix III, Table A12j (summary of oppose; detail in A12d). The ICE expansion row reads Muslim 51%, Jewish 60%, Catholic 38%, Protestant 27%, white Evangelical 9%, non-affiliated 56%. Jews and the non-affiliated opposed it more than Muslims did. Fieldwork April 2 to May 8, 2025."
+   },
+   {
+    "id": "n10.a0",
+    "verdict": "confirmed",
+    "note": "Appendix III, Table A12k (summary of support): the ICE expansion row reads Muslim 26%, Jewish 29%, Catholic 41%, Protestant 55%, white Evangelical 78%, non-affiliated 25%. A12d also shows 22% of Muslims neither opposed nor supported."
+   },
+   {
+    "id": "n11.e0",
+    "verdict": "confirmed",
+    "note": "Appendix III, Table A11: the fear-of-AI row reads Muslim 19%, Jewish 10%, Catholic 10%, Protestant 8%, white Evangelical 6%, non-affiliated 10%. The item sits in a list of things respondents had done or experienced as a result of the 2024 election outcome, so it measures fear linked to that result."
+   },
+   {
+    "id": "n11.e1",
+    "verdict": "confirmed",
+    "note": "ISPU 2025 report: 26% of Muslims are 18 to 24, compared with 15% of Jews, 12% of Catholics, 5% of Protestants, 7% of white Evangelicals, 14% of the non-affiliated and 10% of the general public. The 10% refers to the same 18 to 24 band."
+   },
+   {
+    "id": "n12.e0",
+    "verdict": "confirmed",
+    "note": "The quote is on ISPU's report page. Appendix III Table A6a (base: voted for a presidential candidate) gives Stein Muslim 12%, Jewish 1%, Catholic 0, non-affiliated 1%, with no figure for Protestants or white Evangelicals."
+   },
+   {
+    "id": "n12.e1",
+    "verdict": "confirmed",
+    "note": "TRT World reports that CAIR surveyed 1,575 verified American Muslim voters by text on November 5-6, with Stein 53.2%, Trump 21.4% and Harris 20.3%, margin of error +/- 2.47. Other outlets carry the same figures. The source is a news report (TRT is Turkish state media) of an advocacy group's own text-message poll of a voter list, not independently verified, and far above ISPU's 12%."
+   },
+   {
+    "id": "n12.e2",
+    "verdict": "confirmed",
+    "note": "ISPU report page (Chart 30): among Muslims who voted third party or for another candidate, the war in Gaza was named by 78%, then the economy 34%, foreign wars 20% and healthcare 18%. The subsample is small, about one in seven Muslim voters."
+   },
+   {
+    "id": "n12.a0",
+    "verdict": "confirmed",
+    "note": "The ISPU report page says 50% of Muslims, similar to the general public, voted for Kamala Harris. Table A6a gives Muslims Harris 50%, Trump 31%, Stein 12%, someone else 2%."
+   },
+   {
+    "id": "s0",
+    "verdict": "confirmed",
+    "note": "Pew 2017 report, p. 18 (and the pie chart on p. 5): 50% of U.S. Muslims say it has become more difficult, 44% hasn't changed much, 3% easier. The quote appears word for word. Survey of 1,001 Muslim adults, Jan. 23 to May 2, 2017."
+   },
+   {
+    "id": "s1",
+    "verdict": "confirmed",
+    "note": "Pew 2017 report, p. 7: the quote appears word for word, and the chart gives 70% saying most can get ahead with hard work against 29% saying hard work is no guarantee of success. U.S. Muslims, 2017."
+   },
+   {
+    "id": "s2",
+    "verdict": "confirmed",
+    "note": "Pew 2017 report, p. 10: 73% of U.S. Muslims see little or no support for extremism among U.S. Muslims. 54% of U.S. adults say the same (general public survey of Feb. 7-12, 2017). The quote appears in the text."
+   },
+   {
+    "id": "s3",
+    "verdict": "confirmed",
+    "note": "Pew RLS 2023-24 report, p. 256: Muslims 57% change for the better, 19% worse, 24% no difference. All U.S. adults: 35%, 38%, 26%. The quote appears word for word under the table."
+   },
+   {
+    "id": "s4",
+    "verdict": "confirmed",
+    "note": "Pew 2017 report, p. 19: 60% of Muslims call media coverage unfair, and 62% say the American people do not see Islam as mainstream. The table footnote says general public respondents were asked whether they personally see Islam as mainstream: 43% yes, 50% no. The comparison reading states this difference in wording correctly."
+   },
+   {
+    "id": "a0",
+    "verdict": "confirmed",
+    "note": "ISPU Appendix III, Table A7f (national religious leaders, base: those who voted for a presidential candidate in 2024). The '5 - A great deal' row: Muslim 23%, Jewish 3%, Catholic 4%, Protestant 4%, W Evangelical 8%, Non-Affiliated 1%. The quoted row matches these column headings."
+   },
+   {
+    "id": "a1",
+    "verdict": "confirmed",
+    "note": "The report page says family and friends (53%) were the most important factor, and the quote appears there. Appendix Table A7g confirms 4 or 5 on the scale: Muslim 27+26=53%, Jewish 16+7=23%, Catholic 12+14=26%, Protestant 17+8=25%. The report text also gives 23% for the general public."
+   },
+   {
+    "id": "a2",
+    "verdict": "confirmed",
+    "note": "Pew 2017 report, p. 24: chart shows 69% working for justice and equality and 62% protecting the environment as essential. The text gives 22% of U.S. Christians saying protecting the environment is essential to their Christian identity, 'in response to a similar question.' The quote appears word for word."
+   },
+   {
+    "id": "a3",
+    "verdict": "confirmed",
+    "note": "Mahmoud v. Taylor slip opinion, p. 10 of the opinion: the quoted sentence appears word for word (citing Brief for Petitioners 14-15). Pp. 11-12: petitioners Tamer Mahmoud and Enas Barakat are Muslims and head the caption. The other petitioners are Catholic and Ukrainian Orthodox parents and the group Kids First, so 'lead petitioners' is accurate but Muslims were not the only petitioners. The Court held the parents were entitled to a preliminary injunction."
+   },
+   {
+    "id": "c0",
+    "verdict": "confirmed",
+    "note": "Pew RLS 2023-24 report, p. 292: the Muslim row reads NET favor 16, strongly favor 5, favor 11, NET oppose 81. All U.S. adults: 47% favor, 50% oppose. The quoted row matches."
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "note": "Pew RLS 2023-24 report, p. 256: Muslim 57 better, 19 worse, 24 no difference, <1 no answer. All U.S. adults: 35, 38, 26. The quoted row matches."
+   },
+   {
+    "id": "c2",
+    "verdict": "confirmed",
+    "note": "Pew RLS 2023-24 report, p. 240: the Muslim row reads 38 (2007 accepted), 45 (2014 accepted), 41 accepted and 55 discouraged in 2023-24. All U.S. adults in 2023-24: 67 accepted, 30 discouraged. The quoted row matches."
+   },
+   {
+    "id": "c3",
+    "verdict": "confirmed",
+    "note": "Pew RLS 2023-24 report, p. 296: for prayers that refer to Jesus, Muslims are 23 NET favor (11 strongly, 13 favor) and 74 NET oppose. For prayers to God with no specific religion: 55 favor, 44 oppose. All U.S. adults on the Jesus question: 52% favor, 46% oppose. The quoted row matches."
+   },
+   {
+    "id": "c4",
+    "verdict": "confirmed",
+    "note": "Pew RLS 2023-24 report, p. 273: Muslim 60 more assistance, 14 less, 26 about right, <1 DK. All U.S. adults: 46, 27, 26. The quoted row matches."
+   },
+   {
+    "id": "c5",
+    "verdict": "confirmed",
+    "note": "ISPU Appendix III, Table A13 (ban on visas to Muslims). Muslim: strongly oppose 65 plus somewhat oppose 7 = 72%, neither 14%, support 6+8 = 14%. Catholic: oppose 21+16 = 37%, neither 42%, support 10+10 = 20%. The quoted row matches. The report text rounds the Muslim opposition to 71%."
+   },
+   {
+    "id": "c6",
+    "verdict": "confirmed",
+    "note": "ISPU Appendix III, Table A12j summary of 'Oppose', forced displacement of Palestinians from Gaza: Muslim 63%, Jewish 52%, Catholic 39%, Protestant 32%, W Evangelical 16%, Non-Affiliated 55%. The quoted row matches. Table A12c shows 45% of Catholics chose neither."
+   },
+   {
+    "id": "r0",
+    "verdict": "confirmed",
+    "note": "The quote appears on the ISPU report page, which says Trump's 31% among Muslims was less than Catholics (50%), Protestants (57%), white Evangelicals (82%) and the general public (45%). Appendix Table A6a also shows Muslim 31% and Catholic 50% for Trump. The page says Muslims' 50% for Harris was 'similar to' the general public's, not the same share."
+   },
+   {
+    "id": "r1",
+    "verdict": "confirmed",
+    "note": "The quote appears on the ISPU report page. The page also gives 10% of Muslim Biden 2020 voters for Trump, 16% for a third-party or other candidate and 19% not voting for president. It compares this with 79% Biden-to-Harris retention in the general public."
+   },
+   {
+    "id": "r2",
+    "verdict": "confirmed",
+    "note": "The TRT World article (byline Baba Umar) says CAIR surveyed 1,575 'verified American Muslim voters' by text on November 5-6. Stein had 53.2%, Trump 21.4% (the quote appears word for word) and Harris 20.3%, with a margin of error of +/- 2.47 points at 95% confidence. The source is a news report of an advocacy group's own poll, and it says 'verified', not 'registered', voters."
+   },
+   {
+    "id": "r3",
+    "verdict": "confirmed",
+    "note": "Slip opinion syllabus: the quoted holding appears word for word. Part (e) says the Board should notify petitioners in advance and let their children be excused. Decided June 27, 2025. Alito, J., delivered the opinion, joined by Roberts, Thomas, Gorsuch, Kavanaugh and Barrett. Sotomayor, J., dissented, joined by Kagan and Jackson: 6-3."
+   },
+   {
+    "id": "r4",
+    "verdict": "confirmed",
+    "note": "CAIR Pennsylvania release of March 10-11, 2026: 'CAIR received 8,683 complaints nationwide in 2025', and the quote about the 0.3% rise from 8,658 in 2024 appears word for word. The page calls 2025 the highest single-year total since its first civil rights report in 1996. It does not say who filed the complaints."
+   },
+   {
+    "id": "r5",
+    "verdict": "confirmed",
+    "note": "ISPU Appendix III, Table A14a (attended a town hall in the past 12 months), Yes row: Muslim 23%, Jewish 18%, Catholic 10%, Protestant 7%, W Evangelical 4%, Non-Affiliated 7%. The quoted row matches. Table A14b shows 15% of Muslims volunteered for a campaign (Catholic 8%, Protestant 6%). Fieldwork ran April 2 to May 8, 2025."
+   },
+   {
+    "id": "sp0",
+    "verdict": "confirmed",
+    "note": "The ISPU report page says the majority of Black Muslims (76%) voted for Harris, a plurality of white Muslims (49%) voted for Trump, and Asian Muslims (22%) were the group most likely to vote for Stein. The quote appears there. The page also gives Gaza as top issue for 59% of Asian Muslims and a priority for 12% of Black Muslim voters."
+   },
+   {
+    "id": "sp1",
+    "verdict": "confirmed",
+    "note": "The quote appears on the ISPU report page: Muslim men were far more likely than Muslim women to vote for Trump (42% vs. 17%). For the 2017 part of the claim, Pew 2017, p. 20, also shows Muslim women more concerned than men about their place in society."
+   },
+   {
+    "id": "sp2",
+    "verdict": "confirmed",
+    "note": "Pew 2017 report, p. 23 table: college graduates are 38% of foreign-born Muslims, 21% of U.S.-born Muslims, 6% of U.S.-born African American Muslims, 31% of all Muslims and 31% of the general public. The quote appears in the text beside the table."
+   },
+   {
+    "id": "sp3",
+    "verdict": "confirmed",
+    "note": "Pew RLS 2023-24 report, p. 233: Muslim row 42 Rep/lean Rep, 53 Dem/lean Dem, 6 no lean; all U.S. adults 46, 46, 8. The quoted row matches. Pew 2017, p. 28, confirms 66% Democratic/lean and 13% Republican/lean. The ISPU report page I read gives no 58% Democratic figure, but that figure is in the claim, not in this finding."
+   },
+   {
+    "id": "sp4",
+    "verdict": "confirmed",
+    "note": "Pew 2017 report, p. 8: the quote appears word for word (55% Sunni, 16% Shiite, 14% just Muslim). P. 24 also shows the split on reinterpretation: 52% say traditional understandings need to be reinterpreted against 38% who say they do not."
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "shown",
+    "objection": "Reports of religious discrimination by Muslim Americans are self-reported perceptions, and CAIR itself says many of the complaints it received in 2024 arose from views on Israel rather than religious identity, so part of the gap may not be about religion at all.",
+    "objection_url": "https://ca.cair.com/press-release/cair-2025-civil-rights-report-reveals-alarming-trends-in-islamophobia-anti-muslim-discrimination/"
+   },
+   {
+    "need": 1,
+    "tie": "shown",
+    "objection": "Muslim Americans' 37% airport figure is a share of only those who reported religious discrimination, so the 6% or less for other groups rests on small subsamples of Catholics, Protestants and others who reported any discrimination at all.",
+    "objection_url": "https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-III.-Data-tables-.pdf"
+   },
+   {
+    "need": 2,
+    "tie": "shown",
+    "objection": "Muslim parents' 47% rests on the roughly 37% of an 800-person Muslim sample who have K-12 children, a sample whose overall margin of error is already plus or minus 6.35 points, and the bullying is reported by parents rather than recorded by schools.",
+    "objection_url": "https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-I.-Methodology.pdf"
+   },
+   {
+    "need": 3,
+    "tie": "shown",
+    "objection": "Muslim Americans' answers on homosexuality swing with survey mode and year: Pew's 2017 phone survey found 52% of Muslims saying it should be accepted and 33% discouraged, the reverse of the 2023-24 online and paper result.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2017/07/U.S.-MUSLIMS-FULL-REPORT-with-population-update-v2.pdf"
+   },
+   {
+    "need": 4,
+    "tie": "shown",
+    "objection": "Muslim voters ranked the economy and jobs (41%) above Gaza (35%), and only 12% of Black Muslim voters named Gaza, so Gaza is a top concern for a large minority of Muslim Americans rather than for most of them.",
+    "objection_url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-3/"
+   },
+   {
+    "need": 5,
+    "tie": "shown",
+    "objection": "Jewish Americans and the non-affiliated (61% each) oppose deporting Gaza protesters almost as often as Muslim Americans (64%), which suggests the gap with Catholics follows politics more than anything particular to Muslims.",
+    "objection_url": "https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-III.-Data-tables-.pdf"
+   },
+   {
+    "need": 6,
+    "tie": "shown",
+    "objection": "Catholic Americans' lower opposition to a visa ban on Muslims is mostly neutrality (42%) rather than support (20%), while 14% of Muslim Americans themselves support such a ban, so the gap measures salience more than a clash of positions.",
+    "objection_url": "https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-III.-Data-tables-.pdf"
+   },
+   {
+    "need": 7,
+    "tie": "not_shown",
+    "objection": "Muslim American voters named the economy and job creation as a top 2024 priority less often than the general public did, 41% against 50% in ISPU's 2025 poll, so the shares were not about the same.",
+    "objection_url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-3/"
+   },
+   {
+    "need": 8,
+    "tie": "shown",
+    "objection": "Pew warns that its 2023-24 question on the size of government came right after a question on aid to people in need and cannot be compared with its other surveys, so the 71% of Muslim Americans who chose a bigger government may overstate how many hold that view.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf"
+   },
+   {
+    "need": 9,
+    "tie": "shown",
+    "objection": "Pew says answers on school prayer swing with whether a 'Neither/No opinion' choice is offered, and its 2023-24 question offered none, so the 55% of Muslim Americans who favored teacher-led nonsectarian prayer may include many with no firm view.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf"
+   },
+   {
+    "need": 10,
+    "tie": "shown",
+    "objection": "Muslim Americans are about twice as likely as U.S. Catholics to have been born abroad (59% against 29% in Pew's 2023-24 study), so the gap in fear over immigration status may reflect immigrant share rather than anything particular to Muslim Americans.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf"
+   },
+   {
+    "need": 11,
+    "tie": "shown",
+    "objection": "ISPU asked about fear of AI taking jobs only as one item in a list of things respondents had done or experienced because of the 2024 election result, so the 19% of Muslim Americans who checked it measures worry tied to the election, not a settled view on AI and work.",
+    "objection_url": "https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-III.-Data-tables-.pdf"
+   },
+   {
+    "need": 12,
+    "tie": "shown",
+    "objection": "Half of Muslim American voters in ISPU's 2025 poll chose Kamala Harris, the same share as the general public, so the third-party vote among Muslim American voters, though far above the national rate, came to about one voter in eight.",
+    "objection_url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-3/"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "confirmed",
+     "note": "Pew 2017 report, page 22: 'Pew Research Center estimates that there are 3.45 million Muslims of all ages living in the U.S. - up from about 2.75 million in 2011 and 2.35 million in 2007. This means Muslims currently make up roughly 1.1% of the U.S. population.' A footnote says the estimates reflect a correction made Nov. 9, 2017."
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "corrected",
+     "finding": "In ISPU's 2025 American Muslim Poll, 63% of Muslims reported religious discrimination in the prior year, more than Jews (50%), Catholics (25%), Protestants (27%), white evangelicals (26%) and the non-affiliated (22%).",
+     "group_reading": "63%",
+     "comparison_reading": "25% of Catholics (22% to 50% across every other group in the report text)",
+     "quote": "Muslims are the most likely religious group to report having experienced religious discrimination in the prior year (63%)",
+     "url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-4/",
+     "kind": "survey",
+     "note": "The landing-page chart does label 22% 'General Public'. The report's own sentence instead gives 22% to the non-affiliated, and the chart leaves the non-affiliated out. Appendix III (Table A18) has no general-public column, and its non-affiliated row sums to about 22-23%. The 22% figure is probably the non-affiliated mislabelled, so the finding now uses the groups the text names. The tie still holds against every group."
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "confirmed",
+     "note": "Appendix III, Table A11 ('as a result of the outcome of the 2024 presidential election have you done or experienced any of the following?'). The row reads Muslim 29%, Jewish 23%, Catholic 8%, Protestant 7%, white evangelical 3%, non-affiliated 20%. Jews (23%) and the non-affiliated (20%) are much closer to Muslims than Christians are."
+    },
+    {
+     "id": "n0.e2",
+     "verdict": "confirmed",
+     "note": "Pew 2017 report, page 6, verbatim. Page 76 gives the 48% as having experienced at least one of five specific incidents in the past 12 months, up from 43% (2011) and 40% (2007). No comparison group was asked."
+    },
+    {
+     "id": "n0.a0",
+     "verdict": "confirmed",
+     "note": "Pew 2017 report, page 7, verbatim: 55% friendly vs 14% unfriendly (30% neutral). Both surveys rely on respondents' own reports."
+    },
+    {
+     "id": "n0.a1",
+     "verdict": "corrected",
+     "finding": "ISPU's 2025 report text gives 22% for the non-affiliated, the same figure its chart labels General Public, and its data tables carry no general-public column; NORC's methodology puts the Muslim margin of error at plus or minus 6.35 points.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "more so than Jews (50%), Catholics (25%), Protestants (27%), white Evangelicals (26%), and the non-affiliated (22%)",
+     "url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-4/",
+     "note": "The report text does assign 22% to the non-affiliated, so there is no need to hedge with 'may'. The plus or minus 6.35% Muslim margin of error is not on this page. It is in Appendix I (NORC methodology, https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-I.-Methodology.pdf): 'Muslim: Study design effect: 2.89 Study margin of error: +/- 6.35%' (800 Muslim completes, 195 of them from a non-probability panel)."
+    },
+    {
+     "id": "n0.a2",
+     "verdict": "confirmed",
+     "note": "CAIR-SFBA press release on CAIR's national 2025 civil rights report (8,658 complaints in 2024). Corey Saylor is quoted: 'For the first time in our report's nearly 30-year history, complaints reported to us were often the result of viewpoint discrimination rather than religious identity.' These are complaints filed with CAIR, not survey answers."
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "confirmed",
+     "note": "The report-4 text says airports come at 37% and 'no more than 6% of all other groups studied reported the same'. Appendix III Table A19c (base: respondents who experienced discrimination): Muslim 37%, Jewish 4%, Catholic 6%, Protestant 3%, white evangelical 0%, non-affiliated 5%. For non-Muslims the base is small, because only about a quarter of them reported any discrimination."
+    },
+    {
+     "id": "n1.e1",
+     "verdict": "confirmed",
+     "note": "Pew 2017 report, pages 13 and 76. The table 'Share of U.S. Muslims who report discriminatory treatment' gives 18% singled out by airport security and 10% singled out by other law enforcement officers in the past 12 months, asked 'because they are Muslim'. The quoted sentence on page 13 is verbatim."
+    },
+    {
+     "id": "n1.e2",
+     "verdict": "confirmed",
+     "note": "Pew 2017 report, page 12, verbatim. The page 78 table gives NET very/somewhat worried at 35% (15% very, 20% somewhat), with 53% not at all worried."
+    },
+    {
+     "id": "n1.a0",
+     "verdict": "confirmed",
+     "note": "Pew 2017 report, page 12, verbatim; page 78 says the question 'did not mention religion'. Muslims 59% likely vs general public 70% (survey of Feb. 7-12, 2017)."
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "confirmed",
+     "note": "Report-4 text: 'Almost half (47%) of Muslims with children in grades K-12 report their child or children were bullied for their religious identity in the past year. This far exceeds the 23% of families with K-12 children among the general public...' Appendix III Table A21 shows the Muslim answers summing to about 48%; the tables print no general-public column. Only about 37% of Muslim respondents have K-12 children (Table A20), so the subsample is small."
+    },
+    {
+     "id": "n2.e1",
+     "verdict": "confirmed",
+     "note": "Report-4: 'More than half (55%) said the bully was another student. Additionally, 49% named an adult as the bully, including 36% who said it was a teacher or other school official.' The 36% is a share of Muslim families whose child was bullied. Table A22 splits it into 25% at school and 16% online."
+    },
+    {
+     "id": "n2.a0",
+     "verdict": "corrected",
+     "finding": "In ISPU's 2025 poll, 4% of all Muslim respondents said they had removed their children from public schools for religious schools or homeschooling after the 2024 election, against 1% to 3% of other groups, while only 22% of Muslim respondents had a child in public school.",
+     "group_reading": "4% of all Muslim respondents",
+     "comparison_reading": "1% to 3% of other groups",
+     "quote": "Removed your children from public schools in favor of religious-based schools or homeschooling 4% 1% 2% 1% 3% 2%",
+     "url": "https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-III.-Data-tables-.pdf",
+     "kind": "survey",
+     "note": "The row is verbatim (Table A11), but its base is all respondents, not parents. Table A20 shows only 22% of Muslim respondents with a child in public school. So 4% is a large share of Muslim public-school parents, not a sign that 'only' a few acted, and it is the highest of any group. Calling ISPU 'advocacy-linked' is a characterization, not a checkable fact. The Muslim margin of error is plus or minus 6.35 points (Appendix I)."
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "confirmed",
+     "note": "Pew RLS report, page 240 table: Muslim 2007 38, 2014 45, 2023-24 accepted 41 and discouraged 55. All U.S. adults: 67 accepted, 30 discouraged."
+    },
+    {
+     "id": "n3.e1",
+     "verdict": "confirmed",
+     "note": "The syllabus says decided June 27, 2025. Opinion page 11: 'Mahmoud and Barakat are Muslims who believe \"that mankind has been divinely created as male and female\"...' The case is captioned Mahmoud et al. The other petitioners include Catholic and Ukrainian Orthodox parents and a parents' association, so the record does not show that Muslims alone objected. Opinion page 10 notes 'many Muslim and Ethiopian Orthodox parents' among those who protested."
+    },
+    {
+     "id": "n3.e2",
+     "verdict": "confirmed",
+     "note": "Pew RLS report, page 242, verbatim. The table gives Muslim 48% change for the worse vs all U.S. adults 38%. U.S. Christians are at 47%, about the Muslim level."
+    },
+    {
+     "id": "n3.a0",
+     "verdict": "confirmed",
+     "note": "Pew 2017 report, page 26: 'Today, Muslims who say homosexuality should be accepted by society clearly outnumber those who say it should be discouraged (52% vs. 33%).' The 2017 survey was by phone; the 2023-24 RLS was mostly online and on paper, and Pew warns of mode effects."
+    },
+    {
+     "id": "n3.a1",
+     "verdict": "confirmed",
+     "note": "Appendix III, Table A6b (three most important policy priorities; base: voted for a presidential candidate in 2024). Muslim 3%, Jewish 3%, Catholic 2%, Protestant 10%, white evangelical 20%, non-affiliated 1%."
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "corrected",
+     "finding": "In ISPU's 2025 poll, 35% of Muslim voters named the war in Gaza among their three top 2024 policy priorities, against 10% of Jewish voters and 3% to 4% of every other group, including the general public.",
+     "group_reading": "35%",
+     "comparison_reading": "3% to 4% (general public)",
+     "quote": "all other groups including the general public (3%–4%)",
+     "url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-3/",
+     "kind": "survey",
+     "note": "The landing-page chart alt text does read 'War in Gaza (Muslims 35%, public 5%)'. But the Muslim Voters section's text gives the general public 3% to 4%, and its Gaza chart gives 4% for the general public. Appendix III Table A6b shows Catholic 4%, Protestant 4%, white evangelical 3% and non-affiliated 4%. Two of ISPU's three statements say 3-4%, so 5% is the outlier."
+    },
+    {
+     "id": "n4.e1",
+     "verdict": "confirmed",
+     "note": "Appendix III, Table A12j (summary of 'Oppose'): Muslim 63%, Jewish 52%, Catholic 39%, Protestant 32%, white evangelical 16%, non-affiliated 55%. Table A12c gives the Muslim strongly oppose 54% and somewhat oppose 10%. This is a policy of the Trump administration, asked in 2025."
+    },
+    {
+     "id": "n4.a0",
+     "verdict": "corrected",
+     "finding": "In ISPU's 2025 poll, 12% of Black Muslim voters named the war in Gaza a 2024 policy priority, against 35% of Muslim voters overall and 3% to 4% of the general public.",
+     "group_reading": "12% of Black Muslim voters",
+     "comparison_reading": "35% of all Muslim voters",
+     "quote": "Twelve percent of Black Muslim voters cited the war in Gaza as a policy priority in the 2024 presidential election.",
+     "url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-3/",
+     "kind": "survey",
+     "note": "The 12% is verbatim on the page. 'A fifth of the group' is not on this page; Pew's 2023-24 RLS (report page 308) says 20% of U.S. Muslims are Black. 'Rarely' overstates: 12% is about three times the general public's 3-4%."
+    },
+    {
+     "id": "n4.a1",
+     "verdict": "confirmed",
+     "note": "Report-3, verbatim. Appendix III Table A6b: economy and job creation 41%, war in Gaza 35% among Muslim voters."
+    },
+    {
+     "id": "n5.e0",
+     "verdict": "confirmed",
+     "note": "Appendix III, Table A12j (summary of 'Oppose'): Muslim 64%, Jewish 61%, Catholic 44%, Protestant 37%, white evangelical 15%, non-affiliated 61%."
+    },
+    {
+     "id": "n5.e1",
+     "verdict": "confirmed",
+     "note": "The CAIR-SFBA release quotes CAIR Research and Advocacy Director Corey Saylor: 'Speaking out against Israel's policies of apartheid, occupation and genocide came with a price.' The report was published by CAIR's national office and covers 8,658 complaints in 2024. It is the organization's statement, not a member survey."
+    },
+    {
+     "id": "n5.a0",
+     "verdict": "confirmed",
+     "note": "Table A12j figures are as stated: Jewish 61% and non-affiliated 61%, against Muslim 64%. That the gap 'may follow party' is the researcher's inference, not something the source says."
+    },
+    {
+     "id": "n6.e0",
+     "verdict": "confirmed",
+     "note": "Appendix III, Table A13 ('a ban on visas to Muslims wanting to enter the United States'). Strongly oppose: Muslim 65%, Catholic 21%, Protestant 21%. Somewhat oppose: Muslim 7%, Catholic 16%, Protestant 15%. Totals: Muslim 72%, Catholic 37%, Protestant 36%. Catholics are mostly neutral (42%), not in favor (20%)."
+    },
+    {
+     "id": "n6.e1",
+     "verdict": "confirmed",
+     "note": "Pew RLS report, page 309, verbatim. The page 310 table gives first generation (born outside the U.S.) as Muslim 59% vs all U.S. adults 18%; people born in Puerto Rico and other territories are counted as first generation."
+    },
+    {
+     "id": "n6.e2",
+     "verdict": "confirmed",
+     "note": "Report-4 text. Appendix III Table A19e (base: respondents who experienced discrimination): Muslim 29%, Jewish 2%, Catholic 10%, Protestant 2%, white evangelical 2%, non-affiliated 10%."
+    },
+    {
+     "id": "n6.a0",
+     "verdict": "confirmed",
+     "note": "Appendix III, Table A13. Muslims: strongly support 8%, somewhat support 6% (14% in all); 14% neither oppose nor support."
+    },
+    {
+     "id": "n6.a1",
+     "verdict": "confirmed",
+     "note": "Report-4 says support for the 'Muslim ban' rises 'with Muslims who agree with any of five anti-Muslim tropes being 19% more likely to support.' The 31% Trump vote is not on this page. It is in report-3 ('Thirty-one percent of Muslims in the survey voted for Trump') and Table A6a, based on those who voted for a presidential candidate. Pew 2017 (page 16) describes Trump's 'executive order blocking travel from six Muslim-majority countries'; the January 2017 original named seven."
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "shown",
+     "objection": "Reports of religious discrimination by Muslim Americans are self-reported perceptions, and CAIR itself says many of the complaints it received in 2024 arose from views on Israel rather than religious identity, so part of the gap may not be about religion at all.",
+     "objection_url": "https://ca.cair.com/press-release/cair-2025-civil-rights-report-reveals-alarming-trends-in-islamophobia-anti-muslim-discrimination/"
+    },
+    {
+     "need": 1,
+     "tie": "shown",
+     "objection": "Muslim Americans' 37% airport figure is a share of only those who reported religious discrimination, so the 6% or less for other groups rests on small subsamples of Catholics, Protestants and others who reported any discrimination at all.",
+     "objection_url": "https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-III.-Data-tables-.pdf"
+    },
+    {
+     "need": 2,
+     "tie": "shown",
+     "objection": "Muslim parents' 47% rests on the roughly 37% of an 800-person Muslim sample who have K-12 children, a sample whose overall margin of error is already plus or minus 6.35 points, and the bullying is reported by parents rather than recorded by schools.",
+     "objection_url": "https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-I.-Methodology.pdf"
+    },
+    {
+     "need": 3,
+     "tie": "shown",
+     "objection": "Muslim Americans' answers on homosexuality swing with survey mode and year: Pew's 2017 phone survey found 52% of Muslims saying it should be accepted and 33% discouraged, the reverse of the 2023-24 online and paper result.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2017/07/U.S.-MUSLIMS-FULL-REPORT-with-population-update-v2.pdf"
+    },
+    {
+     "need": 4,
+     "tie": "shown",
+     "objection": "Muslim voters ranked the economy and jobs (41%) above Gaza (35%), and only 12% of Black Muslim voters named Gaza, so Gaza is a top concern for a large minority of Muslim Americans rather than for most of them.",
+     "objection_url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-3/"
+    },
+    {
+     "need": 5,
+     "tie": "shown",
+     "objection": "Jewish Americans and the non-affiliated (61% each) oppose deporting Gaza protesters almost as often as Muslim Americans (64%), which suggests the gap with Catholics follows politics more than anything particular to Muslims.",
+     "objection_url": "https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-III.-Data-tables-.pdf"
+    },
+    {
+     "need": 6,
+     "tie": "shown",
+     "objection": "Catholic Americans' lower opposition to a visa ban on Muslims is mostly neutrality (42%) rather than support (20%), while 14% of Muslim Americans themselves support such a ban, so the gap measures salience more than a clash of positions.",
+     "objection_url": "https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-III.-Data-tables-.pdf"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n7.e0",
+     "verdict": "corrected",
+     "note": "ISPU's text gives the general public at 50% on the economy, not 40%, and says Muslims were less likely than the general public to name it. The quoted 41% and 35% line is on the page. A 40% figure does appear on the page, but for Catholics' fear of economic insecurity, which is probably where the wrong number came from. Fieldwork ran April 2 to May 8, 2025. The appendix tables have no general-public column, so the 50% rests on ISPU's report text.",
+     "finding": "In ISPU's 2025 poll, 41% of Muslim voters named the economy and job creation a top policy priority in the 2024 presidential election, fewer than the general public (50%), Protestants (52%) and white Evangelicals (56%).",
+     "group_reading": "41%",
+     "comparison_reading": "50%",
+     "quote": "Muslims (41%) are less likely than the general public (50%), Protestants (52%), and white Evangelicals (56%)",
+     "url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-3/"
+    },
+    {
+     "id": "n7.e1",
+     "verdict": "confirmed",
+     "note": "Appendix III, Table A11, which asks what respondents had done or experienced as a result of the 2024 election outcome (mark all that apply). The row reads Muslim 44%, Jewish 45%, Catholic 40%, Protestant 27%, white Evangelical 14%, non-affiliated 51%. The figures are right, but Jews (45%) and the non-affiliated (51%) were higher than Muslims, so the Catholic comparison is a favourable choice. The table has no general-public column."
+    },
+    {
+     "id": "n7.e2",
+     "verdict": "confirmed",
+     "note": "Pew RLS report, printed page 322, family income table. Muslims: under $30K 23%, $30K to $49,999 14%, $50K to $99,999 24%, $100K+ 35%, no answer 5%. All U.S. adults: 20, 18, 25, 30, 7. The top bracket is $100,000 or more, which matches group_reading. Fieldwork July 17, 2023 to March 4, 2024."
+    },
+    {
+     "id": "n7.a0",
+     "verdict": "confirmed",
+     "note": "Appendix III, Table A6b (base: respondents who voted for a presidential candidate in November 2024). The economy row reads Muslim 41%, Jewish 41%, Catholic 51%, Protestant 52%, white Evangelical 56%, non-affiliated 44%. The figures are right. The conclusion that the economy weighs less on Muslim votes is the researcher's inference, not something the table says."
+    },
+    {
+     "id": "n7.a1",
+     "verdict": "confirmed",
+     "note": "The ISPU 2025 report says 35% of Muslims have a household income of $30,000 or less, against 20% of the general public. Pew's RLS (printed page 322) gives 23% of Muslims under $30K against 20% of U.S. adults. Both surveys put the general public at 20%, so the disagreement is in the Muslim estimate itself."
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "confirmed",
+     "note": "Pew RLS, printed page 274. The quoted sentence appears verbatim. The table gives Muslims 71% for a bigger government and all U.S. adults 55%. Hindus (72%) and atheists (77%) were as high or higher."
+    },
+    {
+     "id": "n8.e1",
+     "verdict": "confirmed",
+     "note": "Pew RLS, printed page 273. The Muslim row reads 60 (provide more), 14 (less), 26 (about right), <1 (don't know). All U.S. adults: 46%, 27%, 26%, 1%."
+    },
+    {
+     "id": "n8.e2",
+     "verdict": "confirmed",
+     "note": "The Pew 2017 report has the quoted sentence verbatim on printed page 26. The page 95 table gives U.S. Muslims 67% for a bigger government with more services in 2017 (survey Jan. 23 to May 2, 2017), against 48% of the U.S. general public (April 2017). The 48% comparison could be added to the finding."
+    },
+    {
+     "id": "n8.a0",
+     "verdict": "corrected",
+     "note": "Pew does say the size-of-government question came right after the question on aid to the needy, that this may have influenced answers, and that the RLS found more support for bigger government than other recent Pew surveys. Pew does not say the effect applied across all groups. It says only that the order may have influenced how some respondents thought about the question. The rewrite drops 'across all groups'.",
+     "finding": "Pew warns that in its 2023-24 study the question on the size of government came right after one on assistance to people in need, which may have influenced some answers, and that the study's 55% of U.S. adults favoring a bigger government differs from the roughly even split in Pew's other recent surveys.",
+     "group_reading": "55% of U.S. adults favor a bigger government (2023-24 RLS)",
+     "comparison_reading": "roughly equal balance in recent American Trends Panel waves",
+     "quote": "In the 2023-24 Religious Landscape Study, the question about the size of government came immediately after the question about assistance to people in need, which may have influenced how some respondents thought about the size of government.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf"
+    },
+    {
+     "id": "n9.e0",
+     "verdict": "confirmed",
+     "note": "Pew RLS, printed page 296. The Muslim row is 23 11 13 74 for prayers referring to Jesus (net favor, strongly favor, favor, net oppose) and 55 25 30 44 for prayers to God naming no religion. All U.S. adults: 52 and 46 for Jesus prayers, 57 and 41 for nonsectarian prayers. All four readings in the finding are right."
+    },
+    {
+     "id": "n9.a0",
+     "verdict": "confirmed",
+     "note": "Same Pew table (printed page 296): 44% of Muslims oppose teacher-led prayers that refer to God but no specific religion, and 74% oppose prayers to Jesus."
+    },
+    {
+     "id": "n9.a1",
+     "verdict": "confirmed",
+     "note": "Pew RLS 'How we did this' page (printed page 2) has the quoted sentence verbatim. Pew's tables also note that estimates for Asian adults are representative of English speakers only."
+    },
+    {
+     "id": "n10.e0",
+     "verdict": "confirmed",
+     "note": "Appendix III, Table A11 (mark all that apply, as a result of the 2024 election outcome). The immigration-status row reads Muslim 22%, Jewish 2%, Catholic 6%, Protestant 3%, white Evangelical 1%, non-affiliated 8%. 17% of Muslims gave no answer to the list."
+    },
+    {
+     "id": "n10.e1",
+     "verdict": "confirmed",
+     "note": "Pew RLS, printed page 312. Muslims are 78% net U.S. citizens and all U.S. adults 93%. The quoted sentence appears verbatim; its 93% refers to Christians, but the table gives all U.S. adults 93% too. 21% of Muslims said they are not citizens."
+    },
+    {
+     "id": "n10.e2",
+     "verdict": "confirmed",
+     "note": "Appendix III, Table A12j (summary of oppose; detail in A12d). The ICE expansion row reads Muslim 51%, Jewish 60%, Catholic 38%, Protestant 27%, white Evangelical 9%, non-affiliated 56%. Jews and the non-affiliated opposed it more than Muslims did. Fieldwork April 2 to May 8, 2025."
+    },
+    {
+     "id": "n10.a0",
+     "verdict": "confirmed",
+     "note": "Appendix III, Table A12k (summary of support): the ICE expansion row reads Muslim 26%, Jewish 29%, Catholic 41%, Protestant 55%, white Evangelical 78%, non-affiliated 25%. A12d also shows 22% of Muslims neither opposed nor supported."
+    },
+    {
+     "id": "n11.e0",
+     "verdict": "confirmed",
+     "note": "Appendix III, Table A11: the fear-of-AI row reads Muslim 19%, Jewish 10%, Catholic 10%, Protestant 8%, white Evangelical 6%, non-affiliated 10%. The item sits in a list of things respondents had done or experienced as a result of the 2024 election outcome, so it measures fear linked to that result."
+    },
+    {
+     "id": "n11.e1",
+     "verdict": "confirmed",
+     "note": "ISPU 2025 report: 26% of Muslims are 18 to 24, compared with 15% of Jews, 12% of Catholics, 5% of Protestants, 7% of white Evangelicals, 14% of the non-affiliated and 10% of the general public. The 10% refers to the same 18 to 24 band."
+    },
+    {
+     "id": "n12.e0",
+     "verdict": "confirmed",
+     "note": "The quote is on ISPU's report page. Appendix III Table A6a (base: voted for a presidential candidate) gives Stein Muslim 12%, Jewish 1%, Catholic 0, non-affiliated 1%, with no figure for Protestants or white Evangelicals."
+    },
+    {
+     "id": "n12.e1",
+     "verdict": "confirmed",
+     "note": "TRT World reports that CAIR surveyed 1,575 verified American Muslim voters by text on November 5-6, with Stein 53.2%, Trump 21.4% and Harris 20.3%, margin of error +/- 2.47. Other outlets carry the same figures. The source is a news report (TRT is Turkish state media) of an advocacy group's own text-message poll of a voter list, not independently verified, and far above ISPU's 12%."
+    },
+    {
+     "id": "n12.e2",
+     "verdict": "confirmed",
+     "note": "ISPU report page (Chart 30): among Muslims who voted third party or for another candidate, the war in Gaza was named by 78%, then the economy 34%, foreign wars 20% and healthcare 18%. The subsample is small, about one in seven Muslim voters."
+    },
+    {
+     "id": "n12.a0",
+     "verdict": "confirmed",
+     "note": "The ISPU report page says 50% of Muslims, similar to the general public, voted for Kamala Harris. Table A6a gives Muslims Harris 50%, Trump 31%, Stein 12%, someone else 2%."
+    }
+   ],
+   "ties": [
+    {
+     "need": 7,
+     "tie": "not_shown",
+     "objection": "Muslim American voters named the economy and job creation as a top 2024 priority less often than the general public did, 41% against 50% in ISPU's 2025 poll, so the shares were not about the same.",
+     "objection_url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-3/"
+    },
+    {
+     "need": 8,
+     "tie": "shown",
+     "objection": "Pew warns that its 2023-24 question on the size of government came right after a question on aid to people in need and cannot be compared with its other surveys, so the 71% of Muslim Americans who chose a bigger government may overstate how many hold that view.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf"
+    },
+    {
+     "need": 9,
+     "tie": "shown",
+     "objection": "Pew says answers on school prayer swing with whether a 'Neither/No opinion' choice is offered, and its 2023-24 question offered none, so the 55% of Muslim Americans who favored teacher-led nonsectarian prayer may include many with no firm view.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf"
+    },
+    {
+     "need": 10,
+     "tie": "shown",
+     "objection": "Muslim Americans are about twice as likely as U.S. Catholics to have been born abroad (59% against 29% in Pew's 2023-24 study), so the gap in fear over immigration status may reflect immigrant share rather than anything particular to Muslim Americans.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf"
+    },
+    {
+     "need": 11,
+     "tie": "shown",
+     "objection": "ISPU asked about fear of AI taking jobs only as one item in a list of things respondents had done or experienced because of the 2024 election result, so the 19% of Muslim Americans who checked it measures worry tied to the election, not a settled view on AI and work.",
+     "objection_url": "https://ispu.org/wp-content/uploads/2025/12/American-Muslim-Poll-2025-Appendix-III.-Data-tables-.pdf"
+    },
+    {
+     "need": 12,
+     "tie": "shown",
+     "objection": "Half of Muslim American voters in ISPU's 2025 poll chose Kamala Harris, the same share as the general public, so the third-party vote among Muslim American voters, though far above the national rate, came to about one voter in eight.",
+     "objection_url": "https://ispu.org/poll/american-muslim-poll-2025-full-report-3/"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "confirmed",
+     "note": "Pew 2017 report, p. 18 (and the pie chart on p. 5): 50% of U.S. Muslims say it has become more difficult, 44% hasn't changed much, 3% easier. The quote appears word for word. Survey of 1,001 Muslim adults, Jan. 23 to May 2, 2017."
+    },
+    {
+     "id": "s1",
+     "verdict": "confirmed",
+     "note": "Pew 2017 report, p. 7: the quote appears word for word, and the chart gives 70% saying most can get ahead with hard work against 29% saying hard work is no guarantee of success. U.S. Muslims, 2017."
+    },
+    {
+     "id": "s2",
+     "verdict": "confirmed",
+     "note": "Pew 2017 report, p. 10: 73% of U.S. Muslims see little or no support for extremism among U.S. Muslims. 54% of U.S. adults say the same (general public survey of Feb. 7-12, 2017). The quote appears in the text."
+    },
+    {
+     "id": "s3",
+     "verdict": "confirmed",
+     "note": "Pew RLS 2023-24 report, p. 256: Muslims 57% change for the better, 19% worse, 24% no difference. All U.S. adults: 35%, 38%, 26%. The quote appears word for word under the table."
+    },
+    {
+     "id": "s4",
+     "verdict": "confirmed",
+     "note": "Pew 2017 report, p. 19: 60% of Muslims call media coverage unfair, and 62% say the American people do not see Islam as mainstream. The table footnote says general public respondents were asked whether they personally see Islam as mainstream: 43% yes, 50% no. The comparison reading states this difference in wording correctly."
+    },
+    {
+     "id": "a0",
+     "verdict": "confirmed",
+     "note": "ISPU Appendix III, Table A7f (national religious leaders, base: those who voted for a presidential candidate in 2024). The '5 - A great deal' row: Muslim 23%, Jewish 3%, Catholic 4%, Protestant 4%, W Evangelical 8%, Non-Affiliated 1%. The quoted row matches these column headings."
+    },
+    {
+     "id": "a1",
+     "verdict": "confirmed",
+     "note": "The report page says family and friends (53%) were the most important factor, and the quote appears there. Appendix Table A7g confirms 4 or 5 on the scale: Muslim 27+26=53%, Jewish 16+7=23%, Catholic 12+14=26%, Protestant 17+8=25%. The report text also gives 23% for the general public."
+    },
+    {
+     "id": "a2",
+     "verdict": "confirmed",
+     "note": "Pew 2017 report, p. 24: chart shows 69% working for justice and equality and 62% protecting the environment as essential. The text gives 22% of U.S. Christians saying protecting the environment is essential to their Christian identity, 'in response to a similar question.' The quote appears word for word."
+    },
+    {
+     "id": "a3",
+     "verdict": "confirmed",
+     "note": "Mahmoud v. Taylor slip opinion, p. 10 of the opinion: the quoted sentence appears word for word (citing Brief for Petitioners 14-15). Pp. 11-12: petitioners Tamer Mahmoud and Enas Barakat are Muslims and head the caption. The other petitioners are Catholic and Ukrainian Orthodox parents and the group Kids First, so 'lead petitioners' is accurate but Muslims were not the only petitioners. The Court held the parents were entitled to a preliminary injunction."
+    },
+    {
+     "id": "c0",
+     "verdict": "confirmed",
+     "note": "Pew RLS 2023-24 report, p. 292: the Muslim row reads NET favor 16, strongly favor 5, favor 11, NET oppose 81. All U.S. adults: 47% favor, 50% oppose. The quoted row matches."
+    },
+    {
+     "id": "c1",
+     "verdict": "confirmed",
+     "note": "Pew RLS 2023-24 report, p. 256: Muslim 57 better, 19 worse, 24 no difference, <1 no answer. All U.S. adults: 35, 38, 26. The quoted row matches."
+    },
+    {
+     "id": "c2",
+     "verdict": "confirmed",
+     "note": "Pew RLS 2023-24 report, p. 240: the Muslim row reads 38 (2007 accepted), 45 (2014 accepted), 41 accepted and 55 discouraged in 2023-24. All U.S. adults in 2023-24: 67 accepted, 30 discouraged. The quoted row matches."
+    },
+    {
+     "id": "c3",
+     "verdict": "confirmed",
+     "note": "Pew RLS 2023-24 report, p. 296: for prayers that refer to Jesus, Muslims are 23 NET favor (11 strongly, 13 favor) and 74 NET oppose. For prayers to God with no specific religion: 55 favor, 44 oppose. All U.S. adults on the Jesus question: 52% favor, 46% oppose. The quoted row matches."
+    },
+    {
+     "id": "c4",
+     "verdict": "confirmed",
+     "note": "Pew RLS 2023-24 report, p. 273: Muslim 60 more assistance, 14 less, 26 about right, <1 DK. All U.S. adults: 46, 27, 26. The quoted row matches."
+    },
+    {
+     "id": "c5",
+     "verdict": "confirmed",
+     "note": "ISPU Appendix III, Table A13 (ban on visas to Muslims). Muslim: strongly oppose 65 plus somewhat oppose 7 = 72%, neither 14%, support 6+8 = 14%. Catholic: oppose 21+16 = 37%, neither 42%, support 10+10 = 20%. The quoted row matches. The report text rounds the Muslim opposition to 71%."
+    },
+    {
+     "id": "c6",
+     "verdict": "confirmed",
+     "note": "ISPU Appendix III, Table A12j summary of 'Oppose', forced displacement of Palestinians from Gaza: Muslim 63%, Jewish 52%, Catholic 39%, Protestant 32%, W Evangelical 16%, Non-Affiliated 55%. The quoted row matches. Table A12c shows 45% of Catholics chose neither."
+    },
+    {
+     "id": "r0",
+     "verdict": "confirmed",
+     "note": "The quote appears on the ISPU report page, which says Trump's 31% among Muslims was less than Catholics (50%), Protestants (57%), white Evangelicals (82%) and the general public (45%). Appendix Table A6a also shows Muslim 31% and Catholic 50% for Trump. The page says Muslims' 50% for Harris was 'similar to' the general public's, not the same share."
+    },
+    {
+     "id": "r1",
+     "verdict": "confirmed",
+     "note": "The quote appears on the ISPU report page. The page also gives 10% of Muslim Biden 2020 voters for Trump, 16% for a third-party or other candidate and 19% not voting for president. It compares this with 79% Biden-to-Harris retention in the general public."
+    },
+    {
+     "id": "r2",
+     "verdict": "confirmed",
+     "note": "The TRT World article (byline Baba Umar) says CAIR surveyed 1,575 'verified American Muslim voters' by text on November 5-6. Stein had 53.2%, Trump 21.4% (the quote appears word for word) and Harris 20.3%, with a margin of error of +/- 2.47 points at 95% confidence. The source is a news report of an advocacy group's own poll, and it says 'verified', not 'registered', voters."
+    },
+    {
+     "id": "r3",
+     "verdict": "confirmed",
+     "note": "Slip opinion syllabus: the quoted holding appears word for word. Part (e) says the Board should notify petitioners in advance and let their children be excused. Decided June 27, 2025. Alito, J., delivered the opinion, joined by Roberts, Thomas, Gorsuch, Kavanaugh and Barrett. Sotomayor, J., dissented, joined by Kagan and Jackson: 6-3."
+    },
+    {
+     "id": "r4",
+     "verdict": "confirmed",
+     "note": "CAIR Pennsylvania release of March 10-11, 2026: 'CAIR received 8,683 complaints nationwide in 2025', and the quote about the 0.3% rise from 8,658 in 2024 appears word for word. The page calls 2025 the highest single-year total since its first civil rights report in 1996. It does not say who filed the complaints."
+    },
+    {
+     "id": "r5",
+     "verdict": "confirmed",
+     "note": "ISPU Appendix III, Table A14a (attended a town hall in the past 12 months), Yes row: Muslim 23%, Jewish 18%, Catholic 10%, Protestant 7%, W Evangelical 4%, Non-Affiliated 7%. The quoted row matches. Table A14b shows 15% of Muslims volunteered for a campaign (Catholic 8%, Protestant 6%). Fieldwork ran April 2 to May 8, 2025."
+    },
+    {
+     "id": "sp0",
+     "verdict": "confirmed",
+     "note": "The ISPU report page says the majority of Black Muslims (76%) voted for Harris, a plurality of white Muslims (49%) voted for Trump, and Asian Muslims (22%) were the group most likely to vote for Stein. The quote appears there. The page also gives Gaza as top issue for 59% of Asian Muslims and a priority for 12% of Black Muslim voters."
+    },
+    {
+     "id": "sp1",
+     "verdict": "confirmed",
+     "note": "The quote appears on the ISPU report page: Muslim men were far more likely than Muslim women to vote for Trump (42% vs. 17%). For the 2017 part of the claim, Pew 2017, p. 20, also shows Muslim women more concerned than men about their place in society."
+    },
+    {
+     "id": "sp2",
+     "verdict": "confirmed",
+     "note": "Pew 2017 report, p. 23 table: college graduates are 38% of foreign-born Muslims, 21% of U.S.-born Muslims, 6% of U.S.-born African American Muslims, 31% of all Muslims and 31% of the general public. The quote appears in the text beside the table."
+    },
+    {
+     "id": "sp3",
+     "verdict": "confirmed",
+     "note": "Pew RLS 2023-24 report, p. 233: Muslim row 42 Rep/lean Rep, 53 Dem/lean Dem, 6 no lean; all U.S. adults 46, 46, 8. The quoted row matches. Pew 2017, p. 28, confirms 66% Democratic/lean and 13% Republican/lean. The ISPU report page I read gives no 58% Democratic figure, but that figure is in the claim, not in this finding."
+    },
+    {
+     "id": "sp4",
+     "verdict": "confirmed",
+     "note": "Pew 2017 report, p. 8: the quote appears word for word (55% Sunni, 16% Shiite, 14% just Muslim). P. 24 also shows the split on reinterpretation: 52% say traditional understandings need to be reinterpreted against 38% who say they do not."
+    }
+   ],
+   "ties": []
+  }
+ }
+}

@@ -133,7 +133,11 @@ discount and is meant to be.
                          rebuilds found/<key>.json from the run journals; audit.js has three readers judge whether each
                          tie bears on its need, and collect.py --audit keeps their verdicts in audit.json; apply.py files
                          only what the second reader confirmed, and marks a tie two readers found unfit, whose need the
-                         page lists last with its Drives "not shown". A group is a row of content/groups.csv and its cells are edge rows in
+                         page lists last with its Drives "not shown". Before a new group is filed, review.js has a
+                         reader list faults on a trial build of its page, edit.js has an editor rewrite the research's
+                         words to fix them and a third reader try to break each rewrite, and apply.py applies the
+                         rewrites that stand (edits/<key>.json) to a copy of the research.
+                         A group is a row of content/groups.csv and its cells are edge rows in
                          ise_tables.GROUP_SECTIONS, which no scorer reads. A need is an interest page (its truth is
                          Validity); the claim tying it to the group is a claim page with the findings beneath it (its
                          truth is Drives); Interest score = Validity x Drives

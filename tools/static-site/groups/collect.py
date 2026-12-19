@@ -18,6 +18,19 @@ usage: python3 collect.py JOURNALDIR [JOURNALDIR ...]
   writes checks/audit-<key>.json, what the three tie readers of audit.js are given, and prints the run's arguments
        python3 collect.py --audit JOURNALDIR [JOURNALDIR ...]
   keeps three readers' verdicts on whether each tie bears on its need in audit.json, which apply.py reads
+
+Before a new group is filed, its page is read as a visitor reads it (a trial filing built into a scratch copy of the
+site), and its wording is corrected where the page misleads:
+       python3 collect.py --page-text SITEDIR key,key
+  writes checks/page/<key>.txt, the text of SITEDIR/g/<key>.html, and prints review.js's arguments
+       python3 collect.py --review JOURNALDIR [JOURNALDIR ...]
+  writes checks/faults/<key>.json, the faults review.js's second reader found real, and prints edit.js's arguments
+       python3 collect.py --held REPORT [FAULTSDIR]
+  adds the sentences a filing held back (apply.py's --report) to the faults, so the editor rewords them too
+       python3 collect.py --edits [--round N] JOURNALDIR [JOURNALDIR ...]
+  writes edits/<key>.json, the rewrites edit.js's third reader let stand (in its corrected words where it gave them),
+  which apply.py applies before it files the group. A second review of the page as edited gets a second round, edited
+  from the research with the first round applied (apply.apply_edits): --round 2 keeps it after the first in that file
 """
 import json, os, re, sys
 
@@ -201,7 +214,136 @@ def tie_audit(dirs, out=os.path.join(HERE, 'audit.json')):
     return kept
 
 
+class PageText(__import__('html.parser').parser.HTMLParser):
+    """A page's words as a reader meets them: headings marked with #, table cells parted by " | ", scripts left out."""
+    BLOCK = {'p', 'div', 'li', 'tr', 'section', 'table', 'br', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'footer', 'nav', 'dt', 'dd', 'details', 'summary'}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out, self.skip = [], 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ('script', 'style', 'template'): self.skip += 1
+        elif tag in self.BLOCK: self.out.append('\n' + ('#' * int(tag[1]) + ' ' if re.fullmatch(r'h[1-6]', tag) else ''))
+        elif tag in ('td', 'th'): self.out.append(' | ')
+
+    def handle_endtag(self, tag):
+        if tag in ('script', 'style', 'template'): self.skip -= 1
+        elif tag in self.BLOCK: self.out.append('\n')
+
+    def handle_data(self, data):
+        if not self.skip: self.out.append(re.sub(r'\s+', ' ', data))
+
+    def text(self):
+        lines = [re.sub(r'^\s*\|\s*', '', l).strip() for l in ''.join(self.out).split('\n')]
+        return re.sub(r'\n{3,}', '\n\n', '\n'.join(lines)).strip() + '\n'
+
+
+def page_text(site, keys, out=os.path.join(HERE, 'checks', 'page')):
+    """Write checks/page/<key>.txt from a built site's group page. Returns review.js's arguments."""
+    os.makedirs(out, exist_ok=True)
+    for key in keys:
+        p = PageText(); p.feed(open(os.path.join(site, 'g', key + '.html'), encoding='utf-8').read())
+        with open(os.path.join(out, key + '.txt'), 'w', encoding='utf-8') as fh: fh.write(p.text())
+    return {'keys': keys, 'dir': out, 'found': FOUND}
+
+
+def review_faults(dirs, out=os.path.join(HERE, 'checks', 'faults')):
+    """Write checks/faults/<key>.json from review.js's journals (a reader labelled review:<key>, a second reader
+    labelled verify:<key>): every fault the second reader found real, numbered as the first reader listed it, with
+    the second reader's kind, fix and reason. Returns edit.js's arguments."""
+    got, keys = journals(dirs), []
+    for lab, res in got.items():
+        if not (lab or '').startswith('review:'): continue
+        key = lab.split(':', 1)[1]
+        verdicts = {v['n']: v for v in (got.get('verify:' + key) or {}).get('verdicts') or []}
+        faults = [{'fault_id': i, 'kind': verdicts[i]['kind'], 'section': f.get('section'), 'quote': f.get('quote'), 'fault': f.get('fault'),
+                   'why': f.get('why'), 'fix': verdicts[i].get('fix') or f.get('fix'), 'second_reader': verdicts[i].get('reason')}
+                  for i, f in enumerate(res.get('faults') or []) if verdicts.get(i, {}).get('real') == 'real']
+        os.makedirs(out, exist_ok=True)
+        with open(os.path.join(out, key + '.json'), 'w', encoding='utf-8') as fh: json.dump({'key': key, 'faults': faults}, fh, indent=1, ensure_ascii=False)
+        keys.append(key)
+    return {'keys': sorted(keys), 'in_dir': out, 'found': FOUND, 'pages': os.path.join(os.path.dirname(out), 'page')}
+
+
+HELD = 'Held back from the page'
+
+
+def held_faults(report, out=os.path.join(HERE, 'checks', 'faults')):
+    """Add to checks/faults/<key>.json, as faults for edit.js, every sentence a filing held back (apply.py's report:
+    one that points at something it does not name, or speaks in the first person). A held sentence is not on the page,
+    so no reviewer can see it, and what it says (often the one objection under a tie) is lost until it is reworded.
+    Running it again replaces the held faults it added before. Returns {key: how many}."""
+    with open(report, encoding='utf-8') as fh: rep = json.load(fh)
+    done = {}
+    for key, r in rep.items():
+        held = (r or {}).get('held') or []
+        path = os.path.join(out, key + '.json')
+        rec = json.load(open(path, encoding='utf-8')) if os.path.exists(path) else {'key': key, 'faults': []}
+        faults = [f for f in rec['faults'] if f.get('section') != HELD]
+        n = max([f['fault_id'] for f in faults] or [-1]) + 1
+        for i, h in enumerate(held):
+            faults.append({'fault_id': n + i, 'kind': 'content', 'section': HELD, 'quote': h.get('text'),
+                           'fault': f'This {h.get("what") or "sentence"} is held back from the page: {h.get("why")}',
+                           'why': 'A held sentence is not shown at all, so the finding or objection it carries is missing from the page.',
+                           'fix': 'Reword it where it is in the research so it names what it points at (the need, measure or group) and '
+                                  'does not speak in the first person, keeping every figure, date and source as they are.',
+                           'second_reader': 'found by the filing, not by a reader'})
+        if not faults: continue
+        os.makedirs(out, exist_ok=True)
+        with open(path, 'w', encoding='utf-8') as fh: json.dump({'key': key, 'faults': faults}, fh, indent=1, ensure_ascii=False)
+        done[key] = len(held)
+    return done
+
+
+def kept_edits(dirs, out=os.path.join(HERE, 'edits'), rnd=1):
+    """Write edits/<key>.json from edit.js's journals (an editor labelled edit:<key>, a checker labelled check:<key>):
+    the edits the checker let stand, in its corrected words where it gave them, then the ones it turned down and the
+    faults the editor could not fix, so each decision can be traced. Returns {key: (kept, turned down)}.
+    A later round (rnd 2, 3, ...) was edited from the research with the earlier rounds applied, so its words are only
+    there after them: it is kept after the earlier rounds' edits in the same file, never in their place, and running a
+    round again replaces only that round."""
+    got, done = journals(dirs), {}
+    for lab, res in got.items():
+        if not (lab or '').startswith('edit:'): continue
+        key = lab.split(':', 1)[1]
+        checks = {c['n']: c for c in (got.get('check:' + key) or {}).get('checks') or []}
+        kept, turned = [], []
+        for i, e in enumerate(res.get('edits') or []):
+            c = checks.get(i)
+            if c and c.get('ok'):
+                kept.append(dict(e, to=c['to'] if str(c.get('to') or '').strip() and e.get('action') == 'reword' else e.get('to'), check=c.get('reason'), round=rnd))
+            else: turned.append(dict(e, check=(c or {}).get('reason') or 'no checker read it', round=rnd))
+        unfixed = [dict(u, round=rnd) for u in res.get('unfixed') or []]
+        path = os.path.join(out, key + '.json')
+        if rnd > 1 and os.path.exists(path):
+            with open(path, encoding='utf-8') as fh: was = json.load(fh)
+            before = lambda xs: [x for x in xs or [] if (x.get('round') or 1) < rnd]
+            kept, turned, unfixed = before(was.get('edits')) + kept, before(was.get('turned_down')) + turned, before(was.get('unfixed')) + unfixed
+        os.makedirs(out, exist_ok=True)
+        with open(path, 'w', encoding='utf-8') as fh:
+            json.dump({'key': key, 'edits': kept, 'turned_down': turned, 'unfixed': unfixed}, fh, indent=1, ensure_ascii=False)
+        done[key] = (sum(1 for x in kept if (x.get('round') or 1) == rnd), len([x for x in turned if (x.get('round') or 1) == rnd]))
+    return done
+
+
 if __name__ == '__main__':
+    if '--page-text' in sys.argv:
+        i = sys.argv.index('--page-text')
+        print(json.dumps(page_text(sys.argv[i + 1], sys.argv[i + 2].split(',')))); sys.exit(0)
+    if '--review' in sys.argv:
+        print(json.dumps(review_faults([a for a in sys.argv[1:] if not a.startswith('--')]))); sys.exit(0)
+    if '--held' in sys.argv:
+        # python3 collect.py --held REPORT [FAULTSDIR]: the sentences a filing held back become faults for edit.js
+        i = sys.argv.index('--held')
+        print(json.dumps(held_faults(sys.argv[i + 1], *sys.argv[i + 2:i + 3]))); sys.exit(0)
+    if '--edits' in sys.argv:
+        # python3 collect.py --edits [--round N] JOURNALDIR ...: round 2 on is kept after the rounds before it
+        rnd = int(sys.argv[sys.argv.index('--round') + 1]) if '--round' in sys.argv else 1
+        dirs = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith('--') and sys.argv[i - 1] != '--round']
+        for key, (k, t) in sorted(kept_edits(dirs, rnd=rnd).items()):
+            print(f'{key}: {k} edits kept, {t} turned down')
+        sys.exit(0)
     if '--audit' in sys.argv:
         # python3 collect.py --audit JOURNALDIR ...: keep the readers' verdicts on every tie in audit.json
         for key, needs in sorted(tie_audit([a for a in sys.argv[1:] if not a.startswith('--')]).items()):

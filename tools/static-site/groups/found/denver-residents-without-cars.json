@@ -1,0 +1,1962 @@
+{
+ "key": "denver-residents-without-cars",
+ "research": {
+  "name": "Denver residents without cars",
+  "aka": [
+   "car-free households in Denver",
+   "zero-vehicle households in Denver, Colorado",
+   "transit-dependent riders in Denver",
+   "Denver households with no vehicle available"
+  ],
+  "definition": "Denver residents without cars are the people in the roughly one Denver household in ten that the Census Bureau counts as having no vehicle available. Most of these households rent, and their workers commute by bus, train or on foot far more often than other Denver workers. They are not organised as a membership group; advocacy nonprofits, rider groups and individual riders speak on the issues that touch them. They overlap with RTD riders as a whole, many of whom have cars, and with e-bike riders, most of whom in Denver's 2022 rebate survey said they drove their gas vehicles less, which means they owned one.",
+  "size": "About 37,150 households, or 10.6 percent of Denver's 349,785 households, had no vehicle available in 2024 (margin of error plus or minus 4,138). Nationally the figure is about 8.5 percent.",
+  "size_evidence": {
+   "kind": "statistics",
+   "finding": "In the 2024 American Community Survey 1-year estimates, 37,150 of Denver's 349,785 households (10.6%) had no vehicle available, against 11,310,673 of 132,737,144 U.S. households (8.5%).",
+   "source_title": "Table B08201, Household Size by Vehicles Available, Denver city, ACS 2024 1-year",
+   "publisher": "U.S. Census Bureau, via Census Reporter API",
+   "year": "2024",
+   "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B08201&geo_ids=16000US0820000",
+   "quote": "\"B08201001\":349785.0,\"B08201002\":37150.0",
+   "question": "Households by number of vehicles available",
+   "group_reading": "37,150 households with no vehicle (10.6%)",
+   "comparison_reading": "11,310,673 of 132,737,144 households with no vehicle (8.5%)",
+   "comparison_group": "U.S. households"
+  },
+  "comparison": "Denver households with at least one vehicle (Census). Where no source splits people by vehicle ownership, the comparison is named in each finding: households across the RTD district (RTD's community survey), RTD rail riders, people in vehicles, or Denver workers who drive alone.",
+  "organised": "Not organised as a membership group. Their interests are carried by advocacy nonprofits such as the Denver Streets Partnership (which gathered the signatures for the 2022 sidewalk ordinance), rider groups such as Greater Denver Transit, and public comment by riders at RTD board and Denver City Council meetings. Paratransit riders are heard mainly through RTD's own surveys.",
+  "speaks_for": "No body speaks for car-free households as such. On the record: the Denver Streets Partnership, whose stated mission is to reduce the city's dependence on cars; Greater Denver Transit, quoted on RTD budget deficits; and individual riders who testify at RTD board meetings.",
+  "record_note": "No survey was found that samples Denver households by vehicle ownership and asks what they need. The Census gives counts, tenure, householder age and commute mode for car-free households. RTD's yearly intercept surveys of about 1,000 to 1,300 bus and rail riders describe a look-alike population that includes many people with cars; its community survey covers households across an eight-county district. Advocacy positions are an organisation's platform, not a poll of members. Ballot results are citywide or district-wide and are not broken out by car ownership or precinct in any source read.",
+  "needs": [
+   {
+    "need": "Denver residents without cars need buses and trains that come often enough to reach work, school and errands without long waits.",
+    "rung": "safety",
+    "conflict": "transportation (cars, transit, streets)",
+    "status": "current",
+    "tie_claim": "A larger share of workers in Denver households without a vehicle than of workers in Denver households with a vehicle commute by public transportation.",
+    "value": "access",
+    "measured_by": "Share of RTD bus riders who say the frequency of service is satisfactory, and minutes between buses on routes serving zero-vehicle neighborhoods",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "In 2024, 5,542 of 26,069 Denver workers in households with no vehicle (21%) commuted by public transportation, against 9,049 of 398,076 workers in households with a vehicle (2%).",
+      "source_title": "Table B08141, Means of Transportation to Work by Vehicles Available, Denver city, ACS 2024 1-year",
+      "publisher": "U.S. Census Bureau, via Census Reporter API",
+      "year": "2024",
+      "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B08141&geo_ids=16000US0820000",
+      "quote": "\"B08141001\":424145.0,\"B08141002\":26069.0 ... \"B08141016\":14591.0,\"B08141017\":5542.0",
+      "question": "Means of transportation to work, workers 16 and over",
+      "group_reading": "21% commute by public transportation",
+      "comparison_reading": "2% commute by public transportation",
+      "comparison_group": "workers in Denver households with one or more vehicles"
+     },
+     {
+      "kind": "survey",
+      "finding": "In RTD's 2024 customer survey of 1,274 riders, frequency was the attribute bus riders most often named among the five most important (42%), ahead of fare price (27%) and hours of operation (25%).",
+      "source_title": "2024 Customer Excellence Survey Results: Bus and Rail",
+      "publisher": "Regional Transportation District (RTD), survey by ETC Institute",
+      "year": "2024",
+      "url": "https://cdn.rtd-denver.com/image/upload/v1741024146/RTD_Bus_and_Rail_Customer_Survey_Results_iftiep.pdf",
+      "quote": "Top Importance: Bus (2024) Five Most Important Frequency 42% Fare price 27% Hours of operation 25%",
+      "question": "Which service attributes are most important to you?",
+      "group_reading": "42% of bus riders named frequency"
+     }
+    ],
+    "against": [
+     {
+      "point": "The census figure has a wide margin (plus or minus 1,832 on 5,542), and most car-free workers (79%) do not commute by transit at all.",
+      "source_title": "Table B08141, ACS 2024 1-year",
+      "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B08141&geo_ids=16000US0820000"
+     },
+     {
+      "point": "Frequency also tops the list for light rail riders (56%), a higher-income group, so it is a priority of riders generally and RTD's surveys do not separate riders by car ownership.",
+      "quote": "Top Importance: Light Rail (2024) Five Most Important Frequency 56%",
+      "source_title": "2024 Customer Excellence Survey Results: Bus and Rail",
+      "url": "https://cdn.rtd-denver.com/image/upload/v1741024146/RTD_Bus_and_Rail_Customer_Survey_Results_iftiep.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Denver residents without cars need continuous, repaired sidewalks so they can reach transit stops, shops and jobs on foot or by wheelchair.",
+    "rung": "safety",
+    "conflict": "transportation (cars, transit, streets)",
+    "status": "current",
+    "tie_claim": "A larger share of workers in Denver households without a vehicle than of workers in Denver households with a vehicle walk to work.",
+    "value": "mobility",
+    "measured_by": "Miles of missing or substandard sidewalk repaired or built under the sidewalk ordinance, by neighborhood",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "In 2024, 4,914 of 26,069 Denver workers in households with no vehicle (19%) walked to work, against 11,944 of 398,076 workers in households with a vehicle (3%).",
+      "source_title": "Table B08141, Means of Transportation to Work by Vehicles Available, Denver city, ACS 2024 1-year",
+      "publisher": "U.S. Census Bureau, via Census Reporter API",
+      "year": "2024",
+      "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B08141&geo_ids=16000US0820000",
+      "quote": "\"B08141002\":26069.0 ... \"B08141021\":16858.0,\"B08141022\":4914.0",
+      "question": "Means of transportation to work",
+      "group_reading": "19% walked to work",
+      "comparison_reading": "3% walked to work",
+      "comparison_group": "workers in Denver households with one or more vehicles"
+     },
+     {
+      "kind": "news",
+      "finding": "Denver's 2022 Initiated Ordinance 307, which moved sidewalk repair from property owners to the city and funds it with a fee on property owners, led 55% to 45% in the post-election count.",
+      "source_title": "Initiated Ordinance 307 proponents of Denver sidewalks measure declare victory",
+      "publisher": "Denver7",
+      "year": "2022",
+      "url": "https://denver7.com/news/politics/initiated-ordinance-307-proponents-of-denver-sidewalks-measure-declare-victory",
+      "quote": "passage currently leads rejection of the measure 55% to 45% and about 24,000 votes as of Monday morning.",
+      "group_reading": "55% yes (all Denver voters)"
+     }
+    ],
+    "against": [
+     {
+      "point": "The sidewalk vote is a citywide result; no source read breaks it out by precinct or by car ownership, so it cannot show that car-free voters supported it more.",
+      "source_title": "Initiated Ordinance 307 proponents of Denver sidewalks measure declare victory",
+      "url": "https://denver7.com/news/politics/initiated-ordinance-307-proponents-of-denver-sidewalks-measure-declare-victory"
+     },
+     {
+      "point": "Some lower-income homeowners opposed the fee, and after later amendments about 96% of property owners pay a flat $150 a year, so the costs fall on residents who may themselves lack cars.",
+      "quote": "Some lower-income Denver residents said ahead of the election they were opposed to the measure because they are on fixed incomes",
+      "source_title": "Initiated Ordinance 307 proponents of Denver sidewalks measure declare victory",
+      "url": "https://denver7.com/news/politics/initiated-ordinance-307-proponents-of-denver-sidewalks-measure-declare-victory"
+     }
+    ]
+   },
+   {
+    "need": "Denver residents without cars need arterial streets where walking and biking do not carry a far higher risk of death than riding in a vehicle.",
+    "rung": "safety",
+    "conflict": "transportation (cars, transit, streets)",
+    "status": "current",
+    "tie_claim": "People walking account for a larger share of Denver traffic deaths than of trips made in Denver.",
+    "value": "physical safety",
+    "measured_by": "Pedestrian and cyclist deaths per year in Denver, and their share of deaths against their share of trips",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "Denver's 2022 Vision Zero Action Plan reports that people walking made 7% of trips but were 31% of traffic deaths, while people in vehicles made 86% of trips and were 44% of deaths.",
+      "source_title": "Refocusing Vision Zero: 2022 Vision Zero Action Plan (Figure 6)",
+      "publisher": "City and County of Denver, Department of Transportation and Infrastructure",
+      "year": "2022",
+      "url": "https://www.denvergov.org/files/assets/public/v/5/vision-zero/documents/denver-vision-zero-action-plan.pdf",
+      "quote": "Motorcyclists, pedestrians, and bicyclists are over-represented in fatal crashes",
+      "question": "Share of trips made compared with share of traffic deaths, by mode",
+      "group_reading": "people walking: 7% of trips, 31% of deaths",
+      "comparison_reading": "people in vehicles: 86% of trips, 44% of deaths",
+      "comparison_group": "people traveling in motor vehicles"
+     },
+     {
+      "kind": "statistics",
+      "finding": "Denver recorded 94 traffic deaths in 2025, up from 84 in each of 2021 and 2022.",
+      "source_title": "Vision Zero Statistics",
+      "publisher": "City and County of Denver",
+      "year": "2025",
+      "url": "https://www.denvergov.org/Government/Citywide-Programs-and-Initiatives/Vision-Zero/Statistics",
+      "quote": "There were 94 traffic deaths in 2025."
+     }
+    ],
+    "against": [
+     {
+      "point": "Neither the mode shares nor the death counts are split by vehicle ownership, so many people killed while walking may have owned cars, and vehicle occupants were still 44% of deaths.",
+      "source_title": "Refocusing Vision Zero: 2022 Vision Zero Action Plan",
+      "url": "https://www.denvergov.org/files/assets/public/v/5/vision-zero/documents/denver-vision-zero-action-plan.pdf"
+     },
+     {
+      "point": "The trip and death shares come from a 2022 plan; the city's statistics page gives 2025 and 2026 totals but no breakdown by mode.",
+      "source_title": "Vision Zero Statistics",
+      "url": "https://www.denvergov.org/Government/Citywide-Programs-and-Initiatives/Vision-Zero/Statistics"
+     }
+    ]
+   },
+   {
+    "need": "Denver residents without cars need rental housing whose rent does not carry the cost of parking spaces they do not use.",
+    "rung": "physiological",
+    "conflict": "housing and zoning",
+    "status": "current",
+    "tie_claim": "A larger share of Denver households without a vehicle than of Denver households with a vehicle rent their homes.",
+    "value": "affordability",
+    "measured_by": "Rents in new Denver buildings built with fewer parking spaces after August 2025, compared with similar buildings with required parking",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "In 2024, 32,237 of Denver's 37,150 households without a vehicle (87%) rented, against 149,461 of 312,635 households with a vehicle (48%).",
+      "source_title": "Table B25045, Tenure by Vehicles Available by Age of Householder, Denver city, ACS 2024 1-year",
+      "publisher": "U.S. Census Bureau, via Census Reporter API",
+      "year": "2024",
+      "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25045&geo_ids=16000US0820000",
+      "quote": "\"B25045003\":4913.0 ... \"B25045007\":163174.0 ... \"B25045012\":32237.0 ... \"B25045016\":149461.0",
+      "question": "Tenure by vehicles available",
+      "group_reading": "87% renters",
+      "comparison_reading": "48% renters",
+      "comparison_group": "Denver households with one or more vehicles"
+     },
+     {
+      "kind": "record",
+      "finding": "Denver removed citywide minimum car parking requirements effective August 11, 2025, citing structured parking spaces that cost as much as $50,000 each.",
+      "source_title": "Modernizing Parking Requirements",
+      "publisher": "City and County of Denver, Community Planning and Development",
+      "year": "2025",
+      "url": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Community-Planning-and-Development/Denver-Zoning-Code/Text-Amendments/Modernizing-Parking-Requirements",
+      "quote": "Starting August 11, 2025, new buildings and changes to existing buildings no longer have to include a minimum number of car parking spaces."
+     },
+     {
+      "kind": "news",
+      "finding": "City planners told the council that parking pushes up housing costs even for residents who do not own a car; the council repealed the minimums 9-3 on August 4, 2025.",
+      "source_title": "Denver ditches minimum vehicle parking requirements",
+      "publisher": "Colorado Politics",
+      "year": "2025",
+      "url": "https://www.coloradopolitics.com/2025/08/05/denver-ditches-minimum-vehicle-parking-requirements-2697ac43-8c45-579b-984b-8dd06d69a8a7",
+      "quote": "even for those who do not own a car"
+     }
+    ],
+    "against": [
+     {
+      "point": "Renting tracks income and age as much as car ownership, and no source read shows rents falling in Denver because parking was no longer required.",
+      "source_title": "Modernizing Parking Requirements",
+      "url": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Community-Planning-and-Development/Denver-Zoning-Code/Text-Amendments/Modernizing-Parking-Requirements"
+     },
+     {
+      "point": "Three council members voted no; one argued the state had pressured the city, and the 78% support figure the city cites comes from about 300 self-selected public comments.",
+      "quote": "infringed upon our local control",
+      "source_title": "Denver ditches minimum vehicle parking requirements",
+      "url": "https://www.coloradopolitics.com/2025/08/05/denver-ditches-minimum-vehicle-parking-requirements-2697ac43-8c45-579b-984b-8dd06d69a8a7"
+     }
+    ]
+   },
+   {
+    "need": "Denver residents without cars need bus and rail service that runs at the hours and to the places their jobs require.",
+    "rung": "safety",
+    "conflict": "trade, jobs and wages",
+    "status": "current",
+    "tie_claim": "A smaller share of workers in Denver households without a vehicle than of workers in Denver households with a vehicle work from home.",
+    "value": "economic security",
+    "measured_by": "Share of RTD bus riders who agree the buses operate at the times they need them",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "In 2024, 4,791 of 26,069 Denver workers in households with no vehicle (18%) worked from home, against 100,269 of 398,076 workers in households with a vehicle (25%).",
+      "source_title": "Table B08141, Means of Transportation to Work by Vehicles Available, Denver city, ACS 2024 1-year",
+      "publisher": "U.S. Census Bureau, via Census Reporter API",
+      "year": "2024",
+      "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B08141&geo_ids=16000US0820000",
+      "quote": "\"B08141002\":26069.0 ... \"B08141031\":105060.0,\"B08141032\":4791.0",
+      "question": "Means of transportation to work: worked from home",
+      "group_reading": "18% worked from home",
+      "comparison_reading": "25% worked from home",
+      "comparison_group": "workers in Denver households with one or more vehicles"
+     },
+     {
+      "kind": "survey",
+      "finding": "In RTD's 2024 survey, 56% of bus riders used buses to commute to and from work, and 72% agreed the buses operate at the times they need them.",
+      "source_title": "2024 Customer Excellence Survey Results: Bus and Rail",
+      "publisher": "Regional Transportation District (RTD), survey by ETC Institute",
+      "year": "2024",
+      "url": "https://cdn.rtd-denver.com/image/upload/v1741024146/RTD_Bus_and_Rail_Customer_Survey_Results_iftiep.pdf",
+      "quote": "56% use buses to commute to and from work",
+      "question": "Trip purpose; agreement that buses operate at the times I need them",
+      "group_reading": "56% commute by bus; 72% say buses run when needed"
+     }
+    ],
+    "against": [
+     {
+      "point": "The 7-point gap in working from home is close to the survey's margin (plus or minus 2,221 on 4,791), and nearly one in five car-free workers already works from home.",
+      "source_title": "Table B08141, ACS 2024 1-year",
+      "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B08141&geo_ids=16000US0820000"
+     }
+    ]
+   },
+   {
+    "need": "Denver residents without cars who are older or disabled need dependable door-to-door paratransit to reach medical appointments.",
+    "rung": "safety",
+    "conflict": "health care",
+    "status": "current",
+    "tie_claim": "Householders aged 65 and over make up a larger share of Denver households without a vehicle than of Denver households with a vehicle.",
+    "value": "health",
+    "measured_by": "Satisfaction and on-time rates among Access-a-Ride customers, and the share who use it for medical trips",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "In 2024, 9,445 of Denver's 37,150 households without a vehicle (25%) had a householder aged 65 or older, against 55,035 of 312,635 households with a vehicle (18%).",
+      "source_title": "Table B25045, Tenure by Vehicles Available by Age of Householder, Denver city, ACS 2024 1-year",
+      "publisher": "U.S. Census Bureau, via Census Reporter API",
+      "year": "2024",
+      "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25045&geo_ids=16000US0820000",
+      "quote": "\"B25045006\":2127.0 ... \"B25045010\":42626.0 ... \"B25045015\":7318.0 ... \"B25045019\":12409.0",
+      "question": "Vehicles available by age of householder",
+      "group_reading": "25% of householders 65 or older",
+      "comparison_reading": "18% of householders 65 or older",
+      "comparison_group": "Denver households with one or more vehicles"
+     },
+     {
+      "kind": "survey",
+      "finding": "In RTD's 2024 survey of paratransit customers, 43% used the services for medical appointments and 43% used Access-a-Ride for most of their trips.",
+      "source_title": "2024 Customer Excellence Survey Results: Bus and Rail (Customer Characteristics)",
+      "publisher": "Regional Transportation District (RTD), survey by ETC Institute",
+      "year": "2024",
+      "url": "https://cdn.rtd-denver.com/image/upload/v1741024146/RTD_Bus_and_Rail_Customer_Survey_Results_iftiep.pdf",
+      "quote": "43% use services for medical appointments",
+      "group_reading": "43% of paratransit customers"
+     },
+     {
+      "kind": "survey",
+      "finding": "In RTD's April 2025 surveys, 86% of Access-a-Ride users and 90% of Access-on-Demand users reported household incomes under $50,000.",
+      "source_title": "2025 Customer and Community Survey Results",
+      "publisher": "Regional Transportation District (RTD)",
+      "year": "2025",
+      "url": "https://www.rtd-denver.com/2025survey",
+      "quote": "AaR:86% AoD:90% reported household incomes less than $50,000",
+      "group_reading": "86% and 90% under $50,000"
+     }
+    ],
+    "against": [
+     {
+      "point": "No published table was found that crosses disability with vehicle availability for Denver, and three in four car-free householders are under 65, so age is only a proxy for this need.",
+      "source_title": "Table B25045, ACS 2024 1-year",
+      "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25045&geo_ids=16000US0820000"
+     },
+     {
+      "point": "Paratransit surveys cover registered customers across the whole RTD district, some of whom live in households with cars."
+     }
+    ]
+   },
+   {
+    "need": "Denver residents without cars need affordable electric bikes for trips that buses and trains do not serve well.",
+    "rung": "esteem",
+    "conflict": "climate and energy",
+    "status": "current",
+    "tie_claim": "Income-qualified recipients of Denver's 2022 e-bike rebate rode more miles per week than standard rebate recipients.",
+    "value": "independence",
+    "measured_by": "Number of income-qualified e-bike rebates issued and weekly miles ridden by recipients",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "Denver's end-of-2022 survey of e-bike voucher redeemers found income-qualified residents rode 32 miles a week against 22 for standard recipients, and they received 49% of vouchers and 67% of the $4.7 million spent.",
+      "source_title": "Denver's 2022 Ebike Incentive Program: Results and Recommendations",
+      "publisher": "City and County of Denver Office of Climate Action, Sustainability and Resiliency, with Ride Report, PeopleForBikes, Bicycle Colorado and RMI",
+      "year": "2022",
+      "url": "https://bicycleretailer.com/sites/default/files/downloads/article/brain_denverebikewhitepaper.pdf",
+      "quote": "Income qualified residents are using their ebikes nearly 50% more than standard voucher recipients, 32 miles per week compared to 22 miles per week.",
+      "question": "Miles ridden per week on the rebated e-bike",
+      "group_reading": "32 miles per week",
+      "comparison_reading": "22 miles per week",
+      "comparison_group": "standard (not income-qualified) rebate recipients"
+     }
+    ],
+    "against": [
+     {
+      "point": "Most respondents had a car: 71% said they used their gas vehicles less after buying the e-bike, so the program mainly served car owners, and the survey was a self-selected online sample from 2022.",
+      "quote": "71% of respondents reported using their gas vehicles less often after purchasing their ebike",
+      "source_title": "Denver's 2022 Ebike Incentive Program: Results and Recommendations",
+      "url": "https://bicycleretailer.com/sites/default/files/downloads/article/brain_denverebikewhitepaper.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Denver residents without cars need RTD to remain a funded public service that the whole region values and pays for.",
+    "rung": "belonging",
+    "conflict": "taxes and the size of government",
+    "status": "current",
+    "tie_claim": "About the same share of RTD bus riders as of households across the RTD district say RTD provides value to the community.",
+    "value": "public goods",
+    "measured_by": "Vote share for RTD revenue measures and the share of residents who say RTD provides value",
+    "shared_with_most": true,
+    "prevalence": "85%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In RTD's April 2025 surveys, 84.6% of bus riders agreed RTD provides value to the community, and 86% of households across the district rated RTD valuable to the greater Denver region.",
+      "source_title": "2025 Customer and Community Survey Results",
+      "publisher": "Regional Transportation District (RTD)",
+      "year": "2025",
+      "url": "https://www.rtd-denver.com/2025survey",
+      "quote": "RTD provides value to the community 84.6% 84.2% 72.7% 67%",
+      "question": "Bus: RTD provides value to the community. Community: value to the greater Denver region.",
+      "group_reading": "84.6% of bus riders",
+      "comparison_reading": "86% of households",
+      "comparison_group": "households across the RTD district (mail, email and text sample of 770)"
+     },
+     {
+      "kind": "news",
+      "finding": "In November 2024, 79% of voters approved Ballot Issue 7A, letting RTD keep revenue that TABOR would otherwise have refunded, about $60 million a year.",
+      "source_title": "Transportation at the Ballot Box 2024: Election Results",
+      "publisher": "Eno Center for Transportation",
+      "year": "2024",
+      "url": "https://enotrans.org/article/transportation-at-the-ballot-box-2024-election-results/",
+      "quote": "The measure passed with 79 percent of voters supporting the measure.",
+      "group_reading": "79% yes (all district voters)"
+     }
+    ],
+    "against": [
+     {
+      "point": "The two survey items are worded differently, and households that value RTD do not trust its spending: only 33% call RTD a good steward of public funds.",
+      "quote": "RTD is a good steward of public funds",
+      "source_title": "2025 Customer and Community Survey Results",
+      "url": "https://www.rtd-denver.com/2025survey"
+     },
+     {
+      "point": "Some critics, including a former RTD board member, opposed letting RTD keep the money.",
+      "quote": "I don't see good return on the dollar for the taxpayers.",
+      "source_title": "RTD Question 7A results",
+      "url": "https://coloradosun.com/2024/11/05/question-7a-results-rtd-colorado/"
+     }
+    ]
+   },
+   {
+    "need": "Denver residents without cars need to feel safe from crime and harassment while waiting for and riding buses and trains.",
+    "rung": "safety",
+    "conflict": "race, policing and criminal justice",
+    "status": "current",
+    "tie_claim": "About the same share of RTD bus riders as of RTD rail riders say they feel safe and secure while riding.",
+    "value": "personal security",
+    "measured_by": "Share of riders who feel safe and secure waiting for and riding buses and trains",
+    "shared_with_most": true,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In RTD's 2024 survey, 62% of bus riders felt safe and secure on the bus and 62% of rail riders felt safe and secure on the train; 55% of each felt safe while waiting.",
+      "source_title": "2024 Customer Excellence Survey Results: Bus and Rail (Safety and Comfort)",
+      "publisher": "Regional Transportation District (RTD), survey by ETC Institute",
+      "year": "2024",
+      "url": "https://cdn.rtd-denver.com/image/upload/v1741024146/RTD_Bus_and_Rail_Customer_Survey_Results_iftiep.pdf",
+      "quote": "I feel safe and secure while on the bus 62% ... I feel safe and secure while on the train 62%",
+      "question": "I feel safe and secure while on the bus / train",
+      "group_reading": "62% of bus riders",
+      "comparison_reading": "62% of rail riders",
+      "comparison_group": "RTD rail riders (54% with household incomes under $50,000, against 62% of bus riders)"
+     },
+     {
+      "kind": "survey",
+      "finding": "In RTD's 2023 survey, 31% of bus riders named personal security on the bus among the five most important service attributes, tied for second.",
+      "source_title": "2024 Customer Excellence Survey Results: Bus and Rail (Top Importance: Bus 2023)",
+      "publisher": "Regional Transportation District (RTD), survey by ETC Institute",
+      "year": "2023",
+      "url": "https://cdn.rtd-denver.com/image/upload/v1741024146/RTD_Bus_and_Rail_Customer_Survey_Results_iftiep.pdf",
+      "quote": "Top Importance: Bus (2023) Five Most Important Frequency 39% Hours of operation 31% Personal security on bus 31%",
+      "group_reading": "31% of bus riders"
+     }
+    ],
+    "against": [
+     {
+      "point": "The comparison is between two rider groups, not between car-free and car-owning households; households across the district were far less likely to feel secure (43% in 2024), so the need may weigh more on people who do not ride.",
+      "quote": "I feel personally secure while using RTD services | 46% | 43% | 40% | 55% | +3%",
+      "source_title": "2025 Customer and Community Survey Results",
+      "url": "https://www.rtd-denver.com/2025survey"
+     },
+     {
+      "point": "Among bus riders, personal security on the bus fell from tied-second in 2023 to seventh in 2024 in the importance ranking.",
+      "quote": "7. Personal security on bus",
+      "source_title": "2024 Customer Excellence Survey Results: Bus and Rail",
+      "url": "https://cdn.rtd-denver.com/image/upload/v1741024146/RTD_Bus_and_Rail_Customer_Survey_Results_iftiep.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Denver residents without cars need any RTD service cuts to spare the all-day bus routes they use to reach work.",
+    "rung": "safety",
+    "conflict": "transportation (cars, transit, streets)",
+    "status": "likely",
+    "scenario": "If RTD carries out the $20 million in 2027 service cuts its board voted in July 2026 to build into the budget, routes and frequencies will be reduced.",
+    "reasoning": "RTD's board voted 9-6 to plan $20 million in bus service-hour cuts against a $215 million deficit, and car-free workers commute by transit at about ten times the rate of other Denver workers, so route eliminations would fall hardest on them.",
+    "would_confirm": "A route-level analysis of the 2027 cuts showing that riders on the cut routes come disproportionately from zero-vehicle households, or rider testimony against specific route cuts before June 2027.",
+    "tie_claim": "Bus ridership on Denver's Colfax corridor held a larger share of its pre-pandemic level than U.S. transit ridership did.",
+    "value": "access",
+    "measured_by": "Service hours and frequency on high-ridership all-day routes after the 2027 service change",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "news",
+      "finding": "On July 28, 2026, RTD's board voted 9-6 to advance $20 million in bus service-hour cuts for 2027, facing a $215 million deficit that could grow to $900 million by 2030.",
+      "source_title": "RTD directors advance 6.5% service cuts for 2027, vote against fare increase",
+      "publisher": "Denver Gazette",
+      "year": "2026",
+      "url": "https://www.denvergazette.com/?p=568567",
+      "quote": "After about 45 minutes of discussion, the measure ultimately passed by a 9-6 vote."
+     },
+     {
+      "kind": "statistics",
+      "finding": "During the pandemic, bus ridership on the Colfax corridor stayed above 60% of prior levels, nearly three times the national average, with about 13,500 essential workers boarding the 15 and 15L each day.",
+      "source_title": "East Colfax Avenue Bus Rapid Transit (July 2021 update)",
+      "publisher": "City and County of Denver, Department of Transportation and Infrastructure",
+      "year": "2021",
+      "url": "https://denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Transportation-and-Infrastructure/Programs-Services/Projects/Colfax-BRT",
+      "quote": "Colfax corridor bus ridership remained at over 60% of prior ridership levels, or nearly three times the national average.",
+      "group_reading": "over 60% of prior ridership retained",
+      "comparison_reading": "about one third of that rate",
+      "comparison_group": "U.S. transit ridership"
+     }
+    ],
+    "against": [
+     {
+      "point": "The board voted on a savings target, not on routes, and its stated criteria include preserving ridership, so the busiest all-day routes may be spared."
+     },
+     {
+      "point": "Colfax riders are a look-alike population; the city's figures do not say how many had no car."
+     }
+    ]
+   },
+   {
+    "need": "Denver residents without cars need voters across the RTD district to approve new transit revenue so bus and rail service is not cut further.",
+    "rung": "safety",
+    "conflict": "taxes and the size of government",
+    "status": "likely",
+    "scenario": "If RTD puts a revenue-generating measure on the 2028 ballot to sustain its network, voters across eight counties will decide how much service survives.",
+    "reasoning": "RTD faces a structural deficit of $215 million from 2027 and its own discussion says a 2028 revenue measure is needed to keep current operations; car-free households depend on that service far more than other households do.",
+    "would_confirm": "Precinct or survey data from a 2028 RTD measure showing higher support among zero-vehicle households or heavy riders than among car-owning households.",
+    "tie_claim": "RTD bus riders give RTD a higher Net Promoter Score than households across the RTD district do.",
+    "value": "public goods",
+    "measured_by": "Vote share for a 2028 RTD revenue measure and service hours restored afterward",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "news",
+      "finding": "RTD directors discussed debt and cuts in July 2026 against a $215 million structural deficit, with the agency needing a 2028 revenue measure to sustain its network.",
+      "source_title": "RTD considers adding debt instead of making cuts, setting stage for 2028 measure",
+      "publisher": "Denver Gazette",
+      "year": "2026",
+      "url": "https://www.denvergazette.com/2026/07/21/rtd-considers-adding-debt-instead-of-making-cuts-setting-stage-for-2028-measure/",
+      "quote": "the agency will need to pass a revenue-generating ballot measure in 2028 to sustain its current operational network"
+     },
+     {
+      "kind": "survey",
+      "finding": "In 2024, RTD bus riders gave RTD a Net Promoter Score of +13 while households across the district gave it -22; in 2025 the scores were +26 and +14.",
+      "source_title": "2025 Customer and Community Survey Results",
+      "publisher": "Regional Transportation District (RTD)",
+      "year": "2024",
+      "url": "https://www.rtd-denver.com/2025survey",
+      "quote": "2024Bus NPS Score: +13 ... 2024Community NPS Score: -22",
+      "question": "How likely are you to recommend RTD? (promoters minus detractors)",
+      "group_reading": "+13 (bus riders, 2024)",
+      "comparison_reading": "-22 (2024)",
+      "comparison_group": "households across the RTD district"
+     }
+    ],
+    "against": [
+     {
+      "point": "Car-free households are about one in ten Denver households and a smaller share of the eight-county district, and 79% of voters backed 7A in 2024, so the outcome turns on car owners, who have also supported transit funding.",
+      "source_title": "Transportation at the Ballot Box 2024: Election Results",
+      "url": "https://enotrans.org/article/transportation-at-the-ballot-box-2024-election-results/"
+     },
+     {
+      "point": "Trust is low across the district: 44% of households called RTD trustworthy in 2025.",
+      "quote": "RTD is trustworthy",
+      "source_title": "2025 Customer and Community Survey Results",
+      "url": "https://www.rtd-denver.com/2025survey"
+     }
+    ]
+   },
+   {
+    "need": "Denver residents without cars need transit fares and fare discounts they can afford on low incomes.",
+    "rung": "safety",
+    "conflict": "transportation (cars, transit, streets)",
+    "status": "likely",
+    "scenario": "If RTD raises fares to close deficits projected to reach $900 million by 2030, low-income riders will pay more per trip.",
+    "reasoning": "The board rejected modeling fare increases 6-9 in July 2026, but the deficit keeps growing; bus riders, most of whom report incomes under $50,000, rank fare price second only to frequency.",
+    "would_confirm": "Ridership and LiVE discount enrollment among low-income riders after any fare increase, or rider surveys ranking fare price higher.",
+    "tie_claim": "A larger share of RTD bus riders than of RTD rail riders report household incomes under $50,000.",
+    "value": "affordability",
+    "measured_by": "Share of bus riders who say fares are reasonable, and the standard and discount fares",
+    "shared_with_most": false,
+    "prevalence": "63%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In RTD's April 2025 surveys, 63% of bus riders reported household incomes under $50,000, against 40% of rail riders.",
+      "source_title": "2025 Customer and Community Survey Results",
+      "publisher": "Regional Transportation District (RTD)",
+      "year": "2025",
+      "url": "https://www.rtd-denver.com/2025survey",
+      "quote": "63% reported household incomes less than $50,000",
+      "question": "Household income",
+      "group_reading": "63% under $50,000",
+      "comparison_reading": "40% under $50,000",
+      "comparison_group": "RTD rail riders"
+     },
+     {
+      "kind": "survey",
+      "finding": "In RTD's 2024 survey, fare price was the second most often named important attribute for bus riders (27%).",
+      "source_title": "2024 Customer Excellence Survey Results: Bus and Rail",
+      "publisher": "Regional Transportation District (RTD), survey by ETC Institute",
+      "year": "2024",
+      "url": "https://cdn.rtd-denver.com/image/upload/v1741024146/RTD_Bus_and_Rail_Customer_Survey_Results_iftiep.pdf",
+      "quote": "Top Importance: Bus (2024) Five Most Important Frequency 42% Fare price 27%",
+      "group_reading": "27% of bus riders"
+     },
+     {
+      "kind": "news",
+      "finding": "In July 2026 RTD's board voted 6-9 against modeling fare increases for 2027, with the deficit projected to grow to $900 million by 2030 without action.",
+      "source_title": "RTD directors advance 6.5% service cuts for 2027, vote against fare increase",
+      "publisher": "Denver Gazette",
+      "year": "2026",
+      "url": "https://www.denvergazette.com/?p=568567",
+      "quote": "The motion to model fare increases for next year failed 6-9."
+     }
+    ],
+    "against": [
+     {
+      "point": "Most bus riders already call fares reasonable (76.4% in 2025, above a 60% national average), and RTD offers a half-price discount for LiVE enrollees and free rides for youth 19 and under.",
+      "quote": "Youth 19 and under ride at no cost on all RTD services.",
+      "source_title": "RTD Fares",
+      "url": "https://www.rtd-denver.com/fares-passes/fares"
+     },
+     {
+      "point": "Bus riders versus rail riders is not the same split as car-free versus car-owning households."
+     }
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "story": "Many car-free Denver residents and the groups that speak for them hold that Denver's streets were built around cars at the expense of people who walk, bike or ride transit.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The Denver Streets Partnership, which gathered signatures for the 2022 sidewalk ordinance, states its mission as reducing the city's dependence on cars.",
+     "source_title": "Denver Streets Partnership home page",
+     "publisher": "Denver Streets Partnership",
+     "year": "2026",
+     "url": "https://denverstreetspartnership.org/",
+     "quote": "advocates to reduce our city's unsustainable dependence on cars"
+    },
+    "rejected_by": "No organised rejection was found in the sources read; three Denver council members voted against ending parking minimums in 2025, one of them on local-control grounds."
+   },
+   {
+    "story": "Many riders who depend on RTD describe it as a lifeline and hold that cutting service strands people who have no other way to get to work.",
+    "evidence": {
+     "kind": "news",
+     "finding": "Riders told Denver7 when RTD's board approved its 2026 budget that RTD was their lifeline and that without it they would be cut off.",
+     "source_title": "We want folks to come back and ride RTD: amid continued loss in ridership, RTD grapples with budget deficit",
+     "publisher": "Denver7",
+     "year": "2025",
+     "url": "https://www.denver7.com/traffic/traffic-news/we-want-folks-to-come-back-and-ride-rtd-amid-continued-loss-in-ridership-rtd-grapples-with-budget-deficit",
+     "quote": "If it wasn't for RTD and the rail, I would be totally out."
+    },
+    "rejected_by": "Some taxpayer-minded critics, such as a former RTD board member who opposed 7A, who say transit spending gives poor return."
+   },
+   {
+    "story": "Many hold that people walking die on Denver streets because of vehicle speed and the design of wide arterial roads rather than their own behavior.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "Denver's 2022 Vision Zero plan reports that 83% of traffic deaths and serious injuries occur on roads posted at 30 mph or more and that 99% of deaths from 2013 to 2022 involved someone driving a motor vehicle.",
+     "source_title": "Refocusing Vision Zero: 2022 Vision Zero Action Plan",
+     "publisher": "City and County of Denver",
+     "year": "2022",
+     "url": "https://www.denvergov.org/files/assets/public/v/5/vision-zero/documents/denver-vision-zero-action-plan.pdf",
+     "quote": "In Denver, 83% all traffic deaths and serious injuries occur on roadways posted at or above 30 mph (DOTI, 2021)."
+    },
+    "rejected_by": "No documented rejection was found in the sources read."
+   },
+   {
+    "story": "Many hold that requiring parking in every new building makes people who do not own cars pay for parking through their rent.",
+    "evidence": {
+     "kind": "news",
+     "finding": "City planners argued before the 9-3 repeal of parking minimums in August 2025 that parking costs raise housing costs for people without cars.",
+     "source_title": "Denver ditches minimum vehicle parking requirements",
+     "publisher": "Colorado Politics",
+     "year": "2025",
+     "url": "https://www.coloradopolitics.com/2025/08/05/denver-ditches-minimum-vehicle-parking-requirements-2697ac43-8c45-579b-984b-8dd06d69a8a7",
+     "quote": "even for those who do not own a car"
+    },
+    "rejected_by": "Three council members who voted no, one of whom objected that state law had overridden local control."
+   },
+   {
+    "story": "Many hold that sidewalks are public infrastructure the city should build and repair, not a burden left to each property owner.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The Denver Streets Partnership says people with disabilities, older adults and parents with children struggle where sidewalks are missing or broken, and notes Initiated Ordinance 307 passed with 56% in November 2022.",
+     "source_title": "Sidewalks",
+     "publisher": "Denver Streets Partnership",
+     "year": "2022",
+     "url": "https://denverstreetspartnership.org/our-work/sidewalks/",
+     "quote": "passed in November 2022 with 56% of the vote"
+    },
+    "rejected_by": "Some lower-income homeowners on fixed incomes, who said they could not afford the fee."
+   }
+  ],
+  "arguments": [
+   {
+    "premise": "Accounts from riders who depend on RTD carry weight because they show who loses a ride to work when service is cut.",
+    "evidence": {
+     "kind": "news",
+     "finding": "At the July 2026 board meeting where RTD voted 9-6 to plan service cuts, riders testified that without transit they would depend on family and friends for rides to work.",
+     "source_title": "RTD will not increase fares to close $250 million deficit but will move forward with service reductions",
+     "publisher": "Denver7",
+     "year": "2026",
+     "url": "https://www.denver7.com/lifestyle/travel/rtd-will-not-increase-fares-to-close-250-million-deficit-but-will-move-forward-with-service-reductions",
+     "quote": "Without public transportation, I would have to rely on my family and friends to give me rides to work"
+    },
+    "weighed_less_by": "Board members and taxpayers who weigh routes by cost per boarding."
+   },
+   {
+    "premise": "Traffic danger should be judged against each mode's share of trips, which shows people walking carry far more risk than people in cars.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "Denver's 2022 Vision Zero plan shows people walking made 7% of trips but were 31% of traffic deaths.",
+     "source_title": "Refocusing Vision Zero: 2022 Vision Zero Action Plan (Figure 6)",
+     "publisher": "City and County of Denver",
+     "year": "2022",
+     "url": "https://www.denvergov.org/files/assets/public/v/5/vision-zero/documents/denver-vision-zero-action-plan.pdf",
+     "quote": "Figure 6: Denver Share of Trips Made Compared to Traffic Deaths (taken from DME State of the System)"
+    }
+   },
+   {
+    "premise": "Owning a car costs thousands of dollars a year, so transit, walking and e-bikes are an economic necessity for many households rather than a lifestyle choice.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The Denver Streets Partnership's transit platform cites a cost of more than $9,000 a year to own and operate the average vehicle.",
+     "source_title": "Transit",
+     "publisher": "Denver Streets Partnership",
+     "year": "2026",
+     "url": "https://denverstreetspartnership.org/what-we-do/transit/",
+     "quote": "The average vehicle costs more than $9,000 per year to own and operate"
+    }
+   },
+   {
+    "premise": "Sidewalks, stops and vehicles must work for people who use wheelchairs and other mobility devices.",
+    "evidence": {
+     "kind": "news",
+     "finding": "Coverage of the 2022 sidewalk measure noted that people with disabilities who use wheelchairs or walking aids had long struggled with Denver's patchwork of owner-maintained sidewalks.",
+     "source_title": "Initiated Ordinance 307 proponents of Denver sidewalks measure declare victory",
+     "publisher": "Denver7",
+     "year": "2022",
+     "url": "https://denver7.com/news/politics/initiated-ordinance-307-proponents-of-denver-sidewalks-measure-declare-victory",
+     "quote": "But people with disabilities who have to use other wheelchairs or devices to help them walk have long had issues"
+    }
+   },
+   {
+    "premise": "Transportation spending should favor the communities that have borne the costs of a car-based system.",
+    "evidence": {
+     "kind": "record",
+     "finding": "Denver's 2022 Vision Zero plan adopts mobility justice, describing a car-based system that has benefited privileged groups at the expense of marginalized communities.",
+     "source_title": "Refocusing Vision Zero: 2022 Vision Zero Action Plan",
+     "publisher": "City and County of Denver",
+     "year": "2022",
+     "url": "https://www.denvergov.org/files/assets/public/v/5/vision-zero/documents/denver-vision-zero-action-plan.pdf",
+     "quote": "Mobility Justice is a recognition that privileged groups have benefited from our primarily car-based transportation system at the expense of marginalized communities."
+    }
+   }
+  ],
+  "conclusions": [
+   {
+    "conclusion": "Riding an RTD bus feels safe and secure.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In RTD's April 2025 surveys, 72.6% of bus riders said they felt safe and secure on the bus, while 46% of households across the RTD district said they felt personally secure using RTD.",
+     "source_title": "2025 Customer and Community Survey Results",
+     "publisher": "Regional Transportation District (RTD)",
+     "year": "2025",
+     "url": "https://www.rtd-denver.com/2025survey",
+     "quote": "I feel safe and secure while on the bus | 72.6% | 61.6% | 64.9% | 43% | +11.0%",
+     "question": "Bus: I feel safe and secure while on the bus. Community: I feel personally secure while using RTD services.",
+     "group_reading": "72.6% of bus riders",
+     "comparison_reading": "46%",
+     "comparison_group": "households across the RTD district"
+    }
+   },
+   {
+    "conclusion": "RTD is a transit service worth recommending to friends.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In 2024 RTD bus riders gave RTD a Net Promoter Score of +13, while households across the district gave it -22, meaning detractors outnumbered promoters among households.",
+     "source_title": "2025 Customer and Community Survey Results",
+     "publisher": "Regional Transportation District (RTD)",
+     "year": "2024",
+     "url": "https://www.rtd-denver.com/2025survey",
+     "quote": "2024Bus NPS Score: +13 ... 2024Community NPS Score: -22",
+     "question": "Likelihood of recommending RTD (promoters minus detractors)",
+     "group_reading": "+13 (bus riders)",
+     "comparison_reading": "-22",
+     "comparison_group": "households across the RTD district"
+    }
+   },
+   {
+    "conclusion": "Driving alone is the usual way to get to work in Denver.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "In 2024, 6,161 of 26,069 Denver workers in households with no vehicle (24%) drove alone to work, against 241,706 of 398,076 workers in households with a vehicle (61%).",
+     "source_title": "Table B08141, Means of Transportation to Work by Vehicles Available, Denver city, ACS 2024 1-year",
+     "publisher": "U.S. Census Bureau, via Census Reporter API",
+     "year": "2024",
+     "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B08141&geo_ids=16000US0820000",
+     "quote": "\"B08141002\":26069.0,\"B08141006\":247867.0,\"B08141007\":6161.0",
+     "question": "Means of transportation to work: car, truck or van, drove alone",
+     "group_reading": "24% drove alone",
+     "comparison_reading": "61% drove alone",
+     "comparison_group": "workers in Denver households with one or more vehicles"
+    }
+   },
+   {
+    "conclusion": "Waiting at a bus stop feels safe and secure.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In RTD's April 2025 survey, 65.8% of RTD bus riders felt safe and secure waiting for the bus, against 35% in ETC Institute's national average for bus riders.",
+     "source_title": "2025 Customer and Community Survey Results",
+     "publisher": "Regional Transportation District (RTD)",
+     "year": "2025",
+     "url": "https://www.rtd-denver.com/2025survey",
+     "quote": "I feel safe and secure while waiting for the bus",
+     "question": "I feel safe and secure while waiting for the bus",
+     "group_reading": "65.8% of RTD bus riders",
+     "comparison_reading": "35%",
+     "comparison_group": "bus riders in ETC Institute's national benchmark"
+    }
+   }
+  ],
+  "record": [
+   {
+    "did": "Denver voters passed Initiated Ordinance 307 in November 2022, making the city responsible for building and repairing sidewalks and funding it with a fee on property owners; the citywide vote was about 56% yes.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The Denver Deserves Sidewalks ordinance passed with 56% of the vote in November 2022.",
+     "source_title": "Sidewalks",
+     "publisher": "Denver Streets Partnership",
+     "year": "2022",
+     "url": "https://denverstreetspartnership.org/our-work/sidewalks/",
+     "quote": "passed in November 2022 with 56% of the vote"
+    },
+    "predicts": [
+     1
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Voters across the RTD district approved Ballot Issue 7A in November 2024 with 79% support, letting RTD keep revenue that TABOR would otherwise refund.",
+    "evidence": {
+     "kind": "news",
+     "finding": "RTD's 7A passed with 79% of voters, letting RTD keep about $60 million a year.",
+     "source_title": "Transportation at the Ballot Box 2024: Election Results",
+     "publisher": "Eno Center for Transportation",
+     "year": "2024",
+     "url": "https://enotrans.org/article/transportation-at-the-ballot-box-2024-election-results/",
+     "quote": "The measure passed with 79 percent of voters supporting the measure."
+    },
+    "predicts": [
+     7,
+     10
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Workers in Denver households without a vehicle got to work by public transportation (21%), walking (19%), driving alone (24%) and working from home (18%) in 2024.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "Of 26,069 Denver workers in households with no vehicle in 2024, 5,542 used public transportation, 4,914 walked, 6,161 drove alone and 4,791 worked from home.",
+     "source_title": "Table B08141, Means of Transportation to Work by Vehicles Available, Denver city, ACS 2024 1-year",
+     "publisher": "U.S. Census Bureau, via Census Reporter API",
+     "year": "2024",
+     "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B08141&geo_ids=16000US0820000",
+     "quote": "\"B08141002\":26069.0 ... \"B08141007\":6161.0 ... \"B08141017\":5542.0 ... \"B08141022\":4914.0 ... \"B08141032\":4791.0"
+    },
+    "predicts": [
+     0,
+     1,
+     4
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Riders on Denver's Colfax buses kept riding through the pandemic, holding over 60% of prior ridership, with about 13,500 essential workers boarding the 15 and 15L each day.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "Colfax corridor bus ridership stayed above 60% of prior levels during the pandemic, nearly three times the national average.",
+     "source_title": "East Colfax Avenue Bus Rapid Transit (July 2021 update)",
+     "publisher": "City and County of Denver, Department of Transportation and Infrastructure",
+     "year": "2021",
+     "url": "https://denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Transportation-and-Infrastructure/Programs-Services/Projects/Colfax-BRT",
+     "quote": "an average of nearly 13,500 essential frontline workers boarded the 15/15L routes each day to bravely serve our community."
+    },
+    "predicts": [
+     0,
+     4,
+     9
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Riders testified at RTD's July 2026 board meeting against service cuts; the board voted 9-6 to plan $20 million in cuts and rejected modeling fare increases.",
+    "evidence": {
+     "kind": "news",
+     "finding": "At the meeting where RTD's board voted 9-6 for service reductions and against raising fares, riders said they would lose their way to work without transit.",
+     "source_title": "RTD will not increase fares to close $250 million deficit but will move forward with service reductions",
+     "publisher": "Denver7",
+     "year": "2026",
+     "url": "https://www.denver7.com/lifestyle/travel/rtd-will-not-increase-fares-to-close-250-million-deficit-but-will-move-forward-with-service-reductions",
+     "quote": "In a 9-6 vote Tuesday night, board members decided to cut services"
+    },
+    "predicts": [
+     9,
+     11
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Income-qualified Denver residents took 49% of the city's 4,734 e-bike vouchers and 67% of the funding in 2022, though most survey respondents also had a gas vehicle.",
+    "evidence": {
+     "kind": "record",
+     "finding": "After nine months the city had spent $4.7 million on vouchers for 4,734 residents, with 49% of vouchers and 67% of funding going to income-qualified residents.",
+     "source_title": "Denver's 2022 Ebike Incentive Program: Results and Recommendations",
+     "publisher": "City and County of Denver Office of Climate Action, Sustainability and Resiliency, with partners",
+     "year": "2022",
+     "url": "https://bicycleretailer.com/sites/default/files/downloads/article/brain_denverebikewhitepaper.pdf",
+     "quote": "49% of those vouchers and 67% of the funding went to income qualified residents"
+    },
+    "predicts": [
+     6
+    ],
+    "contradicts": []
+   }
+  ],
+  "splits": [
+   {
+    "split": "Young renters and older residents: about 35% of car-free householders are 15 to 34 and 25% are 65 or older, so priorities split between commuting to jobs and reaching medical care.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "In 2024, of Denver's 37,150 households without a vehicle, 13,032 had a householder aged 15 to 34 (35%) and 9,445 a householder aged 65 or older (25%).",
+     "source_title": "Table B25045, Tenure by Vehicles Available by Age of Householder, Denver city, ACS 2024 1-year",
+     "publisher": "U.S. Census Bureau, via Census Reporter API",
+     "year": "2024",
+     "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25045&geo_ids=16000US0820000",
+     "quote": "\"B25045003\":4913.0,\"B25045006\":2127.0 ... \"B25045012\":32237.0 ... \"B25045015\":7318.0"
+    }
+   },
+   {
+    "split": "Owners and renters: about 4,900 car-free households own their homes and pay the sidewalk fee and property taxes directly, while the large majority rent.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "In 2024, 4,913 Denver households without a vehicle owned their homes (13%) and 32,237 rented (87%).",
+     "source_title": "Table B25045, Tenure by Vehicles Available by Age of Householder, Denver city, ACS 2024 1-year",
+     "publisher": "U.S. Census Bureau, via Census Reporter API",
+     "year": "2024",
+     "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25045&geo_ids=16000US0820000",
+     "quote": "\"B25045003\":4913.0 ... \"B25045012\":32237.0"
+    }
+   },
+   {
+    "split": "Bus riders and rail riders: bus riders are much more likely to have low incomes, so fare and route decisions affect the two differently.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In RTD's April 2025 surveys, 63% of bus riders and 40% of rail riders reported household incomes under $50,000.",
+     "source_title": "2025 Customer and Community Survey Results",
+     "publisher": "Regional Transportation District (RTD)",
+     "year": "2025",
+     "url": "https://www.rtd-denver.com/2025survey",
+     "quote": "63% reported household incomes less than $50,000",
+     "group_reading": "63% of bus riders",
+     "comparison_reading": "40%",
+     "comparison_group": "RTD rail riders"
+    }
+   },
+   {
+    "split": "Car access without car ownership: about one in four workers in car-free households still drove alone to work, so not all of the group relies on transit or walking.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "In 2024, 6,161 of 26,069 Denver workers in households with no vehicle (24%) drove alone to work and 1,822 (7%) carpooled.",
+     "source_title": "Table B08141, Means of Transportation to Work by Vehicles Available, Denver city, ACS 2024 1-year",
+     "publisher": "U.S. Census Bureau, via Census Reporter API",
+     "year": "2024",
+     "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B08141&geo_ids=16000US0820000",
+     "quote": "\"B08141002\":26069.0 ... \"B08141007\":6161.0"
+    }
+   }
+  ],
+  "not_found": [
+   "A survey of Denver residents that splits answers by household vehicle ownership; RTD's surveys sample riders and district households, not car-free households.",
+   "Household income, poverty and disability for Denver households without a vehicle; no published cross-tabulation was found at the city level (only poverty by commute mode, table B08122).",
+   "Initiated Ordinance 307 results by precinct; Ballotpedia pages returned empty and Denverite refused access, so only the citywide result (about 55 to 56 percent yes) was read.",
+   "Official certified results for RTD Ballot Issue 7A from the Colorado Secretary of State or Denver Elections; the 79 percent figure is from the Eno Center for Transportation.",
+   "Denver pedestrian and cyclist deaths by year for 2023 to 2026 from an official source; the city's statistics page gives only totals (94 in 2025, 74 so far in 2026).",
+   "Ridership on the East Colfax bus-only lanes since Phase 1 opened on September 27, 2026.",
+   "DRCOG regional travel survey results for zero-vehicle households.",
+   "RTD's Title VI fare equity analysis and the dollar income limit for the LiVE discount.",
+   "A Front Range Passenger Rail start date, funding plan or ballot measure; the district's page says only that service could begin within the decade.",
+   "Any study of rents in Denver buildings built without required parking since August 2025.",
+   "Which routes RTD will cut in 2027; the board set a savings target and routes are to be decided by June 2027."
+  ]
+ },
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "confirmed",
+    "note": "Census Reporter, ACS 2024 1-year, Denver city (16000US0820000), table B08201: total households 349,785 (+/-3,874), no vehicle available 37,150 (+/-4,138), which is 10.6%. The same table for the US (01000US) gives 11,310,673 of 132,737,144, which is 8.5%. The quote matches the JSON."
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "confirmed",
+    "note": "B08141, ACS 2024 1-year, Denver: 26,069 workers in households with no vehicle; 5,542 (+/-1,832) of them used public transportation, which is 21.3%. Workers with a vehicle: 424,145 - 26,069 = 398,076. Transit users with a vehicle: 14,591 - 5,542 = 9,049, which is 2.3%. Even with the margin of error, the gap is far larger than the noise."
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "confirmed",
+    "note": "RTD's 2024 Customer Excellence Survey Results, Bus and Rail (deck dated March 3, 2025). Slide 6 gives 1,274 completed surveys, collected August 21 to September 1, 2024. Slide 39, 'Top Importance: Bus (2024)', lists Frequency 42%, Fare price 27%, Hours of operation 25%, Bus/train stops conveniently located 24% and Travel time 22%. The figures belong to bus riders, as the finding says."
+   },
+   {
+    "id": "n0.a0",
+    "verdict": "confirmed",
+    "note": "B08141: the margin on B08141017 (5,542) is +/-1,832. Also 1 - 5,542/26,069 = 78.7%, so about 79% of car-free workers do not commute by transit."
+   },
+   {
+    "id": "n0.a1",
+    "verdict": "corrected",
+    "finding": "Frequency also topped RTD's 2024 list for light rail riders (56%), and RTD's rail riders reported somewhat higher incomes than its bus riders (54% against 62% with household incomes under $50,000), so frequency is a priority of riders generally; RTD's published survey results are not split by car ownership.",
+    "quote": "54% reported household incomes of less than $50,000",
+    "url": "https://cdn.rtd-denver.com/image/upload/v1741024146/RTD_Bus_and_Rail_Customer_Survey_Results_iftiep.pdf",
+    "kind": "survey",
+    "note": "Slide 43 confirms light rail frequency at 56%. The income comparison is attached to the wrong group. Slide 8 gives income for rail riders as a whole (train icon: 54% under $50,000), not for light rail riders alone, against 62% for bus riders. A majority of rail riders still report incomes under $50,000, so the gap is modest. The finding now states the figure as the deck gives it. No slide splits riders by car ownership."
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "confirmed",
+    "note": "B08141: 4,914 (+/-1,858) of 26,069 car-free workers walked, which is 18.9%. With a vehicle: 16,858 - 4,914 = 11,944 of 398,076, which is 3.0%."
+   },
+   {
+    "id": "n1.e1",
+    "verdict": "confirmed",
+    "note": "Denver7 article by Blair Miller, 'Initiated Ordinance 307: Proponents of Denver sidewalks measure declare victory'. It says passage 'currently leads rejection of the measure 55% to 45%' and leads by about 24,000 votes as of Monday morning. It also says the measure shifts repair from property owners to the city and is funded by a fee on property owners. The page shows no date, but it links November 8, 2022 election results, so the year 2022 holds."
+   },
+   {
+    "id": "n1.a0",
+    "verdict": "confirmed",
+    "note": "The Denver7 article gives only the citywide count. It has no precinct results and nothing on car ownership."
+   },
+   {
+    "id": "n1.a1",
+    "verdict": "corrected",
+    "finding": "Some lower-income Denver residents opposed the 2022 sidewalk fee because they are on fixed incomes, and in 2026 the city charges about 96% of property owners a flat $150 a year, with an instant rebate for households at or below 60% of area median income.",
+    "quote": "they are on fixed incomes and can't afford the extra fees",
+    "url": "https://denver7.com/news/politics/initiated-ordinance-307-proponents-of-denver-sidewalks-measure-declare-victory",
+    "kind": "news",
+    "note": "Denver7 says lower-income Denver 'residents', not 'homeowners'. Denver7 does not mention the $150 flat fee, the 96% figure or any later amendment; it gives an average of $107 a year. Those figures come from the city's sidewalk FAQ (https://denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Transportation-and-Infrastructure/Programs-Services/Sidewalks/Sidewalk-Frequently-Asked-Questions): '$150 per year for approximately 96% of property owners', and 'An instant rebate is available for households with an income at or below 60% of the Area Median Income (AMI).' The finding left out the rebate, which bears on who pays."
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "confirmed",
+    "note": "Refocusing Vision Zero, 2022 Vision Zero Action Plan, page 16, Figure 6, 'Denver Share of Trips Made Compared to Traffic Deaths', taken from DME State of the System. Person in Vehicle: 86% of trips, 44% of deaths. Person Walking: 7% of trips, 31% of deaths. The quoted heading appears on the same page. The figure does not give the year of the trip data."
+   },
+   {
+    "id": "n2.e1",
+    "verdict": "corrected",
+    "finding": "Denver's Vision Zero statistics page reports 94 traffic deaths in 2025, and the city's 2022 Vision Zero Action Plan reports 84 in each of 2021 and 2022.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "There were 94 traffic deaths in 2025.",
+    "url": "https://www.denvergov.org/Government/Citywide-Programs-and-Initiatives/Vision-Zero/Statistics",
+    "kind": "statistics",
+    "note": "The statistics page gives only 2025 (94) and 2026 to date (74), and warns that some dashboard data connections may not be current. The 84 deaths in 2021 and in 2022 are true, but they come from Figure 1 on page 10 of the 2022 plan (https://www.denvergov.org/files/assets/public/v/5/vision-zero/documents/denver-vision-zero-action-plan.pdf), not this page. The finding now names where each figure comes from."
+   },
+   {
+    "id": "n2.a0",
+    "verdict": "confirmed",
+    "note": "The plan's Figure 6 splits trips and deaths by travel mode only, with nothing on household vehicle ownership. Vehicle occupants were 44% of deaths."
+   },
+   {
+    "id": "n2.a1",
+    "verdict": "confirmed",
+    "note": "The trip and death shares appear in the 2022 plan (Figure 6, credited to DME State of the System). The statistics page text gives 94 deaths in 2025 and 74 in 2026 and no breakdown by mode. The embedded dashboard could not be read."
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "confirmed",
+    "note": "B25045, ACS 2024 1-year, Denver. No vehicle: owners 4,913 + renters 32,237 = 37,150; renters are 86.8%. One or more vehicles: owners 163,174 + renters 149,461 = 312,635; renters are 47.8%."
+   },
+   {
+    "id": "n3.e1",
+    "verdict": "confirmed",
+    "note": "The city page says 'Starting August 11, 2025, new buildings and changes to existing buildings no longer have to include a minimum number of car parking spaces.' Its background section says 'each structured parking space costs as much as $50,000.'"
+   },
+   {
+    "id": "n3.e2",
+    "verdict": "confirmed",
+    "note": "Colorado Politics, Deborah Grigsby, August 5, 2025. A city planning officials' staff report presented to the council on Monday says parking 'pushes up rent and housing prices even for those who do not own a car.' The vote was 9 to 3 that Monday, which was August 4, 2025."
+   },
+   {
+    "id": "n3.a0",
+    "verdict": "corrected",
+    "finding": "Denver's page on ending parking minimums says the change allows more housing at lower cost, but it reports no measured fall in Denver rents since the change took effect on August 11, 2025.",
+    "quote": "more housing units at a lower cost for residents",
+    "url": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Community-Planning-and-Development/Denver-Zoning-Code/Text-Amendments/Modernizing-Parking-Requirements",
+    "kind": "record",
+    "note": "The city page does not say 'Renting tracks income and age as much as car ownership', and no source read gives income. B25045 does show renting varies with age: about 81% of households headed by someone 15 to 34 rent, against about 31% of those headed by someone 65 or over. But within every age band car-free households still rent far more than households with a vehicle: 93% vs 80%, 87% vs 35%, and 77% vs 23%. So age does not explain away the gap. The rent point stands: the page predicts lower costs and reports none."
+   },
+   {
+    "id": "n3.a1",
+    "verdict": "corrected",
+    "finding": "Three Denver council members voted against ending parking minimums, one of them arguing that the state had pressured the city and 'infringed upon our local control', and the 78% support the city reports comes from the more than 300 public comments it received.",
+    "quote": "infringed upon our local control",
+    "url": "https://www.coloradopolitics.com/2025/08/05/denver-ditches-minimum-vehicle-parking-requirements-2697ac43-8c45-579b-984b-8dd06d69a8a7",
+    "kind": "news",
+    "note": "Colorado Politics confirms the 9 to 3 vote and that District 5 Councilmember Sawyer, one of the three no votes, argued the state had pressured the city. The 78% and comment count are not in the article. They come from the city's parking page (Public Engagement Summary): 'received over 300 comments', 'most of the comments (78%) in support of the amendment'. So the count is 'more than 300', not 'about 300'. 'Self-selected' describes public comment in general; the source does not use the word."
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "confirmed",
+    "note": "B08141: 4,791 (+/-2,221) of 26,069 car-free workers worked from home, which is 18.4%. With a vehicle: 105,060 - 4,791 = 100,269 of 398,076, which is 25.2%."
+   },
+   {
+    "id": "n4.e1",
+    "verdict": "confirmed",
+    "note": "RTD 2024 deck, slide 9: '56% use buses to commute to and from work'. Slide 30: 'The buses operate on the times that I need them' at 72%."
+   },
+   {
+    "id": "n4.a0",
+    "verdict": "confirmed",
+    "note": "The margin on B08141032 is +/-2,221 on 4,791, and the gap is 6.8 points. By the Census ratio formula, the car-free share is about 18.4% +/- 8.0 points. The gap is inside that margin, so the finding's 'close to the margin' if anything understates it. 18.4% is nearly one in five."
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "confirmed",
+    "note": "B25045, householder 65 and over. No vehicle: owners 2,127 + renters 7,318 = 9,445 of 37,150, which is 25.4%. With a vehicle: owners 42,626 + renters 12,409 = 55,035 of 312,635, which is 17.6%. Using derived margins, the 7.8-point gap exceeds its roughly 3.6-point margin of error."
+   },
+   {
+    "id": "n5.e1",
+    "verdict": "confirmed",
+    "note": "RTD 2024 Customer Excellence deck, slide 9, the column marked with the accessibility icon: '33% use AOD for making most of their trips', '43% use AAR for most of their trips', '43% use services for medical appointments'. The deck is titled Bus and Rail, but it includes these paratransit results, and slide 15 reports a 'Bus, Rail, and Paratransit Combined' NPS. The deck does not give a paratransit sample size."
+   },
+   {
+    "id": "n5.e2",
+    "verdict": "confirmed",
+    "note": "RTD's Customer and Community Survey page: 'In April 2025, four separate statistically valid surveys were conducted'. The paratransit survey had 444 completes (+/-4.9%). The page also reads 'AaR:86% AoD:90% reported household incomes less than $50,000'."
+   },
+   {
+    "id": "n5.a0",
+    "verdict": "confirmed",
+    "note": "B25045: householders under 65 in no-vehicle households number 863 + 1,923 + 12,169 + 12,750 = 27,705 of 37,150, which is 74.6%, or about three in four. The table carries no disability field. That no other published table crosses the two is a claim about the researcher's search, and nothing read contradicts it."
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "confirmed",
+    "note": "Read pages 2 and 11 of the white paper (Denver's 2022 Ebike Incentive Program, Results and Recommendations). Page 11, 'Findings From Our Online Survey': 'At the end of 2022, CASR surveyed ebike voucher redeemers', and the quoted sentence with 32 against 22 miles per week appears word for word. Same page: '$4.7 million to provide vouchers to 4,734 Denver residents. 49% of those vouchers and 67% of the funding went to income qualified residents.' The comparison group is right: standard voucher recipients. The report gives no response count."
+   },
+   {
+    "id": "n6.a0",
+    "verdict": "corrected",
+    "note": "The quote is on pages 2 and 11. The page calls it an 'online survey' of voucher redeemers taken 'at the end of 2022'. It does not say how respondents were chosen, how many answered or what the response rate was, so 'self-selected' is not stated. The 71% covers respondents, not everyone who got a voucher, so 'the program mainly served car owners' goes past what the source says. What the source does support is that most respondents had a gas vehicle to use less.",
+    "finding": "In Denver's online survey of e-bike voucher redeemers at the end of 2022, 71% of respondents reported using their gas vehicles less often after buying the e-bike, so most respondents had a gas vehicle; the report gives no response count or response rate.",
+    "group_reading": "71% of respondents used their gas vehicles less often",
+    "comparison_reading": "",
+    "quote": "71% of respondents reported using their gas vehicles less often after purchasing their ebike",
+    "url": "https://bicycleretailer.com/sites/default/files/downloads/article/brain_denverebikewhitepaper.pdf",
+    "kind": "survey"
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "confirmed",
+    "note": "The RTD 2025 survey page lists four surveys, all from April 2025. In the bus survey (customer intercept, 1,063), 'RTD provides value to the community' (agree or strongly agree) reads 84.6% / 84.2% / 72.7% / 67% for 2025, 2024, 2023 and the national average. The Community Value survey (mail, email and text, 770, 'Metro area households') puts 'Value to the greater Denver region' (valuable or extremely valuable) at 86% in 2025. The finding is right that the two items are worded differently."
+   },
+   {
+    "id": "n7.e1",
+    "verdict": "confirmed",
+    "note": "The Eno Center page says the measure passed 'with 79 percent of voters supporting the measure'. It lets RTD keep about '$60 million each year that would otherwise be returned to taxpayers' and exempts RTD from the Taxpayer's Bill of Rights limits. The Colorado Sun puts the projection at $50 to $60 million a year."
+   },
+   {
+    "id": "n7.a0",
+    "verdict": "confirmed",
+    "note": "The 2025 survey page's Community Value table gives 'Good steward of public funds' as 33% in 2025, 29% in 2024 and 27% in 2023, with no national average. The value items are worded differently: bus riders were asked whether RTD 'provides value to the community', households about 'Value to the greater Denver region'. With 86% valuing RTD and 33% calling it a good steward, most households that value RTD did not call it a good steward."
+   },
+   {
+    "id": "n7.a1",
+    "verdict": "confirmed",
+    "note": "Colorado Sun, Nov 5, 2024. Natalie Menten, a former RTD board member and Jefferson County Commission candidate, said 'I don't see good return on the dollar for the taxpayers.' The article says she 'was one of the few who spoke out' and that 7A had 'no real organized opposition'. So 'some critics' is right, but there were few and they were not organized."
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "confirmed",
+    "note": "RTD 2024 Customer Excellence Survey deck (March 3, 2025), slide 22, 'Safety and Comfort'. 'I feel safe and secure while on the bus' is 62% and 'I feel safe and secure while on the train' is 62% (rail combined). Feeling safe while waiting is 55% for bus and 55% for rail combined. The survey ran August 21 to September 1, 2024, by customer intercept, with 1,274 completed. Slide 8 has 62% of bus riders and 54% of rail riders reporting household incomes under $50,000, so the comparison-group note is right."
+   },
+   {
+    "id": "n8.e1",
+    "verdict": "confirmed",
+    "note": "Slide 38, 'Top Importance: Bus (2023)', Five Most Important: Frequency 39%, Hours of operation 31%, Personal security on bus 31%, Fare price 23%, Travel time 22%. Personal security on the bus is tied with hours of operation for second."
+   },
+   {
+    "id": "n8.a0",
+    "verdict": "confirmed",
+    "note": "The 2025 survey page's Community Value table gives 'Feel personally secure while using RTD services' as 46% in 2025, 43% in 2024 and 40% in 2023, against a 55% national average. The household item ('feel personally secure while using RTD services') is worded differently from the rider items ('feel safe and secure while on the bus/train'). That weakens a direct comparison but does not change the figures."
+   },
+   {
+    "id": "n8.a1",
+    "verdict": "confirmed",
+    "note": "Slide 39, 'Top Importance: Bus (2024)': the top five are Frequency 42%, Fare price 27%, Hours of operation 25%, Bus/train stops conveniently located 24% and Travel time 22%. 'Additional items ranked by level of importance' starts '6. Timely arrival of buses, 7. Personal security on bus'. On slide 38 (2023) it was tied for second at 31%."
+   },
+   {
+    "id": "n9.e0",
+    "verdict": "confirmed",
+    "note": "Denver Gazette, 'RTD directors advance $20M in service cuts for 2027, vote against fare increase' (Michael Braithwaite, published July 29, 2026). The vote was at the full board's monthly meeting on Tuesday, July 28, 2026, and the quoted 9-6 sentence is there. RTD 'faces a $215 million deficit starting in 2027' that 'will grow to $900 million by 2030 if no action is taken'. The vote advances the cuts and directs finance staff to build the budget around them. Which routes are cut has not been decided."
+   },
+   {
+    "id": "n9.e1",
+    "verdict": "confirmed",
+    "note": "The City of Denver's Colfax BRT project page, in its July 2021 section, has the quote word for word. It also says national transit ridership had fallen to about 20% of pre-pandemic levels, and that 'an average of nearly 13,500 essential frontline workers boarded the 15/15L routes each day'."
+   },
+   {
+    "id": "n10.e0",
+    "verdict": "confirmed",
+    "note": "Denver Gazette, July 21, 2026, 'RTD eyes more debt on top of making cuts, setting stage for 2028 measure'. Two RTD committees discussed debt and cuts on July 14 and 15, 2026. The agency is 'on track for a structural deficit of $215 million next year'. The quoted sentence is the reporter's summary of what directors 'largely agreed' on, not the words of a named official."
+   },
+   {
+    "id": "n10.e1",
+    "verdict": "confirmed",
+    "note": "The 2025 survey page's Net Promoter Score table gives Bus +26 (2025) and +13 (2024), and Community +14 (2025) and -22 (2024). The national averages are -16 for bus and -61 for community. The 2024 bus figure of +13 matches slide 16 of the 2024 deck."
+   },
+   {
+    "id": "n10.a0",
+    "verdict": "corrected",
+    "note": "The Eno Center page cited gives only the 79% vote on 7A and nothing on households without cars. The quote field was empty. I checked the car-free share against ACS 2024 1-year table B08201 through the Census Reporter API: Denver city has 37,150 of 349,785 households with no vehicle (10.6%), and the Denver-Aurora-Centennial metro area has 73,943 of 1,265,606 (5.8%). The metro area stands in for the RTD district here, because the district does not match the census metro area exactly. The 79% is still sourced to enotrans.org.",
+    "finding": "In the 2024 American Community Survey, 10.6% of Denver households had no vehicle, against 5.8% across the Denver metro area, while 79% of RTD district voters approved Ballot Issue 7A in November 2024, so voters with cars carried that measure.",
+    "group_reading": "10.6% of Denver households have no vehicle",
+    "comparison_reading": "5.8% of Denver metro area households have no vehicle",
+    "quote": "\"B08201001\":349785.0,\"B08201002\":37150.0",
+    "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B08201&geo_ids=16000US0820000,31000US19740",
+    "kind": "statistics"
+   },
+   {
+    "id": "n10.a1",
+    "verdict": "confirmed",
+    "note": "The 2025 survey page's Community Value table gives 'Trustworthy' as 44% in 2025, 40% in 2024 and 37% in 2023, against a 55% national average."
+   },
+   {
+    "id": "n11.e0",
+    "verdict": "confirmed",
+    "note": "On the 2025 survey page, under Bus, Customer Characteristics: '63% reported household incomes less than $50,000'. Under Rail, Customer Characteristics: '40% reported household incomes less than $50,000'. Both surveys are from April 2025. The 2024 deck (slide 8) had 62% for bus and 54% for rail, so the rail figure fell sharply in one year."
+   },
+   {
+    "id": "n11.e1",
+    "verdict": "confirmed",
+    "note": "Slide 39, 'Top Importance: Bus (2024)': Frequency 42%, then Fare price 27%, which is second."
+   },
+   {
+    "id": "n11.e2",
+    "verdict": "confirmed",
+    "note": "In the same Denver Gazette article (July 29, 2026, on the July 28 board meeting): 'The motion to model fare increases for next year failed 6-9.' The deficit is projected to reach $900 million by 2030 if no action is taken."
+   },
+   {
+    "id": "n11.a0",
+    "verdict": "confirmed",
+    "note": "The RTD fares page says 'Youth 19 and under ride at no cost on all RTD services' and that discount fares apply to customers enrolled in LiVE. The discount 3-hour pass is $1.35 against $2.75 standard, about half price, and the monthly pass is $27 against $88, a deeper cut. The 76.4% of bus riders calling fares reasonable in 2025, against a 60% national average, is on RTD's 2025 survey page, not the fares page."
+   },
+   {
+    "id": "s0",
+    "verdict": "confirmed",
+    "note": "The homepage says: 'The Denver Streets Partnership advocates to reduce our city's unsustainable dependence on cars.' The homepage does not mention the signature drive, but the group's sidewalks page does, in its July 11, 2022 release: 'The Denver Streets Partnership submitted petition signatures to the Denver Elections Division today.'"
+   },
+   {
+    "id": "s1",
+    "verdict": "corrected",
+    "note": "Denver7 quotes only one rider, Darrin Alvarez. He uses the W Line to get to medical appointments and pick up prescriptions. The article does not say he rides to work. The other two people quoted are an advocate and an RTD board member, not riders. He said 'totally out', not 'cut off'. The article's date is blank, so I did not add a month.",
+    "finding": "When RTD's board approved its 2026 budget, one rider, Darrin Alvarez, who relies on the W Line to reach medical appointments and pick up prescriptions, told Denver7 that RTD was his lifeline and that without it and the rail he would be totally out.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "\"It's my lifeline,\" Alvarez told Denver7. \"If it wasn't for RTD and the rail, I would be totally out.\"",
+    "url": "https://www.denver7.com/traffic/traffic-news/we-want-folks-to-come-back-and-ride-rtd-amid-continued-loss-in-ridership-rtd-grapples-with-budget-deficit"
+   },
+   {
+    "id": "s2",
+    "verdict": "confirmed",
+    "note": "Page 14 of the 2022 Vision Zero Action Plan says: 'In Denver, 83% all traffic deaths and serious injuries occur on roadways posted at or above 30 mph (DOTI, 2021).' Page 4 says: 'of the 554 reported traffic-related deaths over the past 9 years (2013-2022), 548 involved someone driving a motorized vehicle (99%).'"
+   },
+   {
+    "id": "s3",
+    "verdict": "confirmed",
+    "note": "The Colorado Politics article is dated August 5, 2025. It reports the council's 9 to 3 vote on the Monday before. The phrase 'even for those who do not own a car' is in a passage credited to city planners' staff report. That passage says structured parking, at up to $50,000 a space, raises rent and housing prices."
+   },
+   {
+    "id": "s4",
+    "verdict": "confirmed",
+    "note": "The page says: 'Many people with disabilities, older adults, and parents with children struggle to get around' where sidewalks are missing, too narrow, or in poor condition. It also says: 'The \"Denver Deserves Sidewalks\" citizen-initiated ordinance 307 passed in November 2022 with 56% of the vote.'"
+   },
+   {
+    "id": "a0",
+    "verdict": "corrected",
+    "note": "The article quotes one rider on this point, not several. That rider uses Access-a-Ride to get to work. The 9-6 vote was to have staff build the 2027 budget on a $20 million service-cut target. The image filename dates the article to July 29, 2026, after a Tuesday meeting. The article says riders also urged the board to keep fares where they are.",
+    "finding": "At the July 2026 meeting where RTD's board voted 9-6 to plan service cuts, one rider who uses RTD's Access-a-Ride to get to work said that without public transportation the rider would have to rely on family and friends for rides to work.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "\"Without public transportation, I would have to rely on my family and friends to give me rides to work,\" one person said.",
+    "url": "https://www.denver7.com/lifestyle/travel/rtd-will-not-increase-fares-to-close-250-million-deficit-but-will-move-forward-with-service-reductions"
+   },
+   {
+    "id": "a1",
+    "verdict": "confirmed",
+    "note": "Figure 6 on page 16 of the plan, 'Denver Share of Trips Made Compared to Traffic Deaths (taken from DME State of the System)', shows 'Person Walking' at 7% of trips and 31% of traffic deaths."
+   },
+   {
+    "id": "a2",
+    "verdict": "confirmed",
+    "note": "The transit page says: 'The average vehicle costs more than $9,000 per year to own and operate.' It sets that against RTD's priciest annual pass at $2,400."
+   },
+   {
+    "id": "a3",
+    "verdict": "confirmed",
+    "note": "The Denver7 article says: 'people with disabilities who have to use other wheelchairs or devices to help them walk have long had issues with Denver's mishmash of sidewalk infrastructure.' The article says 'mishmash of sidewalk infrastructure', so 'owner-maintained' is the researcher's framing, though it matches the measure's subject. The article shows no date, but its results link points to November 8, 2022."
+   },
+   {
+    "id": "a4",
+    "verdict": "confirmed",
+    "note": "Pages 4 and 5 of the 2022 Vision Zero Action Plan say: 'Mobility Justice is a recognition that privileged groups have benefited from our primarily car-based transportation system at the expense of marginalized communities.' The page also calls mobility justice 'a key component of Vision Zero'."
+   },
+   {
+    "id": "c0",
+    "verdict": "confirmed",
+    "note": "The bus table shows 72.6% in 2025 for 'I feel safe and secure while on the bus'. The Community Value Survey shows 46% in 2025 for 'I feel personally secure while using RTD services'. That survey is of 'Metro area households' (770 surveys, April 2025). The two figures answer different questions: on the bus, and using RTD services in general."
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "note": "The score cards read '2024Bus NPS Score: +13' and '2024Community NPS Score: -22'. The newer 2025 figures are Bus +26 and Community +14, so the gap between the groups narrowed and the community score turned positive in 2025."
+   },
+   {
+    "id": "c2",
+    "verdict": "confirmed",
+    "note": "ACS 2024 1-year, table B08141, Denver: 6,161 of 26,069 workers with no vehicle drove alone (23.6%). Workers with a vehicle: 424,145 minus 26,069 is 398,076. Of those, 247,867 minus 6,161 is 241,706 who drove alone (60.7%)."
+   },
+   {
+    "id": "c3",
+    "verdict": "corrected",
+    "note": "The figures are right: 65.8% in 2025 against a 35% National Average. The page does not say the 35% comes from bus riders. Its only description of the benchmark is that 'ETC Institute's national comparative transit data is collected from household surveys that are conducted in hundreds of cities nationwide.' RTD's own bus figure comes from intercept surveys of riders, so the two figures were collected in different ways.",
+    "finding": "In RTD's April 2025 survey, 65.8% of RTD bus riders said they felt safe and secure waiting for the bus, against a 35% national average in ETC Institute's comparative transit data, which RTD says is collected from household surveys in hundreds of cities.",
+    "group_reading": "65.8% of RTD bus riders",
+    "comparison_reading": "35% (ETC Institute national average, from household surveys)",
+    "quote": "I feel safe and secure while waiting for the bus | 65.8% | 54.5% | 56.6% | 35% | +11.3%",
+    "url": "https://www.rtd-denver.com/2025survey"
+   },
+   {
+    "id": "r0",
+    "verdict": "confirmed",
+    "note": "The sidewalks page says: 'The \"Denver Deserves Sidewalks\" citizen-initiated ordinance 307 passed in November 2022 with 56% of the vote.'"
+   },
+   {
+    "id": "r1",
+    "verdict": "confirmed",
+    "note": "The Eno Center page says: 'The measure passed with 79 percent of voters supporting the measure.' It says RTD keeps 'around $60 million each year that would otherwise be returned to taxpayers' under TABOR."
+   },
+   {
+    "id": "r2",
+    "verdict": "confirmed",
+    "note": "ACS 2024 1-year, table B08141, Denver, workers with no vehicle (26,069): 5,542 public transportation (21.3%), 4,914 walked (18.9%), 6,161 drove alone (23.6%), 4,791 worked from home (18.4%)."
+   },
+   {
+    "id": "r3",
+    "verdict": "confirmed",
+    "note": "Under the heading 'July 2021: Colfax Avenue is Among the Nation's Best Performing Transit Corridors', the city page says: 'Colfax corridor bus ridership remained at over 60% of prior ridership levels, or nearly three times the national average.' It also says 'an average of nearly 13,500 essential frontline workers boarded the 15/15L routes each day'."
+   },
+   {
+    "id": "r4",
+    "verdict": "corrected",
+    "note": "The subheadline quote is accurate. However, the article says the 9-6 vote was 'to have staff build the proposed 2027 budget' on a $20 million service-cut target. It reports rejecting a fare increase in a separate sentence and gives no count for that decision. Only one rider spoke about work, saying the rider would rely on family and friends for rides, not lose the way to work. The article says riders urged leaders to keep fares where they are.",
+    "finding": "At a July 2026 meeting, RTD's board voted 9-6 to have staff build the 2027 budget on about $20 million in service cuts and separately struck down a fare increase, while riders urged it to keep fares where they were and one rider said that without public transportation the rider would have to rely on family and friends for rides to work.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "In a 9-6 vote Tuesday night, board members decided to cut services",
+    "url": "https://www.denver7.com/lifestyle/travel/rtd-will-not-increase-fares-to-close-250-million-deficit-but-will-move-forward-with-service-reductions"
+   },
+   {
+    "id": "r5",
+    "verdict": "confirmed",
+    "note": "Page 11 of the white paper 'Denver's 2022 Ebike Incentive Program Results and Recommendations' says: 'After nine months, the City had spent $4.7 million to provide vouchers to 4,734 Denver residents. 49% of those vouchers and 67% of the funding went to income qualified residents.' The same page says 71% of survey respondents used their gas vehicles less often after buying an ebike."
+   },
+   {
+    "id": "sp0",
+    "verdict": "confirmed",
+    "note": "ACS 2024 1-year, table B25045, Denver. Households with no vehicle: 4,913 owners plus 32,237 renters is 37,150. Householder aged 15 to 34: 863 plus 12,169 is 13,032 (35.1%). Aged 65 or older: 2,127 plus 7,318 is 9,445 (25.4%)."
+   },
+   {
+    "id": "sp1",
+    "verdict": "confirmed",
+    "note": "ACS 2024 1-year, table B25045, Denver: 4,913 owner households with no vehicle (13.2% of 37,150) and 32,237 renter households with no vehicle (86.8%)."
+   },
+   {
+    "id": "sp2",
+    "verdict": "confirmed",
+    "note": "The customer characteristics on the RTD 2025 survey page read: Bus, '63% reported household incomes less than $50,000'; Rail, '40% reported household incomes less than $50,000'. Both surveys were rider intercepts in April 2025."
+   },
+   {
+    "id": "sp3",
+    "verdict": "confirmed",
+    "note": "ACS 2024 1-year, table B08141, Denver: 6,161 of 26,069 workers with no vehicle drove alone (23.6%) and 1,822 carpooled (6.99%)."
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "shown",
+    "objection": "Most workers in Denver households without a vehicle (about 79%) do not commute by public transportation, and RTD's 2024 survey ranks frequency first for bus and light rail riders alike without separating riders by car ownership, so the evidence shows that Denver residents without cars rely on transit more, not that frequency matters more to them than to other riders.",
+    "objection_url": "https://cdn.rtd-denver.com/image/upload/v1741024146/RTD_Bus_and_Rail_Customer_Survey_Results_iftiep.pdf"
+   },
+   {
+    "need": 1,
+    "tie": "shown",
+    "objection": "Walking to work is far more common among workers in Denver households without a vehicle, but the 55% vote for Denver's 2022 sidewalk measure was a citywide count with no breakdown by car ownership, so no source shows that Denver residents without cars want sidewalk repair more than car owners do.",
+    "objection_url": "https://denver7.com/news/politics/initiated-ordinance-307-proponents-of-denver-sidewalks-measure-declare-victory"
+   },
+   {
+    "need": 2,
+    "tie": "shown",
+    "objection": "Denver's Vision Zero figures count deaths by how people were traveling, not by whether their households own a car, so many of the people killed while walking may have been car owners, and the figures do not show that Denver residents without cars face a higher risk of death than Denver residents with cars.",
+    "objection_url": "https://www.denvergov.org/files/assets/public/v/5/vision-zero/documents/denver-vision-zero-action-plan.pdf"
+   },
+   {
+    "need": 3,
+    "tie": "shown",
+    "objection": "A higher renting rate shows that Denver residents without cars are exposed to rents, but no source read measures how much parking adds to the rents Denver residents without cars actually pay, or shows rents falling after Denver ended parking minimums on August 11, 2025.",
+    "objection_url": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Community-Planning-and-Development/Denver-Zoning-Code/Text-Amendments/Modernizing-Parking-Requirements"
+   },
+   {
+    "need": 4,
+    "tie": "weak",
+    "objection": "The gap in working from home between workers in Denver households without a vehicle (18%) and workers in households with one (25%) lies within the census margin of error, and 72% of RTD bus riders say buses already run at the times they need, so the evidence does not show that Denver residents without cars are worse served by transit hours than other riders.",
+    "objection_url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B08141&geo_ids=16000US0820000"
+   },
+   {
+    "need": 5,
+    "tie": "shown",
+    "objection": "Householder age is a loose stand-in for paratransit need, because about three in four Denver households without a vehicle are headed by someone under 65, no source read crosses disability with car ownership, and RTD's paratransit surveys do not say how many Access-a-Ride users live in households without a car.",
+    "objection_url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25045&geo_ids=16000US0820000"
+   },
+   {
+    "need": 6,
+    "tie": "shown",
+    "objection": "The e-bike survey never measured Denver residents without cars: the 32 against 22 miles a week compares income-qualified with standard voucher redeemers, and 71% of respondents said they drove their gas vehicles less, so most respondents owned cars.",
+    "objection_url": "https://bicycleretailer.com/sites/default/files/downloads/article/brain_denverebikewhitepaper.pdf"
+   },
+   {
+    "need": 7,
+    "tie": "shown",
+    "objection": "RTD asked bus riders whether RTD provides value to the community but asked households about its value to the greater Denver region, and neither survey separates Denver residents without cars from riders or households who own cars.",
+    "objection_url": "https://www.rtd-denver.com/2025survey"
+   },
+   {
+    "need": 8,
+    "tie": "shown",
+    "objection": "Bus and rail riders feeling equally safe does not show that Denver residents without cars share the need with most people, since only 43% of households across the RTD district felt personally secure using RTD in 2024 against 62% of riders, and bus riders ranked personal security on the bus only seventh in importance that year.",
+    "objection_url": "https://www.rtd-denver.com/2025survey"
+   },
+   {
+    "need": 9,
+    "tie": "weak",
+    "objection": "The Colfax figures cover one corridor during the 2020 and 2021 pandemic years and come from the city's own promotional page for its Colfax rapid transit project, so they do not show that Denver residents without cars depend on all-day bus routes more than other riders do in 2026.",
+    "objection_url": "https://denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Transportation-and-Infrastructure/Programs-Services/Projects/Colfax-BRT"
+   },
+   {
+    "need": 10,
+    "tie": "shown",
+    "objection": "A Net Promoter Score measures willingness to recommend riding RTD, not support for a tax, and the gap between bus riders and households across the RTD district shrank from 35 points in 2024 to 12 points in 2025, so the scores say little about whether Denver residents without cars need voters' approval more than other residents do.",
+    "objection_url": "https://www.rtd-denver.com/2025survey"
+   },
+   {
+    "need": 11,
+    "tie": "shown",
+    "objection": "A household income under $50,000 is not the same as living without a car, and RTD's 2024 survey found only 62% of bus riders against 54% of rail riders under that income before the 2025 survey's 63% against 40%, so the gap may reflect sampling swings rather than what Denver residents without cars can afford.",
+    "objection_url": "https://cdn.rtd-denver.com/image/upload/v1741024146/RTD_Bus_and_Rail_Customer_Survey_Results_iftiep.pdf"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "confirmed",
+     "note": "Census Reporter, ACS 2024 1-year, Denver city (16000US0820000), table B08201: total households 349,785 (+/-3,874), no vehicle available 37,150 (+/-4,138), which is 10.6%. The same table for the US (01000US) gives 11,310,673 of 132,737,144, which is 8.5%. The quote matches the JSON."
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "confirmed",
+     "note": "B08141, ACS 2024 1-year, Denver: 26,069 workers in households with no vehicle; 5,542 (+/-1,832) of them used public transportation, which is 21.3%. Workers with a vehicle: 424,145 - 26,069 = 398,076. Transit users with a vehicle: 14,591 - 5,542 = 9,049, which is 2.3%. Even with the margin of error, the gap is far larger than the noise."
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "confirmed",
+     "note": "RTD's 2024 Customer Excellence Survey Results, Bus and Rail (deck dated March 3, 2025). Slide 6 gives 1,274 completed surveys, collected August 21 to September 1, 2024. Slide 39, 'Top Importance: Bus (2024)', lists Frequency 42%, Fare price 27%, Hours of operation 25%, Bus/train stops conveniently located 24% and Travel time 22%. The figures belong to bus riders, as the finding says."
+    },
+    {
+     "id": "n0.a0",
+     "verdict": "confirmed",
+     "note": "B08141: the margin on B08141017 (5,542) is +/-1,832. Also 1 - 5,542/26,069 = 78.7%, so about 79% of car-free workers do not commute by transit."
+    },
+    {
+     "id": "n0.a1",
+     "verdict": "corrected",
+     "finding": "Frequency also topped RTD's 2024 list for light rail riders (56%), and RTD's rail riders reported somewhat higher incomes than its bus riders (54% against 62% with household incomes under $50,000), so frequency is a priority of riders generally; RTD's published survey results are not split by car ownership.",
+     "quote": "54% reported household incomes of less than $50,000",
+     "url": "https://cdn.rtd-denver.com/image/upload/v1741024146/RTD_Bus_and_Rail_Customer_Survey_Results_iftiep.pdf",
+     "kind": "survey",
+     "note": "Slide 43 confirms light rail frequency at 56%. The income comparison is attached to the wrong group. Slide 8 gives income for rail riders as a whole (train icon: 54% under $50,000), not for light rail riders alone, against 62% for bus riders. A majority of rail riders still report incomes under $50,000, so the gap is modest. The finding now states the figure as the deck gives it. No slide splits riders by car ownership."
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "confirmed",
+     "note": "B08141: 4,914 (+/-1,858) of 26,069 car-free workers walked, which is 18.9%. With a vehicle: 16,858 - 4,914 = 11,944 of 398,076, which is 3.0%."
+    },
+    {
+     "id": "n1.e1",
+     "verdict": "confirmed",
+     "note": "Denver7 article by Blair Miller, 'Initiated Ordinance 307: Proponents of Denver sidewalks measure declare victory'. It says passage 'currently leads rejection of the measure 55% to 45%' and leads by about 24,000 votes as of Monday morning. It also says the measure shifts repair from property owners to the city and is funded by a fee on property owners. The page shows no date, but it links November 8, 2022 election results, so the year 2022 holds."
+    },
+    {
+     "id": "n1.a0",
+     "verdict": "confirmed",
+     "note": "The Denver7 article gives only the citywide count. It has no precinct results and nothing on car ownership."
+    },
+    {
+     "id": "n1.a1",
+     "verdict": "corrected",
+     "finding": "Some lower-income Denver residents opposed the 2022 sidewalk fee because they are on fixed incomes, and in 2026 the city charges about 96% of property owners a flat $150 a year, with an instant rebate for households at or below 60% of area median income.",
+     "quote": "they are on fixed incomes and can't afford the extra fees",
+     "url": "https://denver7.com/news/politics/initiated-ordinance-307-proponents-of-denver-sidewalks-measure-declare-victory",
+     "kind": "news",
+     "note": "Denver7 says lower-income Denver 'residents', not 'homeowners'. Denver7 does not mention the $150 flat fee, the 96% figure or any later amendment; it gives an average of $107 a year. Those figures come from the city's sidewalk FAQ (https://denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Transportation-and-Infrastructure/Programs-Services/Sidewalks/Sidewalk-Frequently-Asked-Questions): '$150 per year for approximately 96% of property owners', and 'An instant rebate is available for households with an income at or below 60% of the Area Median Income (AMI).' The finding left out the rebate, which bears on who pays."
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "confirmed",
+     "note": "Refocusing Vision Zero, 2022 Vision Zero Action Plan, page 16, Figure 6, 'Denver Share of Trips Made Compared to Traffic Deaths', taken from DME State of the System. Person in Vehicle: 86% of trips, 44% of deaths. Person Walking: 7% of trips, 31% of deaths. The quoted heading appears on the same page. The figure does not give the year of the trip data."
+    },
+    {
+     "id": "n2.e1",
+     "verdict": "corrected",
+     "finding": "Denver's Vision Zero statistics page reports 94 traffic deaths in 2025, and the city's 2022 Vision Zero Action Plan reports 84 in each of 2021 and 2022.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "There were 94 traffic deaths in 2025.",
+     "url": "https://www.denvergov.org/Government/Citywide-Programs-and-Initiatives/Vision-Zero/Statistics",
+     "kind": "statistics",
+     "note": "The statistics page gives only 2025 (94) and 2026 to date (74), and warns that some dashboard data connections may not be current. The 84 deaths in 2021 and in 2022 are true, but they come from Figure 1 on page 10 of the 2022 plan (https://www.denvergov.org/files/assets/public/v/5/vision-zero/documents/denver-vision-zero-action-plan.pdf), not this page. The finding now names where each figure comes from."
+    },
+    {
+     "id": "n2.a0",
+     "verdict": "confirmed",
+     "note": "The plan's Figure 6 splits trips and deaths by travel mode only, with nothing on household vehicle ownership. Vehicle occupants were 44% of deaths."
+    },
+    {
+     "id": "n2.a1",
+     "verdict": "confirmed",
+     "note": "The trip and death shares appear in the 2022 plan (Figure 6, credited to DME State of the System). The statistics page text gives 94 deaths in 2025 and 74 in 2026 and no breakdown by mode. The embedded dashboard could not be read."
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "confirmed",
+     "note": "B25045, ACS 2024 1-year, Denver. No vehicle: owners 4,913 + renters 32,237 = 37,150; renters are 86.8%. One or more vehicles: owners 163,174 + renters 149,461 = 312,635; renters are 47.8%."
+    },
+    {
+     "id": "n3.e1",
+     "verdict": "confirmed",
+     "note": "The city page says 'Starting August 11, 2025, new buildings and changes to existing buildings no longer have to include a minimum number of car parking spaces.' Its background section says 'each structured parking space costs as much as $50,000.'"
+    },
+    {
+     "id": "n3.e2",
+     "verdict": "confirmed",
+     "note": "Colorado Politics, Deborah Grigsby, August 5, 2025. A city planning officials' staff report presented to the council on Monday says parking 'pushes up rent and housing prices even for those who do not own a car.' The vote was 9 to 3 that Monday, which was August 4, 2025."
+    },
+    {
+     "id": "n3.a0",
+     "verdict": "corrected",
+     "finding": "Denver's page on ending parking minimums says the change allows more housing at lower cost, but it reports no measured fall in Denver rents since the change took effect on August 11, 2025.",
+     "quote": "more housing units at a lower cost for residents",
+     "url": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Community-Planning-and-Development/Denver-Zoning-Code/Text-Amendments/Modernizing-Parking-Requirements",
+     "kind": "record",
+     "note": "The city page does not say 'Renting tracks income and age as much as car ownership', and no source read gives income. B25045 does show renting varies with age: about 81% of households headed by someone 15 to 34 rent, against about 31% of those headed by someone 65 or over. But within every age band car-free households still rent far more than households with a vehicle: 93% vs 80%, 87% vs 35%, and 77% vs 23%. So age does not explain away the gap. The rent point stands: the page predicts lower costs and reports none."
+    },
+    {
+     "id": "n3.a1",
+     "verdict": "corrected",
+     "finding": "Three Denver council members voted against ending parking minimums, one of them arguing that the state had pressured the city and 'infringed upon our local control', and the 78% support the city reports comes from the more than 300 public comments it received.",
+     "quote": "infringed upon our local control",
+     "url": "https://www.coloradopolitics.com/2025/08/05/denver-ditches-minimum-vehicle-parking-requirements-2697ac43-8c45-579b-984b-8dd06d69a8a7",
+     "kind": "news",
+     "note": "Colorado Politics confirms the 9 to 3 vote and that District 5 Councilmember Sawyer, one of the three no votes, argued the state had pressured the city. The 78% and comment count are not in the article. They come from the city's parking page (Public Engagement Summary): 'received over 300 comments', 'most of the comments (78%) in support of the amendment'. So the count is 'more than 300', not 'about 300'. 'Self-selected' describes public comment in general; the source does not use the word."
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "confirmed",
+     "note": "B08141: 4,791 (+/-2,221) of 26,069 car-free workers worked from home, which is 18.4%. With a vehicle: 105,060 - 4,791 = 100,269 of 398,076, which is 25.2%."
+    },
+    {
+     "id": "n4.e1",
+     "verdict": "confirmed",
+     "note": "RTD 2024 deck, slide 9: '56% use buses to commute to and from work'. Slide 30: 'The buses operate on the times that I need them' at 72%."
+    },
+    {
+     "id": "n4.a0",
+     "verdict": "confirmed",
+     "note": "The margin on B08141032 is +/-2,221 on 4,791, and the gap is 6.8 points. By the Census ratio formula, the car-free share is about 18.4% +/- 8.0 points. The gap is inside that margin, so the finding's 'close to the margin' if anything understates it. 18.4% is nearly one in five."
+    },
+    {
+     "id": "n5.e0",
+     "verdict": "confirmed",
+     "note": "B25045, householder 65 and over. No vehicle: owners 2,127 + renters 7,318 = 9,445 of 37,150, which is 25.4%. With a vehicle: owners 42,626 + renters 12,409 = 55,035 of 312,635, which is 17.6%. Using derived margins, the 7.8-point gap exceeds its roughly 3.6-point margin of error."
+    },
+    {
+     "id": "n5.e1",
+     "verdict": "confirmed",
+     "note": "RTD 2024 Customer Excellence deck, slide 9, the column marked with the accessibility icon: '33% use AOD for making most of their trips', '43% use AAR for most of their trips', '43% use services for medical appointments'. The deck is titled Bus and Rail, but it includes these paratransit results, and slide 15 reports a 'Bus, Rail, and Paratransit Combined' NPS. The deck does not give a paratransit sample size."
+    },
+    {
+     "id": "n5.e2",
+     "verdict": "confirmed",
+     "note": "RTD's Customer and Community Survey page: 'In April 2025, four separate statistically valid surveys were conducted'. The paratransit survey had 444 completes (+/-4.9%). The page also reads 'AaR:86% AoD:90% reported household incomes less than $50,000'."
+    },
+    {
+     "id": "n5.a0",
+     "verdict": "confirmed",
+     "note": "B25045: householders under 65 in no-vehicle households number 863 + 1,923 + 12,169 + 12,750 = 27,705 of 37,150, which is 74.6%, or about three in four. The table carries no disability field. That no other published table crosses the two is a claim about the researcher's search, and nothing read contradicts it."
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "shown",
+     "objection": "Most workers in Denver households without a vehicle (about 79%) do not commute by public transportation, and RTD's 2024 survey ranks frequency first for bus and light rail riders alike without separating riders by car ownership, so the evidence shows that Denver residents without cars rely on transit more, not that frequency matters more to them than to other riders.",
+     "objection_url": "https://cdn.rtd-denver.com/image/upload/v1741024146/RTD_Bus_and_Rail_Customer_Survey_Results_iftiep.pdf"
+    },
+    {
+     "need": 1,
+     "tie": "shown",
+     "objection": "Walking to work is far more common among workers in Denver households without a vehicle, but the 55% vote for Denver's 2022 sidewalk measure was a citywide count with no breakdown by car ownership, so no source shows that Denver residents without cars want sidewalk repair more than car owners do.",
+     "objection_url": "https://denver7.com/news/politics/initiated-ordinance-307-proponents-of-denver-sidewalks-measure-declare-victory"
+    },
+    {
+     "need": 2,
+     "tie": "shown",
+     "objection": "Denver's Vision Zero figures count deaths by how people were traveling, not by whether their households own a car, so many of the people killed while walking may have been car owners, and the figures do not show that Denver residents without cars face a higher risk of death than Denver residents with cars.",
+     "objection_url": "https://www.denvergov.org/files/assets/public/v/5/vision-zero/documents/denver-vision-zero-action-plan.pdf"
+    },
+    {
+     "need": 3,
+     "tie": "shown",
+     "objection": "A higher renting rate shows that Denver residents without cars are exposed to rents, but no source read measures how much parking adds to the rents Denver residents without cars actually pay, or shows rents falling after Denver ended parking minimums on August 11, 2025.",
+     "objection_url": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Community-Planning-and-Development/Denver-Zoning-Code/Text-Amendments/Modernizing-Parking-Requirements"
+    },
+    {
+     "need": 4,
+     "tie": "weak",
+     "objection": "The gap in working from home between workers in Denver households without a vehicle (18%) and workers in households with one (25%) lies within the census margin of error, and 72% of RTD bus riders say buses already run at the times they need, so the evidence does not show that Denver residents without cars are worse served by transit hours than other riders.",
+     "objection_url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B08141&geo_ids=16000US0820000"
+    },
+    {
+     "need": 5,
+     "tie": "shown",
+     "objection": "Householder age is a loose stand-in for paratransit need, because about three in four Denver households without a vehicle are headed by someone under 65, no source read crosses disability with car ownership, and RTD's paratransit surveys do not say how many Access-a-Ride users live in households without a car.",
+     "objection_url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25045&geo_ids=16000US0820000"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n6.e0",
+     "verdict": "confirmed",
+     "note": "Read pages 2 and 11 of the white paper (Denver's 2022 Ebike Incentive Program, Results and Recommendations). Page 11, 'Findings From Our Online Survey': 'At the end of 2022, CASR surveyed ebike voucher redeemers', and the quoted sentence with 32 against 22 miles per week appears word for word. Same page: '$4.7 million to provide vouchers to 4,734 Denver residents. 49% of those vouchers and 67% of the funding went to income qualified residents.' The comparison group is right: standard voucher recipients. The report gives no response count."
+    },
+    {
+     "id": "n6.a0",
+     "verdict": "corrected",
+     "note": "The quote is on pages 2 and 11. The page calls it an 'online survey' of voucher redeemers taken 'at the end of 2022'. It does not say how respondents were chosen, how many answered or what the response rate was, so 'self-selected' is not stated. The 71% covers respondents, not everyone who got a voucher, so 'the program mainly served car owners' goes past what the source says. What the source does support is that most respondents had a gas vehicle to use less.",
+     "finding": "In Denver's online survey of e-bike voucher redeemers at the end of 2022, 71% of respondents reported using their gas vehicles less often after buying the e-bike, so most respondents had a gas vehicle; the report gives no response count or response rate.",
+     "group_reading": "71% of respondents used their gas vehicles less often",
+     "comparison_reading": "",
+     "quote": "71% of respondents reported using their gas vehicles less often after purchasing their ebike",
+     "url": "https://bicycleretailer.com/sites/default/files/downloads/article/brain_denverebikewhitepaper.pdf",
+     "kind": "survey"
+    },
+    {
+     "id": "n7.e0",
+     "verdict": "confirmed",
+     "note": "The RTD 2025 survey page lists four surveys, all from April 2025. In the bus survey (customer intercept, 1,063), 'RTD provides value to the community' (agree or strongly agree) reads 84.6% / 84.2% / 72.7% / 67% for 2025, 2024, 2023 and the national average. The Community Value survey (mail, email and text, 770, 'Metro area households') puts 'Value to the greater Denver region' (valuable or extremely valuable) at 86% in 2025. The finding is right that the two items are worded differently."
+    },
+    {
+     "id": "n7.e1",
+     "verdict": "confirmed",
+     "note": "The Eno Center page says the measure passed 'with 79 percent of voters supporting the measure'. It lets RTD keep about '$60 million each year that would otherwise be returned to taxpayers' and exempts RTD from the Taxpayer's Bill of Rights limits. The Colorado Sun puts the projection at $50 to $60 million a year."
+    },
+    {
+     "id": "n7.a0",
+     "verdict": "confirmed",
+     "note": "The 2025 survey page's Community Value table gives 'Good steward of public funds' as 33% in 2025, 29% in 2024 and 27% in 2023, with no national average. The value items are worded differently: bus riders were asked whether RTD 'provides value to the community', households about 'Value to the greater Denver region'. With 86% valuing RTD and 33% calling it a good steward, most households that value RTD did not call it a good steward."
+    },
+    {
+     "id": "n7.a1",
+     "verdict": "confirmed",
+     "note": "Colorado Sun, Nov 5, 2024. Natalie Menten, a former RTD board member and Jefferson County Commission candidate, said 'I don't see good return on the dollar for the taxpayers.' The article says she 'was one of the few who spoke out' and that 7A had 'no real organized opposition'. So 'some critics' is right, but there were few and they were not organized."
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "confirmed",
+     "note": "RTD 2024 Customer Excellence Survey deck (March 3, 2025), slide 22, 'Safety and Comfort'. 'I feel safe and secure while on the bus' is 62% and 'I feel safe and secure while on the train' is 62% (rail combined). Feeling safe while waiting is 55% for bus and 55% for rail combined. The survey ran August 21 to September 1, 2024, by customer intercept, with 1,274 completed. Slide 8 has 62% of bus riders and 54% of rail riders reporting household incomes under $50,000, so the comparison-group note is right."
+    },
+    {
+     "id": "n8.e1",
+     "verdict": "confirmed",
+     "note": "Slide 38, 'Top Importance: Bus (2023)', Five Most Important: Frequency 39%, Hours of operation 31%, Personal security on bus 31%, Fare price 23%, Travel time 22%. Personal security on the bus is tied with hours of operation for second."
+    },
+    {
+     "id": "n8.a0",
+     "verdict": "confirmed",
+     "note": "The 2025 survey page's Community Value table gives 'Feel personally secure while using RTD services' as 46% in 2025, 43% in 2024 and 40% in 2023, against a 55% national average. The household item ('feel personally secure while using RTD services') is worded differently from the rider items ('feel safe and secure while on the bus/train'). That weakens a direct comparison but does not change the figures."
+    },
+    {
+     "id": "n8.a1",
+     "verdict": "confirmed",
+     "note": "Slide 39, 'Top Importance: Bus (2024)': the top five are Frequency 42%, Fare price 27%, Hours of operation 25%, Bus/train stops conveniently located 24% and Travel time 22%. 'Additional items ranked by level of importance' starts '6. Timely arrival of buses, 7. Personal security on bus'. On slide 38 (2023) it was tied for second at 31%."
+    },
+    {
+     "id": "n9.e0",
+     "verdict": "confirmed",
+     "note": "Denver Gazette, 'RTD directors advance $20M in service cuts for 2027, vote against fare increase' (Michael Braithwaite, published July 29, 2026). The vote was at the full board's monthly meeting on Tuesday, July 28, 2026, and the quoted 9-6 sentence is there. RTD 'faces a $215 million deficit starting in 2027' that 'will grow to $900 million by 2030 if no action is taken'. The vote advances the cuts and directs finance staff to build the budget around them. Which routes are cut has not been decided."
+    },
+    {
+     "id": "n9.e1",
+     "verdict": "confirmed",
+     "note": "The City of Denver's Colfax BRT project page, in its July 2021 section, has the quote word for word. It also says national transit ridership had fallen to about 20% of pre-pandemic levels, and that 'an average of nearly 13,500 essential frontline workers boarded the 15/15L routes each day'."
+    },
+    {
+     "id": "n10.e0",
+     "verdict": "confirmed",
+     "note": "Denver Gazette, July 21, 2026, 'RTD eyes more debt on top of making cuts, setting stage for 2028 measure'. Two RTD committees discussed debt and cuts on July 14 and 15, 2026. The agency is 'on track for a structural deficit of $215 million next year'. The quoted sentence is the reporter's summary of what directors 'largely agreed' on, not the words of a named official."
+    },
+    {
+     "id": "n10.e1",
+     "verdict": "confirmed",
+     "note": "The 2025 survey page's Net Promoter Score table gives Bus +26 (2025) and +13 (2024), and Community +14 (2025) and -22 (2024). The national averages are -16 for bus and -61 for community. The 2024 bus figure of +13 matches slide 16 of the 2024 deck."
+    },
+    {
+     "id": "n10.a0",
+     "verdict": "corrected",
+     "note": "The Eno Center page cited gives only the 79% vote on 7A and nothing on households without cars. The quote field was empty. I checked the car-free share against ACS 2024 1-year table B08201 through the Census Reporter API: Denver city has 37,150 of 349,785 households with no vehicle (10.6%), and the Denver-Aurora-Centennial metro area has 73,943 of 1,265,606 (5.8%). The metro area stands in for the RTD district here, because the district does not match the census metro area exactly. The 79% is still sourced to enotrans.org.",
+     "finding": "In the 2024 American Community Survey, 10.6% of Denver households had no vehicle, against 5.8% across the Denver metro area, while 79% of RTD district voters approved Ballot Issue 7A in November 2024, so voters with cars carried that measure.",
+     "group_reading": "10.6% of Denver households have no vehicle",
+     "comparison_reading": "5.8% of Denver metro area households have no vehicle",
+     "quote": "\"B08201001\":349785.0,\"B08201002\":37150.0",
+     "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B08201&geo_ids=16000US0820000,31000US19740",
+     "kind": "statistics"
+    },
+    {
+     "id": "n10.a1",
+     "verdict": "confirmed",
+     "note": "The 2025 survey page's Community Value table gives 'Trustworthy' as 44% in 2025, 40% in 2024 and 37% in 2023, against a 55% national average."
+    },
+    {
+     "id": "n11.e0",
+     "verdict": "confirmed",
+     "note": "On the 2025 survey page, under Bus, Customer Characteristics: '63% reported household incomes less than $50,000'. Under Rail, Customer Characteristics: '40% reported household incomes less than $50,000'. Both surveys are from April 2025. The 2024 deck (slide 8) had 62% for bus and 54% for rail, so the rail figure fell sharply in one year."
+    },
+    {
+     "id": "n11.e1",
+     "verdict": "confirmed",
+     "note": "Slide 39, 'Top Importance: Bus (2024)': Frequency 42%, then Fare price 27%, which is second."
+    },
+    {
+     "id": "n11.e2",
+     "verdict": "confirmed",
+     "note": "In the same Denver Gazette article (July 29, 2026, on the July 28 board meeting): 'The motion to model fare increases for next year failed 6-9.' The deficit is projected to reach $900 million by 2030 if no action is taken."
+    },
+    {
+     "id": "n11.a0",
+     "verdict": "confirmed",
+     "note": "The RTD fares page says 'Youth 19 and under ride at no cost on all RTD services' and that discount fares apply to customers enrolled in LiVE. The discount 3-hour pass is $1.35 against $2.75 standard, about half price, and the monthly pass is $27 against $88, a deeper cut. The 76.4% of bus riders calling fares reasonable in 2025, against a 60% national average, is on RTD's 2025 survey page, not the fares page."
+    }
+   ],
+   "ties": [
+    {
+     "need": 6,
+     "tie": "shown",
+     "objection": "The e-bike survey never measured Denver residents without cars: the 32 against 22 miles a week compares income-qualified with standard voucher redeemers, and 71% of respondents said they drove their gas vehicles less, so most respondents owned cars.",
+     "objection_url": "https://bicycleretailer.com/sites/default/files/downloads/article/brain_denverebikewhitepaper.pdf"
+    },
+    {
+     "need": 7,
+     "tie": "shown",
+     "objection": "RTD asked bus riders whether RTD provides value to the community but asked households about its value to the greater Denver region, and neither survey separates Denver residents without cars from riders or households who own cars.",
+     "objection_url": "https://www.rtd-denver.com/2025survey"
+    },
+    {
+     "need": 8,
+     "tie": "shown",
+     "objection": "Bus and rail riders feeling equally safe does not show that Denver residents without cars share the need with most people, since only 43% of households across the RTD district felt personally secure using RTD in 2024 against 62% of riders, and bus riders ranked personal security on the bus only seventh in importance that year.",
+     "objection_url": "https://www.rtd-denver.com/2025survey"
+    },
+    {
+     "need": 9,
+     "tie": "weak",
+     "objection": "The Colfax figures cover one corridor during the 2020 and 2021 pandemic years and come from the city's own promotional page for its Colfax rapid transit project, so they do not show that Denver residents without cars depend on all-day bus routes more than other riders do in 2026.",
+     "objection_url": "https://denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Transportation-and-Infrastructure/Programs-Services/Projects/Colfax-BRT"
+    },
+    {
+     "need": 10,
+     "tie": "shown",
+     "objection": "A Net Promoter Score measures willingness to recommend riding RTD, not support for a tax, and the gap between bus riders and households across the RTD district shrank from 35 points in 2024 to 12 points in 2025, so the scores say little about whether Denver residents without cars need voters' approval more than other residents do.",
+     "objection_url": "https://www.rtd-denver.com/2025survey"
+    },
+    {
+     "need": 11,
+     "tie": "shown",
+     "objection": "A household income under $50,000 is not the same as living without a car, and RTD's 2024 survey found only 62% of bus riders against 54% of rail riders under that income before the 2025 survey's 63% against 40%, so the gap may reflect sampling swings rather than what Denver residents without cars can afford.",
+     "objection_url": "https://cdn.rtd-denver.com/image/upload/v1741024146/RTD_Bus_and_Rail_Customer_Survey_Results_iftiep.pdf"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "confirmed",
+     "note": "The homepage says: 'The Denver Streets Partnership advocates to reduce our city's unsustainable dependence on cars.' The homepage does not mention the signature drive, but the group's sidewalks page does, in its July 11, 2022 release: 'The Denver Streets Partnership submitted petition signatures to the Denver Elections Division today.'"
+    },
+    {
+     "id": "s1",
+     "verdict": "corrected",
+     "note": "Denver7 quotes only one rider, Darrin Alvarez. He uses the W Line to get to medical appointments and pick up prescriptions. The article does not say he rides to work. The other two people quoted are an advocate and an RTD board member, not riders. He said 'totally out', not 'cut off'. The article's date is blank, so I did not add a month.",
+     "finding": "When RTD's board approved its 2026 budget, one rider, Darrin Alvarez, who relies on the W Line to reach medical appointments and pick up prescriptions, told Denver7 that RTD was his lifeline and that without it and the rail he would be totally out.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "\"It's my lifeline,\" Alvarez told Denver7. \"If it wasn't for RTD and the rail, I would be totally out.\"",
+     "url": "https://www.denver7.com/traffic/traffic-news/we-want-folks-to-come-back-and-ride-rtd-amid-continued-loss-in-ridership-rtd-grapples-with-budget-deficit"
+    },
+    {
+     "id": "s2",
+     "verdict": "confirmed",
+     "note": "Page 14 of the 2022 Vision Zero Action Plan says: 'In Denver, 83% all traffic deaths and serious injuries occur on roadways posted at or above 30 mph (DOTI, 2021).' Page 4 says: 'of the 554 reported traffic-related deaths over the past 9 years (2013-2022), 548 involved someone driving a motorized vehicle (99%).'"
+    },
+    {
+     "id": "s3",
+     "verdict": "confirmed",
+     "note": "The Colorado Politics article is dated August 5, 2025. It reports the council's 9 to 3 vote on the Monday before. The phrase 'even for those who do not own a car' is in a passage credited to city planners' staff report. That passage says structured parking, at up to $50,000 a space, raises rent and housing prices."
+    },
+    {
+     "id": "s4",
+     "verdict": "confirmed",
+     "note": "The page says: 'Many people with disabilities, older adults, and parents with children struggle to get around' where sidewalks are missing, too narrow, or in poor condition. It also says: 'The \"Denver Deserves Sidewalks\" citizen-initiated ordinance 307 passed in November 2022 with 56% of the vote.'"
+    },
+    {
+     "id": "a0",
+     "verdict": "corrected",
+     "note": "The article quotes one rider on this point, not several. That rider uses Access-a-Ride to get to work. The 9-6 vote was to have staff build the 2027 budget on a $20 million service-cut target. The image filename dates the article to July 29, 2026, after a Tuesday meeting. The article says riders also urged the board to keep fares where they are.",
+     "finding": "At the July 2026 meeting where RTD's board voted 9-6 to plan service cuts, one rider who uses RTD's Access-a-Ride to get to work said that without public transportation the rider would have to rely on family and friends for rides to work.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "\"Without public transportation, I would have to rely on my family and friends to give me rides to work,\" one person said.",
+     "url": "https://www.denver7.com/lifestyle/travel/rtd-will-not-increase-fares-to-close-250-million-deficit-but-will-move-forward-with-service-reductions"
+    },
+    {
+     "id": "a1",
+     "verdict": "confirmed",
+     "note": "Figure 6 on page 16 of the plan, 'Denver Share of Trips Made Compared to Traffic Deaths (taken from DME State of the System)', shows 'Person Walking' at 7% of trips and 31% of traffic deaths."
+    },
+    {
+     "id": "a2",
+     "verdict": "confirmed",
+     "note": "The transit page says: 'The average vehicle costs more than $9,000 per year to own and operate.' It sets that against RTD's priciest annual pass at $2,400."
+    },
+    {
+     "id": "a3",
+     "verdict": "confirmed",
+     "note": "The Denver7 article says: 'people with disabilities who have to use other wheelchairs or devices to help them walk have long had issues with Denver's mishmash of sidewalk infrastructure.' The article says 'mishmash of sidewalk infrastructure', so 'owner-maintained' is the researcher's framing, though it matches the measure's subject. The article shows no date, but its results link points to November 8, 2022."
+    },
+    {
+     "id": "a4",
+     "verdict": "confirmed",
+     "note": "Pages 4 and 5 of the 2022 Vision Zero Action Plan say: 'Mobility Justice is a recognition that privileged groups have benefited from our primarily car-based transportation system at the expense of marginalized communities.' The page also calls mobility justice 'a key component of Vision Zero'."
+    },
+    {
+     "id": "c0",
+     "verdict": "confirmed",
+     "note": "The bus table shows 72.6% in 2025 for 'I feel safe and secure while on the bus'. The Community Value Survey shows 46% in 2025 for 'I feel personally secure while using RTD services'. That survey is of 'Metro area households' (770 surveys, April 2025). The two figures answer different questions: on the bus, and using RTD services in general."
+    },
+    {
+     "id": "c1",
+     "verdict": "confirmed",
+     "note": "The score cards read '2024Bus NPS Score: +13' and '2024Community NPS Score: -22'. The newer 2025 figures are Bus +26 and Community +14, so the gap between the groups narrowed and the community score turned positive in 2025."
+    },
+    {
+     "id": "c2",
+     "verdict": "confirmed",
+     "note": "ACS 2024 1-year, table B08141, Denver: 6,161 of 26,069 workers with no vehicle drove alone (23.6%). Workers with a vehicle: 424,145 minus 26,069 is 398,076. Of those, 247,867 minus 6,161 is 241,706 who drove alone (60.7%)."
+    },
+    {
+     "id": "c3",
+     "verdict": "corrected",
+     "note": "The figures are right: 65.8% in 2025 against a 35% National Average. The page does not say the 35% comes from bus riders. Its only description of the benchmark is that 'ETC Institute's national comparative transit data is collected from household surveys that are conducted in hundreds of cities nationwide.' RTD's own bus figure comes from intercept surveys of riders, so the two figures were collected in different ways.",
+     "finding": "In RTD's April 2025 survey, 65.8% of RTD bus riders said they felt safe and secure waiting for the bus, against a 35% national average in ETC Institute's comparative transit data, which RTD says is collected from household surveys in hundreds of cities.",
+     "group_reading": "65.8% of RTD bus riders",
+     "comparison_reading": "35% (ETC Institute national average, from household surveys)",
+     "quote": "I feel safe and secure while waiting for the bus | 65.8% | 54.5% | 56.6% | 35% | +11.3%",
+     "url": "https://www.rtd-denver.com/2025survey"
+    },
+    {
+     "id": "r0",
+     "verdict": "confirmed",
+     "note": "The sidewalks page says: 'The \"Denver Deserves Sidewalks\" citizen-initiated ordinance 307 passed in November 2022 with 56% of the vote.'"
+    },
+    {
+     "id": "r1",
+     "verdict": "confirmed",
+     "note": "The Eno Center page says: 'The measure passed with 79 percent of voters supporting the measure.' It says RTD keeps 'around $60 million each year that would otherwise be returned to taxpayers' under TABOR."
+    },
+    {
+     "id": "r2",
+     "verdict": "confirmed",
+     "note": "ACS 2024 1-year, table B08141, Denver, workers with no vehicle (26,069): 5,542 public transportation (21.3%), 4,914 walked (18.9%), 6,161 drove alone (23.6%), 4,791 worked from home (18.4%)."
+    },
+    {
+     "id": "r3",
+     "verdict": "confirmed",
+     "note": "Under the heading 'July 2021: Colfax Avenue is Among the Nation's Best Performing Transit Corridors', the city page says: 'Colfax corridor bus ridership remained at over 60% of prior ridership levels, or nearly three times the national average.' It also says 'an average of nearly 13,500 essential frontline workers boarded the 15/15L routes each day'."
+    },
+    {
+     "id": "r4",
+     "verdict": "corrected",
+     "note": "The subheadline quote is accurate. However, the article says the 9-6 vote was 'to have staff build the proposed 2027 budget' on a $20 million service-cut target. It reports rejecting a fare increase in a separate sentence and gives no count for that decision. Only one rider spoke about work, saying the rider would rely on family and friends for rides, not lose the way to work. The article says riders urged leaders to keep fares where they are.",
+     "finding": "At a July 2026 meeting, RTD's board voted 9-6 to have staff build the 2027 budget on about $20 million in service cuts and separately struck down a fare increase, while riders urged it to keep fares where they were and one rider said that without public transportation the rider would have to rely on family and friends for rides to work.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "In a 9-6 vote Tuesday night, board members decided to cut services",
+     "url": "https://www.denver7.com/lifestyle/travel/rtd-will-not-increase-fares-to-close-250-million-deficit-but-will-move-forward-with-service-reductions"
+    },
+    {
+     "id": "r5",
+     "verdict": "confirmed",
+     "note": "Page 11 of the white paper 'Denver's 2022 Ebike Incentive Program Results and Recommendations' says: 'After nine months, the City had spent $4.7 million to provide vouchers to 4,734 Denver residents. 49% of those vouchers and 67% of the funding went to income qualified residents.' The same page says 71% of survey respondents used their gas vehicles less often after buying an ebike."
+    },
+    {
+     "id": "sp0",
+     "verdict": "confirmed",
+     "note": "ACS 2024 1-year, table B25045, Denver. Households with no vehicle: 4,913 owners plus 32,237 renters is 37,150. Householder aged 15 to 34: 863 plus 12,169 is 13,032 (35.1%). Aged 65 or older: 2,127 plus 7,318 is 9,445 (25.4%)."
+    },
+    {
+     "id": "sp1",
+     "verdict": "confirmed",
+     "note": "ACS 2024 1-year, table B25045, Denver: 4,913 owner households with no vehicle (13.2% of 37,150) and 32,237 renter households with no vehicle (86.8%)."
+    },
+    {
+     "id": "sp2",
+     "verdict": "confirmed",
+     "note": "The customer characteristics on the RTD 2025 survey page read: Bus, '63% reported household incomes less than $50,000'; Rail, '40% reported household incomes less than $50,000'. Both surveys were rider intercepts in April 2025."
+    },
+    {
+     "id": "sp3",
+     "verdict": "confirmed",
+     "note": "ACS 2024 1-year, table B08141, Denver: 6,161 of 26,069 workers with no vehicle drove alone (23.6%) and 1,822 carpooled (6.99%)."
+    }
+   ],
+   "ties": []
+  }
+ }
+}

@@ -446,8 +446,11 @@ def provenance_line(d, up='../'):
 
 
 def strip_period(t):
+    """A sentence without its closing full stop, which stays only where it ends an abbreviation written with stops
+    (U.S., D.C., Ph.D.). An acronym written without them (IVF, NATO) or a web address (LIGA.net) ends a sentence like
+    any other word."""
     t = (t or '').strip()
-    if t.endswith('.') and not (len(t) > 1 and t[-2].isupper()): return t[:-1]
+    if t.endswith('.') and not re.search(r'(?:^|[\s(])(?:[A-Za-z][a-z]?\.){2,}$', t): return t[:-1]
     return t
 
 # ------------------------------------------------------------------------------------------------ html helpers
@@ -3748,7 +3751,7 @@ EXPLAIN = [
      'Positions are what people say they want; interests are why. A compromise is built out of interests, so knowing who has a stake, what they actually need, and which of those needs hold up is where a way through starts.',
      None),
     ('groups', 'Groups',
-     'Each group of people with a stake, such as a faith, a party, an age group or the people of a city, with what it needs now, what it would need if things changed, and what it shares with most people.',
+     'Each group of people with a stake, such as a faith, a party, an age group or the people of a city, with what it needs now, what it would need if things changed, and what it shares with others.',
      'A group is named the way a neutral survey names it. Each need is written as "<who> need <what>" and is an interest with its own page, where its Validity is argued. Beside it sits a claim that the need moves this group more than it moves the group it is compared with, with the findings that show it filed beneath it, each typed by the kind of source it rests on; that claim\'s truth score is the need\'s Drives. A need nobody has argued reads 0.50 for Validity, and a tie nothing stands behind reads 0.50 for Drives. Interest score is Validity x Drives, and each group\'s needs are ranked by it; a reader can re-rank them by Drives or by Validity. Among needs that tie, the one lower on Maslow\'s ladder comes first. The list ranks groups by how many of their needs have a finding behind the tie. Stories, arguments, conclusions, the group\'s record and its divisions are shown with their sources and move no score.',
      'Positions are what people say they want; interests are why. Knowing which needs really move which people, and which hold up, is where a way through a conflict starts. Treating a motive as a claim that needs evidence keeps the page from turning into a list of stereotypes.',
      None),
@@ -5380,6 +5383,8 @@ def render_interests(c, title):
 # people, argued on its own page with the findings that show it filed beneath it. Interest score is Validity x Drives,
 # as on a belief page.
 RUNGS = ['physiological', 'safety', 'belonging', 'esteem', 'self-actualization', 'below-floor']
+RUNG_TIP = ('The need&rsquo;s rung on Maslow&rsquo;s ladder, from physical survival up through safety, belonging and esteem '
+            'to self-actualization; where two needs tie, the lower rung comes first')
 RUNG_NAME = {'physiological': 'Physical survival', 'safety': 'Safety', 'belonging': 'Belonging', 'esteem': 'Esteem',
              'self-actualization': 'Self-actualization', 'below-floor': 'Asks others to lose'}
 GROUP_PARTS = [('who', 'Who They Are'), ('needs', 'What This Group Needs'), ('likely', 'Likely Needs, If Things Change'),
@@ -5387,10 +5392,17 @@ GROUP_PARTS = [('who', 'Who They Are'), ('needs', 'What This Group Needs'), ('li
                ('premises', 'Arguments That Carry Weight With Them'), ('conclusions', 'Conclusions Others Do Not Share'),
                ('record', 'What They Did'), ('splits', 'Divisions Inside the Group'), ('gaps', 'Looked For and Not Found')]
 GROUP_PART = dict(GROUP_PARTS)
-DRIVES_GROUP_TIP = ('How sure the site is that this need moves this group more than it moves other people: the truth '
-                    'score of the claim that says so, argued on its own page with the findings beneath it')
-DRIVES_SHARED_TIP = ('How sure the site is that this group holds this need about as much as most people do: the truth '
-                     'score of the claim that says so, argued on its own page')
+def need_mark(n):
+    """What a need's name carries where it is listed away from its own section: that it follows a scenario or is common
+    ground, and that the tie offered for it does not show it, so it is never read as an established need."""
+    m = ['if things change' if n['side'] == 'likely' else 'common ground' if n['shared'] else '',
+         'its tie does not show it' if n.get('unfit') else '']
+    m = [x for x in m if x]
+    return f' ({"; ".join(m)})' if m else ''
+DRIVES_GROUP_TIP = ('How sure the site is that this need moves this group more than it moves the people it is compared '
+                    'with: the truth score of the claim that says so, argued on its own page with the findings beneath it')
+DRIVES_SHARED_TIP = ('How sure the site is that this group holds this need about as much as the people it is compared with '
+                     'do: the truth score of the claim that says so, argued on its own page')
 VALIDITY_TIP = 'Whether the need should be honored, argued on its own page. Who holds it, and how many, never counts'
 GROUP_TOTAL_TIP = 'Validity x Drives: how much this need weighs for this group. The needs are ranked by it'
 # progressive enhancement: buttons that re-rank a table of needs by any of its three numbers. With scripts off the
@@ -5466,34 +5478,70 @@ def source_line(e, x):
     return src + provenance_line(x, '../')
 
 
+# a common noun that opens a comparison reading or group was capitalised as if it began a sentence; inside the line
+# it does not ("against 35% (adults who are not parents)", "against no change"), and a proper name keeps its capital
+COMMON_OPENER = re.compile(r'(\(|\bagainst )(All|Adults|People|Women|Men|Parents|Fathers|Mothers|Households|Workers|Voters|'
+                           r'Residents|Children|Those|Other|Others|Experienced|Registered|Younger|Older|No)\b')
+
+
+def in_line(t): return COMMON_OPENER.sub(lambda m: m.group(1) + m.group(2).lower(), (t or '').strip())
+
+
+def shown_product(*vs):
+    """A product worked from its factors as they are shown, to two places with a half rounded up, so two rows that
+    show the same factors show the same result."""
+    from decimal import Decimal, ROUND_HALF_UP
+    p = Decimal(1)
+    for v in vs: p *= Decimal(f2(v))
+    return str(p.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))
+
+
+def asked(x, col):
+    """What a typed figure answers, so a bare share says what it is a share of. A question or statement the source put
+    to people is shown in quotation marks; a name for what was measured ("Respondent age", "Favor or oppose a border
+    wall") is not the source's words, so it is shown as a measure, without them."""
+    q = (x.get(col) or '').strip()
+    if not q: return ''
+    if re.search(r'[?.]["”’]?$', q): return f', on “{esc(strip_period(q))}”'
+    return f'; measure: {esc(q)}'
+
+
+def figures(t): return [f.rstrip('.,') for f in re.findall(r'\d[\d,.]*', t or '')]
+
+
 def need_cell(H, c, n):
     """One need on a group page: the need, what it is at stake in, what reads it, then its three numbers."""
     x, e = n['x'], n['row']
     o = [H.a(n['pid'])]
     lines = []
-    if n['conflict']: lines.append(f'At stake in: <a href="../conflicts.html#{conflict_anchor(n["conflict"])}">{esc(n["conflict"])}</a>')
+    if n['conflict']: lines.append(f'At stake in: <a href="../{conflict_href(c, n["conflict"])}">{esc(n["conflict"])}</a>')
     if n['side'] == 'likely' and (e.get('text') or '').strip(): lines.append(f'Scenario: {esc(e["text"])}')
     isp = c.specs[n['pid']]
     if (isp.get('value') or '').strip(): lines.append(f'Value it serves: {esc(isp["value"])}')
-    if n['rung'] in RUNG_NAME: lines.append(f'Kind of need: {esc(RUNG_NAME[n["rung"]])}')
+    if n['rung'] in RUNG_NAME: lines.append(f'<abbr title="{RUNG_TIP}">Kind of need</abbr>: {esc(RUNG_NAME[n["rung"]])}')
     # typed by a person, so shown only with its source (Rule 6)
     if (x.get('prevalence') or '').strip() and (x.get('prevalence_source') or '').strip():
-        lines.append(f'Share of the group (typed): {esc(x["prevalence"])} ({esc(x["prevalence_source"])})')
+        lines.append(f'Share of the group (typed): {esc(in_line(x["prevalence"]))}{asked(x, "prevalence_question")} ({esc(x["prevalence_source"])})')
     if (x.get('reading') or '').strip() and (x.get('reading_source') or '').strip():
-        lines.append(f'Measured (typed): {esc(x["reading"])} ({esc(x["reading_source"])})')
-    if n['side'] == 'likely' and (x.get('why') or '').strip(): lines.append(f'Why it would follow (typed): {esc(x["why"])}')
-    if n['side'] == 'likely' and (x.get('confirm') or '').strip(): lines.append(f'What would show it: {esc(x["confirm"])}')
+        lines.append(f'Measured (typed): {esc(in_line(x["reading"]))}{asked(x, "reading_question")} ({esc(x["reading_source"])})')
+    elif n['tie'] and not n['unfit']:
+        # a need with no figure typed says so, so a missing line is not read as a fault of the page
+        ev = (c.specs.get(n['tie']) or {}).get('evid') or {}
+        lines.append('Measured (typed): none' + ('; the findings are filed under the tie' if (ev.get('for') or ev.get('against')) else ''))
+    # the tie states the measured line as a claim, so it comes straight after it
     if n['tie'] and n['unfit']:
         lines.append(f'Tie offered: {H.a(n["tie"], strip_period(c.text(n["tie"])))}')
         if (x.get('unfit_why') or '').strip(): lines.append(f'Why it does not show this need (typed): {esc(x["unfit_why"])}')
     elif n['tie']: lines.append(f'Tied to this group by: {H.a(n["tie"], strip_period(c.text(n["tie"])))}')
+    if n['side'] == 'likely' and (x.get('why') or '').strip(): lines.append(f'Why it would follow (typed): {esc(x["why"])}')
+    if n['side'] == 'likely' and (x.get('confirm') or '').strip(): lines.append(f'What would show it: {esc(x["confirm"])}')
     beliefs = sorted(stake_beliefs(c, n['pid']), key=lambda b: c.text(b).lower())
     if beliefs: lines.append('Listed on: ' + '; '.join(H.a(b, strip_period(c.text(b))) for b in beliefs))
     o += [f'<div class="src">{l}</div>' for l in lines]
     tie_num = NOT_SHOWN if n['drives'] is None else H.num(n['drives'], n['tie'], const_label='No page argues the tie yet, so it reads 0.5')
     o.append(figure_line(fact('Validity', H.num(n['validity'], n['pid']), tip=VALIDITY_TIP)
                          + fact('Drives', tie_num, tip=DRIVES_SHARED_TIP if n['shared'] else DRIVES_GROUP_TIP),
-                         fact('Interest score', NOT_SHOWN if n['score'] is None else f'<b class="sc">{f2(n["score"])}</b>', tip=GROUP_TOTAL_TIP)))
+                         fact('Interest score', NOT_SHOWN if n['score'] is None else f'<b class="sc">{shown_product(n["validity"], n["drives"])}</b>', tip=GROUP_TOTAL_TIP)))
     return ''.join(o)
 
 
@@ -5512,6 +5560,14 @@ def need_table(H, c, needs):
 def conflict_anchor(name): return 'c-' + (IT.slug(name, 6) or 'conflict')
 
 
+def against_line(x, col, label):
+    """Who rejects a story or weighs an argument less. The label asks the question and does not answer it, because
+    the line under it may name a group that mostly rejects the story, one that is split on it, part of the group
+    itself, or say that nobody else was measured."""
+    t = (x.get(col) or '').strip()
+    return f'<div class="src">{label}: {esc(t)}</div>' if t else ''
+
+
 def said_table(H, rows, head, extra=None):
     """A table of things a group says or did, each typed with its source: a story, a premise, a division."""
     o = [f'<table class="plain whole"><thead><tr><th>{esc(head)}</th></tr></thead><tbody>']
@@ -5526,7 +5582,7 @@ def said_table(H, rows, head, extra=None):
 
 def render_group(c, gkey, title):
     """One group of people with a stake: who they are, what they need (now, under named scenarios, and in common with
-    most people), where each need is at stake, the stories, arguments and conclusions that set them apart, what they
+    the people it is compared with), where each need is at stake, the stories, arguments and conclusions that set them apart, what they
     did, how they divide, and what could not be found. Everything typed carries its source; every number is a page's."""
     g = c.groups[gkey]; name = g.get('name') or gkey
     H = Html(c, '../p/', up='../')
@@ -5563,10 +5619,10 @@ def render_group(c, gkey, title):
     if facts: o.append('<dl class="who">' + ''.join(f'<dt>{lab}</dt><dd>{v}</dd>' for lab, v in facts) + '</dl>')
     o.append('</section>')
 
-    cap = 'Drives is how sure the site is that a need moves this group more than other people; Validity, whether the need should be honored.'
+    cap = 'Drives is how sure the site is that a need moves this group more than the people it is compared with; Validity, whether the need should be honored.'
     for part, ns, blurb in (('needs', now, cap),
                             ('likely', likely, 'What this group would need under a named scenario, read from what it needs now.'),
-                            ('common', common, 'Needs this group holds at about the rate most people do: ground a compromise can be built on.')):
+                            ('common', common, 'Needs that move this group about as much as the group each need is compared with: ground for a compromise. Here Drives is how sure the site is of that.')):
         if not ns: continue
         o.append(H.section(GROUP_PART[part], blurb, GUIDE.link('group-' + part), anchor=part))
         o.append(need_table(H, c, ns) + '</section>')
@@ -5578,27 +5634,32 @@ def render_group(c, gkey, title):
             if n['conflict']: at.setdefault(n['conflict'], []).append(n)
         o.append('<table class="plain whole"><thead><tr><th>Conflict</th><th>Needs of this group</th></tr></thead><tbody>')
         for k in sorted(at, key=lambda k: (-len(at[k]), k.lower())):
-            o.append(f'<tr><td class="t"><a href="../conflicts.html#{conflict_anchor(k)}">{esc(k)}</a></td><td class="u">'
-                     + '; '.join(H.a(n['pid'], strip_period(c.text(n['pid']))) for n in sorted(at[k], key=need_order)) + '</td></tr>')
+            o.append(f'<tr><td class="t"><a href="../{conflict_href(c, k)}">{esc(k)}</a></td><td class="u">'
+                     + '; '.join(H.a(n['pid'], strip_period(c.text(n['pid']))) + need_mark(n)
+                                 for n in sorted(at[k], key=need_order)) + '</td></tr>')
         o.append('</tbody></table></section>')
 
     if has['stories']:
         o.append(H.section(GROUP_PART['stories'], 'Accounts of what went wrong, or how the world works, that this group widely tells.', GUIDE.link('group-stories'), anchor='stories'))
-        o.append(said_table(H, by['group_story'], 'Story', lambda e, x: f'<div class="src">Mostly rejected by: {esc(x["rejected_by"])}</div>' if (x.get('rejected_by') or '').strip() else '') + '</section>')
+        o.append(said_table(H, by['group_story'], 'Story', lambda e, x: against_line(x, 'rejected_by', 'Who rejects it')) + '</section>')
     if has['premises']:
-        o.append(H.section(GROUP_PART['premises'], 'Kinds of argument this group weighs more heavily than others do.', GUIDE.link('group-premises'), anchor='premises'))
-        o.append(said_table(H, by['group_premise'], 'Argument', lambda e, x: f'<div class="src">Weighed less by: {esc(x["weighed_less_by"])}</div>' if (x.get('weighed_less_by') or '').strip() else '') + '</section>')
+        o.append(H.section(GROUP_PART['premises'], 'Kinds of argument that carry weight with this group, each with who weighs it less where a source shows that.', GUIDE.link('group-premises'), anchor='premises'))
+        o.append(said_table(H, by['group_premise'], 'Argument', lambda e, x: against_line(x, 'weighed_less_by', 'Who weighs it less')) + '</section>')
     if has['conclusions']:
         o.append(H.section(GROUP_PART['conclusions'], 'Conclusions most of this group accepts or rejects where most of the comparison group does the opposite.', GUIDE.link('group-conclusions'), anchor='conclusions'))
         def reading(e, x):
-            return f'<div class="src">Measured: {esc(x["reading"])}</div>' if (x.get('reading') or '').strip() else ''
+            # the finding above a conclusion already sets the group against its comparison; a reading that shares a
+            # figure with it is the same measure said twice, and only a reading the finding gives none of adds one
+            r = (x.get('reading') or '').strip()
+            if not r or set(figures(r)) & set(figures(x.get('finding'))): return ''
+            return f'<div class="src">Measured (typed): {esc(in_line(r))}{asked(x, "reading_question")}</div>'
         acc = [e for e in by['group_conclusion'] if (e.get('side') or 'accepts') == 'accepts']
         rej = [e for e in by['group_conclusion'] if e.get('side') == 'rejects']
         o.append(two_sided(H, c, 'Most of the group accepts', 'Most of the group rejects',
                            said_table(H, acc, 'Conclusion', reading) if acc else '<p class="empty">None found.</p>',
                            said_table(H, rej, 'Conclusion', reading) if rej else '<p class="empty">None found.</p>') + '</section>')
     if has['record']:
-        o.append(H.section(GROUP_PART['record'], 'What the group did, beside the needs it fits and the needs it cuts against.', GUIDE.link('group-record'), anchor='record'))
+        o.append(H.section(GROUP_PART['record'], 'What the group did, beside the needs it fits, and any it cuts against.', GUIDE.link('group-record'), anchor='record'))
         names = {n['row'].get('claim'): n['pid'] for n in needs}
         def fits(e, x):
             out = ''
@@ -5617,7 +5678,7 @@ def render_group(c, gkey, title):
     o.append('<section id="contribute"><h2><span>Contribute</span></h2>'
              '<p class="take">Each need is a page of its own: argue there whether it should be honored, and on the page of the claim '
              'that ties it to this group whether it really moves them. Every one of those pages takes reasons and findings. '
-             f'A need, story or record this page is missing goes in a <a href="{NEW_ISSUE}?template=contribute.yml" rel="nofollow noopener" target="_blank">GitHub issue</a>.</p></section>')
+             f'Anything this page is missing (a need, story, argument, conclusion, action or division) goes in a <a href="{NEW_ISSUE}?template=contribute.yml" rel="nofollow noopener" target="_blank">GitHub issue</a>.</p></section>')
     o.append(stamp(c, '../') + RANK_JS + FOOT)
     return ''.join(o)
 
@@ -5671,15 +5732,28 @@ def conflict_items(c):
     return [(k, g, n) for k in order for g, n in sorted(by[k], key=lambda gn: (need_order(gn[1]), group_name(c, gn[0]).lower()))]
 
 
+def conflict_pages(c):
+    """Conflicts cut into the files it is written to (chain), and the file each conflict opens on, which is where its
+    heading and its anchor are. Returns (items, files, where)."""
+    if getattr(c, '_conflict_pages', (None,))[0] != LIST_PER:
+        items = conflict_items(c)
+        pages = one_list('conflicts', 'Needs', 'conflict by conflict, the most groups first', items)
+        where = {}
+        for pg in pages:
+            for k, _, _ in pg['rows']: where.setdefault(k, pg['file'])
+        c._conflict_pages = (LIST_PER, items, pages, where)
+    return c._conflict_pages[1:]
+
+def conflict_href(c, k):
+    """The link to a conflict: the file of the conflicts list its heading is on, and its anchor."""
+    return conflict_pages(c)[2].get(k, 'conflicts.html') + '#' + conflict_anchor(k)
+
+
 def render_conflicts(c, title):
     """Conflicts, as {file: page}: each conflict a group has a need at stake in, with every group's needs there, so
     the needs on each side can be read beside each other. A conflict cut at the end of a file carries on at the top of
     the next, marked as continued."""
-    items = conflict_items(c)
-    pages = one_list('conflicts', 'Needs', 'conflict by conflict, the most groups first', items)
-    where = {}
-    for pg in pages:
-        for k, _, _ in pg['rows']: where.setdefault(k, pg['file'])
+    items, pages, where = conflict_pages(c)
     H = Html(c, 'p/', up='')
     about = about_list('conflicts', [
         ('Drives', 'How sure the site is that the need moves that group more than other people: the truth score of the claim that says so.'),
@@ -5699,8 +5773,8 @@ def render_conflicts(c, title):
             o.append('<table class="plain whole"><thead><tr><th>Group</th><th>Need</th></tr></thead><tbody>')
             for g, n in gns:
                 d = NOT_SHOWN if n['drives'] is None else H.num(n['drives'], n['tie'], const_label='No page argues the tie yet, so it reads 0.5')
-                total = NOT_SHOWN if n['score'] is None else f'<b class="sc">{f2(n["score"])}</b>'
-                o.append(f'<tr><td class="u"><a href="g/{group_href(g)}">{esc(group_name(c, g))}</a></td><td class="t">{H.a(n["pid"])}'
+                total = NOT_SHOWN if n['score'] is None else f'<b class="sc">{shown_product(n["validity"], n["drives"])}</b>'
+                o.append(f'<tr><td class="u"><a href="g/{group_href(g)}">{esc(group_name(c, g))}</a></td><td class="t">{H.a(n["pid"])}{need_mark(n)}'
                          + figure_line(fact('Validity', H.num(n['validity'], n['pid']), tip=VALIDITY_TIP) + fact('Drives', d, tip=DRIVES_GROUP_TIP),
                                        fact('Interest score', total, tip=GROUP_TOTAL_TIP)) + '</td></tr>')
             o.append('</tbody></table></section>')

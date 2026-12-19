@@ -1,0 +1,457 @@
+{
+ "key": "rural-residents",
+ "edits": [
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[10].evidence[0].group_reading",
+   "action": "reword",
+   "from": "$143.6 billion forecast for 2026",
+   "to": "net farm income of all U.S. farms forecast at $143.6 billion for 2026",
+   "why": "The line named no measure and did not say the figure covers all U.S. farms, not only rural residents. The finding gives U.S. net farm income of $143.6 billion forecast for 2026.",
+   "check": "The from text matches. The finding gives U.S. net farm income of $143.6 billion forecast for 2026, and 'net farm income of all U.S. farms' names the measure and shows it is a national figure. With edits 1 and 2, the measure_by_tie step still picks this finding for the Measured line.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[10].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "$19.2 billion (11.8%) higher in 2025",
+   "to": "the 2025 figure, from which the forecast is down $19.2 billion (11.8%)",
+   "why": "Written as '$19.2 billion ... higher in 2025' after 'against', the line read as if 2025 income was $19.2 billion. It now says $19.2 billion is the size of the drop from 2025. The numbers are unchanged.",
+   "check": "Right aim, wrong figure. ERS gives the drop as 11.8 percent of the 2025 level ('a decrease of $19.2 billion (11.8 percent) relative to 2025'). 'Higher by $19.2 billion (11.8%)' says 2025 was 11.8% above 2026, but that gap is about 13.4%. The corrected words keep both numbers and attach the 11.8% to the fall from 2025. Because the comparison group is now empty, read_as keeps the brackets as written.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[10].evidence[0].comparison_group",
+   "action": "drop",
+   "from": "U.S. farms in 2025",
+   "to": "",
+   "why": "The figure compares one year with another for all U.S. farms, not one group with another, so a comparison-group label in brackets misled. With the label empty, the line shows the two readings with no bracket.",
+   "check": "The from text matches, and a drop sets the field to empty. With no comparison group, read_as prints 'gr against cr' with no bracket. measured_by_tie still picks evidence[0], because it is first and no other candidate scores higher. The finding compares years, not groups, so the label was misleading.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[0].evidence[0].group_reading",
+   "action": "reword",
+   "from": "about two-thirds call it a problem",
+   "to": "about two-thirds call it a major or minor problem",
+   "why": "Says which answer the rural figure counts, in the words of the source's quote.",
+   "check": "The source quote says 'either a major or minor problem', so the new words say exactly which answer the rural figure counts. Nothing is broadened.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[0].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "64% call it not a problem",
+   "to": "64% who give the opposite answer, that it is not a problem",
+   "why": "The two figures count opposite answers, and at a glance 'two-thirds against 64%' looked like no gap. The line now says plainly that the suburban figure is the opposite answer. The research has no suburban share for the same answer (see unfixed).",
+   "check": "The second reader's note confirms that the 64% is the share of suburban adults who said access is NOT a problem. The new words make it plain that this is the opposite answer, so 'two-thirds against 64%' no longer reads as no gap. The research gives no suburban figure for the same answer, so this is the most that can be said without arithmetic.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[9].tie_claim",
+   "action": "reword",
+   "from": "About the same share of rural residents as urban residents are covered by Medicaid.",
+   "to": "A slightly larger share of rural residents than of urban residents were covered by Medicaid in 2023, counting people with both Medicaid and Medicare.",
+   "why": "The tie said 'about the same', which contradicts the reasoning line and the KFF finding (24% against 21%, 'a somewhat higher share') and does not belong in a section of needs that set the group apart. Without 'about the same', apply.py stops treating the need as common ground even though shared_with_most is still true, so that flag needs no separate edit. The 2023 date and the Medicaid-and-Medicare note come from the finding.",
+   "check": "The KFF finding gives 24% against 21% and its quote says 'a somewhat higher share', so 'slightly larger' is supported. So are 'in 2023' (2023 Census data) and 'counting people with both Medicaid and Medicare'. The tie keeps the 'A larger share of X than of Y' form, removes the contradiction with the reasoning line, and no longer matches SAME, so the need is not filed as common ground.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    8,
+    16
+   ],
+   "path": "research.needs[9].evidence[0].group_reading",
+   "action": "reword",
+   "from": "24%",
+   "to": "share covered by Medicaid in 2023, including people with both Medicaid and Medicare: 24% of rural residents",
+   "why": "This evidence has no question field, so '24% against 21%' named no measure. The reading now says what is counted and that the shares are from 2023 Census survey data, as the finding states. That also ends the clash between a 2025 brief and 2023 figures.",
+   "check": "The reading now names the measure and the 2023 data year, both from the finding, and the two numbers are unchanged. The rendered line reads 'share covered by Medicaid in 2023, including people with both Medicaid and Medicare: 24% of rural residents against 21% (people in urban areas)'. That fixes the line with no measure and states the data year that fault 16 asked for.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.needs[9].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "people in urban (metropolitan) areas",
+   "to": "people in urban areas",
+   "why": "The page turned the brackets into a comma, so the comparison read as two names, 'urban, metropolitan'. It now has one name, matching the tie.",
+   "check": "The finding says 'in urban areas'. Removing the bracketed '(metropolitan)' ends the doubled 'urban, metropolitan' name, matches the tie, and is no broader.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[9].evidence[0].year",
+   "action": "reword",
+   "from": "2023",
+   "to": "2025",
+   "why": "The second reader dates the KFF issue brief June 26, 2025, and the research already gives 2025 for the same brief in needs[9].evidence[2]. 2023 is the year of the Census data, not of the brief.",
+   "check": "The second reader's note dates this KFF issue brief June 26, 2025, and the research already gives 2025 for the same brief and URL at needs[9].evidence[2]. 2023 is the data year. The date is not invented: it comes from the confirmed note and fixes fault 16.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.needs[10].tie_claim",
+   "action": "reword",
+   "from": "More people moved out of farming-dependent rural counties than moved in from 2020 to 2025, unlike most other types of rural counties.",
+   "to": "More people moved out of farming- and mining-dependent rural counties than moved in from 2020 to 2025, unlike most other types of rural counties.",
+   "why": "The ERS source and the record entry name 'farming- and mining-dependent' counties and give no separate figures for farming. 'Farming-dependent' claimed more than the source shows and gave one set of counties two names.",
+   "check": "The ERS quote and the second reader's note say 'Farming- and mining-dependent counties' and give no separate farming figures. The new tie uses the source's own name and matches record[3] and the tie objection. Nothing else changes.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.needs[10].reasoning",
+   "action": "reword",
+   "from": "USDA forecasts net farm income 11.8% lower in 2026 than in 2025, and the median farm household lost money from farming in 2025. Farming-dependent counties were already losing people to out-migration from 2020 to 2025 while most other rural county types grew.",
+   "to": "USDA forecasts net farm income 11.8% lower in 2026 than in 2025, and the median farm household lost money from farming in 2025. Farming- and mining-dependent rural counties were already losing people to out-migration from 2020 to 2025 while most other rural county types grew.",
+   "why": "Gives the counties the source's own name, as in the tie and the record.",
+   "check": "The from text matches. The reasoning now names the counties as the source does, and the claim of out-migration while most other types grew is supported by the finding.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.needs[10].measured_by",
+   "action": "reword",
+   "from": "Net farm income, farm household income from farming, and population change in farming-dependent counties.",
+   "to": "Net farm income, farm household income from farming, and population change in farming- and mining-dependent counties.",
+   "why": "The same narrowed name, fixed on the need's own page so it matches the tie and the source.",
+   "check": "The from text matches. The change brings the need's measure into line with the source's name for the counties.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.splits[3]",
+   "action": "reword",
+   "from": "Farm households are a small and unequal part of rural America, and commodity payments flow mostly to the largest farms.",
+   "to": "In 2024, commodity payments that rise when farm prices fall were split unequally by farm size, with the largest share going to large-scale family farms, which are 5% of U.S. farms.",
+   "why": "46% is less than half, so 'mostly' overstated the figure, and nothing in the evidence supports 'a small part of rural America'. The new wording says only what the source states: the largest family farms, 5% of farms, received the largest share. It is limited to the kind of payment the source counts.",
+   "check": "The from text matches the split. The new sentence keeps 2024, the 5% of farms and the largest share, which the quote supports ('received the largest share ... at 46%'). It drops the unsupported 'small part of rural America' and the overstated 'mostly'. 'Payments that rise when farm prices fall' is a fair plain gloss of counter-cyclical-type payments such as Price Loss Coverage and Agriculture Risk Coverage. The sentence stands on its own.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4,
+    24
+   ],
+   "path": "research.splits[3].evidence.finding",
+   "action": "reword",
+   "from": "In 2024, large-scale family farms, 5% of U.S. farms with 50% of production value, received 46% of counter-cyclical-type commodity payments, while small family farms, 86% of farms, received 20%.",
+   "to": "In 2024, large-scale family farms, 5% of U.S. farms with 50% of production value, received 46% of the commodity payments that rise when farm prices fall, while small family farms, 86% of farms, received 20%.",
+   "why": "'Counter-cyclical-type' is a term a general reader will not know. The new wording says in plain words what the term means. Every figure is unchanged.",
+   "check": "Every figure (2024, 5%, 50%, 46%, 86%, 20%) is unchanged, and the jargon term is replaced by the same plain gloss used in edit 12, so the two edits agree. The quote keeps the source's own term.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.stories[4]",
+   "action": "reword",
+   "from": "Many rural voters hold that the cost of living in their communities has become a serious problem.",
+   "to": "Many rural voters said in 2026 that the cost of living in their communities is only fair or poor, a larger share than said so in 2017.",
+   "why": "The survey found three in four rating the cost of living 'only fair or poor', up from half in 2017. A rating of fair is not calling something a serious problem, so the story now says only what the survey found.",
+   "check": "The KFF finding says three in four rated the cost of living 'only fair or poor' in August 2026, up from half in 2017. The new story says only that and drops the overstated 'serious problem'. It stands on its own.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.size",
+   "action": "reword",
+   "from": "About 66.3 million people, 20.0 percent of U.S. residents, lived in Census-defined rural areas in 2020; under the nonmetropolitan county definition, 46.2 million people (14 percent) did in July 2024.",
+   "to": "About 66.3 million people, 20.0 percent of U.S. residents, lived in Census-defined rural areas in 2020. In July 2024, 46.2 million people (14 percent) lived in nonmetropolitan counties, according to the Population & Migration page of USDA's Economic Research Service.",
+   "why": "The only citation on the line is the 2020 Census page, which cannot hold a July 2024 county figure. The second reader traced the 46.2 million to the ERS Population & Migration page, which the research also cites, so the sentence now names that source beside the figure. The figures are unchanged.",
+   "check": "Right aim. The second reader's note (n10.a0) traces the 46.2 million to ERS's Population & Migration page ('stood at 46.2 million in July 2024'). However, ERS reports Census Bureau estimates; it does not count people, so 'counted' credits ERS with more than the source shows. The corrected words name the source with 'according to' and keep every figure and date.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.stories[2].rejected_by",
+   "action": "reword",
+   "from": "Few reject it outright: in 2018, 15% of urban adults and 7% of rural adults said rural areas get more than their fair share.",
+   "to": "No group on the record mostly rejects it: in 2018, only 15% of urban adults and 7% of rural adults said rural areas get more than their fair share.",
+   "why": "This slot is for who rejects the story. The line now says first that no group mostly rejects it, then gives the small shares that do, so the line no longer contradicts its label.",
+   "check": "The from text matches. The line now says first that no group on the record mostly rejects the story, which matches its label, and keeps 2018, 15% and 7% as the research gives them. This is the fix the fault proposed.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.stories[3].rejected_by",
+   "action": "reword",
+   "from": "41% of rural voters, a share up 10 points since 2017, say it is more common that needy people go without government help.",
+   "to": "No group on the record mostly rejects it; 41% of rural voters, a share up 10 points since 2017, say it is more common that needy people go without government help.",
+   "why": "A minority of the group itself was set where a rejecting group belongs. The line now says no group on the record mostly rejects the story and gives the 41% as the minority view.",
+   "check": "The second reader's note confirms the 41%, and the KFF survey covers rural voters only, so no rejecting group is on the record. The 41% and the 10-point rise are kept, and the line now matches its label.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.stories[1].rejected_by",
+   "action": "reword",
+   "from": "About four in ten rural adults (41% in 2018) said most urban people share their values, and rural Democrats were evenly split.",
+   "to": "No group on the record mostly rejects it; 41% of rural adults said in 2018 that most urban people share their values, and rural Democrats were evenly split.",
+   "why": "The same fix on the values story: an even split and a minority of the group are not a group that mostly rejects the story, and the line now says so.",
+   "check": "The second reader's note confirms 41 similar and 58 different. The line keeps 41% in 2018 and the even split among rural Democrats, and now says that no group on the record mostly rejects the story, which fixes the label clash.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    12
+   ],
+   "path": "research.comparison",
+   "action": "reword",
+   "from": "U.S. adults who describe their community as urban (Pew surveys), with suburban adults where a source gives them; agency figures compare nonmetropolitan with metropolitan counties or with all U.S. residents.",
+   "to": "Most Pew figures compare rural adults with adults who describe their community as urban; on access to good doctors and hospitals, Pew's text compares rural with suburban adults. Agency figures compare nonmetropolitan with metropolitan counties or with all U.S. residents, and farm income is a national figure compared across years.",
+   "why": "The old text was a fragment, and its rule 'suburban adults where a source gives them' did not match the page: only the hospital need uses suburban adults, and the farm income figure fitted none of the comparisons. Both are now full sentences that describe what the page does. The text opens with 'Figures', so more_than keeps it as written instead of adding its own prefix.",
+   "check": "Right aim. The full sentences and the opening with 'Figures' work with more_than. But 'compare ... with ... urban, except on access to good doctors and hospitals' is too broad. The tax-revenue point that edit 35 releases (needs[11].against[1], 38% rural against 38% suburban) is a second Pew figure set against suburban adults, so access is not the only exception. The corrected words say 'Most Pew figures' and open with 'Most', which more_than also keeps as written. The farm-income sentence is unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.needs[3].evidence[0].group_reading",
+   "action": "reword",
+   "from": "65%",
+   "to": "65% say gun ownership increases safety",
+   "why": "The question quoted on the line has two answers, and the figure did not say which one it counts. The finding and the quote give 65% saying gun ownership increases safety.",
+   "check": "The quote says rural adults are 'about twice as likely ... to say that gun ownership increases safety (65% vs. 34%)'. The line now names the answer counted and keeps both numbers.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.needs[4].evidence[0].group_reading",
+   "action": "reword",
+   "from": "71%",
+   "to": "71% say rural areas receive less than their fair share",
+   "why": "The quoted question has three answers. The finding gives 71% saying rural areas receive less than their fair share.",
+   "check": "The finding and quote give 71% saying rural areas receive less than their fair share. The answer counted is now named, and the number is unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.needs[5].evidence[0].group_reading",
+   "action": "reword",
+   "from": "57%",
+   "to": "57% say newcomers threaten traditional American customs and values",
+   "why": "The quoted question asks whether newcomers threaten or strengthen. The finding gives 57% saying they threaten traditional American customs and values.",
+   "check": "The finding and the quoted table row give 57% saying newcomers threaten traditional American customs and values. The answer counted is now named, and the number is unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[5].need",
+   "action": "reword",
+   "from": "Rural residents need the customs and values of their communities to carry on as newcomers from other countries arrive.",
+   "to": "Rural residents need traditional American customs and values to carry on as newcomers from other countries arrive.",
+   "why": "The survey asked about traditional American customs and values, not the customs of rural communities. The need now says what its measure, tie, argument and conclusion all say.",
+   "check": "The survey, the tie, the argument and the conclusion all speak of 'traditional American customs and values'. The need now says what its measure shows and drops the unsupported local reading. It still stands on its own.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.arguments[3]",
+   "action": "drop",
+   "from": "The look of the local landscape is a good reason to accept or reject a development.",
+   "to": "",
+   "why": "The evidence shows only that 51% expect a nearby solar farm to look unattractive. That is an expectation, not a reason the group weighs. The only narrower true wording is the solar landscape claim that conclusions[5] already makes with the same figure, so no wording fits this section. The urban line also had no figure.",
+   "check": "The evidence shows an expectation (51% expect a nearby solar farm to make the landscape unattractive), not that the group weighs appearance as a reason to accept or reject a project. The only narrower true wording repeats conclusions[5] with the same figure, so no narrower wording fits the Arguments section. The from text matches the premise.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.conclusions[0]",
+   "action": "drop",
+   "from": "Gun ownership does more to increase safety than to reduce it.",
+   "to": "",
+   "why": "The gun argument and this gun conclusion make nearly the same claim with the same 65% against 34% figure, which is also the gun need's measure, so one of them adds nothing. The argument stays, with its distinct wording about letting law-abiding citizens protect themselves.",
+   "check": "The gun argument and the gun conclusion make nearly the same claim on the same 65% against 34% evidence, and fault 19 allows dropping either one. The argument stays: its wording matches Pew's answer option ('allowing law-abiding citizens to protect themselves') and it keeps its 'Weighed less by' line. The from text matches.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.splits[1]",
+   "action": "reword",
+   "from": "Rural Democrats and rural Republicans read the local economy in opposite ways, and Republicans outnumber Democrats among rural voters by 54% to 32%.",
+   "to": "Rural Democrats and rural Republicans read the local economy in opposite ways.",
+   "why": "The sentence joined two claims, and the 54% to 32% party split has no support in the finding shown, which covers only views of the economy (82% against 19%). The division its evidence shows is kept.",
+   "check": "The finding shown supports only the economy split (82% against 19%), and the sentence joined two claims. A wording of the split alone cannot keep the 54% to 32% figure and also fix the fault, because the fault is that the evidence line does not show it. The second reader's sp1 note does confirm 54% Republican or leaning Republican and 32% Democratic or leaning Democratic, so a separate edit to the finding could add those figures.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.conclusions[1]",
+   "action": "reword",
+   "from": "The growing number of newcomers from other countries threatens traditional American customs and values (2018 survey).",
+   "to": "The growing number of newcomers from other countries threatens traditional American customs and values.",
+   "why": "A conclusion is a claim on its own page. Its survey date belongs in the 'What shows it' line, which already gives 2018.",
+   "check": "The date note is removed from the claim, and the 'What shows it' line keeps 'In Pew's 2018 survey'. The claim stands on its own and is no broader.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.conclusions[2]",
+   "action": "reword",
+   "from": "Abortion should be legal in all or most cases (2018 survey).",
+   "to": "Abortion should be legal in all or most cases.",
+   "why": "The survey date is removed from the claim. The finding keeps the year.",
+   "check": "Same as edit 27: the evidence line keeps the year, and the claim is unchanged otherwise.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.conclusions[3]",
+   "action": "reword",
+   "from": "The legalization of same-sex marriage is a good thing for society (2018 survey).",
+   "to": "The legalization of same-sex marriage is a good thing for society.",
+   "why": "The survey date is removed from the claim. The finding keeps the year.",
+   "check": "Same as edit 27: the evidence line keeps the year, and the claim is unchanged otherwise.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.conclusions[4]",
+   "action": "reword",
+   "from": "White people benefit a great deal or a fair amount from advantages in society that Black people do not have (2018 survey).",
+   "to": "White people benefit a great deal or a fair amount from advantages in society that Black people do not have.",
+   "why": "The survey date is removed from the claim. The finding keeps the year.",
+   "check": "Same as edit 27: the evidence line keeps the year, and the claim is unchanged otherwise.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.needs[9].would_confirm",
+   "action": "reword",
+   "from": "A rise in rural hospital closures or conversions counted by the Sheps Center after Medicaid cuts take effect, or rural voters ranking Medicaid cuts among their top concerns.",
+   "to": "A rise in rural hospital closures or conversions, as counted by the Sheps Center at the University of North Carolina, after Medicaid cuts take effect, or rural voters ranking Medicaid cuts among their top concerns.",
+   "why": "'Sheps Center' alone means nothing to a general reader. The research's own finding names it 'The Sheps Center at the University of North Carolina'.",
+   "check": "The research's own finding names 'The Sheps Center at the University of North Carolina', and 'as counted by' tells the reader that the center counts closures. Nothing else changes.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[9]",
+   "action": "reword",
+   "from": "No survey of rural Native American residents' own priorities was found; the only figure is the FCC's broadband availability on Tribal lands.",
+   "to": "No survey of rural Native American residents' own priorities was found; the only figure is the Federal Communications Commission's broadband availability on Tribal lands.",
+   "why": "Spells out FCC for a general reader.",
+   "check": "The abbreviation is spelled out, and nothing else changes.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[10]",
+   "action": "reword",
+   "from": "AP VoteCast 2024 results by area type could not be opened.",
+   "to": "AP VoteCast 2024 results by kind of community, such as rural, suburban or urban, could not be opened.",
+   "why": "'Area type' is replaced with the plain words the fault proposes.",
+   "check": "Right aim, since 'area type' is not plain. However, AP VoteCast also groups voters by small town, so a closed list of 'rural, suburban and urban' may describe the breakdown wrongly. 'Such as' gives plain words without claiming the full list.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    25
+   ],
+   "path": "research.needs[11].against[0].point",
+   "action": "reword",
+   "from": "Party explains part of the gap, since rural adults lean Republican, although Pew finds rural Republicans more critical of these projects than urban Republicans.",
+   "to": "Party may explain part of the rural-urban gap in expecting a nearby solar panel farm to make the landscape unattractive, since rural adults lean Republican, although Pew finds rural Republicans more critical of renewable energy developments than urban Republicans.",
+   "why": "The sentence was held back because 'these projects' and 'the gap' pointed at nothing it named. It now names the gap and, in the words of the source's quote, renewable energy developments. 'May explain' replaces 'explains' because the second reader notes Pew does not measure how much of the gap party accounts for.",
+   "check": "The sentence now names the gap it means (the landscape gap in this need's tie) and uses the quote's own words, 'renewable energy developments'. 'May explain' follows the second reader's note that Pew does not measure party's share of the gap. It stands on its own.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    26
+   ],
+   "path": "research.needs[11].against[1].point",
+   "action": "reword",
+   "from": "Rural adults were as likely as suburban adults (38% each) to expect a nearby solar farm to bring in more tax revenue, so some rural residents see gains from these projects.",
+   "to": "Rural adults were as likely as suburban adults (38% each) to expect a nearby solar farm to bring in more tax revenue, so some rural residents expect gains from a solar farm built near their community.",
+   "why": "The sentence was held back because 'these projects' pointed at nothing it named. It now says solar farms. The 38% figures are unchanged.",
+   "check": "Right aim, but Pew asked about a hypothetical solar farm near the community. 'See gains from solar farms built near them' reads as gains from farms that already exist, which the evidence does not show. The corrected words keep the 38% figures and say 'expect'.",
+   "round": 1
+  }
+ ],
+ "turned_down": [],
+ "unfixed": [
+  {
+   "fault_id": 1,
+   "reason": "Only partly fixed. The readings now say plainly that the rural and suburban figures count opposite answers. Counting the same answer for both groups needs the share of suburban adults who call access to health care a problem, or the share of rural adults who call it no problem. The research gives neither, and working one out from 64% would add a number the source does not state. The urban major-problem figures (23% against 18%) are only in an objection, not in a finding with readings that the Measured line can use.",
+   "round": 1
+  },
+  {
+   "fault_id": 3,
+   "reason": "Only partly fixed. The counties now have the source's own name, 'farming- and mining-dependent', in the tie, the reasoning and the measure. The farm need is listed under Fits on the out-migration record entry because that entry's 'predicts' list holds need numbers, and a rewording or drop cannot remove one number from that list. The 'Why it does not show this need' line under the farm need, which also says 'farming-dependent', comes from the tie audit file and not from this group's research file.",
+   "round": 1
+  },
+  {
+   "fault_id": 11,
+   "reason": "A display fault: the 'Outside the group' and 'Mostly rejected by' labels come from the site's code, which now uses one label, 'Who rejects it', for every story. The research wording under that label names no outside group and needs no change.",
+   "round": 1
+  }
+ ]
+}

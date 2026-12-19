@@ -1,0 +1,2048 @@
+{
+ "key": "republicans",
+ "research": {
+  "name": "Republicans",
+  "aka": [
+   "Republican voters",
+   "GOP voters",
+   "Republicans and Republican-leaning independents",
+   "Republican identifiers and leaners"
+  ],
+  "definition": "Republicans here are the rank and file: U.S. adults who tell pollsters they identify with the Republican Party or lean toward it, about half of registered voters. They are not the party's officials, donors or convention delegates, whose platform does not always match the voters' own views. They overlap with, but are wider than, MAGA Republicans: in July 2025, 67% of Republicans called themselves supporters of the MAGA movement.",
+  "size": "About 48% of registered voters in 2023, and about 48% of U.S. adults in early 2025 (29% who identify as Republicans and 19% who lean Republican).",
+  "size_evidence": {
+   "kind": "survey",
+   "finding": "In Pew Research Center's 2023 profile of registered voters, 48% identified as Republicans or leaned Republican, against 49% who identified as Democrats or leaned Democratic.",
+   "source_title": "Changing Partisan Coalitions in a Politically Divided Nation",
+   "publisher": "Pew Research Center",
+   "year": "2023",
+   "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/04/PP_2024.4.9_partisan-coalitions_REPORT.pdf",
+   "quote": "About half of registered voters (49%) identify as Democrats or lean toward the Democratic Party, while 48% identify as Republicans or lean Republican.",
+   "group_reading": "48% of registered voters",
+   "comparison_reading": "49% of registered voters",
+   "comparison_group": "Democrats and Democratic leaners",
+   "question": "Party identification and leaning among registered voters"
+  },
+  "organised": "Republicans are not a membership body. A person counts as one by identifying with or leaning to the party in a survey, or by registering as a Republican in states that record party. The Republican National Committee and state parties run primaries, caucuses and the national convention, where delegates nominate the presidential candidate and adopt the platform.",
+  "speaks_for": "The Republican National Committee and the party's 2024 nominee, Donald Trump, speak for the party, and delegates at the 2024 convention adopted its platform. No organisation speaks for rank-and-file Republicans as voters; their own views are recorded mainly by surveys from Pew Research Center, Gallup, AP-NORC and the Chicago Council on Global Affairs.",
+  "record_note": "The record for this group is strong: large probability-based surveys (Pew Research Center's American Trends Panel, Gallup, AP-NORC, the Chicago Council with Ipsos), a validated-voter study and official election returns all report Republicans separately. Gallup's figures count party identifiers without leaners and rest on about 240 Republicans per question. The figure on the 2020 election dates from early 2021. The party platform speaks for convention delegates, not for rank-and-file voters.",
+  "comparison": "Democrats and Democratic-leaning independents (Democratic identifiers in Gallup's figures), with U.S. adults where a source gives only totals.",
+  "needs": [
+   {
+    "need": "Republicans need immigration laws enforced so that people do not enter or remain in the United States illegally.",
+    "rung": "safety",
+    "value": "rule of law",
+    "measured_by": "Share of Republicans who call illegal immigration a very big national problem",
+    "conflict": "immigration",
+    "status": "current",
+    "tie_claim": "A larger share of Republicans than of Democrats say illegal immigration is a very big problem for the country.",
+    "shared_with_most": false,
+    "prevalence": "73%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In a Pew Research Center survey of 5,086 U.S. adults in January and February 2025, 73% of Republicans and Republican leaners called illegal immigration a very big problem, against 23% of Democrats and Democratic leaners.",
+      "source_title": "Americans Continue to View Several Economic Issues as Top National Problems",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PP_2025.2.20_national-problems_REPORT.pdf",
+      "quote": "Illegal immigration (73%) and inflation (73%) remain the top concerns for Republicans and Republican-leaning independents.",
+      "group_reading": "73%",
+      "comparison_reading": "23%",
+      "comparison_group": "Democrats and Democratic leaners",
+      "question": "How much of a problem illegal immigration is in the country today (share saying a very big problem)"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's January 2024 survey, 76% of Republicans and Republican leaners said dealing with immigration should be a top priority for the president and Congress, against 39% of Democrats and Democratic leaners.",
+      "source_title": "Americans' Top Policy Priority for 2024: Strengthening the Economy",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/02/PP_2024.02.29_policy-priorities_REPORT.pdf",
+      "quote": "Since then, it increased another 9 points, to 76%. Over this period, Democrats' views have been fairly stable; today, 39% rate dealing with immigration as a top priority.",
+      "group_reading": "76%",
+      "comparison_reading": "39%",
+      "comparison_group": "Democrats and Democratic leaners",
+      "question": "Whether dealing with immigration should be a top priority for the president and Congress"
+     }
+    ],
+    "against": [
+     {
+      "point": "Republican concern about immigration moves with who holds the White House: the share of Republicans calling it a top priority rose from 39% in 2021 to 67% in 2022, in President Biden's term.",
+      "quote": "Between 2021 and 2022, the share of Republicans citing immigration as a top policy priority rose sharply, from 39% to 67%.",
+      "source_title": "Americans' Top Policy Priority for 2024: Strengthening the Economy",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/02/PP_2024.02.29_policy-priorities_REPORT.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Republicans need federal spending held close to federal revenue so that the budget deficit and the national debt stop growing.",
+    "rung": "safety",
+    "value": "fiscal responsibility",
+    "measured_by": "Share of Republicans naming the budget deficit a top priority or a very big problem",
+    "conflict": "taxes and the size of government",
+    "status": "current",
+    "tie_claim": "A larger share of Republicans than of Democrats say reducing the budget deficit should be a top priority for the president and Congress.",
+    "shared_with_most": false,
+    "prevalence": "68%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's January 2024 survey of 5,140 U.S. adults, 68% of Republicans and Republican leaners said reducing the budget deficit should be a top priority, against 40% of Democrats and Democratic leaners.",
+      "source_title": "Americans' Top Policy Priority for 2024: Strengthening the Economy",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/02/PP_2024.02.29_policy-priorities_REPORT.pdf",
+      "quote": "Republicans (68%) remain more concerned about the deficit than Democrats (40%).",
+      "group_reading": "68%",
+      "comparison_reading": "40%",
+      "comparison_group": "Democrats and Democratic leaners",
+      "question": "Whether reducing the budget deficit should be a top priority for the president and Congress"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's January and February 2025 survey, 66% of Republicans and Republican leaners called the federal budget deficit a very big problem, against 47% of Democrats and Democratic leaners.",
+      "source_title": "Americans Continue to View Several Economic Issues as Top National Problems",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PP_2025.2.20_national-problems_REPORT.pdf",
+      "quote": "The federal budget deficit 47 66 57",
+      "group_reading": "66%",
+      "comparison_reading": "47%",
+      "comparison_group": "Democrats and Democratic leaners",
+      "question": "How much of a problem the federal budget deficit is (share saying a very big problem)"
+     }
+    ],
+    "against": [
+     {
+      "point": "Deficit concern follows the party in power: after the change of administration in 2025, the rise in concern came mostly from Democrats, and Republican priority on the deficit had climbed from 54% in 2021 to 71% in 2023 under a Democratic president.",
+      "quote": "There has also been an uptick in the share of Americans who see the federal deficit as a very big problem (53% then, 57% today), driven mostly by rising deficit concern among Democrats.",
+      "source_title": "Americans Continue to View Several Economic Issues as Top National Problems",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PP_2025.2.20_national-problems_REPORT.pdf"
+     },
+     {
+      "point": "The 2024 Republican platform, adopted by party delegates, pledged no cuts to Social Security or Medicare, two of the largest federal programs.",
+      "quote": "FIGHT FOR AND PROTECT SOCIAL SECURITY AND MEDICARE WITH NO CUTS, INCLUDING NO CHANGES TO THE RETIREMENT AGE",
+      "source_title": "2024 Republican Party Platform",
+      "url": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"
+     }
+    ]
+   },
+   {
+    "need": "Republicans need a military strong enough to deter attacks on the United States.",
+    "rung": "safety",
+    "value": "national security",
+    "measured_by": "Share of Republicans naming a stronger military and defense against terrorism as top priorities",
+    "conflict": "Ukraine, China and America's role abroad",
+    "status": "current",
+    "tie_claim": "A larger share of Republicans than of Democrats say strengthening the military should be a top priority.",
+    "shared_with_most": false,
+    "prevalence": "56%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's January 2024 survey, 56% of Republicans and Republican leaners said strengthening the military should be a top priority for the president and Congress, against 23% of Democrats and Democratic leaners.",
+      "source_title": "Americans' Top Policy Priority for 2024: Strengthening the Economy",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/02/PP_2024.02.29_policy-priorities_REPORT.pdf",
+      "quote": "By comparison, Republicans are much more likely to prioritize dealing with immigration (76% vs. 39%) and strengthening the military (56% vs. 23).",
+      "group_reading": "56%",
+      "comparison_reading": "23%",
+      "comparison_group": "Democrats and Democratic leaners",
+      "question": "Whether strengthening the military should be a top priority for the president and Congress"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same January 2024 survey, 76% of Republicans and Republican leaners said defending the country from future terrorist attacks should be a top priority, against 51% of Democrats and Democratic leaners.",
+      "source_title": "Americans' Top Policy Priority for 2024: Strengthening the Economy",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/02/PP_2024.02.29_policy-priorities_REPORT.pdf",
+      "quote": "Among Republicans, concern about terrorism has risen 11 percentage points since last year (76% vs. 65%).",
+      "group_reading": "76%",
+      "comparison_reading": "51%",
+      "comparison_group": "Democrats and Democratic leaners",
+      "question": "Whether defending the country from future terrorist attacks should be a top priority"
+     }
+    ],
+    "against": [
+     {
+      "point": "Age may explain much of the gap: among all U.S. adults, 61% of those 65 and older but 21% of those 18 to 29 named a stronger military a top priority in 2024, and Republican voters are older than Democratic voters.",
+      "quote": "A similar pattern plays out for ensuring Social Security is financially sound, dealing with immigration, reducing the availability of illegal drugs and strengthening the military.",
+      "source_title": "Americans' Top Policy Priority for 2024: Strengthening the Economy",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/02/PP_2024.02.29_policy-priorities_REPORT.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Republicans need protection from violent crime in the places where they live and work.",
+    "rung": "safety",
+    "value": "public safety",
+    "measured_by": "Share of Republicans naming crime reduction a top priority or violent crime a very big problem",
+    "conflict": "race, policing and criminal justice",
+    "status": "current",
+    "tie_claim": "A larger share of Republicans than of Democrats say reducing crime should be a top priority for the president and Congress.",
+    "shared_with_most": false,
+    "prevalence": "68%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's January 2024 survey, 68% of Republicans and Republican leaners said reducing crime should be a top priority, against 47% of Democrats and Democratic leaners.",
+      "source_title": "Americans' Top Policy Priority for 2024: Strengthening the Economy",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/02/PP_2024.02.29_policy-priorities_REPORT.pdf",
+      "quote": "About seven-in-ten Republicans (68%) rate crime reduction as a top political priority, up 13 points since 2021. And roughly half of Democrats (47%) do the same (up 8 points over this period).",
+      "group_reading": "68%",
+      "comparison_reading": "47%",
+      "comparison_group": "Democrats and Democratic leaners",
+      "question": "Whether reducing crime should be a top priority for the president and Congress"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's January and February 2025 survey, 55% of Republicans and Republican leaners called violent crime a very big problem, against 37% of Democrats and Democratic leaners.",
+      "source_title": "Americans Continue to View Several Economic Issues as Top National Problems",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PP_2025.2.20_national-problems_REPORT.pdf",
+      "quote": "Violent crime 37 55 47",
+      "group_reading": "55%",
+      "comparison_reading": "37%",
+      "comparison_group": "Democrats and Democratic leaners",
+      "question": "How much of a problem violent crime is (share saying a very big problem)"
+     }
+    ],
+    "against": [
+     {
+      "point": "Concern about crime rose in both parties after 2021, and nearly half of Democrats also rank it a top priority, so the gap is narrower than on immigration or the deficit.",
+      "quote": "While reducing crime has changed little as a priority since last year, both parties have become more concerned about it since the start of Biden's presidency.",
+      "source_title": "Americans' Top Policy Priority for 2024: Strengthening the Economy",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/02/PP_2024.02.29_policy-priorities_REPORT.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Republicans need laws that protect unborn human life from abortion.",
+    "rung": "self-actualization",
+    "value": "sanctity of life",
+    "measured_by": "Share of Republicans who say abortion should be illegal in all or most cases",
+    "conflict": "abortion and reproductive rights",
+    "status": "current",
+    "tie_claim": "A larger share of Republicans than of Democrats say abortion should be illegal in all or most cases.",
+    "shared_with_most": false,
+    "prevalence": "57%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's April 2024 survey of 8,709 U.S. adults, 57% of Republicans and Republican leaners said abortion should be illegal in all or most cases, against 14% of Democrats and Democratic leaners.",
+      "source_title": "Broad Public Support for Legal Abortion Persists 2 Years After Dobbs",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/05/PP_2024.5.13_abortion_REPORT.pdf",
+      "quote": "Rep/Lean Rep 57 11 46 31 11 41",
+      "group_reading": "57%",
+      "comparison_reading": "14%",
+      "comparison_group": "Democrats and Democratic leaners",
+      "question": "Whether abortion should be legal or illegal in all or most cases"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same April 2024 survey, 40% of Republicans said getting an abortion where they live should be harder than it is now, against 11% of Democrats.",
+      "source_title": "Broad Public Support for Legal Abortion Persists 2 Years After Dobbs",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/05/PP_2024.5.13_abortion_REPORT.pdf",
+      "quote": "Instead, 40% of Republicans say it should be harder (just 11% of Democrats say this).",
+      "group_reading": "40%",
+      "comparison_reading": "11%",
+      "comparison_group": "Democrats and Democratic leaners",
+      "question": "Whether getting an abortion in the area where they live should be easier, harder or about the same"
+     }
+    ],
+    "against": [
+     {
+      "point": "Two-thirds of moderate and liberal Republicans say abortion should be legal in all or most cases, so the need is held mainly by conservative Republicans.",
+      "quote": "However, two-thirds of moderate and liberal Republicans still say it should be.",
+      "source_title": "Broad Public Support for Legal Abortion Persists 2 Years After Dobbs",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/05/PP_2024.5.13_abortion_REPORT.pdf"
+     },
+     {
+      "point": "The 2024 Republican platform, adopted by party delegates, leaves abortion law to the states and backs access to birth control and IVF.",
+      "quote": "After 51 years, because of us, that power has been given to the States and to a vote of the People.",
+      "source_title": "2024 Republican Party Platform",
+      "url": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"
+     }
+    ]
+   },
+   {
+    "need": "Republicans need assurance that only eligible citizens vote, through photo identification at the polls and proof of citizenship at registration.",
+    "rung": "safety",
+    "value": "trust in elections",
+    "measured_by": "Share of Republicans favoring photo identification and proof of citizenship rules",
+    "conflict": "election rules and democracy reform",
+    "status": "current",
+    "tie_claim": "A larger share of Republicans than of Democrats favor requiring all voters to show photo identification in order to vote.",
+    "shared_with_most": false,
+    "prevalence": "98%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Gallup's October 2024 poll of 1,023 U.S. adults, 98% of Republicans favored requiring all voters to provide photo identification at their voting place, against 67% of Democrats.",
+      "source_title": "Americans Endorse Both Early Voting and Voter Verification",
+      "publisher": "Gallup",
+      "year": "2024",
+      "url": "https://news.gallup.com/poll/652523/americans-endorse-early-voting-voter-verification.aspx",
+      "quote": "Republicans nearly unanimously back requiring proof of citizenship to register to vote and photo identification when voting",
+      "group_reading": "98%",
+      "comparison_reading": "67%",
+      "comparison_group": "Democrats",
+      "question": "Favor or oppose requiring all voters to provide photo identification at their voting place in order to vote"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same October 2024 Gallup poll, 96% of Republicans favored requiring first-time registrants to provide proof of citizenship, against 66% of Democrats.",
+      "source_title": "Gallup Poll Social Series, October 2024: election-law policies",
+      "publisher": "Gallup",
+      "year": "2024",
+      "url": "https://news.gallup.com/file/poll/652532/2024_10_23_Election%20Laws%20Topline%20and%20Tabs.pdf",
+      "quote": "Requiring people who are registering to vote for the first time to provide proof of citizenship 83 15",
+      "group_reading": "96%",
+      "comparison_reading": "66%",
+      "comparison_group": "Democrats",
+      "question": "Favor or oppose requiring people registering to vote for the first time to provide proof of citizenship"
+     }
+    ],
+    "against": [
+     {
+      "point": "Most Democrats (67%) and 84% of U.S. adults also favor photo identification, so the gap is one of degree; Gallup's figures count party identifiers only, with about 240 Republicans asked.",
+      "quote": "Requiring all voters to provide photo identification at their voting place in order to vote 84 15",
+      "source_title": "Gallup Poll Social Series, October 2024: election-law policies",
+      "url": "https://news.gallup.com/file/poll/652532/2024_10_23_Election%20Laws%20Topline%20and%20Tabs.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Republicans need leaders who stand up for people with their religious beliefs.",
+    "rung": "esteem",
+    "value": "religious liberty",
+    "measured_by": "Share of Republicans who say a president who stands up for people with their religious beliefs is important",
+    "conflict": "religion in public life and religious liberty",
+    "status": "current",
+    "tie_claim": "A larger share of Republicans than of Democrats say it is important to have a president who stands up for people with their religious beliefs.",
+    "shared_with_most": false,
+    "prevalence": "78%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's February 2024 survey of 12,693 U.S. adults, 78% of Republicans and Republican leaners said it is very or somewhat important to have a president who stands up for people with their religious beliefs, against 53% of Democrats and Democratic leaners.",
+      "source_title": "8 in 10 Americans Say Religion Is Losing Influence in Public Life",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf",
+      "quote": "Republicans are much more likely than Democrats to value religious qualities in a president, and Christians are more likely than the religiously unaffiliated to do so.",
+      "group_reading": "78%",
+      "comparison_reading": "53%",
+      "comparison_group": "Democrats and Democratic leaners",
+      "question": "How important it is to have a president who stands up for people with your religious beliefs"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same February 2024 survey, 76% of Republicans and Republican leaners said secular liberals have gone too far in trying to keep religious values out of government and public schools, against 27% of Democrats and Democratic leaners.",
+      "source_title": "8 in 10 Americans Say Religion Is Losing Influence in Public Life",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf",
+      "quote": "Most religiously unaffiliated Americans (72%) and Democrats (72%) say conservative Christians have gone too far. And most Christians (63%) and Republicans (76%) say secular liberals have gone too far.",
+      "group_reading": "76%",
+      "comparison_reading": "27%",
+      "comparison_group": "Democrats and Democratic leaners",
+      "question": "Whether liberals who are not religious have gone too far in trying to keep religious values out of government and public schools"
+     }
+    ],
+    "against": [
+     {
+      "point": "Republicans favor enforcing the separation of church and state over ending it (43% to 23%), and 15% of Republican voters have no religion.",
+      "quote": "But Republicans express more support for separation of church and state than opposition to it (43% vs. 23%).",
+      "source_title": "8 in 10 Americans Say Religion Is Losing Influence in Public Life",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Republicans need American jobs protected from competition with imported goods.",
+    "rung": "safety",
+    "value": "economic security",
+    "measured_by": "Share of Republicans favoring restrictions on imports to protect American jobs",
+    "conflict": "trade, jobs and wages",
+    "status": "current",
+    "tie_claim": "A larger share of Republicans than of Democrats favor restrictions on imports to protect American jobs.",
+    "shared_with_most": false,
+    "prevalence": "76% to 79%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Chicago Council surveys from 2018 through July 2025, between 76% and 79% of Republicans favored restrictions on imports to protect American jobs, while in 2025, 61% of Democrats favored loosening trade restrictions.",
+      "source_title": "Americans Support Free Trade Agreements but Deeply Divided on Tariffs",
+      "publisher": "Chicago Council on Global Affairs",
+      "year": "2025",
+      "url": "https://globalaffairs.org/research/public-opinion-survey/americans-support-free-trade-agreements-deeply-divided-tariffs",
+      "quote": "Republicans' support for trade restrictions has stayed consistently between 76 and 79 percent in the seven years since.",
+      "group_reading": "76% to 79%",
+      "comparison_reading": "61% of Democrats favor loosening restrictions",
+      "comparison_group": "Democrats",
+      "question": "Whether the United States should restrict imports to protect American jobs"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the Chicago Council's July 2025 survey of 2,148 U.S. adults, 78% of Republicans said tariffs are effective in achieving U.S. foreign policy goals, against 24% of Democrats.",
+      "source_title": "Americans Support Free Trade Agreements but Deeply Divided on Tariffs",
+      "publisher": "Chicago Council on Global Affairs",
+      "year": "2025",
+      "url": "https://globalaffairs.org/research/public-opinion-survey/americans-support-free-trade-agreements-deeply-divided-tariffs",
+      "quote": "Republicans, however, are far more likely to think so than average, with more than three-quarters saying they are effective (78%)",
+      "group_reading": "78%",
+      "comparison_reading": "24%",
+      "comparison_group": "Democrats",
+      "question": "Whether placing tariffs on imported goods is an effective approach to achieving U.S. foreign policy goals"
+     }
+    ],
+    "against": [
+     {
+      "point": "Most Republicans (80%) also call free trade agreements effective, about as many as Democrats (84%), so Republicans back trade deals as well as import limits.",
+      "quote": "four-fifths of Republicans (80%) believe trade agreements are effective",
+      "source_title": "Americans Support Free Trade Agreements but Deeply Divided on Tariffs",
+      "url": "https://globalaffairs.org/research/public-opinion-survey/americans-support-free-trade-agreements-deeply-divided-tariffs"
+     },
+     {
+      "point": "Only 55% of Republicans supported imposing tariffs in April 2025, and 27% strongly.",
+      "quote": "Fifty-five percent of Republicans support imposing tariffs, including 27% who strongly support the policy.",
+      "source_title": "AP-NORC poll, April 2025: tariffs and consumer prices",
+      "url": "https://apnorc.org/?p=10440"
+     }
+    ]
+   },
+   {
+    "need": "Republicans need Social Security kept financially sound for people who are retired now and for those who will retire later.",
+    "rung": "safety",
+    "value": "retirement security",
+    "measured_by": "Share of Republicans naming Social Security's finances a top priority",
+    "conflict": "Social Security, Medicare and the national debt",
+    "status": "current",
+    "tie_claim": "About the same share of Republicans as of Democrats say making the Social Security system financially sound should be a top priority.",
+    "shared_with_most": true,
+    "prevalence": "61%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's January 2024 survey, 61% of Republicans and Republican leaners said making the Social Security system financially sound should be a top priority, against 60% of Democrats and Democratic leaners.",
+      "source_title": "Americans' Top Policy Priority for 2024: Strengthening the Economy",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/02/PP_2024.02.29_policy-priorities_REPORT.pdf",
+      "quote": "such as strengthening the economy, reducing the role of money in politics and ensuring Social Security is financially sound",
+      "group_reading": "61%",
+      "comparison_reading": "60%",
+      "comparison_group": "Democrats and Democratic leaners",
+      "question": "Whether making the Social Security system financially sound should be a top priority for the president and Congress"
+     }
+    ],
+    "against": [
+     {
+      "point": "In early 2025, a smaller share of Republicans (43%) than of Democrats (51%) called the financial stability of Social Security and Medicare a very big problem, so the parity may not hold after a change of administration.",
+      "quote": "The financial stability of Social Security and Medicare 43 51 47",
+      "source_title": "Americans Continue to View Several Economic Issues as Top National Problems",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PP_2025.2.20_national-problems_REPORT.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Republicans need elected officials who answer to voters rather than to large political donors.",
+    "rung": "esteem",
+    "value": "fair representation",
+    "measured_by": "Share of Republicans naming the influence of money in politics a top priority",
+    "conflict": "election rules and democracy reform",
+    "status": "current",
+    "tie_claim": "About the same share of Republicans as of Democrats say reducing the influence of money in politics should be a top priority.",
+    "shared_with_most": true,
+    "prevalence": "60%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's January 2024 survey, 60% of Republicans and Republican leaners said reducing the influence of money in politics should be a top priority, against 65% of Democrats and Democratic leaners.",
+      "source_title": "Americans' Top Policy Priority for 2024: Strengthening the Economy",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/02/PP_2024.02.29_policy-priorities_REPORT.pdf",
+      "quote": "While there are wide partisan differences on most policy goals, 65% of Democrats and 60% of Republicans rate this as a top priority.",
+      "group_reading": "60%",
+      "comparison_reading": "65%",
+      "comparison_group": "Democrats and Democratic leaners",
+      "question": "Whether reducing the influence of money in politics should be a top priority"
+     }
+    ],
+    "against": [
+     {
+      "point": "In early 2025 the gap widened: 66% of Republicans called the role of money in politics a very big problem, against 78% of Democrats.",
+      "quote": "The role of money in politics is the top concern (78%), followed by the affordability of health care (73%), gun violence (69%) and climate change (67%).",
+      "source_title": "Americans Continue to View Several Economic Issues as Top National Problems",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PP_2025.2.20_national-problems_REPORT.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Republicans need public K-12 schools that give children a sound education.",
+    "rung": "self-actualization",
+    "value": "opportunity",
+    "measured_by": "Share of Republicans calling the quality of public K-12 schools a very big problem",
+    "conflict": "education and schools",
+    "status": "current",
+    "tie_claim": "About the same share of Republicans as of Democrats say the quality of public K-12 schools is a very big problem.",
+    "shared_with_most": true,
+    "prevalence": "45%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's January and February 2025 survey, 45% of Republicans and Republican leaners called the quality of public K-12 schools a very big problem, the same share as Democrats and Democratic leaners.",
+      "source_title": "Americans Continue to View Several Economic Issues as Top National Problems",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PP_2025.2.20_national-problems_REPORT.pdf",
+      "quote": "The quality of public K-12 schools (45% of Republicans, 45% of Democrats)",
+      "group_reading": "45%",
+      "comparison_reading": "45%",
+      "comparison_group": "Democrats and Democratic leaners",
+      "question": "How much of a problem the quality of public K-12 schools is (share saying a very big problem)"
+     }
+    ],
+    "against": [
+     {
+      "point": "Shared concern hides disagreement over what schools should teach: 76% of Republicans, against 27% of Democrats, say secular liberals have gone too far in keeping religious values out of public schools.",
+      "quote": "And most Christians (63%) and Republicans (76%) say secular liberals have gone too far.",
+      "source_title": "8 in 10 Americans Say Religion Is Losing Influence in Public Life",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Republicans need everyday goods to stay affordable while tariffs on imports remain in place.",
+    "rung": "safety",
+    "value": "affordability",
+    "measured_by": "Republican support for tariffs among those who report higher prices",
+    "conflict": "trade, jobs and wages",
+    "status": "likely",
+    "scenario": "If broad tariffs stay in place through the 2028 election and keep raising the prices of everyday goods, Republican voters would need relief from those prices.",
+    "reasoning": "In early 2025, 73% of Republicans called inflation a very big problem, more than Democrats, while only 55% of Republicans backed imposing tariffs and 76% of U.S. adults expected tariffs to raise prices. Lasting price rises would set one documented Republican priority against another.",
+    "would_confirm": "A survey showing Republican support for tariffs falling among Republicans who say tariffs have raised their own costs.",
+    "tie_claim": "A larger share of Republicans than of Democrats say inflation is a very big problem for the country.",
+    "shared_with_most": false,
+    "prevalence": "73%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's January and February 2025 survey, 73% of Republicans and Republican leaners called inflation a very big problem, against 53% of Democrats and Democratic leaners.",
+      "source_title": "Americans Continue to View Several Economic Issues as Top National Problems",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PP_2025.2.20_national-problems_REPORT.pdf",
+      "quote": "Inflation (73% of Republicans, 53% of Democrats)",
+      "group_reading": "73%",
+      "comparison_reading": "53%",
+      "comparison_group": "Democrats and Democratic leaners",
+      "question": "How much of a problem inflation is (share saying a very big problem)"
+     },
+     {
+      "kind": "survey",
+      "finding": "In an AP-NORC poll of 1,260 U.S. adults in April 2025, 55% of Republicans supported imposing tariffs, with 27% in strong support.",
+      "source_title": "AP-NORC poll, April 2025: tariffs and consumer prices",
+      "publisher": "AP-NORC Center for Public Affairs Research",
+      "year": "2025",
+      "url": "https://apnorc.org/?p=10440",
+      "quote": "Fifty-five percent of Republicans support imposing tariffs, including 27% who strongly support the policy.",
+      "group_reading": "55%",
+      "question": "Support or oppose imposing tariffs"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same April 2025 AP-NORC poll, 76% of U.S. adults said Trump's tariff policies will make consumer products cost more.",
+      "source_title": "AP-NORC poll, April 2025: tariffs and consumer prices",
+      "publisher": "AP-NORC Center for Public Affairs Research",
+      "year": "2025",
+      "url": "https://apnorc.org/?p=10440",
+      "quote": "Seventy-six percent think Trump's tariff policies will make the cost of consumer products higher.",
+      "group_reading": "76% of U.S. adults",
+      "question": "Whether tariff policies will make the cost of consumer products higher"
+     }
+    ],
+    "against": [
+     {
+      "point": "Republican faith in tariffs runs high, which may outweigh price worries: 78% of Republicans, against 24% of Democrats, called tariffs effective for U.S. foreign policy goals in July 2025.",
+      "quote": "a yawning 54-point gap separates Republican and Democratic opinion",
+      "source_title": "Americans Support Free Trade Agreements but Deeply Divided on Tariffs",
+      "url": "https://globalaffairs.org/research/public-opinion-survey/americans-support-free-trade-agreements-deeply-divided-tariffs"
+     }
+    ]
+   },
+   {
+    "need": "Republicans need Social Security benefits protected from cuts for people at or near retirement age.",
+    "rung": "safety",
+    "value": "retirement security",
+    "measured_by": "Republican support for benefit cuts or a higher retirement age, by age",
+    "conflict": "Social Security, Medicare and the national debt",
+    "status": "likely",
+    "scenario": "If Congress moves to close Social Security's funding gap by cutting benefits or raising the retirement age, Republican voters would need benefits protected for those at or near retirement.",
+    "reasoning": "About two-thirds of Republican voters are 50 or older, a larger share than among Democratic voters, and adults 50 and older are the most likely to make Social Security a top priority. The platform the party's delegates adopted in 2024 pledged no cuts and no change to the retirement age.",
+    "would_confirm": "A survey showing Republicans aged 50 and older opposing benefit cuts or a higher retirement age at higher rates than Democrats of the same age.",
+    "tie_claim": "A larger share of Republican voters than of Democratic voters are 50 or older.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2023 data on registered voters, 65% of Republican and Republican-leaning voters were 50 or older (33% were 65 or older), against 54% of Democratic and Democratic-leaning voters.",
+      "source_title": "Changing Partisan Coalitions in a Politically Divided Nation",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/04/PP_2024.4.9_partisan-coalitions_REPORT.pdf",
+      "quote": "About two-thirds of voters who align with the Republican Party are 50 and older (32% are 50 to 64 and 33% are 65-plus), compared with slightly more than half of those who associate with the Democratic Party",
+      "group_reading": "65% of Republican-aligned voters",
+      "comparison_reading": "54% of Democratic-aligned voters",
+      "comparison_group": "Democrats and Democratic leaners",
+      "question": "Age of registered voters by party"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's January 2024 survey, 77% of U.S. adults 65 and older and 73% of those 50 to 64 said making Social Security financially sound should be a top priority, against 38% of adults 18 to 29.",
+      "source_title": "Americans' Top Policy Priority for 2024: Strengthening the Economy",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/02/PP_2024.02.29_policy-priorities_REPORT.pdf",
+      "quote": "A similar pattern plays out for ensuring Social Security is financially sound, dealing with immigration, reducing the availability of illegal drugs and strengthening the military.",
+      "group_reading": "77% of U.S. adults 65 and older",
+      "comparison_reading": "38%",
+      "comparison_group": "U.S. adults ages 18 to 29",
+      "question": "Whether making the Social Security system financially sound should be a top priority"
+     },
+     {
+      "kind": "platform",
+      "finding": "The 2024 Republican platform, adopted by convention delegates, pledged no cuts to Social Security and Medicare and no change to the retirement age.",
+      "source_title": "2024 Republican Party Platform",
+      "publisher": "Republican National Committee, via The American Presidency Project",
+      "year": "2024",
+      "url": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform",
+      "quote": "FIGHT FOR AND PROTECT SOCIAL SECURITY AND MEDICARE WITH NO CUTS, INCLUDING NO CHANGES TO THE RETIREMENT AGE"
+     }
+    ],
+    "against": [
+     {
+      "point": "In early 2025, a smaller share of Republicans (43%) than of Democrats (51%) called the financial stability of Social Security and Medicare a very big problem.",
+      "quote": "The financial stability of Social Security and Medicare 43 51 47",
+      "source_title": "Americans Continue to View Several Economic Issues as Top National Problems",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PP_2025.2.20_national-problems_REPORT.pdf"
+     }
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "story": "Many Republicans held in early 2021 that Joe Biden was not legitimately elected president in 2020.",
+    "rejected_by": "Democrats and the state officials who certified the 2020 results reject it.",
+    "evidence": {
+     "kind": "news",
+     "finding": "In an AP-NORC poll of 1,055 adults taken in January and February 2021, 65% of Republicans said Biden was not legitimately elected, and 33% said he was.",
+     "source_title": "AP-NORC poll: Most Republicans doubt Biden's legitimacy",
+     "publisher": "Associated Press, via Yahoo News",
+     "year": "2021",
+     "url": "https://www.yahoo.com/news/ap-norc-poll-most-republicans-174518412.html",
+     "quote": "The poll shows 33% of Republicans say Biden was legitimately elected as the 46th president of the United States, while 65% say he was not.",
+     "group_reading": "65%",
+     "question": "Whether Joe Biden was legitimately elected president"
+    }
+   },
+   {
+    "story": "Many Republicans hold that secular liberals have gone too far in pushing religious values out of government and public schools.",
+    "rejected_by": "Most Democrats; 71% of them do not think so.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's February 2024 survey, 76% of Republicans and Republican leaners said liberals who are not religious have gone too far in keeping religious values out of government and public schools, against 27% of Democrats and Democratic leaners.",
+     "source_title": "8 in 10 Americans Say Religion Is Losing Influence in Public Life",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf",
+     "quote": "Most religiously unaffiliated Americans (72%) and Democrats (72%) say conservative Christians have gone too far. And most Christians (63%) and Republicans (76%) say secular liberals have gone too far.",
+     "group_reading": "76%",
+     "comparison_reading": "27%",
+     "comparison_group": "Democrats and Democratic leaners"
+    }
+   },
+   {
+    "story": "Many Republicans hold that restricting imports protects American jobs.",
+    "rejected_by": "Most Democrats, 61% of whom favored loosening trade restrictions in 2025.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Between 76% and 79% of Republicans favored restrictions on imports to protect American jobs in every Chicago Council survey from 2018 through July 2025.",
+     "source_title": "Americans Support Free Trade Agreements but Deeply Divided on Tariffs",
+     "publisher": "Chicago Council on Global Affairs",
+     "year": "2025",
+     "url": "https://globalaffairs.org/research/public-opinion-survey/americans-support-free-trade-agreements-deeply-divided-tariffs",
+     "quote": "Republicans' support for trade restrictions has stayed consistently between 76 and 79 percent in the seven years since.",
+     "group_reading": "76% to 79%",
+     "comparison_reading": "61% of Democrats favor loosening restrictions",
+     "comparison_group": "Democrats"
+    }
+   },
+   {
+    "story": "Many Republicans hold that Donald Trump stands up for people with their religious beliefs.",
+    "rejected_by": "Most Democrats; 70% say he does so a little or not at all.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's February 2024 survey, 67% of Republicans and Republican leaners said Trump stands up for people with their religious beliefs at least some, against 14% of Democrats and Democratic leaners.",
+     "source_title": "8 in 10 Americans Say Religion Is Losing Influence in Public Life",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf",
+     "quote": "Two-thirds of Republicans and independents who lean toward the GOP (67%) say Trump stands up for people with their religious beliefs",
+     "group_reading": "67%",
+     "comparison_reading": "14%",
+     "comparison_group": "Democrats and Democratic leaners"
+    }
+   },
+   {
+    "story": "Many Republicans held in 2024 that the state of the country's moral values was a very big problem.",
+    "rejected_by": "Most Democrats in 2024, though by early 2025 about half of each party said so.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's May 2024 survey, 61% of Republicans called the state of moral values a very big problem, against 32% of Democrats; by early 2025 the figures were 48% and 51%.",
+     "source_title": "Americans Continue to View Several Economic Issues as Top National Problems",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PP_2025.2.20_national-problems_REPORT.pdf",
+     "quote": "There has been a 13-point decline in the share of Republicans saying the state of moral values is a very big problem since last year (61% then, 48% now).",
+     "group_reading": "61%",
+     "comparison_reading": "32%",
+     "comparison_group": "Democrats and Democratic leaners"
+    }
+   }
+  ],
+  "arguments": [
+   {
+    "premise": "An appeal to the Bible as a guide for U.S. law carries more weight with Republicans than with Democrats.",
+    "weighed_less_by": "Democrats and religiously unaffiliated adults",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's February 2024 survey, 42% of Republicans and Republican leaners said the Bible should have more influence on U.S. laws than the will of the people when the two conflict, against 16% of Democrats and Democratic leaners.",
+     "source_title": "8 in 10 Americans Say Religion Is Losing Influence in Public Life",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf",
+     "quote": "42% of Republicans and Republican-leaning independents say that when the Bible and the will of the people conflict, the Bible should have more influence on U.S. laws than the will of the people. Just 16% of Democrats and Democratic-leaning independents say this.",
+     "group_reading": "42%",
+     "comparison_reading": "16%",
+     "comparison_group": "Democrats and Democratic leaners",
+     "question": "When the Bible and the will of the people conflict, which should have more influence on U.S. laws"
+    }
+   },
+   {
+    "premise": "An argument that a candidate shares the voter's own religious beliefs carries more weight with Republicans than with Democrats.",
+    "weighed_less_by": "Democrats",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's February 2024 survey, 51% of Republicans and Republican leaners said it is important to have a president with the same religious beliefs as their own, against 25% of Democrats and Democratic leaners.",
+     "source_title": "8 in 10 Americans Say Religion Is Losing Influence in Public Life",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf",
+     "quote": "Republicans and GOP leaners are twice as likely as Democrats and Democratic leaners to say it is important to have a president who has the same religious beliefs they do (51% vs. 25%).",
+     "group_reading": "51%",
+     "comparison_reading": "25%",
+     "comparison_group": "Democrats and Democratic leaners",
+     "question": "How important it is to have a president who has the same religious beliefs as your own"
+    }
+   },
+   {
+    "premise": "An appeal to military strength as the way to keep the peace carries more weight with Republicans than with Democrats.",
+    "weighed_less_by": "Democrats",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's January 2024 survey, 56% of Republicans and Republican leaners named strengthening the military a top priority, against 23% of Democrats and Democratic leaners.",
+     "source_title": "Americans' Top Policy Priority for 2024: Strengthening the Economy",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/02/PP_2024.02.29_policy-priorities_REPORT.pdf",
+     "quote": "By comparison, Republicans are much more likely to prioritize dealing with immigration (76% vs. 39%) and strengthening the military (56% vs. 23).",
+     "group_reading": "56%",
+     "comparison_reading": "23%",
+     "comparison_group": "Democrats and Democratic leaners",
+     "question": "Whether strengthening the military should be a top priority"
+    }
+   },
+   {
+    "premise": "An argument that tariffs give the United States leverage over other countries carries more weight with Republicans than with Democrats.",
+    "weighed_less_by": "Democrats and independents",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the Chicago Council's July 2025 survey, 78% of Republicans said tariffs are an effective approach to achieving U.S. foreign policy goals, against 37% of independents and 24% of Democrats.",
+     "source_title": "Americans Support Free Trade Agreements but Deeply Divided on Tariffs",
+     "publisher": "Chicago Council on Global Affairs",
+     "year": "2025",
+     "url": "https://globalaffairs.org/research/public-opinion-survey/americans-support-free-trade-agreements-deeply-divided-tariffs",
+     "quote": "Republicans, however, are far more likely to think so than average, with more than three-quarters saying they are effective (78%)",
+     "group_reading": "78%",
+     "comparison_reading": "24%",
+     "comparison_group": "Democrats",
+     "question": "Whether placing tariffs on imported goods is an effective approach to achieving U.S. foreign policy goals"
+    }
+   }
+  ],
+  "conclusions": [
+   {
+    "conclusion": "The Bible should have a great deal or some influence on U.S. laws.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's February 2024 survey, 67% of Republicans and Republican leaners said the Bible should have a great deal or some influence on U.S. laws, against 32% of Democrats and Democratic leaners.",
+     "source_title": "8 in 10 Americans Say Religion Is Losing Influence in Public Life",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf",
+     "quote": "Rep/lean Rep 67 42 23 2 33 Dem/lean Dem 32 16 16 1 67",
+     "group_reading": "67%",
+     "comparison_reading": "32%",
+     "comparison_group": "Democrats and Democratic leaners",
+     "question": "How much influence the Bible should have on U.S. laws"
+    }
+   },
+   {
+    "conclusion": "Abortion should be legal in all or most cases.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's April 2024 survey, 41% of Republicans and Republican leaners said abortion should be legal in all or most cases, against 85% of Democrats and Democratic leaners.",
+     "source_title": "Broad Public Support for Legal Abortion Persists 2 Years After Dobbs",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/05/PP_2024.5.13_abortion_REPORT.pdf",
+     "quote": "By comparison, Republicans and Republican leaners (41%) are far less likely to say abortion should be legal in all or most cases.",
+     "group_reading": "41%",
+     "comparison_reading": "85%",
+     "comparison_group": "Democrats and Democratic leaners",
+     "question": "Whether abortion should be legal in all or most cases"
+    }
+   },
+   {
+    "conclusion": "Dealing with climate change should be a top priority for the president and Congress.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's January 2024 survey, 12% of Republicans and Republican leaners named dealing with climate change a top priority, against 59% of Democrats and Democratic leaners.",
+     "source_title": "Americans' Top Policy Priority for 2024: Strengthening the Economy",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/02/PP_2024.02.29_policy-priorities_REPORT.pdf",
+     "quote": "For instance, Democrats are substantially more likely than Republicans to prioritize protecting the environment (63% vs. 23%) and dealing with climate change (59% vs. 12%).",
+     "group_reading": "12%",
+     "comparison_reading": "59%",
+     "comparison_group": "Democrats and Democratic leaners",
+     "question": "Whether dealing with climate change should be a top priority"
+    }
+   },
+   {
+    "conclusion": "Absentee ballot applications should be sent to all eligible voters before an election.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's October 2024 poll, 36% of Republicans favored sending absentee ballot applications to all eligible voters, against 87% of Democrats.",
+     "source_title": "Gallup Poll Social Series, October 2024: election-law policies",
+     "publisher": "Gallup",
+     "year": "2024",
+     "url": "https://news.gallup.com/file/poll/652532/2024_10_23_Election%20Laws%20Topline%20and%20Tabs.pdf",
+     "quote": "Sending absentee ballot applications to all eligible voters prior to an election 60 38",
+     "group_reading": "36%",
+     "comparison_reading": "87%",
+     "comparison_group": "Democrats",
+     "question": "Favor or oppose sending absentee ballot applications to all eligible voters prior to an election"
+    }
+   },
+   {
+    "conclusion": "The number of drop boxes for returning absentee ballots should be limited.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's October 2024 poll, 61% of Republicans favored limiting the number of drop boxes or locations for returning absentee ballots, against 20% of Democrats.",
+     "source_title": "Gallup Poll Social Series, October 2024: election-law policies",
+     "publisher": "Gallup",
+     "year": "2024",
+     "url": "https://news.gallup.com/file/poll/652532/2024_10_23_Election%20Laws%20Topline%20and%20Tabs.pdf",
+     "quote": "Limiting the number of drop boxes or locations for returning absentee ballots 40 58",
+     "group_reading": "61%",
+     "comparison_reading": "20%",
+     "comparison_group": "Democrats",
+     "question": "Favor or oppose limiting the number of drop boxes or locations for returning absentee ballots"
+    }
+   },
+   {
+    "conclusion": "Racism is a very big problem in the country today.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's January and February 2025 survey, 15% of Republicans and Republican leaners called racism a very big problem, against 55% of Democrats and Democratic leaners.",
+     "source_title": "Americans Continue to View Several Economic Issues as Top National Problems",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PP_2025.2.20_national-problems_REPORT.pdf",
+     "quote": "Racism (15% of Republicans, 55% of Democrats)",
+     "group_reading": "15%",
+     "comparison_reading": "55%",
+     "comparison_group": "Democrats and Democratic leaners",
+     "question": "How much of a problem racism is (share saying a very big problem)"
+    }
+   },
+   {
+    "conclusion": "Gun violence is a very big problem in the country today.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's January and February 2025 survey, 26% of Republicans and Republican leaners called gun violence a very big problem, against 69% of Democrats and Democratic leaners.",
+     "source_title": "Americans Continue to View Several Economic Issues as Top National Problems",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PP_2025.2.20_national-problems_REPORT.pdf",
+     "quote": "Wide partisan differences in views of climate change, illegal immigration and guns as national problems",
+     "group_reading": "26%",
+     "comparison_reading": "69%",
+     "comparison_group": "Democrats and Democratic leaners",
+     "question": "How much of a problem gun violence is (share saying a very big problem)"
+    }
+   }
+  ],
+  "record": [
+   {
+    "did": "Voters for the Republican nominee, Donald Trump, cast 77,302,580 votes in the 2024 presidential election, 49.80% of the national popular vote.",
+    "evidence": {
+     "kind": "record",
+     "finding": "Official 2024 results compiled by the Federal Election Commission from state election offices give Trump 77,302,580 votes (49.80%) and 312 electoral votes, against 75,017,613 votes (48.32%) for Kamala Harris.",
+     "source_title": "Official 2024 Presidential General Election Results",
+     "publisher": "Federal Election Commission",
+     "year": "2024",
+     "url": "https://www.fec.gov/documents/5644/2024presgeresults.pdf",
+     "quote": "Total: 364 921 41,294 77,302,580 359 Percentage: 0.00% 0.00% 0.03% 49.80% 0.00%"
+    }
+   },
+   {
+    "did": "People who voted for Trump in 2020 turned out again in 2024 at a higher rate (89%) than people who voted for Biden in 2020 (85%).",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's study of validated voters, 89% of 2020 Trump voters voted in 2024, against 85% of 2020 Biden voters.",
+     "source_title": "Behind Trump's 2024 Victory, a More Racially and Ethnically Diverse Voter Coalition",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PP-2025.6.26_validated-voters_report.pdf",
+     "quote": "Among all 2020 Trump voters, 89% voted in 2024, compared with 85% among Biden's 2020 voters.",
+     "group_reading": "89%",
+     "comparison_reading": "85%",
+     "comparison_group": "2020 Biden voters"
+    }
+   },
+   {
+    "did": "The coalition that voted Republican for president in 2024 was 78% White and 10% Hispanic, against 86% White and 7% Hispanic in 2020.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Pew's validated-voter study found Trump's 2024 voters were 78% White, 10% Hispanic, 3% Black and 3% Asian, more diverse than his 2020 voters (86% White).",
+     "source_title": "Behind Trump's 2024 Victory, a More Racially and Ethnically Diverse Voter Coalition",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PP-2025.6.26_validated-voters_report.pdf",
+     "quote": "Trump won with a voter coalition that was more racially and ethnically diverse than in 2020 or 2016, according to a new Pew Research Center analysis of the 2024 electorate."
+    }
+   },
+   {
+    "did": "Party leaders and delegates at the 2024 Republican National Convention, not rank-and-file voters, adopted a platform pledging no cuts to Social Security or Medicare.",
+    "predicts": [
+     8,
+     12
+    ],
+    "contradicts": [
+     1
+    ],
+    "evidence": {
+     "kind": "platform",
+     "finding": "The 2024 Republican platform promised to protect Social Security and Medicare with no cuts and no change to the retirement age.",
+     "source_title": "2024 Republican Party Platform",
+     "publisher": "Republican National Committee, via The American Presidency Project",
+     "year": "2024",
+     "url": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform",
+     "quote": "FIGHT FOR AND PROTECT SOCIAL SECURITY AND MEDICARE WITH NO CUTS, INCLUDING NO CHANGES TO THE RETIREMENT AGE"
+    }
+   },
+   {
+    "did": "Party leaders and delegates at the 2024 Republican National Convention, not rank-and-file voters, adopted a platform that leaves abortion law to the states.",
+    "contradicts": [
+     4
+    ],
+    "evidence": {
+     "kind": "platform",
+     "finding": "The 2024 Republican platform says the power over abortion has gone to the states and to voters, opposes late-term abortion, and backs access to birth control and IVF.",
+     "source_title": "2024 Republican Party Platform",
+     "publisher": "Republican National Committee, via The American Presidency Project",
+     "year": "2024",
+     "url": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform",
+     "quote": "We will oppose Late Term Abortion, while supporting mothers and policies that advance Prenatal Care, access to Birth Control, and IVF (fertility treatments)."
+    }
+   },
+   {
+    "did": "Party leaders and delegates at the 2024 Republican National Convention, not rank-and-file voters, adopted a platform backing baseline tariffs on foreign-made goods.",
+    "predicts": [
+     7
+    ],
+    "contradicts": [
+     11
+    ],
+    "evidence": {
+     "kind": "platform",
+     "finding": "The 2024 Republican platform commits the party to baseline tariffs on foreign-made goods and a reciprocal trade act.",
+     "source_title": "2024 Republican Party Platform",
+     "publisher": "Republican National Committee, via The American Presidency Project",
+     "year": "2024",
+     "url": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform",
+     "quote": "Republicans will support baseline Tariffs on Foreign-made goods, pass the Trump Reciprocal Trade Act"
+    }
+   }
+  ],
+  "splits": [
+   {
+    "split": "Republicans who call themselves MAGA supporters, 67% of Republicans in July 2025, backed economic aid to Ukraine less often (35%) than other Republicans (57%).",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the Chicago Council's July 2025 survey of 2,148 U.S. adults, 35% of MAGA Republicans supported more economic aid to Ukraine, against 57% of non-MAGA Republicans; MAGA Republicans split 49% to 50% on military aid.",
+     "source_title": "Dramatic Rise in Republican Support for Ukraine",
+     "publisher": "Chicago Council on Global Affairs",
+     "year": "2025",
+     "url": "https://globalaffairs.org/research/public-opinion-survey/dramatic-rise-republican-support-ukraine",
+     "quote": "Here, too, there are divisions among Republicans: only a third of MAGA Republicans (35%) support additional economic aid,",
+     "group_reading": "35% of MAGA Republicans",
+     "comparison_reading": "57%",
+     "comparison_group": "Non-MAGA Republicans",
+     "question": "Support for additional economic aid to Ukraine"
+    }
+   },
+   {
+    "split": "Conservative Republicans mostly say abortion should be illegal in all or most cases (71%), while moderate and liberal Republicans mostly say it should be legal in all or most cases (67%).",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's April 2024 survey, 71% of conservative Republicans said abortion should be illegal in all or most cases, while 67% of moderate and liberal Republicans said it should be legal in all or most cases.",
+     "source_title": "Broad Public Support for Legal Abortion Persists 2 Years After Dobbs",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/05/PP_2024.5.13_abortion_REPORT.pdf",
+     "quote": "However, two-thirds of moderate and liberal Republicans still say it should be.",
+     "group_reading": "71% of conservative Republicans say illegal",
+     "comparison_reading": "67% say legal",
+     "comparison_group": "Moderate and liberal Republicans"
+    }
+   },
+   {
+    "split": "Republicans divided on imposing tariffs in April 2025, when 55% supported them and only 27% strongly.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In an AP-NORC poll of 1,260 U.S. adults in April 2025, 55% of Republicans supported imposing tariffs, including 27% who strongly supported them.",
+     "source_title": "AP-NORC poll, April 2025: tariffs and consumer prices",
+     "publisher": "AP-NORC Center for Public Affairs Research",
+     "year": "2025",
+     "url": "https://apnorc.org/?p=10440",
+     "quote": "Fifty-five percent of Republicans support imposing tariffs, including 27% who strongly support the policy.",
+     "group_reading": "55%"
+    }
+   },
+   {
+    "split": "About three in ten Republican voters are White evangelical Protestants, while 15% have no religion, up from 9% in 2008.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2023 data, White evangelical Protestants made up 30% of Republican and Republican-leaning voters, White Catholics 18%, and religiously unaffiliated voters 15%.",
+     "source_title": "Changing Partisan Coalitions in a Politically Divided Nation",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/04/PP_2024.4.9_partisan-coalitions_REPORT.pdf",
+     "quote": "Among GOP voters, the shares who identify as White evangelical Protestants (30% now, 33% in 2008) and White Catholics (18% now and in 2008) are little changed over the past 15 years.",
+     "group_reading": "30%"
+    }
+   },
+   {
+    "split": "Republican voters divide about equally among those who never attended college (31%), those with some college (34%) and those with a bachelor's degree or more (35%).",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2023 data, 31% of Republican and Republican-leaning voters had no college experience, 34% had some college and 35% had a bachelor's degree or more; White voters without a degree were 51% of the coalition, down from 68% in 1996.",
+     "source_title": "Changing Partisan Coalitions in a Politically Divided Nation",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/04/PP_2024.4.9_partisan-coalitions_REPORT.pdf",
+     "quote": "Today, the GOP's supporters are divided about equally between those who never went to college (31%), those who attended college but didn't receive a bachelor's degree (34%) and those who have a bachelor's degree or more (35%).",
+     "group_reading": "35% with a bachelor's degree or more"
+    }
+   }
+  ],
+  "not_found": [
+   "No 2026 edition of Pew Research Center's annual policy priorities survey with figures for Republicans was found.",
+   "Gallup's most-important-problem readings broken down by party could not be opened.",
+   "Official 2024 Republican presidential primary results from state election offices could not be opened, so primary vote shares are not reported.",
+   "No survey from 2023 to 2025 on whether Republicans accept the 2020 election result was found; the figure reported dates from early 2021.",
+   "No survey comparing Republican donors' views with Republican voters' views on trade, Social Security or Ukraine was found.",
+   "No AP VoteCast 2024 figures on Republican voters' issue priorities were found.",
+   "No published typology of the Republican electorate, such as Echelon Insights', could be opened.",
+   "No recent survey breaking Republicans' issue priorities down by age within the party was found.",
+   "No survey from 2022 or later on Republicans' views of specific gun policies was found.",
+   "No figures on how Republican voters voted on abortion ballot measures in Republican-led states after the Dobbs decision were found.",
+   "The Social Security trustees' projection of when the trust fund runs short could not be opened."
+  ]
+ },
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "confirmed",
+    "note": "Pew, Changing Partisan Coalitions (April 9, 2024), overview p.4: the 2023 ATP annual profile survey of registered voters (Aug. 7-27, 2023) gives 49% Dem/lean Dem and 48% Rep/lean Rep. The quote appears word for word."
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "confirmed",
+    "note": "Pew national problems report (Feb. 20, 2025): 5,086 adults surveyed Jan. 27 to Feb. 2, 2025. The p.7 chart and the p.9 text give illegal immigration as a very big problem for 73% of Rep/lean Rep and 23% of Dem/lean Dem. The quote appears on p.7."
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "confirmed",
+    "note": "Pew policy priorities report (Feb. 29, 2024): 5,140 adults surveyed Jan. 16-21, 2024. On p.6-7, 76% of Rep/lean Rep and 39% of Dem/lean Dem call dealing with immigration a top priority for the president and Congress. The quote appears on p.6."
+   },
+   {
+    "id": "n0.a0",
+    "verdict": "confirmed",
+    "note": "Policy priorities report p.6 says, word for word: \"Between 2021 and 2022, the share of Republicans citing immigration as a top policy priority rose sharply, from 39% to 67%.\" The claim that the share moves with who holds the White House is the researcher's inference, not a figure."
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "confirmed",
+    "note": "Policy priorities report p.5 has the quote word for word, and the p.7 chart shows reducing the budget deficit at 68% Rep/lean Rep and 40% Dem/lean Dem. The survey was 5,140 adults, Jan. 16-21, 2024."
+   },
+   {
+    "id": "n1.e1",
+    "verdict": "confirmed",
+    "note": "National problems report p.7 chart: the federal budget deficit is a very big problem for 47% of Dem/lean Dem and 66% of Rep/lean Rep, 57% of all adults. The p.11 text agrees."
+   },
+   {
+    "id": "n1.a0",
+    "verdict": "corrected",
+    "finding": "In Pew's survey of January and February 2025, after the change of administration, the share of Democrats and Democratic leaners calling the federal budget deficit a very big problem rose from 35% in May 2024 to 47%, while the share of Republicans and Republican leaners fell from 71% to 66%.",
+    "group_reading": "Republicans: 71% in May 2024, 66% in early 2025",
+    "comparison_reading": "Democrats: 35% in May 2024, 47% in early 2025",
+    "quote": "The share of Democrats saying the deficit is a very big problem is 12 points higher today (47%) than last May (35%). In contrast, the share of Republicans saying the deficit is a very big problem has dropped 5 points over this period (from 71% to 66%).",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PP_2025.2.20_national-problems_REPORT.pdf",
+    "kind": "survey",
+    "note": "The quote is on p.3 of the cited report. The figure \"Republican priority on the deficit climbed from 54% in 2021 to 71% in 2023\" is not in this report. It comes from the 2024 policy priorities report (p.5 chart: Rep/lean Rep 54, 63, 71, 68 for 2021-2024), which asks a different question (top priority, not very big problem). The researcher's version also put a 71% from one question next to a 71% from another, which invites confusion. The corrected sentence uses only figures on the cited page, and they show the swing more directly. The 54-to-71 figures could be filed separately under the policy priorities URL."
+   },
+   {
+    "id": "n1.a1",
+    "verdict": "confirmed",
+    "note": "The UCSB American Presidency Project text of the 2024 Republican platform contains the quoted promise word for word. UCSB says the platform was approved by the platform committee on July 8, 2024 and formally adopted at the Republican National Convention on July 15, 2024, so \"adopted by party delegates\" is a fair description. The page does not itself say that Social Security and Medicare are among the largest federal programs."
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "confirmed",
+    "note": "Policy priorities report p.7 has the quote word for word, and the chart shows strengthening the military at 56% Rep/lean Rep and 23% Dem/lean Dem (Jan. 16-21, 2024)."
+   },
+   {
+    "id": "n2.e1",
+    "verdict": "confirmed",
+    "note": "Policy priorities report p.6: defending the country from future terrorist attacks is a top priority for 76% of Republicans and 51% of Democrats. The quoted sentence compares Republicans now (76%) with Republicans last year (65%). The 51% Democratic figure is in the next sentence, so the finding's comparison is right."
+   },
+   {
+    "id": "n2.a0",
+    "verdict": "corrected",
+    "finding": "In Pew's January 2024 survey, 61% of U.S. adults 65 and older but 21% of those 18 to 29 said strengthening the military should be a top priority, a 40-point age gap wider than the 33-point gap between Republicans and Republican leaners (56%) and Democrats and Democratic leaners (23%).",
+    "group_reading": "61% of adults 65 and older",
+    "comparison_reading": "21% of adults 18 to 29",
+    "quote": "A similar pattern plays out for ensuring Social Security is financially sound, dealing with immigration, reducing the availability of illegal drugs and strengthening the military.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/02/PP_2024.02.29_policy-priorities_REPORT.pdf",
+    "kind": "survey",
+    "note": "The age figures are right: the p.9 chart gives strengthening the military at 21% (18-29), 30% (30-49), 48% (50-64) and 61% (65+). The clause \"Republican voters are older than Democratic voters\" is not in this report. It is true according to Pew's Changing Partisan Coalitions report (April 2024, p.49): \"today Republican and Republican-leaning voters tend to be older than voters in the Democratic coalition\", with 33% of GOP voters 65 or older against 27% of Democratic voters. That fact can be filed under that URL. The corrected sentence uses only what the cited page carries."
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "confirmed",
+    "note": "Policy priorities report p.6 has the quote word for word. The p.4 text and the p.7 chart give reducing crime at 68% Rep/lean Rep and 47% Dem/lean Dem."
+   },
+   {
+    "id": "n3.e1",
+    "verdict": "confirmed",
+    "note": "National problems report p.7 chart: violent crime is a very big problem for 37% of Dem/lean Dem and 55% of Rep/lean Rep, 47% of all adults (Jan. 27 to Feb. 2, 2025)."
+   },
+   {
+    "id": "n3.a0",
+    "verdict": "confirmed",
+    "note": "Policy priorities report p.6 has the quote word for word. The Republican share rose 13 points and the Democratic share 8 points since 2021. On the p.7 chart the gap on crime is 21 points, against 37 on immigration and 28 on the deficit, so \"narrower\" holds."
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "confirmed",
+    "note": "Pew abortion report (May 13, 2024): 8,709 adults surveyed April 8-14, 2024. The p.8 chart row \"Rep/Lean Rep 57 11 46 31 11 41\" gives 57% net illegal in all or most cases. The Dem/Lean Dem net illegal is 14."
+   },
+   {
+    "id": "n4.e1",
+    "verdict": "confirmed",
+    "note": "Abortion report p.6 has the quote word for word. The chart labels the groups Rep/Lean Rep (40% harder) and Dem/Lean Dem (11% harder), which matches the comparison group."
+   },
+   {
+    "id": "n4.a0",
+    "verdict": "confirmed",
+    "note": "Abortion report p.3 has the quote word for word. On the p.8 chart, 67% of moderate and liberal Republicans say legal in all or most cases, while 71% of conservative Republicans say illegal in all or most cases. That supports \"held mainly by conservative Republicans\"."
+   },
+   {
+    "id": "n4.a1",
+    "verdict": "confirmed",
+    "note": "The UCSB text of the 2024 platform has the quoted sentence and also says Republicans \"will oppose Late Term Abortion, while supporting mothers and policies that advance Prenatal Care, access to Birth Control, and IVF (fertility treatments).\" The same paragraph cites the 14th Amendment to say that states are free to pass laws protecting life, which is consistent with leaving abortion law to the states."
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "corrected",
+    "finding": "In Gallup's October 1-12, 2024 poll of 1,023 U.S. adults, 98% of Republicans favored requiring all voters to provide photo identification at their voting place in order to vote, against 67% of Democrats.",
+    "group_reading": "98%",
+    "comparison_reading": "67%",
+    "quote": "QN107B: Favor/oppose photo identification BY Total + Gender + Race I + Age + Education + Party I.D. + Household Income",
+    "url": "https://news.gallup.com/file/poll/652532/2024_10_23_Election%20Laws%20Topline%20and%20Tabs.pdf",
+    "kind": "survey",
+    "note": "The figures are right, but the cited article does not give them. Its text says only that Republicans \"nearly unanimously\" back photo ID and that Democrats' support is \"about 30 points lower\". The 98% and 67% are in Gallup's own crosstabs (p.4, QN107B: Republican 98%, Independent 84%, Democrat 67%; unweighted n 242 Republicans, 196 Democrats). The item was asked of about 721 of the 1,023 respondents. The URL is changed so a reader can find the figures."
+   },
+   {
+    "id": "n5.e1",
+    "verdict": "confirmed",
+    "note": "Gallup crosstabs p.7, QN107G (proof of citizenship for first-time registrants): Republican 96%, Independent 84%, Democrat 66%, total 83%. The quote is the topline summary row on p.2."
+   },
+   {
+    "id": "n5.a0",
+    "verdict": "confirmed",
+    "note": "Gallup topline p.2 has 84% favor and 15% oppose for photo ID. In the crosstabs p.4, Democrats are at 67% with an unweighted Republican n of 242. The Party I.D. columns are Republican, Independent and Democrat, so leaners are not counted with the parties."
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "confirmed",
+    "note": "Pew religion in public life report (March 15, 2024): 12,693 respondents, Feb. 13-25, 2024. The p.11 chart gives \"Stands up for people with your religious beliefs\" as very or somewhat important for 78% of Republican/lean Rep and 53% of Democrat/lean Dem. The quote appears on p.10."
+   },
+   {
+    "id": "n6.e1",
+    "verdict": "confirmed",
+    "note": "Religion report p.15 has the quote word for word. The chart, worded \"liberals who are not religious have gone too far in trying to keep religious values out of the government and public schools\", gives 76% Rep/lean Rep and 27% Dem/lean Dem."
+   },
+   {
+    "id": "n6.a0",
+    "verdict": "corrected",
+    "finding": "In Pew's February 2024 survey, 43% of Republicans and Republican leaners said the federal government should enforce the separation of church and state, against 23% who said it should stop enforcing it.",
+    "group_reading": "43% say enforce",
+    "comparison_reading": "23% say stop enforcing (both readings among Republicans and Republican leaners)",
+    "quote": "But Republicans express more support for separation of church and state than opposition to it (43% vs. 23%).",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf",
+    "kind": "survey",
+    "note": "The 43% vs. 23% figure is on p.49 of the cited report, word for word. The second clause, \"15% of Republican voters have no religion\", is not in this report. It is true according to Pew's Changing Partisan Coalitions report (April 2024, p.54, 2023 registered voters): \"religious 'nones' have grown from 9% to 15% of GOP voters\". It can be filed under that URL. The corrected sentence keeps only what the cited page carries."
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "confirmed",
+    "note": "Chicago Council page (2025 survey, fielded July 18-30, 2025) says Republicans' support for trade restrictions 'has stayed consistently between 76 and 79 percent in the seven years since' the Council first asked the question in 2018, and that 61% of Democrats now favor loosening trade restrictions. The page gives no 2025 share of Democrats favoring restrictions; the comparison mixes restrict (Republicans) with loosen (Democrats), which the finding states openly."
+   },
+   {
+    "id": "n7.e1",
+    "verdict": "confirmed",
+    "note": "Page confirms 78% of Republicans and 24% of Democrats say tariffs are very or somewhat effective in achieving US foreign policy goals; survey fielded July 18-30, 2025 by Ipsos, weighted national sample of 2,148 adults. Quote appears."
+   },
+   {
+    "id": "n7.a0",
+    "verdict": "confirmed",
+    "note": "Page says 84% of Democrats and 80% of Republicans believe trade agreements are effective; the question asks whether signing free trade agreements is an effective approach to achieving US foreign policy goals, a qualifier the finding leaves out but which does not change its point. Quote appears."
+   },
+   {
+    "id": "n7.a1",
+    "verdict": "confirmed",
+    "note": "AP-NORC page 'Three-quarters of the public expect tariffs to increase consumer prices' (published April 24, 2025; fielded April 17-21, 2025, 1,260 adults) carries the quote word for word."
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "confirmed",
+    "note": "Pew report 'Americans' Top Policy Priority for 2024' (fielded Jan. 16-21, 2024, 5,140 adults): chart shows 'Making Social Security system financially sound' at 61% Rep/Lean Rep and 60% Dem/Lean Dem. Quote appears on page 7."
+   },
+   {
+    "id": "n8.a0",
+    "verdict": "confirmed",
+    "note": "Pew February 2025 report (fielded Jan. 27 to Feb. 2, 2025) chart shows 'The financial stability of Social Security and Medicare' at 43 Rep/Lean Rep, 51 Dem/Lean Dem, 47 total. The item bundles Medicare and asks 'very big problem', not 'top priority', so it is a different question from n8.e0; the clause about parity not holding is inference, not a fact the source states."
+   },
+   {
+    "id": "n9.e0",
+    "verdict": "confirmed",
+    "note": "Pew 2024 policy priorities report, page 4: 'While there are wide partisan differences on most policy goals, 65% of Democrats and 60% of Republicans rate this as a top priority.' Pew heads the paragraph 'There is bipartisan support for reducing the influence of money in politics.'"
+   },
+   {
+    "id": "n9.a0",
+    "verdict": "corrected",
+    "note": "The 66% and 78% figures are right, but 'the gap widened' compares the 2024 'top priority' question with the 2025 'very big problem' question, and Pew reports no widening. Pew's 2025 report says the parties 'generally agree' on the role of money in politics.",
+    "finding": "In Pew's January and February 2025 survey, 66% of Republicans and Republican leaners called the role of money in politics a very big problem for the country, against 78% of Democrats and Democratic leaners, and Pew described the two parties as generally agreeing on the issue.",
+    "group_reading": "66%",
+    "comparison_reading": "78%",
+    "quote": "Republicans and Democrats generally agree on the severity of several issues facing the country – including the role of money in politics and the affordability of health care.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PP_2025.2.20_national-problems_REPORT.pdf"
+   },
+   {
+    "id": "n10.e0",
+    "verdict": "confirmed",
+    "note": "Pew February 2025 report, page 8, lists 'The quality of public K-12 schools (45% of Republicans, 45% of Democrats)' among the issues where the parties are closely aligned; survey fielded Jan. 27 to Feb. 2, 2025."
+   },
+   {
+    "id": "n10.a0",
+    "verdict": "corrected",
+    "note": "The 76% and 27% figures are right (Pew, fielded Feb. 13-25, 2024). But the question asks whether liberals who are not religious have gone too far in trying to keep religious values out of 'the government and public schools', not schools alone, and it does not ask what schools should teach.",
+    "finding": "In Pew's February 2024 survey, 76% of Republicans and Republican leaners, against 27% of Democrats and Democratic leaners, said liberals who are not religious have gone too far in trying to keep religious values out of the government and public schools.",
+    "group_reading": "76%",
+    "comparison_reading": "27%",
+    "quote": "And most Christians (63%) and Republicans (76%) say secular liberals have gone too far.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf"
+   },
+   {
+    "id": "n11.e0",
+    "verdict": "confirmed",
+    "note": "Pew February 2025 report, page 8: 'Inflation (73% of Republicans, 53% of Democrats)'; the page 7 chart gives the same figures for Rep/Lean Rep and Dem/Lean Dem. The survey was fielded Jan. 27 to Feb. 2, 2025, days into the new administration."
+   },
+   {
+    "id": "n11.e1",
+    "verdict": "confirmed",
+    "note": "AP-NORC poll fielded April 17-21, 2025 among 1,260 adults; the quote appears word for word. The same page says 82% of Democrats oppose tariffs."
+   },
+   {
+    "id": "n11.e2",
+    "verdict": "confirmed",
+    "note": "AP-NORC page: 'Seventy-six percent think Trump's tariff policies will make the cost of consumer products higher.' The page says most Democrats and Republicans expect this but gives no partisan figure."
+   },
+   {
+    "id": "n11.a0",
+    "verdict": "confirmed",
+    "note": "Chicago Council page gives 78% of Republicans and 24% of Democrats saying tariffs are effective in achieving US foreign policy goals, and the quoted 54-point gap. Survey July 18-30, 2025. That price worries are outweighed is inference."
+   },
+   {
+    "id": "n12.e0",
+    "verdict": "confirmed",
+    "note": "Pew 'Changing Partisan Coalitions in a Politically Divided Nation' (April 9, 2024), page 49: 2023 registered voters, Rep/Lean Rep 32% aged 50 to 64 and 33% aged 65+ (65% total), Dem/Lean Dem 27% each (54%). Quote appears."
+   },
+   {
+    "id": "n12.e1",
+    "verdict": "confirmed",
+    "note": "Pew 2024 policy priorities report, page 9 chart: 'Making Social Security system financially sound' at 38% ages 18-29, 54% ages 30-49, 73% ages 50-64, 77% ages 65+. Quote appears in the text beside the chart."
+   },
+   {
+    "id": "n12.e2",
+    "verdict": "confirmed",
+    "note": "The American Presidency Project text of the 2024 Republican Party Platform carries the quoted promise (item 14 of the twenty). Its note says the platform committee approved it on July 8, 2024 and the Republican National Convention formally adopted it on July 15, 2024."
+   },
+   {
+    "id": "n12.a0",
+    "verdict": "confirmed",
+    "note": "Pew February 2025 report, page 7 chart: financial stability of Social Security and Medicare a very big problem for 43% Rep/Lean Rep and 51% Dem/Lean Dem (47% total)."
+   },
+   {
+    "id": "s0",
+    "verdict": "corrected",
+    "note": "Figures, sample (1,055 adults) and dates (Jan. 28 to Feb. 1, 2021) all match the AP story of Feb. 5, 2021. The quote dropped words without marking it: the article reads 'The poll from The Associated Press-NORC Center for Public Affairs Research shows 33%...', not 'The poll shows 33%...'. Only the quote is corrected; the finding stands.",
+    "finding": "In an AP-NORC poll of 1,055 adults taken from January 28 to February 1, 2021, 65% of Republicans said Biden was not legitimately elected, and 33% said he was.",
+    "group_reading": "65%",
+    "comparison_reading": "",
+    "quote": "The poll from The Associated Press-NORC Center for Public Affairs Research shows 33% of Republicans say Biden was legitimately elected as the 46th president of the United States, while 65% say he was not.",
+    "url": "https://www.yahoo.com/news/ap-norc-poll-most-republicans-174518412.html",
+    "kind": "news"
+   },
+   {
+    "id": "s1",
+    "verdict": "confirmed",
+    "note": "Pew report of March 15, 2024 (survey Feb. 13-25, 2024), page 15. The chart gives Rep/lean Rep 76% and Dem/lean Dem 27% for 'Liberals who are not religious have gone too far in trying to keep religious values out of the government and public schools'. The quote appears verbatim."
+   },
+   {
+    "id": "s2",
+    "verdict": "confirmed",
+    "note": "Chicago Council article of Dec. 1, 2025 (survey July 18-30, 2025, 2,148 adults). It says Republican support for trade restrictions has 'stayed consistently between 76 and 79 percent in the seven years since' 2018, and that 61% of Democrats now back loosening restrictions. The quote appears. The article does not list each year's figure, so 'every survey' rests on its summary."
+   },
+   {
+    "id": "s3",
+    "verdict": "confirmed",
+    "note": "Pew religion report, pages 12-13 (survey Feb. 13-25, 2024): Rep/lean Rep 67% say Trump stands up for people with their religious beliefs a great deal, quite a bit or some, against 14% of Dem/lean Dem. The quote appears verbatim."
+   },
+   {
+    "id": "s4",
+    "verdict": "confirmed",
+    "note": "Pew national problems report, Feb. 20, 2025 (survey Jan. 27 to Feb. 2, 2025), page 6. It says about a year ago 32% of Democrats called moral values a very big problem, now 51%, and Republicans went from 61% to 48%. The same report dates the prior wave to May 2024. The groups are Rep/lean Rep and Dem/lean Dem. The quote appears verbatim."
+   },
+   {
+    "id": "a0",
+    "verdict": "confirmed",
+    "note": "Pew religion report, page 10 and the table on page 47 (survey Feb. 13-25, 2024): Republicans and leaners 42%, Democrats and leaners 16%. The quote appears verbatim on page 10."
+   },
+   {
+    "id": "a1",
+    "verdict": "confirmed",
+    "note": "Pew religion report, page 10, with the chart on page 11 (very/somewhat important to have a president with the same religious beliefs: Rep/lean Rep 51, Dem/lean Dem 25). The quote appears verbatim."
+   },
+   {
+    "id": "a2",
+    "verdict": "confirmed",
+    "note": "Pew policy priorities report, Feb. 29, 2024 (survey Jan. 16-21, 2024, 5,140 adults), page 7: strengthening the military is a top priority for 56% of Rep/lean Rep and 23% of Dem/lean Dem. The quote appears verbatim, including the missing % after 23."
+   },
+   {
+    "id": "a3",
+    "verdict": "confirmed",
+    "note": "Chicago Council, July 2025 survey. The question is whether tariffs are somewhat or very effective in achieving US foreign policy goals (44% of all adults). Republicans 78%, independents 37%, Democrats 24%. The quote appears."
+   },
+   {
+    "id": "c0",
+    "verdict": "confirmed",
+    "note": "Pew religion report, table on page 47: Rep/lean Rep NET great deal/some influence 67, Bible over the will of the people 42, will of the people 23, no answer 2, not much/none 33; Dem/lean Dem 32, 16, 16, 1, 67. The quoted table row matches. The prose on page 46 says the same: 'While 67% of Republicans and Republican leaners say the Bible should influence U.S. laws at least some, only 32% of Democrats and Democratic leaners share this opinion.'"
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "note": "Pew abortion report, May 13, 2024 (survey April 8-14, 2024, 8,709 adults), page 3: Dem/lean Dem 85%, Rep/lean Rep 41% say legal in all or most cases. The quote appears verbatim."
+   },
+   {
+    "id": "c2",
+    "verdict": "confirmed",
+    "note": "Pew policy priorities report (survey Jan. 16-21, 2024), page 7: dealing with climate change is a top priority for 12% of Rep/lean Rep and 59% of Dem/lean Dem. The quote appears verbatim."
+   },
+   {
+    "id": "c3",
+    "verdict": "confirmed",
+    "note": "Gallup topline (survey Oct. 1-12, 2024, 1,023 adults). The crosstab QN107E gives 36% of Republicans and 87% of Democrats in favor of sending absentee ballot applications to all eligible voters. The quoted line is the overall result (60 favor, 38 oppose), which appears on page 2. The party figures are in the crosstab on page 6."
+   },
+   {
+    "id": "c4",
+    "verdict": "confirmed",
+    "note": "Gallup topline (survey Oct. 1-12, 2024). The crosstab QN107F gives 61% of Republicans and 20% of Democrats in favor of limiting drop boxes or locations for returning absentee ballots. The quoted line is the overall result (40 favor, 58 oppose), which appears on page 2."
+   },
+   {
+    "id": "c5",
+    "verdict": "confirmed",
+    "note": "Pew national problems report (survey Jan. 27 to Feb. 2, 2025), page 8: 'Racism (15% of Republicans, 55% of Democrats)'. The chart groups are Rep/lean Rep and Dem/lean Dem."
+   },
+   {
+    "id": "c6",
+    "verdict": "confirmed",
+    "note": "Pew national problems report (survey Jan. 27 to Feb. 2, 2025): gun violence is a very big problem for 26% of Rep/lean Rep and 69% of Dem/lean Dem (chart on page 7, text on page 9). The quote is the chart's title and appears as written, but it carries no figure. A better quote, from page 9: 'While 69% of Democrats see gun violence as a very big problem, just 26% of Republicans say the same.'"
+   },
+   {
+    "id": "r0",
+    "verdict": "confirmed",
+    "note": "FEC official 2024 results, compiled January 16, 2025 from state election offices. Trump has 77,302,580 votes (49.80%) and 312 electoral votes; Harris has 75,017,613 (48.32%) and 226. The quoted 'Total:' and 'Percentage:' lines on page 5 match."
+   },
+   {
+    "id": "r1",
+    "verdict": "confirmed",
+    "note": "Pew validated-voter report, June 26, 2025 (survey Nov. 12-17, 2024, turnout checked against voter files), page 16. The quote appears verbatim. 'Survey' is the right kind: vote choice is self-reported, and turnout is validated against records."
+   },
+   {
+    "id": "r2",
+    "verdict": "confirmed",
+    "note": "Pew validated-voter report, page 7 chart: Trump 2024 voters were 78% White, 3% Black, 10% Hispanic, 3% Asian and 4% other; Trump 2020 voters were 86% White, 2% Black, 7% Hispanic, 3% Asian and 2% other. The quote appears verbatim."
+   },
+   {
+    "id": "r3",
+    "verdict": "confirmed",
+    "note": "The UCSB American Presidency Project text of the 2024 Republican platform has 'FIGHT FOR AND PROTECT SOCIAL SECURITY AND MEDICARE WITH NO CUTS, INCLUDING NO CHANGES TO THE RETIREMENT AGE'. It was adopted at the convention on July 15, 2024."
+   },
+   {
+    "id": "r4",
+    "verdict": "confirmed",
+    "note": "The platform says 'After 51 years, because of us, that power has been given to the States and to a vote of the People.' The quoted sentence on late-term abortion, prenatal care, birth control and IVF appears verbatim."
+   },
+   {
+    "id": "r5",
+    "verdict": "confirmed",
+    "note": "The platform's Chapter Five reads 'Republicans will support baseline Tariffs on Foreign-made goods, pass the Trump Reciprocal Trade Act', as quoted."
+   },
+   {
+    "id": "sp0",
+    "verdict": "confirmed",
+    "note": "Chicago Council (survey July 18-30, 2025, 2,148 adults). For economic aid to Ukraine, MAGA Republicans are at 35% and non-MAGA Republicans at 57%. On military aid, MAGA Republicans split 49% for and 50% against. A footnote says 67% of self-described Republicans consider themselves MAGA supporters. The quote appears."
+   },
+   {
+    "id": "sp1",
+    "verdict": "confirmed",
+    "note": "Pew abortion report (survey April 8-14, 2024). The page 8 chart gives conservative Republicans NET illegal 71 (16 all cases, 55 most) against 27 legal, and moderate and liberal Republicans 67 legal against 31 illegal. The prose on page 9 says 76% of conservative Republicans say illegal, which looks like a typo because 76 plus 27 is more than 100. The finding's 71% follows the chart. The quote appears on page 3."
+   },
+   {
+    "id": "sp2",
+    "verdict": "confirmed",
+    "note": "AP-NORC release of April 24, 2025, 'Three-quarters of the public expect tariffs to increase consumer prices' (survey April 17-21, 2025, 1,260 adults). The quote appears verbatim."
+   },
+   {
+    "id": "sp3",
+    "verdict": "confirmed",
+    "note": "Pew partisan coalitions report, April 9, 2024, page 54. It covers registered voters, Rep/lean Rep, from the 2023 annual totals: White evangelical Protestants 30% (33% in 2008), White Catholics 18%, and religious 'nones' up from 9% to 15%. The quote appears verbatim."
+   },
+   {
+    "id": "sp4",
+    "verdict": "confirmed",
+    "note": "Pew partisan coalitions report, page 50 for the education shares (31%, 34%, 35%) and page 52 for the share of White voters without a college degree (down from 68% in 1996 to 51%). The quote appears verbatim."
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "shown",
+    "objection": "The share of Republicans and Republican leaners calling immigration a top priority jumped from 39% to 67% between January 2021 and January 2022, after the presidency passed to a Democrat, so much of the gap with Democrats may track opposition to the party in power rather than a lasting need.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/02/PP_2024.02.29_policy-priorities_REPORT.pdf"
+   },
+   {
+    "need": 1,
+    "tie": "shown",
+    "objection": "After Donald Trump returned to office, the share of Republicans and Republican leaners calling the federal budget deficit a very big problem fell from 71% to 66% while the Democratic share rose from 35% to 47%, so deficit concern among Republicans appears to follow which party holds the White House.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PP_2025.2.20_national-problems_REPORT.pdf"
+   },
+   {
+    "need": 2,
+    "tie": "shown",
+    "objection": "Age divides Americans on strengthening the military more than party does (61% of adults 65 and older against 21% of those 18 to 29, beside 56% of Republicans and Republican leaners against 23% of Democrats), and Republican voters are older than Democratic voters, so the gap may reflect the age of Republicans more than their party.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/02/PP_2024.02.29_policy-priorities_REPORT.pdf"
+   },
+   {
+    "need": 3,
+    "tie": "shown",
+    "objection": "Nearly half of Democrats and Democratic leaners (47%) also rank reducing crime a top priority, so protection from violent crime is a need Republicans and Republican leaners share widely with Democrats and hold only somewhat more often.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/02/PP_2024.02.29_policy-priorities_REPORT.pdf"
+   },
+   {
+    "need": 4,
+    "tie": "shown",
+    "objection": "Two in five Republicans and Republican leaners (41%) say abortion should be legal in all or most cases, including two-thirds of moderate and liberal Republicans, so laws against abortion are a need of conservative Republicans more than of Republicans as a whole.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/05/PP_2024.5.13_abortion_REPORT.pdf"
+   },
+   {
+    "need": 5,
+    "tie": "shown",
+    "objection": "Two-thirds of Democrats (67%) and 84% of all U.S. adults also favor photo identification at the polls, so voter identification is common ground on which Republicans differ from Democrats only in degree, and Gallup's party figures rest on about 240 Republicans.",
+    "objection_url": "https://news.gallup.com/file/poll/652532/2024_10_23_Election%20Laws%20Topline%20and%20Tabs.pdf"
+   },
+   {
+    "need": 6,
+    "tie": "shown",
+    "objection": "A majority of Democrats and Democratic leaners (53%) and 64% of all U.S. adults also say it is important to have a president who stands up for people with their religious beliefs, so Republicans and Republican leaners (78%) hold a widely shared need somewhat more often rather than a need of their own.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf"
+   },
+   {
+    "need": 7,
+    "tie": "shown",
+    "objection": "Republicans' support for restricting imports has been measured by the Chicago Council only since President Trump's first trade war in 2018, and 80% of Republicans also call free trade agreements effective, nearly as many as Democrats (84%), so the gap may reflect support for a party leader's tariff policy rather than a lasting need among Republicans for protection from imports.",
+    "objection_url": "https://globalaffairs.org/research/public-opinion-survey/americans-support-free-trade-agreements-deeply-divided-tariffs"
+   },
+   {
+    "need": 8,
+    "tie": "shown",
+    "objection": "Republicans and Republican leaners were less likely than Democrats and Democratic leaners to call the financial stability of Social Security and Medicare a very big problem in Pew's early 2025 survey (43% against 51%), so the common ground on Social Security may depend on which party holds the White House.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PP_2025.2.20_national-problems_REPORT.pdf"
+   },
+   {
+    "need": 9,
+    "tie": "shown",
+    "objection": "Republicans and Republican leaners trailed Democrats and Democratic leaners by 12 points (66% against 78%) in calling the role of money in politics a very big problem in Pew's early 2025 survey, so concern about big donors may move Democrats more than the 5-point gap on the 2024 priority question suggests.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PP_2025.2.20_national-problems_REPORT.pdf"
+   },
+   {
+    "need": 10,
+    "tie": "shown",
+    "objection": "Republicans and Democrats who call the quality of public K-12 schools a very big problem may want opposite things from those schools, since 76% of Republicans and Republican leaners but only 27% of Democrats and Democratic leaners say liberals who are not religious have gone too far in keeping religious values out of the government and public schools.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf"
+   },
+   {
+    "need": 11,
+    "tie": "shown",
+    "objection": "By April 2025 AP-NORC found that, across the board, Democrats and independents were more worried than Republicans about the economic concerns it asked about, grocery costs among them, so the 20-point Republican lead on inflation in Pew's survey taken days into President Trump's second term may reflect which party held power in 2024 rather than a lasting need among Republicans.",
+    "objection_url": "https://apnorc.org/?p=10440"
+   },
+   {
+    "need": 12,
+    "tie": "shown",
+    "objection": "Republicans and Republican leaners were no more likely than Democrats and Democratic leaners to make Social Security's finances a top priority in 2024 (61% against 60%), and were less likely to call the financial stability of Social Security and Medicare a very big problem in 2025 (43% against 51%), so an older voter base does not show that protecting benefits moves Republicans more.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PP_2025.2.20_national-problems_REPORT.pdf"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "confirmed",
+     "note": "Pew, Changing Partisan Coalitions (April 9, 2024), overview p.4: the 2023 ATP annual profile survey of registered voters (Aug. 7-27, 2023) gives 49% Dem/lean Dem and 48% Rep/lean Rep. The quote appears word for word."
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "confirmed",
+     "note": "Pew national problems report (Feb. 20, 2025): 5,086 adults surveyed Jan. 27 to Feb. 2, 2025. The p.7 chart and the p.9 text give illegal immigration as a very big problem for 73% of Rep/lean Rep and 23% of Dem/lean Dem. The quote appears on p.7."
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "confirmed",
+     "note": "Pew policy priorities report (Feb. 29, 2024): 5,140 adults surveyed Jan. 16-21, 2024. On p.6-7, 76% of Rep/lean Rep and 39% of Dem/lean Dem call dealing with immigration a top priority for the president and Congress. The quote appears on p.6."
+    },
+    {
+     "id": "n0.a0",
+     "verdict": "confirmed",
+     "note": "Policy priorities report p.6 says, word for word: \"Between 2021 and 2022, the share of Republicans citing immigration as a top policy priority rose sharply, from 39% to 67%.\" The claim that the share moves with who holds the White House is the researcher's inference, not a figure."
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "confirmed",
+     "note": "Policy priorities report p.5 has the quote word for word, and the p.7 chart shows reducing the budget deficit at 68% Rep/lean Rep and 40% Dem/lean Dem. The survey was 5,140 adults, Jan. 16-21, 2024."
+    },
+    {
+     "id": "n1.e1",
+     "verdict": "confirmed",
+     "note": "National problems report p.7 chart: the federal budget deficit is a very big problem for 47% of Dem/lean Dem and 66% of Rep/lean Rep, 57% of all adults. The p.11 text agrees."
+    },
+    {
+     "id": "n1.a0",
+     "verdict": "corrected",
+     "finding": "In Pew's survey of January and February 2025, after the change of administration, the share of Democrats and Democratic leaners calling the federal budget deficit a very big problem rose from 35% in May 2024 to 47%, while the share of Republicans and Republican leaners fell from 71% to 66%.",
+     "group_reading": "Republicans: 71% in May 2024, 66% in early 2025",
+     "comparison_reading": "Democrats: 35% in May 2024, 47% in early 2025",
+     "quote": "The share of Democrats saying the deficit is a very big problem is 12 points higher today (47%) than last May (35%). In contrast, the share of Republicans saying the deficit is a very big problem has dropped 5 points over this period (from 71% to 66%).",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PP_2025.2.20_national-problems_REPORT.pdf",
+     "kind": "survey",
+     "note": "The quote is on p.3 of the cited report. The figure \"Republican priority on the deficit climbed from 54% in 2021 to 71% in 2023\" is not in this report. It comes from the 2024 policy priorities report (p.5 chart: Rep/lean Rep 54, 63, 71, 68 for 2021-2024), which asks a different question (top priority, not very big problem). The researcher's version also put a 71% from one question next to a 71% from another, which invites confusion. The corrected sentence uses only figures on the cited page, and they show the swing more directly. The 54-to-71 figures could be filed separately under the policy priorities URL."
+    },
+    {
+     "id": "n1.a1",
+     "verdict": "confirmed",
+     "note": "The UCSB American Presidency Project text of the 2024 Republican platform contains the quoted promise word for word. UCSB says the platform was approved by the platform committee on July 8, 2024 and formally adopted at the Republican National Convention on July 15, 2024, so \"adopted by party delegates\" is a fair description. The page does not itself say that Social Security and Medicare are among the largest federal programs."
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "confirmed",
+     "note": "Policy priorities report p.7 has the quote word for word, and the chart shows strengthening the military at 56% Rep/lean Rep and 23% Dem/lean Dem (Jan. 16-21, 2024)."
+    },
+    {
+     "id": "n2.e1",
+     "verdict": "confirmed",
+     "note": "Policy priorities report p.6: defending the country from future terrorist attacks is a top priority for 76% of Republicans and 51% of Democrats. The quoted sentence compares Republicans now (76%) with Republicans last year (65%). The 51% Democratic figure is in the next sentence, so the finding's comparison is right."
+    },
+    {
+     "id": "n2.a0",
+     "verdict": "corrected",
+     "finding": "In Pew's January 2024 survey, 61% of U.S. adults 65 and older but 21% of those 18 to 29 said strengthening the military should be a top priority, a 40-point age gap wider than the 33-point gap between Republicans and Republican leaners (56%) and Democrats and Democratic leaners (23%).",
+     "group_reading": "61% of adults 65 and older",
+     "comparison_reading": "21% of adults 18 to 29",
+     "quote": "A similar pattern plays out for ensuring Social Security is financially sound, dealing with immigration, reducing the availability of illegal drugs and strengthening the military.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/02/PP_2024.02.29_policy-priorities_REPORT.pdf",
+     "kind": "survey",
+     "note": "The age figures are right: the p.9 chart gives strengthening the military at 21% (18-29), 30% (30-49), 48% (50-64) and 61% (65+). The clause \"Republican voters are older than Democratic voters\" is not in this report. It is true according to Pew's Changing Partisan Coalitions report (April 2024, p.49): \"today Republican and Republican-leaning voters tend to be older than voters in the Democratic coalition\", with 33% of GOP voters 65 or older against 27% of Democratic voters. That fact can be filed under that URL. The corrected sentence uses only what the cited page carries."
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "confirmed",
+     "note": "Policy priorities report p.6 has the quote word for word. The p.4 text and the p.7 chart give reducing crime at 68% Rep/lean Rep and 47% Dem/lean Dem."
+    },
+    {
+     "id": "n3.e1",
+     "verdict": "confirmed",
+     "note": "National problems report p.7 chart: violent crime is a very big problem for 37% of Dem/lean Dem and 55% of Rep/lean Rep, 47% of all adults (Jan. 27 to Feb. 2, 2025)."
+    },
+    {
+     "id": "n3.a0",
+     "verdict": "confirmed",
+     "note": "Policy priorities report p.6 has the quote word for word. The Republican share rose 13 points and the Democratic share 8 points since 2021. On the p.7 chart the gap on crime is 21 points, against 37 on immigration and 28 on the deficit, so \"narrower\" holds."
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "confirmed",
+     "note": "Pew abortion report (May 13, 2024): 8,709 adults surveyed April 8-14, 2024. The p.8 chart row \"Rep/Lean Rep 57 11 46 31 11 41\" gives 57% net illegal in all or most cases. The Dem/Lean Dem net illegal is 14."
+    },
+    {
+     "id": "n4.e1",
+     "verdict": "confirmed",
+     "note": "Abortion report p.6 has the quote word for word. The chart labels the groups Rep/Lean Rep (40% harder) and Dem/Lean Dem (11% harder), which matches the comparison group."
+    },
+    {
+     "id": "n4.a0",
+     "verdict": "confirmed",
+     "note": "Abortion report p.3 has the quote word for word. On the p.8 chart, 67% of moderate and liberal Republicans say legal in all or most cases, while 71% of conservative Republicans say illegal in all or most cases. That supports \"held mainly by conservative Republicans\"."
+    },
+    {
+     "id": "n4.a1",
+     "verdict": "confirmed",
+     "note": "The UCSB text of the 2024 platform has the quoted sentence and also says Republicans \"will oppose Late Term Abortion, while supporting mothers and policies that advance Prenatal Care, access to Birth Control, and IVF (fertility treatments).\" The same paragraph cites the 14th Amendment to say that states are free to pass laws protecting life, which is consistent with leaving abortion law to the states."
+    },
+    {
+     "id": "n5.e0",
+     "verdict": "corrected",
+     "finding": "In Gallup's October 1-12, 2024 poll of 1,023 U.S. adults, 98% of Republicans favored requiring all voters to provide photo identification at their voting place in order to vote, against 67% of Democrats.",
+     "group_reading": "98%",
+     "comparison_reading": "67%",
+     "quote": "QN107B: Favor/oppose photo identification BY Total + Gender + Race I + Age + Education + Party I.D. + Household Income",
+     "url": "https://news.gallup.com/file/poll/652532/2024_10_23_Election%20Laws%20Topline%20and%20Tabs.pdf",
+     "kind": "survey",
+     "note": "The figures are right, but the cited article does not give them. Its text says only that Republicans \"nearly unanimously\" back photo ID and that Democrats' support is \"about 30 points lower\". The 98% and 67% are in Gallup's own crosstabs (p.4, QN107B: Republican 98%, Independent 84%, Democrat 67%; unweighted n 242 Republicans, 196 Democrats). The item was asked of about 721 of the 1,023 respondents. The URL is changed so a reader can find the figures."
+    },
+    {
+     "id": "n5.e1",
+     "verdict": "confirmed",
+     "note": "Gallup crosstabs p.7, QN107G (proof of citizenship for first-time registrants): Republican 96%, Independent 84%, Democrat 66%, total 83%. The quote is the topline summary row on p.2."
+    },
+    {
+     "id": "n5.a0",
+     "verdict": "confirmed",
+     "note": "Gallup topline p.2 has 84% favor and 15% oppose for photo ID. In the crosstabs p.4, Democrats are at 67% with an unweighted Republican n of 242. The Party I.D. columns are Republican, Independent and Democrat, so leaners are not counted with the parties."
+    },
+    {
+     "id": "n6.e0",
+     "verdict": "confirmed",
+     "note": "Pew religion in public life report (March 15, 2024): 12,693 respondents, Feb. 13-25, 2024. The p.11 chart gives \"Stands up for people with your religious beliefs\" as very or somewhat important for 78% of Republican/lean Rep and 53% of Democrat/lean Dem. The quote appears on p.10."
+    },
+    {
+     "id": "n6.e1",
+     "verdict": "confirmed",
+     "note": "Religion report p.15 has the quote word for word. The chart, worded \"liberals who are not religious have gone too far in trying to keep religious values out of the government and public schools\", gives 76% Rep/lean Rep and 27% Dem/lean Dem."
+    },
+    {
+     "id": "n6.a0",
+     "verdict": "corrected",
+     "finding": "In Pew's February 2024 survey, 43% of Republicans and Republican leaners said the federal government should enforce the separation of church and state, against 23% who said it should stop enforcing it.",
+     "group_reading": "43% say enforce",
+     "comparison_reading": "23% say stop enforcing (both readings among Republicans and Republican leaners)",
+     "quote": "But Republicans express more support for separation of church and state than opposition to it (43% vs. 23%).",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf",
+     "kind": "survey",
+     "note": "The 43% vs. 23% figure is on p.49 of the cited report, word for word. The second clause, \"15% of Republican voters have no religion\", is not in this report. It is true according to Pew's Changing Partisan Coalitions report (April 2024, p.54, 2023 registered voters): \"religious 'nones' have grown from 9% to 15% of GOP voters\". It can be filed under that URL. The corrected sentence keeps only what the cited page carries."
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "shown",
+     "objection": "The share of Republicans and Republican leaners calling immigration a top priority jumped from 39% to 67% between January 2021 and January 2022, after the presidency passed to a Democrat, so much of the gap with Democrats may track opposition to the party in power rather than a lasting need.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/02/PP_2024.02.29_policy-priorities_REPORT.pdf"
+    },
+    {
+     "need": 1,
+     "tie": "shown",
+     "objection": "After Donald Trump returned to office, the share of Republicans and Republican leaners calling the federal budget deficit a very big problem fell from 71% to 66% while the Democratic share rose from 35% to 47%, so deficit concern among Republicans appears to follow which party holds the White House.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PP_2025.2.20_national-problems_REPORT.pdf"
+    },
+    {
+     "need": 2,
+     "tie": "shown",
+     "objection": "Age divides Americans on strengthening the military more than party does (61% of adults 65 and older against 21% of those 18 to 29, beside 56% of Republicans and Republican leaners against 23% of Democrats), and Republican voters are older than Democratic voters, so the gap may reflect the age of Republicans more than their party.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/02/PP_2024.02.29_policy-priorities_REPORT.pdf"
+    },
+    {
+     "need": 3,
+     "tie": "shown",
+     "objection": "Nearly half of Democrats and Democratic leaners (47%) also rank reducing crime a top priority, so protection from violent crime is a need Republicans and Republican leaners share widely with Democrats and hold only somewhat more often.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/02/PP_2024.02.29_policy-priorities_REPORT.pdf"
+    },
+    {
+     "need": 4,
+     "tie": "shown",
+     "objection": "Two in five Republicans and Republican leaners (41%) say abortion should be legal in all or most cases, including two-thirds of moderate and liberal Republicans, so laws against abortion are a need of conservative Republicans more than of Republicans as a whole.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/05/PP_2024.5.13_abortion_REPORT.pdf"
+    },
+    {
+     "need": 5,
+     "tie": "shown",
+     "objection": "Two-thirds of Democrats (67%) and 84% of all U.S. adults also favor photo identification at the polls, so voter identification is common ground on which Republicans differ from Democrats only in degree, and Gallup's party figures rest on about 240 Republicans.",
+     "objection_url": "https://news.gallup.com/file/poll/652532/2024_10_23_Election%20Laws%20Topline%20and%20Tabs.pdf"
+    },
+    {
+     "need": 6,
+     "tie": "shown",
+     "objection": "A majority of Democrats and Democratic leaners (53%) and 64% of all U.S. adults also say it is important to have a president who stands up for people with their religious beliefs, so Republicans and Republican leaners (78%) hold a widely shared need somewhat more often rather than a need of their own.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n7.e0",
+     "verdict": "confirmed",
+     "note": "Chicago Council page (2025 survey, fielded July 18-30, 2025) says Republicans' support for trade restrictions 'has stayed consistently between 76 and 79 percent in the seven years since' the Council first asked the question in 2018, and that 61% of Democrats now favor loosening trade restrictions. The page gives no 2025 share of Democrats favoring restrictions; the comparison mixes restrict (Republicans) with loosen (Democrats), which the finding states openly."
+    },
+    {
+     "id": "n7.e1",
+     "verdict": "confirmed",
+     "note": "Page confirms 78% of Republicans and 24% of Democrats say tariffs are very or somewhat effective in achieving US foreign policy goals; survey fielded July 18-30, 2025 by Ipsos, weighted national sample of 2,148 adults. Quote appears."
+    },
+    {
+     "id": "n7.a0",
+     "verdict": "confirmed",
+     "note": "Page says 84% of Democrats and 80% of Republicans believe trade agreements are effective; the question asks whether signing free trade agreements is an effective approach to achieving US foreign policy goals, a qualifier the finding leaves out but which does not change its point. Quote appears."
+    },
+    {
+     "id": "n7.a1",
+     "verdict": "confirmed",
+     "note": "AP-NORC page 'Three-quarters of the public expect tariffs to increase consumer prices' (published April 24, 2025; fielded April 17-21, 2025, 1,260 adults) carries the quote word for word."
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "confirmed",
+     "note": "Pew report 'Americans' Top Policy Priority for 2024' (fielded Jan. 16-21, 2024, 5,140 adults): chart shows 'Making Social Security system financially sound' at 61% Rep/Lean Rep and 60% Dem/Lean Dem. Quote appears on page 7."
+    },
+    {
+     "id": "n8.a0",
+     "verdict": "confirmed",
+     "note": "Pew February 2025 report (fielded Jan. 27 to Feb. 2, 2025) chart shows 'The financial stability of Social Security and Medicare' at 43 Rep/Lean Rep, 51 Dem/Lean Dem, 47 total. The item bundles Medicare and asks 'very big problem', not 'top priority', so it is a different question from n8.e0; the clause about parity not holding is inference, not a fact the source states."
+    },
+    {
+     "id": "n9.e0",
+     "verdict": "confirmed",
+     "note": "Pew 2024 policy priorities report, page 4: 'While there are wide partisan differences on most policy goals, 65% of Democrats and 60% of Republicans rate this as a top priority.' Pew heads the paragraph 'There is bipartisan support for reducing the influence of money in politics.'"
+    },
+    {
+     "id": "n9.a0",
+     "verdict": "corrected",
+     "note": "The 66% and 78% figures are right, but 'the gap widened' compares the 2024 'top priority' question with the 2025 'very big problem' question, and Pew reports no widening. Pew's 2025 report says the parties 'generally agree' on the role of money in politics.",
+     "finding": "In Pew's January and February 2025 survey, 66% of Republicans and Republican leaners called the role of money in politics a very big problem for the country, against 78% of Democrats and Democratic leaners, and Pew described the two parties as generally agreeing on the issue.",
+     "group_reading": "66%",
+     "comparison_reading": "78%",
+     "quote": "Republicans and Democrats generally agree on the severity of several issues facing the country – including the role of money in politics and the affordability of health care.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PP_2025.2.20_national-problems_REPORT.pdf"
+    },
+    {
+     "id": "n10.e0",
+     "verdict": "confirmed",
+     "note": "Pew February 2025 report, page 8, lists 'The quality of public K-12 schools (45% of Republicans, 45% of Democrats)' among the issues where the parties are closely aligned; survey fielded Jan. 27 to Feb. 2, 2025."
+    },
+    {
+     "id": "n10.a0",
+     "verdict": "corrected",
+     "note": "The 76% and 27% figures are right (Pew, fielded Feb. 13-25, 2024). But the question asks whether liberals who are not religious have gone too far in trying to keep religious values out of 'the government and public schools', not schools alone, and it does not ask what schools should teach.",
+     "finding": "In Pew's February 2024 survey, 76% of Republicans and Republican leaners, against 27% of Democrats and Democratic leaners, said liberals who are not religious have gone too far in trying to keep religious values out of the government and public schools.",
+     "group_reading": "76%",
+     "comparison_reading": "27%",
+     "quote": "And most Christians (63%) and Republicans (76%) say secular liberals have gone too far.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf"
+    },
+    {
+     "id": "n11.e0",
+     "verdict": "confirmed",
+     "note": "Pew February 2025 report, page 8: 'Inflation (73% of Republicans, 53% of Democrats)'; the page 7 chart gives the same figures for Rep/Lean Rep and Dem/Lean Dem. The survey was fielded Jan. 27 to Feb. 2, 2025, days into the new administration."
+    },
+    {
+     "id": "n11.e1",
+     "verdict": "confirmed",
+     "note": "AP-NORC poll fielded April 17-21, 2025 among 1,260 adults; the quote appears word for word. The same page says 82% of Democrats oppose tariffs."
+    },
+    {
+     "id": "n11.e2",
+     "verdict": "confirmed",
+     "note": "AP-NORC page: 'Seventy-six percent think Trump's tariff policies will make the cost of consumer products higher.' The page says most Democrats and Republicans expect this but gives no partisan figure."
+    },
+    {
+     "id": "n11.a0",
+     "verdict": "confirmed",
+     "note": "Chicago Council page gives 78% of Republicans and 24% of Democrats saying tariffs are effective in achieving US foreign policy goals, and the quoted 54-point gap. Survey July 18-30, 2025. That price worries are outweighed is inference."
+    },
+    {
+     "id": "n12.e0",
+     "verdict": "confirmed",
+     "note": "Pew 'Changing Partisan Coalitions in a Politically Divided Nation' (April 9, 2024), page 49: 2023 registered voters, Rep/Lean Rep 32% aged 50 to 64 and 33% aged 65+ (65% total), Dem/Lean Dem 27% each (54%). Quote appears."
+    },
+    {
+     "id": "n12.e1",
+     "verdict": "confirmed",
+     "note": "Pew 2024 policy priorities report, page 9 chart: 'Making Social Security system financially sound' at 38% ages 18-29, 54% ages 30-49, 73% ages 50-64, 77% ages 65+. Quote appears in the text beside the chart."
+    },
+    {
+     "id": "n12.e2",
+     "verdict": "confirmed",
+     "note": "The American Presidency Project text of the 2024 Republican Party Platform carries the quoted promise (item 14 of the twenty). Its note says the platform committee approved it on July 8, 2024 and the Republican National Convention formally adopted it on July 15, 2024."
+    },
+    {
+     "id": "n12.a0",
+     "verdict": "confirmed",
+     "note": "Pew February 2025 report, page 7 chart: financial stability of Social Security and Medicare a very big problem for 43% Rep/Lean Rep and 51% Dem/Lean Dem (47% total)."
+    }
+   ],
+   "ties": [
+    {
+     "need": 7,
+     "tie": "shown",
+     "objection": "Republicans' support for restricting imports has been measured by the Chicago Council only since President Trump's first trade war in 2018, and 80% of Republicans also call free trade agreements effective, nearly as many as Democrats (84%), so the gap may reflect support for a party leader's tariff policy rather than a lasting need among Republicans for protection from imports.",
+     "objection_url": "https://globalaffairs.org/research/public-opinion-survey/americans-support-free-trade-agreements-deeply-divided-tariffs"
+    },
+    {
+     "need": 8,
+     "tie": "shown",
+     "objection": "Republicans and Republican leaners were less likely than Democrats and Democratic leaners to call the financial stability of Social Security and Medicare a very big problem in Pew's early 2025 survey (43% against 51%), so the common ground on Social Security may depend on which party holds the White House.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PP_2025.2.20_national-problems_REPORT.pdf"
+    },
+    {
+     "need": 9,
+     "tie": "shown",
+     "objection": "Republicans and Republican leaners trailed Democrats and Democratic leaners by 12 points (66% against 78%) in calling the role of money in politics a very big problem in Pew's early 2025 survey, so concern about big donors may move Democrats more than the 5-point gap on the 2024 priority question suggests.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PP_2025.2.20_national-problems_REPORT.pdf"
+    },
+    {
+     "need": 10,
+     "tie": "shown",
+     "objection": "Republicans and Democrats who call the quality of public K-12 schools a very big problem may want opposite things from those schools, since 76% of Republicans and Republican leaners but only 27% of Democrats and Democratic leaners say liberals who are not religious have gone too far in keeping religious values out of the government and public schools.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf"
+    },
+    {
+     "need": 11,
+     "tie": "shown",
+     "objection": "By April 2025 AP-NORC found that, across the board, Democrats and independents were more worried than Republicans about the economic concerns it asked about, grocery costs among them, so the 20-point Republican lead on inflation in Pew's survey taken days into President Trump's second term may reflect which party held power in 2024 rather than a lasting need among Republicans.",
+     "objection_url": "https://apnorc.org/?p=10440"
+    },
+    {
+     "need": 12,
+     "tie": "shown",
+     "objection": "Republicans and Republican leaners were no more likely than Democrats and Democratic leaners to make Social Security's finances a top priority in 2024 (61% against 60%), and were less likely to call the financial stability of Social Security and Medicare a very big problem in 2025 (43% against 51%), so an older voter base does not show that protecting benefits moves Republicans more.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PP_2025.2.20_national-problems_REPORT.pdf"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "corrected",
+     "note": "Figures, sample (1,055 adults) and dates (Jan. 28 to Feb. 1, 2021) all match the AP story of Feb. 5, 2021. The quote dropped words without marking it: the article reads 'The poll from The Associated Press-NORC Center for Public Affairs Research shows 33%...', not 'The poll shows 33%...'. Only the quote is corrected; the finding stands.",
+     "finding": "In an AP-NORC poll of 1,055 adults taken from January 28 to February 1, 2021, 65% of Republicans said Biden was not legitimately elected, and 33% said he was.",
+     "group_reading": "65%",
+     "comparison_reading": "",
+     "quote": "The poll from The Associated Press-NORC Center for Public Affairs Research shows 33% of Republicans say Biden was legitimately elected as the 46th president of the United States, while 65% say he was not.",
+     "url": "https://www.yahoo.com/news/ap-norc-poll-most-republicans-174518412.html",
+     "kind": "news"
+    },
+    {
+     "id": "s1",
+     "verdict": "confirmed",
+     "note": "Pew report of March 15, 2024 (survey Feb. 13-25, 2024), page 15. The chart gives Rep/lean Rep 76% and Dem/lean Dem 27% for 'Liberals who are not religious have gone too far in trying to keep religious values out of the government and public schools'. The quote appears verbatim."
+    },
+    {
+     "id": "s2",
+     "verdict": "confirmed",
+     "note": "Chicago Council article of Dec. 1, 2025 (survey July 18-30, 2025, 2,148 adults). It says Republican support for trade restrictions has 'stayed consistently between 76 and 79 percent in the seven years since' 2018, and that 61% of Democrats now back loosening restrictions. The quote appears. The article does not list each year's figure, so 'every survey' rests on its summary."
+    },
+    {
+     "id": "s3",
+     "verdict": "confirmed",
+     "note": "Pew religion report, pages 12-13 (survey Feb. 13-25, 2024): Rep/lean Rep 67% say Trump stands up for people with their religious beliefs a great deal, quite a bit or some, against 14% of Dem/lean Dem. The quote appears verbatim."
+    },
+    {
+     "id": "s4",
+     "verdict": "confirmed",
+     "note": "Pew national problems report, Feb. 20, 2025 (survey Jan. 27 to Feb. 2, 2025), page 6. It says about a year ago 32% of Democrats called moral values a very big problem, now 51%, and Republicans went from 61% to 48%. The same report dates the prior wave to May 2024. The groups are Rep/lean Rep and Dem/lean Dem. The quote appears verbatim."
+    },
+    {
+     "id": "a0",
+     "verdict": "confirmed",
+     "note": "Pew religion report, page 10 and the table on page 47 (survey Feb. 13-25, 2024): Republicans and leaners 42%, Democrats and leaners 16%. The quote appears verbatim on page 10."
+    },
+    {
+     "id": "a1",
+     "verdict": "confirmed",
+     "note": "Pew religion report, page 10, with the chart on page 11 (very/somewhat important to have a president with the same religious beliefs: Rep/lean Rep 51, Dem/lean Dem 25). The quote appears verbatim."
+    },
+    {
+     "id": "a2",
+     "verdict": "confirmed",
+     "note": "Pew policy priorities report, Feb. 29, 2024 (survey Jan. 16-21, 2024, 5,140 adults), page 7: strengthening the military is a top priority for 56% of Rep/lean Rep and 23% of Dem/lean Dem. The quote appears verbatim, including the missing % after 23."
+    },
+    {
+     "id": "a3",
+     "verdict": "confirmed",
+     "note": "Chicago Council, July 2025 survey. The question is whether tariffs are somewhat or very effective in achieving US foreign policy goals (44% of all adults). Republicans 78%, independents 37%, Democrats 24%. The quote appears."
+    },
+    {
+     "id": "c0",
+     "verdict": "confirmed",
+     "note": "Pew religion report, table on page 47: Rep/lean Rep NET great deal/some influence 67, Bible over the will of the people 42, will of the people 23, no answer 2, not much/none 33; Dem/lean Dem 32, 16, 16, 1, 67. The quoted table row matches. The prose on page 46 says the same: 'While 67% of Republicans and Republican leaners say the Bible should influence U.S. laws at least some, only 32% of Democrats and Democratic leaners share this opinion.'"
+    },
+    {
+     "id": "c1",
+     "verdict": "confirmed",
+     "note": "Pew abortion report, May 13, 2024 (survey April 8-14, 2024, 8,709 adults), page 3: Dem/lean Dem 85%, Rep/lean Rep 41% say legal in all or most cases. The quote appears verbatim."
+    },
+    {
+     "id": "c2",
+     "verdict": "confirmed",
+     "note": "Pew policy priorities report (survey Jan. 16-21, 2024), page 7: dealing with climate change is a top priority for 12% of Rep/lean Rep and 59% of Dem/lean Dem. The quote appears verbatim."
+    },
+    {
+     "id": "c3",
+     "verdict": "confirmed",
+     "note": "Gallup topline (survey Oct. 1-12, 2024, 1,023 adults). The crosstab QN107E gives 36% of Republicans and 87% of Democrats in favor of sending absentee ballot applications to all eligible voters. The quoted line is the overall result (60 favor, 38 oppose), which appears on page 2. The party figures are in the crosstab on page 6."
+    },
+    {
+     "id": "c4",
+     "verdict": "confirmed",
+     "note": "Gallup topline (survey Oct. 1-12, 2024). The crosstab QN107F gives 61% of Republicans and 20% of Democrats in favor of limiting drop boxes or locations for returning absentee ballots. The quoted line is the overall result (40 favor, 58 oppose), which appears on page 2."
+    },
+    {
+     "id": "c5",
+     "verdict": "confirmed",
+     "note": "Pew national problems report (survey Jan. 27 to Feb. 2, 2025), page 8: 'Racism (15% of Republicans, 55% of Democrats)'. The chart groups are Rep/lean Rep and Dem/lean Dem."
+    },
+    {
+     "id": "c6",
+     "verdict": "confirmed",
+     "note": "Pew national problems report (survey Jan. 27 to Feb. 2, 2025): gun violence is a very big problem for 26% of Rep/lean Rep and 69% of Dem/lean Dem (chart on page 7, text on page 9). The quote is the chart's title and appears as written, but it carries no figure. A better quote, from page 9: 'While 69% of Democrats see gun violence as a very big problem, just 26% of Republicans say the same.'"
+    },
+    {
+     "id": "r0",
+     "verdict": "confirmed",
+     "note": "FEC official 2024 results, compiled January 16, 2025 from state election offices. Trump has 77,302,580 votes (49.80%) and 312 electoral votes; Harris has 75,017,613 (48.32%) and 226. The quoted 'Total:' and 'Percentage:' lines on page 5 match."
+    },
+    {
+     "id": "r1",
+     "verdict": "confirmed",
+     "note": "Pew validated-voter report, June 26, 2025 (survey Nov. 12-17, 2024, turnout checked against voter files), page 16. The quote appears verbatim. 'Survey' is the right kind: vote choice is self-reported, and turnout is validated against records."
+    },
+    {
+     "id": "r2",
+     "verdict": "confirmed",
+     "note": "Pew validated-voter report, page 7 chart: Trump 2024 voters were 78% White, 3% Black, 10% Hispanic, 3% Asian and 4% other; Trump 2020 voters were 86% White, 2% Black, 7% Hispanic, 3% Asian and 2% other. The quote appears verbatim."
+    },
+    {
+     "id": "r3",
+     "verdict": "confirmed",
+     "note": "The UCSB American Presidency Project text of the 2024 Republican platform has 'FIGHT FOR AND PROTECT SOCIAL SECURITY AND MEDICARE WITH NO CUTS, INCLUDING NO CHANGES TO THE RETIREMENT AGE'. It was adopted at the convention on July 15, 2024."
+    },
+    {
+     "id": "r4",
+     "verdict": "confirmed",
+     "note": "The platform says 'After 51 years, because of us, that power has been given to the States and to a vote of the People.' The quoted sentence on late-term abortion, prenatal care, birth control and IVF appears verbatim."
+    },
+    {
+     "id": "r5",
+     "verdict": "confirmed",
+     "note": "The platform's Chapter Five reads 'Republicans will support baseline Tariffs on Foreign-made goods, pass the Trump Reciprocal Trade Act', as quoted."
+    },
+    {
+     "id": "sp0",
+     "verdict": "confirmed",
+     "note": "Chicago Council (survey July 18-30, 2025, 2,148 adults). For economic aid to Ukraine, MAGA Republicans are at 35% and non-MAGA Republicans at 57%. On military aid, MAGA Republicans split 49% for and 50% against. A footnote says 67% of self-described Republicans consider themselves MAGA supporters. The quote appears."
+    },
+    {
+     "id": "sp1",
+     "verdict": "confirmed",
+     "note": "Pew abortion report (survey April 8-14, 2024). The page 8 chart gives conservative Republicans NET illegal 71 (16 all cases, 55 most) against 27 legal, and moderate and liberal Republicans 67 legal against 31 illegal. The prose on page 9 says 76% of conservative Republicans say illegal, which looks like a typo because 76 plus 27 is more than 100. The finding's 71% follows the chart. The quote appears on page 3."
+    },
+    {
+     "id": "sp2",
+     "verdict": "confirmed",
+     "note": "AP-NORC release of April 24, 2025, 'Three-quarters of the public expect tariffs to increase consumer prices' (survey April 17-21, 2025, 1,260 adults). The quote appears verbatim."
+    },
+    {
+     "id": "sp3",
+     "verdict": "confirmed",
+     "note": "Pew partisan coalitions report, April 9, 2024, page 54. It covers registered voters, Rep/lean Rep, from the 2023 annual totals: White evangelical Protestants 30% (33% in 2008), White Catholics 18%, and religious 'nones' up from 9% to 15%. The quote appears verbatim."
+    },
+    {
+     "id": "sp4",
+     "verdict": "confirmed",
+     "note": "Pew partisan coalitions report, page 50 for the education shares (31%, 34%, 35%) and page 52 for the share of White voters without a college degree (down from 68% in 1996 to 51%). The quote appears verbatim."
+    }
+   ],
+   "ties": []
+  }
+ }
+}

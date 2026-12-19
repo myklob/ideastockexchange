@@ -1,0 +1,1774 @@
+{
+ "key": "parents-of-children-under-18",
+ "research": {
+  "name": "Parents of children under 18",
+  "aka": [
+   "parents of minor children",
+   "mothers and fathers with children at home",
+   "parents of minors"
+  ],
+  "definition": "Parents of children under 18 are U.S. adults raising at least one child under 18. They may be married, cohabiting or single, and the child may live with them full time or part of the time. They are not organised as one body; most meet through schools, parent-teacher groups and advocacy groups of every political leaning. They are distinct from adults whose children are grown and from adults who care for children who are not their own, and surveys draw the line in different places (parents of K-12 students, households with children, voters with a child at home).",
+  "size": "About 32.9 million U.S. families, nearly two-fifths of all families, included children under 18 in 2025.",
+  "size_evidence": {
+   "kind": "statistics",
+   "finding": "In 2025, 32.9 million U.S. families, nearly two-fifths of all families, included children under 18.",
+   "source_title": "Employment Characteristics of Families, 2025",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "year": "2025",
+   "url": "https://www.bls.gov/news.release/famee.nr0.htm",
+   "quote": "In 2025, 32.9 million families, or nearly two-fifths of all families, included children under age 18.",
+   "group_reading": "32.9 million families"
+  },
+  "organised": "Parents are not organised as one body. Most take part through their children's schools, parent-teacher associations and school board elections, and a smaller number through advocacy groups that take opposed views on schools and family policy.",
+  "speaks_for": "No single organisation speaks for parents on the record. Parent-teacher associations and parent advocacy groups on the left and the right each speak in parents' name, and none was shown to speak for most parents.",
+  "record_note": "The record is uneven. Agency statistics from the Bureau of Labor Statistics and the Census Bureau cover mothers' and fathers' work, time spent on child care and the 2021 child tax credit well. Surveys that set parents beside adults without children are few: KFF polls from 2021 to 2023, a December 2025 Fox News poll, a tracking poll run for EdChoice (a school choice organisation) on an opt-in online panel, and the 2024 NBC News exit poll. Several of these have small parent samples, some key comparisons date from 2021 and 2022, and several sources compare parents only with all U.S. adults, a group that includes parents.",
+  "comparison": "U.S. adults without children under 18, and women without children where a source allows it. Where a source compares parents only with all U.S. adults (who include parents), or with all registered voters, the finding says so.",
+  "needs": [
+   {
+    "need": "Parents of children under 18 need child care they can afford so that they can keep working.",
+    "rung": "safety",
+    "value": "Economic security",
+    "measured_by": "Share of median family income spent on child care, set against the 7% affordability benchmark used by the federal government.",
+    "conflict": "family policy (child care, parental leave, the child tax credit)",
+    "status": "current",
+    "tie_claim": "A larger share of parents of children under 18 than of U.S. adults without children call the cost of child care a major problem.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "Child Care Aware of America put the national average price of child care at $13,128 in 2024, equal to 10% of the median income of a married couple with children and 35% of a single parent's.",
+      "source_title": "Child Care in America: 2024 Price and Supply",
+      "publisher": "Child Care Aware of America",
+      "year": "2024",
+      "url": "https://www.childcareaware.org/price-landscape24/",
+      "quote": "CCAoA found that the national average price of child care for 2024 was $13,128.",
+      "group_reading": "$13,128 a year",
+      "question": "National average annual price of child care, averaged across three methods"
+     },
+     {
+      "kind": "survey",
+      "finding": "In KFF's 2023 survey of parents, 31% of Black parents, 29% of Asian parents and 21% of White parents reported problems with child care.",
+      "source_title": "Well-being of Children and Parents: Highlights from the KFF Survey on Racism, Discrimination, and Health",
+      "publisher": "KFF",
+      "year": "2023",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/well-being-of-children-and-parents-highlights-from-the-kff-survey-on-racism-discrimination-and-health/",
+      "quote": "including larger shares of Black (31%) and Asian parents (29%) relative to White (21%) parents",
+      "group_reading": "21% to 31% of parents, by race",
+      "question": "Problems with child care"
+     }
+    ],
+    "against": [
+     {
+      "point": "No poll was found that separates parents from adults without children on child care costs, and a June 2025 AP-NORC poll found that a large majority of all U.S. adults call child care costs a major problem, so the gap may be small.",
+      "quote": "A large majority of adults feel the cost of child care is a major problem in the United States.",
+      "source_title": "Few concerned with declining birthrates, but many worry about the costs of child care and favor paid family leave",
+      "url": "https://apnorc.org/projects/few-concerned-with-declining-birthrates-but-many-worry-about-the-costs-of-child-care-and-favor-paid-family-leave/"
+     },
+     {
+      "point": "Child care weighs mostly on parents of young children: in 2025 adults whose youngest child was 6 to 17 spent one-third as much time on primary child care as adults with a child under 6.",
+      "source_title": "American Time Use Survey, 2025 Results",
+      "url": "https://www.bls.gov/news.release/atus.nr0.htm"
+     }
+    ]
+   },
+   {
+    "need": "Parents of children under 18 need regular cash support, such as a child tax credit, to cover food, housing and school costs.",
+    "rung": "physiological",
+    "value": "Food security",
+    "measured_by": "Food insufficiency and difficulty paying usual expenses among adults in households with children.",
+    "conflict": "family policy (child care, parental leave, the child tax credit)",
+    "status": "current",
+    "tie_claim": "Adults in households with children saw a larger fall in food insufficiency than adults in households without children after the first monthly child tax credit payments in July 2021.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "In the Census Bureau's Household Pulse Survey of July 2021, food insufficiency among adults in households with children fell 3 percentage points after the first monthly child tax credit payments, while adults in households without children saw no change.",
+      "source_title": "Economic Hardship Declined in Households With Children as Child Tax Credit Payments Arrived",
+      "publisher": "U.S. Census Bureau",
+      "year": "2021",
+      "url": "https://www.census.gov/library/stories/2021/08/economic-hardship-declined-in-households-with-children-as-child-tax-credit-payments-arrived.html",
+      "quote": "Adults in households without children did not see a change in food insufficiency during the same period.",
+      "group_reading": "Adults in households with children: food insufficiency down 3 percentage points",
+      "comparison_group": "Adults in households without children",
+      "comparison_reading": "No change",
+      "question": "Food insufficiency before and after the first monthly child tax credit payment"
+     },
+     {
+      "kind": "statistics",
+      "finding": "In the Census Bureau's Household Pulse Survey of July to September 2021, three in 10 families that received the monthly child tax credit spent it on children's school expenses, and about half spent part of it on food.",
+      "source_title": "Nearly a Third of Parents Spent Child Tax Credit on School Expenses",
+      "publisher": "U.S. Census Bureau",
+      "year": "2021",
+      "url": "https://census.gov/library/stories/2021/10/nearly-a-third-of-parents-spent-child-tax-credit-on-school-expenses.html",
+      "quote": "Three in 10 families that received monthly Advance Child Tax Credit (CTC) payments spent them on kids' school expenses.",
+      "group_reading": "30% spent it on school expenses"
+     },
+     {
+      "kind": "statistics",
+      "finding": "After the monthly child tax credit payments ended, 35% of adults in households with children said in late January and early February 2022 that they struggled to cover usual costs, up from about 30% while the payments were arriving in 2021.",
+      "source_title": "Harder to Pay Bills Now That Child Tax Credit Payments Have Ended",
+      "publisher": "U.S. Census Bureau",
+      "year": "2022",
+      "url": "https://www.census.gov/library/stories/2022/02/harder-to-pay-bills-now-that-child-tax-credit-payments-have-ended.html",
+      "quote": "35% of adults living in households with children said they struggled to cover usual costs",
+      "group_reading": "35% struggled to cover usual costs"
+     }
+    ],
+    "against": [
+     {
+      "point": "The Census Bureau gave no figure for the change among households without children, and the 2021 drop was measured over a few weeks, so the gap rests on a short window.",
+      "source_title": "Economic Hardship Declined in Households With Children as Child Tax Credit Payments Arrived",
+      "url": "https://www.census.gov/library/stories/2021/08/economic-hardship-declined-in-households-with-children-as-child-tax-credit-payments-arrived.html"
+     },
+     {
+      "point": "Support for a larger child tax credit is broad among all U.S. adults: a June 2025 Washington Post-Ipsos poll, as reported by PBS NewsHour, found about 7 in 10 adults, and about 8 in 10 of both Republicans and Democrats, in favor of raising it, so the need may not set parents apart in opinion.",
+      "source_title": "Majority of U.S. adults say child care costs are major problem, half want government to help, AP-NORC poll finds",
+      "url": "https://www.pbs.org/newshour/politics/majority-of-u-s-adults-say-child-care-costs-are-major-problem-half-want-government-to-help-ap-norc-poll-finds"
+     }
+    ]
+   },
+   {
+    "need": "Parents of children under 18 need their children to be safe from gun violence at school and in their communities.",
+    "rung": "safety",
+    "value": "Physical safety",
+    "measured_by": "Share of parents who fear for a child's physical safety at school or worry often about gun violence.",
+    "conflict": "guns",
+    "status": "current",
+    "tie_claim": "A larger share of parents of children under 18 than of U.S. adults worry every day or almost every day that they or someone they love will be a victim of gun violence.",
+    "shared_with_most": false,
+    "prevalence": "25%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In KFF's March 2023 poll, 25% of parents of children under 18 said they worry every day or almost every day that they or someone they love will be a victim of gun violence, against 18% of all U.S. adults.",
+      "source_title": "Americans' Experiences with Gun-Related Violence, Injuries, and Deaths",
+      "publisher": "KFF",
+      "year": "2023",
+      "url": "https://www.kff.org/other/poll-finding/americans-experiences-with-gun-related-violence-injuries-and-deaths/",
+      "quote": "One-fourth of parents of children under 18 say they worry “every day” (12%) or “almost every day” (13%)",
+      "group_reading": "25% of parents of children under 18",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "18%",
+      "question": "How often do you worry about yourself or someone you love being a victim of gun violence?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Gallup's August 2025 poll, 41% of parents of K-12 students said they fear for their oldest child's physical safety at school, above Gallup's long-term average of 34% since 1998.",
+      "source_title": "Parents' Unease About School Safety Elevated for Fourth Year",
+      "publisher": "Gallup",
+      "year": "2025",
+      "url": "https://news.gallup.com/poll/694553/parents-unease-school-safety-elevated-fourth-year.aspx",
+      "quote": "41% of K-12 parents fear for their child's safety at school",
+      "group_reading": "41% of K-12 parents",
+      "comparison_group": "K-12 parents, average since 1998",
+      "comparison_reading": "34%",
+      "question": "Do you fear for your oldest child's physical safety at school?"
+     }
+    ],
+    "against": [
+     {
+      "point": "KFF compared parents with all U.S. adults, a group that includes parents, and asked about worry for oneself or a loved one rather than for one's children.",
+      "source_title": "Americans' Experiences with Gun-Related Violence, Injuries, and Deaths",
+      "url": "https://www.kff.org/other/poll-finding/americans-experiences-with-gun-related-violence-injuries-and-deaths/"
+     },
+     {
+      "point": "Gallup's 2025 parent sample was 215 parents, with a margin of error of plus or minus 9 points.",
+      "source_title": "Parents' Unease About School Safety Elevated for Fourth Year",
+      "url": "https://news.gallup.com/poll/694553/parents-unease-school-safety-elevated-fourth-year.aspx"
+     },
+     {
+      "point": "Worry is not even across parents: in KFF's 2023 survey, 18% of Black and Hispanic parents but 11% of White parents reported worry or stress about their child being a victim of violence at school.",
+      "quote": "Black (18%) and Hispanic (18%) parents are more likely to say they experience worry or stress about their child being the victim of violence at their school compared to White parents (11%).",
+      "source_title": "Well-being of Children and Parents: Highlights from the KFF Survey on Racism, Discrimination, and Health",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/well-being-of-children-and-parents-highlights-from-the-kff-survey-on-racism-discrimination-and-health/"
+     }
+    ]
+   },
+   {
+    "need": "Parents of school-age children need the power to choose which school their children attend, with public money that follows the child.",
+    "rung": "esteem",
+    "value": "Parental choice",
+    "measured_by": "Share of parents whose children attend the kind of school the parents would choose.",
+    "conflict": "education and schools",
+    "status": "current",
+    "tie_claim": "A larger share of K-12 school parents than of U.S. adults agree that education savings accounts should be available to all families regardless of income.",
+    "shared_with_most": false,
+    "prevalence": "77%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In the EdChoice and Morning Consult tracking poll updated in December 2026, 77% of K-12 school parents agreed that education savings accounts should be available to all families regardless of income and special needs, against 66% of all adults.",
+      "source_title": "Public Opinion Tracker, national brief (updated December 15, 2026)",
+      "publisher": "EdChoice and Morning Consult",
+      "year": "2026",
+      "url": "https://edchoice.mcdatahub.com/edchoice/pdfreports/national-report.pdf",
+      "quote": "Some people believe that ESAs should be available to all families, regardless of incomes and special needs. Do you agree or disagree with that statement?",
+      "group_reading": "77% of K-12 school parents agree",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "66% agree",
+      "question": "Should education savings accounts be available to all families regardless of income and special needs?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In EdChoice's September to November 2026 polling, three-fourths of parents supported education savings accounts, against about two-thirds of all U.S. adults.",
+      "source_title": "The Public, Parents, and K-12 Education: December 2026 Polling",
+      "publisher": "EdChoice",
+      "year": "2026",
+      "url": "https://www.edchoice.org/research/the-public-parents-and-k-12-education-december-2026-polling/",
+      "quote": "Three fourths of parents support ESAs.",
+      "group_reading": "About 75% of parents",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "About two-thirds"
+     },
+     {
+      "kind": "survey",
+      "finding": "Asked in 2026 what kind of school they would pick for the best education, 40% of K-12 school parents chose a regular public school, 34% a private school, 11% home schooling and 7% a charter school.",
+      "source_title": "Public Opinion Tracker, national brief (updated December 15, 2026)",
+      "publisher": "EdChoice and Morning Consult",
+      "year": "2026",
+      "url": "https://edchoice.mcdatahub.com/edchoice/pdfreports/national-report.pdf",
+      "quote": "If given the option, what type of school would you select in order to obtain the best education for your child?",
+      "group_reading": "40% regular public, 34% private, 11% home school, 7% charter"
+     }
+    ],
+    "against": [
+     {
+      "point": "The poll was run for EdChoice, an organisation that campaigns for school choice, on a nonprobability online panel.",
+      "source_title": "Public Opinion Tracker, national brief (updated December 15, 2026)",
+      "url": "https://edchoice.mcdatahub.com/edchoice/pdfreports/national-report.pdf"
+     },
+     {
+      "point": "Support for school choice splits sharply by party: in the 2022 Education Next survey, 60% of Republicans but 41% of Democrats among U.S. adults favored school choice, so a parent-wide figure can hide a partisan divide.",
+      "quote": "60% of Republicans, but only 41% of Democrats, expressing a favorable position.",
+      "source_title": "Partisan Rifts Widen, Perceptions of School Quality Decline",
+      "url": "https://www.educationnext.org/partisan-rifts-widen-perceptions-school-quality-decline-results-2022-education-next-survey-public-opinion/"
+     }
+    ]
+   },
+   {
+    "need": "Parents of children under 18 need help keeping their children off social media and away from phones in class until the children are old enough to handle them.",
+    "rung": "safety",
+    "value": "Child protection",
+    "measured_by": "Share of children under 16 on social media, and share of schools with phone-free class time.",
+    "conflict": "technology, AI and platform regulation",
+    "status": "current",
+    "tie_claim": "About the same share of parents as of all registered voters favor banning social media for children under 16.",
+    "shared_with_most": true,
+    "prevalence": "64%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In a Fox News poll of registered voters in December 2025, 64% of parents and 64% of all voters favored banning social media for children under 16.",
+      "source_title": "Nearly two-thirds of American voters back social media ban for kids under 16, Fox News poll shows",
+      "publisher": "Fox News",
+      "year": "2025",
+      "url": "https://www.foxnews.com/politics/nearly-two-thirds-american-voters-back-social-media-ban-kids-under-16-fox-news-poll-shows",
+      "quote": "The numbers did not waver among parents, with 64% in favor.",
+      "group_reading": "64% of parents",
+      "comparison_group": "Registered voters",
+      "comparison_reading": "64%",
+      "question": "Do you favor or oppose banning social media for children under 16?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In a 2025 Brookings and University of Southern California survey, 93% of adults with a student in grades 6 to 12 at home preferred either a bell-to-bell phone ban or no phone use during class for their teens.",
+      "source_title": "Survey: Parents and teens support school cellphone bans and most don't perceive major downsides",
+      "publisher": "Brookings Institution",
+      "year": "2025",
+      "url": "https://www.brookings.edu/articles/survey-parents-and-teens-support-school-cellphone-bans-and-most-dont-perceive-major-downsides/",
+      "quote": "we find 93% of our adult sample preferring either a bell-to-bell ban or no phone use during classes for their teens.",
+      "group_reading": "93% of adults with a student in grades 6 to 12"
+     }
+    ],
+    "against": [
+     {
+      "point": "The Fox News poll's parent subgroup carries a larger margin of error than its full sample of 1,001 registered voters, and 36% of parents opposed the ban.",
+      "source_title": "Nearly two-thirds of American voters back social media ban for kids under 16, Fox News poll shows",
+      "url": "https://www.foxnews.com/politics/nearly-two-thirds-american-voters-back-social-media-ban-kids-under-16-fox-news-poll-shows"
+     },
+     {
+      "point": "Support differs by party: 73% of Republicans and 56% of Democrats among all voters backed the ban.",
+      "quote": "73% of Republicans supported the ban compared with 56% of Democrats.",
+      "source_title": "Nearly two-thirds of American voters back social media ban for kids under 16, Fox News poll shows",
+      "url": "https://www.foxnews.com/politics/nearly-two-thirds-american-voters-back-social-media-ban-kids-under-16-fox-news-poll-shows"
+     }
+    ]
+   },
+   {
+    "need": "Parents of children under 18 need mental health care that their children can reach when anxiety or depression strikes.",
+    "rung": "safety",
+    "value": "Child wellbeing",
+    "measured_by": "Share of parents whose child needed mental health services or medication but did not receive them.",
+    "conflict": "health care",
+    "status": "current",
+    "tie_claim": "About the same share of parents as of U.S. adults are worried that depression is harming the lives of U.S. teenagers.",
+    "shared_with_most": true,
+    "prevalence": "85%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In the KFF and CNN survey of July and August 2022, 85% of parents and 85% of all U.S. adults were very or somewhat worried about depression harming the lives of U.S. teenagers.",
+      "source_title": "KFF/CNN Mental Health In America Survey",
+      "publisher": "KFF",
+      "year": "2022",
+      "url": "https://www.kff.org/report-section/kff-cnn-mental-health-in-america-survey-findings/",
+      "quote": "At least eight in ten of all adults and parents, are “very” or “somewhat worried” about depression (85% of all adults, 85% of parents)",
+      "group_reading": "85% of parents",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "85%",
+      "question": "How worried are you about depression negatively impacting the lives of teenage children in the U.S.?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In KFF's 2023 survey, 14% of parents said that in the past three years a child of theirs might have needed mental health services or medication but did not receive them.",
+      "source_title": "Well-being of Children and Parents: Highlights from the KFF Survey on Racism, Discrimination, and Health",
+      "publisher": "KFF",
+      "year": "2023",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/well-being-of-children-and-parents-highlights-from-the-kff-survey-on-racism-discrimination-and-health/",
+      "quote": "About one in seven parents (14%) say there was a time in the past three years when they thought their children might need mental health services or medication but did not receive them",
+      "group_reading": "14% of parents"
+     }
+    ],
+    "against": [
+     {
+      "point": "KFF compared parents with all U.S. adults, a group that includes parents, and the question asked about teenagers in general rather than the respondent's own children.",
+      "source_title": "KFF/CNN Mental Health In America Survey",
+      "url": "https://www.kff.org/report-section/kff-cnn-mental-health-in-america-survey-findings/"
+     },
+     {
+      "point": "Most parents rate their own child's mental health well: in KFF's 2023 survey, 88% called it excellent, very good or good, so the worry is more about teenagers in general than about their own homes.",
+      "source_title": "Well-being of Children and Parents: Highlights from the KFF Survey on Racism, Discrimination, and Health",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/well-being-of-children-and-parents-highlights-from-the-kff-survey-on-racism-discrimination-and-health/"
+     }
+    ]
+   },
+   {
+    "need": "Parents of children under 18 need medical and dental care for their families that they can pay for without going into debt.",
+    "rung": "safety",
+    "value": "Financial security",
+    "measured_by": "Share of parents carrying debt from medical or dental bills.",
+    "conflict": "health care",
+    "status": "current",
+    "tie_claim": "A larger share of parents than of adults who are not parents report having debt from medical or dental bills.",
+    "shared_with_most": false,
+    "prevalence": "58%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In KFF's Health Care Debt Survey of February and March 2022, 58% of parents reported debt from their own or someone else's medical or dental bills, against 35% of adults who are not parents.",
+      "source_title": "KFF Health Care Debt Survey",
+      "publisher": "KFF",
+      "year": "2022",
+      "url": "https://www.kff.org/health-costs/report/kff-health-care-debt-survey/",
+      "quote": "significantly more likely than non-parents to report having health care debt",
+      "group_reading": "58% of parents",
+      "comparison_group": "Adults who are not parents",
+      "comparison_reading": "35%",
+      "question": "Do you currently have debt from medical or dental bills?"
+     },
+     {
+      "kind": "survey",
+      "finding": "KFF's 2022 survey found that parents are among the groups with disproportionate shares reporting current debt from medical or dental bills.",
+      "source_title": "Americans' Challenges with Health Care Costs",
+      "publisher": "KFF",
+      "year": "2022",
+      "url": "https://www.kff.org/health-costs/issue-brief/americans-challenges-with-health-care-costs/",
+      "quote": "disproportionate shares of lower income adults, the uninsured, Black and Hispanic adults, women, and parents report current debt due to medical or dental bills"
+     }
+    ],
+    "against": [
+     {
+      "point": "KFF says the gap partly reflects age: health care debt peaks among adults aged 30 to 49, the ages when most people are raising children, so the gap may shrink once age is held constant.",
+      "source_title": "KFF Health Care Debt Survey",
+      "url": "https://www.kff.org/health-costs/report/kff-health-care-debt-survey/"
+     }
+    ]
+   },
+   {
+    "need": "Parents of children under 18 need enough time and support to care for their children without harm to their own mental health.",
+    "rung": "belonging",
+    "value": "Family time",
+    "measured_by": "Share of parents reporting harm to their own mental health, and daily hours of child care set against paid work.",
+    "conflict": "family policy (child care, parental leave, the child tax credit)",
+    "status": "current",
+    "tie_claim": "A larger share of parents than of adults without children at home said in 2021 that the COVID-19 pandemic had harmed their mental health.",
+    "shared_with_most": false,
+    "prevalence": "54%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In KFF's July and August 2021 survey, 54% of parents said the pandemic had harmed their mental health, against 37% of adults without children at home.",
+      "source_title": "KFF COVID-19 Vaccine Monitor: The Impact Of The Coronavirus Pandemic On The Wellbeing Of Parents And Children",
+      "publisher": "KFF",
+      "year": "2021",
+      "url": "https://www.kff.org/coronavirus-covid-19/poll-finding/kff-covid-19-vaccine-monitor-the-impact-of-the-coronavirus-pandemic-on-the-wellbeing-of-parents-and-children/",
+      "quote": "a share that rises to 54% among parents (compared to 37% of adults without children at home)",
+      "group_reading": "54% of parents",
+      "comparison_group": "Adults without children at home",
+      "comparison_reading": "37%",
+      "question": "Has the pandemic had a negative impact on your mental health?"
+     },
+     {
+      "kind": "statistics",
+      "finding": "In the 2025 American Time Use Survey, adults living with a child under 6 spent an average of 2.3 hours a day on primary child care, with women spending 2.8 hours and men 1.7 hours.",
+      "source_title": "American Time Use Survey, 2025 Results",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "year": "2025",
+      "url": "https://www.bls.gov/news.release/atus.nr0.htm",
+      "quote": "Adults living in households with children under age 6 spent an average of 2.3 hours per day",
+      "group_reading": "2.3 hours a day"
+     }
+    ],
+    "against": [
+     {
+      "point": "The comparison dates from 2021, when school closures and pandemic rules added strain that has since ended, and no newer survey setting parents beside adults without children on their own mental health was found."
+     },
+     {
+      "point": "The time load falls mostly on parents of young children: adults whose youngest child was 6 to 17 spent 47 minutes a day on primary child care in 2025.",
+      "source_title": "American Time Use Survey, 2025 Results",
+      "url": "https://www.bls.gov/news.release/atus.nr0.htm"
+     }
+    ]
+   },
+   {
+    "need": "Parents of children with public health coverage need an affordable way to keep their children insured if Medicaid and CHIP enrollment shrinks.",
+    "rung": "safety",
+    "value": "Health security",
+    "measured_by": "The Census Bureau's uninsured rate for children under 19.",
+    "conflict": "health care",
+    "status": "likely",
+    "scenario": "If public coverage for children keeps falling as it did from 2023 to 2024, parents whose children lose Medicaid or CHIP will need another affordable source of coverage.",
+    "reasoning": "About a third of U.S. children had public coverage in 2024, and that share fell two points in a year. Children hold private coverage at a lower rate than working-age adults, so a loss of public coverage leaves many families without a ready substitute.",
+    "would_confirm": "A rise in the Census Bureau's uninsured rate for children under 19 in the 2025 or 2026 data.",
+    "tie_claim": "Children under 19 hold private health coverage at a lower rate than adults aged 19 to 64 do.",
+    "shared_with_most": false,
+    "prevalence": "34.2%",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "The Census Bureau found that 34.2% of U.S. children had public health coverage in 2024, down from 36.2% in 2023.",
+      "source_title": "Health Insurance Coverage in the United States: 2024",
+      "publisher": "U.S. Census Bureau",
+      "year": "2024",
+      "url": "https://www.census.gov/library/publications/2025/demo/p60-288.html",
+      "quote": "For children, the public coverage rate was 34.2 percent in 2024, down from 36.2 percent in 2023.",
+      "group_reading": "34.2% of children",
+      "comparison_group": "Children in 2023",
+      "comparison_reading": "36.2%"
+     },
+     {
+      "kind": "statistics",
+      "finding": "In 2024, 63.0% of children under 19 had private health coverage, against 74.0% of adults aged 19 to 64.",
+      "source_title": "Health Insurance Coverage in the United States: 2024",
+      "publisher": "U.S. Census Bureau",
+      "year": "2024",
+      "url": "https://www.census.gov/library/publications/2025/demo/p60-288.html",
+      "quote": "private coverage rates for children under the age of 19 (63.0 percent) and for adults aged 19 to 64 (74.0 percent)",
+      "group_reading": "63.0% of children under 19",
+      "comparison_group": "Adults aged 19 to 64",
+      "comparison_reading": "74.0%"
+     }
+    ],
+    "against": [
+     {
+      "point": "These figures describe children's coverage, not what parents say they need, and private coverage of children rose in the same year that public coverage fell, so some children moved to private plans rather than losing coverage.",
+      "source_title": "Health Insurance Coverage in the United States: 2024",
+      "url": "https://www.census.gov/library/publications/2025/demo/p60-288.html"
+     }
+    ]
+   },
+   {
+    "need": "Mothers of children under 6 need affordable child care in order to stay in paid work as child care prices rise.",
+    "rung": "safety",
+    "value": "Work and family",
+    "measured_by": "Labor force participation of mothers of children under 6, from the Bureau of Labor Statistics.",
+    "conflict": "trade, jobs and wages",
+    "status": "likely",
+    "scenario": "If child care prices keep rising faster than family incomes, mothers of children under 6 will need cheaper care or will leave paid work.",
+    "reasoning": "The national average price of child care rose from $11,582 in 2023 to $13,128 in 2024. Mothers of children under 6 already work for pay at a rate ten points below mothers of older children, so a further rise in price would fall hardest on them.",
+    "would_confirm": "A fall in the participation rate of mothers of children under 6 in the 2026 or 2027 Bureau of Labor Statistics data while fathers' rate holds steady.",
+    "tie_claim": "Mothers of children under 18 take part in the labor force at a lower rate than fathers of children under 18 do.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "In 2025, 73.9% of mothers of children under 18 took part in the labor force, against 93.7% of fathers of children under 18.",
+      "source_title": "Employment Characteristics of Families, 2025",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "year": "2025",
+      "url": "https://www.bls.gov/news.release/famee.nr0.htm",
+      "quote": "The participation rate for fathers with children under age 18 was also little changed at 93.7 percent in 2025.",
+      "group_reading": "73.9% of mothers of children under 18",
+      "comparison_group": "Fathers of children under 18",
+      "comparison_reading": "93.7%"
+     },
+     {
+      "kind": "statistics",
+      "finding": "In 2025, 68.0% of mothers of children under 6 took part in the labor force, against 78.2% of mothers whose youngest child was 6 to 17.",
+      "source_title": "Employment Characteristics of Families, 2025",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "year": "2025",
+      "url": "https://www.bls.gov/news.release/famee.nr0.htm",
+      "quote": "In 2025, 68.0 percent of mothers with children under age 6 participated in the labor force, compared with 78.2 percent of mothers whose youngest child was ages 6 to 17.",
+      "group_reading": "68.0% of mothers of children under 6",
+      "comparison_group": "Mothers whose youngest child is 6 to 17",
+      "comparison_reading": "78.2%"
+     },
+     {
+      "kind": "statistics",
+      "finding": "Child Care Aware of America put the national average price of child care at $11,582 in 2023 and $13,128 in 2024.",
+      "source_title": "The Child Care Standstill: Price and Supply of Child Care in 2023",
+      "publisher": "Child Care Aware of America",
+      "year": "2023",
+      "url": "https://www.childcareaware.org/thechildcarestandstill/",
+      "quote": "CCAoA found that the national average price of child care for 2023 was $11,582.",
+      "group_reading": "$11,582 in 2023"
+     }
+    ],
+    "against": [
+     {
+      "point": "Mothers' participation held nearly steady while prices rose: the rate for mothers of children under 6 was 68.3% in 2024 and 68.0% in 2025.",
+      "source_title": "Employment Characteristics of Families, Table 5",
+      "url": "https://www.bls.gov/news.release/famee.t05.htm"
+     },
+     {
+      "point": "Child Care Aware's yearly averages draw on state price data that differ in coverage from year to year, so part of the rise may reflect method rather than price.",
+      "source_title": "Child Care in America: 2024 Price and Supply",
+      "url": "https://www.childcareaware.org/price-landscape24/"
+     }
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "story": "Many parents of K-12 students hold that their own child's school is doing well even though education in the country as a whole is not.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's August 2023 poll, 76% of K-12 parents were satisfied with their oldest child's education, while 41% were satisfied with K-12 education nationally, against 36% of all U.S. adults.",
+     "source_title": "K-12 Education Satisfaction in U.S. Ties Record Low",
+     "publisher": "Gallup",
+     "year": "2023",
+     "url": "https://news.gallup.com/poll/510401/parents-school-safety-concerns-remain-elevated.aspx",
+     "quote": "They are only a bit more satisfied with education nationally (41%) than the public at large is (36%).",
+     "group_reading": "76% satisfied with own child's education; 41% with education nationally",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "36% satisfied with education nationally"
+    },
+    "rejected_by": "Republicans among U.S. adults are the least satisfied with schools nationally, at 25% in 2023, and are the readiest to say schools are failing."
+   },
+   {
+    "story": "Many parents hold that social media harms children enough that those under 16 should be kept off it.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In a December 2025 Fox News poll, 64% of parents favored banning social media for children under 16.",
+     "source_title": "Nearly two-thirds of American voters back social media ban for kids under 16, Fox News poll shows",
+     "publisher": "Fox News",
+     "year": "2025",
+     "url": "https://www.foxnews.com/politics/nearly-two-thirds-american-voters-back-social-media-ban-kids-under-16-fox-news-poll-shows",
+     "quote": "The numbers did not waver among parents, with 64% in favor.",
+     "group_reading": "64% of parents"
+    },
+    "rejected_by": "About a third of parents (36%) and of all voters (35%) opposed a ban, with Democrats more opposed than Republicans."
+   },
+   {
+    "story": "Many parents hold that phones in class get in the way of their teenagers' learning.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In a 2025 Brookings and University of Southern California survey, 93% of adults with a student in grades 6 to 12 at home preferred a bell-to-bell phone ban or no phone use during class.",
+     "source_title": "Survey: Parents and teens support school cellphone bans and most don't perceive major downsides",
+     "publisher": "Brookings Institution",
+     "year": "2025",
+     "url": "https://www.brookings.edu/articles/survey-parents-and-teens-support-school-cellphone-bans-and-most-dont-perceive-major-downsides/",
+     "quote": "we find 93% of our adult sample preferring either a bell-to-bell ban or no phone use during classes for their teens.",
+     "group_reading": "93%"
+    },
+    "rejected_by": "Teenagers are less united on it: nearly 80% of teens backed restrictions in the same survey."
+   },
+   {
+    "story": "Many parents hold that depression and anxiety are harming the lives of teenagers across the country.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the KFF and CNN survey of July and August 2022, 85% of parents were very or somewhat worried about depression and 83% about anxiety harming U.S. teenagers' lives.",
+     "source_title": "KFF/CNN Mental Health In America Survey",
+     "publisher": "KFF",
+     "year": "2022",
+     "url": "https://www.kff.org/report-section/kff-cnn-mental-health-in-america-survey-findings/",
+     "quote": "At least eight in ten of all adults and parents, are “very” or “somewhat worried” about depression (85% of all adults, 85% of parents)",
+     "group_reading": "85% of parents",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "85%"
+    },
+    "rejected_by": "No large group rejects it; most U.S. adults hold the same view."
+   },
+   {
+    "story": "Many parents hold that the public money for a child's schooling should follow the child to whatever school the family picks.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In EdChoice's 2026 tracking poll, 77% of K-12 school parents agreed that education savings accounts should be available to all families regardless of income, against 66% of all adults.",
+     "source_title": "Public Opinion Tracker, national brief (updated December 15, 2026)",
+     "publisher": "EdChoice and Morning Consult",
+     "year": "2026",
+     "url": "https://edchoice.mcdatahub.com/edchoice/pdfreports/national-report.pdf",
+     "quote": "Some people believe that ESAs should be available to all families, regardless of incomes and special needs. Do you agree or disagree with that statement?",
+     "group_reading": "77% of K-12 school parents",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "66%"
+    },
+    "rejected_by": "About a third of U.S. adults, and Democrats more than Republicans (41% against 60% favorable to school choice in 2022)."
+   }
+  ],
+  "arguments": [
+   {
+    "premise": "An appeal to a parent's right to choose for the family's own child carries more weight with parents than with other adults.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In EdChoice's 2026 tracking poll, 77% of K-12 school parents agreed that education savings accounts should be available to all families regardless of income and special needs, against 66% of all adults.",
+     "source_title": "Public Opinion Tracker, national brief (updated December 15, 2026)",
+     "publisher": "EdChoice and Morning Consult",
+     "year": "2026",
+     "url": "https://edchoice.mcdatahub.com/edchoice/pdfreports/national-report.pdf",
+     "quote": "Some people believe that ESAs should be available to all families, regardless of incomes and special needs. Do you agree or disagree with that statement?",
+     "group_reading": "77% of K-12 school parents",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "66%"
+    },
+    "weighed_less_by": "U.S. adults without school-age children, and Democrats more than Republicans."
+   },
+   {
+    "premise": "An appeal to a child's physical safety carries more weight with parents than with other adults.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In KFF's March 2023 poll, 25% of parents of children under 18 worried every day or almost every day that they or a loved one would be a victim of gun violence, against 18% of all U.S. adults.",
+     "source_title": "Americans' Experiences with Gun-Related Violence, Injuries, and Deaths",
+     "publisher": "KFF",
+     "year": "2023",
+     "url": "https://www.kff.org/other/poll-finding/americans-experiences-with-gun-related-violence-injuries-and-deaths/",
+     "quote": "One-fourth of parents of children under 18 say they worry “every day” (12%) or “almost every day” (13%)",
+     "group_reading": "25% of parents",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "18%"
+    },
+    "weighed_less_by": "Adults without children at home."
+   },
+   {
+    "premise": "An appeal to what a parent sees firsthand in a child's own school carries more weight with parents than national reports of failing schools do.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In EdChoice's November 2026 polling, 37% of school parents felt positive about how K-12 education is going nationally, against 26% of all U.S. adults.",
+     "source_title": "The Public, Parents, and K-12 Education: December 2026 Polling",
+     "publisher": "EdChoice",
+     "year": "2026",
+     "url": "https://www.edchoice.org/research/the-public-parents-and-k-12-education-december-2026-polling/",
+     "quote": "School parents were more positive at 37%.",
+     "group_reading": "37% of school parents",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "26%"
+    },
+    "weighed_less_by": "Adults with no child in school, who judge schools from news and national reports."
+   }
+  ],
+  "conclusions": [
+   {
+    "conclusion": "K-12 education in the local school district is going in the right direction.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In EdChoice's tracking poll updated in December 2026, 53% of K-12 school parents said K-12 education in their local school district was going in the right direction, against under 40% of all adults.",
+     "source_title": "Public Opinion Tracker, national brief (updated December 15, 2026)",
+     "publisher": "EdChoice and Morning Consult",
+     "year": "2026",
+     "url": "https://edchoice.mcdatahub.com/edchoice/pdfreports/national-report.pdf",
+     "quote": "Do you feel things in K–12 Education are generally going in the right direction, or do you feel things have generally gotten on the wrong track?",
+     "group_reading": "53% of K-12 school parents",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "Under 40%",
+     "question": "Right direction or wrong track, local school district"
+    }
+   },
+   {
+    "conclusion": "Donald Trump was the better choice for president in 2024.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the 2024 NBC News exit poll, voters with children under 18 at home backed Donald Trump 53% to 45%, while voters without children under 18 split 49% for Trump and 50% for Kamala Harris.",
+     "source_title": "2024 exit polls",
+     "publisher": "NBC News",
+     "year": "2024",
+     "url": "https://www.nbcnews.com/politics/2024-elections/exit-polls",
+     "quote": "Do you have any children under 18 living in your home? Yes (27%) 45% 53% No (73%) 50% 49%",
+     "group_reading": "53% Trump",
+     "comparison_group": "Voters without children under 18 at home",
+     "comparison_reading": "49% Trump",
+     "question": "Vote for president, 2024"
+    }
+   },
+   {
+    "conclusion": "The COVID-19 pandemic harmed my mental health.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In KFF's July and August 2021 survey, 54% of parents said the pandemic had harmed their mental health, against 37% of adults without children at home.",
+     "source_title": "KFF COVID-19 Vaccine Monitor: The Impact Of The Coronavirus Pandemic On The Wellbeing Of Parents And Children",
+     "publisher": "KFF",
+     "year": "2021",
+     "url": "https://www.kff.org/coronavirus-covid-19/poll-finding/kff-covid-19-vaccine-monitor-the-impact-of-the-coronavirus-pandemic-on-the-wellbeing-of-parents-and-children/",
+     "quote": "a share that rises to 54% among parents (compared to 37% of adults without children at home)",
+     "group_reading": "54% of parents",
+     "comparison_group": "Adults without children at home",
+     "comparison_reading": "37%"
+    }
+   },
+   {
+    "conclusion": "Medical or dental bills have left my household in debt.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In KFF's Health Care Debt Survey of February and March 2022, 58% of parents reported debt from medical or dental bills, against 35% of adults who are not parents.",
+     "source_title": "KFF Health Care Debt Survey",
+     "publisher": "KFF",
+     "year": "2022",
+     "url": "https://www.kff.org/health-costs/report/kff-health-care-debt-survey/",
+     "quote": "significantly more likely than non-parents to report having health care debt",
+     "group_reading": "58% of parents",
+     "comparison_group": "Adults who are not parents",
+     "comparison_reading": "35%"
+    }
+   }
+  ],
+  "record": [
+   {
+    "did": "Voters with children under 18 at home backed Donald Trump over Kamala Harris 53% to 45% in 2024 and made up 27% of voters, while voters without children under 18 split 49% for Trump and 50% for Harris.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the 2024 NBC News exit poll, voters with children under 18 at home were 27% of the electorate and voted 53% for Trump and 45% for Harris.",
+     "source_title": "2024 exit polls",
+     "publisher": "NBC News",
+     "year": "2024",
+     "url": "https://www.nbcnews.com/politics/2024-elections/exit-polls",
+     "quote": "Do you have any children under 18 living in your home? Yes (27%) 45% 53% No (73%) 50% 49%",
+     "group_reading": "45% Harris, 53% Trump",
+     "comparison_group": "Voters without children under 18 at home",
+     "comparison_reading": "50% Harris, 49% Trump"
+    }
+   },
+   {
+    "did": "About half of households with children reported receiving the monthly child tax credit in 2021, and recipients spent it on food, school costs and child care.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "In Census Bureau surveys in August, October and December 2021, about half of households with children said they had received a monthly child tax credit payment.",
+     "source_title": "Harder to Pay Bills Now That Child Tax Credit Payments Have Ended",
+     "publisher": "U.S. Census Bureau",
+     "year": "2021",
+     "url": "https://www.census.gov/library/stories/2022/02/harder-to-pay-bills-now-that-child-tax-credit-payments-have-ended.html",
+     "quote": "When asked in August, October and December, about half of households with children said they had received a payment.",
+     "group_reading": "About half of households with children"
+    },
+    "predicts": [
+     1,
+     0
+    ]
+   },
+   {
+    "did": "Mothers of children under 18 took part in the labor force at 73.9% in 2025, against 93.7% for fathers, and mothers of children under 6 at 68.0%.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "In 2025, 73.9% of mothers of children under 18 took part in the labor force, little changed from 2024.",
+     "source_title": "Employment Characteristics of Families, 2025",
+     "publisher": "U.S. Bureau of Labor Statistics",
+     "year": "2025",
+     "url": "https://www.bls.gov/news.release/famee.nr0.htm",
+     "quote": "for all mothers with children under age 18 was 73.9 percent in 2025, little changed from the prior year.",
+     "group_reading": "73.9% of mothers",
+     "comparison_group": "Fathers of children under 18",
+     "comparison_reading": "93.7%"
+    },
+    "predicts": [
+     9,
+     0
+    ]
+   },
+   {
+    "did": "Adults living with a child under 6 spent an average of 2.3 hours a day on primary child care in 2025, with women spending about an hour more than men.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "In the 2025 American Time Use Survey, women living with a child under 6 spent 2.8 hours a day on primary child care and men 1.7 hours.",
+     "source_title": "American Time Use Survey, 2025 Results",
+     "publisher": "U.S. Bureau of Labor Statistics",
+     "year": "2025",
+     "url": "https://www.bls.gov/news.release/atus.nr0.htm",
+     "quote": "On an average day, among adults living in households with children under age 6, women spent an hour more than men",
+     "group_reading": "Women 2.8 hours a day",
+     "comparison_group": "Men living with a child under 6",
+     "comparison_reading": "1.7 hours a day"
+    },
+    "predicts": [
+     7,
+     0
+    ]
+   },
+   {
+    "did": "A middle-income married couple with two children was projected in 2022 to spend $310,605 raising a child born in 2015 through age 17, a Brookings update of a 2017 USDA estimate of $284,594.",
+    "evidence": {
+     "kind": "expert_data",
+     "finding": "Brookings researchers estimated in August 2022 that a middle-income family with two children would spend $310,605 on a child born in 2015 through age 17, adjusted for higher expected inflation.",
+     "source_title": "It's getting more expensive to raise children. And government isn't doing much to help",
+     "publisher": "Brookings Institution",
+     "year": "2022",
+     "url": "https://www.brookings.edu/articles/its-getting-more-expensive-to-raise-children-and-government-isnt-doing-much-to-help/",
+     "quote": "We estimate that total average family expenditures on a child born in 2015 to a middle-class family with two children, adjusted for higher expected future inflation, would be $310,605.",
+     "group_reading": "$310,605 through age 17"
+    },
+    "predicts": [
+     1,
+     0
+    ]
+   }
+  ],
+  "splits": [
+   {
+    "split": "Mothers and fathers voted differently in 2024: fathers backed Donald Trump 59% to 38%, while mothers backed Kamala Harris 51% to 47%, a narrower margin than women without children gave her (55% to 44%).",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the 2024 NBC News exit poll, men with children voted 59% for Trump and 38% for Harris, and women with children 51% for Harris and 47% for Trump.",
+     "source_title": "2024 exit polls",
+     "publisher": "NBC News",
+     "year": "2024",
+     "url": "https://www.nbcnews.com/politics/2024-elections/exit-polls",
+     "quote": "Men with children (13%) 38% 59% Women with children (14%) 51% 47% Men without children (34%) 44% 54% Women without children (38%) 55% 44%",
+     "group_reading": "Mothers 51% Harris; fathers 59% Trump",
+     "comparison_group": "Women without children",
+     "comparison_reading": "55% Harris"
+    }
+   },
+   {
+    "split": "Married and single parents face very different child care burdens: the 2024 national average price took 10% of a married couple's median income but 35% of a single parent's.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "Child Care Aware of America found in 2024 that the national average child care price equalled 35% of a single parent's median household income and 10% of a married couple's.",
+     "source_title": "Child Care in America: 2024 Price and Supply",
+     "publisher": "Child Care Aware of America",
+     "year": "2024",
+     "url": "https://www.childcareaware.org/price-landscape24/",
+     "quote": "It would take 35% of a single parent with children's median household income to afford this national average price.",
+     "group_reading": "35% of a single parent's median income",
+     "comparison_group": "Married couples with children",
+     "comparison_reading": "10%"
+    }
+   },
+   {
+    "split": "Hardship differs by race: in 2023, 61% of Black parents reported problems paying for food, housing, transportation or other necessities, against 36% of White parents.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In KFF's 2023 survey of 1,919 parents, 61% of Black parents and 36% of White parents reported problems paying for food, housing, transportation or other necessities.",
+     "source_title": "Well-being of Children and Parents: Highlights from the KFF Survey on Racism, Discrimination, and Health",
+     "publisher": "KFF",
+     "year": "2023",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/well-being-of-children-and-parents-highlights-from-the-kff-survey-on-racism-discrimination-and-health/",
+     "quote": "larger shares of Black parents (61%) say they had problems paying for food, housing, transportation, or other necessities",
+     "group_reading": "61% of Black parents",
+     "comparison_group": "White parents",
+     "comparison_reading": "36%"
+    }
+   },
+   {
+    "split": "The child's age changes what parents need: mothers of children under 6 work for pay at a lower rate than mothers of older children, and adults with a child under 6 spend about three times as long each day on child care.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "In 2025, 68.0% of mothers of children under 6 took part in the labor force, against 78.2% of mothers whose youngest child was 6 to 17.",
+     "source_title": "Employment Characteristics of Families, 2025",
+     "publisher": "U.S. Bureau of Labor Statistics",
+     "year": "2025",
+     "url": "https://www.bls.gov/news.release/famee.nr0.htm",
+     "quote": "In 2025, 68.0 percent of mothers with children under age 6 participated in the labor force, compared with 78.2 percent of mothers whose youngest child was ages 6 to 17.",
+     "group_reading": "68.0% of mothers of children under 6",
+     "comparison_group": "Mothers whose youngest child is 6 to 17",
+     "comparison_reading": "78.2%"
+    }
+   },
+   {
+    "split": "Mothers and fathers report their children's troubles differently: in 2021, 47% of mothers but 37% of fathers said a child had developed a new problem since the pandemic began.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In KFF's July and August 2021 survey, 47% of mothers and 37% of fathers said a child of theirs had experienced a new problem since the pandemic began.",
+     "source_title": "KFF COVID-19 Vaccine Monitor: The Impact Of The Coronavirus Pandemic On The Wellbeing Of Parents And Children",
+     "publisher": "KFF",
+     "year": "2021",
+     "url": "https://www.kff.org/coronavirus-covid-19/poll-finding/kff-covid-19-vaccine-monitor-the-impact-of-the-coronavirus-pandemic-on-the-wellbeing-of-parents-and-children/",
+     "quote": "about half (47%) of mothers report that their child experienced a new problem",
+     "group_reading": "47% of mothers",
+     "comparison_group": "Fathers",
+     "comparison_reading": "37%"
+    }
+   }
+  ],
+  "not_found": [
+   "No current survey separating Republican and Democratic parents on what schools should teach about race, gender or sexuality was found; party figures on schools here are for all U.S. adults.",
+   "No survey comparing parents with adults without children on paid family leave, child care costs or the child tax credit was found; the polls found report all U.S. adults.",
+   "No measure of parents' turnout compared with that of adults without children was found.",
+   "No vote shares of parents on the 2024 school choice ballot measures or in school board races were found, and no win rates for school board candidates backed by parent groups could be opened.",
+   "No AP VoteCast 2024 figures for parents were found; the vote shares here come from the NBC News exit poll.",
+   "No survey of parents' housing needs, such as homes with room for a family, compared with adults without children was found.",
+   "No survey comparing parents with adults without children on time pressure or on children's health coverage was found.",
+   "Pew Research Center's 2023 report on parenting in America, and its reports on parents and K-12 schools and on teens and social media, could not be opened, so their figures on parents' worries about anxiety, bullying and shootings are not used.",
+   "The USDA's own estimate of the cost of raising a child could not be opened; its figure appears here only as Brookings reports it.",
+   "No figures were found that set women without children beside mothers on child care, schools or safety; only the 2024 exit poll does so."
+  ]
+ },
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "confirmed",
+    "note": "The BLS Employment Characteristics of Families release says it word for word: 32.9 million families in 2025, nearly two-fifths of all families, included children under 18."
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "confirmed",
+    "note": "The Child Care Aware page gives $13,128 as the 2024 national average price. It says that equals 10% of a married couple with children's median income and 35% of a single parent with children's median household income. The quote matches."
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "confirmed",
+    "note": "KFF survey fielded June 6 to August 14, 2023. The item is having had problems finding or affording childcare in the past 12 months (a major or minor problem). Black parents 31%, Asian 29%, White 21%. The quote matches. The finding's wording 'problems with child care' is a fair shortening of that item."
+   },
+   {
+    "id": "n0.a0",
+    "verdict": "confirmed",
+    "note": "The AP-NORC page (fieldwork June 5 to 9, 2025) says a large majority of adults feel the cost of child care is a major problem. PBS reports the figure as about three-quarters. The page breaks the item down by gender and party but not by parents versus non-parents. The quote matches."
+   },
+   {
+    "id": "n0.a1",
+    "verdict": "confirmed",
+    "note": "BLS American Time Use Survey, 2025 results: adults whose youngest child was 6 to 17 spent one-third as much time on primary childcare, 47 minutes a day, as adults in households with children under 6, who spent 2.3 hours a day."
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "confirmed",
+    "note": "The Census story says households with children saw a 3 percentage point fall in food insufficiency between the surveys before and after the first CTC payments, with the after survey collected July 21 to August 2, 2021. It also says adults in households without children did not see a change. The quote matches."
+   },
+   {
+    "id": "n1.e1",
+    "verdict": "confirmed",
+    "note": "Census: three in 10 families that received monthly Advance CTC payments spent them on kids' school expenses, and around half of recipients spent at least part on food. Five data weeks, July 21 to September 27, 2021. The quote matches."
+   },
+   {
+    "id": "n1.e2",
+    "verdict": "confirmed",
+    "note": "Census: 35% of adults in households with children struggled to cover usual costs in late January and early February 2022. While payments were going out, about 30% of households with children reported difficulty. The quote matches."
+   },
+   {
+    "id": "n1.a0",
+    "verdict": "corrected",
+    "note": "The article does state the change for households without children: none. Its text gives no rate for that group, though Figure 1 charts both groups. The after-payment data were collected July 21 to August 2, 2021, within weeks of the first payment on July 15. So 'gave no figure for the change' overstates the gap in the record.",
+    "finding": "The Census Bureau's 2021 story gives no rate for adults in households without children, only that their food insufficiency did not change, and the after-payment survey was collected July 21 to August 2, 2021, within three weeks of the first monthly child tax credit payment, so the 3-point gap rests on a short window.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "Adults in households without children did not see a change in food insufficiency during the same period.",
+    "url": "https://www.census.gov/library/stories/2021/08/economic-hardship-declined-in-households-with-children-as-child-tax-credit-payments-arrived.html"
+   },
+   {
+    "id": "n1.a1",
+    "verdict": "confirmed",
+    "note": "The PBS NewsHour page cites a June Washington Post/Ipsos poll. About 7 in 10 U.S. adults supported raising the child tax credit from $2,000 to $2,500, and about 8 in 10 of both Republicans and Democrats were in favor. The page gives no breakdown for parents."
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "confirmed",
+    "note": "KFF Health Tracking Poll, March 14 to 23, 2023. All adults: 8% every day plus 10% almost every day, 18% in total. Parents of children under 18: 12% plus 13%, one-fourth. The quote matches."
+   },
+   {
+    "id": "n2.e1",
+    "verdict": "confirmed",
+    "note": "Gallup, August 1 to 20, 2025: 41% of K-12 parents fear for their oldest child's physical safety at school. The long-term average is 34% since regular measurements began in 1998. The quote matches the first Story Highlights bullet."
+   },
+   {
+    "id": "n2.a0",
+    "verdict": "confirmed",
+    "note": "KFF's comparison figure is all adults, a group that includes parents. The parent figure is a subgroup of the same question, about worry that 'they or someone they love' will be a victim of gun violence. There is no separate question about one's children."
+   },
+   {
+    "id": "n2.a1",
+    "verdict": "confirmed",
+    "note": "Gallup's methods report 215 parents with children in kindergarten through grade 12, with a margin of error of plus or minus 9 percentage points at the 95% confidence level."
+   },
+   {
+    "id": "n2.a2",
+    "verdict": "corrected",
+    "note": "The figures are right, but the source counts worry or stress felt 'every day' or 'almost every day'. The finding and its quote leave out that frequency, which makes the item read as any worry at all. The quote as given is not what the page says.",
+    "finding": "In KFF's 2023 survey, 18% of Black parents and 18% of Hispanic parents, against 11% of White parents, said they feel worry or stress every day or almost every day about their child being the victim of violence at their school.",
+    "group_reading": "18% of Black parents and 18% of Hispanic parents",
+    "comparison_reading": "11% of White parents",
+    "quote": "Black (18%) and Hispanic (18%) parents are more likely to say they experience worry or stress “every day” or “almost every day” about their child being the victim of violence at their school compared to White parents (11%).",
+    "url": "https://www.kff.org/racial-equity-and-health-policy/well-being-of-children-and-parents-highlights-from-the-kff-survey-on-racism-discrimination-and-health/"
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "confirmed",
+    "note": "The EdChoice Public Opinion Tracker PDF, updated December 15, 2026, shows 66% total agree among all adults and 77% among school parents (K-12). The question wording in the quote matches."
+   },
+   {
+    "id": "n3.e1",
+    "verdict": "confirmed",
+    "note": "The EdChoice December 2026 page says 'Three fourths of parents support ESAs.' It covers the September, October and November 2026 questionnaires. Its adult figure, 'About two thirds of Americans support education savings accounts, school vouchers, and charter schools', is one sentence for all three policies, not an ESA-only figure. The tracker chart shows ESA support among all adults at about 70% in the latest wave."
+   },
+   {
+    "id": "n3.e2",
+    "verdict": "confirmed",
+    "note": "The tracker PDF (updated December 15, 2026) shows school parents choosing regular public school 40%, private 34%, home school 11% and charter 7%, with 8% saying don't know. The question wording matches."
+   },
+   {
+    "id": "n3.a0",
+    "verdict": "confirmed",
+    "note": "The tracker's methodology says the polls are fielded online by Morning Consult using 'nonprobability, stratified sampling'. EdChoice's own mission is to 'advance educational freedom and choice for all'."
+   },
+   {
+    "id": "n3.a1",
+    "verdict": "confirmed",
+    "note": "The 2022 Education Next survey (Ipsos KnowledgePanel, May 2022) says 'support for the general concept of school choice is highly divisive, with 60% of Republicans, but only 41% of Democrats, expressing a favorable position.' The methods give party analysis for the general-population sample of U.S. adults. The passage itself does not name the sample."
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "confirmed",
+    "note": "Fox News poll of 1,001 registered voters, December 12 to 15, 2025: 64% in favor and 35% opposed overall, and among parents 64% in favor and 36% opposed. The quote matches. The article does not say the parents are parents of children under 18."
+   },
+   {
+    "id": "n4.e1",
+    "verdict": "confirmed",
+    "note": "Brookings (USC Understanding America Study): 'we find 93% of our adult sample preferring either a bell-to-bell ban or no phone use during classes for their teens.' The results cover adults answering about students in grades 6 to 12. The article gives no fielding date. It describes school policy as of October 2025 and was published in January 2026."
+   },
+   {
+    "id": "n4.a0",
+    "verdict": "confirmed",
+    "note": "Fox reports a margin of plus or minus 3 points for the 1,001 registered voters, with higher error margins for subgroups. It gives no figure for parents. 36% of parents opposed the ban."
+   },
+   {
+    "id": "n4.a1",
+    "verdict": "confirmed",
+    "note": "The page reads: 'Among party groups, 73% of Republicans supported the ban compared with 56% of Democrats.'"
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "confirmed",
+    "note": "The KFF/CNN page (fielded July 28 to August 9, 2022) says: \"At least eight in ten of all adults and parents, are 'very' or 'somewhat worried' about depression (85% of all adults, 85% of parents)\". The question is about issues hurting \"the lives of teenage children in the U.S.\""
+   },
+   {
+    "id": "n5.e1",
+    "verdict": "confirmed",
+    "note": "The KFF Survey on Racism, Discrimination, and Health was fielded June 6 to August 14, 2023. The page says: \"About one in seven parents (14%) say there was a time in the past three years when they thought their children might need mental health services or medication but did not receive them\"."
+   },
+   {
+    "id": "n5.a0",
+    "verdict": "confirmed",
+    "note": "The page gives all adults and parents side by side (85% and 85%), and all adults includes parents. The question is about issues \"negatively impacting the lives of teenage children in the U.S.\", which means teenagers in general and not the respondent's own children."
+   },
+   {
+    "id": "n5.a1",
+    "verdict": "confirmed",
+    "note": "The same 2023 KFF page says: \"About nine in ten (88%) parents overall say their children's mental health is excellent, very good, or good\". The part about where the worry lies is the row's own reasoning. The worry figure comes from a different survey (KFF/CNN 2022)."
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "confirmed",
+    "note": "The KFF Health Care Debt Survey was fielded February 25 to March 20, 2022. It says \"parents are significantly more likely than non-parents to report having health care debt from their own or someone else's medical or dental bills (58% vs. 35%)\"."
+   },
+   {
+    "id": "n6.e1",
+    "verdict": "confirmed",
+    "note": "The issue brief was last updated October 23, 2026 and draws on the KFF Health Care Debt Survey of February and March 2022. It contains the quoted sentence, which names lower income adults, the uninsured, Black and Hispanic adults, women, and parents."
+   },
+   {
+    "id": "n6.a0",
+    "verdict": "corrected",
+    "finding": "In KFF's 2022 Health Care Debt Survey, health care debt peaked at 52% among adults aged 30 to 49, and KFF tied that peak to about half of that age group being parents of children under 18, without adjusting the 58% to 35% gap between parents and non-parents for age.",
+    "quote": "This is likely related to the fact that about half of people in this age group are parents of children under 18.",
+    "url": "https://www.kff.org/health-costs/report/kff-health-care-debt-survey/",
+    "note": "KFF argues in the opposite direction to the row. KFF does not say the parent gap partly reflects age. KFF says the age peak (52% at ages 30 to 49) is likely related to parenthood, and that about half of that age group are parents, not most. The point that the gap might shrink once age is held constant is a critic's reasoning, not something KFF says."
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "confirmed",
+    "note": "The KFF COVID-19 Vaccine Monitor was fielded July 15 to August 2, 2021. The page contains \"a share that rises to 54% among parents (compared to 37% of adults without children at home)\", against 39% of all adults. The measure is worry or stress related to the coronavirus having a major or minor negative impact on mental health. Parents means parents or guardians of a child under 18 living in the household."
+   },
+   {
+    "id": "n7.e1",
+    "verdict": "confirmed",
+    "note": "The BLS American Time Use Survey release of June 25, 2026 gives 2025 annual averages. It contains \"Adults living in households with children under age 6 spent an average of 2.3 hours per day\" on primary childcare, with women at 2.8 hours and men at 1.7 hours."
+   },
+   {
+    "id": "n7.a1",
+    "verdict": "confirmed",
+    "note": "The same ATUS 2025 release says adults whose youngest household child was 6 to 17 \"spent one-third as much time\" on primary childcare, which is 47 minutes per day."
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "confirmed",
+    "note": "The source is Census P60-288, Health Insurance Coverage in the United States: 2024, released September 9, 2025. It says: \"For children, the public coverage rate was 34.2 percent in 2024, down from 36.2 percent in 2023.\""
+   },
+   {
+    "id": "n8.e1",
+    "verdict": "confirmed",
+    "note": "P60-288 says private coverage rates for children under 19 (63.0 percent) and adults aged 19 to 64 (74.0 percent) in 2024 \"increased from 61.2 percent and 73.1 percent in 2023, respectively.\""
+   },
+   {
+    "id": "n8.a0",
+    "verdict": "confirmed",
+    "note": "P60-288 shows children's private coverage rising from 61.2% to 63.0% in 2024 while their public coverage fell from 36.2% to 34.2%. The idea that some children moved to private plans is the row's own inference. The report page does not state the uninsured rate for children, so that part could not be checked."
+   },
+   {
+    "id": "n9.e0",
+    "verdict": "confirmed",
+    "note": "BLS Employment Characteristics of Families, released April 23, 2026, covers 2025. The rate for all mothers with children under 18 \"was 73.9 percent in 2025\", and the quoted sentence gives 93.7 percent for fathers."
+   },
+   {
+    "id": "n9.e1",
+    "verdict": "confirmed",
+    "note": "The same BLS 2025 release contains the quoted sentence as written: 68.0 percent for mothers with children under 6 and 78.2 percent for mothers whose youngest child was 6 to 17."
+   },
+   {
+    "id": "n9.e2",
+    "verdict": "corrected",
+    "finding": "Child Care Aware of America put the national average price of child care at $13,128 in 2024 and found that child care prices rose 29% from 2020 to 2024.",
+    "group_reading": "$13,128 in 2024",
+    "comparison_reading": "",
+    "quote": "CCAoA found that the national average price of child care for 2024 was $13,128.",
+    "url": "https://www.childcareaware.org/price-landscape24/",
+    "kind": "expert_data",
+    "note": "The page given (thechildcarestandstill) has only the 2023 figure (\"CCAoA found that the national average price of child care for 2023 was $11,582.\") and no 2024 figure. The $13,128 for 2024 is on CCAoA's 2024 price page, which also says \"The five-year increase in child care prices from 2020 to 2024 is 29%.\" Neither page gives both years. The 2023 figure is correct at the original address and can be filed as its own finding. CCAoA is a nonprofit that compiles state price data and takes the average of three methods, so this is not official statistics."
+   },
+   {
+    "id": "n9.a0",
+    "verdict": "confirmed",
+    "note": "BLS Table 5 (2024 to 2025 annual averages) gives a participation rate of 68.3 for mothers with children under 6 in 2024 and 68.0 in 2025."
+   },
+   {
+    "id": "n9.a1",
+    "verdict": "corrected",
+    "finding": "Child Care Aware of America's 2024 national price drew on data from 49 states and Washington, DC, some from ongoing price collection and some from each state's most recent market rate survey, adjusted for inflation where feasible, because New Mexico no longer conducts market rate surveys.",
+    "quote": "We were able to obtain child care price data for 49 states and Washington, DC; New Mexico no longer conducts market rate surveys.",
+    "url": "https://www.childcareaware.org/ccaoas-methodology-2025/",
+    "note": "The price-landscape24 page says nothing about coverage changing from year to year. CCAoA's 2025 methodology page shows that sources and data dates vary by state: some states use ongoing collection and some their latest market rate survey, three states gave no year for their data, and New Mexico dropped out. CCAoA itself never says year-to-year comparisons are unreliable, so the idea that part of the rise reflects method is a critic's inference."
+   },
+   {
+    "id": "s0",
+    "verdict": "confirmed",
+    "note": "Gallup, Aug. 1-23, 2023: 76% of K-12 parents completely or somewhat satisfied with the education their oldest child is receiving; parents 41% satisfied with K-12 education nationally against 36% of the public. The quote appears verbatim."
+   },
+   {
+    "id": "s1",
+    "verdict": "confirmed",
+    "note": "Fox News poll conducted Dec. 12-15, 2025 among 1,001 registered voters: 'The numbers did not waver among parents, with 64% in favor of banning social media for children under 16 - 36% were opposed.' The parents are parents within a registered-voter sample. The article gives no separate parent sample size."
+   },
+   {
+    "id": "s2",
+    "verdict": "corrected",
+    "note": "The 93% figure and the quote are right, but the survey was not a joint Brookings and USC survey. USC researchers (Saavedra, Rapaport, Silver of the USC Center for Applied Research in Education) ran it on USC's Understanding America Study panel. Brookings published their article on January 26, 2026. USC's data report says the survey ran September to November 2025. The adult sample is adults with a school-aged child at home, about 32% of them not parents. The finding's wording of the group as adults with a student in grades 6 to 12 is therefore correct.",
+    "finding": "In a September to November 2025 survey by University of Southern California researchers on the Understanding America Study panel, published by Brookings in January 2026, 93% of adults answering about a student in grades 6 to 12 in their home preferred a bell-to-bell phone ban or no phone use during class.",
+    "group_reading": "93%",
+    "comparison_reading": "",
+    "quote": "we find 93% of our adult sample preferring either a bell-to-bell ban or no phone use during classes for their teens.",
+    "url": "https://www.brookings.edu/articles/survey-parents-and-teens-support-school-cellphone-bans-and-most-dont-perceive-major-downsides/",
+    "kind": "survey"
+   },
+   {
+    "id": "s3",
+    "verdict": "confirmed",
+    "note": "KFF/CNN survey fielded July 28 to Aug. 9, 2022: depression 85% of all adults, 85% of parents; anxiety 82% of adults, 83% of parents, very or somewhat worried these negatively affect the lives of teenagers in the U.S. (not the respondent's own children). The quote appears."
+   },
+   {
+    "id": "s4",
+    "verdict": "confirmed",
+    "note": "The EdChoice Public Opinion Tracker PDF (updated December 15, 2026) asks whether ESAs should be available to all families regardless of incomes and special needs. Its chart shows 66% of all adults and 77% of school parents agreeing (strongly plus somewhat). The quote is the question wording as printed."
+   },
+   {
+    "id": "a0",
+    "verdict": "confirmed",
+    "note": "Same EdChoice tracker chart (updated December 15, 2026): 77% of school parents against 66% of all adults agree that ESAs should be available regardless of incomes and special needs. The quote is the question wording."
+   },
+   {
+    "id": "a1",
+    "verdict": "confirmed",
+    "note": "KFF Health Tracking Poll, March 14-23, 2023. One-fourth of parents of children under 18 worry every day (12%) or almost every day (13%) about themselves or a loved one being a victim of gun violence, against 8% plus 10% (18%) of all adults. The quote appears."
+   },
+   {
+    "id": "a2",
+    "verdict": "confirmed",
+    "note": "The EdChoice December 2026 polling page says 'Only 26% of Americans felt positive about how education is going nationally in November' and 'School parents were more positive at 37%.' The tracker PDF's nationwide right-direction lines end at 26% for all adults and 37% for school parents, which agrees."
+   },
+   {
+    "id": "c0",
+    "verdict": "confirmed",
+    "note": "The tracker PDF (updated December 15, 2026) charts the right-direction answer for the local school district. Among school parents the line ends at 53%. Among all adults the local, state and nationwide lines all end below 40% (local about 38 to 39%). The quote is the question wording."
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "note": "NBC News 2024 exit poll, question 'Do you have any children under 18 living in your home?': Yes (27%) Harris 45%, Trump 53%; No (73%) Harris 50%, Trump 49%. The legend orders the columns Harris then Trump."
+   },
+   {
+    "id": "r0",
+    "verdict": "confirmed",
+    "note": "Same NBC News exit poll row: voters with children under 18 at home were 27% of the electorate, 45% Harris and 53% Trump. Voters without were 73%, 50% Harris and 49% Trump."
+   },
+   {
+    "id": "r1",
+    "verdict": "confirmed",
+    "note": "Census Bureau story (Household Pulse Survey): 'When asked in August, October and December, about half of households with children said they had received a payment.' The story says recipients used the payments for basic needs such as food and housing."
+   },
+   {
+    "id": "r2",
+    "verdict": "confirmed",
+    "note": "BLS Employment Characteristics of Families release, April 23, 2026: participation for all mothers with children under 18 was 73.9 percent in 2025, little changed from the prior year. The rate for fathers was 93.7 percent, also little changed."
+   },
+   {
+    "id": "r3",
+    "verdict": "confirmed",
+    "note": "BLS American Time Use Survey 2025 results, released June 25, 2026. Adults in households with children under 6 spent an average of 2.3 hours a day on primary childcare, women 2.8 hours and men 1.7. The quote appears and continues with those figures."
+   },
+   {
+    "id": "r4",
+    "verdict": "confirmed",
+    "note": "Brookings, August 30, 2022 (Sawhill, Welch, Miller). The quote appears verbatim, with $310,605 through age 17 at a 4 percent inflation assumption. The USDA's 2017 projection it updates was $284,594, and the key figure describes a middle-income married family with two children."
+   },
+   {
+    "id": "sp0",
+    "verdict": "confirmed",
+    "note": "NBC News exit poll 'Parents' cross-tab: Men with children (13%) 38% Harris, 59% Trump; Women with children (14%) 51%, 47%; Men without children (34%) 44%, 54%; Women without children (38%) 55%, 44%. Columns are ordered Harris then Trump."
+   },
+   {
+    "id": "sp1",
+    "verdict": "corrected",
+    "note": "The shares are right (35% single parent, 10% married couple), but the report was published in May 2025 and describes 2024 prices, so 'found in 2024' gives the wrong year. The report is 'Child Care in America: 2024 Price & Supply', and its national average for 2024 was $13,128. Child Care Aware of America is a nonprofit that averages three methods to estimate prices, not a statistical agency. The married-couple sentence says 'median income', not 'median household income'.",
+    "finding": "In its May 2025 report on 2024 prices, Child Care Aware of America found that the 2024 national average child care price of $13,128 equalled 35% of a single parent's median household income and 10% of a married couple's median income.",
+    "group_reading": "35% of a single parent's median household income",
+    "comparison_reading": "10%",
+    "quote": "It would take 35% of a single parent with children's median household income to afford this national average price.",
+    "url": "https://www.childcareaware.org/price-landscape24/",
+    "kind": "expert_data"
+   },
+   {
+    "id": "sp2",
+    "verdict": "confirmed",
+    "note": "KFF Survey on Racism, Discrimination and Health, fielded June 6 to Aug. 14, 2023, with 1,919 parents or guardians of a child under 18. Problems paying for food, housing, transportation or other necessities in the past 12 months: Black parents 61% against White parents 36%."
+   },
+   {
+    "id": "sp3",
+    "verdict": "confirmed",
+    "note": "BLS release, April 23, 2026: 'In 2025, 68.0 percent of mothers with children under age 6 participated in the labor force, compared with 78.2 percent of mothers whose youngest child was ages 6 to 17.' The quote is verbatim."
+   },
+   {
+    "id": "sp4",
+    "verdict": "confirmed",
+    "note": "KFF COVID-19 Vaccine Monitor, fielded July 15 to Aug. 2, 2021: 'Overall, about half (47%) of mothers report that their child experienced a new problem' compared to four in ten fathers (37%)."
+   },
+   {
+    "id": "c2",
+    "verdict": "confirmed",
+    "note": "Same KFF survey, July 15 to Aug. 2, 2021. In the body text, 39% of adults overall say stress and worry related to coronavirus had a negative impact on their mental health, rising to 54% among parents, compared to 37% of adults without children at home. The Key Findings word it as the pandemic having a negative impact on their mental health. The non-parent comparison comes from the July 2021 Vaccine Monitor."
+   },
+   {
+    "id": "c3",
+    "verdict": "confirmed",
+    "note": "KFF Health Care Debt Survey, fielded Feb. 25 to March 20, 2022: 'parents are significantly more likely than non-parents to report having health care debt' (58% vs. 35%). Health care debt is defined as money currently owed due to medical or dental bills, for the respondent's own care or someone else's."
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "weak",
+    "objection": "No source here compares parents of children under 18 with adults without children on child care costs, and with about three-quarters of all U.S. adults calling child care costs a major problem in June 2025, parents of children under 18 have little room to stand apart.",
+    "objection_url": "https://www.pbs.org/newshour/politics/majority-of-u-s-adults-say-child-care-costs-are-major-problem-half-want-government-to-help-ap-norc-poll-finds"
+   },
+   {
+    "need": 1,
+    "tie": "shown",
+    "objection": "Adults in households without children received no monthly child tax credit payments, so a 3-point fall in food insufficiency among adults in households with children, against no change for the rest, shows who got the money over a few weeks in 2021 rather than that parents of children under 18 need cash support more than other adults.",
+    "objection_url": "https://www.census.gov/library/stories/2021/08/economic-hardship-declined-in-households-with-children-as-child-tax-credit-payments-arrived.html"
+   },
+   {
+    "need": 2,
+    "tie": "shown",
+    "objection": "KFF's 18% comparison figure covers all U.S. adults, parents of children under 18 included, and the question asked about worry for oneself or anyone loved rather than for one's children, so the 25% to 18% gap does not isolate worry about children's safety.",
+    "objection_url": "https://www.kff.org/other/poll-finding/americans-experiences-with-gun-related-violence-injuries-and-deaths/"
+   },
+   {
+    "need": 3,
+    "tie": "shown",
+    "objection": "The 77% to 66% gap between K-12 school parents and all adults on universal education savings accounts comes from a tracker run for EdChoice, an organisation that works to advance school choice, on Morning Consult's nonprobability online panel, so the size of the gap for parents of school-age children is uncertain.",
+    "objection_url": "https://edchoice.mcdatahub.com/edchoice/pdfreports/national-report.pdf"
+   },
+   {
+    "need": 4,
+    "tie": "shown",
+    "objection": "Fox News never says whether the parents in its December 2025 poll of registered voters are parents of children under 18, so the matching 64% may include parents of grown children and may not speak for parents of children under 18.",
+    "objection_url": "https://www.foxnews.com/politics/nearly-two-thirds-american-voters-back-social-media-ban-kids-under-16-fox-news-poll-shows"
+   },
+   {
+    "need": 5,
+    "tie": "shown",
+    "objection": "Parents of children under 18 were asked only about depression among U.S. teenagers in general, and in a 2023 KFF survey 88% of parents rated their own children's mental health as excellent, very good or good, so equal worry about teenagers at large does not show that parents' own children lack mental health care they can reach.",
+    "objection_url": "https://www.kff.org/racial-equity-and-health-policy/well-being-of-children-and-parents-highlights-from-the-kff-survey-on-racism-discrimination-and-health/"
+   },
+   {
+    "need": 6,
+    "tie": "shown",
+    "objection": "Parents of children under 18 cluster in the 30 to 49 age band, where KFF found health care debt peaks at 52%, and KFF did not adjust the 58% to 35% gap for age, so part of the gap may reflect age rather than parenthood.",
+    "objection_url": "https://www.kff.org/health-costs/report/kff-health-care-debt-survey/"
+   },
+   {
+    "need": 7,
+    "tie": "shown",
+    "objection": "Parents of children under 18 were surveyed in July 2021, in the middle of pandemic school and child care disruption, about worry and stress over the coronavirus, so the 54% to 37% gap may not hold for the time and care load parents carry today.",
+    "objection_url": "https://www.kff.org/coronavirus-covid-19/poll-finding/kff-covid-19-vaccine-monitor-the-impact-of-the-coronavirus-pandemic-on-the-wellbeing-of-parents-and-children/"
+   },
+   {
+    "need": 8,
+    "tie": "weak",
+    "objection": "Census figures on children's coverage never measure Parents of children with public health coverage: children under 19 hold private coverage less often than adults aged 19 to 64 partly because 34.2% of children had public coverage in 2024, and children's private coverage rose from 61.2% to 63.0% that year, so neither reading shows those parents failing to keep their children insured.",
+    "objection_url": "https://www.census.gov/library/publications/2025/demo/p60-288.html"
+   },
+   {
+    "need": 9,
+    "tie": "shown",
+    "objection": "Mothers of children under 6 kept a labor force participation rate of 68.3% in 2024 and 68.0% in 2025 while average child care prices rose, and the gap between mothers and fathers of children under 18 does not show that child care prices, rather than other reasons, keep mothers out of paid work.",
+    "objection_url": "https://www.bls.gov/news.release/famee.t05.htm"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "confirmed",
+     "note": "The BLS Employment Characteristics of Families release says it word for word: 32.9 million families in 2025, nearly two-fifths of all families, included children under 18."
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "confirmed",
+     "note": "The Child Care Aware page gives $13,128 as the 2024 national average price. It says that equals 10% of a married couple with children's median income and 35% of a single parent with children's median household income. The quote matches."
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "confirmed",
+     "note": "KFF survey fielded June 6 to August 14, 2023. The item is having had problems finding or affording childcare in the past 12 months (a major or minor problem). Black parents 31%, Asian 29%, White 21%. The quote matches. The finding's wording 'problems with child care' is a fair shortening of that item."
+    },
+    {
+     "id": "n0.a0",
+     "verdict": "confirmed",
+     "note": "The AP-NORC page (fieldwork June 5 to 9, 2025) says a large majority of adults feel the cost of child care is a major problem. PBS reports the figure as about three-quarters. The page breaks the item down by gender and party but not by parents versus non-parents. The quote matches."
+    },
+    {
+     "id": "n0.a1",
+     "verdict": "confirmed",
+     "note": "BLS American Time Use Survey, 2025 results: adults whose youngest child was 6 to 17 spent one-third as much time on primary childcare, 47 minutes a day, as adults in households with children under 6, who spent 2.3 hours a day."
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "confirmed",
+     "note": "The Census story says households with children saw a 3 percentage point fall in food insufficiency between the surveys before and after the first CTC payments, with the after survey collected July 21 to August 2, 2021. It also says adults in households without children did not see a change. The quote matches."
+    },
+    {
+     "id": "n1.e1",
+     "verdict": "confirmed",
+     "note": "Census: three in 10 families that received monthly Advance CTC payments spent them on kids' school expenses, and around half of recipients spent at least part on food. Five data weeks, July 21 to September 27, 2021. The quote matches."
+    },
+    {
+     "id": "n1.e2",
+     "verdict": "confirmed",
+     "note": "Census: 35% of adults in households with children struggled to cover usual costs in late January and early February 2022. While payments were going out, about 30% of households with children reported difficulty. The quote matches."
+    },
+    {
+     "id": "n1.a0",
+     "verdict": "corrected",
+     "note": "The article does state the change for households without children: none. Its text gives no rate for that group, though Figure 1 charts both groups. The after-payment data were collected July 21 to August 2, 2021, within weeks of the first payment on July 15. So 'gave no figure for the change' overstates the gap in the record.",
+     "finding": "The Census Bureau's 2021 story gives no rate for adults in households without children, only that their food insufficiency did not change, and the after-payment survey was collected July 21 to August 2, 2021, within three weeks of the first monthly child tax credit payment, so the 3-point gap rests on a short window.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "Adults in households without children did not see a change in food insufficiency during the same period.",
+     "url": "https://www.census.gov/library/stories/2021/08/economic-hardship-declined-in-households-with-children-as-child-tax-credit-payments-arrived.html"
+    },
+    {
+     "id": "n1.a1",
+     "verdict": "confirmed",
+     "note": "The PBS NewsHour page cites a June Washington Post/Ipsos poll. About 7 in 10 U.S. adults supported raising the child tax credit from $2,000 to $2,500, and about 8 in 10 of both Republicans and Democrats were in favor. The page gives no breakdown for parents."
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "confirmed",
+     "note": "KFF Health Tracking Poll, March 14 to 23, 2023. All adults: 8% every day plus 10% almost every day, 18% in total. Parents of children under 18: 12% plus 13%, one-fourth. The quote matches."
+    },
+    {
+     "id": "n2.e1",
+     "verdict": "confirmed",
+     "note": "Gallup, August 1 to 20, 2025: 41% of K-12 parents fear for their oldest child's physical safety at school. The long-term average is 34% since regular measurements began in 1998. The quote matches the first Story Highlights bullet."
+    },
+    {
+     "id": "n2.a0",
+     "verdict": "confirmed",
+     "note": "KFF's comparison figure is all adults, a group that includes parents. The parent figure is a subgroup of the same question, about worry that 'they or someone they love' will be a victim of gun violence. There is no separate question about one's children."
+    },
+    {
+     "id": "n2.a1",
+     "verdict": "confirmed",
+     "note": "Gallup's methods report 215 parents with children in kindergarten through grade 12, with a margin of error of plus or minus 9 percentage points at the 95% confidence level."
+    },
+    {
+     "id": "n2.a2",
+     "verdict": "corrected",
+     "note": "The figures are right, but the source counts worry or stress felt 'every day' or 'almost every day'. The finding and its quote leave out that frequency, which makes the item read as any worry at all. The quote as given is not what the page says.",
+     "finding": "In KFF's 2023 survey, 18% of Black parents and 18% of Hispanic parents, against 11% of White parents, said they feel worry or stress every day or almost every day about their child being the victim of violence at their school.",
+     "group_reading": "18% of Black parents and 18% of Hispanic parents",
+     "comparison_reading": "11% of White parents",
+     "quote": "Black (18%) and Hispanic (18%) parents are more likely to say they experience worry or stress “every day” or “almost every day” about their child being the victim of violence at their school compared to White parents (11%).",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/well-being-of-children-and-parents-highlights-from-the-kff-survey-on-racism-discrimination-and-health/"
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "confirmed",
+     "note": "The EdChoice Public Opinion Tracker PDF, updated December 15, 2026, shows 66% total agree among all adults and 77% among school parents (K-12). The question wording in the quote matches."
+    },
+    {
+     "id": "n3.e1",
+     "verdict": "confirmed",
+     "note": "The EdChoice December 2026 page says 'Three fourths of parents support ESAs.' It covers the September, October and November 2026 questionnaires. Its adult figure, 'About two thirds of Americans support education savings accounts, school vouchers, and charter schools', is one sentence for all three policies, not an ESA-only figure. The tracker chart shows ESA support among all adults at about 70% in the latest wave."
+    },
+    {
+     "id": "n3.e2",
+     "verdict": "confirmed",
+     "note": "The tracker PDF (updated December 15, 2026) shows school parents choosing regular public school 40%, private 34%, home school 11% and charter 7%, with 8% saying don't know. The question wording matches."
+    },
+    {
+     "id": "n3.a0",
+     "verdict": "confirmed",
+     "note": "The tracker's methodology says the polls are fielded online by Morning Consult using 'nonprobability, stratified sampling'. EdChoice's own mission is to 'advance educational freedom and choice for all'."
+    },
+    {
+     "id": "n3.a1",
+     "verdict": "confirmed",
+     "note": "The 2022 Education Next survey (Ipsos KnowledgePanel, May 2022) says 'support for the general concept of school choice is highly divisive, with 60% of Republicans, but only 41% of Democrats, expressing a favorable position.' The methods give party analysis for the general-population sample of U.S. adults. The passage itself does not name the sample."
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "confirmed",
+     "note": "Fox News poll of 1,001 registered voters, December 12 to 15, 2025: 64% in favor and 35% opposed overall, and among parents 64% in favor and 36% opposed. The quote matches. The article does not say the parents are parents of children under 18."
+    },
+    {
+     "id": "n4.e1",
+     "verdict": "confirmed",
+     "note": "Brookings (USC Understanding America Study): 'we find 93% of our adult sample preferring either a bell-to-bell ban or no phone use during classes for their teens.' The results cover adults answering about students in grades 6 to 12. The article gives no fielding date. It describes school policy as of October 2025 and was published in January 2026."
+    },
+    {
+     "id": "n4.a0",
+     "verdict": "confirmed",
+     "note": "Fox reports a margin of plus or minus 3 points for the 1,001 registered voters, with higher error margins for subgroups. It gives no figure for parents. 36% of parents opposed the ban."
+    },
+    {
+     "id": "n4.a1",
+     "verdict": "confirmed",
+     "note": "The page reads: 'Among party groups, 73% of Republicans supported the ban compared with 56% of Democrats.'"
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "weak",
+     "objection": "No source here compares parents of children under 18 with adults without children on child care costs, and with about three-quarters of all U.S. adults calling child care costs a major problem in June 2025, parents of children under 18 have little room to stand apart.",
+     "objection_url": "https://www.pbs.org/newshour/politics/majority-of-u-s-adults-say-child-care-costs-are-major-problem-half-want-government-to-help-ap-norc-poll-finds"
+    },
+    {
+     "need": 1,
+     "tie": "shown",
+     "objection": "Adults in households without children received no monthly child tax credit payments, so a 3-point fall in food insufficiency among adults in households with children, against no change for the rest, shows who got the money over a few weeks in 2021 rather than that parents of children under 18 need cash support more than other adults.",
+     "objection_url": "https://www.census.gov/library/stories/2021/08/economic-hardship-declined-in-households-with-children-as-child-tax-credit-payments-arrived.html"
+    },
+    {
+     "need": 2,
+     "tie": "shown",
+     "objection": "KFF's 18% comparison figure covers all U.S. adults, parents of children under 18 included, and the question asked about worry for oneself or anyone loved rather than for one's children, so the 25% to 18% gap does not isolate worry about children's safety.",
+     "objection_url": "https://www.kff.org/other/poll-finding/americans-experiences-with-gun-related-violence-injuries-and-deaths/"
+    },
+    {
+     "need": 3,
+     "tie": "shown",
+     "objection": "The 77% to 66% gap between K-12 school parents and all adults on universal education savings accounts comes from a tracker run for EdChoice, an organisation that works to advance school choice, on Morning Consult's nonprobability online panel, so the size of the gap for parents of school-age children is uncertain.",
+     "objection_url": "https://edchoice.mcdatahub.com/edchoice/pdfreports/national-report.pdf"
+    },
+    {
+     "need": 4,
+     "tie": "shown",
+     "objection": "Fox News never says whether the parents in its December 2025 poll of registered voters are parents of children under 18, so the matching 64% may include parents of grown children and may not speak for parents of children under 18.",
+     "objection_url": "https://www.foxnews.com/politics/nearly-two-thirds-american-voters-back-social-media-ban-kids-under-16-fox-news-poll-shows"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n5.e0",
+     "verdict": "confirmed",
+     "note": "The KFF/CNN page (fielded July 28 to August 9, 2022) says: \"At least eight in ten of all adults and parents, are 'very' or 'somewhat worried' about depression (85% of all adults, 85% of parents)\". The question is about issues hurting \"the lives of teenage children in the U.S.\""
+    },
+    {
+     "id": "n5.e1",
+     "verdict": "confirmed",
+     "note": "The KFF Survey on Racism, Discrimination, and Health was fielded June 6 to August 14, 2023. The page says: \"About one in seven parents (14%) say there was a time in the past three years when they thought their children might need mental health services or medication but did not receive them\"."
+    },
+    {
+     "id": "n5.a0",
+     "verdict": "confirmed",
+     "note": "The page gives all adults and parents side by side (85% and 85%), and all adults includes parents. The question is about issues \"negatively impacting the lives of teenage children in the U.S.\", which means teenagers in general and not the respondent's own children."
+    },
+    {
+     "id": "n5.a1",
+     "verdict": "confirmed",
+     "note": "The same 2023 KFF page says: \"About nine in ten (88%) parents overall say their children's mental health is excellent, very good, or good\". The part about where the worry lies is the row's own reasoning. The worry figure comes from a different survey (KFF/CNN 2022)."
+    },
+    {
+     "id": "n6.e0",
+     "verdict": "confirmed",
+     "note": "The KFF Health Care Debt Survey was fielded February 25 to March 20, 2022. It says \"parents are significantly more likely than non-parents to report having health care debt from their own or someone else's medical or dental bills (58% vs. 35%)\"."
+    },
+    {
+     "id": "n6.e1",
+     "verdict": "confirmed",
+     "note": "The issue brief was last updated October 23, 2026 and draws on the KFF Health Care Debt Survey of February and March 2022. It contains the quoted sentence, which names lower income adults, the uninsured, Black and Hispanic adults, women, and parents."
+    },
+    {
+     "id": "n6.a0",
+     "verdict": "corrected",
+     "finding": "In KFF's 2022 Health Care Debt Survey, health care debt peaked at 52% among adults aged 30 to 49, and KFF tied that peak to about half of that age group being parents of children under 18, without adjusting the 58% to 35% gap between parents and non-parents for age.",
+     "quote": "This is likely related to the fact that about half of people in this age group are parents of children under 18.",
+     "url": "https://www.kff.org/health-costs/report/kff-health-care-debt-survey/",
+     "note": "KFF argues in the opposite direction to the row. KFF does not say the parent gap partly reflects age. KFF says the age peak (52% at ages 30 to 49) is likely related to parenthood, and that about half of that age group are parents, not most. The point that the gap might shrink once age is held constant is a critic's reasoning, not something KFF says."
+    },
+    {
+     "id": "n7.e0",
+     "verdict": "confirmed",
+     "note": "The KFF COVID-19 Vaccine Monitor was fielded July 15 to August 2, 2021. The page contains \"a share that rises to 54% among parents (compared to 37% of adults without children at home)\", against 39% of all adults. The measure is worry or stress related to the coronavirus having a major or minor negative impact on mental health. Parents means parents or guardians of a child under 18 living in the household."
+    },
+    {
+     "id": "n7.e1",
+     "verdict": "confirmed",
+     "note": "The BLS American Time Use Survey release of June 25, 2026 gives 2025 annual averages. It contains \"Adults living in households with children under age 6 spent an average of 2.3 hours per day\" on primary childcare, with women at 2.8 hours and men at 1.7 hours."
+    },
+    {
+     "id": "n7.a1",
+     "verdict": "confirmed",
+     "note": "The same ATUS 2025 release says adults whose youngest household child was 6 to 17 \"spent one-third as much time\" on primary childcare, which is 47 minutes per day."
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "confirmed",
+     "note": "The source is Census P60-288, Health Insurance Coverage in the United States: 2024, released September 9, 2025. It says: \"For children, the public coverage rate was 34.2 percent in 2024, down from 36.2 percent in 2023.\""
+    },
+    {
+     "id": "n8.e1",
+     "verdict": "confirmed",
+     "note": "P60-288 says private coverage rates for children under 19 (63.0 percent) and adults aged 19 to 64 (74.0 percent) in 2024 \"increased from 61.2 percent and 73.1 percent in 2023, respectively.\""
+    },
+    {
+     "id": "n8.a0",
+     "verdict": "confirmed",
+     "note": "P60-288 shows children's private coverage rising from 61.2% to 63.0% in 2024 while their public coverage fell from 36.2% to 34.2%. The idea that some children moved to private plans is the row's own inference. The report page does not state the uninsured rate for children, so that part could not be checked."
+    },
+    {
+     "id": "n9.e0",
+     "verdict": "confirmed",
+     "note": "BLS Employment Characteristics of Families, released April 23, 2026, covers 2025. The rate for all mothers with children under 18 \"was 73.9 percent in 2025\", and the quoted sentence gives 93.7 percent for fathers."
+    },
+    {
+     "id": "n9.e1",
+     "verdict": "confirmed",
+     "note": "The same BLS 2025 release contains the quoted sentence as written: 68.0 percent for mothers with children under 6 and 78.2 percent for mothers whose youngest child was 6 to 17."
+    },
+    {
+     "id": "n9.e2",
+     "verdict": "corrected",
+     "finding": "Child Care Aware of America put the national average price of child care at $13,128 in 2024 and found that child care prices rose 29% from 2020 to 2024.",
+     "group_reading": "$13,128 in 2024",
+     "comparison_reading": "",
+     "quote": "CCAoA found that the national average price of child care for 2024 was $13,128.",
+     "url": "https://www.childcareaware.org/price-landscape24/",
+     "kind": "expert_data",
+     "note": "The page given (thechildcarestandstill) has only the 2023 figure (\"CCAoA found that the national average price of child care for 2023 was $11,582.\") and no 2024 figure. The $13,128 for 2024 is on CCAoA's 2024 price page, which also says \"The five-year increase in child care prices from 2020 to 2024 is 29%.\" Neither page gives both years. The 2023 figure is correct at the original address and can be filed as its own finding. CCAoA is a nonprofit that compiles state price data and takes the average of three methods, so this is not official statistics."
+    },
+    {
+     "id": "n9.a0",
+     "verdict": "confirmed",
+     "note": "BLS Table 5 (2024 to 2025 annual averages) gives a participation rate of 68.3 for mothers with children under 6 in 2024 and 68.0 in 2025."
+    },
+    {
+     "id": "n9.a1",
+     "verdict": "corrected",
+     "finding": "Child Care Aware of America's 2024 national price drew on data from 49 states and Washington, DC, some from ongoing price collection and some from each state's most recent market rate survey, adjusted for inflation where feasible, because New Mexico no longer conducts market rate surveys.",
+     "quote": "We were able to obtain child care price data for 49 states and Washington, DC; New Mexico no longer conducts market rate surveys.",
+     "url": "https://www.childcareaware.org/ccaoas-methodology-2025/",
+     "note": "The price-landscape24 page says nothing about coverage changing from year to year. CCAoA's 2025 methodology page shows that sources and data dates vary by state: some states use ongoing collection and some their latest market rate survey, three states gave no year for their data, and New Mexico dropped out. CCAoA itself never says year-to-year comparisons are unreliable, so the idea that part of the rise reflects method is a critic's inference."
+    }
+   ],
+   "ties": [
+    {
+     "need": 5,
+     "tie": "shown",
+     "objection": "Parents of children under 18 were asked only about depression among U.S. teenagers in general, and in a 2023 KFF survey 88% of parents rated their own children's mental health as excellent, very good or good, so equal worry about teenagers at large does not show that parents' own children lack mental health care they can reach.",
+     "objection_url": "https://www.kff.org/racial-equity-and-health-policy/well-being-of-children-and-parents-highlights-from-the-kff-survey-on-racism-discrimination-and-health/"
+    },
+    {
+     "need": 6,
+     "tie": "shown",
+     "objection": "Parents of children under 18 cluster in the 30 to 49 age band, where KFF found health care debt peaks at 52%, and KFF did not adjust the 58% to 35% gap for age, so part of the gap may reflect age rather than parenthood.",
+     "objection_url": "https://www.kff.org/health-costs/report/kff-health-care-debt-survey/"
+    },
+    {
+     "need": 7,
+     "tie": "shown",
+     "objection": "Parents of children under 18 were surveyed in July 2021, in the middle of pandemic school and child care disruption, about worry and stress over the coronavirus, so the 54% to 37% gap may not hold for the time and care load parents carry today.",
+     "objection_url": "https://www.kff.org/coronavirus-covid-19/poll-finding/kff-covid-19-vaccine-monitor-the-impact-of-the-coronavirus-pandemic-on-the-wellbeing-of-parents-and-children/"
+    },
+    {
+     "need": 8,
+     "tie": "weak",
+     "objection": "Census figures on children's coverage never measure Parents of children with public health coverage: children under 19 hold private coverage less often than adults aged 19 to 64 partly because 34.2% of children had public coverage in 2024, and children's private coverage rose from 61.2% to 63.0% that year, so neither reading shows those parents failing to keep their children insured.",
+     "objection_url": "https://www.census.gov/library/publications/2025/demo/p60-288.html"
+    },
+    {
+     "need": 9,
+     "tie": "shown",
+     "objection": "Mothers of children under 6 kept a labor force participation rate of 68.3% in 2024 and 68.0% in 2025 while average child care prices rose, and the gap between mothers and fathers of children under 18 does not show that child care prices, rather than other reasons, keep mothers out of paid work.",
+     "objection_url": "https://www.bls.gov/news.release/famee.t05.htm"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "confirmed",
+     "note": "Gallup, Aug. 1-23, 2023: 76% of K-12 parents completely or somewhat satisfied with the education their oldest child is receiving; parents 41% satisfied with K-12 education nationally against 36% of the public. The quote appears verbatim."
+    },
+    {
+     "id": "s1",
+     "verdict": "confirmed",
+     "note": "Fox News poll conducted Dec. 12-15, 2025 among 1,001 registered voters: 'The numbers did not waver among parents, with 64% in favor of banning social media for children under 16 - 36% were opposed.' The parents are parents within a registered-voter sample. The article gives no separate parent sample size."
+    },
+    {
+     "id": "s2",
+     "verdict": "corrected",
+     "note": "The 93% figure and the quote are right, but the survey was not a joint Brookings and USC survey. USC researchers (Saavedra, Rapaport, Silver of the USC Center for Applied Research in Education) ran it on USC's Understanding America Study panel. Brookings published their article on January 26, 2026. USC's data report says the survey ran September to November 2025. The adult sample is adults with a school-aged child at home, about 32% of them not parents. The finding's wording of the group as adults with a student in grades 6 to 12 is therefore correct.",
+     "finding": "In a September to November 2025 survey by University of Southern California researchers on the Understanding America Study panel, published by Brookings in January 2026, 93% of adults answering about a student in grades 6 to 12 in their home preferred a bell-to-bell phone ban or no phone use during class.",
+     "group_reading": "93%",
+     "comparison_reading": "",
+     "quote": "we find 93% of our adult sample preferring either a bell-to-bell ban or no phone use during classes for their teens.",
+     "url": "https://www.brookings.edu/articles/survey-parents-and-teens-support-school-cellphone-bans-and-most-dont-perceive-major-downsides/",
+     "kind": "survey"
+    },
+    {
+     "id": "s3",
+     "verdict": "confirmed",
+     "note": "KFF/CNN survey fielded July 28 to Aug. 9, 2022: depression 85% of all adults, 85% of parents; anxiety 82% of adults, 83% of parents, very or somewhat worried these negatively affect the lives of teenagers in the U.S. (not the respondent's own children). The quote appears."
+    },
+    {
+     "id": "s4",
+     "verdict": "confirmed",
+     "note": "The EdChoice Public Opinion Tracker PDF (updated December 15, 2026) asks whether ESAs should be available to all families regardless of incomes and special needs. Its chart shows 66% of all adults and 77% of school parents agreeing (strongly plus somewhat). The quote is the question wording as printed."
+    },
+    {
+     "id": "a0",
+     "verdict": "confirmed",
+     "note": "Same EdChoice tracker chart (updated December 15, 2026): 77% of school parents against 66% of all adults agree that ESAs should be available regardless of incomes and special needs. The quote is the question wording."
+    },
+    {
+     "id": "a1",
+     "verdict": "confirmed",
+     "note": "KFF Health Tracking Poll, March 14-23, 2023. One-fourth of parents of children under 18 worry every day (12%) or almost every day (13%) about themselves or a loved one being a victim of gun violence, against 8% plus 10% (18%) of all adults. The quote appears."
+    },
+    {
+     "id": "a2",
+     "verdict": "confirmed",
+     "note": "The EdChoice December 2026 polling page says 'Only 26% of Americans felt positive about how education is going nationally in November' and 'School parents were more positive at 37%.' The tracker PDF's nationwide right-direction lines end at 26% for all adults and 37% for school parents, which agrees."
+    },
+    {
+     "id": "c0",
+     "verdict": "confirmed",
+     "note": "The tracker PDF (updated December 15, 2026) charts the right-direction answer for the local school district. Among school parents the line ends at 53%. Among all adults the local, state and nationwide lines all end below 40% (local about 38 to 39%). The quote is the question wording."
+    },
+    {
+     "id": "c1",
+     "verdict": "confirmed",
+     "note": "NBC News 2024 exit poll, question 'Do you have any children under 18 living in your home?': Yes (27%) Harris 45%, Trump 53%; No (73%) Harris 50%, Trump 49%. The legend orders the columns Harris then Trump."
+    },
+    {
+     "id": "r0",
+     "verdict": "confirmed",
+     "note": "Same NBC News exit poll row: voters with children under 18 at home were 27% of the electorate, 45% Harris and 53% Trump. Voters without were 73%, 50% Harris and 49% Trump."
+    },
+    {
+     "id": "r1",
+     "verdict": "confirmed",
+     "note": "Census Bureau story (Household Pulse Survey): 'When asked in August, October and December, about half of households with children said they had received a payment.' The story says recipients used the payments for basic needs such as food and housing."
+    },
+    {
+     "id": "r2",
+     "verdict": "confirmed",
+     "note": "BLS Employment Characteristics of Families release, April 23, 2026: participation for all mothers with children under 18 was 73.9 percent in 2025, little changed from the prior year. The rate for fathers was 93.7 percent, also little changed."
+    },
+    {
+     "id": "r3",
+     "verdict": "confirmed",
+     "note": "BLS American Time Use Survey 2025 results, released June 25, 2026. Adults in households with children under 6 spent an average of 2.3 hours a day on primary childcare, women 2.8 hours and men 1.7. The quote appears and continues with those figures."
+    },
+    {
+     "id": "r4",
+     "verdict": "confirmed",
+     "note": "Brookings, August 30, 2022 (Sawhill, Welch, Miller). The quote appears verbatim, with $310,605 through age 17 at a 4 percent inflation assumption. The USDA's 2017 projection it updates was $284,594, and the key figure describes a middle-income married family with two children."
+    },
+    {
+     "id": "sp0",
+     "verdict": "confirmed",
+     "note": "NBC News exit poll 'Parents' cross-tab: Men with children (13%) 38% Harris, 59% Trump; Women with children (14%) 51%, 47%; Men without children (34%) 44%, 54%; Women without children (38%) 55%, 44%. Columns are ordered Harris then Trump."
+    },
+    {
+     "id": "sp1",
+     "verdict": "corrected",
+     "note": "The shares are right (35% single parent, 10% married couple), but the report was published in May 2025 and describes 2024 prices, so 'found in 2024' gives the wrong year. The report is 'Child Care in America: 2024 Price & Supply', and its national average for 2024 was $13,128. Child Care Aware of America is a nonprofit that averages three methods to estimate prices, not a statistical agency. The married-couple sentence says 'median income', not 'median household income'.",
+     "finding": "In its May 2025 report on 2024 prices, Child Care Aware of America found that the 2024 national average child care price of $13,128 equalled 35% of a single parent's median household income and 10% of a married couple's median income.",
+     "group_reading": "35% of a single parent's median household income",
+     "comparison_reading": "10%",
+     "quote": "It would take 35% of a single parent with children's median household income to afford this national average price.",
+     "url": "https://www.childcareaware.org/price-landscape24/",
+     "kind": "expert_data"
+    },
+    {
+     "id": "sp2",
+     "verdict": "confirmed",
+     "note": "KFF Survey on Racism, Discrimination and Health, fielded June 6 to Aug. 14, 2023, with 1,919 parents or guardians of a child under 18. Problems paying for food, housing, transportation or other necessities in the past 12 months: Black parents 61% against White parents 36%."
+    },
+    {
+     "id": "sp3",
+     "verdict": "confirmed",
+     "note": "BLS release, April 23, 2026: 'In 2025, 68.0 percent of mothers with children under age 6 participated in the labor force, compared with 78.2 percent of mothers whose youngest child was ages 6 to 17.' The quote is verbatim."
+    },
+    {
+     "id": "sp4",
+     "verdict": "confirmed",
+     "note": "KFF COVID-19 Vaccine Monitor, fielded July 15 to Aug. 2, 2021: 'Overall, about half (47%) of mothers report that their child experienced a new problem' compared to four in ten fathers (37%)."
+    },
+    {
+     "id": "c2",
+     "verdict": "confirmed",
+     "note": "Same KFF survey, July 15 to Aug. 2, 2021. In the body text, 39% of adults overall say stress and worry related to coronavirus had a negative impact on their mental health, rising to 54% among parents, compared to 37% of adults without children at home. The Key Findings word it as the pandemic having a negative impact on their mental health. The non-parent comparison comes from the July 2021 Vaccine Monitor."
+    },
+    {
+     "id": "c3",
+     "verdict": "confirmed",
+     "note": "KFF Health Care Debt Survey, fielded Feb. 25 to March 20, 2022: 'parents are significantly more likely than non-parents to report having health care debt' (58% vs. 35%). Health care debt is defined as money currently owed due to medical or dental bills, for the respondent's own care or someone else's."
+    }
+   ],
+   "ties": []
+  }
+ }
+}

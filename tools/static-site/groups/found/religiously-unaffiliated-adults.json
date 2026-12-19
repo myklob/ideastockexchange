@@ -1,0 +1,2271 @@
+{
+ "key": "religiously-unaffiliated-adults",
+ "research": {
+  "name": "Religiously unaffiliated adults (U.S.)",
+  "aka": [
+   "the nones",
+   "religious nones",
+   "the religiously unaffiliated",
+   "atheists, agnostics and people whose religion is nothing in particular",
+   "nonreligious Americans",
+   "secular Americans"
+  ],
+  "definition": "Religiously unaffiliated adults are U.S. adults who, asked their present religion, answer atheist, agnostic or “nothing in particular”; in Pew’s 2023-24 Religious Landscape Study that was about 5%, 6% and 19% of adults. Most are not organized: about nine in ten seldom or never attend religious services, and secular advocacy groups such as the Freedom From Religion Foundation (about 40,000 members) reach a small fraction of them. They are not the same as nonbelievers, since most nones believe in God or another higher power, and the largest part, “nothing in particular”, is more moderate, less Democratic and less likely to vote than atheists and agnostics.",
+  "size": "About three in ten U.S. adults: 29% in Pew’s 2023-24 Religious Landscape Study (5% atheist, 6% agnostic, 19% nothing in particular) and 28% in PRRI’s 2025 Census of American Religion, a level both organisations describe as having plateaued.",
+  "size_evidence": {
+   "kind": "survey",
+   "finding": "In Pew’s 2023-24 Religious Landscape Study, 29% of U.S. adults were religiously unaffiliated, up from 16% in 2007 and 23% in 2014, though Pew says growth seems to have slowed.",
+   "source_title": "Religious Landscape Study: Religious identity (Chapter 1)",
+   "publisher": "Pew Research Center",
+   "year": "2023-2024",
+   "url": "https://www.pewresearch.org/religion/2025/02/26/religious-landscape-study-religious-identity/",
+   "quote": "About three-in-ten Americans (29%) are religiously unaffiliated, according to the 2023-24 RLS.",
+   "group_reading": "29% of U.S. adults",
+   "question": "Religious identity (atheist, agnostic, nothing in particular)"
+  },
+  "organised": "Mostly unorganized. About 90% of nones seldom or never attend religious services, so most lack the congregational networks other religious groups organize through. A small minority belong to secular advocacy groups: the Freedom From Religion Foundation reported about 40,000 members in 2024; American Atheists (founded 1963) does not state its membership on its About page; the Secular Coalition for America is a Washington lobbying umbrella of 21 voting member organizations serving atheists, agnostics, humanists and freethinkers.",
+  "speaks_for": "On the record: the Freedom From Religion Foundation (litigation, plus lobbying through FFRF Action Fund), American Atheists and the Secular Coalition for America. These speak mainly for atheists and committed secularists. FFRF’s own 2024 member survey describes members with an average age of 66.6, 76% holding a four-year degree and 98% backing legal abortion, and says they are more liberal and care more about state/church separation than nones in general. No organisation speaks for the nothing-in-particular majority.",
+  "record_note": "The record is strong for the group as a whole: large probability surveys (Pew’s July-August 2023 survey of 11,201 adults including 3,317 nones; the 2023-24 Religious Landscape Study; PRRI’s American Values Atlas of about 22,000 adults; Pew’s validated-voter studies of 2016, 2020 and 2024) cover views, turnout and votes, and many items separate atheists, agnostics and the nothing-in-particular group. The organisations’ platforms speak for a small, older, more activist minority and should not be read as the group’s voice. Some items are older (climate views, April 2022; loneliness, September 2022), the Gallup subgroup figure rests on a 1,001-adult poll, and estimates of the group’s size run from 22% (Gallup 2023) to 27-28% (General Social Survey 2021-22) to 29% (Pew 2023-24), depending on question wording.",
+  "comparison": "U.S. adults; where a source allows it, religiously affiliated adults, Christians, and white evangelical Protestants (all evangelical Protestants where the source does not split by race). For votes, all validated voters.",
+  "needs": [
+   {
+    "need": "Religiously unaffiliated adults need a government that treats people of no religion as full citizens and does not declare or favor any faith as the nation’s own.",
+    "rung": "esteem",
+    "value": "equal citizenship",
+    "measured_by": "Official acts that declare or treat the U.S. as a Christian nation; share of nones who say government favors one religion.",
+    "conflict": "religion in public life and religious liberty",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "",
+    "tie_claim": "A smaller share of religiously unaffiliated adults than of U.S. adults qualify as Christian nationalists on PRRI’s scale.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In PRRI’s 2023 American Values Atlas, 7% of religiously unaffiliated Americans qualified as Christian nationalists (adherents or sympathizers), against 30% of all Americans and 66% of white evangelical Protestants.",
+      "source_title": "Support for Christian Nationalism in All 50 States: Findings from PRRI’s 2023 American Values Atlas",
+      "publisher": "PRRI",
+      "year": "2023",
+      "url": "https://prri.org/research/support-for-christian-nationalism-in-all-50-states/",
+      "quote": "and the religiously unaffiliated (7%) qualify as Christian nationalists.",
+      "group_reading": "7%",
+      "comparison_reading": "30% of all Americans; 66% of white evangelical Protestants",
+      "comparison_group": "All Americans; white evangelical Protestants",
+      "question": "Agreement with five statements including “The U.S. government should declare America a Christian nation” and “U.S. laws should be based on Christian values”"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew’s 2023-24 Religious Landscape Study, 47% of U.S. adults and 78% of evangelical Protestants favored the federal government declaring the U.S. a Christian nation; the report text gives no figure for the unaffiliated.",
+      "source_title": "Religious Landscape Study: Religion’s role in public life",
+      "publisher": "Pew Research Center",
+      "year": "2023-2024",
+      "url": "https://www.pewresearch.org/religion/2025/02/26/religious-landscape-study-religions-role-in-public-life/",
+      "quote": "78% of whom say that they favor or strongly favor the federal government declaring the U.S. a Christian nation.",
+      "comparison_reading": "47% of U.S. adults; 78% of evangelical Protestants",
+      "comparison_group": "U.S. adults; evangelical Protestants",
+      "question": "Favor or oppose the federal government declaring the U.S. a Christian nation"
+     }
+    ],
+    "against": [
+     {
+      "point": "Opposition to a formal state religion is common ground: in Pew’s March 2021 survey only 15% of U.S. adults chose the option that the federal government should declare the U.S. a Christian nation, and 69% said government should never declare an official religion.",
+      "quote": "just 15% selected ‘The federal government should declare the United States a Christian nation,’",
+      "source_title": "Religious Landscape Study: Religion’s role in public life",
+      "url": "https://www.pewresearch.org/religion/2025/02/26/religious-landscape-study-religions-role-in-public-life/"
+     },
+     {
+      "point": "FFRF’s own 2024 member report says its members care much more about state/church separation than nones in general, so the salience of this need among ordinary nones may be lower than the advocacy groups suggest.",
+      "quote": "Spoiler alert: We're a lot more liberal and care a lot more about FFRF's twin pursuits of freethought and state/church separation.",
+      "source_title": "Freedom From Religion Foundation 47th Year to Date, 2024",
+      "url": "https://ffrf.org/uploads/files/FFRF-Year_in_Review-11-24-Web.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Religiously unaffiliated adults need public school classrooms in which teachers do not lead students in prayer.",
+    "rung": "belonging",
+    "value": "freedom of conscience",
+    "measured_by": "Whether public schools allow teacher-led prayer; share of nones who say it should not be allowed.",
+    "conflict": "education and schools",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "59%",
+    "tie_claim": "A larger share of religiously unaffiliated adults than of U.S. adults say teachers should not be allowed to lead their classes in prayer at all.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew’s April 6-12, 2026 survey, 59% of religiously unaffiliated Americans said teachers should not be allowed to lead their classes in prayer at all, against 37% of U.S. adults and 11% of white evangelical Protestants.",
+      "source_title": "Many Americans favor prayer in public schools, but few think it should be mandatory",
+      "publisher": "Pew Research Center",
+      "year": "2026",
+      "url": "https://www.pewresearch.org/short-reads/2026/06/22/many-americans-favor-prayer-in-public-schools-but-few-think-it-should-be-mandatory/",
+      "quote": "mostly say teachers should not be allowed to lead their classes in prayer at all (59% say this)",
+      "group_reading": "59%",
+      "comparison_reading": "37% of U.S. adults; 11% of white evangelical Protestants",
+      "comparison_group": "U.S. adults; white evangelical Protestants",
+      "question": "Should teachers be allowed to lead their classes in prayer (required participation, optional participation, or not at all)"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew’s 2023-24 Religious Landscape Study, 28% of religiously unaffiliated Americans favored teacher-led prayers to God that mention no specific religion, against 57% of U.S. adults and 73% of Christians.",
+      "source_title": "Religious Landscape Study: Religion’s role in public life",
+      "publisher": "Pew Research Center",
+      "year": "2023-2024",
+      "url": "https://www.pewresearch.org/religion/2025/02/26/religious-landscape-study-religions-role-in-public-life/",
+      "quote": "Compared with Christians, far lower shares of religiously unaffiliated Americans (28%)",
+      "group_reading": "28% favor",
+      "comparison_reading": "57% of U.S. adults; 73% of Christians",
+      "comparison_group": "U.S. adults; Christians",
+      "question": "Favor public school teachers leading students in prayer to God without mentioning any specific religion"
+     }
+    ],
+    "against": [
+     {
+      "point": "Most nones do not object to students’ own religious expression: 64% favor allowing students to pray voluntarily in student-led groups, so the need is about school-led prayer, not religion in school.",
+      "quote": "This includes roughly two-thirds of religiously unaffiliated Americans (64%).",
+      "source_title": "Many Americans favor prayer in public schools, but few think it should be mandatory",
+      "url": "https://www.pewresearch.org/short-reads/2026/06/22/many-americans-favor-prayer-in-public-schools-but-few-think-it-should-be-mandatory/"
+     },
+     {
+      "point": "About four in ten nones do not say teacher-led prayer should be barred outright, so the group is far from unanimous."
+     }
+    ]
+   },
+   {
+    "need": "Religiously unaffiliated adults need public school classrooms free of state-required religious displays such as the Ten Commandments.",
+    "rung": "esteem",
+    "value": "government neutrality",
+    "measured_by": "Number of states requiring classroom Ten Commandments displays and whether courts let them stand; share of nones opposing such displays.",
+    "conflict": "education and schools",
+    "status": "likely",
+    "shared_with_most": false,
+    "prevalence": "74%",
+    "scenario": "If more states follow Louisiana’s 2024 law requiring the Ten Commandments in every public classroom and courts let those laws stand, religiously unaffiliated families will face displays most of them oppose in their children’s classrooms.",
+    "reasoning": "Pew found about a quarter of religiously unaffiliated adults favor classroom Ten Commandments displays against half of U.S. adults, and FFRF is already suing over Louisiana’s law, so wider mandates would turn a stated preference into a live need.",
+    "would_confirm": "Nonreligious parents joining suits as plaintiffs, or polls in states with mandates showing nones oppose the displays at rates well above other residents.",
+    "tie_claim": "A smaller share of religiously unaffiliated adults than of U.S. adults favor displaying the Ten Commandments in public school classrooms.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew’s April 2026 survey, 24% of religiously unaffiliated Americans favored displaying the Ten Commandments in public school classrooms (74% opposed), against 50% of U.S. adults and 83% of white evangelical Protestants.",
+      "source_title": "Many Americans favor prayer in public schools, but few think it should be mandatory",
+      "publisher": "Pew Research Center",
+      "year": "2026",
+      "url": "https://www.pewresearch.org/short-reads/2026/06/22/many-americans-favor-prayer-in-public-schools-but-few-think-it-should-be-mandatory/",
+      "quote": "50% favor displaying the Ten Commandments in classrooms.",
+      "group_reading": "24% favor, 74% oppose (from the report’s table)",
+      "comparison_reading": "50% of U.S. adults; 83% of white evangelical Protestants",
+      "comparison_group": "U.S. adults; white evangelical Protestants",
+      "question": "Favor or oppose displaying the Ten Commandments in public school classrooms"
+     },
+     {
+      "kind": "platform",
+      "finding": "FFRF reported in 2024 that it was suing in federal court, with a coalition of state/church groups, to block Louisiana’s law requiring Ten Commandments displays in every public classroom.",
+      "source_title": "Freedom From Religion Foundation 47th Year to Date, 2024",
+      "publisher": "Freedom From Religion Foundation",
+      "year": "2024",
+      "url": "https://ffrf.org/uploads/files/FFRF-Year_in_Review-11-24-Web.pdf",
+      "quote": "FFRF is suing with a coalition of state/church groups in federal court against the outrageous law passed this year requiring large displays of the Ten Commandments in every single public classroom from kindergarten through college."
+     }
+    ],
+    "against": [
+     {
+      "point": "The Louisiana challenge is brought for religious as well as nonreligious families, so opposition to mandated displays is not unique to nones.",
+      "quote": "representing a diversity of nine religious and nonreligious families",
+      "source_title": "Freedom From Religion Foundation 47th Year to Date, 2024",
+      "url": "https://ffrf.org/uploads/files/FFRF-Year_in_Review-11-24-Web.pdf"
+     },
+     {
+      "point": "The nones figure comes from a table in a short Pew report, and the main litigant, FFRF, has about 40,000 members, a tiny fraction of the group."
+     }
+    ]
+   },
+   {
+    "need": "Religiously unaffiliated adults need abortion to remain legal in all or most cases, so that pregnant people make the decision themselves.",
+    "rung": "safety",
+    "value": "bodily autonomy",
+    "measured_by": "Legal status of abortion where nones live; share of nones saying abortion should be legal in all or most cases.",
+    "conflict": "abortion and reproductive rights",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "82%",
+    "tie_claim": "A larger share of religiously unaffiliated adults than of U.S. adults say abortion should be legal in all or most cases.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew’s January 20-26, 2026 survey, 82% of religiously unaffiliated Americans said abortion should be legal in all or most cases, against 60% of U.S. adults and 24% of white evangelical Protestants.",
+      "source_title": "Public Opinion on Abortion (fact sheet)",
+      "publisher": "Pew Research Center",
+      "year": "2026",
+      "url": "https://www.pewresearch.org/religion/fact-sheet/public-opinion-on-abortion/",
+      "quote": "82% of religiously unaffiliated Americans say abortion should be legal in all or most cases.",
+      "group_reading": "82%",
+      "comparison_reading": "60% of U.S. adults; 24% of white evangelical Protestants",
+      "comparison_group": "U.S. adults; white evangelical Protestants",
+      "question": "Should abortion be legal or illegal in all or most cases"
+     },
+     {
+      "kind": "survey",
+      "finding": "In PRRI’s 2024 American Values Survey, 83% of religiously unaffiliated Americans said abortion should be legal in most or all cases, against 29% of white evangelical Protestants.",
+      "source_title": "Challenges to Democracy: The 2024 Election in Focus. Findings from the 2024 American Values Survey",
+      "publisher": "PRRI",
+      "year": "2024",
+      "url": "https://prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/",
+      "quote": "including unaffiliated Americans (83%)",
+      "group_reading": "83%",
+      "comparison_reading": "29%",
+      "comparison_group": "White evangelical Protestants",
+      "question": "Abortion should be legal in all or most cases"
+     },
+     {
+      "kind": "survey",
+      "finding": "In a 2024 PRRI analysis, 58% of atheists said they will only vote for a candidate who shares their views on abortion, against 48% of agnostics and 39% of those whose religion is nothing in particular.",
+      "source_title": "Partisanship and Political Engagement Among Religiously Unaffiliated Voters Ahead of the 2024 Presidential Election",
+      "publisher": "PRRI",
+      "year": "2024",
+      "url": "https://prri.org/spotlight/partisanship-and-political-engagement-among-religiously-unaffiliated-voters-ahead-of-the-2024-presidential-election/",
+      "quote": "nearly six in ten atheists (58%) say they will only vote for a candidate who shares their views on abortion.",
+      "group_reading": "58% of atheists",
+      "comparison_reading": "48% of agnostics; 39% of nothing in particular",
+      "comparison_group": "Agnostics; nothing in particular",
+      "question": "Will only vote for a candidate who shares my views on abortion"
+     }
+    ],
+    "against": [
+     {
+      "point": "Intensity varies inside the group: only 39% of the nothing-in-particular part say they will vote only for a candidate who shares their abortion views, and 16% of nones say abortion should be illegal in all or most cases.",
+      "source_title": "Partisanship and Political Engagement Among Religiously Unaffiliated Voters Ahead of the 2024 Presidential Election",
+      "url": "https://prri.org/spotlight/partisanship-and-political-engagement-among-religiously-unaffiliated-voters-ahead-of-the-2024-presidential-election/"
+     },
+     {
+      "point": "In 2024, 38% of nothing-in-particular voters backed Trump (Pew validated voters), so this need does not settle the vote of every none.",
+      "source_title": "Behind Trump’s 2024 Victory, a More Racially and Ethnically Diverse Voter Coalition",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PP-2025.6.26_validated-voters_report.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Religiously unaffiliated adults need LGBTQ people protected from discrimination, including when a business owner cites religious belief to refuse service.",
+    "rung": "belonging",
+    "value": "equal treatment",
+    "measured_by": "Scope of nondiscrimination laws and of religious exemptions from them; share of nones opposing religiously based service refusals.",
+    "conflict": "LGBTQ rights and gender",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "72%",
+    "tie_claim": "A larger share of religiously unaffiliated adults than of U.S. adults oppose letting small businesses refuse service to LGBTQ people on religious grounds.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In PRRI’s 2025 American Values Atlas, 72% of religiously unaffiliated Americans opposed allowing small businesses to refuse service to LGBTQ people on religious grounds, against 59% of all Americans and 31% of white evangelical Protestants.",
+      "source_title": "Mapping Support for LGBTQ Rights Across the 50 States: Insights from PRRI’s 2025 American Values Atlas",
+      "publisher": "PRRI",
+      "year": "2025",
+      "url": "https://www.prri.org/research/mapping-support-for-lgbtq-rights-across-the-50-states-insights-from-prris-2025-american-values-atlas",
+      "quote": "Most Americans oppose allowing small businesses to refuse service to LGBTQ people on religious grounds (59%).",
+      "group_reading": "72%",
+      "comparison_reading": "59% of all Americans; 31% of white evangelical Protestants",
+      "comparison_group": "All Americans; white evangelical Protestants",
+      "question": "Oppose allowing small businesses to refuse service to LGBTQ people on religious grounds"
+     },
+     {
+      "kind": "survey",
+      "finding": "In PRRI’s 2025 American Values Atlas, 82% of religiously unaffiliated Americans supported nondiscrimination protections for LGBTQ people, against 72% of all Americans and 54% of white evangelical Protestants.",
+      "source_title": "Mapping Support for LGBTQ Rights Across the 50 States: Insights from PRRI’s 2025 American Values Atlas",
+      "publisher": "PRRI",
+      "year": "2025",
+      "url": "https://www.prri.org/research/mapping-support-for-lgbtq-rights-across-the-50-states-insights-from-prris-2025-american-values-atlas",
+      "quote": "support is significantly higher among those who are religiously unaffiliated (82%)",
+      "group_reading": "82%",
+      "comparison_reading": "72% of all Americans; 54% of white evangelical Protestants",
+      "comparison_group": "All Americans; white evangelical Protestants",
+      "question": "Support laws protecting LGBTQ people from discrimination in jobs, public accommodations and housing"
+     },
+     {
+      "kind": "survey",
+      "finding": "In PRRI’s 2025 American Values Atlas, 82% of religiously unaffiliated Americans supported same-sex marriage, against 65% of all Americans and 37% of white evangelical Protestants.",
+      "source_title": "Mapping Support for LGBTQ Rights Across the 50 States: Insights from PRRI’s 2025 American Values Atlas",
+      "publisher": "PRRI",
+      "year": "2025",
+      "url": "https://www.prri.org/research/mapping-support-for-lgbtq-rights-across-the-50-states-insights-from-prris-2025-american-values-atlas",
+      "quote": "remained relatively stable, increasing modestly from 78% to 82%",
+      "group_reading": "82%",
+      "comparison_reading": "65% of all Americans; 37% of white evangelical Protestants",
+      "comparison_group": "All Americans; white evangelical Protestants",
+      "question": "Support allowing gay and lesbian couples to marry legally"
+     }
+    ],
+    "against": [
+     {
+      "point": "The gap from all Americans on service refusals is 13 points, and more than a quarter of nones do not oppose such refusals."
+     },
+     {
+      "point": "Nones are less united on transgender policy: PRRI’s 2025 atlas reports 38% of religiously unaffiliated Americans favor laws requiring transgender people to use bathrooms matching their sex at birth.",
+      "source_title": "Mapping Support for LGBTQ Rights Across the 50 States: Insights from PRRI’s 2025 American Values Atlas",
+      "url": "https://www.prri.org/research/mapping-support-for-lgbtq-rights-across-the-50-states-insights-from-prris-2025-american-values-atlas"
+     }
+    ]
+   },
+   {
+    "need": "Religiously unaffiliated adults need climate and energy policy built on scientific evidence about human-caused warming.",
+    "rung": "safety",
+    "value": "scientific evidence",
+    "measured_by": "Whether climate and energy policy follows scientific assessments; share of nones rating climate change a serious problem.",
+    "conflict": "climate and energy",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "70%",
+    "tie_claim": "A larger share of religiously unaffiliated adults than of U.S. adults say climate change is an extremely or very serious problem.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew’s April 2022 survey, 70% of religious nones called global climate change an extremely or very serious problem, against 57% of U.S. adults and 34% of evangelical Protestants.",
+      "source_title": "How Religion Intersects With Americans’ Views on the Environment",
+      "publisher": "Pew Research Center",
+      "year": "2022",
+      "url": "https://www.pewresearch.org/religion/2022/11/17/how-religion-intersects-with-americans-views-on-the-environment/",
+      "quote": "are much more likely to say climate change is an extremely or very serious problem (70%)",
+      "group_reading": "70%",
+      "comparison_reading": "57% of U.S. adults; 34% of evangelical Protestants",
+      "comparison_group": "U.S. adults; evangelical Protestants",
+      "question": "Global climate change is an extremely or very serious problem"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew’s April 2022 survey, 90% of atheists and 78% of agnostics said the Earth is warming mostly because of human activity, against 53% of U.S. adults and 32% of evangelical Protestants.",
+      "source_title": "Religious groups’ views on climate change",
+      "publisher": "Pew Research Center",
+      "year": "2022",
+      "url": "https://www.pewresearch.org/religion/2022/11/17/religious-groups-views-on-climate-change/",
+      "quote": "Nine-in-ten atheists say the Earth is getting warmer mostly due to human activity, as do 78% of agnostics.",
+      "group_reading": "90% of atheists; 78% of agnostics",
+      "comparison_reading": "53% of U.S. adults; 32% of evangelical Protestants",
+      "comparison_group": "U.S. adults; evangelical Protestants",
+      "question": "Earth is getting warmer mostly because of human activity"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew’s July-August 2023 survey, 56% of religious nones said science does more good than harm in society, 16 points above the share of religiously affiliated adults.",
+      "source_title": "How do ‘nones’ view science?",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/religion/2024/01/24/how-do-nones-view-science/",
+      "quote": "56% of “nones” say they think science does more good than harm in society, which is 16 percentage points higher than the share of religiously affiliated adults who take that position.",
+      "group_reading": "56%",
+      "comparison_reading": "about 40% (16 points lower)",
+      "comparison_group": "Religiously affiliated adults",
+      "question": "Science does more good than harm in society"
+     }
+    ],
+    "against": [
+     {
+      "point": "Pew says these religious differences are heavily shaped by party, so the gap may shrink once party is held constant; the climate data are also from 2022.",
+      "quote": "These patterns are heavily influenced by politics.",
+      "source_title": "Religious groups’ views on climate change",
+      "url": "https://www.pewresearch.org/religion/2022/11/17/religious-groups-views-on-climate-change/"
+     },
+     {
+      "point": "The nothing-in-particular majority is far less committed to science’s reach: 31% say there is a scientific explanation for everything, against roughly eight in ten atheists.",
+      "quote": "Roughly eight-in-ten atheists say there is a scientific explanation for everything",
+      "source_title": "How do ‘nones’ view science?",
+      "url": "https://www.pewresearch.org/religion/2024/01/24/how-do-nones-view-science/"
+     }
+    ]
+   },
+   {
+    "need": "Religiously unaffiliated adults need elections and democratic institutions that keep working and stay free of political violence.",
+    "rung": "safety",
+    "value": "self-government",
+    "measured_by": "Peaceful transfers of power, incidents of political violence, and the share rating democracy’s health a critical issue.",
+    "conflict": "election rules and democracy reform",
+    "status": "current",
+    "shared_with_most": true,
+    "prevalence": "53%",
+    "tie_claim": "About the same share of religiously unaffiliated adults as of U.S. adults rate the health of democracy as a critical voting issue.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In PRRI’s 2024 American Values Survey, 53% of religiously unaffiliated Americans rated the health of democracy a critical issue, the same as the 53% of all Americans.",
+      "source_title": "Challenges to Democracy: The 2024 Election in Focus. Findings from the 2024 American Values Survey",
+      "publisher": "PRRI",
+      "year": "2024",
+      "url": "https://prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/",
+      "quote": "A slim majority of Americans (53%) also rate the health of our democracy as a critical issue.",
+      "group_reading": "53%",
+      "comparison_reading": "53%",
+      "comparison_group": "All Americans",
+      "question": "The health of our democracy is a critical issue to your vote"
+     },
+     {
+      "kind": "survey",
+      "finding": "In PRRI’s 2024 American Values Survey, 15% of religiously unaffiliated Americans agreed that patriots may have to resort to violence to save the country, against 18% of all Americans and 28% of white evangelical Protestants.",
+      "source_title": "Challenges to Democracy: The 2024 Election in Focus. Findings from the 2024 American Values Survey",
+      "publisher": "PRRI",
+      "year": "2024",
+      "url": "https://prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/",
+      "quote": "15% of religiously unaffiliated Americans",
+      "group_reading": "15%",
+      "comparison_reading": "18% of all Americans; 28% of white evangelical Protestants",
+      "comparison_group": "All Americans; white evangelical Protestants",
+      "question": "Agree that true American patriots may have to resort to violence to save the country"
+     }
+    ],
+    "against": [
+     {
+      "point": "The shared rating hides different fears: PRRI found 63% of religiously unaffiliated Americans saw a real danger that Trump would use the presidency to become a dictator, while 81% of white evangelical Protestants disagreed.",
+      "source_title": "Challenges to Democracy: The 2024 Election in Focus. Findings from the 2024 American Values Survey",
+      "url": "https://prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/"
+     },
+     {
+      "point": "Nones turned out at lower rates than religiously affiliated citizens in the 2022 midterms (39% vs. 51%), which sits uneasily with an equal stake in elections.",
+      "quote": "“nones” are 12 points less likely than religiously affiliated citizens to have turned out to vote",
+      "source_title": "Are ‘nones’ less involved in civic life than people who identify with a religion?",
+      "url": "https://www.pewresearch.org/religion/2024/01/24/are-nones-less-involved-in-civic-life-than-people-who-identify-with-a-religion/"
+     }
+    ]
+   },
+   {
+    "need": "Religiously unaffiliated adults need elected officials who listen and respond when constituents contact them.",
+    "rung": "esteem",
+    "value": "being heard",
+    "measured_by": "Share who contact an elected official and say they got a response.",
+    "conflict": "election rules and democracy reform",
+    "status": "current",
+    "shared_with_most": true,
+    "prevalence": "27%",
+    "tie_claim": "About the same share of religiously unaffiliated adults as of religiously affiliated adults say they have contacted an elected official in the past year.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew’s July-August 2023 survey of 11,201 adults, 27% of religious nones said they had contacted an elected official in the past year, against 30% of religiously affiliated Americans.",
+      "source_title": "Religious ‘Nones’ in America: Who They Are and What They Believe",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/religion/2024/01/24/religious-nones-in-america-who-they-are-and-what-they-believe/",
+      "quote": "27% of “nones” and 30% of religiously affiliated Americans say they have contacted an elected official",
+      "group_reading": "27%",
+      "comparison_reading": "30%",
+      "comparison_group": "Religiously affiliated adults",
+      "question": "Contacted an elected official in the past year"
+     },
+     {
+      "kind": "survey",
+      "finding": "Pew’s 2023 survey found that on civic questions the gaps between nones and religiously affiliated adults are modest.",
+      "source_title": "Religious ‘Nones’ in America: Who They Are and What They Believe",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/religion/2024/01/24/religious-nones-in-america-who-they-are-and-what-they-believe/",
+      "quote": "the differences between “nones” and religiously affiliated people are modest",
+      "comparison_group": "Religiously affiliated adults"
+     }
+    ],
+    "against": [
+     {
+      "point": "The parts of the group differ: PRRI found 27% of atheists but 16% of the nothing-in-particular group had contacted an elected official.",
+      "quote": "One quarter of atheists (27%), along with 22% of agnostics and 16% of those who identify as nothing in particular",
+      "source_title": "Partisanship and Political Engagement Among Religiously Unaffiliated Voters Ahead of the 2024 Presidential Election",
+      "url": "https://prri.org/spotlight/partisanship-and-political-engagement-among-religiously-unaffiliated-voters-ahead-of-the-2024-presidential-election/"
+     },
+     {
+      "point": "Contacting an official measures what people do, not what they need from officials, and the surveys did not ask whether anyone answered."
+     }
+    ]
+   },
+   {
+    "need": "Religiously unaffiliated adults need elected representatives who openly share a nonreligious outlook, in rough proportion to the group’s share of voters.",
+    "rung": "esteem",
+    "value": "representation",
+    "measured_by": "Number of openly unaffiliated members of Congress and state legislatures against the group’s share of adults and voters.",
+    "conflict": "election rules and democracy reform",
+    "status": "likely",
+    "shared_with_most": false,
+    "prevalence": "",
+    "scenario": "If religiously unaffiliated adults stay near three in ten U.S. adults while openly unaffiliated members stay below 1% of Congress, nones will need candidates who share their outlook to win office.",
+    "reasoning": "Pew finds the nones’ share steady at 28% or 29% since 2019 yet counts three unaffiliated members of the 119th Congress, and the Secular Coalition exists to give nontheistic Americans a voice in Washington.",
+    "would_confirm": "A survey in which most nones say it matters that some elected officials are nonreligious, or a rise in openly unaffiliated candidates winning office.",
+    "tie_claim": "Religiously unaffiliated adults are a far smaller share of members of Congress than of U.S. adults.",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "Pew counted three religiously unaffiliated members in the 119th Congress, under 1%, while 28% of U.S. adults are unaffiliated.",
+      "source_title": "Faith on the Hill: The religious composition of the 119th Congress",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/religion/2025/01/02/faith-on-the-hill-2025/",
+      "quote": "But less than 1% of Congress falls into this category, with three religiously unaffiliated members",
+      "group_reading": "under 1% of Congress (3 members)",
+      "comparison_reading": "28% of U.S. adults",
+      "comparison_group": "U.S. adults"
+     },
+     {
+      "kind": "survey",
+      "finding": "Pew’s surveys from 2019 to 2024 consistently put religious nones at 28% or 29% of U.S. adults, apart from 31% in the 2022 NPORS.",
+      "source_title": "Appendix C: Comparing the Center’s religion trends with those of other major surveys",
+      "publisher": "Pew Research Center",
+      "year": "2019-2024",
+      "url": "https://www.pewresearch.org/religion/2025/02/26/appendix-c-comparing-the-centers-religion-trends-with-those-of-other-major-surveys/",
+      "quote": "Between 2019 and 2024, the Center's surveys consistently find that 28% or 29% of U.S. adults are religious 'nones.'",
+      "group_reading": "28% to 29%"
+     },
+     {
+      "kind": "platform",
+      "finding": "The Secular Coalition for America, an umbrella of 21 voting member organizations, states its purpose as giving nontheistic Americans a unified voice in Washington.",
+      "source_title": "About the Secular Coalition for America",
+      "publisher": "Secular Coalition for America",
+      "year": "2026",
+      "url": "https://secular.org/about/",
+      "quote": "provide nontheistic Americans a unified voice in Washington."
+     }
+    ],
+    "against": [
+     {
+      "point": "Twenty-one members of the 119th Congress have unknown religious affiliation, so the count of unaffiliated members may understate the real number.",
+      "quote": "Twenty-one members of the new Congress are categorized as having unknown religious affiliation",
+      "source_title": "Faith on the Hill: The religious composition of the 119th Congress",
+      "url": "https://www.pewresearch.org/religion/2025/01/02/faith-on-the-hill-2025/"
+     },
+     {
+      "point": "No survey found shows ordinary nones want nonreligious officeholders, and the Secular Coalition’s member groups serve atheists, agnostics and humanists rather than the nothing-in-particular majority.",
+      "source_title": "About the Secular Coalition for America",
+      "url": "https://secular.org/about/"
+     }
+    ]
+   },
+   {
+    "need": "Religiously unaffiliated adults need hospitals and clinics to provide emergency and reproductive care regardless of the religious rules of the institution.",
+    "rung": "safety",
+    "value": "access to care",
+    "measured_by": "Whether federal rules require stabilizing emergency care including abortion, and the reach of provider religious exemptions.",
+    "conflict": "health care",
+    "status": "likely",
+    "shared_with_most": false,
+    "prevalence": "",
+    "scenario": "If courts or federal agencies widen religious exemptions that let hospitals and clinics decline abortion or other reproductive care, religiously unaffiliated patients will need guaranteed access elsewhere or a rule that overrides the exemption.",
+    "reasoning": "82% of religiously unaffiliated adults want abortion legal in all or most cases, and FFRF filed briefs backing the federal rule requiring hospitals to stabilize patients with emergency abortions, so wider provider exemptions would cut against a need the group already states.",
+    "would_confirm": "A survey showing nones oppose letting religiously affiliated hospitals refuse reproductive care at rates well above U.S. adults.",
+    "tie_claim": "A larger share of religiously unaffiliated adults than of U.S. adults would oppose religious exemptions that let hospitals refuse emergency abortion care.",
+    "evidence": [
+     {
+      "kind": "platform",
+      "finding": "FFRF reported in 2024 that it filed briefs objecting to a mifepristone ban and defending a federal rule requiring hospitals to stabilize patients, including with emergency abortions.",
+      "source_title": "Freedom From Religion Foundation 47th Year to Date, 2024",
+      "publisher": "Freedom From Religion Foundation",
+      "year": "2024",
+      "url": "https://ffrf.org/uploads/files/FFRF-Year_in_Review-11-24-Web.pdf",
+      "quote": "FFRF weighed in objecting to the mifepristone ban before the Supreme Court, as well as a case involving a federal rule requiring hospitals to stabilize patients including providing emergency abortions."
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew’s January 2026 survey, 82% of religiously unaffiliated Americans said abortion should be legal in all or most cases, against 60% of U.S. adults.",
+      "source_title": "Public Opinion on Abortion (fact sheet)",
+      "publisher": "Pew Research Center",
+      "year": "2026",
+      "url": "https://www.pewresearch.org/religion/fact-sheet/public-opinion-on-abortion/",
+      "quote": "82% of religiously unaffiliated Americans say abortion should be legal in all or most cases.",
+      "group_reading": "82%",
+      "comparison_reading": "60%",
+      "comparison_group": "U.S. adults",
+      "question": "Should abortion be legal or illegal in all or most cases"
+     }
+    ],
+    "against": [
+     {
+      "point": "No survey found asks nones about religious exemptions for health care providers; the evidence rests on general abortion views and on FFRF’s legal work."
+     },
+     {
+      "point": "FFRF’s members are unlike most nones (average age 66.6, 98% backing legal abortion), so its briefs show an activist position more than a group-wide one.",
+      "quote": "Fully 98 percent support legal abortion as a woman's choice, 96 percent support same-sex marriage and civil rights for the LGBTQ community.",
+      "source_title": "Freedom From Religion Foundation 47th Year to Date, 2024",
+      "url": "https://ffrf.org/uploads/files/FFRF-Year_in_Review-11-24-Web.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Religiously unaffiliated adults need friendship, community and ways to serve others that do not depend on joining a religious congregation.",
+    "rung": "belonging",
+    "value": "community",
+    "measured_by": "Loneliness, satisfaction with social life and volunteering rates among nones.",
+    "conflict": "religion in public life and religious liberty",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "",
+    "tie_claim": "A larger share of religiously unaffiliated adults than of other U.S. adults said they had felt lonely in the preceding week.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In a September 2022 Pew survey, religious nones were more likely than other U.S. adults to say they had felt lonely in the preceding week; Pew’s text gives no percentages.",
+      "source_title": "Are ‘nones’ less involved in civic life than people who identify with a religion?",
+      "publisher": "Pew Research Center",
+      "year": "2022",
+      "url": "https://www.pewresearch.org/religion/2024/01/24/are-nones-less-involved-in-civic-life-than-people-who-identify-with-a-religion/",
+      "quote": "religious “nones” were more likely than other U.S. adults to say they’d felt lonely in the preceding week",
+      "comparison_group": "Other U.S. adults",
+      "question": "Felt lonely in the past week"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew’s July-August 2023 survey, 17% of religious nones said they had volunteered for an organization in the past year, 10 points below religiously affiliated adults.",
+      "source_title": "Are ‘nones’ less involved in civic life than people who identify with a religion?",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/religion/2024/01/24/are-nones-less-involved-in-civic-life-than-people-who-identify-with-a-religion/",
+      "quote": "17% of religious “nones” say they volunteered for an organization or association in the past year",
+      "group_reading": "17%",
+      "comparison_reading": "about 27% (10 points higher)",
+      "comparison_group": "Religiously affiliated adults",
+      "question": "Volunteered for an organization or association in the past year"
+     },
+     {
+      "kind": "survey",
+      "finding": "In FFRF’s 2024 survey of its own members (11,000 of 40,000 responding), about a third said they feel like the only nonreligious person in their area and have faced stigma as nonbelievers.",
+      "source_title": "Freedom From Religion Foundation 47th Year to Date, 2024",
+      "publisher": "Freedom From Religion Foundation",
+      "year": "2024",
+      "url": "https://ffrf.org/uploads/files/FFRF-Year_in_Review-11-24-Web.pdf",
+      "quote": "A lonely third feel like the only nonreligious person in your area and have experienced social stigma or other prejudice as a nonbeliever.",
+      "group_reading": "about one third of FFRF members"
+     }
+    ],
+    "against": [
+     {
+      "point": "Most nones do not report loneliness, and Pew gives no size for the gap.",
+      "quote": "Most “nones” do not say they are lonely.",
+      "source_title": "Are ‘nones’ less involved in civic life than people who identify with a religion?",
+      "url": "https://www.pewresearch.org/religion/2024/01/24/are-nones-less-involved-in-civic-life-than-people-who-identify-with-a-religion/"
+     },
+     {
+      "point": "Nones volunteer at the same rate (17%) as religiously affiliated people who do not attend services regularly, so the gap tracks attendance rather than belief.",
+      "quote": "volunteer at much higher rates (41%) than both religiously affiliated people who don't attend services regularly (17%)",
+      "source_title": "Religious ‘Nones’ in America: Who They Are and What They Believe",
+      "url": "https://www.pewresearch.org/religion/2024/01/24/religious-nones-in-america-who-they-are-and-what-they-believe/"
+     },
+     {
+      "point": "Atheists (27%) and agnostics (26%) report volunteering at higher rates than the nothing-in-particular group (20%).",
+      "quote": "Nearly three in 10 atheists (27%) and agnostics (26%) report volunteering for a group or cause within the last year",
+      "source_title": "Partisanship and Political Engagement Among Religiously Unaffiliated Voters Ahead of the 2024 Presidential Election",
+      "url": "https://prri.org/spotlight/partisanship-and-political-engagement-among-religiously-unaffiliated-voters-ahead-of-the-2024-presidential-election/"
+     }
+    ]
+   },
+   {
+    "need": "Religiously unaffiliated adults need to be accepted as moral, trustworthy citizens without being expected to believe in God.",
+    "rung": "esteem",
+    "value": "equal respect",
+    "measured_by": "Share of U.S. adults who say belief in God is necessary to be moral; reports of stigma among nones.",
+    "conflict": "religion in public life and religious liberty",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "",
+    "tie_claim": "A larger share of religiously unaffiliated adults than of religiously affiliated adults say it is possible to be moral without believing in God.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew’s 2023 survey, 98% of agnostics, 97% of atheists and 83% of the nothing-in-particular group said it is possible to be moral without believing in God, against 65% of religiously affiliated adults.",
+      "source_title": "How do ‘nones’ think about morality?",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/religion/2024/01/24/how-do-nones-think-about-morality/",
+      "quote": "Almost all agnostics (98%) and atheists (97%) say it is possible to be moral and have good values without believing in God.",
+      "group_reading": "98% agnostics; 97% atheists; 83% nothing in particular",
+      "comparison_reading": "65%",
+      "comparison_group": "Religiously affiliated adults",
+      "question": "Is it necessary to believe in God to be moral and have good values"
+     },
+     {
+      "kind": "platform",
+      "finding": "American Atheists, founded in 1963, states its purpose as ensuring that people need not believe in God to be treated as full and equal Americans.",
+      "source_title": "About American Atheists",
+      "publisher": "American Atheists",
+      "year": "2026",
+      "url": "https://www.atheists.org/about/",
+      "quote": "American Atheists exists to fight for a simple idea: that you shouldn't have to believe in god to be treated as a full and equal American."
+     }
+    ],
+    "against": [
+     {
+      "point": "Most religiously affiliated adults (65%) already say people can be moral without God, so the gap concerns about a third of them.",
+      "quote": "65% say it’s possible to be moral and have good values without believing in God",
+      "source_title": "How do ‘nones’ think about morality?",
+      "url": "https://www.pewresearch.org/religion/2024/01/24/how-do-nones-think-about-morality/"
+     },
+     {
+      "point": "The only stigma figure found comes from FFRF’s self-selected member survey, not from a sample of nones.",
+      "source_title": "Freedom From Religion Foundation 47th Year to Date, 2024",
+      "url": "https://ffrf.org/uploads/files/FFRF-Year_in_Review-11-24-Web.pdf"
+     }
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "story": "Many religiously unaffiliated adults hold that religion causes division and intolerance in society.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew’s July-August 2023 survey, eight in ten religious nones agreed a great deal or a fair amount that religion causes division and intolerance.",
+     "source_title": "Are ‘nones’ hostile toward religion?",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/religion/2024/01/24/are-nones-hostile-toward-religion/",
+     "quote": "Eight-in-ten “nones” agree “a great deal” or “a fair amount” with the following statement",
+     "group_reading": "80%",
+     "question": "Religion causes division and intolerance"
+    },
+    "rejected_by": "Most U.S. adults, 65% of whom told Gallup in May 2026 it would be positive for society if more Americans were religious."
+   },
+   {
+    "story": "Many religiously unaffiliated adults hold that religion encourages superstition and illogical thinking.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew’s 2023 survey, 69% of religious nones agreed that religion encourages superstition and illogical thinking, including 91% of atheists and 83% of agnostics.",
+     "source_title": "Are ‘nones’ hostile toward religion?",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/religion/2024/01/24/are-nones-hostile-toward-religion/",
+     "quote": "And 69% agree a great deal or a fair amount that “religion encourages superstition and illogical thinking.”",
+     "group_reading": "69% (atheists 91%, agnostics 83%)",
+     "question": "Religion encourages superstition and illogical thinking"
+    },
+    "rejected_by": "Not measured among religiously affiliated adults in the passage found; inside the group, the nothing-in-particular part holds it least."
+   },
+   {
+    "story": "Many religiously unaffiliated adults hold that a person can be moral and have good values without believing in God.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Pew’s 2023 survey found the vast majority of nones say morality does not require belief in God, while religiously affiliated adults agree by a smaller margin (65%).",
+     "source_title": "Religious ‘Nones’ in America: Who They Are and What They Believe",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/religion/2024/01/24/religious-nones-in-america-who-they-are-and-what-they-believe/",
+     "quote": "The vast majority of “nones” say it is possible to be moral and have good values without believing in God.",
+     "comparison_reading": "65%",
+     "comparison_group": "Religiously affiliated adults"
+    },
+    "rejected_by": "About a third of religiously affiliated adults, who say belief in God is necessary to be moral."
+   },
+   {
+    "story": "Many religiously unaffiliated adults hold that they set religion aside because its teachings did not stand up to their questions.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew’s 2023 survey, 60% of nones said questioning religious teachings is an extremely or very important reason they are nonreligious, including 91% of atheists citing doubt or disbelief.",
+     "source_title": "Why are ‘nones’ nonreligious?",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/religion/2024/01/24/why-are-nones-nonreligious/",
+     "quote": "60% say doubt about these teachings is an extremely or very important reason why they are nonreligious.",
+     "group_reading": "60%"
+    },
+    "rejected_by": "Not measured among others; inside the group, the nothing-in-particular part cites doubt or disbelief less (55%) than atheists (91%)."
+   },
+   {
+    "story": "Many religiously unaffiliated adults hold that the country would be worse off if more Americans were religious.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup’s May 2026 Values and Beliefs poll of 1,001 adults, 55% of nonreligious adults said more religiousness would be negative for U.S. society, while 65% of U.S. adults said it would be positive.",
+     "source_title": "Americans Still Say More Religiosity Would Benefit U.S.",
+     "publisher": "Gallup",
+     "year": "2026",
+     "url": "https://news.gallup.com/poll/711455/americans-say-religiosity-benefit",
+     "quote": "Nonreligious people are the only major subgroup that believes increased religiousness would be negative (55%).",
+     "group_reading": "55% negative; 27% positive",
+     "comparison_reading": "65% positive; 22% negative",
+     "comparison_group": "U.S. adults",
+     "question": "Would it be positive or negative for American society if more Americans were religious"
+    },
+    "rejected_by": "Most U.S. adults (65%), who say more religiosity would be positive."
+   }
+  ],
+  "arguments": [
+   {
+    "premise": "Moral choices should rest on logic, reason and avoiding harm to others rather than on religious belief.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew’s 2023 survey, 12% of nones said they rely heavily on religious beliefs in deciding right from wrong, against 65% of religiously affiliated adults, while 82% of nones called logic and reason extremely or very important.",
+     "source_title": "How do ‘nones’ think about morality?",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/religion/2024/01/24/how-do-nones-think-about-morality/",
+     "quote": "Just 12% of “nones” say they rely heavily on religious beliefs in deciding between right and wrong",
+     "group_reading": "12%",
+     "comparison_reading": "65%",
+     "comparison_group": "Religiously affiliated adults",
+     "question": "Rely heavily on religious beliefs in deciding between right and wrong"
+    },
+    "weighed_less_by": "Religiously affiliated adults, 65% of whom rely heavily on religious beliefs in moral decisions."
+   },
+   {
+    "premise": "Scientific evidence is the best guide to how the world works, and science does more good than harm.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew’s 2023 survey, 56% of nones said science does more good than harm in society, 16 points above religiously affiliated adults, with 79% of atheists and 69% of agnostics saying so.",
+     "source_title": "How do ‘nones’ view science?",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/religion/2024/01/24/how-do-nones-view-science/",
+     "quote": "Among atheists, 79% say science does more good than harm in society, while 69% of agnostics take the same position.",
+     "group_reading": "56% of nones; 79% of atheists; 69% of agnostics",
+     "comparison_reading": "about 40%",
+     "comparison_group": "Religiously affiliated adults"
+    },
+    "weighed_less_by": "Religiously affiliated adults, and also the nothing-in-particular part of the group, which rates science lower than atheists and agnostics do."
+   },
+   {
+    "premise": "The First Amendment requires a strict separation of government and religion.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "American Atheists describes itself as fighting since 1963 for atheists’ rights and the total separation of government and religion.",
+     "source_title": "About American Atheists",
+     "publisher": "American Atheists",
+     "year": "2026",
+     "url": "https://www.atheists.org/about/",
+     "quote": "Since 1963, American Atheists has been the premier organization fighting for the rights of atheists and the total, absolute separation of government and religion."
+    },
+    "weighed_less_by": "Most white evangelical Protestants, and many ordinary nones, who FFRF itself says care less about state/church separation than its activist members."
+   },
+   {
+    "premise": "The conduct of religious organizations and religious people is a reason to keep away from religion.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew’s 2023 survey, 47% of nones called dislike of religious organizations an extremely or very important reason they are nonreligious, and 30% cited bad experiences with religious people.",
+     "source_title": "Why are ‘nones’ nonreligious?",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/religion/2024/01/24/why-are-nones-nonreligious/",
+     "quote": "47% of “nones” say their dislike of religious organizations is an extremely or very important reason they are nonreligious.",
+     "group_reading": "47%"
+    },
+    "weighed_less_by": "No comparison figure was found; inside the group it ranks below doubt about religious teachings (60%)."
+   }
+  ],
+  "conclusions": [
+   {
+    "conclusion": "Abortion should be legal in all or most cases.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew’s January 2026 survey, 82% of religiously unaffiliated Americans said abortion should be legal in all or most cases, against 60% of U.S. adults and 24% of white evangelical Protestants.",
+     "source_title": "Public Opinion on Abortion (fact sheet)",
+     "publisher": "Pew Research Center",
+     "year": "2026",
+     "url": "https://www.pewresearch.org/religion/fact-sheet/public-opinion-on-abortion/",
+     "quote": "About three-quarters of White evangelical Protestants (74%) think abortion should be illegal in all or most cases.",
+     "group_reading": "82% legal",
+     "comparison_reading": "60% of U.S. adults; 24% of white evangelical Protestants legal",
+     "comparison_group": "U.S. adults; white evangelical Protestants"
+    }
+   },
+   {
+    "conclusion": "Public school teachers should be allowed to lead students in prayer to God.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew’s 2023-24 Religious Landscape Study, 28% of religiously unaffiliated Americans favored teacher-led prayer to God mentioning no specific religion, against 57% of U.S. adults and 73% of Christians.",
+     "source_title": "Religious Landscape Study: Religion’s role in public life",
+     "publisher": "Pew Research Center",
+     "year": "2023-2024",
+     "url": "https://www.pewresearch.org/religion/2025/02/26/religious-landscape-study-religions-role-in-public-life/",
+     "quote": "Compared with Christians, far lower shares of religiously unaffiliated Americans (28%)",
+     "group_reading": "28% favor",
+     "comparison_reading": "57% of U.S. adults; 73% of Christians",
+     "comparison_group": "U.S. adults; Christians"
+    }
+   },
+   {
+    "conclusion": "Public school classrooms should display the Ten Commandments.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew’s April 2026 survey, 24% of religiously unaffiliated Americans favored classroom Ten Commandments displays, against 50% of U.S. adults and 83% of white evangelical Protestants.",
+     "source_title": "Many Americans favor prayer in public schools, but few think it should be mandatory",
+     "publisher": "Pew Research Center",
+     "year": "2026",
+     "url": "https://www.pewresearch.org/short-reads/2026/06/22/many-americans-favor-prayer-in-public-schools-but-few-think-it-should-be-mandatory/",
+     "quote": "50% favor displaying the Ten Commandments in classrooms.",
+     "group_reading": "24% favor (from the report’s table)",
+     "comparison_reading": "50% of U.S. adults; 83% of white evangelical Protestants",
+     "comparison_group": "U.S. adults; white evangelical Protestants"
+    }
+   },
+   {
+    "conclusion": "U.S. society would be better off if more Americans were religious.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup’s May 2026 poll, 27% of nonreligious adults said more religiousness would be positive for U.S. society and 55% negative, against 65% of U.S. adults saying positive.",
+     "source_title": "Americans Still Say More Religiosity Would Benefit U.S.",
+     "publisher": "Gallup",
+     "year": "2026",
+     "url": "https://news.gallup.com/poll/711455/americans-say-religiosity-benefit",
+     "quote": "Most U.S. adults (65%) say it would be positive for society if more Americans were religious.",
+     "group_reading": "27% positive; 55% negative",
+     "comparison_reading": "65% positive",
+     "comparison_group": "U.S. adults"
+    }
+   },
+   {
+    "conclusion": "Science does more good than harm in society.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew’s 2023 survey, 56% of religious nones said science does more good than harm, 16 points above the roughly 40% of religiously affiliated adults who said so.",
+     "source_title": "How do ‘nones’ view science?",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/religion/2024/01/24/how-do-nones-view-science/",
+     "quote": "56% of “nones” say they think science does more good than harm in society, which is 16 percentage points higher than the share of religiously affiliated adults who take that position.",
+     "group_reading": "56%",
+     "comparison_reading": "about 40%",
+     "comparison_group": "Religiously affiliated adults"
+    }
+   },
+   {
+    "conclusion": "Same-sex couples should have the legal right to marry.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In PRRI’s 2025 American Values Atlas, 82% of religiously unaffiliated Americans supported same-sex marriage, against 65% of all Americans and 37% of white evangelical Protestants.",
+     "source_title": "Mapping Support for LGBTQ Rights Across the 50 States: Insights from PRRI’s 2025 American Values Atlas",
+     "publisher": "PRRI",
+     "year": "2025",
+     "url": "https://www.prri.org/research/mapping-support-for-lgbtq-rights-across-the-50-states-insights-from-prris-2025-american-values-atlas",
+     "quote": "white evangelical Protestants are the least likely to support same-sex marriage (37%)",
+     "group_reading": "82%",
+     "comparison_reading": "65% of all Americans; 37% of white evangelical Protestants",
+     "comparison_group": "All Americans; white evangelical Protestants"
+    }
+   },
+   {
+    "conclusion": "The United States should be a Christian nation in its laws and identity.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In PRRI’s 2023 American Values Atlas, 7% of religiously unaffiliated Americans qualified as Christian nationalists, against 30% of all Americans and 66% of white evangelical Protestants.",
+     "source_title": "Support for Christian Nationalism in All 50 States: Findings from PRRI’s 2023 American Values Atlas",
+     "publisher": "PRRI",
+     "year": "2023",
+     "url": "https://prri.org/research/support-for-christian-nationalism-in-all-50-states/",
+     "quote": "white evangelical Protestants (66%) qualify as Christian nationalists",
+     "group_reading": "7%",
+     "comparison_reading": "30% of all Americans; 66% of white evangelical Protestants",
+     "comparison_group": "All Americans; white evangelical Protestants"
+    }
+   },
+   {
+    "conclusion": "Global climate change is an extremely or very serious problem.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew’s April 2022 survey, 70% of religious nones called climate change an extremely or very serious problem, against 57% of U.S. adults and 34% of evangelical Protestants.",
+     "source_title": "Religious groups’ views on climate change",
+     "publisher": "Pew Research Center",
+     "year": "2022",
+     "url": "https://www.pewresearch.org/religion/2022/11/17/religious-groups-views-on-climate-change/",
+     "quote": "Evangelical Protestants, meanwhile, are the least likely to view global climate change as extremely or very serious (34%)",
+     "group_reading": "70%",
+     "comparison_reading": "57% of U.S. adults; 34% of evangelical Protestants",
+     "comparison_group": "U.S. adults; evangelical Protestants"
+    }
+   }
+  ],
+  "record": [
+   {
+    "did": "Voted for the Democratic presidential candidate by wide, steady margins: 65% to 24% in 2016, 71% to 26% in 2020 and 70% to 28% in 2024 among validated voters.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew’s validated-voter studies, religiously unaffiliated voters backed Clinton 65% to 24% in 2016, Biden 71% to 26% in 2020 and Harris 70% to 28% in 2024, while all voters split 48-46, 51-47 and 48-50.",
+     "source_title": "Voting patterns in the 2024 election (Behind Trump’s 2024 Victory, a More Racially and Ethnically Diverse Voter Coalition)",
+     "publisher": "Pew Research Center",
+     "year": "2016-2024",
+     "url": "https://www.pewresearch.org/politics/2025/06/26/voting-patterns-in-the-2024-election/",
+     "quote": "Unaffiliated voters continued to favor the Democratic candidate, with 70% voting for Harris and 28% voting for Trump. Four years earlier, 71% of religiously unaffiliated voters selected Biden and 26% selected Trump.",
+     "group_reading": "Dem 65/71/70; Trump 24/26/28 (2016/2020/2024)",
+     "comparison_reading": "All voters Dem 48/51/48, Trump 46/47/50; white evangelical Protestants Trump 77/83/81",
+     "comparison_group": "All validated voters; white evangelical Protestants"
+    },
+    "predicts": [
+     0,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "did": "Split their 2024 presidential vote by part: atheists 83% Harris, agnostics 79%, nothing in particular 60%, with Trump taking 38% of the nothing-in-particular vote, up from 27% in 2016.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Pew’s validated-voter table shows atheists voting 87-11 for Biden in 2020 and 83-15 for Harris in 2024, agnostics 84-14 and 79-18, and the nothing-in-particular group 61-27 in 2016, 61-36 in 2020 and 60-38 in 2024.",
+     "source_title": "Behind Trump’s 2024 Victory, a More Racially and Ethnically Diverse Voter Coalition (report PDF, p. 33)",
+     "publisher": "Pew Research Center",
+     "year": "2016-2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PP-2025.6.26_validated-voters_report.pdf",
+     "quote": "Atheist N/A 87 11 +76 83 15 +68 Agnostic N/A 84 14 +70 79 18 +61 Nothing in particular 61 27 +34 61 36 +25 60 38 +22",
+     "group_reading": "2024 Harris share: atheists 83%, agnostics 79%, nothing in particular 60%",
+     "comparison_reading": "48% Harris among all voters",
+     "comparison_group": "All validated voters"
+    },
+    "predicts": [
+     3,
+     4
+    ]
+   },
+   {
+    "did": "Turned out at lower rates than religiously affiliated citizens in the 2022 midterms (39% vs. 51%), with atheists and agnostics near the affiliated rate and the nothing-in-particular group below it.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Pew’s check of state voter records found 39% of religious nones voted in the 2022 midterms, against 51% of religiously affiliated citizens.",
+     "source_title": "Are ‘nones’ less involved in civic life than people who identify with a religion?",
+     "publisher": "Pew Research Center",
+     "year": "2022",
+     "url": "https://www.pewresearch.org/religion/2024/01/24/are-nones-less-involved-in-civic-life-than-people-who-identify-with-a-religion/",
+     "quote": "“nones” are 12 points less likely than religiously affiliated citizens to have turned out to vote",
+     "group_reading": "39%",
+     "comparison_reading": "51%",
+     "comparison_group": "Religiously affiliated citizens",
+     "question": "Validated turnout, 2022 midterm"
+    },
+    "predicts": [
+     10
+    ],
+    "contradicts": [
+     8
+    ]
+   },
+   {
+    "did": "Through FFRF, sued in federal court (Roake v. Brumley) to block Louisiana’s 2024 law requiring Ten Commandments displays in every public classroom.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "FFRF reported in 2024 that it was suing with a coalition of state/church groups against Louisiana’s classroom Ten Commandments law, on behalf of nine religious and nonreligious families.",
+     "source_title": "Freedom From Religion Foundation 47th Year to Date, 2024",
+     "publisher": "Freedom From Religion Foundation",
+     "year": "2024",
+     "url": "https://ffrf.org/uploads/files/FFRF-Year_in_Review-11-24-Web.pdf",
+     "quote": "We've filed for a preliminary injunction in the case, Roake v. Brumley, representing a diversity of nine religious and nonreligious families, with a decision expected by mid-November."
+    },
+    "predicts": [
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "did": "Through FFRF Action Fund, promoted Florida’s 2024 abortion-rights Amendment 4 with a billboard and gave $5,000 to each of the groups leading abortion-rights referenda in 10 states.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "FFRF reported that its advocacy arm placed a billboard for Florida’s Amendment 4 and gave $5,000 to each group leading abortion-rights referenda in 10 states in the 2024 general election.",
+     "source_title": "Freedom From Religion Foundation 47th Year to Date, 2024",
+     "publisher": "Freedom From Religion Foundation",
+     "year": "2024",
+     "url": "https://ffrf.org/uploads/files/FFRF-Year_in_Review-11-24-Web.pdf",
+     "quote": "FFRF Action Fund, FFRF's advocacy arm, placed a billboard promoting Florida's pro-choice Amendment 4 and also distributed $5,000 to each of the groups in 10 states leading abortion rights referenda in the general election."
+    },
+    "predicts": [
+     3,
+     9
+    ]
+   },
+   {
+    "did": "Kept membership in the largest secular advocacy group, FFRF, at about 40,000 in 2024, a sliver of a population that is about three in ten U.S. adults, and FFRF says its members differ from nones in general.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "FFRF reported in 2024 that its membership held at about 40,000, with an average member age of 66.6, and that its members are more liberal and more focused on state/church separation than nones as a whole.",
+     "source_title": "Freedom From Religion Foundation 47th Year to Date, 2024",
+     "publisher": "Freedom From Religion Foundation",
+     "year": "2024",
+     "url": "https://ffrf.org/uploads/files/FFRF-Year_in_Review-11-24-Web.pdf",
+     "quote": "FFRF membership holds steady at about 40,000",
+     "group_reading": "about 40,000 members"
+    },
+    "contradicts": [
+     0,
+     8
+    ]
+   }
+  ],
+  "splits": [
+   {
+    "split": "Atheists and agnostics lean Democratic and liberal far more than the nothing-in-particular majority, whose largest share calls itself moderate.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew’s 2023 survey, 78% of atheists and 71% of agnostics identified with or leaned toward the Democratic Party, against 54% of the nothing-in-particular group, 46% of whom called themselves moderate.",
+     "source_title": "Who are ‘nones,’ and how are they defined?",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/religion/2024/01/24/who-are-the-nones-how-are-they-defined/",
+     "quote": "Atheists (78%) and agnostics (71%) are more likely to be Democrats or lean Democratic than are U.S. adults who identify religiously as “nothing in particular” (54%).",
+     "group_reading": "Atheists 78%; agnostics 71% Democratic or lean",
+     "comparison_reading": "54%",
+     "comparison_group": "Nothing in particular"
+    }
+   },
+   {
+    "split": "The nothing-in-particular part is a swing bloc that moved toward Trump in 2024, while atheists and agnostics stayed solidly Democratic.",
+    "evidence": {
+     "kind": "expert_data",
+     "finding": "The Cooperative Election Study found the nothing-in-particular group made up 18% of the 2024 electorate and shifted 3 points toward Republicans since 2020, while only atheists and agnostics stayed consistently Democratic.",
+     "source_title": "Trump built his support in 2024 by taking advantage of cracks in the Democratic Party’s coalition",
+     "publisher": "Cooperative Election Study (Tufts University)",
+     "year": "2024",
+     "url": "https://sites.tufts.edu/cooperativeelectionstudy/?p=96",
+     "quote": "Instead, the \"nothing in particular\" group shifted 3 points right since 2020",
+     "group_reading": "18% of the 2024 electorate; 3-point shift right"
+    }
+   },
+   {
+    "split": "Atheists and agnostics vote and take part in civic life at about the rate of religiously affiliated adults, while the nothing-in-particular group, especially its women, participates less.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Pew’s 2023 analysis found atheists and agnostics turned out in 2022 at rates rivaling religiously affiliated adults, while the nothing-in-particular group voted less (40% of its men and 27% of its women).",
+     "source_title": "Religious ‘Nones’ in America: Who They Are and What They Believe",
+     "publisher": "Pew Research Center",
+     "year": "2022",
+     "url": "https://www.pewresearch.org/religion/2024/01/24/religious-nones-in-america-who-they-are-and-what-they-believe/",
+     "quote": "atheists and agnostics turned out to vote in 2022 at rates rivaling those seen among religiously affiliated adults",
+     "group_reading": "Nothing in particular: men 40%, women 27% voted",
+     "comparison_reading": "51% of religiously affiliated citizens voted",
+     "comparison_group": "Religiously affiliated citizens"
+    }
+   },
+   {
+    "split": "Atheists are far more confident in science’s reach than agnostics or the nothing-in-particular group.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew’s 2023 survey, roughly 80% of atheists said there is a scientific explanation for everything, against 54% of agnostics and 31% of the nothing-in-particular group.",
+     "source_title": "How do ‘nones’ view science?",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/religion/2024/01/24/how-do-nones-view-science/",
+     "quote": "Roughly eight-in-ten atheists say there is a scientific explanation for everything",
+     "group_reading": "Atheists about 80%",
+     "comparison_reading": "Agnostics 54%; nothing in particular 31%",
+     "comparison_group": "Agnostics; nothing in particular"
+    }
+   },
+   {
+    "split": "The group’s growth has levelled off overall at about 28% to 29% of adults, but not evenly: young women keep leaving religion while young men have not.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "PRRI’s 2025 Census of American Religion (40,000 adults) found the unaffiliated share flat at 28%, with young women 18 to 29 rising from 29% in 2013 to 43% in 2025 while young men stayed at 35%.",
+     "source_title": "2025 PRRI Census of American Religion",
+     "publisher": "PRRI",
+     "year": "2025",
+     "url": "https://prri.org/spotlight/2025-prri-census-of-american-religion/",
+     "quote": "In 2024, that figure grew to 40%, and in 2025, it increased to 43%.",
+     "group_reading": "Young women 43% unaffiliated (2025)",
+     "comparison_reading": "Young men 35% (2013 and 2025)",
+     "comparison_group": "Men ages 18-29"
+    }
+   }
+  ],
+  "not_found": [
+   "Validated 2024 turnout by religious affiliation: Pew’s 2024 validated-voter report gives vote choice by religion but not turnout; the latest validated turnout found for nones is the 2022 midterm (39% vs. 51%).",
+   "Separate 2016 presidential vote figures for atheists and agnostics: Pew’s table marks them N/A, and Pew’s 2018 report on the 2016 electorate refused access (HTTP 403).",
+   "Trust in institutions (government, courts, news media, scientists) broken out for nones: Pew’s November 2024 trust-in-scientists report has no religion breakdown, and no other source with a nones figure was found.",
+   "Percentages for loneliness among nones: Pew’s text says nones were more likely than other adults to report feeling lonely but gives no figures.",
+   "Nones’ views on religious exemptions in health care or vaccination: no survey with a nones breakdown was found.",
+   "The share of nones favoring a federal declaration of the U.S. as a Christian nation in Pew’s 2023-24 Religious Landscape Study: the report text gives figures only for all adults and evangelicals.",
+   "PRRI 2025 figures on abortion or LGBTQ issues split into atheists, agnostics and nothing in particular.",
+   "Membership counts for American Atheists and individual supporters of the Secular Coalition for America: neither About page states one; FFRF’s own website refused access, so its figure comes from its 2024 report PDF.",
+   "General Social Survey figures after 2022: only the 2021 (28%) and 2022 (27%) figures, as cited by Pew, were found.",
+   "PRRI 2024 American Values Survey figures for nones on cost of living, housing or health care worries: the report gives these only for all Americans."
+  ]
+ },
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "confirmed",
+    "note": "Pew's HTML page returned 403, so I read the same chapter in Pew's full 2023-24 RLS report PDF (https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf, p. 88). The quoted sentence is there word for word. The page also gives 5% atheist, 6% agnostic and 19% nothing in particular, the shares in 2007 (16%) and 2014 (23%), and the line \"In the last several years, however, the growth of the 'nones' seems to have slowed.\""
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "confirmed",
+    "note": "The PRRI page has the quote word for word. It also says \"Three in ten Americans qualify as Christian nationalism Adherents (10%) or Sympathizers (20%)\" and \"Two-thirds of white evangelical Protestants (66%) qualify as Christian nationalists.\" The American Values Atlas interviews ran March 9 to December 7, 2023."
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "corrected",
+    "finding": "In Pew's 2023-24 Religious Landscape Study, 19% of religiously unaffiliated adults favored the federal government declaring the U.S. a Christian nation and 78% opposed it, against 47% of all U.S. adults and 78% of evangelical Protestants who favored it.",
+    "group_reading": "19% favor, 78% oppose (from the report's table)",
+    "comparison_reading": "47% of U.S. adults; 78% of evangelical Protestants",
+    "quote": "Among religious groups, this idea is most widely supported by evangelical Protestants, 78% of whom say that they favor or strongly favor the federal government declaring the U.S. a Christian nation.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+    "kind": "survey",
+    "note": "The 47% and 78% figures are right. The running text names no unaffiliated figure, but the table on the same page (report p. 292, \"Nearly half of evangelicals strongly favor the government declaring the U.S. a Christian nation\") gives religiously unaffiliated adults 19% NET favor and 78% NET oppose: atheists 4%, agnostics 8%, nothing in particular 27%. Saying the report gives no figure for the group hides the group's own reading. I read this in the full report PDF because the HTML chapter returned 403."
+   },
+   {
+    "id": "n0.a0",
+    "verdict": "confirmed",
+    "note": "Report p. 294 (full RLS PDF; HTML returned 403): \"in March 2021, when we asked Americans to pick which of two statements they agreed with more, just 15% selected 'The federal government should declare the United States a Christian nation,' while 69% selected 'The federal government should never declare any religion an official religion.'\" Another 15% chose Neither/No opinion. Pew says this is a forced-choice question with a neutral option, unlike the RLS item that found 47%."
+   },
+   {
+    "id": "n0.a1",
+    "verdict": "confirmed",
+    "note": "FFRF Year in Review 2024, p. 2, under \"FFRF members vs. 'Nones'\": FFRF commissioned a comparison of its membership with a random sample of nones, and the report says \"Spoiler alert: We're a lot more liberal and care a lot more about FFRF's twin pursuits of freethought and state/church separation.\" The finding's conclusion about salience is an inference from that, not a figure."
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "corrected",
+    "finding": "In Pew's April 6-12, 2026 survey, 59% of religiously unaffiliated Americans said public school teachers should not be allowed to lead their classes in prayer at all, against 37% of all U.S. adults.",
+    "group_reading": "59%",
+    "comparison_reading": "37% of U.S. adults",
+    "quote": "Fifty-nine percent of this group said teachers should not be allowed to lead their class in prayer at all.",
+    "url": "https://www.adn.com/nation-world/2026/07/07/half-of-americans-support-placing-the-ten-commandments-in-public-schools-survey-says/",
+    "kind": "news",
+    "note": "The Pew short read returned 403 at every address I tried, so the original quote could not be checked. The 59% figure for the religiously unaffiliated comes from a Dallas Morning News report of this Pew survey, republished by the Anchorage Daily News. The 37% for all adults and the April 6-12, 2026 dates come from Pew's own topline (https://www.pewresearch.org/wp-content/uploads/sites/20/2026/06/SR_26.06.22_school-prayer_topline.pdf), which reads \"37 Public school teachers should not be allowed to lead their classes in prayer at all.\" No source I could open gives the 11% for white evangelical Protestants, so I removed it. The removal is because it could not be checked, not because it is wrong."
+   },
+   {
+    "id": "n1.e1",
+    "verdict": "confirmed",
+    "note": "Report p. 295 (full RLS PDF; HTML returned 403): \"Compared with Christians, far lower shares of religiously unaffiliated Americans (28%) and adults who affiliate with other, non-Christian religions (39%) say they favor public school teachers leading classes in prayers that refer to God without mentioning any specific religion.\" The same page gives 57% for all adults and 73% for Christians. The table on p. 296 shows 28% NET favor and 70% NET oppose among the unaffiliated."
+   },
+   {
+    "id": "n1.a0",
+    "verdict": "corrected",
+    "finding": "In Pew's April 2026 survey, 64% of religiously unaffiliated Americans favored allowing public school students to pray voluntarily in student-led groups, so most of the group objects to school-led prayer rather than to students' own religious expression.",
+    "group_reading": "64%",
+    "comparison_reading": "",
+    "quote": "According to the Pew Research Center, 64% of religiously unaffiliated people who participated in a recent study favored student-led group prayer in public schools.",
+    "url": "https://www.jns.org/news/u-s-news/majority-of-americans-favor-some-prayer-in-public-schools-according-to-pew-study",
+    "kind": "news",
+    "note": "The figure matches. Only the source changed, because the Pew short read returned 403 and its quote could not be checked. JNS reports the 64% figure from this Pew study. The Dallas Morning News report adds that \"even the majority of religiously unaffiliated adults support voluntary student group prayer.\" Pew's topline puts all U.S. adults at 79% in favor (43 strongly, 36 somewhat)."
+   },
+   {
+    "id": "n1.a0_dummy_guard",
+    "verdict": "unsupported",
+    "note": "Ignore this row; it was added in error and refers to no item."
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "unreachable",
+    "note": "The Pew short read returned 403, including its .md and /markdown versions. Pew's topline (https://www.pewresearch.org/wp-content/uploads/sites/20/2026/06/SR_26.06.22_school-prayer_topline.pdf) confirms all U.S. adults at 50% favor (26 strongly, 24 somewhat) and 49% oppose. The Dallas Morning News report (via adn.com) confirms 50% favor, 48% oppose, and 83% of white evangelical Protestants in favor. Neither gives the unaffiliated reading (24% favor, 74% oppose), and the news article says it has none. The group's own figure is unchecked."
+   },
+   {
+    "id": "n2.e1",
+    "verdict": "confirmed",
+    "note": "FFRF Year in Review 2024, p. 2, under \"Suing in Louisiana over the Ten Commandments\": the quote appears word for word. The case is Roake v. Brumley, and FFRF had moved for a preliminary injunction. This is the organisation's own report, so platform is the right kind."
+   },
+   {
+    "id": "n2.a0",
+    "verdict": "confirmed",
+    "note": "FFRF Year in Review 2024, p. 2, on Roake v. Brumley: \"representing a diversity of nine religious and nonreligious families.\" The conclusion that opposition is not unique to nones is an inference from that."
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "unreachable",
+    "note": "The Pew fact sheet returned 403, including its .md and /markdown versions. I found no Pew PDF or other copy giving the January 20-26, 2026 figures (82% unaffiliated, 60% all adults, 24% white evangelical Protestants), so none of them could be checked."
+   },
+   {
+    "id": "n3.e1",
+    "verdict": "confirmed",
+    "note": "The PRRI 2024 American Values Survey page says \"Majorities of religious traditions support abortion legality, including unaffiliated Americans (83%)\" and \"fewer than three in ten white evangelical Protestants (29%).\" The same page gives all Americans at 62% (\"About six in ten Americans (62%) say abortion should be legal in most or all cases\"). Interviews ran August 16 to September 4, 2024."
+   },
+   {
+    "id": "n3.e2",
+    "verdict": "confirmed",
+    "note": "PRRI Spotlight, July 31, 2024: \"nearly six in ten atheists (58%) say they will only vote for a candidate who shares their views on abortion, compared with almost half of agnostics (48%) and about four in ten Americans who identify as nothing in particular (39%).\" The page does not name which survey these figures come from."
+   },
+   {
+    "id": "n3.a0",
+    "verdict": "corrected",
+    "finding": "In PRRI's July 2024 analysis, only 39% of Americans whose religion is nothing in particular said they will only vote for a candidate who shares their views on abortion, against 58% of atheists and 48% of agnostics, so how strongly the group holds this need varies inside it.",
+    "group_reading": "39% of nothing in particular",
+    "comparison_reading": "58% of atheists; 48% of agnostics",
+    "quote": "compared with almost half of agnostics (48%) and about four in ten Americans who identify as nothing in particular (39%).",
+    "url": "https://prri.org/spotlight/partisanship-and-political-engagement-among-religiously-unaffiliated-voters-ahead-of-the-2024-presidential-election/",
+    "kind": "survey",
+    "note": "The 39% figure is right. The cited page has no share of nones saying abortion should be illegal in all or most cases. The PRRI 2024 American Values Survey page does not give one either: it gives only the 83% who say legal. I dropped the 16% clause."
+   },
+   {
+    "id": "n3.a1",
+    "verdict": "confirmed",
+    "quote": "Unaffiliated voters continued to favor the Democratic candidate, with 70% voting for Harris and 28% voting for Trump.",
+    "note": "Pew validated voters report (June 26, 2025), table on p. 33 (\"Voters who attend religious services monthly or more frequently favored Trump by nearly 2 to 1 in 2024\"): nothing in particular 60% Harris, 38% Trump; atheists 15% Trump; agnostics 18% Trump; all unaffiliated 28% Trump."
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "confirmed",
+    "note": "The PRRI 2025 American Values Atlas page says \"Most Americans oppose allowing small businesses to refuse service to LGBTQ people on religious grounds (59%),\" gives the religiously unaffiliated at 72%, and says white evangelical Protestants (31%) are among the least likely to oppose."
+   },
+   {
+    "id": "n4.e1",
+    "verdict": "confirmed",
+    "note": "Same PRRI page: \"Most Americans support nondiscrimination protections for LGBTQ people (72%)\", \"support is significantly higher among those who are religiously unaffiliated (82%)\", and white evangelical Protestants are least likely at 54%."
+   },
+   {
+    "id": "n4.e2",
+    "verdict": "confirmed",
+    "note": "Same PRRI page: overall support for same-sex marriage is 65% (53% in 2015). Support among religiously unaffiliated Americans \"remained relatively stable, increasing modestly from 78% to 82%\". White evangelical Protestants are least likely at 37%."
+   },
+   {
+    "id": "n4.a1",
+    "verdict": "confirmed",
+    "quote": "Jewish Americans (40%) and unaffiliated Americans (38%) are the least likely to favor these laws.",
+    "note": "Same PRRI 2025 atlas page, on laws requiring transgender people to use bathrooms that match their sex at birth: 38% of unaffiliated Americans favor them. \"Less united\" is an interpretation; the figure is right."
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "confirmed",
+    "note": "Pew's HTML returned 403, so I read the full report PDF (https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/11/PF_2022.11.17_climate-religion_REPORT.pdf). The overview (p. 8) says religiously unaffiliated adults \"are much more likely to say climate change is an extremely or very serious problem (70%) than are religiously affiliated Americans as a whole (52%).\" The chapter 4 table (p. 85) gives all U.S. adults 57% and evangelical Protestants 34%. Fieldwork was April 11-17, 2022."
+   },
+   {
+    "id": "n5.e1",
+    "verdict": "confirmed",
+    "note": "Report PDF, chapter 4, p. 83: \"Nine-in-ten atheists say the Earth is getting warmer mostly due to human activity, as do 78% of agnostics.\" The table gives all U.S. adults 53%, evangelical Protestants 32%, all unaffiliated 66% and nothing in particular 56%. Survey April 2022."
+   },
+   {
+    "id": "n5.e2",
+    "verdict": "confirmed",
+    "note": "Pew's HTML returned 403, so I read the full 'Religious Nones in America' report PDF (https://www.pewresearch.org/wp-content/uploads/sites/20/2024/01/PR_2024.01.24_religious-nones_REPORT.pdf, chapter 7, p. 79). The quote is there word for word. Religiously affiliated adults are at 40% and all U.S. adults at 45%. Survey July 31 to August 6, 2023."
+   },
+   {
+    "id": "n5.a0",
+    "verdict": "confirmed",
+    "note": "Climate report PDF, chapter 4, p. 82: \"These patterns are heavily influenced by politics.\" That paragraph links evangelicals to the GOP, and atheists and members of other non-Christian religions to Democrats. The point that the gap may shrink with party held constant is an inference; the report does not show a party-controlled comparison."
+   },
+   {
+    "id": "n5.a1",
+    "verdict": "confirmed",
+    "note": "Nones report PDF, chapter 7, p. 80: \"Roughly eight-in-ten atheists say there is a scientific explanation for everything, compared with 54% of agnostics and 31% of those who describe their religion as 'nothing in particular.'\" The table gives atheists 78%."
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "confirmed",
+    "note": "PRRI's 2024 American Values Survey page says 53% of Americans and 53% of religiously unaffiliated Americans rate the health of democracy a critical issue. The question asked which issues were critical to their vote in November's election. The quote appears word for word."
+   },
+   {
+    "id": "n6.e1",
+    "verdict": "confirmed",
+    "note": "PRRI gives 18% of all Americans, 15% of religiously unaffiliated Americans and 28% of white evangelical Protestants agreeing that true American patriots may have to resort to violence to save the country."
+   },
+   {
+    "id": "n6.a0",
+    "verdict": "confirmed",
+    "note": "PRRI: 'Majorities of religiously unaffiliated Americans (63%)' agree there is a real danger that Trump will use the presidency to become a dictator, and 'At 81%, white evangelical Protestants are the most likely to disagree with the statement.' The public overall split 49% to 48%."
+   },
+   {
+    "id": "n6.a1",
+    "verdict": "confirmed",
+    "note": "The Pew web page returned 403. I read the same text in Pew's report PDF (chapter 3, page 32): religious nones were 12 points less likely than religiously affiliated citizens to have voted in the 2022 midterms (39% vs. 51%). Turnout was checked against official state records (survey Nov. 16-27, 2022). The second half of the finding is the researcher's inference."
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "corrected",
+    "finding": "In a Pew survey conducted April 25 to May 1, 2022, 27% of religious nones said they had contacted an elected official or attended a government meeting in the past year, against 30% of religiously affiliated Americans.",
+    "group_reading": "27%",
+    "comparison_reading": "30%",
+    "quote": "27% of “nones” and 30% of religiously affiliated Americans say they have contacted an elected official or attended a government meeting in the past year",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/01/PR_2024.01.24_religious-nones_REPORT.pdf",
+    "note": "The web page returned 403, so I read the same Pew report as a PDF (overview p. 10, chapter 3 pp. 32-36). Two details were wrong. The figure does not come from the July-August 2023 survey of 11,201 adults: the chart source says the officials and meetings data come from a survey conducted April 25-May 1, 2022. The question also combines contacting an official with attending a government meeting. The quoted words appear, but the source sentence goes on with 'or attended a government meeting'."
+   },
+   {
+    "id": "n7.e1",
+    "verdict": "corrected",
+    "finding": "Pew's January 2024 report found religious nones less civically engaged on average than religiously affiliated adults, being less likely to vote or volunteer, but said that on some related questions, such as contacting officials, the differences are modest.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "But on some related questions, the differences between “nones” and religiously affiliated people are modest.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/01/PR_2024.01.24_religious-nones_REPORT.pdf",
+    "note": "The finding overgeneralizes. Pew opens the section with 'By a variety of measures, religious “nones” are less civically engaged and socially connected than people who identify with a religion' (12-point voting gap, 10-point volunteering gap). It calls the differences modest only 'on some related questions'. The example data come from 2022, not only the 2023 survey."
+   },
+   {
+    "id": "n7.a0",
+    "verdict": "confirmed",
+    "note": "PRRI's July 31, 2024 spotlight says 'One quarter of atheists (27%), along with 22% of agnostics and 16% of those who identify as nothing in particular' have contacted an elected official. The page names no survey or year for these offline figures. Pew's own split for 'contacted official or attended a meeting' is narrower (31% atheists, 27% agnostics, 26% nothing in particular)."
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "confirmed",
+    "note": "I read Pew's Faith on the Hill 2025 report PDF (the web page returned 403). It says 'Nearly three-in-ten Americans (28%) are religiously unaffiliated' and 'But less than 1% of Congress falls into this category, with three religiously unaffiliated members' (0.6% of 532 members of the 119th Congress). The U.S. adult figure is from the 2023 NPORS."
+   },
+   {
+    "id": "n8.e1",
+    "verdict": "confirmed",
+    "note": "I read the Religious Landscape Study report PDF, Appendix C, p. 379: 'Between 2019 and 2024, the Center’s surveys consistently find that 28% or 29% of U.S. adults are religious “nones.” The only exception is the 2022 NPORS, which put the religiously unaffiliated figure at 31%.'"
+   },
+   {
+    "id": "n8.e2",
+    "verdict": "confirmed",
+    "note": "secular.org/about says the coalition has 21 voting member organizations. In its Member Organizations section it says: 'Since our founding in 2002, the goal of the Secular Coalition has been to provide nontheistic Americans a unified voice in Washington.' Its formal mission statement is worded differently: 'advocate for the equal rights of nonreligious Americans and defend the separation of religion and government.'"
+   },
+   {
+    "id": "n8.a0",
+    "verdict": "confirmed",
+    "note": "Pew report p. 9: 'Twenty-one members of the new Congress are categorized as having unknown religious affiliation, meaning they declined to identify their religion; chose to identify as “unspecified”; or were unable to be reached.' Pew also counts one humanist member separately from the unaffiliated."
+   },
+   {
+    "id": "n8.a1",
+    "verdict": "confirmed",
+    "note": "The Secular Coalition says each member group serves 'atheist, agnostic, humanist, freethinking, and other nontheistic Americans'. Pew's 2024 report gives 63% of nones as 'nothing in particular', who are the majority, and most nones believe in God or a higher power. 'No survey found' is a statement about the researcher's search, not something a source can confirm."
+   },
+   {
+    "id": "n9.e0",
+    "verdict": "corrected",
+    "finding": "FFRF reported in 2024 that it weighed in before the Supreme Court objecting to a mifepristone ban, and in a case involving a federal rule requiring hospitals to stabilize patients, including with emergency abortions.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "FFRF weighed in objecting to the mifepristone ban before the Supreme Court, as well as a case involving a federal rule requiring hospitals to stabilize patients including providing emergency abortions.",
+    "url": "https://ffrf.org/uploads/files/FFRF-Year_in_Review-11-24-Web.pdf",
+    "note": "The quote is on page 3 of FFRF's 2024 year in review, in a list of 11 amicus briefs. The report says FFRF 'weighed in' on the hospital-stabilization case but does not say it was defending the rule, so 'defending' is removed. The other details match."
+   },
+   {
+    "id": "n9.e1",
+    "verdict": "unreachable",
+    "note": "Every way I tried to open the Pew fact sheet failed (403 on www, 503 on the alpha mirror). Pew's March 12, 2026 report PDF (https://www.pewresearch.org/wp-content/uploads/sites/20/2026/03/PP_2026.3.12_abortion_report.pdf) confirms that 60% of U.S. adults say abortion should be legal in all or most cases, in a survey of 8,512 adults conducted Jan. 20-26, 2026. That report has no breakdown by religion. A search-engine summary of the fact sheet gave 82% for religiously unaffiliated adults, but I could not read that figure myself."
+   },
+   {
+    "id": "n9.a1",
+    "verdict": "confirmed",
+    "note": "FFRF year in review p. 1: 'Average age: 66.6 (no kidding)!' and 'Fully 98 percent support legal abortion as a woman’s choice, 96 percent support same-sex marriage and civil rights for the LGBTQ community.' FFRF also says a comparison with a random sample of nones found its members 'a lot more liberal'."
+   },
+   {
+    "id": "n10.e0",
+    "verdict": "corrected",
+    "finding": "In a Pew survey conducted September 13-18, 2022, 26% of religious nones said they had felt lonely at least occasionally in the past seven days, against 17% of religiously affiliated adults.",
+    "group_reading": "26%",
+    "comparison_reading": "17%",
+    "quote": "in a September 2022 survey, religious “nones” were more likely than other U.S. adults to say they’d felt lonely in the preceding week",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/01/PR_2024.01.24_religious-nones_REPORT.pdf",
+    "note": "The quoted sentence is in chapter 3 (p. 33). However, the chart on p. 32 and the table on p. 36 of the same chapter give the figures: 'Felt lonely at least occasionally in last seven days', 26% of nones vs. 17% of religiously affiliated adults. So 'Pew’s text gives no percentages' is wrong, and the comparison group in the figures is religiously affiliated adults."
+   },
+   {
+    "id": "n10.e1",
+    "verdict": "confirmed",
+    "note": "Pew report chapter 3, p. 32: 'Overall, 17% of religious “nones” say they volunteered for an organization or association in the past year', 10 points below religiously affiliated people (27%). The survey was July 31-Aug. 6, 2023."
+   },
+   {
+    "id": "n10.e2",
+    "verdict": "confirmed",
+    "note": "FFRF year in review p. 1: 'An impressive 11,000 out of 40,000 members filled out our survey!' and 'A lonely third feel like the only nonreligious person in your area and have experienced social stigma or other prejudice as a nonbeliever.'"
+   },
+   {
+    "id": "n10.a0",
+    "verdict": "corrected",
+    "finding": "Most religious nones do not report loneliness: in Pew's September 2022 survey 26% said they had felt lonely at least occasionally in the past week, against 17% of religiously affiliated adults.",
+    "group_reading": "26%",
+    "comparison_reading": "17%",
+    "quote": "Most “nones” do not say they are lonely.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/01/PR_2024.01.24_religious-nones_REPORT.pdf",
+    "note": "The quoted sentence is on p. 33. But 'Pew gives no size for the gap' is wrong: the chapter's chart and table give 26% vs. 17%."
+   },
+   {
+    "id": "n10.a1",
+    "verdict": "corrected",
+    "finding": "Pew found that religious nones volunteer at the same rate (17%) as religiously affiliated people who do not attend services regularly, against 41% of monthly attenders, so on this measure the gap tracks attendance at services rather than religious affiliation.",
+    "group_reading": "17%",
+    "comparison_reading": "17% of religiously affiliated non-attenders; 41% of monthly attenders",
+    "quote": "religiously affiliated people who attend religious services at least once a month volunteer at much higher rates (41%) than both religiously affiliated people who don’t attend services regularly (17%)",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/01/PR_2024.01.24_religious-nones_REPORT.pdf",
+    "note": "The figures and quote are correct (overview, p. 10). Pew contrasts attendance with affiliation, not belief: 'it’s not whether a person identifies with a religion (or not) but whether they actively take part in a religious community'. Pew says this holds 'on some measures', and most nones believe in God or a higher power."
+   },
+   {
+    "id": "n10.a2",
+    "verdict": "confirmed",
+    "note": "PRRI's July 2024 spotlight: 'Nearly three in 10 atheists (27%) and agnostics (26%) report volunteering for a group or cause within the last year', against 20% of those who say nothing in particular. The page names no survey year for these figures."
+   },
+   {
+    "id": "n11.e0",
+    "verdict": "confirmed",
+    "note": "Pew report chapter 8, pp. 86-87 (July 31-Aug. 6, 2023 survey): agnostics 98%, atheists 97%, nothing in particular 83%, all nones 89%, religiously affiliated adults 65%. The quote appears word for word."
+   },
+   {
+    "id": "n11.e1",
+    "verdict": "confirmed",
+    "note": "atheists.org/about says 'American Atheists exists to fight for a simple idea: that you shouldn’t have to believe in god to be treated as a full and equal American' and 'Since 1963'."
+   },
+   {
+    "id": "n11.a0",
+    "verdict": "confirmed",
+    "note": "Pew p. 86: 'Among adults who identify with a religion, 65% say it’s possible to be moral and have good values without believing in God, while one-third say belief in God is necessary to be moral and have good values.'"
+   },
+   {
+    "id": "n11.a1",
+    "verdict": "confirmed",
+    "note": "The FFRF stigma figure comes from a survey of FFRF members (11,000 of 40,000 responding), not a sample of nones. That no other stigma figure was found is the researcher's own statement. The Pew 2024 report chapters I read give no stigma figure."
+   },
+   {
+    "id": "s0",
+    "verdict": "confirmed",
+    "note": "Pew's HTML page returned 403, so I read the same report's PDF on pewresearch.org (chapter 6, pp. 72-75). It says eight in ten nones agree a great deal or a fair amount that religion causes division and intolerance. The survey ran July 31 to Aug. 6, 2023. The quote appears word for word. For comparison, the same table gives 50% of religiously affiliated adults."
+   },
+   {
+    "id": "s1",
+    "verdict": "confirmed",
+    "note": "The report PDF (p. 74, and the table on p. 75) gives 69% of nones, 91% of atheists and 83% of agnostics agreeing a great deal or a fair amount that religion encourages superstition and illogical thinking. The survey is from July to August 2023. The quote matches. The religiously affiliated figure is 31%."
+   },
+   {
+    "id": "s2",
+    "verdict": "corrected",
+    "finding": "In Pew's July-August 2023 survey, 89% of religious nones said it is possible to be moral and have good values without believing in God, against 65% of religiously affiliated adults.",
+    "group_reading": "89%",
+    "comparison_reading": "65%",
+    "quote": "Among adults who identify with a religion, 65% say it’s possible to be moral and have good values without believing in God, while one-third say belief in God is necessary to be moral and have good values.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/01/PR_2024.01.24_religious-nones_REPORT.pdf",
+    "note": "Nothing in the original was wrong. The 65% for affiliated adults and the vast-majority wording both check out (report PDF p. 15 and pp. 86-87). The original left the group's own figure blank, and the source gives it as 89% (table, p. 87; atheists 97%, agnostics 98%, nothing in particular 83%). This correction only adds that figure."
+   },
+   {
+    "id": "s3",
+    "verdict": "corrected",
+    "finding": "In Pew's July-August 2023 survey, 60% of religious nones (83% of atheists) said questioning a lot of religious teachings is an extremely or very important reason they are nonreligious, and 91% of atheists cited that reason, not believing in God, or both.",
+    "group_reading": "60% (atheists 83%; atheists 91% citing either doubt about teachings or disbelief in God)",
+    "comparison_reading": "",
+    "quote": "60% say doubt about these teachings is an extremely or very important reason why they are nonreligious.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/01/PR_2024.01.24_religious-nones_REPORT.pdf",
+    "note": "The 60% is correct. The original said '60% ... including 91% of atheists', which ties the 91% to the questioning-teachings measure. In the source (p. 25) the 91% is a net: atheists who cite either questioning teachings or not believing in God. Atheists on questioning teachings alone are 83%. The quote appears on p. 24 of the PDF."
+   },
+   {
+    "id": "s4",
+    "verdict": "confirmed",
+    "note": "Gallup's page (published June 16, 2026) gives the Values and Beliefs survey as May 1-17, 2026, with 1,001 adults. It says 65% of U.S. adults call more religiousness positive and 22% negative. Nonreligious people (those without a religious preference) say 55% negative and 27% positive. The quoted sentence is on the page."
+   },
+   {
+    "id": "a0",
+    "verdict": "confirmed",
+    "note": "Report PDF, chapter 8 (p. 83, table p. 85). It says 12% of nones rely heavily on religious beliefs in deciding right from wrong, compared with 65% of U.S. adults who identify with a religion. It also says 82% of nones call logic and reason extremely or very important. The survey is from July to August 2023. The quote matches."
+   },
+   {
+    "id": "a1",
+    "verdict": "confirmed",
+    "note": "Report PDF, chapter 7 (pp. 79 and 81). It says 56% of nones say science does more good than harm, 16 points above religiously affiliated adults (40%). The figures are 79% for atheists, 69% for agnostics and 46% for the nothing-in-particular group. The quote matches."
+   },
+   {
+    "id": "a2",
+    "verdict": "confirmed",
+    "note": "The American Atheists About page describes the group as the premier organization since 1963 fighting for atheists' rights and 'the total, absolute separation of government and religion.' This is the organisation's own platform."
+   },
+   {
+    "id": "a3",
+    "verdict": "confirmed",
+    "note": "Report PDF, chapter 2 (pp. 24 and 27). It says 47% of nones call dislike of religious organizations an extremely or very important reason, and 30% cite bad experiences with religious people. The survey is from July to August 2023. The quote matches word for word."
+   },
+   {
+    "id": "c0",
+    "verdict": "confirmed",
+    "note": "pewresearch.org blocked a direct fetch, so I read the fact sheet through a text-reader service. It reports a survey of Jan. 20-26, 2026, in which 60% of U.S. adults, 82% of religiously unaffiliated Americans and 24% of White evangelical Protestants say abortion should be legal in all or most cases. The quoted 74% illegal sentence is on the page."
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "note": "I read the Religious Landscape Study report PDF, chapter 22 (pp. 295-296). The study ran July 17, 2023 to March 4, 2024. Support for teacher-led prayer to God that names no specific religion is 28% among the religiously unaffiliated, 57% among all U.S. adults and 73% among Christians. The figures are 6% for atheists, 14% for agnostics and 38% for nothing in particular. The quote matches."
+   },
+   {
+    "id": "c2",
+    "verdict": "confirmed",
+    "note": "Pew's short-read page returned 403, both directly and through a reader service. Pew's own topline for the same survey (ATP Wave 191, April 6-12, 2026, N=3,592) gives 26% strongly favor and 24% somewhat favor classroom Ten Commandments displays, so 50% favor. The two group figures come from press reports of the same Pew data, not from Pew's own pages. Baptist News Global reports 'Only 24% of the religiously unaffiliated approved of the displays' and 83% of White evangelicals. The Dallas Morning News, carried by ADN, also reports 83% of White evangelical Protestants. I could not open the Pew chart that gives the 24%."
+   },
+   {
+    "id": "c3",
+    "verdict": "confirmed",
+    "note": "Gallup's page (May 1-17, 2026 poll) reads 'Most U.S. adults (65%) say it would be positive for society if more Americans were religious.' It gives nonreligious adults as 55% negative and 27% positive."
+   },
+   {
+    "id": "c4",
+    "verdict": "confirmed",
+    "note": "Report PDF p. 79 has the quoted sentence word for word. It gives 56% of nones and 40% of religiously affiliated adults saying science does more good than harm. The survey is from July to August 2023."
+   },
+   {
+    "id": "c5",
+    "verdict": "confirmed",
+    "note": "PRRI's page on its 2025 American Values Atlas (Feb. 28 to Dec. 8, 2025) gives same-sex marriage support of 65% overall and 82% among religiously unaffiliated Americans. The unaffiliated figure is described as up from 78%. The page also says 'white evangelical Protestants are the least likely to support same-sex marriage (37%).'"
+   },
+   {
+    "id": "c6",
+    "verdict": "confirmed",
+    "note": "PRRI's page (published Feb. 28, 2024, using 2023 American Values Atlas data) says three in ten Americans qualify as Christian nationalism Adherents (10%) or Sympathizers (20%). It gives 66% of white evangelical Protestants and 7% of the religiously unaffiliated."
+   },
+   {
+    "id": "c7",
+    "verdict": "confirmed",
+    "note": "I read the chapter page through a reader service, since pewresearch.org returned 403. It gives 57% of Americans, 70% of religious nones and 34% of evangelical Protestants calling global climate change extremely or very serious, and the quote matches. The page gives no field dates. The report PDF's 'How we did this' gives them as April 11-17, 2022, with 10,156 adults, so the April 2022 date is right."
+   },
+   {
+    "id": "r0",
+    "verdict": "confirmed",
+    "note": "The HTML page returned 403, so I read the same report's PDF (Pew, June 26, 2025, validated voters, pp. 33-34). It gives NET unaffiliated voters 65-24 in 2016, 71-26 in 2020 and 70-28 in 2024. Totals are 48-46, 51-47 and 48-50, and White evangelical Protestants gave Trump 77, 83 and 81. The quoted sentences appear word for word on p. 34."
+   },
+   {
+    "id": "r1",
+    "verdict": "confirmed",
+    "note": "The validated-voter report PDF (table, p. 33) matches every figure. Atheists voted 87-11 in 2020 and 83-15 in 2024, and agnostics 84-14 and 79-18. The nothing-in-particular group voted 61-27 in 2016, 61-36 in 2020 and 60-38 in 2024. The total for Harris was 48%. Atheist and agnostic rows for 2016 show N/A."
+   },
+   {
+    "id": "r2",
+    "verdict": "confirmed",
+    "note": "Report PDF p. 32 says religious nones are 12 points less likely than religiously affiliated citizens to have voted in the 2022 midterms (39% vs. 51%). Turnout was checked against official state records, from a survey of Nov. 16-27, 2022. The table on p. 38 backs the record line: atheists 50%, agnostics 49% and nothing in particular 32%."
+   },
+   {
+    "id": "r3",
+    "verdict": "confirmed",
+    "note": "FFRF's 2024 year-in-review PDF (p. 2) says FFRF is suing with a coalition of state/church groups in federal court against Louisiana's classroom Ten Commandments law. It names the case Roake v. Brumley and says FFRF represents nine religious and nonreligious families. The quote matches."
+   },
+   {
+    "id": "r4",
+    "verdict": "confirmed",
+    "note": "FFRF's 2024 year-in-review PDF (p. 3) has the quoted sentence word for word. It covers the billboard for Florida's Amendment 4 and the $5,000 given to each group leading abortion-rights referenda in 10 states."
+   },
+   {
+    "id": "r5",
+    "verdict": "confirmed",
+    "note": "FFRF's 2024 year-in-review PDF (pp. 1-2) says membership 'holds steady at about 40,000' and gives the average age as 66.6. It also says members are 'a lot more liberal and care a lot more about' freethought and state/church separation than nones in general. The report covers January through October 2024."
+   },
+   {
+    "id": "sp0",
+    "verdict": "confirmed",
+    "note": "Report PDF pp. 22-23 has the quote word for word. It gives Democrat or lean Democratic at 78% of atheists, 71% of agnostics and 54% of nothing in particular, and says 46% of the nothing-in-particular group call themselves moderate. The survey is from July to August 2023."
+   },
+   {
+    "id": "sp1",
+    "verdict": "confirmed",
+    "note": "The Cooperative Election Study post by Brian Schaffner with Caroline Soler (Aug. 19, 2025) says the nothing-in-particular group made up 18% of the 2024 electorate and shifted 3 points right since 2020. It also says 'Only atheists and agnostics remained consistently Democratic.'"
+   },
+   {
+    "id": "sp2",
+    "verdict": "corrected",
+    "finding": "Pew's January 2024 report on religious nones, using 2022 turnout checked against state voting records, found atheists (50%) and agnostics (49%) voted in the 2022 midterms at about the rate of religiously affiliated citizens (51%), while the nothing-in-particular group voted less (32%), including 40% of its men and 27% of its women.",
+    "group_reading": "Atheists 50%, agnostics 49%, nothing in particular 32% (men 40%, women 27%)",
+    "comparison_reading": "51% of religiously affiliated citizens",
+    "quote": "among those whose religion is “nothing in particular,” men turned out to vote at a higher clip than women (40% vs. 27%)",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/01/PR_2024.01.24_religious-nones_REPORT.pdf",
+    "note": "The figures are right (report PDF pp. 10, 34 and 38), and the original quote is on p. 10. The original called this 'Pew's 2023 analysis', but the report was published January 24, 2024 and the turnout data come from a November 2022 survey. The correction fixes the date and adds the turnout rates the source gives for each part."
+   },
+   {
+    "id": "sp3",
+    "verdict": "confirmed",
+    "note": "Report PDF p. 80 reads 'Roughly eight-in-ten atheists say there is a scientific explanation for everything, compared with 54% of agnostics and 31% of those who describe their religion as nothing in particular.' The table gives atheists 78%. The survey is from July to August 2023."
+   },
+   {
+    "id": "sp4",
+    "verdict": "confirmed",
+    "note": "PRRI's 2025 Census of American Religion page (random sample of 40,000 adults) gives 28% of Americans as unaffiliated, similar to the year before. Young women ages 18-29 rose from 29% in 2013 to 40% in 2024 and 43% in 2025. Young men were at 35% in both 2013 and 2025. The quote matches."
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "shown",
+    "objection": "Opposition to an official national religion is common ground rather than a distinctive need of religiously unaffiliated adults: in Pew's March 2021 survey 69% of all U.S. adults chose 'The federal government should never declare any religion an official religion' and only 15% chose declaring a Christian nation.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf"
+   },
+   {
+    "need": 1,
+    "tie": "shown",
+    "objection": "Only 8% of all U.S. adults in Pew's April 2026 survey said students should be required to take part in teacher-led prayer, so religiously unaffiliated adults' rejection of compulsory classroom prayer is shared by nearly everyone and the gap lies only over voluntary prayer that students may opt out of.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/06/SR_26.06.22_school-prayer_topline.pdf"
+   },
+   {
+    "need": 2,
+    "tie": "weak",
+    "objection": "Nearly half of all U.S. adults (49% in Pew's April 2026 topline) oppose displaying the Ten Commandments in public school classrooms, and the Louisiana suit FFRF joined represents religious as well as nonreligious families, so no checked figure shows the opposition is stronger among religiously unaffiliated adults than among Americans generally.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/06/SR_26.06.22_school-prayer_topline.pdf"
+   },
+   {
+    "need": 3,
+    "tie": "shown",
+    "objection": "A majority of all Americans (62% in PRRI's 2024 American Values Survey) already say abortion should be legal in most or all cases, so legal abortion is the majority view rather than a need peculiar to religiously unaffiliated adults.",
+    "objection_url": "https://prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/"
+   },
+   {
+    "need": 4,
+    "tie": "shown",
+    "objection": "Most Americans (59%) also oppose letting small businesses refuse service to LGBTQ people on religious grounds, and 38% of religiously unaffiliated adults favor transgender bathroom laws, so the 13-point gap describes a widely shared majority view more than a cause that unites religiously unaffiliated adults.",
+    "objection_url": "https://www.prri.org/research/mapping-support-for-lgbtq-rights-across-the-50-states-insights-from-prris-2025-american-values-atlas"
+   },
+   {
+    "need": 5,
+    "tie": "shown",
+    "objection": "Pew says religious differences on climate change are heavily influenced by party, and its figures date from April 2022, so the 70% to 57% gap between religiously unaffiliated adults and all U.S. adults may reflect Democratic leanings more than having no religion, and may have moved since.",
+    "objection_url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/11/PF_2022.11.17_climate-religion_REPORT.pdf"
+   },
+   {
+    "need": 6,
+    "tie": "shown",
+    "objection": "PRRI's matching 53 percent hides opposite fears: 63 percent of religiously unaffiliated Americans saw a real danger that Trump would become a dictator, while 81 percent of white evangelical Protestants rejected that idea, so the same rating may not describe a shared need.",
+    "objection_url": "https://prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/"
+   },
+   {
+    "need": 7,
+    "tie": "shown",
+    "objection": "Pew's 27 percent for religiously unaffiliated adults counts anyone who either contacted an elected official or attended a government meeting in spring 2022. PRRI found only 16 percent of the nothing-in-particular majority had contacted an official, against 27 percent of atheists, so the group average hides a split within religiously unaffiliated adults.",
+    "objection_url": "https://prri.org/spotlight/partisanship-and-political-engagement-among-religiously-unaffiliated-voters-ahead-of-the-2024-presidential-election/"
+   },
+   {
+    "need": 8,
+    "tie": "shown",
+    "objection": "Three seats out of 532 shows that religiously unaffiliated adults are underrepresented, not that religiously unaffiliated adults want representatives with a nonreligious outlook. Pew's count also rests on a questionnaire that asked members only their affiliation and left 21 members unknown.",
+    "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/12/pr_2025-01-02_faith-on-the-hill_report.pdf"
+   },
+   {
+    "need": 9,
+    "tie": "weak",
+    "objection": "No cited survey asks religiously unaffiliated adults about religious exemptions that let hospitals refuse emergency abortion care. FFRF, whose members average 66.6 years old and back legal abortion at 98 percent, speaks for an activist membership, not a sample of religiously unaffiliated adults.",
+    "objection_url": "https://ffrf.org/uploads/files/FFRF-Year_in_Review-11-24-Web.pdf"
+   },
+   {
+    "need": 10,
+    "tie": "shown",
+    "objection": "Pew's 26 percent against 17 percent comes from one week in September 2022, and most religiously unaffiliated adults do not report loneliness. Pew also finds religiously unaffiliated adults volunteer at the same 17 percent as religiously affiliated adults who seldom attend services, so the gap may follow attendance at services rather than lack of a religion.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/01/PR_2024.01.24_religious-nones_REPORT.pdf"
+   },
+   {
+    "need": 11,
+    "tie": "shown",
+    "objection": "Saying people can be moral without God is a view religiously unaffiliated adults hold, not evidence that religiously unaffiliated adults are refused acceptance. Two-thirds of religiously affiliated adults already agree with them, and the only stigma figure found comes from FFRF members, not a sample of religiously unaffiliated adults.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/01/PR_2024.01.24_religious-nones_REPORT.pdf"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "confirmed",
+     "note": "Pew's HTML page returned 403, so I read the same chapter in Pew's full 2023-24 RLS report PDF (https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf, p. 88). The quoted sentence is there word for word. The page also gives 5% atheist, 6% agnostic and 19% nothing in particular, the shares in 2007 (16%) and 2014 (23%), and the line \"In the last several years, however, the growth of the 'nones' seems to have slowed.\""
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "confirmed",
+     "note": "The PRRI page has the quote word for word. It also says \"Three in ten Americans qualify as Christian nationalism Adherents (10%) or Sympathizers (20%)\" and \"Two-thirds of white evangelical Protestants (66%) qualify as Christian nationalists.\" The American Values Atlas interviews ran March 9 to December 7, 2023."
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "corrected",
+     "finding": "In Pew's 2023-24 Religious Landscape Study, 19% of religiously unaffiliated adults favored the federal government declaring the U.S. a Christian nation and 78% opposed it, against 47% of all U.S. adults and 78% of evangelical Protestants who favored it.",
+     "group_reading": "19% favor, 78% oppose (from the report's table)",
+     "comparison_reading": "47% of U.S. adults; 78% of evangelical Protestants",
+     "quote": "Among religious groups, this idea is most widely supported by evangelical Protestants, 78% of whom say that they favor or strongly favor the federal government declaring the U.S. a Christian nation.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+     "kind": "survey",
+     "note": "The 47% and 78% figures are right. The running text names no unaffiliated figure, but the table on the same page (report p. 292, \"Nearly half of evangelicals strongly favor the government declaring the U.S. a Christian nation\") gives religiously unaffiliated adults 19% NET favor and 78% NET oppose: atheists 4%, agnostics 8%, nothing in particular 27%. Saying the report gives no figure for the group hides the group's own reading. I read this in the full report PDF because the HTML chapter returned 403."
+    },
+    {
+     "id": "n0.a0",
+     "verdict": "confirmed",
+     "note": "Report p. 294 (full RLS PDF; HTML returned 403): \"in March 2021, when we asked Americans to pick which of two statements they agreed with more, just 15% selected 'The federal government should declare the United States a Christian nation,' while 69% selected 'The federal government should never declare any religion an official religion.'\" Another 15% chose Neither/No opinion. Pew says this is a forced-choice question with a neutral option, unlike the RLS item that found 47%."
+    },
+    {
+     "id": "n0.a1",
+     "verdict": "confirmed",
+     "note": "FFRF Year in Review 2024, p. 2, under \"FFRF members vs. 'Nones'\": FFRF commissioned a comparison of its membership with a random sample of nones, and the report says \"Spoiler alert: We're a lot more liberal and care a lot more about FFRF's twin pursuits of freethought and state/church separation.\" The finding's conclusion about salience is an inference from that, not a figure."
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "corrected",
+     "finding": "In Pew's April 6-12, 2026 survey, 59% of religiously unaffiliated Americans said public school teachers should not be allowed to lead their classes in prayer at all, against 37% of all U.S. adults.",
+     "group_reading": "59%",
+     "comparison_reading": "37% of U.S. adults",
+     "quote": "Fifty-nine percent of this group said teachers should not be allowed to lead their class in prayer at all.",
+     "url": "https://www.adn.com/nation-world/2026/07/07/half-of-americans-support-placing-the-ten-commandments-in-public-schools-survey-says/",
+     "kind": "news",
+     "note": "The Pew short read returned 403 at every address I tried, so the original quote could not be checked. The 59% figure for the religiously unaffiliated comes from a Dallas Morning News report of this Pew survey, republished by the Anchorage Daily News. The 37% for all adults and the April 6-12, 2026 dates come from Pew's own topline (https://www.pewresearch.org/wp-content/uploads/sites/20/2026/06/SR_26.06.22_school-prayer_topline.pdf), which reads \"37 Public school teachers should not be allowed to lead their classes in prayer at all.\" No source I could open gives the 11% for white evangelical Protestants, so I removed it. The removal is because it could not be checked, not because it is wrong."
+    },
+    {
+     "id": "n1.e1",
+     "verdict": "confirmed",
+     "note": "Report p. 295 (full RLS PDF; HTML returned 403): \"Compared with Christians, far lower shares of religiously unaffiliated Americans (28%) and adults who affiliate with other, non-Christian religions (39%) say they favor public school teachers leading classes in prayers that refer to God without mentioning any specific religion.\" The same page gives 57% for all adults and 73% for Christians. The table on p. 296 shows 28% NET favor and 70% NET oppose among the unaffiliated."
+    },
+    {
+     "id": "n1.a0",
+     "verdict": "corrected",
+     "finding": "In Pew's April 2026 survey, 64% of religiously unaffiliated Americans favored allowing public school students to pray voluntarily in student-led groups, so most of the group objects to school-led prayer rather than to students' own religious expression.",
+     "group_reading": "64%",
+     "comparison_reading": "",
+     "quote": "According to the Pew Research Center, 64% of religiously unaffiliated people who participated in a recent study favored student-led group prayer in public schools.",
+     "url": "https://www.jns.org/news/u-s-news/majority-of-americans-favor-some-prayer-in-public-schools-according-to-pew-study",
+     "kind": "news",
+     "note": "The figure matches. Only the source changed, because the Pew short read returned 403 and its quote could not be checked. JNS reports the 64% figure from this Pew study. The Dallas Morning News report adds that \"even the majority of religiously unaffiliated adults support voluntary student group prayer.\" Pew's topline puts all U.S. adults at 79% in favor (43 strongly, 36 somewhat)."
+    },
+    {
+     "id": "n1.a0_dummy_guard",
+     "verdict": "unsupported",
+     "note": "Ignore this row; it was added in error and refers to no item."
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "unreachable",
+     "note": "The Pew short read returned 403, including its .md and /markdown versions. Pew's topline (https://www.pewresearch.org/wp-content/uploads/sites/20/2026/06/SR_26.06.22_school-prayer_topline.pdf) confirms all U.S. adults at 50% favor (26 strongly, 24 somewhat) and 49% oppose. The Dallas Morning News report (via adn.com) confirms 50% favor, 48% oppose, and 83% of white evangelical Protestants in favor. Neither gives the unaffiliated reading (24% favor, 74% oppose), and the news article says it has none. The group's own figure is unchecked."
+    },
+    {
+     "id": "n2.e1",
+     "verdict": "confirmed",
+     "note": "FFRF Year in Review 2024, p. 2, under \"Suing in Louisiana over the Ten Commandments\": the quote appears word for word. The case is Roake v. Brumley, and FFRF had moved for a preliminary injunction. This is the organisation's own report, so platform is the right kind."
+    },
+    {
+     "id": "n2.a0",
+     "verdict": "confirmed",
+     "note": "FFRF Year in Review 2024, p. 2, on Roake v. Brumley: \"representing a diversity of nine religious and nonreligious families.\" The conclusion that opposition is not unique to nones is an inference from that."
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "unreachable",
+     "note": "The Pew fact sheet returned 403, including its .md and /markdown versions. I found no Pew PDF or other copy giving the January 20-26, 2026 figures (82% unaffiliated, 60% all adults, 24% white evangelical Protestants), so none of them could be checked."
+    },
+    {
+     "id": "n3.e1",
+     "verdict": "confirmed",
+     "note": "The PRRI 2024 American Values Survey page says \"Majorities of religious traditions support abortion legality, including unaffiliated Americans (83%)\" and \"fewer than three in ten white evangelical Protestants (29%).\" The same page gives all Americans at 62% (\"About six in ten Americans (62%) say abortion should be legal in most or all cases\"). Interviews ran August 16 to September 4, 2024."
+    },
+    {
+     "id": "n3.e2",
+     "verdict": "confirmed",
+     "note": "PRRI Spotlight, July 31, 2024: \"nearly six in ten atheists (58%) say they will only vote for a candidate who shares their views on abortion, compared with almost half of agnostics (48%) and about four in ten Americans who identify as nothing in particular (39%).\" The page does not name which survey these figures come from."
+    },
+    {
+     "id": "n3.a0",
+     "verdict": "corrected",
+     "finding": "In PRRI's July 2024 analysis, only 39% of Americans whose religion is nothing in particular said they will only vote for a candidate who shares their views on abortion, against 58% of atheists and 48% of agnostics, so how strongly the group holds this need varies inside it.",
+     "group_reading": "39% of nothing in particular",
+     "comparison_reading": "58% of atheists; 48% of agnostics",
+     "quote": "compared with almost half of agnostics (48%) and about four in ten Americans who identify as nothing in particular (39%).",
+     "url": "https://prri.org/spotlight/partisanship-and-political-engagement-among-religiously-unaffiliated-voters-ahead-of-the-2024-presidential-election/",
+     "kind": "survey",
+     "note": "The 39% figure is right. The cited page has no share of nones saying abortion should be illegal in all or most cases. The PRRI 2024 American Values Survey page does not give one either: it gives only the 83% who say legal. I dropped the 16% clause."
+    },
+    {
+     "id": "n3.a1",
+     "verdict": "confirmed",
+     "quote": "Unaffiliated voters continued to favor the Democratic candidate, with 70% voting for Harris and 28% voting for Trump.",
+     "note": "Pew validated voters report (June 26, 2025), table on p. 33 (\"Voters who attend religious services monthly or more frequently favored Trump by nearly 2 to 1 in 2024\"): nothing in particular 60% Harris, 38% Trump; atheists 15% Trump; agnostics 18% Trump; all unaffiliated 28% Trump."
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "confirmed",
+     "note": "The PRRI 2025 American Values Atlas page says \"Most Americans oppose allowing small businesses to refuse service to LGBTQ people on religious grounds (59%),\" gives the religiously unaffiliated at 72%, and says white evangelical Protestants (31%) are among the least likely to oppose."
+    },
+    {
+     "id": "n4.e1",
+     "verdict": "confirmed",
+     "note": "Same PRRI page: \"Most Americans support nondiscrimination protections for LGBTQ people (72%)\", \"support is significantly higher among those who are religiously unaffiliated (82%)\", and white evangelical Protestants are least likely at 54%."
+    },
+    {
+     "id": "n4.e2",
+     "verdict": "confirmed",
+     "note": "Same PRRI page: overall support for same-sex marriage is 65% (53% in 2015). Support among religiously unaffiliated Americans \"remained relatively stable, increasing modestly from 78% to 82%\". White evangelical Protestants are least likely at 37%."
+    },
+    {
+     "id": "n4.a1",
+     "verdict": "confirmed",
+     "quote": "Jewish Americans (40%) and unaffiliated Americans (38%) are the least likely to favor these laws.",
+     "note": "Same PRRI 2025 atlas page, on laws requiring transgender people to use bathrooms that match their sex at birth: 38% of unaffiliated Americans favor them. \"Less united\" is an interpretation; the figure is right."
+    },
+    {
+     "id": "n5.e0",
+     "verdict": "confirmed",
+     "note": "Pew's HTML returned 403, so I read the full report PDF (https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/11/PF_2022.11.17_climate-religion_REPORT.pdf). The overview (p. 8) says religiously unaffiliated adults \"are much more likely to say climate change is an extremely or very serious problem (70%) than are religiously affiliated Americans as a whole (52%).\" The chapter 4 table (p. 85) gives all U.S. adults 57% and evangelical Protestants 34%. Fieldwork was April 11-17, 2022."
+    },
+    {
+     "id": "n5.e1",
+     "verdict": "confirmed",
+     "note": "Report PDF, chapter 4, p. 83: \"Nine-in-ten atheists say the Earth is getting warmer mostly due to human activity, as do 78% of agnostics.\" The table gives all U.S. adults 53%, evangelical Protestants 32%, all unaffiliated 66% and nothing in particular 56%. Survey April 2022."
+    },
+    {
+     "id": "n5.e2",
+     "verdict": "confirmed",
+     "note": "Pew's HTML returned 403, so I read the full 'Religious Nones in America' report PDF (https://www.pewresearch.org/wp-content/uploads/sites/20/2024/01/PR_2024.01.24_religious-nones_REPORT.pdf, chapter 7, p. 79). The quote is there word for word. Religiously affiliated adults are at 40% and all U.S. adults at 45%. Survey July 31 to August 6, 2023."
+    },
+    {
+     "id": "n5.a0",
+     "verdict": "confirmed",
+     "note": "Climate report PDF, chapter 4, p. 82: \"These patterns are heavily influenced by politics.\" That paragraph links evangelicals to the GOP, and atheists and members of other non-Christian religions to Democrats. The point that the gap may shrink with party held constant is an inference; the report does not show a party-controlled comparison."
+    },
+    {
+     "id": "n5.a1",
+     "verdict": "confirmed",
+     "note": "Nones report PDF, chapter 7, p. 80: \"Roughly eight-in-ten atheists say there is a scientific explanation for everything, compared with 54% of agnostics and 31% of those who describe their religion as 'nothing in particular.'\" The table gives atheists 78%."
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "shown",
+     "objection": "Opposition to an official national religion is common ground rather than a distinctive need of religiously unaffiliated adults: in Pew's March 2021 survey 69% of all U.S. adults chose 'The federal government should never declare any religion an official religion' and only 15% chose declaring a Christian nation.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf"
+    },
+    {
+     "need": 1,
+     "tie": "shown",
+     "objection": "Only 8% of all U.S. adults in Pew's April 2026 survey said students should be required to take part in teacher-led prayer, so religiously unaffiliated adults' rejection of compulsory classroom prayer is shared by nearly everyone and the gap lies only over voluntary prayer that students may opt out of.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/06/SR_26.06.22_school-prayer_topline.pdf"
+    },
+    {
+     "need": 2,
+     "tie": "weak",
+     "objection": "Nearly half of all U.S. adults (49% in Pew's April 2026 topline) oppose displaying the Ten Commandments in public school classrooms, and the Louisiana suit FFRF joined represents religious as well as nonreligious families, so no checked figure shows the opposition is stronger among religiously unaffiliated adults than among Americans generally.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/06/SR_26.06.22_school-prayer_topline.pdf"
+    },
+    {
+     "need": 3,
+     "tie": "shown",
+     "objection": "A majority of all Americans (62% in PRRI's 2024 American Values Survey) already say abortion should be legal in most or all cases, so legal abortion is the majority view rather than a need peculiar to religiously unaffiliated adults.",
+     "objection_url": "https://prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/"
+    },
+    {
+     "need": 4,
+     "tie": "shown",
+     "objection": "Most Americans (59%) also oppose letting small businesses refuse service to LGBTQ people on religious grounds, and 38% of religiously unaffiliated adults favor transgender bathroom laws, so the 13-point gap describes a widely shared majority view more than a cause that unites religiously unaffiliated adults.",
+     "objection_url": "https://www.prri.org/research/mapping-support-for-lgbtq-rights-across-the-50-states-insights-from-prris-2025-american-values-atlas"
+    },
+    {
+     "need": 5,
+     "tie": "shown",
+     "objection": "Pew says religious differences on climate change are heavily influenced by party, and its figures date from April 2022, so the 70% to 57% gap between religiously unaffiliated adults and all U.S. adults may reflect Democratic leanings more than having no religion, and may have moved since.",
+     "objection_url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/11/PF_2022.11.17_climate-religion_REPORT.pdf"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n6.e0",
+     "verdict": "confirmed",
+     "note": "PRRI's 2024 American Values Survey page says 53% of Americans and 53% of religiously unaffiliated Americans rate the health of democracy a critical issue. The question asked which issues were critical to their vote in November's election. The quote appears word for word."
+    },
+    {
+     "id": "n6.e1",
+     "verdict": "confirmed",
+     "note": "PRRI gives 18% of all Americans, 15% of religiously unaffiliated Americans and 28% of white evangelical Protestants agreeing that true American patriots may have to resort to violence to save the country."
+    },
+    {
+     "id": "n6.a0",
+     "verdict": "confirmed",
+     "note": "PRRI: 'Majorities of religiously unaffiliated Americans (63%)' agree there is a real danger that Trump will use the presidency to become a dictator, and 'At 81%, white evangelical Protestants are the most likely to disagree with the statement.' The public overall split 49% to 48%."
+    },
+    {
+     "id": "n6.a1",
+     "verdict": "confirmed",
+     "note": "The Pew web page returned 403. I read the same text in Pew's report PDF (chapter 3, page 32): religious nones were 12 points less likely than religiously affiliated citizens to have voted in the 2022 midterms (39% vs. 51%). Turnout was checked against official state records (survey Nov. 16-27, 2022). The second half of the finding is the researcher's inference."
+    },
+    {
+     "id": "n7.e0",
+     "verdict": "corrected",
+     "finding": "In a Pew survey conducted April 25 to May 1, 2022, 27% of religious nones said they had contacted an elected official or attended a government meeting in the past year, against 30% of religiously affiliated Americans.",
+     "group_reading": "27%",
+     "comparison_reading": "30%",
+     "quote": "27% of “nones” and 30% of religiously affiliated Americans say they have contacted an elected official or attended a government meeting in the past year",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/01/PR_2024.01.24_religious-nones_REPORT.pdf",
+     "note": "The web page returned 403, so I read the same Pew report as a PDF (overview p. 10, chapter 3 pp. 32-36). Two details were wrong. The figure does not come from the July-August 2023 survey of 11,201 adults: the chart source says the officials and meetings data come from a survey conducted April 25-May 1, 2022. The question also combines contacting an official with attending a government meeting. The quoted words appear, but the source sentence goes on with 'or attended a government meeting'."
+    },
+    {
+     "id": "n7.e1",
+     "verdict": "corrected",
+     "finding": "Pew's January 2024 report found religious nones less civically engaged on average than religiously affiliated adults, being less likely to vote or volunteer, but said that on some related questions, such as contacting officials, the differences are modest.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "But on some related questions, the differences between “nones” and religiously affiliated people are modest.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/01/PR_2024.01.24_religious-nones_REPORT.pdf",
+     "note": "The finding overgeneralizes. Pew opens the section with 'By a variety of measures, religious “nones” are less civically engaged and socially connected than people who identify with a religion' (12-point voting gap, 10-point volunteering gap). It calls the differences modest only 'on some related questions'. The example data come from 2022, not only the 2023 survey."
+    },
+    {
+     "id": "n7.a0",
+     "verdict": "confirmed",
+     "note": "PRRI's July 31, 2024 spotlight says 'One quarter of atheists (27%), along with 22% of agnostics and 16% of those who identify as nothing in particular' have contacted an elected official. The page names no survey or year for these offline figures. Pew's own split for 'contacted official or attended a meeting' is narrower (31% atheists, 27% agnostics, 26% nothing in particular)."
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "confirmed",
+     "note": "I read Pew's Faith on the Hill 2025 report PDF (the web page returned 403). It says 'Nearly three-in-ten Americans (28%) are religiously unaffiliated' and 'But less than 1% of Congress falls into this category, with three religiously unaffiliated members' (0.6% of 532 members of the 119th Congress). The U.S. adult figure is from the 2023 NPORS."
+    },
+    {
+     "id": "n8.e1",
+     "verdict": "confirmed",
+     "note": "I read the Religious Landscape Study report PDF, Appendix C, p. 379: 'Between 2019 and 2024, the Center’s surveys consistently find that 28% or 29% of U.S. adults are religious “nones.” The only exception is the 2022 NPORS, which put the religiously unaffiliated figure at 31%.'"
+    },
+    {
+     "id": "n8.e2",
+     "verdict": "confirmed",
+     "note": "secular.org/about says the coalition has 21 voting member organizations. In its Member Organizations section it says: 'Since our founding in 2002, the goal of the Secular Coalition has been to provide nontheistic Americans a unified voice in Washington.' Its formal mission statement is worded differently: 'advocate for the equal rights of nonreligious Americans and defend the separation of religion and government.'"
+    },
+    {
+     "id": "n8.a0",
+     "verdict": "confirmed",
+     "note": "Pew report p. 9: 'Twenty-one members of the new Congress are categorized as having unknown religious affiliation, meaning they declined to identify their religion; chose to identify as “unspecified”; or were unable to be reached.' Pew also counts one humanist member separately from the unaffiliated."
+    },
+    {
+     "id": "n8.a1",
+     "verdict": "confirmed",
+     "note": "The Secular Coalition says each member group serves 'atheist, agnostic, humanist, freethinking, and other nontheistic Americans'. Pew's 2024 report gives 63% of nones as 'nothing in particular', who are the majority, and most nones believe in God or a higher power. 'No survey found' is a statement about the researcher's search, not something a source can confirm."
+    },
+    {
+     "id": "n9.e0",
+     "verdict": "corrected",
+     "finding": "FFRF reported in 2024 that it weighed in before the Supreme Court objecting to a mifepristone ban, and in a case involving a federal rule requiring hospitals to stabilize patients, including with emergency abortions.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "FFRF weighed in objecting to the mifepristone ban before the Supreme Court, as well as a case involving a federal rule requiring hospitals to stabilize patients including providing emergency abortions.",
+     "url": "https://ffrf.org/uploads/files/FFRF-Year_in_Review-11-24-Web.pdf",
+     "note": "The quote is on page 3 of FFRF's 2024 year in review, in a list of 11 amicus briefs. The report says FFRF 'weighed in' on the hospital-stabilization case but does not say it was defending the rule, so 'defending' is removed. The other details match."
+    },
+    {
+     "id": "n9.e1",
+     "verdict": "unreachable",
+     "note": "Every way I tried to open the Pew fact sheet failed (403 on www, 503 on the alpha mirror). Pew's March 12, 2026 report PDF (https://www.pewresearch.org/wp-content/uploads/sites/20/2026/03/PP_2026.3.12_abortion_report.pdf) confirms that 60% of U.S. adults say abortion should be legal in all or most cases, in a survey of 8,512 adults conducted Jan. 20-26, 2026. That report has no breakdown by religion. A search-engine summary of the fact sheet gave 82% for religiously unaffiliated adults, but I could not read that figure myself."
+    },
+    {
+     "id": "n9.a1",
+     "verdict": "confirmed",
+     "note": "FFRF year in review p. 1: 'Average age: 66.6 (no kidding)!' and 'Fully 98 percent support legal abortion as a woman’s choice, 96 percent support same-sex marriage and civil rights for the LGBTQ community.' FFRF also says a comparison with a random sample of nones found its members 'a lot more liberal'."
+    },
+    {
+     "id": "n10.e0",
+     "verdict": "corrected",
+     "finding": "In a Pew survey conducted September 13-18, 2022, 26% of religious nones said they had felt lonely at least occasionally in the past seven days, against 17% of religiously affiliated adults.",
+     "group_reading": "26%",
+     "comparison_reading": "17%",
+     "quote": "in a September 2022 survey, religious “nones” were more likely than other U.S. adults to say they’d felt lonely in the preceding week",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/01/PR_2024.01.24_religious-nones_REPORT.pdf",
+     "note": "The quoted sentence is in chapter 3 (p. 33). However, the chart on p. 32 and the table on p. 36 of the same chapter give the figures: 'Felt lonely at least occasionally in last seven days', 26% of nones vs. 17% of religiously affiliated adults. So 'Pew’s text gives no percentages' is wrong, and the comparison group in the figures is religiously affiliated adults."
+    },
+    {
+     "id": "n10.e1",
+     "verdict": "confirmed",
+     "note": "Pew report chapter 3, p. 32: 'Overall, 17% of religious “nones” say they volunteered for an organization or association in the past year', 10 points below religiously affiliated people (27%). The survey was July 31-Aug. 6, 2023."
+    },
+    {
+     "id": "n10.e2",
+     "verdict": "confirmed",
+     "note": "FFRF year in review p. 1: 'An impressive 11,000 out of 40,000 members filled out our survey!' and 'A lonely third feel like the only nonreligious person in your area and have experienced social stigma or other prejudice as a nonbeliever.'"
+    },
+    {
+     "id": "n10.a0",
+     "verdict": "corrected",
+     "finding": "Most religious nones do not report loneliness: in Pew's September 2022 survey 26% said they had felt lonely at least occasionally in the past week, against 17% of religiously affiliated adults.",
+     "group_reading": "26%",
+     "comparison_reading": "17%",
+     "quote": "Most “nones” do not say they are lonely.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/01/PR_2024.01.24_religious-nones_REPORT.pdf",
+     "note": "The quoted sentence is on p. 33. But 'Pew gives no size for the gap' is wrong: the chapter's chart and table give 26% vs. 17%."
+    },
+    {
+     "id": "n10.a1",
+     "verdict": "corrected",
+     "finding": "Pew found that religious nones volunteer at the same rate (17%) as religiously affiliated people who do not attend services regularly, against 41% of monthly attenders, so on this measure the gap tracks attendance at services rather than religious affiliation.",
+     "group_reading": "17%",
+     "comparison_reading": "17% of religiously affiliated non-attenders; 41% of monthly attenders",
+     "quote": "religiously affiliated people who attend religious services at least once a month volunteer at much higher rates (41%) than both religiously affiliated people who don’t attend services regularly (17%)",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/01/PR_2024.01.24_religious-nones_REPORT.pdf",
+     "note": "The figures and quote are correct (overview, p. 10). Pew contrasts attendance with affiliation, not belief: 'it’s not whether a person identifies with a religion (or not) but whether they actively take part in a religious community'. Pew says this holds 'on some measures', and most nones believe in God or a higher power."
+    },
+    {
+     "id": "n10.a2",
+     "verdict": "confirmed",
+     "note": "PRRI's July 2024 spotlight: 'Nearly three in 10 atheists (27%) and agnostics (26%) report volunteering for a group or cause within the last year', against 20% of those who say nothing in particular. The page names no survey year for these figures."
+    },
+    {
+     "id": "n11.e0",
+     "verdict": "confirmed",
+     "note": "Pew report chapter 8, pp. 86-87 (July 31-Aug. 6, 2023 survey): agnostics 98%, atheists 97%, nothing in particular 83%, all nones 89%, religiously affiliated adults 65%. The quote appears word for word."
+    },
+    {
+     "id": "n11.e1",
+     "verdict": "confirmed",
+     "note": "atheists.org/about says 'American Atheists exists to fight for a simple idea: that you shouldn’t have to believe in god to be treated as a full and equal American' and 'Since 1963'."
+    },
+    {
+     "id": "n11.a0",
+     "verdict": "confirmed",
+     "note": "Pew p. 86: 'Among adults who identify with a religion, 65% say it’s possible to be moral and have good values without believing in God, while one-third say belief in God is necessary to be moral and have good values.'"
+    },
+    {
+     "id": "n11.a1",
+     "verdict": "confirmed",
+     "note": "The FFRF stigma figure comes from a survey of FFRF members (11,000 of 40,000 responding), not a sample of nones. That no other stigma figure was found is the researcher's own statement. The Pew 2024 report chapters I read give no stigma figure."
+    }
+   ],
+   "ties": [
+    {
+     "need": 6,
+     "tie": "shown",
+     "objection": "PRRI's matching 53 percent hides opposite fears: 63 percent of religiously unaffiliated Americans saw a real danger that Trump would become a dictator, while 81 percent of white evangelical Protestants rejected that idea, so the same rating may not describe a shared need.",
+     "objection_url": "https://prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/"
+    },
+    {
+     "need": 7,
+     "tie": "shown",
+     "objection": "Pew's 27 percent for religiously unaffiliated adults counts anyone who either contacted an elected official or attended a government meeting in spring 2022. PRRI found only 16 percent of the nothing-in-particular majority had contacted an official, against 27 percent of atheists, so the group average hides a split within religiously unaffiliated adults.",
+     "objection_url": "https://prri.org/spotlight/partisanship-and-political-engagement-among-religiously-unaffiliated-voters-ahead-of-the-2024-presidential-election/"
+    },
+    {
+     "need": 8,
+     "tie": "shown",
+     "objection": "Three seats out of 532 shows that religiously unaffiliated adults are underrepresented, not that religiously unaffiliated adults want representatives with a nonreligious outlook. Pew's count also rests on a questionnaire that asked members only their affiliation and left 21 members unknown.",
+     "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/12/pr_2025-01-02_faith-on-the-hill_report.pdf"
+    },
+    {
+     "need": 9,
+     "tie": "weak",
+     "objection": "No cited survey asks religiously unaffiliated adults about religious exemptions that let hospitals refuse emergency abortion care. FFRF, whose members average 66.6 years old and back legal abortion at 98 percent, speaks for an activist membership, not a sample of religiously unaffiliated adults.",
+     "objection_url": "https://ffrf.org/uploads/files/FFRF-Year_in_Review-11-24-Web.pdf"
+    },
+    {
+     "need": 10,
+     "tie": "shown",
+     "objection": "Pew's 26 percent against 17 percent comes from one week in September 2022, and most religiously unaffiliated adults do not report loneliness. Pew also finds religiously unaffiliated adults volunteer at the same 17 percent as religiously affiliated adults who seldom attend services, so the gap may follow attendance at services rather than lack of a religion.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/01/PR_2024.01.24_religious-nones_REPORT.pdf"
+    },
+    {
+     "need": 11,
+     "tie": "shown",
+     "objection": "Saying people can be moral without God is a view religiously unaffiliated adults hold, not evidence that religiously unaffiliated adults are refused acceptance. Two-thirds of religiously affiliated adults already agree with them, and the only stigma figure found comes from FFRF members, not a sample of religiously unaffiliated adults.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/01/PR_2024.01.24_religious-nones_REPORT.pdf"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "confirmed",
+     "note": "Pew's HTML page returned 403, so I read the same report's PDF on pewresearch.org (chapter 6, pp. 72-75). It says eight in ten nones agree a great deal or a fair amount that religion causes division and intolerance. The survey ran July 31 to Aug. 6, 2023. The quote appears word for word. For comparison, the same table gives 50% of religiously affiliated adults."
+    },
+    {
+     "id": "s1",
+     "verdict": "confirmed",
+     "note": "The report PDF (p. 74, and the table on p. 75) gives 69% of nones, 91% of atheists and 83% of agnostics agreeing a great deal or a fair amount that religion encourages superstition and illogical thinking. The survey is from July to August 2023. The quote matches. The religiously affiliated figure is 31%."
+    },
+    {
+     "id": "s2",
+     "verdict": "corrected",
+     "finding": "In Pew's July-August 2023 survey, 89% of religious nones said it is possible to be moral and have good values without believing in God, against 65% of religiously affiliated adults.",
+     "group_reading": "89%",
+     "comparison_reading": "65%",
+     "quote": "Among adults who identify with a religion, 65% say it’s possible to be moral and have good values without believing in God, while one-third say belief in God is necessary to be moral and have good values.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/01/PR_2024.01.24_religious-nones_REPORT.pdf",
+     "note": "Nothing in the original was wrong. The 65% for affiliated adults and the vast-majority wording both check out (report PDF p. 15 and pp. 86-87). The original left the group's own figure blank, and the source gives it as 89% (table, p. 87; atheists 97%, agnostics 98%, nothing in particular 83%). This correction only adds that figure."
+    },
+    {
+     "id": "s3",
+     "verdict": "corrected",
+     "finding": "In Pew's July-August 2023 survey, 60% of religious nones (83% of atheists) said questioning a lot of religious teachings is an extremely or very important reason they are nonreligious, and 91% of atheists cited that reason, not believing in God, or both.",
+     "group_reading": "60% (atheists 83%; atheists 91% citing either doubt about teachings or disbelief in God)",
+     "comparison_reading": "",
+     "quote": "60% say doubt about these teachings is an extremely or very important reason why they are nonreligious.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/01/PR_2024.01.24_religious-nones_REPORT.pdf",
+     "note": "The 60% is correct. The original said '60% ... including 91% of atheists', which ties the 91% to the questioning-teachings measure. In the source (p. 25) the 91% is a net: atheists who cite either questioning teachings or not believing in God. Atheists on questioning teachings alone are 83%. The quote appears on p. 24 of the PDF."
+    },
+    {
+     "id": "s4",
+     "verdict": "confirmed",
+     "note": "Gallup's page (published June 16, 2026) gives the Values and Beliefs survey as May 1-17, 2026, with 1,001 adults. It says 65% of U.S. adults call more religiousness positive and 22% negative. Nonreligious people (those without a religious preference) say 55% negative and 27% positive. The quoted sentence is on the page."
+    },
+    {
+     "id": "a0",
+     "verdict": "confirmed",
+     "note": "Report PDF, chapter 8 (p. 83, table p. 85). It says 12% of nones rely heavily on religious beliefs in deciding right from wrong, compared with 65% of U.S. adults who identify with a religion. It also says 82% of nones call logic and reason extremely or very important. The survey is from July to August 2023. The quote matches."
+    },
+    {
+     "id": "a1",
+     "verdict": "confirmed",
+     "note": "Report PDF, chapter 7 (pp. 79 and 81). It says 56% of nones say science does more good than harm, 16 points above religiously affiliated adults (40%). The figures are 79% for atheists, 69% for agnostics and 46% for the nothing-in-particular group. The quote matches."
+    },
+    {
+     "id": "a2",
+     "verdict": "confirmed",
+     "note": "The American Atheists About page describes the group as the premier organization since 1963 fighting for atheists' rights and 'the total, absolute separation of government and religion.' This is the organisation's own platform."
+    },
+    {
+     "id": "a3",
+     "verdict": "confirmed",
+     "note": "Report PDF, chapter 2 (pp. 24 and 27). It says 47% of nones call dislike of religious organizations an extremely or very important reason, and 30% cite bad experiences with religious people. The survey is from July to August 2023. The quote matches word for word."
+    },
+    {
+     "id": "c0",
+     "verdict": "confirmed",
+     "note": "pewresearch.org blocked a direct fetch, so I read the fact sheet through a text-reader service. It reports a survey of Jan. 20-26, 2026, in which 60% of U.S. adults, 82% of religiously unaffiliated Americans and 24% of White evangelical Protestants say abortion should be legal in all or most cases. The quoted 74% illegal sentence is on the page."
+    },
+    {
+     "id": "c1",
+     "verdict": "confirmed",
+     "note": "I read the Religious Landscape Study report PDF, chapter 22 (pp. 295-296). The study ran July 17, 2023 to March 4, 2024. Support for teacher-led prayer to God that names no specific religion is 28% among the religiously unaffiliated, 57% among all U.S. adults and 73% among Christians. The figures are 6% for atheists, 14% for agnostics and 38% for nothing in particular. The quote matches."
+    },
+    {
+     "id": "c2",
+     "verdict": "confirmed",
+     "note": "Pew's short-read page returned 403, both directly and through a reader service. Pew's own topline for the same survey (ATP Wave 191, April 6-12, 2026, N=3,592) gives 26% strongly favor and 24% somewhat favor classroom Ten Commandments displays, so 50% favor. The two group figures come from press reports of the same Pew data, not from Pew's own pages. Baptist News Global reports 'Only 24% of the religiously unaffiliated approved of the displays' and 83% of White evangelicals. The Dallas Morning News, carried by ADN, also reports 83% of White evangelical Protestants. I could not open the Pew chart that gives the 24%."
+    },
+    {
+     "id": "c3",
+     "verdict": "confirmed",
+     "note": "Gallup's page (May 1-17, 2026 poll) reads 'Most U.S. adults (65%) say it would be positive for society if more Americans were religious.' It gives nonreligious adults as 55% negative and 27% positive."
+    },
+    {
+     "id": "c4",
+     "verdict": "confirmed",
+     "note": "Report PDF p. 79 has the quoted sentence word for word. It gives 56% of nones and 40% of religiously affiliated adults saying science does more good than harm. The survey is from July to August 2023."
+    },
+    {
+     "id": "c5",
+     "verdict": "confirmed",
+     "note": "PRRI's page on its 2025 American Values Atlas (Feb. 28 to Dec. 8, 2025) gives same-sex marriage support of 65% overall and 82% among religiously unaffiliated Americans. The unaffiliated figure is described as up from 78%. The page also says 'white evangelical Protestants are the least likely to support same-sex marriage (37%).'"
+    },
+    {
+     "id": "c6",
+     "verdict": "confirmed",
+     "note": "PRRI's page (published Feb. 28, 2024, using 2023 American Values Atlas data) says three in ten Americans qualify as Christian nationalism Adherents (10%) or Sympathizers (20%). It gives 66% of white evangelical Protestants and 7% of the religiously unaffiliated."
+    },
+    {
+     "id": "c7",
+     "verdict": "confirmed",
+     "note": "I read the chapter page through a reader service, since pewresearch.org returned 403. It gives 57% of Americans, 70% of religious nones and 34% of evangelical Protestants calling global climate change extremely or very serious, and the quote matches. The page gives no field dates. The report PDF's 'How we did this' gives them as April 11-17, 2022, with 10,156 adults, so the April 2022 date is right."
+    },
+    {
+     "id": "r0",
+     "verdict": "confirmed",
+     "note": "The HTML page returned 403, so I read the same report's PDF (Pew, June 26, 2025, validated voters, pp. 33-34). It gives NET unaffiliated voters 65-24 in 2016, 71-26 in 2020 and 70-28 in 2024. Totals are 48-46, 51-47 and 48-50, and White evangelical Protestants gave Trump 77, 83 and 81. The quoted sentences appear word for word on p. 34."
+    },
+    {
+     "id": "r1",
+     "verdict": "confirmed",
+     "note": "The validated-voter report PDF (table, p. 33) matches every figure. Atheists voted 87-11 in 2020 and 83-15 in 2024, and agnostics 84-14 and 79-18. The nothing-in-particular group voted 61-27 in 2016, 61-36 in 2020 and 60-38 in 2024. The total for Harris was 48%. Atheist and agnostic rows for 2016 show N/A."
+    },
+    {
+     "id": "r2",
+     "verdict": "confirmed",
+     "note": "Report PDF p. 32 says religious nones are 12 points less likely than religiously affiliated citizens to have voted in the 2022 midterms (39% vs. 51%). Turnout was checked against official state records, from a survey of Nov. 16-27, 2022. The table on p. 38 backs the record line: atheists 50%, agnostics 49% and nothing in particular 32%."
+    },
+    {
+     "id": "r3",
+     "verdict": "confirmed",
+     "note": "FFRF's 2024 year-in-review PDF (p. 2) says FFRF is suing with a coalition of state/church groups in federal court against Louisiana's classroom Ten Commandments law. It names the case Roake v. Brumley and says FFRF represents nine religious and nonreligious families. The quote matches."
+    },
+    {
+     "id": "r4",
+     "verdict": "confirmed",
+     "note": "FFRF's 2024 year-in-review PDF (p. 3) has the quoted sentence word for word. It covers the billboard for Florida's Amendment 4 and the $5,000 given to each group leading abortion-rights referenda in 10 states."
+    },
+    {
+     "id": "r5",
+     "verdict": "confirmed",
+     "note": "FFRF's 2024 year-in-review PDF (pp. 1-2) says membership 'holds steady at about 40,000' and gives the average age as 66.6. It also says members are 'a lot more liberal and care a lot more about' freethought and state/church separation than nones in general. The report covers January through October 2024."
+    },
+    {
+     "id": "sp0",
+     "verdict": "confirmed",
+     "note": "Report PDF pp. 22-23 has the quote word for word. It gives Democrat or lean Democratic at 78% of atheists, 71% of agnostics and 54% of nothing in particular, and says 46% of the nothing-in-particular group call themselves moderate. The survey is from July to August 2023."
+    },
+    {
+     "id": "sp1",
+     "verdict": "confirmed",
+     "note": "The Cooperative Election Study post by Brian Schaffner with Caroline Soler (Aug. 19, 2025) says the nothing-in-particular group made up 18% of the 2024 electorate and shifted 3 points right since 2020. It also says 'Only atheists and agnostics remained consistently Democratic.'"
+    },
+    {
+     "id": "sp2",
+     "verdict": "corrected",
+     "finding": "Pew's January 2024 report on religious nones, using 2022 turnout checked against state voting records, found atheists (50%) and agnostics (49%) voted in the 2022 midterms at about the rate of religiously affiliated citizens (51%), while the nothing-in-particular group voted less (32%), including 40% of its men and 27% of its women.",
+     "group_reading": "Atheists 50%, agnostics 49%, nothing in particular 32% (men 40%, women 27%)",
+     "comparison_reading": "51% of religiously affiliated citizens",
+     "quote": "among those whose religion is “nothing in particular,” men turned out to vote at a higher clip than women (40% vs. 27%)",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/01/PR_2024.01.24_religious-nones_REPORT.pdf",
+     "note": "The figures are right (report PDF pp. 10, 34 and 38), and the original quote is on p. 10. The original called this 'Pew's 2023 analysis', but the report was published January 24, 2024 and the turnout data come from a November 2022 survey. The correction fixes the date and adds the turnout rates the source gives for each part."
+    },
+    {
+     "id": "sp3",
+     "verdict": "confirmed",
+     "note": "Report PDF p. 80 reads 'Roughly eight-in-ten atheists say there is a scientific explanation for everything, compared with 54% of agnostics and 31% of those who describe their religion as nothing in particular.' The table gives atheists 78%. The survey is from July to August 2023."
+    },
+    {
+     "id": "sp4",
+     "verdict": "confirmed",
+     "note": "PRRI's 2025 Census of American Religion page (random sample of 40,000 adults) gives 28% of Americans as unaffiliated, similar to the year before. Young women ages 18-29 rose from 29% in 2013 to 40% in 2024 and 43% in 2025. Young men were at 35% in both 2013 and 2025. The quote matches."
+    }
+   ],
+   "ties": []
+  }
+ }
+}

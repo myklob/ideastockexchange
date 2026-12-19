@@ -75,8 +75,17 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
    agents, so run one wave per turn.
    Filed (2026-12-19, `groups/apply.py`): billionaires, technology founders and investors, Forward Party members
    (merged in the first pull request), then MAGA Republicans, Latter-day Saints, Catholics and abortion-rights
-   activists. Run `wf_1d3da436-f5a` (12:18 UTC) is researching Reform Jews, Muslim Americans, Denver residents without
-   cars, adults under 30 and women without children. Wave B is not started. A group already in `groups.csv` is skipped
+   activists. Run `wf_1d3da436-f5a` (12:18 UTC) researched Reform Jews, Muslim Americans, Denver residents without
+   cars, adults under 30 and women without children (all five in `found/`, second reader done); run `wf_a9318639-4e4`
+   (13:35 UTC) is their tie audit. Run `wf_f72a60b4-7f4` (13:36 UTC, resumed 15:43 after a usage limit) is researching
+   the first half of wave B (anti-abortion activists, white evangelical Protestants, religiously unaffiliated adults,
+   progressive activists, adults 65 and older); run `wf_592ae61e-637` (15:50 UTC, with `"style": 2`, the researcher
+   rules readers asked for) the second half (parents, independents, rural residents, Democrats, Republicans). The first
+   half finished at 16:20 UTC (its five `found/` files are committed) and run `wf_ec80974d-1f6` is its tie audit (7 of 64
+   ties unfit, in `audit.json`). The second half finished at 19:30 UTC (committed) and run `wf_27a761c3-135` is its tie
+   audit (cut off by a usage limit at 19:31, resumed 20:41). Filed after three rounds of page review and edits:
+   Reform Jews, Muslim Americans, Denver residents without cars, adults under 30 and women without children. A group
+   already in `groups.csv` is skipped
    by `apply.py` (only its tie marks, below, are added), so refiling everything is safe.
 2b. [x] Tie audit. Three readers judge whether each need's tie shows the need moves this group more than its
    comparison group (`groups/audit.js`, run with the arguments `python3 groups/collect.py --audit-inputs key,key` prints
@@ -86,6 +95,27 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
    filed with `unfit` and `unfit_why` on its row, and the page shows its Drives and Interest score as "not shown" and
    lists it last with the reason. Nothing is deleted. Run `wf_db05ee61-2fc` judged the seven filed groups: 15 of 86 ties
    unfit, 5 of them on the three groups already published. Each new group gets the same audit before it is filed.
+2c. [ ] Page review and wording edits, before a group is filed. File it into a scratch copy of the content, build
+   that, and `python3 groups/collect.py --page-text <site> key,key` writes each page's text to `checks/page/` and prints
+   the arguments for `groups/review.js` (a reader lists faults on each page; a second reader keeps the real ones).
+   `collect.py --review <run dir>` writes `checks/faults/<key>.json` and prints the arguments for `groups/edit.js` (an
+   editor rewrites the research's words for each fault; a third reader tries to break each rewrite). `collect.py
+   --edits <run dir>` writes `groups/edits/<key>.json`, which `apply.py` applies to a copy of the research when it
+   files the group (an edit whose words are no longer there is refused; a drop marks and never removes; a whole need is
+   never dropped). Faults in the layout are fixed in `render_site.py` instead. Run `wf_75d2dd27-cf8` reviewed the five
+   groups researched in `wf_1d3da436-f5a` (95 real faults: 87 wording, 8 layout, all 8 layout faults fixed); run
+   `wf_0b15b339-7f5` wrote their edits (161 of 162 kept, in `groups/edits/`), and run `wf_eebe4b76-763` reviewed the
+   pages as filed with them (76 real faults: 69 wording, 7 layout; the layout ones that were layout are fixed). Run
+   `wf_1e4507e8-085` is the second round of edits, written against the research with the first round applied
+   (`apply.apply_edits` into a scratch folder, passed to `edit.js` as `found`); collect it with `collect.py --edits
+   --round 2 <run dir>`, which keeps it after the first round in the same file. The first half of wave B was reviewed in
+   run `wf_7acb2da6-a43` (95 real faults: 89 wording, 6 layout) and run `wf_3ce13ada-458` wrote its edits (213 kept,
+   1 turned down); run `wf_a92b2355-df1` reviews those pages as edited (the second round). The second half of wave B was
+   reviewed in run `wf_f9afd65d-762` (114 real faults) and run `wf_6cbdda5b-687` writes its edits. A third round goes
+   to the sentences a filing held back: `collect.py --held <apply report> <faults dir>` adds each as a fault. Revert the
+   scratch filing before the real one. A group already filed takes no edits to its rows, but `apply.py` reads its
+   research as edited, so a question an editor dropped is never put back on it, and it restates a filed group's record
+   note only where the note is word for word what the old filing wrote.
 3. [x] Tables: `GROUP_SECTIONS`, `GROUP_COLS`, `group_rows()`, `read_groups()`, the skip in `tables_to_specs`, the
    workbook sheet (`write_entry`, including `wb._sheets`), `write_csv`, `sync_content.py` in all three modes,
    `intake.Tables.keys`, `publish.py` (needed nothing: the gated build stages no `groups.csv`, so its site has no

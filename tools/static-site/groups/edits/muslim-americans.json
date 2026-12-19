@@ -1,0 +1,775 @@
+{
+ "key": "muslim-americans",
+ "edits": [
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[0].tie_claim",
+   "action": "reword",
+   "from": "A larger share of Muslim Americans than of U.S. adults report experiencing religious discrimination in the past year.",
+   "to": "A larger share of Muslim Americans than of any other U.S. religious group ISPU studied report experiencing religious discrimination in the past year.",
+   "why": "The tie compared Muslims with U.S. adults, but no general-public figure supports that: the second reader found that ISPU's 22% belongs to the non-affiliated. The tie now names the comparison the corrected finding shows, which is Muslims above every other group ISPU studied.",
+   "check": "The from text matches. The second reader's corrected finding shows 63% against every other group ISPU studied (Jews 50%, Catholics 25%, Protestants 27%, white evangelicals 26%, non-affiliated 22%), so the new comparison is true and narrower than 'U.S. adults'. It matches the Measured line that edits 1 and 2 set."
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[0].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "general public in ISPU's sample",
+   "to": "U.S. Catholics and every other religious group ISPU studied",
+   "why": "The label said the general public, but the figure is for Catholics and the range is for the other groups. The label now names the same people as the reading and the tie.",
+   "check": "The from text matches. With edit 2, read_as finds both parts of the label inside the reading, so the line becomes '63% against 25% of U.S. Catholics; 22% to 50% of every other religious group ISPU studied' with no second bracket. The label now names the same people as the tie."
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "verdicts.items[1].comparison_reading",
+   "action": "reword",
+   "from": "25% of Catholics (22% to 50% across every other group in the report text)",
+   "to": "25% of U.S. Catholics; 22% to 50% of every other religious group ISPU studied",
+   "why": "These are the second reader's corrected figures (25% of Catholics, 22% to 50% across the other groups), laid out so the Measured line names one comparison and has no brackets inside brackets.",
+   "check": "items[1] is n0.e0, a corrected item. Its figures and groups are unchanged; only 'U.S.' is added and the nested bracket goes. The range 22% to 50% covers the groups other than Catholics."
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.not_found[10]",
+   "action": "reword",
+   "from": "ISPU's 2025 data tables report religious groups only. General-public figures for Gaza priority, discrimination and the economy come from chart labels and report text, and the 22% general-public discrimination figure may conflict with a text sentence.",
+   "to": "ISPU's 2025 data tables report religious groups only. General-public figures for Gaza priority and the economy come from ISPU's report text. ISPU's chart labels 22% as the general public's rate of religious discrimination, but its report text gives 22% to the non-affiliated, so the 22% is not used as a general-public figure.",
+   "why": "The note still said the 22% general-public figure may conflict with the text. The second reader found that the report text gives 22% to the non-affiliated, so no general-public figure for discrimination is used. The general-public figures for Gaza and the economy now come from the report text (corrected items n4.e0 and n7.e0).",
+   "check": "Right in aim. The Gaza and economy general-public figures now come from report text (corrected n4.e0 and n7.e0), and the n0.e0 note supports the chart-versus-text point. But 'no general-public figure for discrimination is used' is too broad. The page still shows a general-public figure for children bullied for religion (23%) and names the general public in the airport comparison. The narrower wording says only that the 22% is not used."
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[9].need",
+   "action": "reword",
+   "from": "Muslim Americans need public schools that respect belief in God without leading children in the prayers of another faith.",
+   "to": "Muslim Americans need public schools that respect belief in God by allowing teacher-led prayers that refer to God but to no specific religion.",
+   "why": "Only the half about nonsectarian prayer is shared (55% against 57%). The half about not leading children in another faith's prayers is where the group differs most (74% against 46%), and it already sits in Conclusions. The need is narrowed to the shared half, which matches its tie.",
+   "check": "The from text matches. The need is narrowed to the shared half (55% against 57% favoring nonsectarian prayer), which is what its 'about the same' tie states. The prayer-to-Jesus half is kept under Conclusions (c3), so nothing is lost."
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[9].evidence[0].group_reading",
+   "action": "reword",
+   "from": "55% favor nonsectarian prayer; 74% oppose prayer to Jesus",
+   "to": "55% favor nonsectarian prayer",
+   "why": "Removes the prayer-to-Jesus figure from the Common Ground row, which now covers only nonsectarian prayer.",
+   "check": "The from text matches. Removing the prayer-to-Jesus figure makes the Measured line cover only the shared half. The 55% is the second reader's confirmed figure."
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[9].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "57% favor nonsectarian prayer; 46% oppose prayer to Jesus",
+   "to": "57% favor nonsectarian prayer",
+   "why": "Removes the prayer-to-Jesus figure from the comparison, so the Measured line matches the narrowed need and its tie.",
+   "check": "The from text matches. The 57% is confirmed (n9.e0 note), and the line now reads '55% favor nonsectarian prayer against 57% favor nonsectarian prayer (U.S. adults)'."
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.conclusions[5]",
+   "action": "drop",
+   "from": "The United States should ban visas for Muslims who want to enter the country.",
+   "to": "",
+   "why": "Only 20% of Catholics support a visa ban on Muslims (37% oppose and 42% neither), so most of the comparison group does not take the opposite view. No narrower wording fits the section, and the gap already appears on the visa need.",
+   "check": "The drop matches the conclusion's main sentence. Under c5, only 20% of Catholics support the ban (37% oppose, 42% neither), and no group in the research backs it by a majority, so no narrower wording fits the section. The gap stays on the visa need."
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.conclusions[0]",
+   "action": "drop",
+   "from": "The federal government should not declare the United States a Christian nation.",
+   "to": "",
+   "why": "50% of U.S. adults also oppose declaring a Christian nation and only 47% favor it, so most of the comparison group does not take the opposite view. The research names no population that favors it by a majority.",
+   "check": "The drop matches. Under c0, 50% of U.S. adults oppose and 47% favor, so most of the comparison group does not do the opposite. The research gives no population that favors the declaration by a majority."
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.conclusions[6]",
+   "action": "drop",
+   "from": "The United States should not back the forced displacement of Palestinians from Gaza.",
+   "to": "",
+   "why": "39% of Catholics oppose forced displacement and 45% chose neither (second reader, Table A12c), so most Catholics do not support it. The research names no group that supports it by a majority.",
+   "check": "The drop matches. The c6 note gives 39% of Catholics opposed and 45% neither, so most Catholics do not back displacement. The research gives only oppose shares, so it shows no group backing it by a majority. The figure stays as a finding under the Gaza need."
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.conclusions[1]",
+   "action": "drop",
+   "from": "A growing population of immigrants has been a change for the better for the United States.",
+   "to": "",
+   "why": "The same claim, with the same 57% against 35% figures, also appears under Stories. In Conclusions only 38% of U.S. adults say the change was for the worse, which is not most of them. The 55% evangelical figure is not in any confirmed finding, quote or note, so it cannot serve as the comparison. The claim is kept once, under Stories.",
+   "check": "The drop matches. In Conclusions the row breaks the section's rule (38% of U.S. adults say worse), and the 55% evangelical figure the fault proposed is in no confirmed finding, quote or note (s3 and c1 give only Muslims and all adults). So the row cannot move to an evangelical comparison, and the claim stays once under Stories."
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.stories[3].story",
+   "action": "reword",
+   "from": "Many Muslim Americans hold that a growing population of immigrants has been good for the United States.",
+   "to": "Many Muslim Americans hold that a growing population of immigrants has been a change for the better for the United States.",
+   "why": "Keeps the claim once, worded as an account of how the country has changed, in the source's own terms (a growing immigrant population as a change for the better).",
+   "check": "Right in aim, wrong in words. 'The United States has changed for the better as its immigrant population has grown' can be read as a claim that the country as a whole improved, and it is not the source's terms. Pew asked whether a growing population of immigrants is a change for the better, and c1 confirmed that wording. The correction uses it."
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.needs[7].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "general public in ISPU's sample",
+   "to": "voters in ISPU's general-public sample",
+   "why": "The Measured line named the general public and the tie named all U.S. voters. The priorities question was asked of voters, so both lines now name voters in ISPU's general-public sample.",
+   "check": "The from text matches. The priorities question was asked of 2024 voters (Table A6b base), and the label now matches the tie in edit 13. read_as renders '41% against 50% (voters in ISPU's general-public sample)'."
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.needs[7].tie_claim",
+   "action": "reword",
+   "from": "About the same share of Muslim voters as of all U.S. voters ranked the economy and jobs a top issue in the 2024 presidential election.",
+   "to": "About the same share of Muslim voters as of voters in ISPU's general-public sample ranked the economy and jobs a top issue in the 2024 presidential election.",
+   "why": "Names the same population as the Measured line. The tie's 'about the same' claim is still false on its own figures (41% against 50%), and the second reader already judged it not shown. See unfixed.",
+   "check": "The from text matches, and the tie now names the same population as the Measured line, which the fault asks for if the row stays. The 'about the same' claim is still contradicted by the corrected 41% against 50%. The edit carries that over rather than adding it, and the tie verdict is already not_shown. No true wording fits the tie forms the rules allow, so that half stays unfixed, as the editor says."
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "research.stories[4].rejected_by",
+   "action": "reword",
+   "from": "The 43% of U.S. adults who told Pew in 2017 that they personally see Islam as part of mainstream American society.",
+   "to": "Not asked of U.S. adults in this source. Pew asked U.S. adults only whether they personally see Islam as part of mainstream American society: 43% said yes and 50% said no.",
+   "why": "People who personally see Islam as mainstream are not shown to reject the story that the public at large does not. Pew asked the public a different question, and the line now says so, with the 43% and 50% given by the comparison reading and the second reader's note.",
+   "check": "The from text matches. The s4 note confirms that the public was asked only whether they personally see Islam as mainstream (43% yes, 50% no). The line no longer names people who are not shown to reject the story, and it follows the form of the s0 'Not asked' line."
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.record[0].did",
+   "action": "reword",
+   "from": "In the 2024 presidential election, 31% of Muslim voters chose Donald Trump, against 45% of the general public, and 50% chose Kamala Harris, the same share as the general public.",
+   "to": "In ISPU's 2025 poll, 31% of Muslim voters chose Donald Trump in the 2024 presidential election, against 45% of the general public, and 50% chose Kamala Harris, a share similar to the general public's.",
+   "why": "Names ISPU's poll, so the row is not read as settled fact next to CAIR's conflicting figures. The second reader found that the source calls Harris's 50% similar to the general public's, not the same share.",
+   "check": "The from text matches. The r0 note confirms 31% against 45% for Trump, and that ISPU calls Harris's 50% 'similar to' the general public's, not the same share. Naming ISPU's poll fixes the fault's first point."
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.record[2].did",
+   "action": "reword",
+   "from": "In CAIR's Election Day text-message poll of 1,575 registered Muslim voters, a majority (53.2%) reported voting for Green Party candidate Jill Stein.",
+   "to": "In CAIR's text-message exit poll of 1,575 Muslim voters on Nov. 5-6, 2024, 53.2% reported voting for Green Party candidate Jill Stein, 21.4% for Donald Trump and 20.3% for Kamala Harris, far from the 12%, 31% and 50% that ISPU's 2025 poll found.",
+   "why": "Gives the dates in its evidence (Nov. 5-6, 2024) instead of Election Day. Removes 'registered', since the source says 'verified' voters. Gives all three CAIR figures and sets them beside ISPU's confirmed 12%, 31% and 50%, so the disagreement between the two polls is on the row.",
+   "check": "The from text matches. Nov. 5-6, 2024, 1,575 voters, and 53.2%, 21.4% and 20.3% are from the finding and the r2 note. 'Registered' is removed, since the source says verified. ISPU's 12%, 31% and 50% are confirmed (n12.e0, r0, n12.a0). The two polls' disagreement is now on the row, as the fault asks."
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.needs[1].need",
+   "action": "reword",
+   "from": "Muslim Americans need airport screening, policing and government monitoring that do not single them out because of their faith.",
+   "to": "Muslim Americans need to pass through airports without being singled out because of their faith.",
+   "why": "The Measured line and the tie cover airports only, and no recent comparison on policing or monitoring was found. The need is narrowed to airports, the part its figures measure.",
+   "check": "The from text matches. The tie and the Measured line cover airports only (37% against 6% or less), so narrowing the need to airports is true and narrower. The policing and monitoring findings stay as findings and are not claimed as measured."
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.splits[3].split",
+   "action": "reword",
+   "from": "Party: surveys disagree on how Democratic the group is. Pew's 2023-24 study finds a 53% to 42% Democratic lean, ISPU's 2025 poll finds 58% aligned with Democrats, and Pew's 2017 survey found 66% to 13%. Many Muslims call themselves moderate.",
+   "to": "Party: in Pew's 2023-24 study, 53% of Muslims identified with or leaned toward the Democratic Party and 42% toward the Republican Party; in Pew's 2017 survey, 66% identified with or leaned toward the Democratic Party and 13% toward the Republican Party.",
+   "why": "Changes a disagreement between pollsters into the party division within the group, using Pew's 2023-24 study, with Pew's 2017 figures given as an earlier reading (66% and 13%, confirmed in the second reader's note). Removes ISPU's 58%, which the second reader did not find on ISPU's page, and the unsourced sentence about moderates.",
+   "check": "Right in aim. The row now gives a division inside the group and drops ISPU's unconfirmed 58% and the unsourced 'moderate' sentence. But '66% leaned Democratic and 13% Republican' misstates the sp3 note, which gives 66% Democratic/lean and 13% Republican/lean, that is, those who identify with a party or lean toward it, not leaners only."
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.arguments[3].weighed_less_by",
+   "action": "reword",
+   "from": "Most U.S. adults (67%) say homosexuality should be accepted by society, and three justices dissented in the case.",
+   "to": "The three justices who dissented when the Supreme Court ruled 6-3 for the parents in Mahmoud v. Taylor (2025).",
+   "why": "Accepting homosexuality does not show that someone gives a free-exercise argument less weight. The three dissenting justices did reject the parents' claim (6-3, per the record row and the second reader's note).",
+   "check": "The from text matches. The 67% homosexuality figure, which does not follow, is removed. The 6-3 ruling and the three dissenters are confirmed in the r3 note (Sotomayor, Kagan, Jackson). The sentence names the case, so it stands on its own."
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.splits[1].split",
+   "action": "reword",
+   "from": "Gender: Muslim men were far more likely than Muslim women to vote for Trump, and in 2017 Muslim women voiced more concern than men about their place in U.S. society.",
+   "to": "Gender: Muslim men were far more likely than Muslim women to vote for Donald Trump in 2024.",
+   "why": "The row's finding and source (ISPU 2025) cover only the vote, and the 2017 claim about women's concern has no figure. Only the voting split is kept.",
+   "check": "The from text matches. The row's finding and source cover only the 2024 vote (42% against 17%). The 2017 half has no figure in the research and the editing tool cannot add a row, and the fault allows dropping that half."
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.splits[4].split",
+   "action": "reword",
+   "from": "Religious tradition: Sunni, Shia and nondenominational Muslims share no hierarchy, and the group divides on whether traditional understandings of Islam need reinterpretation.",
+   "to": "Religious interpretation: U.S. Muslims are split on whether traditional understandings of Islam need to be reinterpreted.",
+   "why": "The row's real division is over reinterpretation, which the second reader found on p. 24 of the same Pew 2017 report (52% against 38%). Removes the tradition breakdown and the hierarchy clause, which Who They Are already gives, and the name 'nondenominational'.",
+   "check": "The from text matches. The sp4 note confirms the split on reinterpretation (52% against 38%). The tradition breakdown and the no-hierarchy point already given twice in Who They Are are removed, and so is the inconsistent name 'nondenominational'."
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.splits[4].evidence.finding",
+   "action": "reword",
+   "from": "In Pew's 2017 survey, 55% of U.S. Muslims were Sunni, 16% Shia and 14% called themselves just Muslim.",
+   "to": "In Pew's 2017 survey, 52% of U.S. Muslims said traditional understandings of Islam need to be reinterpreted, against 38% who said they do not.",
+   "why": "Makes 'What shows it' give the reinterpretation figures (52% against 38%) that the second reader confirmed in the same Pew 2017 report, instead of repeating the tradition breakdown.",
+   "check": "The from text matches. The second reader's sp4 note gives these exact figures from the same Pew 2017 report (p. 24), so 'What shows it' now supports the split in edit 21."
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "verdicts.items[19].comparison_reading",
+   "action": "reword",
+   "from": "3% to 4% (general public)",
+   "to": "3% to 4%",
+   "why": "The comparison was named twice in a row, so the reading now gives only the figure.",
+   "check": "items[19] is n4.e0, a corrected item. The figure is unchanged, and the population is named once, by the label in edit 24."
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[4].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "general public in ISPU's sample",
+   "to": "voters in ISPU's general-public sample",
+   "why": "The priorities question was asked of voters. This gives the population one name on the Measured line and in the tie.",
+   "check": "The from text matches. The priorities question was asked of 2024 voters (Table A6b base), and the label now matches the tie in edit 25. The line renders '35% against 3% to 4% (voters in ISPU's general-public sample)'."
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[4].tie_claim",
+   "action": "reword",
+   "from": "A larger share of Muslim voters than of all U.S. voters ranked the war in Gaza a top issue in the 2024 presidential election.",
+   "to": "A larger share of Muslim voters than of voters in ISPU's general-public sample ranked the war in Gaza a top issue in the 2024 presidential election.",
+   "why": "The tie named all U.S. voters and the Measured line named ISPU's general-public sample. Both now name voters in ISPU's general-public sample.",
+   "check": "The from text matches. 35% against 3% to 4% supports 'a larger share', and the tie now names the same population as the Measured line. That population is narrower than 'all U.S. voters'."
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[12].tie_claim",
+   "action": "reword",
+   "from": "A larger share of Muslim voters than of all U.S. voters chose a third-party candidate for president in 2024.",
+   "to": "A larger share of Muslim voters than of voters in other religious groups or the general public in ISPU's sample chose Jill Stein for president in 2024.",
+   "why": "The measured 12% against 1% or less is the vote for Jill Stein, not for any third-party candidate. The tie now also names the same comparison as the Measured line.",
+   "check": "The from text matches. The measured 12% against 1% or less is the vote for Jill Stein (n12.e0 quote), so the tie now states what was measured, which is narrower than any third-party vote. The comparison matches the label in edit 27."
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[12].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "other religious groups and the general public in ISPU's sample",
+   "to": "voters in other religious groups and the general public in ISPU's sample",
+   "why": "Names the comparison as voters, to match the tie, with the same groups the research gives.",
+   "check": "The from text matches. It names the same groups as the research, as voters, to match the tie. It renders '12% against 1% or less (voters in other religious groups and the general public in ISPU's sample)'."
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.arguments[2].evidence.finding",
+   "action": "reword",
+   "from": "In 2017, 69% of U.S. Muslims said working for justice and equality is essential to being Muslim, and 62% said the same of protecting the environment, against 22% of Christians on a similar question about their faith.",
+   "to": "In Pew's 2017 survey, 69% of U.S. Muslims said working for justice and equality in society is an essential part of their Muslim identity.",
+   "why": "The 22% Christian figure is about protecting the environment, which has no bearing on an appeal to justice and equality. Keeps the 69% justice figure in the quote's own words.",
+   "check": "The from text matches. The 22% Christian figure (environment, per the a2 note) and the 62% environment figure do not bear on an appeal to justice and equality. The 69% is kept in the quote's own words ('working for justice and equality in society' as 'an essential part of their Muslim identity')."
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.record[5].evidence.finding",
+   "action": "reword",
+   "from": "In ISPU's 2025 poll, 23% of Muslims said they had attended a town hall meeting in the past 12 months, against 10% of Catholics and 7% of Protestants, and 15% had volunteered for a political campaign.",
+   "to": "In ISPU's 2025 poll, 23% of Muslims said they had attended a town hall meeting in the past 12 months, against 10% of Catholics and 7% of Protestants, and 15% had volunteered for a political campaign, against 8% of Catholics and 6% of Protestants.",
+   "why": "Adds the comparison for campaign volunteering that the second reader found in the same ISPU table (8% of Catholics, 6% of Protestants), so both halves of the claim are shown.",
+   "check": "The from text matches. The r5 note gives the campaign-volunteering comparison from Table A14b (Catholics 8%, Protestants 6%), so both halves of the row's claim are now shown."
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.conclusions[4].evidence.group_reading",
+   "action": "reword",
+   "from": "60%",
+   "to": "60% more; 14% less",
+   "why": "The Measured line repeated the finding. It now gives the group's split (60% more, 14% less), both figures from the quoted row.",
+   "check": "The from text matches. The c4 note gives Muslims 60 more and 14 less, so the Measured line now carries the split, not a repeat. With edit 31 the row also shows that only 27% of U.S. adults say less. That fails the section's rule, but the fault list does not raise it for this row."
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.conclusions[4].evidence.comparison_reading",
+   "action": "reword",
+   "from": "46%",
+   "to": "46% more; 27% less",
+   "why": "Adds the comparison group's opposing share (27% less, from the second reader's note on the same Pew table), which a reader needs to check the section's rule.",
+   "check": "The from text matches. The c4 note gives U.S. adults 46 more and 27 less, so the line reads '60% more; 14% less against 46% more; 27% less (U.S. adults)'."
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[0]",
+   "action": "reword",
+   "from": "Pew's 2024 reports on Muslim and Jewish Americans' views of the Israel-Hamas war and on discrimination: pewresearch.org web pages refused the fetch (HTTP 403). The only file that opened was the war survey's topline, which gives general-public figures only, so no Pew 2024 Muslim figures are used.",
+   "to": "Pew's 2024 reports on Muslim and Jewish Americans' views of the Israel-Hamas war and on discrimination could not be opened. The one file from the war survey that did open gives figures for the general public only, so no Pew 2024 figures for Muslims are used.",
+   "why": "Uses plain words instead of 'refused the fetch (HTTP 403)' and 'topline'.",
+   "check": "The from text matches. 'Refused the fetch (HTTP 403)' and 'topline' become plain words, and the content and scope are unchanged."
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[1]",
+   "action": "reword",
+   "from": "Pew's online Religious Landscape Study profile of Muslims refused the fetch (403). The 2023-24 figures come from the study's full report PDF instead.",
+   "to": "Pew's online Religious Landscape Study profile of Muslims could not be opened. The 2023-24 figures come from the study's full report instead.",
+   "why": "Uses plain words instead of 'refused the fetch (403)' and 'PDF'.",
+   "check": "The from text matches. The research-tool words are replaced and nothing else changes."
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[2]",
+   "action": "reword",
+   "from": "CAIR's national site (cair.com) refused the fetch (403). The 2024 exit poll is cited through TRT World's report of it, and the civil rights complaint counts through CAIR's California and Pennsylvania chapter pages.",
+   "to": "CAIR's national site (cair.com) could not be opened. The 2024 exit poll is cited through TRT World's report of it, and the civil rights complaint counts through CAIR's California and Pennsylvania chapter pages.",
+   "why": "Uses plain words instead of 'refused the fetch (403)'.",
+   "check": "The from text matches. The research-tool words are replaced, and the citations through TRT World and the chapter pages are kept."
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[3]",
+   "action": "reword",
+   "from": "The page on ISPU's ceasefire survey gives 75% Muslim support for a Gaza ceasefire but no general-public figure, so it is not used as a tie.",
+   "to": "ISPU's ceasefire survey gives 75% Muslim support for a Gaza ceasefire, but no general-public figure to compare it with was found.",
+   "why": "States what was looked for and not found (a general-public figure on support for a ceasefire), instead of describing a source that was found but not used.",
+   "check": "The from text matches. The 75% is kept as given, and the entry now says what was looked for and not found (a general-public figure to compare). It no longer describes a source that was found but not used."
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[7]",
+   "action": "reword",
+   "from": "Emgage's 2024 endorsement decision and any Gaza position are not on its About page, and no other Emgage page was read.",
+   "to": "Emgage's About page, the only Emgage page read, does not give its 2024 endorsement decision or any position on Gaza.",
+   "why": "States what was looked for on the one Emgage page that was read, instead of noting that other pages were never tried.",
+   "check": "The from text matches. It says what was looked for on the one Emgage page that was read and keeps that limit, which the fault's fix allows. The content is unchanged."
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[8]",
+   "action": "drop",
+   "from": "Official vote returns from Muslim-majority places such as Dearborn or Hamtramck, Michigan, were not fetched.",
+   "to": "",
+   "why": "Nobody tried to get the vote returns, so they were not looked for and not found.",
+   "check": "The drop matches. Nobody tried to get the vote returns, so the entry is not something looked for and not found. The fault asks for entries like this to be dropped, and no figure on the page rests on them."
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.stories[4].evidence.finding",
+   "action": "reword",
+   "from": "In 2017, 62% of U.S. Muslims said the American people do not see Islam as part of mainstream society, and 60% called media coverage of Muslims unfair.",
+   "to": "In Pew's 2017 survey, 62% of U.S. Muslims said the American people do not see Islam as part of mainstream society, and 60% called media coverage of Muslims unfair. In the same Pew report, 50% of U.S. adults said they personally do not see Islam as part of mainstream American society and 43% said they do.",
+   "why": "The 50% of U.S. adults who personally do not see Islam as mainstream supports the story, so the figure moves from the rejected-by line into the finding. It is worded as the second reader confirmed it: U.S. adults were asked about their own view, not the public's.",
+   "check": "The from text matches. The added U.S.-adult figures (50% personally do not see Islam as mainstream, 43% do) are in the second reader's confirmed note on s4 (the table footnote in the 2017 Pew report), and the wording keeps the 'personally' difference. Stories show only the finding, so the figure that supports the story now appears where a reader sees it, which fixes fault 1.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.stories[4].rejected_by",
+   "action": "reword",
+   "from": "Not asked of U.S. adults in this source. Pew asked U.S. adults only whether they personally see Islam as part of mainstream American society: 43% said yes and 50% said no.",
+   "to": "No group was found that rejects the view that the American public does not see Islam as part of mainstream society; Pew asked U.S. adults only whether they personally see Islam as mainstream.",
+   "why": "The line sat under Mostly rejected by, but it named no one who rejects the story and its figure supported the story. It now says plainly that no rejecting group is on record, and why.",
+   "check": "The from text matches. The line no longer sits under Mostly rejected by while carrying figures that support the story, and it says plainly that no rejecting group is on record and why. Nothing is lost, because edit 0 moves the 43%/50% figures into the finding. The 43% who personally see Islam as mainstream do not reject the story, which is about how the public sees Islam, so no narrower naming fits.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.needs[1].evidence[0].question",
+   "action": "reword",
+   "from": "Settings where religious discrimination was experienced, among those who reported it",
+   "to": "Named airports as a setting of religious discrimination, among those who reported any such discrimination",
+   "why": "The question label never said that the 37% is the share naming airports. It now names the answer the figure belongs to.",
+   "check": "The from text matches. The n1.e0 note confirms that the base is respondents who experienced discrimination and that 37% named airports. The label now names the answer the figure belongs to.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.needs[1].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "every other religious group and the general public in ISPU's sample",
+   "to": "members of every other religious group ISPU studied",
+   "why": "The confirmed figures (Table A19c and ISPU's text) cover only the other religious groups studied, and no general-public airport figure is confirmed. The label drops the general public and now names the same people as the tie.",
+   "check": "The from text matches. Table A19c and ISPU's text ('no more than 6% of all other groups studied') cover Jews, Catholics, Protestants, white evangelicals and the non-affiliated, with no confirmed general-public airport figure. Dropping the general public is narrower and true, and the label matches the tie, as ISPU studied is the file's own phrasing for these groups (need 0).",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.needs[1].tie_claim",
+   "action": "reword",
+   "from": "Muslim Americans who faced religious discrimination report it at airports far more often than members of other U.S. religious groups do.",
+   "to": "Among people who faced religious discrimination, a larger share of Muslim Americans than of members of every other religious group ISPU studied name airports as a place where the discrimination happened.",
+   "why": "The tie compared Muslims who faced discrimination with all members of other groups. It now limits both sides to people who faced discrimination, states a share rather than 'far more often', and names the same comparison group as the Measured line.",
+   "check": "The from text matches. Both sides are now limited to people who faced religious discrimination, 'far more often' becomes a supported 'larger share', and the comparison group has the same name as the Measured line. It keeps the 'A larger share of X than of Y' form, and the confirmed figures (37% against at most 6%) support it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.needs[11].tie_claim",
+   "action": "reword",
+   "from": "A larger share of Muslim Americans than of U.S. Catholics say they fear artificial intelligence will take away their job.",
+   "to": "A larger share of Muslim Americans than of U.S. Catholics reported fear of artificial intelligence taking away their job as a result of the 2024 election outcome.",
+   "why": "ISPU asked about fear felt as a result of the 2024 election outcome. The tie now keeps that condition instead of claiming a general fear of AI.",
+   "check": "The from text matches. The n11.e0 note confirms that the item measured fear linked to the 2024 election outcome, and the tie now keeps that condition without widening it. It fixes fault 4.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.needs[11].reasoning",
+   "action": "reword",
+   "from": "ISPU found that 26% of Muslim adults are 18 to 24, against 10% of the public. In the same poll, 19% of Muslims said they feared AI would take their job, about twice the share of Catholics or Protestants.",
+   "to": "ISPU found that 26% of Muslim adults are 18 to 24, against 10% of the public. In the same poll, 19% of Muslims reported fear of AI taking away their job as a result of the 2024 election outcome, about twice the share of Catholics or Protestants.",
+   "why": "The 'Why it would follow' line dropped the election condition the question carried. It is put back.",
+   "check": "The from text matches. The election condition is restored and the numbers are unchanged (19% against 10% for Catholics and 8% for Protestants, so 'about twice' stays as the research had it).",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.needs[10].tie_claim",
+   "action": "reword",
+   "from": "A larger share of Muslim Americans than of U.S. Catholics report fear tied to their own or a household member's immigration status.",
+   "to": "A larger share of Muslim Americans than of U.S. Catholics reported fear related to their own or a household member's immigration status as a result of the 2024 election outcome.",
+   "why": "The immigration-status item was asked as a result of the 2024 election outcome. The tie now keeps that condition.",
+   "check": "The from text matches. The quote ('your immigration status or that of someone in your household') and the n10.e0 note (Table A11, as a result of the 2024 election outcome) support both the household wording and the restored election condition.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.needs[4].evidence[0].question",
+   "action": "reword",
+   "from": "Three most important policy priorities in judging 2024 presidential candidates",
+   "to": "Named the war in Gaza as one of the three most important policy priorities in judging 2024 presidential candidates",
+   "why": "The question has many answers, and the Measured line never said that the 35% is the share naming Gaza. The label now names the answer.",
+   "check": "The from text matches. The corrected n4.e0 finding says 35% named the war in Gaza among their three top 2024 policy priorities, and the label now names that answer.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.needs[4].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "voters in ISPU's general-public sample",
+   "to": "voters in the general public and in every other group ISPU studied except Jews",
+   "why": "The second reader's corrected finding gives 3% to 4% for every group except Jews, with the general public among them. The label had called the range the general public's figure without saying it spans several groups.",
+   "check": "The from text matches. The corrected item gives 10% for Jewish voters and 3% to 4% for every other group, the general public included (quote: 'all other groups including the general public (3%-4%)'; Table A6b gives Catholic 4, Protestant 4, white evangelical 3 and non-affiliated 4). The label now says the range spans those groups. The tie's general-public comparison stays true as a subset.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.needs[7].evidence[0].question",
+   "action": "reword",
+   "from": "Three most important policy priorities in judging 2024 presidential candidates",
+   "to": "Named the economy and job creation as one of the three most important policy priorities in judging 2024 presidential candidates",
+   "why": "The economy row's Measured line did not say which answer the 41% and 50% belong to. The label now names it, in the source's words.",
+   "check": "The from text matches. The corrected n7.e0 finding and the n4.a1 note use 'economy and job creation', and the label now names the answer the 41% and 50% belong to.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.needs[12].evidence[0].question",
+   "action": "reword",
+   "from": "Who did you vote for in the 2024 presidential election?",
+   "to": "Voted for Jill Stein in the 2024 presidential election",
+   "why": "The Stein row's Measured line gave 12% on 'Who did you vote for' without naming the answer. The label now names it.",
+   "check": "The from text matches. Per the n12.e0 note, the 12% is the Stein share among those who voted for a presidential candidate, and the label now names the answer.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.record[0].did",
+   "action": "reword",
+   "from": "In ISPU's 2025 poll, 31% of Muslim voters chose Donald Trump in the 2024 presidential election, against 45% of the general public, and 50% chose Kamala Harris, a share similar to the general public's.",
+   "to": "In ISPU's 2025 poll, 31% of Muslim voters chose Donald Trump in the 2024 presidential election, although Trump's first-term order had blocked travel from several Muslim-majority countries; 45% of the general public chose Trump, and 50% of Muslim voters chose Kamala Harris, a share similar to the general public's.",
+   "why": "The row is filed as cutting against the visa need but never said why. It now says that the 31% backed the candidate whose first-term order blocked travel from Muslim-majority countries, as the confirmed point n6.a1 and its note (Pew 2017) state. The order's country count is left out because the note says the two versions named six and seven.",
+   "check": "The from text matches, and the aim is right: the row now says why it cuts against the visa need, from the confirmed n6.a1 point and its note (Pew 2017). The bare plural 'blocked travel from Muslim-majority countries', though, can be read as all Muslim-majority countries, which is broader than the confirmed six (seven in the January 2017 original). 'Several' covers both counts without picking one. The other numbers and the 'similar to' wording are unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.conclusions[3].evidence.question",
+   "action": "reword",
+   "from": "Allow public school teachers to lead classes in prayers that refer to Jesus (first four row columns: net favor, strongly favor, favor, net oppose)",
+   "to": "Allow public school teachers to lead classes in prayers that refer to Jesus",
+   "why": "A note about the source table's columns had leaked into the question. Only the question asked is kept.",
+   "check": "The from text matches. The column note is stripped and the question asked is kept unchanged. It fixes fault 15.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[9].evidence[0].question",
+   "action": "reword",
+   "from": "Allow public school teachers to lead classes in prayers that refer to Jesus (net favor, strongly favor, favor, net oppose) and that refer to God but not a specific religion (same four columns)",
+   "to": "Allow public school teachers to lead classes in prayers that refer to God but not a specific religion",
+   "why": "The Common Ground question carried column notes and named the Jesus prayer, which this row is not about. Only the question the figures answer is kept.",
+   "check": "The from text matches. The column notes and the Jesus question, which the row is not about, are removed, and the confirmed 55% and 57% figures (n9.e0 note) answer the God-but-no-specific-religion question that remains.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[9].evidence[0].group_reading",
+   "action": "reword",
+   "from": "55% favor nonsectarian prayer",
+   "to": "55% favor",
+   "why": "'Nonsectarian' was not explained. The question now says the prayers refer to God but not a specific religion, so the reading needs only the figure.",
+   "check": "The from text matches. With the question now naming the kind of prayer, '55% favor' is clear and the unexplained 'nonsectarian' is gone. The number is unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[9].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "57% favor nonsectarian prayer",
+   "to": "57% favor",
+   "why": "As with the group's reading, the question now says what kind of prayer, so 'nonsectarian' is dropped.",
+   "check": "The from text matches. As in edit 15, '57% favor' with the narrowed question is clear and the number is unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.needs[2].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "general-public families with K-12 children",
+   "to": "U.S. families with children in grades K-12",
+   "why": "The Measured line and the tie called the same comparison group by two names. Both now use one.",
+   "check": "The from text matches. ISPU's text says '23% of families with K-12 children among the general public', and 'U.S. families with children in grades K-12' is a faithful plain name. It now matches the tie, which fixes fault 17.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.needs[2].tie_claim",
+   "action": "reword",
+   "from": "A larger share of Muslim parents of K-12 students than of all U.S. parents of K-12 students report a child bullied because of religion.",
+   "to": "A larger share of Muslim parents of K-12 students than of U.S. families with children in grades K-12 report a child bullied because of religion.",
+   "why": "The tie now names the comparison group in the same words as the Measured line.",
+   "check": "The from text matches. The tie now names the comparison group in the same words as the Measured line and keeps the 'A larger share of X than of Y' form. The figures (47% against 23%) support it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18,
+    20
+   ],
+   "path": "research.organised",
+   "action": "reword",
+   "from": "Muslim Americans have no central hierarchy. In 2017, 55% were Sunni, 16% Shia and 14% called themselves just Muslim, and 43% said they attended a mosque weekly (Pew 2017). Nationally, nonprofits do different jobs. CAIR, with state chapters, takes civil rights complaints, files lawsuits and polls voters. Emgage registers and turns out voters. ISPU runs the main recurring survey of the group.",
+   "to": "Muslim Americans have no central hierarchy. In 2017, 55% were Sunni, 16% Shia and 14% called themselves just Muslim, and 43% said they attended a mosque weekly (Pew 2017). Nationally, nonprofits do different jobs. The Council on American-Islamic Relations (CAIR), with state chapters, takes civil rights complaints, publishes yearly counts of them, files lawsuits and polls voters, as in its 2024 exit poll. Emgage says it \"educates and mobilizes Muslim American voters.\" The Institute for Social Policy and Understanding (ISPU), a research institute, runs the American Muslim Poll, the main recurring survey of the group.",
+   "why": "CAIR and ISPU are spelled out on first use. What CAIR, Emgage and ISPU do is now said once, here, bringing in what Who speaks for them repeated: the yearly complaint counts, the 2024 exit poll, Emgage's own words, and ISPU as a research institute.",
+   "check": "The from text matches. CAIR and ISPU are spelled out on first use; CAIR's expansion is correct and ISPU's appears as the publisher in the research. The jobs moved from Who speaks for them (yearly complaint counts, 2024 exit poll, Emgage's own words, ISPU as a research institute) are all from the research. Emgage's own quoted words replace the unsourced 'registers and turns out voters'. 'Them' refers to the complaints named in the same sentence. Only 'newest' from Who speaks for them is dropped, and the record note's survey dates already show it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.speaks_for",
+   "action": "reword",
+   "from": "No single body speaks for all Muslim Americans. The organizations on the record are CAIR, which publishes yearly civil rights complaint counts and a 2024 exit poll, and Emgage, which says it \"educates and mobilizes Muslim American voters.\" ISPU is a research institute; its American Muslim Poll is the newest survey of the group. Individual litigants also speak on the record, such as the Muslim parents who were lead petitioners in Mahmoud v. Taylor (2025).",
+   "to": "No single body speaks for all Muslim Americans. The organizations on the record are CAIR and Emgage. Individual litigants also speak on the record, such as the Muslim parents who were lead petitioners in Mahmoud v. Taylor (2025).",
+   "why": "The jobs of CAIR, Emgage and ISPU were described under both How they are organised and Who speaks for them. They now appear only under How they are organised.",
+   "check": "The from text matches. The descriptions of CAIR, Emgage and ISPU now appear only under How they are organised (edit 19), so nothing is lost. Who speaks for them keeps the no-single-body statement, the two organizations and the Mahmoud v. Taylor litigants. It fixes the repetition in fault 20.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.definition",
+   "action": "reword",
+   "from": "Muslim Americans are people living in the United States, adults and children, citizens and noncitizens, who identify their religion as Islam. No single race or national origin forms a majority. Pew's 2023-24 study counts the adults as 30% Asian, 30% White, 20% Black and 11% Hispanic, and 59% were born abroad. Most are Sunni or Shia or call themselves just Muslim. They have no shared hierarchy and gather in local mosques and national civic groups. Muslim is a religious identity, so the group overlaps with Arab Americans and South Asian Americans but is not the same as either.",
+   "to": "Muslim Americans are people living in the United States, adults and children, citizens and noncitizens, who identify their religion as Islam. No single race or national origin forms a majority. Pew's 2023-24 study counts the adults as 30% Asian, 30% White, 20% Black and 11% Hispanic, and 59% were born abroad. They gather in local mosques and national civic groups. Muslim is a religious identity, so the group overlaps with Arab Americans and South Asian Americans but is not the same as either.",
+   "why": "The opening repeated two things that How they are organised gives with figures: that there is no hierarchy, and the Sunni, Shia and just-Muslim split. Each is now said once, there.",
+   "check": "The from text matches. The hierarchy and the Sunni, Shia and just-Muslim split are dropped from the opening, and How they are organised keeps both with the Pew 2017 figures. 'They' was already in the paragraph and still refers to Muslim Americans, named at its start.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.record_note",
+   "action": "reword",
+   "from": "Three surveys carry most of this page. (1) Pew's 2017 survey of 1,001 Muslim adults by phone is Pew's last dedicated survey of the group and is now nine years old. (2) Pew's 2023-24 Religious Landscape Study has Muslim figures inside a 36,908-person sample, but it was run only in English and Spanish, so Muslims who speak neither are missed. (3) ISPU's 2025 American Muslim Poll, fielded by NORC, has 800 Muslim respondents and a margin of error of plus or minus 6.35 points for Muslims. ISPU's data tables compare Muslims only with Jews, Catholics, Protestants, white evangelicals and the non-affiliated, so several comparisons here are with other religious groups and not with U.S. adults. CAIR's exit poll is an advocacy group's text-message poll of registered Muslim voters. It differs sharply from ISPU on the third-party vote (53% against 12% for Jill Stein). Organizational platforms (CAIR, Emgage) speak for engaged members, not for a polled membership.",
+   "to": "Three surveys carry most of this page. (1) Pew's 2017 survey of 1,001 Muslim adults by phone is Pew's last dedicated survey of the group and is now nine years old. (2) Pew's 2023-24 Religious Landscape Study has Muslim figures inside a 36,908-person sample, but it was run only in English and Spanish, so Muslims who speak neither are missed. (3) ISPU's 2025 American Muslim Poll, carried out by the survey organization NORC, has 800 Muslim respondents and a margin of error of plus or minus 6.35 points for Muslims. ISPU's data tables compare Muslims only with Jews, Catholics, Protestants, white evangelicals and the non-affiliated, so several comparisons here are with other religious groups and not with U.S. adults. CAIR's exit poll is an advocacy group's text-message poll of registered Muslim voters. It differs sharply from ISPU on the third-party vote (53% against 12% for Jill Stein). Organizational platforms (CAIR, Emgage) speak for engaged members, not for a polled membership.",
+   "why": "NORC was never explained. It is now named as the survey organization that carried out ISPU's poll, which is what 'fielded by NORC' in the research says. No affiliation is added, because none appears in the research.",
+   "check": "The from text matches. 'Carried out by the survey organization NORC' explains NORC in plain words, as a paraphrase of 'fielded by NORC' and the second reader's 'NORC methodology'. No affiliation is added, and no number changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.record[4].evidence.year",
+   "action": "reword",
+   "from": "2025",
+   "to": "2026",
+   "why": "The citation was dated 2025, but the source is CAIR Pennsylvania's release of the 2026 report: its title says 2026, and the second reader dates the release to March 10-11, 2026.",
+   "check": "The from text matches. The second reader's r4 note dates the CAIR Pennsylvania release to March 10-11, 2026, and the source title names the 2026 report, so the citation year is corrected to what the confirmed evidence states.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.record[2].did",
+   "action": "reword",
+   "from": "In CAIR's text-message exit poll of 1,575 Muslim voters on Nov. 5-6, 2024, 53.2% reported voting for Green Party candidate Jill Stein, 21.4% for Donald Trump and 20.3% for Kamala Harris, far from the 12%, 31% and 50% that ISPU's 2025 poll found.",
+   "to": "A majority of Muslim voters in CAIR's text-message exit poll of Nov. 5-6, 2024 reported voting for Green Party candidate Jill Stein, against 12% of Muslim voters in ISPU's 2025 poll.",
+   "why": "The headline repeated the finding's poll, dates and three percentages almost word for word. It now states what the voters did and the contrast with ISPU, and the finding below it gives the figures and the margin of error.",
+   "check": "The from text matches. 53.2% is a majority, and ISPU's 12% for Stein is confirmed (n12.e0). The headline no longer repeats the finding's figures, which the finding below still gives, together with the margin of error. ISPU's 31% and 50% stay in What They Did row 0. It fixes the repetition in fault 22.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.splits[2].split",
+   "action": "reword",
+   "from": "Immigrant and U.S.-born: immigrant Muslims are far more likely to hold college degrees than U.S.-born Muslims, especially U.S.-born Black Muslims (38% against 21% and 6% in 2017).",
+   "to": "Immigrant and U.S.-born: in 2017, immigrant Muslims were far more likely to hold college degrees than U.S.-born Muslims, especially U.S.-born African American Muslims.",
+   "why": "The headline repeated the finding's 38%, 21% and 6%, and called a group Black that the finding, following Pew's table, calls African American. The figures now appear only in the finding, and the headline uses the source's name for the group, so the group has one name on the row.",
+   "check": "The from text matches. The figures now appear only in the finding, the year is kept, and the group has the source's single name (African American, as in Pew's table and the finding), so the row no longer gives one group two names. 'Far more likely' is unchanged from the research.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[5].against[0].point",
+   "action": "reword",
+   "from": "Jews and the non-affiliated (61% each) oppose these deportations at nearly the Muslim rate, so the gap is with Christian groups and may follow party more than religion.",
+   "to": "In the 2025 American Muslim Poll, 61% of Jews and 61% of the non-affiliated opposed deporting students who protested the war in Gaza, close to the 64% of Muslims, so on deporting student protesters Muslims differ mainly from Christian groups.",
+   "why": "\"these deportations\" pointed at a question the sentence never named. The new wording names it (deporting students who protested the war in Gaza) and adds the Muslim 64% from the item's own quoted table row, plus the poll year and name from its source title. The clause \"may follow party more than religion\" is cut because the second reader's note says it is the researcher's own guess and the source does not say it. Cutting it makes the claim narrower, not broader.",
+   "check": "The 'from' text matches research.needs[5].against[0].point exactly. Every figure in the new text is in the confirmed Table A12j note: Jewish 61%, non-affiliated 61%, Muslim 64%, with Catholic 44%, Protestant 37% and white evangelical 15% as the Christian groups. The poll name and year come from the source title. The sentence now says what was asked (deporting students who protested the war in Gaza), so it stands on its own and the fault is fixed. The 'may follow party' clause was cut because the second reader flagged it as the researcher's guess that the source does not state, so cutting it narrows the claim and loses nothing the evidence supports. No em dashes, no first person, plain words.",
+   "round": 3
+  }
+ ],
+ "turned_down": [],
+ "unfixed": [
+  {
+   "fault_id": 4,
+   "reason": "The edits give the population one name on both lines, but the need stays in Common Ground under a false 'about the same' tie (41% against 50%). The second reader already judged that tie not shown, with this objection. A need's place in Common Ground comes from the research's shared flag, which is not a sentence and cannot be reworded. The only true tie these figures support says the group ranks the economy lower, which would no longer tie the need to the group, and the not-shown verdict and objection are attached to this need's tie. Showing the tie as not shown, or moving the need out of Common Ground, has to be done in the site's code."
+  },
+  {
+   "fault_id": 12,
+   "reason": "This is a display fault. The research writes both visa-ban breakdowns in parentheses, and the site's code turns the comparison group's parentheses into commas when it builds the line, so the fix belongs in the code. The second reader found that comparing with U.S. Catholics is a research choice, not a fault.",
+   "round": 2
+  },
+  {
+   "fault_id": 16,
+   "reason": "The line under the title ('Compared with U.S. adults, and other religious groups where a source splits them') is not in the research. It comes from the group's entry in the wave file (wave_a.json), and these edits can change only the research or a corrected verdict. The wording has to be changed in the wave file, for example to 'Compared with U.S. adults, or with other religious groups where a survey reports only those.'",
+   "round": 2
+  },
+  {
+   "fault_id": 21,
+   "reason": "This is a display fault. Whether a conclusion row shows a Measured line that repeats What shows it is decided by the site's layout code, not by the research wording.",
+   "round": 2
+  },
+  {
+   "fault_id": 24,
+   "reason": "This is a display fault. The footer's build note and page count are written by the site's code, not by the research.",
+   "round": 2
+  }
+ ]
+}

@@ -1,0 +1,345 @@
+{
+ "key": "white-evangelical-protestants",
+ "edits": [
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[8].tie_claim",
+   "action": "reword",
+   "from": "A larger share of evangelical Protestants than of U.S. adults say they would rather have a smaller government providing fewer services.",
+   "to": "A larger share of the evangelical Protestant tradition (all races) than of U.S. adults say they would rather have a smaller government providing fewer services.",
+   "why": "The figure is Pew's Religious Landscape Study count for the evangelical Protestant tradition of all races. The tie now names that population instead of quietly dropping 'white'.",
+   "check": "The from text matches. n8.e0 confirms the 60% against 42% is Pew's evangelical Protestant tradition (all races). The tie now names that stand-in population and keeps its comparison, as the fault asks.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    0,
+    14
+   ],
+   "path": "research.needs[8].evidence[0].group_reading",
+   "action": "reword",
+   "from": "60%",
+   "to": "60% of the evangelical Protestant tradition (all races) say a smaller government",
+   "why": "The Measured line now names the stand-in population and says which of the two answers the 60% counts. It reads '60% of the evangelical Protestant tradition (all races) say a smaller government against 42% (U.S. adults)'.",
+   "check": "The from text matches. The line now reads '60% of the evangelical Protestant tradition (all races) say a smaller government against 42% (U.S. adults)'. That names the population and the answer counted, which fixes faults 0 and 14. n8.e0 supports it.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.needs[10].evidence[0].group_reading",
+   "action": "reword",
+   "from": "a majority (exact figure not given in the text)",
+   "to": "a majority (PRRI's report gives no exact figure)",
+   "why": "'The text' named no text. The note now says whose report gives no figure.",
+   "check": "The from text matches. The n10.e0 note says PRRI's report text and its web version give no exact white evangelical figure, so 'PRRI's report gives no exact figure' is supported. It replaces 'the text', which named no text.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.not_found[4]",
+   "action": "reword",
+   "from": "An exact white evangelical figure for rating increasing costs of housing and everyday expenses a critical issue in PRRI's 2024 survey. The text says only that majorities of every religious group except Jewish Americans did so.",
+   "to": "An exact white evangelical figure for rating increasing costs of housing and everyday expenses a critical issue in PRRI's 2024 survey. PRRI's report says only that majorities of every religious group except Jewish Americans did so.",
+   "why": "The same unnamed 'the text' appeared in Looked For and Not Found.",
+   "check": "The from text matches. It names PRRI's report in place of 'the text' and changes nothing else.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.splits[1]",
+   "action": "drop",
+   "from": "By race: Protestants who are not white vote very differently. In 2024, Black Protestants voted 15% for Trump against 81% of white evangelicals, so evangelicals of color cannot be read off white evangelical figures. Pew's Black Protestant category includes people who do not call themselves evangelical.",
+   "to": "",
+   "why": "The group is defined as white, so a contrast with other races is not a division inside it. The row's own figure (70% of other-race Protestants voted for Trump) also contradicts 'vote very differently' for all Protestants who are not white.",
+   "check": "The from text matches the split. The group is defined as non-Hispanic white, so a contrast by race is not a division inside it. Its own finding (other-race Protestants voted 70% for Trump) contradicts 'Protestants who are not white vote very differently'. No narrower wording would make it a division inside the group, and edit 5 keeps the Black Protestant figure.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.definition",
+   "action": "reword",
+   "from": "White evangelical Protestants are non-Hispanic white adults who identify as Protestant and as evangelical or born-again. PRRI and Pew's American Trends Panel surveys report them as a separate group. Pew's Religious Landscape Study counts something different: an 'evangelical Protestant tradition' defined by denomination, which includes people of every race. Members worship mostly in independent congregations or in evangelical denominations such as the Southern Baptist Convention, and no single body governs them. They are distinct from white mainline Protestants, from Black Protestants, whose churches often share evangelical theology but who vote very differently, and from Hispanic Protestants.",
+   "to": "White evangelical Protestants are non-Hispanic white adults who identify as Protestant and as evangelical or born-again. PRRI and Pew's American Trends Panel surveys report them as a separate group. Pew's Religious Landscape Study counts something different: an 'evangelical Protestant tradition' defined by denomination, which includes people of every race. Members worship mostly in independent congregations or in evangelical denominations such as the Southern Baptist Convention, and no single body governs them. They are distinct from white mainline Protestants, from Black Protestants, whose churches often share evangelical theology but who vote very differently (15% for Donald Trump in 2024, against 81% of white evangelical Protestants, among Pew's validated voters), and from Hispanic Protestants.",
+   "why": "With the race row dropped, the confirmed Black Protestant figure (sp1) moves into the Who They Are sentence that already makes the point, so 'vote very differently' still has a figure on the page.",
+   "check": "The from text matches. sp1 confirms Black Protestants voted 15% for Trump in 2024 against 81% of white evangelical Protestants in Pew's validated-voter study, and r0 already uses the name 'Donald Trump'. The clause keeps the figure on the page once the race split is dropped.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "research.splits[2].split",
+   "action": "reword",
+   "from": "On immigration: the evangelical tradition is nearly evenly divided between those who call America's openness essential to its identity and those who fear losing that identity.",
+   "to": "On immigration: the evangelical Protestant tradition is nearly evenly divided between those who call America's openness essential to its identity and those who fear losing that identity. Pew's figures cover evangelicals of all races, so they may not show a split among white evangelicals.",
+   "why": "The split is measured across all races. The row now says so, as the Israel row does, instead of reading as a split among white evangelicals.",
+   "check": "The from text matches. sp2 confirms the figures are for the evangelical tradition of all races. The added sentence is the caveat the fault asks for, with 'Pew's figures' instead of a bare 'These', so it stands on its own. It passes the filer's standalone check.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.splits[3].evidence.finding",
+   "action": "reword",
+   "from": "In Pew's February 2024 survey, 67% of white evangelical Protestants viewed Trump favorably and 33% unfavorably, against 39% and 60% of U.S. adults.",
+   "to": "In Pew's February 2024 survey, 67% of white evangelical Protestants viewed Trump favorably and 33% unfavorably, against 39% and 60% of U.S. adults; 49% of white evangelical Protestants said Trump is not too or not at all religious.",
+   "why": "The split's second half had no figure under it. The 49% is in the same Pew report (p. 40), and the second reader confirmed it in the notes on sp3 and n9.a0.",
+   "check": "The from text matches. The sp3 note says p. 40 of the same Pew report gives 49% of White evangelicals saying Trump is not too or not at all religious, and n9.a0 confirms it. The second half of the split now has its figure.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.arguments[0].premise",
+   "action": "reword",
+   "from": "When the Bible and the will of the people conflict, the Bible should decide what the law says (an appeal to scripture over majority rule).",
+   "to": "When the Bible and the will of the people conflict, the Bible should have more influence on U.S. laws than the will of the people (an appeal to scripture over majority rule).",
+   "why": "Pew asked which should have 'more influence' on U.S. laws. 'Should decide what the law says' claimed more than the 64% chose.",
+   "check": "The from text matches. The a0 finding and Pew's item ask which should have 'more influence on U.S. laws'. The new wording matches what the 64% chose and no longer claims the Bible should decide the law.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    9,
+    14
+   ],
+   "path": "research.needs[6].evidence[0].group_reading",
+   "action": "reword",
+   "from": "59%",
+   "to": "59% sympathize more with the Israelis",
+   "why": "The Measured line now says which of the two answers the 59% counts. It reads '59% sympathize more with the Israelis against 28% (U.S. adults)'. The need's wording is kept.",
+   "check": "The from text matches. n6.e0 confirms that the 59% are sympathies with the Israelis. The line reads '59% sympathize more with the Israelis against 28% (U.S. adults)', and the need is unchanged, as the fault asks.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[3].evidence[0].group_reading",
+   "action": "reword",
+   "from": "64%",
+   "to": "64% say the Bible",
+   "why": "The Measured line now says which of the two answers the 64% counts. It reads '64% say the Bible against 28% (U.S. adults)'.",
+   "check": "The from text matches. n3.e0 confirms the 64% chose the Bible. The line reads '64% say the Bible against 28% (U.S. adults)'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[2].tie_claim",
+   "action": "reword",
+   "from": "A smaller share of white evangelical Protestants than of U.S. adults oppose religiously based service refusals.",
+   "to": "A smaller share of white evangelical Protestants than of U.S. adults oppose letting small business owners refuse products or services to gay or lesbian people on religious grounds.",
+   "why": "'Religiously based service refusals' is survey shorthand. The tie now says who refuses whom, in the words of the second reader's note on n2.e0.",
+   "check": "The from text matches. The n2.e0 note says the item is about letting small business owners refuse products or services to gay or lesbian people on religious grounds (60% of Americans opposed, white evangelicals 30%). The tie now says who refuses whom, keeps its comparison and passes the standalone check.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[2].evidence[0].question",
+   "action": "reword",
+   "from": "Oppose religiously based service refusals",
+   "to": "Oppose letting small business owners refuse products or services to gay or lesbian people on religious grounds",
+   "why": "The Measured line's question now uses the same plain words as the tie.",
+   "check": "The from text matches. The question now uses the plain words from the n2.e0 note, the same words as the tie.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[2].evidence[0].finding",
+   "action": "reword",
+   "from": "In PRRI's 2023 American Values Atlas, 30% of white evangelical Protestants opposed religiously based service refusals, against 60% of U.S. adults; a majority of white evangelicals supported them.",
+   "to": "In PRRI's 2023 American Values Atlas, 30% of white evangelical Protestants opposed letting small business owners refuse products or services to gay or lesbian people on religious grounds, against 60% of U.S. adults; a majority of white evangelicals supported such refusals.",
+   "why": "The finding filed under the tie used the same shorthand.",
+   "check": "The from text matches. The figures (30%, 60%) and the majority who support refusals are unchanged, and the new words come from the n2.e0 note.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[2].measured_by",
+   "action": "reword",
+   "from": "The share of white evangelical Protestants who oppose religiously based service refusals (PRRI), and the outcome of religious-exemption cases.",
+   "to": "The share of white evangelical Protestants who oppose letting small business owners refuse products or services to gay or lesbian people on religious grounds (PRRI), and the outcome of religious-exemption cases.",
+   "why": "The need's own page used the same shorthand.",
+   "check": "The from text matches. It swaps the same shorthand for the same plain words and changes nothing else.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.conclusions[4]",
+   "action": "drop",
+   "from": "Discrimination against Christians has become as big a problem as discrimination against other groups.",
+   "to": "",
+   "why": "The same 65% against 37% already appears as a need's tie and as a Story, and the Story adds the Democrats' figure. The Conclusion adds nothing.",
+   "check": "The from text matches conclusions[4]. The same 65% against 37% is already the tie of need 0 and Story s4, and the story adds the Democrats' 20%. A drop only marks the entry, so the c-indices stay intact.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.conclusions[0]",
+   "action": "drop",
+   "from": "When the Bible and the will of the people conflict, the Bible should have more influence on U.S. laws.",
+   "to": "",
+   "why": "The same 64% against 28% already appears as a need's tie and as an Argument, and the Argument adds the 7% and 25%. The Conclusion adds nothing.",
+   "check": "The from text matches conclusions[0]. The same 64% against 28% already appears as need 3's tie and as Argument a0, which adds the 7% and 25% figures.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.stories[0].rejected_by",
+   "action": "reword",
+   "from": "About half of U.S. adults, who do not say the culture has changed for the worse (49% do).",
+   "to": "The 48% of U.S. adults who say American culture and way of life has changed for the better since the 1950s.",
+   "why": "'About half' is not 'mostly'. The line now names the people who do reject the story: the 48% of U.S. adults the second reader confirmed (s0).",
+   "check": "The from text matches. The s0 note confirms that U.S. adults split 48% better and 49% worse. The line now names the people who do reject the story instead of a bare half who did not say it.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.comparison",
+   "action": "reword",
+   "from": "U.S. adults. Where the source breaks them out, the page also compares white Catholics, white mainline (non-evangelical) Protestants, Black Protestants, Hispanic Protestants and the religiously unaffiliated. Pew Religious Landscape Study rows compare the evangelical Protestant tradition (all races) with U.S. adults.",
+   "to": "The comparison groups besides U.S. adults are white Catholics, white mainline (non-evangelical) Protestants, Black Protestants and the religiously unaffiliated, where a source breaks them out. Pew Religious Landscape Study rows compare the evangelical Protestant tradition (all races) with U.S. adults.",
+   "why": "Opening with 'The comparison' stops the filer from putting 'Compared with' in front, so the heading's 'Compared with U.S. adults' is not said twice. Hispanic Protestants are dropped because no row compares them.",
+   "check": "The from text matches. apply.py prefixes 'Compared with ' unless the text starts with 'the comparison', so the repeat of the heading's 'Compared with U.S. adults' is gone. Hispanic Protestants are dropped because no row compares them. White Catholics, white mainline Protestants and the unaffiliated each appear in an argument row. Black Protestants keep their figure in the definition (edit 5).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.speaks_for",
+   "action": "reword",
+   "from": "No body speaks for all white evangelicals. On the record, messengers to the Southern Baptist Convention's annual meeting adopt resolutions. In 2025 these called for overturning Obergefell v. Hodges, for laws affirming parental rights in education and for a ban on pornography. The National Association of Evangelicals adopts policy resolutions; its 2009 immigration resolution calls for earned legal status for undocumented immigrants. Both bodies include members who are not white.",
+   "to": "No body speaks for all white evangelicals. On the record, delegates (called messengers) to the Southern Baptist Convention's annual meeting adopt resolutions. In 2025 these called for overturning Obergefell v. Hodges (the Supreme Court ruling that made same-sex marriage legal nationwide), for laws affirming parental rights in education and for a ban on pornography. The National Association of Evangelicals adopts policy resolutions; its 2009 immigration resolution calls for earned legal status for undocumented immigrants. Both bodies include members who are not white.",
+   "why": "At first use, both terms now say what they are. The 2015 date is left out because no finding states it.",
+   "check": "The from text matches. 'delegates (called messengers)' is backed by the n12.a0 corrected item, which calls the messengers delegates. The Obergefell gloss is a plain description of what the named case is, not a claim about the group, and it answers the jargon fault. The 2015 date is rightly left out, since no finding states it.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.needs[12].reasoning",
+   "action": "reword",
+   "from": "In 2025, messengers to the Southern Baptist Convention, a denomination in the evangelical tradition, asked Congress and the states to ban pornographic content in all media and to anticipate AI-generated pornography. Wider use of AI would raise the stakes of that demand.",
+   "to": "In 2025, delegates to the Southern Baptist Convention, a denomination in the evangelical tradition, asked Congress and the states to ban pornographic content in all media and to anticipate AI-generated pornography. Wider use of AI would raise the stakes of that demand.",
+   "why": "Later rows say 'delegates'.",
+   "check": "The from text matches. 'delegates' follows the first use, which now explains the term, and the n12.a0 corrected item uses the same word.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.record[2].did",
+   "action": "reword",
+   "from": "The Southern Baptist Convention adopted a 2025 resolution calling for Obergefell v. Hodges to be overturned and for laws strengthening parental rights in education.",
+   "to": "The Southern Baptist Convention adopted a 2025 resolution calling for Obergefell v. Hodges, the Supreme Court ruling that made same-sex marriage legal nationwide, to be overturned and for laws strengthening parental rights in education.",
+   "why": "A record row is read on its own, so the case is named together with what it is.",
+   "check": "The from text matches. A record row is read on its own, so the case is named with what it is. Everything else (2025, the parental-rights clause) is unchanged and r2 confirms it.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.record[2].evidence.finding",
+   "action": "reword",
+   "from": "In June 2025, messengers to the Southern Baptist Convention's annual meeting in Dallas adopted a resolution calling for the overturning of laws and court rulings, including Obergefell v. Hodges, that it says defy God's design for marriage.",
+   "to": "In June 2025, delegates to the Southern Baptist Convention's annual meeting in Dallas adopted a resolution calling for the overturning of laws and court rulings, including Obergefell v. Hodges, that it says defy God's design for marriage.",
+   "why": "Later rows say 'delegates'.",
+   "check": "The from text matches. Only 'messengers' becomes 'delegates', as in n12.a0's corrected wording. The date, place and quoted ruling are unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.arguments[0].weighed_less_by",
+   "action": "reword",
+   "from": "U.S. adults overall (28%), white nonevangelical Protestants (25%) and the religiously unaffiliated (7%).",
+   "to": "U.S. adults overall (28%), white mainline (non-evangelical) Protestants (25%) and the religiously unaffiliated (7%).",
+   "why": "One comparison group gets one name: the one Who They Are uses.",
+   "check": "The from text matches. Pew's white non-evangelical Protestant category and the label 'white mainline (non-evangelical) Protestants' in Who They Are describe the same self-identified population. The figure (25%) is unchanged, and one comparison group now has one name.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.arguments[1].weighed_less_by",
+   "action": "reword",
+   "from": "White mainline Protestants (32%), white Catholics (31%) and the religiously unaffiliated (7%), by PRRI's 2023 count.",
+   "to": "White mainline (non-evangelical) Protestants (32%), white Catholics (31%) and the religiously unaffiliated (7%), by PRRI's 2023 count.",
+   "why": "One comparison group gets one name.",
+   "check": "The from text matches. PRRI's own label is 'white mainline/non-evangelical Protestants', so the new name is closer to the source. The 32% is unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.arguments[3].weighed_less_by",
+   "action": "reword",
+   "from": "White nonevangelical Protestants (40%) and the religiously unaffiliated as a whole (40%).",
+   "to": "White mainline (non-evangelical) Protestants (40%) and the religiously unaffiliated as a whole (40%).",
+   "why": "One comparison group gets one name.",
+   "check": "The from text matches. It uses the same single name as edits 24 and 25, and the 40% figures are unchanged.",
+   "round": 1
+  }
+ ],
+ "turned_down": [
+  {
+   "fault_ids": [
+    12
+   ],
+   "path": "research.aka[2]",
+   "action": "drop",
+   "from": "white born-again Christians",
+   "to": "",
+   "why": "Exit polls count white Catholics and others who call themselves born-again among white born-again Christians, a wider population than white evangelical Protestants.",
+   "check": "The edit does not fix the fault. 'white born-again Christians' reaches the page from the wave file's own 'also' list (wave_b.json), which apply.py lists before the researcher's aka. The page's order, with white born-again Christians second, shows it. Dropping research.aka[2] leaves 'Also called' unchanged, because the name was already being skipped as a repeat. The fix belongs in the wave file's 'also' entry, which no edit to the research can reach.",
+   "round": 1
+  }
+ ],
+ "unfixed": [
+  {
+   "fault_id": 12,
+   "reason": "Dropping research.aka[2] removes the researcher's copy of the name, but the page takes its first names from the group's 'also' list in tools/static-site/groups/wave_b.json, which holds 'white born-again Christians'. A research edit cannot reach that file, so the name stays on the page until that entry is changed in the wave file.",
+   "round": 1
+  },
+  {
+   "fault_id": 20,
+   "reason": "This is a layout fault: a Conclusion's Measured line repeats figures already in What shows it. It is handled in render_site.py, which now leaves out a conclusion's reading when it shares a figure with the finding. No research wording needs to change.",
+   "round": 1
+  }
+ ]
+}

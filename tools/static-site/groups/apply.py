@@ -18,7 +18,10 @@ on the tie would raise Drives for a reason that is not one. Every sentence that 
 standalone.py, and one that fails is held back and listed, with whatever rested on it. A group already in groups.csv
 is left as it is: the tables only grow, and nothing argued is deleted.
 
-usage: python3 apply.py --today YYYY-MM-DD [--only key,key] [--content DIR] [--found DIR] [--waves DIR] [--audit FILE] [--report FILE] [--dry]
+Before a group is filed, the wording edits in edits/<key>.json that a third reader let stand are applied to a copy of
+what was found (apply_edits); found/<key>.json itself is never changed, so the research stays as it was written.
+
+usage: python3 apply.py --today YYYY-MM-DD [--only key,key] [--content DIR] [--found DIR] [--waves DIR] [--audit FILE] [--edits DIR] [--report FILE] [--dry]
 then:  python3 tools/static-site/sync_content.py --to-workbook, then --check
 """
 import glob
@@ -73,7 +76,7 @@ def tier(kind, finding, url):
 
 
 def cap(s):
-    s = clean(s)
+    s = impersonal(clean(s))
     return s[:1].upper() + s[1:] if s else s
 
 
@@ -90,12 +93,33 @@ def cell(v): return K._cell(clean(v))
 def extra(d): return IT.fmt_extra({k: cell(v) for k, v in d.items() if str(v or '').strip()})
 
 
+def more_than(short, how):
+    """What the researcher's account of the comparison adds to the line under the title, as whole sentences: its
+    first sentence is left out when it only names the group the title line names (readers found it repeated there,
+    as a fragment, on every page), and a first sentence that names more is made a sentence of its own."""
+    if not how or how == short: return ''
+    m = re.match(r'(.*?[a-z0-9)%]\.)\s+(?=[A-Z])', how)
+    first, rest = (m.group(1), how[m.end():]) if m else (how, '')
+    hedge = {'where', 'source', 'sources', 'allows', 'allow', 'it', 'them', 'gives', 'give', 'reports', 'splits', 'split', 'otherwise'}
+    words = lambda t: set(re.findall(r"[a-z0-9]+", (t or '').lower())) - FILLER - hedge
+    w = words(re.sub(r'(?i)^compared with\s+', '', first))
+    if w and len(w & words(short)) >= 0.6 * len(w): first = ''
+    elif not first.lower().startswith(('the comparison', 'figures', 'where', 'most', 'each', 'every')):
+        first = re.sub(r'(?i)^compared with\s+', '', first)
+        # a common noun that opened the researcher's sentence is not capitalised in the middle of this one
+        first = re.sub(r'^(Women|Men|People|Adults|Households|Voters|Parents|Those|Workers|Residents)\b', lambda m: m.group(1).lower(), first)
+        first = 'Figures on this page compare the group with ' + first
+    return ' '.join(x for x in (first, rest) if x)
+
+
 def source_of(ev, corrected_host=False):
     """The source in words: who published it, what it is called and the year, or the address's host when the second
     reader found the finding somewhere other than where the researcher said."""
     if corrected_host: return host(ev.get('url') or '')
     pub, title, year = clean(ev.get('publisher')), clean(ev.get('source_title')), clean(ev.get('year'))
     words = ', '.join(x for x in (pub, title) if x) or host(ev.get('url') or '')
+    # a year the researcher could not find is said plainly, not as a note about the field
+    if re.fullmatch(r'(?i)(?:not stated|n\.?\s?d\.?|unknown|no date|undated)', year or ''): year = 'undated'
     return f'{words} ({year})' if year and year not in words else words
 
 
@@ -103,7 +127,7 @@ def judged(verdicts, iid, ev):
     """The item as the second reader left it, or None when it was not confirmed. A correction replaces the words,
     the readings, the address and the quotation with what the source says."""
     v = verdicts.get(iid)
-    if not v or v.get('verdict') not in GOOD or not ev: return None
+    if not v or v.get('verdict') not in GOOD or not ev or ev.get('_drop'): return None
     out = dict(ev)
     out['_moved'] = False
     if v['verdict'] == 'corrected':
@@ -118,29 +142,142 @@ def judged(verdicts, iid, ev):
 
 
 # the researcher's notes on the record are written in the first person; a page is not
-IMPERSONAL = [(r'\bbecause I found no (\w+)', r'because no \1 was found'), (r'\bI found no (\w+)', r'No \1 was found'),
-              (r'\breached us through (\w+)', r'is known only through \1')]
+IMPERSONAL = [(r"\bI (?:found|opened) no ((?:[\w'-]+ ){0,3}?[\w'-]+?)(?=(?: that| which| on| for| about| in| to| from| with| of| \w+ing)\b|[,.;:)]|$)", r'no \1 was found'), (r'\breached us through (\w+)', r'is known only through \1'),
+              (r'\b(\w+) I (?:opened|checked|consulted)\b', r'\1 consulted'), (r'\bI read the ([^.]*?) only through\b', r'the \1 was read only through')]
 
 
 FIRST_PERSON = re.compile(r"\b(?:I|I'm|I've|we|We|our|Our|me|my)\b|(?<!\.)\bus\b")
 
 
+QUOTED = re.compile(r"""(?:(?<=\s)|^)['"“‘][^'"”’]+['"”’](?=[\s,.;:!?)]|$)""")
+
+
+def speaks(text):
+    """Whether a sentence speaks in the first person: words inside quotation marks are someone quoted, and a web
+    address is not a sentence."""
+    return bool(FIRST_PERSON.search(QUOTED.sub(' ', re.sub(r'https?://\S+', ' ', text or ''))))
+
+
 def impersonal(text):
-    for a, b in IMPERSONAL: text = re.sub(a, b, text)
+    """A researcher's note in the first person ("no source I opened", "I found no survey") put impersonally, with a
+    capital where the rewording opens a sentence."""
+    for a, b in IMPERSONAL:
+        text = re.sub(a, lambda m, t=text, b=b: (lambda o: o[:1].upper() + o[1:] if t[:m.start()].rstrip()[-1:] in ('', '.', '!', '?') else o)(m.expand(b)), text)
     return text
+
+
+THAN = re.compile(r"\b(?:than|as) (?:of |among |do |for |in )?(.+?)(?= (?:say|says|said|do|does|did|are|is|were|was|have|has|had|"
+                  r"name|named|rank|ranked|report|reported|back|backed|support|supported|favor|favored|oppose|opposed|agree|"
+                  r"agreed|live|lived|vote|voted|give|gave|feel|felt|worry|want|wanted|see|saw|call|called|approve|approved|"
+                  r"own|use|used|attend|identify|hold|held|choose|chose|ride|walk|commute|rent|work|pay|expect|think|believe|"
+                  r"view|rate|rated|cite|cited|prefer|preferred|consider|describe|list|listed|value|trust|fear|lack|face)\b|[,.;:]|$)")
+
+
+def name_words(s): return set(re.findall(r"[\w'.]+", (s or '').lower().replace('-', '')))
+
+
+def measured_by_tie(tie, cands):
+    """Of the confirmed findings with a figure for the group and one for its comparison, the one whose comparison
+    group is the one the tie names ("than of parents 50 and older"), so the Measured line and the tie under it compare
+    the group with the same people; the first, where the tie names none or none matches better."""
+    if not cands: return None
+    m = THAN.search(tie or '')
+    y = name_words(m.group(1)) if m else set()
+    def near(e):
+        x = name_words(e.get('comparison_group'))
+        return len(x & y) / len(x | y) if x and y else 0
+    best = max(cands, key=near)
+    return best if near(best) > near(cands[0]) else cands[0]
+
+
+FILLER = {'the', 'of', 'in', 'on', 'at', 'to', 'for', 'and', 'or', 'a', 'an', 'who', 'with', 'all', 'other'}
 
 
 def read_as(gr, cr, cg):
     """A typed reading: the group's figure against the comparison's, naming the comparison group only where the
-    figure does not already name every part of it."""
-    named = all(p.strip().lower() in cr.lower() for p in re.split(r';|,| and | or ', cg) if p.strip()) if cg else True
-    return f'{gr} against {cr}' + ('' if named else f' ({cg})')
+    figure does not already name most of it. A sample size or a note in brackets is not who the comparison is, so it
+    does not count toward the name; it stays as a caveat, and brackets are never set inside brackets."""
+    who = re.sub(r'\s*\([^)]*\)', '', cg or '').strip(' ,;')
+    words = name_words(who) - FILLER
+    named = not words or all(p.strip().lower() in cr.lower() for p in re.split(r';|,| and | or ', who) if p.strip()) \
+        or len(words & name_words(cr)) >= 0.6 * len(words)
+    if named: return f'{gr} against {cr}'
+    flat = lambda t: re.sub(r' ?[(]([^)]*)[)]', r', \1', t)
+    return f'{gr} against {flat(cr)} ({flat(cg)})'
 
 
 def alike(a, b):
-    """Whether two names for a group mostly repeat each other ("MAGA supporters" and "MAGA movement supporters")."""
-    x, y = set(re.findall(r"[\w'-]+", a.lower())), set(re.findall(r"[\w'-]+", b.lower()))
-    return bool(x and y) and len(x & y) / len(x | y) >= 0.6
+    """Whether two names for a group mostly repeat each other: most of their words are shared ("MAGA supporters" and
+    "MAGA movement supporters"), or one is the other with a word or two added ("transit-dependent riders in Denver").
+    Hyphens are ignored, so "child-free" and "childfree" are one word."""
+    x, y = (set(re.findall(r"[\w'.]+", s.lower().replace('-', ''))) for s in (a, b))
+    if not (x and y): return False
+    small, big = sorted((x, y), key=len)
+    return len(x & y) / len(x | y) >= 0.6 or (len(small) >= 2 and small <= big and len(big - small) <= 2)
+
+
+# A reader went over each new group's page before it was filed (review.js), a second reader kept the faults that
+# were real, an editor rewrote the research's words to fix them and a third reader tried to break each rewrite
+# (edit.js). The rewrites that survived are edits/<key>.json, applied to a copy of the research before it is filed.
+# An edit names where it applies and the words it found there; one whose words are no longer there is refused, so
+# an edit can never land on a sentence it was not written for. A drop marks an entry and never removes it, because
+# the second reader's verdicts and the tie audit name entries by their place in the list; a whole need is never
+# dropped. A group already filed takes no edits: what is published is argued, not rewritten.
+STEP = re.compile(r'([A-Za-z_]+)|\[(\d+)\]')
+MAIN = ('need', 'tie_claim', 'story', 'premise', 'conclusion', 'did', 'split', 'point', 'finding')
+
+
+def same_words(a, b): return ' '.join(str(a or '').split()) == ' '.join(str(b or '').split())
+
+
+def apply_edits(found, edits):
+    """A copy of the group's file with the edits applied, the edits applied and the ones refused with the reason."""
+    out = json.loads(json.dumps(found))
+    done, refused = [], []
+    for ed in edits or []:
+        path, action, frm = str(ed.get('path') or ''), ed.get('action'), ed.get('from')
+        steps = [int(i) if i else k for k, i in STEP.findall(path)]
+        no = lambda why: refused.append(dict(ed, refused=why))
+        if not steps or steps[0] not in ('research', 'verdicts') or ''.join(f'[{s}]' if isinstance(s, int) else f'.{s}' for s in steps).lstrip('.') != path:
+            no('no such place'); continue
+        if steps[0] == 'verdicts':
+            # the second reader's own sentences (a corrected item, an objection to a tie) can be reworded; a confirmed
+            # item shows the researcher's words, which are edited in the research
+            items = (out.get('verdicts') or {}).get('items') or []
+            item = items[steps[2]] if len(steps) == 4 and steps[1] == 'items' and isinstance(steps[2], int) and steps[2] < len(items) else None
+            own = (item or {}).get('verdict') == 'corrected' or (len(steps) == 4 and steps[1] == 'ties' and steps[3] == 'objection')
+            if action != 'reword' or not own:
+                no("a confirmed item shows the researcher's words, and a verdict is never dropped: edit the research"); continue
+        at, ok = out, True
+        for s in steps[:-1]:
+            nxt = at[s] if isinstance(s, int) and isinstance(at, list) and s < len(at) else at.get(s) if isinstance(s, str) and isinstance(at, dict) else None
+            if nxt is None: ok = False; break
+            at = nxt
+        last = steps[-1]
+        if not ok or (isinstance(last, int) and not (isinstance(at, list) and last < len(at))) or (isinstance(last, str) and not (isinstance(at, dict) and last in at)):
+            no('no such place'); continue
+        cur = at[last]
+        if action == 'reword' and isinstance(cur, dict):
+            # an entry named whole stands for its sentence, as a drop's does, when exactly one of its sentences is the words
+            hit = [k for k in MAIN if isinstance(cur.get(k), str) and same_words(cur.get(k), frm)]
+            if len(hit) == 1: at, last, cur = cur, hit[0], cur[hit[0]]
+        if action == 'reword':
+            if not isinstance(cur, str): no('only a sentence can be reworded'); continue
+            if not same_words(cur, frm): no('the words are no longer there'); continue
+            if not clean(ed.get('to')): no('a reword with no new words'); continue
+            at[last] = ed['to']
+        elif action == 'drop':
+            if steps[:2] == ['research', 'needs'] and len(steps) == 3: no('a whole need is never dropped'); continue
+            if isinstance(cur, dict):
+                if not any(same_words(cur.get(k), frm) for k in MAIN if isinstance(cur.get(k), str)): no('the words are no longer there'); continue
+                cur['_drop'] = clean(ed.get('why')) or 'dropped in review'
+            elif isinstance(cur, str):
+                if not same_words(cur, frm): no('the words are no longer there'); continue
+                at[last] = ''
+            else: no('nothing there to drop'); continue
+        else: no('no such action'); continue
+        done.append(ed)
+    return out, done, refused
 
 
 def after_need(text):
@@ -153,6 +290,7 @@ def bad_words(text):
     """Why a sentence cannot be a page of its own, or None."""
     if not text: return 'empty'
     if BANNED.search(text): return 'an engine word'
+    if speaks(text): return 'it speaks in the first person, and a claim is read where nobody is speaking'
     return S.why(text)
 
 
@@ -205,19 +343,17 @@ class Filer:
         # the line under the title names the comparison group; the researcher's account of which figures compare
         # with whom goes with the note on how well the record speaks for the group
         short = clean(g.get('compare') or g.get('comparison') or r.get('comparison'))
-        how = clean(r.get('comparison'))
-        if how == short: how = ''
-        elif how and not how.lower().startswith('the comparison'): how = 'Compared with ' + how
+        how = more_than(short, clean(r.get('comparison')))
         record = impersonal(' '.join(x for x in (clean(r.get('record_note')), how) if x))
-        row = {'key': key, 'name': name, 'also': '; '.join(also), 'definition': clean(r.get('definition')),
-               'compare': short, 'organised': clean(r.get('organised')),
-               'speaks_for': clean(r.get('speaks_for')), 'record': record}
+        row = {'key': key, 'name': name, 'also': '; '.join(also), 'definition': impersonal(clean(r.get('definition'))),
+               'compare': short, 'organised': impersonal(clean(r.get('organised'))),
+               'speaks_for': impersonal(clean(r.get('speaks_for'))), 'record': record}
         size = judged(verdicts, 'size', r.get('size_evidence'))
         if size:
             row.update(size=clean(r.get('size')) if size['_verdict'] == 'confirmed' else cap(size['finding']),
                        size_source=source_of(size, size['_moved']), size_url=size['url'])
         self.groups.append({k: v for k, v in row.items() if v})
-        rep['first_person'] = [f for f, v in row.items() if not f.endswith('url') and FIRST_PERSON.search(v or '')]
+        rep['first_person'] = [f for f, v in row.items() if not f.endswith('url') and speaks(v)]
 
         filed = {}
         for i, n in enumerate(r.get('needs') or []):
@@ -226,6 +362,8 @@ class Filer:
             if mark: rep['unfit'].append({'need': need, 'tie': tie_text, 'fault': mark['unfit']})
             why = bad_words(need) or bad_words(tie_text)
             if why: rep['held'].append({'what': 'need', 'text': need, 'tie': tie_text, 'why': why}); continue
+            for ev in [x for x in (n.get('evidence') or []) + (n.get('against') or []) if x.get('_drop')]:
+                rep['dropped'].append({'what': 'finding', 'text': cap(ev.get('finding') or ev.get('point')), 'why': ev['_drop']})
             evid = [e for e in (judged(verdicts, f'n{i}.e{j}', ev) for j, ev in enumerate(n.get('evidence') or [])) if e]
             if not evid: rep['dropped'].append({'what': 'need', 'text': need, 'why': 'no finding confirmed'}); continue
             verdict = (ties.get(i) or {}).get('tie') or 'weak'
@@ -237,6 +375,7 @@ class Filer:
             else:
                 rep['findings'] += sum(self.finding(tk, ev, 'agree', rep) for ev in evid)
             for j, a in enumerate(n.get('against') or []):
+                if a.get('_drop'): continue
                 ev = judged(verdicts, f'n{i}.a{j}', {'finding': a.get('point'), 'url': a.get('url'), 'quote': a.get('quote'),
                                                      'source_title': a.get('source_title')})
                 if ev: self.finding(tk, ev, 'disagree', rep)
@@ -256,23 +395,25 @@ class Filer:
             x.update({
                  'confirm': cap(n.get('would_confirm')) if n.get('status') == 'likely' else '',
                  'why': cap(n.get('reasoning')) if n.get('status') == 'likely' else ''})
-            both = next((e for e in evid if clean(e.get('group_reading')) and clean(e.get('comparison_reading'))), None)
+            both = measured_by_tie(tie_text, [e for e in evid if clean(e.get('group_reading')) and clean(e.get('comparison_reading'))])
             if both:
                 cg = clean(both.get('comparison_group'))
                 x.update(reading=read_as(clean(both['group_reading']), clean(both['comparison_reading']), cg),
-                         reading_source=source_of(both, both['_moved']))
+                         reading_source=source_of(both, both['_moved']), reading_question=question_of(both))
             prev = clean(n.get('prevalence'))
             at = next((e for e in evid if prev and re.sub(r'[^\d.]', '', prev) and re.sub(r'[^\d.]', '', prev) in re.sub(r'[^\d.%]', ' ', clean(e.get('group_reading')))), None)
-            if at and not both: x.update(prevalence=prev, prevalence_source=source_of(at, at['_moved']))
+            if at and not both: x.update(prevalence=prev, prevalence_source=source_of(at, at['_moved']), prevalence_question=question_of(at))
             self.row(page=key, section='group_need', side='likely' if n.get('status') == 'likely' else 'current', claim=nk, drives=tk,
                      category=conflict(n.get('conflict')), text=cap(n.get('scenario')) if n.get('status') == 'likely' else None, extra=extra(x))
             rep['needs'] += 1
 
         def said(section, items, prefix, words, more=None, side=None):
             for i, it in enumerate(items or []):
-                ev = judged(verdicts, f'{prefix}{i}', it.get('evidence'))
                 text = cap(it.get(words))
+                if it.get('_drop'): rep['dropped'].append({'what': section, 'text': text, 'why': it['_drop']}); continue
+                ev = judged(verdicts, f'{prefix}{i}', it.get('evidence'))
                 if not ev or not text: rep['dropped'].append({'what': section, 'text': text, 'why': 'not confirmed'}); continue
+                if speaks(text): rep['held'].append({'what': section, 'text': text, 'why': bad_words(text)}); continue
                 x = {'finding': cap(ev.get('finding')), 'url': ev['url'], 'checked': self.today}
                 if more: x.update(more(it, ev))
                 self.row(page=key, section=section, side=side(it) if side else None, text=text, source=source_of(ev, ev['_moved']), extra=extra(x))
@@ -281,7 +422,7 @@ class Filer:
 
         def reading(it, ev):
             gr, cr, cg = clean(ev.get('group_reading')), clean(ev.get('comparison_reading')), clean(ev.get('comparison_group'))
-            return {'reading': read_as(gr, cr, cg)} if gr and cr else {}
+            return {'reading': read_as(gr, cr, cg), 'reading_question': question_of(ev)} if gr and cr else {}
         said('group_conclusion', r.get('conclusions'), 'c', 'conclusion', reading, side=lambda it: 'rejects' if it.get('stance') == 'rejects' else 'accepts')
 
         def fits(it, ev):
@@ -293,6 +434,10 @@ class Filer:
         if not size: gaps.append(f'A confirmed count of {name}.')
         for gtext in gaps: self.row(page=key, section='group_gap', text=gtext)
         rep['rows'] = sum(1 for e in self.edges if e.get('page') == key)
+        mine = [e for e in self.edges if e.get('page') == key]
+        # a survey's question is the source's own words, shown in quotation marks, so it may say I or our
+        said_by_page = lambda e: ' '.join([e.get('text') or ''] + [v for k, v in IT.parse_extra(e.get('extra')).items() if not k.endswith('_question')])
+        rep['first_person'] += sorted({e['section'] for e in mine if speaks(said_by_page(e))})
 
 
 def mark_filed(tables, key, found, audit):
@@ -311,6 +456,62 @@ def mark_filed(tables, key, found, audit):
                 if x.get('unfit'): continue
                 x.update({k: cell(v) for k, v in mark.items()})
                 e['extra'] = IT.fmt_extra(x); n += 1
+    return n
+
+
+def restate_record(tables, key, found):
+    """Restate the record note of a group filed when it ended in "Compared with" and the researcher's account of the
+    comparison, which repeated the line under the title as a fragment. Only a note that is word for word what that
+    filing wrote is restated, so a note anyone has edited since is left alone. Returns whether it changed."""
+    r = found.get('research') or {}
+    g = next((g for g in tables.groups if g.get('key') == key), None)
+    if not g: return False
+    short, how = clean(g.get('compare')), clean(r.get('comparison'))
+    if not how or how == short or how.lower().startswith('the comparison'): return False
+    note = clean(r.get('record_note'))
+    old = impersonal(' '.join(x for x in (note, 'Compared with ' + how) if x))
+    if clean(g.get('record')) != old: return False
+    new = impersonal(' '.join(x for x in (note, more_than(short, how)) if x))
+    if new == old: return False
+    g['record'] = new
+    return True
+
+
+def question_of(ev):
+    """What a figure answers, as the source words it, without a researcher's note on the table it came from."""
+    return re.sub(r'\s*\((?:columns?|rows?|table|crosstabs?)\b[^)]*\)', '', clean(ev.get('question'))).strip()
+
+
+def ask_filed(tables, key, found):
+    """Give the typed figures of a group filed before its readings carried their question the question each answers,
+    from the finding whose two figures the reading shows (or, for a share of the group, whose figure it shows). Only
+    that one field is added; a row that already has it, or whose figure no confirmed finding gives, is left alone.
+    Returns how many rows took a question."""
+    r, vs = found.get('research') or {}, found.get('verdicts') or {}
+    verdicts = {v['id']: v for v in vs.get('items', []) if v.get('id')}
+    text_of = {p['key']: clean(p.get('text')) for p in tables.pages}
+    cands = {}
+    for i, nd in enumerate(r.get('needs') or []):
+        cands[('group_need', cap(nd.get('need')))] = [e for e in (judged(verdicts, f'n{i}.e{j}', ev) for j, ev in enumerate(nd.get('evidence') or [])) if e]
+    for i, it in enumerate(r.get('conclusions') or []):
+        ev = judged(verdicts, f'c{i}', it.get('evidence'))
+        if ev: cands[('group_conclusion', cap(it.get('conclusion')))] = [ev]
+    n = 0
+    for e in tables.edges:
+        if e.get('page') != key or e.get('section') not in ('group_need', 'group_conclusion'): continue
+        evs = cands.get((e['section'], text_of.get(e.get('claim')) if e['section'] == 'group_need' else clean(e.get('text'))))
+        if not evs: continue
+        x = IT.parse_extra(e.get('extra'))
+        got = False
+        for col, ask, shows in (('reading', 'reading_question', lambda ev, t: clean(ev.get('group_reading')) in t and clean(ev.get('comparison_reading')) in t),
+                                ('prevalence', 'prevalence_question', lambda ev, t: re.sub(r'[^\d.]', '', t) and re.sub(r'[^\d.]', '', t) in re.sub(r'[^\d.%]', ' ', clean(ev.get('group_reading'))))):
+            t = clean(x.get(col)).replace('%7C', '|')
+            if not t or x.get(ask): continue
+            # of two findings whose figures the row shows, the one whose words it shows more of is the one it came from
+            ev = max((ev for ev in evs if clean(ev.get('group_reading')) and shows(ev, t)), default=None,
+                     key=lambda ev: len(clean(ev.get('group_reading'))) + len(clean(ev.get('comparison_reading'))))
+            if ev and question_of(ev): x[ask] = cell(question_of(ev)); got = True
+        if got: e['extra'] = IT.fmt_extra(x); n += 1
     return n
 
 
@@ -333,14 +534,25 @@ def main():
         found = json.load(open(f))
         key = found['key']
         if only and key not in only: continue
+        ef = os.path.join(get('--edits', os.path.join(HERE, 'edits')), key + '.json')
         if key in have:
+            # a filed group's own rows take no edits, but what is read from its research to mark them is read as edited,
+            # so a question an editor dropped is not put back
+            found = apply_edits(found, json.load(open(ef)).get('edits') if os.path.exists(ef) else [])[0]
             marked = mark_filed(tables, key, found, {i: v for i, v in (audits.get(key) or {}).items() if v.get('unfit')})
-            print(f'{key}: already filed, left as it is' + (f'; {marked} unfit ties marked on its rows' if marked else '')); changed |= bool(marked)
+            asked = ask_filed(tables, key, found)
+            restated = restate_record(tables, key, found)
+            print(f'{key}: already filed, left as it is' + (f'; {marked} unfit ties marked on its rows' if marked else '')
+                  + (f'; {asked} typed figures given the question they answer' if asked else '')
+                  + ('; its record note no longer repeats the comparison' if restated else '')); changed |= bool(marked or asked or restated)
             continue
         if not found.get('verdicts'): print(f'{key}: owed a second reader, not filed'); continue
         if key not in waves: print(f'{key}: in no wave file, not filed'); continue
+        found, done, refused = apply_edits(found, json.load(open(ef)).get('edits') if os.path.exists(ef) else [])
         filer.group(waves[key], found, {i: v for i, v in (audits.get(key) or {}).items() if v.get('unfit')})
         rep = filer.report[key]
+        rep.update(edits=len(done), edits_refused=refused)
+        if done or refused: print(f'{key}: {len(done)} wording edits applied' + (f', {len(refused)} refused (see the report)' if refused else ''))
         print(f"{key}: {rep['needs']} needs, {rep['findings']} findings, {len(rep['not_shown'])} ties not shown, "
               f"{len(rep['held'])} held, {len(rep['dropped'])} dropped, {len(rep['not_common'])} flagged common whose tie claims a gap, {len(rep['unfit'])} unfit ties, {rep['rows']} group rows")
         if rep.get('first_person'): print(f"  {key}: first person left in {', '.join(rep['first_person'])}; reword it in IMPERSONAL")

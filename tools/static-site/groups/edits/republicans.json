@@ -1,0 +1,304 @@
+{
+ "key": "republicans",
+ "edits": [
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[7].evidence[0].group_reading",
+   "action": "reword",
+   "from": "76% to 79%",
+   "to": "76% to 79% favored restrictions on imports (2018 through July 2025)",
+   "why": "The Republican figure never said which answer it counts or which years it covers. The finding states that 76% to 79% of Republicans favored restrictions on imports in Chicago Council surveys from 2018 through July 2025, so the line now says both.",
+   "check": "The from text matches. The finding states that 76% to 79% of Republicans favored restrictions on imports in Chicago Council surveys from 2018 through July 2025, so naming the answer and the years is supported. The figure is the group's own, so no population needs naming.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[7].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "61% of Democrats favor loosening restrictions",
+   "to": "61% of Democrats who favored loosening trade restrictions (2025)",
+   "why": "The Democratic figure counts the opposite answer and comes from one year. The line now names that answer and its year, as the finding gives them, so nobody reads the two figures as shares of the same answer. No Democratic share for restrictions is invented, because the source gives none (n7.e0).",
+   "check": "The from text matches. The finding and the n7.e0 note give 61% of Democrats favoring loosening trade restrictions in 2025. The new reading names that answer and its year and invents no Democratic share for restrictions. The reading still contains 'Democrats', so read_as adds no second name for the comparison group.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[12].evidence[0].group_reading",
+   "action": "reword",
+   "from": "65% of Republican-aligned voters",
+   "to": "65% of Republican and Republican-leaning voters",
+   "why": "Names the population the figure measures in the finding's own words. The question below now says what the share counts.",
+   "check": "The from text matches. The finding's own words are '65% of Republican and Republican-leaning voters'. The figure measures voters, not the whole group, so naming that population follows the rule. With edit 4, the line now says what the share counts.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[12].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "54% of Democratic-aligned voters",
+   "to": "54%",
+   "why": "The comparison group was named twice in different words ('54% of Democratic-aligned voters (Democrats and Democratic leaners)'). The figure alone, followed by the comparison group, names it once.",
+   "check": "The from text matches. With the reading '54%', read_as adds '(Democrats and Democratic leaners)' once, which ends the double naming the fault describes. The question in edit 4 already says the figure is for registered voters.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[12].evidence[0].question",
+   "action": "reword",
+   "from": "Age of registered voters by party",
+   "to": "Share of registered voters aged 50 or older (2023)",
+   "why": "The label never said the 65% and 54% are the shares aged 50 or older. The finding states the measure (were 50 or older), the population (registered voters) and the year (2023 data).",
+   "check": "The from text matches. The finding says the figures are the shares of 2023 registered voters who were 50 or older, so the new label states the measure, population and year it gives. This fixes the unreadable figure the fault names.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[4].evidence[0].question",
+   "action": "reword",
+   "from": "Whether abortion should be legal or illegal in all or most cases",
+   "to": "Whether abortion should be legal or illegal in all or most cases (share saying illegal in all or most cases)",
+   "why": "The label named both answers, so a reader could not tell which one the 57% counts. The finding says the 57% and 14% are the shares saying illegal in all or most cases.",
+   "check": "The from text matches. The finding says the 57% and 14% are shares saying illegal in all or most cases. The label now names the answer counted, matching the neighbouring '(share saying ...)' lines.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.splits[0].split",
+   "action": "reword",
+   "from": "Republicans who call themselves MAGA supporters, 67% of Republicans in July 2025, backed economic aid to Ukraine less often (35%) than other Republicans (57%).",
+   "to": "Republicans who call themselves MAGA supporters, 67% of Republicans in July 2025, backed additional economic aid to Ukraine less often (35%) than other Republicans (57%).",
+   "why": "The survey asked about more (additional) economic aid, as the finding and quote say. Without 'more', the headline claims a broader position than the evidence shows.",
+   "check": "The aim is right and the from text matches: the finding and quote are about more (additional) economic aid. But 'backed more economic aid ... less often' puts 'more' beside 'less', which a general reader can stumble on. The quote and the question both say 'additional', which is clearer and just as supported.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.size",
+   "action": "reword",
+   "from": "About 48% of registered voters in 2023, and about 48% of U.S. adults in early 2025 (29% who identify as Republicans and 19% who lean Republican).",
+   "to": "About 48% of registered voters in 2023.",
+   "why": "Only the 2023 figure for registered voters has a source (the 2023 Pew report, confirmed). The early-2025 figure for adults and its 29%/19% split have no source in the research, so they are cut and not left resting on a report that does not carry them.",
+   "check": "The from text matches. Only the 2023 registered-voter figure has a source (size_evidence, confirmed). No early-2025 figure or 29%/19% split appears anywhere in the research or verdicts, so no narrower sourced wording could keep that half. Cutting it fixes the mismatched citation.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.arguments[2]",
+   "action": "drop",
+   "from": "An appeal to military strength as the way to keep the peace carries more weight with Republicans than with Democrats.",
+   "to": "",
+   "why": "The finding measures a policy priority (strengthening the military as a top priority), not how persuasive a peace-through-strength appeal is. It is the same 56% against 23% figure already shown for the military need. A wording that matched the figure would only repeat that need, so no narrower argument fits the section.",
+   "check": "The from text matches. The finding measures a policy priority (strengthening the military as a top priority), not how persuasive a peace-through-strength appeal is. The fault and the second reader both note that rewording the row to match would only repeat the military need's Measured line, so no narrower wording fits the section. Dropping only marks the row.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.needs[5].need",
+   "action": "reword",
+   "from": "Republicans need assurance that only eligible citizens vote, through photo identification at the polls and proof of citizenship at registration.",
+   "to": "Republicans need assurance that only eligible citizens vote, through photo identification at the polls.",
+   "why": "The Measured line and the tie cover only photo identification at the polls, so the need is narrowed to what they measure. A reader will no longer take the 98% figure as support for a second policy.",
+   "check": "The from text matches. The Measured line and the tie cover only photo identification at the polls, and the fault offers this narrowing as its first fix. Keeping proof of citizenship would need a second reading on the Measured line, which a wording edit cannot add without mixing two questions. The new need is narrower and still stands on its own.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.needs[5].measured_by",
+   "action": "reword",
+   "from": "Share of Republicans favoring photo identification and proof of citizenship rules",
+   "to": "Share of Republicans favoring photo identification at the polls",
+   "why": "Repeats the same two-policy bundling on the need's own page. Narrowed to match the narrowed need and the measure shown for it.",
+   "check": "The from text matches. measured_by goes onto the need's own interest page, so leaving it with both policies would repeat on that page the bundling fault 9 names. The narrowed text matches the narrowed need and the photo-ID figure shown for it.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.needs[3].need",
+   "action": "reword",
+   "from": "Republicans need protection from violent crime in the places where they live and work.",
+   "to": "Republicans need protection from violent crime.",
+   "why": "Both findings are national (crime reduction as a priority for the president and Congress, violent crime as a national problem). Nothing measures the local clause, so it is cut and the need matches its measure.",
+   "check": "The from text matches. Both findings are national (crime reduction as a priority for the president and Congress, violent crime as a very big national problem), and nothing measures the local clause. Cutting it makes the need narrower and matches the measure. It also avoids the restatement of the measure that the fault warned against.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.record[3].did",
+   "action": "reword",
+   "from": "Party leaders and delegates at the 2024 Republican National Convention, not rank-and-file voters, adopted a platform pledging no cuts to Social Security or Medicare.",
+   "to": "Delegates at the 2024 Republican National Convention adopted a platform pledging no cuts to Social Security or Medicare.",
+   "why": "Names the actor plainly and drops the repeated 'not rank-and-file voters'. With that phrase the row said the group had not done what its section lists, and Who They Are and the record note already say the platform speaks for delegates. The second reader notes that the convention formally adopted the platform and that 'adopted by party delegates' is a fair description.",
+   "check": "The from text matches. Dropping 'Party leaders and' and 'not rank-and-file voters' narrows the row to the actor the second reader confirms: the platform was formally adopted at the convention, and 'adopted by party delegates' is a fair description. The row names its actor plainly, which is the fix the fault proposed. Other groups' What They Did sections list acts by bodies that act for the group in the same way.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.record[4].did",
+   "action": "reword",
+   "from": "Party leaders and delegates at the 2024 Republican National Convention, not rank-and-file voters, adopted a platform that leaves abortion law to the states.",
+   "to": "Delegates at the 2024 Republican National Convention adopted a platform that leaves abortion law to the states.",
+   "why": "The same repeated phrase, trimmed the same way as the Social Security row, so the row names its actor without saying the group did not do it.",
+   "check": "The from text matches. The trim is the same as in edit 12, and the r4 verdict confirms the platform text on leaving abortion law to the states.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.record[5].did",
+   "action": "reword",
+   "from": "Party leaders and delegates at the 2024 Republican National Convention, not rank-and-file voters, adopted a platform backing baseline tariffs on foreign-made goods.",
+   "to": "Delegates at the 2024 Republican National Convention adopted a platform backing baseline tariffs on foreign-made goods.",
+   "why": "The same repeated phrase, trimmed the same way as the other two platform rows.",
+   "check": "The from text matches. The trim is the same as in edit 12, and the r5 verdict confirms the baseline-tariff wording.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.record[2]",
+   "action": "drop",
+   "from": "The coalition that voted Republican for president in 2024 was 78% White and 10% Hispanic, against 86% White and 7% Hispanic in 2020.",
+   "to": "",
+   "why": "A racial makeup is not something the group did, and the row fits or cuts against no need, so it does not belong under What They Did. No act-shaped wording is true to the finding. An edit cannot move a row to Divisions Inside the Group, where the fault would put it. A drop marks the entry and keeps it in the research, so it can be filed there later.",
+   "check": "The from text matches. A racial makeup of Trump's voters is not a vote, spending, lawsuit or decision, and the row fits or cuts against no need. No act-shaped wording is true to the finding without inferring counts it does not give. An edit cannot move the row, and a drop keeps it in the research.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.stories[4].evidence.year",
+   "action": "reword",
+   "from": "2024",
+   "to": "2025",
+   "why": "The story cites the February 2025 Pew report: its URL is the 2025 file, every other row dates the same title 2025, and the second reader's check (s4) found the report of Feb. 20, 2025 carrying both the May 2024 and early-2025 figures. With 2025 the citation names one source, not what looks like two.",
+   "check": "The from text '2024' matches. The URL is the February 2025 report, the same title is dated 2025 elsewhere in the research, and the s4 verdict identifies the report as Pew's of Feb. 20, 2025, carrying both the May 2024 and the early-2025 figures. The year is corrected to what the second reader's check gives, and the citation now names one source.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.record_note",
+   "action": "reword",
+   "from": "The record for this group is strong: large probability-based surveys (Pew Research Center's American Trends Panel, Gallup, AP-NORC, the Chicago Council with Ipsos), a validated-voter study and official election returns all report Republicans separately. Gallup's figures count party identifiers without leaners and rest on about 240 Republicans per question. The figure on the 2020 election dates from early 2021. The party platform speaks for convention delegates, not for rank-and-file voters.",
+   "to": "The record for this group is strong: large probability-based surveys (Pew Research Center's American Trends Panel, Gallup, AP-NORC, the Chicago Council with Ipsos) and a validated-voter study report Republicans separately, and official election returns give the vote for the Republican nominee. Gallup's figures count party identifiers without leaners and rest on about 240 Republicans per question. The figure on the 2020 election dates from early 2021. The party platform speaks for convention delegates, not for rank-and-file voters.",
+   "why": "Official returns count votes for the Republican nominee, not Republicans as the page defines them. The note now says what the returns give, in the same words as the What They Did row. Everything else in the note is unchanged.",
+   "check": "The from text matches. Official returns count votes for the Republican nominee, not Republicans as the page defines them. The new clause says what the returns give, in line with the What They Did row. The rest of the note is unchanged and nothing is broadened.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.arguments[0].weighed_less_by",
+   "action": "reword",
+   "from": "Democrats and religiously unaffiliated adults",
+   "to": "Democrats",
+   "why": "The finding gives figures only for Republicans and Democrats. No figure for religiously unaffiliated adults appears in the research, so that group is cut, which leaves only who the evidence covers.",
+   "check": "The from text matches. The a0 finding gives figures only for Republicans and Democrats, and no figure for religiously unaffiliated adults on the Bible-versus-will-of-the-people question appears in the research. Cutting that group narrows the row to who the evidence covers.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.stories[0].rejected_by",
+   "action": "reword",
+   "from": "Democrats and the state officials who certified the 2020 results reject it.",
+   "to": "Democrats, and the state officials who certified the 2020 results.",
+   "why": "After the label 'Mostly rejected by:', 'reject it' said the verb twice, and 'it' had to point back at the label. The field now just names who rejects the story.",
+   "check": "The from text matches. The edit removes the doubled verb and the 'it' that pointed back at the label, and adds no claim. The comma keeps 'who certified' from reading as if it also described Democrats.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.needs[6].evidence[0].question",
+   "action": "reword",
+   "from": "How important it is to have a president who stands up for people with your religious beliefs",
+   "to": "How important it is to have a president who stands up for people with your religious beliefs (share saying very or somewhat important)",
+   "why": "The label did not say which answer the 78% and 53% count. The finding says very or somewhat important, so the label now says so, as the neighbouring lines do.",
+   "check": "The from text matches. The finding and the n6.e0 verdict say the 78% and 53% count 'very or somewhat important', so the label now names the answer counted, as the neighbouring lines do.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.not_found[3]",
+   "action": "reword",
+   "from": "No survey from 2023 to 2025 on whether Republicans accept the 2020 election result was found; the figure reported dates from early 2021.",
+   "to": "No survey from 2023 to 2025 on whether Republicans accept the 2020 election result was found.",
+   "why": "The second half repeated the record note's sentence on the early-2021 figure, and the story row dates the figure itself. The gap is stated once.",
+   "check": "The from text matches. The dropped clause repeats the record note's sentence on the early-2021 figure, and the story row dates that figure itself, so nothing is lost. The gap stands on its own.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.needs[11].would_confirm",
+   "action": "reword",
+   "from": "A survey showing Republican support for tariffs falling among Republicans who say tariffs have raised their own costs.",
+   "to": "A survey showing support for tariffs falling among Republicans who say tariffs have raised their own costs.",
+   "why": "'Republican support ... among Republicans' named the group twice. The second reader found the missing Democratic comparison is not a fault for this line, so nothing else changes.",
+   "check": "The from text matches. The edit removes the double naming ('Republican support ... among Republicans') and keeps the test otherwise unchanged. The second reader found no fault in the missing Democratic comparison for this line.",
+   "round": 1
+  }
+ ],
+ "turned_down": [],
+ "unfixed": [
+  {
+   "fault_id": 6,
+   "reason": "The sentence 'An older age profile among Republican voters is the age profile offered for a pension need...' is not in the group's research or verdicts. It is the tie audit's reason for setting aside the tie on the Social Security benefits need (need 12), stored in tools/static-site/groups/audit.json, so no edit to this file can reach it. The fix belongs in that audit record, for example: 'That Republican voters are older on average shows who would be affected by benefit cuts, not that Republicans care more than Democrats of the same age about protecting benefits from cuts.'",
+   "round": 1
+  },
+  {
+   "fault_id": 11,
+   "reason": "The header line 'Compared with U.S. adults, and Democrats.' is put together by the build from the wave file's comparison field ('U.S. adults, and Democrats and Democratic-leaning independents' in groups/wave_b.json), not from the research. The research's own comparison field already puts Democrats first. This is a layout matter for the site's code.",
+   "round": 1
+  },
+  {
+   "fault_id": 12,
+   "reason": "The caption defining Drives under the needs table is written by the site's code, not by the research. The fix ('more than the group it is compared with') belongs in the renderer.",
+   "round": 1
+  },
+  {
+   "fault_id": 21,
+   "reason": "'Kind of need' shows the need's rung from the site's fixed list of rungs. The research's rung values are correct names from that list. Saying that the label is the need's rung on Maslow's ladder belongs in the guide's group-needs part and in the hover text, both in the site's code.",
+   "round": 1
+  }
+ ]
+}

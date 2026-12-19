@@ -275,9 +275,12 @@ class Similarity:
             norm = math.sqrt(sum(x * x for x in v.values()))
             self._gv[p] = {k: x / norm for k, x in v.items() if x} if norm else {}
         self._pairs = None
+        self._group_of = None
+        self._held = 0
         self._uniq = None
         self._byparent = None
         self._scored = None
+        self._scored_on = None
         self._findings = None
         self._unreached = None
         self.paircap = PAIRCAP
@@ -342,6 +345,7 @@ class Similarity:
                 full += 1
                 sc = 0.5 * wj + 0.5 * self._gcos(a, b)
                 if sc < self.flag: continue
+                if self.one_groups_cells(a, b): self._held += 1; continue
                 out.append({'a': a, 'b': b, 'ces': sc,
                             'equiv': self.equivalence(a, b), 'uniq': self.uniqueness(a, b),
                             'shared_parent': self.shared_parent(a, b), 'scored_parent': self.scored_parent(a, b),
@@ -362,6 +366,26 @@ class Similarity:
             self._findings = {frozenset((e['page_id'], e['claim_id'])) for e in getattr(self.c, 'norm_edges', ())
                               if e.get('section') == 'evidence' and e.get('claim_id') and e.get('page_id')}
         return frozenset((a, b)) in self._findings
+
+    def one_groups_cells(self, a, b):
+        """Whether the two are cells of one group's page that no page weighs side by side: two of its needs, the
+        claims that tie them to the group, or findings filed under two different ties. They read alike because each
+        names the group and the people it is compared with ("A larger share of Reform Jews than of U.S. adults say
+        ..."), and they pad nothing, as a finding beside the claim it is filed on pads nothing. Two findings under
+        one tie are weighed together, so they are still flagged. How many pairs this held back is in report()."""
+        if self._group_of is None:
+            c, tab = self.c, getattr(self.c, 'tabs', {})
+            ties, self._group_of = {}, {}
+            for g, rows in (getattr(c, 'group_rows', None) or {}).items():
+                for e in rows:
+                    if e.get('section') != 'group_need': continue
+                    for k in (e.get('claim'), e.get('drives')):
+                        if k in tab: self._group_of.setdefault(tab[k], g)
+                    if e.get('drives') in tab: ties[tab[e['drives']]] = g
+            for e in getattr(c, 'norm_edges', ()):
+                if e.get('page_id') in ties and e.get('claim_id'): self._group_of.setdefault(e['claim_id'], ties[e['page_id']])
+        g = self._group_of.get(a)
+        return g is not None and g == self._group_of.get(b) and not self.scored_parent(a, b)
 
     def equivalence(self, a, b):
         """The equivalence page connecting these two, if anyone has opened one."""
@@ -396,12 +420,12 @@ class Similarity:
         a repeat can pad a score. Two outcomes of a falsifiability test, the prediction if true beside the
         prediction if false, or a belief and its own variant under Similar Beliefs read alike on purpose and pad
         nothing."""
-        if self._scored is None:
-            self._scored = {}
+        if self._scored_on is None:
+            self._scored_on = {}
             for e in getattr(self.c, 'norm_edges', ()):
                 if e.get('section') in ('argument', 'evidence', 'prediction') and e.get('claim_id'):
-                    self._scored.setdefault(e['claim_id'], set()).add((e['page_id'], e.get('side')))
-        both = self._scored.get(a, set()) & self._scored.get(b, set())
+                    self._scored_on.setdefault(e['claim_id'], set()).add((e['page_id'], e.get('side')))
+        both = self._scored_on.get(a, set()) & self._scored_on.get(b, set())
         return sorted({page for page, _side in both})
 
     def by_parent(self):
@@ -420,7 +444,7 @@ class Similarity:
         ps = self.pairs()
         return {'shown': ps[:limit], 'total': len(ps), 'hidden': max(0, len(ps) - limit),
                 'unguarded': len(self.unguarded()), 'claims': len(self.texts),
-                'candidates': self._candidates, 'compared': self._scored, 'paircap': self.paircap,
+                'candidates': self._candidates, 'compared': self._scored, 'paircap': self.paircap, 'one_group': self._held,
                 'unreached': sorted(self._unreached or ())}
 
     def unguarded(self):

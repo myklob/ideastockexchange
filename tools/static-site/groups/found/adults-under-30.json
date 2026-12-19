@@ -1,0 +1,2135 @@
+{
+ "key": "adults-under-30",
+ "research": {
+  "name": "Adults under 30",
+  "aka": [
+   "young adults",
+   "young voters",
+   "young people",
+   "youth ages 18 to 29",
+   "Generation Z adults and the youngest Millennials"
+  ],
+  "definition": "Adults under 30 are U.S. residents ages 18 to 29, mostly Generation Z adults plus the youngest Millennials. The group is an age band, not a membership body, and survey organisations such as the Harvard Kennedy School Institute of Politics and CIRCLE at Tufts University poll it as a bloc. It is easily confused with \"youth\" samples that run to age 34 (CIRCLE's post-election poll, Gallup's 18 to 34 band) and with teenagers under 18, who cannot vote.",
+  "size": "About 53.8 million U.S. residents were ages 18 to 29 on July 1, 2024, roughly 16% of the 340.1 million resident population (Census Bureau estimate).",
+  "size_evidence": {
+   "kind": "statistics",
+   "finding": "Census Bureau Vintage 2024 estimates, summed over single years of age 18 through 29, put the resident population ages 18 to 29 at 53,823,057 on July 1, 2024, out of 340,110,988 U.S. residents.",
+   "source_title": "Annual Estimates of the Resident Population by Single Year of Age and Sex for the United States: April 1, 2020 to July 1, 2024 (NC-EST2024-AGESEX-RES)",
+   "publisher": "U.S. Census Bureau",
+   "year": "2024",
+   "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/national/asrh/nc-est2024-agesex-res.csv",
+   "quote": "0,999,331515736,331577720,332099760,334017321,336806231,340110988",
+   "group_reading": "53,823,057 (sum of ages 18 to 29, POPESTIMATE2024)",
+   "comparison_reading": "340,110,988 (all ages)",
+   "comparison_group": "U.S. resident population",
+   "question": "Resident population by single year of age, July 1, 2024"
+  },
+  "organised": "Not organised as one body. The group is an age band; parts of it organise through campus and student groups, party youth wings and issue organisations, but no organisation's membership approaches the whole band, so its views are known mainly from surveys and from vote and turnout analyses.",
+  "speaks_for": "No organisation speaks for the whole group on the record. Its views are documented by the Harvard Kennedy School Institute of Politics Harvard Youth Poll (about 2,000 adults 18 to 29 each spring and fall, fielded by Ipsos KnowledgePanel) and by CIRCLE at Tufts University, which estimates youth turnout and analyses AP VoteCast by age; Gallup, KFF and the Federal Reserve publish age breakdowns.",
+  "record_note": "The record is strong on surveys and thin on comparisons. The Harvard Youth Poll and CIRCLE survey only young people, so many youth readings here have no older comparison; Gallup reports 18 to 34 and generation bands rather than 18 to 29. Pew Research Center pages, AP VoteCast's own tables, Cato, AARP and the Social Security Administration refused access in this task, so the Social Security readings (Cato, Nationwide/Harris, the 2026 Trustees date) come through a Fortune news report. Gallup's depression reading is from 2023.",
+  "comparison": "U.S. adults of all ages, or the older age bands each source reports (30 to 64, 55 and older, 60 and older, 65 and older); within-party comparisons (young against older Republicans) where a source gives only those.",
+  "needs": [
+   {
+    "need": "Adults under 30 need homes to rent or buy at prices an entry-level income can carry, so that moving out of a parent's home is within reach.",
+    "rung": "safety",
+    "conflict": "housing and zoning",
+    "status": "current",
+    "tie_claim": "A smaller share of adults ages 18 to 29 than of U.S. adults own their home.",
+    "value": "Independence",
+    "measured_by": "Homeownership rate of adults 18 to 29 and of householders under 35; share of adults under 30 living with a parent.",
+    "shared_with_most": false,
+    "prevalence": "41%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In the Federal Reserve's 2025 Survey of Household Economics and Decisionmaking, 24% of adults 18 to 29 owned their home and 44% rented, against 63% and 27% of all adults.",
+      "source_title": "Economic Well-Being of U.S. Households in 2025: Housing",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "year": "2025",
+      "url": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-housing.htm",
+      "quote": "Sixty-three percent of adults owned their home, while 27 percent rented.",
+      "group_reading": "24% own, 44% rent (Table 45, ages 18 to 29)",
+      "comparison_reading": "63% own, 27% rent",
+      "comparison_group": "All U.S. adults",
+      "question": "Housing tenure: own, rent, or other arrangement"
+     },
+     {
+      "kind": "statistics",
+      "finding": "In the third quarter of 2026, 36.6% of U.S. householders under 35 owned their home, against 65.5% of all householders and 79.1% of householders 65 and older; the under-35 rate was 38.3% in the third quarter of 2023.",
+      "source_title": "Quarterly Residential Vacancies and Homeownership, Third Quarter 2026",
+      "publisher": "U.S. Census Bureau",
+      "year": "2026",
+      "url": "https://www.census.gov/housing/hvs/files/currenthvspress.pdf",
+      "quote": "The third quarter 2026 homeownership rate was highest for those householders aged 65 years and over (79.1 percent) and lowest for those householders under 35 years of age (36.6 percent).",
+      "group_reading": "36.6% (householders under 35)",
+      "comparison_reading": "65.5%",
+      "comparison_group": "All U.S. householders",
+      "question": "Homeownership rate by age of householder (Table 6)"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the spring 2026 Harvard Youth Poll, 41% of adults 18 to 29 said rising housing prices affect them a lot, and 40% called housing an urgent national crisis.",
+      "source_title": "Harvard Youth Poll, 52nd Edition, Spring 2026",
+      "publisher": "Harvard Kennedy School Institute of Politics",
+      "year": "2026",
+      "url": "https://iop.harvard.edu/index%2Ephp/youth-poll/52nd-edition-spring-2026",
+      "quote": "rising housing prices (41%)",
+      "group_reading": "41% affected a lot",
+      "question": "How much rising housing prices affect you personally"
+     }
+    ],
+    "against": [
+     {
+      "point": "Asked which economic issue government should put first, only 11% to 12% of young Democrats, Republicans and independents chose housing in the fall 2025 Harvard Youth Poll, far behind inflation.",
+      "quote": "Housing registers consistently across political parties",
+      "source_title": "Harvard Youth Poll Reveals Mounting Strain on Young Americans (press release, Fall 2025)",
+      "url": "https://iop.harvard.edu/press-releases/harvard-youth-poll-reveals-mounting-strain-young-americans-financial-institutional"
+     },
+     {
+      "point": "Homeownership rises with age in every year of the Census series, so part of the gap reflects life stage rather than a need felt more strongly by the young.",
+      "source_title": "Quarterly Residential Vacancies and Homeownership, Third Quarter 2026",
+      "url": "https://www.census.gov/housing/hvs/files/currenthvspress.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Adults under 30 need student loan payments sized to entry-level pay, so that paying for college does not block saving, renting or buying a home.",
+    "rung": "safety",
+    "conflict": "education and schools",
+    "status": "current",
+    "tie_claim": "A larger share of adults ages 18 to 29 than of U.S. adults owe student loans.",
+    "value": "Economic opportunity",
+    "measured_by": "Share of adults 18 to 29 with outstanding student loans and share of young borrowers paying their full required amount.",
+    "shared_with_most": false,
+    "prevalence": "25%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In the Federal Reserve's 2025 survey, 25% of adults 18 to 29 had outstanding student loans for their own education, against 16% of all adults and 5% of adults 60 and older.",
+      "source_title": "Economic Well-Being of U.S. Households in 2025: Credit",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "year": "2025",
+      "url": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-credit.htm",
+      "quote": "Younger adults, Black adults, and women were more likely to have student loans",
+      "group_reading": "25%",
+      "comparison_reading": "16%",
+      "comparison_group": "All U.S. adults",
+      "question": "Has outstanding student loans for own education (Table 43)"
+     }
+    ],
+    "against": [
+     {
+      "point": "Three in four adults 18 to 29 have no student loans, and adults 30 to 44 hold them at nearly the same rate (22%), so the burden is not distinctive to the under-30 band.",
+      "quote": "Sixteen percent of all adults had outstanding student loans in 2025.",
+      "source_title": "Economic Well-Being of U.S. Households in 2025: Credit",
+      "url": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-credit.htm"
+     },
+     {
+      "point": "The Fed ties falling behind on payments mainly to income; 69% of borrowers 18 to 29 paid their full required amount, close to 73% of all borrowers (Table 44).",
+      "quote": "Falling behind on payments was closely tied to one's income.",
+      "source_title": "Economic Well-Being of U.S. Households in 2025: Credit",
+      "url": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-credit.htm"
+     }
+    ]
+   },
+   {
+    "need": "Adults under 30 need health care at a price that never forces skipping or postponing treatment that is needed.",
+    "rung": "safety",
+    "conflict": "health care",
+    "status": "current",
+    "tie_claim": "A larger share of adults under 30 than of U.S. adults skipped or postponed needed health care in the past year because of cost.",
+    "value": "Health",
+    "measured_by": "Share of adults under 30 who skipped or postponed needed care because of cost in the past 12 months.",
+    "shared_with_most": false,
+    "prevalence": "40%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In KFF's May 2026 Survey of Health Access and Caregiving, 40% of adults under 30 said they skipped or postponed needed health care in the past 12 months because of cost, against 28% of all adults.",
+      "source_title": "Americans' Challenges with Health Care Costs",
+      "publisher": "KFF",
+      "year": "2026",
+      "url": "https://www.kff.org/health-costs/issue-brief/americans-challenges-with-health-care-costs/",
+      "quote": "About three in ten (28%) adults say in the past 12 months they have skipped or postponed getting health care",
+      "group_reading": "40%",
+      "comparison_reading": "28%",
+      "comparison_group": "All U.S. adults",
+      "question": "Skipped or postponed needed health care in the past 12 months because of cost"
+     }
+    ],
+    "against": [
+     {
+      "point": "Uninsured adults under 65 skip care for cost far more often (62%) than adults under 30 as a whole, so insurance status may drive much of the age gap.",
+      "quote": "Uninsured adults under age 65 (62%), young adults under age 30 (40%), Hispanic adults (34%),",
+      "source_title": "Americans' Challenges with Health Care Costs",
+      "url": "https://www.kff.org/health-costs/issue-brief/americans-challenges-with-health-care-costs/"
+     }
+    ]
+   },
+   {
+    "need": "Adults under 30 need care for depression and other mental health conditions that is easy to reach and afford.",
+    "rung": "safety",
+    "conflict": "health care",
+    "status": "current",
+    "tie_claim": "A larger share of adults ages 18 to 29 than of U.S. adults currently have or are being treated for depression.",
+    "value": "Well-being",
+    "measured_by": "Share of adults 18 to 29 reporting current depression or treatment; life-evaluation rankings of people under 30.",
+    "shared_with_most": false,
+    "prevalence": "24.6%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Gallup's 2023 survey, 24.6% of adults 18 to 29 said they currently have or are being treated for depression, against 17.8% of all U.S. adults.",
+      "source_title": "U.S. Depression Rates Reach New Highs",
+      "publisher": "Gallup",
+      "year": "2023",
+      "url": "https://news.gallup.com/poll/505745/depression-rates-reach-new-highs.aspx",
+      "quote": "adults aged 18 to 29 (24.6%) also have the highest rates of current depression",
+      "group_reading": "24.6%",
+      "comparison_reading": "17.8%",
+      "comparison_group": "All U.S. adults",
+      "question": "Currently have or are being treated for depression"
+     },
+     {
+      "kind": "expert_data",
+      "finding": "The World Happiness Report 2024, using 2021 to 2023 data, found the United States ranks 50 or more places lower on life evaluations for people under 30 than for people 60 and older.",
+      "source_title": "World Happiness Report 2024, Chapter 2: Happiness of the younger, the older, and those in between",
+      "publisher": "World Happiness Report (Wellbeing Research Centre, University of Oxford, with Gallup data)",
+      "year": "2021-2023",
+      "url": "https://worldhappiness.report/ed/2024/happiness-of-the-younger-the-older-and-those-in-between/",
+      "quote": "the biggest discrepancies in the United States and Canada where the gap is 50 places or more.",
+      "comparison_group": "U.S. adults 60 and older",
+      "question": "Country ranking by average life evaluation, by age group"
+     }
+    ],
+    "against": [
+     {
+      "point": "Adults 30 to 44 report lifetime depression diagnoses at the same rate as adults 18 to 29, so the gap is with adults over 44, not with everyone 30 and older; the Gallup data are also from 2023.",
+      "quote": "Those aged 18 to 29 (34.3%) and 30 to 44 (34.9%) have significantly greater depression diagnosis rates",
+      "source_title": "U.S. Depression Rates Reach New Highs",
+      "url": "https://news.gallup.com/poll/505745/depression-rates-reach-new-highs.aspx"
+     }
+    ]
+   },
+   {
+    "need": "Adults under 30 need a stable climate and a steady shift to clean energy across the decades of adult life still ahead.",
+    "rung": "safety",
+    "conflict": "climate and energy",
+    "status": "current",
+    "tie_claim": "A smaller share of Republicans ages 18 to 29 than of older Republicans support expanding U.S. oil and gas production.",
+    "value": "Stewardship",
+    "measured_by": "Support among adults under 30 for clean-energy and fossil-fuel policies; share naming climate change an urgent crisis.",
+    "shared_with_most": false,
+    "prevalence": "35%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In the 2025 University of Chicago EPIC and AP-NORC poll, 39% of Republicans 18 to 29 supported expanding U.S. oil and gas production, against 80% of older Republicans.",
+      "source_title": "About half of Americans view climate and energy policy as very important (2025 EPIC/AP-NORC poll)",
+      "publisher": "Energy Policy Institute at the University of Chicago and AP-NORC",
+      "year": "2025",
+      "url": "https://climate.uchicago.edu/insights/2025-poll-americans-views-on-climate-and-energy-policy/",
+      "quote": "While 39 percent of young Republicans support expanding U.S. oil and gas production",
+      "group_reading": "39% (Republicans 18 to 29)",
+      "comparison_reading": "80%",
+      "comparison_group": "Older Republicans",
+      "question": "Support for expanding U.S. oil and gas production"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same 2025 poll, 13% of Republicans 18 to 29 supported auctioning more public land for oil drilling, against 42% of Republicans 60 and older.",
+      "source_title": "About half of Americans view climate and energy policy as very important (2025 EPIC/AP-NORC poll)",
+      "publisher": "Energy Policy Institute at the University of Chicago and AP-NORC",
+      "year": "2025",
+      "url": "https://climate.uchicago.edu/insights/2025-poll-americans-views-on-climate-and-energy-policy/",
+      "quote": "Only 13 percent of young Republicans (18-29) support this, versus 42 percent of Republicans 60 and over.",
+      "group_reading": "13%",
+      "comparison_reading": "42%",
+      "comparison_group": "Republicans 60 and older",
+      "question": "Support for auctioning more public lands for oil drilling"
+     }
+    ],
+    "against": [
+     {
+      "point": "Climate ranks well below cost of living for the group: in spring 2026, 35% of adults 18 to 29 named climate change an urgent crisis against 46% for inflation and 40% for housing.",
+      "quote": "climate change (35%), fentanyl (31%), and crime (25%)",
+      "source_title": "Harvard Youth Poll, 52nd Edition, Spring 2026",
+      "url": "https://iop.harvard.edu/index%2Ephp/youth-poll/52nd-edition-spring-2026"
+     },
+     {
+      "point": "Climate was not among the three issues young voters most often named as deciding their 2024 vote in AP VoteCast.",
+      "quote": "Forty percent of youth selected \"the economy and jobs,\" 13% chose abortion, and 11% selected immigration",
+      "source_title": "CIRCLE 2024 Election Center (AP VoteCast analysis)",
+      "url": "https://circle.tufts.edu/2024-election"
+     },
+     {
+      "point": "The age comparison found is within the Republican Party only; no all-party comparison of climate worry by age was read."
+     }
+    ]
+   },
+   {
+    "need": "Adults under 30 need safety from gun violence and mass shootings at school, at work and in public places.",
+    "rung": "safety",
+    "conflict": "guns",
+    "status": "current",
+    "tie_claim": "A larger share of adults ages 18 to 29 than of U.S. adults worry that a mass shooting will affect their lives.",
+    "value": "Physical safety",
+    "measured_by": "Share of adults 18 to 29 who worry a mass shooting will affect their lives; gun deaths among adults under 30.",
+    "shared_with_most": false,
+    "prevalence": "60%",
+    "evidence": [
+     {
+      "kind": "observational",
+      "finding": "A University of Colorado Boulder study of nearly 1,700 adults 18 to 29, published in Social Science Quarterly, found more than 60% worry a mass shooting will affect their lives in some way and about 17% worry a lot.",
+      "source_title": "Young adults fear mass shootings, don't necessarily support gun control",
+      "publisher": "University of Colorado Boulder (CU Boulder Today)",
+      "year": "Fieldwork year not stated; published 2025",
+      "url": "https://www.colorado.edu/today/2025/10/27/young-adults-fear-mass-shootings-dont-necessarily-support-gun-control",
+      "quote": "More than 60% of adults aged 18 to 29 worry that a mass shooting will impact their lives in some way.",
+      "group_reading": "More than 60% worry; about 17% worry a lot",
+      "question": "Worry that a mass shooting will affect your life"
+     }
+    ],
+    "against": [
+     {
+      "point": "No source read measured the same worry among older adults, so the tie is untested.",
+      "source_title": "Young adults fear mass shootings, don't necessarily support gun control",
+      "url": "https://www.colorado.edu/today/2025/10/27/young-adults-fear-mass-shootings-dont-necessarily-support-gun-control"
+     },
+     {
+      "point": "Adults 18 to 34 are less likely than older adults to favor banning semiautomatic guns (43% against 61% of those 55 and older, October 2026).",
+      "quote": "Sixty-one percent of Americans aged 55 and older favor a ban, compared with 53% of those aged 35 to 54 and 43% of those aged 18 to 34.",
+      "source_title": "Majorities Favor Stricter Gun Laws, Assault Rifle Ban",
+      "url": "https://news.gallup.com/poll/716537/majorities-favor-stricter-gun-laws-assault-rifle-ban.aspx"
+     },
+     {
+      "point": "Among young Republicans, conservatives and men, greater fear of mass shootings goes with more opposition to gun restrictions, so the group splits on what safety requires.",
+      "quote": "the more they fear mass violence, the more they oppose firearm restrictions.",
+      "source_title": "Young adults fear mass shootings, don't necessarily support gun control",
+      "url": "https://www.colorado.edu/today/2025/10/27/young-adults-fear-mass-shootings-dont-necessarily-support-gun-control"
+     }
+    ]
+   },
+   {
+    "need": "Adults under 30 need control over whether and when to become parents.",
+    "rung": "safety",
+    "conflict": "abortion and reproductive rights",
+    "status": "current",
+    "tie_claim": "About the same share of voters under 30 as of older voters named abortion as their top issue in 2024.",
+    "value": "Bodily autonomy",
+    "measured_by": "Share of young voters naming abortion their top issue; support for legal abortion among adults under 30.",
+    "shared_with_most": true,
+    "prevalence": "13%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In AP VoteCast data analysed by CIRCLE, 13% of voters 18 to 29 named abortion as the issue that most decided their 2024 vote, slightly more than other age groups.",
+      "source_title": "CIRCLE 2024 Election Center (AP VoteCast analysis)",
+      "publisher": "CIRCLE, Tisch College, Tufts University",
+      "year": "2024",
+      "url": "https://circle.tufts.edu/2024-election",
+      "quote": "Young voters were slightly more likely than other age groups to select abortion as their top priority",
+      "group_reading": "13%",
+      "comparison_reading": "Slightly lower (figure not given on the page)",
+      "comparison_group": "Voters 30 and older",
+      "question": "Most important issue in deciding your 2024 vote"
+     },
+     {
+      "kind": "survey",
+      "finding": "PRRI's 2025 American Values Atlas of 22,111 adults found 61% of U.S. adults say abortion should be legal in most or all cases, with majorities of Americans under 65 in support every year since 2010.",
+      "source_title": "Mapping Abortion Views Across the 50 States: Insights from PRRI's 2025 American Values Atlas",
+      "publisher": "PRRI",
+      "year": "2025",
+      "url": "https://prri.org/research/mapping-abortion-views-across-the-50-states-insights-from-prris-2025-american-values-atlas/",
+      "quote": "Six in ten Americans (61%) say abortion should be legal in most or all cases",
+      "comparison_reading": "61%",
+      "comparison_group": "All U.S. adults",
+      "question": "Should abortion be legal in all or most cases"
+     }
+    ],
+    "against": [
+     {
+      "point": "CIRCLE found abortion ranked second only among young voters, which points to a distinctive rather than shared priority.",
+      "quote": "they were the only group for whom abortion was in 2nd place as a top issue",
+      "source_title": "CIRCLE 2024 Election Center (AP VoteCast analysis)",
+      "url": "https://circle.tufts.edu/2024-election"
+     },
+     {
+      "point": "Young women were more than twice as likely as young men to name abortion their top issue, so the group is split by gender.",
+      "quote": "young women were more than twice as likely than young men to choose abortion as their number one priority",
+      "source_title": "CIRCLE 2024 Election Center (AP VoteCast analysis)",
+      "url": "https://circle.tufts.edu/2024-election"
+     },
+     {
+      "point": "Party divides the group sharply: 77% of young Democrats and 29% of young Republicans back guaranteeing a legal right to abortion.",
+      "quote": "Support for guaranteeing the legal right to obtain an abortion is 77% among Democrats and 29% among Republicans.",
+      "source_title": "Harvard Youth Poll, 53rd Edition, Fall 2026",
+      "url": "https://iop.harvard.edu/youth-poll/53rd-edition-fall-2026"
+     }
+    ]
+   },
+   {
+    "need": "Adults under 30 need U.S. policy on Israel and Gaza to weigh the lives of Palestinian civilians and the costs to the United States.",
+    "rung": "self-actualization",
+    "conflict": "Israel, Gaza and the Middle East",
+    "status": "current",
+    "tie_claim": "A larger share of adults ages 18 to 34 than of U.S. adults sympathize more with the Palestinians than with the Israelis.",
+    "value": "Fairness",
+    "measured_by": "Share of young adults sympathizing more with Palestinians; support for ending U.S. military aid to Israel.",
+    "shared_with_most": false,
+    "prevalence": "53%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Gallup's February 2026 poll, 53% of adults 18 to 34 sympathized more with the Palestinians and 23% with the Israelis, against 41% and 36% of all U.S. adults.",
+      "source_title": "Israelis No Longer Ahead in Americans' Middle East Sympathies",
+      "publisher": "Gallup",
+      "year": "2026",
+      "url": "https://news.gallup.com/poll/702440/israelis-no-longer-ahead-americans-middle-east-sympathies.aspx",
+      "quote": "Among those aged 18 to 34, 53% say they sympathize more with the Palestinians",
+      "group_reading": "53% Palestinians, 23% Israelis",
+      "comparison_reading": "41% Palestinians, 36% Israelis",
+      "comparison_group": "All U.S. adults",
+      "question": "In the Middle East situation, are your sympathies more with the Israelis or more with the Palestinians?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the spring 2026 Harvard Youth Poll, 46% of adults 18 to 29 called the U.S. relationship with Israel a burden and 16% a benefit.",
+      "source_title": "Harvard Youth Poll, 52nd Edition, Spring 2026",
+      "publisher": "Harvard Kennedy School Institute of Politics",
+      "year": "2026",
+      "url": "https://iop.harvard.edu/index%2Ephp/youth-poll/52nd-edition-spring-2026",
+      "quote": "relationships with Israel (16% benefit, 46% burden)",
+      "group_reading": "46% burden, 16% benefit",
+      "question": "Is the U.S. relationship with Israel a benefit or a burden?"
+     }
+    ],
+    "against": [
+     {
+      "point": "Foreign policy did not rank among young voters' top 2024 issues in AP VoteCast, which were the economy, abortion and immigration.",
+      "quote": "Forty percent of youth selected \"the economy and jobs,\" 13% chose abortion, and 11% selected immigration",
+      "source_title": "CIRCLE 2024 Election Center (AP VoteCast analysis)",
+      "url": "https://circle.tufts.edu/2024-election"
+     },
+     {
+      "point": "Party splits the group: ending U.S. military aid to Israel draws 65% of young Democrats but 44% of young Republicans and 47% of independents.",
+      "quote": "ending U.S. military aid to Israel draws support from 65% of Democrats, 44% of Republicans, and 47% of independents.",
+      "source_title": "Harvard Youth Poll, 53rd Edition, Fall 2026",
+      "url": "https://iop.harvard.edu/youth-poll/53rd-edition-fall-2026"
+     },
+     {
+      "point": "Gallup's age band is 18 to 34, wider than the group."
+     }
+    ]
+   },
+   {
+    "need": "Adults under 30 need a real say in government, from parties and officials who answer to ordinary voters rather than to elites.",
+    "rung": "esteem",
+    "conflict": "election rules and democracy reform",
+    "status": "current",
+    "tie_claim": "A larger share of Generation Z adults than of U.S. adults identify as political independents.",
+    "value": "Political voice",
+    "measured_by": "Share agreeing that people like me have no say in what government does; trust in the federal government; independent identification.",
+    "shared_with_most": false,
+    "prevalence": "50%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "Gallup's 2025 interviews with more than 13,000 adults found 56% of Generation Z adults identify as political independents, against a record 45% of all U.S. adults.",
+      "source_title": "New High of 45% in U.S. Identify as Political Independents",
+      "publisher": "Gallup",
+      "year": "2025",
+      "url": "https://news.gallup.com/poll/700499/new-high-identify-political-independents.aspx",
+      "quote": "The 56% of Gen Z adults identifying as independents today",
+      "group_reading": "56% (Generation Z adults)",
+      "comparison_reading": "45%",
+      "comparison_group": "All U.S. adults",
+      "question": "Party identification: Republican, Democrat or independent"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the spring 2026 Harvard Youth Poll, 50% of adults 18 to 29 agreed that people like them have no say in what government does, up 15 points since 2017.",
+      "source_title": "Harvard Youth Poll, 52nd Edition, Spring 2026",
+      "publisher": "Harvard Kennedy School Institute of Politics",
+      "year": "2026",
+      "url": "https://iop.harvard.edu/index%2Ephp/youth-poll/52nd-edition-spring-2026",
+      "quote": "Half of young Americans (50%) now agree that “people like me don't have any say about what the government does”",
+      "group_reading": "50%",
+      "question": "Agree: people like me don't have any say about what the government does"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same poll, 15% of adults 18 to 29 trusted the federal government to do the right thing all or most of the time, the lowest the poll has recorded.",
+      "source_title": "Harvard Youth Poll, 52nd Edition, Spring 2026",
+      "publisher": "Harvard Kennedy School Institute of Politics",
+      "year": "2026",
+      "url": "https://iop.harvard.edu/index%2Ephp/youth-poll/52nd-edition-spring-2026",
+      "quote": "Only 15% of young Americans trust the federal government to do the right thing all or most of the time",
+      "group_reading": "15%",
+      "question": "Trust the federal government to do the right thing"
+     }
+    ],
+    "against": [
+     {
+      "point": "Independent identification is high well beyond the group: majorities of Millennials and more than four in ten Generation X adults also call themselves independents.",
+      "quote": "majorities of Gen Z adults and millennials identified as political independents, as did more than four in 10 Gen X adults",
+      "source_title": "New High of 45% in U.S. Identify as Political Independents",
+      "url": "https://news.gallup.com/poll/700499/new-high-identify-political-independents.aspx"
+     },
+     {
+      "point": "Distrust has not kept most registered young voters from choosing a side: they disapprove of both parties in Congress yet give Democrats a wide generic-ballot lead.",
+      "quote": "Among registered young voters, 66% disapprove of congressional Democrats and 74% disapprove of congressional Republicans.",
+      "source_title": "Harvard Youth Poll, 53rd Edition, Fall 2026",
+      "url": "https://iop.harvard.edu/youth-poll/53rd-edition-fall-2026"
+     }
+    ]
+   },
+   {
+    "need": "Adults under 30 need pay that keeps pace with prices, so that a full-time job covers food, rent and other basics.",
+    "rung": "physiological",
+    "conflict": "trade, jobs and wages",
+    "status": "current",
+    "tie_claim": "About the same share of adults under 30 as of U.S. adults say rising prices are a concern.",
+    "value": "Economic security",
+    "measured_by": "Share of adults 18 to 29 doing at least okay financially; share calling the cost of living important.",
+    "shared_with_most": true,
+    "prevalence": "94%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "Among likely voters 18 to 29 in the fall 2026 Harvard Youth Poll, 94% called the cost of living important to their vote and 70% called it extremely important.",
+      "source_title": "Harvard Youth Poll, 53rd Edition, Fall 2026",
+      "publisher": "Harvard Kennedy School Institute of Politics",
+      "year": "2026",
+      "url": "https://iop.harvard.edu/youth-poll/53rd-edition-fall-2026",
+      "quote": "Among this group, 94% identify the cost of living as important",
+      "group_reading": "94% (likely voters 18 to 29)",
+      "question": "Importance of the cost of living to your midterm vote"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the Federal Reserve's 2025 survey, just above nine in ten U.S. adults said price increases were a minor or major concern.",
+      "source_title": "Economic Well-Being of U.S. Households in 2025: Overall Financial Well-Being",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "year": "2025",
+      "url": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-overall-financial-well-being.htm",
+      "quote": "Just above 9 in 10 adults said price increases were a \"minor\" or \"major concern,\" unchanged from 2024.",
+      "comparison_reading": "Just above 90%",
+      "comparison_group": "All U.S. adults",
+      "question": "Are price increases a concern for you?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In CIRCLE's November 2024 poll of 2,064 citizens 18 to 34, 64% put the cost of living or inflation among their top three issues, far ahead of any other issue.",
+      "source_title": "CIRCLE 2024 post-election youth poll: barriers, issues and the economy",
+      "publisher": "CIRCLE, Tisch College, Tufts University",
+      "year": "2024",
+      "url": "https://circle.tufts.edu/latest-research/2024-poll-barriers-issues-economy",
+      "quote": "Sixty-four percent of youth chose the cost of living/inflation as one of their top three priorities",
+      "group_reading": "64% (ages 18 to 34)",
+      "question": "Top three issues"
+     }
+    ],
+    "against": [
+     {
+      "point": "The two readings use different questions, and the Fed found adults 18 to 29 less likely than any older group to be doing at least okay financially (63% against 73% of all adults), so the need may be stronger in the group rather than shared.",
+      "quote": "63 percent of adults ages 18 to 29 reported doing okay or living comfortably",
+      "source_title": "Economic Well-Being of U.S. Households in 2025: Overall Financial Well-Being",
+      "url": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-overall-financial-well-being.htm"
+     }
+    ]
+   },
+   {
+    "need": "Adults under 30 need protection from losing jobs and job prospects to artificial intelligence before a career is established.",
+    "rung": "safety",
+    "conflict": "technology, AI and platform regulation",
+    "status": "current",
+    "tie_claim": "Workers ages 22 to 25 in AI-exposed occupations have lost more employment ground than experienced workers in the same occupations.",
+    "value": "Job security",
+    "measured_by": "Employment of workers 22 to 25 in AI-exposed occupations relative to less-exposed peers; share of young adults who see AI as a job threat.",
+    "shared_with_most": false,
+    "prevalence": "64%",
+    "evidence": [
+     {
+      "kind": "observational",
+      "finding": "Using ADP payroll data through June 2026, Stanford researchers found employment of workers 22 to 25 in AI-exposed occupations 19% below the path of less-exposed peers, with no comparable gap for experienced workers.",
+      "source_title": "Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence",
+      "publisher": "Stanford Digital Economy Lab (Brynjolfsson, Chandar and Chen)",
+      "year": "2026",
+      "url": "https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/",
+      "quote": "However, employment of young workers (ages 22–25) in AI-exposed occupations now stands 19% below where it would be had it kept pace with that of their less-exposed peers; experienced workers show no comparable gap.",
+      "group_reading": "19% below expected path (ages 22 to 25)",
+      "comparison_reading": "No comparable gap",
+      "comparison_group": "Experienced workers in AI-exposed occupations",
+      "question": "Employment relative to less-exposed peers"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the fall 2025 Harvard Youth Poll, 59% of adults 18 to 29 saw AI as a threat to their job prospects, against 31% for immigration and 48% for outsourcing.",
+      "source_title": "Harvard Youth Poll, 51st Edition, Fall 2025",
+      "publisher": "Harvard Kennedy School Institute of Politics",
+      "year": "2025",
+      "url": "https://iop.harvard.edu/index%2Ephp/youth-poll/51st-edition-fall-2025",
+      "quote": "A majority (59%) see AI as a threat to their job prospects",
+      "group_reading": "59%",
+      "question": "Is AI a threat to your job prospects?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the fall 2026 Harvard Youth Poll, 64% of adults 18 to 29 saw AI replacing jobs as a serious threat to their financial security.",
+      "source_title": "Harvard Youth Poll, 53rd Edition, Fall 2026",
+      "publisher": "Harvard Kennedy School Institute of Politics",
+      "year": "2026",
+      "url": "https://iop.harvard.edu/youth-poll/53rd-edition-fall-2026",
+      "quote": "Nearly two-thirds of young Americans (64%) see AI replacing jobs as a serious threat to their financial security.",
+      "group_reading": "64%",
+      "question": "AI replacing jobs as a threat to your financial security"
+     }
+    ],
+    "against": [
+     {
+      "point": "The same study finds no economy-wide displacement and calls its results early and descriptive rather than causal.",
+      "quote": "We find no evidence of widespread, economy-wide job displacement.",
+      "source_title": "Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence",
+      "url": "https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/"
+     },
+     {
+      "point": "No survey read compares young adults' AI job worry with older adults', so the survey half of the tie has no comparison group."
+     }
+    ]
+   },
+   {
+    "need": "Adults under 30 need open routes into a first full-time job that builds the experience employers ask for.",
+    "rung": "esteem",
+    "conflict": "trade, jobs and wages",
+    "status": "likely",
+    "scenario": "If employers keep hiring fewer workers ages 22 to 25 in AI-exposed occupations through 2031, as payroll records showed through June 2026, entry-level openings will keep shrinking.",
+    "reasoning": "Stanford researchers found the shortfall for workers 22 to 25 came mainly from reduced hiring rather than layoffs, and the Fed found more adults under 30 unable to find work in 2025 than a year earlier. A continued hiring shortfall falls first on people seeking a first job.",
+    "would_confirm": "A wider employment gap for workers 22 to 25 in AI-exposed occupations, or a rising share of adults under 30 saying they cannot find work, in payroll and Federal Reserve data from 2027 to 2031.",
+    "tie_claim": "A larger share of adults under 30 than of U.S. adults are out of work because no job could be found.",
+    "value": "Opportunity",
+    "measured_by": "Share of adults under 30 not working because they cannot find a job; hiring rates for workers 22 to 25.",
+    "shared_with_most": false,
+    "prevalence": "15%",
+    "evidence": [
+     {
+      "kind": "observational",
+      "finding": "Stanford researchers report that the employment shortfall for young workers in AI-exposed occupations comes mainly from fewer hires rather than more separations.",
+      "source_title": "Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence",
+      "publisher": "Stanford Digital Economy Lab (Brynjolfsson, Chandar and Chen)",
+      "year": "2026",
+      "url": "https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/",
+      "quote": "operates primarily through reduced hiring of young workers",
+      "question": "Source of the employment gap: hiring or separations"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the Federal Reserve's 2025 survey, 15% of adults under 30 were not working and said being unable to find work contributed.",
+      "source_title": "Economic Well-Being of U.S. Households in 2025: Employment and Job Quality",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "year": "2025",
+      "url": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-executive-summary.htm",
+      "quote": "Fifteen percent of adults under age 30 were not working and said that not being able to find work contributed",
+      "group_reading": "15%",
+      "question": "Not working, and not being able to find work contributed"
+     },
+     {
+      "kind": "survey",
+      "finding": "The Fed reported that more adults under 30 said not being able to find a job kept them from working in 2025 than in 2024.",
+      "source_title": "Economic Well-Being of U.S. Households in 2025: Executive Summary",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "year": "2025",
+      "url": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-executive-summary.htm",
+      "quote": "more adults under age 30 said that not being able to find a job kept them from working than in the prior year.",
+      "question": "Change from 2024 to 2025"
+     }
+    ],
+    "against": [
+     {
+      "point": "The Stanford authors call their figures early, descriptive indicators, not proof that AI caused the hiring drop.",
+      "quote": "early, descriptive indicators",
+      "source_title": "Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence",
+      "url": "https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/"
+     },
+     {
+      "point": "The Fed pages read gave the under-30 figure but no matching figure for older adults, so the tie's comparison is not yet sourced."
+     }
+    ]
+   },
+   {
+    "need": "Adults under 30 need Social Security repaired early enough that a working life of payroll taxes buys a dependable retirement benefit.",
+    "rung": "safety",
+    "conflict": "Social Security, Medicare and the national debt",
+    "status": "likely",
+    "scenario": "If Congress lets the Social Security retirement trust fund run out in the fourth quarter of 2032, as the 2026 Trustees Report projects, benefits would depend on payroll taxes alone.",
+    "reasoning": "Adults under 30 will pay payroll taxes for about four decades before claiming, and surveys already find younger workers far more doubtful than older adults that they will collect. A depletion with no repair would make that doubt a planning problem for the whole group.",
+    "would_confirm": "A survey of adults 18 to 29 showing Social Security solvency rising among their top issues, or majority support for a specific repair, as the depletion date nears.",
+    "tie_claim": "A larger share of millennials than of adults 61 and older say they will not get any of the Social Security benefits they have earned.",
+    "value": "Retirement security",
+    "measured_by": "Share of young workers who expect to receive no benefits; the Trustees' projected depletion date.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "news",
+      "finding": "Fortune reported that the 2026 Social Security Trustees Report, released in June 2026, projects the retirement trust fund will be depleted in the fourth quarter of 2032.",
+      "source_title": "Boomers are collecting Social Security; Gen X and millennials doubt it will be there for them",
+      "publisher": "Fortune",
+      "year": "2026",
+      "url": "https://fortune.com/2026/10/07/boomers-are-collecting-social-security-gen-x-and-millennials-doubt-it-will-be-there-for-them/",
+      "quote": "projects that the retirement trust fund will be depleted in the fourth quarter of 2032",
+      "question": "Projected depletion of the OASI trust fund"
+     },
+     {
+      "kind": "news",
+      "finding": "Fortune reported a 2025 Nationwide and Harris Poll survey in which 34% of millennials and 26% of Generation X agreed they will not get a dime of the Social Security benefits they earned, against 9% of adults 61 and older.",
+      "source_title": "Boomers are collecting Social Security; Gen X and millennials doubt it will be there for them",
+      "publisher": "Fortune",
+      "year": "2025",
+      "url": "https://fortune.com/2026/10/07/boomers-are-collecting-social-security-gen-x-and-millennials-doubt-it-will-be-there-for-them/",
+      "quote": "found that 34% of millennials and 26% of Gen Xers agreed with the statement",
+      "group_reading": "34% (millennials)",
+      "comparison_reading": "9%",
+      "comparison_group": "Adults 61 and older",
+      "question": "Agree: I will not get a dime of the Social Security benefits I have earned"
+     }
+    ],
+    "against": [
+     {
+      "point": "A Cato Institute poll reported by Fortune found adults under 30 the most willing to reduce future benefits (53%, against 27% of adults 30 to 64 and 36% of those 65 and older), which may mean the group weighs solvency over benefit levels.",
+      "quote": "27% of Americans ages 30 to 64 supported reducing future benefits, compared with 53% of those under 30 and 36% of those 65 and older.",
+      "source_title": "Boomers are collecting Social Security; Gen X and millennials doubt it will be there for them",
+      "url": "https://fortune.com/2026/10/07/boomers-are-collecting-social-security-gen-x-and-millennials-doubt-it-will-be-there-for-them/"
+     },
+     {
+      "point": "The Nationwide figure covers millennials (about 29 to 44 in 2025), not Generation Z adults, and both survey readings come through a news report because the primary pages refused access."
+     },
+     {
+      "point": "Social Security did not appear among the top issues young adults named in the Harvard and CIRCLE polls read."
+     }
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "story": "Many adults under 30 hold that elected officials are motivated by selfish reasons.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the spring 2026 Harvard Youth Poll, 68% of adults 18 to 29 said elected officials are motivated by selfish reasons, and 39% strongly agreed, up from 26% in 2017.",
+     "source_title": "Harvard Youth Poll, 52nd Edition, Spring 2026",
+     "publisher": "Harvard Kennedy School Institute of Politics",
+     "year": "2026",
+     "url": "https://iop.harvard.edu/index%2Ephp/youth-poll/52nd-edition-spring-2026",
+     "quote": "68% say elected officials are motivated by selfish reasons",
+     "group_reading": "68%",
+     "question": "Agree: elected officials seem to be motivated by selfish reasons"
+    },
+    "rejected_by": "No older comparison was read, so who mostly rejects it is not documented; about one in three young adults did not agree."
+   },
+   {
+    "story": "Many adults under 30 hold that both major parties put elites ahead of people like them.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the spring 2026 Harvard Youth Poll, adults 18 to 29 said each party prioritizes elites over people like them, by a net 41 points for the Republican Party and 11 points for the Democratic Party.",
+     "source_title": "Harvard Youth Poll, 52nd Edition, Spring 2026",
+     "publisher": "Harvard Kennedy School Institute of Politics",
+     "year": "2026",
+     "url": "https://iop.harvard.edu/index%2Ephp/youth-poll/52nd-edition-spring-2026",
+     "quote": "including a +41-point margin for Republicans and +11 for Democrats",
+     "group_reading": "Net +41 (Republican Party), net +11 (Democratic Party)",
+     "question": "Does each party prioritize elites or people like you?"
+    },
+    "rejected_by": "Held far less often about the Democratic Party than the Republican Party; no older comparison was read."
+   },
+   {
+    "story": "Many adults under 30 hold that U.S. democracy is in trouble or has already failed.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the fall 2025 Harvard Youth Poll, 45% of adults 18 to 29 described U.S. democracy as in trouble and 19% as having already failed.",
+     "source_title": "Harvard Youth Poll Reveals Mounting Strain on Young Americans (Fall 2025)",
+     "publisher": "Harvard Kennedy School Institute of Politics",
+     "year": "2025",
+     "url": "https://iop.harvard.edu/index%2Ephp/youth-poll/51st-edition-fall-2025",
+     "quote": "either in trouble (45%) or one that has already failed (19%)",
+     "group_reading": "64% in trouble or failed",
+     "question": "How would you describe democracy in the United States?"
+    },
+    "rejected_by": "Not measured among older adults in the sources read."
+   },
+   {
+    "story": "Many adults under 30 hold that artificial intelligence will take away more job opportunities than it creates.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the fall 2025 Harvard Youth Poll, 44% of adults 18 to 29 expected AI to reduce their opportunities and 14% expected gains.",
+     "source_title": "Harvard Youth Poll, 51st Edition, Fall 2025",
+     "publisher": "Harvard Kennedy School Institute of Politics",
+     "year": "2025",
+     "url": "https://iop.harvard.edu/index%2Ephp/youth-poll/51st-edition-fall-2025",
+     "quote": "By more than a 3:1 margin, young Americans believe AI will take away opportunities.",
+     "group_reading": "44% fewer opportunities, 14% more",
+     "question": "Will AI create or take away opportunities for you?"
+    },
+    "rejected_by": "The 14% who expect gains; young men expect losses less often than young women (40% against 48%)."
+   },
+   {
+    "story": "Many adults under 30 hold that the power of large corporations threatens their financial security.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the fall 2026 Harvard Youth Poll, 68% of adults 18 to 29 called the power of large corporations a serious threat to their financial security, and 62% said the same of billionaires' wealth and power.",
+     "source_title": "Harvard Youth Poll, 53rd Edition, Fall 2026",
+     "publisher": "Harvard Kennedy School Institute of Politics",
+     "year": "2026",
+     "url": "https://iop.harvard.edu/youth-poll/53rd-edition-fall-2026",
+     "quote": "More than two-thirds of young Americans (68%) view the power of large corporations as a serious threat",
+     "group_reading": "68%",
+     "question": "Threats to your financial security"
+    },
+    "rejected_by": "Not measured among older adults in the sources read."
+   }
+  ],
+  "arguments": [
+   {
+    "premise": "Corruption in government is a reason to vote against those who hold power.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the fall 2026 Harvard Youth Poll, 88% of young voters called corruption important to their midterm vote and 56% called it extremely important.",
+     "source_title": "Harvard Youth Poll, 53rd Edition, Fall 2026",
+     "publisher": "Harvard Kennedy School Institute of Politics",
+     "year": "2026",
+     "url": "https://iop.harvard.edu/youth-poll/53rd-edition-fall-2026",
+     "quote": "Nearly nine in ten young voters (88%) call corruption important to their midterm vote",
+     "group_reading": "88%",
+     "question": "Importance of government corruption to your midterm vote"
+    },
+    "weighed_less_by": "No older comparison was read, and the poll does not show which officials young voters judge corrupt."
+   },
+   {
+    "premise": "A president who defies a court order or bypasses Congress has acted unacceptably.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the spring 2026 Harvard Youth Poll, 62% of adults 18 to 29 said it is unacceptable for a president to defy or ignore a court order, and 53% said bypassing Congress after declaring an emergency is unacceptable.",
+     "source_title": "Harvard Youth Poll, 52nd Edition, Spring 2026",
+     "publisher": "Harvard Kennedy School Institute of Politics",
+     "year": "2026",
+     "url": "https://iop.harvard.edu/index%2Ephp/youth-poll/52nd-edition-spring-2026",
+     "quote": "including 62% who say it is unacceptable for a president to defy or ignore a court order",
+     "group_reading": "62%",
+     "question": "Is it acceptable for a president to defy or ignore a court order?"
+    },
+    "weighed_less_by": "No older comparison was read; the appeal to checks and balances may carry similar weight among older adults."
+   },
+   {
+    "premise": "A leader is judged by whether one's own household finances got better or worse under that leader.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the fall 2026 Harvard Youth Poll, 49% of adults 18 to 29 said their personal finances had worsened since the current administration took office, against 11% who said they improved, and 77% disapproved of the president's handling of the economy.",
+     "source_title": "Harvard Youth Poll, 53rd Edition, Fall 2026",
+     "publisher": "Harvard Kennedy School Institute of Politics",
+     "year": "2026",
+     "url": "https://iop.harvard.edu/youth-poll/53rd-edition-fall-2026",
+     "quote": "Nearly half (49%) say their personal finances have worsened since the current administration took office.",
+     "group_reading": "49% worse, 11% better",
+     "question": "Have your personal finances improved or worsened since the administration took office?"
+    },
+    "weighed_less_by": "Pocketbook judgment is common among voters of every age; no source read shows it weighs more with the young."
+   },
+   {
+    "premise": "Government violation of individual rights can justify political violence.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the fall 2025 Harvard Youth Poll, 28% of adults 18 to 29 said political violence is acceptable when the government violates individual rights, and 39% accepted it in at least one circumstance.",
+     "source_title": "Harvard Youth Poll, 51st Edition, Fall 2025",
+     "publisher": "Harvard Kennedy School Institute of Politics",
+     "year": "2025",
+     "url": "https://iop.harvard.edu/index%2Ephp/youth-poll/51st-edition-fall-2025",
+     "quote": "28% say political violence is acceptable when the government violates individual rights.",
+     "group_reading": "28%",
+     "question": "Circumstances in which political violence is acceptable"
+    },
+    "weighed_less_by": "A 61% majority of adults 18 to 29 say political violence is never acceptable, and no older comparison was read."
+   }
+  ],
+  "conclusions": [
+   {
+    "conclusion": "Palestinians deserve more sympathy than Israelis in the Middle East conflict.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's February 2026 poll, 53% of adults 18 to 34 sympathized more with the Palestinians, against 41% of all U.S. adults and 31% of adults 55 and older.",
+     "source_title": "Israelis No Longer Ahead in Americans' Middle East Sympathies",
+     "publisher": "Gallup",
+     "year": "2026",
+     "url": "https://news.gallup.com/poll/702440/israelis-no-longer-ahead-americans-middle-east-sympathies.aspx",
+     "quote": "Forty-one percent of Americans now say they sympathize more with the Palestinians in the Middle East situation",
+     "group_reading": "53% (ages 18 to 34)",
+     "comparison_reading": "41%",
+     "comparison_group": "All U.S. adults",
+     "question": "Sympathies more with the Israelis or the Palestinians"
+    }
+   },
+   {
+    "conclusion": "Being an American is something to be extremely or very proud of.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Across Gallup's 2021 to 2025 polls, 41% of Generation Z adults were extremely or very proud to be American, against a record-low 58% of all U.S. adults in 2025.",
+     "source_title": "American Pride Slips to New Low",
+     "publisher": "Gallup",
+     "year": "2021-2025",
+     "url": "https://news.gallup.com/poll/692150/american-pride-slips-new-low.aspx",
+     "quote": "less than half (41%) of adults who belong to Generation Z have been extremely or very proud to be Americans",
+     "group_reading": "41% (Generation Z adults, 2021-2025 average)",
+     "comparison_reading": "58% (2025)",
+     "comparison_group": "All U.S. adults",
+     "question": "How proud are you to be an American?"
+    }
+   },
+   {
+    "conclusion": "The manufacture, possession and sale of semiautomatic guns should be banned.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's October 2026 poll, 43% of adults 18 to 34 favored banning semiautomatic guns, against 54% of all U.S. adults and 61% of adults 55 and older.",
+     "source_title": "Majorities Favor Stricter Gun Laws, Assault Rifle Ban",
+     "publisher": "Gallup",
+     "year": "2026",
+     "url": "https://news.gallup.com/poll/716537/majorities-favor-stricter-gun-laws-assault-rifle-ban.aspx",
+     "quote": "Sixty-one percent of Americans aged 55 and older favor a ban, compared with 53% of those aged 35 to 54 and 43% of those aged 18 to 34.",
+     "group_reading": "43% (ages 18 to 34)",
+     "comparison_reading": "54%",
+     "comparison_group": "All U.S. adults",
+     "question": "Favor banning the manufacture, possession and sale of semiautomatic guns"
+    }
+   },
+   {
+    "conclusion": "Reducing future Social Security benefits is acceptable.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "news",
+     "finding": "Fortune reported a December 2025 Cato Institute poll in which 53% of adults under 30 supported reducing future Social Security benefits, against 27% of adults 30 to 64 and 36% of those 65 and older.",
+     "source_title": "Boomers are collecting Social Security; Gen X and millennials doubt it will be there for them",
+     "publisher": "Fortune",
+     "year": "2025",
+     "url": "https://fortune.com/2026/10/07/boomers-are-collecting-social-security-gen-x-and-millennials-doubt-it-will-be-there-for-them/",
+     "quote": "27% of Americans ages 30 to 64 supported reducing future benefits, compared with 53% of those under 30 and 36% of those 65 and older.",
+     "group_reading": "53%",
+     "comparison_reading": "27%",
+     "comparison_group": "Adults 30 to 64",
+     "question": "Support for reducing future Social Security benefits"
+    }
+   },
+   {
+    "conclusion": "Neither major party is worth identifying with.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Gallup's 2025 interviews found 56% of Generation Z adults identify as independents rather than Democrats or Republicans, against 45% of all U.S. adults.",
+     "source_title": "New High of 45% in U.S. Identify as Political Independents",
+     "publisher": "Gallup",
+     "year": "2025",
+     "url": "https://news.gallup.com/poll/700499/new-high-identify-political-independents.aspx",
+     "quote": "A record-high 45% of U.S. adults identified as political independents in 2025",
+     "group_reading": "56% (Generation Z adults)",
+     "comparison_reading": "45%",
+     "comparison_group": "All U.S. adults",
+     "question": "Party identification"
+    }
+   },
+   {
+    "conclusion": "The United States should expand oil and gas production.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the 2025 EPIC and AP-NORC poll, 39% of Republicans 18 to 29 supported expanding U.S. oil and gas production, against 80% of older Republicans.",
+     "source_title": "About half of Americans view climate and energy policy as very important (2025 EPIC/AP-NORC poll)",
+     "publisher": "Energy Policy Institute at the University of Chicago and AP-NORC",
+     "year": "2025",
+     "url": "https://climate.uchicago.edu/insights/2025-poll-americans-views-on-climate-and-energy-policy/",
+     "quote": "While 39 percent of young Republicans support expanding U.S. oil and gas production",
+     "group_reading": "39% (Republicans 18 to 29)",
+     "comparison_reading": "80%",
+     "comparison_group": "Older Republicans",
+     "question": "Support for expanding U.S. oil and gas production"
+    }
+   }
+  ],
+  "record": [
+   {
+    "did": "Voted for Kamala Harris over Donald Trump by 51% to 47% in 2024, a 4-point margin against the 25-point margin young voters gave Joe Biden in 2020.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In AP VoteCast data analysed by CIRCLE, voters 18 to 29 chose Harris over Trump 51% to 47% in 2024, a much smaller margin than Biden's 25 points among young voters in 2020.",
+     "source_title": "CIRCLE 2024 Election Center (AP VoteCast analysis)",
+     "publisher": "CIRCLE, Tisch College, Tufts University",
+     "year": "2024",
+     "url": "https://circle.tufts.edu/2024-election",
+     "quote": "Young voters favored Kamala Harris over Donald Trump in the 2024 election by 4 points: 51% to 47%.",
+     "group_reading": "Harris +4",
+     "comparison_reading": "Biden +25 (2020)",
+     "comparison_group": "Voters 18 to 29 in 2020",
+     "question": "2024 presidential vote choice"
+    },
+    "predicts": [
+     8
+    ]
+   },
+   {
+    "did": "Turned out at an estimated 47% in the 2024 presidential election, with young women voting at 50% and young men at 41%.",
+    "evidence": {
+     "kind": "expert_data",
+     "finding": "CIRCLE estimates 47% of adults 18 to 29 voted in 2024, slightly below 2020, with a 9-point turnout gap between young women (50%) and young men (41%).",
+     "source_title": "New Data: Nearly Half of Youth Voted in 2024",
+     "publisher": "CIRCLE, Tisch College, Tufts University",
+     "year": "2024",
+     "url": "https://circle.tufts.edu/latest-research/new-data-nearly-half-youth-voted-2024",
+     "quote": "There was a 9-point participation gap by gender in 2024: 50% turnout among young women and 41% among young men.",
+     "group_reading": "47% overall",
+     "question": "Youth voter turnout, 2024"
+    },
+    "predicts": [
+     8
+    ]
+   },
+   {
+    "did": "Split by gender in the 2024 vote, with young women choosing Harris 58% to 41% and young men choosing Trump 56% to 42%.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In AP VoteCast data analysed by CIRCLE, young women preferred Harris by 17 points and young men preferred Trump by 14 points.",
+     "source_title": "CIRCLE 2024 Election Center (AP VoteCast analysis)",
+     "publisher": "CIRCLE, Tisch College, Tufts University",
+     "year": "2024",
+     "url": "https://circle.tufts.edu/2024-election",
+     "quote": "Young women preferred Harris to Trump by a 17-point margin: 58% to 41%.",
+     "group_reading": "Young women Harris 58-41; young men Trump 56-42",
+     "question": "2024 presidential vote choice by gender"
+    },
+    "predicts": [
+     6
+    ]
+   },
+   {
+    "did": "Named the economy and jobs (40%), abortion (13%) and immigration (11%) as the issues that most decided the 2024 vote.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In AP VoteCast data analysed by CIRCLE, 40% of voters 18 to 29 chose the economy and jobs as their top issue, 13% abortion and 11% immigration.",
+     "source_title": "CIRCLE 2024 Election Center (AP VoteCast analysis)",
+     "publisher": "CIRCLE, Tisch College, Tufts University",
+     "year": "2024",
+     "url": "https://circle.tufts.edu/2024-election",
+     "quote": "Forty percent of youth selected \"the economy and jobs,\" 13% chose abortion, and 11% selected immigration",
+     "group_reading": "40% economy and jobs, 13% abortion, 11% immigration",
+     "question": "Most important issue facing the country"
+    },
+    "predicts": [
+     9,
+     6
+    ],
+    "contradicts": [
+     4,
+     7
+    ]
+   },
+   {
+    "did": "Lived with a parent at a rate of 49% in 2025, up 12 points since 2019.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the Federal Reserve's 2025 survey, 49% of adults under 30 lived with a parent, up 6 points since 2022 and 12 points since 2019.",
+     "source_title": "Economic Well-Being of U.S. Households in 2025: Living Arrangements and Care Work",
+     "publisher": "Board of Governors of the Federal Reserve System",
+     "year": "2025",
+     "url": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-living-arrangements-care-work.htm",
+     "quote": "In 2025, 49 percent of adults under age 30 lived with a parent.",
+     "group_reading": "49%",
+     "comparison_reading": "37% (2019, derived from the 12-point rise)",
+     "comparison_group": "Adults under 30 in 2019",
+     "question": "Lives with a parent"
+    },
+    "predicts": [
+     0,
+     9
+    ]
+   }
+  ],
+  "splits": [
+   {
+    "split": "Young men and young women voted in opposite directions in 2024, and young women turned out at a higher rate.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In AP VoteCast data analysed by CIRCLE, young men chose Trump 56% to 42% while young women chose Harris 58% to 41%.",
+     "source_title": "CIRCLE 2024 Election Center (AP VoteCast analysis)",
+     "publisher": "CIRCLE, Tisch College, Tufts University",
+     "year": "2024",
+     "url": "https://circle.tufts.edu/2024-election",
+     "quote": "But young men preferred Trump by a 14-point margin: 56% to 42%.",
+     "group_reading": "Young men Trump 56-42",
+     "comparison_reading": "Young women Harris 58-41",
+     "comparison_group": "Women 18 to 29",
+     "question": "2024 presidential vote choice"
+    }
+   },
+   {
+    "split": "Young women are far more likely than young men to call themselves liberal, the widest gender gap of any age band.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Gallup found 40% of women 18 to 29 identified as liberal in 2023, against 25% of men 18 to 29, a 15-point gap against 6 to 9 points in older age groups.",
+     "source_title": "Gallup analysis of liberal identification by age and gender (2024)",
+     "publisher": "Gallup",
+     "year": "2023",
+     "url": "https://news.gallup.com/poll/609914/women-young-women-increasingly-liberal.aspx",
+     "quote": "at 15 points, the gap is widest among those aged 18 to 29",
+     "group_reading": "40% (women 18 to 29)",
+     "comparison_reading": "25%",
+     "comparison_group": "Men 18 to 29",
+     "question": "Political ideology: liberal, moderate or conservative"
+    }
+   },
+   {
+    "split": "Race divides the group's vote: white voters under 30 chose Trump, while Black, Asian and Hispanic voters under 30 chose Harris.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In AP VoteCast data analysed by CIRCLE, white youth chose Trump 54% to 44%, while Black youth chose Harris 74% to 24% and Hispanic youth chose Harris 57% to 40%.",
+     "source_title": "CIRCLE 2024 Election Center (AP VoteCast analysis)",
+     "publisher": "CIRCLE, Tisch College, Tufts University",
+     "year": "2024",
+     "url": "https://circle.tufts.edu/2024-election",
+     "quote": "white youth voted for Trump over Harris 54% to 44%",
+     "group_reading": "White youth Trump 54-44",
+     "comparison_reading": "Black youth Harris 74-24",
+     "comparison_group": "Black voters 18 to 29",
+     "question": "2024 presidential vote choice by race"
+    }
+   },
+   {
+    "split": "Young adults without a college degree and not enrolled report more financial strain than college students and graduates.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the spring 2026 Harvard Youth Poll, 57% of adults 18 to 29 not enrolled in college and without a degree reported financial vulnerability, against 45% of all adults 18 to 29.",
+     "source_title": "Harvard Youth Poll, 52nd Edition, Spring 2026",
+     "publisher": "Harvard Kennedy School Institute of Politics",
+     "year": "2026",
+     "url": "https://iop.harvard.edu/index%2Ephp/youth-poll/52nd-edition-spring-2026",
+     "quote": "57% of young Americans not enrolled in college and without a degree report financial vulnerability",
+     "group_reading": "57%",
+     "comparison_reading": "45%",
+     "comparison_group": "All adults 18 to 29",
+     "question": "Struggling to make ends meet or getting by with little financial security"
+    }
+   },
+   {
+    "split": "Party divides the group on Israel and on abortion as sharply as it divides older adults.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the fall 2026 Harvard Youth Poll, ending U.S. military aid to Israel drew 65% of young Democrats, 47% of young independents and 44% of young Republicans.",
+     "source_title": "Harvard Youth Poll, 53rd Edition, Fall 2026",
+     "publisher": "Harvard Kennedy School Institute of Politics",
+     "year": "2026",
+     "url": "https://iop.harvard.edu/youth-poll/53rd-edition-fall-2026",
+     "quote": "ending U.S. military aid to Israel draws support from 65% of Democrats, 44% of Republicans, and 47% of independents.",
+     "group_reading": "65% (Democrats 18 to 29)",
+     "comparison_reading": "44%",
+     "comparison_group": "Republicans 18 to 29",
+     "question": "Support for ending U.S. military aid to Israel"
+    }
+   }
+  ],
+  "not_found": [
+   "Pew Research Center pages (January 2025 issue priorities, views of Israel by age, housing, Social Security, social media use) refused access with HTTP 403, so no Pew figure is used.",
+   "AP VoteCast's own 2024 tables on apnews.com could not be opened; youth figures come from CIRCLE's analysis, and the share of all voters naming each top issue was not found.",
+   "No 2024 to 2026 source read gives the share of adults 18 to 29 who say abortion should be legal in all or most cases; PRRI's 2025 Atlas reports only the 65-and-older band and party-by-gender figures for young adults.",
+   "No source read compares adults under 30 with older adults on worry about mass shootings or gun violence, or on climate worry across all parties.",
+   "No source read measures social media use or its link to mental health among adults under 30 with an older comparison.",
+   "The Cato Institute Social Security poll, AARP's survey of younger adults' confidence in Social Security, and the Social Security Administration's Trustees Report pages refused access; those readings come through a Fortune report.",
+   "The fieldwork year of the University of Colorado Boulder mass-shooting survey is not stated on the page read.",
+   "Rent burden by age (Census American Community Survey) and housing cost as a stated priority with an older comparison were not located.",
+   "Gallup's reading on younger U.S. women wanting to leave the country was not located within the search ration.",
+   "No source read gives the under-30 figure for the Fed's question on concern about price increases; the age breakdown sits in a chart image."
+  ]
+ },
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "confirmed",
+    "note": "Read the Census Vintage 2024 CSV. POPESTIMATE2024 rows for SEX=0, ages 18 to 29, sum to 53,823,057 (4,484,083 + 4,457,162 + 4,485,953 + 4,448,786 + 4,433,302 + 4,521,959 + 4,531,936 + 4,466,652 + 4,458,803 + 4,467,098 + 4,496,349 + 4,570,974). The total row is 340,110,988, about 15.8%. The quoted total row appears verbatim."
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "confirmed",
+    "note": "Table 45 (Homeownership and rental rates, among all adults): ages 18 to 29 own 24, rent 44; overall own 63, rent 27. The quote appears verbatim."
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "confirmed",
+    "note": "Census CPS/HVS release CB26-161, October 28, 2026. Q3 2026: United States 65.5%, under 35 36.6%, 65 and over 79.1%. Table 6 gives the under-35 rate for Q3 2023 as 38.3%. The quote appears on page 8."
+   },
+   {
+    "id": "n0.e2",
+    "verdict": "confirmed",
+    "note": "Spring 2026 Harvard Youth Poll page: 41% say they are personally affected 'a lot' by rising housing prices, and 40% call the cost of housing an urgent national crisis (46% for inflation)."
+   },
+   {
+    "id": "n0.a0",
+    "verdict": "confirmed",
+    "note": "Fall 2025 (51st) Harvard Youth Poll, fielded November 3 to 7, 2025. Asked for the most important economic issue government should address, 11% of Democrats and 12% of Republicans and independents chose housing. Inflation led for every group (Republicans 48%, Democrats 36%, independents 34%). The quote appears."
+   },
+   {
+    "id": "n0.a1",
+    "verdict": "confirmed",
+    "note": "In Table 6 of the Q3 2026 release, the rate rises at each step from under 35 to 65 and over in every quarter shown, 2021 to 2026. The series printed in the release covers 2021 to 2026 only. The life-stage point is an inference, not a checked fact."
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "corrected",
+    "finding": "In the Federal Reserve's 2025 Survey of Household Economics and Decisionmaking, 25% of adults 18 to 29 had outstanding student loans (for their own or a family member's education), against 16% of all adults and 5% of adults 60 and older.",
+    "group_reading": "25% (Table 43, ages 18 to 29, any student loans)",
+    "comparison_reading": "16% (all adults)",
+    "quote": "Younger adults, Black adults, and women were more likely to have student loans (table 43).",
+    "url": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-credit.htm",
+    "note": "The figures are right, but they are not limited to loans for one's own education. Table 43, 'Share with student loans', counts all student loans. Footnote 69 says 81% of borrowers held debt for their own education and 28% had debt from financing a child's or grandchild's education."
+   },
+   {
+    "id": "n1.a0",
+    "verdict": "confirmed",
+    "note": "Table 43: ages 18 to 29 at 25% (so 75% have none), ages 30 to 44 at 22%, overall 16%. The quote appears verbatim."
+   },
+   {
+    "id": "n1.a1",
+    "verdict": "confirmed",
+    "note": "Table 44 covers adults with student loans who were required to make payments: ages 18 to 29 at 69%, overall 73%. The page says falling behind 'was closely tied to one's income' (42% to 92% across income bands). 'Mainly' slightly strengthens the source's wording. The quote appears."
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "confirmed",
+    "note": "KFF brief updated October 23, 2026: 28% of adults skipped or postponed needed care in the past 12 months because of cost, and young adults under 30 were at 40%. Source: KFF Survey of Health Access and Caregiving, fielded May 4 to 26, 2026. The quote appears."
+   },
+   {
+    "id": "n2.a0",
+    "verdict": "confirmed",
+    "note": "The same KFF sentence lists uninsured adults under 65 at 62% and young adults under 30 at 40%. The quote appears. That insurance explains the gap is an inference."
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "confirmed",
+    "note": "Gallup, May 17, 2023, survey fielded February 21 to 28, 2023. The current depression question was 'Do you currently have or are you currently being treated for depression?'. Ages 18 to 29: 24.6%. All adults: 17.8%. The quote appears."
+   },
+   {
+    "id": "n3.e1",
+    "verdict": "confirmed",
+    "note": "World Happiness Report 2024, chapter 2, 2021 to 2023 averages. The United States ranks 62nd for those under 30 and 10th for those 60 and over, a gap of 52 places (Table 2.2). The quote appears."
+   },
+   {
+    "id": "n3.a0",
+    "verdict": "confirmed",
+    "note": "Gallup gives lifetime diagnosis rates of 34.3% for ages 18 to 29 and 34.9% for ages 30 to 44, both above those over 44. The data are from February 2023. The quote appears."
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "confirmed",
+    "note": "EPIC (University of Chicago) with AP-NORC, chart dated October 23, 2025. 'Older' means 60 and over. Young Republicans 39%, older Republicans 80%; the page calls it a 40-point difference. The page does not state the fieldwork dates."
+   },
+   {
+    "id": "n4.e1",
+    "verdict": "confirmed",
+    "note": "The same EPIC page, on auctioning more public land for oil drilling: 13% of Republicans 18 to 29 against 42% of Republicans 60 and over. The quote appears verbatim."
+   },
+   {
+    "id": "n4.a0",
+    "verdict": "confirmed",
+    "note": "Spring 2026 Harvard Youth Poll: urgent national crisis for rising prices and inflation 46%, cost of housing 40%, climate change 35%. The quote appears."
+   },
+   {
+    "id": "n4.a1",
+    "verdict": "corrected",
+    "finding": "In AP VoteCast data analysed by CIRCLE, 40% of voters 18 to 29 named the economy and jobs as the most important issue facing the country in 2024, 13% named abortion and 11% immigration, and CIRCLE gives no share for climate change among young voters as a whole.",
+    "quote": "Forty percent of youth selected \"the economy and jobs,\" 13% chose abortion, and 11% selected immigration",
+    "url": "https://circle.tufts.edu/2024-election",
+    "note": "The figures come from the AP VoteCast item on the 'most important [issue] facing the country', not from what decided the vote. CIRCLE describes a separate item on how large a factor each issue was in the vote. CIRCLE says double-digit shares of young Harris voters chose climate change, but gives no share for climate among all youth."
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "confirmed",
+    "note": "CU Boulder Today, October 27, 2025: a racially representative national sample of nearly 1,700 'emerging adults' aged 18 to 29, published in Social Science Quarterly. More than 60% worry, about 17% worry a lot. The fieldwork date is not given. The quote appears verbatim."
+   },
+   {
+    "id": "n5.a0",
+    "verdict": "confirmed",
+    "note": "The study surveyed only adults 18 to 29. The article cites Pew and Gallup only on attitudes to gun restrictions by age, not on worry about mass shootings."
+   },
+   {
+    "id": "n5.a1",
+    "verdict": "confirmed",
+    "note": "Gallup, published November 12, 2026, survey fielded October 1 to 19, 2026. On a ban on the manufacture, possession and sale of semiautomatic guns known as assault rifles: 61% of those 55 and older, 53% of those 35 to 54, 43% of those 18 to 34."
+   },
+   {
+    "id": "n5.a2",
+    "verdict": "confirmed",
+    "note": "The CU Boulder article says that among young Republicans, young conservatives and young men, greater fear of mass violence goes with more opposition to firearm restrictions. The quote appears."
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "corrected",
+    "finding": "In AP VoteCast data analysed by CIRCLE, 13% of voters 18 to 29 chose abortion as the most important issue facing the country in 2024, and young voters were slightly more likely than other age groups to make abortion their top priority.",
+    "group_reading": "13% (most important issue facing the country)",
+    "comparison_reading": "Slightly lower (figure not given on the page)",
+    "quote": "Forty percent of youth selected \"the economy and jobs,\" 13% chose abortion, and 11% selected immigration",
+    "url": "https://circle.tufts.edu/2024-election",
+    "note": "The 13% answers 'most important issue facing the country', not which issue decided the vote. CIRCLE treats a separate VoteCast item on what influenced the vote. The 'slightly more likely than other age groups' sentence appears, with no figure for older voters."
+   },
+   {
+    "id": "n6.e1",
+    "verdict": "corrected",
+    "finding": "PRRI's 2025 American Values Atlas of 22,111 adults found 61% of U.S. adults say abortion should be legal in most or all cases, and PRRI reports that a majority of Americans under 65 have consistently supported abortion rights since 2010.",
+    "group_reading": "",
+    "comparison_reading": "61% (all U.S. adults)",
+    "quote": "Six in ten Americans (61%) say abortion should be legal in most or all cases",
+    "url": "https://prri.org/research/mapping-abortion-views-across-the-50-states-insights-from-prris-2025-american-values-atlas/",
+    "note": "The 61% figure and the 22,111 sample are right. The page says 'While the majority of Americans under age 65 have consistently supported abortion rights since 2010' and gives no year-by-year figures, so 'every year' says more than the source does. No figure for ages 18 to 29 is given."
+   },
+   {
+    "id": "n6.a0",
+    "verdict": "confirmed",
+    "note": "CIRCLE says young voters 'were the only group for whom abortion was in 2nd place as a top issue'. That this marks a distinctive priority is an inference."
+   },
+   {
+    "id": "n6.a1",
+    "verdict": "confirmed",
+    "note": "The CIRCLE quote appears verbatim. Its 'top issue' is the most-important-issue-facing-the-country item."
+   },
+   {
+    "id": "n6.a2",
+    "verdict": "confirmed",
+    "note": "Fall 2026 (53rd) Harvard Youth Poll, 2,024 Americans 18 to 29, fielded September 30 to October 7, 2026. The quote appears verbatim. The page gives no overall youth figure."
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "confirmed",
+    "note": "Gallup, fieldwork Feb. 2 to 16, 2026: 53% of those aged 18 to 34 sympathize more with the Palestinians and 23% with the Israelis (a record low for the age group); all Americans 41% Palestinians, 36% Israelis. Quote is on the page."
+   },
+   {
+    "id": "n7.e1",
+    "verdict": "confirmed",
+    "note": "Harvard Youth Poll spring 2026 (ages 18 to 29, fieldwork March 26 to April 3, 2026) lists relationships with Israel at 16% benefit, 46% burden, in an item asking whether relationships with countries benefit or burden the United States. Quote is on the page."
+   },
+   {
+    "id": "n7.a0",
+    "verdict": "confirmed",
+    "note": "CIRCLE's AP VoteCast analysis: 40% of youth chose the economy and jobs, 13% abortion, 11% immigration as the most important issue; foreign policy drew 4%. Youth defined as 18 to 29 elsewhere on the page."
+   },
+   {
+    "id": "n7.a1",
+    "verdict": "confirmed",
+    "note": "Fall 2026 Harvard Youth Poll (ages 18 to 29, Sept. 30 to Oct. 7, 2026): ending U.S. military aid to Israel draws support from 65% of Democrats, 44% of Republicans and 47% of independents. The page does not label a subsample, so the party figures read as the full young sample."
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "confirmed",
+    "note": "Gallup: a record-high 45% of U.S. adults identified as independents in 2025, based on interviews with more than 13,000 U.S. adults; the 56% of Gen Z adults identifying as independents today is on the page."
+   },
+   {
+    "id": "n8.e1",
+    "verdict": "confirmed",
+    "note": "Spring 2026 Harvard Youth Poll: 50% agree people like me don't have any say about what the government does, up 15 points from 2017. Ages 18 to 29."
+   },
+   {
+    "id": "n8.e2",
+    "verdict": "confirmed",
+    "note": "Spring 2026 Harvard Youth Poll: only 15% trust the federal government to do the right thing all or most of the time, called the lowest level recorded."
+   },
+   {
+    "id": "n8.a0",
+    "verdict": "confirmed",
+    "note": "Gallup: in 2025 majorities of Gen Z adults and millennials identified as independents, as did more than four in 10 Gen X adults."
+   },
+   {
+    "id": "n8.a1",
+    "verdict": "confirmed",
+    "note": "Fall 2026 Harvard Youth Poll: among registered young voters 66% disapprove of congressional Democrats and 74% of congressional Republicans; Democrats lead Republicans 45% to 24% among registered voters ages 18 to 29 (63% to 26% among likely voters)."
+   },
+   {
+    "id": "n9.e0",
+    "verdict": "confirmed",
+    "note": "Fall 2026 Harvard Youth Poll: among likely voters (those who say they will definitely vote), 94% call the cost of living important in determining their 2026 midterm vote and 70% extremely important."
+   },
+   {
+    "id": "n9.e1",
+    "verdict": "confirmed",
+    "note": "Fed SHED 2025: just above 9 in 10 adults said price increases were a minor or major concern, unchanged from 2024. The page also says younger adults were more likely to be concerned about price increases overall, but gives no age figures in text."
+   },
+   {
+    "id": "n9.e2",
+    "verdict": "confirmed",
+    "note": "CIRCLE/Tufts poll of 2,064 self-reported citizens ages 18 to 34, fielded Nov. 14 to 26, 2024 by Ipsos: 64% chose cost of living/inflation as a top-three priority, far and away the biggest issue; next was 27%."
+   },
+   {
+    "id": "n9.a0",
+    "verdict": "confirmed",
+    "note": "Fed SHED 2025 Table 1: 63% of adults 18 to 29 doing okay or living comfortably, the lowest of the four age groups (68%, 74%, 83% for older groups); 73% of all adults."
+   },
+   {
+    "id": "n10.e0",
+    "verdict": "confirmed",
+    "note": "Stanford Digital Economy Lab paper (revised Aug. 12, 2026), ADP payroll data through June 2026: employment of workers 22 to 25 in AI-exposed occupations 19% below where it would be had it kept pace with less-exposed peers; experienced workers show no comparable gap."
+   },
+   {
+    "id": "n10.e1",
+    "verdict": "confirmed",
+    "note": "Fall 2025 Harvard Youth Poll (ages 18 to 29, Nov. 3 to 7, 2025): 59% see AI as a threat to their job prospects, more than immigration (31%) or outsourcing of jobs (48%)."
+   },
+   {
+    "id": "n10.e2",
+    "verdict": "confirmed",
+    "note": "Fall 2026 Harvard Youth Poll: nearly two-thirds (64%) see AI replacing jobs as a serious threat to their financial security. Quote is on the page."
+   },
+   {
+    "id": "n10.a0",
+    "verdict": "confirmed",
+    "note": "Stanford paper: we find no evidence of widespread, economy-wide job displacement; the authors call the findings early, descriptive indicators rather than causal estimates."
+   },
+   {
+    "id": "n11.e0",
+    "verdict": "confirmed",
+    "note": "Stanford paper: the divergence operates primarily through reduced hiring of young workers rather than increased separations. This applies to AI-exposed occupations."
+   },
+   {
+    "id": "n11.e1",
+    "verdict": "confirmed",
+    "note": "Fed SHED 2025: fifteen percent of adults under age 30 were not working and said not being able to find work contributed to them not working. The Employment and Job Quality section (federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-employment-and-job-quality.htm) adds that this was three times the rate among adults age 30 and above, up from 13% in 2024 and 11% in 2023; it gives no all-adult figure."
+   },
+   {
+    "id": "n11.e2",
+    "verdict": "confirmed",
+    "note": "Fed SHED 2025 executive summary: more adults under age 30 said that not being able to find a job kept them from working than in the prior year (Table 4 in the employment section: 13% in 2024, 15% in 2025)."
+   },
+   {
+    "id": "n11.a0",
+    "verdict": "confirmed",
+    "note": "Stanford paper calls its findings early, descriptive indicators, not causal estimates."
+   },
+   {
+    "id": "n12.e0",
+    "verdict": "confirmed",
+    "note": "Fortune, Oct. 7, 2026: the 2026 Trustees Report, released in June, projects the retirement trust fund will be depleted in the fourth quarter of 2032, a quarter earlier than last year's estimate."
+   },
+   {
+    "id": "n12.e1",
+    "verdict": "confirmed",
+    "note": "Fortune cites a 2025 Harris Poll for Nationwide: 34% of millennials and 26% of Gen Xers agreed they will not get a dime of the Social Security benefits they have earned; among respondents 61 and older the share was 9%. The article gives no Gen Z or under-30 figure."
+   },
+   {
+    "id": "n12.a0",
+    "verdict": "confirmed",
+    "note": "Fortune reports a Cato Institute poll (December 2025): 53% of those under 30, 27% of ages 30 to 64 and 36% of 65 and older supported reducing future benefits. The wording is Fortune's paraphrase; the article gives no question text."
+   },
+   {
+    "id": "s0",
+    "verdict": "confirmed",
+    "note": "The spring 2026 Harvard Youth Poll page (2,018 adults 18 to 29, March 26 to April 3, 2026) says 68% say elected officials are motivated by selfish reasons, and that strong agreement rose from 26% in 2017 to 39%. The page's own lead-in says 'nearly three-quarters' call elected officials selfish, which does not match its body figure. The finding uses the body figure, which is the right one."
+   },
+   {
+    "id": "s1",
+    "verdict": "confirmed",
+    "note": "The spring 2026 Harvard Youth Poll page says young Americans think both parties care more about elites than people like them, 'including a +41-point margin for Republicans and +11 for Democrats.' The quote appears as written."
+   },
+   {
+    "id": "s2",
+    "verdict": "confirmed",
+    "note": "The fall 2025 Harvard Youth Poll page (2,040 adults 18 to 29, November 3 to 7, 2025) says 'Two-thirds (64%) describe the United States today as a democracy either in trouble (45%) or one that has already failed (19%).'"
+   },
+   {
+    "id": "s3",
+    "verdict": "confirmed",
+    "note": "The fall 2025 Harvard Youth Poll page says 'By more than a 3:1 margin, young Americans believe AI will take away opportunities' and 'A 44% plurality say AI will reduce opportunities, while only 14% expect gains' (17% no change, 23% unsure)."
+   },
+   {
+    "id": "s4",
+    "verdict": "confirmed",
+    "note": "The fall 2026 Harvard Youth Poll page (ages 18 to 29, September 30 to October 7, 2026) says 68% view the power of large corporations as a serious threat to their long-term financial security and 62% say the same of the wealth and power of billionaires."
+   },
+   {
+    "id": "a0",
+    "verdict": "confirmed",
+    "note": "The fall 2026 Harvard Youth Poll page says 'Nearly nine in ten young voters (88%) call corruption important to their midterm vote, second only to the cost of living; 56% call it extremely important.' The body text says both figures are among registered young voters who give themselves at least a 50-50 chance of voting, not all adults 18 to 29; among likely voters the figures are 90% and 61%."
+   },
+   {
+    "id": "a1",
+    "verdict": "confirmed",
+    "note": "The spring 2026 Harvard Youth Poll page says 62% say it is unacceptable for a president to defy or ignore a court order, and 'A majority of young Americans (53%) say it would be unacceptable for a president to bypass Congress' after declaring a national emergency."
+   },
+   {
+    "id": "a2",
+    "verdict": "confirmed",
+    "note": "The fall 2026 Harvard Youth Poll page says young Americans are more than four times as likely to say their personal finances have worsened since the current administration took office (49%) as improved (11%), and that disapproval of President Trump's handling of the economy reaches 77%."
+   },
+   {
+    "id": "a3",
+    "verdict": "confirmed",
+    "note": "The fall 2025 Harvard Youth Poll page says '28% say political violence is acceptable when the government violates individual rights' and 'In total, 39% of young Americans say political violence is acceptable under at least one circumstance.'"
+   },
+   {
+    "id": "c0",
+    "verdict": "confirmed",
+    "note": "Gallup (telephone, February 2 to 16, 2026, 1,001 adults): 41% of Americans sympathize more with the Palestinians, 53% of those 18 to 34, and 31% of those 55 and older. Gallup adds that the overall 5-point gap over the Israelis (36%) is not statistically significant."
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "note": "Gallup (June 2 to 19, 2025) reports a record-low 58% of U.S. adults extremely (41%) or very (17%) proud, and says 'less than half (41%) of adults who belong to Generation Z have been extremely or very proud to be Americans,' a figure pooled from the 2021 to 2025 polls."
+   },
+   {
+    "id": "c2",
+    "verdict": "confirmed",
+    "note": "Gallup (October 1 to 19, 2026, 1,200 adults) says 54% favor banning the manufacture, possession and sale of semiautomatic guns known as assault rifles, with 61% of those 55 and older, 53% of those 35 to 54 and 43% of those 18 to 34. The quote appears as written."
+   },
+   {
+    "id": "c3",
+    "verdict": "confirmed",
+    "note": "Fortune's article does say 'In a Cato Institute poll published in December 2025, 27% of Americans ages 30 to 64 supported reducing future benefits, compared with 53% of those under 30 and 36% of those 65 and older,' so the finding matches its source. Cato's own report and survey page returned 403, so the primary source could not be checked. Other coverage of the same December 2025 Cato and YouGov poll (Spokesman-Review, FinanceBuzz) gives 53% of under-30s for a different question: shielding younger workers from higher taxes even if current retirees' benefits are cut. Cato also reported Gen Z 47% against 6% of those 65 and older for cutting benefits for current and future retirees. Fortune's three figures average out to about one-third overall, which fits Cato's reported 67% opposition to cutting benefits for future retirees only, so they may come from that question. The exact question is not confirmed."
+   },
+   {
+    "id": "c4",
+    "verdict": "confirmed",
+    "note": "Gallup says 'A record-high 45% of U.S. adults identified as political independents in 2025' and that 56% of Gen Z adults identify as independents today, a 2025 figure. Gen Z adults in 2025 are roughly 18 to 28, so they overlap closely with adults under 30 but are not the same group."
+   },
+   {
+    "id": "c5",
+    "verdict": "confirmed",
+    "note": "The EPIC page (published October 23, 2025, poll with AP-NORC) says 39 percent of young Republicans support expanding U.S. oil and gas production against 80 percent of older Republicans, a 40-point difference. The page defines the groups as 'Younger Republicans (18-29)' and 'their older counterparts (60+)', so the comparison group would be more precise as Republicans 60 and older."
+   },
+   {
+    "id": "r0",
+    "verdict": "confirmed",
+    "note": "CIRCLE's AP VoteCast analysis says 'Young voters favored Kamala Harris over Donald Trump in the 2024 election by 4 points: 51% to 47%' and calls it 'a much smaller margin than young voters gave President Biden over Trump in 2020 (+25).' A state-by-state section of the same page gives 52% to 46% (+6) nationally, and the page does not explain the difference."
+   },
+   {
+    "id": "r1",
+    "verdict": "confirmed",
+    "note": "CIRCLE estimates 2024 youth turnout at 47% from Catalist voter files in 40 states, against 50% in 2020, and says 'There was a 9-point participation gap by gender in 2024: 50% turnout among young women and 41% among young men.'"
+   },
+   {
+    "id": "r2",
+    "verdict": "confirmed",
+    "note": "CIRCLE's AP VoteCast analysis says 'Young women preferred Harris to Trump by a 17-point margin: 58% to 41%' and 'young men preferred Trump by a 14-point margin: 56% to 42%.'"
+   },
+   {
+    "id": "r3",
+    "verdict": "confirmed",
+    "note": "CIRCLE's page says 'Forty percent of youth selected \"the economy and jobs,\" 13% chose abortion, and 11% selected immigration as the most important' issue, from AP VoteCast."
+   },
+   {
+    "id": "r4",
+    "verdict": "confirmed",
+    "note": "The Federal Reserve's report on 2025 household economic well-being says 'In 2025, 49 percent of adults under age 30 lived with a parent,' up 6 percentage points since 2022 and 12 since 2019. The derived 37% for 2019 follows from that."
+   },
+   {
+    "id": "sp0",
+    "verdict": "confirmed",
+    "note": "CIRCLE's AP VoteCast analysis gives young men Trump 56% to 42% and young women Harris 58% to 41%. The quote appears as written."
+   },
+   {
+    "id": "sp1",
+    "verdict": "confirmed",
+    "note": "Gallup says that among adults 18 to 29 the gap is 15 points (40% of women vs. 25% of men), against 6 points for 30 to 49, 9 for 50 to 64 and 7 for 65 and older. Both of the youngest group's figures are 2023 annual averages."
+   },
+   {
+    "id": "sp2",
+    "verdict": "confirmed",
+    "note": "CIRCLE's AP VoteCast analysis says white youth voted Trump 54% to 44%, Black youth Harris 74% to 24%, Hispanic/Latino youth Harris 57% to 40%, and Asian youth Harris 72% to 23%."
+   },
+   {
+    "id": "sp3",
+    "verdict": "corrected",
+    "finding": "In the spring 2026 Harvard Youth Poll, 52% of adults 18 to 29 not enrolled in college and without a degree said they were struggling or just getting by (57% reported some financial vulnerability), against 45% of all adults 18 to 29 who said they were struggling to make ends meet or getting by with little financial security.",
+    "group_reading": "52% struggling or just getting by (57% any financial vulnerability)",
+    "comparison_reading": "45%",
+    "quote": "57% of young Americans not enrolled in college and without a degree report financial vulnerability, including 52% who say they are struggling or just getting by",
+    "url": "https://iop.harvard.edu/index%2Ephp/youth-poll/52nd-edition-spring-2026",
+    "note": "The page never reports 'financial vulnerability' for all young Americans. Its 45% is 'struggling to make ends meet (10%)' plus 'getting by with little financial security (35%)', so setting 57% against 45% compares two different measures. The matching figure for the non-college group is 52% struggling or just getting by. The page gives no figures for college students or graduates, and its comparison group of all adults 18 to 29 includes the non-college group."
+   },
+   {
+    "id": "sp4",
+    "verdict": "confirmed",
+    "note": "The fall 2026 Harvard Youth Poll page says 'ending U.S. military aid to Israel draws support from 65% of Democrats, 44% of Republicans, and 47% of independents' among adults 18 to 29. The finding does not cover the abortion half of the split it is filed under."
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "shown",
+    "objection": "Adults under 30 own homes less often than older adults partly because homeownership climbs with age in every quarter of the Census series, so a low ownership rate measures life stage as much as homes priced beyond an entry-level income.",
+    "objection_url": "https://www.census.gov/housing/hvs/files/currenthvspress.pdf"
+   },
+   {
+    "need": 1,
+    "tie": "shown",
+    "objection": "Adults under 30 hold student loans at 25%, barely above the 22% of adults 30 to 44, and three in four owe nothing, so student debt marks early adulthood broadly rather than a burden particular to people under 30.",
+    "objection_url": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-credit.htm"
+   },
+   {
+    "need": 2,
+    "tie": "shown",
+    "objection": "Adults under 30 skip care for cost (40%) far less often than uninsured adults under 65 (62%), so lack of insurance rather than age may explain most of the gap with all U.S. adults.",
+    "objection_url": "https://www.kff.org/health-costs/issue-brief/americans-challenges-with-health-care-costs/"
+   },
+   {
+    "need": 3,
+    "tie": "shown",
+    "objection": "Adults under 30 were found more often depressed in a Gallup self-report fielded in February 2023, nearly four years ago, and a higher self-report may partly reflect a greater willingness among the young to name the condition rather than more illness.",
+    "objection_url": "https://news.gallup.com/poll/505745/depression-rates-reach-new-highs.aspx"
+   },
+   {
+    "need": 4,
+    "tie": "shown",
+    "objection": "Adults under 30 as a whole are not compared with older adults in the 2025 EPIC and AP-NORC figures, which cover Republicans only, and in spring 2026 just 35% of adults 18 to 29 called climate change an urgent crisis, against 46% for inflation.",
+    "objection_url": "https://climate.uchicago.edu/insights/2025-poll-americans-views-on-climate-and-energy-policy/"
+   },
+   {
+    "need": 5,
+    "tie": "weak",
+    "objection": "Adults under 30 were the only age band surveyed in the University of Colorado Boulder study, so no reading shows that worry about mass shootings runs higher among people under 30 than among older U.S. adults.",
+    "objection_url": "https://www.colorado.edu/today/2025/10/27/young-adults-fear-mass-shootings-dont-necessarily-support-gun-control"
+   },
+   {
+    "need": 6,
+    "tie": "weak",
+    "objection": "Adults under 30 were the only age group in CIRCLE's analysis of 2024 AP VoteCast data for whom abortion ranked second as the most important issue, which marks abortion as a more distinctive priority for young voters than common ground with older voters.",
+    "objection_url": "https://circle.tufts.edu/2024-election"
+   },
+   {
+    "need": 7,
+    "tie": "shown",
+    "objection": "Sympathizing more with the Palestinians is not the same as needing a change in policy, and only 4% of voters ages 18 to 29 named foreign policy their top issue in 2024 AP VoteCast, so the Gallup gap does not show that U.S. policy on Israel and Gaza moves Adults under 30 more than older adults.",
+    "objection_url": "https://circle.tufts.edu/2024-election"
+   },
+   {
+    "need": 8,
+    "tie": "shown",
+    "objection": "Gallup found majorities of millennials and more than four in 10 Generation X adults also calling themselves independents in 2025, and calling oneself an independent is not the same as lacking a say in government, so the gap does not show that the need for a real say moves Adults under 30 more than older adults.",
+    "objection_url": "https://news.gallup.com/poll/700499/new-high-identify-political-independents.aspx"
+   },
+   {
+    "need": 9,
+    "tie": "weak",
+    "objection": "The Federal Reserve's 2025 survey reports that younger adults were more likely than others to be concerned about price increases, and the only readings for Adults under 30 come from different questions, so rising prices may weigh more on Adults under 30 than on most adults rather than being equally shared common ground.",
+    "objection_url": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-overall-financial-well-being.htm"
+   },
+   {
+    "need": 10,
+    "tie": "shown",
+    "objection": "Stanford's own authors call the employment gap for workers ages 22 to 25 early, descriptive indicators rather than causal estimates and find no economy-wide displacement, so the data do not yet show that artificial intelligence, rather than other forces, is costing Adults under 30 their jobs.",
+    "objection_url": "https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/"
+   },
+   {
+    "need": 11,
+    "tie": "weak",
+    "objection": "The Federal Reserve's 15% counts Adults under 30 who named being unable to find work as only one contributing reason for not working, and the evidence filed gives no reading for other adults, so the figures alone do not show that Adults under 30 are out of work for want of a job more often than other adults (the Fed's employment section, not cited here, puts the under-30 rate at three times that of adults 30 and above).",
+    "objection_url": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-employment-and-job-quality.htm"
+   },
+   {
+    "need": 12,
+    "tie": "weak",
+    "objection": "Millennials are now mostly past 30, the Nationwide and Harris Poll figure reported by Fortune gives no reading for Adults under 30, and a Cato Institute poll in the same article found Adults under 30 the most willing of any age group (53%) to reduce future Social Security benefits.",
+    "objection_url": "https://fortune.com/2026/10/07/boomers-are-collecting-social-security-gen-x-and-millennials-doubt-it-will-be-there-for-them/"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "confirmed",
+     "note": "Read the Census Vintage 2024 CSV. POPESTIMATE2024 rows for SEX=0, ages 18 to 29, sum to 53,823,057 (4,484,083 + 4,457,162 + 4,485,953 + 4,448,786 + 4,433,302 + 4,521,959 + 4,531,936 + 4,466,652 + 4,458,803 + 4,467,098 + 4,496,349 + 4,570,974). The total row is 340,110,988, about 15.8%. The quoted total row appears verbatim."
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "confirmed",
+     "note": "Table 45 (Homeownership and rental rates, among all adults): ages 18 to 29 own 24, rent 44; overall own 63, rent 27. The quote appears verbatim."
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "confirmed",
+     "note": "Census CPS/HVS release CB26-161, October 28, 2026. Q3 2026: United States 65.5%, under 35 36.6%, 65 and over 79.1%. Table 6 gives the under-35 rate for Q3 2023 as 38.3%. The quote appears on page 8."
+    },
+    {
+     "id": "n0.e2",
+     "verdict": "confirmed",
+     "note": "Spring 2026 Harvard Youth Poll page: 41% say they are personally affected 'a lot' by rising housing prices, and 40% call the cost of housing an urgent national crisis (46% for inflation)."
+    },
+    {
+     "id": "n0.a0",
+     "verdict": "confirmed",
+     "note": "Fall 2025 (51st) Harvard Youth Poll, fielded November 3 to 7, 2025. Asked for the most important economic issue government should address, 11% of Democrats and 12% of Republicans and independents chose housing. Inflation led for every group (Republicans 48%, Democrats 36%, independents 34%). The quote appears."
+    },
+    {
+     "id": "n0.a1",
+     "verdict": "confirmed",
+     "note": "In Table 6 of the Q3 2026 release, the rate rises at each step from under 35 to 65 and over in every quarter shown, 2021 to 2026. The series printed in the release covers 2021 to 2026 only. The life-stage point is an inference, not a checked fact."
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "corrected",
+     "finding": "In the Federal Reserve's 2025 Survey of Household Economics and Decisionmaking, 25% of adults 18 to 29 had outstanding student loans (for their own or a family member's education), against 16% of all adults and 5% of adults 60 and older.",
+     "group_reading": "25% (Table 43, ages 18 to 29, any student loans)",
+     "comparison_reading": "16% (all adults)",
+     "quote": "Younger adults, Black adults, and women were more likely to have student loans (table 43).",
+     "url": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-credit.htm",
+     "note": "The figures are right, but they are not limited to loans for one's own education. Table 43, 'Share with student loans', counts all student loans. Footnote 69 says 81% of borrowers held debt for their own education and 28% had debt from financing a child's or grandchild's education."
+    },
+    {
+     "id": "n1.a0",
+     "verdict": "confirmed",
+     "note": "Table 43: ages 18 to 29 at 25% (so 75% have none), ages 30 to 44 at 22%, overall 16%. The quote appears verbatim."
+    },
+    {
+     "id": "n1.a1",
+     "verdict": "confirmed",
+     "note": "Table 44 covers adults with student loans who were required to make payments: ages 18 to 29 at 69%, overall 73%. The page says falling behind 'was closely tied to one's income' (42% to 92% across income bands). 'Mainly' slightly strengthens the source's wording. The quote appears."
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "confirmed",
+     "note": "KFF brief updated October 23, 2026: 28% of adults skipped or postponed needed care in the past 12 months because of cost, and young adults under 30 were at 40%. Source: KFF Survey of Health Access and Caregiving, fielded May 4 to 26, 2026. The quote appears."
+    },
+    {
+     "id": "n2.a0",
+     "verdict": "confirmed",
+     "note": "The same KFF sentence lists uninsured adults under 65 at 62% and young adults under 30 at 40%. The quote appears. That insurance explains the gap is an inference."
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "confirmed",
+     "note": "Gallup, May 17, 2023, survey fielded February 21 to 28, 2023. The current depression question was 'Do you currently have or are you currently being treated for depression?'. Ages 18 to 29: 24.6%. All adults: 17.8%. The quote appears."
+    },
+    {
+     "id": "n3.e1",
+     "verdict": "confirmed",
+     "note": "World Happiness Report 2024, chapter 2, 2021 to 2023 averages. The United States ranks 62nd for those under 30 and 10th for those 60 and over, a gap of 52 places (Table 2.2). The quote appears."
+    },
+    {
+     "id": "n3.a0",
+     "verdict": "confirmed",
+     "note": "Gallup gives lifetime diagnosis rates of 34.3% for ages 18 to 29 and 34.9% for ages 30 to 44, both above those over 44. The data are from February 2023. The quote appears."
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "confirmed",
+     "note": "EPIC (University of Chicago) with AP-NORC, chart dated October 23, 2025. 'Older' means 60 and over. Young Republicans 39%, older Republicans 80%; the page calls it a 40-point difference. The page does not state the fieldwork dates."
+    },
+    {
+     "id": "n4.e1",
+     "verdict": "confirmed",
+     "note": "The same EPIC page, on auctioning more public land for oil drilling: 13% of Republicans 18 to 29 against 42% of Republicans 60 and over. The quote appears verbatim."
+    },
+    {
+     "id": "n4.a0",
+     "verdict": "confirmed",
+     "note": "Spring 2026 Harvard Youth Poll: urgent national crisis for rising prices and inflation 46%, cost of housing 40%, climate change 35%. The quote appears."
+    },
+    {
+     "id": "n4.a1",
+     "verdict": "corrected",
+     "finding": "In AP VoteCast data analysed by CIRCLE, 40% of voters 18 to 29 named the economy and jobs as the most important issue facing the country in 2024, 13% named abortion and 11% immigration, and CIRCLE gives no share for climate change among young voters as a whole.",
+     "quote": "Forty percent of youth selected \"the economy and jobs,\" 13% chose abortion, and 11% selected immigration",
+     "url": "https://circle.tufts.edu/2024-election",
+     "note": "The figures come from the AP VoteCast item on the 'most important [issue] facing the country', not from what decided the vote. CIRCLE describes a separate item on how large a factor each issue was in the vote. CIRCLE says double-digit shares of young Harris voters chose climate change, but gives no share for climate among all youth."
+    },
+    {
+     "id": "n5.e0",
+     "verdict": "confirmed",
+     "note": "CU Boulder Today, October 27, 2025: a racially representative national sample of nearly 1,700 'emerging adults' aged 18 to 29, published in Social Science Quarterly. More than 60% worry, about 17% worry a lot. The fieldwork date is not given. The quote appears verbatim."
+    },
+    {
+     "id": "n5.a0",
+     "verdict": "confirmed",
+     "note": "The study surveyed only adults 18 to 29. The article cites Pew and Gallup only on attitudes to gun restrictions by age, not on worry about mass shootings."
+    },
+    {
+     "id": "n5.a1",
+     "verdict": "confirmed",
+     "note": "Gallup, published November 12, 2026, survey fielded October 1 to 19, 2026. On a ban on the manufacture, possession and sale of semiautomatic guns known as assault rifles: 61% of those 55 and older, 53% of those 35 to 54, 43% of those 18 to 34."
+    },
+    {
+     "id": "n5.a2",
+     "verdict": "confirmed",
+     "note": "The CU Boulder article says that among young Republicans, young conservatives and young men, greater fear of mass violence goes with more opposition to firearm restrictions. The quote appears."
+    },
+    {
+     "id": "n6.e0",
+     "verdict": "corrected",
+     "finding": "In AP VoteCast data analysed by CIRCLE, 13% of voters 18 to 29 chose abortion as the most important issue facing the country in 2024, and young voters were slightly more likely than other age groups to make abortion their top priority.",
+     "group_reading": "13% (most important issue facing the country)",
+     "comparison_reading": "Slightly lower (figure not given on the page)",
+     "quote": "Forty percent of youth selected \"the economy and jobs,\" 13% chose abortion, and 11% selected immigration",
+     "url": "https://circle.tufts.edu/2024-election",
+     "note": "The 13% answers 'most important issue facing the country', not which issue decided the vote. CIRCLE treats a separate VoteCast item on what influenced the vote. The 'slightly more likely than other age groups' sentence appears, with no figure for older voters."
+    },
+    {
+     "id": "n6.e1",
+     "verdict": "corrected",
+     "finding": "PRRI's 2025 American Values Atlas of 22,111 adults found 61% of U.S. adults say abortion should be legal in most or all cases, and PRRI reports that a majority of Americans under 65 have consistently supported abortion rights since 2010.",
+     "group_reading": "",
+     "comparison_reading": "61% (all U.S. adults)",
+     "quote": "Six in ten Americans (61%) say abortion should be legal in most or all cases",
+     "url": "https://prri.org/research/mapping-abortion-views-across-the-50-states-insights-from-prris-2025-american-values-atlas/",
+     "note": "The 61% figure and the 22,111 sample are right. The page says 'While the majority of Americans under age 65 have consistently supported abortion rights since 2010' and gives no year-by-year figures, so 'every year' says more than the source does. No figure for ages 18 to 29 is given."
+    },
+    {
+     "id": "n6.a0",
+     "verdict": "confirmed",
+     "note": "CIRCLE says young voters 'were the only group for whom abortion was in 2nd place as a top issue'. That this marks a distinctive priority is an inference."
+    },
+    {
+     "id": "n6.a1",
+     "verdict": "confirmed",
+     "note": "The CIRCLE quote appears verbatim. Its 'top issue' is the most-important-issue-facing-the-country item."
+    },
+    {
+     "id": "n6.a2",
+     "verdict": "confirmed",
+     "note": "Fall 2026 (53rd) Harvard Youth Poll, 2,024 Americans 18 to 29, fielded September 30 to October 7, 2026. The quote appears verbatim. The page gives no overall youth figure."
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "shown",
+     "objection": "Adults under 30 own homes less often than older adults partly because homeownership climbs with age in every quarter of the Census series, so a low ownership rate measures life stage as much as homes priced beyond an entry-level income.",
+     "objection_url": "https://www.census.gov/housing/hvs/files/currenthvspress.pdf"
+    },
+    {
+     "need": 1,
+     "tie": "shown",
+     "objection": "Adults under 30 hold student loans at 25%, barely above the 22% of adults 30 to 44, and three in four owe nothing, so student debt marks early adulthood broadly rather than a burden particular to people under 30.",
+     "objection_url": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-credit.htm"
+    },
+    {
+     "need": 2,
+     "tie": "shown",
+     "objection": "Adults under 30 skip care for cost (40%) far less often than uninsured adults under 65 (62%), so lack of insurance rather than age may explain most of the gap with all U.S. adults.",
+     "objection_url": "https://www.kff.org/health-costs/issue-brief/americans-challenges-with-health-care-costs/"
+    },
+    {
+     "need": 3,
+     "tie": "shown",
+     "objection": "Adults under 30 were found more often depressed in a Gallup self-report fielded in February 2023, nearly four years ago, and a higher self-report may partly reflect a greater willingness among the young to name the condition rather than more illness.",
+     "objection_url": "https://news.gallup.com/poll/505745/depression-rates-reach-new-highs.aspx"
+    },
+    {
+     "need": 4,
+     "tie": "shown",
+     "objection": "Adults under 30 as a whole are not compared with older adults in the 2025 EPIC and AP-NORC figures, which cover Republicans only, and in spring 2026 just 35% of adults 18 to 29 called climate change an urgent crisis, against 46% for inflation.",
+     "objection_url": "https://climate.uchicago.edu/insights/2025-poll-americans-views-on-climate-and-energy-policy/"
+    },
+    {
+     "need": 5,
+     "tie": "weak",
+     "objection": "Adults under 30 were the only age band surveyed in the University of Colorado Boulder study, so no reading shows that worry about mass shootings runs higher among people under 30 than among older U.S. adults.",
+     "objection_url": "https://www.colorado.edu/today/2025/10/27/young-adults-fear-mass-shootings-dont-necessarily-support-gun-control"
+    },
+    {
+     "need": 6,
+     "tie": "weak",
+     "objection": "Adults under 30 were the only age group in CIRCLE's analysis of 2024 AP VoteCast data for whom abortion ranked second as the most important issue, which marks abortion as a more distinctive priority for young voters than common ground with older voters.",
+     "objection_url": "https://circle.tufts.edu/2024-election"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n7.e0",
+     "verdict": "confirmed",
+     "note": "Gallup, fieldwork Feb. 2 to 16, 2026: 53% of those aged 18 to 34 sympathize more with the Palestinians and 23% with the Israelis (a record low for the age group); all Americans 41% Palestinians, 36% Israelis. Quote is on the page."
+    },
+    {
+     "id": "n7.e1",
+     "verdict": "confirmed",
+     "note": "Harvard Youth Poll spring 2026 (ages 18 to 29, fieldwork March 26 to April 3, 2026) lists relationships with Israel at 16% benefit, 46% burden, in an item asking whether relationships with countries benefit or burden the United States. Quote is on the page."
+    },
+    {
+     "id": "n7.a0",
+     "verdict": "confirmed",
+     "note": "CIRCLE's AP VoteCast analysis: 40% of youth chose the economy and jobs, 13% abortion, 11% immigration as the most important issue; foreign policy drew 4%. Youth defined as 18 to 29 elsewhere on the page."
+    },
+    {
+     "id": "n7.a1",
+     "verdict": "confirmed",
+     "note": "Fall 2026 Harvard Youth Poll (ages 18 to 29, Sept. 30 to Oct. 7, 2026): ending U.S. military aid to Israel draws support from 65% of Democrats, 44% of Republicans and 47% of independents. The page does not label a subsample, so the party figures read as the full young sample."
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "confirmed",
+     "note": "Gallup: a record-high 45% of U.S. adults identified as independents in 2025, based on interviews with more than 13,000 U.S. adults; the 56% of Gen Z adults identifying as independents today is on the page."
+    },
+    {
+     "id": "n8.e1",
+     "verdict": "confirmed",
+     "note": "Spring 2026 Harvard Youth Poll: 50% agree people like me don't have any say about what the government does, up 15 points from 2017. Ages 18 to 29."
+    },
+    {
+     "id": "n8.e2",
+     "verdict": "confirmed",
+     "note": "Spring 2026 Harvard Youth Poll: only 15% trust the federal government to do the right thing all or most of the time, called the lowest level recorded."
+    },
+    {
+     "id": "n8.a0",
+     "verdict": "confirmed",
+     "note": "Gallup: in 2025 majorities of Gen Z adults and millennials identified as independents, as did more than four in 10 Gen X adults."
+    },
+    {
+     "id": "n8.a1",
+     "verdict": "confirmed",
+     "note": "Fall 2026 Harvard Youth Poll: among registered young voters 66% disapprove of congressional Democrats and 74% of congressional Republicans; Democrats lead Republicans 45% to 24% among registered voters ages 18 to 29 (63% to 26% among likely voters)."
+    },
+    {
+     "id": "n9.e0",
+     "verdict": "confirmed",
+     "note": "Fall 2026 Harvard Youth Poll: among likely voters (those who say they will definitely vote), 94% call the cost of living important in determining their 2026 midterm vote and 70% extremely important."
+    },
+    {
+     "id": "n9.e1",
+     "verdict": "confirmed",
+     "note": "Fed SHED 2025: just above 9 in 10 adults said price increases were a minor or major concern, unchanged from 2024. The page also says younger adults were more likely to be concerned about price increases overall, but gives no age figures in text."
+    },
+    {
+     "id": "n9.e2",
+     "verdict": "confirmed",
+     "note": "CIRCLE/Tufts poll of 2,064 self-reported citizens ages 18 to 34, fielded Nov. 14 to 26, 2024 by Ipsos: 64% chose cost of living/inflation as a top-three priority, far and away the biggest issue; next was 27%."
+    },
+    {
+     "id": "n9.a0",
+     "verdict": "confirmed",
+     "note": "Fed SHED 2025 Table 1: 63% of adults 18 to 29 doing okay or living comfortably, the lowest of the four age groups (68%, 74%, 83% for older groups); 73% of all adults."
+    },
+    {
+     "id": "n10.e0",
+     "verdict": "confirmed",
+     "note": "Stanford Digital Economy Lab paper (revised Aug. 12, 2026), ADP payroll data through June 2026: employment of workers 22 to 25 in AI-exposed occupations 19% below where it would be had it kept pace with less-exposed peers; experienced workers show no comparable gap."
+    },
+    {
+     "id": "n10.e1",
+     "verdict": "confirmed",
+     "note": "Fall 2025 Harvard Youth Poll (ages 18 to 29, Nov. 3 to 7, 2025): 59% see AI as a threat to their job prospects, more than immigration (31%) or outsourcing of jobs (48%)."
+    },
+    {
+     "id": "n10.e2",
+     "verdict": "confirmed",
+     "note": "Fall 2026 Harvard Youth Poll: nearly two-thirds (64%) see AI replacing jobs as a serious threat to their financial security. Quote is on the page."
+    },
+    {
+     "id": "n10.a0",
+     "verdict": "confirmed",
+     "note": "Stanford paper: we find no evidence of widespread, economy-wide job displacement; the authors call the findings early, descriptive indicators rather than causal estimates."
+    },
+    {
+     "id": "n11.e0",
+     "verdict": "confirmed",
+     "note": "Stanford paper: the divergence operates primarily through reduced hiring of young workers rather than increased separations. This applies to AI-exposed occupations."
+    },
+    {
+     "id": "n11.e1",
+     "verdict": "confirmed",
+     "note": "Fed SHED 2025: fifteen percent of adults under age 30 were not working and said not being able to find work contributed to them not working. The Employment and Job Quality section (federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-employment-and-job-quality.htm) adds that this was three times the rate among adults age 30 and above, up from 13% in 2024 and 11% in 2023; it gives no all-adult figure."
+    },
+    {
+     "id": "n11.e2",
+     "verdict": "confirmed",
+     "note": "Fed SHED 2025 executive summary: more adults under age 30 said that not being able to find a job kept them from working than in the prior year (Table 4 in the employment section: 13% in 2024, 15% in 2025)."
+    },
+    {
+     "id": "n11.a0",
+     "verdict": "confirmed",
+     "note": "Stanford paper calls its findings early, descriptive indicators, not causal estimates."
+    },
+    {
+     "id": "n12.e0",
+     "verdict": "confirmed",
+     "note": "Fortune, Oct. 7, 2026: the 2026 Trustees Report, released in June, projects the retirement trust fund will be depleted in the fourth quarter of 2032, a quarter earlier than last year's estimate."
+    },
+    {
+     "id": "n12.e1",
+     "verdict": "confirmed",
+     "note": "Fortune cites a 2025 Harris Poll for Nationwide: 34% of millennials and 26% of Gen Xers agreed they will not get a dime of the Social Security benefits they have earned; among respondents 61 and older the share was 9%. The article gives no Gen Z or under-30 figure."
+    },
+    {
+     "id": "n12.a0",
+     "verdict": "confirmed",
+     "note": "Fortune reports a Cato Institute poll (December 2025): 53% of those under 30, 27% of ages 30 to 64 and 36% of 65 and older supported reducing future benefits. The wording is Fortune's paraphrase; the article gives no question text."
+    }
+   ],
+   "ties": [
+    {
+     "need": 7,
+     "tie": "shown",
+     "objection": "Sympathizing more with the Palestinians is not the same as needing a change in policy, and only 4% of voters ages 18 to 29 named foreign policy their top issue in 2024 AP VoteCast, so the Gallup gap does not show that U.S. policy on Israel and Gaza moves Adults under 30 more than older adults.",
+     "objection_url": "https://circle.tufts.edu/2024-election"
+    },
+    {
+     "need": 8,
+     "tie": "shown",
+     "objection": "Gallup found majorities of millennials and more than four in 10 Generation X adults also calling themselves independents in 2025, and calling oneself an independent is not the same as lacking a say in government, so the gap does not show that the need for a real say moves Adults under 30 more than older adults.",
+     "objection_url": "https://news.gallup.com/poll/700499/new-high-identify-political-independents.aspx"
+    },
+    {
+     "need": 9,
+     "tie": "weak",
+     "objection": "The Federal Reserve's 2025 survey reports that younger adults were more likely than others to be concerned about price increases, and the only readings for Adults under 30 come from different questions, so rising prices may weigh more on Adults under 30 than on most adults rather than being equally shared common ground.",
+     "objection_url": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-overall-financial-well-being.htm"
+    },
+    {
+     "need": 10,
+     "tie": "shown",
+     "objection": "Stanford's own authors call the employment gap for workers ages 22 to 25 early, descriptive indicators rather than causal estimates and find no economy-wide displacement, so the data do not yet show that artificial intelligence, rather than other forces, is costing Adults under 30 their jobs.",
+     "objection_url": "https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/"
+    },
+    {
+     "need": 11,
+     "tie": "weak",
+     "objection": "The Federal Reserve's 15% counts Adults under 30 who named being unable to find work as only one contributing reason for not working, and the evidence filed gives no reading for other adults, so the figures alone do not show that Adults under 30 are out of work for want of a job more often than other adults (the Fed's employment section, not cited here, puts the under-30 rate at three times that of adults 30 and above).",
+     "objection_url": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-employment-and-job-quality.htm"
+    },
+    {
+     "need": 12,
+     "tie": "weak",
+     "objection": "Millennials are now mostly past 30, the Nationwide and Harris Poll figure reported by Fortune gives no reading for Adults under 30, and a Cato Institute poll in the same article found Adults under 30 the most willing of any age group (53%) to reduce future Social Security benefits.",
+     "objection_url": "https://fortune.com/2026/10/07/boomers-are-collecting-social-security-gen-x-and-millennials-doubt-it-will-be-there-for-them/"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "confirmed",
+     "note": "The spring 2026 Harvard Youth Poll page (2,018 adults 18 to 29, March 26 to April 3, 2026) says 68% say elected officials are motivated by selfish reasons, and that strong agreement rose from 26% in 2017 to 39%. The page's own lead-in says 'nearly three-quarters' call elected officials selfish, which does not match its body figure. The finding uses the body figure, which is the right one."
+    },
+    {
+     "id": "s1",
+     "verdict": "confirmed",
+     "note": "The spring 2026 Harvard Youth Poll page says young Americans think both parties care more about elites than people like them, 'including a +41-point margin for Republicans and +11 for Democrats.' The quote appears as written."
+    },
+    {
+     "id": "s2",
+     "verdict": "confirmed",
+     "note": "The fall 2025 Harvard Youth Poll page (2,040 adults 18 to 29, November 3 to 7, 2025) says 'Two-thirds (64%) describe the United States today as a democracy either in trouble (45%) or one that has already failed (19%).'"
+    },
+    {
+     "id": "s3",
+     "verdict": "confirmed",
+     "note": "The fall 2025 Harvard Youth Poll page says 'By more than a 3:1 margin, young Americans believe AI will take away opportunities' and 'A 44% plurality say AI will reduce opportunities, while only 14% expect gains' (17% no change, 23% unsure)."
+    },
+    {
+     "id": "s4",
+     "verdict": "confirmed",
+     "note": "The fall 2026 Harvard Youth Poll page (ages 18 to 29, September 30 to October 7, 2026) says 68% view the power of large corporations as a serious threat to their long-term financial security and 62% say the same of the wealth and power of billionaires."
+    },
+    {
+     "id": "a0",
+     "verdict": "confirmed",
+     "note": "The fall 2026 Harvard Youth Poll page says 'Nearly nine in ten young voters (88%) call corruption important to their midterm vote, second only to the cost of living; 56% call it extremely important.' The body text says both figures are among registered young voters who give themselves at least a 50-50 chance of voting, not all adults 18 to 29; among likely voters the figures are 90% and 61%."
+    },
+    {
+     "id": "a1",
+     "verdict": "confirmed",
+     "note": "The spring 2026 Harvard Youth Poll page says 62% say it is unacceptable for a president to defy or ignore a court order, and 'A majority of young Americans (53%) say it would be unacceptable for a president to bypass Congress' after declaring a national emergency."
+    },
+    {
+     "id": "a2",
+     "verdict": "confirmed",
+     "note": "The fall 2026 Harvard Youth Poll page says young Americans are more than four times as likely to say their personal finances have worsened since the current administration took office (49%) as improved (11%), and that disapproval of President Trump's handling of the economy reaches 77%."
+    },
+    {
+     "id": "a3",
+     "verdict": "confirmed",
+     "note": "The fall 2025 Harvard Youth Poll page says '28% say political violence is acceptable when the government violates individual rights' and 'In total, 39% of young Americans say political violence is acceptable under at least one circumstance.'"
+    },
+    {
+     "id": "c0",
+     "verdict": "confirmed",
+     "note": "Gallup (telephone, February 2 to 16, 2026, 1,001 adults): 41% of Americans sympathize more with the Palestinians, 53% of those 18 to 34, and 31% of those 55 and older. Gallup adds that the overall 5-point gap over the Israelis (36%) is not statistically significant."
+    },
+    {
+     "id": "c1",
+     "verdict": "confirmed",
+     "note": "Gallup (June 2 to 19, 2025) reports a record-low 58% of U.S. adults extremely (41%) or very (17%) proud, and says 'less than half (41%) of adults who belong to Generation Z have been extremely or very proud to be Americans,' a figure pooled from the 2021 to 2025 polls."
+    },
+    {
+     "id": "c2",
+     "verdict": "confirmed",
+     "note": "Gallup (October 1 to 19, 2026, 1,200 adults) says 54% favor banning the manufacture, possession and sale of semiautomatic guns known as assault rifles, with 61% of those 55 and older, 53% of those 35 to 54 and 43% of those 18 to 34. The quote appears as written."
+    },
+    {
+     "id": "c3",
+     "verdict": "confirmed",
+     "note": "Fortune's article does say 'In a Cato Institute poll published in December 2025, 27% of Americans ages 30 to 64 supported reducing future benefits, compared with 53% of those under 30 and 36% of those 65 and older,' so the finding matches its source. Cato's own report and survey page returned 403, so the primary source could not be checked. Other coverage of the same December 2025 Cato and YouGov poll (Spokesman-Review, FinanceBuzz) gives 53% of under-30s for a different question: shielding younger workers from higher taxes even if current retirees' benefits are cut. Cato also reported Gen Z 47% against 6% of those 65 and older for cutting benefits for current and future retirees. Fortune's three figures average out to about one-third overall, which fits Cato's reported 67% opposition to cutting benefits for future retirees only, so they may come from that question. The exact question is not confirmed."
+    },
+    {
+     "id": "c4",
+     "verdict": "confirmed",
+     "note": "Gallup says 'A record-high 45% of U.S. adults identified as political independents in 2025' and that 56% of Gen Z adults identify as independents today, a 2025 figure. Gen Z adults in 2025 are roughly 18 to 28, so they overlap closely with adults under 30 but are not the same group."
+    },
+    {
+     "id": "c5",
+     "verdict": "confirmed",
+     "note": "The EPIC page (published October 23, 2025, poll with AP-NORC) says 39 percent of young Republicans support expanding U.S. oil and gas production against 80 percent of older Republicans, a 40-point difference. The page defines the groups as 'Younger Republicans (18-29)' and 'their older counterparts (60+)', so the comparison group would be more precise as Republicans 60 and older."
+    },
+    {
+     "id": "r0",
+     "verdict": "confirmed",
+     "note": "CIRCLE's AP VoteCast analysis says 'Young voters favored Kamala Harris over Donald Trump in the 2024 election by 4 points: 51% to 47%' and calls it 'a much smaller margin than young voters gave President Biden over Trump in 2020 (+25).' A state-by-state section of the same page gives 52% to 46% (+6) nationally, and the page does not explain the difference."
+    },
+    {
+     "id": "r1",
+     "verdict": "confirmed",
+     "note": "CIRCLE estimates 2024 youth turnout at 47% from Catalist voter files in 40 states, against 50% in 2020, and says 'There was a 9-point participation gap by gender in 2024: 50% turnout among young women and 41% among young men.'"
+    },
+    {
+     "id": "r2",
+     "verdict": "confirmed",
+     "note": "CIRCLE's AP VoteCast analysis says 'Young women preferred Harris to Trump by a 17-point margin: 58% to 41%' and 'young men preferred Trump by a 14-point margin: 56% to 42%.'"
+    },
+    {
+     "id": "r3",
+     "verdict": "confirmed",
+     "note": "CIRCLE's page says 'Forty percent of youth selected \"the economy and jobs,\" 13% chose abortion, and 11% selected immigration as the most important' issue, from AP VoteCast."
+    },
+    {
+     "id": "r4",
+     "verdict": "confirmed",
+     "note": "The Federal Reserve's report on 2025 household economic well-being says 'In 2025, 49 percent of adults under age 30 lived with a parent,' up 6 percentage points since 2022 and 12 since 2019. The derived 37% for 2019 follows from that."
+    },
+    {
+     "id": "sp0",
+     "verdict": "confirmed",
+     "note": "CIRCLE's AP VoteCast analysis gives young men Trump 56% to 42% and young women Harris 58% to 41%. The quote appears as written."
+    },
+    {
+     "id": "sp1",
+     "verdict": "confirmed",
+     "note": "Gallup says that among adults 18 to 29 the gap is 15 points (40% of women vs. 25% of men), against 6 points for 30 to 49, 9 for 50 to 64 and 7 for 65 and older. Both of the youngest group's figures are 2023 annual averages."
+    },
+    {
+     "id": "sp2",
+     "verdict": "confirmed",
+     "note": "CIRCLE's AP VoteCast analysis says white youth voted Trump 54% to 44%, Black youth Harris 74% to 24%, Hispanic/Latino youth Harris 57% to 40%, and Asian youth Harris 72% to 23%."
+    },
+    {
+     "id": "sp3",
+     "verdict": "corrected",
+     "finding": "In the spring 2026 Harvard Youth Poll, 52% of adults 18 to 29 not enrolled in college and without a degree said they were struggling or just getting by (57% reported some financial vulnerability), against 45% of all adults 18 to 29 who said they were struggling to make ends meet or getting by with little financial security.",
+     "group_reading": "52% struggling or just getting by (57% any financial vulnerability)",
+     "comparison_reading": "45%",
+     "quote": "57% of young Americans not enrolled in college and without a degree report financial vulnerability, including 52% who say they are struggling or just getting by",
+     "url": "https://iop.harvard.edu/index%2Ephp/youth-poll/52nd-edition-spring-2026",
+     "note": "The page never reports 'financial vulnerability' for all young Americans. Its 45% is 'struggling to make ends meet (10%)' plus 'getting by with little financial security (35%)', so setting 57% against 45% compares two different measures. The matching figure for the non-college group is 52% struggling or just getting by. The page gives no figures for college students or graduates, and its comparison group of all adults 18 to 29 includes the non-college group."
+    },
+    {
+     "id": "sp4",
+     "verdict": "confirmed",
+     "note": "The fall 2026 Harvard Youth Poll page says 'ending U.S. military aid to Israel draws support from 65% of Democrats, 44% of Republicans, and 47% of independents' among adults 18 to 29. The finding does not cover the abortion half of the split it is filed under."
+    }
+   ],
+   "ties": []
+  }
+ }
+}

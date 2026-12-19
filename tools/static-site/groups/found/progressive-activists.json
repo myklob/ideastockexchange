@@ -1,0 +1,2112 @@
+{
+ "key": "progressive-activists",
+ "research": {
+  "name": "Progressive activists",
+  "aka": [
+   "the progressive left",
+   "the activist left",
+   "Progressive Left (Pew Research Center typology)",
+   "Progressive Activists (More in Common, Hidden Tribes)"
+  ],
+  "definition": "Progressive activists are the most liberal and most politically engaged wing of the U.S. left. Surveys define the group by values, not by membership: Pew's Progressive Left and More in Common's Progressive Activists. They differ from Establishment Liberals, who hold many of the same liberal positions but are less convinced sweeping change is needed, and from the Outsider Left, who are younger and also very liberal but are frustrated with the Democratic Party and vote less often. Membership organisations such as the Democratic Socialists of America, Sunrise Movement, Working Families Party and Justice Democrats organise part of this group but enrol only a small fraction of it.",
+  "size": "About 6 percent of U.S. adults in 2021 (Pew's Progressive Left; 7 percent of registered voters, 8 percent of validated 2020 voters, 12 percent of Democrats and Democratic leaners). More in Common put Progressive Activists at about 8 percent of the U.S. population in its 2017-18 survey.",
+  "size_evidence": {
+   "kind": "survey",
+   "finding": "Pew's 2021 political typology classed the Progressive Left as 6% of U.S. adults, 7% of registered voters, 8% of validated 2020 voters and 12% of Democrats and Democratic-leaning independents.",
+   "source_title": "Beyond Red vs. Blue: The Political Typology",
+   "publisher": "Pew Research Center",
+   "year": "2021",
+   "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+   "quote": "Progressive Left make up a relatively small share of the party, 12% of Democrats and Democratic-leaning independents.",
+   "group_reading": "6% of U.S. adults; 12% of Democrats and leaners",
+   "question": "Share of the public assigned to the Progressive Left by cluster analysis of political values (survey of 10,221 adults, July 8-18, 2021)"
+  },
+  "organised": "Mostly not organised as such, because the surveys identify the group by its attitudes. Its organised parts work through membership groups that back or run candidates in Democratic primaries (Justice Democrats; the Working Families Party, which says it sometimes runs candidates in Democratic primaries and sometimes on its own), build local chapters (the Democratic Socialists of America had 92,912 members in December 2025 by its own monthly data, up from 50,713 in October 2024; Sunrise reports hundreds of chapters formed between 2017 and 2020), and run protest-vote drives (Listen to Michigan's \"uncommitted\" vote in the 2024 Democratic primary).",
+  "speaks_for": "No single body speaks for the whole group. On the record, the Democratic Socialists of America, Sunrise Movement, Working Families Party and Justice Democrats speak for their own members and donors. Among candidates, Pew found the Progressive Left's top choices before the 2020 primaries were Bernie Sanders (35%) and Elizabeth Warren (28%). Zohran Mamdani, a democratic socialist, won New York City's 2025 Democratic mayoral primary.",
+  "record_note": "The survey picture rests on two snapshots that are now old. One is Pew's 2021 typology (10,221 adults surveyed July 2021, with 2020 validated-vote data). The other is More in Common's Hidden Tribes (YouGov, 8,000 interviews, December 2017 to January 2018). I found no newer survey that reports the same segments. So the newer figures on Israel and Gaza and on party direction use liberal Democrats or all Democrats as a look-alike population. Liberal Democrats are about half of all Democrats (Gallup, January 2025), a much broader group. The organisations' platforms speak for their members, and those members are a small fraction of the segment: DSA had about 93,000 members in December 2025. Several Pew figures for this group appear only as unlabelled chart points. Where I used chart labels, the findings say so.",
+  "comparison": "U.S. adults. Where Pew's 2021 typology allows, the other three Democratic-oriented groups (Establishment Liberals, Democratic Mainstays, Outsider Left) stand in for Democrats outside the group. For Israel and Gaza and for party direction, liberal Democrats are used as a look-alike and compared with moderate and conservative Democrats and U.S. adults.",
+  "needs": [
+   {
+    "need": "Progressive activists need a rapid move from fossil fuels to renewable energy so that the climate stays livable for young people and future generations.",
+    "rung": "safety",
+    "value": "livable planet",
+    "measured_by": "Whether federal and state policy sets a path to phase out oil, coal and natural gas, and the fossil share of U.S. energy",
+    "conflict": "climate and energy",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "78%",
+    "tie_claim": "A larger share of the Progressive Left than of other Democratic-oriented groups say the U.S. should phase out oil, coal and natural gas completely.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2021 typology survey, 78% of the Progressive Left said the U.S. should phase out oil, coal and natural gas completely, against 59% of the Outsider Left, 51% of Establishment Liberals and 42% of Democratic Mainstays.",
+      "source_title": "Beyond Red vs. Blue: The Political Typology",
+      "publisher": "Pew Research Center",
+      "year": "2021",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+      "quote": "Nearly eight-in-ten Progressive Left (78%) say that the U.S. should phase out the use of oil, coal and natural gas entirely, a position taken by a narrower majority of Outsider Left (59%), along with about half of Establishment Liberals (51%).",
+      "group_reading": "78%",
+      "comparison_reading": "51% of Establishment Liberals; 42% of Democratic Mainstays",
+      "comparison_group": "Establishment Liberals and Democratic Mainstays",
+      "question": "Should the U.S. phase out oil, coal and natural gas completely, relying on renewable sources only, or use a mix including fossil fuels?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In More in Common's 2017-18 Hidden Tribes survey, 47% of Progressive Activists ranked climate change among the country's top three issues, against 18% of all respondents.",
+      "source_title": "Hidden Tribes: A Study of America's Polarized Landscape",
+      "publisher": "More in Common",
+      "year": "2018",
+      "url": "https://hiddentribes.us/media/qfpekz4g/hidden_tribes_report.pdf",
+      "quote": "After the issue of poor leadership, Progressive Activists rank climate change (47%) and economic inequality (42%) next, both issues that rank high on the liberal agenda. These are both considerably higher than the average (18% and 12%, respectively).",
+      "group_reading": "47%",
+      "comparison_reading": "18%",
+      "comparison_group": "U.S. adults (survey average)",
+      "question": "Rank the top three issues facing the United States"
+     },
+     {
+      "kind": "platform",
+      "finding": "Sunrise Movement describes its mission as building a movement of young people to end billionaire rule and stop the climate crisis.",
+      "source_title": "About Sunrise",
+      "publisher": "Sunrise Movement",
+      "year": "2026",
+      "url": "https://www.sunrisemovement.org/about/",
+      "quote": "Sunrise is building a movement of young people to end billionaire rule and stop the climate crisis."
+     }
+    ],
+    "against": [
+     {
+      "point": "The Pew data are from 2021 and the Hidden Tribes data from 2017-18. About half of Establishment Liberals also wanted a full phase-out, so the gap with liberal Democrats is smaller than the gap with moderates."
+     },
+     {
+      "point": "Climate activists have split with the Democrats who passed the main federal climate law. Sunrise says the Inflation Reduction Act hands money to fossil fuel firms, so the group's climate demands do not track Democratic climate policy.",
+      "quote": "gives handouts to the very worst in the fossil fuel industry.",
+      "source_title": "About Sunrise",
+      "url": "https://www.sunrisemovement.org/about/"
+     }
+    ]
+   },
+   {
+    "need": "Progressive activists need laws and institutions that treat people of every race and ethnicity equally, rebuilt from the ground up where bias is built in.",
+    "rung": "esteem",
+    "value": "racial equality",
+    "measured_by": "Racial gaps in policing, sentencing, lending and wealth; share of the group saying a lot more needs to be done for equal rights",
+    "conflict": "race, policing and criminal justice",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "71%",
+    "tie_claim": "A larger share of the Progressive Left than of Establishment Liberals say most U.S. laws and institutions need to be completely rebuilt because of racial bias.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2021 typology survey, 71% of the Progressive Left said most U.S. laws and institutions need to be completely rebuilt because they are biased against some racial and ethnic groups, against 29% of Establishment Liberals and 38% of Democratic Mainstays.",
+      "source_title": "Beyond Red vs. Blue: The Political Typology",
+      "publisher": "Pew Research Center",
+      "year": "2021",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+      "quote": "Clear majorities of Progressive Left (71%) and Outsider Left (63%) say change will require completely rebuilding most U.S. laws and institutions because they are fundamentally biased against some racial and ethnic groups",
+      "group_reading": "71%",
+      "comparison_reading": "29% of Establishment Liberals; 38% of Democratic Mainstays",
+      "comparison_group": "Establishment Liberals and Democratic Mainstays",
+      "question": "To ensure equal rights regardless of race, do most U.S. laws and institutions need to be completely rebuilt, or can changes be made within current systems?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In More in Common's 2017-18 Hidden Tribes survey, 92% of Progressive Activists said many people do not take racism seriously enough, against 40% of all respondents.",
+      "source_title": "Hidden Tribes: A Study of America's Polarized Landscape",
+      "publisher": "More in Common",
+      "year": "2018",
+      "url": "https://hiddentribes.us/media/qfpekz4g/hidden_tribes_report.pdf",
+      "quote": "Ninety-two percent of Progressive Activists and 66 percent of Traditional Liberals believe that many people do not take racism seriously enough, a view shared by only 40 percent of Americans overall.",
+      "group_reading": "92%",
+      "comparison_reading": "40%",
+      "comparison_group": "U.S. adults (survey respondents)",
+      "question": "Do many people not take racism seriously enough, or are many people too sensitive about race?"
+     }
+    ],
+    "against": [
+     {
+      "point": "The group pressing hardest for a complete rebuild is 68% White. Black Democrats are concentrated among Democratic Mainstays, only 38% of whom want a complete rebuild, so the need as worded is not the main view of the Black Democrats it concerns most.",
+      "quote": "Black Democrats are particularly concentrated in this group: 40% of Black Democrats are Democratic Mainstays.",
+      "source_title": "Beyond Red vs. Blue: The Political Typology",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
+     },
+     {
+      "point": "Both surveys were fielded in 2017-18 and 2021, near the peak of attention to race after 2020. No later reading for the segment was found."
+     }
+    ]
+   },
+   {
+    "need": "Progressive activists need a country that admits more immigrants and treats immigrants already living here, including those without legal status, as members of their communities.",
+    "rung": "belonging",
+    "value": "openness",
+    "measured_by": "Legal immigration levels, a path to legal status for people already here, and deportation numbers",
+    "conflict": "immigration",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "86%",
+    "tie_claim": "A larger share of the Progressive Left than of U.S. adults say immigrants living in the country illegally generally make their communities better.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's July 2021 survey, 86% of the Progressive Left said people who immigrated to the U.S. illegally generally make their communities better, against 47% of U.S. adults (11% a lot better, 36% a little better).",
+      "source_title": "Beyond Red vs. Blue: The Political Typology",
+      "publisher": "Pew Research Center",
+      "year": "2021",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+      "quote": "A large majority of Progressive Left (86%) say that people who have immigrated to the United States illegally generally make the communities they live in better.",
+      "group_reading": "86%",
+      "comparison_reading": "47%",
+      "comparison_group": "U.S. adults",
+      "question": "When it comes to people who have immigrated to the U.S. illegally, do they generally make the communities they live in better or worse?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2021 survey, 63% of the Progressive Left said the U.S. should admit more legal immigrants, against 44% of Establishment Liberals, 28% of Democratic Mainstays and 28% of U.S. adults.",
+      "source_title": "Beyond Red vs. Blue: The Political Typology",
+      "publisher": "Pew Research Center",
+      "year": "2021",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+      "quote": "while 63% of Progressive Left and 54% of Outsider Left say the U.S. should admit more legal immigrants, that drops to 44% of Establishment Liberals and 28% of Democratic Mainstays",
+      "group_reading": "63%",
+      "comparison_reading": "28% of Democratic Mainstays; 28% of U.S. adults",
+      "comparison_group": "Democratic Mainstays and U.S. adults",
+      "question": "Should the number of legal immigrants the U.S. admits increase, stay the same or decrease?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In More in Common's 2017-18 Hidden Tribes survey, 99% of Progressive Activists said America's immigrant population is good for the country, against a U.S. average of 56%.",
+      "source_title": "Hidden Tribes: A Study of America's Polarized Landscape",
+      "publisher": "More in Common",
+      "year": "2018",
+      "url": "https://hiddentribes.us/media/qfpekz4g/hidden_tribes_report.pdf",
+      "quote": "An overwhelming 99 percent of Progressive Activists and 85 percent of Traditional Liberals think immigration is good for the country.",
+      "group_reading": "99%",
+      "comparison_reading": "56%",
+      "comparison_group": "U.S. adults (survey average)",
+      "question": "Is America's immigrant population good for our country or a burden on our country?"
+     }
+    ],
+    "against": [
+     {
+      "point": "Both surveys predate the border crossings and policy fights of 2022 to 2025. Democrats outside the group were already more worried about illegal immigration in 2021, so the coalition may have moved since.",
+      "quote": "Yet Democratic Mainstays are more likely than other Democratic groups to say illegal immigration is a very big national problem",
+      "source_title": "Beyond Red vs. Blue: The Political Typology",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Progressive activists need a government that guarantees health coverage and other basic services to every American.",
+    "rung": "safety",
+    "value": "security",
+    "measured_by": "The uninsured rate and the scope of public programs such as Medicare and Medicaid",
+    "conflict": "health care",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "63%",
+    "tie_claim": "A larger share of the Progressive Left than of U.S. adults favor greatly expanding government services.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's July 2021 survey, 63% of the Progressive Left favored greatly expanding government services, against about a third of other Democratic-oriented groups and 21% of U.S. adults.",
+      "source_title": "Beyond Red vs. Blue: The Political Typology",
+      "publisher": "Pew Research Center",
+      "year": "2021",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+      "quote": "A clear majority of Progressive Left (63%) favor greatly expanding government services, compared with about a third in other Democratic-oriented groups.",
+      "group_reading": "63%",
+      "comparison_reading": "21% of U.S. adults; about a third of other Democratic-oriented groups",
+      "comparison_group": "U.S. adults",
+      "question": "Would you rather have a bigger government providing more services; if so, modestly or greatly expand current services?"
+     },
+     {
+      "kind": "survey",
+      "finding": "Pew reported that sizable majorities in every Democratic-oriented typology group say the federal government is responsible for making sure all Americans have health coverage; 62% of U.S. adults said so in July 2021, and Pew's chart puts the Progressive Left highest without printing its figure.",
+      "source_title": "Beyond Red vs. Blue: The Political Typology",
+      "publisher": "Pew Research Center",
+      "year": "2021",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+      "quote": "Sizable majorities in the Democratic-oriented typology groups say that the government should do more to solve problems and that it has a responsibility to make sure all Americans have health coverage.",
+      "comparison_reading": "62%",
+      "comparison_group": "U.S. adults",
+      "question": "Is it the responsibility of the federal government to make sure all Americans have health care coverage?"
+     }
+    ],
+    "against": [
+     {
+      "point": "The health coverage view is common across Democrats and held by 62% of U.S. adults, so it is not distinctive in kind. Pew did not print the Progressive Left's own figure, and the group stands out only in how far it would expand government."
+     }
+    ]
+   },
+   {
+    "need": "Progressive activists need an economy and a political system that billionaires and large corporations cannot dominate.",
+    "rung": "esteem",
+    "value": "political equality",
+    "measured_by": "Concentration of wealth at the top, tax rates on the largest incomes and corporations, and the share of campaign money from billionaires and corporate PACs",
+    "conflict": "wealth, inequality and antitrust",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "73%",
+    "tie_claim": "A larger share of the Progressive Left than of Establishment Liberals say having billionaires is bad for the country.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2021 typology survey, 73% of the Progressive Left said having people with fortunes of a billion dollars or more is bad for the country, as did 55% of the Outsider Left, while most Democratic Mainstays and Establishment Liberals did not.",
+      "source_title": "Beyond Red vs. Blue: The Political Typology",
+      "publisher": "Pew Research Center",
+      "year": "2021",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+      "quote": "And while 73% of Progressive Left say the fact that there are billionaires in this country is bad for the country, as do 55% of Outsider Left, most Democratic Mainstays and Establishment Liberals do not share this view.",
+      "group_reading": "73%",
+      "comparison_reading": "a minority of Establishment Liberals and of Democratic Mainstays",
+      "comparison_group": "Establishment Liberals and Democratic Mainstays",
+      "question": "Is the fact that some people have personal fortunes of a billion dollars or more good or bad for the country?"
+     },
+     {
+      "kind": "platform",
+      "finding": "Sunrise Movement's stated theory of change holds that the federal government answers more to billionaires and corporations than to everyday people.",
+      "source_title": "Sunrise Movement principles",
+      "publisher": "Sunrise Movement",
+      "year": "2026",
+      "url": "https://www.sunrisemovement.org/principles/",
+      "quote": "Our government answers more to billionaires and corporations than everyday people."
+     },
+     {
+      "kind": "platform",
+      "finding": "Justice Democrats, the PAC that recruits progressive primary challengers, says it takes no corporate PAC or corporate lobbyist money.",
+      "source_title": "About Justice Democrats",
+      "publisher": "Justice Democrats",
+      "year": "2026",
+      "url": "https://justicedemocrats.com/about/",
+      "quote": "Justice Democrats do not take any corporate PAC or corporate lobbyist money"
+     }
+    ],
+    "against": [
+     {
+      "point": "Distrust of corporate power is shared across the Democratic coalition: in the same survey 71% of U.S. adults said the economic system unfairly favors powerful interests. The Progressive Left is distinctive on billionaires, not on corporate power in general.",
+      "quote": "There is even more widespread agreement within the coalition that the economic system unfairly favors powerful interests",
+      "source_title": "Beyond Red vs. Blue: The Political Typology",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
+     },
+     {
+      "point": "Members of the group are themselves better off than most U.S. adults, which some read as weakening the claim that the need is about their own economic standing.",
+      "quote": "the highest levels of education and socioeconomic status",
+      "source_title": "Hidden Tribes: A Study of America's Polarized Landscape",
+      "url": "https://hiddentribes.us/media/qfpekz4g/hidden_tribes_report.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Progressive activists need wages and union rights that let working people earn enough to live decently.",
+    "rung": "safety",
+    "value": "fair pay",
+    "measured_by": "The federal minimum wage and the union membership rate",
+    "conflict": "trade, jobs and wages",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "98%",
+    "tie_claim": "A larger share of the Progressive Left than of other Democratic-oriented groups favor raising the federal minimum wage to $15 an hour.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "Pew reported in 2021 that the Democratic coalition, especially the Progressive Left and Establishment Liberals, holds very positive views of unions; its chart shows 98% of the Progressive Left favoring a $15 federal minimum wage against 85% to 91% in the other Democratic-oriented groups.",
+      "source_title": "Beyond Red vs. Blue: The Political Typology",
+      "publisher": "Pew Research Center",
+      "year": "2021",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+      "quote": "also express very positive views of unions and broadly support raising the federal minimum wage to $15 an hour.",
+      "group_reading": "98% (chart label)",
+      "comparison_reading": "85% to 91% (chart labels)",
+      "comparison_group": "Establishment Liberals, Democratic Mainstays and Outsider Left",
+      "question": "Do you favor raising the federal minimum wage to $15 an hour?"
+     },
+     {
+      "kind": "platform",
+      "finding": "The Working Families Party describes itself as a multiracial party that fights for workers over bosses.",
+      "source_title": "About the Working Families Party",
+      "publisher": "Working Families Party",
+      "year": "2026",
+      "url": "https://workingfamilies.org/about/",
+      "quote": "We're a multiracial party that fights for workers over bosses and people over the powerful."
+     }
+    ],
+    "against": [
+     {
+      "point": "The gap from other Democrats is small (7 to 13 points on the minimum wage), and Pew puts Establishment Liberals alongside the Progressive Left as strongly pro-union, so the need is close to shared within the party."
+     },
+     {
+      "point": "The Working Families Party's claim that hundreds of thousands of people are part of it is the organisation's own figure, not an audited count.",
+      "quote": "Hundreds of thousands of people are part of the Working Families Party.",
+      "source_title": "About the Working Families Party",
+      "url": "https://workingfamilies.org/about/"
+     }
+    ]
+   },
+   {
+    "need": "Progressive activists need U.S. policy toward Israel, including military aid, to protect the lives and rights of Palestinian civilians in Gaza.",
+    "rung": "self-actualization",
+    "value": "human rights",
+    "measured_by": "Conditions on U.S. military aid to Israel, civilian deaths and humanitarian access in Gaza",
+    "conflict": "Israel, Gaza and the Middle East",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "",
+    "tie_claim": "A larger share of liberal Democrats than of U.S. adults said in late 2023 that Israel was going too far in its military operation against Hamas.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's late-2023 survey, 61% of liberal Democrats said Israel was going too far in its military operation against Hamas, against 31% of conservative and moderate Democrats and 27% of U.S. adults.",
+      "source_title": "Views of the Israel-Hamas War",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/politics/2023/12/08/views-of-the-israel-hamas-war/",
+      "quote": "61% say Israel is going too far, compared with 31% of conservative and moderate Democrats.",
+      "group_reading": "61% of liberal Democrats",
+      "comparison_reading": "27% of U.S. adults; 31% of conservative and moderate Democrats",
+      "comparison_group": "U.S. adults",
+      "question": "Is Israel going too far, taking about the right approach or not going far enough in its military operation against Hamas?"
+     },
+     {
+      "kind": "news",
+      "finding": "In Michigan's February 2024 Democratic presidential primary, more than 100,000 voters, close to 13% in unofficial results, voted uncommitted in a campaign organised to protest President Biden's support for Israel's war in Gaza, winning two delegates.",
+      "source_title": "Uncommitted wins 2 Democratic delegates in Michigan, a victory for Biden's anti-war opponents",
+      "publisher": "Michigan Public",
+      "year": "2024",
+      "url": "https://www.michiganpublic.org/politics-government/2024-02-28/uncommitted-wins-2-democratic-delegates-in-michigan-a-victory-for-bidens-anti-war-opponents",
+      "quote": "more than 100,000 Michigan Democratic primary voters cast ballots for \"uncommitted\" in the race.",
+      "group_reading": "close to 13% of the Democratic primary vote"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's September 2025 survey, 49% of Democrats said the U.S. was giving Israel too much military assistance and 58% said it was not giving Palestinian civilians enough humanitarian aid, against 33% and 35% of U.S. adults.",
+      "source_title": "How Americans View the Israel-Hamas Conflict 2 Years Into the War",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/10/PP_2025.10.03_israel-hamas-conflict_report.pdf",
+      "quote": "About half of Democrats say the U.S. is providing too much military support to Israel (49%), while an even larger share (58%) say the U.S. is not giving enough support to Palestinian civilians.",
+      "group_reading": "49% of Democrats (too much military aid)",
+      "comparison_reading": "33% of U.S. adults",
+      "comparison_group": "U.S. adults"
+     }
+    ],
+    "against": [
+     {
+      "point": "No source reports this for the Progressive Left itself. Liberal Democrats were 49% of Democrats in Gallup's January 2025 poll, a far broader group than progressive activists.",
+      "source_title": "Democrats favor party moderation more than in past",
+      "url": "https://news.gallup.com/poll/656636/democrats-favor-party-moderation-past.aspx"
+     },
+     {
+      "point": "By 2026 the view had spread across the whole party, so the gap from other Democrats may have closed. Pew found eight in ten Democrats viewed Israel unfavorably, and Gallup found 65% of Democrats sympathized more with the Palestinians.",
+      "quote": "Eight-in-ten Democrats and Democratic-leaning independents currently have an unfavorable view of Israel.",
+      "source_title": "Negative views of Israel, Netanyahu continue to rise among Americans, especially young people",
+      "url": "https://www.pewresearch.org/short-reads/2026/04/07/negative-views-of-israel-netanyahu-continue-to-rise-among-americans-especially-young-people/"
+     }
+    ]
+   },
+   {
+    "need": "Progressive activists need elections in which every adult citizen can vote without restriction and every vote counts equally, including for president.",
+    "rung": "esteem",
+    "value": "equal voice",
+    "measured_by": "Voting access laws (automatic registration, early and mail voting) and whether the president is chosen by national popular vote",
+    "conflict": "election rules and democracy reform",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "91%",
+    "tie_claim": "A larger share of the Progressive Left than of other Democratic-oriented groups say voting is a fundamental right that should not be restricted in any way.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "Pew's 2021 chart shows 91% of the Progressive Left saying voting is a fundamental right for every adult citizen that should not be restricted in any way, against 79% to 83% in the other Democratic-oriented groups.",
+      "source_title": "Beyond Red vs. Blue: The Political Typology",
+      "publisher": "Pew Research Center",
+      "year": "2021",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+      "quote": "Voting is a fundamental right for every adult U.S. citizen and should not be restricted in any way",
+      "group_reading": "91% (chart label)",
+      "comparison_reading": "79% to 83% (chart labels)",
+      "comparison_group": "Establishment Liberals, Democratic Mainstays and Outsider Left",
+      "question": "Is voting a fundamental right that should not be restricted, or a privilege with responsibilities that can be limited?"
+     },
+     {
+      "kind": "survey",
+      "finding": "Pew reported in 2021 that a near-unanimous majority of the Progressive Left want the president chosen by national popular vote, while the other Democratic-oriented groups were more divided.",
+      "source_title": "Beyond Red vs. Blue: The Political Typology",
+      "publisher": "Pew Research Center",
+      "year": "2021",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+      "quote": "A near-unanimous majority of Progressive Left say the country should change the current way the president is elected so that the candidate who receives the most total votes nationwide wins the election.",
+      "group_reading": "near-unanimous majority",
+      "comparison_reading": "more divided",
+      "comparison_group": "Establishment Liberals, Democratic Mainstays and Outsider Left"
+     }
+    ],
+    "against": [
+     {
+      "point": "Democrats broadly share the need. The gap on voting as a right is about 8 to 12 points, and the data are from 2021.",
+      "quote": "The coalition is largely united on key issues related to voting rights and access.",
+      "source_title": "Beyond Red vs. Blue: The Political Typology",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Progressive activists need the Republican Party defeated at the ballot box and kept out of power.",
+    "rung": "below-floor",
+    "value": "partisan victory",
+    "measured_by": "Republican control of Congress, the presidency and state offices",
+    "conflict": "election rules and democracy reform",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "82%",
+    "tie_claim": "The Progressive Left rates Republicans more coldly than any other group in Pew's 2021 typology does.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2021 surveys, the Progressive Left gave Republicans an average feeling-thermometer rating of 10 out of 100, the lowest of any typology group, while U.S. adults' mean rating of Republicans in June 2021 was 42.",
+      "source_title": "Beyond Red vs. Blue: The Political Typology",
+      "publisher": "Pew Research Center",
+      "year": "2021",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+      "quote": "Progressive Left are defined in part by their antipathy toward the Republican Party.",
+      "group_reading": "10 (mean, 0 to 100)",
+      "comparison_reading": "42 (mean, June 2021)",
+      "comparison_group": "U.S. adults",
+      "question": "Feeling thermometer toward Republicans, 0 (coldest) to 100 (warmest)"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2021 survey of registered voters, 82% of the Progressive Left said it really mattered which party won control of Congress in 2022 and 96% planned to vote for the Democratic candidate, against 69% and 45% of all registered voters.",
+      "source_title": "Beyond Red vs. Blue: The Political Typology",
+      "publisher": "Pew Research Center",
+      "year": "2021",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+      "quote": "It really matters which party wins control of Congress in November 2022",
+      "group_reading": "82%",
+      "comparison_reading": "69%",
+      "comparison_group": "Registered voters"
+     }
+    ],
+    "against": [
+     {
+      "point": "Wanting the other party to lose is ordinary in a two-party system, and a thermometer rating measures feeling, not a demand on anyone's rights. Republican-oriented groups in the same survey rated Democrats very coldly too."
+     },
+     {
+      "point": "Some progressive voters withheld support from the Democratic nominee in 2024 through the uncommitted protest vote, which cuts against defeating Republicans being an overriding need.",
+      "source_title": "Uncommitted wins 2 Democratic delegates in Michigan, a victory for Biden's anti-war opponents",
+      "url": "https://www.michiganpublic.org/politics-government/2024-02-28/uncommitted-wins-2-democratic-delegates-in-michigan-a-victory-for-bidens-anti-war-opponents"
+     }
+    ]
+   },
+   {
+    "need": "Progressive activists need American membership to rest on a shared commitment to freedom and equality.",
+    "rung": "belonging",
+    "value": "civic equality",
+    "measured_by": "Share saying believing in freedom and equality is important to being truly American",
+    "conflict": "immigration",
+    "status": "current",
+    "shared_with_most": true,
+    "prevalence": "91%",
+    "tie_claim": "About the same share of Progressive Activists as of U.S. adults say believing in freedom and equality is important to being truly American.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In More in Common's 2017-18 Hidden Tribes survey, 91% of Progressive Activists said believing in freedom and equality is important to being truly American, the same as the 91% average across all respondents.",
+      "source_title": "Hidden Tribes: A Study of America's Polarized Landscape",
+      "publisher": "More in Common",
+      "year": "2018",
+      "url": "https://hiddentribes.us/media/qfpekz4g/hidden_tribes_report.pdf",
+      "quote": "Americans are united in believing that a commitment to freedom and equality are important for being American (an average of 91 percent across segments gave these issues a score of 5 or higher on a 7-point scale).",
+      "group_reading": "91%",
+      "comparison_reading": "91%",
+      "comparison_group": "U.S. adults (survey respondents)",
+      "question": "How important to you is believing in freedom and equality for being truly American?"
+     }
+    ],
+    "against": [
+     {
+      "point": "Agreement on the ideal hides disagreement on what else counts. Progressive Activists rejected other markers far more than other respondents did, and a quarter called pursuing the American dream not at all important. The data are from 2017-18.",
+      "quote": "(Notably, however, a full 24 percent of Progressive Activists say that such a quality is \"not at all important.\")",
+      "source_title": "Hidden Tribes: A Study of America's Polarized Landscape",
+      "url": "https://hiddentribes.us/media/qfpekz4g/hidden_tribes_report.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Progressive activists need a political party that represents the interests of people like them.",
+    "rung": "belonging",
+    "value": "representation",
+    "measured_by": "Share saying the Democratic Party represents people like them well",
+    "conflict": "election rules and democracy reform",
+    "status": "current",
+    "shared_with_most": true,
+    "prevalence": "80%",
+    "tie_claim": "About the same share of the Progressive Left as of Democratic Mainstays say the Democratic Party represents them well.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's July 2021 survey, 80% of the Progressive Left said the Democratic Party represents them very or somewhat well, against 83% of Democratic Mainstays, 86% of Establishment Liberals, 53% of the Outsider Left and 46% of U.S. adults.",
+      "source_title": "Beyond Red vs. Blue: The Political Typology",
+      "publisher": "Pew Research Center",
+      "year": "2021",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+      "quote": "Outsider Left least likely Democratic group to feel the party represents them",
+      "group_reading": "80%",
+      "comparison_reading": "83%",
+      "comparison_group": "Democratic Mainstays",
+      "question": "How well does the Democratic Party represent the interests of people like you?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2021 typology, 46% of the Progressive Left were strong Democrats, about the same as Establishment Liberals (51%) and Democratic Mainstays (49%).",
+      "source_title": "Beyond Red vs. Blue: The Political Typology",
+      "publisher": "Pew Research Center",
+      "year": "2021",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+      "quote": "Strong Democrats make up about half of Progressive Left (46%), Establishment Liberals (51%) and Democratic Mainstays (49%).",
+      "group_reading": "46%",
+      "comparison_reading": "51% and 49%",
+      "comparison_group": "Establishment Liberals and Democratic Mainstays"
+     }
+    ],
+    "against": [
+     {
+      "point": "The young, very liberal Outsider Left beside this group felt far less represented (53%). After the 2024 loss, liberal Democrats wanted the party to move left while moderates wanted it to move to the center, so the 2021 sameness may not hold.",
+      "source_title": "Democrats favor party moderation more than in past",
+      "url": "https://news.gallup.com/poll/656636/democrats-favor-party-moderation-past.aspx"
+     }
+    ]
+   },
+   {
+    "need": "Progressive activists need homes they can afford to rent in dense neighborhoods where schools, stores and restaurants are within walking distance.",
+    "rung": "safety",
+    "value": "affordable shelter",
+    "measured_by": "Rent as a share of income for renters in large cities, and local zoning that allows denser housing",
+    "conflict": "housing and zoning",
+    "status": "likely",
+    "scenario": "If rents in large U.S. cities keep rising over the next five years, progressive activists will press harder for rent limits and denser housing.",
+    "reasoning": "The Progressive Left is young (34% under 30) and prefers dense, walkable communities more than any other Pew typology group. A democratic socialist won New York City's 2025 Democratic mayoral primary on a platform that included a rent freeze, so rising rents would press on the places and age group where the group is strongest.",
+    "would_confirm": "A survey showing a larger share of the Progressive Left (or of DSA members) than of U.S. adults ranking housing costs among their top problems, or renting and paying a large share of income in rent.",
+    "shared_with_most": false,
+    "prevalence": "68%",
+    "tie_claim": "A larger share of the Progressive Left than of Democratic Mainstays prefer to live in a community of smaller houses within walking distance of schools, stores and restaurants.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's July 2021 survey, 68% of the Progressive Left preferred a community of smaller houses closer together with schools, stores and restaurants within walking distance, against 41% of Democratic Mainstays and 55% of Establishment Liberals.",
+      "source_title": "Beyond Red vs. Blue: The Political Typology",
+      "publisher": "Pew Research Center",
+      "year": "2021",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+      "quote": "Progressive Left are overwhelmingly in favor of more walkable communities (68% prefer this to 31% who want to live in communities with larger houses).",
+      "group_reading": "68%",
+      "comparison_reading": "41%",
+      "comparison_group": "Democratic Mainstays",
+      "question": "Would you prefer a community with larger houses farther apart or smaller houses closer together within walking distance of schools, stores and restaurants?"
+     },
+     {
+      "kind": "record",
+      "finding": "Zohran Mamdani, a democratic socialist, won New York City's June 2025 Democratic mayoral primary with 573,169 votes (56.4%) in the final ranked-choice round, against 443,229 (43.6%) for Andrew Cuomo.",
+      "source_title": "2025 Primary Election Official Ranked Choice Rounds: DEM Mayor Citywide",
+      "publisher": "Board of Elections in the City of New York",
+      "year": "2025",
+      "url": "https://vote.nyc/sites/default/files/pdf/election_results/2025/20250624Primary%20Election/rcv/DEM_Mayor_Citywide.pdf",
+      "quote": "Zohran Kwame Mamdani won the DEM Mayor Citywide Primary with 573,169 of the votes in the final round.",
+      "group_reading": "56.4% (final round)",
+      "comparison_reading": "43.6% for Andrew Cuomo"
+     },
+     {
+      "kind": "news",
+      "finding": "PBS NewsHour reported that Mamdani's winning primary campaign promised free city buses, free child care and a rent freeze for tenants of rent-stabilized apartments, paid for with taxes on the wealthy.",
+      "source_title": "Zohran Mamdani's victory in NYC mayoral primary confirmed after ranked choice vote count",
+      "publisher": "PBS NewsHour",
+      "year": "2025",
+      "url": "https://www.pbs.org/newshour/politics/zohran-mamdanis-victory-in-nyc-mayoral-primary-confirmed-after-ranked-choice-vote-count",
+      "quote": "His campaign promised free city buses, free child care"
+     }
+    ],
+    "against": [
+     {
+      "point": "The evidence is a preference for walkable places and one city's primary, not a measured housing-cost burden among the group. The Progressive Left has fewer lower-income members (25%) than U.S. adults (31%), so many may be able to afford housing."
+     }
+    ]
+   },
+   {
+    "need": "Progressive activists need relief from student loan debt taken on to pay for college.",
+    "rung": "safety",
+    "value": "economic security",
+    "measured_by": "Federal student loan balances, default rates and the scope of forgiveness programs",
+    "conflict": "education and schools",
+    "status": "likely",
+    "scenario": "If federal student loan forgiveness is cut back and collections on defaulted loans expand over the next five years, progressive activists will push harder for debt relief.",
+    "reasoning": "The Progressive Left is young (34% under 30) and highly educated (48% hold a four-year degree), so many of its members are recent college graduates exposed to student loan collections. Justice Democrats list canceling student debt in their platform.",
+    "would_confirm": "A survey showing a larger share of the Progressive Left than of U.S. adults hold student loans or support canceling them.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "tie_claim": "A larger share of the Progressive Left than of U.S. adults would back canceling student debt.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2021 typology, 48% of the Progressive Left held at least a four-year college degree, one of the two most highly educated groups, and 34% were under 30.",
+      "source_title": "Beyond Red vs. Blue: The Political Typology",
+      "publisher": "Pew Research Center",
+      "year": "2021",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+      "quote": "Progressive Left are also highly educated, with about half (48%) holding at least a four-year college degree, making it one of the two most highly educated groups overall.",
+      "group_reading": "48% college graduates; 34% under 30"
+     },
+     {
+      "kind": "platform",
+      "finding": "Justice Democrats list canceling student debt as a plank of their platform.",
+      "source_title": "Justice Democrats platform",
+      "publisher": "Justice Democrats",
+      "year": "2026",
+      "url": "https://justicedemocrats.com/platform/",
+      "quote": "Cancel Student Debt"
+     }
+    ],
+    "against": [
+     {
+      "point": "No survey of the group on student debt was found. College graduates in the group are better off than most U.S. adults (25% lower income against 31%), so debt may press less on them than on lower-income borrowers who did not finish a degree.",
+      "source_title": "Beyond Red vs. Blue: The Political Typology",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
+     }
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "story": "Many in the Progressive Left hold that most U.S. laws and institutions are so biased against some racial and ethnic groups that they need to be completely rebuilt.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2021 typology, sizable majorities of the Progressive Left said White people benefit from advantages Black people lack and that most U.S. institutions need to be completely rebuilt; 71% took the rebuild position.",
+     "source_title": "Beyond Red vs. Blue: The Political Typology",
+     "publisher": "Pew Research Center",
+     "year": "2021",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+     "quote": "Sizable majorities say White people benefit from societal advantages that Black people do not have and that most U.S. institutions need to be completely rebuilt to ensure equal rights for all Americans regardless of race or ethnicity.",
+     "group_reading": "71%",
+     "comparison_reading": "29% of Establishment Liberals; 38% of Democratic Mainstays",
+     "comparison_group": "Establishment Liberals and Democratic Mainstays"
+    },
+    "rejected_by": "Most Establishment Liberals (29% agree) and Democratic Mainstays (38%), and nearly all of the Republican-oriented groups"
+   },
+   {
+    "story": "Many Progressive Activists hold that how people's lives turn out is mostly the result of luck and circumstance, not effort.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In More in Common's 2017-18 Hidden Tribes survey, 75% of Progressive Activists said people's outcomes are the result of luck and circumstance, against 25% of all respondents.",
+     "source_title": "Hidden Tribes: A Study of America's Polarized Landscape",
+     "publisher": "More in Common",
+     "year": "2018",
+     "url": "https://hiddentribes.us/media/qfpekz4g/hidden_tribes_report.pdf",
+     "quote": "Three times more likely to say that people's outcomes are the result of \"luck and circumstance\" - 75% V. 25%",
+     "group_reading": "75%",
+     "comparison_reading": "25%",
+     "comparison_group": "U.S. adults (survey average)"
+    },
+    "rejected_by": "Most U.S. adults (25% agree in Hidden Tribes), and most of every other Pew typology group (the Progressive Left is the only one in which a majority say success is determined by forces outside a person's control)"
+   },
+   {
+    "story": "Many Progressive Activists hold that the deck is stacked against people of color, women and people who lack the advantages others have.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "More in Common's 2017-18 Hidden Tribes study found that Progressive Activists' focus on existing power structures makes them very pessimistic about fairness in America; 92% said many people do not take racism seriously enough, against 40% of all respondents.",
+     "source_title": "Hidden Tribes: A Study of America's Polarized Landscape",
+     "publisher": "More in Common",
+     "year": "2018",
+     "url": "https://hiddentribes.us/media/qfpekz4g/hidden_tribes_report.pdf",
+     "quote": "Their emphasis on existing power structures leads them to be very pessimistic about fairness in America.",
+     "group_reading": "92% say racism is not taken seriously enough",
+     "comparison_reading": "40%",
+     "comparison_group": "U.S. adults (survey average)"
+    },
+    "rejected_by": "Most U.S. adults (69% in Hidden Tribes say many people are too sensitive about race) and 94% of Devoted Conservatives"
+   },
+   {
+    "story": "Many in the Progressive Left hold that the economy and the government answer to billionaires and large corporations instead of everyday people.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "Sunrise Movement, whose stated aim is to end billionaire rule, tells its members that government answers more to billionaires and corporations than to everyday people.",
+     "source_title": "Sunrise Movement principles",
+     "publisher": "Sunrise Movement",
+     "year": "2026",
+     "url": "https://www.sunrisemovement.org/principles/",
+     "quote": "Our government answers more to billionaires and corporations than everyday people."
+    },
+    "rejected_by": "Most Republican-oriented typology groups other than the Populist Right, and most Democratic Mainstays and Establishment Liberals on the narrower claim that billionaires are bad for the country (Pew, 2021)"
+   },
+   {
+    "story": "Many progressive climate activists hold that fossil fuel executives and the politicians they employ drove the world into the climate crisis.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "Sunrise Movement's statement of the problem blames fossil fuel executives and the politicians they employ for climate catastrophe.",
+     "source_title": "About Sunrise",
+     "publisher": "Sunrise Movement",
+     "year": "2026",
+     "url": "https://www.sunrisemovement.org/about/",
+     "quote": "fossil fuel executives and the politicians they employ have driven us to climate catastrophe."
+    },
+    "rejected_by": "Not measured in the sources opened; in Pew's 2021 survey 55% of Democratic Mainstays preferred a mix of energy sources including fossil fuels to a full phase-out"
+   }
+  ],
+  "arguments": [
+   {
+    "premise": "Arguments from structural causes, such as luck, circumstance and biased institutions, outweigh arguments from individual effort.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2021 typology, 62% of the Progressive Left said success in life is pretty much determined by forces outside our control, the only group with a majority saying so, against 31% of Establishment Liberals and of Democratic Mainstays.",
+     "source_title": "Beyond Red vs. Blue: The Political Typology",
+     "publisher": "Pew Research Center",
+     "year": "2021",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+     "quote": "Progressive Left stand out as the only typology group in which a majority say that \"success in life is pretty much determined by forces beyond our control\"",
+     "group_reading": "62%",
+     "comparison_reading": "31%",
+     "comparison_group": "Establishment Liberals and Democratic Mainstays"
+    },
+    "weighed_less_by": "Most U.S. adults and the other Democratic-oriented groups, who say everyone has it in their own power to succeed"
+   },
+   {
+    "premise": "Arguments for rectifying historical injustice carry more weight than arguments from traditional authority.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "More in Common's Hidden Tribes study describes Progressive Activists' core beliefs as a rejection of traditional authority and a focus on rectifying historical injustices, and finds they stress the harm and fairness moral foundations more than other tribes.",
+     "source_title": "Hidden Tribes: A Study of America's Polarized Landscape (summary)",
+     "publisher": "More in Common",
+     "year": "2018",
+     "url": "https://hiddentribes.us/",
+     "quote": "defined by a rejection of traditional authority and a focus on rectifying historical injustices"
+    },
+    "weighed_less_by": "Devoted and Traditional Conservatives"
+   },
+   {
+    "premise": "Moral arguments on secular grounds carry more weight than arguments from religious authority.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2021 typology, 74% of the Progressive Left said it is not important at all to believe in God to be good and moral, against 28% of U.S. adults, and 51% said a decline in organized religion is good for society, against 22% of U.S. adults.",
+     "source_title": "Beyond Red vs. Blue: The Political Typology",
+     "publisher": "Pew Research Center",
+     "year": "2021",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+     "quote": "Nearly three-quarters (74%) say it is not important at all to believe in God in order to be considered good and moral.",
+     "group_reading": "74%",
+     "comparison_reading": "28%",
+     "comparison_group": "U.S. adults"
+    },
+    "weighed_less_by": "Faith and Flag Conservatives and Democratic Mainstays (56% of Mainstays say belief in God is essential or important to morality)"
+   },
+   {
+    "premise": "Comparisons with other countries where the United States falls short carry more weight than appeals to American exceptionalism.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's July 2021 survey, 75% of the Progressive Left said there are other countries better than the U.S., the highest share of any typology group, against 23% of U.S. adults.",
+     "source_title": "Beyond Red vs. Blue: The Political Typology",
+     "publisher": "Pew Research Center",
+     "year": "2021",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+     "quote": "75% of Progressive Left say there are other countries better than the U.S., the highest share among typology groups.",
+     "group_reading": "75%",
+     "comparison_reading": "23%",
+     "comparison_group": "U.S. adults"
+    },
+    "weighed_less_by": "Most U.S. adults (75% say the U.S. stands above or is among the greatest countries)"
+   },
+   {
+    "premise": "What climate science says is required should set the pace of climate policy.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "Sunrise Movement frames its Green New Deal demands as what science and justice demand.",
+     "source_title": "About Sunrise",
+     "publisher": "Sunrise Movement",
+     "year": "2026",
+     "url": "https://www.sunrisemovement.org/about/",
+     "quote": "We are fighting for what science demands and our communities need"
+    },
+    "weighed_less_by": "Democrats who prefer a mix of energy sources including fossil fuels (55% of Democratic Mainstays in Pew, 2021)"
+   }
+  ],
+  "conclusions": [
+   {
+    "conclusion": "Most U.S. laws and institutions need to be completely rebuilt because they are biased against some racial and ethnic groups.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2021 survey, 71% of the Progressive Left said most U.S. laws and institutions need to be completely rebuilt because of racial bias, against 29% of Establishment Liberals and 38% of Democratic Mainstays.",
+     "source_title": "Beyond Red vs. Blue: The Political Typology",
+     "publisher": "Pew Research Center",
+     "year": "2021",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+     "quote": "Clear majorities of Progressive Left (71%) and Outsider Left (63%) say change will require completely rebuilding most U.S. laws and institutions because they are fundamentally biased against some racial and ethnic groups",
+     "group_reading": "71%",
+     "comparison_reading": "29% of Establishment Liberals; 38% of Democratic Mainstays",
+     "comparison_group": "Establishment Liberals and Democratic Mainstays"
+    }
+   },
+   {
+    "conclusion": "There are other countries that are better than the United States.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's July 2021 survey, 75% of the Progressive Left said there are other countries better than the U.S., against 23% of U.S. adults.",
+     "source_title": "Beyond Red vs. Blue: The Political Typology",
+     "publisher": "Pew Research Center",
+     "year": "2021",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+     "quote": "75% of Progressive Left say there are other countries better than the U.S., the highest share among typology groups.",
+     "group_reading": "75%",
+     "comparison_reading": "23%",
+     "comparison_group": "U.S. adults"
+    }
+   },
+   {
+    "conclusion": "America is a better country than most others.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In More in Common's 2017-18 Hidden Tribes survey, 46% of Progressive Activists agreed that America is a better country than most others (8% strongly), against 81% of all respondents.",
+     "source_title": "Hidden Tribes: A Study of America's Polarized Landscape",
+     "publisher": "More in Common",
+     "year": "2018",
+     "url": "https://hiddentribes.us/media/qfpekz4g/hidden_tribes_report.pdf",
+     "quote": "Progressive Activists are also outliers on this question, with just 8 percent strongly agreeing that the United States is better than other countries.",
+     "group_reading": "46% agree (38% somewhat, 8% strongly)",
+     "comparison_reading": "81% agree",
+     "comparison_group": "U.S. adults (survey respondents)"
+    }
+   },
+   {
+    "conclusion": "Race should be considered in college admissions.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In More in Common's 2017-18 Hidden Tribes survey, 60% of Progressive Activists said race should be considered in college admissions, against 15% of all respondents and 28% of Traditional Liberals.",
+     "source_title": "Hidden Tribes: A Study of America's Polarized Landscape",
+     "publisher": "More in Common",
+     "year": "2018",
+     "url": "https://hiddentribes.us/media/qfpekz4g/hidden_tribes_report.pdf",
+     "quote": "While the majority of Progressive Activists (60 percent) believe race should be considered in the college admissions process, the rest of the country does not hold this view.",
+     "group_reading": "60%",
+     "comparison_reading": "15%",
+     "comparison_group": "U.S. adults (survey respondents)"
+    }
+   },
+   {
+    "conclusion": "Greater social acceptance of transgender people is good for the country.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's July 2021 survey, 88% of the Progressive Left said greater social acceptance of transgender people is good for society, including 75% very good, against 38% of U.S. adults.",
+     "source_title": "Beyond Red vs. Blue: The Political Typology",
+     "publisher": "Pew Research Center",
+     "year": "2021",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+     "quote": "88% say this, including 75% who say this has been very good for the country.",
+     "group_reading": "88%",
+     "comparison_reading": "38%",
+     "comparison_group": "U.S. adults"
+    }
+   },
+   {
+    "conclusion": "Having people with fortunes of a billion dollars or more is bad for the country.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2021 survey, 73% of the Progressive Left said having billionaires is bad for the country, while most Democratic Mainstays and Establishment Liberals did not.",
+     "source_title": "Beyond Red vs. Blue: The Political Typology",
+     "publisher": "Pew Research Center",
+     "year": "2021",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+     "quote": "And while 73% of Progressive Left say the fact that there are billionaires in this country is bad for the country, as do 55% of Outsider Left, most Democratic Mainstays and Establishment Liberals do not share this view.",
+     "group_reading": "73%",
+     "comparison_reading": "a minority",
+     "comparison_group": "Establishment Liberals and Democratic Mainstays"
+    }
+   },
+   {
+    "conclusion": "People who immigrated to the U.S. illegally generally make their communities better.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's July 2021 survey, 86% of the Progressive Left said people who immigrated illegally generally make their communities better, against 47% of U.S. adults.",
+     "source_title": "Beyond Red vs. Blue: The Political Typology",
+     "publisher": "Pew Research Center",
+     "year": "2021",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+     "quote": "A large majority of Progressive Left (86%) say that people who have immigrated to the United States illegally generally make the communities they live in better.",
+     "group_reading": "86%",
+     "comparison_reading": "47%",
+     "comparison_group": "U.S. adults"
+    }
+   }
+  ],
+  "record": [
+   {
+    "did": "Turned out to vote at 86% in the 2020 general election, by Pew's validated-voter measure, against 66% of all U.S. citizens.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Pew matched its 2020 post-election respondents to commercial voter files and found that 86% of eligible Progressive Left voted in 2020, against 66% of all U.S. citizens, the highest rate of any typology group.",
+     "source_title": "Beyond Red vs. Blue: The Political Typology",
+     "publisher": "Pew Research Center",
+     "year": "2020",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+     "quote": "This group is also one of the most politically engaged typology groups: 86% of eligible Progressive Left voted in the 2020 election.",
+     "group_reading": "86%",
+     "comparison_reading": "66%",
+     "comparison_group": "U.S. citizens"
+    },
+    "predicts": [
+     7,
+     8,
+     10
+    ]
+   },
+   {
+    "did": "Backed Bernie Sanders and Elizabeth Warren over Joe Biden before the 2020 primaries, then voted 98% for Biden in the general election.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Before the 2020 primaries, 35% of Progressive Left Democratic voters backed Sanders, 28% Warren and 15% Biden; 98% of those who voted in November voted for Biden.",
+     "source_title": "Beyond Red vs. Blue: The Political Typology",
+     "publisher": "Pew Research Center",
+     "year": "2020",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+     "quote": "In the days leading up to the start of the 2020 Democratic primaries, 35% of Progressive Left Democratic voters supported Sen. Bernie Sanders, while nearly as many (28%) supported Sen. Elizabeth Warren; far fewer backed Biden (15%).",
+     "group_reading": "35% Sanders, 28% Warren, 15% Biden; 98% Biden in November"
+    },
+    "predicts": [
+     4,
+     8,
+     10
+    ]
+   },
+   {
+    "did": "Gave money to campaigns in 2020 at a higher rate than any other Democratic-oriented group.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Pew found the Progressive Left donated to candidates or groups in 2020 at a higher rate than any other Democratic-oriented typology group.",
+     "source_title": "Beyond Red vs. Blue: The Political Typology",
+     "publisher": "Pew Research Center",
+     "year": "2020",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+     "quote": "They donated money to campaigns in 2020 at a higher rate than any other Democratic-oriented group."
+    },
+    "predicts": [
+     8,
+     10
+    ]
+   },
+   {
+    "did": "Cast more than 100,000 uncommitted votes, close to 13%, in Michigan's February 2024 Democratic primary to protest President Biden's support for Israel's war in Gaza.",
+    "evidence": {
+     "kind": "news",
+     "finding": "More than 100,000 Michigan Democratic primary voters, close to 13% in unofficial results, voted uncommitted in a drive organised by Listen to Michigan to protest Biden's support for Israel's war against Hamas, winning two delegates.",
+     "source_title": "Uncommitted wins 2 Democratic delegates in Michigan, a victory for Biden's anti-war opponents",
+     "publisher": "Michigan Public",
+     "year": "2024",
+     "url": "https://www.michiganpublic.org/politics-government/2024-02-28/uncommitted-wins-2-democratic-delegates-in-michigan-a-victory-for-bidens-anti-war-opponents",
+     "quote": "an effort organized to protest President Joe Biden's support for Israel's war against Hamas in Gaza.",
+     "group_reading": "more than 100,000 votes; close to 13%"
+    },
+    "predicts": [
+     6
+    ],
+    "contradicts": [
+     8,
+     10
+    ]
+   },
+   {
+    "did": "Elected a democratic socialist as the Democratic nominee for mayor of New York City in June 2025, on a platform of a rent freeze, free buses and free child care paid for by taxes on the wealthy.",
+    "evidence": {
+     "kind": "record",
+     "finding": "The New York City Board of Elections certified that Zohran Mamdani won the 2025 Democratic mayoral primary with 573,169 votes (56.4%) in the final ranked-choice round, against 443,229 (43.6%) for Andrew Cuomo.",
+     "source_title": "2025 Primary Election Official Ranked Choice Rounds: DEM Mayor Citywide",
+     "publisher": "Board of Elections in the City of New York",
+     "year": "2025",
+     "url": "https://vote.nyc/sites/default/files/pdf/election_results/2025/20250624Primary%20Election/rcv/DEM_Mayor_Citywide.pdf",
+     "quote": "Zohran Kwame Mamdani defeated Andrew M. Cuomo, who received 443,229 of final votes.",
+     "group_reading": "573,169 votes (56.4%)",
+     "comparison_reading": "443,229 votes (43.6%)",
+     "comparison_group": "Andrew Cuomo"
+    },
+    "predicts": [
+     3,
+     4,
+     11
+    ]
+   },
+   {
+    "did": "Grew the Democratic Socialists of America from 50,713 members in October 2024 to 92,912 in December 2025.",
+    "evidence": {
+     "kind": "news",
+     "finding": "City & State, using DSA's published monthly data, reported national DSA membership of 50,713 in October 2024 and 92,912 in December 2025, with NYC-DSA growing from 5,910 to 13,145.",
+     "source_title": "DSA's membership nearly doubled since the start of the Mamdani campaign",
+     "publisher": "City & State New York",
+     "year": "2025",
+     "url": "https://www.cityandstateny.com/politics/2026/01/dsas-membership-nearly-doubled-start-mamdani-campaign/410966/",
+     "quote": "NYC-DSA had grown to 13,145 members, and the national DSA had grown to 92,912 members.",
+     "group_reading": "92,912 members (December 2025)",
+     "comparison_reading": "50,713 members (October 2024)"
+    },
+    "predicts": [
+     4
+    ]
+   }
+  ],
+  "splits": [
+   {
+    "split": "The group is divided on police budgets: in 2021 just under half of the Progressive Left wanted police spending in their area cut, so roughly half did not.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2021 survey, 48% of the Progressive Left said spending on police in their area should be decreased, against 22% of Establishment Liberals and 11% of Democratic Mainstays.",
+     "source_title": "Beyond Red vs. Blue: The Political Typology",
+     "publisher": "Pew Research Center",
+     "year": "2021",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+     "quote": "Nearly half of Progressive Left (48%) say police funding in their area should be decreased, as do 41% of Outsider Left.",
+     "group_reading": "48%",
+     "comparison_reading": "22% of Establishment Liberals; 11% of Democratic Mainstays",
+     "comparison_group": "Establishment Liberals and Democratic Mainstays"
+    }
+   },
+   {
+    "split": "On electoral strategy the left flank splits in two: the Progressive Left mostly feels represented by the Democratic Party, while the younger Outsider Left mostly does not and votes less.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2021 survey, 80% of the Progressive Left but 53% of the Outsider Left said the Democratic Party represents them well, and 86% of the Outsider Left said no candidates represent their views well; the Outsider Left's 2020 turnout was 57% against 86% for the Progressive Left.",
+     "source_title": "Beyond Red vs. Blue: The Political Typology",
+     "publisher": "Pew Research Center",
+     "year": "2021",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+     "quote": "nearly nine-in ten (86%) say that they usually don't feel like there are political candidates that represent their views well",
+     "group_reading": "80% of Progressive Left feel represented",
+     "comparison_reading": "53% of Outsider Left",
+     "comparison_group": "Outsider Left"
+    }
+   },
+   {
+    "split": "Liberal and moderate Democrats want the party to move in opposite directions after the 2024 election.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's January 2025 poll, 45% of liberal Democrats wanted the party to become more liberal (30% more moderate), while 62% of moderate Democrats wanted it to become more moderate (14% more liberal); among all Democrats, 45% wanted more moderate and 29% more liberal.",
+     "source_title": "Democrats favor party moderation more than in past",
+     "publisher": "Gallup",
+     "year": "2025",
+     "url": "https://news.gallup.com/poll/656636/democrats-favor-party-moderation-past.aspx",
+     "quote": "Liberal Democrats would prefer that their party become more liberal (45%)",
+     "group_reading": "45% of liberal Democrats want a more liberal party",
+     "comparison_reading": "62% of moderate Democrats want a more moderate party",
+     "comparison_group": "Moderate Democrats"
+    }
+   },
+   {
+    "split": "On Israel and Gaza, liberal Democrats broke early from moderate and conservative Democrats.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's late-2023 survey, 61% of liberal Democrats said Israel was going too far in Gaza, against 31% of conservative and moderate Democrats.",
+     "source_title": "Views of the Israel-Hamas War",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/politics/2023/12/08/views-of-the-israel-hamas-war/",
+     "quote": "61% say Israel is going too far, compared with 31% of conservative and moderate Democrats.",
+     "group_reading": "61%",
+     "comparison_reading": "31%",
+     "comparison_group": "Conservative and moderate Democrats"
+    }
+   },
+   {
+    "split": "The group is whiter, more educated and better off than the Democratic coalition it seeks to lead, and Black Democrats sit mostly in a less liberal group.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2021 typology, the Progressive Left was 68% White non-Hispanic against 46% of Democratic Mainstays, 48% held a college degree, and 25% had lower family incomes against 36% of Mainstays and 31% of U.S. adults; Hidden Tribes found Progressive Activists 80% White and 59% college graduates against 69% and 29% of all respondents.",
+     "source_title": "Beyond Red vs. Blue: The Political Typology",
+     "publisher": "Pew Research Center",
+     "year": "2021",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+     "quote": "this group is the most politically engaged segment of the coalition, extremely liberal in every policy domain and, notably, 68% White non-Hispanic.",
+     "group_reading": "68% White; 48% college degree; 25% lower income",
+     "comparison_reading": "46% White and 36% lower income among Democratic Mainstays; 31% lower income among U.S. adults",
+     "comparison_group": "Democratic Mainstays and U.S. adults"
+    }
+   }
+  ],
+  "not_found": [
+   "A survey of the Progressive Left or Progressive Activists themselves on Israel and Gaza; liberal Democrats and all Democrats were used as look-alike populations.",
+   "Any survey of the group on student debt, rent burden or housing costs; both of those needs are marked likely for that reason.",
+   "The Democratic Socialists of America platform (dsausa.org refused automated access with HTTP 403), so DSA's own positions on Medicare for All, housing, labour and Palestine are not quoted.",
+   "Justice Democrats' platform text beyond plank titles, and its primary record in 2024 (the losses of Jamaal Bowman and Cori Bush) with outside spending against them; OpenSecrets could not be reached.",
+   "MoveOn and Indivisible mission pages were not opened, so neither group is characterised here.",
+   "AP VoteCast 2024 figures for very liberal or progressive voters were not retrieved.",
+   "A newer Pew typology after 2021 or a repeat of Hidden Tribes with the same segments; all segment-level figures are from 2017-18 or 2021.",
+   "Exact Progressive Left figures for federal responsibility for health coverage and for labor unions; Pew shows them only as chart points, and the $15 minimum wage and voting-right figures used here are chart labels.",
+   "Certified Michigan Secretary of State totals for the 2024 uncommitted vote (the results site returned an error); the unofficial figures reported by Michigan Public are used.",
+   "A survey that documents a class-versus-identity split inside the group; only the group's demographic gap from the wider Democratic coalition is documented.",
+   "Labelled figures for protest or rally attendance by the Progressive Left; Pew shows 2020 rally attendance only as an unlabelled chart point.",
+   "Gallup's long-run trend in the share of Democrats calling themselves liberal; only the January 2025 reading (49%) was opened."
+  ]
+ },
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "confirmed",
+    "note": "Pew report p.94 (Progressive Left chapter) shows 6% of public, 7% of registered voters, 8% of 2020 validated voters, 12% of Dem/Lean Dem; p.5 chart also 6%. Quote is on p.26 (split across a page column). More in Common's Hidden Tribes report also gives Progressive Activists as 8% of the total US population (p.6 and profile page)."
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "confirmed",
+    "note": "Pew report p.32 text and p.31 chart: Progressive Left 78%, Outsider Left 59%, Establishment Liberals 51%, Democratic Mainstays 42% say phase out oil, coal and natural gas completely. Quote matches."
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "confirmed",
+    "note": "Hidden Tribes report p.59: quote matches word for word. Figure 3.1 note shows the question was 'please rank the top three issues in order of importance', so 'among the top three issues' is right; 18% is the all-respondent average. Report dated 2018."
+   },
+   {
+    "id": "n0.e2",
+    "verdict": "confirmed",
+    "note": "Sunrise about page carries the mission sentence exactly as quoted."
+   },
+   {
+    "id": "n0.a1",
+    "verdict": "corrected",
+    "note": "The quoted words are on the page, but the finding misreads it. Sunrise lists the Inflation Reduction Act under its 'Movement wins', takes credit for pressing Congress to pass it, and calls it 'a vital step'. The page does not criticize Democrats, so 'split with the Democrats who passed the main federal climate law' is not supported.",
+    "finding": "Sunrise Movement lists the Inflation Reduction Act among its own wins and calls it the largest climate bill in U.S. history and a vital step, though not the Green New Deal, while saying the law is a compromise on a compromise that gives handouts to the worst of the fossil fuel industry.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "It jumpstarts the era of clean energy, but gives handouts to the very worst in the fossil fuel industry.",
+    "url": "https://www.sunrisemovement.org/about/",
+    "kind": "platform"
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "confirmed",
+    "note": "Pew p.31-32 text and p.7 chart: Progressive Left 71%, Outsider Left 63%, Democratic Mainstays 38%, Establishment Liberals 29%. Quote matches (it runs across the p.31 to p.32 break)."
+   },
+   {
+    "id": "n1.e1",
+    "verdict": "confirmed",
+    "note": "Hidden Tribes p.63: quote matches word for word (92% Progressive Activists, 66% Traditional Liberals, 40% of Americans overall)."
+   },
+   {
+    "id": "n1.a0",
+    "verdict": "confirmed",
+    "note": "Pew p.26 and p.94: the Progressive Left is 68% White non-Hispanic. p.27: '40% of Black Democrats are Democratic Mainstays' (quote matches). p.32: 38% of Mainstays want a complete rebuild. The conclusion about Black Democrats as a whole is the researcher's inference. The pages read give no figure for Black Democrats overall on this question."
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "confirmed",
+    "note": "Pew p.98: quote matches (86%). Topline p.158 (UNIMMIGCOMM, July 8-18, 2021): 11% a lot better, 36% a little better, so 47% of U.S. adults."
+   },
+   {
+    "id": "n2.e1",
+    "verdict": "confirmed",
+    "note": "Pew p.32: 63% Progressive Left, 54% Outsider Left, 44% Establishment Liberals, 28% Democratic Mainstays. Quote matches. Topline p.158 (LEGALIMMIGAMT, July 2021): 11% increase a lot plus 17% increase a little, so 28% of U.S. adults."
+   },
+   {
+    "id": "n2.e2",
+    "verdict": "confirmed",
+    "note": "Hidden Tribes p.61: quote matches. Figure 3.2 (p.62) gives Progressive Activists 99% and a US average of 56% on 'America's immigrant population is good for our country'. On p.60 the text gives 51% of Americans for a differently framed 'immigration is good' statement, but the finding's 56% matches the figure for this question."
+   },
+   {
+    "id": "n2.a0",
+    "verdict": "confirmed",
+    "note": "Pew p.108-109: quote matches. The chart shows Democratic Mainstays about 32% and Progressive Left about 6% calling illegal immigration a very big national problem. The Pew survey was fielded in July 2021 and Hidden Tribes in 2017-18, so both predate 2022."
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "confirmed",
+    "note": "Pew p.8: quote matches (63%, about a third in other Democratic-oriented groups). Topline p.143 (GOVSIZE3, July 8-18, 2021): 21% of all adults say greatly expand current government services."
+   },
+   {
+    "id": "n3.e1",
+    "verdict": "confirmed",
+    "note": "Pew p.104: quote matches. The chart puts the Progressive Left highest, with no printed figure. Topline p.151 (GOVTHC, July 8-18, 2021): 62% of U.S. adults say yes."
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "confirmed",
+    "note": "Pew p.31: quote matches. The p.31 chart gives Establishment Liberals 39% and Democratic Mainstays 29%, which could replace 'a minority' in comparison_reading."
+   },
+   {
+    "id": "n4.e1",
+    "verdict": "confirmed",
+    "note": "Sunrise principles page, 'Our theory of change' section: 'Right now, our government answers more to billionaires and corporations than everyday people, and under Donald Trump...' The page says 'our government', not 'federal government', which is a minor difference."
+   },
+   {
+    "id": "n4.e2",
+    "verdict": "confirmed",
+    "note": "Justice Democrats about page carries the quote exactly. The page calls the group 'a federal political action committee (PAC) powered by grassroots donations' that is 'electing a bloc of working class leaders in Congress'. It does not itself say the PAC recruits primary challengers, so that descriptor rests on sources other than this page."
+   },
+   {
+    "id": "n4.a0",
+    "verdict": "confirmed",
+    "note": "Pew p.29: quote matches. Topline p.144 (ECONFAIR, July 8-18, 2021): 71% of U.S. adults say the economic system unfairly favors powerful interests. The p.29 chart shows every Democratic-oriented group at 83% to 97%."
+   },
+   {
+    "id": "n4.a1",
+    "verdict": "confirmed",
+    "note": "Hidden Tribes p.30 overview: Progressive Activists have 'the highest levels of education and socioeconomic status' and 'their own circumstances are secure'. The same page gives college completion of 59% against 29% for the average American."
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "confirmed",
+    "note": "Pew p.105: 'The Democratic coalition - especially Progressive Left and Establishment Liberals - also express very positive views of unions and broadly support for raising the federal minimum wage to $15 an hour' (the source reads 'support for'). The p.29 chart labels are 98 (Progressive Left), 91 (Establishment Liberals), 87 and 85 (Mainstays, Outsider Left). Pew lists this under areas of general agreement."
+   },
+   {
+    "id": "n5.e1",
+    "verdict": "confirmed",
+    "note": "WFP about page: 'We're a multiracial party that fights for workers over bosses and people over the powerful.'"
+   },
+   {
+    "id": "n5.a1",
+    "verdict": "confirmed",
+    "note": "WFP about page: 'Today, hundreds of thousands of people are part of the Working Families Party, in every part of the country.' The page gives no audit or method for the figure."
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "confirmed",
+    "note": "The given HTML address returned 403. Read the same Pew report as PDF (released Dec 7, 2023, survey Nov 27-Dec 3, 2023). p.8 and p.13 give 27% of U.S. adults saying going too far, and p.13 has the quote verbatim: liberal Democrats 61%, conservative and moderate Democrats 31%.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/12/PP_2023.12.07_Israel-Hamas_Report.pdf"
+   },
+   {
+    "id": "n6.e1",
+    "verdict": "confirmed",
+    "note": "Michigan Public: more than 100,000 voted uncommitted, 'close to 13% of overall vote in the Democratic primary', unofficial results, two delegates. The campaign was organized to protest Biden's support for Israel's war against Hamas in Gaza. Quote matches."
+   },
+   {
+    "id": "n6.e2",
+    "verdict": "confirmed",
+    "note": "Pew report (survey Sept 22-28, 2025) p.13: quote matches verbatim (Democrats 49% too much military support, 58% not enough for Palestinian civilians). pp.4 and 12 give U.S. adults 33% too much military assistance and 35% not enough humanitarian aid."
+   },
+   {
+    "id": "n6.a0",
+    "verdict": "confirmed",
+    "note": "Gallup, 'More Democrats Favor Party Moderation Than in Past' (Feb 13, 2025): in the Jan 21-27, 2025 poll, '49% of Democrats and Democratic leaners self-identify as politically liberal, 43% as moderate and just 6% as conservative.' The figure covers Democrats and leaners."
+   },
+   {
+    "id": "n6.a1",
+    "verdict": "confirmed",
+    "note": "The Pew short-read address returned 403 every time. A news report of the same Pew survey (Intellinews; March 23-29, 2026, 3,507 adults) gives 80% of Democrats and Democratic-leaning independents with an unfavorable view of Israel, which matches 'eight-in-ten'. The Gallup figure is not on the Pew page but is confirmed on Gallup's own release: 65% of Democrats sympathize more with the Palestinians (Feb 2-16, 2026, https://news.gallup.com/poll/702440/israelis-no-longer-ahead-americans-middle-east-sympathies.aspx). Cite the Gallup page for that half."
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "confirmed",
+    "note": "Pew report p.29 chart 'Areas of agreement within the Democratic coalition': the row 'Voting is a fundamental right for every adult U.S. citizen and should not be restricted in any way' shows Progressive Left 91 and the other three Democratic-oriented groups 79, 82 and 83. Surveys of 2021 (April, July, September). The chart on p.114 shows the same pattern."
+   },
+   {
+    "id": "n7.e1",
+    "verdict": "confirmed",
+    "note": "Pew report p.114, quoted word for word: 'A near-unanimous majority of Progressive Left say the country should change the current way the president is elected so that the candidate who receives the most total votes nationwide wins the election. Establishment Liberals, Democratic Mainstays and Outsider Left are more divided.' Surveys of Jan. 8-12 and July 8-18, 2021."
+   },
+   {
+    "id": "n7.a0",
+    "verdict": "confirmed",
+    "note": "Pew report p.30 has the quote word for word: 'The coalition is largely united on key issues related to voting rights and access.' On the p.29 chart the gap is 91 against 79 to 83, so 8 to 12 points, from 2021 surveys."
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "confirmed",
+    "note": "Pew report p.95: 'Progressive Left are defined in part by their antipathy toward the Republican Party... give Republicans an average rating of just 10 - by far the lowest of any group.' Chart p.96 (surveys of June 14-27 and July 8-18, 2021). Topline p.140 (Wave 91, June 14-27, 2021) gives U.S. adults' mean rating of Republicans as 42."
+   },
+   {
+    "id": "n8.e1",
+    "verdict": "confirmed",
+    "note": "Pew report p.33 chart, based on registered voters (surveys of July 8-18 and Sept. 13-19, 2021). 'It really matters which party wins control of Congress in November 2022': Progressive Left 82, Total 69. 2022 House vote for the Democratic candidate: Progressive Left 96, Total 45. For context, Establishment Liberals were at 77 and Faith and Flag Conservatives at 89 on 'really matters'."
+   },
+   {
+    "id": "n8.a1",
+    "verdict": "corrected",
+    "finding": "In Michigan's February 2024 Democratic primary, more than 100,000 voters, close to 13% of the vote, cast ballots for 'uncommitted' in an effort organized to protest President Joe Biden's support for Israel's war against Hamas in Gaza, winning two delegates.",
+    "group_reading": "more than 100,000 uncommitted votes (close to 13%)",
+    "comparison_reading": "Biden more than 618,000 votes",
+    "quote": "more than 100,000 Michigan Democratic primary voters cast ballots for \"uncommitted\" in the race",
+    "url": "https://www.michiganpublic.org/politics-government/2024-02-28/uncommitted-wins-2-democratic-delegates-in-michigan-a-victory-for-bidens-anti-war-opponents",
+    "kind": "news",
+    "note": "The article never uses the word 'progressive' (checked). It names Arab American and Muslim American voters as the core of the effort, with Rep. Rashida Tlaib backing it, and gives the Gaza war as the reason. These were primary ballots, cast before Biden was the nominee, so 'withheld support from the Democratic nominee' and 'progressive voters' are not what the source says."
+   },
+   {
+    "id": "n9.e0",
+    "verdict": "confirmed",
+    "note": "Hidden Tribes report, p.122 (text) has the quote word for word. Figure 7.4 on p.123, 'To believe in freedom and equality', shows Progressive Activists 91% and All 91%. Per p.18 the survey 'concluded in early 2018'. Agreement means a score of 5 or higher on a 7-point scale."
+   },
+   {
+    "id": "n9.a0",
+    "verdict": "confirmed",
+    "note": "Hidden Tribes p.122: 'Similarly, 73 percent value \"pursuing the American dream.\" (Notably, however, a full 24 percent of Progressive Activists say that such a quality is \"not at all important.\")' Figures 7.4 and 7.5 (p.123) show Progressive Activists far below All on other markers: American dream 44% vs 73%, being white 1% vs 19%, speaking English 22% vs 73%, being Christian 1% vs 38%, being born in America 6% vs 50%."
+   },
+   {
+    "id": "n10.e0",
+    "verdict": "confirmed",
+    "note": "Pew report p.28 chart 'Outsider Left least likely Democratic group to feel the party represents them' (survey of July 8-18, 2021), NET very or somewhat well: Progressive Left 80, Establishment Liberals 86, Democratic Mainstays 83, Outsider Left 53. Topline p.159 (REPRSNTDEM, July 8-18, 2021) gives U.S. adults NET well at 46. Note the 'very well' shares: Progressive Left 16, Democratic Mainstays 24."
+   },
+   {
+    "id": "n10.e1",
+    "verdict": "confirmed",
+    "note": "Pew report p.121 has the quote word for word. Chart p.120 (surveys of July 8-18 and July 26-Aug. 8, 2021) shows Strong Dem at 46, 51 and 49. Also on p.95."
+   },
+   {
+    "id": "n10.a0",
+    "verdict": "corrected",
+    "finding": "In Gallup's January 21-27, 2025 poll, 45% of liberal Democrats wanted the Democratic Party to become more liberal and 30% more moderate, while 62% of moderate Democrats wanted it to become more moderate.",
+    "group_reading": "45% of liberal Democrats want a more liberal party",
+    "comparison_reading": "62% of moderate Democrats want a more moderate party",
+    "quote": "Liberal Democrats would prefer that their party become more liberal (45%)",
+    "url": "https://news.gallup.com/poll/656636/democrats-favor-party-moderation-past.aspx",
+    "kind": "survey",
+    "note": "The Gallup page (Feb. 13, 2025) supports the direction, but only a plurality (45%) of liberal Democrats wanted a move left, and 30% wanted a more moderate party. Gallup's groups are liberal and moderate Democrats, not the Progressive Left. The Outsider Left's 53% comes from Pew's 2021 report (p.28), where it is confirmed, not from this Gallup page."
+   },
+   {
+    "id": "n11.e0",
+    "verdict": "confirmed",
+    "note": "Pew report p.124 has the quote word for word: 'More Democratic Mainstays prefer communities with large houses (58%) than more walkable communities (41%), while Outsider Left (46% bigger vs. 54% walkable) and Establishment Liberals (44% vs. 55%) are more divided.' Survey of July 8-18, 2021. Also on p.100."
+   },
+   {
+    "id": "n11.e1",
+    "verdict": "confirmed",
+    "note": "NYC Board of Elections official ranked-choice rounds, certified July 22, 2025, election date June 24, 2025. Round 3: Mamdani 573,169 (56.4%), Cuomo 443,229 (43.6%). The quote appears word for word."
+   },
+   {
+    "id": "n11.e2",
+    "verdict": "confirmed",
+    "note": "The PBS NewsHour page (July 1, 2025) carries an Associated Press story by Anthony Izaguirre: 'His campaign promised free city buses, free child care, a rent freeze for people living in rent-stabilized apartment[s]... all paid for with taxes on the wealthy.' The reporting is AP's, republished by PBS."
+   },
+   {
+    "id": "n12.e0",
+    "verdict": "confirmed",
+    "note": "Pew report p.94 has the quote word for word. Page 100 adds: 'About a third (34%) are under the age of 30.'"
+   },
+   {
+    "id": "n12.e1",
+    "verdict": "confirmed",
+    "note": "The Justice Democrats platform page lists 'Cancel Student Debt' as the first plank under 'An Economy For All'. It is a link label with no text of its own on the page."
+   },
+   {
+    "id": "n12.a0",
+    "verdict": "corrected",
+    "finding": "In Pew's 2021 typology, 25% of the Progressive Left were in the lower family income tier, against 31% of all U.S. adults.",
+    "group_reading": "25% lower family income",
+    "comparison_reading": "31% (all U.S. adults)",
+    "quote": "Lower family income tier is based on adjusted 2020 earnings.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+    "kind": "survey",
+    "note": "Chart p.118 (surveys of July 8-18 and July 26-Aug. 8, 2021): lower family income is 25 for Progressive Left and 31 for Total. The 25% describes the whole group, not its college graduates as the row says. The report has no figure for college graduates within the group. The row's claim that no survey of the group on student debt exists could not be checked."
+   },
+   {
+    "id": "s0",
+    "verdict": "confirmed",
+    "note": "Pew typology report p.94 carries the quote word for word. The chart on p.7 and the text on pp.31-32 give 71% of the Progressive Left for complete rebuilding, against 29% of Establishment Liberals and 38% of Democratic Mainstays. The survey ran July 8-18, 2021."
+   },
+   {
+    "id": "s1",
+    "verdict": "confirmed",
+    "note": "Hidden Tribes report p.30, under 'Compared to the average American', reads: Three times more likely to say that people's outcomes are the result of 'luck and circumstance' - 75% V. 25%. The comparison is the average American, which is the survey average."
+   },
+   {
+    "id": "s2",
+    "verdict": "confirmed",
+    "note": "The quote is on Hidden Tribes report p.30. P.63 says: 'Ninety-two percent of Progressive Activists and 66 percent of Traditional Liberals believe that many people do not take racism seriously enough, a view shared by only 40 percent of Americans overall.'"
+   },
+   {
+    "id": "s3",
+    "verdict": "confirmed",
+    "note": "The principles page reads 'Right now, our government answers more to billionaires and corporations than everyday people' and 'Sunrise is building a movement of young people to end billionaire rule and stop the climate crisis.' The quote leaves out only the opening words 'Right now,'."
+   },
+   {
+    "id": "s4",
+    "verdict": "confirmed",
+    "note": "The About page reads: 'For decades, fossil fuel executives and the politicians they employ have driven us to climate catastrophe.'"
+   },
+   {
+    "id": "a0",
+    "verdict": "confirmed",
+    "note": "Pew report p.31 carries the quote word for word, with 'beyond our control'. The chart on p.31 gives 62% for the Progressive Left and 31% each for Establishment Liberals and Democratic Mainstays. P.97 confirms it is the only typology group with a majority."
+   },
+   {
+    "id": "a1",
+    "verdict": "corrected",
+    "finding": "More in Common's Hidden Tribes site describes Progressive Activists as defined by a rejection of traditional authority and a focus on rectifying historical injustices, and finds that Progressive Activists, like Traditional and Passive Liberals, care more about the Harm and Fairness moral foundations than about the other foundations.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "defined by a rejection of traditional authority and a focus on rectifying historical injustices",
+    "url": "https://hiddentribes.us/",
+    "kind": "survey",
+    "note": "The quote appears on hiddentribes.us in a caption about Progressive Activists, so that part holds. The moral-foundations claim is wrong. The site says 'Progressive Activists and Traditional and Passive Liberals tended to care more about Harm and Fairness' than about the other foundations, and contrasts this with the conservative tribes, which cared about all five. That compares foundations within each tribe and groups Progressive Activists with both liberal tribes. It does not say Progressive Activists stress harm and fairness more than other tribes do."
+   },
+   {
+    "id": "a2",
+    "verdict": "confirmed",
+    "note": "Pew report p.113 carries the quote and the 51% figure for the decline of organized religion. In the topline (July 8-18, 2021), GODMORALIMP has 28% of all adults saying 'Not at all important', and SOCIETY_RELG has 11% very good plus 11% somewhat good, which is 22% of all adults."
+   },
+   {
+    "id": "a3",
+    "verdict": "confirmed",
+    "note": "Pew report p.97 carries the quote word for word. Topline USEXCEPT (July 8-18, 2021): 23% of all adults say there are other countries better than the U.S."
+   },
+   {
+    "id": "a4",
+    "verdict": "confirmed",
+    "note": "The About page reads 'We are fighting for what science demands and our communities need', and the sentence continues past that point."
+   },
+   {
+    "id": "c0",
+    "verdict": "confirmed",
+    "note": "Pew report pp.31-32 carries the quote word for word and goes on: 'while far smaller shares of Democratic Mainstays (38%) and Establishment Liberals (29%) say this.'"
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "note": "Pew report p.97 carries the quote. Topline USEXCEPT (July 8-18, 2021): 23% of U.S. adults chose 'There are other countries that are better than the U.S.'"
+   },
+   {
+    "id": "c2",
+    "verdict": "confirmed",
+    "note": "Hidden Tribes p.119 carries the quote word for word and says 81 percent of Americans agree. Figure 7.3 on p.121 shows Progressive Activists at 8 strongly agree, 38 somewhat agree, 31 somewhat disagree and 23 strongly disagree, so 46% agree. The All bar adds to 82 (38+44); the text says 81."
+   },
+   {
+    "id": "c3",
+    "verdict": "confirmed",
+    "note": "Hidden Tribes p.63 carries the quote word for word, followed by: 'the Traditional Liberals (28 percent agree...). And only 15 percent of Americans hold this view.'"
+   },
+   {
+    "id": "c4",
+    "verdict": "confirmed",
+    "note": "Pew report p.98 carries the quote. The question asks whether this is good or bad 'for our society', and topline SOCIETY_TRANS (July 8-18, 2021) has 23% very good plus 15% somewhat good, which is 38% of U.S. adults."
+   },
+   {
+    "id": "c5",
+    "verdict": "confirmed",
+    "note": "Pew report p.31 carries the quote word for word. The chart on the same page shows 39% of Establishment Liberals and 29% of Democratic Mainstays saying billionaires are bad for the country, both minorities."
+   },
+   {
+    "id": "c6",
+    "verdict": "confirmed",
+    "note": "Pew report p.98 carries the quote word for word. Topline UNIMMIGCOMM (July 8-18, 2021) has 11% a lot better plus 36% a little better, which is 47% of U.S. adults."
+   },
+   {
+    "id": "r0",
+    "verdict": "confirmed",
+    "note": "Pew report p.96 carries the quote, and its chart shows 86% voted, against a total of 66% based on U.S. citizens. Validated voters are those who said they voted in a post-election survey and were found in commercial voter files. P.95: 'No other group turned out to vote at a higher rate'; Faith and Flag Conservatives come close at 85% (p.101)."
+   },
+   {
+    "id": "r1",
+    "verdict": "confirmed",
+    "note": "Pew report p.96 carries the quote word for word: 35% Sanders, 28% Warren, 15% Biden. The chart on p.95 shows 98% of Progressive Left validated 2020 voters chose Biden."
+   },
+   {
+    "id": "r2",
+    "verdict": "confirmed",
+    "note": "Pew report p.95: 'They donated money to campaigns in 2020 at a higher rate than any other Democratic-oriented group.'"
+   },
+   {
+    "id": "r3",
+    "verdict": "confirmed",
+    "note": "This is an AP story by Joey Cappelletti, republished by Michigan Public on Feb 28, 2024. It gives more than 100,000 uncommitted votes, close to 13% in unofficial results, two delegates, and Listen to Michigan as the organizer. The quote appears as written."
+   },
+   {
+    "id": "r4",
+    "verdict": "confirmed",
+    "note": "The NYC Board of Elections' Official Ranked Choice Rounds were certified July 22, 2025. Final round: Mamdani 573,169 (56.4%), Cuomo 443,229 (43.6%). The quoted sentence appears as written."
+   },
+   {
+    "id": "r5",
+    "verdict": "confirmed",
+    "note": "City & State, citing monthly data published by DSA, gives 50,713 national members and 5,910 NYC-DSA members in October 2024. The quoted sentence about December 2025 (13,145 and 92,912) appears as written."
+   },
+   {
+    "id": "sp0",
+    "verdict": "confirmed",
+    "note": "Pew report p.32 carries the quote word for word, and adds 'just 11% say it should be decreased' for Mainstays and '22% say it should be decreased' for Establishment Liberals. P.100 gives the same figures."
+   },
+   {
+    "id": "sp1",
+    "verdict": "confirmed",
+    "note": "Pew report p.28 carries the quote, which is about the Outsider Left. Its chart shows the Democratic Party representing them well at a net 80% for the Progressive Left and 53% for the Outsider Left. The chart on p.27 shows 86% of the Outsider Left say none of the candidates represent their views well. P.33 gives 2020 turnout of 86% for the Progressive Left and 57% for the Outsider Left."
+   },
+   {
+    "id": "sp2",
+    "verdict": "confirmed",
+    "note": "The Gallup poll ran Jan 21-27, 2025. Democrats and leaners: 45% want the party more moderate, 29% more liberal. Liberal Democrats: 45% more liberal, 22% same, 30% more moderate. Moderate Democrats: 62% more moderate, 14% more liberal. The article gives no separate figure for conservative Democrats."
+   },
+   {
+    "id": "sp3",
+    "verdict": "confirmed",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/12/PP_2023.12.07_Israel-Hamas_Report.pdf",
+    "note": "The article address returned 403. I read the same Pew report as its PDF (released Dec 7, 2023; survey Nov 27-Dec 3, 2023). P.13 reads: 'Liberal Democrats, in particular, view Israel's response as excessive: 61% say Israel is going too far, compared with 31% of conservative and moderate Democrats.'"
+   },
+   {
+    "id": "sp4",
+    "verdict": "confirmed",
+    "note": "Pew report p.26 carries the quote word for word. P.117: Progressive Left 68% White, Democratic Mainstays 46%. P.118: Progressive Left 52% some college or less, so 48% hold a degree, and 25% lower income, against 36% of Mainstays and 31% of all adults. Hidden Tribes p.30: 80% v. 69% White and 59% v. 29% college graduates. The finding itself is accurate. The 'what' line's claim that Black Democrats sit 'mostly' in a less liberal group goes beyond the source: Pew p.27 says 40% of Black Democrats are Democratic Mainstays, which is a plurality, not a majority."
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "shown",
+    "objection": "Pew found that 59% of the Outsider Left and 51% of Establishment Liberals also want oil, coal and natural gas phased out completely, and that Democratic-oriented groups are largely united in calling climate change a big problem, so the Progressive Left differs from other Democrats in how far it would go rather than in treating a livable climate as a need.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
+   },
+   {
+    "need": 1,
+    "tie": "shown",
+    "objection": "The Progressive Left is 68% White, while Black Democrats are concentrated among Democratic Mainstays, of whom only 38% say most laws and institutions must be completely rebuilt, so the Progressive Left's call for a rebuild may reflect an ideological stance more than a need felt most by those who face racial bias.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
+   },
+   {
+    "need": 2,
+    "tie": "shown",
+    "objection": "Pew surveyed the Progressive Left on immigration in July 2021 and More in Common surveyed Progressive Activists in 2017-18, before the border crossings and policy fights of 2022 to 2025, so neither survey shows that progressive activists hold the same view today.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
+   },
+   {
+    "need": 3,
+    "tie": "shown",
+    "objection": "On health coverage, the part of the need Pew measured most directly, sizable majorities of every Democratic-oriented group and 62% of all U.S. adults said the federal government is responsible, and Pew printed no figure for the Progressive Left, so the gap rests on greatly expanding services in general rather than on guaranteed coverage.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
+   },
+   {
+    "need": 4,
+    "tie": "shown",
+    "objection": "Pew found that 71% of all U.S. adults and between 83% and 97% of every Democratic-oriented group say the economic system unfairly favors powerful interests, so the Progressive Left stands apart only on billionaires and not on the corporate power the need also names.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
+   },
+   {
+    "need": 5,
+    "tie": "weak",
+    "objection": "Pew lists the $15 minimum wage among the areas of general agreement in the Democratic coalition, with 85% to 91% of the other Democratic-oriented groups in favor, and names Establishment Liberals alongside the Progressive Left as especially positive about unions, so a lead of 7 to 13 points does not show that wages move the Progressive Left more than other Democrats.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
+   },
+   {
+    "need": 6,
+    "tie": "weak",
+    "objection": "The surveys cited measure liberal Democrats or all Democrats, never the Progressive Left, and by early 2026 Gallup found 65% of all Democrats sympathized more with the Palestinians, so concern for Palestinian civilians in Gaza no longer separates progressive activists from Democrats in general.",
+    "objection_url": "https://news.gallup.com/poll/702440/israelis-no-longer-ahead-americans-middle-east-sympathies.aspx"
+   },
+   {
+    "need": 7,
+    "tie": "weak",
+    "objection": "Pew's 2021 report says the Democratic coalition is largely united on voting rights and access, and 79% to 83% of the other Democratic-oriented groups also call voting a fundamental right that should not be restricted, so the Progressive Left's 91% is a modest 8 to 12 point difference measured five years ago.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
+   },
+   {
+    "need": 8,
+    "tie": "shown",
+    "objection": "In Pew's 2021 survey of registered voters, 82% of the Progressive Left said control of Congress really mattered, close to Establishment Liberals (77%) and below Faith and Flag Conservatives (89%), so a cold thermometer rating of Republicans shows dislike more than a distinctive need to defeat them at the ballot box.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
+   },
+   {
+    "need": 9,
+    "tie": "weak",
+    "objection": "More in Common's reading for Progressive Activists comes from a survey that ended in early 2018 and counts anyone scoring 5 or more on a 7-point scale, a low bar that every tribe clears, so the shared 91% says little about whether Progressive Activists today need membership to rest on freedom and equality.",
+    "objection_url": "https://hiddentribes.us/media/qfpekz4g/hidden_tribes_report.pdf"
+   },
+   {
+    "need": 10,
+    "tie": "shown",
+    "objection": "Pew's 2021 survey found only 16% of the Progressive Left saying the Democratic Party represents them very well, against 24% of Democratic Mainstays, and Gallup's January 2025 poll found liberal and moderate Democrats wanting the party to move in opposite directions, so the near-equal 2021 totals may hide a weaker and more recent split.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
+   },
+   {
+    "need": 11,
+    "tie": "shown",
+    "objection": "Pew's 2021 question asked which type of community people would prefer, not about rent or affordability, and Mamdani's primary win measures New York City Democratic voters at large, so neither shows that the Progressive Left needs affordable rental housing more than Democratic Mainstays do.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
+   },
+   {
+    "need": 12,
+    "tie": "weak",
+    "objection": "No survey in the evidence asks the Progressive Left about canceling student debt: a Justice Democrats platform plank and the group's 48% college-degree share stand in for members' views, and Pew found only 25% of the Progressive Left in the lower income tier against 31% of all U.S. adults.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "confirmed",
+     "note": "Pew report p.94 (Progressive Left chapter) shows 6% of public, 7% of registered voters, 8% of 2020 validated voters, 12% of Dem/Lean Dem; p.5 chart also 6%. Quote is on p.26 (split across a page column). More in Common's Hidden Tribes report also gives Progressive Activists as 8% of the total US population (p.6 and profile page)."
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "confirmed",
+     "note": "Pew report p.32 text and p.31 chart: Progressive Left 78%, Outsider Left 59%, Establishment Liberals 51%, Democratic Mainstays 42% say phase out oil, coal and natural gas completely. Quote matches."
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "confirmed",
+     "note": "Hidden Tribes report p.59: quote matches word for word. Figure 3.1 note shows the question was 'please rank the top three issues in order of importance', so 'among the top three issues' is right; 18% is the all-respondent average. Report dated 2018."
+    },
+    {
+     "id": "n0.e2",
+     "verdict": "confirmed",
+     "note": "Sunrise about page carries the mission sentence exactly as quoted."
+    },
+    {
+     "id": "n0.a1",
+     "verdict": "corrected",
+     "note": "The quoted words are on the page, but the finding misreads it. Sunrise lists the Inflation Reduction Act under its 'Movement wins', takes credit for pressing Congress to pass it, and calls it 'a vital step'. The page does not criticize Democrats, so 'split with the Democrats who passed the main federal climate law' is not supported.",
+     "finding": "Sunrise Movement lists the Inflation Reduction Act among its own wins and calls it the largest climate bill in U.S. history and a vital step, though not the Green New Deal, while saying the law is a compromise on a compromise that gives handouts to the worst of the fossil fuel industry.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "It jumpstarts the era of clean energy, but gives handouts to the very worst in the fossil fuel industry.",
+     "url": "https://www.sunrisemovement.org/about/",
+     "kind": "platform"
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "confirmed",
+     "note": "Pew p.31-32 text and p.7 chart: Progressive Left 71%, Outsider Left 63%, Democratic Mainstays 38%, Establishment Liberals 29%. Quote matches (it runs across the p.31 to p.32 break)."
+    },
+    {
+     "id": "n1.e1",
+     "verdict": "confirmed",
+     "note": "Hidden Tribes p.63: quote matches word for word (92% Progressive Activists, 66% Traditional Liberals, 40% of Americans overall)."
+    },
+    {
+     "id": "n1.a0",
+     "verdict": "confirmed",
+     "note": "Pew p.26 and p.94: the Progressive Left is 68% White non-Hispanic. p.27: '40% of Black Democrats are Democratic Mainstays' (quote matches). p.32: 38% of Mainstays want a complete rebuild. The conclusion about Black Democrats as a whole is the researcher's inference. The pages read give no figure for Black Democrats overall on this question."
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "confirmed",
+     "note": "Pew p.98: quote matches (86%). Topline p.158 (UNIMMIGCOMM, July 8-18, 2021): 11% a lot better, 36% a little better, so 47% of U.S. adults."
+    },
+    {
+     "id": "n2.e1",
+     "verdict": "confirmed",
+     "note": "Pew p.32: 63% Progressive Left, 54% Outsider Left, 44% Establishment Liberals, 28% Democratic Mainstays. Quote matches. Topline p.158 (LEGALIMMIGAMT, July 2021): 11% increase a lot plus 17% increase a little, so 28% of U.S. adults."
+    },
+    {
+     "id": "n2.e2",
+     "verdict": "confirmed",
+     "note": "Hidden Tribes p.61: quote matches. Figure 3.2 (p.62) gives Progressive Activists 99% and a US average of 56% on 'America's immigrant population is good for our country'. On p.60 the text gives 51% of Americans for a differently framed 'immigration is good' statement, but the finding's 56% matches the figure for this question."
+    },
+    {
+     "id": "n2.a0",
+     "verdict": "confirmed",
+     "note": "Pew p.108-109: quote matches. The chart shows Democratic Mainstays about 32% and Progressive Left about 6% calling illegal immigration a very big national problem. The Pew survey was fielded in July 2021 and Hidden Tribes in 2017-18, so both predate 2022."
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "confirmed",
+     "note": "Pew p.8: quote matches (63%, about a third in other Democratic-oriented groups). Topline p.143 (GOVSIZE3, July 8-18, 2021): 21% of all adults say greatly expand current government services."
+    },
+    {
+     "id": "n3.e1",
+     "verdict": "confirmed",
+     "note": "Pew p.104: quote matches. The chart puts the Progressive Left highest, with no printed figure. Topline p.151 (GOVTHC, July 8-18, 2021): 62% of U.S. adults say yes."
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "confirmed",
+     "note": "Pew p.31: quote matches. The p.31 chart gives Establishment Liberals 39% and Democratic Mainstays 29%, which could replace 'a minority' in comparison_reading."
+    },
+    {
+     "id": "n4.e1",
+     "verdict": "confirmed",
+     "note": "Sunrise principles page, 'Our theory of change' section: 'Right now, our government answers more to billionaires and corporations than everyday people, and under Donald Trump...' The page says 'our government', not 'federal government', which is a minor difference."
+    },
+    {
+     "id": "n4.e2",
+     "verdict": "confirmed",
+     "note": "Justice Democrats about page carries the quote exactly. The page calls the group 'a federal political action committee (PAC) powered by grassroots donations' that is 'electing a bloc of working class leaders in Congress'. It does not itself say the PAC recruits primary challengers, so that descriptor rests on sources other than this page."
+    },
+    {
+     "id": "n4.a0",
+     "verdict": "confirmed",
+     "note": "Pew p.29: quote matches. Topline p.144 (ECONFAIR, July 8-18, 2021): 71% of U.S. adults say the economic system unfairly favors powerful interests. The p.29 chart shows every Democratic-oriented group at 83% to 97%."
+    },
+    {
+     "id": "n4.a1",
+     "verdict": "confirmed",
+     "note": "Hidden Tribes p.30 overview: Progressive Activists have 'the highest levels of education and socioeconomic status' and 'their own circumstances are secure'. The same page gives college completion of 59% against 29% for the average American."
+    },
+    {
+     "id": "n5.e0",
+     "verdict": "confirmed",
+     "note": "Pew p.105: 'The Democratic coalition - especially Progressive Left and Establishment Liberals - also express very positive views of unions and broadly support for raising the federal minimum wage to $15 an hour' (the source reads 'support for'). The p.29 chart labels are 98 (Progressive Left), 91 (Establishment Liberals), 87 and 85 (Mainstays, Outsider Left). Pew lists this under areas of general agreement."
+    },
+    {
+     "id": "n5.e1",
+     "verdict": "confirmed",
+     "note": "WFP about page: 'We're a multiracial party that fights for workers over bosses and people over the powerful.'"
+    },
+    {
+     "id": "n5.a1",
+     "verdict": "confirmed",
+     "note": "WFP about page: 'Today, hundreds of thousands of people are part of the Working Families Party, in every part of the country.' The page gives no audit or method for the figure."
+    },
+    {
+     "id": "n6.e0",
+     "verdict": "confirmed",
+     "note": "The given HTML address returned 403. Read the same Pew report as PDF (released Dec 7, 2023, survey Nov 27-Dec 3, 2023). p.8 and p.13 give 27% of U.S. adults saying going too far, and p.13 has the quote verbatim: liberal Democrats 61%, conservative and moderate Democrats 31%.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/12/PP_2023.12.07_Israel-Hamas_Report.pdf"
+    },
+    {
+     "id": "n6.e1",
+     "verdict": "confirmed",
+     "note": "Michigan Public: more than 100,000 voted uncommitted, 'close to 13% of overall vote in the Democratic primary', unofficial results, two delegates. The campaign was organized to protest Biden's support for Israel's war against Hamas in Gaza. Quote matches."
+    },
+    {
+     "id": "n6.e2",
+     "verdict": "confirmed",
+     "note": "Pew report (survey Sept 22-28, 2025) p.13: quote matches verbatim (Democrats 49% too much military support, 58% not enough for Palestinian civilians). pp.4 and 12 give U.S. adults 33% too much military assistance and 35% not enough humanitarian aid."
+    },
+    {
+     "id": "n6.a0",
+     "verdict": "confirmed",
+     "note": "Gallup, 'More Democrats Favor Party Moderation Than in Past' (Feb 13, 2025): in the Jan 21-27, 2025 poll, '49% of Democrats and Democratic leaners self-identify as politically liberal, 43% as moderate and just 6% as conservative.' The figure covers Democrats and leaners."
+    },
+    {
+     "id": "n6.a1",
+     "verdict": "confirmed",
+     "note": "The Pew short-read address returned 403 every time. A news report of the same Pew survey (Intellinews; March 23-29, 2026, 3,507 adults) gives 80% of Democrats and Democratic-leaning independents with an unfavorable view of Israel, which matches 'eight-in-ten'. The Gallup figure is not on the Pew page but is confirmed on Gallup's own release: 65% of Democrats sympathize more with the Palestinians (Feb 2-16, 2026, https://news.gallup.com/poll/702440/israelis-no-longer-ahead-americans-middle-east-sympathies.aspx). Cite the Gallup page for that half."
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "shown",
+     "objection": "Pew found that 59% of the Outsider Left and 51% of Establishment Liberals also want oil, coal and natural gas phased out completely, and that Democratic-oriented groups are largely united in calling climate change a big problem, so the Progressive Left differs from other Democrats in how far it would go rather than in treating a livable climate as a need.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
+    },
+    {
+     "need": 1,
+     "tie": "shown",
+     "objection": "The Progressive Left is 68% White, while Black Democrats are concentrated among Democratic Mainstays, of whom only 38% say most laws and institutions must be completely rebuilt, so the Progressive Left's call for a rebuild may reflect an ideological stance more than a need felt most by those who face racial bias.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
+    },
+    {
+     "need": 2,
+     "tie": "shown",
+     "objection": "Pew surveyed the Progressive Left on immigration in July 2021 and More in Common surveyed Progressive Activists in 2017-18, before the border crossings and policy fights of 2022 to 2025, so neither survey shows that progressive activists hold the same view today.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
+    },
+    {
+     "need": 3,
+     "tie": "shown",
+     "objection": "On health coverage, the part of the need Pew measured most directly, sizable majorities of every Democratic-oriented group and 62% of all U.S. adults said the federal government is responsible, and Pew printed no figure for the Progressive Left, so the gap rests on greatly expanding services in general rather than on guaranteed coverage.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
+    },
+    {
+     "need": 4,
+     "tie": "shown",
+     "objection": "Pew found that 71% of all U.S. adults and between 83% and 97% of every Democratic-oriented group say the economic system unfairly favors powerful interests, so the Progressive Left stands apart only on billionaires and not on the corporate power the need also names.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
+    },
+    {
+     "need": 5,
+     "tie": "weak",
+     "objection": "Pew lists the $15 minimum wage among the areas of general agreement in the Democratic coalition, with 85% to 91% of the other Democratic-oriented groups in favor, and names Establishment Liberals alongside the Progressive Left as especially positive about unions, so a lead of 7 to 13 points does not show that wages move the Progressive Left more than other Democrats.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
+    },
+    {
+     "need": 6,
+     "tie": "weak",
+     "objection": "The surveys cited measure liberal Democrats or all Democrats, never the Progressive Left, and by early 2026 Gallup found 65% of all Democrats sympathized more with the Palestinians, so concern for Palestinian civilians in Gaza no longer separates progressive activists from Democrats in general.",
+     "objection_url": "https://news.gallup.com/poll/702440/israelis-no-longer-ahead-americans-middle-east-sympathies.aspx"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n7.e0",
+     "verdict": "confirmed",
+     "note": "Pew report p.29 chart 'Areas of agreement within the Democratic coalition': the row 'Voting is a fundamental right for every adult U.S. citizen and should not be restricted in any way' shows Progressive Left 91 and the other three Democratic-oriented groups 79, 82 and 83. Surveys of 2021 (April, July, September). The chart on p.114 shows the same pattern."
+    },
+    {
+     "id": "n7.e1",
+     "verdict": "confirmed",
+     "note": "Pew report p.114, quoted word for word: 'A near-unanimous majority of Progressive Left say the country should change the current way the president is elected so that the candidate who receives the most total votes nationwide wins the election. Establishment Liberals, Democratic Mainstays and Outsider Left are more divided.' Surveys of Jan. 8-12 and July 8-18, 2021."
+    },
+    {
+     "id": "n7.a0",
+     "verdict": "confirmed",
+     "note": "Pew report p.30 has the quote word for word: 'The coalition is largely united on key issues related to voting rights and access.' On the p.29 chart the gap is 91 against 79 to 83, so 8 to 12 points, from 2021 surveys."
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "confirmed",
+     "note": "Pew report p.95: 'Progressive Left are defined in part by their antipathy toward the Republican Party... give Republicans an average rating of just 10 - by far the lowest of any group.' Chart p.96 (surveys of June 14-27 and July 8-18, 2021). Topline p.140 (Wave 91, June 14-27, 2021) gives U.S. adults' mean rating of Republicans as 42."
+    },
+    {
+     "id": "n8.e1",
+     "verdict": "confirmed",
+     "note": "Pew report p.33 chart, based on registered voters (surveys of July 8-18 and Sept. 13-19, 2021). 'It really matters which party wins control of Congress in November 2022': Progressive Left 82, Total 69. 2022 House vote for the Democratic candidate: Progressive Left 96, Total 45. For context, Establishment Liberals were at 77 and Faith and Flag Conservatives at 89 on 'really matters'."
+    },
+    {
+     "id": "n8.a1",
+     "verdict": "corrected",
+     "finding": "In Michigan's February 2024 Democratic primary, more than 100,000 voters, close to 13% of the vote, cast ballots for 'uncommitted' in an effort organized to protest President Joe Biden's support for Israel's war against Hamas in Gaza, winning two delegates.",
+     "group_reading": "more than 100,000 uncommitted votes (close to 13%)",
+     "comparison_reading": "Biden more than 618,000 votes",
+     "quote": "more than 100,000 Michigan Democratic primary voters cast ballots for \"uncommitted\" in the race",
+     "url": "https://www.michiganpublic.org/politics-government/2024-02-28/uncommitted-wins-2-democratic-delegates-in-michigan-a-victory-for-bidens-anti-war-opponents",
+     "kind": "news",
+     "note": "The article never uses the word 'progressive' (checked). It names Arab American and Muslim American voters as the core of the effort, with Rep. Rashida Tlaib backing it, and gives the Gaza war as the reason. These were primary ballots, cast before Biden was the nominee, so 'withheld support from the Democratic nominee' and 'progressive voters' are not what the source says."
+    },
+    {
+     "id": "n9.e0",
+     "verdict": "confirmed",
+     "note": "Hidden Tribes report, p.122 (text) has the quote word for word. Figure 7.4 on p.123, 'To believe in freedom and equality', shows Progressive Activists 91% and All 91%. Per p.18 the survey 'concluded in early 2018'. Agreement means a score of 5 or higher on a 7-point scale."
+    },
+    {
+     "id": "n9.a0",
+     "verdict": "confirmed",
+     "note": "Hidden Tribes p.122: 'Similarly, 73 percent value \"pursuing the American dream.\" (Notably, however, a full 24 percent of Progressive Activists say that such a quality is \"not at all important.\")' Figures 7.4 and 7.5 (p.123) show Progressive Activists far below All on other markers: American dream 44% vs 73%, being white 1% vs 19%, speaking English 22% vs 73%, being Christian 1% vs 38%, being born in America 6% vs 50%."
+    },
+    {
+     "id": "n10.e0",
+     "verdict": "confirmed",
+     "note": "Pew report p.28 chart 'Outsider Left least likely Democratic group to feel the party represents them' (survey of July 8-18, 2021), NET very or somewhat well: Progressive Left 80, Establishment Liberals 86, Democratic Mainstays 83, Outsider Left 53. Topline p.159 (REPRSNTDEM, July 8-18, 2021) gives U.S. adults NET well at 46. Note the 'very well' shares: Progressive Left 16, Democratic Mainstays 24."
+    },
+    {
+     "id": "n10.e1",
+     "verdict": "confirmed",
+     "note": "Pew report p.121 has the quote word for word. Chart p.120 (surveys of July 8-18 and July 26-Aug. 8, 2021) shows Strong Dem at 46, 51 and 49. Also on p.95."
+    },
+    {
+     "id": "n10.a0",
+     "verdict": "corrected",
+     "finding": "In Gallup's January 21-27, 2025 poll, 45% of liberal Democrats wanted the Democratic Party to become more liberal and 30% more moderate, while 62% of moderate Democrats wanted it to become more moderate.",
+     "group_reading": "45% of liberal Democrats want a more liberal party",
+     "comparison_reading": "62% of moderate Democrats want a more moderate party",
+     "quote": "Liberal Democrats would prefer that their party become more liberal (45%)",
+     "url": "https://news.gallup.com/poll/656636/democrats-favor-party-moderation-past.aspx",
+     "kind": "survey",
+     "note": "The Gallup page (Feb. 13, 2025) supports the direction, but only a plurality (45%) of liberal Democrats wanted a move left, and 30% wanted a more moderate party. Gallup's groups are liberal and moderate Democrats, not the Progressive Left. The Outsider Left's 53% comes from Pew's 2021 report (p.28), where it is confirmed, not from this Gallup page."
+    },
+    {
+     "id": "n11.e0",
+     "verdict": "confirmed",
+     "note": "Pew report p.124 has the quote word for word: 'More Democratic Mainstays prefer communities with large houses (58%) than more walkable communities (41%), while Outsider Left (46% bigger vs. 54% walkable) and Establishment Liberals (44% vs. 55%) are more divided.' Survey of July 8-18, 2021. Also on p.100."
+    },
+    {
+     "id": "n11.e1",
+     "verdict": "confirmed",
+     "note": "NYC Board of Elections official ranked-choice rounds, certified July 22, 2025, election date June 24, 2025. Round 3: Mamdani 573,169 (56.4%), Cuomo 443,229 (43.6%). The quote appears word for word."
+    },
+    {
+     "id": "n11.e2",
+     "verdict": "confirmed",
+     "note": "The PBS NewsHour page (July 1, 2025) carries an Associated Press story by Anthony Izaguirre: 'His campaign promised free city buses, free child care, a rent freeze for people living in rent-stabilized apartment[s]... all paid for with taxes on the wealthy.' The reporting is AP's, republished by PBS."
+    },
+    {
+     "id": "n12.e0",
+     "verdict": "confirmed",
+     "note": "Pew report p.94 has the quote word for word. Page 100 adds: 'About a third (34%) are under the age of 30.'"
+    },
+    {
+     "id": "n12.e1",
+     "verdict": "confirmed",
+     "note": "The Justice Democrats platform page lists 'Cancel Student Debt' as the first plank under 'An Economy For All'. It is a link label with no text of its own on the page."
+    },
+    {
+     "id": "n12.a0",
+     "verdict": "corrected",
+     "finding": "In Pew's 2021 typology, 25% of the Progressive Left were in the lower family income tier, against 31% of all U.S. adults.",
+     "group_reading": "25% lower family income",
+     "comparison_reading": "31% (all U.S. adults)",
+     "quote": "Lower family income tier is based on adjusted 2020 earnings.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf",
+     "kind": "survey",
+     "note": "Chart p.118 (surveys of July 8-18 and July 26-Aug. 8, 2021): lower family income is 25 for Progressive Left and 31 for Total. The 25% describes the whole group, not its college graduates as the row says. The report has no figure for college graduates within the group. The row's claim that no survey of the group on student debt exists could not be checked."
+    }
+   ],
+   "ties": [
+    {
+     "need": 7,
+     "tie": "weak",
+     "objection": "Pew's 2021 report says the Democratic coalition is largely united on voting rights and access, and 79% to 83% of the other Democratic-oriented groups also call voting a fundamental right that should not be restricted, so the Progressive Left's 91% is a modest 8 to 12 point difference measured five years ago.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
+    },
+    {
+     "need": 8,
+     "tie": "shown",
+     "objection": "In Pew's 2021 survey of registered voters, 82% of the Progressive Left said control of Congress really mattered, close to Establishment Liberals (77%) and below Faith and Flag Conservatives (89%), so a cold thermometer rating of Republicans shows dislike more than a distinctive need to defeat them at the ballot box.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
+    },
+    {
+     "need": 9,
+     "tie": "weak",
+     "objection": "More in Common's reading for Progressive Activists comes from a survey that ended in early 2018 and counts anyone scoring 5 or more on a 7-point scale, a low bar that every tribe clears, so the shared 91% says little about whether Progressive Activists today need membership to rest on freedom and equality.",
+     "objection_url": "https://hiddentribes.us/media/qfpekz4g/hidden_tribes_report.pdf"
+    },
+    {
+     "need": 10,
+     "tie": "shown",
+     "objection": "Pew's 2021 survey found only 16% of the Progressive Left saying the Democratic Party represents them very well, against 24% of Democratic Mainstays, and Gallup's January 2025 poll found liberal and moderate Democrats wanting the party to move in opposite directions, so the near-equal 2021 totals may hide a weaker and more recent split.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
+    },
+    {
+     "need": 11,
+     "tie": "shown",
+     "objection": "Pew's 2021 question asked which type of community people would prefer, not about rent or affordability, and Mamdani's primary win measures New York City Democratic voters at large, so neither shows that the Progressive Left needs affordable rental housing more than Democratic Mainstays do.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
+    },
+    {
+     "need": 12,
+     "tie": "weak",
+     "objection": "No survey in the evidence asks the Progressive Left about canceling student debt: a Justice Democrats platform plank and the group's 48% college-degree share stand in for members' views, and Pew found only 25% of the Progressive Left in the lower income tier against 31% of all U.S. adults.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/11/PP_2021.11.09_political-typology_REPORT.pdf"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "confirmed",
+     "note": "Pew typology report p.94 carries the quote word for word. The chart on p.7 and the text on pp.31-32 give 71% of the Progressive Left for complete rebuilding, against 29% of Establishment Liberals and 38% of Democratic Mainstays. The survey ran July 8-18, 2021."
+    },
+    {
+     "id": "s1",
+     "verdict": "confirmed",
+     "note": "Hidden Tribes report p.30, under 'Compared to the average American', reads: Three times more likely to say that people's outcomes are the result of 'luck and circumstance' - 75% V. 25%. The comparison is the average American, which is the survey average."
+    },
+    {
+     "id": "s2",
+     "verdict": "confirmed",
+     "note": "The quote is on Hidden Tribes report p.30. P.63 says: 'Ninety-two percent of Progressive Activists and 66 percent of Traditional Liberals believe that many people do not take racism seriously enough, a view shared by only 40 percent of Americans overall.'"
+    },
+    {
+     "id": "s3",
+     "verdict": "confirmed",
+     "note": "The principles page reads 'Right now, our government answers more to billionaires and corporations than everyday people' and 'Sunrise is building a movement of young people to end billionaire rule and stop the climate crisis.' The quote leaves out only the opening words 'Right now,'."
+    },
+    {
+     "id": "s4",
+     "verdict": "confirmed",
+     "note": "The About page reads: 'For decades, fossil fuel executives and the politicians they employ have driven us to climate catastrophe.'"
+    },
+    {
+     "id": "a0",
+     "verdict": "confirmed",
+     "note": "Pew report p.31 carries the quote word for word, with 'beyond our control'. The chart on p.31 gives 62% for the Progressive Left and 31% each for Establishment Liberals and Democratic Mainstays. P.97 confirms it is the only typology group with a majority."
+    },
+    {
+     "id": "a1",
+     "verdict": "corrected",
+     "finding": "More in Common's Hidden Tribes site describes Progressive Activists as defined by a rejection of traditional authority and a focus on rectifying historical injustices, and finds that Progressive Activists, like Traditional and Passive Liberals, care more about the Harm and Fairness moral foundations than about the other foundations.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "defined by a rejection of traditional authority and a focus on rectifying historical injustices",
+     "url": "https://hiddentribes.us/",
+     "kind": "survey",
+     "note": "The quote appears on hiddentribes.us in a caption about Progressive Activists, so that part holds. The moral-foundations claim is wrong. The site says 'Progressive Activists and Traditional and Passive Liberals tended to care more about Harm and Fairness' than about the other foundations, and contrasts this with the conservative tribes, which cared about all five. That compares foundations within each tribe and groups Progressive Activists with both liberal tribes. It does not say Progressive Activists stress harm and fairness more than other tribes do."
+    },
+    {
+     "id": "a2",
+     "verdict": "confirmed",
+     "note": "Pew report p.113 carries the quote and the 51% figure for the decline of organized religion. In the topline (July 8-18, 2021), GODMORALIMP has 28% of all adults saying 'Not at all important', and SOCIETY_RELG has 11% very good plus 11% somewhat good, which is 22% of all adults."
+    },
+    {
+     "id": "a3",
+     "verdict": "confirmed",
+     "note": "Pew report p.97 carries the quote word for word. Topline USEXCEPT (July 8-18, 2021): 23% of all adults say there are other countries better than the U.S."
+    },
+    {
+     "id": "a4",
+     "verdict": "confirmed",
+     "note": "The About page reads 'We are fighting for what science demands and our communities need', and the sentence continues past that point."
+    },
+    {
+     "id": "c0",
+     "verdict": "confirmed",
+     "note": "Pew report pp.31-32 carries the quote word for word and goes on: 'while far smaller shares of Democratic Mainstays (38%) and Establishment Liberals (29%) say this.'"
+    },
+    {
+     "id": "c1",
+     "verdict": "confirmed",
+     "note": "Pew report p.97 carries the quote. Topline USEXCEPT (July 8-18, 2021): 23% of U.S. adults chose 'There are other countries that are better than the U.S.'"
+    },
+    {
+     "id": "c2",
+     "verdict": "confirmed",
+     "note": "Hidden Tribes p.119 carries the quote word for word and says 81 percent of Americans agree. Figure 7.3 on p.121 shows Progressive Activists at 8 strongly agree, 38 somewhat agree, 31 somewhat disagree and 23 strongly disagree, so 46% agree. The All bar adds to 82 (38+44); the text says 81."
+    },
+    {
+     "id": "c3",
+     "verdict": "confirmed",
+     "note": "Hidden Tribes p.63 carries the quote word for word, followed by: 'the Traditional Liberals (28 percent agree...). And only 15 percent of Americans hold this view.'"
+    },
+    {
+     "id": "c4",
+     "verdict": "confirmed",
+     "note": "Pew report p.98 carries the quote. The question asks whether this is good or bad 'for our society', and topline SOCIETY_TRANS (July 8-18, 2021) has 23% very good plus 15% somewhat good, which is 38% of U.S. adults."
+    },
+    {
+     "id": "c5",
+     "verdict": "confirmed",
+     "note": "Pew report p.31 carries the quote word for word. The chart on the same page shows 39% of Establishment Liberals and 29% of Democratic Mainstays saying billionaires are bad for the country, both minorities."
+    },
+    {
+     "id": "c6",
+     "verdict": "confirmed",
+     "note": "Pew report p.98 carries the quote word for word. Topline UNIMMIGCOMM (July 8-18, 2021) has 11% a lot better plus 36% a little better, which is 47% of U.S. adults."
+    },
+    {
+     "id": "r0",
+     "verdict": "confirmed",
+     "note": "Pew report p.96 carries the quote, and its chart shows 86% voted, against a total of 66% based on U.S. citizens. Validated voters are those who said they voted in a post-election survey and were found in commercial voter files. P.95: 'No other group turned out to vote at a higher rate'; Faith and Flag Conservatives come close at 85% (p.101)."
+    },
+    {
+     "id": "r1",
+     "verdict": "confirmed",
+     "note": "Pew report p.96 carries the quote word for word: 35% Sanders, 28% Warren, 15% Biden. The chart on p.95 shows 98% of Progressive Left validated 2020 voters chose Biden."
+    },
+    {
+     "id": "r2",
+     "verdict": "confirmed",
+     "note": "Pew report p.95: 'They donated money to campaigns in 2020 at a higher rate than any other Democratic-oriented group.'"
+    },
+    {
+     "id": "r3",
+     "verdict": "confirmed",
+     "note": "This is an AP story by Joey Cappelletti, republished by Michigan Public on Feb 28, 2024. It gives more than 100,000 uncommitted votes, close to 13% in unofficial results, two delegates, and Listen to Michigan as the organizer. The quote appears as written."
+    },
+    {
+     "id": "r4",
+     "verdict": "confirmed",
+     "note": "The NYC Board of Elections' Official Ranked Choice Rounds were certified July 22, 2025. Final round: Mamdani 573,169 (56.4%), Cuomo 443,229 (43.6%). The quoted sentence appears as written."
+    },
+    {
+     "id": "r5",
+     "verdict": "confirmed",
+     "note": "City & State, citing monthly data published by DSA, gives 50,713 national members and 5,910 NYC-DSA members in October 2024. The quoted sentence about December 2025 (13,145 and 92,912) appears as written."
+    },
+    {
+     "id": "sp0",
+     "verdict": "confirmed",
+     "note": "Pew report p.32 carries the quote word for word, and adds 'just 11% say it should be decreased' for Mainstays and '22% say it should be decreased' for Establishment Liberals. P.100 gives the same figures."
+    },
+    {
+     "id": "sp1",
+     "verdict": "confirmed",
+     "note": "Pew report p.28 carries the quote, which is about the Outsider Left. Its chart shows the Democratic Party representing them well at a net 80% for the Progressive Left and 53% for the Outsider Left. The chart on p.27 shows 86% of the Outsider Left say none of the candidates represent their views well. P.33 gives 2020 turnout of 86% for the Progressive Left and 57% for the Outsider Left."
+    },
+    {
+     "id": "sp2",
+     "verdict": "confirmed",
+     "note": "The Gallup poll ran Jan 21-27, 2025. Democrats and leaners: 45% want the party more moderate, 29% more liberal. Liberal Democrats: 45% more liberal, 22% same, 30% more moderate. Moderate Democrats: 62% more moderate, 14% more liberal. The article gives no separate figure for conservative Democrats."
+    },
+    {
+     "id": "sp3",
+     "verdict": "confirmed",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/12/PP_2023.12.07_Israel-Hamas_Report.pdf",
+     "note": "The article address returned 403. I read the same Pew report as its PDF (released Dec 7, 2023; survey Nov 27-Dec 3, 2023). P.13 reads: 'Liberal Democrats, in particular, view Israel's response as excessive: 61% say Israel is going too far, compared with 31% of conservative and moderate Democrats.'"
+    },
+    {
+     "id": "sp4",
+     "verdict": "confirmed",
+     "note": "Pew report p.26 carries the quote word for word. P.117: Progressive Left 68% White, Democratic Mainstays 46%. P.118: Progressive Left 52% some college or less, so 48% hold a degree, and 25% lower income, against 36% of Mainstays and 31% of all adults. Hidden Tribes p.30: 80% v. 69% White and 59% v. 29% college graduates. The finding itself is accurate. The 'what' line's claim that Black Democrats sit 'mostly' in a less liberal group goes beyond the source: Pew p.27 says 40% of Black Democrats are Democratic Mainstays, which is a plurality, not a majority."
+    }
+   ],
+   "ties": []
+  }
+ }
+}

@@ -1,0 +1,333 @@
+{
+ "key": "democrats",
+ "edits": [
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.aka[0]",
+   "action": "drop",
+   "from": "Democratic voters",
+   "to": "",
+   "why": "'Democratic voters' names a different population. The page says vote records describe the Democratic candidate's voters rather than Democrats, and many Democrats did not vote.",
+   "check": "The 'from' matches aka[0]. 'Democratic voters' is narrower than the group as defined: the record note says vote records describe the Democratic candidate's voters rather than Democrats, and 48% of 2024 nonvoters were Democrats or leaners. Dropping it fixes fault 7.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.aka[1]",
+   "action": "drop",
+   "from": "Democrats and Democratic leaners",
+   "to": "",
+   "why": "It names the same people as 'Democrats and Democratic-leaning independents' in another survey's words, so it adds nothing. The header now reads 'Also called Democrats and Democratic-leaning independents.'",
+   "check": "The 'from' matches aka[1]. It names the same people as aka[2] in another survey's words, but alike() does not catch the pair, so both were shown. Once aka[0] and aka[1] are blanked, the header reads 'Also called Democrats and Democratic-leaning independents.' as fault 7 asks.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    6,
+    17
+   ],
+   "path": "research.comparison",
+   "action": "reword",
+   "from": "Republicans and Republican-leaning independents, and U.S. adults where a source reports only the national figure.",
+   "to": "Republicans and Republican-leaning independents, or the nearest group a source reports, such as Republicans or voters for the Republican candidate.",
+   "why": "No figure on the page compares Democrats with U.S. adults, so the research's account of the comparison no longer names them. It now names the groups the findings really use. It renders as 'Figures on this page compare the group with ...', a whole sentence.",
+   "check": "The 'from' matches, and dropping U.S. adults is right, since no figure compares the group with them. The new words render through more_than as a whole sentence ('Figures on this page compare the group with ...'), which fixes fault 17. 'Republicans alone' goes further than the evidence: no finding says its Republicans exclude leaners, so 'alone' is removed. Fault 6 is not reached by this or any research edit. The header line 'Compared with U.S. adults, and Republicans.' comes from the group list's own compare field, so it stays for the filing step.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.needs[0].tie_claim",
+   "action": "reword",
+   "from": "A larger share of Democrats than of Republicans say the affordability of health care is a very big problem for the country.",
+   "to": "A larger share of Democrats and Democratic-leaning independents than of Republicans and Republican-leaning independents say the affordability of health care is a very big problem for the country.",
+   "why": "The tie now names the populations Pew measured, so the filer picks Pew's figure for the Measured line: 85% against 60% (Republicans and Republican-leaning independents), on 'Is the affordability of health care a very big problem for the country today?'. That replaces AP-NORC's open-ended 50% against 32%, which answered a different question.",
+   "check": "The 'from' matches. Pew's quote names 'Democrats and Democratic-leaning independents (85%)', and n0.e0's comparison group is Republicans and Republican-leaning independents, so the tie is narrower and supported. Simulated: measured_by_tie now picks n0.e0, so the Measured line reads 85% against 60% (Republicans and Republican-leaning independents), on the affordability question. That fixes fault 4.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    3,
+    18
+   ],
+   "path": "research.needs[1].tie_claim",
+   "action": "reword",
+   "from": "A larger share of Democrats than of Republicans say gun violence is a very big problem for the country.",
+   "to": "A larger share of Democrats and Democratic-leaning independents than of Republicans and Republican-leaning independents say gun violence is a very big problem for the country.",
+   "why": "The tie now names the populations Pew measured, so the Measured line becomes 68% against 27% on 'Is gun violence a very big problem for the country today?', the same question as the tie. Gallup's 89% against 25% on stricter laws then appears on the page only under Conclusions.",
+   "check": "The 'from' matches. The Pew finding (68% against 27%, Dem/Lean Dem against Rep/Lean Rep) supports it. Simulated: the Measured line becomes 68% against 27% on 'Is gun violence a very big problem for the country today?', and Gallup's 89% against 25% stays only under Conclusions. That fixes faults 3 and 18 for guns.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.needs[2].tie_claim",
+   "action": "reword",
+   "from": "A larger share of Democrats than of Republicans say climate change is a very big problem for the country.",
+   "to": "A larger share of Democrats and Democratic-leaning independents than of Republicans and Republican-leaning independents say climate change is a very big problem for the country.",
+   "why": "The tie now names the populations Pew measured, so the Measured line becomes 63% against 14% on 'Is climate change a very big problem for the country today?'. That replaces AP-NORC's open-ended 22% against 5%, which never said what it counted.",
+   "check": "The 'from' matches. Pew's 63% against 14% covers Democrats and Democratic leaners against Republicans and Republican leaners. Simulated: the Measured line becomes 63% against 14% on the climate 'very big problem' question, which fixes fault 5.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[7].tie_claim",
+   "action": "reword",
+   "from": "A larger share of Democrats than of Republicans say it really matters which party controls Congress after the November 2026 elections.",
+   "to": "A larger share of Democratic and Democratic-leaning registered voters than of Republican and Republican-leaning registered voters say it really matters which party controls Congress after the November 2026 elections.",
+   "why": "The second reader's corrected finding puts Pew's 70% and 60% among registered voters. The tie now names that population, so the Measured line shows that figure and its question instead of the 4% against 1% that had no question and nothing to do with the tie.",
+   "check": "The 'from' matches. The second reader's corrected n7.e0 gives 70% of Democratic and Democratic-leaning registered voters against 60% of Republican and Republican-leaning registered voters, so the narrower tie is supported and keeps the November 2026 elections. Simulated with edit 7: measured_by_tie picks n7.e0 instead of the 4% against 1% AP-NORC figure, which fixes fault 1.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[7].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "Republicans and Republican-leaning independents",
+   "to": "Republican and Republican-leaning registered voters",
+   "why": "This is narrower, and it matches the second reader's correction, which gives Pew's figures among registered voters. The Measured line now reads '70% of Democratic and Democratic-leaning registered voters against 60% of Republican and Republican-leaning registered voters, on \"Does it really matter which party controls Congress after the November elections?\"', which is the tie's own question.",
+   "check": "The 'from' matches n7.e0's comparison_group. The second reader's corrected readings name registered voters, and judged() does not copy comparison_group from a correction. Without this edit read_as would print '... against 60% of Republican and Republican-leaning registered voters (Republicans and Republican-leaning independents)'. Simulated with the edit: '70% of Democratic and Democratic-leaning registered voters against 60% of Republican and Republican-leaning registered voters, on \"Does it really matter which party controls Congress after the November elections?\"'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[10].evidence[0].question",
+   "action": "reword",
+   "from": "Which problems would you like the government to be working on in 2026? (up to five, in respondents' own words)",
+   "to": "Which problems would you like the government to be working on in 2026? (up to five, in respondents' own words; the share naming the economy in general)",
+   "why": "The 18% against 22% counts the people who named the economy in general, and the old label never said so. It is now the only line on the page with this AP-NORC question, since the health, climate and Congress lines take other figures.",
+   "check": "The 'from' matches, and the aim (say what the 18% counts) is right and supported by the second reader's note on n10.e0 ('Economy (general mentions)'). But the question field is shown in quotation marks as the source's own words, after 'on'. The new text would read 'on “Named the economy in general, ...”', which is not a question and presents the researcher's description as a quote. The corrected words keep the question and add the answer counted inside its existing parenthetical note.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[11].tie_claim",
+   "action": "reword",
+   "from": "A larger share of Democrats than of Republicans say unemployment is a very big problem for the country.",
+   "to": "A larger share of Democrats and Democratic-leaning independents than of Republicans and Republican-leaning independents say unemployment is a very big problem for the country.",
+   "why": "The tie now names the populations Pew measured, so the Measured line becomes 47% against 25% on 'Is unemployment a very big problem for the country today?' instead of Gallup's 88% on AI safety rules, which is not about jobs. The 88% stays in 'Why it would follow'.",
+   "check": "The 'from' matches. The Pew finding (47% against 25%, which the second reader's note puts as Dem/Lean Dem against Rep/Lean Rep) supports the narrower tie. Simulated: measured_by_tie now picks n11.e0 over Gallup's AI-rules figure, so the Measured line is 47% against 25% on 'Is unemployment a very big problem for the country today?'. That fixes fault 0, and the 88% stays in 'Why it would follow'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2,
+    20
+   ],
+   "path": "research.stories[0].rejected_by",
+   "action": "reword",
+   "from": "Republicans, a quarter of whom were extremely or very confident in December 2025.",
+   "to": "Republicans who were extremely or very confident in December 2025 that the federal government could make progress on the country's important problems.",
+   "why": "Only the confident Republicans reject the story, so the line no longer reads as if most Republicans did. It also no longer repeats the 25% given just above it.",
+   "check": "The 'from' matches. Republicans who were extremely or very confident in the federal government's ability to make progress do reject a story that it cannot be counted on to make progress, so the narrower wording is true. It removes the clash between the label and 'a quarter' (fault 2) and the repeated 25% (fault 20). The question's wording supports the words used.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.stories[1].rejected_by",
+   "action": "reword",
+   "from": "Most Republicans; 14% called climate change a very big problem in April 2026.",
+   "to": "Most Republicans, who did not call climate change a very big problem for the country in April 2026.",
+   "why": "It names who rejects the story without repeating the 14% from the line just above.",
+   "check": "The 'from' matches. 14% of Republicans called climate change a very big problem, so most did not, and the April 2026 date is the finding's own. It no longer repeats the 14% (fault 20).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.stories[2]",
+   "action": "drop",
+   "from": "Many Democrats hold that in the Middle East conflict their sympathies belong more with the Palestinians than with the Israelis.",
+   "to": "",
+   "why": "A sympathy in a poll is not an account of what went wrong or how the world works. Its 65% against 13% already stands as the Israel need's Measured line and tie.",
+   "check": "The 'from' matches stories[2]. A poll sympathy is not an account of what went wrong or how the world works, and no narrower wording makes it one. Its 65% against 13% already stands as the Israel need's Measured line and tie, so dropping it fixes fault 15.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    11,
+    20
+   ],
+   "path": "research.stories[4].rejected_by",
+   "action": "reword",
+   "from": "About half of Republicans; 48% agreed in March 2025.",
+   "to": "About half of Republicans, who did not say in March 2025 that corporations pay too little in taxes.",
+   "why": "It is now clear that the half who reject the story are the ones who did not agree with it, and the 48% from the line above is not repeated.",
+   "check": "The 'from' matches. 48% of Republicans agreed, so about half did not say corporations pay too little, and the March 2025 date is the finding's. It is now clear which half rejects the story, and the 48% is no longer repeated (faults 11 and 20).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.arguments[0].weighed_less_by",
+   "action": "reword",
+   "from": "Republicans, 17% of whom identified as pro-choice in May 2026.",
+   "to": "Most Republicans, who did not identify as pro-choice in May 2026.",
+   "why": "It names who weighs the argument less without repeating the 17% from the line above.",
+   "check": "The 'from' matches. 17% of Republicans identified as pro-choice, so most did not, and the May 2026 date is the finding's. It no longer repeats the 17% (fault 20).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.arguments[2].weighed_less_by",
+   "action": "reword",
+   "from": "Republicans, 30% of whom favored working with a broad coalition of allies on AI in 2025.",
+   "to": "Most Republicans, who did not favor developing AI with a broad coalition of allies and friendly countries in spring 2025.",
+   "why": "It names who weighs the argument less without repeating the 30% from the line above. The wording follows the finding.",
+   "check": "The 'from' matches. 30% favored a broad coalition, so most did not. The finding gives 'spring 2025' and 'broad coalition of allies and friendly countries', so the wording is the finding's own. It no longer repeats the 30% (fault 20).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.arguments[3].weighed_less_by",
+   "action": "reword",
+   "from": "Republicans, half of whom said President Trump was not much of a factor in their 2026 vote.",
+   "to": "Republicans who said in July 2026 that President Trump was not much of a factor in their vote for Congress.",
+   "why": "It names who weighs the argument less without repeating 'half' from the line above.",
+   "check": "The 'from' matches. The a3 finding (confirmed) is Pew's July 2026 survey, in which half of Republicans said Trump is not much of a factor in their vote for Congress. The narrower subgroup is supported and 'half' is no longer repeated (fault 20).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.conclusions[1]",
+   "action": "drop",
+   "from": "Abortion should be legal in all or most circumstances.",
+   "to": "",
+   "why": "Its 75% against 15% is the abortion need's Measured line, and the need's tie says the same thing. The research has no other figure for that need, so this row is the repeat to drop.",
+   "check": "The 'from' matches conclusions[1]. Its 75% against 15% is the abortion need's Measured line, and the need's tie states the same claim. The need's other figure (81% pro-choice) already stands under Arguments and does not match the tie, so no narrower wording avoids the repeat. A drop marks and never removes, so indices hold. This fixes fault 18 for abortion.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.conclusions[4]",
+   "action": "drop",
+   "from": "Upper-income people pay too little in federal taxes.",
+   "to": "",
+   "why": "Its 87% against 34% is the tax need's Measured line, and the need's tie states the same claim. The research has no other figure for that need, so this row is the repeat to drop.",
+   "check": "The 'from' matches conclusions[4]. Its 87% against 34% is the tax need's Measured line, and the need's tie states the same claim. The need's other figure (95% on corporations) is the corporate-taxes story's, so dropping this row is the way to end the repeat. This fixes fault 18 for taxes.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.record[0].did",
+   "action": "reword",
+   "from": "In Michigan's February 2024 Democratic presidential primary, close to 13% of voters chose \"uncommitted\" to protest President Biden's support for Israel's war against Hamas in Gaza.",
+   "to": "Some voters in Michigan's February 2024 Democratic presidential primary chose \"uncommitted\" to protest President Biden's support for Israel's war against Hamas in Gaza.",
+   "why": "The headline is now a plain statement, and the 'close to 13%' figure stays only in 'What shows it'.",
+   "check": "The 'from' matches. The headline stays true to r0 (voters in the February 2024 Michigan Democratic primary chose 'uncommitted' to protest Biden's support for Israel's war in Gaza). It drops the 'close to 13%' that 'What shows it' repeats word for word (fault 19). The figure is kept there, so nothing is lost.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.record[1].did",
+   "action": "reword",
+   "from": "Of Joe Biden's 2020 voters, 85% turned out again in 2024, below the 89% of Donald Trump's 2020 voters.",
+   "to": "Joe Biden's 2020 voters turned out again in 2024 at a lower rate than Donald Trump's 2020 voters.",
+   "why": "The headline is now a plain statement, and the 85% and 89% stay only in 'What shows it'.",
+   "check": "The 'from' matches. 85% against 89% supports 'at a lower rate', and both figures stay in 'What shows it', so the headline no longer repeats them (fault 19).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.record[2].did",
+   "action": "reword",
+   "from": "In 2024, 43% of voters who chose the Democratic presidential candidate cast their ballot by mail or absentee, against 25% of those who chose the Republican.",
+   "to": "In 2024, voters who chose the Democratic presidential candidate cast their ballot by mail or absentee more often than those who chose the Republican.",
+   "why": "The headline is now a plain statement. The 43% against 25% stays in 'What shows it' and on the mail-voting need, so the page no longer gives it a third time.",
+   "check": "The 'from' matches. 43% against 25% supports 'more often', and the figures stay in 'What shows it' and on the mail-voting need, so the page no longer gives them three times (fault 19).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    10,
+    19
+   ],
+   "path": "research.record[3].did",
+   "action": "reword",
+   "from": "Among eligible adults who did not vote in 2024, 48% identified with or leaned to the Democratic Party, more than the 40% who said they would have voted for Harris.",
+   "to": "Democrats and Democratic leaners made up a large share of the eligible adults who did not vote in 2024.",
+   "why": "Democrats are now the subject, and what they did was sit out the vote. The Harris comparison about nonvoters' preferences is gone, and the headline no longer repeats the 48%, which stays in 'What shows it' as a share of nonvoters.",
+   "check": "The 'from' matches. 48% of 2024 nonvoters being Democrats or leaners supports 'a large share of the eligible adults who did not vote in 2024'. Democrats are now the subject, the nonvoters' Harris preference is gone (fault 10), and the 48% stays only in 'What shows it' (fault 19).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.splits[4]",
+   "action": "drop",
+   "from": "The Democratic Party's 2024 platform backed Israel's security more firmly than most Democratic voters' sympathies did by 2026, when 65% of Democrats sympathized more with the Palestinians.",
+   "to": "",
+   "why": "The page defines the group as the rank and file, not party officials, and says the platform speaks for the convention. A gap between platform and voters is therefore not a division inside the group. Its evidence shows only the platform, and it brought back the 65% a fourth time.",
+   "check": "The 'from' matches splits[4]. The group is defined as the rank and file, not party officials, and the record note says the platform speaks for the convention, so a gap between platform and voters is not a division inside the group. Its evidence shows only the platform, and the headline brought back the 65%. Moving it to 'Who speaks for them' would be an edit to another field, which this edit does not attempt. Dropping it fixes fault 9.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "verdicts.items[24].finding",
+   "action": "reword",
+   "from": "In Pew Research Center's July 2026 survey, 81% of Democratic and Democratic-leaning registered voters said they think of their vote for Congress this fall as a vote against President Trump, while 44% of Republican and Republican-leaning registered voters called their vote a vote for him and 50% said Trump is not much of a factor.",
+   "to": "In Pew Research Center's July 2026 survey, 81% of Democratic and Democratic-leaning registered voters said they think of their vote for Congress in the 2026 midterm elections as a vote against President Trump, while 44% of Republican and Republican-leaning registered voters called their vote a vote for him and 50% said Trump is not much of a factor.",
+   "why": "'This fall' pointed at a time the sentence did not name. The source's title, 'As the 2026 Midterms Approach', names the elections, so the finding can stand on its own page. Every figure is unchanged.",
+   "check": "The 'from' matches the second reader's corrected finding (item 24, verdict corrected, so it may be reworded). 'This fall' becomes 'in the 2026 midterm elections', which the source title 'As the 2026 Midterms Approach' states. Every figure and population is unchanged. bad_words passes on the new text, so the finding is no longer held back (fault 21).",
+   "round": 1
+  }
+ ],
+ "turned_down": [],
+ "unfixed": [
+  {
+   "fault_id": 6,
+   "reason": "Only partly fixed. The header line 'Compared with U.S. adults, and Republicans.' comes from the 'compare' field of this group's entry in the wave file (tools/static-site/groups/wave_b.json), not from the research, so no edit to the research can change it. That entry needs to read 'Republicans and Republican-leaning independents'. The research's own comparison is reworded above and no longer names U.S. adults.",
+   "round": 1
+  },
+  {
+   "fault_id": 13,
+   "reason": "Layout only. The caption 'Drives is how sure the site is that a need moves this group more than other people' is written by the site's code for every group, so the fix belongs in render_site.py.",
+   "round": 1
+  },
+  {
+   "fault_id": 17,
+   "reason": "Only partly fixed. The research part is done: the comparison no longer names U.S. adults and now reads as a whole sentence. The site's code still adds the comparison to the end of the paragraph on how well the record speaks for the group, repeating the header. That is a layout matter for render_site.py.",
+   "round": 1
+  },
+  {
+   "fault_id": 11,
+   "reason": "Only partly fixed. The corporate-taxes line now says the half who reject the story are those who did not agree with it. The label 'Mostly rejected by', which clashes with 'about half', is written by the site's code on every story and has to be changed in render_site.py.",
+   "round": 1
+  }
+ ]
+}

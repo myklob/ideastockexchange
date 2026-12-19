@@ -1,0 +1,798 @@
+{
+ "key": "women-without-children",
+ "edits": [
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[3].evidence[1].group_reading",
+   "action": "reword",
+   "from": "34% of women 50+ without children; 26% of all adults 50+ without children",
+   "to": "34% of women 50 and older without children",
+   "why": "The separate-survey row is the one whose comparison group (parents 50 and older) matches the tie, and the filer now reads the Measured line from it. Its reading now names only the women the tie names, so both lines compare women 50 and older without children with parents 50 and older.",
+   "check": "The from text matches. The filer's measured_by_tie picks the row whose comparison group matches the tie, so with this reading need 3's Measured line becomes '34% of women 50 and older without children against 20% (parents 50 and older, separate survey)'. That matches the tie's comparison with parents. The 34% is confirmed (n3.e0) and the 20% is confirmed (n3.e1). The 26% stays in the row's finding."
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[5].evidence[0].group_reading",
+   "action": "reword",
+   "from": "37%",
+   "to": "37% of adults 50 and older without children",
+   "why": "The figure is for adults of both sexes, a stand-in population, so the Measured line names it.",
+   "check": "The from text matches. The finding and the second reader's note say the 37% is adults 50 and older who never had children, of both sexes. The new reading names that stand-in population and matches the tie's wording."
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[9].evidence[0].group_reading",
+   "action": "reword",
+   "from": "26%",
+   "to": "26% of adults under 50 who say they are unlikely to have children",
+   "why": "The figure is for adults of both sexes who expect no children, not for women without children, so the Measured line names them.",
+   "check": "The from text matches. The second reader confirms the 26% is adults 18 to 49 of both sexes who say they are unlikely to have children, which is the finding's own wording."
+  },
+  {
+   "fault_ids": [
+    1,
+    15
+   ],
+   "path": "research.needs[10].evidence[0].group_reading",
+   "action": "reword",
+   "from": "41%",
+   "to": "41% of adults 18 to 39 who say they are unlikely to have children",
+   "why": "The figure is for adults of both sexes who expect no children. That is the opposite of the women who still want children that the need names, so the Measured line says whom it measures.",
+   "check": "Right in aim. The confirmed figure is a pooled share of adults of both sexes. '41% of women and men' can be read as 41% of each sex, which the evidence does not show. The finding's own word, 'adults', names the population without that reading and matches edit 2 and the comparison group 'adults 40 to 49'."
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[8].evidence[0].group_reading",
+   "action": "reword",
+   "from": "19%",
+   "to": "19% of adults 50 and older without children",
+   "why": "The Common Ground figure is for adults of both sexes 50 and older, so the Measured line names them.",
+   "check": "The from text matches. The finding and n8.e0 give the 19% for adults 50 and older without children, with no gender split. The new reading names them."
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.conclusions[3]",
+   "action": "drop",
+   "from": "Supporting families and children should be a top priority for the federal government.",
+   "to": "",
+   "why": "Parents agree at almost the same rate (49% against 51%), so others share the conclusion rather than reject it. The same poll already stands as a Story and as a Common Ground need.",
+   "check": "The from text matches. The row's own evidence has parents at 49% against the group's 51%, so the conclusion is shared and no narrower wording fits the section. The point stays as story s3 and as the Common Ground need (n7)."
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.conclusions[1]",
+   "action": "drop",
+   "from": "Not having children has made it easier to save for the future.",
+   "to": "",
+   "why": "54% of the comparison group also accepts the conclusion, so the comparison group does not do the opposite. The figure stays under Arguments That Carry Weight With Them.",
+   "check": "The from text matches. 54% of the comparison group also accepts the conclusion, so it fails the section's test. The same 60% against 54% figure stays under arguments[2]."
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.conclusions[0]",
+   "action": "drop",
+   "from": "Not having children has made it easier to be successful in a job or career.",
+   "to": "",
+   "why": "50% is half the group, not most, and nothing shows most of the comparison group rejecting the conclusion. The figure is already the career need's offered tie.",
+   "check": "The from text matches. 50% is not most of the group, and nothing shows the comparison group doing the opposite, so no narrower wording fits the section. The figure remains need 1's offered tie."
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "research.conclusions[2]",
+   "action": "drop",
+   "from": "Kamala Harris was a better choice than Donald Trump for president in 2024.",
+   "to": "",
+   "why": "Mothers are the page's comparison group wherever the exit poll allows it, and against mothers the conclusion is shared (51% Harris, 47% Trump). The vote is already recorded under What They Did.",
+   "check": "The from text matches. Against mothers, the comparison the page uses where the NBC poll allows it, the vote is shared (51% Harris, 47% Trump), so the row fails the section's test. The same vote is kept in record[0], which compares with women with children under 18."
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.needs[12].tie_claim",
+   "action": "reword",
+   "from": "Women without qualifying children can receive a far smaller Earned Income Tax Credit than mothers with one qualifying child.",
+   "to": "Women without children who have no qualifying child can receive a far smaller maximum Earned Income Tax Credit than workers with one qualifying child.",
+   "why": "The tie now names the same comparison group as the Measured line (workers with one qualifying child). It says the figures are the maximum credit, and its subject is women without children rather than everyone without a qualifying child.",
+   "check": "The from text matches. The new tie names the same comparison group as the Measured line (workers with one qualifying child) and says the figures are maximum credits, as the IRS finding states. 'Women without children who have no qualifying child' is correctly narrow, because a woman without children can still claim a qualifying relative. This is the fix the fault asked for, and the tie is still a judged tie."
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.needs[12].evidence[0].group_reading",
+   "action": "reword",
+   "from": "$649",
+   "to": "$649 maximum credit for a worker with no qualifying child",
+   "why": "The figure is the law's maximum credit, not a measure of the group, and the Measured line now says so.",
+   "check": "The from text matches. The finding states that $649 is the tax year 2025 maximum for a worker with no qualifying children. The Measured line becomes '$649 maximum credit for a worker with no qualifying child against $4,328 maximum credit (workers with one qualifying child)'."
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.needs[12].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "$4,328",
+   "to": "$4,328 maximum credit",
+   "why": "Says what the comparison figure is: the maximum credit for a worker with one qualifying child.",
+   "check": "The from text matches. The finding gives $4,328 as the maximum credit with one qualifying child, so labelling it as a maximum is supported."
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.arguments[3]",
+   "action": "drop",
+   "from": "The state of the world and the climate are reasons to think twice about bringing a child into it.",
+   "to": "",
+   "why": "The evidence compares two parts of the group itself, younger and older childless adults of both sexes, and finds no gap between women and men. It does not show women without children weighing the argument more than others, and the climate need already rejects the same comparison.",
+   "check": "The from text matches. The evidence compares two age groups of childless adults of both sexes and finds no gender gap among those under 50. It does not show the group weighing the argument more than others, and no narrower true wording fits the section. The climate need rejects the same comparison."
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.arguments[4]",
+   "action": "drop",
+   "from": "Wanting to focus on a career or other interests is a legitimate reason not to have children.",
+   "to": "",
+   "why": "The evidence splits childless adults of both sexes by education. Both sides are parts of the group, so it does not show the group weighing the argument more than others.",
+   "check": "The from text matches. The evidence is an education split among childless adults of both sexes, both sides inside the group, so it fails the section's test. A women-only education split already stands in splits[4]."
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.comparison",
+   "action": "reword",
+   "from": "Women who are mothers where a source allows it (Census SIPP 2018, Pew's analysis of SIPP 2021-2022, the NBC 2024 exit poll, the NWLC Action Fund and Morning Consult poll). Where Pew's 2024 survey of adults without children splits only by sex, the comparison is men without children. Where Pew asked parents in a separate survey, it is parents 50 and older. Each finding names its comparison group.",
+   "to": "mothers where a source allows it (Census SIPP 2018, Pew's analysis of SIPP 2021-2022, the NBC 2024 exit poll). Where Pew's 2024 survey of adults without children splits only by sex, the comparison is men without children. Where Pew asked parents in a separate survey, it is parents 50 and older. The NWLC Action Fund and Morning Consult poll and Pew's figure on living alone compare with parents of both sexes, and the IRS credit tables with workers who have a qualifying child. Each finding names its comparison group.",
+   "why": "Opens in lower case after 'Compared with' and names mothers one way. It no longer lists the NWLC poll as a comparison with mothers, and it says which sources compare with parents or with workers who have a qualifying child.",
+   "check": "The from text matches. The filer prefixes 'Compared with ' without capitalising, so a lower-case 'mothers' fixes the capital. The sources left on the mothers list each have rows that compare with mothers: Census SIPP 2018 for poverty, Pew SIPP in record[3] and record[4], and NBC in record[0]. The NWLC poll (parents among registered voters), Pew's living-alone figure (parents 50 and older) and the IRS tables (workers with a qualifying child) are named correctly. Nothing is made broader."
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.aka[1]",
+   "action": "drop",
+   "from": "child-free women",
+   "to": "",
+   "why": "'Child-free' names only the voluntarily childless part of the group, as the definition itself says, not all women without children.",
+   "check": "The from text matches. The definition itself uses 'child-free' only for the voluntarily childless part of the group, so it names a narrower population. A dropped string becomes empty, so only 'childless women' is left under Also called."
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.aka[2]",
+   "action": "drop",
+   "from": "childfree women",
+   "to": "",
+   "why": "The same narrower name spelled without a hyphen. Once 'child-free women' is dropped, this name would take its place under Also called.",
+   "check": "The from text matches. It is the same narrower name. The filer takes the first three aka entries, so with only edit 15 applied 'childfree women' would show under Also called. Dropping it is the same fix."
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[11].reasoning",
+   "action": "reword",
+   "from": "Pew found 18% of women 50 and older without children name infertility as a major reason, against 12% of men. A quarter of older adults who once wanted children name it, and NSFG counted 3.2% of women 15 to 49 as unable to have children.",
+   "to": "Pew found that a quarter of adults 50 and older without children who once wanted children name infertility as a major reason, and NSFG counted 3.2% of women 15 to 49 as unable to have children.",
+   "why": "Removes the 18%-against-12% figure that the Measured line and the tie already give. Keeps the 25% and 3.2% points, and names infertility where the old second sentence said 'it'.",
+   "check": "Right in aim: removing the repeated 18% against 12% fixes the fault, and the 25% and 3.2% points are confirmed (n11.e1, n11.e2). The rewrite, though, drops the attribution to Pew that the original carried for the quarter figure, and a narrower wording can keep it."
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.arguments[1].weighed_less_by",
+   "action": "reword",
+   "from": "Men under 50 without children (13%) and adults 50 and older without children (11%).",
+   "to": "Men under 50 who expect no children (13%) and adults 50 and older without children (11%).",
+   "why": "The 13% is of men 18 to 49 who say they are unlikely to have children, the population the row above names the same way. It is not all men under 50 without children.",
+   "check": "The from text matches. The 13% is of men 18 to 49 who say they are unlikely to have children (a1). The new label matches the name the row above uses for them. This is the fault's own fix."
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.size",
+   "action": "reword",
+   "from": "About 45 percent of U.S. women ages 15 to 49 had not given birth in 2017 to 2019, including about 10 percent who expected no children and could have them. About 7.4 million women 55 and older had no biological children in 2018.",
+   "to": "The Census Bureau's report Childless Older Americans: 2018 found that about 7.4 million women 55 and older had no biological children in 2018. About 45 percent of U.S. women ages 15 to 49 had not given birth in 2017 to 2019, including about 10 percent who expected no children and could have them.",
+   "why": "The 7.4 million figure now names the Census report that carries it and comes first, so the NSFG citation at the end of the line follows only the NSFG figures.",
+   "check": "Right in aim. The second reader's size note confirms the 7.4 million is in Census P70-173, Table 1, so naming that report fixes the citation. As worded, the explicit 'in 2018' is dropped, and 'Childless Older Americans: 2018 counted' reads awkwardly. The words below keep the original 'had no biological children in 2018' and the Census attribution, with the NSFG sentence still last before its citation."
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.splits[1].evidence.source_title",
+   "action": "reword",
+   "from": "Key Statistics from the National Survey of Family Growth: C",
+   "to": "Key Statistics from the National Survey of Family Growth: C (Childlessness)",
+   "why": "Gives the NSFG source the same title it has on the How many line.",
+   "check": "The from text matches. The research already gives this same URL the title 'Key Statistics from the National Survey of Family Growth: C (Childlessness)' in size_evidence and needs[0].evidence[1]. This makes the titles consistent."
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[11].evidence[2].source_title",
+   "action": "reword",
+   "from": "Key Statistics from the National Survey of Family Growth: C",
+   "to": "Key Statistics from the National Survey of Family Growth: C (Childlessness)",
+   "why": "The same NSFG source under the same title everywhere.",
+   "check": "The from text matches (same source, same URL). It is one of the three short titles in the file, and edits 20 to 22 cover all three."
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[0].against[2].source_title",
+   "action": "reword",
+   "from": "Key Statistics from the National Survey of Family Growth: C",
+   "to": "Key Statistics from the National Survey of Family Growth: C (Childlessness)",
+   "why": "The same NSFG source under the same title everywhere.",
+   "check": "The from text matches. Same source and URL, given the title the research uses elsewhere."
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.needs[0].tie_claim",
+   "action": "reword",
+   "from": "A larger share of women under 50 who say they are unlikely to have children than of men under 50 who say the same name not wanting children as a major reason.",
+   "to": "A larger share of women under 50 who say they are unlikely to have children than of men under 50 who say they are unlikely to have children name not wanting children as a major reason.",
+   "why": "'Who say the same name' ran two clauses together. The comparison group is now spelled out so the sentence parses. 'In the same position' was not used because the filer matches the tie's comparison words to pick the Measured figure, and that wording would have picked the NSFG trend row instead.",
+   "check": "The from text matches. The new tie parses. It means the same thing, because the comparison group is spelled out exactly as the finding gives it. Running the filer's THAN regex confirms the Measured line still comes from the Pew row (men 18 to 49) and not the NSFG trend row."
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.needs[10].tie_claim",
+   "action": "reword",
+   "from": "A larger share of adults 18 to 39 who say they are unlikely to have children than of adults in their 40s who say the same name being unable to afford a child as a major reason.",
+   "to": "A larger share of adults 18 to 39 who say they are unlikely to have children than of adults in their 40s who say they are unlikely to have children name being unable to afford a child as a major reason.",
+   "why": "The same run-together 'who say the same name' pattern, spelled out so the sentence parses.",
+   "check": "The from text matches. The new tie parses and keeps its meaning and comparison. The filer still picks the Pew row ('adults 40 to 49 unlikely to have children') for the Measured line."
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.needs[1].evidence[1].year",
+   "action": "reword",
+   "from": "2021-2022",
+   "to": "2024",
+   "why": "The bracket after the title now gives the report's publication year, 2024, as on every other row from the same Pew report. The finding already says the data are from the 2021 and 2022 SIPP.",
+   "check": "The from text matches. Every other row from this Pew report (same URL, released July 2024 per the second reader) shows 2024, so the report no longer appears under two dates. The finding keeps 'the Census Bureau's 2021 and 2022 SIPP'. The year field only feeds the source bracket."
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.needs[5].evidence[0].year",
+   "action": "reword",
+   "from": "2021-2022",
+   "to": "2024",
+   "why": "Same Pew report, same publication year. The finding keeps the 2021 and 2022 SIPP.",
+   "check": "The from text matches. This row's bracket is the instance the fault quotes (need 5's Measured line). The publication year 2024 is supported, and the finding keeps the 2021 and 2022 SIPP."
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.record[3].evidence.year",
+   "action": "reword",
+   "from": "2021-2022",
+   "to": "2024",
+   "why": "Same Pew report, same publication year. The finding keeps the 2021 and 2022 SIPP.",
+   "check": "The from text matches. Same Pew report, and the record's finding shown on the page keeps '2021 and 2022 SIPP'."
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.record[4].evidence.year",
+   "action": "reword",
+   "from": "2021-2022",
+   "to": "2024",
+   "why": "Same Pew report, same publication year. The finding keeps the 2021 and 2022 SIPP.",
+   "check": "The from text matches. Same Pew report, and the finding shown keeps '2021 and 2022 SIPP'."
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.needs[0].evidence[2].year",
+   "action": "reword",
+   "from": "2022-2023",
+   "to": "2025",
+   "why": "Replaces the years of data with the Health Affairs study's publication year, which its finding states ('A 2025 Health Affairs study').",
+   "check": "The from text matches. The finding says 'A 2025 Health Affairs study', and the second reader dates it to Health Affairs 44(1), January 2025. The bracket no longer contradicts the finding, and 'after May 2022' stays in the finding."
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.record[2].evidence.year",
+   "action": "reword",
+   "from": "2022-2023",
+   "to": "2025",
+   "why": "Replaces the years of data with the Health Affairs study's publication year, which its finding states.",
+   "check": "The from text matches. Same study, and its finding on the page reads 'A 2025 Health Affairs study'. The second reader confirms 2025 publication."
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[7].evidence[1].comparison_group",
+   "action": "reword",
+   "from": "parents",
+   "to": "parents (registered voters)",
+   "why": "The families-and-children finding comes from the same poll of registered voters. With its comparison group named that way, the filer no longer picks the 51%/49% families figure for the Measured line, so the line shows the child care figure (53% against 52%) that the tie states.",
+   "check": "The from text matches. The NWLC poll's families question (e1) comes from the same poll of registered voters, so the new comparison group is accurate. With both comparison groups the same, measured_by_tie keeps the first candidate. A simulation confirms the Measured line becomes 53% against 52% (parents, registered voters), on the child care question the tie states, which fixes fault 0. The story's 51%/49% is untouched.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    0,
+    2
+   ],
+   "path": "research.needs[7].evidence[0].group_reading",
+   "action": "reword",
+   "from": "53%",
+   "to": "53% of women without children answering very important",
+   "why": "The Measured line now comes from the child care question the tie states, and its first figure names who it counts and which answer.",
+   "check": "The from text matches. The quote says 53% of women without kids said guaranteeing access to child care 'should be a very important government priority', so 'answering very important' is supported. The line renders as '53% of women without children answering very important against 52% (parents, registered voters), on \"How important a priority...\"', which names the population and the answer.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    2,
+    16
+   ],
+   "path": "research.needs[2].evidence[0].group_reading",
+   "action": "reword",
+   "from": "38%",
+   "to": "38% of employed women 50 and older without children say they were given less flexibility at work than people who have children",
+   "why": "The figure names its population (employed women 50 and older without children) and what they reported, so the Measured line no longer needs the question that pointed at an unnamed 'this'.",
+   "check": "The from text matches. The quote ('Been given less flexibility at work than people who have children (38% vs. 26%)') and the n2.e0 note support the reading for employed women 50 and older without children. Together with the dropped question (edit 3), the line names its population and what they reported, which fixes faults 2 and 16.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[2].evidence[0].question",
+   "action": "drop",
+   "from": "Has this happened to you at work because you don't have children?",
+   "to": "",
+   "why": "The question points at a 'this' it never names and is shown in quotation marks as if it were the survey's wording. What was asked now stands in the figure itself.",
+   "check": "The from text matches, and a string drop empties the field. The question's unnamed 'this' would otherwise appear in quotation marks as if it were survey wording. What was asked now sits in the reading (edit 2), and no unquoted rewording of the question could keep it without inventing survey words.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[6].evidence[0].group_reading",
+   "action": "reword",
+   "from": "42%",
+   "to": "42% of women 50 and older without children answering at least sometimes",
+   "why": "The figure names its population and the answer it counts.",
+   "check": "The from text matches. The quote says 42% 'felt this pressure at least sometimes', and the question shown after the figure names what the answer is about. The figure now names its population and the answer it counts.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    2,
+    16
+   ],
+   "path": "research.needs[0].evidence[0].group_reading",
+   "action": "reword",
+   "from": "64%",
+   "to": "64% of women 18 to 49 without children who say they are unlikely to have them name not wanting children as a major reason",
+   "why": "The figure names its population and what it counts, without the question that mixed 'they' and 'you'.",
+   "check": "Right in aim, but the new wording drops 'without children' from Pew's population, which is adults 18 to 49 without children who say they are unlikely to have them (finding and n0.e0 note). That is broader than the evidence and unlike the comparison group shown beside it. The corrected words keep the population exact.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[0].evidence[0].question",
+   "action": "drop",
+   "from": "Is 'they just don't want to' a major reason you are unlikely to have children?",
+   "to": "",
+   "why": "The question mixed 'they' and 'you' and was shown as if it were the survey's wording. What was asked now stands in the figure itself.",
+   "check": "The from text matches. The question mixed 'they' and 'you' and appeared in quotation marks as if it were survey wording. What was asked now sits in the reading (edit 5), which fixes fault 16.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[1].evidence[0].group_reading",
+   "action": "reword",
+   "from": "50%",
+   "to": "50% of women 50 and older without children answering easier",
+   "why": "The figure names its population and the answer it counts.",
+   "check": "The from text matches. The quote ('Half of women ages 50 and older who don't have children say this has made it easier') and the confirmed finding support it. The question after the figure names what 'easier' refers to.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[11].evidence[0].group_reading",
+   "action": "reword",
+   "from": "18%",
+   "to": "18% of women 50 and older without children name infertility as a major reason they did not have children",
+   "why": "The figure names its population and the question it answers.",
+   "check": "The from text matches. The quote says 18% of women say infertility is a major reason they didn't have children, and the finding names women 50 and older without children. The item has no question, so the reading now carries what it counts.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[4].evidence[0].group_reading",
+   "action": "reword",
+   "from": "12.2%",
+   "to": "12.2% of childless women 55 and older",
+   "why": "The figure names its population: childless women 55 and older, not women without children of every age.",
+   "check": "The from text matches. The finding and the n4.e0 note give 12.2% for childless women 55 and older, and the question 'Family income below poverty' still names the answer.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    3,
+    2
+   ],
+   "path": "research.needs[10].evidence[0].group_reading",
+   "action": "reword",
+   "from": "41% of adults 18 to 39 who say they are unlikely to have children",
+   "to": "41% of adults 18 to 39 who say they are unlikely to have children name not being able to afford to raise a child as a major reason",
+   "why": "The Measured line now says what the 41% counts: naming being unable to afford to raise a child as a major reason.",
+   "check": "The from text matches. The quote 'They can't afford to raise a child (41% vs. 22%)' and the n10.e0 note support the wording, and the Measured line now says what the 41% counts. The typed reason on that row comes from the audit, not the research, so this edit cannot reach it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[9].tie_claim",
+   "action": "reword",
+   "from": "A larger share of adults under 50 who say they are unlikely to have children than of adults 50 and older without children name concerns about the environment as a major reason.",
+   "to": "A larger share of adults under 50 who say they are unlikely to have children than of adults 50 and older without children name concerns about the environment, including climate change, as a major reason they are unlikely to have, or did not have, children.",
+   "why": "The tie now says what the environmental concerns are a major reason for.",
+   "check": "The from text matches. The n9.e0 note and quote say the figures are for concerns about the environment, including climate change, as a major reason. The under-50 group is asked why they are unlikely to have children and the 50-and-older group why they did not, so 'they are unlikely to have, or did not have, children' is exact. The comparison is kept and the sentence stands on its own.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[9].evidence[0].group_reading",
+   "action": "reword",
+   "from": "26% of adults under 50 who say they are unlikely to have children",
+   "to": "26% of adults under 50 who say they are unlikely to have children name concerns about the environment, including climate change, as a major reason for not having children",
+   "why": "The Measured line now names the question the 26% answers.",
+   "check": "The from text matches, and the quote supports 'including climate change'. For adults who say they are unlikely to have children, 'a major reason for not having children' fairly states the question the 26% answers, so the Measured line now says what it counts.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.record[0].evidence.finding",
+   "action": "reword",
+   "from": "In NBC News's 2024 exit poll, women without children made up 38% of voters and split 55% Harris to 44% Trump; women with children (14% of voters) split 51% to 47%.",
+   "to": "In NBC News's 2024 exit poll, women with no child under 18 at home, a group that includes mothers of grown children, made up 38% of voters and split 55% Harris to 44% Trump; women with a child under 18 at home (14% of voters) split 51% to 47%.",
+   "why": "The exit poll counts children under 18 living in the home, so the line says so and notes that the group includes mothers of grown children.",
+   "check": "The from text matches. The r0 note says the exit poll question is about children under 18 living in the home, so a group of women with no child under 18 at home necessarily includes mothers of grown children. Every number (38%, 55/44, 14%, 51/47) is kept. This fixes fault 4.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.stories[4].evidence.finding",
+   "action": "reword",
+   "from": "Pew found about a third of employed adults without children in each age group say they were expected to take on extra work because they have no children, and 38% of employed women 50 and older say they were given less flexibility than parents.",
+   "to": "Pew found about a third of employed adults without children in each age group say they were expected to take on extra work because they have no children, and 38% of employed women 50 and older without children say they were given less flexibility than parents.",
+   "why": "The 38% is a share of employed women 50 and older without children, not of all employed women that age.",
+   "check": "The from text matches. The s4 note says the 38% is of employed women 50+ without children. The only change is adding 'without children', which fixes fault 5.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "research.stories[1].story",
+   "action": "reword",
+   "from": "Many women under 50 who expect no children say the main reason is simply that they do not want children, not that something stopped them.",
+   "to": "Many women under 50 who expect no children say a major reason is simply that they do not want children.",
+   "why": "The evidence shows 64% calling not wanting children a major reason, not the main one, and says nothing about whether something stopped them.",
+   "check": "The from text matches. The evidence (64% call not wanting children 'a major reason') supports 'a major reason', not 'the main reason', and nothing supports 'not that something stopped them'. The new wording is narrower and stands on its own, which fixes fault 6.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.needs[2].need",
+   "action": "reword",
+   "from": "Women without children need the same flexibility and a fair share of the workload that employers give to workers who are parents.",
+   "to": "Women without children need the same flexibility at work that employers give parents, and no more than a fair share of the workload.",
+   "why": "The old wording could be read as wanting part of the workload employers give parents.",
+   "check": "The from text matches. The new wording removes the reading in which they want part of parents' workload, keeps the same two elements (equal flexibility, a fair share of work) and states no new fact. It uses the fix the second reader endorsed for fault 17.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[4].reasoning",
+   "action": "reword",
+   "from": "Census found 12.2% of childless women 55 and older below the poverty line, against 10.5% of mothers, and Pew found adults 50 and older without children nearly twice as likely as parents to live alone. A benefit cut would land on one income with no child's household to share costs.",
+   "to": "Pew found adults 50 and older without children nearly twice as likely as parents to live alone, so a benefit cut would land on one income with no child's household to share costs.",
+   "why": "The poverty figure is already the Measured line and the tie, so the reasoning keeps only what it adds.",
+   "check": "The from text matches. It drops only the poverty figure, which the Measured line and the tie already give. The living-alone point ('nearly twice as likely', 37% vs 20% in Pew's SIPP analysis) and the reasoning are kept, so the repetition named in fault 20 is gone.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[12].reasoning",
+   "action": "reword",
+   "from": "The IRS sets the 2025 maximum Earned Income Tax Credit at $649 for a worker with no qualifying children, against $4,328 with one child. Census found childless older adults more likely than parents to be in poverty.",
+   "to": "Census found childless adults 55 and older more likely than parents that age to be in poverty, so a credit that stays small for workers without qualifying children leaves childless workers with less help.",
+   "why": "The $649 and $4,328 are already the Measured line, so the reasoning keeps only what it adds.",
+   "check": "The from text matches. It drops the $649/$4,328 that the Measured line already gives. The n12.e1 finding ('childless adults 55 and older more likely than parents that age to be in poverty') supports the narrowing to 55 and older. The conclusion follows from the credit sizes on the row.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.organised",
+   "action": "reword",
+   "from": "Women without children are not organized as one group, and no membership organization for them turned up in the sources opened. Research reaches them in three ways: surveys of adults without children (Pew Research Center), government data on fertility and aging (Census Bureau, National Center for Health Statistics), and exit polls of voters. In 2024 the National Women's Law Center Action Fund, a women's rights advocacy group, paid for a poll of them to answer JD Vance's 'childless cat ladies' remark. It speaks about them; it does not speak for them as members.",
+   "to": "Women without children are not organized as one group. Research reaches them in three ways: surveys of adults without children (Pew Research Center), government data on fertility and aging (Census Bureau, National Center for Health Statistics), and exit polls of voters.",
+   "why": "How they are organised now says only that the group is not organized and how research reaches it. The point that no organization speaks for them, and the poll, are left to Who speaks for them.",
+   "check": "The from text matches. As fault 21's fix asks, it keeps that the group is not organized and how research reaches it. It moves the NWLC poll to Who speaks for them (edit 20) and drops the repeated no-organization point, which Who speaks for them states once. Nothing new is claimed.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.speaks_for",
+   "action": "reword",
+   "from": "No organization speaks for women without children on the record in any source I opened. Their own views come from surveys. The most detailed is Pew Research Center's April-May 2024 survey of 2,542 adults 50 and older without children and 770 adults ages 18 to 49 without children who say they are unlikely to have them. In the 2024 dispute, the National Women's Law Center Action Fund and Morning Consult polled women without children (Aug. 1-2, 2024), and Ipsos looked at women without children who own cats.",
+   "to": "No organization speaks for women without children on the record in any source consulted. The most detailed survey of their views is Pew Research Center's April-May 2024 survey of 2,542 adults 50 and older without children and 770 adults ages 18 to 49 without children who say they are unlikely to have them. In 2024 the National Women's Law Center Action Fund, a women's rights advocacy group, paid for a Morning Consult poll of registered voters (Aug. 1-2, 2024) that counted women without children separately, to answer JD Vance's 'childless cat ladies' remark; Ipsos looked at women without children who own cats.",
+   "why": "The poll is described once, here, with who paid for it, Morning Consult and its dates. The repeated point that their views come from surveys is gone.",
+   "check": "The from text matches. It states once that no organization speaks for them, keeps Pew's sample sizes and dates, and describes the poll once: the advocacy group (wording from the research), Morning Consult, and Aug. 1-2, 2024. n7.e0 confirms 'registered voters'. It has no first person and drops the repeated point that their views come from surveys.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21,
+    22,
+    23
+   ],
+   "path": "research.record_note",
+   "action": "reword",
+   "from": "The record is thin where it matters most. Pew's 2024 survey breaks out women on only some questions, and it compares them mostly with men without children, not with mothers. Its figures for parents come from a separate May 2024 survey of both sexes. Government data comparing women without children with mothers are older: Census SIPP 2018 for adults 55 and older, NSFG 2017-2019 for women 15 to 49, and Pew's analysis of SIPP 2021-2022 for adults 50 and older. Exit polls count women with no child under 18, which includes mothers of grown children. I read the NWLC Action Fund poll only through a Mother Jones report, and an advocacy group paid for it. No source I opened splits views on abortion or contraception between women without children and mothers.",
+   "to": "The record is thin where it matters most. Pew's 2024 survey breaks out women on only some questions. Government data comparing women without children with mothers are older: the Census Bureau's Survey of Income and Program Participation (SIPP) for 2018, on adults 55 and older; the National Survey of Family Growth (NSFG) for 2017-2019, on women 15 to 49; and Pew's analysis of the SIPP for 2021-2022, on adults 50 and older. Exit polls count women with no child under 18, which includes mothers of grown children. The NWLC Action Fund poll was read only through a Mother Jones report. No source consulted splits views on abortion or contraception between women without children and mothers.",
+   "why": "SIPP and NSFG are spelled out at first use. Who paid for the poll is said once, under Who speaks for them. What Pew compares with is left to the comparison sentences that follow, so the paragraph no longer says it twice.",
+   "check": "The from text matches. It spells out SIPP and NSFG at first use with the same years and ages, and makes the first-person 'I read' impersonal. It drops 'an advocacy group paid for it' (kept under Who speaks for them) and the Pew comparison points, which edit 22 carries, so nothing is lost.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.comparison",
+   "action": "reword",
+   "from": "mothers where a source allows it (Census SIPP 2018, Pew's analysis of SIPP 2021-2022, the NBC 2024 exit poll). Where Pew's 2024 survey of adults without children splits only by sex, the comparison is men without children. Where Pew asked parents in a separate survey, it is parents 50 and older. The NWLC Action Fund and Morning Consult poll and Pew's figure on living alone compare with parents of both sexes, and the IRS credit tables with workers who have a qualifying child. Each finding names its comparison group.",
+   "to": "The comparison group is mothers where a source allows it, as in the 2018 SIPP and Pew's analysis of the 2021-2022 SIPP. Pew's 2024 survey compares mostly with men without children, and with parents 50 and older from a separate May 2024 survey of both sexes. The NBC 2024 exit poll compares women with no child under 18 at home with women who have one. The NWLC Action Fund and Morning Consult poll and Pew's figure on living alone compare with parents of both sexes, and the IRS credit tables with workers who have a qualifying child. Each finding names its comparison group.",
+   "why": "The fragment becomes a full sentence. The NBC exit poll is no longer listed as comparing with mothers. Points the paragraph already made are said once. The text opens with 'The comparison', so the filer adds no 'Compared with' in front of it.",
+   "check": "The from text matches. apply.py adds 'Compared with' only when the text does not start with 'the comparison', so the editor's note is correct and the fragment becomes full sentences. The NBC exit poll is now described as comparing with women who have a child under 18 at home, which the r0 note supports. The Pew points (men without children, and parents 50+ from a separate May 2024 survey of both sexes) come from the old record note and comparison text. This fixes fault 22.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.splits[1].evidence.finding",
+   "action": "reword",
+   "from": "In 2017-2019, 31.8% of women 15 to 49 were temporarily childless (expecting children), 9.8% voluntarily childless, and 3.2% nonvoluntarily childless.",
+   "to": "In 2017-2019, 31.8% of women 15 to 49 were temporarily childless (expecting children), 9.8% voluntarily childless, and 3.2% childless and physically unable to have children.",
+   "why": "'Nonvoluntarily childless' is survey jargon. The source's own definition says physically unable to have children.",
+   "check": "Right in aim, since 'nonvoluntarily childless' is jargon. But a bare '3.2% physically unable to have children' could be read as 3.2% of all women 15 to 49 being infertile. The NSFG category counts only childless women who expect none because they are physically unable (sp1/size notes). The corrected words keep that narrower meaning in plain words.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[2]",
+   "action": "reword",
+   "from": "Pew's 2021 report on adults unlikely to have children and its 2024 short read on young adults wanting children (pewresearch.org pages refused the request); the 2023 trend (37% in 2018 to 47% in 2023 of adults under 50 without children unlikely to have them) comes from the 2024 report PDF.",
+   "to": "Pew's 2021 report on adults unlikely to have children and its 2024 short read on young adults who want children could not be opened.",
+   "why": "The entry now says only what is missing. The note about the researcher's downloads is gone, and so is the trend figure, which was found and does not belong under Not Found.",
+   "check": "The from text matches. It states only what is missing and drops the researcher's download note and the found trend figure. That figure is not a gap, a reword cannot move it to another section, and fault 24 allows dropping it. The pages were refused, so the rule's phrase 'could not be opened' is more accurate than 'could not be read'.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[1]",
+   "action": "reword",
+   "from": "AP VoteCast 2024 by parental status (apnews.com could not be fetched) and CNN exit polls (not opened); the vote figures come from NBC's exit poll, which counts women with no child under 18.",
+   "to": "AP VoteCast 2024 results by parental status could not be opened; the vote figures come from NBC News's exit poll, which counts women with no child under 18.",
+   "why": "Plain words for the missing source. CNN, which was not looked at, is dropped.",
+   "check": "The from text matches. CNN was not looked at, so it is not a gap and dropping it follows the fault. The AP source could not be fetched, so the rule's 'could not be opened' fits better than 'could not be read'. The NBC note is kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[3]",
+   "action": "reword",
+   "from": "Census CPS June 2024 fertility tables with counts and percent childless (the spreadsheets could not be read); a count of all U.S. women without children is not given, only shares and the 2018 count of 7.4 million women 55 and older.",
+   "to": "The Census Bureau's Current Population Survey fertility tables for June 2024, with counts and percent childless, could not be read; a count of all U.S. women without children is not given, only shares and the 2018 count of 7.4 million women 55 and older.",
+   "why": "Plain words in place of a note about spreadsheets.",
+   "check": "The from text matches. It spells out CPS as the Census Bureau's Current Population Survey, keeps June 2024, the 7.4 million figure and 2018, and replaces the spreadsheet note with plain words that match what the original reported (the tables could not be read).",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[10]",
+   "action": "reword",
+   "from": "The Social Security Trustees' projected trust fund depletion date (ssa.gov refused the request).",
+   "to": "The Social Security Trustees' projected trust fund depletion date: the Trustees' summary could not be opened.",
+   "why": "Plain words in place of a note about a refused request.",
+   "check": "The from text matches. n4.a2 confirms the Trustees' summary could not be opened (ssa.gov refused the request). The new wording uses the rule's plain phrase and keeps what is missing.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[2].against[0].point",
+   "action": "reword",
+   "from": "Most employed adults 50 and older without children say these things have not happened to them because they have no children.",
+   "to": "Most employed adults 50 and older without children say they have not been given less flexibility at work than parents because they have no children, and most say they have not been expected to take on extra work for that reason.",
+   "why": "\"these things\" named nothing. The sentence now names the two workplace experiences the need is about. Each is a minority answer in Pew's survey (30% less flexibility and 33% extra work among employed adults 50 and older, per the confirmed notes on n2.e0 and s4), so it says \"most\" for each one separately. That matches Pew's \"Majorities say they haven't had these experiences\" and does not claim most people had neither.",
+   "check": "The 'from' text matches needs[2].against[0].point exactly. The new sentence names the two workplace experiences, so 'these things' no longer points at nothing. It is supported by the confirmed n2.a0 (Pew p.21, 'Majorities say they haven't had these experiences', about employed adults 50 and older). The confirmed notes give 30% for less flexibility (n2.e0) and 33% for extra work (s4), so a majority answered no to each one. Stating the two separately avoids claiming that most had neither. No number, name or source changes, and the claim is not broader.",
+   "round": 3
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.stories[4].rejected_by",
+   "action": "reword",
+   "from": "Majorities of employed adults without children, who say these things have not happened to them because they have no children.",
+   "to": "Majorities of employed adults without children, who say they have not been given less flexibility at work than parents because they have no children, and majorities who say they have not been expected to take on extra work for that reason.",
+   "why": "The same \"these things\" wording, in the story's Mostly rejected by line. It now names the two experiences, item by item. The confirmed figures (39% and 35% under 50, 30% and 33% at 50 and older) leave a majority saying no to each one in both age groups.",
+   "check": "The 'from' text matches stories[4].rejected_by exactly. The new line names both experiences, one at a time. The confirmed figures leave a majority saying no to each in both age groups: 39% and 35% under 50 (n2.e1), 30% and 33% at 50 and older (n2.e0 note, s4 note). The population stays as the original gave it. The second 'majorities who say' is a little awkward but reads clearly within the sentence. 'For that reason' points back to 'because they have no children' in the same sentence.",
+   "round": 3
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[2].against[1].point",
+   "action": "reword",
+   "from": "Some report advantages at work: 35% of employed adults 50 and older without children and 45% of the younger group say they had more chances to network outside work hours. Pew does not compare these women with mothers.",
+   "to": "Some employed adults without children report an advantage at work: 35% of employed adults 50 and older without children and 45% of employed adults under 50 who say they are unlikely to have children say they had more chances to network outside work hours because they have no children. Pew does not compare women without children with mothers on networking.",
+   "why": "\"these women\" and \"the younger group\" pointed outside the sentence. The rewrite names the younger group as the confirmed note (n2.a1, Pew p.25) and the need's second finding describe it. It names who the opening \"Some\" refers to and says what Pew does not compare. It keeps 35% and 45%, and it adds \"because they have no children\" from Pew's question for these workplace items.",
+   "check": "The 'from' text matches needs[2].against[1].point exactly. 'The younger group' becomes 'employed adults under 50 who say they are unlikely to have children', the population of Pew p.25 (n2.a1 and n2.e1 notes). 'These women' becomes 'women without children'. The 35% and 45% figures are kept. 'Because they have no children' comes from the question in n2.e1. 'Pew does not compare women without children with mothers on networking' is narrower than the n2.a1 note (Pew asked parents none of the workplace questions), so it is true. The sentence stands on its own.",
+   "round": 3
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "verdicts.ties[9].objection",
+   "action": "reword",
+   "from": "Women without children are not separated out in the Pew figures, which compare adults under 50 who are unlikely to have children with adults 50 and older without children and find women and men under 50 citing these reasons at similar rates, so the 26% against 6% gap reflects age, not anything particular to women without children.",
+   "to": "Women without children are not separated out in Pew's figures comparing adults under 50 who are unlikely to have children with adults 50 and older without children on concerns about the environment, including climate change, as a major reason for not having children, and Pew finds women and men under 50 citing those concerns at similar rates, so the 26% against 6% gap reflects age, not anything particular to women without children.",
+   "why": "\"these reasons\" named nothing. The objection now says which figures it means. The corrected item n9.a0 confirms that women and men 18 to 49 cite environmental concerns at similar rates, and the 26% against 6% is kept. Note: the current filer (apply.py apply_edits) accepts an edit under verdicts only on a corrected item in verdicts.items, so it will refuse this edit until it accepts a tie objection.",
+   "check": "The 'from' text matches verdicts.ties[9].objection exactly, and the edit is right to name the environment, which n9.a0's corrected finding supports ('women and men 18 to 49 ... cite concerns about the environment ... at similar rates'). But the wording broadens the first clause. 'Pew's figures on concerns about the environment, including climate change', followed by a non-restrictive 'which', now covers all of Pew's figures on that reason, including the chart by sex for adults 18 to 49 (n9.a0 note, chart p.11). That chart does separate women, and the same sentence goes on to say Pew compares women and men on these concerns. The original meant only the age comparison behind 26% against 6%. The corrected words below limit the clause to that comparison and keep 26% against 6%, the populations and the finding. Separately, apply.py's apply_edits refuses every edit under verdicts except a reword of a corrected item in verdicts.items, so this path (verdicts.ties[9].objection) will be refused as 'no such place'-style until the filer accepts tie objections.",
+   "round": 3
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.conclusions[4]",
+   "action": "drop",
+   "from": "The Democratic Party better fits my politics than the Republican Party does.",
+   "to": "",
+   "why": "Besides speaking in the first person, the row does not belong under Conclusions Others Do Not Share. Its finding measures single women, a look-alike group, against married women, not women without children against mothers, so nothing supports a third-person wording about women without children. On the closest measures of the group, only 40% of cat-owning women with no children at home identify as Democrats (Ipsos), which is not most. And mothers with children under 18 voted 51% Harris to 47% Trump in NBC News's 2024 exit poll, the same way women without children under 18 voted. The section's test fails on both counts.",
+   "check": "The 'from' text matches conclusions[4].conclusion, and the drop marks the entry without removing it. Besides speaking in the first person, the row does not fit Conclusions Others Do Not Share. Its confirmed evidence (c4) measures single women, a stand-in group, against married women. Where the page can compare with mothers it shows the view shared: NBC 2024 exit poll, mothers 51% Harris to 47% Trump (r0 confirmed), the same reasoning that dropped conclusions[2]. The closest direct measure, Ipsos (sp3 corrected), puts Democratic identification at 40%. A third-person rewording would be a claim about single women, not a conclusion of this group that others reject. The party divide already appears under Divisions Inside the Group. The facts in the editor's reason match the confirmed items.",
+   "round": 3
+  }
+ ],
+ "turned_down": [],
+ "unfixed": [
+  {
+   "fault_id": 2,
+   "reason": "The header line 'Compared with mothers, or U.S. adults where a source does not split them' comes from the 'compare' field of this group's entry in the wave list (tools/static-site/groups/wave_a.json), not from the group's research file, so no edit to this file can change it. The wave list's entry needs rewording, for example to 'mothers where a source allows; otherwise men without children or parents, as each figure says'. The fuller account under Who They Are (research.comparison) is reworded above."
+  },
+  {
+   "fault_id": 18,
+   "reason": "Layout only. The stray period before the semicolon ('IVF.;') comes from how the site joins needs in the table. The need's own sentence ends correctly, so the fix belongs in the site's code."
+  },
+  {
+   "fault_id": 1,
+   "reason": "Partly fixed. The edits above type the stand-in population on each Measured figure (37%, 26%, 41%, 19%). Conclusions printing 'Measured:' where the needs sections print 'Measured (typed):' is a label in the site's code. All four Conclusions rows that carried it are dropped above in any case."
+  },
+  {
+   "fault_id": 22,
+   "reason": "Partly fixed. Both ties are reworded above. The ungrammatical reason line under the first tie ('The tie is about why childless women give for not having children') is stored in the tie audit record (tools/static-site/groups/audit.json), not in the research file, so an edit here cannot reach it. It should read 'The tie is about the reasons childless women give for not having children, compared with childless men, ...'."
+  },
+  {
+   "fault_id": 1,
+   "reason": "The line under the heading ('Compared with mothers, or U.S. adults where a source does not split them.') is the 'compare' field of the group's wave entry (groups/wave_a.json), which the filer prefers over the research's comparison. No path in the research or verdicts reaches it. The research's own comparison text, shown in the record paragraph, is corrected by the edit to research.comparison.",
+   "round": 2
+  },
+  {
+   "fault_id": 3,
+   "reason": "Partly fixed: the Measured line now names what the 41% counts. The 'Why it does not show this need' reason ('a split inside the group') is the tie audit's reason (groups/audit.json, need 10), not research wording, so no edit to this file can rewrite it.",
+   "round": 2
+  },
+  {
+   "fault_id": 15,
+   "reason": "Partly fixed: the tie and the Measured line now say what the environmental concerns are a major reason for. The reason that calls the two populations 'two parts of the group itself' is the tie audit's reason (groups/audit.json, need 9), not research wording, so no edit to this file can rewrite it.",
+   "round": 2
+  },
+  {
+   "fault_id": 19,
+   "reason": "The ungrammatical sentence ('The tie is about why childless women give for not having children') is the tie audit's reason for need 0 (groups/audit.json), not research wording, so no edit to this file can reach it.",
+   "round": 2
+  },
+  {
+   "fault_id": 12,
+   "reason": "The Common Ground caption ('Needs this group holds at about the rate most people do') is fixed page text written by the site's code, not research wording.",
+   "round": 2
+  },
+  {
+   "fault_id": 2,
+   "reason": "The held objection is the second reader's tie objection, stored at verdicts.ties[9].objection, not in the research. A reworded version is given as an edit at that path. But the filer's apply_edits refuses every edit under verdicts except a reword of a corrected item in verdicts.items: a dry run returned \"a confirmed item shows the researcher's words, and a verdict is never dropped: edit the research\". The objection stays held until the filer accepts an edit to a tie objection.",
+   "round": 3
+  }
+ ]
+}

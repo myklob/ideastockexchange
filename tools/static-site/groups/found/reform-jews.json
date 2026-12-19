@@ -1,0 +1,2154 @@
+{
+ "key": "reform-jews",
+ "research": {
+  "name": "Reform Jews",
+  "aka": [
+   "members of Reform Judaism",
+   "Reform Jewish Americans",
+   "the Reform Movement",
+   "Reform Jewish community"
+  ],
+  "definition": "Reform Jews are U.S. adults who identify with the Reform movement, the largest branch of American Judaism (37% of Jewish adults in Pew's 2019-20 survey); their congregations affiliate with the Union for Reform Judaism. Unlike Orthodox Jews, very few Reform Jews say observing Jewish law is essential to being Jewish (5% against 83%), and they are less attached to Israel (58% against 78%) and less religious (14% say religion is very important, against 33%) than Conservative Jews. Identifying as Reform does not require synagogue membership: 36% of Jews who belong to no synagogue still call themselves Reform, and 12% of Reform Jews describe their religion as none.",
+  "size": "About 2.1 million U.S. adults in 2019-20 (Pew found 37% of an estimated 5.8 million Jewish adults identify as Reform; the 2.1 million is computed from those two figures). The movement's own count is about 2 million Reform Jews in 825 congregations across North America.",
+  "size_evidence": {
+   "kind": "survey",
+   "finding": "In Pew's 2019-20 survey of 4,718 U.S. Jews, 37% of U.S. Jewish adults identified as Reform, out of an estimated 5.8 million Jewish adults.",
+   "source_title": "Jewish Americans in 2020",
+   "publisher": "Pew Research Center",
+   "year": "2019-2020",
+   "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf",
+   "quote": "More than half of U.S. Jews identify with the Reform (37%) or Conservative (17%) movements, while about one-in-ten (9%) identify with Orthodox Judaism.",
+   "group_reading": "37% of U.S. Jewish adults identify as Reform",
+   "comparison_reading": "17% Conservative, 9% Orthodox",
+   "comparison_group": "Conservative and Orthodox Jews",
+   "question": "Branch of Judaism respondents identify with"
+  },
+  "organised": "Congregations join the Union for Reform Judaism (URJ), which by its Religious Action Center's count has 825 congregations across North America with about 2 million Reform Jews. Reform rabbis belong to the Central Conference of American Rabbis (CCAR). The Religious Action Center of Reform Judaism (RAC) runs the movement's advocacy in Washington and through state chapters. Women of Reform Judaism is an affiliate. Many people who call themselves Reform belong to no synagogue, so the organisations reach only part of the group.",
+  "speaks_for": "On the record the URJ, the CCAR and the RAC speak for the movement through resolutions, statements and litigation; Rabbi Rick Jacobs spoke for the URJ and Rabbi Hara Person for the CCAR in the February 2025 lawsuit over immigration enforcement at houses of worship. No Reform body publishes polls of its members; survey evidence comes from Pew Research Center and the Jewish Electorate Institute.",
+  "record_note": "Reform-specific figures come mainly from two sources: Pew's 2019-20 survey of 4,718 U.S. Jews, now six to seven years old and gathered before the October 2023 attack and the Gaza war, and two 2026 Jewish Electorate Institute online polls of 800 Jewish adults or voters (Reform about 38% of the sample, so roughly 300 Reform respondents with larger margins of error). Positions on church-state separation, abortion, immigration, racial justice, LGBTQ rights and elections come from the URJ, RAC and CCAR, which speak for congregations and rabbis, not from polls of Reform laypeople. The abortion and church-state survey figures (PRRI) cover all Jewish Americans, not Reform Jews alone. Some Pew comparisons with U.S. adults use slightly different answer options, as Pew notes.",
+  "comparison": "U.S. adults where the same question was asked of them (Pew's 2019-20 general-public items, PRRI 2023 and 2024); otherwise Orthodox and Conservative Jews (Pew 2019-20, Jewish Electorate Institute 2026). Where no source covers Reform Jews, the look-alike population is named (all Jewish Americans, or Jewish Democratic voters).",
+  "needs": [
+   {
+    "need": "Reform Jews need government to stay neutral among religions so that members of a religious minority are not governed by a majority's faith.",
+    "rung": "safety",
+    "value": "religious liberty",
+    "measured_by": "Share opposing government endorsement of one religion; outcomes of church-state legislation and court cases",
+    "conflict": "religion in public life and religious liberty",
+    "status": "current",
+    "tie_claim": "A smaller share of Jewish Americans than of U.S. adults qualify as Christian nationalism adherents or sympathizers on PRRI's scale.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2023 American Values Atlas, 8% of Jewish Americans qualified as Christian nationalism adherents or sympathizers, against 30% of U.S. adults.",
+      "source_title": "Support for Christian Nationalism in All 50 States",
+      "publisher": "PRRI",
+      "year": "2023",
+      "url": "https://prri.org/research/support-for-christian-nationalism-in-all-50-states/",
+      "quote": "Three in ten Americans qualify as Christian nationalism Adherents (10%) or Sympathizers (20%). ... Jewish Americans (8%), and the religiously unaffiliated (7%) qualify as Christian nationalists.",
+      "group_reading": "8% of Jewish Americans are adherents or sympathizers",
+      "comparison_reading": "30% of U.S. adults",
+      "comparison_group": "U.S. adults",
+      "question": "Five-item scale including 'The U.S. government should declare America a Christian nation.'"
+     },
+     {
+      "kind": "platform",
+      "finding": "The Religious Action Center of Reform Judaism grounds its defense of church-state separation in Jews' history as a persecuted religious minority.",
+      "source_title": "Separation of Church and State",
+      "publisher": "Religious Action Center of Reform Judaism",
+      "year": "undated page, read 2026",
+      "url": "https://rac.org/issues/separation-church-and-state",
+      "quote": "As members of a religious minority whose history is so dominated by oppression, we are especially sensitive to any effort to weaken the safeguards of pluralism and minority expression."
+     }
+    ],
+    "against": [
+     {
+      "point": "The PRRI figure covers all Jewish Americans, Orthodox included; no poll of Reform Jews on church-state questions was found, so the Reform-specific need rests on the RAC's platform rather than a member survey."
+     }
+    ]
+   },
+   {
+    "need": "Reform Jews need abortion to remain legal so that people whose Jewish tradition permits it can act on that teaching.",
+    "rung": "safety",
+    "value": "religious freedom",
+    "measured_by": "Legal access to abortion in states where Reform Jews live; court treatment of religious-freedom claims to abortion care",
+    "conflict": "abortion and reproductive rights",
+    "status": "current",
+    "tie_claim": "A larger share of Jewish Americans than of U.S. adults say abortion should be legal in all or most cases.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2024 American Values Atlas, 79% of Jewish Americans said abortion should be legal in all or most cases, against 63% of U.S. adults.",
+      "source_title": "Abortion Views Across All 50 States: Key Insights from PRRI's 2024 American Values Atlas",
+      "publisher": "PRRI",
+      "year": "2024",
+      "url": "https://prri.org/research/abortion-views-across-all-50-states-key-insights-from-prris-2024-american-values-atlas/",
+      "quote": "More than six in ten Americans (63%) say abortion should be legal in most or all cases. ... Jewish Americans (79%)",
+      "group_reading": "79% of Jewish Americans",
+      "comparison_reading": "63% of U.S. adults",
+      "comparison_group": "U.S. adults",
+      "question": "Should abortion be legal in all or most cases?"
+     },
+     {
+      "kind": "platform",
+      "finding": "The Central Conference of American Rabbis, the Reform rabbinical body, said in May 2022 that overturning Roe would violate the religious freedom of Jews whose tradition permits abortion.",
+      "source_title": "Central Conference of American Rabbis Statement on Draft Supreme Court Opinion Overturning Roe v. Wade",
+      "publisher": "Central Conference of American Rabbis",
+      "year": "2022",
+      "url": "https://www.ccarnet.org/?p=13917",
+      "quote": "would violate the religious freedom of Jews and others whose religious traditions, like ours, permit abortion."
+     },
+     {
+      "kind": "platform",
+      "finding": "The Religious Action Center grounds its abortion-access advocacy in the Jewish value of respect for individual dignity.",
+      "source_title": "Reproductive Health and Rights",
+      "publisher": "Religious Action Center of Reform Judaism",
+      "year": "undated page, read 2026",
+      "url": "https://rac.org/issues/reproductive-health-rights",
+      "quote": "Our advocacy around abortion access is inspired by the Jewish value of kavod ha'briyot, respect for individual dignity."
+     }
+    ],
+    "against": [
+     {
+      "point": "The 79% figure is for all Jewish Americans; no Reform-specific abortion figure was found, and the CCAR statement speaks for Reform rabbis rather than for a poll of Reform laypeople."
+     }
+    ]
+   },
+   {
+    "need": "Reform Jews need synagogues, schools and Jewish events to be safe from antisemitic harassment and violence.",
+    "rung": "safety",
+    "value": "security",
+    "measured_by": "Share of Reform Jews who feel less safe or avoid Jewish events; antisemitic incident counts; federal security grant funding for congregations",
+    "conflict": "race, policing and criminal justice",
+    "status": "current",
+    "tie_claim": "A larger share of Reform Jews than of U.S. adults say Jews face a lot of discrimination in U.S. society.",
+    "shared_with_most": false,
+    "prevalence": "56%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's surveys, 45% of Reform Jews (2019-20) said Jews face a lot of discrimination in U.S. society, against 18% of U.S. adults (2019).",
+      "source_title": "Jewish Americans in 2020",
+      "publisher": "Pew Research Center",
+      "year": "2019-2020",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf",
+      "quote": "% of U.S. Jews who say there is a lot of discrimination against ____ in our society today ... Muslims Blacks Jews ... Reform 69 58 45 ... U.S. adults 49 37 18",
+      "group_reading": "45% of Reform Jews",
+      "comparison_reading": "18% of U.S. adults",
+      "comparison_group": "U.S. adults",
+      "question": "Is there a lot of discrimination against Jews in our society today?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2019-20 survey, 56% of Reform Jews said they felt less safe as Jews in the U.S. than five years earlier, against 69% of Orthodox and 64% of Conservative Jews.",
+      "source_title": "Jewish Americans in 2020",
+      "publisher": "Pew Research Center",
+      "year": "2019-2020",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf",
+      "quote": "Majorities of Orthodox (69%), Conservative (64%) and Reform Jews (56%) say they feel less safe than they did five years ago.",
+      "group_reading": "56% of Reform Jews feel less safe",
+      "comparison_reading": "69% of Orthodox, 64% of Conservative Jews",
+      "comparison_group": "Orthodox and Conservative Jews",
+      "question": "As a Jewish person in the U.S., do you feel more or less safe than five years ago?"
+     },
+     {
+      "kind": "platform",
+      "finding": "The Religious Action Center asks supporters to press Congress to fully fund the Nonprofit Security Grant Program, which pays for security at houses of worship.",
+      "source_title": "Antisemitism",
+      "publisher": "Religious Action Center of Reform Judaism",
+      "year": "undated page, read 2026",
+      "url": "https://rac.org/issues/antisemitism",
+      "quote": "Urge Congress to fully fund the Nonprofit Security Grant Program"
+     }
+    ],
+    "against": [
+     {
+      "point": "Pew notes the Jewish and general-public samples got slightly different answer options on the discrimination questions, so the 45% against 18% gap is not a like-for-like comparison.",
+      "quote": "Jewish respondents and those in the general public received slightly different response options to this battery.",
+      "source_title": "Jewish Americans in 2020",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+     },
+     {
+      "point": "Reform Jews feel less unsafe than Orthodox or Conservative Jews, and in JPPI's unrepresentative October 2025 panel of 554 American Jews most Reform respondents said they feel safe.",
+      "quote": "Reform (63%), Conservative (59%), and Modern Orthodox (61%) report feeling safe at higher rates",
+      "source_title": "JPPI's Voice of the Jewish People Index, October 2025",
+      "url": "https://jppi.org.il/en/%D7%9E%D7%93%D7%93-%D7%A7%D7%95%D7%9C-%D7%94%D7%A2%D7%9D-%D7%94%D7%99%D7%94%D7%95%D7%93%D7%99-%D7%9C%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2025/"
+     }
+    ]
+   },
+   {
+    "need": "Reform Jews need Israel to remain a secure Jewish and democratic state that reaches a negotiated peace alongside a Palestinian state.",
+    "rung": "belonging",
+    "value": "peace",
+    "measured_by": "Share of Reform Jews who think two states can coexist; progress toward a negotiated agreement",
+    "conflict": "Israel, Gaza and the Middle East",
+    "status": "current",
+    "tie_claim": "A larger share of Reform Jews than of U.S. adults say a way can be found for Israel to coexist peacefully with an independent Palestinian state.",
+    "shared_with_most": false,
+    "prevalence": "65%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2019-20 survey, 65% of Reform Jews said a way can be found for Israel and an independent Palestinian state to coexist peacefully, against 55% of U.S. adults (Feb. 2020) and 29% of Orthodox Jews.",
+      "source_title": "Jewish Americans in 2020",
+      "publisher": "Pew Research Center",
+      "year": "2019-2020",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf",
+      "quote": "Can a way be found for Israel and an independent Palestinian state to coexist peacefully? ... Orthodox 29 68 ... Reform 65 32 ... U.S. adults 55 41",
+      "group_reading": "65% of Reform Jews say yes",
+      "comparison_reading": "55% of U.S. adults; 29% of Orthodox Jews",
+      "comparison_group": "U.S. adults",
+      "question": "Can a way be found for Israel and an independent Palestinian state to coexist peacefully?"
+     },
+     {
+      "kind": "platform",
+      "finding": "The Religious Action Center states an unyielding commitment to a secure, Jewish and democratic Israel.",
+      "source_title": "Israel Peace and Security",
+      "publisher": "Religious Action Center of Reform Judaism",
+      "year": "undated page, read 2026",
+      "url": "https://rac.org/issues/israel-peace-and-security",
+      "quote": "Our commitment to a strong, vibrant, Jewish and democratic state of Israel, secure within its borders, is unyielding."
+     },
+     {
+      "kind": "survey",
+      "finding": "In JPPI's October 2025 panel of 554 American Jews (not representative), 93% of Reform respondents agreed Israel's existence is essential to the Jewish future.",
+      "source_title": "JPPI's Voice of the Jewish People Index, October 2025",
+      "publisher": "Jewish People Policy Institute",
+      "year": "2025",
+      "url": "https://jppi.org.il/en/%D7%9E%D7%93%D7%93-%D7%A7%D7%95%D7%9C-%D7%94%D7%A2%D7%9D-%D7%94%D7%99%D7%94%D7%95%D7%93%D7%99-%D7%9C%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2025/",
+      "quote": "Overwhelming majorities of Reform (93%), Conservative (98%), and Modern Orthodox (92%) respondents",
+      "group_reading": "93% of Reform respondents",
+      "comparison_reading": "98% Conservative, 92% Modern Orthodox",
+      "comparison_group": "Conservative and Modern Orthodox respondents",
+      "question": "Is Israel's existence essential to the long-term future of the Jewish people?"
+     }
+    ],
+    "against": [
+     {
+      "point": "The Pew data predate the October 2023 attack and the Gaza war; in 2026, 58% of Reform Jews favored cutting or eliminating U.S. military aid to Israel, so the shape of the need may have shifted.",
+      "quote": "Orthodox* 5% 32% 54% Conservative 8% 35% 53% Reform 22% 36% 33%",
+      "source_title": "Findings From An Online Survey Of American Jews (September 2026)",
+      "url": "https://irp.cdn-website.com/18f6b19f/files/uploaded/JEI+NEW+POLL+SEPTEMEBER+2026.pdf"
+     },
+     {
+      "point": "In 2019-20, 41% of Reform Jews said they were not too or not at all emotionally attached to Israel.",
+      "source_title": "Jewish Americans in 2020",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Reform Jews need American institutions to remedy discrimination against Black Americans.",
+    "rung": "self-actualization",
+    "value": "justice",
+    "measured_by": "Share of Reform Jews who see a lot of discrimination against Black Americans; progress of civil rights and reparations-study measures",
+    "conflict": "race, policing and criminal justice",
+    "status": "current",
+    "tie_claim": "A larger share of Reform Jews than of U.S. adults say Black Americans face a lot of discrimination in U.S. society.",
+    "shared_with_most": false,
+    "prevalence": "58%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's surveys, 58% of Reform Jews (2019-20) said Black Americans face a lot of discrimination, against 37% of U.S. adults (2019) and 23% of Orthodox Jews.",
+      "source_title": "Jewish Americans in 2020",
+      "publisher": "Pew Research Center",
+      "year": "2019-2020",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf",
+      "quote": "% of U.S. Jews who say there is a lot of discrimination against ____ in our society today ... Muslims Blacks ... Orthodox 18 23 ... Reform 69 58 ... U.S. adults 49 37",
+      "group_reading": "58% of Reform Jews",
+      "comparison_reading": "37% of U.S. adults; 23% of Orthodox Jews",
+      "comparison_group": "U.S. adults",
+      "question": "Is there a lot of discrimination against Black people in our society today?"
+     },
+     {
+      "kind": "platform",
+      "finding": "The Union for Reform Judaism resolved in 2019 to advocate a federal commission to study and develop reparations proposals.",
+      "source_title": "Resolution on the Study and Development of Reparations for Slavery and Systemic Racism in the U.S.",
+      "publisher": "Union for Reform Judaism",
+      "year": "2019",
+      "url": "https://urj.org/what-we-believe/resolutions/resolution-study-and-development-reparations-slavery-and-systemic",
+      "quote": "Advocate for the creation of a federal commission to study and develop proposals for reparations"
+     },
+     {
+      "kind": "platform",
+      "finding": "The Religious Action Center's racial justice page declares support for Black Lives Matter as a Reform Jewish commitment.",
+      "source_title": "Racial Justice",
+      "publisher": "Religious Action Center of Reform Judaism",
+      "year": "undated page, read 2026",
+      "url": "https://rac.org/issues/racial-justice",
+      "quote": "As Reform Jews committed to the spirit of this teaching, we say unequivocally, Black Lives Matter."
+     }
+    ],
+    "against": [
+     {
+      "point": "The view tracks party: in the same Pew survey 71% of Jewish Democrats but 18% of Jewish Republicans said Black Americans face a lot of discrimination, so the Reform gap may largely reflect Reform Jews' Democratic lean; the answer options also differed from the general-public survey.",
+      "quote": "Republican/lean Rep. 30 18 43 18 7 8 Democrat/lean Dem. 75 71 45 53 56 1",
+      "source_title": "Jewish Americans in 2020",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Reform Jews need LGBTQ people to be treated as full equals in civil law and in synagogue life.",
+    "rung": "belonging",
+    "value": "equality",
+    "measured_by": "Share of Reform Jews backing same-sex weddings by rabbis; nondiscrimination protections by gender identity and sexual orientation",
+    "conflict": "LGBTQ rights and gender",
+    "status": "current",
+    "tie_claim": "A larger share of Reform Jews than of Orthodox Jews say rabbis should perform same-sex marriage ceremonies.",
+    "shared_with_most": false,
+    "prevalence": "84%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2019-20 survey, 84% of Reform Jews said rabbis should perform same-sex marriage ceremonies, against 63% of Conservative Jews and 9% of Orthodox Jews.",
+      "source_title": "Jewish Americans in 2020",
+      "publisher": "Pew Research Center",
+      "year": "2019-2020",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf",
+      "quote": "including Reform Jews (84%), Conservative Jews (63%) and Jews ages 65 and older (69%) ... are in favor of rabbis officiating at same-sex weddings. But about eight-in-ten Orthodox Jews (82%) say rabbis should not perform same-sex marriage ceremonies.",
+      "group_reading": "84% of Reform Jews say rabbis should",
+      "comparison_reading": "9% of Orthodox Jews say rabbis should; 63% of Conservative Jews",
+      "comparison_group": "Orthodox Jews",
+      "question": "Should rabbis perform same-sex marriage ceremonies?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's surveys, 47% of Reform Jews (2019-20) said gays and lesbians face a lot of discrimination, against 38% of U.S. adults (2019).",
+      "source_title": "Jewish Americans in 2020",
+      "publisher": "Pew Research Center",
+      "year": "2019-2020",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf",
+      "quote": "Jews Gays and lesbians ... Reform 45 47 ... U.S. adults 18 38",
+      "group_reading": "47% of Reform Jews",
+      "comparison_reading": "38% of U.S. adults",
+      "comparison_group": "U.S. adults",
+      "question": "Is there a lot of discrimination against gays and lesbians in our society today?"
+     },
+     {
+      "kind": "platform",
+      "finding": "The Union for Reform Judaism adopted a 2015 resolution committing to full equality for people of all gender identities.",
+      "source_title": "Resolution on the Rights of Transgender and Gender Non-Conforming People",
+      "publisher": "Union for Reform Judaism",
+      "year": "2015",
+      "url": "https://urj.org/what-we-believe/resolutions/resolution-rights-transgender-and-gender-non-conforming-people",
+      "quote": "Affirms its commitment to the full equality, inclusion and acceptance of people of all gender identities"
+     }
+    ],
+    "against": [
+     {
+      "point": "Conservative Jews also mostly favor same-sex weddings by rabbis (63%), no Reform-specific poll on transgender policy was found, and among Jewish Democratic voters in 2026 only 12% named transgender issues among their most important issues.",
+      "quote": "Transgender Issues 12%",
+      "source_title": "Findings From A Post Election Survey Of Jewish Voters (November 2026)",
+      "url": "https://irp.cdn-website.com/18f6b19f/files/uploaded/26pres1110-f+Ntl+Jewish+Post+Voting+Survey.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Reform Jews need synagogues to stay places where immigrants, including undocumented immigrants, can worship and get help without fear of arrest.",
+    "rung": "self-actualization",
+    "value": "welcoming the stranger",
+    "measured_by": "Whether immigration enforcement at houses of worship requires a judicial warrant; attendance by immigrants at Reform congregations",
+    "conflict": "immigration",
+    "status": "current",
+    "tie_claim": "A smaller share of Reform Jews than of Orthodox Jews rated Donald Trump's handling of immigration as excellent or good.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "record",
+      "finding": "In a February 11, 2025 lawsuit against the Department of Homeland Security, the Union for Reform Judaism said it seeks to keep its congregations open to immigrants, including undocumented immigrants.",
+      "source_title": "More Than Two Dozen Christian and Jewish Denominations and Associations Sue to Protect Religious Freedoms (press release)",
+      "publisher": "Institute for Constitutional Advocacy and Protection, Georgetown Law",
+      "year": "2025",
+      "url": "https://www.law.georgetown.edu/icap/wp-content/uploads/sites/32/2025/02/Sensitive-Locations-Press-Release-2.11.25-AM.pdf",
+      "quote": "to ensure that our congregations remain places where immigrants - including those who may be undocumented - can enter to worship, seek pastoral counsel, learn, socialize, obtain needed services and support"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2019-20 survey, 17% of Reform Jews rated Trump's handling of immigration excellent or good, against 68% of Orthodox Jews.",
+      "source_title": "Jewish Americans in 2020",
+      "publisher": "Pew Research Center",
+      "year": "2019-2020",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf",
+      "quote": "% of U.S. Jews who rated Trump's handling of the following issues as \"excellent\" or \"good\" ... Immigration ... Orthodox 68 ... Reform 17",
+      "group_reading": "17% of Reform Jews",
+      "comparison_reading": "68% of Orthodox Jews",
+      "comparison_group": "Orthodox Jews",
+      "question": "Rating of Trump's handling of immigration"
+     },
+     {
+      "kind": "platform",
+      "finding": "The Religious Action Center calls welcoming the stranger, or immigrant, a core part of Jewish tradition.",
+      "source_title": "Immigration",
+      "publisher": "Religious Action Center of Reform Judaism",
+      "year": "undated page, read 2026",
+      "url": "https://rac.org/issues/immigration-justice",
+      "quote": "Welcoming, caring for, not oppressing, and even loving the stranger, or immigrant, are core parts of Jewish tradition, together mentioned 36 times in the Torah."
+     }
+    ],
+    "against": [
+     {
+      "point": "Conservative movement bodies joined the same lawsuit, so the need is not distinctively Reform among Jewish denominations, and no poll of Reform Jews on enforcement at houses of worship was found.",
+      "quote": "Rabbi Jacob Blumenthal, The United Synagogue of Conservative Judaism and The Rabbinical Assembly",
+      "source_title": "More Than Two Dozen Christian and Jewish Denominations and Associations Sue to Protect Religious Freedoms",
+      "url": "https://www.law.georgetown.edu/icap/wp-content/uploads/sites/32/2025/02/Sensitive-Locations-Press-Release-2.11.25-AM.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Reform Jews need elections that stay safe, fair and open to every eligible voter.",
+    "rung": "safety",
+    "value": "self-government",
+    "measured_by": "Voting access laws, Voting Rights Act enforcement, and how often Reform-aligned voters name democracy as a top issue",
+    "conflict": "election rules and democracy reform",
+    "status": "current",
+    "tie_claim": "A larger share of Jewish Democratic voters than of Jewish Republican voters named protecting democracy as one of their most important issues in 2026.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "platform",
+      "finding": "The Union for Reform Judaism adopted a 2020 resolution committing to elections that are safe, fair and accessible.",
+      "source_title": "URJ Resolution on Free and Accessible Elections",
+      "publisher": "Union for Reform Judaism",
+      "year": "2020",
+      "url": "https://urj.org/what-we-believe/resolutions/urj-resolution-free-and-accessible-elections",
+      "quote": "Affirms our commitment to supporting a healthy democracy through elections that are safe, fair, and accessible."
+     },
+     {
+      "kind": "survey",
+      "finding": "In the Jewish Electorate Institute's November 2026 post-election survey, 54% of Jewish Democratic voters named protecting democracy as one of their most important issues, against 33% of Jewish Republican voters.",
+      "source_title": "Findings From A Post Election Survey Of Jewish Voters (November 2026)",
+      "publisher": "Jewish Electorate Institute / The Mellman Group",
+      "year": "2026",
+      "url": "https://irp.cdn-website.com/18f6b19f/files/uploaded/26pres1110-f+Ntl+Jewish+Post+Voting+Survey.pdf",
+      "quote": "Most Important Issue Among Dem Voters when deciding how to vote ... Protecting Democracy 54% ... Most Important Issue Among GOP Voters ... Protecting Democracy 33%",
+      "group_reading": "54% of Jewish Democratic voters",
+      "comparison_reading": "33% of Jewish Republican voters",
+      "comparison_group": "Jewish Republican voters",
+      "question": "Most important issue when deciding how to vote"
+     }
+    ],
+    "against": [
+     {
+      "point": "The survey figure is for Jewish Democratic voters, a look-alike population, not Reform Jews; the comparison is within Jewish voters; and the URJ resolution is an organisational position, not a poll of members."
+     }
+    ]
+   },
+   {
+    "need": "Reform Jews need time with their families, a main source of meaning in their lives.",
+    "rung": "belonging",
+    "value": "family",
+    "measured_by": "Share saying time with family brings a great deal of meaning; time available for family",
+    "conflict": "family policy (child care, parental leave, the child tax credit)",
+    "status": "current",
+    "tie_claim": "About the same share of Reform Jews as of U.S. adults say spending time with family brings them a great deal of meaning.",
+    "shared_with_most": true,
+    "prevalence": "75%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2019-20 surveys, 75% of Reform Jews said spending time with family provides a great deal of meaning and fulfillment, against 74% of U.S. adults.",
+      "source_title": "Jewish Americans in 2020",
+      "publisher": "Pew Research Center",
+      "year": "2019-2020",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf",
+      "quote": "% of U.S. Jews who say ____ provides them with a great deal of meaning and fulfillment ... Spending time with family ... Reform 75 ... U.S. adults 74",
+      "group_reading": "75% of Reform Jews",
+      "comparison_reading": "74% of U.S. adults",
+      "comparison_group": "U.S. adults",
+      "question": "Does spending time with family provide a great deal of meaning and fulfillment?"
+     }
+    ],
+    "against": [
+     {
+      "point": "Orthodox Jews say this more often (86%), and the item measures meaning, not support for any family policy such as child care or leave.",
+      "quote": "Nearly nine-in-ten Orthodox Jews say they find spending time with family very meaningful (86%), compared with three-quarters of Conservative and Reform Jews.",
+      "source_title": "Jewish Americans in 2020",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Reform Jews need jobs, careers or schooling that give their lives meaning.",
+    "rung": "esteem",
+    "value": "meaningful work",
+    "measured_by": "Share saying job, career or education brings a great deal of meaning",
+    "conflict": "trade, jobs and wages",
+    "status": "current",
+    "tie_claim": "About the same share of Reform Jews as of U.S. adults say their job, career or education brings them a great deal of meaning.",
+    "shared_with_most": true,
+    "prevalence": "34%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2019-20 surveys, 34% of Reform Jews said their job, career or education provides a great deal of meaning and fulfillment, against 35% of U.S. adults.",
+      "source_title": "Jewish Americans in 2020",
+      "publisher": "Pew Research Center",
+      "year": "2019-2020",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf",
+      "quote": "% of U.S. Jews who say ____ provides them with a great deal of meaning and fulfillment ... Your job, career or education ... Reform 34 ... U.S. adults 35",
+      "group_reading": "34% of Reform Jews",
+      "comparison_reading": "35% of U.S. adults",
+      "comparison_group": "U.S. adults",
+      "question": "Does your job, career or education provide a great deal of meaning and fulfillment?"
+     }
+    ],
+    "against": [
+     {
+      "point": "Only about a third of Reform Jews say this, so it is not a majority need, and the item says nothing about wage, trade or jobs policy."
+     }
+    ]
+   },
+   {
+    "need": "Reform Jews need public schools and public school funds kept free of religious instruction and worship.",
+    "rung": "belonging",
+    "value": "pluralism",
+    "measured_by": "Spread of voucher programs funding religious schools, public school chaplain programs and mandated religious displays; Reform litigation or testimony against them",
+    "conflict": "education and schools",
+    "status": "likely",
+    "scenario": "If more states send public money to religious schools or place chaplains and religious displays in public schools, Reform Jews would need courts and legislatures to keep public education secular.",
+    "reasoning": "The RAC already opposes vouchers that fund religious schools and calls public school chaplains a threat to students' religious freedom; only 14% of Reform Jews call religion very important in their lives, so devotional programs in schools serve them least.",
+    "would_confirm": "The URJ or RAC filing suit or an amicus brief against a state voucher, chaplain or classroom religious-display program, or a poll showing most Reform Jews oppose such programs.",
+    "tie_claim": "A smaller share of Reform Jews than of U.S. adults say religion is very important in their lives.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "platform",
+      "finding": "The Religious Action Center opposes voucher programs because they send public money to religious schools.",
+      "source_title": "Separation of Church and State",
+      "publisher": "Religious Action Center of Reform Judaism",
+      "year": "undated page, read 2026",
+      "url": "https://rac.org/issues/separation-church-and-state",
+      "quote": "Voucher programs divert public taxpayer money to private schools, including parochial and other religious schools."
+     },
+     {
+      "kind": "platform",
+      "finding": "The Religious Action Center, which with Texas partners opposed school chaplain programs in February 2024, says chaplains in public schools threaten students' religious freedom.",
+      "source_title": "Separation of Church and State",
+      "publisher": "Religious Action Center of Reform Judaism",
+      "year": "undated page, read 2026",
+      "url": "https://rac.org/issues/separation-church-and-state",
+      "quote": "Installing chaplains in public schools threatens students' religious freedom."
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2019-20 surveys, 14% of Reform Jews said religion is very important in their lives, against 41% of U.S. adults.",
+      "source_title": "Jewish Americans in 2020",
+      "publisher": "Pew Research Center",
+      "year": "2019-2020",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf",
+      "quote": "% of U.S. Jews who say religion is ____ in their lives ... Very important ... Reform 14 ... U.S. adults 41",
+      "group_reading": "14% of Reform Jews",
+      "comparison_reading": "41% of U.S. adults",
+      "comparison_group": "U.S. adults",
+      "question": "How important is religion in your life?"
+     }
+    ],
+    "against": [
+     {
+      "point": "No survey of Reform Jews on vouchers, school chaplains or religious displays was found; the position is the RAC's, and low personal religiosity does not by itself show opposition to such programs."
+     }
+    ]
+   },
+   {
+    "need": "Reform Jews need a way to stay attached to Israel while opposing Israeli government policies such as annexing West Bank land.",
+    "rung": "belonging",
+    "value": "love of Israel",
+    "measured_by": "Share of Reform Jews emotionally attached to Israel after a contested Israeli policy; Reform statements that both oppose the policy and affirm Israel",
+    "conflict": "Israel, Gaza and the Middle East",
+    "status": "likely",
+    "scenario": "If an Israeli government formally annexes parts of the West Bank, Reform Jews would need ways to oppose that policy without giving up their attachment to Israel.",
+    "reasoning": "The URJ and CCAR resolved in 2020 to oppose unilateral annexation while affirming love for Israel; 58% of Reform Jews report emotional attachment to Israel, and 70% wanted Netanyahu replaced in 2026.",
+    "would_confirm": "Reform bodies condemning an annexation while keeping Israel programs and ties, or polls showing Reform attachment to Israel holding steady after an annexation.",
+    "tie_claim": "A larger share of Reform Jews than of Orthodox Jews want Benjamin Netanyahu replaced as Israel's prime minister.",
+    "shared_with_most": false,
+    "prevalence": "58%",
+    "evidence": [
+     {
+      "kind": "platform",
+      "finding": "In June 2020 the URJ and CCAR resolved to oppose any unilateral Israeli annexation of West Bank land.",
+      "source_title": "Resolution Urging the Israeli Government Not to Carry Out Unilateral West Bank Annexation",
+      "publisher": "Union for Reform Judaism and Central Conference of American Rabbis",
+      "year": "2020",
+      "url": "https://urj.org/what-we-believe/resolutions/resolution-urging-israeli-government-not-carry-out-unilateral-west-bank",
+      "quote": "Oppose any unilateral annexation by Israel's government of parts of the West Bank/Judea and Samaria/Area C"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the Jewish Electorate Institute's August-September 2026 survey, 70% of Reform Jews wanted Netanyahu replaced as prime minister, against 26% of Orthodox and 49% of Conservative Jews.",
+      "source_title": "Findings From An Online Survey Of American Jews (September 2026)",
+      "publisher": "Jewish Electorate Institute / The Mellman Group",
+      "year": "2026",
+      "url": "https://irp.cdn-website.com/18f6b19f/files/uploaded/JEI+NEW+POLL+SEPTEMEBER+2026.pdf",
+      "quote": "do you want Netanyahu replaced as Prime Minister with someone else ... Orthodox* 24% 26% Conservative 21% 49% Reform 12% 70%",
+      "group_reading": "70% of Reform Jews want him replaced (12% re-elected)",
+      "comparison_reading": "26% of Orthodox (24% re-elected); 49% of Conservative Jews",
+      "comparison_group": "Orthodox Jews (small sample)",
+      "question": "Would you prefer to see Prime Minister Netanyahu re-elected this October, or replaced?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2019-20 survey, 58% of Reform Jews said they were very or somewhat emotionally attached to Israel, against 82% of Orthodox and 78% of Conservative Jews.",
+      "source_title": "Jewish Americans in 2020",
+      "publisher": "Pew Research Center",
+      "year": "2019-2020",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf",
+      "quote": "% of U.S. Jews who say they are ____ emotionally attached to Israel ... Orthodox 82 ... Conservative 78 ... Reform 58 23 36 41",
+      "group_reading": "58% of Reform Jews attached",
+      "comparison_reading": "82% of Orthodox, 78% of Conservative Jews",
+      "comparison_group": "Orthodox and Conservative Jews"
+     }
+    ],
+    "against": [
+     {
+      "point": "A sizable minority of Reform Jews may not seek to keep the attachment: 41% were not too or not at all attached to Israel in 2019-20, and 22% favored ending all U.S. military aid to Israel in 2026.",
+      "quote": "Reform 22% 36% 33%",
+      "source_title": "Findings From An Online Survey Of American Jews (September 2026)",
+      "url": "https://irp.cdn-website.com/18f6b19f/files/uploaded/JEI+NEW+POLL+SEPTEMEBER+2026.pdf"
+     },
+     {
+      "point": "The Orthodox comparison rests on a sample the pollster flags as small."
+     }
+    ]
+   },
+   {
+    "need": "Reform Jews need a major political party that serves both their liberal domestic priorities and Israel's security.",
+    "rung": "belonging",
+    "value": "political representation",
+    "measured_by": "Reform Jewish vote share by party; share of Jewish Democrats saying anti-Israel candidates make party identification harder",
+    "conflict": "Israel, Gaza and the Middle East",
+    "status": "likely",
+    "scenario": "If the Democratic Party's 2028 presidential nominee backs ending U.S. military aid to Israel, Reform Jews would need a party home that does not force a choice between domestic priorities and Israel's security.",
+    "reasoning": "Reform voters chose Democratic House candidates 80% to 15% in 2026 and 59% saw the Democratic Party as friendly to U.S. Jews in 2019-20, yet 35% of Jewish Democrats said in 2026 that anti-Israel candidates make it harder to identify as Democrats.",
+    "would_confirm": "A clear drop in the Reform Democratic vote share in 2028 post-election surveys, or Reform respondents naming Israel as a reason for switching or staying home.",
+    "tie_claim": "A larger share of Reform Jewish voters than of Orthodox Jewish voters backed Democratic House candidates in 2026.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In the Jewish Electorate Institute's post-election survey of 800 Jewish voters (Oct. 29 to Nov. 6, 2026), Reform voters backed Democratic House candidates 80% to 15%, against 29% to 61% among Orthodox voters.",
+      "source_title": "Findings From A Post Election Survey Of Jewish Voters (November 2026)",
+      "publisher": "Jewish Electorate Institute / The Mellman Group",
+      "year": "2026",
+      "url": "https://irp.cdn-website.com/18f6b19f/files/uploaded/26pres1110-f+Ntl+Jewish+Post+Voting+Survey.pdf",
+      "quote": "In the election for the U.S. House of Reps. in your congressional district, did you vote for the Democrat or the Republican? ... Orthodox* 29% 61% ... Reform 80% 15%",
+      "group_reading": "80% Democratic, 15% Republican",
+      "comparison_reading": "29% Democratic, 61% Republican",
+      "comparison_group": "Orthodox Jewish voters (small sample)",
+      "question": "House vote, November 2026"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the Jewish Electorate Institute's August-September 2026 survey, 35% of Jewish Democrats agreed that the rise of anti-Israel candidates is making it harder to identify as a Democrat.",
+      "source_title": "Findings From An Online Survey Of American Jews (September 2026)",
+      "publisher": "Jewish Electorate Institute / The Mellman Group",
+      "year": "2026",
+      "url": "https://irp.cdn-website.com/18f6b19f/files/uploaded/JEI+NEW+POLL+SEPTEMEBER+2026.pdf",
+      "quote": "The rise of anti-Israel candidates in the Democratic Party is making it harder for you to personally identify as a Democrat ... Agree 35% Disagree 52% Not Sure 13%",
+      "group_reading": "35% of Jewish Democrats agree",
+      "comparison_reading": "52% disagree",
+      "comparison_group": "Jewish Democrats who disagree"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2019-20 survey, 59% of Reform Jews said the Democratic Party was friendly toward Jews in the U.S., against 22% of Orthodox Jews.",
+      "source_title": "Jewish Americans in 2020",
+      "publisher": "Pew Research Center",
+      "year": "2019-2020",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf",
+      "quote": "Half of U.S. Jews say the Democratic Party is friendly toward American Jews ... Orthodox 77 20 2 60 33 3 22 38 35 ... Reform 27 30 41 25 45 28 59 33 6",
+      "group_reading": "59% of Reform Jews say the Democratic Party is friendly",
+      "comparison_reading": "22% of Orthodox Jews",
+      "comparison_group": "Orthodox Jews"
+     }
+    ],
+    "against": [
+     {
+      "point": "Many Reform Jews may not see such a nominee as forcing a choice: 58% of Reform Jews favored cutting or ending military aid in 2026, and 28% of Jewish Democratic voters said they already voted for candidates whose Israel views concerned them.",
+      "quote": "Did you vote for any candidates whose views on Israel concern you, but you supported them because of other factors? ... Among Dem Voters ... Yes 28%",
+      "source_title": "Findings From A Post Election Survey Of Jewish Voters (November 2026)",
+      "url": "https://irp.cdn-website.com/18f6b19f/files/uploaded/26pres1110-f+Ntl+Jewish+Post+Voting+Survey.pdf"
+     }
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "story": "Many Reform Jews hold that antisemitism in the U.S. rose mainly because people who already held antisemitic views now feel freer to say them.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2019-20 survey, 77% of Reform Jews said antisemitism had risen; 40% said the main reason was that people with antisemitic views feel more free to express them and 32% said both reasons, while 4% said more people hold such views.",
+     "source_title": "Jewish Americans in 2020",
+     "publisher": "Pew Research Center",
+     "year": "2019-2020",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf",
+     "quote": "More people hold anti-Semitic views ... People with anti-Semitic views feel more free to express them ... Both ... Orthodox 83 15 26 41 ... Reform 77 4 40 32 ... Republican/lean Rep. 61 14 17 28",
+     "group_reading": "40% freer to express, 4% more people hold views",
+     "comparison_reading": "Orthodox 26% and 15%; Jewish Republicans 17% and 14%",
+     "comparison_group": "Orthodox Jews and Jewish Republicans"
+    },
+    "rejected_by": "Orthodox Jews and Jewish Republicans, who more often say the rise comes from more people holding antisemitic views."
+   },
+   {
+    "story": "Many Reform Jews hold that Israel's actions under Netanyahu have increased antisemitism and anti-Israel sentiment in the United States.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the Jewish Electorate Institute's August-September 2026 survey, 64% of Reform Jews were greatly concerned that Israel's actions under Netanyahu increased antisemitism in the U.S., against 33% of Orthodox and 44% of Conservative Jews.",
+     "source_title": "Findings From An Online Survey Of American Jews (September 2026)",
+     "publisher": "Jewish Electorate Institute / The Mellman Group",
+     "year": "2026",
+     "url": "https://irp.cdn-website.com/18f6b19f/files/uploaded/JEI+NEW+POLL+SEPTEMEBER+2026.pdf",
+     "quote": "Israel's Actions Under Netanyahu Have Increased Antisemitism & Anti-Israel Sentiment In The U.S. ... Orthodox* 33% 56% Conservative 44% 49% Reform 64% 32%",
+     "group_reading": "64% concerned a great deal or more",
+     "comparison_reading": "33% of Orthodox; 44% of Conservative Jews",
+     "comparison_group": "Orthodox and Conservative Jews"
+    },
+    "rejected_by": "Orthodox Jews and Jewish Republicans (34% of Jewish Republicans share the concern)."
+   },
+   {
+    "story": "Many Reform Jews hold that Black and Muslim Americans face more discrimination in U.S. society than Jews do.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2019-20 survey, 69% of Reform Jews said Muslims and 58% said Black Americans face a lot of discrimination, against 45% who said the same of Jews; Orthodox Jews reversed the order (53% Jews, 23% Black, 18% Muslim).",
+     "source_title": "Jewish Americans in 2020",
+     "publisher": "Pew Research Center",
+     "year": "2019-2020",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf",
+     "quote": "U.S. Jews overall more likely to see widespread discrimination against Muslim and Black Americans than Jews; Orthodox Jews feel differently ... Orthodox 18 23 53 ... Reform 69 58 45",
+     "group_reading": "69% Muslims, 58% Black Americans, 45% Jews",
+     "comparison_reading": "Orthodox: 18% Muslims, 23% Black Americans, 53% Jews",
+     "comparison_group": "Orthodox Jews"
+    },
+    "rejected_by": "Orthodox Jews, about half of whom say Jews face a lot of discrimination while fewer than a quarter say so of Black or Muslim Americans."
+   },
+   {
+    "story": "Many Reform Jews hold that a peaceful two-state solution between Israel and the Palestinians is still achievable.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2019-20 survey, 65% of Reform Jews said Israel and an independent Palestinian state can coexist peacefully, while 68% of Orthodox Jews said they cannot.",
+     "source_title": "Jewish Americans in 2020",
+     "publisher": "Pew Research Center",
+     "year": "2019-2020",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf",
+     "quote": "Additionally, majorities of Conservative Jews, Reform Jews and those who don't identify with any particular branch of American Judaism all think a way can be found for Israel and a Palestinian state to coexist in peace.",
+     "group_reading": "65% yes",
+     "comparison_reading": "Orthodox 29% yes, 68% no",
+     "comparison_group": "Orthodox Jews"
+    },
+    "rejected_by": "Orthodox Jews, two-thirds of whom say it is not possible, and a slim majority of Jewish Republicans."
+   },
+   {
+    "story": "Many Reform Jews, as their movement's leaders tell it, hold that the Jewish history of exile and the Torah's command to welcome the stranger oblige them to protect immigrants.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The Religious Action Center ties its immigration advocacy to the Jewish people's own history as strangers.",
+     "source_title": "Immigration",
+     "publisher": "Religious Action Center of Reform Judaism",
+     "year": "undated page, read 2026",
+     "url": "https://rac.org/issues/immigration-justice",
+     "quote": "Our own people's history as \"strangers\" reminds us of the many struggles faced by immigrants today."
+    },
+    "rejected_by": "Not documented by a survey; Orthodox Jews rated Trump's first-term immigration handling far more favorably (68% excellent or good, against 17% of Reform Jews)."
+   }
+  ],
+  "arguments": [
+   {
+    "premise": "An appeal to Jewish ethics of working for justice and equality, rather than to binding Jewish ritual law, carries the most weight with Reform Jews.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2019-20 survey, 64% of Reform Jews said working for justice and equality is essential to being Jewish and 5% said observing Jewish law is, against 43% and 83% of Orthodox Jews.",
+     "source_title": "Jewish Americans in 2020",
+     "publisher": "Pew Research Center",
+     "year": "2019-2020",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf",
+     "quote": "Most Orthodox Jews say following Jewish law is essential to being Jewish ... Working for justice/equality ... Observing Jewish law ... Orthodox 51 90 43 36 80 53 20 69 30 83 Conservative 88 82 67 63 73 66 37 53 29 21 Reform 79 78 64 59 52 49 34 31 21 5",
+     "group_reading": "64% justice essential; 5% Jewish law essential",
+     "comparison_reading": "Orthodox: 43% justice; 83% Jewish law",
+     "comparison_group": "Orthodox Jews"
+    },
+    "weighed_less_by": "Orthodox Jews, for whom observing Jewish law is the essential element."
+   },
+   {
+    "premise": "An appeal to Jews' history as a persecuted religious minority and as immigrants carries extra weight in Reform arguments on church-state separation and immigration.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "Rabbi Rick Jacobs of the URJ grounded the movement's 2025 lawsuit over immigration enforcement at houses of worship in Jewish history as immigrants and the biblical command to welcome the stranger.",
+     "source_title": "More Than Two Dozen Christian and Jewish Denominations and Associations Sue to Protect Religious Freedoms (press release)",
+     "publisher": "Institute for Constitutional Advocacy and Protection, Georgetown Law",
+     "year": "2025",
+     "url": "https://www.law.georgetown.edu/icap/wp-content/uploads/sites/32/2025/02/Sensitive-Locations-Press-Release-2.11.25-AM.pdf",
+     "quote": "Throughout Jewish history, we have known the hardship and persecution of living as immigrants. We are inspired by those experiences across the generations, as well as the repeated biblical commandment to welcome the stranger"
+    },
+    "weighed_less_by": "Not measured in a survey; the evidence is the movement's own statements, and Conservative and Reconstructionist leaders made the same appeal in the same lawsuit."
+   },
+   {
+    "premise": "An appeal to remembering the Holocaust carries more weight with Reform Jews than with Orthodox Jews.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2019-20 survey, 79% of Reform Jews said remembering the Holocaust is essential to being Jewish, against 51% of Orthodox Jews.",
+     "source_title": "Jewish Americans in 2020",
+     "publisher": "Pew Research Center",
+     "year": "2019-2020",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf",
+     "quote": "Non-Orthodox Jews are more likely than the Orthodox to say that remembering the Holocaust, being intellectually curious and having a good sense of humor are essential.",
+     "group_reading": "79% of Reform Jews",
+     "comparison_reading": "51% of Orthodox Jews",
+     "comparison_group": "Orthodox Jews"
+    },
+    "weighed_less_by": "Orthodox Jews, about half of whom call it essential."
+   },
+   {
+    "premise": "An appeal to individual dignity and conscience in medical decisions, framed as a Jewish value and as religious freedom, carries weight in Reform arguments on abortion.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The Central Conference of American Rabbis argued in 2022 that ending abortion rights would violate the religious freedom of Jews whose tradition permits abortion.",
+     "source_title": "Central Conference of American Rabbis Statement on Draft Supreme Court Opinion Overturning Roe v. Wade",
+     "publisher": "Central Conference of American Rabbis",
+     "year": "2022",
+     "url": "https://www.ccarnet.org/?p=13917",
+     "quote": "would violate the religious freedom of Jews and others whose religious traditions, like ours, permit abortion."
+    },
+    "weighed_less_by": "Not measured among Reform laypeople; the Orthodox Union supports exceptions for lifesaving abortions rather than broad legality."
+   }
+  ],
+  "conclusions": [
+   {
+    "conclusion": "God exists as described in the Bible.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2019-20 surveys, 18% of Reform Jews said they believe in God as described in the Bible, against 56% of U.S. adults and 93% of Orthodox Jews.",
+     "source_title": "Jewish Americans in 2020",
+     "publisher": "Pew Research Center",
+     "year": "2019-2020",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf",
+     "quote": "Nine-in-ten Orthodox Jews (93%) say they believe in the God of the Bible, compared with 37% of Conservative Jews, 18% of Reform Jews and 12% of Jews with no denomination.",
+     "group_reading": "18% believe in God as described in the Bible",
+     "comparison_reading": "56% of U.S. adults",
+     "comparison_group": "U.S. adults",
+     "question": "Belief in God as described in the Bible"
+    }
+   },
+   {
+    "conclusion": "Black Americans face a lot of discrimination in U.S. society today.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's surveys, 58% of Reform Jews (2019-20) said Black Americans face a lot of discrimination, against 37% of U.S. adults (2019).",
+     "source_title": "Jewish Americans in 2020",
+     "publisher": "Pew Research Center",
+     "year": "2019-2020",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf",
+     "quote": "% of U.S. Jews who say there is a lot of discrimination against ____ in our society today ... Reform 69 58 45 47 42 3 ... U.S. adults 49 37 18 38 35 13",
+     "group_reading": "58%",
+     "comparison_reading": "37%",
+     "comparison_group": "U.S. adults"
+    }
+   },
+   {
+    "conclusion": "Muslims face a lot of discrimination in U.S. society today.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's surveys, 69% of Reform Jews (2019-20) said Muslims face a lot of discrimination, against 49% of U.S. adults (2019).",
+     "source_title": "Jewish Americans in 2020",
+     "publisher": "Pew Research Center",
+     "year": "2019-2020",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf",
+     "quote": "% of U.S. Jews who say there is a lot of discrimination against ____ in our society today ... Muslims ... Reform 69 ... U.S. adults 49",
+     "group_reading": "69%",
+     "comparison_reading": "49%",
+     "comparison_group": "U.S. adults"
+    }
+   },
+   {
+    "conclusion": "Benjamin Netanyahu should be replaced as Israel's prime minister.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the Jewish Electorate Institute's August-September 2026 survey, 70% of Reform Jews wanted Netanyahu replaced and 12% wanted him re-elected, against 26% and 24% of Orthodox Jews.",
+     "source_title": "Findings From An Online Survey Of American Jews (September 2026)",
+     "publisher": "Jewish Electorate Institute / The Mellman Group",
+     "year": "2026",
+     "url": "https://irp.cdn-website.com/18f6b19f/files/uploaded/JEI+NEW+POLL+SEPTEMEBER+2026.pdf",
+     "quote": "Most Want Netanyahu Replaced, With A Majority Feeling Strongly ... Orthodox* 24% 26% Conservative 21% 49% Reform 12% 70%",
+     "group_reading": "70% replaced, 12% re-elected",
+     "comparison_reading": "Orthodox 26% replaced, 24% re-elected",
+     "comparison_group": "Orthodox Jews (small sample)"
+    }
+   },
+   {
+    "conclusion": "U.S. military aid to Israel should be cut or eliminated.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the Jewish Electorate Institute's August-September 2026 survey, 58% of Reform Jews favored eliminating (22%) or cutting (36%) U.S. military aid to Israel and 33% favored keeping all of it, against 54% of Orthodox and 53% of Conservative Jews who favored keeping it.",
+     "source_title": "Findings From An Online Survey Of American Jews (September 2026)",
+     "publisher": "Jewish Electorate Institute / The Mellman Group",
+     "year": "2026",
+     "url": "https://irp.cdn-website.com/18f6b19f/files/uploaded/JEI+NEW+POLL+SEPTEMEBER+2026.pdf",
+     "quote": "You support eliminating all $3.3 billion dollars in military aid the United States provides Israel ... Orthodox* 5% 32% 54% Conservative 8% 35% 53% Reform 22% 36% 33%",
+     "group_reading": "58% eliminate or cut; 33% keep",
+     "comparison_reading": "Orthodox 37% eliminate or cut, 54% keep; Conservative 43% and 53%",
+     "comparison_group": "Orthodox and Conservative Jews"
+    }
+   },
+   {
+    "conclusion": "The 2026 U.S. military action against Iran deserves approval.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the Jewish Electorate Institute's August-September 2026 survey, 21% of Reform Jews approved of the U.S. military action against Iran and 70% disapproved, against 63% approval among Orthodox Jews.",
+     "source_title": "Findings From An Online Survey Of American Jews (September 2026)",
+     "publisher": "Jewish Electorate Institute / The Mellman Group",
+     "year": "2026",
+     "url": "https://irp.cdn-website.com/18f6b19f/files/uploaded/JEI+NEW+POLL+SEPTEMEBER+2026.pdf",
+     "quote": "Do you approve or disapprove of the current U.S. military action against Iran? ... Orthodox* 63% 19% 17% Conservative 42% 45% 12% Reform 21% 70% 10%",
+     "group_reading": "21% approve, 70% disapprove",
+     "comparison_reading": "Orthodox 63% approve, 19% disapprove",
+     "comparison_group": "Orthodox Jews (small sample)"
+    }
+   },
+   {
+    "conclusion": "Rabbis should perform same-sex marriage ceremonies.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2019-20 survey, 84% of Reform Jews said rabbis should perform same-sex marriage ceremonies, against 9% of Orthodox Jews.",
+     "source_title": "Jewish Americans in 2020",
+     "publisher": "Pew Research Center",
+     "year": "2019-2020",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf",
+     "quote": "Most Jews say rabbis should perform same-sex marriage ceremonies; Orthodox disagree ... Orthodox 9 82 8 ... Reform 84 7 7",
+     "group_reading": "84% should",
+     "comparison_reading": "9% should, 82% should not",
+     "comparison_group": "Orthodox Jews"
+    }
+   },
+   {
+    "conclusion": "Donald Trump did a good job as president in his first term.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2019-20 surveys, 18% of Reform Jews approved of Trump's job performance, against 81% of Orthodox Jews and 40% of U.S. adults (January 2020).",
+     "source_title": "Jewish Americans in 2020",
+     "publisher": "Pew Research Center",
+     "year": "2019-2020",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf",
+     "quote": "% of U.S. Jews who ____ of Donald Trump's job performance as president ... Orthodox 81 18 ... Reform 18 82 ... U.S. adults 40 58",
+     "group_reading": "18% approved, 82% disapproved",
+     "comparison_reading": "Orthodox 81% approved; U.S. adults 40% approved",
+     "comparison_group": "Orthodox Jews"
+    }
+   }
+  ],
+  "record": [
+   {
+    "did": "Reform Jewish voters backed Democratic House candidates 80% to 15% in November 2026, against 29% to 61% among Orthodox Jewish voters.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "The Jewish Electorate Institute's post-election online survey of 800 Jewish voters (Oct. 29 to Nov. 6, 2026) found Reform voters chose Democrats for the House 80% to 15%.",
+     "source_title": "Findings From A Post Election Survey Of Jewish Voters (November 2026)",
+     "publisher": "Jewish Electorate Institute / The Mellman Group",
+     "year": "2026",
+     "url": "https://irp.cdn-website.com/18f6b19f/files/uploaded/26pres1110-f+Ntl+Jewish+Post+Voting+Survey.pdf",
+     "quote": "The Vote Was Overwhelmingly Democratic Across Demographics Except Republican And Orthodox Jews ... Conservative 60% 37% +23 Reform 80% 15% +65",
+     "group_reading": "80% Democratic, 15% Republican",
+     "comparison_reading": "Orthodox 29% Democratic, 61% Republican",
+     "comparison_group": "Orthodox Jewish voters (small sample)"
+    },
+    "predicts": [
+     7,
+     12
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "The Union for Reform Judaism and the Central Conference of American Rabbis joined a February 11, 2025 federal lawsuit, Mennonite Church USA v. DHS, challenging the rescission of the policy that restricted immigration enforcement at houses of worship.",
+    "evidence": {
+     "kind": "record",
+     "finding": "Georgetown Law's ICAP filed suit in federal court in Washington for more than two dozen Christian and Jewish bodies, with testimonials from each plaintiff including the URJ and the CCAR, claiming violations of the First Amendment and the Religious Freedom Restoration Act.",
+     "source_title": "More Than Two Dozen Christian and Jewish Denominations and Associations Sue to Protect Religious Freedoms (press release)",
+     "publisher": "Institute for Constitutional Advocacy and Protection, Georgetown Law",
+     "year": "2025",
+     "url": "https://www.law.georgetown.edu/icap/wp-content/uploads/sites/32/2025/02/Sensitive-Locations-Press-Release-2.11.25-AM.pdf",
+     "quote": "filed a lawsuit on behalf of over two dozen Christian and Jewish religious denominations and associations in response to the Trump Administration's rescission of the Department of Homeland Security (DHS) \"sensitive locations\" policy"
+    },
+    "predicts": [
+     6,
+     0
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "The Union for Reform Judaism adopted a 2019 resolution to advocate a federal commission to study and develop reparations proposals for slavery and systemic racism.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The URJ's 2019 resolution commits the movement to advocate a federal reparations study commission and urges congregations to act against historic and ongoing racism.",
+     "source_title": "Resolution on the Study and Development of Reparations for Slavery and Systemic Racism in the U.S.",
+     "publisher": "Union for Reform Judaism",
+     "year": "2019",
+     "url": "https://urj.org/what-we-believe/resolutions/resolution-study-and-development-reparations-slavery-and-systemic",
+     "quote": "Advocate for the creation of a federal commission to study and develop proposals for reparations"
+    },
+    "predicts": [
+     4
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "The URJ and the CCAR adopted a June 2020 resolution opposing unilateral Israeli annexation of West Bank land while affirming commitment to Israel's security.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The June 2020 resolution opposes unilateral annexation and says borders should be set only through negotiations involving both Israelis and Palestinians.",
+     "source_title": "Resolution Urging the Israeli Government Not to Carry Out Unilateral West Bank Annexation",
+     "publisher": "Union for Reform Judaism and Central Conference of American Rabbis",
+     "year": "2020",
+     "url": "https://urj.org/what-we-believe/resolutions/resolution-urging-israeli-government-not-carry-out-unilateral-west-bank",
+     "quote": "Oppose any unilateral annexation by Israel's government of parts of the West Bank/Judea and Samaria/Area C"
+    },
+    "predicts": [
+     3,
+     11
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "The Union for Reform Judaism adopted a 2015 resolution affirming full equality for people of all gender identities and urging laws against gender-identity discrimination.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The URJ's 2015 resolution urges legislation and policies that prevent discrimination based on gender identity.",
+     "source_title": "Resolution on the Rights of Transgender and Gender Non-Conforming People",
+     "publisher": "Union for Reform Judaism",
+     "year": "2015",
+     "url": "https://urj.org/what-we-believe/resolutions/resolution-rights-transgender-and-gender-non-conforming-people",
+     "quote": "Urges the adoption and implementation of legislation and policies that prevent discrimination based on gender identity"
+    },
+    "predicts": [
+     5
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "In 2019-20, 24% of Reform Jews said they had hesitated to take part in Jewish observances or events because they felt less safe, and 7% stayed away from at least one.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Among Reform Jews in Pew's 2019-20 survey, 17% hesitated but still participated, 7% hesitated and did not participate, and 32% felt less safe but did not hesitate.",
+     "source_title": "Jewish Americans in 2020",
+     "publisher": "Pew Research Center",
+     "year": "2019-2020",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf",
+     "quote": "Because you feel less safe, have you ... Hesitated but participated in Jewish events ... Hesitated and did not participate ... Have not hesitated ... Reform 2 56 17 7 32",
+     "group_reading": "24% hesitated, 7% did not participate",
+     "comparison_reading": "Orthodox: 14% hesitated but participated, 3% did not participate",
+     "comparison_group": "Orthodox Jews"
+    },
+    "predicts": [
+     2
+    ],
+    "contradicts": []
+   }
+  ],
+  "splits": [
+   {
+    "split": "A partisan minority: about one in five Reform Jews identify with or lean toward the Republican Party, and 15% voted Republican for the House in 2026, so Reform positions are not unanimous Democratic positions.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2019-20 survey, 18% of Reform Jews identified with or leaned Republican and 80% Democratic, against 44% and 52% of U.S. adults.",
+     "source_title": "Jewish Americans in 2020",
+     "publisher": "Pew Research Center",
+     "year": "2019-2020",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf",
+     "quote": "% of U.S. Jews who identify with or lean toward the ... Republican Party Democratic Party ... Reform 18 80 2 ... U.S. adults 44 52 4",
+     "group_reading": "18% Republican/lean, 80% Democratic/lean",
+     "comparison_reading": "44% Republican/lean, 52% Democratic/lean",
+     "comparison_group": "U.S. adults"
+    }
+   },
+   {
+    "split": "Attachment to Israel divides the group: a majority feel attached, but four in ten do not.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2019-20 survey, 23% of Reform Jews were very and 36% somewhat attached to Israel (58% net), while 41% were not too or not at all attached.",
+     "source_title": "Jewish Americans in 2020",
+     "publisher": "Pew Research Center",
+     "year": "2019-2020",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf",
+     "quote": "Most U.S. Jews are emotionally attached to Israel ... NET Very/somewhat Very Somewhat NET Not too/not at all ... Reform 58 23 36 41",
+     "group_reading": "58% attached, 41% not attached"
+    }
+   },
+   {
+    "split": "On U.S. military aid to Israel, Reform Jews split three ways: end it, cut it, or keep all of it.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the Jewish Electorate Institute's August-September 2026 survey, 22% of Reform Jews favored eliminating all U.S. military aid to Israel, 36% cutting it and 33% keeping all of it.",
+     "source_title": "Findings From An Online Survey Of American Jews (September 2026)",
+     "publisher": "Jewish Electorate Institute / The Mellman Group",
+     "year": "2026",
+     "url": "https://irp.cdn-website.com/18f6b19f/files/uploaded/JEI+NEW+POLL+SEPTEMEBER+2026.pdf",
+     "quote": "Which comes closer to your point of view? ... Eliminate Cut Keep ... Reform 22% 36% 33%",
+     "group_reading": "22% eliminate, 36% cut, 33% keep"
+    }
+   },
+   {
+    "split": "Religious belief varies widely: under one in five believe in God as described in the Bible, most believe in some other spiritual force, and about one in five believe in neither.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2019-20 survey, 18% of Reform Jews believed in the God of the Bible, 59% in another higher power or spiritual force, and 21% in neither.",
+     "source_title": "Jewish Americans in 2020",
+     "publisher": "Pew Research Center",
+     "year": "2019-2020",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf",
+     "quote": "Overwhelming majority of Orthodox believe in God of the Bible; most Conservative and Reform do not ... Reform 18 59 21 2",
+     "group_reading": "18% God of the Bible, 59% other spiritual force, 21% neither"
+    }
+   },
+   {
+    "split": "Age: the Reform label is held far more by older than younger Jews, so the group's views lean toward older cohorts.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2019-20 survey, 44% of Jews 65 and older identified as Reform, against 29% of Jews ages 18 to 29.",
+     "source_title": "Jewish Americans in 2020",
+     "publisher": "Pew Research Center",
+     "year": "2019-2020",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf",
+     "quote": "At the other end of the age spectrum, 44% of Jews ages 65 and older identify with the Reform movement, and a quarter say they are Conservative.",
+     "group_reading": "44% of Jews 65 and older are Reform",
+     "comparison_reading": "29% of Jews 18 to 29 are Reform",
+     "comparison_group": "Jews ages 18 to 29"
+    }
+   }
+  ],
+  "not_found": [
+   "Pew's 2024 and 2025 reports on U.S. Jews and the Israel-Hamas war: pewresearch.org web pages returned 403 to the fetch tool, and search results showed no Reform, Conservative or Orthodox breakdown, so none of their figures are used.",
+   "AJC's 2025 State of Antisemitism in America report and Survey of American Jewish Opinion: ajc.org returned 403, so no denominational tables from AJC were read.",
+   "A survey of Reform Jews specifically (rather than all Jewish Americans) on abortion legality, school vouchers, public school chaplains, Ten Commandments displays or other church-state questions.",
+   "Reform-specific survey data on transgender policy, refugee admissions or immigration enforcement at houses of worship.",
+   "A Reform-specific breakdown by age on Israel; Pew's generational figures (37% of Jews 18-29 against 16% of those 65 and older saying the U.S. is too supportive of Israel) cover all U.S. Jews.",
+   "Turnout, donation or campaign-finance records specific to Reform Jews.",
+   "The current status or outcome of Mennonite Church USA v. DHS was not checked.",
+   "PRRI breakdowns for Reform Jews; PRRI reports only Jewish Americans as a whole.",
+   "A verifiable Reform-congregation lawsuit against a state abortion ban: the Florida suit found (Congregation L'Dor Va-Dor) is described as progressive, not as a URJ congregation, so it is not used."
+  ]
+ },
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "confirmed",
+    "note": "Pew 'Jewish Americans in 2020', p.57 gives the quoted sentence word for word (Reform 37%, Conservative 17%, Orthodox 9%). p.10 gives 5.8 million Jewish adults, and p.2 gives 4,718 Jewish respondents surveyed Nov. 19, 2019 to June 3, 2020. 37% of 5.8 million is about 2.1 million. The movement's own count of about 2 million in 825 congregations is not in the finding and was not checked.",
+    "quote": "More than half of U.S. Jews identify with the Reform (37%) or Conservative (17%) movements, while about one-in-ten (9%) identify with Orthodox Judaism.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "confirmed",
+    "note": "PRRI report published Feb. 28, 2024, using the 2023 American Values Atlas (interviews March 9 to Dec. 7, 2023). Three in ten Americans are Adherents (10%) or Sympathizers (20%). The report defines 'qualify as Christian nationalists' as Adherents plus Sympathizers. Jewish Americans are at 8%. The figure covers all Jewish Americans, not Reform Jews, and the finding says so correctly.",
+    "url": "https://prri.org/research/support-for-christian-nationalism-in-all-50-states/"
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "confirmed",
+    "note": "The RAC church-state page has the quoted sentence and grounds the position in Jews' experience of persecution as a religious minority.",
+    "url": "https://rac.org/issues/separation-church-and-state"
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "confirmed",
+    "note": "PRRI report published April 1, 2025, using the 2024 American Values Atlas (March 13 to Dec. 2, 2024). 63% of Americans say abortion should be legal in most or all cases. Jewish Americans (79%) appear in the list of religious groups with majorities saying legal in all or most cases. The figure is for all Jewish Americans, not Reform Jews.",
+    "url": "https://prri.org/research/abortion-views-across-all-50-states-key-insights-from-prris-2024-american-values-atlas/"
+   },
+   {
+    "id": "n1.e1",
+    "verdict": "confirmed",
+    "note": "The CCAR statement of May 3, 2022 on the leaked draft Dobbs opinion, signed by Rabbi Lewis Kamrass and Rabbi Hara E. Person, contains the quoted words.",
+    "url": "https://www.ccarnet.org/?p=13917"
+   },
+   {
+    "id": "n1.e2",
+    "verdict": "confirmed",
+    "note": "The RAC reproductive health page has the sentence word for word.",
+    "url": "https://rac.org/issues/reproductive-health-rights"
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "confirmed",
+    "note": "Pew report p.133 table: Reform 69 (Muslims), 58 (Blacks), 45 (Jews). U.S. adults 49, 37, 18, from a survey of Sept. 3-15, 2019. The table note says the two samples had slightly different response options (see n2.a0).",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+   },
+   {
+    "id": "n2.e1",
+    "verdict": "confirmed",
+    "note": "Pew report p.124 has the sentence word for word, and the p.125 table gives Reform 56% less safe today (Orthodox 69, Conservative 64).",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+   },
+   {
+    "id": "n2.e2",
+    "verdict": "corrected",
+    "note": "The RAC antisemitism page does carry 'Urge Congress to fully fund the Nonprofit Security Grant Program' under 'Demand Full Funding for Jewish Security'. But the page never says the program pays for security at houses of worship. It ties the funding only to Jewish communities affording the security they need against rising antisemitism. The houses-of-worship wording on that page belongs to a separate campaign, the Pray Safe Act. The finding now keeps to what the page says.",
+    "finding": "The Religious Action Center of Reform Judaism asks supporters to urge Congress to fully fund the Nonprofit Security Grant Program so that Jewish communities can afford the security they need against rising antisemitism.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "Urge Congress to fully fund the Nonprofit Security Grant Program",
+    "url": "https://rac.org/issues/antisemitism"
+   },
+   {
+    "id": "n2.a0",
+    "verdict": "confirmed",
+    "note": "Pew report p.133 table note: Jews were offered 'a lot', 'some', 'not much' or 'none at all'. In the earlier general-public survey, 'not much' was replaced with 'only a little'.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+   },
+   {
+    "id": "n2.a1",
+    "verdict": "corrected",
+    "note": "JPPI's October 2025 panel (554 respondents, fielded Oct. 16-20; JPPI says it does not represent all American Jews) does show 63% of Reform respondents feeling safe. But the comparison in that source is with Conservative (59%), Modern Orthodox (61%) and ultra-Orthodox (53%) respondents, a small gap. The finding's opening clause that Reform Jews feel less unsafe than Orthodox or Conservative Jews rests on Pew's 2019-20 data, not on this page. The finding is rewritten to carry JPPI's own figures.",
+    "finding": "In JPPI's October 2025 panel of 554 American Jews, which JPPI says does not represent all American Jews, 63% of Reform respondents said they feel safe as Jews in the U.S., against 59% of Conservative, 61% of Modern Orthodox and 53% of ultra-Orthodox respondents.",
+    "group_reading": "63% of Reform respondents feel safe",
+    "comparison_reading": "59% Conservative, 61% Modern Orthodox, 53% ultra-Orthodox respondents",
+    "quote": "Reform (63%), Conservative (59%), and Modern Orthodox (61%) report feeling safe at higher rates than do the ultra-Orthodox (53%)",
+    "url": "https://jppi.org.il/en/%D7%9E%D7%93%D7%93-%D7%A7%D7%95%D7%9C-%D7%94%D7%A2%D7%9D-%D7%94%D7%99%D7%94%D7%95%D7%93%D7%99-%D7%9C%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2025/"
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "confirmed",
+    "note": "Pew report p.148 table: Orthodox 29 yes, 68 no; Reform 65, 32; U.S. adults 55, 41. The U.S. adults survey ran Feb. 4-15, 2020.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+   },
+   {
+    "id": "n3.e1",
+    "verdict": "confirmed",
+    "note": "The RAC Israel page has the sentence word for word. The same page also backs a two-state outcome with a Jewish state and a Palestinian state.",
+    "url": "https://rac.org/issues/israel-peace-and-security"
+   },
+   {
+    "id": "n3.e2",
+    "verdict": "confirmed",
+    "note": "JPPI October 2025 panel of 554 American Jews (fielded Oct. 16-20). JPPI says the panel does not represent all American Jews and skews toward connected Jews. Reform 93%, Conservative 98% and Modern Orthodox 92% agree that Israel's existence is essential to the long-term future of the Jewish people. Ultra-Orthodox respondents are at 60%.",
+    "url": "https://jppi.org.il/en/%D7%9E%D7%93%D7%93-%D7%A7%D7%95%D7%9C-%D7%94%D7%A2%D7%9D-%D7%94%D7%99%D7%94%D7%95%D7%93%D7%99-%D7%9C%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2025/"
+   },
+   {
+    "id": "n3.a0",
+    "verdict": "confirmed",
+    "note": "Mellman Group slides for the Jewish Electorate Institute: an online survey of 800 Jewish Americans, Aug. 25 to Sept. 3, 2026. Slide 40 gives Reform 22% eliminate all $3.3 billion in military aid, 36% cut but not eliminate, 33% keep, so 58% for cut or eliminate. Orthodox (small sample) is 5/32/54 and Conservative is 8/35/53. The Pew survey ran Nov. 2019 to June 2020, before October 2023.",
+    "url": "https://irp.cdn-website.com/18f6b19f/files/uploaded/JEI+NEW+POLL+SEPTEMEBER+2026.pdf"
+   },
+   {
+    "id": "n3.a1",
+    "verdict": "confirmed",
+    "note": "The researcher left the quote empty. The Pew report p.139 table 'Most U.S. Jews are emotionally attached to Israel' gives Reform: NET very/somewhat 58, very 23, somewhat 36, NET not too/not at all 41.",
+    "quote": "Reform 58 23 36 41 1",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "confirmed",
+    "note": "Pew report p.133 table: Blacks column, Orthodox 23, Reform 58, U.S. adults 37 (Sept. 2019). The response options differed between the two samples.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+   },
+   {
+    "id": "n4.e1",
+    "verdict": "confirmed",
+    "note": "URJ 'Resolution on the Study and Development of Reparations for Slavery and Systemic Racism in the U.S.', year adopted 2019. The text reads: 'THEREFORE, the Union for Reform Judaism resolves to:' followed by the quoted clause.",
+    "url": "https://urj.org/what-we-believe/resolutions/resolution-study-and-development-reparations-slavery-and-systemic"
+   },
+   {
+    "id": "n4.e2",
+    "verdict": "confirmed",
+    "note": "The RAC racial justice page has the sentence word for word, tied to Leviticus 19:17-18.",
+    "url": "https://rac.org/issues/racial-justice"
+   },
+   {
+    "id": "n4.a0",
+    "verdict": "confirmed",
+    "note": "Pew report p.133 rows: Republican/lean Rep. 30 18 43 18 7 8 and Democrat/lean Dem. 75 71 45 53 56 1, so 71% of Jewish Democrats and leaners and 18% of Jewish Republicans and leaners pick Blacks. p.160 shows 80% of Reform Jews are Democrats or lean Democratic. The note on different response options is on the same table.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "confirmed",
+    "note": "Pew report p.101 has the quoted text, and the table gives Orthodox 9% should, 82% should not; Conservative 63%; Reform 84%.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+   },
+   {
+    "id": "n5.e1",
+    "verdict": "confirmed",
+    "note": "Pew report p.133 table: Gays and lesbians column, Reform 47, U.S. adults 38 (Sept. 2019). The response options differed.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+   },
+   {
+    "id": "n5.e2",
+    "verdict": "confirmed",
+    "note": "URJ 'Resolution on the Rights of Transgender and Gender Non-Conforming People', year adopted 2015. The text reads: 'THEREFORE, BE IT RESOLVED THAT the Union for Reform Judaism: 1. Affirms its commitment to the full equality, inclusion and acceptance of people of all gender identities and gender expressions'.",
+    "url": "https://urj.org/what-we-believe/resolutions/resolution-rights-transgender-and-gender-non-conforming-people"
+   },
+   {
+    "id": "n5.a0",
+    "verdict": "confirmed",
+    "note": "Mellman Group slides for the Jewish Electorate Institute: an online survey of 800 Jewish voters who voted in November 2026, fielded Oct. 29 to Nov. 6, 2026. Slide 12, 'Most Important Issue Among Dem Voters', puts Transgender Issues at 12% 'one of the most important'. 39% call it one of the most or very important. 'Dem voters' means Jewish voters who voted Democratic. The Conservative 63% figure is from Pew p.101, also confirmed.",
+    "url": "https://irp.cdn-website.com/18f6b19f/files/uploaded/26pres1110-f+Ntl+Jewish+Post+Voting+Survey.pdf"
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "corrected",
+    "note": "The words are real, but they come from Rabbi Rick Jacobs's plaintiff testimonial in a February 11, 2025 press release from Georgetown Law's ICAP. The press release announces the suit (Mennonite Church USA et al. v. DHS). The words are not in the lawsuit itself, so the source is the organisation's own statement and not a court record. The URJ is among the plaintiffs, since the release gives 'testimonials from each plaintiff'.",
+    "finding": "In a February 11, 2025 press release announcing a lawsuit by more than two dozen Christian and Jewish bodies against the Department of Homeland Security over its rescinded sensitive-locations policy, Rabbi Rick Jacobs of the Union for Reform Judaism said the plaintiffs aim to keep Reform congregations places where immigrants, including undocumented immigrants, can enter to worship and obtain services.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "to ensure that our congregations remain places where immigrants - including those who may be undocumented - can enter to worship, seek pastoral counsel, learn, socialize, obtain needed services and support",
+    "url": "https://www.law.georgetown.edu/icap/wp-content/uploads/sites/32/2025/02/Sensitive-Locations-Press-Release-2.11.25-AM.pdf",
+    "kind": "platform"
+   },
+   {
+    "id": "n6.e1",
+    "verdict": "confirmed",
+    "note": "Pew report p.165 table: Immigration column, Orthodox 68, Conservative 30, Reform 17. On p.162, 18% of Reform Jews approved of Trump's overall job performance.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+   },
+   {
+    "id": "n6.a0",
+    "verdict": "confirmed",
+    "note": "The press release lists a plaintiff testimonial from Rabbi Jacob Blumenthal for the United Synagogue of Conservative Judaism and the Rabbinical Assembly. Reconstructing Judaism and the CCAR also joined.",
+    "url": "https://www.law.georgetown.edu/icap/wp-content/uploads/sites/32/2025/02/Sensitive-Locations-Press-Release-2.11.25-AM.pdf"
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "confirmed",
+    "note": "The URJ page 'URJ Resolution on Free and Accessible Elections' is dated 2020, and its first resolved clause reads as quoted: 'Affirms our commitment to supporting a healthy democracy through elections that are safe, fair, and accessible.'"
+   },
+   {
+    "id": "n7.e1",
+    "verdict": "confirmed",
+    "note": "Slides 12 and 13 of the JEI/Mellman post-election deck (800 Jewish voters, Oct. 29 to Nov. 6, 2026) show Protecting Democracy as '% one of the most important' issue at 54% among Dem voters, where it ranks first, and 33% among GOP voters. The deck defines Dem voters as Jews who voted Democratic."
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "confirmed",
+    "note": "Pew, Jewish Americans in 2020, report p. 69: under 'provides them with a great deal of meaning and fulfillment', Spending time with family reads Reform 75 and U.S. adults 74."
+   },
+   {
+    "id": "n8.a0",
+    "verdict": "confirmed",
+    "note": "Pew report p. 68 has the quoted sentence word for word, and the p. 69 table shows Orthodox at 86. The survey item asks only about meaning and fulfillment and says nothing about family policy."
+   },
+   {
+    "id": "n9.e0",
+    "verdict": "confirmed",
+    "note": "Pew report p. 69: 'Your job, career or education' reads Reform 34 and U.S. adults 35."
+   },
+   {
+    "id": "n10.e0",
+    "verdict": "corrected",
+    "finding": "The Religious Action Center's church-state page says voucher programs divert public taxpayer money to private schools, including parochial and other religious schools, and says the RAC belongs to the National Coalition for Public Education, which opposes funneling public money to private and religious schools through vouchers.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "Voucher programs divert public taxpayer money to private schools, including parochial and other religious schools.",
+    "url": "https://rac.org/issues/separation-church-and-state",
+    "kind": "platform",
+    "note": "The quote is on the page. The School Vouchers section never says in its own voice that the RAC opposes vouchers or why. The opposition appears only through the RAC's membership in the National Coalition for Public Education, which 'opposes the funneling of public money to private and religious schools through vouchers.' The money goes to private schools, which include religious ones, not to religious schools alone."
+   },
+   {
+    "id": "n10.e1",
+    "verdict": "confirmed",
+    "note": "The quote is the RAC's Take Action item 'Tell your Governor that Chaplains Don't Belong in Public Schools'. That item names no state. The same page links a press release dated February 29, 2024, 'RAC-TX and Interfaith Partners Lead Successful Pushback to School Chaplain Bill', which reports six months of work with interfaith partners. So the Texas opposition ran up to February 2024 rather than starting then."
+   },
+   {
+    "id": "n10.e2",
+    "verdict": "confirmed",
+    "note": "Pew report p. 59: 'religion is very important' reads Reform 14 and U.S. adults 41. The U.S. adults figure comes from a separate Pew survey of Aug. 3-16, 2020."
+   },
+   {
+    "id": "n11.e0",
+    "verdict": "confirmed",
+    "note": "The URJ page 'Resolution Urging the Israeli Government Not to Carry Out Unilateral West Bank Annexation' was adopted in June 2020 by the URJ and the CCAR, and its first resolved clause is the quoted text."
+   },
+   {
+    "id": "n11.e1",
+    "verdict": "confirmed",
+    "note": "Slide 37 of the JEI/Mellman deck (800 Jewish Americans, Aug. 25 to Sept. 3, 2026) shows Re-elected / Replaced at Orthodox* 24% / 26%, Conservative 21% / 49% and Reform 12% / 70%. The Orthodox row is marked as a small sample. The question asked about re-election 'this October'."
+   },
+   {
+    "id": "n11.e2",
+    "verdict": "confirmed",
+    "note": "Pew report p. 139: NET very or somewhat attached reads Orthodox 82, Conservative 78 and Reform 58. The full Reform row is 58 / 23 / 36 / 41 (net, very, somewhat, net not too or not at all)."
+   },
+   {
+    "id": "n11.a0",
+    "verdict": "confirmed",
+    "note": "The 22% is slide 40 of the cited JEI Aug-Sept 2026 deck, where Reform reads Eliminate 22%, Cut 36%, Keep 33%. 'Eliminate' means ending all $3.3 billion in U.S. military aid. The 41% is not in that deck. It comes from the Pew 2020 report, p. 139 (Reform NET not too or not at all attached 41), which I also read and which agrees."
+   },
+   {
+    "id": "n12.e0",
+    "verdict": "confirmed",
+    "note": "Slides 2 and 5 of the JEI/Mellman post-election deck: 800 Jewish voters, Oct. 29 to Nov. 6, 2026. The House vote reads Orthodox* 29% Dem, 61% GOP (marked as a small sample) and Reform 80% Dem, 15% GOP."
+   },
+   {
+    "id": "n12.e1",
+    "verdict": "confirmed",
+    "note": "Slide 31 of the JEI Aug-Sept 2026 deck, asked among Democrats only: 'The rise of anti-Israel candidates in the Democratic Party is making it harder for you to personally identify as a Democrat' reads Agree 35% (13% strongly), Disagree 52%, Not Sure 13%."
+   },
+   {
+    "id": "n12.e2",
+    "verdict": "confirmed",
+    "note": "Pew report p. 169, 'Half of U.S. Jews say the Democratic Party is friendly toward American Jews': the Democratic Party columns read Reform 59 friendly / 33 neutral / 6 unfriendly and Orthodox 22 / 38 / 35. The question is about friendliness toward Jews in the United States."
+   },
+   {
+    "id": "n12.a0",
+    "verdict": "corrected",
+    "finding": "In the Jewish Electorate Institute's August-September 2026 survey, 58% of Reform Jews favored cutting (36%) or eliminating (22%) U.S. military aid to Israel, and in its November 2026 post-election survey 28% of Jewish Democratic voters said they voted for candidates whose views on Israel concerned them because of other factors.",
+    "group_reading": "58% of Reform Jews favored cutting or ending military aid; 28% of Jewish Democratic voters backed candidates despite concerns about their Israel views",
+    "comparison_reading": "16% of Jewish Republican voters backed candidates despite concerns about their Israel views",
+    "quote": "Did you vote for any candidates whose views on Israel concern you, but you supported them because of other factors? ... Among Dem Voters ... Yes 28%",
+    "url": "https://irp.cdn-website.com/18f6b19f/files/uploaded/26pres1110-f+Ntl+Jewish+Post+Voting+Survey.pdf",
+    "kind": "survey",
+    "note": "Both figures are right, but the cited post-election deck has only the 28% (slide 28, Dem voters 28% Yes, GOP voters 16%). It has no slide on military aid by denomination. The 58% is from the August-September deck (https://irp.cdn-website.com/18f6b19f/files/uploaded/JEI+NEW+POLL+SEPTEMEBER+2026.pdf, slide 40: 'Reform 22% 36% 33%'). The corrected finding names which survey each figure comes from. I dropped the opening clause about 'such a nominee' because it does not stand alone."
+   },
+   {
+    "id": "s0",
+    "verdict": "confirmed",
+    "note": "Pew PDF p.123 table: Reform 77 more, 4 more people hold views, 40 feel more free, 32 both; Orthodox 83/15/26/41; Republican/lean Rep 61/14/17/28. Shares are of all Reform Jews, not only of those who saw a rise, which is how the finding reads. Survey Nov. 19, 2019 to June 3, 2020."
+   },
+   {
+    "id": "s1",
+    "verdict": "confirmed",
+    "note": "JEI/Mellman deck slide 38 (survey of 800 Jewish Americans, Aug. 25 to Sept. 3, 2026): Reform 64% Great Deal+ (one of the most or a great deal of concern), 32% Some/Not; Orthodox* 33% (marked small sample), Conservative 44%."
+   },
+   {
+    "id": "s2",
+    "verdict": "confirmed",
+    "note": "Pew PDF p.133 table: Reform 69 Muslims, 58 Blacks, 45 Jews face a lot of discrimination; Orthodox 18, 23, 53. Chart title matches the quote."
+   },
+   {
+    "id": "s3",
+    "verdict": "confirmed",
+    "note": "Pew PDF p.148 table: Reform 65 yes, 32 no; Orthodox 29 yes, 68 no. Quoted sentence appears verbatim in the text beside the chart."
+   },
+   {
+    "id": "s4",
+    "verdict": "confirmed",
+    "note": "RAC immigration justice page carries the quoted sentence verbatim and also cites Leviticus 19:33-34 on loving the stranger. Page is undated."
+   },
+   {
+    "id": "a0",
+    "verdict": "confirmed",
+    "note": "Pew PDF p.66 table: Reform 64 working for justice/equality essential, 5 observing Jewish law; Orthodox 43 and 83. Full rows in the quote match the table."
+   },
+   {
+    "id": "a1",
+    "verdict": "confirmed",
+    "note": "Georgetown ICAP press release of Feb. 11, 2025, p.5: the quoted testimonial is attributed to Rabbi Rick Jacobs, Union for Reform Judaism, given among testimonials from each plaintiff in Mennonite Church USA et al. v. DHS. The suit was brought by more than two dozen bodies, not by the Reform movement alone."
+   },
+   {
+    "id": "a2",
+    "verdict": "confirmed",
+    "note": "Pew PDF p.66 table: remembering the Holocaust essential, Reform 79, Orthodox 51. Quoted sentence appears verbatim on p.65."
+   },
+   {
+    "id": "a3",
+    "verdict": "confirmed",
+    "note": "CCAR statement of May 3, 2022 on the leaked draft Supreme Court opinion overturning Roe v. Wade, signed by Rabbi Lewis Kamrass and Rabbi Hara E. Person: \"Moreover, the decision apparently contemplated by a Supreme Court majority would violate the religious freedom of Jews and others whose religious traditions, like ours, permit abortion.\" The page speaks of bodily autonomy, not of dignity or conscience."
+   },
+   {
+    "id": "c0",
+    "verdict": "confirmed",
+    "note": "Pew PDF p.67 table: believe in God as described in the Bible, Reform 18, Orthodox 93, U.S. adults 56 (U.S. adults from a separate survey, Jan. 21 to Feb. 3, 2020). Quoted sentence is verbatim."
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "note": "Pew PDF p.133 table: Reform 58 say Blacks face a lot of discrimination; U.S. adults 37 (survey Sept. 3-15, 2019). Pew notes the general public got slightly different response options."
+   },
+   {
+    "id": "c2",
+    "verdict": "confirmed",
+    "note": "Pew PDF p.133 table: Reform 69 say Muslims face a lot of discrimination; U.S. adults 49 (Sept. 3-15, 2019)."
+   },
+   {
+    "id": "c3",
+    "verdict": "confirmed",
+    "note": "JEI/Mellman deck slide 37: Reform 12% re-elected, 70% replaced; Orthodox* 24% re-elected, 26% replaced (small sample). Question also offered doesn't matter."
+   },
+   {
+    "id": "c4",
+    "verdict": "confirmed",
+    "note": "JEI/Mellman deck slide 40: Reform 22 eliminate, 36 cut, 33 keep; Orthodox* 5/32/54 (37 eliminate or cut); Conservative 8/35/53 (43 eliminate or cut). Option wording matches the quote."
+   },
+   {
+    "id": "c5",
+    "verdict": "confirmed",
+    "note": "JEI/Mellman deck slide 46: Reform 21 approve, 70 disapprove, 10 undecided; Orthodox* 63/19/17 (small sample)."
+   },
+   {
+    "id": "c6",
+    "verdict": "confirmed",
+    "note": "Pew PDF p.101 table: rabbis should perform same-sex marriage ceremonies, Reform 84 should, 7 should not, 7 it depends; Orthodox 9/82/8."
+   },
+   {
+    "id": "c7",
+    "verdict": "confirmed",
+    "note": "Pew PDF p.162 table: Reform 18 approved, 82 disapproved; Orthodox 81 approved; U.S. adults 40 approved, 58 disapproved (Jan. 6-19, 2020 survey, which offered two response options instead of four)."
+   },
+   {
+    "id": "r0",
+    "verdict": "confirmed",
+    "note": "JEI/Mellman post-election deck: online survey of 800 Jewish voters who voted in November 2026, Oct. 29 to Nov. 6, 2026 (slide 2); House vote Reform 80% Dem, 15% GOP, +65; Orthodox* 29% Dem, 61% GOP (small sample) (slide 5)."
+   },
+   {
+    "id": "r1",
+    "verdict": "confirmed",
+    "note": "Georgetown ICAP press release dated Feb. 11, 2025: ICAP filed suit for over two dozen Christian and Jewish denominations and associations over the rescission of the DHS sensitive locations policy; case Mennonite Church USA et al. v. United States Department of Homeland Security et al., federal district court in Washington, DC; First Amendment and RFRA claims; testimonials from each plaintiff include Rabbi Hara Person for CCAR and Rabbi Rick Jacobs for URJ. Source is plaintiffs' counsel's press release, not the court docket."
+   },
+   {
+    "id": "r2",
+    "verdict": "confirmed",
+    "note": "URJ resolution page, Year Adopted 2019: resolves to \"Advocate for the creation of a federal commission to study and develop proposals for reparations\" and to \"Urge our congregations and their members to take active steps to redress the destructive effects of historic and ongoing systemic racism\"."
+   },
+   {
+    "id": "r3",
+    "verdict": "corrected",
+    "note": "Resolution adopted June 2020 by URJ and CCAR. Clause 1 opposes unilateral annexation as quoted, and the text speaks of an abiding commitment to the security of Israel. But the word borders does not appear: clause 3 says the permanent status of occupied territory and the settlements is to be settled only by negotiations involving both Israelis and Palestinians.",
+    "finding": "The URJ and CCAR's June 2020 resolution opposes any unilateral Israeli annexation of parts of the West Bank and asserts that the permanent status of occupied territory and the settlements should be determined only through negotiations involving both Israelis and Palestinians.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "Assert that the permanent status of occupied territory and the settlements should be determined only as a result of bilateral or multilateral negotiations involving both Israelis and Palestinians",
+    "url": "https://urj.org/what-we-believe/resolutions/resolution-urging-israeli-government-not-carry-out-unilateral-west-bank",
+    "kind": "platform"
+   },
+   {
+    "id": "r4",
+    "verdict": "confirmed",
+    "note": "URJ Resolution on the Rights of Transgender and Gender Non-Conforming People, adopted 2015: affirms full equality for people of all gender identities and gender expressions and urges legislation and policies that prevent discrimination based on gender identity and expression. The quote stops before \"and expression\"."
+   },
+   {
+    "id": "r5",
+    "verdict": "confirmed",
+    "note": "Pew PDF p.125 table: Reform 2 more safe, 56 less safe, 17 hesitated but participated, 7 hesitated and did not participate, 32 have not hesitated; Orthodox 14 and 3. All are shares of all Reform Jews."
+   },
+   {
+    "id": "sp0",
+    "verdict": "confirmed",
+    "note": "Pew PDF p.160 table: Reform 18 Republican/lean, 80 Democratic/lean, 2 other; U.S. adults 44/52/4 (separate survey, Jan. 21 to Feb. 3, 2020)."
+   },
+   {
+    "id": "sp1",
+    "verdict": "confirmed",
+    "note": "Pew PDF p.139 table: Reform NET very/somewhat 58, very 23, somewhat 36, NET not too/not at all 41."
+   },
+   {
+    "id": "sp2",
+    "verdict": "confirmed",
+    "note": "JEI/Mellman deck slide 40: Reform 22% eliminate, 36% cut, 33% keep."
+   },
+   {
+    "id": "sp3",
+    "verdict": "confirmed",
+    "note": "Pew PDF p.67 table: Reform 18 God of the Bible, 59 other higher power/spiritual force, 21 neither, 2 unclear."
+   },
+   {
+    "id": "sp4",
+    "verdict": "confirmed",
+    "note": "Pew PDF p.58 table and text: Reform is 44% of Jews 65 and older and 29% of Jews 18 to 29. Quoted sentence is verbatim."
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "shown",
+    "objection": "PRRI's 2023 reading covers all Jewish Americans rather than Reform Jews, and the religiously unaffiliated (7%) reject Christian nationalism as often as Jewish Americans (8%), so the gap marks Reform Jews as people outside the Christian majority rather than as people moved by government neutrality more than other non-Christian Americans.",
+    "objection_url": "https://prri.org/research/support-for-christian-nationalism-in-all-50-states/"
+   },
+   {
+    "need": 1,
+    "tie": "shown",
+    "objection": "PRRI's 79% reading covers all Jewish Americans, Orthodox Jews included, so nothing in the evidence shows how many Reform Jews hold that abortion should be legal, and the Central Conference of American Rabbis statement speaks for Reform rabbis rather than for Reform Jews in the pews.",
+    "objection_url": "https://prri.org/research/abortion-views-across-all-50-states-key-insights-from-prris-2024-american-values-atlas/"
+   },
+   {
+    "need": 2,
+    "tie": "shown",
+    "objection": "Pew notes that its 2019 general-public sample got different answer options from its Jewish sample, so the 45% against 18% gap for Reform Jews is not like-for-like, and the same survey found Reform Jews less likely to feel less safe (56%) than Orthodox (69%) or Conservative (64%) Jews.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+   },
+   {
+    "need": 3,
+    "tie": "weak",
+    "objection": "Pew's 65% against 55% reading for Reform Jews dates from 2019-20, before the October 2023 attack and the Gaza war, and a Mellman Group survey for the Jewish Electorate Institute in August and September 2026 found 58% of Reform Jews favoring cutting or eliminating U.S. military aid to Israel, so the old ten-point gap may no longer describe what Reform Jews need from Israel.",
+    "objection_url": "https://irp.cdn-website.com/18f6b19f/files/uploaded/JEI+NEW+POLL+SEPTEMEBER+2026.pdf"
+   },
+   {
+    "need": 4,
+    "tie": "shown",
+    "objection": "Pew's own figures show the view tracking party, with 71% of Jewish Democrats and 18% of Jewish Republicans saying Black Americans face a lot of discrimination and 80% of Reform Jews leaning Democratic, so the 58% against 37% gap may measure Reform Jews' partisanship rather than a need that sets Reform Jews apart.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+   },
+   {
+    "need": 5,
+    "tie": "shown",
+    "objection": "Orthodox Jews are the one Jewish group whose tradition forbids same-sex weddings, so comparing Reform Jews only with Orthodox Jews inflates the gap: Pew found 76% of Jews with no particular branch and 71% of all U.S. Jews also say rabbis should perform same-sex marriage ceremonies, against 84% of Reform Jews.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+   },
+   {
+    "need": 6,
+    "tie": "shown",
+    "objection": "Reform Jews in Pew's 2019-20 survey rated Donald Trump's handling of immigration excellent or good (17%) at almost the same rate as they approved of his overall job as president (18%), so the gap with Orthodox Jews measures views of Trump more than a need about immigrants in synagogues.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+   },
+   {
+    "need": 7,
+    "tie": "weak",
+    "objection": "The 54% against 33% gap compares Jewish Democratic voters with Jewish Republican voters, not Reform Jews with anyone, and naming protecting democracy as a top issue is broader than wanting safe, fair and open elections, so the only evidence specific to Reform Jews is the Union for Reform Judaism's 2020 resolution, a platform rather than a reading of its members.",
+    "objection_url": "https://irp.cdn-website.com/18f6b19f/files/uploaded/26pres1110-f+Ntl+Jewish+Post+Voting+Survey.pdf"
+   },
+   {
+    "need": 8,
+    "tie": "shown",
+    "objection": "The near match between Reform Jews (75%) and U.S. adults (74%) comes from Pew surveys taken in 2019 and 2020, and finding family time meaningful does not show that Reform Jews lack such time or need anything to secure it.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+   },
+   {
+    "need": 9,
+    "tie": "shown",
+    "objection": "Pew's 2019-20 figure that only 34% of Reform Jews draw a great deal of meaning from their job, career or education means about two-thirds of Reform Jews do not, so meaningful work is a minority source of meaning for Reform Jews rather than a shared need.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+   },
+   {
+    "need": 10,
+    "tie": "weak",
+    "objection": "Reform Jews' lower share saying religion is very important (14% against 41% of U.S. adults) measures personal religiosity, not support for keeping religion and public money out of public schools, and the only direct evidence of that stance is the Religious Action Center's own platform.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+   },
+   {
+    "need": 11,
+    "tie": "shown",
+    "objection": "Reform Jews were less likely than Orthodox Jews to feel emotionally attached to Israel in Pew's 2019-20 survey (58% against 82%), and the Orthodox reading on replacing Netanyahu rests on a small sample, so the 70% against 26% gap shows opposition to one leader more than a need to stay attached to Israel.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+   },
+   {
+    "need": 12,
+    "tie": "shown",
+    "objection": "Backing Democratic House candidates shows party loyalty among Reform Jewish voters rather than a need for a party that also serves Israel's security: in the Jewish Electorate Institute's August-September 2026 survey 58% of Reform Jews favored cutting or ending U.S. military aid to Israel, and 52% of Jewish Democrats disagreed that anti-Israel candidates made it harder to identify as a Democrat.",
+    "objection_url": "https://irp.cdn-website.com/18f6b19f/files/uploaded/JEI+NEW+POLL+SEPTEMEBER+2026.pdf"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "confirmed",
+     "note": "Pew 'Jewish Americans in 2020', p.57 gives the quoted sentence word for word (Reform 37%, Conservative 17%, Orthodox 9%). p.10 gives 5.8 million Jewish adults, and p.2 gives 4,718 Jewish respondents surveyed Nov. 19, 2019 to June 3, 2020. 37% of 5.8 million is about 2.1 million. The movement's own count of about 2 million in 825 congregations is not in the finding and was not checked.",
+     "quote": "More than half of U.S. Jews identify with the Reform (37%) or Conservative (17%) movements, while about one-in-ten (9%) identify with Orthodox Judaism.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "confirmed",
+     "note": "PRRI report published Feb. 28, 2024, using the 2023 American Values Atlas (interviews March 9 to Dec. 7, 2023). Three in ten Americans are Adherents (10%) or Sympathizers (20%). The report defines 'qualify as Christian nationalists' as Adherents plus Sympathizers. Jewish Americans are at 8%. The figure covers all Jewish Americans, not Reform Jews, and the finding says so correctly.",
+     "url": "https://prri.org/research/support-for-christian-nationalism-in-all-50-states/"
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "confirmed",
+     "note": "The RAC church-state page has the quoted sentence and grounds the position in Jews' experience of persecution as a religious minority.",
+     "url": "https://rac.org/issues/separation-church-and-state"
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "confirmed",
+     "note": "PRRI report published April 1, 2025, using the 2024 American Values Atlas (March 13 to Dec. 2, 2024). 63% of Americans say abortion should be legal in most or all cases. Jewish Americans (79%) appear in the list of religious groups with majorities saying legal in all or most cases. The figure is for all Jewish Americans, not Reform Jews.",
+     "url": "https://prri.org/research/abortion-views-across-all-50-states-key-insights-from-prris-2024-american-values-atlas/"
+    },
+    {
+     "id": "n1.e1",
+     "verdict": "confirmed",
+     "note": "The CCAR statement of May 3, 2022 on the leaked draft Dobbs opinion, signed by Rabbi Lewis Kamrass and Rabbi Hara E. Person, contains the quoted words.",
+     "url": "https://www.ccarnet.org/?p=13917"
+    },
+    {
+     "id": "n1.e2",
+     "verdict": "confirmed",
+     "note": "The RAC reproductive health page has the sentence word for word.",
+     "url": "https://rac.org/issues/reproductive-health-rights"
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "confirmed",
+     "note": "Pew report p.133 table: Reform 69 (Muslims), 58 (Blacks), 45 (Jews). U.S. adults 49, 37, 18, from a survey of Sept. 3-15, 2019. The table note says the two samples had slightly different response options (see n2.a0).",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+    },
+    {
+     "id": "n2.e1",
+     "verdict": "confirmed",
+     "note": "Pew report p.124 has the sentence word for word, and the p.125 table gives Reform 56% less safe today (Orthodox 69, Conservative 64).",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+    },
+    {
+     "id": "n2.e2",
+     "verdict": "corrected",
+     "note": "The RAC antisemitism page does carry 'Urge Congress to fully fund the Nonprofit Security Grant Program' under 'Demand Full Funding for Jewish Security'. But the page never says the program pays for security at houses of worship. It ties the funding only to Jewish communities affording the security they need against rising antisemitism. The houses-of-worship wording on that page belongs to a separate campaign, the Pray Safe Act. The finding now keeps to what the page says.",
+     "finding": "The Religious Action Center of Reform Judaism asks supporters to urge Congress to fully fund the Nonprofit Security Grant Program so that Jewish communities can afford the security they need against rising antisemitism.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "Urge Congress to fully fund the Nonprofit Security Grant Program",
+     "url": "https://rac.org/issues/antisemitism"
+    },
+    {
+     "id": "n2.a0",
+     "verdict": "confirmed",
+     "note": "Pew report p.133 table note: Jews were offered 'a lot', 'some', 'not much' or 'none at all'. In the earlier general-public survey, 'not much' was replaced with 'only a little'.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+    },
+    {
+     "id": "n2.a1",
+     "verdict": "corrected",
+     "note": "JPPI's October 2025 panel (554 respondents, fielded Oct. 16-20; JPPI says it does not represent all American Jews) does show 63% of Reform respondents feeling safe. But the comparison in that source is with Conservative (59%), Modern Orthodox (61%) and ultra-Orthodox (53%) respondents, a small gap. The finding's opening clause that Reform Jews feel less unsafe than Orthodox or Conservative Jews rests on Pew's 2019-20 data, not on this page. The finding is rewritten to carry JPPI's own figures.",
+     "finding": "In JPPI's October 2025 panel of 554 American Jews, which JPPI says does not represent all American Jews, 63% of Reform respondents said they feel safe as Jews in the U.S., against 59% of Conservative, 61% of Modern Orthodox and 53% of ultra-Orthodox respondents.",
+     "group_reading": "63% of Reform respondents feel safe",
+     "comparison_reading": "59% Conservative, 61% Modern Orthodox, 53% ultra-Orthodox respondents",
+     "quote": "Reform (63%), Conservative (59%), and Modern Orthodox (61%) report feeling safe at higher rates than do the ultra-Orthodox (53%)",
+     "url": "https://jppi.org.il/en/%D7%9E%D7%93%D7%93-%D7%A7%D7%95%D7%9C-%D7%94%D7%A2%D7%9D-%D7%94%D7%99%D7%94%D7%95%D7%93%D7%99-%D7%9C%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2025/"
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "confirmed",
+     "note": "Pew report p.148 table: Orthodox 29 yes, 68 no; Reform 65, 32; U.S. adults 55, 41. The U.S. adults survey ran Feb. 4-15, 2020.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+    },
+    {
+     "id": "n3.e1",
+     "verdict": "confirmed",
+     "note": "The RAC Israel page has the sentence word for word. The same page also backs a two-state outcome with a Jewish state and a Palestinian state.",
+     "url": "https://rac.org/issues/israel-peace-and-security"
+    },
+    {
+     "id": "n3.e2",
+     "verdict": "confirmed",
+     "note": "JPPI October 2025 panel of 554 American Jews (fielded Oct. 16-20). JPPI says the panel does not represent all American Jews and skews toward connected Jews. Reform 93%, Conservative 98% and Modern Orthodox 92% agree that Israel's existence is essential to the long-term future of the Jewish people. Ultra-Orthodox respondents are at 60%.",
+     "url": "https://jppi.org.il/en/%D7%9E%D7%93%D7%93-%D7%A7%D7%95%D7%9C-%D7%94%D7%A2%D7%9D-%D7%94%D7%99%D7%94%D7%95%D7%93%D7%99-%D7%9C%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2025/"
+    },
+    {
+     "id": "n3.a0",
+     "verdict": "confirmed",
+     "note": "Mellman Group slides for the Jewish Electorate Institute: an online survey of 800 Jewish Americans, Aug. 25 to Sept. 3, 2026. Slide 40 gives Reform 22% eliminate all $3.3 billion in military aid, 36% cut but not eliminate, 33% keep, so 58% for cut or eliminate. Orthodox (small sample) is 5/32/54 and Conservative is 8/35/53. The Pew survey ran Nov. 2019 to June 2020, before October 2023.",
+     "url": "https://irp.cdn-website.com/18f6b19f/files/uploaded/JEI+NEW+POLL+SEPTEMEBER+2026.pdf"
+    },
+    {
+     "id": "n3.a1",
+     "verdict": "confirmed",
+     "note": "The researcher left the quote empty. The Pew report p.139 table 'Most U.S. Jews are emotionally attached to Israel' gives Reform: NET very/somewhat 58, very 23, somewhat 36, NET not too/not at all 41.",
+     "quote": "Reform 58 23 36 41 1",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "confirmed",
+     "note": "Pew report p.133 table: Blacks column, Orthodox 23, Reform 58, U.S. adults 37 (Sept. 2019). The response options differed between the two samples.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+    },
+    {
+     "id": "n4.e1",
+     "verdict": "confirmed",
+     "note": "URJ 'Resolution on the Study and Development of Reparations for Slavery and Systemic Racism in the U.S.', year adopted 2019. The text reads: 'THEREFORE, the Union for Reform Judaism resolves to:' followed by the quoted clause.",
+     "url": "https://urj.org/what-we-believe/resolutions/resolution-study-and-development-reparations-slavery-and-systemic"
+    },
+    {
+     "id": "n4.e2",
+     "verdict": "confirmed",
+     "note": "The RAC racial justice page has the sentence word for word, tied to Leviticus 19:17-18.",
+     "url": "https://rac.org/issues/racial-justice"
+    },
+    {
+     "id": "n4.a0",
+     "verdict": "confirmed",
+     "note": "Pew report p.133 rows: Republican/lean Rep. 30 18 43 18 7 8 and Democrat/lean Dem. 75 71 45 53 56 1, so 71% of Jewish Democrats and leaners and 18% of Jewish Republicans and leaners pick Blacks. p.160 shows 80% of Reform Jews are Democrats or lean Democratic. The note on different response options is on the same table.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+    },
+    {
+     "id": "n5.e0",
+     "verdict": "confirmed",
+     "note": "Pew report p.101 has the quoted text, and the table gives Orthodox 9% should, 82% should not; Conservative 63%; Reform 84%.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+    },
+    {
+     "id": "n5.e1",
+     "verdict": "confirmed",
+     "note": "Pew report p.133 table: Gays and lesbians column, Reform 47, U.S. adults 38 (Sept. 2019). The response options differed.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+    },
+    {
+     "id": "n5.e2",
+     "verdict": "confirmed",
+     "note": "URJ 'Resolution on the Rights of Transgender and Gender Non-Conforming People', year adopted 2015. The text reads: 'THEREFORE, BE IT RESOLVED THAT the Union for Reform Judaism: 1. Affirms its commitment to the full equality, inclusion and acceptance of people of all gender identities and gender expressions'.",
+     "url": "https://urj.org/what-we-believe/resolutions/resolution-rights-transgender-and-gender-non-conforming-people"
+    },
+    {
+     "id": "n5.a0",
+     "verdict": "confirmed",
+     "note": "Mellman Group slides for the Jewish Electorate Institute: an online survey of 800 Jewish voters who voted in November 2026, fielded Oct. 29 to Nov. 6, 2026. Slide 12, 'Most Important Issue Among Dem Voters', puts Transgender Issues at 12% 'one of the most important'. 39% call it one of the most or very important. 'Dem voters' means Jewish voters who voted Democratic. The Conservative 63% figure is from Pew p.101, also confirmed.",
+     "url": "https://irp.cdn-website.com/18f6b19f/files/uploaded/26pres1110-f+Ntl+Jewish+Post+Voting+Survey.pdf"
+    },
+    {
+     "id": "n6.e0",
+     "verdict": "corrected",
+     "note": "The words are real, but they come from Rabbi Rick Jacobs's plaintiff testimonial in a February 11, 2025 press release from Georgetown Law's ICAP. The press release announces the suit (Mennonite Church USA et al. v. DHS). The words are not in the lawsuit itself, so the source is the organisation's own statement and not a court record. The URJ is among the plaintiffs, since the release gives 'testimonials from each plaintiff'.",
+     "finding": "In a February 11, 2025 press release announcing a lawsuit by more than two dozen Christian and Jewish bodies against the Department of Homeland Security over its rescinded sensitive-locations policy, Rabbi Rick Jacobs of the Union for Reform Judaism said the plaintiffs aim to keep Reform congregations places where immigrants, including undocumented immigrants, can enter to worship and obtain services.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "to ensure that our congregations remain places where immigrants - including those who may be undocumented - can enter to worship, seek pastoral counsel, learn, socialize, obtain needed services and support",
+     "url": "https://www.law.georgetown.edu/icap/wp-content/uploads/sites/32/2025/02/Sensitive-Locations-Press-Release-2.11.25-AM.pdf",
+     "kind": "platform"
+    },
+    {
+     "id": "n6.e1",
+     "verdict": "confirmed",
+     "note": "Pew report p.165 table: Immigration column, Orthodox 68, Conservative 30, Reform 17. On p.162, 18% of Reform Jews approved of Trump's overall job performance.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+    },
+    {
+     "id": "n6.a0",
+     "verdict": "confirmed",
+     "note": "The press release lists a plaintiff testimonial from Rabbi Jacob Blumenthal for the United Synagogue of Conservative Judaism and the Rabbinical Assembly. Reconstructing Judaism and the CCAR also joined.",
+     "url": "https://www.law.georgetown.edu/icap/wp-content/uploads/sites/32/2025/02/Sensitive-Locations-Press-Release-2.11.25-AM.pdf"
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "shown",
+     "objection": "PRRI's 2023 reading covers all Jewish Americans rather than Reform Jews, and the religiously unaffiliated (7%) reject Christian nationalism as often as Jewish Americans (8%), so the gap marks Reform Jews as people outside the Christian majority rather than as people moved by government neutrality more than other non-Christian Americans.",
+     "objection_url": "https://prri.org/research/support-for-christian-nationalism-in-all-50-states/"
+    },
+    {
+     "need": 1,
+     "tie": "shown",
+     "objection": "PRRI's 79% reading covers all Jewish Americans, Orthodox Jews included, so nothing in the evidence shows how many Reform Jews hold that abortion should be legal, and the Central Conference of American Rabbis statement speaks for Reform rabbis rather than for Reform Jews in the pews.",
+     "objection_url": "https://prri.org/research/abortion-views-across-all-50-states-key-insights-from-prris-2024-american-values-atlas/"
+    },
+    {
+     "need": 2,
+     "tie": "shown",
+     "objection": "Pew notes that its 2019 general-public sample got different answer options from its Jewish sample, so the 45% against 18% gap for Reform Jews is not like-for-like, and the same survey found Reform Jews less likely to feel less safe (56%) than Orthodox (69%) or Conservative (64%) Jews.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+    },
+    {
+     "need": 3,
+     "tie": "weak",
+     "objection": "Pew's 65% against 55% reading for Reform Jews dates from 2019-20, before the October 2023 attack and the Gaza war, and a Mellman Group survey for the Jewish Electorate Institute in August and September 2026 found 58% of Reform Jews favoring cutting or eliminating U.S. military aid to Israel, so the old ten-point gap may no longer describe what Reform Jews need from Israel.",
+     "objection_url": "https://irp.cdn-website.com/18f6b19f/files/uploaded/JEI+NEW+POLL+SEPTEMEBER+2026.pdf"
+    },
+    {
+     "need": 4,
+     "tie": "shown",
+     "objection": "Pew's own figures show the view tracking party, with 71% of Jewish Democrats and 18% of Jewish Republicans saying Black Americans face a lot of discrimination and 80% of Reform Jews leaning Democratic, so the 58% against 37% gap may measure Reform Jews' partisanship rather than a need that sets Reform Jews apart.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+    },
+    {
+     "need": 5,
+     "tie": "shown",
+     "objection": "Orthodox Jews are the one Jewish group whose tradition forbids same-sex weddings, so comparing Reform Jews only with Orthodox Jews inflates the gap: Pew found 76% of Jews with no particular branch and 71% of all U.S. Jews also say rabbis should perform same-sex marriage ceremonies, against 84% of Reform Jews.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+    },
+    {
+     "need": 6,
+     "tie": "shown",
+     "objection": "Reform Jews in Pew's 2019-20 survey rated Donald Trump's handling of immigration excellent or good (17%) at almost the same rate as they approved of his overall job as president (18%), so the gap with Orthodox Jews measures views of Trump more than a need about immigrants in synagogues.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n7.e0",
+     "verdict": "confirmed",
+     "note": "The URJ page 'URJ Resolution on Free and Accessible Elections' is dated 2020, and its first resolved clause reads as quoted: 'Affirms our commitment to supporting a healthy democracy through elections that are safe, fair, and accessible.'"
+    },
+    {
+     "id": "n7.e1",
+     "verdict": "confirmed",
+     "note": "Slides 12 and 13 of the JEI/Mellman post-election deck (800 Jewish voters, Oct. 29 to Nov. 6, 2026) show Protecting Democracy as '% one of the most important' issue at 54% among Dem voters, where it ranks first, and 33% among GOP voters. The deck defines Dem voters as Jews who voted Democratic."
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "confirmed",
+     "note": "Pew, Jewish Americans in 2020, report p. 69: under 'provides them with a great deal of meaning and fulfillment', Spending time with family reads Reform 75 and U.S. adults 74."
+    },
+    {
+     "id": "n8.a0",
+     "verdict": "confirmed",
+     "note": "Pew report p. 68 has the quoted sentence word for word, and the p. 69 table shows Orthodox at 86. The survey item asks only about meaning and fulfillment and says nothing about family policy."
+    },
+    {
+     "id": "n9.e0",
+     "verdict": "confirmed",
+     "note": "Pew report p. 69: 'Your job, career or education' reads Reform 34 and U.S. adults 35."
+    },
+    {
+     "id": "n10.e0",
+     "verdict": "corrected",
+     "finding": "The Religious Action Center's church-state page says voucher programs divert public taxpayer money to private schools, including parochial and other religious schools, and says the RAC belongs to the National Coalition for Public Education, which opposes funneling public money to private and religious schools through vouchers.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "Voucher programs divert public taxpayer money to private schools, including parochial and other religious schools.",
+     "url": "https://rac.org/issues/separation-church-and-state",
+     "kind": "platform",
+     "note": "The quote is on the page. The School Vouchers section never says in its own voice that the RAC opposes vouchers or why. The opposition appears only through the RAC's membership in the National Coalition for Public Education, which 'opposes the funneling of public money to private and religious schools through vouchers.' The money goes to private schools, which include religious ones, not to religious schools alone."
+    },
+    {
+     "id": "n10.e1",
+     "verdict": "confirmed",
+     "note": "The quote is the RAC's Take Action item 'Tell your Governor that Chaplains Don't Belong in Public Schools'. That item names no state. The same page links a press release dated February 29, 2024, 'RAC-TX and Interfaith Partners Lead Successful Pushback to School Chaplain Bill', which reports six months of work with interfaith partners. So the Texas opposition ran up to February 2024 rather than starting then."
+    },
+    {
+     "id": "n10.e2",
+     "verdict": "confirmed",
+     "note": "Pew report p. 59: 'religion is very important' reads Reform 14 and U.S. adults 41. The U.S. adults figure comes from a separate Pew survey of Aug. 3-16, 2020."
+    },
+    {
+     "id": "n11.e0",
+     "verdict": "confirmed",
+     "note": "The URJ page 'Resolution Urging the Israeli Government Not to Carry Out Unilateral West Bank Annexation' was adopted in June 2020 by the URJ and the CCAR, and its first resolved clause is the quoted text."
+    },
+    {
+     "id": "n11.e1",
+     "verdict": "confirmed",
+     "note": "Slide 37 of the JEI/Mellman deck (800 Jewish Americans, Aug. 25 to Sept. 3, 2026) shows Re-elected / Replaced at Orthodox* 24% / 26%, Conservative 21% / 49% and Reform 12% / 70%. The Orthodox row is marked as a small sample. The question asked about re-election 'this October'."
+    },
+    {
+     "id": "n11.e2",
+     "verdict": "confirmed",
+     "note": "Pew report p. 139: NET very or somewhat attached reads Orthodox 82, Conservative 78 and Reform 58. The full Reform row is 58 / 23 / 36 / 41 (net, very, somewhat, net not too or not at all)."
+    },
+    {
+     "id": "n11.a0",
+     "verdict": "confirmed",
+     "note": "The 22% is slide 40 of the cited JEI Aug-Sept 2026 deck, where Reform reads Eliminate 22%, Cut 36%, Keep 33%. 'Eliminate' means ending all $3.3 billion in U.S. military aid. The 41% is not in that deck. It comes from the Pew 2020 report, p. 139 (Reform NET not too or not at all attached 41), which I also read and which agrees."
+    },
+    {
+     "id": "n12.e0",
+     "verdict": "confirmed",
+     "note": "Slides 2 and 5 of the JEI/Mellman post-election deck: 800 Jewish voters, Oct. 29 to Nov. 6, 2026. The House vote reads Orthodox* 29% Dem, 61% GOP (marked as a small sample) and Reform 80% Dem, 15% GOP."
+    },
+    {
+     "id": "n12.e1",
+     "verdict": "confirmed",
+     "note": "Slide 31 of the JEI Aug-Sept 2026 deck, asked among Democrats only: 'The rise of anti-Israel candidates in the Democratic Party is making it harder for you to personally identify as a Democrat' reads Agree 35% (13% strongly), Disagree 52%, Not Sure 13%."
+    },
+    {
+     "id": "n12.e2",
+     "verdict": "confirmed",
+     "note": "Pew report p. 169, 'Half of U.S. Jews say the Democratic Party is friendly toward American Jews': the Democratic Party columns read Reform 59 friendly / 33 neutral / 6 unfriendly and Orthodox 22 / 38 / 35. The question is about friendliness toward Jews in the United States."
+    },
+    {
+     "id": "n12.a0",
+     "verdict": "corrected",
+     "finding": "In the Jewish Electorate Institute's August-September 2026 survey, 58% of Reform Jews favored cutting (36%) or eliminating (22%) U.S. military aid to Israel, and in its November 2026 post-election survey 28% of Jewish Democratic voters said they voted for candidates whose views on Israel concerned them because of other factors.",
+     "group_reading": "58% of Reform Jews favored cutting or ending military aid; 28% of Jewish Democratic voters backed candidates despite concerns about their Israel views",
+     "comparison_reading": "16% of Jewish Republican voters backed candidates despite concerns about their Israel views",
+     "quote": "Did you vote for any candidates whose views on Israel concern you, but you supported them because of other factors? ... Among Dem Voters ... Yes 28%",
+     "url": "https://irp.cdn-website.com/18f6b19f/files/uploaded/26pres1110-f+Ntl+Jewish+Post+Voting+Survey.pdf",
+     "kind": "survey",
+     "note": "Both figures are right, but the cited post-election deck has only the 28% (slide 28, Dem voters 28% Yes, GOP voters 16%). It has no slide on military aid by denomination. The 58% is from the August-September deck (https://irp.cdn-website.com/18f6b19f/files/uploaded/JEI+NEW+POLL+SEPTEMEBER+2026.pdf, slide 40: 'Reform 22% 36% 33%'). The corrected finding names which survey each figure comes from. I dropped the opening clause about 'such a nominee' because it does not stand alone."
+    }
+   ],
+   "ties": [
+    {
+     "need": 7,
+     "tie": "weak",
+     "objection": "The 54% against 33% gap compares Jewish Democratic voters with Jewish Republican voters, not Reform Jews with anyone, and naming protecting democracy as a top issue is broader than wanting safe, fair and open elections, so the only evidence specific to Reform Jews is the Union for Reform Judaism's 2020 resolution, a platform rather than a reading of its members.",
+     "objection_url": "https://irp.cdn-website.com/18f6b19f/files/uploaded/26pres1110-f+Ntl+Jewish+Post+Voting+Survey.pdf"
+    },
+    {
+     "need": 8,
+     "tie": "shown",
+     "objection": "The near match between Reform Jews (75%) and U.S. adults (74%) comes from Pew surveys taken in 2019 and 2020, and finding family time meaningful does not show that Reform Jews lack such time or need anything to secure it.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+    },
+    {
+     "need": 9,
+     "tie": "shown",
+     "objection": "Pew's 2019-20 figure that only 34% of Reform Jews draw a great deal of meaning from their job, career or education means about two-thirds of Reform Jews do not, so meaningful work is a minority source of meaning for Reform Jews rather than a shared need.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+    },
+    {
+     "need": 10,
+     "tie": "weak",
+     "objection": "Reform Jews' lower share saying religion is very important (14% against 41% of U.S. adults) measures personal religiosity, not support for keeping religion and public money out of public schools, and the only direct evidence of that stance is the Religious Action Center's own platform.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+    },
+    {
+     "need": 11,
+     "tie": "shown",
+     "objection": "Reform Jews were less likely than Orthodox Jews to feel emotionally attached to Israel in Pew's 2019-20 survey (58% against 82%), and the Orthodox reading on replacing Netanyahu rests on a small sample, so the 70% against 26% gap shows opposition to one leader more than a need to stay attached to Israel.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2021/05/PF_05.11.21_Jewish.Americans.pdf"
+    },
+    {
+     "need": 12,
+     "tie": "shown",
+     "objection": "Backing Democratic House candidates shows party loyalty among Reform Jewish voters rather than a need for a party that also serves Israel's security: in the Jewish Electorate Institute's August-September 2026 survey 58% of Reform Jews favored cutting or ending U.S. military aid to Israel, and 52% of Jewish Democrats disagreed that anti-Israel candidates made it harder to identify as a Democrat.",
+     "objection_url": "https://irp.cdn-website.com/18f6b19f/files/uploaded/JEI+NEW+POLL+SEPTEMEBER+2026.pdf"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "confirmed",
+     "note": "Pew PDF p.123 table: Reform 77 more, 4 more people hold views, 40 feel more free, 32 both; Orthodox 83/15/26/41; Republican/lean Rep 61/14/17/28. Shares are of all Reform Jews, not only of those who saw a rise, which is how the finding reads. Survey Nov. 19, 2019 to June 3, 2020."
+    },
+    {
+     "id": "s1",
+     "verdict": "confirmed",
+     "note": "JEI/Mellman deck slide 38 (survey of 800 Jewish Americans, Aug. 25 to Sept. 3, 2026): Reform 64% Great Deal+ (one of the most or a great deal of concern), 32% Some/Not; Orthodox* 33% (marked small sample), Conservative 44%."
+    },
+    {
+     "id": "s2",
+     "verdict": "confirmed",
+     "note": "Pew PDF p.133 table: Reform 69 Muslims, 58 Blacks, 45 Jews face a lot of discrimination; Orthodox 18, 23, 53. Chart title matches the quote."
+    },
+    {
+     "id": "s3",
+     "verdict": "confirmed",
+     "note": "Pew PDF p.148 table: Reform 65 yes, 32 no; Orthodox 29 yes, 68 no. Quoted sentence appears verbatim in the text beside the chart."
+    },
+    {
+     "id": "s4",
+     "verdict": "confirmed",
+     "note": "RAC immigration justice page carries the quoted sentence verbatim and also cites Leviticus 19:33-34 on loving the stranger. Page is undated."
+    },
+    {
+     "id": "a0",
+     "verdict": "confirmed",
+     "note": "Pew PDF p.66 table: Reform 64 working for justice/equality essential, 5 observing Jewish law; Orthodox 43 and 83. Full rows in the quote match the table."
+    },
+    {
+     "id": "a1",
+     "verdict": "confirmed",
+     "note": "Georgetown ICAP press release of Feb. 11, 2025, p.5: the quoted testimonial is attributed to Rabbi Rick Jacobs, Union for Reform Judaism, given among testimonials from each plaintiff in Mennonite Church USA et al. v. DHS. The suit was brought by more than two dozen bodies, not by the Reform movement alone."
+    },
+    {
+     "id": "a2",
+     "verdict": "confirmed",
+     "note": "Pew PDF p.66 table: remembering the Holocaust essential, Reform 79, Orthodox 51. Quoted sentence appears verbatim on p.65."
+    },
+    {
+     "id": "a3",
+     "verdict": "confirmed",
+     "note": "CCAR statement of May 3, 2022 on the leaked draft Supreme Court opinion overturning Roe v. Wade, signed by Rabbi Lewis Kamrass and Rabbi Hara E. Person: \"Moreover, the decision apparently contemplated by a Supreme Court majority would violate the religious freedom of Jews and others whose religious traditions, like ours, permit abortion.\" The page speaks of bodily autonomy, not of dignity or conscience."
+    },
+    {
+     "id": "c0",
+     "verdict": "confirmed",
+     "note": "Pew PDF p.67 table: believe in God as described in the Bible, Reform 18, Orthodox 93, U.S. adults 56 (U.S. adults from a separate survey, Jan. 21 to Feb. 3, 2020). Quoted sentence is verbatim."
+    },
+    {
+     "id": "c1",
+     "verdict": "confirmed",
+     "note": "Pew PDF p.133 table: Reform 58 say Blacks face a lot of discrimination; U.S. adults 37 (survey Sept. 3-15, 2019). Pew notes the general public got slightly different response options."
+    },
+    {
+     "id": "c2",
+     "verdict": "confirmed",
+     "note": "Pew PDF p.133 table: Reform 69 say Muslims face a lot of discrimination; U.S. adults 49 (Sept. 3-15, 2019)."
+    },
+    {
+     "id": "c3",
+     "verdict": "confirmed",
+     "note": "JEI/Mellman deck slide 37: Reform 12% re-elected, 70% replaced; Orthodox* 24% re-elected, 26% replaced (small sample). Question also offered doesn't matter."
+    },
+    {
+     "id": "c4",
+     "verdict": "confirmed",
+     "note": "JEI/Mellman deck slide 40: Reform 22 eliminate, 36 cut, 33 keep; Orthodox* 5/32/54 (37 eliminate or cut); Conservative 8/35/53 (43 eliminate or cut). Option wording matches the quote."
+    },
+    {
+     "id": "c5",
+     "verdict": "confirmed",
+     "note": "JEI/Mellman deck slide 46: Reform 21 approve, 70 disapprove, 10 undecided; Orthodox* 63/19/17 (small sample)."
+    },
+    {
+     "id": "c6",
+     "verdict": "confirmed",
+     "note": "Pew PDF p.101 table: rabbis should perform same-sex marriage ceremonies, Reform 84 should, 7 should not, 7 it depends; Orthodox 9/82/8."
+    },
+    {
+     "id": "c7",
+     "verdict": "confirmed",
+     "note": "Pew PDF p.162 table: Reform 18 approved, 82 disapproved; Orthodox 81 approved; U.S. adults 40 approved, 58 disapproved (Jan. 6-19, 2020 survey, which offered two response options instead of four)."
+    },
+    {
+     "id": "r0",
+     "verdict": "confirmed",
+     "note": "JEI/Mellman post-election deck: online survey of 800 Jewish voters who voted in November 2026, Oct. 29 to Nov. 6, 2026 (slide 2); House vote Reform 80% Dem, 15% GOP, +65; Orthodox* 29% Dem, 61% GOP (small sample) (slide 5)."
+    },
+    {
+     "id": "r1",
+     "verdict": "confirmed",
+     "note": "Georgetown ICAP press release dated Feb. 11, 2025: ICAP filed suit for over two dozen Christian and Jewish denominations and associations over the rescission of the DHS sensitive locations policy; case Mennonite Church USA et al. v. United States Department of Homeland Security et al., federal district court in Washington, DC; First Amendment and RFRA claims; testimonials from each plaintiff include Rabbi Hara Person for CCAR and Rabbi Rick Jacobs for URJ. Source is plaintiffs' counsel's press release, not the court docket."
+    },
+    {
+     "id": "r2",
+     "verdict": "confirmed",
+     "note": "URJ resolution page, Year Adopted 2019: resolves to \"Advocate for the creation of a federal commission to study and develop proposals for reparations\" and to \"Urge our congregations and their members to take active steps to redress the destructive effects of historic and ongoing systemic racism\"."
+    },
+    {
+     "id": "r3",
+     "verdict": "corrected",
+     "note": "Resolution adopted June 2020 by URJ and CCAR. Clause 1 opposes unilateral annexation as quoted, and the text speaks of an abiding commitment to the security of Israel. But the word borders does not appear: clause 3 says the permanent status of occupied territory and the settlements is to be settled only by negotiations involving both Israelis and Palestinians.",
+     "finding": "The URJ and CCAR's June 2020 resolution opposes any unilateral Israeli annexation of parts of the West Bank and asserts that the permanent status of occupied territory and the settlements should be determined only through negotiations involving both Israelis and Palestinians.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "Assert that the permanent status of occupied territory and the settlements should be determined only as a result of bilateral or multilateral negotiations involving both Israelis and Palestinians",
+     "url": "https://urj.org/what-we-believe/resolutions/resolution-urging-israeli-government-not-carry-out-unilateral-west-bank",
+     "kind": "platform"
+    },
+    {
+     "id": "r4",
+     "verdict": "confirmed",
+     "note": "URJ Resolution on the Rights of Transgender and Gender Non-Conforming People, adopted 2015: affirms full equality for people of all gender identities and gender expressions and urges legislation and policies that prevent discrimination based on gender identity and expression. The quote stops before \"and expression\"."
+    },
+    {
+     "id": "r5",
+     "verdict": "confirmed",
+     "note": "Pew PDF p.125 table: Reform 2 more safe, 56 less safe, 17 hesitated but participated, 7 hesitated and did not participate, 32 have not hesitated; Orthodox 14 and 3. All are shares of all Reform Jews."
+    },
+    {
+     "id": "sp0",
+     "verdict": "confirmed",
+     "note": "Pew PDF p.160 table: Reform 18 Republican/lean, 80 Democratic/lean, 2 other; U.S. adults 44/52/4 (separate survey, Jan. 21 to Feb. 3, 2020)."
+    },
+    {
+     "id": "sp1",
+     "verdict": "confirmed",
+     "note": "Pew PDF p.139 table: Reform NET very/somewhat 58, very 23, somewhat 36, NET not too/not at all 41."
+    },
+    {
+     "id": "sp2",
+     "verdict": "confirmed",
+     "note": "JEI/Mellman deck slide 40: Reform 22% eliminate, 36% cut, 33% keep."
+    },
+    {
+     "id": "sp3",
+     "verdict": "confirmed",
+     "note": "Pew PDF p.67 table: Reform 18 God of the Bible, 59 other higher power/spiritual force, 21 neither, 2 unclear."
+    },
+    {
+     "id": "sp4",
+     "verdict": "confirmed",
+     "note": "Pew PDF p.58 table and text: Reform is 44% of Jews 65 and older and 29% of Jews 18 to 29. Quoted sentence is verbatim."
+    }
+   ],
+   "ties": []
+  }
+ }
+}

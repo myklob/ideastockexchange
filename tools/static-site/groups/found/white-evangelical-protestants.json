@@ -1,0 +1,2043 @@
+{
+ "key": "white-evangelical-protestants",
+ "research": {
+  "name": "White evangelical Protestants",
+  "aka": [
+   "white evangelicals",
+   "white evangelical Christians",
+   "white born-again Christians",
+   "conservative Protestants"
+  ],
+  "definition": "White evangelical Protestants are non-Hispanic white adults who identify as Protestant and as evangelical or born-again. PRRI and Pew's American Trends Panel surveys report them as a separate group. Pew's Religious Landscape Study counts something different: an 'evangelical Protestant tradition' defined by denomination, which includes people of every race. Members worship mostly in independent congregations or in evangelical denominations such as the Southern Baptist Convention, and no single body governs them. They are distinct from white mainline Protestants, from Black Protestants, whose churches often share evangelical theology but who vote very differently, and from Hispanic Protestants.",
+  "size": "About 13 percent of U.S. adults in 2025, down from 17 percent in 2013 (PRRI Census of American Religion). Pew's 2023-24 Religious Landscape Study counts 23 percent of U.S. adults in the evangelical Protestant tradition, which includes people of all races.",
+  "size_evidence": {
+   "kind": "survey",
+   "finding": "In PRRI's 2025 Census of American Religion (40,000 adults), 13% of U.S. adults identified as white evangelical Protestants, unchanged from 2024 and down from 17% in 2013. The report's Figure 2 plots 23% in 2006.",
+   "source_title": "2025 PRRI Census of American Religion",
+   "publisher": "PRRI",
+   "year": "2025",
+   "url": "https://prri.org/wp-content/uploads/2026/04/PRRI-Apr-2026-Census-of-American-Religion-final.pdf",
+   "quote": "In 2025, the percentages of Americans who identify as white evangelical Protestants (13%), white mainline/non-evangelical Protestants (13%), and white Catholics (12%) remain unchanged from 2024.",
+   "group_reading": "13%",
+   "question": "Religious identity of U.S. adults"
+  },
+  "organised": "Mostly in local congregations, some independent and some in evangelical denominations. The largest of these in the sources read is the Southern Baptist Convention, with 12,331,954 members in 2025 by Lifeway Research's count. Umbrella bodies such as the National Association of Evangelicals bring denominations together. Participation is high: in Pew's 2023-24 Religious Landscape Study, 60% of the evangelical Protestant tradition said they attend services in person at least monthly, against 33% of U.S. adults.",
+  "speaks_for": "No body speaks for all white evangelicals. On the record, messengers to the Southern Baptist Convention's annual meeting adopt resolutions. In 2025 these called for overturning Obergefell v. Hodges, for laws affirming parental rights in education and for a ban on pornography. The National Association of Evangelicals adopts policy resolutions; its 2009 immigration resolution calls for earned legal status for undocumented immigrants. Both bodies include members who are not white.",
+  "record_note": "The record is strong on opinions and votes. Large probability surveys report white evangelical Protestants as a separate group: PRRI's annual Census of American Religion (40,000 adults in 2025), PRRI's American Values Surveys (about 5,000 adults in 2024 and 5,500 in 2025), Pew's 2024 validated-voter study and Pew's February 2024 public-life survey (12,693 adults). The record has four weak points. First, the Pew Religious Landscape Study figures used here describe the evangelical Protestant tradition of all races, not white evangelicals alone. Second, denominational platforms speak for bodies with members of all races, and the NAE immigration resolution dates from 2009. Third, AP VoteCast and exit-poll pages could not be opened, so vote shares rest on Pew's validated voters. Fourth, the age data on Israel are from 2021 and cover all evangelicals.",
+  "comparison": "U.S. adults. Where the source breaks them out, the page also compares white Catholics, white mainline (non-evangelical) Protestants, Black Protestants, Hispanic Protestants and the religiously unaffiliated. Pew Religious Landscape Study rows compare the evangelical Protestant tradition (all races) with U.S. adults.",
+  "needs": [
+   {
+    "need": "White evangelical Protestants need to practice and speak about their Christian faith without being treated unfairly for it.",
+    "rung": "safety",
+    "conflict": "religion in public life and religious liberty",
+    "status": "current",
+    "tie_claim": "A larger share of white evangelical Protestants than of U.S. adults say discrimination against Christians has become as big a problem as discrimination against other groups.",
+    "value": "religious freedom",
+    "measured_by": "The share of white evangelical Protestants who say discrimination against Christians is as big a problem as discrimination against other groups (PRRI), and the share who feel their beliefs conflict with mainstream culture (Pew).",
+    "prevalence": "65%",
+    "shared_with_most": false,
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2025 American Values Survey, 65% of white evangelical Protestants said discrimination against Christians has become as big a problem as discrimination against other groups, against 37% of U.S. adults.",
+      "source_title": "Trump's Unprecedented Actions Deepen Asymmetric Divides (2025 American Values Survey)",
+      "publisher": "PRRI",
+      "year": "2025",
+      "url": "https://prri.org/research/trumps-unprecedented-actions-deepen-asymmetric-divides/",
+      "quote": "White evangelical Protestants are the only religious group where the majority believe discrimination against Christians (65%) and white Americans (63%) has become as big a problem as discrimination against other groups.",
+      "group_reading": "65%",
+      "comparison_reading": "37%",
+      "comparison_group": "U.S. adults",
+      "question": "Discrimination against Christians has become as big a problem as discrimination against other groups (agree)"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's February 2024 survey, 71% of white evangelical Protestants said there is a great deal of or some conflict between their religious beliefs and mainstream American culture, against 48% of U.S. adults.",
+      "source_title": "8 in 10 Americans Say Religion Is Losing Influence in Public Life",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf",
+      "quote": "Clear majorities among White evangelicals (71%), Jews (59%) and atheists (59%) hold this view.",
+      "group_reading": "71%",
+      "comparison_reading": "48%",
+      "comparison_group": "U.S. adults",
+      "question": "How much conflict, if any, is there between your own religious beliefs and mainstream American culture? (great deal/some)"
+     }
+    ],
+    "against": [
+     {
+      "point": "The gap is largely partisan. In the same survey, 62% of Republicans agree about discrimination against Christians, close to the white evangelical 65%, so the item may measure party identity more than religion.",
+      "quote": "Nearly four in ten Americans agree that discrimination against Christians (37%) and white Americans (39%) has become as big a problem as discrimination against other groups, including 62% and 66% of Republicans, compared with two in ten Democrats (20% and 18%, respectively).",
+      "source_title": "Trump's Unprecedented Actions Deepen Asymmetric Divides (2025 American Values Survey)",
+      "url": "https://prri.org/research/trumps-unprecedented-actions-deepen-asymmetric-divides/"
+     }
+    ]
+   },
+   {
+    "need": "White evangelical Protestants need the nation's laws to protect unborn human life.",
+    "rung": "self-actualization",
+    "conflict": "abortion and reproductive rights",
+    "status": "current",
+    "tie_claim": "A smaller share of white evangelical Protestants than of U.S. adults say abortion should be legal in all or most cases.",
+    "value": "sanctity of life",
+    "measured_by": "The share of white evangelical Protestants who say abortion should be legal in all or most cases, and how state and federal abortion law changes.",
+    "prevalence": "",
+    "shared_with_most": false,
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2024 American Values Survey, 29% of white evangelical Protestants said abortion should be legal in all or most cases, against 62% of U.S. adults.",
+      "source_title": "Challenges to Democracy: The 2024 Election in Focus (2024 American Values Survey)",
+      "publisher": "PRRI",
+      "year": "2024",
+      "url": "https://prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/",
+      "quote": "While most religious Americans support abortion legality, just 41% of Hispanic Protestants, 29% of white evangelical Protestants, and 27% of Latter-day Saints do.",
+      "group_reading": "29% say legal in all or most cases",
+      "comparison_reading": "62% say legal in all or most cases",
+      "comparison_group": "U.S. adults",
+      "question": "Abortion should be legal in all or most cases"
+     }
+    ],
+    "against": [
+     {
+      "point": "Abortion has lost priority for the group. The share of white evangelical Protestants rating abortion a critical voting issue fell from 63% in 2020 to 36% in 2024, below the 40% of U.S. adults who said so in the same survey. The gap in views does not carry over to how much the issue drives votes.",
+      "quote": "White evangelical Protestants ... have become less likely to rate abortion as a critical issue during the same period (63% in 2020 to 36% in 2024).",
+      "source_title": "Challenges to Democracy: The 2024 Election in Focus (2024 American Values Survey)",
+      "url": "https://prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/"
+     }
+    ]
+   },
+   {
+    "need": "White evangelical Protestants need the freedom to run their businesses, schools and ministries by their faith's teaching on marriage and sexuality.",
+    "rung": "safety",
+    "conflict": "LGBTQ rights and gender",
+    "status": "current",
+    "tie_claim": "A smaller share of white evangelical Protestants than of U.S. adults oppose religiously based service refusals.",
+    "value": "freedom of conscience",
+    "measured_by": "The share of white evangelical Protestants who oppose religiously based service refusals (PRRI), and the outcome of religious-exemption cases.",
+    "prevalence": "",
+    "shared_with_most": false,
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2023 American Values Atlas, 30% of white evangelical Protestants opposed religiously based service refusals, against 60% of U.S. adults; a majority of white evangelicals supported them.",
+      "source_title": "Views on LGBTQ Rights in All 50 States",
+      "publisher": "PRRI",
+      "year": "2023",
+      "url": "https://www.prri.org/research/views-on-lgbtq-rights-in-all-50-states/",
+      "quote": "Among adherents of three religious traditions, white evangelical Protestants (30%), Latter-day Saints (41%), and Jehovah's Witnesses (45%), a minority opposes while the majority stands in support.",
+      "group_reading": "30% oppose",
+      "comparison_reading": "60% oppose",
+      "comparison_group": "U.S. adults",
+      "question": "Oppose religiously based service refusals"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2023-24 Religious Landscape Study, 62% of the evangelical Protestant tradition (all races) opposed same-sex marriage, while 67% of U.S. adults favored it.",
+      "source_title": "2023-24 Religious Landscape Study report",
+      "publisher": "Pew Research Center",
+      "year": "2023-2024",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+      "quote": "At the same time, the survey shows that most evangelical Protestants (62%) continue to oppose same-sex marriage, as do 56% of Latter-day Saints.",
+      "group_reading": "36% favor same-sex marriage",
+      "comparison_reading": "67% favor",
+      "comparison_group": "U.S. adults",
+      "question": "Favor allowing gay and lesbian couples to marry legally"
+     },
+     {
+      "kind": "platform",
+      "finding": "In 2025, the Southern Baptist Convention adopted a resolution opposing any law that compels people to speak against its teaching on sex and gender.",
+      "source_title": "On Restoring Moral Clarity through God's Design for Gender, Marriage, and the Family",
+      "publisher": "Southern Baptist Convention",
+      "year": "2025",
+      "url": "https://www.sbc.net/resource-library/resolutions/on-restoring-moral-clarity-through-gods-designfor-gender-marriage-and-the-family/",
+      "quote": "RESOLVED, That we oppose any law or policy that compels people to speak falsehoods about sex and gender, and we defend the right of every person to speak the truth without fear or coercion"
+     }
+    ],
+    "against": [
+     {
+      "point": "Younger white evangelicals differ. In PRRI's 2023 data, 42% of white evangelicals aged 18-29 favored same-sex marriage, against 27% of those 65 and older, so the gap with U.S. adults may narrow as cohorts change.",
+      "quote": "Forty-two percent of young white evangelical Protestants and 44% of those between the ages of 30-49 favor same-sex marriage.",
+      "source_title": "Views on LGBTQ Rights in All 50 States",
+      "url": "https://www.prri.org/research/views-on-lgbtq-rights-in-all-50-states/"
+     }
+    ]
+   },
+   {
+    "need": "White evangelical Protestants need the nation's laws to follow biblical teaching, even where the Bible and the will of the people conflict.",
+    "rung": "below-floor",
+    "conflict": "religion in public life and religious liberty",
+    "status": "current",
+    "tie_claim": "A larger share of white evangelical Protestants than of U.S. adults say the Bible should have more influence on U.S. laws than the will of the people when the two conflict.",
+    "value": "biblical authority",
+    "measured_by": "The share of white evangelical Protestants who say the Bible should prevail over the will of the people in U.S. law (Pew), and the share who qualify as Christian nationalism Adherents or Sympathizers (PRRI).",
+    "prevalence": "64%",
+    "shared_with_most": false,
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's February 2024 survey, 64% of white evangelical Protestants said the Bible should have more influence on U.S. laws than the will of the people when the two conflict, against 28% of U.S. adults.",
+      "source_title": "8 in 10 Americans Say Religion Is Losing Influence in Public Life",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf",
+      "quote": "42% of Republicans say that when they conflict, the Bible should take priority over the will of the people in U.S. laws ... White evangelical 86 64 19 3 13",
+      "group_reading": "64%",
+      "comparison_reading": "28%",
+      "comparison_group": "U.S. adults",
+      "question": "When the Bible and the will of the people conflict, which should have more influence on U.S. laws?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2023 American Values Atlas, 66% of white evangelical Protestants qualified as Christian nationalism Adherents or Sympathizers, against roughly 30% of U.S. adults.",
+      "source_title": "Support for Christian Nationalism in All 50 States: Findings from PRRI's 2023 American Values Atlas",
+      "publisher": "PRRI",
+      "year": "2023",
+      "url": "https://www.prri.org/research/support-for-christian-nationalism-in-all-50-states/",
+      "quote": "Two-thirds of white evangelical Protestants (66%) qualify as Christian nationalists (30% Adherents and 36% Sympathizers).",
+      "group_reading": "66%",
+      "comparison_reading": "about 30%",
+      "comparison_group": "U.S. adults",
+      "question": "PRRI Christian nationalism scale (Adherents plus Sympathizers)"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's February 2024 survey, 27% of white evangelical Protestants said the federal government should declare Christianity the official religion of the U.S., against 13% of U.S. adults.",
+      "source_title": "8 in 10 Americans Say Religion Is Losing Influence in Public Life",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf",
+      "quote": "While relatively few people say the federal government should declare Christianity the official religion of the U.S., this view is somewhat more common among White evangelical Protestants, Black Protestants and Hispanic Protestants. About a quarter in each group expresses this opinion.",
+      "group_reading": "27%",
+      "comparison_reading": "13%",
+      "comparison_group": "U.S. adults",
+      "question": "The federal government should declare Christianity the official religion of the U.S."
+     }
+    ],
+    "against": [
+     {
+      "point": "The group is split on church and state. White evangelicals divide almost evenly on whether the government should keep enforcing church-state separation, and 61% would have government promote Christian values without declaring an official religion.",
+      "quote": "On the other hand, White evangelical Protestants are almost equally divided on this question: 35% say they favor federal enforcement of church-state separation, 31% say the government should stop enforcing this separation, and 32% choose neither of these options.",
+      "source_title": "8 in 10 Americans Say Religion Is Losing Influence in Public Life",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf"
+     }
+    ]
+   },
+   {
+    "need": "White evangelical Protestants need the nation's immigration laws enforced and its borders controlled.",
+    "rung": "safety",
+    "conflict": "immigration",
+    "status": "current",
+    "tie_claim": "A larger share of white evangelical Protestants than of U.S. adults favor rounding up and deporting immigrants in the country illegally, even if it takes encampments guarded by the U.S. military.",
+    "value": "rule of law",
+    "measured_by": "The share of white evangelical Protestants who rate immigration a critical issue and who back mass deportation and higher enforcement funding.",
+    "prevalence": "75%",
+    "shared_with_most": false,
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2024 American Values Survey, 75% of white evangelical Protestants favored rounding up and deporting immigrants in the country illegally even if it takes military-guarded encampments, against 47% of U.S. adults.",
+      "source_title": "Challenges to Democracy: The 2024 Election in Focus (2024 American Values Survey)",
+      "publisher": "PRRI",
+      "year": "2024",
+      "url": "https://prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/",
+      "quote": "White evangelical Protestants (75%) are most likely to favor militarized encampments for undocumented immigrants,",
+      "group_reading": "75% favor",
+      "comparison_reading": "47% favor, 50% oppose",
+      "comparison_group": "U.S. adults",
+      "question": "Round up and deport immigrants in the country illegally, even if it takes setting up encampments guarded by the U.S. military"
+     },
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2024 American Values Survey, 65% of white evangelical Protestants rated immigration a critical voting issue, up from 36% in 2020, against 44% of U.S. adults in 2024.",
+      "source_title": "Challenges to Democracy: The 2024 Election in Focus (2024 American Values Survey)",
+      "publisher": "PRRI",
+      "year": "2024",
+      "url": "https://prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/",
+      "quote": "White evangelical Protestants have grown consistently more likely to say that immigration is a critical issue, from 36% in 2020 to 65% in 2024,",
+      "group_reading": "65%",
+      "comparison_reading": "44%",
+      "comparison_group": "U.S. adults",
+      "question": "Immigration is a critical issue to your vote"
+     },
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2025 American Values Survey, 22% of white evangelical Protestants said the increase in ICE funding to speed deportations has gone too far, against 52% of U.S. adults.",
+      "source_title": "Trump's Unprecedented Actions Deepen Asymmetric Divides (2025 American Values Survey)",
+      "publisher": "PRRI",
+      "year": "2025",
+      "url": "https://prri.org/research/trumps-unprecedented-actions-deepen-asymmetric-divides/",
+      "quote": "Four in ten white Catholics (39%) and white mainline/non-evangelical Protestants (39%) also say this change has gone too far, while only 22% of white evangelical Protestants say the same.",
+      "group_reading": "22% say gone too far",
+      "comparison_reading": "52% say gone too far",
+      "comparison_group": "U.S. adults",
+      "question": "The increase in ICE funding to arrest, detain and deport undocumented immigrants has gone too far"
+     }
+    ],
+    "against": [
+     {
+      "point": "Nearly half of white evangelicals still back a pathway to citizenship: 46% in 2025, up from 40% in 2024, so support for enforcement does not rule out legalization for many members.",
+      "quote": "More than six in ten Hispanic Protestants (63%) support a pathway to citizenship, compared with 56% of white mainline/non-evangelical Protestants, 54% of white Catholics, and 46% of white evangelical Protestants.",
+      "source_title": "Trump's Unprecedented Actions Deepen Asymmetric Divides (2025 American Values Survey)",
+      "url": "https://prri.org/research/trumps-unprecedented-actions-deepen-asymmetric-divides/"
+     },
+     {
+      "point": "The gap may be partisan. In the 2024 survey, 71% of Republicans rated immigration a critical issue, a higher share than white evangelicals' 65%."
+     }
+    ]
+   },
+   {
+    "need": "White evangelical Protestants need assurance that immigration will not change the country's cultural and ethnic makeup.",
+    "rung": "below-floor",
+    "conflict": "immigration",
+    "status": "current",
+    "tie_claim": "A larger share of white evangelical Protestants than of U.S. adults agree that immigrants are invading the country and replacing its cultural and ethnic background.",
+    "value": "cultural continuity",
+    "measured_by": "The share of white evangelical Protestants who agree that immigrants are invading and replacing the country's cultural and ethnic background (PRRI), and the share who say religious diversity weakens society (Pew).",
+    "prevalence": "62%",
+    "shared_with_most": false,
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2024 American Values Survey, 62% of white evangelical Protestants agreed that immigrants are invading the country and replacing its cultural and ethnic background, against 35% of U.S. adults.",
+      "source_title": "Challenges to Democracy: The 2024 Election in Focus (2024 American Values Survey)",
+      "publisher": "PRRI",
+      "year": "2024",
+      "url": "https://prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/",
+      "quote": "White evangelical Protestants (62%) are the only religious group among whom a majority agree that immigrants are invading our country and replacing our cultural and ethnic background.",
+      "group_reading": "62%",
+      "comparison_reading": "35%",
+      "comparison_group": "U.S. adults",
+      "question": "Immigrants are invading our country and replacing our cultural and ethnic background (agree)"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same survey, 60% of white evangelical Protestants agreed that immigrants are poisoning the blood of the country, against 34% of U.S. adults.",
+      "source_title": "Challenges to Democracy: The 2024 Election in Focus (2024 American Values Survey)",
+      "publisher": "PRRI",
+      "year": "2024",
+      "url": "https://prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/",
+      "quote": "White evangelical Protestants (60%) are the only religious group in which a majority agree",
+      "group_reading": "60%",
+      "comparison_reading": "34%",
+      "comparison_group": "U.S. adults",
+      "question": "Immigrants are poisoning the blood of our country (agree)"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2023-24 Religious Landscape Study, 38% of the evangelical Protestant tradition (all races) said the country's religious diversity weakens American society, against 18% of U.S. adults.",
+      "source_title": "2023-24 Religious Landscape Study report",
+      "publisher": "Pew Research Center",
+      "year": "2023-2024",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+      "quote": "Evangelical Protestants (38%) are notably more likely than other religious groups to say the country's religious diversity weakens American society.",
+      "group_reading": "38%",
+      "comparison_reading": "18%",
+      "comparison_group": "U.S. adults",
+      "question": "Religious diversity strengthens or weakens American society"
+     }
+    ],
+    "against": [
+     {
+      "point": "Most evangelicals still value racial diversity: 61% of the evangelical tradition say it strengthens American society, against 71% of U.S. adults. Pew's figure covers all races, and 38% of white evangelicals did not agree with PRRI's replacement item.",
+      "quote": "Among Christian groups, the share saying the country's racial diversity is a strength ranges from 61% among evangelical Protestants to 76% among members of the Church of Jesus Christ of Latter-day Saints (widely known as Mormons).",
+      "source_title": "2023-24 Religious Landscape Study report",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf"
+     }
+    ]
+   },
+   {
+    "need": "White evangelical Protestants need the United States to stand with Israel.",
+    "rung": "belonging",
+    "conflict": "Israel, Gaza and the Middle East",
+    "status": "current",
+    "tie_claim": "A larger share of white evangelical Protestants than of U.S. adults say their sympathies lie more with the Israelis than with the Palestinians.",
+    "value": "solidarity with Israel",
+    "measured_by": "The share of white evangelical Protestants whose sympathies lie more with the Israelis, tracked by age over time.",
+    "prevalence": "59%",
+    "shared_with_most": false,
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2024 American Values Survey, 59% of white evangelical Protestants said their sympathies lie more with the Israelis, against 28% of U.S. adults (15% said the Palestinians).",
+      "source_title": "Challenges to Democracy: The 2024 Election in Focus (2024 American Values Survey)",
+      "publisher": "PRRI",
+      "year": "2024",
+      "url": "https://prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/",
+      "quote": "Majorities of Jewish Americans (64%) and white evangelical Protestants (59%), along with pluralities of Hispanic Protestants (41%) and white Catholics (36%), say their sympathies lie more with the Israelis.",
+      "group_reading": "59%",
+      "comparison_reading": "28%",
+      "comparison_group": "U.S. adults",
+      "question": "In the conflict between Israel and the Palestinians, do your sympathies lie more with the Israelis or the Palestinians?"
+     }
+    ],
+    "against": [
+     {
+      "point": "Support appears to be weaker among young evangelicals. A 2021 survey commissioned by researchers at UNC Pembroke found support for Israel among evangelicals aged 18-29 fell from 75% in 2018 to 34% in 2021. These data are old and cover evangelicals of all races. Four in ten white evangelicals in PRRI's 2024 survey did not side with the Israelis.",
+      "quote": "support for Israel among young evangelicals dropped from 75% to 34%.",
+      "source_title": "As Israel increasingly relies on US evangelicals for support, younger ones are walking away: What polls show",
+      "url": "https://www.brookings.edu/articles/as-israel-increasingly-relies-on-us-evangelicals-for-support-younger-ones-are-walking-away-what-polls-show/"
+     }
+    ]
+   },
+   {
+    "need": "White evangelical Protestants need public schools and government to leave room for religious values instead of keeping them out.",
+    "rung": "belonging",
+    "conflict": "education and schools",
+    "status": "current",
+    "tie_claim": "A larger share of white evangelical Protestants than of U.S. adults say secular liberals have gone too far in trying to keep religion out of government and public schools.",
+    "value": "faith and parental authority in schooling",
+    "measured_by": "The share of white evangelical Protestants who say secular liberals have gone too far in keeping religion out of public schools, and the passage of parental-rights laws in education.",
+    "prevalence": "83%",
+    "shared_with_most": false,
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's February 2024 survey, 83% of white evangelical Protestants said liberals who are not religious have gone too far in trying to keep religious values out of government and public schools, against 50% of U.S. adults.",
+      "source_title": "8 in 10 Americans Say Religion Is Losing Influence in Public Life",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf",
+      "quote": "Half of U.S. adults say they think secular liberals have gone too far in trying to keep religion out of the government and public schools. This view is especially common among White evangelical Protestants (83%).",
+      "group_reading": "83%",
+      "comparison_reading": "50%",
+      "comparison_group": "U.S. adults",
+      "question": "Liberals who are not religious have gone too far in trying to keep religious values out of the government and public schools"
+     },
+     {
+      "kind": "platform",
+      "finding": "In 2025, the Southern Baptist Convention adopted a resolution calling for laws that affirm and strengthen parental rights in education and health care.",
+      "source_title": "On Restoring Moral Clarity through God's Design for Gender, Marriage, and the Family",
+      "publisher": "Southern Baptist Convention",
+      "year": "2025",
+      "url": "https://www.sbc.net/resource-library/resolutions/on-restoring-moral-clarity-through-gods-designfor-gender-marriage-and-the-family/",
+      "quote": "RESOLVED, That we call for laws that affirm marriage between one man and one woman, recognize the biological reality of male and female, protect children's innocence against sexual predation, affirm and strengthen parental rights in education and healthcare,"
+     }
+    ],
+    "against": [
+     {
+      "point": "The view tracks party as much as faith: 76% of Republicans and Republican leaners say the same, close to the white evangelical figure.",
+      "quote": "Three-quarters of Republicans and Republican leaners say liberals who are not religious have gone too far trying to remove religion from government and public schools.",
+      "source_title": "8 in 10 Americans Say Religion Is Losing Influence in Public Life",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf"
+     }
+    ]
+   },
+   {
+    "need": "White evangelical Protestants need limits on the size and reach of government.",
+    "rung": "safety",
+    "conflict": "taxes and the size of government",
+    "status": "current",
+    "tie_claim": "A larger share of evangelical Protestants than of U.S. adults say they would rather have a smaller government providing fewer services.",
+    "value": "limited government",
+    "measured_by": "The share preferring a smaller government providing fewer services, and the share saying government should give less help to people in need.",
+    "prevalence": "60%",
+    "shared_with_most": false,
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2023-24 Religious Landscape Study, 60% of the evangelical Protestant tradition (all races) said they would rather have a smaller government providing fewer services, against 42% of U.S. adults.",
+      "source_title": "2023-24 Religious Landscape Study report",
+      "publisher": "Pew Research Center",
+      "year": "2023-2024",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+      "quote": "On the other hand, majorities of Latter-day Saints (63%) and evangelical Protestants (60%) say they would rather have a smaller government providing fewer services.",
+      "group_reading": "60%",
+      "comparison_reading": "42%",
+      "comparison_group": "U.S. adults",
+      "question": "Would you rather have a bigger government providing more services or a smaller government providing fewer services?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same study, 42% of the evangelical tradition said government should provide less assistance to people in need and 31% more, against 27% and 46% of U.S. adults.",
+      "source_title": "2023-24 Religious Landscape Study report",
+      "publisher": "Pew Research Center",
+      "year": "2023-2024",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+      "quote": "Among evangelical Protestants and members of the Church of Jesus Christ of Latter-day Saints (widely known as Mormons), greater numbers say the government should provide less assistance to those in need than say it should provide more assistance.",
+      "group_reading": "42% less, 31% more",
+      "comparison_reading": "27% less, 46% more",
+      "comparison_group": "U.S. adults",
+      "question": "Government should provide more or less assistance to people in need"
+     }
+    ],
+    "against": [
+     {
+      "point": "The figures cover the evangelical tradition of all races, not white evangelicals alone. Pew also warns that the government-size result is affected by question order and differs from its other surveys.",
+      "quote": "Additionally, the broader finding that 55% of U.S. adults favor a bigger government providing more services, while 42% favor a smaller government providing fewer services, is somewhat different from what we have found on other recent surveys.",
+      "source_title": "2023-24 Religious Landscape Study report",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf"
+     }
+    ]
+   },
+   {
+    "need": "White evangelical Protestants need a president who personally lives a moral and ethical life.",
+    "rung": "safety",
+    "conflict": "election rules and democracy reform",
+    "status": "current",
+    "tie_claim": "About the same share of white evangelical Protestants as of U.S. adults say it is important to have a president who personally lives a moral and ethical life.",
+    "value": "integrity in leadership",
+    "measured_by": "The share who say it is very or somewhat important that a president personally lives a moral and ethical life.",
+    "prevalence": "96%",
+    "shared_with_most": true,
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's February 2024 survey, 96% of white evangelical Protestants said it is at least somewhat important to have a president who personally lives a moral and ethical life, against 94% of U.S. adults.",
+      "source_title": "8 in 10 Americans Say Religion Is Losing Influence in Public Life",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf",
+      "quote": "Almost all Americans (94%) say it is at least somewhat important to have a president who personally lives a moral and ethical life. There are no big differences on this question by religious affiliation, partisanship or age.",
+      "group_reading": "96%",
+      "comparison_reading": "94%",
+      "comparison_group": "U.S. adults",
+      "question": "Important to have a president who personally lives a moral and ethical life"
+     }
+    ],
+    "against": [
+     {
+      "point": "A nearly universal answer may say little about how the need weighs on votes. White evangelicals gave Trump 81% of their 2024 vote, and about half say he is not too or not at all religious, so other needs may outweigh this one when they choose.",
+      "quote": "Still, about half of White evangelicals (49%) and Republicans (48%) say Trump is not too or not at all religious.",
+      "source_title": "8 in 10 Americans Say Religion Is Losing Influence in Public Life",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf"
+     }
+    ]
+   },
+   {
+    "need": "White evangelical Protestants need housing and everyday expenses they can afford.",
+    "rung": "physiological",
+    "conflict": "housing and zoning",
+    "status": "current",
+    "tie_claim": "About the same share of white evangelical Protestants as of U.S. adults rate increasing costs of housing and everyday expenses as a critical voting issue.",
+    "value": "affordability",
+    "measured_by": "The share rating increasing costs of housing and everyday expenses as a critical issue.",
+    "prevalence": "",
+    "shared_with_most": true,
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2024 American Values Survey, majorities of every religious group except Jewish Americans, white evangelical Protestants among them, rated increasing costs of housing and everyday expenses a critical issue.",
+      "source_title": "Challenges to Democracy: The 2024 Election in Focus (2024 American Values Survey)",
+      "publisher": "PRRI",
+      "year": "2024",
+      "url": "https://www.prri.org/wp-content/uploads/2024/10/PRRI-Oct-2024-AVS-Draft_B.pdf",
+      "quote": "Aside from Jewish Americans, majorities of all religious groups rate increasing costs of housing and everyday expenses as a critical issue.",
+      "group_reading": "a majority (exact figure not given in the text)",
+      "comparison_reading": "62%",
+      "comparison_group": "U.S. adults",
+      "question": "Increasing costs of housing and everyday expenses is a critical issue to your vote"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same survey, 62% of U.S. adults rated increasing costs of housing and everyday expenses a critical issue, the highest of 11 issues.",
+      "source_title": "Challenges to Democracy: The 2024 Election in Focus (2024 American Values Survey)",
+      "publisher": "PRRI",
+      "year": "2024",
+      "url": "https://www.prri.org/wp-content/uploads/2024/10/PRRI-Oct-2024-AVS-Draft_B.pdf",
+      "quote": "Among 11 political issues, Americans are most likely to rate increasing costs of housing and everyday expenses (62%) and the health of our democracy (53%) as critical issues to their vote in November's election.",
+      "comparison_reading": "62%",
+      "comparison_group": "U.S. adults"
+     }
+    ],
+    "against": [
+     {
+      "point": "PRRI's text gives no exact white evangelical figure. Republicans (69%) rated costs higher than U.S. adults (62%), and 66% of white evangelicals are Republican, so the group may sit more than 5 points above U.S. adults rather than level with them.",
+      "quote": "Majorities of Republicans (69% and 51%), independents (61% and 51%), and Democrats (57% and 61%) consider the increasing cost of housing and everyday expenses and the health of our democracy to be critical issues.",
+      "source_title": "Challenges to Democracy: The 2024 Election in Focus (2024 American Values Survey)",
+      "url": "https://www.prri.org/wp-content/uploads/2024/10/PRRI-Oct-2024-AVS-Draft_B.pdf"
+     }
+    ]
+   },
+   {
+    "need": "White evangelical Protestants need legal protection for conscience and worship that holds even as their share of the population shrinks.",
+    "rung": "safety",
+    "conflict": "religion in public life and religious liberty",
+    "status": "likely",
+    "scenario": "If the white evangelical share of U.S. adults keeps falling over the next five years, as it did from 17% in 2013 to 13% in 2025, then this need is likely to grow.",
+    "reasoning": "PRRI counts a four-point fall in the white evangelical share since 2013, and Pew finds the share who see themselves as a religious minority rose from 32% in 2020 to 37% in 2024. A group that already feels at odds with the culture will lean more on legal protections as its numbers fall.",
+    "would_confirm": "A further rise in the share of white evangelical Protestants who tell Pew they think of themselves as a religious minority, or more religious-exemption lawsuits brought by evangelical churches, schools and businesses.",
+    "tie_claim": "A larger share of white evangelical Protestants than of U.S. adults think of themselves as part of a minority group because of their religious beliefs.",
+    "value": "freedom of conscience",
+    "measured_by": "The share of white evangelical Protestants who see themselves as a religious minority, tracked against their share of the population.",
+    "prevalence": "37%",
+    "shared_with_most": false,
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's February 2024 survey, 37% of white evangelical Protestants said they think of themselves as part of a minority group because of their religious beliefs, up from 32% in 2020, against 29% of U.S. adults.",
+      "source_title": "8 in 10 Americans Say Religion Is Losing Influence in Public Life",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf",
+      "quote": "But many Christians also say their religious beliefs make them a minority in the U.S., including 38% of Hispanic Protestants, 37% of White evangelical Protestants, and 25% each among Catholics and Black Protestants.",
+      "group_reading": "37%",
+      "comparison_reading": "29%",
+      "comparison_group": "U.S. adults",
+      "question": "Do you think of yourself as part of a minority group because of your religious beliefs?"
+     },
+     {
+      "kind": "survey",
+      "finding": "PRRI's Census of American Religion counts white evangelical Protestants at 13% of U.S. adults in 2025, down from 17% in 2013.",
+      "source_title": "2025 PRRI Census of American Religion",
+      "publisher": "PRRI",
+      "year": "2025",
+      "url": "https://prri.org/wp-content/uploads/2026/04/PRRI-Apr-2026-Census-of-American-Religion-final.pdf",
+      "quote": "Since 2013, the percentage of white evangelical Protestants has decreased by 4 percentage points from 17%.",
+      "group_reading": "13% of U.S. adults in 2025",
+      "comparison_reading": "17% in 2013",
+      "comparison_group": "white evangelical Protestants in 2013"
+     }
+    ],
+    "against": [
+     {
+      "point": "The decline may have stalled: PRRI finds the white evangelical share unchanged between 2024 and 2025.",
+      "quote": "In 2025, the percentages of Americans who identify as white evangelical Protestants (13%), white mainline/non-evangelical Protestants (13%), and white Catholics (12%) remain unchanged from 2024.",
+      "source_title": "2025 PRRI Census of American Religion",
+      "url": "https://prri.org/wp-content/uploads/2026/04/PRRI-Apr-2026-Census-of-American-Religion-final.pdf"
+     },
+     {
+      "point": "Congregational strength is not falling across the board. In the Southern Baptist Convention, weekly attendance and baptisms rose in 2025 and undesignated giving grew, even as membership fell.",
+      "quote": "Not all state conventions collect giving data, but among those that do, undesignated receipts in 2025 grew by almost 1% to $9,639,343,162.",
+      "source_title": "Southern Baptists see attendance and baptism gains amid membership declines",
+      "url": "https://news.lifeway.com/2026/05/05/southern-baptists-see-attendance-and-baptism-gains-amid-membership-declines/"
+     }
+    ]
+   },
+   {
+    "need": "White evangelical Protestants need children protected by law from online pornography, including images made with artificial intelligence.",
+    "rung": "safety",
+    "conflict": "technology, AI and platform regulation",
+    "status": "likely",
+    "scenario": "If AI-generated pornography spreads across the platforms children use over the next five years, then this need is likely to press harder.",
+    "reasoning": "In 2025, messengers to the Southern Baptist Convention, a denomination in the evangelical tradition, asked Congress and the states to ban pornographic content in all media and to anticipate AI-generated pornography. Wider use of AI would raise the stakes of that demand.",
+    "would_confirm": "A survey showing white evangelical Protestants backing pornography bans or age-verification laws at higher rates than U.S. adults, or evangelical bodies lobbying for such bills.",
+    "tie_claim": "A larger share of white evangelical Protestants than of U.S. adults favor laws that ban pornography.",
+    "value": "protection of children",
+    "measured_by": "Support among white evangelical Protestants for pornography bans and age-verification laws, against U.S. adults.",
+    "prevalence": "",
+    "shared_with_most": false,
+    "evidence": [
+     {
+      "kind": "platform",
+      "finding": "In 2025, the Southern Baptist Convention urged Congress and state legislatures to ban the creation, publication, hosting and distribution of pornographic content in all media.",
+      "source_title": "On Banning Pornography",
+      "publisher": "Southern Baptist Convention",
+      "year": "2025",
+      "url": "https://www.sbc.net/resource-library/resolutions/on-banning-pornography/",
+      "quote": "RESOLVED, That we urge the United States Congress and state legislatures to enact comprehensive laws that ban the creation, publication, hosting, and distribution of pornographic content in all media"
+     },
+     {
+      "kind": "platform",
+      "finding": "The same 2025 resolution called on officials to anticipate the effects of AI-generated pornography.",
+      "source_title": "On Banning Pornography",
+      "publisher": "Southern Baptist Convention",
+      "year": "2025",
+      "url": "https://www.sbc.net/resource-library/resolutions/on-banning-pornography/",
+      "quote": "RESOLVED, That we call on governing officials to take proactive measures to anticipate the effects of AI-generated pornography in order to protect individuals and the public from its harms"
+     }
+    ],
+    "against": [
+     {
+      "point": "The only record is one denomination's resolution, voted by meeting messengers. The SBC includes members who are not white, and no survey of white evangelicals on pornography law was found, so the gap with U.S. adults is untested.",
+      "quote": "the messengers to the Southern Baptist Convention meeting in Dallas, Texas, June 10-11, 2025",
+      "source_title": "On Banning Pornography",
+      "url": "https://www.sbc.net/resource-library/resolutions/on-banning-pornography/"
+     }
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "story": "Many white evangelical Protestants hold that American culture and way of life have mostly changed for the worse since the 1950s.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In PRRI's 2024 American Values Survey, 68% of white evangelical Protestants said American culture and way of life has mostly changed for the worse since the 1950s, against 49% of U.S. adults.",
+     "source_title": "Challenges to Democracy: The 2024 Election in Focus (2024 American Values Survey)",
+     "publisher": "PRRI",
+     "year": "2024",
+     "url": "https://prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/",
+     "quote": "White Christian groups and Hispanic Protestants are the most likely to say American culture and way of life has changed for the worse since the 1950s: 68% of white evangelical Protestants",
+     "group_reading": "68%",
+     "comparison_reading": "49%",
+     "comparison_group": "U.S. adults"
+    },
+    "rejected_by": "About half of U.S. adults, who do not say the culture has changed for the worse (49% do)."
+   },
+   {
+    "story": "Many white evangelical Protestants hold that immigrants are invading the country and replacing its cultural and ethnic background.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In PRRI's 2024 American Values Survey, 62% of white evangelical Protestants agreed, the only religious group with a majority doing so, against 35% of U.S. adults.",
+     "source_title": "Challenges to Democracy: The 2024 Election in Focus (2024 American Values Survey)",
+     "publisher": "PRRI",
+     "year": "2024",
+     "url": "https://prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/",
+     "quote": "White evangelical Protestants (62%) are the only religious group among whom a majority agree that immigrants are invading our country and replacing our cultural and ethnic background.",
+     "group_reading": "62%",
+     "comparison_reading": "35%",
+     "comparison_group": "U.S. adults"
+    },
+    "rejected_by": "Most U.S. adults (only 35% agree) and majorities of every other religious group PRRI reports."
+   },
+   {
+    "story": "Many white evangelical Protestants hold that secular liberals have gone too far in pushing religion out of government and public schools.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's February 2024 survey, 83% of white evangelical Protestants said so, against 50% of U.S. adults and 24% of the religiously unaffiliated.",
+     "source_title": "8 in 10 Americans Say Religion Is Losing Influence in Public Life",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf",
+     "quote": "Half of U.S. adults say they think secular liberals have gone too far in trying to keep religion out of the government and public schools. This view is especially common among White evangelical Protestants (83%).",
+     "group_reading": "83%",
+     "comparison_reading": "50%",
+     "comparison_group": "U.S. adults"
+    },
+    "rejected_by": "Religiously unaffiliated adults (24% agree) and Democrats (27% agree), most of whom say conservative Christians have gone too far instead."
+   },
+   {
+    "story": "Many white evangelical Protestants hold that American society has become too soft and feminine.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In PRRI's 2024 American Values Survey, 64% of white evangelical Protestants agreed that society as a whole has become too soft and feminine, against 43% of U.S. adults; in 2025 the figures were 60% and 42%.",
+     "source_title": "Challenges to Democracy: The 2024 Election in Focus (2024 American Values Survey)",
+     "publisher": "PRRI",
+     "year": "2024",
+     "url": "https://prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/",
+     "quote": "including nearly two-thirds of white evangelical Protestants (64%), six in ten Latter-day Saints (58%)",
+     "group_reading": "64%",
+     "comparison_reading": "43%",
+     "comparison_group": "U.S. adults"
+    },
+    "rejected_by": "A majority of U.S. adults (54% disagree)."
+   },
+   {
+    "story": "Many white evangelical Protestants hold that discrimination against Christians has become as big a problem as discrimination against other groups.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In PRRI's 2025 American Values Survey, 65% of white evangelical Protestants agreed, against 37% of U.S. adults and 20% of Democrats.",
+     "source_title": "Trump's Unprecedented Actions Deepen Asymmetric Divides (2025 American Values Survey)",
+     "publisher": "PRRI",
+     "year": "2025",
+     "url": "https://prri.org/research/trumps-unprecedented-actions-deepen-asymmetric-divides/",
+     "quote": "White evangelical Protestants are the only religious group where the majority believe discrimination against Christians (65%) and white Americans (63%) has become as big a problem as discrimination against other groups.",
+     "group_reading": "65%",
+     "comparison_reading": "37%",
+     "comparison_group": "U.S. adults"
+    },
+    "rejected_by": "Democrats (20% agree) and most U.S. adults."
+   }
+  ],
+  "arguments": [
+   {
+    "premise": "When the Bible and the will of the people conflict, the Bible should decide what the law says (an appeal to scripture over majority rule).",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's February 2024 survey, 64% of white evangelical Protestants said the Bible should have more influence on U.S. laws than the will of the people when the two conflict, against 28% of U.S. adults and 7% of the religiously unaffiliated.",
+     "source_title": "8 in 10 Americans Say Religion Is Losing Influence in Public Life",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf",
+     "quote": "42% of Republicans say that when they conflict, the Bible should take priority over the will of the people in U.S. laws ... White evangelical 86 64 19 3 13",
+     "group_reading": "64%",
+     "comparison_reading": "28%",
+     "comparison_group": "U.S. adults"
+    },
+    "weighed_less_by": "U.S. adults overall (28%), white nonevangelical Protestants (25%) and the religiously unaffiliated (7%)."
+   },
+   {
+    "premise": "Christianity is part of what makes the country what it is, so its laws and public life should reflect Christian faith (an appeal to Christian national identity).",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In PRRI's 2023 American Values Atlas, 66% of white evangelical Protestants qualified as Christian nationalism Adherents or Sympathizers on a scale that includes items such as declaring America a Christian nation, against roughly 30% of U.S. adults.",
+     "source_title": "Support for Christian Nationalism in All 50 States: Findings from PRRI's 2023 American Values Atlas",
+     "publisher": "PRRI",
+     "year": "2023",
+     "url": "https://www.prri.org/research/support-for-christian-nationalism-in-all-50-states/",
+     "quote": "Two-thirds of white evangelical Protestants (66%) qualify as Christian nationalists (30% Adherents and 36% Sympathizers).",
+     "group_reading": "66%",
+     "comparison_reading": "about 30%",
+     "comparison_group": "U.S. adults"
+    },
+    "weighed_less_by": "White mainline Protestants (32%), white Catholics (31%) and the religiously unaffiliated (7%), by PRRI's 2023 count."
+   },
+   {
+    "premise": "A leader earns support by standing up for people of one's own faith (an appeal to religious solidarity in a leader).",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's February 2024 survey, 91% of white evangelical Protestants said it is important to have a president who stands up for people with their religious beliefs, against 64% of U.S. adults; 70% wanted a president who shares their religious beliefs, against 37%.",
+     "source_title": "8 in 10 Americans Say Religion Is Losing Influence in Public Life",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf",
+     "quote": "White evangelical Protestants are among the most likely to say it is at least somewhat important to have a president who stands up for people with their religious beliefs (91%), has strong religious beliefs (73%), and has the same religious beliefs as their own (70%).",
+     "group_reading": "91%",
+     "comparison_reading": "64%",
+     "comparison_group": "U.S. adults"
+    },
+    "weighed_less_by": "The religiously unaffiliated (38% say it is important; 11% want a president who shares their beliefs)."
+   },
+   {
+    "premise": "Believers' own experience that their faith collides with mainstream culture is evidence that the culture is hostile to it (an appeal to lived experience of cultural conflict).",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's February 2024 survey, 71% of white evangelical Protestants said there is a great deal of or some conflict between their religious beliefs and mainstream American culture, up from 66% in 2020, against 48% of U.S. adults.",
+     "source_title": "8 in 10 Americans Say Religion Is Losing Influence in Public Life",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf",
+     "quote": "Clear majorities among White evangelicals (71%), Jews (59%) and atheists (59%) hold this view.",
+     "group_reading": "71%",
+     "comparison_reading": "48%",
+     "comparison_group": "U.S. adults"
+    },
+    "weighed_less_by": "White nonevangelical Protestants (40%) and the religiously unaffiliated as a whole (40%)."
+   }
+  ],
+  "conclusions": [
+   {
+    "conclusion": "When the Bible and the will of the people conflict, the Bible should have more influence on U.S. laws.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "64% of white evangelical Protestants agreed in Pew's February 2024 survey, against 28% of U.S. adults.",
+     "source_title": "8 in 10 Americans Say Religion Is Losing Influence in Public Life",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf",
+     "quote": "And 28% of U.S. adults say the Bible should have more influence than the will of the people if the two conflict.",
+     "group_reading": "64%",
+     "comparison_reading": "28%",
+     "comparison_group": "U.S. adults"
+    }
+   },
+   {
+    "conclusion": "Abortion should be legal in all or most cases.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "29% of white evangelical Protestants agreed in PRRI's 2024 American Values Survey, against 62% of U.S. adults.",
+     "source_title": "Challenges to Democracy: The 2024 Election in Focus (2024 American Values Survey)",
+     "publisher": "PRRI",
+     "year": "2024",
+     "url": "https://prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/",
+     "quote": "While most religious Americans support abortion legality, just 41% of Hispanic Protestants, 29% of white evangelical Protestants, and 27% of Latter-day Saints do.",
+     "group_reading": "29%",
+     "comparison_reading": "62%",
+     "comparison_group": "U.S. adults"
+    }
+   },
+   {
+    "conclusion": "Same-sex couples should be allowed to marry legally.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "37% of white evangelical Protestants favored same-sex marriage in PRRI's 2023 American Values Atlas, against 67% of U.S. adults.",
+     "source_title": "Views on LGBTQ Rights in All 50 States",
+     "publisher": "PRRI",
+     "year": "2023",
+     "url": "https://www.prri.org/research/views-on-lgbtq-rights-in-all-50-states/",
+     "quote": "About one in five Jehovah's Witnesses (18%), roughly four in ten white evangelical Protestants (37%) and Hispanic protestants (44%), 40% of Muslims, and 47% of Latter-day Saints favor allowing gay and lesbian couples to marry.",
+     "group_reading": "37%",
+     "comparison_reading": "67%",
+     "comparison_group": "U.S. adults"
+    }
+   },
+   {
+    "conclusion": "Immigrants in the country illegally should be rounded up and deported, even if it takes encampments guarded by the U.S. military.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "75% of white evangelical Protestants favored this in PRRI's 2024 American Values Survey, against 47% of U.S. adults (50% opposed).",
+     "source_title": "Challenges to Democracy: The 2024 Election in Focus (2024 American Values Survey)",
+     "publisher": "PRRI",
+     "year": "2024",
+     "url": "https://prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/",
+     "quote": "White evangelical Protestants (75%) are most likely to favor militarized encampments for undocumented immigrants,",
+     "group_reading": "75%",
+     "comparison_reading": "47%",
+     "comparison_group": "U.S. adults"
+    }
+   },
+   {
+    "conclusion": "Discrimination against Christians has become as big a problem as discrimination against other groups.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "65% of white evangelical Protestants agreed in PRRI's 2025 American Values Survey, against 37% of U.S. adults.",
+     "source_title": "Trump's Unprecedented Actions Deepen Asymmetric Divides (2025 American Values Survey)",
+     "publisher": "PRRI",
+     "year": "2025",
+     "url": "https://prri.org/research/trumps-unprecedented-actions-deepen-asymmetric-divides/",
+     "quote": "White evangelical Protestants are the only religious group where the majority believe discrimination against Christians (65%) and white Americans (63%) has become as big a problem as discrimination against other groups.",
+     "group_reading": "65%",
+     "comparison_reading": "37%",
+     "comparison_group": "U.S. adults"
+    }
+   },
+   {
+    "conclusion": "Donald Trump is doing a good job as president.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "76% of white evangelical Protestants approved of Trump's job performance in PRRI's 2025 American Values Survey, against 42% of U.S. adults.",
+     "source_title": "Trump's Unprecedented Actions Deepen Asymmetric Divides (2025 American Values Survey)",
+     "publisher": "PRRI",
+     "year": "2025",
+     "url": "https://prri.org/research/trumps-unprecedented-actions-deepen-asymmetric-divides/",
+     "quote": "Majorities of white evangelical Protestants (76%), white Catholics (57%), ... white mainline/non-evangelical Protestants (57%) approve of the job Trump is doing as president.",
+     "group_reading": "76% approve",
+     "comparison_reading": "42% approve, 56% disapprove",
+     "comparison_group": "U.S. adults"
+    }
+   },
+   {
+    "conclusion": "Immigrants living in the United States illegally should be given a way to become citizens if they meet certain requirements.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "46% of white evangelical Protestants supported a pathway to citizenship in PRRI's 2025 American Values Survey, against 60% of U.S. adults; in 2024 the figures were 40% and 56%.",
+     "source_title": "Trump's Unprecedented Actions Deepen Asymmetric Divides (2025 American Values Survey)",
+     "publisher": "PRRI",
+     "year": "2025",
+     "url": "https://prri.org/research/trumps-unprecedented-actions-deepen-asymmetric-divides/",
+     "quote": "More than six in ten Hispanic Protestants (63%) support a pathway to citizenship, compared with 56% of white mainline/non-evangelical Protestants, 54% of white Catholics, and 46% of white evangelical Protestants.",
+     "group_reading": "46%",
+     "comparison_reading": "60%",
+     "comparison_group": "U.S. adults"
+    }
+   }
+  ],
+  "record": [
+   {
+    "did": "White evangelical Protestants voted 81% for Donald Trump in 2024, 83% in 2020 and 77% in 2016 (Pew validated voters).",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Pew's validated-voter study, which checks reported turnout against official voter records, finds 81% of white evangelical Protestant voters chose Trump in 2024 and 83% in 2020; its table shows 77% in 2016 (16% for Clinton). The same study puts all voters at 50% for Trump in 2024.",
+     "source_title": "Behind Trump's 2024 Victory, a More Racially and Ethnically Diverse Voter Coalition",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PP-2025.6.26_validated-voters_report.pdf",
+     "quote": "White evangelical Protestants continued to overwhelmingly favor Trump: 81% voted for Trump in 2024, compared with 83% in 2020.",
+     "group_reading": "81% Trump (2024), 83% (2020), 77% (2016)",
+     "comparison_reading": "50% Trump (2024)",
+     "comparison_group": "all validated voters"
+    },
+    "predicts": [
+     0,
+     3,
+     4
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "White evangelical Protestants identified as Republicans at 66% in 2025, up from 43% in 2013.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In PRRI's 2025 Census of American Religion, 66% of white evangelical Protestants identified as Republican, up from 43% in 2013, and 7% as Democrats. Among all Americans, 31% identified as Republican.",
+     "source_title": "2025 PRRI Census of American Religion",
+     "publisher": "PRRI",
+     "year": "2025",
+     "url": "https://prri.org/wp-content/uploads/2026/04/PRRI-Apr-2026-Census-of-American-Religion-final.pdf",
+     "quote": "TABLE A1. A Profile of White Christan Groups 2013 and 2025 ... Republican 43 66 30 47 29 45",
+     "group_reading": "66% Republican",
+     "comparison_reading": "31% Republican",
+     "comparison_group": "U.S. adults"
+    },
+    "predicts": [
+     4,
+     8
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "The Southern Baptist Convention adopted a 2025 resolution calling for Obergefell v. Hodges to be overturned and for laws strengthening parental rights in education.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "In June 2025, messengers to the Southern Baptist Convention's annual meeting in Dallas adopted a resolution calling for the overturning of laws and court rulings, including Obergefell v. Hodges, that it says defy God's design for marriage.",
+     "source_title": "On Restoring Moral Clarity through God's Design for Gender, Marriage, and the Family",
+     "publisher": "Southern Baptist Convention",
+     "year": "2025",
+     "url": "https://www.sbc.net/resource-library/resolutions/on-restoring-moral-clarity-through-gods-designfor-gender-marriage-and-the-family/",
+     "quote": "RESOLVED, That we call for the overturning of laws and court rulings, including Obergefell v. Hodges, that defy God's design for marriage and family"
+    },
+    "predicts": [
+     2,
+     7
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Members of the evangelical Protestant tradition attend services far more often than U.S. adults.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2023-24 Religious Landscape Study, 60% of the evangelical Protestant tradition (all races) said they attend religious services in person at least monthly and 50% weekly, against 33% and 25% of U.S. adults.",
+     "source_title": "2023-24 Religious Landscape Study report",
+     "publisher": "Pew Research Center",
+     "year": "2023-2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+     "quote": "Most members of the Church of Jesus Christ of Latter-day Saints (widely known as Mormons) say they attend religious services in person at least monthly (76%), as do 60% of evangelical Protestants.",
+     "group_reading": "60% at least monthly",
+     "comparison_reading": "33% at least monthly",
+     "comparison_group": "U.S. adults"
+    },
+    "predicts": [
+     0,
+     7
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Southern Baptist Convention membership fell for the 19th year in a row, to 12,331,954 in 2025.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "Lifeway Research's Annual Church Profile counts SBC membership at 12,331,954 in 2025, down more than 3% from 2024 and the 19th straight yearly decline, while weekly attendance averaged 4,460,910.",
+     "source_title": "Southern Baptists see attendance and baptism gains amid membership declines",
+     "publisher": "Lifeway Research",
+     "year": "2025",
+     "url": "https://news.lifeway.com/2026/05/05/southern-baptists-see-attendance-and-baptism-gains-amid-membership-declines/",
+     "quote": "Total Southern Baptist Convention (SBC) membership fell by more than 3% from 2024 to 2025, dipping to 12,331,954",
+     "group_reading": "12,331,954 members"
+    },
+    "predicts": [
+     11
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "The National Association of Evangelicals adopted a resolution calling for earned legal status for undocumented immigrants and for churches to treat immigrants with respect and mercy.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The NAE's 2009 immigration resolution asks for border security alongside an equitable process toward earned legal status for undocumented immigrants. This is a leadership position that most white evangelicals in PRRI's 2024 and 2025 surveys did not share.",
+     "source_title": "Immigration 2009",
+     "publisher": "National Association of Evangelicals",
+     "year": "2009",
+     "url": "https://www.nae.org/immigration-2009/",
+     "quote": "a sound, equitable process toward earned legal status for currently undocumented immigrants"
+    },
+    "predicts": [],
+    "contradicts": [
+     4,
+     5
+    ]
+   }
+  ],
+  "splits": [
+   {
+    "split": "By age: younger white evangelicals are more accepting of same-sex marriage than older ones (42% of those 18-29 and 44% of those 30-49, against 27% of those 65 and older, in 2023).",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In PRRI's 2023 American Values Atlas, 42% of white evangelical Protestants aged 18-29 and 44% of those aged 30-49 favored same-sex marriage, against 27% of those 65 and older.",
+     "source_title": "Views on LGBTQ Rights in All 50 States",
+     "publisher": "PRRI",
+     "year": "2023",
+     "url": "https://www.prri.org/research/views-on-lgbtq-rights-in-all-50-states/",
+     "quote": "Forty-two percent of young white evangelical Protestants and 44% of those between the ages of 30-49 favor same-sex marriage. Only 27% of seniors in their cohort favor allowing same-sex marriage.",
+     "group_reading": "42% (ages 18-29)",
+     "comparison_reading": "27% (ages 65+)",
+     "comparison_group": "white evangelical Protestants aged 65 and older"
+    }
+   },
+   {
+    "split": "By race: Protestants who are not white vote very differently. In 2024, Black Protestants voted 15% for Trump against 81% of white evangelicals, so evangelicals of color cannot be read off white evangelical figures. Pew's Black Protestant category includes people who do not call themselves evangelical.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's validated-voter study, 81% of white evangelical Protestants and 15% of Black Protestants voted for Trump in 2024; Protestants of other races voted 70% for Trump.",
+     "source_title": "Behind Trump's 2024 Victory, a More Racially and Ethnically Diverse Voter Coalition",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PP-2025.6.26_validated-voters_report.pdf",
+     "quote": "White evang. Prot. 16 81 -65 ... Black Protestant 83 15 +68 ... Other race Protestant 29 70 -41",
+     "group_reading": "81% Trump",
+     "comparison_reading": "15% Trump",
+     "comparison_group": "Black Protestant voters"
+    }
+   },
+   {
+    "split": "On immigration: the evangelical tradition is nearly evenly divided between those who call America's openness essential to its identity and those who fear losing that identity.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2023-24 Religious Landscape Study, 54% of the evangelical Protestant tradition (all races) said America's openness to people from around the world is essential to its identity, and 45% said too much openness risks losing the nation's identity; among U.S. adults the split was 69% to 30%.",
+     "source_title": "2023-24 Religious Landscape Study report",
+     "publisher": "Pew Research Center",
+     "year": "2023-2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+     "quote": "Just over half of evangelicals (54%) say \"America's openness is essential to our identity,\" while just under half (45%) say that \"we risk losing our identity as a nation if America is too open to people from all over the world.\"",
+     "group_reading": "54% openness essential, 45% risk losing identity",
+     "comparison_reading": "69% and 30%",
+     "comparison_group": "U.S. adults"
+    }
+   },
+   {
+    "split": "On Trump: a third of white evangelicals viewed him unfavorably in early 2024, and about half said he is not too or not at all religious.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's February 2024 survey, 67% of white evangelical Protestants viewed Trump favorably and 33% unfavorably, against 39% and 60% of U.S. adults.",
+     "source_title": "8 in 10 Americans Say Religion Is Losing Influence in Public Life",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf",
+     "quote": "White evangelical Protestants (67%) are the most likely to hold favorable views of Trump, while far fewer Black Protestants (17%) and Jews (21%) take this stance.",
+     "group_reading": "67% favorable, 33% unfavorable",
+     "comparison_reading": "39% favorable, 60% unfavorable",
+     "comparison_group": "U.S. adults"
+    }
+   },
+   {
+    "split": "On Israel by age: support among young evangelicals fell sharply between 2018 and 2021 in one survey series. These data are older and cover evangelicals of all races.",
+    "evidence": {
+     "kind": "expert_data",
+     "finding": "A 2021 survey commissioned by researchers at the University of North Carolina at Pembroke and carried out by Barna Group found support for Israel among evangelicals aged 18-29 fell from 75% in 2018 to 34% in 2021.",
+     "source_title": "As Israel increasingly relies on US evangelicals for support, younger ones are walking away: What polls show",
+     "publisher": "Brookings Institution",
+     "year": "2021",
+     "url": "https://www.brookings.edu/articles/as-israel-increasingly-relies-on-us-evangelicals-for-support-younger-ones-are-walking-away-what-polls-show/",
+     "quote": "The poll found a dramatic shift in attitudes between 2018 and 2021: support for Israel among young evangelicals dropped from 75% to 34%.",
+     "group_reading": "34% (ages 18-29, 2021)",
+     "comparison_reading": "75% (ages 18-29, 2018)",
+     "comparison_group": "young evangelicals in 2018"
+    }
+   }
+  ],
+  "not_found": [
+   "Pew Research Center HTML pages refused access (HTTP 403), so Pew figures come only from the report PDFs that opened: the 2024 validated-voter study, the February 2024 public-life survey and the 2023-24 Religious Landscape Study.",
+   "AP VoteCast 2024 and network exit polls for white evangelical or born-again voters: apnews.com could not be fetched, so no VoteCast or exit-poll shares are given. PRRI's summary of preliminary 2024 exit polls says only 'more than eight in ten white evangelicals'.",
+   "A split by church attendance among white evangelicals (attenders against non-attenders) on vote or Trump support. The Pew short read that reports it could not be opened. Pew's validated-voter data give attendance only for all voters: 64% of monthly attenders and 43% of less frequent attenders voted for Trump in 2024.",
+   "PRRI's exact wording for classifying respondents as white evangelical Protestants (born-again or evangelical self-identification); the methodology sections opened did not state it.",
+   "An exact white evangelical figure for rating increasing costs of housing and everyday expenses a critical issue in PRRI's 2024 survey. The text says only that majorities of every religious group except Jewish Americans did so.",
+   "Charitable giving by white evangelical individuals. The only giving figure found is Southern Baptist Convention undesignated receipts of $9,639,343,162 in 2025, among state conventions that collect giving data.",
+   "Recent (2023 or later) age breakdowns of white evangelicals on Israel, and Gallup's sympathies-by-religion data, which were not opened.",
+   "A survey of white evangelicals on pornography or age-verification laws, so the need for legal protection of children from online pornography rests only on the SBC's 2025 resolution.",
+   "The Social Security Trustees summary (ssa.gov refused access), so no likely need on retirement benefits for this older group (median age 55 in 2025, PRRI) is listed.",
+   "Lifeway Research surveys of evangelical beliefs (by belief-based definition) were not opened."
+  ]
+ },
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "confirmed",
+    "note": "PRRI 2025 Census of American Religion PDF, p.1: white evangelical Protestants 13% in 2025, unchanged from 2024. p.3: random sample of 40,000 Ipsos KnowledgePanel members. p.5 (Fig. 1B): 17% in 2013. p.6 (Fig. 2): 23.0 in 2006, with 2006-2009 taken from Pew surveys. The Pew 23% in the 'what' line is in RLS 2023-24 exec summary p.7 (evangelical Protestants of all races)."
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "confirmed",
+    "note": "PRRI 2025 American Values Survey page (fielded Aug 15-Sep 8, 2025; n=5,543): white evangelical Protestants 65% agree discrimination against Christians has become as big a problem as discrimination against other groups; all Americans 37%. Quote matches."
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "confirmed",
+    "note": "Pew report PDF p.24 table: White evangelical NET great deal/some conflict 71% (Feb 2024) vs U.S. adults 48%. Quote is on p.23. Survey Feb 13-25, 2024, n=12,693."
+   },
+   {
+    "id": "n0.a0",
+    "verdict": "confirmed",
+    "note": "Same PRRI 2025 page: 37% of Americans, 62% of Republicans and 20% of Democrats agree about discrimination against Christians. The 'may measure party identity' clause is inference, not a sourced fact."
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "confirmed",
+    "note": "PRRI 2024 AVS page (n=5,027; Aug 16-Sep 4, 2024): 62% of Americans say abortion should be legal in most or all cases; 29% of white evangelical Protestants. Quote matches."
+   },
+   {
+    "id": "n1.a0",
+    "verdict": "confirmed",
+    "note": "PRRI 2024 AVS: white evangelicals rating abortion a critical issue fell from 63% (2020) to 36% (2024); 40% of all Americans rate abortion critical in 2024. The last sentence is interpretation."
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "confirmed",
+    "note": "PRRI 2023 American Values Atlas (n=22,465): 60% of Americans opposed letting small business owners refuse products or services to gay or lesbian people on religious grounds. White evangelical Protestants were 30% opposed, and the page says a majority of them support such refusals. Quote matches."
+   },
+   {
+    "id": "n2.e1",
+    "verdict": "confirmed",
+    "note": "Pew RLS report PDF p.241 (report numbering): evangelical tradition 36% favor same-sex marriage in 2023-24, U.S. adults 67%; text says 'most evangelical Protestants (62%) continue to oppose same-sex marriage'. Do not confuse with the p.240 table, where 36/61 is acceptance of homosexuality, a different item."
+   },
+   {
+    "id": "n2.e2",
+    "verdict": "confirmed",
+    "note": "SBC resolution 'On Restoring Moral Clarity through God's Design for Gender, Marriage, and the Family', Dallas 2025 (June 2025). The RESOLVED clause opposes 'any law or policy that compels people to speak falsehoods about sex and gender'. The finding's 'speak against its teaching' paraphrases that. The resolution's own words would be more exact."
+   },
+   {
+    "id": "n2.a0",
+    "verdict": "confirmed",
+    "note": "PRRI 2023 American Values Atlas page: 42% of young white evangelical Protestants and 44% of those 30-49 favor same-sex marriage; only 27% of seniors do; 37% overall. The page says 'young' (PRRI's 18-29 band). The cohort-narrowing clause is inference."
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "confirmed",
+    "note": "Pew report PDF p.47 table: White evangelical 64% say the Bible should have more influence when it conflicts with the will of the people, U.S. adults 28% (Feb 2024). p.46 text gives the same 64%. The 64% is a share of all white evangelicals, including the 13% who were not asked the follow-up."
+   },
+   {
+    "id": "n3.e1",
+    "verdict": "confirmed",
+    "note": "PRRI 2023 American Values Atlas: 'Three in ten Americans qualify as Christian nationalism Adherents (10%) or Sympathizers (20%)'. White evangelical Protestants 66% (30% Adherents, 36% Sympathizers). Quote matches."
+   },
+   {
+    "id": "n3.e2",
+    "verdict": "confirmed",
+    "note": "Pew report PDF p.51 table: White evangelical 27% say the government should declare Christianity the official religion, U.S. adults 13%. The quote is on p.52."
+   },
+   {
+    "id": "n3.a0",
+    "verdict": "confirmed",
+    "note": "Pew report p.49: white evangelicals 35% enforce, 31% stop enforcing, 32% neither (quote matches). p.51 table: 61% of white evangelicals say government should not declare an official religion but should promote Christian moral values."
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "confirmed",
+    "note": "PRRI 2024 AVS: Americans divided, 47% favor and 50% oppose rounding up and deporting immigrants who are in the country illegally, even if it takes setting up encampments guarded by the U.S. military. White evangelical Protestants (75%) are most likely to favor. Quote matches."
+   },
+   {
+    "id": "n4.e1",
+    "verdict": "confirmed",
+    "note": "PRRI 2024 AVS: white evangelicals rating immigration a critical issue rose from 36% in 2020 to 65% in 2024; 44% of all Americans in 2024."
+   },
+   {
+    "id": "n4.e2",
+    "verdict": "confirmed",
+    "note": "PRRI 2025 AVS: 52% of Americans say the increase in ICE funding 'to speed up efforts to arrest, detain, and deport undocumented immigrants has gone too far'. White evangelical Protestants 22%. Quote matches."
+   },
+   {
+    "id": "n4.a0",
+    "verdict": "corrected",
+    "note": "The page gives 46% for white evangelicals in 2025 but no 2024 figure, and PRRI's 2024 AVS page gives none for religious groups either. The only 40% nearby is Republicans' 2025 support, down from 53% in 2013. 'Up from 40% in 2024' is dropped and the all-adult comparison added.",
+    "finding": "In PRRI's 2025 American Values Survey, 46% of white evangelical Protestants supported a pathway to citizenship for immigrants living in the U.S. illegally, the only religious group without majority support, against 60% of all Americans.",
+    "group_reading": "46% support a pathway to citizenship",
+    "comparison_reading": "60% of Americans",
+    "quote": "More than six in ten Hispanic Protestants (63%) support a pathway to citizenship, compared with 56% of white mainline/non-evangelical Protestants, 54% of white Catholics, and 46% of white evangelical Protestants.",
+    "url": "https://prri.org/research/trumps-unprecedented-actions-deepen-asymmetric-divides/"
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "confirmed",
+    "note": "PRRI 2024 AVS: 35% of Americans agree that 'immigrants are invading our country and replacing our cultural and ethnic background'. White evangelical Protestants 62%, the only religious group with a majority. Quote matches."
+   },
+   {
+    "id": "n5.e1",
+    "verdict": "corrected",
+    "note": "The figures are right but the statement is narrower than the finding says. PRRI's item is about immigrants entering the country illegally, not immigrants in general. The quoted fragment was also not verbatim: the page says 'among whom', not 'in which'.",
+    "finding": "In PRRI's 2024 American Values Survey, 60% of white evangelical Protestants agreed that immigrants entering the country illegally are poisoning the blood of the country, against 34% of U.S. adults.",
+    "group_reading": "60%",
+    "comparison_reading": "34%",
+    "quote": "White evangelical Protestants (60%) are the only religious group among whom a majority agree that immigrants entering the country illegally are poisoning the blood of the country.",
+    "url": "https://prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/"
+   },
+   {
+    "id": "n5.e2",
+    "verdict": "confirmed",
+    "note": "Pew RLS report p.259: evangelical tradition (all races) 38% say religious diversity, including people who are not religious, weakens American society; U.S. adults 18%. Quote matches."
+   },
+   {
+    "id": "n5.a0",
+    "verdict": "confirmed",
+    "note": "Pew RLS report p.258: evangelical 61% say racial and ethnic diversity strengthens American society, U.S. adults 71%. Quote matches. The 38% for white evangelicals is 100 minus PRRI's 62% and includes non-answers."
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "confirmed",
+    "note": "PRRI 2024 AVS: 28% of Americans sympathize more with the Israelis and 15% with the Palestinians (31% neither, 23% both). Jewish Americans 64%, white evangelical Protestants 59%. Quote matches."
+   },
+   {
+    "id": "n6.a0",
+    "verdict": "confirmed",
+    "note": "Brookings article by Shibley Telhami, May 26, 2021. The poll was commissioned by UNC Pembroke researchers and conducted by Barna Group. Support for Israel among young evangelicals (UNC's definition: 18-29) dropped from 75% to 34% between 2018 and 2021. The article does not state the sample's race; 'all races' is inferred from its unrestricted 'evangelicals'. Four in ten not siding with Israelis is 100 minus PRRI's 59%."
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "confirmed",
+    "note": "Pew, '8 in 10 Americans Say Religion Is Losing Influence in Public Life' (March 15, 2024), survey of 12,693 U.S. adults, Feb. 13-25, 2024. The quote is on p.25 word for word. The detailed table on p.26 gives 83% of White evangelicals vs. 50% of U.S. adults, and the item wording is 'Liberals who are not religious have gone too far in trying to keep religious values out of the government and public schools.'"
+   },
+   {
+    "id": "n7.e1",
+    "verdict": "confirmed",
+    "note": "SBC resolution 'On Restoring Moral Clarity through God's Design for Gender, Marriage, and the Family', adopted at the 2025 annual meeting in Dallas, June 10-11, 2025. The RESOLVED clause reads as quoted and goes on with 'incentivize family formation in life-affirming ways, and ensure safety and fairness in athletic competition'."
+   },
+   {
+    "id": "n7.a0",
+    "verdict": "confirmed",
+    "note": "Pew March 2024 report, p.25: the quoted sentence is exact. The tables on pp.15 and 26 give Republicans and Republican leaners 76%, against 83% of White evangelicals. 'Tracks party as much as faith' is the researcher's own reading."
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "confirmed",
+    "note": "Pew 2023-24 Religious Landscape Study report (Feb. 26, 2025), p.274 of the report. The quote is exact. In the table, Evangelical is 60% smaller and 38% bigger government; All U.S. adults are 42% smaller and 55% bigger. The 'Evangelical' row is Pew's evangelical Protestant tradition, defined by denomination. It covers members of any race but leaves out the historically Black Protestant tradition, which has its own row. Survey dates: July 17, 2023 to March 4, 2024."
+   },
+   {
+    "id": "n8.e1",
+    "verdict": "confirmed",
+    "note": "Pew RLS report p.273. The Evangelical row reads 31% more assistance, 42% less, and 26% about right. All U.S. adults read 46% more, 27% less, and 26% about right. The quote is exact."
+   },
+   {
+    "id": "n8.a0",
+    "verdict": "corrected",
+    "finding": "The figures cover Pew's evangelical Protestant tradition as a whole, not white evangelicals alone. Pew also cautions that the 2023-24 government-size result may have been influenced by asking it right after a question on aid to people in need, and that the national split (55% bigger, 42% smaller) differs from its other recent surveys.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "In the 2023-24 Religious Landscape Study, the question about the size of government came immediately after the question about assistance to people in need, which may have influenced how some respondents thought about the size of government.",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+    "kind": "survey",
+    "note": "Pew offers question order as a possible cause ('may be caused', 'may have influenced', and footnote 75's 'might have been influenced'). It does not state that the result 'is affected', as the original finding did. The researcher's quote ('Additionally, the broader finding that 55%...') is also exact, on p.275."
+   },
+   {
+    "id": "n9.e0",
+    "verdict": "confirmed",
+    "note": "Pew March 2024 report. The quote is exact in the sidebar on p.38. The table on the same page gives White evangelical 96% vs. Feb 2024 U.S. adults 94%, saying it is very or somewhat important to have a president who personally lives a moral and ethical life (also on p.11)."
+   },
+   {
+    "id": "n9.a0",
+    "verdict": "confirmed",
+    "note": "The quote is exact on p.40 of the March 2024 Pew report: 49% of White evangelicals and 48% of Republicans say Trump is not too or not at all religious. The 81% figure is not in that report, which predates the election. It is in Pew's validated-voter study 'Behind Trump's 2024 Victory' (June 26, 2025), p.34: 'White evangelical Protestants continued to overwhelmingly favor Trump: 81% voted for Trump in 2024, compared with 83% in 2020.' Source: https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PP-2025.6.26_validated-voters_report.pdf. File that address beside the 81%."
+   },
+   {
+    "id": "n10.e0",
+    "verdict": "confirmed",
+    "note": "PRRI 2024 American Values Survey report 'Challenges to Democracy' (survey Aug. 16 to Sept. 4, 2024), p.15 under Religious Tradition. The quote is exact. The text gives no exact white evangelical figure on housing and everyday costs, and neither does the web version of the report. Including white evangelicals among 'all religious groups' is a fair inference, since PRRI analyses them as a group."
+   },
+   {
+    "id": "n10.e1",
+    "verdict": "confirmed",
+    "note": "PRRI AVS 2024 report, p.13. The quote is exact. 62% is the top figure among the 11 issues listed (health of democracy 53%, immigration 44%, and so on)."
+   },
+   {
+    "id": "n10.a0",
+    "verdict": "confirmed",
+    "note": "The quote is exact on p.14 of the PRRI AVS 2024 report (Republicans 69%, all Americans 62% on p.13). The 66% figure is not in the AVS. It comes from Table A1 of PRRI's 2025 Census of American Religion: white evangelical Protestants in 2025 are 66% Republican, 19% independent and 7% Democrat. That is a 2025 figure, not a 2024 one. Source: https://prri.org/wp-content/uploads/2026/04/PRRI-Apr-2026-Census-of-American-Religion-final.pdf. Also on the AVS page: white Americans overall rated costs critical at 59%, and white non-college Americans at 62%."
+   },
+   {
+    "id": "n11.e0",
+    "verdict": "confirmed",
+    "note": "Pew March 2024 report, p.23. The quote is exact. The table on the same page gives White evangelical 32% (Feb 2020) and 37% (Feb 2024), against U.S. adults 24% and 29%. Several groups are higher than White evangelicals: Jewish 83%, Muslim 55%, Hispanic Protestant 38%."
+   },
+   {
+    "id": "n11.e1",
+    "verdict": "confirmed",
+    "note": "PRRI 2025 Census of American Religion (published April 2026), p.6. The quote is exact. Figure 1B gives white evangelical Protestants 17% in 2013, 13% in 2024 and 13% in 2025."
+   },
+   {
+    "id": "n11.a0",
+    "verdict": "confirmed",
+    "note": "PRRI 2025 Census, Executive Summary p.1. The quote is exact. Figure 2 shows the unrounded share at 13.2 in 2024 and 13.4 in 2025."
+   },
+   {
+    "id": "n11.a1",
+    "verdict": "confirmed",
+    "note": "Lifeway Research news, May 5, 2026, on the 2025 Annual Church Profile. Membership is 12,331,954, down more than 3%. Average weekly worship attendance is 4,460,910, up 3.63%. Baptisms are 263,075, up 4.96%. Undesignated receipts grew by almost 1% to $9,639,343,162, among the state conventions that collect giving data. These are SBC figures, not figures for white evangelicals."
+   },
+   {
+    "id": "n12.e0",
+    "verdict": "confirmed",
+    "note": "SBC resolution 'On Banning Pornography', 2025 annual meeting in Dallas, June 10-11, 2025. The clause reads as quoted and continues 'and to provide rigorous enforcement mechanisms, including age-verification and civil liability, in the ultimate effort to eradicate pornography nationwide'."
+   },
+   {
+    "id": "n12.e1",
+    "verdict": "confirmed",
+    "note": "Same SBC 2025 resolution. The AI clause reads as quoted."
+   },
+   {
+    "id": "n12.a0",
+    "verdict": "corrected",
+    "finding": "The only record on the page is one denomination's resolution, adopted by messengers to the Southern Baptist Convention meeting in Dallas, Texas, June 10-11, 2025, which speaks for those delegates rather than for white evangelical Protestants as a whole.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "the messengers to the Southern Baptist Convention meeting in Dallas, Texas, June 10-11, 2025",
+    "url": "https://www.sbc.net/resource-library/resolutions/on-banning-pornography/",
+    "kind": "platform",
+    "note": "Two parts of the original are dropped. The claim that 'no survey of white evangelicals on pornography law was found, so the gap with U.S. adults is untested' is wrong: PRRI's 'Americans' Views on Pornography' (Aug. 13, 2025, survey May 16-28, 2025, https://prri.org/spotlight/americans-views-on-pornography/) reports that 52% of Americans say pornography should be illegal in most or all cases and 47% say legal, against only 23% of white evangelical Protestants who say it should be legal in all or most cases. PRRI's text does not give the white evangelical 'illegal' share. That survey should be filed as evidence under need 12. The claim that 'the SBC includes members who are not white' may be true, but the resolution does not say it."
+   },
+   {
+    "id": "s0",
+    "verdict": "confirmed",
+    "note": "PRRI 2024 AVS page: 68% of white evangelical Protestants say American culture and way of life has changed for the worse since the 1950s; all Americans split 48% better and 49% worse. The quote appears in the text."
+   },
+   {
+    "id": "s1",
+    "verdict": "confirmed",
+    "note": "PRRI 2024 AVS page: 35% of Americans agree that immigrants are invading the country and replacing its cultural and ethnic background. White evangelical Protestants (62%) are the only religious group with majority agreement. The quote appears."
+   },
+   {
+    "id": "s2",
+    "verdict": "confirmed",
+    "note": "Pew report, pp. 15, 25 and 26 (Feb. 13-25, 2024): 50% of U.S. adults, 83% of White evangelical Protestants and 24% of the religiously unaffiliated say liberals who are not religious have gone too far in trying to keep religion out of government and public schools. The quote appears word for word on p. 25."
+   },
+   {
+    "id": "s3",
+    "verdict": "confirmed",
+    "note": "PRRI 2024 AVS page: 43% of Americans agree society has become too soft and feminine, including 64% of white evangelical Protestants and 58% of Latter-day Saints. The 2025 AVS page gives 42% of Americans and 60% of white evangelical Protestants, so the 2025 figures in the finding come from the second PRRI page, not the one cited."
+   },
+   {
+    "id": "s4",
+    "verdict": "confirmed",
+    "note": "PRRI 2025 AVS page: 65% of white evangelical Protestants say discrimination against Christians has become as big a problem as discrimination against other groups, against 37% of Americans and 20% of Democrats. The quote appears."
+   },
+   {
+    "id": "a0",
+    "verdict": "confirmed",
+    "note": "Pew report, p. 47 table: 64% of White evangelicals choose the Bible when it and the will of the people conflict, against 28% of U.S. adults and 7% of the religiously unaffiliated. The quoted chart title and table row match. Each share counts all respondents, including those who said the Bible should have little or no influence on laws."
+   },
+   {
+    "id": "a1",
+    "verdict": "confirmed",
+    "note": "PRRI's 2023 American Values Atlas (published February 2024): 66% of white evangelical Protestants are Christian nationalism Adherents (30%) or Sympathizers (36%). About 30% of Americans are Adherents (10%) or Sympathizers (20%). One of the scale's five items is 'The U.S. government should declare America a Christian nation.' The quote appears."
+   },
+   {
+    "id": "a2",
+    "verdict": "confirmed",
+    "note": "Pew report, pp. 11, 38 and 39: 91% of White evangelical Protestants against 64% of U.S. adults say it is important to have a president who stands up for people with their religious beliefs. For a president with the same religious beliefs the figures are 70% against 37%. The quote appears word for word on p. 39."
+   },
+   {
+    "id": "a3",
+    "verdict": "confirmed",
+    "note": "Pew report, pp. 23 and 24: 71% of White evangelicals saw a great deal of or some conflict between their beliefs and mainstream culture in Feb 2024, against 66% in Feb 2020. U.S. adults were at 48%, up from 42%. The quote appears on p. 23."
+   },
+   {
+    "id": "c0",
+    "verdict": "confirmed",
+    "note": "Pew report, p. 17: 'And 28% of U.S. adults say the Bible should have more influence than the will of the people if the two conflict.' The White evangelical figure of 64% is on pp. 46 and 47."
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "note": "PRRI 2024 AVS page: 62% of Americans say abortion should be legal in most or all cases. The quoted sentence gives 29% of white evangelical Protestants."
+   },
+   {
+    "id": "c2",
+    "verdict": "confirmed",
+    "note": "PRRI LGBTQ rights page (2023 American Values Atlas, March to December 2023): 67% of Americans support same-sex marriage. The quoted sentence gives 37% of white evangelical Protestants."
+   },
+   {
+    "id": "c3",
+    "verdict": "confirmed",
+    "note": "PRRI 2024 AVS page: Americans divide 47% for and 50% against rounding up and deporting immigrants with militarized encampments. 'White evangelical Protestants (75%) are most likely to favor militarized encampments for undocumented immigrants.'"
+   },
+   {
+    "id": "c4",
+    "verdict": "confirmed",
+    "note": "Same PRRI 2025 AVS passage as s4: 65% of white evangelical Protestants against 37% of Americans."
+   },
+   {
+    "id": "c5",
+    "verdict": "confirmed",
+    "note": "PRRI 2025 AVS page: 56% of Americans disapprove of Trump's job performance and 42% approve. Of white evangelical Protestants, 76% approve. The quote, with its ellipsis, matches the listed groups (white Catholics 57%, white mainline 57%)."
+   },
+   {
+    "id": "c6",
+    "verdict": "confirmed",
+    "note": "PRRI 2025 AVS page: 60% of Americans support a pathway to citizenship, and the quoted sentence ends with 46% of white evangelical Protestants. The 2024 figures (56% of Americans, 40% of white evangelical Protestants) are on PRRI's 2024 AVS page, not the 2025 page cited."
+   },
+   {
+    "id": "r0",
+    "verdict": "confirmed",
+    "note": "Pew validated-voter report, pp. 33 and 34: White evangelical Protestants voted 16% Clinton and 77% Trump in 2016, 15% Biden and 83% Trump in 2020, and 16% Harris and 81% Trump in 2024. All voters went 48% Harris and 50% Trump in 2024. The quote appears word for word on p. 34. Turnout was checked against commercial voter files built from official state records; vote choice is self-reported."
+   },
+   {
+    "id": "r1",
+    "verdict": "confirmed",
+    "note": "PRRI 2025 Census of American Religion, Table A1, p. 21: 43% of white evangelical Protestants identified as Republican in 2013 and 66% in 2025. Democrats were 17% in 2013 and 7% in 2025. Figures 10 and 11 put all Americans at 31% Republican in 2025. The table title in the quote is misspelled 'Christan' in the source itself."
+   },
+   {
+    "id": "r2",
+    "verdict": "confirmed",
+    "note": "The SBC.net resolutions library lists this under the 2025 Annual Meeting (messengers met in Dallas, June 10-11, 2025). A RESOLVED clause calls for 'the overturning of laws and court rulings, including Obergefell v. Hodges' that defy God's design for marriage and family. Another calls for laws that 'affirm and strengthen parental rights in education and healthcare.' The page does not itself record a vote, but the library holds the Convention's resolutions."
+   },
+   {
+    "id": "r3",
+    "verdict": "confirmed",
+    "note": "Pew 2023-24 Religious Landscape Study, report p. 165: 60% of evangelical Protestants attend in person at least monthly and 50% weekly, against 33% and 25% of all U.S. adults. The quote appears word for word. This is the evangelical tradition of all races; historically Black Protestants are a separate tradition."
+   },
+   {
+    "id": "r4",
+    "verdict": "confirmed",
+    "note": "Lifeway Research (May 5, 2026): SBC membership fell by more than 3% from 2024 to 2025, to 12,331,954, the 19th consecutive year of decline. Average weekly attendance was 4,460,910."
+   },
+   {
+    "id": "r5",
+    "verdict": "corrected",
+    "note": "The NAE's 2009 resolution does call for border safeguards and for 'a sound, equitable process toward earned legal status for currently undocumented immigrants.' It also asks that immigrants 'be treated with respect and mercy by churches.' The finding's second sentence is not supported. PRRI asked about a path to citizenship, not 'earned legal status,' which also covers permanent residency. PRRI's 2025 page puts white evangelical support for identifying and deporting at 44%, so more than half chose citizenship or residency, not deportation. The comparison sentence has been dropped.",
+    "finding": "The National Association of Evangelicals' 2009 immigration resolution calls for securing the national borders alongside a sound, equitable process toward earned legal status for currently undocumented immigrants, and asks churches to treat immigrants with respect and mercy.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "a sound, equitable process toward earned legal status for currently undocumented immigrants",
+    "url": "https://www.nae.org/immigration-2009/",
+    "kind": "platform"
+   },
+   {
+    "id": "sp0",
+    "verdict": "confirmed",
+    "note": "PRRI LGBTQ rights page (2023 American Values Atlas): 42% of young white evangelical Protestants and 44% of those aged 30-49 favor same-sex marriage, against 27% of seniors in the group. The quote appears."
+   },
+   {
+    "id": "sp1",
+    "verdict": "confirmed",
+    "note": "Pew validated-voter report, p. 33 table, 2024 (Harris share first): White evangelical Protestants 16 and 81, Black Protestants 83 and 15, other-race Protestants 29 and 70. The quoted table rows match."
+   },
+   {
+    "id": "sp2",
+    "verdict": "confirmed",
+    "note": "Pew RLS report, p. 255: 54% of evangelicals say America's openness is essential to its identity and 45% say too much openness risks losing that identity. All U.S. adults split 69% to 30%. The quote appears word for word."
+   },
+   {
+    "id": "sp3",
+    "verdict": "confirmed",
+    "note": "Pew report, pp. 14, 36 and 37: Trump was viewed favorably by 67% and unfavorably by 33% of White evangelical Protestants, against 39% and 60% of U.S. adults. The quote appears word for word on p. 36. Page 40 adds that 49% of White evangelicals say Trump is not too or not at all religious."
+   },
+   {
+    "id": "sp4",
+    "verdict": "confirmed",
+    "note": "Brookings, Shibley Telhami, May 26, 2021: the survey was commissioned by University of North Carolina at Pembroke researchers and carried out by Barna Group. Support for Israel among evangelicals aged 18-29 dropped from 75% in 2018 to 34% in 2021. The quoted sentence appears. The article reports the poll second-hand, and the 2021 figure covers evangelicals of all races."
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "shown",
+    "objection": "White evangelical Protestants' 65% agreement that discrimination against Christians is as big a problem nearly matches the 62% of Republicans who say the same, so the gap with U.S. adults may track party loyalty more than any unfair treatment the group itself meets.",
+    "objection_url": "https://prri.org/research/trumps-unprecedented-actions-deepen-asymmetric-divides/"
+   },
+   {
+    "need": 1,
+    "tie": "shown",
+    "objection": "Only 36% of white evangelical Protestants rated abortion a critical voting issue in 2024, down from 63% in 2020 and below the 40% of all Americans, so a gap in views on legality does not show that the need moves the group more than other Americans.",
+    "objection_url": "https://prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/"
+   },
+   {
+    "need": 2,
+    "tie": "shown",
+    "objection": "White evangelical Protestants were asked only about small business owners refusing service to gay and lesbian people, so the 30% versus 60% gap says nothing directly about schools or ministries, and 42% of young white evangelicals already favor same-sex marriage.",
+    "objection_url": "https://www.prri.org/research/views-on-lgbtq-rights-in-all-50-states/"
+   },
+   {
+    "need": 3,
+    "tie": "shown",
+    "objection": "Only 27% of white evangelical Protestants want Christianity declared the official religion and 35% still favor enforcing church-state separation, so a majority choosing the Bible in a hypothetical conflict may not mean most want the nation's laws bound to biblical teaching.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf"
+   },
+   {
+    "need": 4,
+    "tie": "shown",
+    "objection": "Nearly half of white evangelical Protestants (46%) backed a pathway to citizenship in 2025, and immigration's rise as a critical issue for them came during the 2024 campaign, so support for mass deportation may reflect partisan alignment more than a lasting need of the group.",
+    "objection_url": "https://prri.org/research/trumps-unprecedented-actions-deepen-asymmetric-divides/"
+   },
+   {
+    "need": 5,
+    "tie": "shown",
+    "objection": "PRRI's item joins 'invading' to 'replacing', so the 62% of white evangelical Protestants who agree may be voicing partisan alarm about illegal immigration rather than a need to keep the country's ethnic makeup fixed, and 61% of evangelical Protestants tell Pew that racial diversity strengthens American society.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf"
+   },
+   {
+    "need": 6,
+    "tie": "shown",
+    "objection": "White evangelical Protestants were asked where their sympathies lie, not what U.S. policy should be, and a 2021 poll reported by Brookings found support for Israel among evangelicals aged 18 to 29 fell from 75% to 34% in three years.",
+    "objection_url": "https://www.brookings.edu/articles/as-israel-increasingly-relies-on-us-evangelicals-for-support-younger-ones-are-walking-away-what-polls-show/"
+   },
+   {
+    "need": 7,
+    "tie": "shown",
+    "objection": "Party may explain much of the gap: 76% of Republicans and Republican leaners also say secular liberals have gone too far, and 66% of White evangelical Protestants identify as Republican.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf"
+   },
+   {
+    "need": 8,
+    "tie": "shown",
+    "objection": "Pew's 60% figure covers the whole evangelical Protestant tradition rather than White evangelical Protestants alone, and Pew cautions that the government-size answer may have been swayed by the question on aid to the needy asked just before it.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf"
+   },
+   {
+    "need": 9,
+    "tie": "shown",
+    "objection": "Near-universal agreement between White evangelical Protestants (96%) and all U.S. adults (94%) on a president's personal morality says little about how much the need weighs when votes are cast, since 81% of White evangelical Protestant voters backed Donald Trump in 2024.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PP-2025.6.26_validated-voters_report.pdf"
+   },
+   {
+    "need": 10,
+    "tie": "weak",
+    "objection": "PRRI gives no figure for White evangelical Protestants on housing and everyday costs, and with 69% of Republicans against 62% of all Americans rating those costs critical, a largely Republican group like White evangelical Protestants may sit above U.S. adults rather than level with them.",
+    "objection_url": "https://www.prri.org/wp-content/uploads/2024/10/PRRI-Oct-2024-AVS-Draft_B.pdf"
+   },
+   {
+    "need": 11,
+    "tie": "shown",
+    "objection": "Only 37% of White evangelical Protestants think of themselves as a religious minority, far below Jewish Americans (83%) and Muslim Americans (55%), so most White evangelical Protestants do not share the sense of minority status on which the need for legal protection rests.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf"
+   },
+   {
+    "need": 12,
+    "tie": "weak",
+    "objection": "The only evidence on the page that White evangelical Protestants favor laws banning pornography is a resolution adopted by Southern Baptist messengers at one 2025 meeting, which speaks for one denomination's delegates rather than for White evangelical Protestants as a whole.",
+    "objection_url": "https://www.sbc.net/resource-library/resolutions/on-banning-pornography/"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "confirmed",
+     "note": "PRRI 2025 Census of American Religion PDF, p.1: white evangelical Protestants 13% in 2025, unchanged from 2024. p.3: random sample of 40,000 Ipsos KnowledgePanel members. p.5 (Fig. 1B): 17% in 2013. p.6 (Fig. 2): 23.0 in 2006, with 2006-2009 taken from Pew surveys. The Pew 23% in the 'what' line is in RLS 2023-24 exec summary p.7 (evangelical Protestants of all races)."
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "confirmed",
+     "note": "PRRI 2025 American Values Survey page (fielded Aug 15-Sep 8, 2025; n=5,543): white evangelical Protestants 65% agree discrimination against Christians has become as big a problem as discrimination against other groups; all Americans 37%. Quote matches."
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "confirmed",
+     "note": "Pew report PDF p.24 table: White evangelical NET great deal/some conflict 71% (Feb 2024) vs U.S. adults 48%. Quote is on p.23. Survey Feb 13-25, 2024, n=12,693."
+    },
+    {
+     "id": "n0.a0",
+     "verdict": "confirmed",
+     "note": "Same PRRI 2025 page: 37% of Americans, 62% of Republicans and 20% of Democrats agree about discrimination against Christians. The 'may measure party identity' clause is inference, not a sourced fact."
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "confirmed",
+     "note": "PRRI 2024 AVS page (n=5,027; Aug 16-Sep 4, 2024): 62% of Americans say abortion should be legal in most or all cases; 29% of white evangelical Protestants. Quote matches."
+    },
+    {
+     "id": "n1.a0",
+     "verdict": "confirmed",
+     "note": "PRRI 2024 AVS: white evangelicals rating abortion a critical issue fell from 63% (2020) to 36% (2024); 40% of all Americans rate abortion critical in 2024. The last sentence is interpretation."
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "confirmed",
+     "note": "PRRI 2023 American Values Atlas (n=22,465): 60% of Americans opposed letting small business owners refuse products or services to gay or lesbian people on religious grounds. White evangelical Protestants were 30% opposed, and the page says a majority of them support such refusals. Quote matches."
+    },
+    {
+     "id": "n2.e1",
+     "verdict": "confirmed",
+     "note": "Pew RLS report PDF p.241 (report numbering): evangelical tradition 36% favor same-sex marriage in 2023-24, U.S. adults 67%; text says 'most evangelical Protestants (62%) continue to oppose same-sex marriage'. Do not confuse with the p.240 table, where 36/61 is acceptance of homosexuality, a different item."
+    },
+    {
+     "id": "n2.e2",
+     "verdict": "confirmed",
+     "note": "SBC resolution 'On Restoring Moral Clarity through God's Design for Gender, Marriage, and the Family', Dallas 2025 (June 2025). The RESOLVED clause opposes 'any law or policy that compels people to speak falsehoods about sex and gender'. The finding's 'speak against its teaching' paraphrases that. The resolution's own words would be more exact."
+    },
+    {
+     "id": "n2.a0",
+     "verdict": "confirmed",
+     "note": "PRRI 2023 American Values Atlas page: 42% of young white evangelical Protestants and 44% of those 30-49 favor same-sex marriage; only 27% of seniors do; 37% overall. The page says 'young' (PRRI's 18-29 band). The cohort-narrowing clause is inference."
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "confirmed",
+     "note": "Pew report PDF p.47 table: White evangelical 64% say the Bible should have more influence when it conflicts with the will of the people, U.S. adults 28% (Feb 2024). p.46 text gives the same 64%. The 64% is a share of all white evangelicals, including the 13% who were not asked the follow-up."
+    },
+    {
+     "id": "n3.e1",
+     "verdict": "confirmed",
+     "note": "PRRI 2023 American Values Atlas: 'Three in ten Americans qualify as Christian nationalism Adherents (10%) or Sympathizers (20%)'. White evangelical Protestants 66% (30% Adherents, 36% Sympathizers). Quote matches."
+    },
+    {
+     "id": "n3.e2",
+     "verdict": "confirmed",
+     "note": "Pew report PDF p.51 table: White evangelical 27% say the government should declare Christianity the official religion, U.S. adults 13%. The quote is on p.52."
+    },
+    {
+     "id": "n3.a0",
+     "verdict": "confirmed",
+     "note": "Pew report p.49: white evangelicals 35% enforce, 31% stop enforcing, 32% neither (quote matches). p.51 table: 61% of white evangelicals say government should not declare an official religion but should promote Christian moral values."
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "confirmed",
+     "note": "PRRI 2024 AVS: Americans divided, 47% favor and 50% oppose rounding up and deporting immigrants who are in the country illegally, even if it takes setting up encampments guarded by the U.S. military. White evangelical Protestants (75%) are most likely to favor. Quote matches."
+    },
+    {
+     "id": "n4.e1",
+     "verdict": "confirmed",
+     "note": "PRRI 2024 AVS: white evangelicals rating immigration a critical issue rose from 36% in 2020 to 65% in 2024; 44% of all Americans in 2024."
+    },
+    {
+     "id": "n4.e2",
+     "verdict": "confirmed",
+     "note": "PRRI 2025 AVS: 52% of Americans say the increase in ICE funding 'to speed up efforts to arrest, detain, and deport undocumented immigrants has gone too far'. White evangelical Protestants 22%. Quote matches."
+    },
+    {
+     "id": "n4.a0",
+     "verdict": "corrected",
+     "note": "The page gives 46% for white evangelicals in 2025 but no 2024 figure, and PRRI's 2024 AVS page gives none for religious groups either. The only 40% nearby is Republicans' 2025 support, down from 53% in 2013. 'Up from 40% in 2024' is dropped and the all-adult comparison added.",
+     "finding": "In PRRI's 2025 American Values Survey, 46% of white evangelical Protestants supported a pathway to citizenship for immigrants living in the U.S. illegally, the only religious group without majority support, against 60% of all Americans.",
+     "group_reading": "46% support a pathway to citizenship",
+     "comparison_reading": "60% of Americans",
+     "quote": "More than six in ten Hispanic Protestants (63%) support a pathway to citizenship, compared with 56% of white mainline/non-evangelical Protestants, 54% of white Catholics, and 46% of white evangelical Protestants.",
+     "url": "https://prri.org/research/trumps-unprecedented-actions-deepen-asymmetric-divides/"
+    },
+    {
+     "id": "n5.e0",
+     "verdict": "confirmed",
+     "note": "PRRI 2024 AVS: 35% of Americans agree that 'immigrants are invading our country and replacing our cultural and ethnic background'. White evangelical Protestants 62%, the only religious group with a majority. Quote matches."
+    },
+    {
+     "id": "n5.e1",
+     "verdict": "corrected",
+     "note": "The figures are right but the statement is narrower than the finding says. PRRI's item is about immigrants entering the country illegally, not immigrants in general. The quoted fragment was also not verbatim: the page says 'among whom', not 'in which'.",
+     "finding": "In PRRI's 2024 American Values Survey, 60% of white evangelical Protestants agreed that immigrants entering the country illegally are poisoning the blood of the country, against 34% of U.S. adults.",
+     "group_reading": "60%",
+     "comparison_reading": "34%",
+     "quote": "White evangelical Protestants (60%) are the only religious group among whom a majority agree that immigrants entering the country illegally are poisoning the blood of the country.",
+     "url": "https://prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/"
+    },
+    {
+     "id": "n5.e2",
+     "verdict": "confirmed",
+     "note": "Pew RLS report p.259: evangelical tradition (all races) 38% say religious diversity, including people who are not religious, weakens American society; U.S. adults 18%. Quote matches."
+    },
+    {
+     "id": "n5.a0",
+     "verdict": "confirmed",
+     "note": "Pew RLS report p.258: evangelical 61% say racial and ethnic diversity strengthens American society, U.S. adults 71%. Quote matches. The 38% for white evangelicals is 100 minus PRRI's 62% and includes non-answers."
+    },
+    {
+     "id": "n6.e0",
+     "verdict": "confirmed",
+     "note": "PRRI 2024 AVS: 28% of Americans sympathize more with the Israelis and 15% with the Palestinians (31% neither, 23% both). Jewish Americans 64%, white evangelical Protestants 59%. Quote matches."
+    },
+    {
+     "id": "n6.a0",
+     "verdict": "confirmed",
+     "note": "Brookings article by Shibley Telhami, May 26, 2021. The poll was commissioned by UNC Pembroke researchers and conducted by Barna Group. Support for Israel among young evangelicals (UNC's definition: 18-29) dropped from 75% to 34% between 2018 and 2021. The article does not state the sample's race; 'all races' is inferred from its unrestricted 'evangelicals'. Four in ten not siding with Israelis is 100 minus PRRI's 59%."
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "shown",
+     "objection": "White evangelical Protestants' 65% agreement that discrimination against Christians is as big a problem nearly matches the 62% of Republicans who say the same, so the gap with U.S. adults may track party loyalty more than any unfair treatment the group itself meets.",
+     "objection_url": "https://prri.org/research/trumps-unprecedented-actions-deepen-asymmetric-divides/"
+    },
+    {
+     "need": 1,
+     "tie": "shown",
+     "objection": "Only 36% of white evangelical Protestants rated abortion a critical voting issue in 2024, down from 63% in 2020 and below the 40% of all Americans, so a gap in views on legality does not show that the need moves the group more than other Americans.",
+     "objection_url": "https://prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/"
+    },
+    {
+     "need": 2,
+     "tie": "shown",
+     "objection": "White evangelical Protestants were asked only about small business owners refusing service to gay and lesbian people, so the 30% versus 60% gap says nothing directly about schools or ministries, and 42% of young white evangelicals already favor same-sex marriage.",
+     "objection_url": "https://www.prri.org/research/views-on-lgbtq-rights-in-all-50-states/"
+    },
+    {
+     "need": 3,
+     "tie": "shown",
+     "objection": "Only 27% of white evangelical Protestants want Christianity declared the official religion and 35% still favor enforcing church-state separation, so a majority choosing the Bible in a hypothetical conflict may not mean most want the nation's laws bound to biblical teaching.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf"
+    },
+    {
+     "need": 4,
+     "tie": "shown",
+     "objection": "Nearly half of white evangelical Protestants (46%) backed a pathway to citizenship in 2025, and immigration's rise as a critical issue for them came during the 2024 campaign, so support for mass deportation may reflect partisan alignment more than a lasting need of the group.",
+     "objection_url": "https://prri.org/research/trumps-unprecedented-actions-deepen-asymmetric-divides/"
+    },
+    {
+     "need": 5,
+     "tie": "shown",
+     "objection": "PRRI's item joins 'invading' to 'replacing', so the 62% of white evangelical Protestants who agree may be voicing partisan alarm about illegal immigration rather than a need to keep the country's ethnic makeup fixed, and 61% of evangelical Protestants tell Pew that racial diversity strengthens American society.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf"
+    },
+    {
+     "need": 6,
+     "tie": "shown",
+     "objection": "White evangelical Protestants were asked where their sympathies lie, not what U.S. policy should be, and a 2021 poll reported by Brookings found support for Israel among evangelicals aged 18 to 29 fell from 75% to 34% in three years.",
+     "objection_url": "https://www.brookings.edu/articles/as-israel-increasingly-relies-on-us-evangelicals-for-support-younger-ones-are-walking-away-what-polls-show/"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n7.e0",
+     "verdict": "confirmed",
+     "note": "Pew, '8 in 10 Americans Say Religion Is Losing Influence in Public Life' (March 15, 2024), survey of 12,693 U.S. adults, Feb. 13-25, 2024. The quote is on p.25 word for word. The detailed table on p.26 gives 83% of White evangelicals vs. 50% of U.S. adults, and the item wording is 'Liberals who are not religious have gone too far in trying to keep religious values out of the government and public schools.'"
+    },
+    {
+     "id": "n7.e1",
+     "verdict": "confirmed",
+     "note": "SBC resolution 'On Restoring Moral Clarity through God's Design for Gender, Marriage, and the Family', adopted at the 2025 annual meeting in Dallas, June 10-11, 2025. The RESOLVED clause reads as quoted and goes on with 'incentivize family formation in life-affirming ways, and ensure safety and fairness in athletic competition'."
+    },
+    {
+     "id": "n7.a0",
+     "verdict": "confirmed",
+     "note": "Pew March 2024 report, p.25: the quoted sentence is exact. The tables on pp.15 and 26 give Republicans and Republican leaners 76%, against 83% of White evangelicals. 'Tracks party as much as faith' is the researcher's own reading."
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "confirmed",
+     "note": "Pew 2023-24 Religious Landscape Study report (Feb. 26, 2025), p.274 of the report. The quote is exact. In the table, Evangelical is 60% smaller and 38% bigger government; All U.S. adults are 42% smaller and 55% bigger. The 'Evangelical' row is Pew's evangelical Protestant tradition, defined by denomination. It covers members of any race but leaves out the historically Black Protestant tradition, which has its own row. Survey dates: July 17, 2023 to March 4, 2024."
+    },
+    {
+     "id": "n8.e1",
+     "verdict": "confirmed",
+     "note": "Pew RLS report p.273. The Evangelical row reads 31% more assistance, 42% less, and 26% about right. All U.S. adults read 46% more, 27% less, and 26% about right. The quote is exact."
+    },
+    {
+     "id": "n8.a0",
+     "verdict": "corrected",
+     "finding": "The figures cover Pew's evangelical Protestant tradition as a whole, not white evangelicals alone. Pew also cautions that the 2023-24 government-size result may have been influenced by asking it right after a question on aid to people in need, and that the national split (55% bigger, 42% smaller) differs from its other recent surveys.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "In the 2023-24 Religious Landscape Study, the question about the size of government came immediately after the question about assistance to people in need, which may have influenced how some respondents thought about the size of government.",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf",
+     "kind": "survey",
+     "note": "Pew offers question order as a possible cause ('may be caused', 'may have influenced', and footnote 75's 'might have been influenced'). It does not state that the result 'is affected', as the original finding did. The researcher's quote ('Additionally, the broader finding that 55%...') is also exact, on p.275."
+    },
+    {
+     "id": "n9.e0",
+     "verdict": "confirmed",
+     "note": "Pew March 2024 report. The quote is exact in the sidebar on p.38. The table on the same page gives White evangelical 96% vs. Feb 2024 U.S. adults 94%, saying it is very or somewhat important to have a president who personally lives a moral and ethical life (also on p.11)."
+    },
+    {
+     "id": "n9.a0",
+     "verdict": "confirmed",
+     "note": "The quote is exact on p.40 of the March 2024 Pew report: 49% of White evangelicals and 48% of Republicans say Trump is not too or not at all religious. The 81% figure is not in that report, which predates the election. It is in Pew's validated-voter study 'Behind Trump's 2024 Victory' (June 26, 2025), p.34: 'White evangelical Protestants continued to overwhelmingly favor Trump: 81% voted for Trump in 2024, compared with 83% in 2020.' Source: https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PP-2025.6.26_validated-voters_report.pdf. File that address beside the 81%."
+    },
+    {
+     "id": "n10.e0",
+     "verdict": "confirmed",
+     "note": "PRRI 2024 American Values Survey report 'Challenges to Democracy' (survey Aug. 16 to Sept. 4, 2024), p.15 under Religious Tradition. The quote is exact. The text gives no exact white evangelical figure on housing and everyday costs, and neither does the web version of the report. Including white evangelicals among 'all religious groups' is a fair inference, since PRRI analyses them as a group."
+    },
+    {
+     "id": "n10.e1",
+     "verdict": "confirmed",
+     "note": "PRRI AVS 2024 report, p.13. The quote is exact. 62% is the top figure among the 11 issues listed (health of democracy 53%, immigration 44%, and so on)."
+    },
+    {
+     "id": "n10.a0",
+     "verdict": "confirmed",
+     "note": "The quote is exact on p.14 of the PRRI AVS 2024 report (Republicans 69%, all Americans 62% on p.13). The 66% figure is not in the AVS. It comes from Table A1 of PRRI's 2025 Census of American Religion: white evangelical Protestants in 2025 are 66% Republican, 19% independent and 7% Democrat. That is a 2025 figure, not a 2024 one. Source: https://prri.org/wp-content/uploads/2026/04/PRRI-Apr-2026-Census-of-American-Religion-final.pdf. Also on the AVS page: white Americans overall rated costs critical at 59%, and white non-college Americans at 62%."
+    },
+    {
+     "id": "n11.e0",
+     "verdict": "confirmed",
+     "note": "Pew March 2024 report, p.23. The quote is exact. The table on the same page gives White evangelical 32% (Feb 2020) and 37% (Feb 2024), against U.S. adults 24% and 29%. Several groups are higher than White evangelicals: Jewish 83%, Muslim 55%, Hispanic Protestant 38%."
+    },
+    {
+     "id": "n11.e1",
+     "verdict": "confirmed",
+     "note": "PRRI 2025 Census of American Religion (published April 2026), p.6. The quote is exact. Figure 1B gives white evangelical Protestants 17% in 2013, 13% in 2024 and 13% in 2025."
+    },
+    {
+     "id": "n11.a0",
+     "verdict": "confirmed",
+     "note": "PRRI 2025 Census, Executive Summary p.1. The quote is exact. Figure 2 shows the unrounded share at 13.2 in 2024 and 13.4 in 2025."
+    },
+    {
+     "id": "n11.a1",
+     "verdict": "confirmed",
+     "note": "Lifeway Research news, May 5, 2026, on the 2025 Annual Church Profile. Membership is 12,331,954, down more than 3%. Average weekly worship attendance is 4,460,910, up 3.63%. Baptisms are 263,075, up 4.96%. Undesignated receipts grew by almost 1% to $9,639,343,162, among the state conventions that collect giving data. These are SBC figures, not figures for white evangelicals."
+    },
+    {
+     "id": "n12.e0",
+     "verdict": "confirmed",
+     "note": "SBC resolution 'On Banning Pornography', 2025 annual meeting in Dallas, June 10-11, 2025. The clause reads as quoted and continues 'and to provide rigorous enforcement mechanisms, including age-verification and civil liability, in the ultimate effort to eradicate pornography nationwide'."
+    },
+    {
+     "id": "n12.e1",
+     "verdict": "confirmed",
+     "note": "Same SBC 2025 resolution. The AI clause reads as quoted."
+    },
+    {
+     "id": "n12.a0",
+     "verdict": "corrected",
+     "finding": "The only record on the page is one denomination's resolution, adopted by messengers to the Southern Baptist Convention meeting in Dallas, Texas, June 10-11, 2025, which speaks for those delegates rather than for white evangelical Protestants as a whole.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "the messengers to the Southern Baptist Convention meeting in Dallas, Texas, June 10-11, 2025",
+     "url": "https://www.sbc.net/resource-library/resolutions/on-banning-pornography/",
+     "kind": "platform",
+     "note": "Two parts of the original are dropped. The claim that 'no survey of white evangelicals on pornography law was found, so the gap with U.S. adults is untested' is wrong: PRRI's 'Americans' Views on Pornography' (Aug. 13, 2025, survey May 16-28, 2025, https://prri.org/spotlight/americans-views-on-pornography/) reports that 52% of Americans say pornography should be illegal in most or all cases and 47% say legal, against only 23% of white evangelical Protestants who say it should be legal in all or most cases. PRRI's text does not give the white evangelical 'illegal' share. That survey should be filed as evidence under need 12. The claim that 'the SBC includes members who are not white' may be true, but the resolution does not say it."
+    }
+   ],
+   "ties": [
+    {
+     "need": 7,
+     "tie": "shown",
+     "objection": "Party may explain much of the gap: 76% of Republicans and Republican leaners also say secular liberals have gone too far, and 66% of White evangelical Protestants identify as Republican.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf"
+    },
+    {
+     "need": 8,
+     "tie": "shown",
+     "objection": "Pew's 60% figure covers the whole evangelical Protestant tradition rather than White evangelical Protestants alone, and Pew cautions that the government-size answer may have been swayed by the question on aid to the needy asked just before it.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PR_2025.02.26_religious-landscape-study_REPORT.pdf"
+    },
+    {
+     "need": 9,
+     "tie": "shown",
+     "objection": "Near-universal agreement between White evangelical Protestants (96%) and all U.S. adults (94%) on a president's personal morality says little about how much the need weighs when votes are cast, since 81% of White evangelical Protestant voters backed Donald Trump in 2024.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PP-2025.6.26_validated-voters_report.pdf"
+    },
+    {
+     "need": 10,
+     "tie": "weak",
+     "objection": "PRRI gives no figure for White evangelical Protestants on housing and everyday costs, and with 69% of Republicans against 62% of all Americans rating those costs critical, a largely Republican group like White evangelical Protestants may sit above U.S. adults rather than level with them.",
+     "objection_url": "https://www.prri.org/wp-content/uploads/2024/10/PRRI-Oct-2024-AVS-Draft_B.pdf"
+    },
+    {
+     "need": 11,
+     "tie": "shown",
+     "objection": "Only 37% of White evangelical Protestants think of themselves as a religious minority, far below Jewish Americans (83%) and Muslim Americans (55%), so most White evangelical Protestants do not share the sense of minority status on which the need for legal protection rests.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/03/PR_2024.3.15_religion-public-life_REPORT.pdf"
+    },
+    {
+     "need": 12,
+     "tie": "weak",
+     "objection": "The only evidence on the page that White evangelical Protestants favor laws banning pornography is a resolution adopted by Southern Baptist messengers at one 2025 meeting, which speaks for one denomination's delegates rather than for White evangelical Protestants as a whole.",
+     "objection_url": "https://www.sbc.net/resource-library/resolutions/on-banning-pornography/"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "confirmed",
+     "note": "PRRI 2024 AVS page: 68% of white evangelical Protestants say American culture and way of life has changed for the worse since the 1950s; all Americans split 48% better and 49% worse. The quote appears in the text."
+    },
+    {
+     "id": "s1",
+     "verdict": "confirmed",
+     "note": "PRRI 2024 AVS page: 35% of Americans agree that immigrants are invading the country and replacing its cultural and ethnic background. White evangelical Protestants (62%) are the only religious group with majority agreement. The quote appears."
+    },
+    {
+     "id": "s2",
+     "verdict": "confirmed",
+     "note": "Pew report, pp. 15, 25 and 26 (Feb. 13-25, 2024): 50% of U.S. adults, 83% of White evangelical Protestants and 24% of the religiously unaffiliated say liberals who are not religious have gone too far in trying to keep religion out of government and public schools. The quote appears word for word on p. 25."
+    },
+    {
+     "id": "s3",
+     "verdict": "confirmed",
+     "note": "PRRI 2024 AVS page: 43% of Americans agree society has become too soft and feminine, including 64% of white evangelical Protestants and 58% of Latter-day Saints. The 2025 AVS page gives 42% of Americans and 60% of white evangelical Protestants, so the 2025 figures in the finding come from the second PRRI page, not the one cited."
+    },
+    {
+     "id": "s4",
+     "verdict": "confirmed",
+     "note": "PRRI 2025 AVS page: 65% of white evangelical Protestants say discrimination against Christians has become as big a problem as discrimination against other groups, against 37% of Americans and 20% of Democrats. The quote appears."
+    },
+    {
+     "id": "a0",
+     "verdict": "confirmed",
+     "note": "Pew report, p. 47 table: 64% of White evangelicals choose the Bible when it and the will of the people conflict, against 28% of U.S. adults and 7% of the religiously unaffiliated. The quoted chart title and table row match. Each share counts all respondents, including those who said the Bible should have little or no influence on laws."
+    },
+    {
+     "id": "a1",
+     "verdict": "confirmed",
+     "note": "PRRI's 2023 American Values Atlas (published February 2024): 66% of white evangelical Protestants are Christian nationalism Adherents (30%) or Sympathizers (36%). About 30% of Americans are Adherents (10%) or Sympathizers (20%). One of the scale's five items is 'The U.S. government should declare America a Christian nation.' The quote appears."
+    },
+    {
+     "id": "a2",
+     "verdict": "confirmed",
+     "note": "Pew report, pp. 11, 38 and 39: 91% of White evangelical Protestants against 64% of U.S. adults say it is important to have a president who stands up for people with their religious beliefs. For a president with the same religious beliefs the figures are 70% against 37%. The quote appears word for word on p. 39."
+    },
+    {
+     "id": "a3",
+     "verdict": "confirmed",
+     "note": "Pew report, pp. 23 and 24: 71% of White evangelicals saw a great deal of or some conflict between their beliefs and mainstream culture in Feb 2024, against 66% in Feb 2020. U.S. adults were at 48%, up from 42%. The quote appears on p. 23."
+    },
+    {
+     "id": "c0",
+     "verdict": "confirmed",
+     "note": "Pew report, p. 17: 'And 28% of U.S. adults say the Bible should have more influence than the will of the people if the two conflict.' The White evangelical figure of 64% is on pp. 46 and 47."
+    },
+    {
+     "id": "c1",
+     "verdict": "confirmed",
+     "note": "PRRI 2024 AVS page: 62% of Americans say abortion should be legal in most or all cases. The quoted sentence gives 29% of white evangelical Protestants."
+    },
+    {
+     "id": "c2",
+     "verdict": "confirmed",
+     "note": "PRRI LGBTQ rights page (2023 American Values Atlas, March to December 2023): 67% of Americans support same-sex marriage. The quoted sentence gives 37% of white evangelical Protestants."
+    },
+    {
+     "id": "c3",
+     "verdict": "confirmed",
+     "note": "PRRI 2024 AVS page: Americans divide 47% for and 50% against rounding up and deporting immigrants with militarized encampments. 'White evangelical Protestants (75%) are most likely to favor militarized encampments for undocumented immigrants.'"
+    },
+    {
+     "id": "c4",
+     "verdict": "confirmed",
+     "note": "Same PRRI 2025 AVS passage as s4: 65% of white evangelical Protestants against 37% of Americans."
+    },
+    {
+     "id": "c5",
+     "verdict": "confirmed",
+     "note": "PRRI 2025 AVS page: 56% of Americans disapprove of Trump's job performance and 42% approve. Of white evangelical Protestants, 76% approve. The quote, with its ellipsis, matches the listed groups (white Catholics 57%, white mainline 57%)."
+    },
+    {
+     "id": "c6",
+     "verdict": "confirmed",
+     "note": "PRRI 2025 AVS page: 60% of Americans support a pathway to citizenship, and the quoted sentence ends with 46% of white evangelical Protestants. The 2024 figures (56% of Americans, 40% of white evangelical Protestants) are on PRRI's 2024 AVS page, not the 2025 page cited."
+    },
+    {
+     "id": "r0",
+     "verdict": "confirmed",
+     "note": "Pew validated-voter report, pp. 33 and 34: White evangelical Protestants voted 16% Clinton and 77% Trump in 2016, 15% Biden and 83% Trump in 2020, and 16% Harris and 81% Trump in 2024. All voters went 48% Harris and 50% Trump in 2024. The quote appears word for word on p. 34. Turnout was checked against commercial voter files built from official state records; vote choice is self-reported."
+    },
+    {
+     "id": "r1",
+     "verdict": "confirmed",
+     "note": "PRRI 2025 Census of American Religion, Table A1, p. 21: 43% of white evangelical Protestants identified as Republican in 2013 and 66% in 2025. Democrats were 17% in 2013 and 7% in 2025. Figures 10 and 11 put all Americans at 31% Republican in 2025. The table title in the quote is misspelled 'Christan' in the source itself."
+    },
+    {
+     "id": "r2",
+     "verdict": "confirmed",
+     "note": "The SBC.net resolutions library lists this under the 2025 Annual Meeting (messengers met in Dallas, June 10-11, 2025). A RESOLVED clause calls for 'the overturning of laws and court rulings, including Obergefell v. Hodges' that defy God's design for marriage and family. Another calls for laws that 'affirm and strengthen parental rights in education and healthcare.' The page does not itself record a vote, but the library holds the Convention's resolutions."
+    },
+    {
+     "id": "r3",
+     "verdict": "confirmed",
+     "note": "Pew 2023-24 Religious Landscape Study, report p. 165: 60% of evangelical Protestants attend in person at least monthly and 50% weekly, against 33% and 25% of all U.S. adults. The quote appears word for word. This is the evangelical tradition of all races; historically Black Protestants are a separate tradition."
+    },
+    {
+     "id": "r4",
+     "verdict": "confirmed",
+     "note": "Lifeway Research (May 5, 2026): SBC membership fell by more than 3% from 2024 to 2025, to 12,331,954, the 19th consecutive year of decline. Average weekly attendance was 4,460,910."
+    },
+    {
+     "id": "r5",
+     "verdict": "corrected",
+     "note": "The NAE's 2009 resolution does call for border safeguards and for 'a sound, equitable process toward earned legal status for currently undocumented immigrants.' It also asks that immigrants 'be treated with respect and mercy by churches.' The finding's second sentence is not supported. PRRI asked about a path to citizenship, not 'earned legal status,' which also covers permanent residency. PRRI's 2025 page puts white evangelical support for identifying and deporting at 44%, so more than half chose citizenship or residency, not deportation. The comparison sentence has been dropped.",
+     "finding": "The National Association of Evangelicals' 2009 immigration resolution calls for securing the national borders alongside a sound, equitable process toward earned legal status for currently undocumented immigrants, and asks churches to treat immigrants with respect and mercy.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "a sound, equitable process toward earned legal status for currently undocumented immigrants",
+     "url": "https://www.nae.org/immigration-2009/",
+     "kind": "platform"
+    },
+    {
+     "id": "sp0",
+     "verdict": "confirmed",
+     "note": "PRRI LGBTQ rights page (2023 American Values Atlas): 42% of young white evangelical Protestants and 44% of those aged 30-49 favor same-sex marriage, against 27% of seniors in the group. The quote appears."
+    },
+    {
+     "id": "sp1",
+     "verdict": "confirmed",
+     "note": "Pew validated-voter report, p. 33 table, 2024 (Harris share first): White evangelical Protestants 16 and 81, Black Protestants 83 and 15, other-race Protestants 29 and 70. The quoted table rows match."
+    },
+    {
+     "id": "sp2",
+     "verdict": "confirmed",
+     "note": "Pew RLS report, p. 255: 54% of evangelicals say America's openness is essential to its identity and 45% say too much openness risks losing that identity. All U.S. adults split 69% to 30%. The quote appears word for word."
+    },
+    {
+     "id": "sp3",
+     "verdict": "confirmed",
+     "note": "Pew report, pp. 14, 36 and 37: Trump was viewed favorably by 67% and unfavorably by 33% of White evangelical Protestants, against 39% and 60% of U.S. adults. The quote appears word for word on p. 36. Page 40 adds that 49% of White evangelicals say Trump is not too or not at all religious."
+    },
+    {
+     "id": "sp4",
+     "verdict": "confirmed",
+     "note": "Brookings, Shibley Telhami, May 26, 2021: the survey was commissioned by University of North Carolina at Pembroke researchers and carried out by Barna Group. Support for Israel among evangelicals aged 18-29 dropped from 75% in 2018 to 34% in 2021. The quoted sentence appears. The article reports the poll second-hand, and the 2021 figure covers evangelicals of all races."
+    }
+   ],
+   "ties": []
+  }
+ }
+}

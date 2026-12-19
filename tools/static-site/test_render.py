@@ -3469,7 +3469,7 @@ class TestPeopleCanTakePart(unittest.TestCase):
             self.assertNotIn(RS.VOTE_NOTE, h, f'{key}: the longer account of a vote is back on the page')
             n = self.c.votes.get(key)
             self.assertEqual(thumbs(h1)[0], (n['agree'], n['disagree']) if n else (0, 0), f'{key}: the thumbs show the wrong counts')
-            if not n: self.assertNotIn('who voted', h1, f'{key} links to votes it does not have')
+            if not n: self.assertNotIn('class="vn"', h1, f'{key} links to votes it does not have')
 
     def test_every_argument_row_that_is_a_page_carries_its_own_two_vote_links(self):
         """The brief asks for a small agree/disagree on each argument row, not only on the heading line."""
@@ -3972,7 +3972,7 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
         """A claim's sentence carries its own full stop, so a line that names claims and then ends its own sentence
         printed two: "...a party or top-two/top-four primary.." among the pages read that are one-sided or empty, and
         "...what enriches the decider., Voters..." among the interests argued below 0.50. Each claim is named
-        without its stop, which strip_period keeps only after a capital ("U.S.")."""
+        without its stop, which strip_period keeps only after an abbreviation written with stops ("U.S.")."""
         names = 0
         for pid, h in self.html.items():
             if isinstance(pid, str): continue
@@ -3983,7 +3983,8 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
                     if stop < 0: continue
                     for name in re.findall(r'<a\b[^>]*>(.*?)</a>', h[m.end():stop + 4], re.S):
                         name = htmlmod.unescape(re.sub(r'<[^>]+>', '', name)).strip()
-                        self.assertNotRegex(name, r'(?<![A-Z])\.$', f'{self.c.key[pid]}: "{name}" is named with its own stop before the line\'s')
+                        self.assertFalse(name.endswith('.') and not re.search(r'(?:^|[\s(])(?:[A-Za-z][a-z]?\.){2,}$', name),
+                                         f'{self.c.key[pid]}: "{name}" is named with its own stop before the line\'s')
                         names += 1
         self.assertGreater(names, 0, 'no line naming claims was found, so a doubled stop could not be seen')
 
