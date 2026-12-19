@@ -1,0 +1,102 @@
+{
+ "today": "2026-12-19",
+ "ration": 7,
+ "groups": [
+  {
+   "key": "forward-party-members",
+   "name": "Forward Party members",
+   "aka": "Forwardists, Forward Party supporters and registered Forward voters",
+   "comparison": "U.S. adults, and where a source allows it Democrats, Republicans and political independents separately",
+   "brief": "This is the most important page of the set. The Forward Party was founded by Andrew Yang in 2021 and merged in 2022 with the Renew America Movement and the Serve America Movement. Establish from the party's own site and filings: its stated principles and priorities as of 2026, what it declines to take a national position on, where it has ballot access or recognised party status (Colorado, Utah and others), its registered-voter or member counts, the officeholders who affiliate with it, and its record in 2024 to 2026 (candidates, endorsements, ballot measures such as Colorado Proposition 131 and the other 2024 ranked-choice and open-primary measures). Then find any evidence about who its members and supporters are and what they want: party surveys of members, donor data, the prior party of its candidates, polls on demand for a third party (Gallup), on political independents (Pew, Gallup), on the 'exhausted majority' (More in Common), on ranked-choice voting and open primaries by party. Be exact about which findings are about Forward members and which are about look-alike populations (independents, third-party-curious voters); say in record_note that no public probability survey of Forward members exists if you find none. For conclusions, find claims Forward members accept that most Democrats and Republicans do not (for example on ranked-choice voting, nonpartisan primaries, whether a third party can win, whether a party should leave issue positions to local candidates), with evidence of the other groups' rejection (party resolutions against ranked-choice voting, ballot measure results, polls). For stories, the account of what is broken in U.S. politics that Forward tells. Also record criticisms of Forward that bear on its members' needs (spoiler risk, no platform).",
+   "leads": "forwardparty.com (platform, principles, about, states, news), the Colorado and Utah state party pages, Colorado Secretary of State voter registration statistics by party, Gallup's annual third-party poll, Pew Research Center on independents and on the two-party system (2022 and 2023 'Americans dismal views of the nation's politics'), More in Common 'Hidden Tribes', FairVote and Unite America on the 2024 ballot measures, Ballotpedia pages for Forward Party and for Colorado Proposition 131 (2024), Republican National Committee 2023 resolution opposing ranked-choice voting"
+  },
+  {
+   "key": "billionaires",
+   "name": "Billionaires",
+   "aka": "the ultra-wealthy, the roughly 900 U.S. billionaires",
+   "comparison": "U.S. adults, and other political donors where a source allows it",
+   "brief": "Evidence here is mostly a record, not a survey: political spending, public statements, lobbying, philanthropy, and the few studies of the very wealthy. Cover the split between billionaires who back each party and those who ask to be taxed more.",
+   "leads": "Page, Seawright and Lacombe, 'Billionaires and Stealth Politics' (University of Chicago Press 2018) and their papers; Page, Bartels and Seawright 2013 'Democracy and the Policy Preferences of Wealthy Americans' (SESA survey); Americans for Tax Fairness reports on billionaire election spending in 2024; OpenSecrets top donors 2024; Forbes 400 and Forbes counts of U.S. billionaires; UBS Billionaire Ambitions Report; ProPublica 'Secret IRS Files'; the Giving Pledge; Patriotic Millionaires; polls on a wealth tax (Pew, Gallup)"
+  },
+  {
+   "key": "technology-founders-and-investors",
+   "name": "Technology founders, executives and venture investors",
+   "aka": "Silicon Valley's elite; the owner of the site called them tech-bros, which the page must not use as its name",
+   "comparison": "U.S. adults, and where a source allows it other wealthy donors and Democratic or Republican partisans",
+   "brief": "Cover the documented mix: liberal on social issues and redistribution but opposed to regulation and unions (Broockman, Ferenstein and Malhotra), the 2024 shift of some prominent investors toward Trump, crypto and AI political spending, positions on high-skilled immigration, AI rules, antitrust and capital gains taxes, and the split with rank-and-file tech workers.",
+   "leads": "Broockman, Ferenstein and Malhotra 2019, 'Predispositions and the Political Behavior of American Economic Elites: Evidence from Technology Entrepreneurs' (American Journal of Political Science); Andreessen Horowitz 'The Little Tech Agenda' and 'Techno-Optimist Manifesto' on a16z.com; OpenSecrets on Fairshake and on tech donors in 2024; reporting on the Leading the Future AI super PAC (2025); letters and filings on California SB 1047 (2024); the December 2024 H-1B dispute; FEC data on employee donations at large technology firms"
+  },
+  {
+   "key": "latter-day-saints",
+   "name": "Latter-day Saints",
+   "aka": "Mormons, members of The Church of Jesus Christ of Latter-day Saints",
+   "comparison": "U.S. adults, and other religious groups where a source allows it",
+   "brief": "Cover religious liberty paired with LGBTQ nondiscrimination (the 2015 Utah compromise, the church's 2022 support for the Respect for Marriage Act), immigration and refugees (the Utah Compact, church statements), family and marriage, abortion (the church's stated exceptions), alcohol and gambling, self-reliance and welfare, partisanship and views of Donald Trump relative to other Republicans, and trust in institutions.",
+   "leads": "Pew Research Center Religious Landscape Study 2023-24 (pewresearch.org/religious-landscape-study, the Latter-day Saint profile pages); Pew 'Mormons in America' 2012; PRRI American Values Atlas; newsroom.churchofjesuschrist.org official statements (Respect for Marriage Act 2022, immigration, abortion, religious freedom); the Utah Compact; Cooperative Election Study or AP VoteCast 2024 results for Latter-day Saints; Deseret News / HarrisX and Hinckley Institute polls"
+  },
+  {
+   "key": "reform-jews",
+   "name": "Reform Jews",
+   "aka": "members of Reform Judaism, the largest U.S. Jewish denomination",
+   "comparison": "U.S. adults, and Orthodox and Conservative Jews where a source allows it",
+   "brief": "Cover church-state separation, abortion as a religious-liberty matter, antisemitism and safety, Israel (attachment alongside criticism of its government, and the generational split), immigration and refugees, LGBTQ inclusion, racial justice, and partisanship.",
+   "leads": "Pew Research Center 'Jewish Americans in 2020' (chapters on denominations, politics, Israel, antisemitism); Pew 2024 and 2025 reports on Jewish Americans and the Israel-Hamas war; Religious Action Center of Reform Judaism (rac.org) position pages and Union for Reform Judaism resolutions (urj.org); American Jewish Committee annual survey of American Jewish opinion and State of Antisemitism report; Jewish Electorate Institute polls; PRRI"
+  },
+  {
+   "key": "catholics",
+   "name": "Catholics",
+   "aka": "U.S. Catholics, Roman Catholics",
+   "comparison": "U.S. adults, and white evangelical Protestants and the religiously unaffiliated where a source allows it",
+   "brief": "The key fact is the split: white and Hispanic Catholics, weekly Mass-goers and others, and lay opinion against the bishops' stated positions. Cover abortion, immigration, the death penalty, care for the poor and the safety net, religious liberty and Catholic schools and hospitals, school choice, climate (Laudato Si), and the 2024 vote.",
+   "leads": "Pew Research Center Religious Landscape Study 2023-24 Catholic profile; Pew 2024 and 2025 reports on U.S. Catholics (views of the pope, abortion, immigration); usccb.org position pages (Forming Consciences for Faithful Citizenship, immigration, death penalty); AP VoteCast 2024 by religion; PRRI on Catholics and immigration; Gallup on Catholics and abortion; CARA at Georgetown"
+  },
+  {
+   "key": "muslim-americans",
+   "name": "Muslim Americans",
+   "aka": "American Muslims, U.S. Muslims",
+   "comparison": "U.S. adults, and other religious groups where a source allows it",
+   "brief": "Cover safety from discrimination and surveillance, religious accommodation, Gaza and U.S. policy in the Middle East and the 2024 shift in the vote, immigration and travel rules, family and social conservatism alongside Democratic partisanship and the recent movement on LGBTQ issues in schools, economic concerns, and the group's diversity (Black, Arab, South Asian; immigrant and U.S.-born).",
+   "leads": "Pew Research Center 2017 survey 'U.S. Muslims Concerned About Their Place in Society'; Pew 2024 reports on Muslim and Jewish Americans' views of the Israel-Hamas war and on discrimination; Institute for Social Policy and Understanding (ispu.org) American Muslim Poll 2022 and 2025; CAIR 2024 election exit poll and civil rights reports; Emgage; Pew Religious Landscape Study 2023-24 Muslim profile"
+  },
+  {
+   "key": "abortion-rights-activists",
+   "name": "Abortion-rights activists",
+   "aka": "pro-choice activists, reproductive-rights advocates; the owner wrote pro-abortion rights activists",
+   "comparison": "U.S. adults, and where a source allows it people who say abortion should be legal in all or most cases but are not active",
+   "brief": "Separate the activists and their organisations from the much larger public that favours legal abortion. Evidence: the organisations' own platforms and litigation, ballot measures from 2022 to 2024 and who funded and staffed them, donation and volunteering surges after Dobbs, and any survey of activists or of people who rank abortion as their top issue. Cover bodily autonomy, access and cost, medication abortion, privacy of health data, criminal exposure of patients and doctors, contraception and IVF, and the internal split over viability limits versus no limits and over reproductive-justice framing.",
+   "leads": "Center for Reproductive Rights, Planned Parenthood Action Fund, Reproductive Freedom for All (formerly NARAL), National Network of Abortion Funds: mission and policy pages; Ballotpedia on the 2022 to 2024 abortion ballot measures and their donors; KFF polling on abortion as a voting issue and on abortion-rights supporters; Pew 2024 abortion report; Guttmacher Institute; reporting on the 2024 dispute over viability language in ballot measures (Missouri, Arizona, Florida)"
+  },
+  {
+   "key": "maga-republicans",
+   "name": "MAGA Republicans",
+   "aka": "self-described supporters of the Make America Great Again movement, Trump's base",
+   "comparison": "U.S. adults, and Republicans who do not call themselves MAGA where a source allows it",
+   "brief": "Use polls that ask people whether they identify with MAGA and report them separately. Cover immigration and deportation, tariffs and trade, distrust of federal agencies, the press and elections, cultural grievance and the sense of loss of status, religion and nation, crime, foreign policy (Ukraine, Israel, opposition to new wars), entitlements (protecting Social Security and Medicare), and the documented splits (H-1B visas, Epstein files, Iran strikes, tariffs' costs).",
+   "leads": "NBC News polls with the MAGA identification question (2023 to 2025); Pew Research Center 2024 and 2025 reports on Republicans and Trump supporters; PRRI American Values Survey (Christian nationalism, immigration); AP-NORC; CBS News/YouGov MAGA polls; University of Massachusetts Amherst polls; Bright Line Watch; Vanderbilt Unity Poll (MAGA and traditional Republicans); Chicago Council on Global Affairs surveys by Trump Republicans"
+  },
+  {
+   "key": "denver-residents-without-cars",
+   "name": "Denver residents without cars",
+   "aka": "car-free and zero-vehicle households in Denver, Colorado; transit-dependent riders",
+   "comparison": "Denver households with at least one vehicle",
+   "brief": "Start with the Census counts: how many Denver households have no vehicle, and who they are (income, age, disability, renters). Then the record on what they need: RTD customer and community surveys (frequency, reliability, safety, fares), the 2022 Denver sidewalk ordinance (Initiated Ordinance 307) and its results by precinct if available, Denver e-bike rebates, Vision Zero pedestrian and cyclist deaths, bus rapid transit on Colfax, RTD service cuts and restoration, zoning and parking minimums (Colorado HB24-1304, Denver's 2025 removal of parking minimums), and the 2024 RTD TABOR measure 7A. Likely needs under scenarios: RTD budget shortfalls, fare changes, state transit funding, Front Range rail.",
+   "leads": "U.S. Census Bureau American Community Survey table B08201 or DP04 (vehicles available) for Denver city/county on data.census.gov or censusreporter.org; RTD (rtd-denver.com) customer satisfaction survey, Title VI and fare study and equity analysis, Reimagine RTD; Denver Streets Partnership; denvergov.org Department of Transportation and Infrastructure (Denver Moves, Vision Zero, sidewalk program, e-bike rebate); Denver Regional Council of Governments (drcog.org) travel survey; Ballotpedia or Denver Elections results for Initiated Ordinance 307 (2022); Colorado General Assembly HB24-1304"
+  },
+  {
+   "key": "adults-under-30",
+   "name": "Adults under 30",
+   "aka": "young adults, young voters, the youngest adults (Generation Z and the youngest Millennials); the owner wrote young people",
+   "comparison": "U.S. adults 30 and older, or all U.S. adults",
+   "brief": "Cover the cost of living, housing and rent, student debt, jobs and AI, climate, gun violence, abortion, mental health and social media, distrust of institutions and both parties, Social Security's future, Gaza, and the documented split between young men and young women and the 2024 shift in the youth vote.",
+   "leads": "Harvard Kennedy School Institute of Politics Harvard Youth Poll (iop.harvard.edu), latest editions; CIRCLE at Tufts (circle.tufts.edu) on the 2024 youth vote and issue priorities; Pew Research Center reports by age (issue priorities January 2025, views of parties, housing); AP VoteCast 2024 by age; Gallup on young adults; Federal Reserve data on student debt by age; Census Bureau homeownership and rent burden by age"
+  },
+  {
+   "key": "women-without-children",
+   "name": "Women without children",
+   "aka": "childless women, child-free women; the owner wrote childless women",
+   "comparison": "women who are mothers, or U.S. adults where a source only allows that",
+   "brief": "Separate women who do not want children, women who have not had them yet, and women who could not. Cover reproductive autonomy and contraception, career and pay (the motherhood gap), tax and benefit rules built around children, workplace expectations, care in old age without children, housing and safety when living alone, social stigma (the 2024 'childless cat ladies' dispute), and the vote of unmarried and childless women in 2024.",
+   "leads": "Pew Research Center July 2024 report 'The Experiences of U.S. Adults Who Don't Have Children' and its 2021 and 2024 reports on adults who say they are unlikely to have children; CDC National Survey of Family Growth childlessness tables; Census Bureau fertility tables (Current Population Survey June supplement); KFF Women's Health Survey; AEI Survey Center on American Life; AP VoteCast or CNN exit polls 2024 by marital and parental status; American Time Use Survey; research on childless older adults (Census 'Childless Older Americans: 2018')"
+  }
+ ]
+}
