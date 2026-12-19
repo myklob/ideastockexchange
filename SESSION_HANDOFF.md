@@ -77,10 +77,11 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
    (merged in the first pull request), then MAGA Republicans, Latter-day Saints, Catholics and abortion-rights
    activists. Run `wf_1d3da436-f5a` (12:18 UTC) researched Reform Jews, Muslim Americans, Denver residents without
    cars, adults under 30 and women without children (all five in `found/`, second reader done); run `wf_a9318639-4e4`
-   (13:35 UTC) is their tie audit. Run `wf_f72a60b4-7f4` (13:36 UTC) is researching the first half of wave B
-   (anti-abortion activists, white evangelical Protestants, religiously unaffiliated adults, progressive activists,
-   adults 65 and older); the second half (parents, independents, rural residents, Democrats, Republicans) is not
-   started. A group already in `groups.csv` is skipped
+   (13:35 UTC) is their tie audit. Run `wf_f72a60b4-7f4` (13:36 UTC, resumed 15:43 after a usage limit) is researching
+   the first half of wave B (anti-abortion activists, white evangelical Protestants, religiously unaffiliated adults,
+   progressive activists, adults 65 and older); run `wf_592ae61e-637` (15:50 UTC, with `"style": 2`, the researcher
+   rules readers asked for) the second half (parents, independents, rural residents, Democrats, Republicans). A group
+   already in `groups.csv` is skipped
    by `apply.py` (only its tie marks, below, are added), so refiling everything is safe.
 2b. [x] Tie audit. Three readers judge whether each need's tie shows the need moves this group more than its
    comparison group (`groups/audit.js`, run with the arguments `python3 groups/collect.py --audit-inputs key,key` prints
@@ -90,6 +91,16 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
    filed with `unfit` and `unfit_why` on its row, and the page shows its Drives and Interest score as "not shown" and
    lists it last with the reason. Nothing is deleted. Run `wf_db05ee61-2fc` judged the seven filed groups: 15 of 86 ties
    unfit, 5 of them on the three groups already published. Each new group gets the same audit before it is filed.
+2c. [ ] Page review and wording edits, before a group is filed. File it into a scratch copy of the content, build
+   that, and `python3 groups/collect.py --page-text <site> key,key` writes each page's text to `checks/page/` and prints
+   the arguments for `groups/review.js` (a reader lists faults on each page; a second reader keeps the real ones).
+   `collect.py --review <run dir>` writes `checks/faults/<key>.json` and prints the arguments for `groups/edit.js` (an
+   editor rewrites the research's words for each fault; a third reader tries to break each rewrite). `collect.py
+   --edits <run dir>` writes `groups/edits/<key>.json`, which `apply.py` applies to a copy of the research when it
+   files the group (an edit whose words are no longer there is refused; a drop marks and never removes; a whole need is
+   never dropped). Faults in the layout are fixed in `render_site.py` instead. Run `wf_75d2dd27-cf8` reviewed the five
+   groups researched in `wf_1d3da436-f5a` (95 real faults: 87 wording, 8 layout, all 8 layout faults fixed); run
+   `wf_0b15b339-7f5` is writing their edits. Revert the scratch filing before the real one.
 3. [x] Tables: `GROUP_SECTIONS`, `GROUP_COLS`, `group_rows()`, `read_groups()`, the skip in `tables_to_specs`, the
    workbook sheet (`write_entry`, including `wb._sheets`), `write_csv`, `sync_content.py` in all three modes,
    `intake.Tables.keys`, `publish.py` (needed nothing: the gated build stages no `groups.csv`, so its site has no
