@@ -5471,7 +5471,7 @@ def need_cell(H, c, n):
     x, e = n['x'], n['row']
     o = [H.a(n['pid'])]
     lines = []
-    if n['conflict']: lines.append(f'At stake in: <a href="../conflicts.html#{conflict_anchor(n["conflict"])}">{esc(n["conflict"])}</a>')
+    if n['conflict']: lines.append(f'At stake in: <a href="../{conflict_href(c, n["conflict"])}">{esc(n["conflict"])}</a>')
     if n['side'] == 'likely' and (e.get('text') or '').strip(): lines.append(f'Scenario: {esc(e["text"])}')
     isp = c.specs[n['pid']]
     if (isp.get('value') or '').strip(): lines.append(f'Value it serves: {esc(isp["value"])}')
@@ -5578,7 +5578,7 @@ def render_group(c, gkey, title):
             if n['conflict']: at.setdefault(n['conflict'], []).append(n)
         o.append('<table class="plain whole"><thead><tr><th>Conflict</th><th>Needs of this group</th></tr></thead><tbody>')
         for k in sorted(at, key=lambda k: (-len(at[k]), k.lower())):
-            o.append(f'<tr><td class="t"><a href="../conflicts.html#{conflict_anchor(k)}">{esc(k)}</a></td><td class="u">'
+            o.append(f'<tr><td class="t"><a href="../{conflict_href(c, k)}">{esc(k)}</a></td><td class="u">'
                      + '; '.join(H.a(n['pid'], strip_period(c.text(n['pid']))) for n in sorted(at[k], key=need_order)) + '</td></tr>')
         o.append('</tbody></table></section>')
 
@@ -5671,15 +5671,28 @@ def conflict_items(c):
     return [(k, g, n) for k in order for g, n in sorted(by[k], key=lambda gn: (need_order(gn[1]), group_name(c, gn[0]).lower()))]
 
 
+def conflict_pages(c):
+    """Conflicts cut into the files it is written to (chain), and the file each conflict opens on, which is where its
+    heading and its anchor are. Returns (items, files, where)."""
+    if getattr(c, '_conflict_pages', (None,))[0] != LIST_PER:
+        items = conflict_items(c)
+        pages = one_list('conflicts', 'Needs', 'conflict by conflict, the most groups first', items)
+        where = {}
+        for pg in pages:
+            for k, _, _ in pg['rows']: where.setdefault(k, pg['file'])
+        c._conflict_pages = (LIST_PER, items, pages, where)
+    return c._conflict_pages[1:]
+
+def conflict_href(c, k):
+    """The link to a conflict: the file of the conflicts list its heading is on, and its anchor."""
+    return conflict_pages(c)[2].get(k, 'conflicts.html') + '#' + conflict_anchor(k)
+
+
 def render_conflicts(c, title):
     """Conflicts, as {file: page}: each conflict a group has a need at stake in, with every group's needs there, so
     the needs on each side can be read beside each other. A conflict cut at the end of a file carries on at the top of
     the next, marked as continued."""
-    items = conflict_items(c)
-    pages = one_list('conflicts', 'Needs', 'conflict by conflict, the most groups first', items)
-    where = {}
-    for pg in pages:
-        for k, _, _ in pg['rows']: where.setdefault(k, pg['file'])
+    items, pages, where = conflict_pages(c)
     H = Html(c, 'p/', up='')
     about = about_list('conflicts', [
         ('Drives', 'How sure the site is that the need moves that group more than other people: the truth score of the claim that says so.'),

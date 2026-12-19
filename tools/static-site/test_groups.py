@@ -247,6 +247,19 @@ class ThePages(unittest.TestCase):
         self.assertIn('id="groups"', self.read('lists.html'))
         self.assertIn('id="conflicts"', self.read('lists.html'))
 
+    def test_a_conflict_cut_onto_a_later_file_is_linked_there(self):
+        was = self.RS.LIST_PER
+        try:
+            self.RS.LIST_PER = 1
+            files = self.RS.render_conflicts(self.c, 'Conflicts')
+            self.assertGreater(len(files), 1, 'the list was not cut, so this checks nothing')
+            for k in {k for k, _, _ in self.RS.conflict_items(self.c)}:
+                f, a = self.RS.conflict_href(self.c, k).split('#')
+                self.assertIn(f'id="{a}"', files[f], f'{k} is linked to {f}, where its heading is not')
+            self.assertTrue(any(self.RS.conflict_href(self.c, k).startswith('conflicts-') for k, _, _ in self.RS.conflict_items(self.c)))
+        finally:
+            self.RS.LIST_PER = was
+
     def test_every_export_carries_the_groups(self):
         j = json.load(open(os.path.join(self.site, 'data', 'ise.json'), encoding='utf-8'))
         self.assertEqual([g['key'] for g in j['stake_groups']], ['cyclists'])
@@ -433,6 +446,41 @@ class TheFiler(unittest.TestCase):
         import apply as A
         self.assertTrue(A.SAME.search('MAGA Republicans approve of releasing the files at the same rate as U.S. adults.'))
         self.assertFalse(A.SAME.search('A larger share of MAGA Republicans than of U.S. adults favor tariffs.'))
+
+    def test_a_name_that_repeats_one_already_listed_is_left_out(self):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'groups'))
+        import apply as A
+        for a, b in (('MAGA supporters', 'MAGA movement supporters'), ('transit-dependent riders', 'transit-dependent riders in Denver'),
+                     ('child-free women', 'childfree women')):
+            self.assertTrue(A.alike(a, b), (a, b))
+        for a, b in (('MAGA', 'MAGA Republicans'), ('Mormons', 'Latter-day Saints'), ('U.S. Muslims', 'Muslims in the United States'),
+                     ('Latter-day Saints', 'members of The Church of Jesus Christ of Latter-day Saints')):
+            self.assertFalse(A.alike(a, b), (a, b))
+
+    def test_the_measured_line_compares_the_group_with_whom_the_tie_does(self):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'groups'))
+        import apply as A
+        men, parents = {'comparison_group': 'men 50 and older without children'}, {'comparison_group': 'parents 50 and older'}
+        self.assertIs(A.measured_by_tie('A larger share of women 50 and older without children than of parents 50 and older say they worry about care.',
+                                        [men, parents]), parents)
+        self.assertIs(A.measured_by_tie('A larger share of women 50 and older without children than of men 50 and older without children say so.',
+                                        [men, parents]), men)
+        self.assertIs(A.measured_by_tie('Women without children mostly live alone.', [men, parents]), men, 'with no comparison named, the first stands')
+
+    def test_a_researcher_writing_in_the_first_person_is_reworded(self):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'groups'))
+        import apply as A
+        for said, reads in (('No group speaks for them in any source I opened.', 'No group speaks for them in any source consulted.'),
+                            ('I read the poll only through a news report.', 'The poll was read only through a news report.'),
+                            ('The record is thin because I found no survey.', 'The record is thin because no survey was found.'),
+                            ('I opened no source on IVF costs, so it rests on reasons.', 'No source was found on IVF costs, so it rests on reasons.')):
+            self.assertEqual(A.cap(said), reads)
+            self.assertIsNone(A.bad_words(A.cap(said)))
+        self.assertIn('first person', A.bad_words(A.cap('The Democratic Party better fits my politics than the Republican Party does.')),
+                      'a claim still in the first person once reworded is held, because nobody is speaking on its page')
+        self.assertIsNone(A.bad_words("A Denver council member said the state had 'infringed upon our local control' in the vote."),
+                          'words inside quotation marks are someone quoted, not the claim speaking')
+        self.assertFalse(A.speaks('url: https://example.org/what-we-do | checked: 2026-12-19'), 'a web address is not a sentence')
 
     def test_a_need_and_its_tie_have_addresses_a_reader_can_read(self):
         for e in self.rows('group_need'):

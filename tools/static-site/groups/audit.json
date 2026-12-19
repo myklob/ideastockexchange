@@ -183,6 +183,190 @@
    ]
   }
  },
+ "adults-under-30": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "If far fewer young adults own homes, they are the ones exposed to rent and purchase prices, so the need for affordable homes bears on them more.",
+    "Fewer young adults own homes than adults overall, so more of them face entry-level rents and purchase prices, and that bears on this housing need.",
+    "If far fewer adults under 30 own a home, more of them must rent or buy at today's prices, so affordable entry-level housing matters more to them."
+   ]
+  },
+  "1": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "If more young adults owe student loans, the size of loan payments matters more to them.",
+    "More young adults owe student loans than adults overall, so loan payment size bears on more of them.",
+    "If a larger share of adults under 30 owe student loans, the size of loan payments weighs on them more than on adults overall."
+   ]
+  },
+  "10": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "If the youngest workers in AI-exposed jobs have lost more ground than experienced workers, protection from losing jobs to AI matters more to them.",
+    "Young workers in AI-exposed jobs losing more ground than experienced workers in the same jobs shows they have more at stake in protection from AI job loss.",
+    "If the youngest workers in AI-exposed jobs lost more employment than experienced workers in the same jobs, protection from losing work to AI matters more to them."
+   ]
+  },
+  "11": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "If more young adults are out of work because they could not find a job, open routes into a first job matter more to them.",
+    "More young adults than adults overall are out of work because they cannot find a job, which bears directly on a need for open routes into a first job.",
+    "If more adults under 30 than adults overall are out of work because they could not find a job, open routes into a first job matter more to them."
+   ]
+  },
+  "12": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Taking millennials as a stand-in, a far larger share than older adults expecting to get none of their earned benefits bears on young adults' stronger stake in repairing Social Security early.",
+    "Millennials, standing in for young adults, expecting no benefits more often than people 61 and older shows they feel the threat to Social Security more, which bears on wanting it repaired.",
+    "If younger adults (millennials stand in here) expect to get none of their earned benefits far more often than adults 61 and older, they have more riding on Social Security being repaired early."
+   ]
+  },
+  "2": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "If more young adults skip care because of cost, the need for affordable care directly moves them more.",
+    "More young adults than adults overall skip needed care because of cost, which is the need itself acted on.",
+    "If adults under 30 skip or postpone needed care because of cost more often than adults overall, they are moved more by the need for affordable care."
+   ]
+  },
+  "3": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "If more young adults have depression or are being treated for it, access to mental health care matters more to them.",
+    "More young adults than adults overall have or are treated for depression, so access to mental health care bears on more of them.",
+    "If more young adults have or are being treated for depression, care for it that is easy to reach and afford matters more to them."
+   ]
+  },
+  "4": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Taking Republicans as a stand-in, young people backing oil and gas expansion far less than older people bears on their stronger stake in a clean-energy shift.",
+    "Young Republicans back expanding oil and gas less than older Republicans do, which bears on wanting a shift to clean energy, with Republicans standing in for the age groups.",
+    "Within one party, young Republicans backing oil and gas expansion far less often than older ones shows a stronger pull toward clean energy by age."
+   ]
+  },
+  "5": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "If more young adults worry that a mass shooting will affect their lives, safety from gun violence moves them more.",
+    "More young adults than adults overall worry that a mass shooting will affect their lives, which bears directly on a need for safety from gun violence.",
+    "If young adults worry more than adults overall that a mass shooting will affect their lives, safety from gun violence moves them more."
+   ]
+  },
+  "6": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "For a shared need, young and older voters naming abortion as their top issue at about the same rate bears on their caring about as much about control over becoming parents.",
+    "Young and older voters naming abortion as their top issue at about the same rate fits a need shared with most people for control over parenthood.",
+    "For a shared need, young and older voters naming abortion as their top issue at about the same rate bears on control over parenthood moving both groups alike."
+   ]
+  },
+  "7": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "If more young adults sympathize with Palestinians, a policy that weighs Palestinian civilian lives moves them more.",
+    "More young adults than adults overall sympathize more with Palestinians, which bears on wanting U.S. policy to weigh Palestinian civilian lives.",
+    "If young adults sympathize more with Palestinians than adults overall do, they are moved more by a policy that weighs Palestinian civilian lives."
+   ]
+  },
+  "8": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "Calling oneself an independent reflects weak party attachment, which has long been usual among the young, so the tie could be true while the need for a real say against elites moves them no more than anyone.",
+    "Calling oneself an independent can reflect weak party ties typical of youth, so it could be true without young adults wanting a say in government more than anyone else.",
+    "Identifying as a political independent is about attachment to a party, something young adults have long lacked, so the tie could be true while the need for a real say in government moves them no more than older adults."
+   ]
+  },
+  "9": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "For a shared need, young adults and all adults naming rising prices as a concern at about the same rate bears directly on pay keeping pace with prices.",
+    "Young adults and adults overall voicing concern about rising prices at about the same rate fits a need shared with most people for pay that keeps pace with prices.",
+    "For a shared need, young adults and adults overall naming rising prices as a concern at about the same rate fits a need for pay that keeps up with prices."
+   ]
+  }
+ },
  "billionaires": {
   "0": {
    "fault": "none",
@@ -520,6 +704,176 @@
     "The number of people Catholic Charities agencies serve is a fact about church charities and does not show that Catholics themselves want strong public aid programmes more than others do.",
     "The number of people Catholic Charities served is a fact about a church-linked charity, with no comparison, and does not show Catholics want strong public programs more than others.",
     "The number of people Catholic Charities agencies serve is a fact about church-linked charities, with no comparison showing Catholics themselves want strong public aid programs more than others."
+   ]
+  }
+ },
+ "denver-residents-without-cars": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "If carless workers commute by transit far more often than workers with cars, transit frequency plainly matters more to them.",
+    "Car-free workers commute by transit far more than workers with cars, so how often buses and trains come matters more to them.",
+    "If car-free workers commute by transit about ten times as often as workers with a car, how often buses and trains come matters more to them."
+   ]
+  },
+  "1": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "If carless workers walk to work far more often than workers with cars, sidewalks plainly matter more to them.",
+    "Car-free workers walk to work far more than workers with cars, so sidewalks matter more to them.",
+    "If car-free workers walk to work far more often than workers with a car, they rely more on sidewalks that are continuous and repaired."
+   ]
+  },
+  "10": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Taking bus riders as a stand-in for carless residents, their rating RTD much higher than households districtwide suggests they have more at stake in funding it.",
+    "Bus riders rating RTD higher than district households do shows they value RTD more, which bears on wanting voters to fund it.",
+    "If bus riders, standing in for car-free residents, rate RTD more favourably than households across the district do, they value the service more and have more at stake in voters funding it."
+   ]
+  },
+  "11": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "none",
+    "elsewhere"
+   ],
+   "why": [
+    "An income profile of bus riders against rail riders is a demographic correlate, like an age profile offered for a pension need, and does not show that fares move carless residents more than car households.",
+    "More bus riders than rail riders have low incomes, so fares take a bigger share of what they earn, which bears on a need for fares affordable on low incomes.",
+    "The tie compares the incomes of bus riders and rail riders, two groups who both pay fares, so it does not show that car-free residents are moved by fare costs more than car-owning households."
+   ]
+  },
+  "2": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "none",
+    "elsewhere"
+   ],
+   "why": [
+    "The tie is about how dangerous walking is for anyone in Denver and never says carless residents walk or bike more than car households, so it could be true while this need moves them no more than anyone.",
+    "Walking is shown to cause far more deaths than its share of trips, and people without cars obviously walk more than car owners, so this risk falls on them more.",
+    "The tie compares walkers' share of traffic deaths with their share of trips, which shows walking is dangerous but says nothing about car-free residents compared with car owners, so it could be true while the need moves them no more than anyone."
+   ]
+  },
+  "3": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "If carless households rent far more often, the parking cost built into rents falls on them, and they do not use the parking it pays for.",
+    "Car-free households rent far more than households with cars, and they do not use parking, so parking costs folded into rent weigh on them more.",
+    "Only renters who do not use parking pay for spaces they do not need, so if car-free households rent far more often than car-owning ones, more of them carry that cost."
+   ]
+  },
+  "4": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "A lower work-from-home share shows only that carless workers travel to work more, not that they depend on bus and rail at their job hours, since many walk, so it could be true while this need moves them no more than anyone.",
+    "Working from home a little less often is about where people work, not about transit hours and routes, so it could be true without transit schedules mattering more to this group.",
+    "A lower work-from-home rate says how many go to a workplace, not whether transit runs at the hours and to the places their jobs need, so the tie could be true while that need moves them no more than car owners."
+   ]
+  },
+  "5": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "An older age profile among carless householders is a demographic correlate, like an age profile offered for a pension need, and does not show they depend on paratransit for medical trips more than car households.",
+    "An age profile of car-free households does not show they need paratransit to medical appointments more, since paratransit depends on disability rather than age.",
+    "The tie only says car-free households are older, a fact about who is in the group that is offered for a paratransit need, much like an age profile offered for a pension need, and it does not show the group relies on paratransit more."
+   ]
+  },
+  "6": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "none",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "Taking lower-income rebate recipients as a stand-in for carless residents, their riding more miles each week is a revealed preference that affordable e-bikes matter more to them.",
+    "The tie compares low-income rebate recipients with other recipients, not people without cars with car owners, so it could be true without e-bikes mattering more to people without cars.",
+    "The tie compares income-qualified rebate recipients with standard ones, not car-free residents with car owners, so it could be true while e-bikes matter no more to car-free residents than to anyone."
+   ]
+  },
+  "7": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "For a shared need, bus riders and households across the district rating RTD's value about equally bears directly on the region valuing RTD as much as this group does.",
+    "Bus riders and district households valuing RTD about equally fits a need shared with most people for RTD to stay funded and valued.",
+    "For a need shared with most people, it fits that bus riders, standing in for car-free residents, value RTD about as often as households across the district."
+   ]
+  },
+  "8": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "The tie measures how safe bus and rail riders feel, compared with each other rather than with most people, so it says nothing about whether the need for safety moves carless residents about as much as everyone else.",
+    "Bus riders and rail riders feeling equally safe compares two kinds of riders on how safe they feel, not how much safety matters to people without cars compared with most people.",
+    "The tie compares bus riders with rail riders on how safe they feel, which is neither a comparison with most people nor a measure of how much safety moves them."
+   ]
+  },
+  "9": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "The tie compares one corridor's pandemic ridership with national transit rather than carless residents with car households, so it could be true while this need moves carless residents no more than anyone.",
+    "How much of its old ridership one corridor kept, compared with transit nationally, does not show that people without cars rely on all-day routes more than car owners.",
+    "The tie compares Colfax-corridor ridership with U.S. transit ridership, not car-free Denver residents with car-owning households, so it says nothing about which of those two groups is moved more by cuts to all-day routes."
    ]
   }
  },
@@ -1033,6 +1387,374 @@
    ]
   }
  },
+ "muslim-americans": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More Muslims than U.S. adults reporting religious discrimination is a reason to think fair treatment regardless of religion moves them more.",
+    "If Muslims report religious discrimination more often than U.S. adults, the need not to be treated worse for their religion bites them harder than it bites others.",
+    "More Muslims than U.S. adults reporting religious discrimination in the past year bears directly on the need not to be treated worse because of their religion."
+   ]
+  },
+  "1": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Muslims who faced discrimination report it at airports far more often than other religious groups do, which bears directly on the need for screening that does not single them out.",
+    "Muslims who faced discrimination meeting it at airports far more often than other religious groups bears directly on a need for screening that does not single them out.",
+    "Muslims reporting discrimination at airports far more often than other religious groups bears directly on the need for screening that does not single them out."
+   ]
+  },
+  "10": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More Muslims than Catholics fearing over their own or a household member's immigration status is a reason to think protections for immigrant relatives move them more.",
+    "Muslims reporting more fear than Catholics tied to their own or a relative's immigration status bears directly on a need for protections for immigrant relatives facing detention.",
+    "More Muslims than Catholics fearing trouble over their own or a household member's immigration status bears directly on a need for fair hearings for immigrant relatives."
+   ]
+  },
+  "11": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More Muslims than Catholics fearing AI will take their job bears directly on the need for career paths that survive automation.",
+    "Muslims fearing more than Catholics that AI will take their jobs bears directly on a need for job paths that survive AI automation.",
+    "More Muslims than Catholics fearing that AI will take their job bears directly on a need for career paths that survive the automation of entry-level work."
+   ]
+  },
+  "12": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Far more Muslim voters than U.S. voters choosing a third-party candidate in 2024 is a revealed preference showing they act on the need to vote their Gaza position.",
+    "Muslim voters choosing a third-party candidate far more than all voters is a revealed preference showing they gave up a say in who won to vote their position, which is the dilemma this need names.",
+    "Far more Muslim voters than all voters picking a third-party candidate in 2024 shows that the choice between a protest vote over Gaza and a say in who wins hit them more."
+   ]
+  },
+  "2": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More Muslim parents than U.S. parents report a child bullied over religion, which bears directly on the need for schools free of religious bullying.",
+    "Muslim parents reporting a child bullied for religion more often than all K-12 parents bears directly on the need for children to attend school without such bullying.",
+    "More Muslim parents than all parents reporting a child bullied over religion bears directly on the need for schools free of such bullying."
+   ]
+  },
+  "3": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More Muslims than U.S. adults saying homosexuality should be discouraged is a reason to think they want to raise children by their faith's teachings, with opt-outs from conflicting lessons, more than others.",
+    "Muslims holding more traditional views on homosexuality than U.S. adults is the group's own view and makes clashes with school lessons on sexuality, and so the need for opt-outs, more likely for them.",
+    "More Muslims than U.S. adults saying society should discourage homosexuality is their own view behind a need to raise children by their faith's teachings on sexuality, against U.S. adults."
+   ]
+  },
+  "4": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More Muslim voters than U.S. voters ranking Gaza a top issue is a reason to think protecting Palestinian civilians moves them more.",
+    "Muslim voters ranking the Gaza war a top issue far more than all voters shows the issue moves them more, and in context the concern is for Palestinian civilians.",
+    "Far more Muslim voters than all voters ranking the Gaza war a top issue, with findings showing they oppose displacing Palestinians, bears on a need for policy that protects Gaza's civilians."
+   ]
+  },
+  "5": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More Muslims than Catholics opposing deportation of Gaza protesters is the group's own view, against another religious group, and it bears on protest without penalty.",
+    "Muslims opposing the deportation of Gaza-war student protesters more than Catholics do is their own view and bears directly on the need to protest without losing visas or school places.",
+    "More Muslims than Catholics opposing deportation of Gaza student protesters is their own view on a need to protest without losing visas or school places."
+   ]
+  },
+  "6": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More Muslims than Catholics opposing a visa ban on Muslims bears directly on the need for entry rules that do not bar Muslims.",
+    "Muslims opposing a visa ban on Muslims more than Catholics do bears directly on the need for entry rules that do not bar people for being Muslim.",
+    "More Muslims than Catholics opposing a visa ban on Muslims bears directly on a need for entry rules that do not bar people for being Muslim."
+   ]
+  },
+  "7": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "For a shared need, Muslim and U.S. voters ranking the economy equally would fit, though the confirmed 41% against 50% is why the second reader found the tie not shown.",
+    "If the same share of Muslim voters as of all voters ranked the economy and jobs a top issue, that supports a shared need for steady jobs and incomes; the finding of 41% against 50% bears on whether the tie is true, not on whether it fits.",
+    "About equal shares of Muslim voters and all voters ranking the economy and jobs a top issue fits a shared need for steady jobs; whether the shares really match is a question of truth, not of fit."
+   ]
+  },
+  "8": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More Muslims than U.S. adults preferring a bigger government with more services bears directly on the need.",
+    "Muslims preferring a bigger government that provides more services, more than U.S. adults do, is the need itself, stated as the group's own view.",
+    "More Muslims than U.S. adults preferring a bigger government with more services is their own view on the need, against U.S. adults."
+   ]
+  },
+  "9": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "elsewhere",
+    "none",
+    "none"
+   ],
+   "why": [
+    "The tie covers only support for generic prayers to God, not the need's core of keeping other faiths' prayers out of school, which the confirmed finding shows Muslims oppose far more than U.S. adults (74% against 46%).",
+    "Muslims backing teacher-led prayer to God with no specific religion at about the U.S. adult rate measures this need for schools that respect belief in God without favouring one faith.",
+    "About equal shares of Muslims and U.S. adults favoring nonsectarian teacher-led prayer to God fits a shared need for schools that respect belief in God without a particular faith's prayers."
+   ]
+  }
+ },
+ "reform-jews": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Fewer Jewish Americans than U.S. adults backing Christian nationalism is the group's own view, set against U.S. adults, and it points toward wanting a government that stays neutral among religions.",
+    "Jews rejecting Christian nationalism far more than U.S. adults is the group's own view and bears directly on a need for government neutral among religions.",
+    "Fewer Jews than U.S. adults backing Christian nationalism is the group's own rejection of government by the majority faith, compared with U.S. adults, so it bears on the need for religious neutrality."
+   ]
+  },
+  "1": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More Jewish Americans than U.S. adults wanting abortion legal is the group's own view, compared with U.S. adults, and it bears directly on the need to keep abortion legal.",
+    "Jews favoring legal abortion more than U.S. adults bears directly on a need for abortion to remain legal.",
+    "More Jews than U.S. adults saying abortion should be legal is the group's own view on the need, against U.S. adults."
+   ]
+  },
+  "10": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "The tie measures how important religion is in Reform Jews' own lives, which could be true while keeping public schools secular moves them no more than U.S. adults.",
+    "Reform Jews finding religion less important in their own lives is about their personal religiosity, not church-state views, so it could be true while keeping public schools secular moves them no more than anyone.",
+    "How important religion is in Reform Jews' own lives is a different thing from wanting public schools and school funds kept free of religion, so the tie could be true while that need moves them no more than U.S. adults."
+   ]
+  },
+  "11": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More Reform than Orthodox Jews wanting Netanyahu replaced shows more opposition to Israel's government, and the confirmed findings still show most Reform Jews attached to Israel, so the tie bears on the need.",
+    "Reform Jews wanting Netanyahu replaced far more than Orthodox Jews do shows they oppose the Israeli government more, which is the opposition this need asks a way to voice.",
+    "More Reform Jews than Orthodox Jews wanting Netanyahu replaced shows they oppose the Israeli government more, and most still report attachment to Israel, so the need to hold both bears on them more."
+   ]
+  },
+  "12": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "none"
+   ],
+   "why": [
+    "Voting Democratic more than Orthodox Jews shows only party alignment, not that Reform Jews need a party serving both liberal priorities and Israel's security more than others.",
+    "Reform voters backing Democrats more than Orthodox voters do shows their party loyalty but not any pull from Israel's security, so it could be true while the need for a party serving both moves them no more than any Democrat.",
+    "Reform voters back Democrats far more than Orthodox voters do, so a Democratic turn against aid to Israel would force them, not the Orthodox, to choose between domestic priorities and Israel, which bears on the need."
+   ]
+  },
+  "2": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More Reform Jews than U.S. adults seeing a lot of discrimination against Jews is a reason to think safety from antisemitism moves them more.",
+    "Reform Jews seeing much more discrimination against Jews than U.S. adults do bears on a need for Jewish places to be safe from antisemitic harassment.",
+    "More Reform Jews than U.S. adults seeing a lot of discrimination against Jews shows that antisemitism weighs on them more, which bears on the need for safety from it."
+   ]
+  },
+  "3": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "none"
+   ],
+   "why": [
+    "The tie measures optimism that Israel can coexist with a Palestinian state; that could be true while the need for a secure, democratic Israel moves Reform Jews no more than U.S. adults.",
+    "Optimism that a Palestinian state could coexist with Israel measures a judgment of feasibility and says nothing of Israel's security, so it could be true while this need moves Reform Jews no more than U.S. adults (Orthodox Jews score far lower on it while caring at least as much about Israel).",
+    "More Reform Jews than U.S. adults believing Israel and a Palestinian state can coexist is their own view on the two-state peace the need names, though it covers that half more than Israel's security."
+   ]
+  },
+  "4": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More Reform Jews than U.S. adults seeing a lot of discrimination against Black Americans is a reason to think they want it remedied more.",
+    "Reform Jews seeing much more discrimination against Black Americans than U.S. adults do is the premise of wanting it remedied and bears on this need.",
+    "More Reform Jews than U.S. adults seeing a lot of discrimination against Black Americans bears directly on a need to have that discrimination remedied."
+   ]
+  },
+  "5": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More Reform than Orthodox Jews wanting rabbis to perform same-sex weddings is the group's own view against a named comparison group, and it bears on LGBTQ equality in synagogue life.",
+    "Reform Jews backing rabbis who perform same-sex weddings far more than Orthodox Jews do bears directly on a need for LGBTQ equality in synagogue life.",
+    "More Reform Jews than Orthodox Jews wanting rabbis to perform same-sex weddings is the group's own view on LGBTQ equality in synagogue life, against a named comparison group."
+   ]
+  },
+  "6": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "none",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "Far fewer Reform than Orthodox Jews approving Trump's immigration handling is broad, but it is their own view and points toward wanting immigrants shielded from enforcement more than Orthodox Jews do.",
+    "A low rating of one president's general handling of immigration is a broad partisan judgment that could be true while the need for synagogues to shelter immigrants from arrest moves Reform Jews no more than anyone.",
+    "Disapproving of Trump's overall handling of immigration in 2019-20 is a broad partisan judgement that could hold while keeping synagogues safe for undocumented worshippers moves Reform Jews no more than Orthodox Jews."
+   ]
+  },
+  "7": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "elsewhere"
+   ],
+   "why": [
+    "Both groups in the tie are stand-ins, Jewish Democrats for Reform Jews and Jewish Republicans for a comparison group, which the second reader already marked weak, but if true it bears on caring about fair elections.",
+    "Taking Jewish Democrats as a stand-in for Reform Jews, their ranking of protecting democracy above what Jewish Republicans give it bears on a need for safe, fair and open elections.",
+    "A gap between Jewish Democrats and Jewish Republicans on protecting democracy is a party split that would hold for Democrats against Republicans anywhere, so it could be true while fair, open elections move Reform Jews no more than U.S. adults."
+   ]
+  },
+  "8": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "For a shared need, Reform Jews and U.S. adults finding the same meaning in family time fits directly.",
+    "Reform Jews finding about as much meaning in family time as U.S. adults do fits this shared need.",
+    "About equal shares of Reform Jews and U.S. adults finding great meaning in family time fits a need held about as much as most people."
+   ]
+  },
+  "9": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "For a shared need, Reform Jews and U.S. adults finding the same meaning in work or schooling fits directly.",
+    "Reform Jews finding about as much meaning in work or schooling as U.S. adults do fits this shared need.",
+    "About equal shares of Reform Jews and U.S. adults finding great meaning in work or schooling fits a need held about as much as most people."
+   ]
+  }
+ },
  "technology-founders-and-investors": {
   "0": {
    "fault": "none",
@@ -1214,6 +1936,190 @@
     "Putting more weight than U.S. adults on the U.S. leading rivals in AI bears on this need, although the tie claims more where the need is marked as shared with most people.",
     "The group caring at least as much as U.S. adults about America leading rivals in AI bears on a shared need to stay ahead in technology, though the tie claims more where the need is marked as shared.",
     "The tie bears on the United States staying ahead of rivals and compares the group with adults, but it says founders weigh it more where this shared slot asks whether they hold it about as much."
+   ]
+  }
+ },
+ "women-without-children": {
+  "0": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "none",
+    "elsewhere"
+   ],
+   "why": [
+    "The tie is about why childless women give for not having children, compared with childless men, so it could be true while access to contraception and sterilization, which mothers also use heavily, moves childless women no more than mothers.",
+    "If more childless women than childless men say they simply do not want children, their childlessness is a choice. A choice like that depends on contraception and sterilization in a way that mothers, who did have children, do not.",
+    "The tie compares childless women with childless men on why they do not want children, which is not about wanting legal and medical means to prevent births, and it could be true while contraception and sterilization move them no more than mothers, who use both heavily."
+   ]
+  },
+  "1": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "Saying that childlessness made career success easier, compared with childless men, is about how hard their careers felt, not about wanting pay and promotion to reward work more than mothers do.",
+    "The tie says childless women felt their childlessness made career success easier, which is an advantage they saw. It does not show that fair pay and promotion for their time move them more than mothers, and it could be true even if this need moves them no more than anyone.",
+    "Saying that childlessness made career success easier, compared with childless men, is a view of their own past rather than a want for pay and promotion that reward work, so it could be true while that need moves them no more than mothers."
+   ]
+  },
+  "10": {
+   "fault": "internal",
+   "unfit": true,
+   "votes": [
+    "internal",
+    "internal",
+    "internal"
+   ],
+   "why": [
+    "It compares childless adults aged 18 to 39 with childless adults in their 40s, a split inside the group, not the group against mothers or adults generally.",
+    "The tie compares childless adults under 40 with childless adults in their 40s, two parts of the same group, so it never shows the need moves this group more than mothers.",
+    "The tie compares childless adults aged 18 to 39 with childless adults in their 40s, two parts of the same group, and makes no comparison with mothers or anyone else."
+   ]
+  },
+  "11": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More childless women than men naming infertility as the reason they have no children bears directly on needing fertility treatment, which mothers, having had children, needed less.",
+    "If infertility is a major reason more of these women than of comparable men went without children, then fertility treatment matters to them in a way it does not to mothers, who were able to have children.",
+    "More childless women than childless men name infertility as a major reason they had no children, and mothers by definition were not kept from children by it, which gives a reason to think fertility treatment matters more to this group."
+   ]
+  },
+  "12": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "elsewhere",
+    "none"
+   ],
+   "why": [
+    "Childless women can get a far smaller work tax credit than mothers, which bears directly on their need for a larger one compared with mothers.",
+    "The tie states what the tax law pays, not anything about the group's own views or choices, so it could be true even if a larger credit moves low-wage childless women no more than anyone.",
+    "Childless low-wage workers getting a far smaller work tax credit than mothers is a direct reason to think a larger credit matters more to them than to mothers."
+   ]
+  },
+  "2": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "The group itself reports being given less flexibility than parents, which is a grievance measured against parents and bears directly on the need for equal flexibility and a fair workload.",
+    "The tie is the group's own report of the grievance this need names, being given less flexibility than parents, compared with childless men, and mothers are parents and so would not make that complaint.",
+    "The group's own report of getting less flexibility than parents is the exact grievance the need names, and mothers plainly cannot be short-changed against parents, so the comparison is obvious."
+   ]
+  },
+  "3": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "It directly compares how often childless women and parents worry about having someone to care for them in old age.",
+    "The tie directly compares how often childless women and parents of the same age worry about having someone to care for them as they age.",
+    "More childless women than parents say they often worry about who will care for them as they age, which bears directly on the need for reliable care in old age."
+   ]
+  },
+  "4": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "elsewhere",
+    "none"
+   ],
+   "why": [
+    "Higher poverty among childless women 55 and older than among mothers that age bears directly on how much they need retirement income that lasts.",
+    "A slightly higher poverty rate at 55 and older describes their current family income, not how much lasting retirement income moves them, and the confirmed finding on money worries shows no difference to tip it.",
+    "A higher poverty rate among childless women 55 and older than among mothers that age is a direct reason to think they depend more on lasting retirement income, even though the second reader called the link weak."
+   ]
+  },
+  "5": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Living alone more often than parents do bears directly on needing a home one person can pay for and keep up alone, and the stand-in of adults for women is not a fault by itself.",
+    "Living alone more often than parents is the group's own living arrangement and is the exact situation the need describes: a home one person has to pay for and keep up alone.",
+    "Childless older adults live alone more often than parents, which ties directly to needing a home one person can pay for and keep up alone; adults stand in for women."
+   ]
+  },
+  "6": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "It reports the group's own experience of being pressured to have children, which mothers obviously do not face for being childless, and it is larger than among childless men.",
+    "The tie is the group's own report of feeling society's pressure to have children, compared with childless men, and mothers would not face pressure for having none.",
+    "The group's own report of feeling social pressure to have children is the pressure the need names, and mothers plainly are not blamed for having none, so the comparison is obvious."
+   ]
+  },
+  "7": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "For a shared need, it directly compares childless women with parents on how important they think guaranteed child care is and finds about the same share.",
+    "The tie directly shows that about the same share of childless women and parents call universal child care a very important government priority, which fits a shared need.",
+    "For a shared need, childless women and parents rating universal child care as a very important priority at about the same rate fits the slot."
+   ]
+  },
+  "8": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "For a shared need, it directly compares childless adults 50 and older with parents that age on how often they worry about loneliness and finds about the same share.",
+    "The tie directly shows that childless adults 50 and older worry about loneliness about as often as parents that age, which fits a shared need.",
+    "For a shared need, childless older adults and parents worrying about loneliness at about the same rate fits the slot; adults stand in for women."
+   ]
+  },
+  "9": {
+   "fault": "internal",
+   "unfit": true,
+   "votes": [
+    "internal",
+    "internal",
+    "internal"
+   ],
+   "why": [
+    "It compares younger childless adults with older childless adults, two parts of the group itself, and never compares the group with mothers or adults generally.",
+    "The tie compares younger childless adults with older childless adults, so it sets one part of the group against another and never against mothers or adults generally.",
+    "The tie compares younger childless adults with older childless adults, two parts of the same group, and says nothing about mothers or adults in general."
    ]
   }
  }

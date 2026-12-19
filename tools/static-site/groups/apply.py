@@ -73,7 +73,7 @@ def tier(kind, finding, url):
 
 
 def cap(s):
-    s = clean(s)
+    s = impersonal(clean(s))
     return s[:1].upper() + s[1:] if s else s
 
 
@@ -118,16 +118,52 @@ def judged(verdicts, iid, ev):
 
 
 # the researcher's notes on the record are written in the first person; a page is not
-IMPERSONAL = [(r'\bbecause I found no (\w+)', r'because no \1 was found'), (r'\bI found no (\w+)', r'No \1 was found'),
-              (r'\breached us through (\w+)', r'is known only through \1')]
+IMPERSONAL = [(r'\bI (?:found|opened) no (\w+)', r'no \1 was found'), (r'\breached us through (\w+)', r'is known only through \1'),
+              (r'\b(\w+) I (?:opened|checked|consulted)\b', r'\1 consulted'), (r'\bI read the ([^.]*?) only through\b', r'the \1 was read only through')]
 
 
 FIRST_PERSON = re.compile(r"\b(?:I|I'm|I've|we|We|our|Our|me|my)\b|(?<!\.)\bus\b")
 
 
+QUOTED = re.compile(r"""(?:(?<=\s)|^)['"“‘][^'"”’]+['"”’](?=[\s,.;:!?)]|$)""")
+
+
+def speaks(text):
+    """Whether a sentence speaks in the first person: words inside quotation marks are someone quoted, and a web
+    address is not a sentence."""
+    return bool(FIRST_PERSON.search(QUOTED.sub(' ', re.sub(r'https?://\S+', ' ', text or ''))))
+
+
 def impersonal(text):
-    for a, b in IMPERSONAL: text = re.sub(a, b, text)
+    """A researcher's note in the first person ("no source I opened", "I found no survey") put impersonally, with a
+    capital where the rewording opens a sentence."""
+    for a, b in IMPERSONAL:
+        text = re.sub(a, lambda m, t=text, b=b: (lambda o: o[:1].upper() + o[1:] if t[:m.start()].rstrip()[-1:] in ('', '.', '!', '?') else o)(m.expand(b)), text)
     return text
+
+
+THAN = re.compile(r"\b(?:than|as) (?:of |among |do |for |in )?(.+?)(?= (?:say|says|said|do|does|did|are|is|were|was|have|has|had|"
+                  r"name|named|rank|ranked|report|reported|back|backed|support|supported|favor|favored|oppose|opposed|agree|"
+                  r"agreed|live|lived|vote|voted|give|gave|feel|felt|worry|want|wanted|see|saw|call|called|approve|approved|"
+                  r"own|use|used|attend|identify|hold|held|choose|chose|ride|walk|commute|rent|work|pay|expect|think|believe|"
+                  r"view|rate|rated|cite|cited|prefer|preferred|consider|describe|list|listed|value|trust|fear|lack|face)\b|[,.;:]|$)")
+
+
+def name_words(s): return set(re.findall(r"[\w'.]+", (s or '').lower().replace('-', '')))
+
+
+def measured_by_tie(tie, cands):
+    """Of the confirmed findings with a figure for the group and one for its comparison, the one whose comparison
+    group is the one the tie names ("than of parents 50 and older"), so the Measured line and the tie under it compare
+    the group with the same people; the first, where the tie names none or none matches better."""
+    if not cands: return None
+    m = THAN.search(tie or '')
+    y = name_words(m.group(1)) if m else set()
+    def near(e):
+        x = name_words(e.get('comparison_group'))
+        return len(x & y) / len(x | y) if x and y else 0
+    best = max(cands, key=near)
+    return best if near(best) > near(cands[0]) else cands[0]
 
 
 def read_as(gr, cr, cg):
@@ -138,9 +174,13 @@ def read_as(gr, cr, cg):
 
 
 def alike(a, b):
-    """Whether two names for a group mostly repeat each other ("MAGA supporters" and "MAGA movement supporters")."""
-    x, y = set(re.findall(r"[\w'-]+", a.lower())), set(re.findall(r"[\w'-]+", b.lower()))
-    return bool(x and y) and len(x & y) / len(x | y) >= 0.6
+    """Whether two names for a group mostly repeat each other: most of their words are shared ("MAGA supporters" and
+    "MAGA movement supporters"), or one is the other with a word or two added ("transit-dependent riders in Denver").
+    Hyphens are ignored, so "child-free" and "childfree" are one word."""
+    x, y = (set(re.findall(r"[\w'.]+", s.lower().replace('-', ''))) for s in (a, b))
+    if not (x and y): return False
+    small, big = sorted((x, y), key=len)
+    return len(x & y) / len(x | y) >= 0.6 or (len(small) >= 2 and small <= big and len(big - small) <= 2)
 
 
 def after_need(text):
@@ -153,6 +193,7 @@ def bad_words(text):
     """Why a sentence cannot be a page of its own, or None."""
     if not text: return 'empty'
     if BANNED.search(text): return 'an engine word'
+    if speaks(text): return 'it speaks in the first person, and a claim is read where nobody is speaking'
     return S.why(text)
 
 
@@ -209,15 +250,15 @@ class Filer:
         if how == short: how = ''
         elif how and not how.lower().startswith('the comparison'): how = 'Compared with ' + how
         record = impersonal(' '.join(x for x in (clean(r.get('record_note')), how) if x))
-        row = {'key': key, 'name': name, 'also': '; '.join(also), 'definition': clean(r.get('definition')),
-               'compare': short, 'organised': clean(r.get('organised')),
-               'speaks_for': clean(r.get('speaks_for')), 'record': record}
+        row = {'key': key, 'name': name, 'also': '; '.join(also), 'definition': impersonal(clean(r.get('definition'))),
+               'compare': short, 'organised': impersonal(clean(r.get('organised'))),
+               'speaks_for': impersonal(clean(r.get('speaks_for'))), 'record': record}
         size = judged(verdicts, 'size', r.get('size_evidence'))
         if size:
             row.update(size=clean(r.get('size')) if size['_verdict'] == 'confirmed' else cap(size['finding']),
                        size_source=source_of(size, size['_moved']), size_url=size['url'])
         self.groups.append({k: v for k, v in row.items() if v})
-        rep['first_person'] = [f for f, v in row.items() if not f.endswith('url') and FIRST_PERSON.search(v or '')]
+        rep['first_person'] = [f for f, v in row.items() if not f.endswith('url') and speaks(v)]
 
         filed = {}
         for i, n in enumerate(r.get('needs') or []):
@@ -256,7 +297,7 @@ class Filer:
             x.update({
                  'confirm': cap(n.get('would_confirm')) if n.get('status') == 'likely' else '',
                  'why': cap(n.get('reasoning')) if n.get('status') == 'likely' else ''})
-            both = next((e for e in evid if clean(e.get('group_reading')) and clean(e.get('comparison_reading'))), None)
+            both = measured_by_tie(tie_text, [e for e in evid if clean(e.get('group_reading')) and clean(e.get('comparison_reading'))])
             if both:
                 cg = clean(both.get('comparison_group'))
                 x.update(reading=read_as(clean(both['group_reading']), clean(both['comparison_reading']), cg),
@@ -273,6 +314,7 @@ class Filer:
                 ev = judged(verdicts, f'{prefix}{i}', it.get('evidence'))
                 text = cap(it.get(words))
                 if not ev or not text: rep['dropped'].append({'what': section, 'text': text, 'why': 'not confirmed'}); continue
+                if speaks(text): rep['held'].append({'what': section, 'text': text, 'why': bad_words(text)}); continue
                 x = {'finding': cap(ev.get('finding')), 'url': ev['url'], 'checked': self.today}
                 if more: x.update(more(it, ev))
                 self.row(page=key, section=section, side=side(it) if side else None, text=text, source=source_of(ev, ev['_moved']), extra=extra(x))
@@ -293,6 +335,8 @@ class Filer:
         if not size: gaps.append(f'A confirmed count of {name}.')
         for gtext in gaps: self.row(page=key, section='group_gap', text=gtext)
         rep['rows'] = sum(1 for e in self.edges if e.get('page') == key)
+        mine = [e for e in self.edges if e.get('page') == key]
+        rep['first_person'] += sorted({e['section'] for e in mine if speaks((e.get('text') or '') + ' ' + (e.get('extra') or ''))})
 
 
 def mark_filed(tables, key, found, audit):
