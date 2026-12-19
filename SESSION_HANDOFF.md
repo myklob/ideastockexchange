@@ -75,8 +75,12 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
    agents, so run one wave per turn.
    Filed (2026-12-19, `groups/apply.py`): billionaires, technology founders and investors, Forward Party members
    (merged in the first pull request), then MAGA Republicans, Latter-day Saints, Catholics and abortion-rights
-   activists. Run `wf_1d3da436-f5a` (12:18 UTC) is researching Reform Jews, Muslim Americans, Denver residents without
-   cars, adults under 30 and women without children. Wave B is not started. A group already in `groups.csv` is skipped
+   activists. Run `wf_1d3da436-f5a` (12:18 UTC) researched Reform Jews, Muslim Americans, Denver residents without
+   cars, adults under 30 and women without children (all five in `found/`, second reader done); run `wf_a9318639-4e4`
+   (13:35 UTC) is their tie audit. Run `wf_f72a60b4-7f4` (13:36 UTC) is researching the first half of wave B
+   (anti-abortion activists, white evangelical Protestants, religiously unaffiliated adults, progressive activists,
+   adults 65 and older); the second half (parents, independents, rural residents, Democrats, Republicans) is not
+   started. A group already in `groups.csv` is skipped
    by `apply.py` (only its tie marks, below, are added), so refiling everything is safe.
 2b. [x] Tie audit. Three readers judge whether each need's tie shows the need moves this group more than its
    comparison group (`groups/audit.js`, run with the arguments `python3 groups/collect.py --audit-inputs key,key` prints

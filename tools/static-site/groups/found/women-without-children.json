@@ -1,0 +1,2220 @@
+{
+ "key": "women-without-children",
+ "research": {
+  "name": "Women without children",
+  "aka": [
+   "childless women",
+   "child-free women",
+   "childfree women",
+   "women with no children",
+   "nonmothers",
+   "voluntarily childless women",
+   "involuntarily childless women"
+  ],
+  "definition": "Women in the United States who have never had or adopted a child. They are three groups that are easily lumped together: women who do not want children (voluntarily childless, often called child-free), women who have not had children yet but expect to, and women who wanted children and could not, or did not, because of infertility, no partner, or circumstance. They overlap with unmarried and single women but are not the same group. Exit polls and some surveys count 'women without children' as women with no child under 18 at home, which includes mothers of grown children.",
+  "size": "About 45 percent of U.S. women ages 15 to 49 had not given birth in 2017 to 2019, including about 10 percent who expected no children and could have them. About 7.4 million women 55 and older had no biological children in 2018.",
+  "size_evidence": {
+   "kind": "statistics",
+   "finding": "In the National Survey of Family Growth for 2017 to 2019, 44.8% of women ages 15 to 49 had no births: 9.8% were voluntarily childless, 3.2% were not able to have children, and 31.8% expected to have children later.",
+   "source_title": "Key Statistics from the National Survey of Family Growth: C (Childlessness)",
+   "publisher": "National Center for Health Statistics, CDC",
+   "year": "2017-2019",
+   "url": "https://www.cdc.gov/nchs/nsfg/key-statistics/c.html",
+   "quote": "Childless (0 births) 41.9 (1.21) 44.8 (1.24)",
+   "group_reading": "44.8% of women 15 to 49 childless (2017-2019)",
+   "comparison_group": "women 15 to 49 in 2015-2017",
+   "comparison_reading": "41.9%",
+   "question": "Percent of women 15 to 49 with no births"
+  },
+  "organised": "Women without children are not organized as one group, and no membership organization for them turned up in the sources opened. Research reaches them in three ways: surveys of adults without children (Pew Research Center), government data on fertility and aging (Census Bureau, National Center for Health Statistics), and exit polls of voters. In 2024 the National Women's Law Center Action Fund, a women's rights advocacy group, paid for a poll of them to answer JD Vance's 'childless cat ladies' remark. It speaks about them; it does not speak for them as members.",
+  "speaks_for": "No organization speaks for women without children on the record in any source I opened. Their own views come from surveys. The most detailed is Pew Research Center's April-May 2024 survey of 2,542 adults 50 and older without children and 770 adults ages 18 to 49 without children who say they are unlikely to have them. In the 2024 dispute, the National Women's Law Center Action Fund and Morning Consult polled women without children (Aug. 1-2, 2024), and Ipsos looked at women without children who own cats.",
+  "record_note": "The record is thin where it matters most. Pew's 2024 survey breaks out women on only some questions, and it compares them mostly with men without children, not with mothers. Its figures for parents come from a separate May 2024 survey of both sexes. Government data comparing women without children with mothers are older: Census SIPP 2018 for adults 55 and older, NSFG 2017-2019 for women 15 to 49, and Pew's analysis of SIPP 2021-2022 for adults 50 and older. Exit polls count women with no child under 18, which includes mothers of grown children. I read the NWLC Action Fund poll only through a Mother Jones report, and an advocacy group paid for it. No source I opened splits views on abortion or contraception between women without children and mothers.",
+  "comparison": "Women who are mothers where a source allows it (Census SIPP 2018, Pew's analysis of SIPP 2021-2022, the NBC 2024 exit poll, the NWLC Action Fund and Morning Consult poll). Where Pew's 2024 survey of adults without children splits only by sex, the comparison is men without children. Where Pew asked parents in a separate survey, it is parents 50 and older. Each finding names its comparison group.",
+  "needs": [
+   {
+    "need": "Women without children need the legal freedom and medical means to decide for themselves whether to have children, including access to contraception and sterilization.",
+    "rung": "safety",
+    "value": "Bodily autonomy",
+    "measured_by": "Whether women without children can get the contraception or sterilization they ask for, and what state laws allow; share who say they chose not to have children.",
+    "conflict": "abortion and reproductive rights",
+    "status": "current",
+    "tie_claim": "A larger share of women under 50 who say they are unlikely to have children than of men under 50 who say the same name not wanting children as a major reason.",
+    "shared_with_most": false,
+    "prevalence": "64%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's April-May 2024 survey, 64% of women ages 18 to 49 without children who say they are unlikely to have them called 'they just don't want to' a major reason, against 50% of men in the same position.",
+      "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+      "quote": "Women younger than 50 are especially likely to say they just don’t want to have children (64% vs. 50% of men in this group).",
+      "group_reading": "64%",
+      "comparison_group": "men 18 to 49 without children who say they are unlikely to have them",
+      "comparison_reading": "50%",
+      "question": "Is 'they just don't want to' a major reason you are unlikely to have children?"
+     },
+     {
+      "kind": "statistics",
+      "finding": "In the National Survey of Family Growth, 9.8% of women ages 15 to 49 in 2017-2019 were voluntarily childless (expecting no children though physically able to have them), up from 7.6% in 2015-2017.",
+      "source_title": "Key Statistics from the National Survey of Family Growth: C (Childlessness)",
+      "publisher": "National Center for Health Statistics, CDC",
+      "year": "2017-2019",
+      "url": "https://www.cdc.gov/nchs/nsfg/key-statistics/c.html",
+      "quote": "Voluntarily childless (expect none, physically able to have children) 7.6 (0.57) 9.8 (0.77)",
+      "group_reading": "9.8% of women 15 to 49",
+      "comparison_group": "women 15 to 49 in 2015-2017",
+      "comparison_reading": "7.6%"
+     },
+     {
+      "kind": "observational",
+      "finding": "A 2025 Health Affairs study of national claims data found that tubal sterilization and vasectomy visits rose after May 2022, when the Dobbs decision leaked, among people ages 19 to 26, with significant increases in states deemed likely to ban abortion.",
+      "source_title": "Tubal Sterilization And Vasectomy Increased Among US Young Adults After The Dobbs Supreme Court Decision In 2022",
+      "publisher": "Health Affairs (abstract via George Washington University Health Sciences Research Commons)",
+      "year": "2022-2023",
+      "url": "https://hsrc.himmelfarb.gwu.edu/gwhpubs/6436",
+      "quote": "Tubal sterilization and vasectomy visits increased after May 2022 among participants ages 19-26."
+     }
+    ],
+    "against": [
+     {
+      "point": "The tie compares women with men, not with mothers. No source I opened compares women without children with mothers on abortion or contraception; KFF's 2024 abortion brief has no parental-status breakdown.",
+      "source_title": "Abortion Experiences, Knowledge, and Attitudes Among Women in the U.S.: Findings from the 2024 KFF Women's Health Survey",
+      "url": "https://www.kff.org/report-section/abortion-experiences-knowledge-attitudes-among-u-s-women-findings/"
+     },
+     {
+      "point": "The rise in sterilization covers all young adults ages 19 to 26, and the abstract does not split them by whether they had children.",
+      "source_title": "Tubal Sterilization And Vasectomy Increased Among US Young Adults After The Dobbs Supreme Court Decision In 2022",
+      "url": "https://hsrc.himmelfarb.gwu.edu/gwhpubs/6436"
+     },
+     {
+      "point": "In 2017-2019 most women 15 to 49 without children (31.8% of all women that age) expected to have children later. Only 9.8% were voluntarily childless, so a choice not to have children describes a minority of the group.",
+      "quote": "Temporarily childless (expect 1 or more children) 31.0 (1.13) 31.8 (1.05)",
+      "source_title": "Key Statistics from the National Survey of Family Growth: C",
+      "url": "https://www.cdc.gov/nchs/nsfg/key-statistics/c.html"
+     }
+    ]
+   },
+   {
+    "need": "Women without children need careers in which pay and promotion reward the time and work they give to their jobs.",
+    "rung": "esteem",
+    "value": "Achievement",
+    "measured_by": "Median earnings and promotion rates of women without children compared with men without children and with mothers of the same age.",
+    "conflict": "trade, jobs and wages",
+    "status": "current",
+    "tie_claim": "A larger share of women 50 and older without children than of men 50 and older without children say not having children made it easier to succeed in their job or career.",
+    "shared_with_most": false,
+    "prevalence": "50%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2024 survey, 50% of women 50 and older without children said not having children had made it easier to be successful in their job or career, against 39% of men 50 and older without children.",
+      "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+      "quote": "Half of women ages 50 and older who don’t have children say this has made it easier for them to be successful in their job or career, compared with 39% of their male counterparts",
+      "group_reading": "50%",
+      "comparison_group": "men 50 and older without children",
+      "comparison_reading": "39%",
+      "question": "Has not having children made being successful in your job or career easier or harder?"
+     },
+     {
+      "kind": "statistics",
+      "finding": "Pew's analysis of the Census Bureau's 2021 and 2022 SIPP found that employed women 50 and older without children had median monthly wages of $4,232, against $3,407 for employed mothers that age.",
+      "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+      "publisher": "Pew Research Center (analysis of Census Bureau SIPP)",
+      "year": "2021-2022",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+      "quote": "Among employed women, those without children earn more than mothers ($4,232 vs. $3,407 in median monthly wages).",
+      "group_reading": "$4,232 median monthly wages",
+      "comparison_group": "employed mothers 50 and older",
+      "comparison_reading": "$3,407",
+      "question": "Median monthly wages, 2022 dollars"
+     }
+    ],
+    "against": [
+     {
+      "point": "Among adults under 50 who expect no children, Pew found women and men give most reasons at similar rates, so the sex gap on career shows up only among older adults.",
+      "quote": "Among adults ages 18 to 49, women and men cite many of these factors at similar rates.",
+      "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+     },
+     {
+      "point": "The wage gap may reflect how motherhood and sex roles affect earnings more than any career drive among women without children: men without children earn less than fathers.",
+      "quote": "Those without children earn less than fathers ($4,392 vs. $5,292 in median monthly wages).",
+      "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Women without children need the same flexibility and a fair share of the workload that employers give to workers who are parents.",
+    "rung": "esteem",
+    "value": "Fairness",
+    "measured_by": "Share of employed women without children who report getting less flexibility, or extra work, because they have no children.",
+    "conflict": "family policy (child care, parental leave, the child tax credit)",
+    "status": "current",
+    "tie_claim": "A larger share of employed women 50 and older without children than of employed men 50 and older without children say they have been given less flexibility at work than parents.",
+    "shared_with_most": false,
+    "prevalence": "38%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2024 survey, 38% of employed women 50 and older without children said they had been given less flexibility at work than people with children, against 26% of employed men 50 and older without children.",
+      "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+      "quote": "Been given less flexibility at work than people who have children (38% vs. 26%)",
+      "group_reading": "38%",
+      "comparison_group": "employed men 50 and older without children",
+      "comparison_reading": "26%",
+      "question": "Has this happened to you at work because you don't have children?"
+     },
+     {
+      "kind": "survey",
+      "finding": "Among employed adults under 50 who say they are unlikely to have children, 39% said they had been given less flexibility than parents, and 35% said they had been expected to take on extra work.",
+      "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+      "quote": "39% say they’ve been given less flexibility than people who have children. 35% say they’ve been expected to take on extra work or responsibilities.",
+      "group_reading": "39% less flexibility; 35% extra work",
+      "question": "Has this happened to you at work because you don't have children?"
+     }
+    ],
+    "against": [
+     {
+      "point": "Most employed adults 50 and older without children say these things have not happened to them because they have no children.",
+      "quote": "Majorities say they haven’t had these experiences in the workplace due to their not having children.",
+      "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+     },
+     {
+      "point": "Some report advantages at work: 35% of employed adults 50 and older without children and 45% of the younger group say they had more chances to network outside work hours. Pew does not compare these women with mothers.",
+      "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Women without children need a reliable source of care in old age when no adult child is there to provide it.",
+    "rung": "safety",
+    "value": "Security",
+    "measured_by": "Share of older women without children who have unmet needs for help with daily activities, and their access to paid home care and long-term care.",
+    "conflict": "health care",
+    "status": "current",
+    "tie_claim": "A larger share of women 50 and older without children than of parents 50 and older say they frequently worry about having someone to care for them as they age.",
+    "shared_with_most": false,
+    "prevalence": "34%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2024 survey, 34% of women 50 and older without children said they worry extremely or very often about having someone to care for them as they age, against 20% of men 50 and older without children.",
+      "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+      "quote": "About a third (34%) of women ages 50 and older who don’t have children say they frequently worry about having someone who will provide care for them as they age. By comparison, 20% of their male counterparts say the same.",
+      "group_reading": "34%",
+      "comparison_group": "men 50 and older without children",
+      "comparison_reading": "20%",
+      "question": "How often do you worry about having someone who will provide care for you as you age?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In a separate Pew survey in May 2024, 20% of parents 50 and older said they frequently worry about having someone to care for them as they age, against 26% of all adults 50 and older without children.",
+      "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+      "quote": "Smaller shares said the same about having someone who will provide care for them as they age (20%), having someone who will carry on their values and traditions (17%) and being lonely as they age (15%).",
+      "group_reading": "34% of women 50+ without children; 26% of all adults 50+ without children",
+      "comparison_group": "parents 50 and older (separate survey)",
+      "comparison_reading": "20%"
+     },
+     {
+      "kind": "statistics",
+      "finding": "Census Bureau analysis of the 2018 SIPP found that more than 1 in 4 parents 55 and older lived with a child, against 1 in 25 childless adults that age, who could live only with a step or adopted child.",
+      "source_title": "Childless Older Americans: 2018 (P70-173)",
+      "publisher": "U.S. Census Bureau",
+      "year": "2018",
+      "url": "https://www.census.gov/content/dam/Census/library/publications/2021/demo/p70-173.pdf",
+      "quote": "Moreover, more than 1 in 4 parents live with a biological, step, or adopted child, while only 1 in 25 childless adults live with a step or adopted child.",
+      "group_reading": "1 in 25 childless adults 55+",
+      "comparison_group": "parents 55 and older",
+      "comparison_reading": "more than 1 in 4"
+     }
+    ],
+    "against": [
+     {
+      "point": "Pew's figure for parents comes from a different survey and covers fathers and mothers together, so the gap between women without children and mothers is not measured directly."
+     },
+     {
+      "point": "Most older women without children have younger relatives they feel close to.",
+      "quote": "Women are more likely than men to say they are close with at least one niece or nephew (74% vs. 64%).",
+      "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+     },
+     {
+      "point": "Childless older women have the highest median personal net worth of the four groups Census compared, which can pay for care.",
+      "quote": "Personal net worth is highest among childless women ($173,800) and biological fathers ($161,200).",
+      "source_title": "Childless Older Americans: 2018 (P70-173)",
+      "url": "https://www.census.gov/content/dam/Census/library/publications/2021/demo/p70-173.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Women without children need retirement income from Social Security and their own savings that lasts for the rest of their lives.",
+    "rung": "safety",
+    "value": "Financial security",
+    "measured_by": "Poverty rate and Social Security dependence of women 65 and older without children compared with mothers.",
+    "conflict": "Social Security, Medicare and the national debt",
+    "status": "likely",
+    "scenario": "If Congress reduces Social Security benefits within the next five years, women without children who live alone would have no adult child's household to fall back on for money or housing.",
+    "reasoning": "Census found 12.2% of childless women 55 and older below the poverty line, against 10.5% of mothers, and Pew found adults 50 and older without children nearly twice as likely as parents to live alone. A benefit cut would land on one income with no child's household to share costs.",
+    "would_confirm": "A survey showing women without children rank Social Security benefit levels as a higher priority than mothers do, or poverty rates rising faster among them after a benefit change.",
+    "tie_claim": "A larger share of women 55 and older without children than of mothers 55 and older have family incomes below the poverty line.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "Census Bureau analysis of the 2018 SIPP found that 12.2% of childless women 55 and older had family incomes below the poverty line, against 10.5% of mothers that age.",
+      "source_title": "Childless Older Americans: 2018 (P70-173)",
+      "publisher": "U.S. Census Bureau",
+      "year": "2018",
+      "url": "https://www.census.gov/content/dam/Census/library/publications/2021/demo/p70-173.pdf",
+      "quote": "Around 12 percent of childless men and women each have family incomes below the poverty line. This contrasts with the pattern seen among parents, where a greater share of mothers have family incomes below the poverty line (10.5 percent) than fathers (7.5 percent).",
+      "group_reading": "12.2%",
+      "comparison_group": "mothers 55 and older",
+      "comparison_reading": "10.5%",
+      "question": "Family income below poverty"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2024 survey, 35% of adults 50 and older without children said they worry extremely or very often about having enough money as they age, with no gender difference.",
+      "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+      "quote": "There are no gender differences when it comes to worries about having enough money, being lonely, or having someone who will carry on values or traditions.",
+      "group_reading": "35%"
+     }
+    ],
+    "against": [
+     {
+      "point": "Parents worry more about money in old age than adults without children do.",
+      "quote": "In a separate survey, 46% of parents ages 50 and older said they frequently worry about having enough money as they age.",
+      "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+     },
+     {
+      "point": "Unmarried women without children are better off than unmarried mothers in income, net worth and retirement savings, and Census found childless older women's median net worth ($173,800) well above mothers' ($109,500).",
+      "quote": "Among unmarried women, those without children do better than mothers when it comes to their monthly household income, net worth and retirement savings.",
+      "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+     },
+     {
+      "point": "The Census poverty data are from 2018, and I could not open the Social Security Trustees summary (ssa.gov refused the request)."
+     }
+    ]
+   },
+   {
+    "need": "Women without children need safe, affordable homes that one person can pay for and keep up alone into old age.",
+    "rung": "safety",
+    "value": "Independence",
+    "measured_by": "Housing cost burden, housing quality and step-free access for women without children who live alone.",
+    "conflict": "housing and zoning",
+    "status": "current",
+    "tie_claim": "A larger share of adults 50 and older without children than of parents 50 and older live alone.",
+    "shared_with_most": false,
+    "prevalence": "37%",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "Pew's analysis of the 2021 and 2022 SIPP found that 37% of adults 50 and older who never had children live alone, against 20% of parents that age.",
+      "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+      "publisher": "Pew Research Center (analysis of Census Bureau SIPP)",
+      "year": "2021-2022",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+      "quote": "In turn, adults who have never had kids are nearly twice as likely as parents to live alone (37% vs. 20%).",
+      "group_reading": "37%",
+      "comparison_group": "parents 50 and older",
+      "comparison_reading": "20%"
+     },
+     {
+      "kind": "statistics",
+      "finding": "Census Bureau tables for 2018 show that 23.6% of the 13.7 million women 55 and older who lived alone had no biological children, against 11.7% of older women who lived with someone other than a spouse or partner.",
+      "source_title": "Childless Older Americans: 2018 (P70-173), Table 3b",
+      "publisher": "U.S. Census Bureau",
+      "year": "2018",
+      "url": "https://www.census.gov/content/dam/Census/library/publications/2021/demo/p70-173.pdf",
+      "quote": "Women 13,710 3,235 23.6 1.2 8,696 1,018 11.7 1.2",
+      "group_reading": "23.6% of women 55+ living alone are childless",
+      "comparison_group": "women 55+ living with someone else",
+      "comparison_reading": "11.7% childless"
+     }
+    ],
+    "against": [
+     {
+      "point": "The tie figure covers men and women together. For women alone, Census found homeownership about the same with or without children (76.0% of childless women against 77.3% of mothers).",
+      "quote": "The percentage of women living in homes owned or being bought by someone in the household does not differ by parenthood status",
+      "source_title": "Childless Older Americans: 2018 (P70-173)",
+      "url": "https://www.census.gov/content/dam/Census/library/publications/2021/demo/p70-173.pdf"
+     },
+     {
+      "point": "No survey I opened asked women without children about housing costs or about safety when living alone, so the need rests on living arrangements, not on their own words."
+     }
+    ]
+   },
+   {
+    "need": "Women without children need equal respect, free from pressure or blame for not having children.",
+    "rung": "esteem",
+    "value": "Dignity",
+    "measured_by": "Share of women without children who report pressure from family or society to have children, and how the public rates women who choose not to have them.",
+    "conflict": "LGBTQ rights and gender",
+    "status": "current",
+    "tie_claim": "A larger share of women 50 and older without children than of men 50 and older without children say they felt pressure from society to have children when they were younger.",
+    "shared_with_most": false,
+    "prevalence": "42%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2024 survey, 42% of women 50 and older without children said they felt pressure from society to have children at least sometimes when they were younger, against 27% of men 50 and older without children.",
+      "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+      "quote": "Among adults ages 50 and older who don’t have children, women are especially likely to say they felt pressure from society to have children. About four-in-ten (42%) say they felt this pressure at least sometimes, compared with 27% of men.",
+      "group_reading": "42%",
+      "comparison_group": "men 50 and older without children",
+      "comparison_reading": "27%",
+      "question": "When you were younger, how often did you feel pressure from society in general to have children?"
+     },
+     {
+      "kind": "news",
+      "finding": "In a 2021 Fox News interview, JD Vance said the country was run by 'childless cat ladies who are miserable at their own lives,' a remark that became a dispute in the 2024 campaign after he joined the Republican ticket.",
+      "source_title": "JD Vance slammed for 'childless cat ladies' comment",
+      "publisher": "ABC News (ABC7)",
+      "year": "2021",
+      "url": "https://abc7.com/post/jd-vance-childless-cat-ladies-comment/15096000/",
+      "quote": "We are effectively run in this country via the Democrats, via our corporate oligarchs, by a bunch of childless cat ladies who are miserable at their own lives and the choices that they've made"
+     },
+     {
+      "kind": "news",
+      "finding": "A Blueprint poll reported by Semafor in August 2024 found that 50% of those surveyed had heard of the 'childless cat lady' remarks and 55% were bothered by them; no breakdown by sex or parental status was reported.",
+      "source_title": "Poll: Democratic attacks on JD Vance are working",
+      "publisher": "Semafor",
+      "year": "2024",
+      "url": "https://www.semafor.com/article/08/12/2024/poll-democratic-attacks-on-jd-vance-are-working",
+      "quote": "50% of those surveyed saying they had heard of the remarks and 55% saying they were bothered by them",
+      "group_reading": "55% bothered (all respondents)"
+     }
+    ],
+    "against": [
+     {
+      "point": "Open hostility toward women who choose not to have children appears rare in public opinion.",
+      "quote": "Just 5% of Americans have an “unfavorable” impression of women who choose not to have children.",
+      "source_title": "Claws and Effect",
+      "url": "https://changeresearch.substack.com/p/claws-and-effect"
+     },
+     {
+      "point": "Most older adults without children, women included, say they rarely or never felt pressure to have children from a partner, friends, family or society.",
+      "quote": "Majorities of adults ages 50 and older who don’t have children also report that they rarely or never felt pressure to have kids from a spouse or partner, friends, family, or society.",
+      "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Women without children need a government that supports families and children, including child care for everyone who needs it.",
+    "rung": "belonging",
+    "value": "Community",
+    "measured_by": "Share of women without children who call child care and family support a very important government priority, compared with parents.",
+    "conflict": "family policy (child care, parental leave, the child tax credit)",
+    "status": "current",
+    "tie_claim": "About the same share of women without children as of parents say guaranteeing child care for everyone who needs it should be a very important government priority.",
+    "shared_with_most": true,
+    "prevalence": "53%",
+    "evidence": [
+     {
+      "kind": "news",
+      "finding": "In a National Women's Law Center Action Fund and Morning Consult poll of more than 1,700 registered voters on Aug. 1-2, 2024, 53% of women without children called guaranteeing child care for everyone who needs it a very important government priority, against 52% of parents.",
+      "source_title": "Study: JD Vance Couldn't Have Been More Wrong About 'Childless Cat Ladies'",
+      "publisher": "Mother Jones",
+      "year": "2024",
+      "url": "https://fullsite.motherjones.com/politics/2024/08/jd-vance-childless-cat-ladies-study",
+      "quote": "Fifty-three percent of women without kids, for example, said they believe “guaranteeing access to child care for everyone who needs it” should be a very important government priority, compared to 52 percent of parents and 51 percent of voters overall.",
+      "group_reading": "53%",
+      "comparison_group": "parents (registered voters)",
+      "comparison_reading": "52%",
+      "question": "How important a priority is guaranteeing access to child care for everyone who needs it?"
+     },
+     {
+      "kind": "news",
+      "finding": "In the same poll, 51% of women without children strongly agreed that supporting families and children should be a top priority for the federal government, against 49% of parents.",
+      "source_title": "Study: JD Vance Couldn't Have Been More Wrong About 'Childless Cat Ladies'",
+      "publisher": "Mother Jones",
+      "year": "2024",
+      "url": "https://fullsite.motherjones.com/politics/2024/08/jd-vance-childless-cat-ladies-study",
+      "quote": "51 percent of women without kids overall strongly agree that “supporting families and children should be a top priority for the federal government,” compared with 49 percent of parents and 47 percent of voters overall",
+      "group_reading": "51%",
+      "comparison_group": "parents",
+      "comparison_reading": "49%"
+     }
+    ],
+    "against": [
+     {
+      "point": "An advocacy group paid for the poll to rebut JD Vance, and I read it only through a news report. The full Morning Consult toplines were not found."
+     },
+     {
+      "point": "The poll counted registered voters only, and 'women without kids' may include mothers of grown children; the report does not say."
+     }
+    ]
+   },
+   {
+    "need": "Women without children need close friends and family ties that keep them from being lonely as they grow older.",
+    "rung": "belonging",
+    "value": "Connection",
+    "measured_by": "Share of older women without children who say they often worry about loneliness or report having no one to turn to.",
+    "conflict": "health care",
+    "status": "current",
+    "tie_claim": "About the same share of adults 50 and older without children as of parents 50 and older say they frequently worry about being lonely as they age.",
+    "shared_with_most": true,
+    "prevalence": "19%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2024 survey, 19% of adults 50 and older without children said they worry extremely or very often about being lonely as they age, with no gender difference; a separate Pew survey found 15% of parents 50 and older said the same.",
+      "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+      "quote": "Smaller shares said the same about having someone who will provide care for them as they age (20%), having someone who will carry on their values and traditions (17%) and being lonely as they age (15%).",
+      "group_reading": "19%",
+      "comparison_group": "parents 50 and older (separate survey)",
+      "comparison_reading": "15%",
+      "question": "How often do you worry about being lonely as you age?"
+     },
+     {
+      "kind": "survey",
+      "finding": "Pew found that 74% of women 50 and older without children who have nieces or nephews feel close to at least one, against 64% of men.",
+      "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+      "quote": "Women are more likely than men to say they are close with at least one niece or nephew (74% vs. 64%).",
+      "group_reading": "74%",
+      "comparison_group": "men 50 and older without children",
+      "comparison_reading": "64%"
+     }
+    ],
+    "against": [
+     {
+      "point": "Women without children report more strain with friends who have children than men do, which may make the need more distinctive than the shared loneliness figure suggests.",
+      "quote": "In contrast, women are more likely than men to say not having children has made it harder for them to maintain relationships with friends who have kids (30% vs. 24% among those who don’t indicate this doesn’t apply to them).",
+      "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+     },
+     {
+      "point": "The parents' figure comes from a separate survey with different respondents, so the four-point gap is not a direct comparison."
+     }
+    ]
+   },
+   {
+    "need": "Women without children need a stable climate and a safer world in the decades ahead.",
+    "rung": "safety",
+    "value": "Security",
+    "measured_by": "Share of women under 50 without children who name climate or world conditions as a major reason they expect no children.",
+    "conflict": "climate and energy",
+    "status": "current",
+    "tie_claim": "A larger share of adults under 50 who say they are unlikely to have children than of adults 50 and older without children name concerns about the environment as a major reason.",
+    "shared_with_most": false,
+    "prevalence": "26%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2024 survey, 26% of adults under 50 who say they are unlikely to have children named concerns about the environment, including climate change, as a major reason, against 6% of adults 50 and older without children.",
+      "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+      "quote": "And adults under 50 are about four times as likely as those ages 50 and older to say concerns about the environment, including climate change, are a major reason (26% vs. 6%).",
+      "group_reading": "26%",
+      "comparison_group": "adults 50 and older without children",
+      "comparison_reading": "6%"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same survey, 38% of adults under 50 who expect no children named concerns about the state of the world other than the environment as a major reason, against 13% of adults 50 and older without children.",
+      "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+      "quote": "Concerns about the state of the world, other than the environment (38% vs. 13%)",
+      "group_reading": "38%",
+      "comparison_group": "adults 50 and older without children",
+      "comparison_reading": "13%"
+     }
+    ],
+    "against": [
+     {
+      "point": "Pew found no significant gender gap on these reasons, so the concern is not special to women, and the comparison is with older adults without children, not with mothers.",
+      "quote": "Among adults ages 18 to 49, women and men cite many of these factors at similar rates.",
+      "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+     },
+     {
+      "point": "Only about a quarter name the environment; not wanting children (57%) and wanting to focus on other things (44%) are far more common reasons."
+     }
+    ]
+   },
+   {
+    "need": "Women without children who still want them need child care and living costs they can afford before they start a family.",
+    "rung": "safety",
+    "value": "Opportunity",
+    "measured_by": "Share of women without children who say cost is why they have not had children, and whether that share falls when child care aid grows.",
+    "conflict": "family policy (child care, parental leave, the child tax credit)",
+    "status": "likely",
+    "scenario": "If child care and living costs keep rising faster than pay over the next five years, women without children who want them would need public help with child care costs before having a first child.",
+    "reasoning": "Pew found that 36% of adults under 50 who expect no children name cost as a major reason, and 41% of those under 40. KFF found 43% of women 18 to 49 would be more likely to consider children if the government helped with child care costs.",
+    "would_confirm": "A KFF or Pew breakdown showing women without children are more likely than mothers to say help with child care costs would change their plans to have children.",
+    "tie_claim": "A larger share of adults 18 to 39 who say they are unlikely to have children than of adults in their 40s who say the same name being unable to afford a child as a major reason.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2024 survey, 41% of adults 18 to 39 who say they are unlikely to have children named not being able to afford a child as a major reason, against 22% of those in their 40s.",
+      "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+      "quote": "They can’t afford to raise a child (41% vs. 22%)",
+      "group_reading": "41%",
+      "comparison_group": "adults 40 to 49 unlikely to have children",
+      "comparison_reading": "22%"
+     },
+     {
+      "kind": "survey",
+      "finding": "In KFF's 2026 Women's Health Survey, 24% of women 18 to 49 with no children under 18 said they were considering having or adopting a child in the next three years.",
+      "source_title": "Women's Experiences with and Attitudes Towards Family Support Policies",
+      "publisher": "KFF",
+      "year": "2026",
+      "url": "https://www.kff.org/womens-health-policy/womens-experiences-with-and-attitudes-towards-family-support-policies/",
+      "quote": "including 24% of those who do not currently have children (under 18 years old)",
+      "group_reading": "24%",
+      "comparison_group": "all women 18 to 49",
+      "comparison_reading": "23%"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same survey, 43% of women 18 to 49 said they would be more likely to consider having children if the government helped with child care costs.",
+      "source_title": "Women's Experiences with and Attitudes Towards Family Support Policies",
+      "publisher": "KFF",
+      "year": "2026",
+      "url": "https://www.kff.org/womens-health-policy/womens-experiences-with-and-attitudes-towards-family-support-policies/",
+      "quote": "if the government assisted with childcare costs (43%)",
+      "group_reading": "43% of all women 18 to 49"
+     }
+    ],
+    "against": [
+     {
+      "point": "Most women not planning a child say such policies would not change much.",
+      "quote": "most say they would not make much difference or any at all",
+      "source_title": "Women's Experiences with and Attitudes Towards Family Support Policies",
+      "url": "https://www.kff.org/womens-health-policy/womens-experiences-with-and-attitudes-towards-family-support-policies/"
+     },
+     {
+      "point": "Pew's cost figures cover men and women together and found no gender gap on cost, and KFF's 43% covers all women 18 to 49, mothers included."
+     }
+    ]
+   },
+   {
+    "need": "Women without children who want them but face infertility need affordable, legal access to fertility treatment, including IVF.",
+    "rung": "belonging",
+    "value": "Family",
+    "measured_by": "Share of women with infertility who get treatment, out-of-pocket costs, and state laws on IVF.",
+    "conflict": "health care",
+    "status": "likely",
+    "scenario": "If state laws restrict IVF or insurers drop fertility coverage over the next five years, women who cannot conceive without help would lose their main route to having children.",
+    "reasoning": "Pew found 18% of women 50 and older without children name infertility as a major reason, against 12% of men. A quarter of older adults who once wanted children name it, and NSFG counted 3.2% of women 15 to 49 as unable to have children.",
+    "would_confirm": "A survey of women with infertility showing that cost, coverage or legal limits kept them from treatment.",
+    "tie_claim": "A larger share of women 50 and older without children than of men 50 and older without children name infertility as a major reason they did not have children.",
+    "shared_with_most": false,
+    "prevalence": "18%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's 2024 survey, 18% of women 50 and older without children named infertility as a major reason they did not have children, against 12% of men that age.",
+      "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+      "quote": "And about one-in-five women (18%) say infertility is a major reason they didn’t have children, while 12% of men say the same.",
+      "group_reading": "18%",
+      "comparison_group": "men 50 and older without children",
+      "comparison_reading": "12%"
+     },
+     {
+      "kind": "survey",
+      "finding": "Among adults 50 and older without children who wanted children at one point, 25% named infertility as a major reason, against 5% of those who never wanted children.",
+      "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+      "quote": "They’re also more likely than those who never wanted children to say not finding the right partner (41% vs. 21%) and infertility (25% vs. 5%) are major reasons they never had children.",
+      "group_reading": "25%",
+      "comparison_group": "adults 50+ without children who never wanted them",
+      "comparison_reading": "5%"
+     },
+     {
+      "kind": "statistics",
+      "finding": "In the National Survey of Family Growth for 2017-2019, 3.2% of women 15 to 49 were nonvoluntarily childless, expecting no children because they were physically unable to have them.",
+      "source_title": "Key Statistics from the National Survey of Family Growth: C",
+      "publisher": "National Center for Health Statistics, CDC",
+      "year": "2017-2019",
+      "url": "https://www.cdc.gov/nchs/nsfg/key-statistics/c.html",
+      "quote": "Nonvoluntarily childless (expect none, physically unable to have children) 3.3 (0.41) 3.2 (0.33)",
+      "group_reading": "3.2%"
+     }
+    ],
+    "against": [
+     {
+      "point": "Infertility is a major reason for fewer than one in five older women without children. The most common reasons among adults 50 and older are that it just never happened (39%) and not finding the right partner (33%)."
+     },
+     {
+      "point": "I opened no source on IVF costs, insurance coverage or state IVF law, so the scenario rests on the group's reasons, not on any documented change in access."
+     }
+    ]
+   },
+   {
+    "need": "Women without children who earn low wages need a tax credit for work large enough to help cover basic living costs.",
+    "rung": "physiological",
+    "value": "Economic security",
+    "measured_by": "Size of the Earned Income Tax Credit for workers without qualifying children, and the poverty rate among low-wage women without children.",
+    "conflict": "taxes and the size of government",
+    "status": "likely",
+    "scenario": "If Congress expands child-linked tax credits again while leaving the Earned Income Tax Credit for workers without qualifying children near $650, low-wage women without children would gain nothing from the change.",
+    "reasoning": "The IRS sets the 2025 maximum Earned Income Tax Credit at $649 for a worker with no qualifying children, against $4,328 with one child. Census found childless older adults more likely than parents to be in poverty.",
+    "would_confirm": "A poll showing women without children back raising the credit for workers without qualifying children at higher rates than mothers do.",
+    "tie_claim": "Women without qualifying children can receive a far smaller Earned Income Tax Credit than mothers with one qualifying child.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "record",
+      "finding": "For tax year 2025 the maximum Earned Income Tax Credit is $649 for a worker with no qualifying children, against $4,328 with one qualifying child and $7,152 with two.",
+      "source_title": "Earned income and Earned Income Tax Credit (EITC) tables",
+      "publisher": "Internal Revenue Service",
+      "year": "2025",
+      "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables",
+      "quote": "No qualifying children: $649 1 qualifying child: $4,328",
+      "group_reading": "$649",
+      "comparison_group": "workers with one qualifying child",
+      "comparison_reading": "$4,328"
+     },
+     {
+      "kind": "statistics",
+      "finding": "Census Bureau analysis of the 2018 SIPP found childless adults 55 and older more likely than parents that age to be in poverty and to receive money from friends or family.",
+      "source_title": "Childless Older Americans: 2018 (P70-173)",
+      "publisher": "U.S. Census Bureau",
+      "year": "2018",
+      "url": "https://www.census.gov/content/dam/Census/library/publications/2021/demo/p70-173.pdf",
+      "quote": "On the other hand, childless older adults are more likely than parents to receive financial support from friends or family and more likely to be in poverty."
+     }
+    ],
+    "against": [
+     {
+      "point": "Women without children back child-linked credits about as much as voters overall, and no survey I found shows them asking for a larger credit for workers without children.",
+      "quote": "compared to 47 percent of childless women overall and 48 percent of voters overall",
+      "source_title": "Study: JD Vance Couldn't Have Been More Wrong About 'Childless Cat Ladies'",
+      "url": "https://fullsite.motherjones.com/politics/2024/08/jd-vance-childless-cat-ladies-study"
+     },
+     {
+      "point": "The tax rule is a fact about the law, not a measure of what the group wants. Pew's data also show older women without children earn more than mothers, so low wages describe only part of the group."
+     }
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "story": "Many women without children hold that having a fulfilling life has little to do with whether someone has children.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2024 survey, 71% of adults under 50 who say they are unlikely to have children, and 66% of adults 50 and older without children, said having a fulfilling life does not have much to do with whether someone has children.",
+     "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+     "quote": "Like older adults without kids, most adults in this younger group (71%) say having a fulfilling life doesn’t have much do to whether someone has children.",
+     "group_reading": "71% (under 50); 66% (50 and older)"
+    },
+    "rejected_by": "JD Vance, who said in a 2021 Fox News interview that the country was run by 'childless cat ladies who are miserable at their own lives' (ABC News); also the 22% of adults 50 and older without children who say parents have it easier in having a fulfilling life."
+   },
+   {
+    "story": "Many women under 50 who expect no children say the main reason is simply that they do not want children, not that something stopped them.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Pew found that 64% of women 18 to 49 who say they are unlikely to have children call not wanting them a major reason, against 50% of men in the same position.",
+     "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+     "quote": "Most women under 50 who don’t have kids say a major reason they’re unlikely to have them is they just don’t want to",
+     "group_reading": "64%",
+     "comparison_group": "men 18 to 49 unlikely to have children",
+     "comparison_reading": "50%"
+    },
+    "rejected_by": "Accounts that treat childlessness mainly as a result of cost or circumstance; among adults 50 and older without children, the most common reason is that it just never happened (39%), and only 31% say they did not want children."
+   },
+   {
+    "story": "Many older women without children hold that society pressured them to have children when they were younger.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2024 survey, 42% of women 50 and older without children said they felt pressure from society to have children at least sometimes, against 27% of men.",
+     "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+     "quote": "About 4 in 10 older women who don’t have kids say they felt pressure from society to have children",
+     "group_reading": "42%",
+     "comparison_group": "men 50 and older without children",
+     "comparison_reading": "27%"
+    },
+    "rejected_by": "Most older adults without children, who say they rarely or never felt such pressure, and the 44% of U.S. adults Change Research found hold a favorable view of women who choose not to have children."
+   },
+   {
+    "story": "Many women without children hold that they support families and children as much as parents do.",
+    "evidence": {
+     "kind": "news",
+     "finding": "In the NWLC Action Fund and Morning Consult poll of Aug. 1-2, 2024, 51% of women without children strongly agreed that supporting families and children should be a top federal priority, against 49% of parents.",
+     "source_title": "Study: JD Vance Couldn't Have Been More Wrong About 'Childless Cat Ladies'",
+     "publisher": "Mother Jones",
+     "year": "2024",
+     "url": "https://fullsite.motherjones.com/politics/2024/08/jd-vance-childless-cat-ladies-study",
+     "quote": "51 percent of women without kids overall strongly agree that “supporting families and children should be a top priority for the federal government,” compared with 49 percent of parents and 47 percent of voters overall",
+     "group_reading": "51%",
+     "comparison_group": "parents",
+     "comparison_reading": "49%"
+    },
+    "rejected_by": "JD Vance, whose claims Mother Jones summarized as saying such women 'generally do not support families' and 'deserve less voting power than people with kids'."
+   },
+   {
+    "story": "Many women without children hold that employers give parents more flexibility and hand extra work to workers without children.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Pew found about a third of employed adults without children in each age group say they were expected to take on extra work because they have no children, and 38% of employed women 50 and older say they were given less flexibility than parents.",
+     "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+     "quote": "At the same time, about a third in each group say they’ve been expected to take on extra work or responsibilities, and many also say they’ve been given less flexibility than those who have children.",
+     "group_reading": "38% of employed women 50+ (less flexibility)"
+    },
+    "rejected_by": "Majorities of employed adults without children, who say these things have not happened to them because they have no children."
+   },
+   {
+    "story": "Many older women without children hold that parents have it easier when it comes to having someone to care for them in old age.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's 2024 survey, 58% of adults 50 and older without children said people with children have it easier in having someone to care for them as they age.",
+     "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+     "quote": "The one area where a majority of older adults without children see a clear advantage for parents is in having someone to care for them as they age. About six-in-ten (58%) say people who do have children have it easier in this regard.",
+     "group_reading": "58%"
+    },
+    "rejected_by": "The 34% of adults 50 and older without children who say care in old age does not have much to do with having children."
+   }
+  ],
+  "arguments": [
+   {
+    "premise": "Not wanting children is reason enough not to have them, without any further justification.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Among adults 18 to 49 who say they are unlikely to have children, 64% of women and 50% of men call not wanting children a major reason.",
+     "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+     "quote": "But there are two items that women are more likely than men to point to as a major reason they are unlikely to have kids: they just don’t want to (64% vs. 50%)",
+     "group_reading": "64%",
+     "comparison_group": "men 18 to 49 unlikely to have children",
+     "comparison_reading": "50%"
+    },
+    "weighed_less_by": "Men under 50 who expect no children (50%) and adults 50 and older without children (31%)."
+   },
+   {
+    "premise": "Lived experience of an unhappy family while growing up is a sound reason not to have children.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Among adults 18 to 49 who say they are unlikely to have children, 22% of women name negative experiences with their own family growing up as a major reason, against 13% of men.",
+     "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+     "quote": "Negative experiences with their own families growing up (22% vs. 13%)",
+     "group_reading": "22%",
+     "comparison_group": "men 18 to 49 unlikely to have children",
+     "comparison_reading": "13%"
+    },
+    "weighed_less_by": "Men under 50 without children (13%) and adults 50 and older without children (11%)."
+   },
+   {
+    "premise": "The financial and practical gains of not having children, such as saving for the future, count in favor of the choice.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Pew found that 60% of women 50 and older without children say not having children made it easier to save for the future, against 54% of men without children.",
+     "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+     "quote": "Women are also more likely than men to say not having children has made it easier for them to save for the future (60% vs. 54%).",
+     "group_reading": "60%",
+     "comparison_group": "men 50 and older without children",
+     "comparison_reading": "54%"
+    },
+    "weighed_less_by": "Men 50 and older without children (54%)."
+   },
+   {
+    "premise": "The state of the world and the climate are reasons to think twice about bringing a child into it.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Among adults under 50 who say they are unlikely to have children, 26% name environmental concerns, including climate change, as a major reason, against 6% of adults 50 and older without children.",
+     "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+     "quote": "Concerns about the environment, including climate change (26% vs. 6%)",
+     "group_reading": "26%",
+     "comparison_group": "adults 50 and older without children",
+     "comparison_reading": "6%"
+    },
+    "weighed_less_by": "Adults 50 and older without children; Pew found no significant gender gap among those under 50."
+   },
+   {
+    "premise": "Wanting to focus on a career or other interests is a legitimate reason not to have children.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Among adults 50 and older without children, 34% of those with a postgraduate degree say wanting to focus on other things was a major reason, against 24% of those with a bachelor's degree only.",
+     "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+     "quote": "Those with a postgraduate degree are especially likely to say they wanted to focus on other things: 34% say this is a major reason they didn’t have children, compared with 24% of those with a bachelor’s degree only.",
+     "group_reading": "34% (postgraduate)",
+     "comparison_group": "bachelor's degree only",
+     "comparison_reading": "24%"
+    },
+    "weighed_less_by": "Adults without children who have less education (17% of those with some college or less, 50 and older)."
+   }
+  ],
+  "conclusions": [
+   {
+    "conclusion": "Not having children has made it easier to be successful in a job or career.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Among adults 50 and older without children, 50% of women and 39% of men say not having children made career success easier.",
+     "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+     "quote": "Being successful in their job or career has been easier because they don’t have children (50% among women vs. 39% among men).",
+     "group_reading": "50%",
+     "comparison_group": "men 50 and older without children",
+     "comparison_reading": "39%"
+    }
+   },
+   {
+    "conclusion": "Not having children has made it easier to save for the future.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Among adults 50 and older without children, 60% of women and 54% of men say not having children made saving for the future easier.",
+     "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+     "quote": "Women are also more likely than men to say not having children has made it easier for them to save for the future (60% vs. 54%).",
+     "group_reading": "60%",
+     "comparison_group": "men 50 and older without children",
+     "comparison_reading": "54%"
+    }
+   },
+   {
+    "conclusion": "Kamala Harris was a better choice than Donald Trump for president in 2024.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In NBC News's 2024 exit poll, women without children under 18 voted 55% for Harris and 44% for Trump, while men without children voted 44% Harris and 54% Trump, and women with children voted 51% Harris and 47% Trump.",
+     "source_title": "2024 exit polls",
+     "publisher": "NBC News",
+     "year": "2024",
+     "url": "https://www.nbcnews.com/politics/2024-elections/exit-polls",
+     "quote": "Women without children (38%) 55% 44%",
+     "group_reading": "55% Harris, 44% Trump",
+     "comparison_group": "men without children under 18 (women with children: 51% Harris, 47% Trump)",
+     "comparison_reading": "44% Harris, 54% Trump",
+     "question": "Vote for president by sex and children under 18"
+    }
+   },
+   {
+    "conclusion": "Supporting families and children should be a top priority for the federal government.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "news",
+     "finding": "In the NWLC Action Fund and Morning Consult poll, 51% of women without children strongly agreed, against 49% of parents and 47% of voters overall, so the group is no less supportive than parents.",
+     "source_title": "Study: JD Vance Couldn't Have Been More Wrong About 'Childless Cat Ladies'",
+     "publisher": "Mother Jones",
+     "year": "2024",
+     "url": "https://fullsite.motherjones.com/politics/2024/08/jd-vance-childless-cat-ladies-study",
+     "quote": "51 percent of women without kids overall strongly agree that “supporting families and children should be a top priority for the federal government,” compared with 49 percent of parents and 47 percent of voters overall",
+     "group_reading": "51% strongly agree",
+     "comparison_group": "parents",
+     "comparison_reading": "49% strongly agree"
+    }
+   },
+   {
+    "conclusion": "The Democratic Party better fits my politics than the Republican Party does.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "expert_data",
+     "finding": "Daniel Cox of the Survey Center on American Life, citing Pew's 2023 data, reports that more than seven in ten single women identified as or leaned Democratic, against 45% of married women; single women are a look-alike group that overlaps with women without children.",
+     "source_title": "All the single ladies are backing Kamala",
+     "publisher": "Survey Center on American Life (American Enterprise Institute)",
+     "year": "2023",
+     "url": "https://www.americansurveycenter.org/?p=2893",
+     "quote": "more than seven in 10 single women identified as a Democrat or leaned Democratic, compared with 45% of married women",
+     "group_reading": "more than 70% (single women)",
+     "comparison_group": "married women",
+     "comparison_reading": "45%",
+     "question": "Party identification or leaning"
+    }
+   }
+  ],
+  "record": [
+   {
+    "did": "Women without children under 18 voted for Kamala Harris over Donald Trump by 55% to 44% in 2024, four points more Democratic than women with children under 18.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In NBC News's 2024 exit poll, women without children made up 38% of voters and split 55% Harris to 44% Trump; women with children (14% of voters) split 51% to 47%.",
+     "source_title": "2024 exit polls",
+     "publisher": "NBC News",
+     "year": "2024",
+     "url": "https://www.nbcnews.com/politics/2024-elections/exit-polls",
+     "quote": "Women without children (38%) 55% 44%",
+     "group_reading": "55% Harris, 44% Trump",
+     "comparison_group": "women with children under 18",
+     "comparison_reading": "51% Harris, 47% Trump"
+    },
+    "predicts": [
+     0,
+     6
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Non-married women, a look-alike group, voted for Harris by 61% to 38% in 2024, while married women voted for Trump by 52% to 47%.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In NBC News's 2024 exit poll, non-married women were 26% of voters and voted 61% Harris, 38% Trump; married women were also 26% of voters and voted 47% Harris, 52% Trump.",
+     "source_title": "2024 exit polls",
+     "publisher": "NBC News",
+     "year": "2024",
+     "url": "https://www.nbcnews.com/politics/2024-elections/exit-polls",
+     "quote": "Non-married women (26%) 61% 38%",
+     "group_reading": "61% Harris",
+     "comparison_group": "married women",
+     "comparison_reading": "47% Harris, 52% Trump"
+    },
+    "predicts": [
+     0
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Young adults, the age group in which most women have no children yet, sought tubal sterilization more often after May 2022, when the Dobbs decision leaked.",
+    "evidence": {
+     "kind": "observational",
+     "finding": "A 2025 Health Affairs study found tubal sterilization and vasectomy visits rose after May 2022 among people ages 19 to 26, with significant increases in states deemed likely to ban abortion.",
+     "source_title": "Tubal Sterilization And Vasectomy Increased Among US Young Adults After The Dobbs Supreme Court Decision In 2022",
+     "publisher": "Health Affairs",
+     "year": "2022-2023",
+     "url": "https://hsrc.himmelfarb.gwu.edu/gwhpubs/6436",
+     "quote": "Tubal sterilization and vasectomy visits increased after May 2022 among participants ages 19-26."
+    },
+    "predicts": [
+     0
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Women 65 and older without children stay in paid work more often than mothers that age, 21% against 14%.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "Pew's analysis of the 2021 and 2022 SIPP found that 21% of women 65 and older without children are employed, against 14% of mothers that age, and 46% of women 50 and older without children against 37% of mothers.",
+     "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+     "publisher": "Pew Research Center (analysis of Census Bureau SIPP)",
+     "year": "2021-2022",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+     "quote": "That difference is driven by a gap among women ages 65 and older: 21% of women in this age group who don’t have children are employed, compared with 14% of those who are parents.",
+     "group_reading": "21%",
+     "comparison_group": "mothers 65 and older",
+     "comparison_reading": "14%"
+    },
+    "predicts": [
+     1,
+     4
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Unmarried women 50 and older without children have built more income, net worth and retirement savings than unmarried mothers that age.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "Pew's analysis of the 2021 and 2022 SIPP found that among unmarried women 50 and older, those without children do better than mothers in monthly household income, net worth and retirement savings.",
+     "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+     "publisher": "Pew Research Center (analysis of Census Bureau SIPP)",
+     "year": "2021-2022",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+     "quote": "Among unmarried women, those without children do better than mothers when it comes to their monthly household income, net worth and retirement savings."
+    },
+    "predicts": [
+     1
+    ],
+    "contradicts": [
+     4,
+     12
+    ]
+   }
+  ],
+  "splits": [
+   {
+    "split": "Older women without children are divided between those who once wanted children, those who never did, and those who were never sure; Pew found no difference between men and women on this.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Among adults 50 and older without children, 38% say there was a time they wanted children, 32% say they never wanted them, and 25% were not sure.",
+     "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+     "quote": "About four-in-ten adults ages 50 and older who never had children (38%) say there was a time when they wanted to have them. About a third (32%) say they never wanted to have children"
+    }
+   },
+   {
+    "split": "Among women of childbearing age without children, those who expect children later far outnumber those who choose to have none or cannot have them.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "In 2017-2019, 31.8% of women 15 to 49 were temporarily childless (expecting children), 9.8% voluntarily childless, and 3.2% nonvoluntarily childless.",
+     "source_title": "Key Statistics from the National Survey of Family Growth: C",
+     "publisher": "National Center for Health Statistics, CDC",
+     "year": "2017-2019",
+     "url": "https://www.cdc.gov/nchs/nsfg/key-statistics/c.html",
+     "quote": "Temporarily childless (expect 1 or more children) 31.0 (1.13) 31.8 (1.05)"
+    }
+   },
+   {
+    "split": "Age divides the group: childlessness is rising fast among women in their late 20s and early 30s, many of whom may still have children, while it fell slightly among women 45 to 50.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "Census Current Population Survey data show about 40% of women 30 to 34 were childless in 2024, up from about 29% in 2014, while childlessness among women 45 to 50 fell from 16.7% to 14.9%.",
+     "source_title": "Childlessness on the Rise, Except for Women Ages 45 to 50",
+     "publisher": "U.S. Census Bureau",
+     "year": "2024",
+     "url": "https://www.census.gov/library/stories/2025/09/older-mothers.html",
+     "quote": "about 40% of women ages 30 to 34 were childless in 2024, up from about 29% in 2014.",
+     "group_reading": "about 40% (30 to 34, 2024)",
+     "comparison_group": "women 45 to 50 in 2024",
+     "comparison_reading": "14.9%"
+    }
+   },
+   {
+    "split": "Party divides the group: women without children lean Democratic only modestly, and a large minority vote Republican.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Ipsos found in September 2024 that 31% of women without children who own cats identify as Republican, against 36% of everyone else, and 40% as Democrats, 4 points more than everyone else; in NBC's 2024 exit poll 44% of women without children under 18 voted for Trump.",
+     "source_title": "Why America's childless cat ladies are more than just Taylor Swift",
+     "publisher": "Ipsos",
+     "year": "2024",
+     "url": "https://www.ipsos.com/en-us/node/1030046",
+     "quote": "one in three (31%) childless cat ladies identify as Republican (vs. 36% of everyone else.)",
+     "group_reading": "31% Republican",
+     "comparison_group": "everyone else",
+     "comparison_reading": "36% Republican"
+    }
+   },
+   {
+    "split": "Education divides the group: older women without children are much more likely than mothers to hold a college degree, and among women the college-educated are more likely to say they never wanted children.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Among women 50 and older without children, 34% of those with at least a bachelor's degree say they never wanted children, against 27% of those with less education; 47% of these women hold a bachelor's degree, against 31% of mothers.",
+     "source_title": "The Experiences of U.S. Adults Who Don't Have Children",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+     "quote": "But among women, those with at least a bachelor’s degree are more likely than those with less education to say they never wanted to have children (34% vs. 27%).",
+     "group_reading": "34%",
+     "comparison_group": "women 50+ without children with less education",
+     "comparison_reading": "27%"
+    }
+   }
+  ],
+  "not_found": [
+   "Views of women without children on abortion, contraception or IVF compared with mothers: KFF's 2024 abortion brief and its 2026 family-policy brief give no such split, and the Survey Center on American Life piece I opened covers single women, not women without children.",
+   "AP VoteCast 2024 by parental status (apnews.com could not be fetched) and CNN exit polls (not opened); the vote figures come from NBC's exit poll, which counts women with no child under 18.",
+   "Pew's 2021 report on adults unlikely to have children and its 2024 short read on young adults wanting children (pewresearch.org pages refused the request); the 2023 trend (37% in 2018 to 47% in 2023 of adults under 50 without children unlikely to have them) comes from the 2024 report PDF.",
+   "Census CPS June 2024 fertility tables with counts and percent childless (the spreadsheets could not be read); a count of all U.S. women without children is not given, only shares and the 2018 count of 7.4 million women 55 and older.",
+   "Any data on the safety of women who live alone, such as crime victimization by parental status.",
+   "American Time Use Survey comparisons of women without children and mothers (the table opened covered only adults living with children under 13).",
+   "A study of the motherhood wage gap among younger women; the only pay comparison found is Pew's SIPP analysis of workers 50 and older.",
+   "A poll of women without children specifically on JD Vance's 2021 remark; the Blueprint poll reported by Semafor gave only the overall 55% bothered.",
+   "The full Morning Consult toplines for the NWLC Action Fund poll; it was read only through Mother Jones.",
+   "Any survey asking women without children about the Earned Income Tax Credit for workers without qualifying children.",
+   "The Social Security Trustees' projected trust fund depletion date (ssa.gov refused the request).",
+   "An organization that speaks on the record for women without children as members."
+  ]
+ },
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "confirmed",
+    "note": "The NSFG key statistics page (C) shows, for women 15 to 49 in 2015-2017 and 2017-2019: Childless (0 births) 41.9 and 44.8; Voluntarily childless 7.6 and 9.8; Temporarily childless 31.0 and 31.8; Nonvoluntarily childless (expect none, physically unable to have children) 3.3 and 3.2. The three parts add up to 44.8. The figure in 'what' of 7.4 million women 55 and older with no biological children in 2018 is not on this page. It is in Census P70-173, Table 1: 7,433 thousand childless women, 15.0%.",
+    "url": "https://www.cdc.gov/nchs/nsfg/key-statistics/c.html"
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "confirmed",
+    "note": "Pew report, overview p.5 and chart p.11/18: among adults 18 to 49 without children who say they are unlikely to have them, 64% of women and 50% of men call 'they just don't want to' a major reason. The survey ran April 29 to May 19, 2024. The quote appears word for word.",
+    "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "confirmed",
+    "note": "The NSFG page shows voluntarily childless women 15 to 49 at 7.6 (0.57) in 2015-2017 and 9.8 (0.77) in 2017-2019, under exactly that definition.",
+    "url": "https://www.cdc.gov/nchs/nsfg/key-statistics/c.html"
+   },
+   {
+    "id": "n0.e2",
+    "verdict": "confirmed",
+    "note": "Strasser et al., Health Affairs 44(1), January 2025. The abstract uses IQVIA national claims data and says: 'Tubal sterilization and vasectomy visits increased after May 2022 among participants ages 19-26.' and 'Difference-in-differences analyses found significant increases ... in states deemed likely to ban abortion.' The abstract also draws on MyVoice survey responses from 2022 and 2023.",
+    "url": "https://hsrc.himmelfarb.gwu.edu/gwhpubs/6436"
+   },
+   {
+    "id": "n0.a0",
+    "verdict": "confirmed",
+    "note": "The KFF page is the 2024 Women's Health Survey abortion brief: women 18 to 49, published August 14, 2024. It gives no breakdown by whether respondents have children. The researcher's general statement about other sources cannot be checked; the checkable part holds.",
+    "url": "https://www.kff.org/report-section/abortion-experiences-knowledge-attitudes-among-u-s-women-findings/"
+   },
+   {
+    "id": "n0.a1",
+    "verdict": "confirmed",
+    "note": "The abstract reports the rise among participants ages 19-26 and by state policy. It says nothing about parity or about sex.",
+    "url": "https://hsrc.himmelfarb.gwu.edu/gwhpubs/6436"
+   },
+   {
+    "id": "n0.a2",
+    "verdict": "confirmed",
+    "note": "The NSFG page shows temporarily childless (expect 1 or more children) at 31.0 and 31.8, and voluntarily childless at 9.8 for 2017-2019. So 31.8 of the 44.8 points of childlessness, about 71%, expected children.",
+    "url": "https://www.cdc.gov/nchs/nsfg/key-statistics/c.html"
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "confirmed",
+    "note": "Pew p.21: 'Half of women ages 50 and older who don't have children say this has made it easier for them to be successful in their job or career, compared with 39% of their male counterparts (among those who don't indicate this doesn't apply to them).' The base excludes those who said the question did not apply to them.",
+    "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+   },
+   {
+    "id": "n1.e1",
+    "verdict": "confirmed",
+    "note": "Pew p.39 has the quote as written. The chart gives median monthly wages of employed adults 50 and older in 2022 dollars, from the 2021 and 2022 SIPP. 'Without children' there means no biological children.",
+    "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+   },
+   {
+    "id": "n1.a0",
+    "verdict": "confirmed",
+    "note": "Pew p.18 has the quote word for word. The only sex gaps Pew lists for the 18 to 49 group (p.11) are 'just don't want to', negative family experiences and talking with friends; career ease is listed only for the 50 and older group. That supports the inference.",
+    "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+   },
+   {
+    "id": "n1.a1",
+    "verdict": "confirmed",
+    "note": "Pew p.39: 'The opposite is true among employed men: Those without children earn less than fathers ($4,392 vs. $5,292 in median monthly wages).' The explanation in the finding is interpretation; the figures are right.",
+    "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "confirmed",
+    "note": "Pew p.22 says employed women 50 and older without children are more likely than their male counterparts to say they have 'Been given less flexibility at work than people who have children (38% vs. 26%)'. The overall figure for both sexes is 30%.",
+    "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+   },
+   {
+    "id": "n2.e1",
+    "verdict": "confirmed",
+    "note": "Pew p.25 lists, for employed adults under 50 who say they are unlikely to have children: 39% given less flexibility and 35% expected to take on extra work or responsibilities. The quote joins two separate bullets.",
+    "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+   },
+   {
+    "id": "n2.a0",
+    "verdict": "confirmed",
+    "note": "Pew p.21 has the quote word for word, about employed adults 50 and older without children.",
+    "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+   },
+   {
+    "id": "n2.a1",
+    "verdict": "confirmed",
+    "note": "Pew p.10 and p.21: 35% of the older group had more opportunities to network outside work hours. p.25: 45% of the younger group. Pew asked parents none of these workplace questions, so no comparison with mothers exists.",
+    "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "confirmed",
+    "note": "Pew p.23 has the quote word for word. 'Frequently' means extremely or very often, as the chart on p.22-23 shows.",
+    "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+   },
+   {
+    "id": "n3.e1",
+    "verdict": "confirmed",
+    "note": "Pew p.10 and p.23: in a separate survey, 20% of parents 50 and older worried frequently about having someone to care for them as they age, against 26% of all adults 50 and older without children. Footnote 1 dates the separate ATP survey to May 13-19, 2024; 3,122 parents or guardians were asked. The parents' figure is not split by sex.",
+    "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+   },
+   {
+    "id": "n3.e2",
+    "verdict": "confirmed",
+    "note": "Census P70-173, Summary (p.15), has the quote word for word. Figure 5 gives 'Child present' at 4.2% of childless adults 55 and older against 26.5% of biological parents. Childless means no biological children.",
+    "url": "https://www.census.gov/content/dam/Census/library/publications/2021/demo/p70-173.pdf"
+   },
+   {
+    "id": "n3.a1",
+    "verdict": "confirmed",
+    "note": "Pew p.29 has the quote. The base is adults 50 and older without children who have nieces or nephews; 11% have none. Even so, about two-thirds of all older women without children are close to at least one niece or nephew, so 'most' holds.",
+    "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+   },
+   {
+    "id": "n3.a2",
+    "verdict": "corrected",
+    "note": "Census does not rank childless women alone as highest. Its text names childless women and biological fathers together as highest, and footnote 13 says 'Personal net worth estimates do not significantly differ between childless women and biological fathers.' Table 5 gives mothers $109,500 and childless men $132,500. The Summary adds that higher net worth 'may put them at a greater advantage when it comes to obtaining paid care' (of childless older adults generally).",
+    "finding": "Census Bureau analysis of the 2018 SIPP found median personal net worth highest among childless women 55 and older ($173,800) and biological fathers that age ($161,200), two figures that do not differ significantly, against $109,500 for mothers 55 and older.",
+    "group_reading": "$173,800 median personal net worth, childless women 55+",
+    "comparison_reading": "$161,200 biological fathers 55+; $109,500 biological mothers 55+",
+    "quote": "Personal net worth is highest among childless women ($173,800) and biological fathers ($161,200).",
+    "url": "https://www.census.gov/content/dam/Census/library/publications/2021/demo/p70-173.pdf",
+    "kind": "statistics"
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "confirmed",
+    "note": "Census P70-173, Figure 7 and Table 5: family income below poverty was 12.2% for childless women 55 and older (MOE 1.4) and 10.5% for biological mothers (MOE 0.4). The quoted sentence is on p.11. The text does not separately discuss the childless women against mothers comparison; the gap is small.",
+    "url": "https://www.census.gov/content/dam/Census/library/publications/2021/demo/p70-173.pdf"
+   },
+   {
+    "id": "n4.e1",
+    "verdict": "confirmed",
+    "note": "Pew p.22-23: 35% of adults 50 and older without children worry extremely or very often about having enough money as they age. p.23 has the quote on no gender differences word for word.",
+    "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+   },
+   {
+    "id": "n4.a0",
+    "verdict": "confirmed",
+    "note": "Pew p.10 and p.23: 'In a separate survey, 46% of parents ages 50 and older said they frequently worry about having enough money as they age', against 35% of adults 50 and older without children. The two figures come from different surveys.",
+    "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+   },
+   {
+    "id": "n4.a1",
+    "verdict": "confirmed",
+    "note": "Pew p.40 has the quote word for word (SIPP 2021-2022, unmarried adults 50 and older). Census P70-173 Table 5 confirms median personal net worth of $173,800 for childless women 55 and older against $109,500 for biological mothers.",
+    "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "confirmed",
+    "note": "Pew p.37 has the quote word for word, from the 2021 and 2022 SIPP. 'Without children' means no biological children.",
+    "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+   },
+   {
+    "id": "n5.e1",
+    "verdict": "confirmed",
+    "note": "Census P70-173 Table 3b shows the Women row exactly as quoted: 13,710 living alone, 3,235 childless, 23.6%; 8,696 living with someone else (other than a spouse or partner, per the text), 1,018 childless, 11.7%. From Table 1, the same data give 43.5% of childless women 55 and older living alone (3,235 of 7,433) against about 24.9% of mothers (10,475 of 42,090).",
+    "url": "https://www.census.gov/content/dam/Census/library/publications/2021/demo/p70-173.pdf"
+   },
+   {
+    "id": "n5.a0",
+    "verdict": "confirmed",
+    "note": "Census P70-173 p.14: 'The percentage of women living in homes owned or being bought by someone in the household does not differ by parenthood status-77.3 percent of mothers live in such households, compared to 76.0 percent of childless women.' The tie figure (Pew's 37% against 20%) does cover both sexes.",
+    "url": "https://www.census.gov/content/dam/Census/library/publications/2021/demo/p70-173.pdf"
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "confirmed",
+    "note": "Pew p.28 has the quote word for word; the chart shows women 42 and men 27 for society in general. The p.11 overview adds that this is pressure 'when they were younger'.",
+    "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+   },
+   {
+    "id": "n6.e1",
+    "verdict": "confirmed",
+    "note": "ABC7 gives the remark as made on Fox News (Tucker Carlson) in 2021. The quoted words match, and the sentence continues 'and so they want to make the rest of the country miserable too.' The clip resurfaced in July 2024 after Vance became the Republican vice presidential nominee.",
+    "url": "https://abc7.com/post/jd-vance-childless-cat-ladies-comment/15096000/"
+   },
+   {
+    "id": "n6.e2",
+    "verdict": "confirmed",
+    "note": "Semafor (Kadia Goba, updated August 12, 2024) has the quote word for word. The poll is Blueprint's; the article mentions waves of July 21-22 and August 4 without saying which produced these figures. 'Of those surveyed' governs both numbers, and no breakdown by sex or parental status is given.",
+    "url": "https://www.semafor.com/article/08/12/2024/poll-democratic-attacks-on-jd-vance-are-working"
+   },
+   {
+    "id": "n6.a0",
+    "verdict": "confirmed",
+    "note": "Change Research Substack post of August 2, 2024 has the quote word for word. It also reports 44% favorable and about half neutral. The post gives no field dates or sample and no breakdown by sex or parental status.",
+    "url": "https://changeresearch.substack.com/p/claws-and-effect"
+   },
+   {
+    "id": "n6.a1",
+    "verdict": "confirmed",
+    "note": "Pew p.27 has the quote word for word. For women, 'at least sometimes' pressure was 42% from society, 34% from family, 23% from friends and 14% from a partner (p.28), so majorities of women also rarely or never felt it.",
+    "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "confirmed",
+    "note": "Mother Jones (Aug. 14, 2024) reports the NWLC Action Fund and Morning Consult poll of more than 1,700 registered voters, Aug. 1-2. It gives 53% of women without kids and 52% of parents (51% of voters overall) calling guaranteeing child care a very important priority. The item reads \"guaranteeing access to child care for everyone who needs it\", so the finding drops \"access to\", which changes nothing material. One search found no topline or crosstabs from NWLC itself, so the figures are secondhand."
+   },
+   {
+    "id": "n7.e1",
+    "verdict": "confirmed",
+    "note": "The same article gives 51% of women without kids overall strongly agreeing that supporting families and children should be a top federal priority, against 49% of parents and 47% of voters overall. The quote matches."
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "confirmed",
+    "note": "Pew report (released July 25, 2024), pp. 22-23. It gives 19% of adults 50+ without children worrying extremely or very often about being lonely as they age, and says \"There are no gender differences when it comes to worries about having enough money, being lonely...\". The 15% for parents 50+ comes from a separate ATP survey of 3,122 parents (May 13-19, 2024), as the finding says. The quote is on p. 10 and again on p. 23."
+   },
+   {
+    "id": "n8.e1",
+    "verdict": "confirmed",
+    "note": "Pew p. 29: \"Women are more likely than men to say they are close with at least one niece or nephew (74% vs. 64%).\" The base is adults 50+ without children who have nieces or nephews, and the 11% with none are excluded, as the finding says."
+   },
+   {
+    "id": "n8.a0",
+    "verdict": "confirmed",
+    "note": "Pew p. 21, Differences by gender, adults 50+ without children: women are more likely than men to say not having children made it harder to keep up relationships with friends who have kids (30% vs. 24%, among those who did not say it does not apply). Pew adds that roughly half of each sex say it made no difference. The quote matches."
+   },
+   {
+    "id": "n9.e0",
+    "verdict": "confirmed",
+    "note": "Pew p. 17: \"adults under 50 are about four times as likely as those ages 50 and older to say concerns about the environment, including climate change, are a major reason (26% vs. 6%).\" The younger group is adults 18-49 of both sexes who say they are unlikely to have children. The older group is adults 50+ without children."
+   },
+   {
+    "id": "n9.e1",
+    "verdict": "confirmed",
+    "note": "Pew p. 7 (overview) and p. 17 give concerns about the state of the world, other than the environment, as a major reason for 38% of adults under 50 unlikely to have children against 13% of adults 50+ without children. The quote is on p. 7."
+   },
+   {
+    "id": "n9.a0",
+    "verdict": "corrected",
+    "finding": "Pew found that women and men 18 to 49 who say they are unlikely to have children cite concerns about the environment and the state of the world at similar rates, and that among adults 50 and older without children, men cite the state of the world as a major reason more often than women (15% vs. 10%).",
+    "group_reading": "10% (women 50 and older without children, state of the world)",
+    "comparison_reading": "15% (men 50 and older without children)",
+    "quote": "Among adults ages 18 to 49, women and men cite many of these factors at similar rates.",
+    "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+    "note": "The quote is on p. 18 and covers only adults 18-49, where the two significant gender gaps are not wanting children and negative family experiences (chart note, p. 11). The finding says there is no gender gap on these reasons with no age limit, but p. 15 says of adults 50+: \"Men are also more likely than women to point to concerns about the state of the world (15% vs. 10%)\". So the gap among older adults runs toward men. The doubt still holds and is somewhat stronger. The point that Pew's comparison is with older adults without children, not with mothers, is correct."
+   },
+   {
+    "id": "n10.e0",
+    "verdict": "confirmed",
+    "note": "Pew p. 18, Differences by age: adults 18 to 39 are more likely than adults in their 40s to cite \"They can't afford to raise a child (41% vs. 22%)\". The base is adults 18-49 without children who say they are unlikely to have them, both sexes. For all adults under 50 the figure is 36% (p. 17)."
+   },
+   {
+    "id": "n10.e1",
+    "verdict": "confirmed",
+    "note": "KFF, published Oct. 8, 2026, from the 2026 KFF Women's Health Survey (fielded Mar. 11 to Apr. 14, 2026): \"Less than a quarter of reproductive age women (23%) are considering having or adopting a child in the near future, including 24% of those who do not currently have children (under 18 years old).\" Key Takeaways put the window at the next three years. The group is women 18-49 with no children under 18, so some may have grown children."
+   },
+   {
+    "id": "n10.e2",
+    "verdict": "confirmed",
+    "note": "KFF Key Takeaways: \"Four in ten women say they are more likely to consider having children if the government assisted with childcare costs (43%).\" The base is all women 18-49, not women without children, as group_reading says. The body says about half say the policies would have little or no impact."
+   },
+   {
+    "id": "n10.a0",
+    "verdict": "confirmed",
+    "note": "KFF: just over one-third (37%) of women not considering having a child in the near future say these policies (child care help and paid leave) would affect their plans, \"but most say they would not make much difference or any at all.\" The words \"most say they would not make much difference or any at all\" refer to women not considering a child, as the finding says."
+   },
+   {
+    "id": "n11.e0",
+    "verdict": "confirmed",
+    "note": "Pew p. 15, Differences by gender, adults 50+ without children: \"And about one-in-five women (18%) say infertility is a major reason they didn't have children, while 12% of men say the same.\" The survey item is \"infertility or other medical reasons\" (p. 14). On the same page Pew calls the gender differences in reasons \"modest\"."
+   },
+   {
+    "id": "n11.e1",
+    "verdict": "confirmed",
+    "note": "Pew p. 14: among adults 50+ without children, those who wanted children at one point are more likely than those who never wanted them to name infertility as a major reason (25% vs. 5%). The quote matches."
+   },
+   {
+    "id": "n11.e2",
+    "verdict": "confirmed",
+    "note": "CDC NCHS NSFG key statistics, table of women aged 15-49 by childlessness status: nonvoluntarily childless (expect none, physically unable to have children) is 3.3% in 2015-2017 and 3.2% in 2017-2019. The 3.2% is a share of all women 15-49, not of childless women, and the finding states it that way."
+   },
+   {
+    "id": "n12.e0",
+    "verdict": "confirmed",
+    "note": "IRS EITC tables, tax year 2025: no qualifying children $649, 1 child $4,328, 2 children $7,152, 3 or more $8,046. The page also gives tax year 2026: $664, $4,427, $7,316, $8,231."
+   },
+   {
+    "id": "n12.e1",
+    "verdict": "confirmed",
+    "note": "Census Bureau P70-173, \"Childless Older Americans: 2018\" (Valerio, Knop, Kreider, He; August 2021), using the 2018 SIPP for adults 55 and older. The quote is on p. 15. Table 4 gives 2.5% of childless adults and 1.5% of parents receiving money from family or friends. Table 5 gives 12.4% of childless adults and 9.1% of parents below poverty; for women alone it is 12.2% of childless women and 10.5% of mothers. The finding has no readings, but these are the figures."
+   },
+   {
+    "id": "n12.a0",
+    "verdict": "corrected",
+    "finding": "In the National Women's Law Center Action Fund and Morning Consult poll of registered voters in August 2024, 47% of women without children called re-expanding the Child Tax Credit a very important government priority, against 48% of voters overall and more than 50% of parents.",
+    "group_reading": "47%",
+    "comparison_reading": "48% (voters overall)",
+    "quote": "compared to 47 percent of childless women overall and 48 percent of voters overall",
+    "url": "https://fullsite.motherjones.com/politics/2024/08/jd-vance-childless-cat-ladies-study",
+    "note": "The figures are right: 47% of women without children against 48% of voters overall, on the Child Tax Credit. The finding's second half, \"no survey I found shows them asking for a larger credit for workers without children\", is the researcher's own report of a search. No source supports it and it cannot stand on a public page, so it is dropped. The full sentence also says more than 50% of parents and of women without kids who have cats rated the credit a very important priority."
+   },
+   {
+    "id": "s0",
+    "verdict": "confirmed",
+    "note": "Pew report p.25: 71% of adults 18 to 49 unlikely to have children say a fulfilling life does not have much to do with having children; p.19: 66% of adults 50+ without children say the same. The quote appears verbatim, including Pew's typo 'much do to'. The figures cover adults of both sexes, not women only, and the finding says so."
+   },
+   {
+    "id": "s1",
+    "verdict": "confirmed",
+    "note": "Pew report pp.11 and 18: among adults 18 to 49 without children who say they are unlikely to have them, 64% of women and 50% of men call 'they just don't want to' a major reason. The quote is the chart title on p.11."
+   },
+   {
+    "id": "s2",
+    "verdict": "confirmed",
+    "note": "Pew report p.28: 42% of women 50+ without children say they felt pressure from society in general to have children at least sometimes when they were younger, against 27% of men. The quote is the chart title on p.28."
+   },
+   {
+    "id": "s3",
+    "verdict": "confirmed",
+    "note": "Mother Jones (Julianne McShane, Aug. 14, 2024) reports the NWLC Action Fund and Morning Consult poll of more than 1,700 registered voters on August 1 and 2. 51% of women without kids overall strongly agree, against 49% of parents and 47% of voters overall. The quote matches the article's sentence, which opens with 62% for cat-owning women without kids. The poll was commissioned by an advocacy group, and the 2-point gap is likely within the margin of error."
+   },
+   {
+    "id": "s4",
+    "verdict": "confirmed",
+    "note": "Pew report p.10 has the quote verbatim. Extra work: 35% of the employed younger group and 33% of the employed older group. P.22: 38% of employed women 50+ without children say they were given less flexibility at work than people with children, against 26% of men."
+   },
+   {
+    "id": "s5",
+    "verdict": "confirmed",
+    "note": "Pew report p.20 has the quote verbatim: 58% of adults 50+ without children say people with children have it easier in having someone to care for them as they age. This is a figure for both sexes; separately, p.23 says 34% of women vs 20% of men worry frequently about having someone to care for them."
+   },
+   {
+    "id": "a0",
+    "verdict": "confirmed",
+    "note": "Pew report p.18 has the quote verbatim: 64% of women vs 50% of men 18 to 49 who are unlikely to have children call not wanting to a major reason."
+   },
+   {
+    "id": "a1",
+    "verdict": "confirmed",
+    "note": "Pew report pp.11 and 18: among adults 18 to 49 unlikely to have children, 22% of women vs 13% of men call negative experiences with their own family growing up a major reason. The quote is the bullet on p.11."
+   },
+   {
+    "id": "a2",
+    "verdict": "confirmed",
+    "note": "Pew report p.21 has the quote verbatim: 60% of women vs 54% of men 50+ without children say not having children made it easier to save for the future."
+   },
+   {
+    "id": "a3",
+    "verdict": "confirmed",
+    "note": "Pew report pp.7 and 17: 26% of adults 18 to 49 unlikely to have children vs 6% of adults 50+ without children name environmental concerns, including climate change, as a major reason. The comparison is between the two age groups, both sexes, as the finding says."
+   },
+   {
+    "id": "a4",
+    "verdict": "confirmed",
+    "note": "Pew report p.16 has the quote verbatim: among adults 50+ without children, 34% with a postgraduate degree vs 24% with a bachelor's degree only say wanting to focus on other things was a major reason. The figure covers both sexes."
+   },
+   {
+    "id": "c0",
+    "verdict": "confirmed",
+    "note": "Pew report pp.11 and 21: 50% of women vs 39% of men 50+ without children say career success has been easier, counting only those who did not say the item does not apply to them. The quote matches the p.11 bullet."
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "note": "Pew report p.21: 60% of women vs 54% of men 50+ without children say not having children made it easier to save for the future. The quote is verbatim."
+   },
+   {
+    "id": "c2",
+    "verdict": "confirmed",
+    "note": "NBC News 2024 exit poll, Parents rows: women without children (38% of voters) 55% Harris, 44% Trump; men without children (34%) 44% Harris, 54% Trump; women with children (14%) 51% Harris, 47% Trump. The underlying question asks about children under 18 living in the home, so the 'without' group includes mothers of grown or non-resident children."
+   },
+   {
+    "id": "c3",
+    "verdict": "confirmed",
+    "note": "Mother Jones, Aug. 14, 2024, reporting the NWLC Action Fund and Morning Consult poll of Aug. 1 to 2, 2024: 51% of women without kids strongly agree, against 49% of parents and 47% of all voters. The quote fragment matches the article's sentence. 'No less supportive' is an inference from a 2-point gap."
+   },
+   {
+    "id": "c4",
+    "verdict": "confirmed",
+    "note": "Daniel A. Cox, 'All the single ladies are backing Kamala', Survey Center on American Life, Oct. 16, 2024: in a 2023 Pew survey more than seven in 10 single women identified as or leaned Democratic, compared with 45% of married women. The article is from 2024 and the data from 2023. Single women are a stand-in group, as the finding says."
+   },
+   {
+    "id": "r0",
+    "verdict": "confirmed",
+    "note": "NBC News 2024 exit poll: women without children were 38% of voters, 55% Harris and 44% Trump; women with children were 14%, 51% Harris and 47% Trump. The 4-point Harris gap is right. The question is about children under 18 living in the home."
+   },
+   {
+    "id": "r1",
+    "verdict": "confirmed",
+    "note": "NBC News 2024 exit poll, gender by marital status: non-married women (26% of voters) 61% Harris, 38% Trump; married women (26%) 47% Harris, 52% Trump."
+   },
+   {
+    "id": "r2",
+    "verdict": "confirmed",
+    "note": "Strasser et al., Health Affairs 44(1), 2025, on GW's Himmelfarb repository. The abstract says tubal sterilization and vasectomy visits rose after May 2022 among participants ages 19 to 26, with significant increases in states deemed likely to ban abortion. The data are IQVIA claims plus MyVoice surveys from 2022 to 2023. Men are included, and the study does not separate out people without children."
+   },
+   {
+    "id": "r3",
+    "verdict": "confirmed",
+    "note": "Pew report p.38 (analysis of the 2021 and 2022 SIPP) has the quote verbatim. Of women 65+, 21% without children are employed vs 14% of mothers; of women 50+, 46% vs 37%. The report adds that the gap among women 50 to 64 is not significant. In this chapter 'children' means biological children only."
+   },
+   {
+    "id": "r4",
+    "verdict": "confirmed",
+    "note": "Pew report p.40 has the quote verbatim. The p.40 chart for unmarried adults 50+ (both sexes) shows household income of $4,017 vs $3,553, net worth of $203,900 vs $122,241 and retirement accounts of $3,800 vs $0. The data are from the 2021 and 2022 SIPP, and 'unmarried' includes people living with a partner."
+   },
+   {
+    "id": "sp0",
+    "verdict": "confirmed",
+    "note": "Pew report pp.5 and 13: of adults 50+ who never had children, 38% wanted children at some point, 32% never wanted them and 25% were not sure. P.13: 'There are no differences between men and women on this question.'"
+   },
+   {
+    "id": "sp1",
+    "verdict": "confirmed",
+    "note": "CDC NSFG Key Statistics, 'Percent distribution of women aged 15-49 by childlessness status', 2017-2019: temporarily childless 31.8, voluntarily childless 9.8, nonvoluntarily childless 3.2. These are percentages of all women 15 to 49, as the finding states."
+   },
+   {
+    "id": "sp2",
+    "verdict": "confirmed",
+    "note": "Census Bureau America Counts story by Anita Li, Sept. 23, 2025, using the CPS Fertility Supplement: about 40% of women 30 to 34 were childless in 2024, up from about 29% in 2014, and childlessness among women 45 to 50 fell from 16.7% to 14.9%. It also reports a rise from about 50% to 63% among women 25 to 29."
+   },
+   {
+    "id": "sp3",
+    "verdict": "corrected",
+    "finding": "Ipsos reported in September 2024 that 31% of women who own cats and have no children living at home identify as Republican, against 36% of everyone else, and 40% as Democrats, 4 points more than everyone else; in NBC News's 2024 exit poll, 44% of women with no children under 18 living in their home voted for Trump.",
+    "group_reading": "31% Republican, 40% Democrat (cat-owning women with no children living at home)",
+    "comparison_reading": "36% Republican, about 36% Democrat (everyone else)",
+    "quote": "one in three (31%) childless cat ladies identify as Republican (vs. 36% of everyone else.)",
+    "url": "https://www.ipsos.com/en-us/node/1030046",
+    "kind": "survey",
+    "note": "The figures are right, but the group is wrong. Ipsos's 'childless cat ladies' are not women without children: the article says '\"Childless\" in our definition means they don't have kids living at home', so mothers of grown children count. Only cat owners are included. The comparison group, 'everyone else', is every other respondent, men included. The NBC exit poll group is likewise defined by children under 18 living in the home."
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "shown",
+    "objection": "Women without children under 50 who cite not wanting children were asked by Pew only about their reasons, not about contraception or sterilization, and the post-Dobbs sterilization study counts all adults 19 to 26 without splitting them by sex or by whether they had children, so nothing here shows these women need birth control access more than men or mothers do.",
+    "objection_url": "https://hsrc.himmelfarb.gwu.edu/gwhpubs/6436"
+   },
+   {
+    "need": 1,
+    "tie": "shown",
+    "objection": "Women 50 and older without children who say childlessness made career success easier are describing an advantage they already have, and Pew's wage data show the gap with mothers looks like a motherhood penalty rather than an unmet need, since men without children earn less than fathers ($4,392 against $5,292).",
+    "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+   },
+   {
+    "need": 2,
+    "tie": "shown",
+    "objection": "Employed women 50 and older without children mostly do not report being given less flexibility than parents (38% do), and Pew found that majorities of employed older adults without children say none of the workplace experiences it asked about happened to them because they had no children.",
+    "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+   },
+   {
+    "need": 3,
+    "tie": "shown",
+    "objection": "Women 50 and older without children are set beside parents only across two separate Pew surveys, and the parents' 20% mixes mothers and fathers, while among adults without children women worry far more than men (34% against 20%), so a comparison with mothers of the same age could show a much smaller gap.",
+    "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+   },
+   {
+    "need": 4,
+    "tie": "weak",
+    "objection": "Women 55 and older without children had a 2018 poverty rate only 1.7 points above mothers that age (12.2% against 10.5%), a gap the Census Bureau did not discuss, while the same report put the median net worth of these women at $173,800 against $109,500 for mothers.",
+    "objection_url": "https://www.census.gov/content/dam/Census/library/publications/2021/demo/p70-173.pdf"
+   },
+   {
+    "need": 5,
+    "tie": "shown",
+    "objection": "Women 55 and older without children lived in homes owned or being bought by their household at the same rate as mothers in 2018 (76.0% against 77.3%), so living alone more often, a figure the tie gives for men and women together, does not show these women lack safe, affordable homes more than mothers do.",
+    "objection_url": "https://www.census.gov/content/dam/Census/library/publications/2021/demo/p70-173.pdf"
+   },
+   {
+    "need": 6,
+    "tie": "shown",
+    "objection": "Women 50 and older without children were describing pressure they felt when they were younger, often decades ago, and in 2024 Change Research found just 5% of Americans held an unfavorable impression of women who choose not to have children.",
+    "objection_url": "https://changeresearch.substack.com/p/claws-and-effect"
+   },
+   {
+    "need": 7,
+    "tie": "shown",
+    "objection": "Women without children who call guaranteed child care a very important government priority may be backing a policy for other people's families, so a poll of political priorities shows a view shared with parents rather than a need women without children have themselves.",
+    "objection_url": "https://fullsite.motherjones.com/politics/2024/08/jd-vance-childless-cat-ladies-study"
+   },
+   {
+    "need": 8,
+    "tie": "shown",
+    "objection": "Adults 50 and older without children worry often about loneliness at 19% against 15% for parents 50 and older, but Pew took the two figures from separate surveys and never tested the gap, so loneliness may weigh somewhat more on people without children rather than being common ground.",
+    "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+   },
+   {
+    "need": 9,
+    "tie": "shown",
+    "objection": "Women without children are not separated out in the Pew figures, which compare adults under 50 who are unlikely to have children with adults 50 and older without children and find women and men under 50 citing these reasons at similar rates, so the 26% against 6% gap reflects age, not anything particular to women without children.",
+    "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+   },
+   {
+    "need": 10,
+    "tie": "shown",
+    "objection": "Women without children who still want them are not the people Pew measured, because the 41% against 22% gap on affordability is among adults of both sexes, 18 to 39 and in their 40s, who say they are unlikely ever to have children.",
+    "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+   },
+   {
+    "need": 11,
+    "tie": "shown",
+    "objection": "Women 50 and older without children name infertility or other medical reasons as a major reason only 18% of the time against 12% for men, a gap Pew calls modest, and the survey never asks whether any of them sought or were denied fertility treatment such as IVF.",
+    "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+   },
+   {
+    "need": 12,
+    "tie": "shown",
+    "objection": "Women without children carry no child-rearing costs, so the gap between the $649 maximum Earned Income Tax Credit for a worker with no qualifying children and the $4,328 maximum with one qualifying child reflects the cost of raising a child rather than showing that women without children are underserved.",
+    "objection_url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "confirmed",
+     "note": "The NSFG key statistics page (C) shows, for women 15 to 49 in 2015-2017 and 2017-2019: Childless (0 births) 41.9 and 44.8; Voluntarily childless 7.6 and 9.8; Temporarily childless 31.0 and 31.8; Nonvoluntarily childless (expect none, physically unable to have children) 3.3 and 3.2. The three parts add up to 44.8. The figure in 'what' of 7.4 million women 55 and older with no biological children in 2018 is not on this page. It is in Census P70-173, Table 1: 7,433 thousand childless women, 15.0%.",
+     "url": "https://www.cdc.gov/nchs/nsfg/key-statistics/c.html"
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "confirmed",
+     "note": "Pew report, overview p.5 and chart p.11/18: among adults 18 to 49 without children who say they are unlikely to have them, 64% of women and 50% of men call 'they just don't want to' a major reason. The survey ran April 29 to May 19, 2024. The quote appears word for word.",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "confirmed",
+     "note": "The NSFG page shows voluntarily childless women 15 to 49 at 7.6 (0.57) in 2015-2017 and 9.8 (0.77) in 2017-2019, under exactly that definition.",
+     "url": "https://www.cdc.gov/nchs/nsfg/key-statistics/c.html"
+    },
+    {
+     "id": "n0.e2",
+     "verdict": "confirmed",
+     "note": "Strasser et al., Health Affairs 44(1), January 2025. The abstract uses IQVIA national claims data and says: 'Tubal sterilization and vasectomy visits increased after May 2022 among participants ages 19-26.' and 'Difference-in-differences analyses found significant increases ... in states deemed likely to ban abortion.' The abstract also draws on MyVoice survey responses from 2022 and 2023.",
+     "url": "https://hsrc.himmelfarb.gwu.edu/gwhpubs/6436"
+    },
+    {
+     "id": "n0.a0",
+     "verdict": "confirmed",
+     "note": "The KFF page is the 2024 Women's Health Survey abortion brief: women 18 to 49, published August 14, 2024. It gives no breakdown by whether respondents have children. The researcher's general statement about other sources cannot be checked; the checkable part holds.",
+     "url": "https://www.kff.org/report-section/abortion-experiences-knowledge-attitudes-among-u-s-women-findings/"
+    },
+    {
+     "id": "n0.a1",
+     "verdict": "confirmed",
+     "note": "The abstract reports the rise among participants ages 19-26 and by state policy. It says nothing about parity or about sex.",
+     "url": "https://hsrc.himmelfarb.gwu.edu/gwhpubs/6436"
+    },
+    {
+     "id": "n0.a2",
+     "verdict": "confirmed",
+     "note": "The NSFG page shows temporarily childless (expect 1 or more children) at 31.0 and 31.8, and voluntarily childless at 9.8 for 2017-2019. So 31.8 of the 44.8 points of childlessness, about 71%, expected children.",
+     "url": "https://www.cdc.gov/nchs/nsfg/key-statistics/c.html"
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "confirmed",
+     "note": "Pew p.21: 'Half of women ages 50 and older who don't have children say this has made it easier for them to be successful in their job or career, compared with 39% of their male counterparts (among those who don't indicate this doesn't apply to them).' The base excludes those who said the question did not apply to them.",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+    },
+    {
+     "id": "n1.e1",
+     "verdict": "confirmed",
+     "note": "Pew p.39 has the quote as written. The chart gives median monthly wages of employed adults 50 and older in 2022 dollars, from the 2021 and 2022 SIPP. 'Without children' there means no biological children.",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+    },
+    {
+     "id": "n1.a0",
+     "verdict": "confirmed",
+     "note": "Pew p.18 has the quote word for word. The only sex gaps Pew lists for the 18 to 49 group (p.11) are 'just don't want to', negative family experiences and talking with friends; career ease is listed only for the 50 and older group. That supports the inference.",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+    },
+    {
+     "id": "n1.a1",
+     "verdict": "confirmed",
+     "note": "Pew p.39: 'The opposite is true among employed men: Those without children earn less than fathers ($4,392 vs. $5,292 in median monthly wages).' The explanation in the finding is interpretation; the figures are right.",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "confirmed",
+     "note": "Pew p.22 says employed women 50 and older without children are more likely than their male counterparts to say they have 'Been given less flexibility at work than people who have children (38% vs. 26%)'. The overall figure for both sexes is 30%.",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+    },
+    {
+     "id": "n2.e1",
+     "verdict": "confirmed",
+     "note": "Pew p.25 lists, for employed adults under 50 who say they are unlikely to have children: 39% given less flexibility and 35% expected to take on extra work or responsibilities. The quote joins two separate bullets.",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+    },
+    {
+     "id": "n2.a0",
+     "verdict": "confirmed",
+     "note": "Pew p.21 has the quote word for word, about employed adults 50 and older without children.",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+    },
+    {
+     "id": "n2.a1",
+     "verdict": "confirmed",
+     "note": "Pew p.10 and p.21: 35% of the older group had more opportunities to network outside work hours. p.25: 45% of the younger group. Pew asked parents none of these workplace questions, so no comparison with mothers exists.",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "confirmed",
+     "note": "Pew p.23 has the quote word for word. 'Frequently' means extremely or very often, as the chart on p.22-23 shows.",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+    },
+    {
+     "id": "n3.e1",
+     "verdict": "confirmed",
+     "note": "Pew p.10 and p.23: in a separate survey, 20% of parents 50 and older worried frequently about having someone to care for them as they age, against 26% of all adults 50 and older without children. Footnote 1 dates the separate ATP survey to May 13-19, 2024; 3,122 parents or guardians were asked. The parents' figure is not split by sex.",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+    },
+    {
+     "id": "n3.e2",
+     "verdict": "confirmed",
+     "note": "Census P70-173, Summary (p.15), has the quote word for word. Figure 5 gives 'Child present' at 4.2% of childless adults 55 and older against 26.5% of biological parents. Childless means no biological children.",
+     "url": "https://www.census.gov/content/dam/Census/library/publications/2021/demo/p70-173.pdf"
+    },
+    {
+     "id": "n3.a1",
+     "verdict": "confirmed",
+     "note": "Pew p.29 has the quote. The base is adults 50 and older without children who have nieces or nephews; 11% have none. Even so, about two-thirds of all older women without children are close to at least one niece or nephew, so 'most' holds.",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+    },
+    {
+     "id": "n3.a2",
+     "verdict": "corrected",
+     "note": "Census does not rank childless women alone as highest. Its text names childless women and biological fathers together as highest, and footnote 13 says 'Personal net worth estimates do not significantly differ between childless women and biological fathers.' Table 5 gives mothers $109,500 and childless men $132,500. The Summary adds that higher net worth 'may put them at a greater advantage when it comes to obtaining paid care' (of childless older adults generally).",
+     "finding": "Census Bureau analysis of the 2018 SIPP found median personal net worth highest among childless women 55 and older ($173,800) and biological fathers that age ($161,200), two figures that do not differ significantly, against $109,500 for mothers 55 and older.",
+     "group_reading": "$173,800 median personal net worth, childless women 55+",
+     "comparison_reading": "$161,200 biological fathers 55+; $109,500 biological mothers 55+",
+     "quote": "Personal net worth is highest among childless women ($173,800) and biological fathers ($161,200).",
+     "url": "https://www.census.gov/content/dam/Census/library/publications/2021/demo/p70-173.pdf",
+     "kind": "statistics"
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "confirmed",
+     "note": "Census P70-173, Figure 7 and Table 5: family income below poverty was 12.2% for childless women 55 and older (MOE 1.4) and 10.5% for biological mothers (MOE 0.4). The quoted sentence is on p.11. The text does not separately discuss the childless women against mothers comparison; the gap is small.",
+     "url": "https://www.census.gov/content/dam/Census/library/publications/2021/demo/p70-173.pdf"
+    },
+    {
+     "id": "n4.e1",
+     "verdict": "confirmed",
+     "note": "Pew p.22-23: 35% of adults 50 and older without children worry extremely or very often about having enough money as they age. p.23 has the quote on no gender differences word for word.",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+    },
+    {
+     "id": "n4.a0",
+     "verdict": "confirmed",
+     "note": "Pew p.10 and p.23: 'In a separate survey, 46% of parents ages 50 and older said they frequently worry about having enough money as they age', against 35% of adults 50 and older without children. The two figures come from different surveys.",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+    },
+    {
+     "id": "n4.a1",
+     "verdict": "confirmed",
+     "note": "Pew p.40 has the quote word for word (SIPP 2021-2022, unmarried adults 50 and older). Census P70-173 Table 5 confirms median personal net worth of $173,800 for childless women 55 and older against $109,500 for biological mothers.",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+    },
+    {
+     "id": "n5.e0",
+     "verdict": "confirmed",
+     "note": "Pew p.37 has the quote word for word, from the 2021 and 2022 SIPP. 'Without children' means no biological children.",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+    },
+    {
+     "id": "n5.e1",
+     "verdict": "confirmed",
+     "note": "Census P70-173 Table 3b shows the Women row exactly as quoted: 13,710 living alone, 3,235 childless, 23.6%; 8,696 living with someone else (other than a spouse or partner, per the text), 1,018 childless, 11.7%. From Table 1, the same data give 43.5% of childless women 55 and older living alone (3,235 of 7,433) against about 24.9% of mothers (10,475 of 42,090).",
+     "url": "https://www.census.gov/content/dam/Census/library/publications/2021/demo/p70-173.pdf"
+    },
+    {
+     "id": "n5.a0",
+     "verdict": "confirmed",
+     "note": "Census P70-173 p.14: 'The percentage of women living in homes owned or being bought by someone in the household does not differ by parenthood status-77.3 percent of mothers live in such households, compared to 76.0 percent of childless women.' The tie figure (Pew's 37% against 20%) does cover both sexes.",
+     "url": "https://www.census.gov/content/dam/Census/library/publications/2021/demo/p70-173.pdf"
+    },
+    {
+     "id": "n6.e0",
+     "verdict": "confirmed",
+     "note": "Pew p.28 has the quote word for word; the chart shows women 42 and men 27 for society in general. The p.11 overview adds that this is pressure 'when they were younger'.",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+    },
+    {
+     "id": "n6.e1",
+     "verdict": "confirmed",
+     "note": "ABC7 gives the remark as made on Fox News (Tucker Carlson) in 2021. The quoted words match, and the sentence continues 'and so they want to make the rest of the country miserable too.' The clip resurfaced in July 2024 after Vance became the Republican vice presidential nominee.",
+     "url": "https://abc7.com/post/jd-vance-childless-cat-ladies-comment/15096000/"
+    },
+    {
+     "id": "n6.e2",
+     "verdict": "confirmed",
+     "note": "Semafor (Kadia Goba, updated August 12, 2024) has the quote word for word. The poll is Blueprint's; the article mentions waves of July 21-22 and August 4 without saying which produced these figures. 'Of those surveyed' governs both numbers, and no breakdown by sex or parental status is given.",
+     "url": "https://www.semafor.com/article/08/12/2024/poll-democratic-attacks-on-jd-vance-are-working"
+    },
+    {
+     "id": "n6.a0",
+     "verdict": "confirmed",
+     "note": "Change Research Substack post of August 2, 2024 has the quote word for word. It also reports 44% favorable and about half neutral. The post gives no field dates or sample and no breakdown by sex or parental status.",
+     "url": "https://changeresearch.substack.com/p/claws-and-effect"
+    },
+    {
+     "id": "n6.a1",
+     "verdict": "confirmed",
+     "note": "Pew p.27 has the quote word for word. For women, 'at least sometimes' pressure was 42% from society, 34% from family, 23% from friends and 14% from a partner (p.28), so majorities of women also rarely or never felt it.",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "shown",
+     "objection": "Women without children under 50 who cite not wanting children were asked by Pew only about their reasons, not about contraception or sterilization, and the post-Dobbs sterilization study counts all adults 19 to 26 without splitting them by sex or by whether they had children, so nothing here shows these women need birth control access more than men or mothers do.",
+     "objection_url": "https://hsrc.himmelfarb.gwu.edu/gwhpubs/6436"
+    },
+    {
+     "need": 1,
+     "tie": "shown",
+     "objection": "Women 50 and older without children who say childlessness made career success easier are describing an advantage they already have, and Pew's wage data show the gap with mothers looks like a motherhood penalty rather than an unmet need, since men without children earn less than fathers ($4,392 against $5,292).",
+     "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+    },
+    {
+     "need": 2,
+     "tie": "shown",
+     "objection": "Employed women 50 and older without children mostly do not report being given less flexibility than parents (38% do), and Pew found that majorities of employed older adults without children say none of the workplace experiences it asked about happened to them because they had no children.",
+     "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+    },
+    {
+     "need": 3,
+     "tie": "shown",
+     "objection": "Women 50 and older without children are set beside parents only across two separate Pew surveys, and the parents' 20% mixes mothers and fathers, while among adults without children women worry far more than men (34% against 20%), so a comparison with mothers of the same age could show a much smaller gap.",
+     "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+    },
+    {
+     "need": 4,
+     "tie": "weak",
+     "objection": "Women 55 and older without children had a 2018 poverty rate only 1.7 points above mothers that age (12.2% against 10.5%), a gap the Census Bureau did not discuss, while the same report put the median net worth of these women at $173,800 against $109,500 for mothers.",
+     "objection_url": "https://www.census.gov/content/dam/Census/library/publications/2021/demo/p70-173.pdf"
+    },
+    {
+     "need": 5,
+     "tie": "shown",
+     "objection": "Women 55 and older without children lived in homes owned or being bought by their household at the same rate as mothers in 2018 (76.0% against 77.3%), so living alone more often, a figure the tie gives for men and women together, does not show these women lack safe, affordable homes more than mothers do.",
+     "objection_url": "https://www.census.gov/content/dam/Census/library/publications/2021/demo/p70-173.pdf"
+    },
+    {
+     "need": 6,
+     "tie": "shown",
+     "objection": "Women 50 and older without children were describing pressure they felt when they were younger, often decades ago, and in 2024 Change Research found just 5% of Americans held an unfavorable impression of women who choose not to have children.",
+     "objection_url": "https://changeresearch.substack.com/p/claws-and-effect"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n7.e0",
+     "verdict": "confirmed",
+     "note": "Mother Jones (Aug. 14, 2024) reports the NWLC Action Fund and Morning Consult poll of more than 1,700 registered voters, Aug. 1-2. It gives 53% of women without kids and 52% of parents (51% of voters overall) calling guaranteeing child care a very important priority. The item reads \"guaranteeing access to child care for everyone who needs it\", so the finding drops \"access to\", which changes nothing material. One search found no topline or crosstabs from NWLC itself, so the figures are secondhand."
+    },
+    {
+     "id": "n7.e1",
+     "verdict": "confirmed",
+     "note": "The same article gives 51% of women without kids overall strongly agreeing that supporting families and children should be a top federal priority, against 49% of parents and 47% of voters overall. The quote matches."
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "confirmed",
+     "note": "Pew report (released July 25, 2024), pp. 22-23. It gives 19% of adults 50+ without children worrying extremely or very often about being lonely as they age, and says \"There are no gender differences when it comes to worries about having enough money, being lonely...\". The 15% for parents 50+ comes from a separate ATP survey of 3,122 parents (May 13-19, 2024), as the finding says. The quote is on p. 10 and again on p. 23."
+    },
+    {
+     "id": "n8.e1",
+     "verdict": "confirmed",
+     "note": "Pew p. 29: \"Women are more likely than men to say they are close with at least one niece or nephew (74% vs. 64%).\" The base is adults 50+ without children who have nieces or nephews, and the 11% with none are excluded, as the finding says."
+    },
+    {
+     "id": "n8.a0",
+     "verdict": "confirmed",
+     "note": "Pew p. 21, Differences by gender, adults 50+ without children: women are more likely than men to say not having children made it harder to keep up relationships with friends who have kids (30% vs. 24%, among those who did not say it does not apply). Pew adds that roughly half of each sex say it made no difference. The quote matches."
+    },
+    {
+     "id": "n9.e0",
+     "verdict": "confirmed",
+     "note": "Pew p. 17: \"adults under 50 are about four times as likely as those ages 50 and older to say concerns about the environment, including climate change, are a major reason (26% vs. 6%).\" The younger group is adults 18-49 of both sexes who say they are unlikely to have children. The older group is adults 50+ without children."
+    },
+    {
+     "id": "n9.e1",
+     "verdict": "confirmed",
+     "note": "Pew p. 7 (overview) and p. 17 give concerns about the state of the world, other than the environment, as a major reason for 38% of adults under 50 unlikely to have children against 13% of adults 50+ without children. The quote is on p. 7."
+    },
+    {
+     "id": "n9.a0",
+     "verdict": "corrected",
+     "finding": "Pew found that women and men 18 to 49 who say they are unlikely to have children cite concerns about the environment and the state of the world at similar rates, and that among adults 50 and older without children, men cite the state of the world as a major reason more often than women (15% vs. 10%).",
+     "group_reading": "10% (women 50 and older without children, state of the world)",
+     "comparison_reading": "15% (men 50 and older without children)",
+     "quote": "Among adults ages 18 to 49, women and men cite many of these factors at similar rates.",
+     "url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf",
+     "note": "The quote is on p. 18 and covers only adults 18-49, where the two significant gender gaps are not wanting children and negative family experiences (chart note, p. 11). The finding says there is no gender gap on these reasons with no age limit, but p. 15 says of adults 50+: \"Men are also more likely than women to point to concerns about the state of the world (15% vs. 10%)\". So the gap among older adults runs toward men. The doubt still holds and is somewhat stronger. The point that Pew's comparison is with older adults without children, not with mothers, is correct."
+    },
+    {
+     "id": "n10.e0",
+     "verdict": "confirmed",
+     "note": "Pew p. 18, Differences by age: adults 18 to 39 are more likely than adults in their 40s to cite \"They can't afford to raise a child (41% vs. 22%)\". The base is adults 18-49 without children who say they are unlikely to have them, both sexes. For all adults under 50 the figure is 36% (p. 17)."
+    },
+    {
+     "id": "n10.e1",
+     "verdict": "confirmed",
+     "note": "KFF, published Oct. 8, 2026, from the 2026 KFF Women's Health Survey (fielded Mar. 11 to Apr. 14, 2026): \"Less than a quarter of reproductive age women (23%) are considering having or adopting a child in the near future, including 24% of those who do not currently have children (under 18 years old).\" Key Takeaways put the window at the next three years. The group is women 18-49 with no children under 18, so some may have grown children."
+    },
+    {
+     "id": "n10.e2",
+     "verdict": "confirmed",
+     "note": "KFF Key Takeaways: \"Four in ten women say they are more likely to consider having children if the government assisted with childcare costs (43%).\" The base is all women 18-49, not women without children, as group_reading says. The body says about half say the policies would have little or no impact."
+    },
+    {
+     "id": "n10.a0",
+     "verdict": "confirmed",
+     "note": "KFF: just over one-third (37%) of women not considering having a child in the near future say these policies (child care help and paid leave) would affect their plans, \"but most say they would not make much difference or any at all.\" The words \"most say they would not make much difference or any at all\" refer to women not considering a child, as the finding says."
+    },
+    {
+     "id": "n11.e0",
+     "verdict": "confirmed",
+     "note": "Pew p. 15, Differences by gender, adults 50+ without children: \"And about one-in-five women (18%) say infertility is a major reason they didn't have children, while 12% of men say the same.\" The survey item is \"infertility or other medical reasons\" (p. 14). On the same page Pew calls the gender differences in reasons \"modest\"."
+    },
+    {
+     "id": "n11.e1",
+     "verdict": "confirmed",
+     "note": "Pew p. 14: among adults 50+ without children, those who wanted children at one point are more likely than those who never wanted them to name infertility as a major reason (25% vs. 5%). The quote matches."
+    },
+    {
+     "id": "n11.e2",
+     "verdict": "confirmed",
+     "note": "CDC NCHS NSFG key statistics, table of women aged 15-49 by childlessness status: nonvoluntarily childless (expect none, physically unable to have children) is 3.3% in 2015-2017 and 3.2% in 2017-2019. The 3.2% is a share of all women 15-49, not of childless women, and the finding states it that way."
+    },
+    {
+     "id": "n12.e0",
+     "verdict": "confirmed",
+     "note": "IRS EITC tables, tax year 2025: no qualifying children $649, 1 child $4,328, 2 children $7,152, 3 or more $8,046. The page also gives tax year 2026: $664, $4,427, $7,316, $8,231."
+    },
+    {
+     "id": "n12.e1",
+     "verdict": "confirmed",
+     "note": "Census Bureau P70-173, \"Childless Older Americans: 2018\" (Valerio, Knop, Kreider, He; August 2021), using the 2018 SIPP for adults 55 and older. The quote is on p. 15. Table 4 gives 2.5% of childless adults and 1.5% of parents receiving money from family or friends. Table 5 gives 12.4% of childless adults and 9.1% of parents below poverty; for women alone it is 12.2% of childless women and 10.5% of mothers. The finding has no readings, but these are the figures."
+    },
+    {
+     "id": "n12.a0",
+     "verdict": "corrected",
+     "finding": "In the National Women's Law Center Action Fund and Morning Consult poll of registered voters in August 2024, 47% of women without children called re-expanding the Child Tax Credit a very important government priority, against 48% of voters overall and more than 50% of parents.",
+     "group_reading": "47%",
+     "comparison_reading": "48% (voters overall)",
+     "quote": "compared to 47 percent of childless women overall and 48 percent of voters overall",
+     "url": "https://fullsite.motherjones.com/politics/2024/08/jd-vance-childless-cat-ladies-study",
+     "note": "The figures are right: 47% of women without children against 48% of voters overall, on the Child Tax Credit. The finding's second half, \"no survey I found shows them asking for a larger credit for workers without children\", is the researcher's own report of a search. No source supports it and it cannot stand on a public page, so it is dropped. The full sentence also says more than 50% of parents and of women without kids who have cats rated the credit a very important priority."
+    }
+   ],
+   "ties": [
+    {
+     "need": 7,
+     "tie": "shown",
+     "objection": "Women without children who call guaranteed child care a very important government priority may be backing a policy for other people's families, so a poll of political priorities shows a view shared with parents rather than a need women without children have themselves.",
+     "objection_url": "https://fullsite.motherjones.com/politics/2024/08/jd-vance-childless-cat-ladies-study"
+    },
+    {
+     "need": 8,
+     "tie": "shown",
+     "objection": "Adults 50 and older without children worry often about loneliness at 19% against 15% for parents 50 and older, but Pew took the two figures from separate surveys and never tested the gap, so loneliness may weigh somewhat more on people without children rather than being common ground.",
+     "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+    },
+    {
+     "need": 9,
+     "tie": "shown",
+     "objection": "Women without children are not separated out in the Pew figures, which compare adults under 50 who are unlikely to have children with adults 50 and older without children and find women and men under 50 citing these reasons at similar rates, so the 26% against 6% gap reflects age, not anything particular to women without children.",
+     "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+    },
+    {
+     "need": 10,
+     "tie": "shown",
+     "objection": "Women without children who still want them are not the people Pew measured, because the 41% against 22% gap on affordability is among adults of both sexes, 18 to 39 and in their 40s, who say they are unlikely ever to have children.",
+     "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+    },
+    {
+     "need": 11,
+     "tie": "shown",
+     "objection": "Women 50 and older without children name infertility or other medical reasons as a major reason only 18% of the time against 12% for men, a gap Pew calls modest, and the survey never asks whether any of them sought or were denied fertility treatment such as IVF.",
+     "objection_url": "https://pewresearch.org/wp-content/uploads/sites/20/2024/07/PST_2024.7.26_adults-without-children_REPORT.pdf"
+    },
+    {
+     "need": 12,
+     "tie": "shown",
+     "objection": "Women without children carry no child-rearing costs, so the gap between the $649 maximum Earned Income Tax Credit for a worker with no qualifying children and the $4,328 maximum with one qualifying child reflects the cost of raising a child rather than showing that women without children are underserved.",
+     "objection_url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "confirmed",
+     "note": "Pew report p.25: 71% of adults 18 to 49 unlikely to have children say a fulfilling life does not have much to do with having children; p.19: 66% of adults 50+ without children say the same. The quote appears verbatim, including Pew's typo 'much do to'. The figures cover adults of both sexes, not women only, and the finding says so."
+    },
+    {
+     "id": "s1",
+     "verdict": "confirmed",
+     "note": "Pew report pp.11 and 18: among adults 18 to 49 without children who say they are unlikely to have them, 64% of women and 50% of men call 'they just don't want to' a major reason. The quote is the chart title on p.11."
+    },
+    {
+     "id": "s2",
+     "verdict": "confirmed",
+     "note": "Pew report p.28: 42% of women 50+ without children say they felt pressure from society in general to have children at least sometimes when they were younger, against 27% of men. The quote is the chart title on p.28."
+    },
+    {
+     "id": "s3",
+     "verdict": "confirmed",
+     "note": "Mother Jones (Julianne McShane, Aug. 14, 2024) reports the NWLC Action Fund and Morning Consult poll of more than 1,700 registered voters on August 1 and 2. 51% of women without kids overall strongly agree, against 49% of parents and 47% of voters overall. The quote matches the article's sentence, which opens with 62% for cat-owning women without kids. The poll was commissioned by an advocacy group, and the 2-point gap is likely within the margin of error."
+    },
+    {
+     "id": "s4",
+     "verdict": "confirmed",
+     "note": "Pew report p.10 has the quote verbatim. Extra work: 35% of the employed younger group and 33% of the employed older group. P.22: 38% of employed women 50+ without children say they were given less flexibility at work than people with children, against 26% of men."
+    },
+    {
+     "id": "s5",
+     "verdict": "confirmed",
+     "note": "Pew report p.20 has the quote verbatim: 58% of adults 50+ without children say people with children have it easier in having someone to care for them as they age. This is a figure for both sexes; separately, p.23 says 34% of women vs 20% of men worry frequently about having someone to care for them."
+    },
+    {
+     "id": "a0",
+     "verdict": "confirmed",
+     "note": "Pew report p.18 has the quote verbatim: 64% of women vs 50% of men 18 to 49 who are unlikely to have children call not wanting to a major reason."
+    },
+    {
+     "id": "a1",
+     "verdict": "confirmed",
+     "note": "Pew report pp.11 and 18: among adults 18 to 49 unlikely to have children, 22% of women vs 13% of men call negative experiences with their own family growing up a major reason. The quote is the bullet on p.11."
+    },
+    {
+     "id": "a2",
+     "verdict": "confirmed",
+     "note": "Pew report p.21 has the quote verbatim: 60% of women vs 54% of men 50+ without children say not having children made it easier to save for the future."
+    },
+    {
+     "id": "a3",
+     "verdict": "confirmed",
+     "note": "Pew report pp.7 and 17: 26% of adults 18 to 49 unlikely to have children vs 6% of adults 50+ without children name environmental concerns, including climate change, as a major reason. The comparison is between the two age groups, both sexes, as the finding says."
+    },
+    {
+     "id": "a4",
+     "verdict": "confirmed",
+     "note": "Pew report p.16 has the quote verbatim: among adults 50+ without children, 34% with a postgraduate degree vs 24% with a bachelor's degree only say wanting to focus on other things was a major reason. The figure covers both sexes."
+    },
+    {
+     "id": "c0",
+     "verdict": "confirmed",
+     "note": "Pew report pp.11 and 21: 50% of women vs 39% of men 50+ without children say career success has been easier, counting only those who did not say the item does not apply to them. The quote matches the p.11 bullet."
+    },
+    {
+     "id": "c1",
+     "verdict": "confirmed",
+     "note": "Pew report p.21: 60% of women vs 54% of men 50+ without children say not having children made it easier to save for the future. The quote is verbatim."
+    },
+    {
+     "id": "c2",
+     "verdict": "confirmed",
+     "note": "NBC News 2024 exit poll, Parents rows: women without children (38% of voters) 55% Harris, 44% Trump; men without children (34%) 44% Harris, 54% Trump; women with children (14%) 51% Harris, 47% Trump. The underlying question asks about children under 18 living in the home, so the 'without' group includes mothers of grown or non-resident children."
+    },
+    {
+     "id": "c3",
+     "verdict": "confirmed",
+     "note": "Mother Jones, Aug. 14, 2024, reporting the NWLC Action Fund and Morning Consult poll of Aug. 1 to 2, 2024: 51% of women without kids strongly agree, against 49% of parents and 47% of all voters. The quote fragment matches the article's sentence. 'No less supportive' is an inference from a 2-point gap."
+    },
+    {
+     "id": "c4",
+     "verdict": "confirmed",
+     "note": "Daniel A. Cox, 'All the single ladies are backing Kamala', Survey Center on American Life, Oct. 16, 2024: in a 2023 Pew survey more than seven in 10 single women identified as or leaned Democratic, compared with 45% of married women. The article is from 2024 and the data from 2023. Single women are a stand-in group, as the finding says."
+    },
+    {
+     "id": "r0",
+     "verdict": "confirmed",
+     "note": "NBC News 2024 exit poll: women without children were 38% of voters, 55% Harris and 44% Trump; women with children were 14%, 51% Harris and 47% Trump. The 4-point Harris gap is right. The question is about children under 18 living in the home."
+    },
+    {
+     "id": "r1",
+     "verdict": "confirmed",
+     "note": "NBC News 2024 exit poll, gender by marital status: non-married women (26% of voters) 61% Harris, 38% Trump; married women (26%) 47% Harris, 52% Trump."
+    },
+    {
+     "id": "r2",
+     "verdict": "confirmed",
+     "note": "Strasser et al., Health Affairs 44(1), 2025, on GW's Himmelfarb repository. The abstract says tubal sterilization and vasectomy visits rose after May 2022 among participants ages 19 to 26, with significant increases in states deemed likely to ban abortion. The data are IQVIA claims plus MyVoice surveys from 2022 to 2023. Men are included, and the study does not separate out people without children."
+    },
+    {
+     "id": "r3",
+     "verdict": "confirmed",
+     "note": "Pew report p.38 (analysis of the 2021 and 2022 SIPP) has the quote verbatim. Of women 65+, 21% without children are employed vs 14% of mothers; of women 50+, 46% vs 37%. The report adds that the gap among women 50 to 64 is not significant. In this chapter 'children' means biological children only."
+    },
+    {
+     "id": "r4",
+     "verdict": "confirmed",
+     "note": "Pew report p.40 has the quote verbatim. The p.40 chart for unmarried adults 50+ (both sexes) shows household income of $4,017 vs $3,553, net worth of $203,900 vs $122,241 and retirement accounts of $3,800 vs $0. The data are from the 2021 and 2022 SIPP, and 'unmarried' includes people living with a partner."
+    },
+    {
+     "id": "sp0",
+     "verdict": "confirmed",
+     "note": "Pew report pp.5 and 13: of adults 50+ who never had children, 38% wanted children at some point, 32% never wanted them and 25% were not sure. P.13: 'There are no differences between men and women on this question.'"
+    },
+    {
+     "id": "sp1",
+     "verdict": "confirmed",
+     "note": "CDC NSFG Key Statistics, 'Percent distribution of women aged 15-49 by childlessness status', 2017-2019: temporarily childless 31.8, voluntarily childless 9.8, nonvoluntarily childless 3.2. These are percentages of all women 15 to 49, as the finding states."
+    },
+    {
+     "id": "sp2",
+     "verdict": "confirmed",
+     "note": "Census Bureau America Counts story by Anita Li, Sept. 23, 2025, using the CPS Fertility Supplement: about 40% of women 30 to 34 were childless in 2024, up from about 29% in 2014, and childlessness among women 45 to 50 fell from 16.7% to 14.9%. It also reports a rise from about 50% to 63% among women 25 to 29."
+    },
+    {
+     "id": "sp3",
+     "verdict": "corrected",
+     "finding": "Ipsos reported in September 2024 that 31% of women who own cats and have no children living at home identify as Republican, against 36% of everyone else, and 40% as Democrats, 4 points more than everyone else; in NBC News's 2024 exit poll, 44% of women with no children under 18 living in their home voted for Trump.",
+     "group_reading": "31% Republican, 40% Democrat (cat-owning women with no children living at home)",
+     "comparison_reading": "36% Republican, about 36% Democrat (everyone else)",
+     "quote": "one in three (31%) childless cat ladies identify as Republican (vs. 36% of everyone else.)",
+     "url": "https://www.ipsos.com/en-us/node/1030046",
+     "kind": "survey",
+     "note": "The figures are right, but the group is wrong. Ipsos's 'childless cat ladies' are not women without children: the article says '\"Childless\" in our definition means they don't have kids living at home', so mothers of grown children count. Only cat owners are included. The comparison group, 'everyone else', is every other respondent, men included. The NBC exit poll group is likewise defined by children under 18 living in the home."
+    }
+   ],
+   "ties": []
+  }
+ }
+}
