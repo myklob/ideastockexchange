@@ -297,6 +297,272 @@
    "to": "",
    "why": "The section lists what was looked for and not found; this line records something never looked for.",
    "check": "The from text matches. The line records something that was never looked for, under a heading for what was looked for and not found. No rewording would make it fit that section, and fault 24's own fix is to drop it."
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.conclusions[7].evidence.finding",
+   "action": "reword",
+   "from": "In Pew's 2019-20 surveys, 18% of Reform Jews approved of Trump's job performance, against 81% of Orthodox Jews and 40% of U.S. adults (January 2020).",
+   "to": "In Pew's 2019-20 survey, 18% of Reform Jews approved of Donald Trump's job performance as president, against 81% of Orthodox Jews.",
+   "why": "The U.S. adults figure (40% approval) means most U.S. adults also disapproved. That contradicts a section of conclusions the comparison group answers the opposite way. The row's comparison group is Orthodox Jews, so only that figure stays.",
+   "check": "The from text matches. The c7 quote and the second reader's note confirm 18% of Reform Jews and 81% of Orthodox Jews approved of Donald Trump's job performance as president. Dropping the U.S. adults figure removes the comparison where most of the comparison group agrees, so the row now fits its section. 'Survey' in the singular is correct now that only the Jewish sample is cited.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.organised",
+   "action": "reword",
+   "from": "Congregations join the Union for Reform Judaism (URJ), which by its Religious Action Center's count has 825 congregations across North America with about 2 million Reform Jews. Reform rabbis belong to the Central Conference of American Rabbis (CCAR). The Religious Action Center of Reform Judaism (RAC) runs the movement's advocacy in Washington and through state chapters. Women of Reform Judaism is an affiliate. Many people who call themselves Reform belong to no synagogue, so the organisations reach only part of the group.",
+   "to": "Congregations join the Union for Reform Judaism (URJ), which by its Religious Action Center's count has 825 congregations across North America with about 2 million Reform Jews. That count is the movement's own and covers North America, not the U.S. alone, so it cannot be set directly against the figure of about 2.1 million U.S. adults who call themselves Reform, worked out from Pew's 2019-20 survey. Reform rabbis belong to the Central Conference of American Rabbis (CCAR). The Religious Action Center of Reform Judaism (RAC) runs the movement's advocacy in Washington and through state chapters. Women of Reform Judaism is an affiliate. Many people who call themselves Reform belong to no synagogue, so the organisations reach only part of the group.",
+   "why": "The movement's count sat beside Pew's 2.1 million as if both measured the same people, so the closing sentence about partial reach looked self-contradictory. The new wording says the two counts cover different things and keeps the sentence about people who belong to no synagogue.",
+   "check": "Right in aim: saying the movement's figure covers North America and is the movement's own resolves the apparent contradiction. Two problems with the words. First, the rewrite no longer says the 825 congregations are the URJ's, which the original said and a narrower wording keeps. Second, it calls the 2.1 million 'Pew's survey count', but the research's size field says that number is computed from two Pew figures and is not a count Pew gives. The corrected words keep the URJ link and name the 2.1 million estimate exactly as the size field gives it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.needs[7].evidence[1].group_reading",
+   "action": "reword",
+   "from": "54% of Jewish Democratic voters",
+   "to": "54% of Jewish Democratic voters named protecting democracy as one of their most important issues in deciding how to vote",
+   "why": "The Measured figure never said what the 54% chose. It now names the answer.",
+   "check": "The from text matches. The finding, its quote and the second reader's note (Protecting Democracy, '% one of the most important', 54% among Dem voters) support the new words. The figure now names its population and its answer, which fixes fault 5.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.needs[7].evidence[1].question",
+   "action": "drop",
+   "from": "Most important issue when deciding how to vote",
+   "to": "",
+   "why": "The figure now states the answer and the occasion, so the label in quotation marks would only repeat it. Every Measured line now states its answer once.",
+   "check": "The from text matches. With the answer and the occasion now in the figure, the quoted question would only repeat them. Dropping a question leaves an empty string, which the renderer skips.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "research.needs[10].evidence[2].group_reading",
+   "action": "reword",
+   "from": "14% of Reform Jews",
+   "to": "14% of Reform Jews say religion is very important in their lives",
+   "why": "The figure did not say which answer the 14% gave. It now says very important.",
+   "check": "The from text matches. The quote ('say religion is ____ in their lives ... Very important ... Reform 14') and the n10.e2 note support 'say religion is very important in their lives'. This fixes fault 6.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "research.needs[10].evidence[2].question",
+   "action": "drop",
+   "from": "How important is religion in your life?",
+   "to": "",
+   "why": "The figure now states the answer, so the question after it would repeat the same words. This follows the same pattern as the other Measured lines.",
+   "check": "The from text matches. With the answer in the figure, the open question repeats it. The drop fits the pattern of the other Measured lines.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.needs[6].evidence[1].group_reading",
+   "action": "reword",
+   "from": "17% of Reform Jews",
+   "to": "17% of Reform Jews rated Donald Trump's handling of immigration excellent or good",
+   "why": "The figure did not say which rating it counts. It now says excellent or good.",
+   "check": "The from text matches. The quote ('rated Trump's handling of the following issues as \"excellent\" or \"good\" ... Immigration ... Reform 17') supports the words, and the tie already says Donald Trump. This fixes fault 7.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.needs[6].evidence[1].question",
+   "action": "drop",
+   "from": "Rating of Trump's handling of immigration",
+   "to": "",
+   "why": "This was a topic label, not a question, and with the rating now in the figure it would repeat the same words.",
+   "check": "The from text matches. The label was a topic, not a question, and the figure now states the rating, so the label would repeat it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.conclusions[4].evidence.group_reading",
+   "action": "drop",
+   "from": "58% eliminate or cut; 33% keep",
+   "to": "",
+   "why": "The Measured line repeated What shows it in a cryptic form that did not name the group or say which Conservative figure was which. What shows it already gives each group's figures.",
+   "check": "The from text matches. The line repeated the finding in a harder form; 58, 33, 54 and 53 all appear in the finding. The current renderer (commit 957928b) already leaves off a conclusion's reading that shares a figure with its finding, so the drop changes nothing a reader would see except removing a cryptic line. The finding still gives each group's keep figure, which is what makes the conclusion run against the comparison group.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.conclusions[5].evidence.group_reading",
+   "action": "drop",
+   "from": "21% approve, 70% disapprove",
+   "to": "",
+   "why": "The Measured line mostly repeated What shows it. Its one caveat, the small Orthodox sample, moves into the finding.",
+   "check": "The from text matches. The figures repeat the finding. The one thing only this line carried, the small-sample caveat, is kept by edit 10.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.conclusions[5].evidence.finding",
+   "action": "reword",
+   "from": "In the Jewish Electorate Institute's August-September 2026 survey, 21% of Reform Jews approved of the U.S. military action against Iran and 70% disapproved, against 63% approval among Orthodox Jews.",
+   "to": "In the Jewish Electorate Institute's August-September 2026 survey, 21% of Reform Jews approved of the U.S. military action against Iran and 70% disapproved, against 63% approval among Orthodox Jews, a sample the pollster marks as small.",
+   "why": "Keeps the small-sample caveat that only the dropped Measured line carried.",
+   "check": "The from text matches. The asterisk on 'Orthodox*' in the quote, the c5 note ('small sample') and the n12.e0 note ('marked as a small sample') support the caveat. The renderer now hides the Measured line, so this edit is the only way the caveat stays on the page. No number, date or name changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.conclusions[6].evidence.group_reading",
+   "action": "drop",
+   "from": "84% should",
+   "to": "",
+   "why": "The Measured line mostly repeated What shows it, which already gives both groups' figures.",
+   "check": "The from text matches. '84% should' and the Orthodox 9% are already in the finding, and the renderer would hide the line anyway because it shares figures with the finding. Only the Orthodox 82% 'should not' is lost, and it adds nothing to the contrast the finding already shows.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    3,
+    11
+   ],
+   "path": "research.conclusions[7].evidence.group_reading",
+   "action": "drop",
+   "from": "18% approved, 82% disapproved",
+   "to": "",
+   "why": "The Measured line mostly repeated What shows it, which already gives both groups' figures.",
+   "check": "The from text matches. 18% and 81% are in the edited finding, so the line mostly repeats it, and the renderer would hide it because it shares figures with the finding. The fault 11 cleanup is consistent across all four conclusion rows.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    12
+   ],
+   "path": "research.splits[0]",
+   "action": "reword",
+   "from": "A partisan minority: about one in five Reform Jews identify with or lean toward the Republican Party, and 15% voted Republican for the House in 2026, so Reform positions are not unanimous Democratic positions.",
+   "to": "A partisan minority: about one in five Reform Jews identify with or lean toward the Republican Party, while about four in five identify with or lean toward the Democratic Party.",
+   "why": "The 2026 House vote figure came from a source this row does not cite, and 'Reform positions are not unanimous Democratic positions' was unclear. The row now says only what its Pew finding shows (18% and 80%).",
+   "check": "The from text matches. The sp0 finding and note (18% Republican or lean, 80% Democratic or lean) support 'about one in five' and 'about four in five'. Removing the 2026 House figure, which had no source on this row, and the unclear closing clause fixes fault 12. The 2026 figure still appears on the page under What They Did with its own source.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[0].value",
+   "action": "reword",
+   "from": "religious liberty",
+   "to": "religious freedom",
+   "why": "The abortion need serves 'religious freedom'. One value gets one name.",
+   "check": "The from text matches. needs[1].value is 'religious freedom', so both rows now use one name for one value. This fixes fault 14.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    15,
+    24
+   ],
+   "path": "research.record_note",
+   "action": "reword",
+   "from": "Reform-specific figures come mainly from two sources: Pew's 2019-20 survey of 4,718 U.S. Jews, now six to seven years old and gathered before the October 2023 attack and the Gaza war, and two 2026 Jewish Electorate Institute online polls of 800 Jewish adults or voters (Reform about 38% of the sample, so roughly 300 Reform respondents with larger margins of error). Positions on church-state separation, abortion, immigration, racial justice, LGBTQ rights and elections come from the URJ, RAC and CCAR, which speak for congregations and rabbis, not from polls of Reform laypeople. The abortion and church-state survey figures (PRRI) cover all Jewish Americans, not Reform Jews alone. Some Pew comparisons with U.S. adults use slightly different answer options, as Pew notes.",
+   "to": "Reform-specific figures come mainly from two sources: Pew's 2019-20 survey of 4,718 U.S. Jews, now six to seven years old and gathered before the October 2023 attack and the Gaza war, and two 2026 Jewish Electorate Institute online polls of 800 Jewish adults or voters (Reform about 38% of the sample, so roughly 300 Reform respondents with larger margins of error). Positions on church-state separation, abortion, immigration, racial justice, LGBTQ rights and elections come from the URJ, RAC and CCAR, which speak for congregations and rabbis, not from polls of Reform laypeople. The abortion and church-state survey figures, from the Public Religion Research Institute (PRRI), cover all Jewish Americans, not Reform Jews alone. On how much discrimination Jews, Black Americans, Muslims, and gays and lesbians face, Pew gave U.S. adults slightly different answer options from those it gave Jews, so those gaps are not exact like-for-like comparisons.",
+   "why": "Spells out PRRI at its first use. Replaces the unspecified warning with the comparisons Pew says used different answer options (the discrimination questions, per the confirmed n2.a0, n4.e0 and n5.e1 notes). The Trump approval comparison with U.S. adults is no longer on the page after the fault 3 edit.",
+   "check": "The from text matches. The tie's wording supports spelling out the Public Religion Research Institute at its first use. The notes on n2.a0, n2.e0, n4.e0, n5.e1 and c1 confirm that Pew gave the general public slightly different response options on the discrimination battery. The rewrite names only items that appear on the page: Jews, Black Americans, Muslims, and gays and lesbians. The other comparison with different options, the Trump approval figure for U.S. adults (c7 note), comes off the page with edit 0. This fixes faults 15 and 24.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.record[1].evidence.finding",
+   "action": "reword",
+   "from": "Georgetown Law's ICAP filed suit in federal court in Washington for more than two dozen Christian and Jewish bodies, with testimonials from each plaintiff including the URJ and the CCAR, claiming violations of the First Amendment and the Religious Freedom Restoration Act.",
+   "to": "Georgetown Law's Institute for Constitutional Advocacy and Protection filed suit in federal court in Washington for more than two dozen Christian and Jewish bodies, with testimonials from each plaintiff including the URJ and the CCAR, claiming violations of the First Amendment and the Religious Freedom Restoration Act.",
+   "why": "Spells out ICAP, which the sentence used without explaining. The full name is the source's publisher.",
+   "check": "The from text matches. The source's publisher field gives 'Institute for Constitutional Advocacy and Protection, Georgetown Law', so spelling out ICAP is supported. This fixes fault 17.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.not_found[1]",
+   "action": "reword",
+   "from": "AJC's 2025 State of Antisemitism in America report and Survey of American Jewish Opinion: AJC's pages could not be opened, so no figures by branch of Judaism from AJC were read.",
+   "to": "The American Jewish Committee's 2025 State of Antisemitism in America report and Survey of American Jewish Opinion: the committee's pages could not be opened, so no figures by branch of Judaism from the committee were read.",
+   "why": "AJC was never spelled out anywhere on the page.",
+   "check": "The from text matches. AJC is the American Jewish Committee, which publishes the State of Antisemitism in America report and the Survey of American Jewish Opinion. Spelling out the abbreviation changes no name. 'The committee' points back to the organisation the same sentence names, so the entry stands on its own. This fixes fault 18.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.needs[5].evidence[0].question",
+   "action": "drop",
+   "from": "Should rabbis perform same-sex marriage ceremonies?",
+   "to": "",
+   "why": "The figure already says rabbis should perform same-sex marriage ceremonies, so the question after it repeated the same words.",
+   "check": "The from text matches. The group reading already states the answer in the question's own words, so the question repeats it. The Measured line keeps 84% against 9% of Orthodox Jews and 63% of Conservative Jews. This fixes fault 22.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.needs[3].evidence[0].question",
+   "action": "drop",
+   "from": "Can a way be found for Israel and an independent Palestinian state to coexist peacefully?",
+   "to": "",
+   "why": "The figure already says a way can be found for Israel and an independent Palestinian state to coexist peacefully, so the question after it repeated the same words.",
+   "check": "The from text matches. The group reading already states the answer in the question's own words. The Measured line keeps 65% against 55% of U.S. adults and 29% of Orthodox Jews. This fixes fault 22 for the Israel row.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.definition",
+   "action": "reword",
+   "from": "Reform Jews are U.S. adults who identify with the Reform movement, the largest branch of American Judaism (37% of Jewish adults in Pew's 2019-20 survey); their congregations affiliate with the Union for Reform Judaism. Unlike Orthodox Jews, very few Reform Jews say observing Jewish law is essential to being Jewish (5% against 83%), and they are less attached to Israel (58% against 78%) and less religious (14% say religion is very important, against 33%) than Conservative Jews. Identifying as Reform does not require synagogue membership: 36% of Jews who belong to no synagogue still call themselves Reform, and 12% of Reform Jews describe their religion as none.",
+   "to": "Reform Jews are U.S. adults who identify with the Reform movement, the largest branch of American Judaism (37% of Jewish adults in Pew's 2019-20 survey); their congregations affiliate with the Union for Reform Judaism. Unlike Orthodox Jews, very few Reform Jews say observing Jewish law is essential to being Jewish (5% against 83%), and they are less attached to Israel (58% against 78%) and less religious (14% say religion is very important, against 33%) than Conservative Jews. Identifying as Reform does not require synagogue membership: 36% of Jews who belong to no synagogue still call themselves Reform, and 12% of Reform Jews describe their religion as none. The Reform label is more common among older Jews: in Pew's 2019-20 survey, 44% of Jews 65 and older identified as Reform, against 29% of Jews ages 18 to 29.",
+   "why": "The age figures (from the confirmed sp4 finding) describe who the group is, not a split of views inside it, so they move to Who They Are in plain words.",
+   "check": "The from text matches. The sp4 finding and the second reader's note (Pew p.58: Reform is 44% of Jews 65 and older and 29% of Jews 18 to 29) support the added sentence word for word. 'More common among older Jews' states no more than those two figures show. Who They Are is where the fault asked for the age figures to go, and nothing else in the definition changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.splits[4]",
+   "action": "drop",
+   "from": "Age: the Reform label is held far more by older than younger Jews, so the group's views lean toward older cohorts.",
+   "to": "",
+   "why": "The figures show what share of each age group calls itself Reform, not a division of views inside the group, and 'cohorts' is not a plain word. The figures now sit in Who They Are.",
+   "check": "The from text matches the split. The row described the group's age makeup, not a division of views, and used 'cohorts'. Its figures survive in the definition through edit 20. A drop only marks the row, so the verdict ids stay aligned.",
+   "round": 2
   }
  ],
  "turned_down": [
@@ -316,6 +582,11 @@
   {
    "fault_id": 14,
    "reason": "A display fault: the definition of Drives under the Needs table and the Common Ground caption come from the site's code, not from the group's research, so the wording is being fixed in the renderer."
+  },
+  {
+   "fault_id": 13,
+   "reason": "The 'Fits' list on the lawsuit row is not built from any sentence. It comes from the row's list of need numbers (research.record[1].predicts is [6, 0]), and need 0 is the government-neutrality need. Rewording or dropping text cannot change that list, and dropping the whole row would also remove the immigration need it does fit. The fix is to remove 0 from research.record[1].predicts, leaving [6].",
+   "round": 2
   }
  ]
 }

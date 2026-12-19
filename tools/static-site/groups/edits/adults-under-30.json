@@ -299,6 +299,379 @@
    "to": "2024",
    "why": "2024 is the year the research gave for the Gallup analysis. The finding already says the figures are from 2023, so the citation carries only the publication year.",
    "check": "The 'from' text matches. The research itself dated the Gallup analysis 2024 in its title, so the year field takes the research's own publication year. The finding and the sp1 note keep the 2023 data year."
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.conclusions[0]",
+   "action": "drop",
+   "from": "Palestinians deserve more sympathy than Israelis in the Middle East conflict.",
+   "to": "",
+   "why": "The section holds conclusions that most of the comparison group does the opposite of. All U.S. adults in the same Gallup poll also sympathized more with the Palestinians (41% against 36%), and for adults 55 and older only the Palestinian share (31%) is given, so no comparison group is shown leaning toward the Israelis. Rewording to the poll question would not fix the comparison, so the row does not belong here. The Gallup reading stays on the page under the Israel and Gaza need.",
+   "check": "The from text matches conclusions[0]. All U.S. adults also sympathized more with the Palestinians (41% against 36%; the second reader's note on c0 adds that the gap is not statistically significant), and for adults 55 and older only the Palestinian share is given. No comparison group in which most do the opposite is sourced, so no narrower wording fits the section and dropping the row is right. The reading stays on the page under need 7.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.needs[11].evidence[1].question",
+   "action": "reword",
+   "from": "Not working, and not being able to find work contributed",
+   "to": "Not working, and said being unable to find work was one reason",
+   "why": "The measure's name was an unfinished phrase. It now says what the 15% counts: adults under 30 who were not working and named being unable to find work as one reason.",
+   "check": "The from text matches exactly. 'Was one reason' fairly renders the Fed's 'contributed', and the new name fixes the unfinished phrase. The 'Share of the group' label already says the 15% is a share of the whole group.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.needs[11].tie_claim",
+   "action": "reword",
+   "from": "A larger share of adults under 30 than of U.S. adults are out of work because no job could be found.",
+   "to": "A larger share of adults under 30 than of adults 30 and older say being unable to find work is one reason they are not working.",
+   "why": "The tie had turned 'contributed' into 'because' and compared with all U.S. adults, for whom the Fed gives no figure. It now uses the measure as asked and compares with adults 30 and older, the comparison the Fed gives (the second reader's note on n11.e1: three times the rate among adults 30 and above). That figure is only in the second reader's note, not in the finding or its quote, so it is not added to the row.",
+   "check": "Right in aim. The edit drops 'because' and replaces all U.S. adults with adults 30 and older, which the second reader's confirmed note on n11.e1 supports (three times the rate among adults age 30 and above; no all-adult figure). The new sentence ends on a bare 'is one reason' that never says what it is a reason for. The corrected words say it, as the fault's fix proposed, and claim no more.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.needs[10].evidence[0].group_reading",
+   "action": "reword",
+   "from": "19% below expected path (ages 22 to 25)",
+   "to": "19% below expected path (workers 22 to 25 in AI-exposed occupations)",
+   "why": "The figure covers only workers 22 to 25 in AI-exposed occupations, as the finding and quote say, not everyone 22 to 25. The measure name stays as it is.",
+   "check": "The from text matches. The finding and quote limit the 19% to workers 22 to 25 in AI-exposed occupations, so the label is now narrower and accurate. The measure name is left as the fix asked.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "research.needs[4].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "Older Republicans",
+   "to": "Republicans 60 and older",
+   "why": "The source's older group is Republicans 60 and older (the second reader's notes on n4.e0 and c5; the second finding from the same poll already says 60 and older). The label gave no ages.",
+   "check": "The from text matches. The second reader's notes on n4.e0 ('Older' means 60 and over) and c5 ('their older counterparts (60+)') support 'Republicans 60 and older'.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "research.needs[4].tie_claim",
+   "action": "reword",
+   "from": "A smaller share of Republicans ages 18 to 29 than of older Republicans support expanding U.S. oil and gas production.",
+   "to": "A smaller share of Republicans ages 18 to 29 than of Republicans 60 and older support expanding U.S. oil and gas production.",
+   "why": "Same fix as the Measured line: the tie now names the ages of the comparison group the source used.",
+   "check": "The from text matches. The tie keeps its comparison form and now names the ages the source used (notes on n4.e0 and c5). Nothing else changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.conclusions[2].conclusion",
+   "action": "reword",
+   "from": "The manufacture, possession and sale of semiautomatic guns should be banned.",
+   "to": "The manufacture, possession and sale of semiautomatic guns known as assault rifles should be banned.",
+   "why": "Gallup asked about semiautomatic guns known as assault rifles (source title 'Assault Rifle Ban'; the second reader's note on c2). Leaving out the qualifier made it a ban on a far wider class of guns.",
+   "check": "The from text matches. The c2 note gives Gallup's question as a ban on 'semiautomatic guns known as assault rifles', and the source title says 'Assault Rifle Ban'. The conclusion is now narrower and matches what was asked.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.conclusions[2].evidence.finding",
+   "action": "reword",
+   "from": "In Gallup's October 2026 poll, 43% of adults 18 to 34 favored banning semiautomatic guns, against 54% of all U.S. adults and 61% of adults 55 and older.",
+   "to": "In Gallup's October 2026 poll, 43% of adults 18 to 34 favored banning semiautomatic guns known as assault rifles, against 54% of all U.S. adults and 61% of adults 55 and older.",
+   "why": "The evidence line now has the same qualifier as the question Gallup asked. All figures are unchanged.",
+   "check": "The from text matches exactly. The qualifier comes from Gallup's question (c2 note and source title). Every figure and date is unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.conclusions[2].evidence.question",
+   "action": "reword",
+   "from": "Favor banning the manufacture, possession and sale of semiautomatic guns",
+   "to": "Favor banning the manufacture, possession and sale of semiautomatic guns known as assault rifles",
+   "why": "The same qualifier was missing from the question that goes with the reading. It is now Gallup's wording.",
+   "check": "The from text matches. This is Gallup's question wording as the c2 note records it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.needs[5].against[1].point",
+   "action": "reword",
+   "from": "Adults 18 to 34 are less likely than older adults to favor banning semiautomatic guns (43% against 61% of those 55 and older, October 2026).",
+   "to": "Adults 18 to 34 are less likely than older adults to favor banning semiautomatic guns known as assault rifles (43% against 61% of those 55 and older, October 2026).",
+   "why": "The same Gallup figure appears again here, on the guns need, without the qualifier. It is fixed the same way (the second reader's note on n5.a1).",
+   "check": "The from text matches. The same Gallup figure has the same dropped qualifier here, and the n5.a1 note gives the full wording. This against-point is filed as a finding on the guns tie page, so readers see it. The fix narrows the claim and leaves all numbers unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    12
+   ],
+   "path": "research.splits[3].split",
+   "action": "reword",
+   "from": "Young adults without a college degree and not enrolled report more financial strain than college students and graduates.",
+   "to": "Adults 18 to 29 who are not enrolled in college and have no degree report more financial strain than adults 18 to 29 as a whole.",
+   "why": "The source gives no figure for college students or graduates. It compares the non-college group with all adults 18 to 29, a group that includes them, so the division now names the comparison that was actually made.",
+   "check": "The from text matches. The second reader's corrected sp3 says the source gives no figures for college students or graduates and compares with all adults 18 to 29. The new wording names the comparison actually made and is narrower.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    12
+   ],
+   "path": "verdicts.items[74].finding",
+   "action": "reword",
+   "from": "In the spring 2026 Harvard Youth Poll, 52% of adults 18 to 29 not enrolled in college and without a degree said they were struggling or just getting by (57% reported some financial vulnerability), against 45% of all adults 18 to 29 who said they were struggling to make ends meet or getting by with little financial security.",
+   "to": "In the spring 2026 Harvard Youth Poll, 52% of adults 18 to 29 not enrolled in college and without a degree said they were struggling or just getting by, against 45% of all adults 18 to 29 who said they were struggling to make ends meet or getting by with little financial security.",
+   "why": "The 57% in brackets is a third measure that the comparison does not use. The line now sets only the matching figures side by side: 52% against 45%.",
+   "check": "verdicts.items[74] is sp3, a corrected item, so a reword is allowed there, and the from text matches exactly. The fault asked for the unused third measure (57%) to be dropped. The 52%-against-45% comparison and all wording stay.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    12
+   ],
+   "path": "verdicts.items[74].group_reading",
+   "action": "reword",
+   "from": "52% struggling or just getting by (57% any financial vulnerability)",
+   "to": "52% struggling or just getting by",
+   "why": "The reading carried the same unused third measure as the finding.",
+   "check": "The from text matches the corrected item's group_reading. The edit drops the same unused 57% measure, as the fault asked.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.stories[3].story",
+   "action": "reword",
+   "from": "Many adults under 30 hold that artificial intelligence will take away more job opportunities than it creates.",
+   "to": "Many adults under 30 hold that artificial intelligence will take away more of their own opportunities than it creates for them.",
+   "why": "The poll asked about respondents' own opportunities ('Will AI create or take away opportunities for you?'), not jobs across the economy. The story now claims only what was measured.",
+   "check": "The from text matches. The poll asked 'Will AI create or take away opportunities for you?' and the finding says 'reduce their opportunities', so 'their own opportunities ... for them' narrows the story to what was measured. 'It' refers to artificial intelligence, which the sentence names.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.stories[1].rejected_by",
+   "action": "reword",
+   "from": "Held far less often about the Democratic Party than the Republican Party; no older comparison was read.",
+   "to": "Not documented; the sources read give no figure for older adults.",
+   "why": "'Mostly rejected by' should name who rejects the story. The old text held a caveat about the two parties instead, and the finding already gives both party figures.",
+   "check": "The from text matches. The research says no older comparison was read, so 'Not documented' is supported. The party caveat it replaces named no one who rejects the story, and the finding already gives both net figures (+41 and +11), so nothing is lost.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.stories[3].rejected_by",
+   "action": "reword",
+   "from": "The 14% who expect gains; young men expect losses less often than young women (40% against 48%).",
+   "to": "The 14% of adults 18 to 29 who expect artificial intelligence to bring them gains.",
+   "why": "The text now names only the people who reject the story, the 14% in the finding. The gender caveat named young men, who mostly hold the story, and its 40% and 48% are not in the confirmed finding or its quote.",
+   "check": "The from text matches. The 14% who expect gains is in the finding and the s3 note. The 40% and 48% by gender are in neither the finding, the quote nor the note, and they named young men as rejecting a story they mostly hold. The new text names only people who reject the story.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.arguments[0].weighed_less_by",
+   "action": "reword",
+   "from": "No older comparison was read, and the poll does not show which officials young voters judge corrupt.",
+   "to": "Not documented; the sources read give no figure for older voters.",
+   "why": "'Weighed less by' should name who weighs the argument less. The caveat about which officials named no one, so the text now just says no such group is documented.",
+   "check": "The from text matches. The research says no older comparison was read. The caveat about which officials named no one who weighs the argument less, so the new text says only what is known.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    3,
+    15
+   ],
+   "path": "research.arguments[1].weighed_less_by",
+   "action": "reword",
+   "from": "No older comparison was read; the appeal to checks and balances may carry similar weight among older adults.",
+   "to": "Not documented; the sources read give no figure for older adults.",
+   "why": "The old text guessed, with no source, that older adults may weigh the argument the same, and it named no one who weighs it less. It now says only what is known. The section caption that claims a comparison is being fixed in the site's code.",
+   "check": "The from text matches. The old text's guess that older adults may weigh the argument the same had no source behind it, and it named no one, so dropping it loses nothing sourced. No source shows the group weighs the argument no more than others, so the row need not be dropped. The new text matches the label.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.record_note",
+   "action": "reword",
+   "from": "The record is strong on surveys and thin on comparisons. The Harvard Youth Poll and CIRCLE survey only young people, so many youth readings here have no older comparison; Gallup reports 18 to 34 and generation bands rather than 18 to 29. The Social Security readings (a Cato Institute poll, a 2025 Nationwide and Harris Poll survey and the 2026 Trustees Report's depletion date) come through a 2026 Fortune news report. Gallup's depression reading is from 2023.",
+   "to": "The record is strong on surveys and thin on comparisons. The Harvard Youth Poll and CIRCLE's own youth polls survey only young people, so many readings for adults under 30 have no older comparison, and in the readings taken from CIRCLE's analysis of AP VoteCast, young voters are compared with other age groups only in words, without figures. Gallup reports adults 18 to 34 on some questions (Middle East sympathies, an assault rifle ban), adults 18 to 29 on others (depression, liberal identification) and generation bands on still others (party identification, pride in being American). The Social Security readings (a Cato Institute poll, a 2025 Nationwide and Harris Poll survey and the 2026 Trustees Report's depletion date) come through a 2026 Fortune news report. Gallup's depression reading is from 2023.",
+   "why": "The note said Gallup does not report 18 to 29, but the page cites Gallup for ages 18 to 29 twice (depression, liberal identification). It also said CIRCLE surveys only young people, yet the abortion line uses CIRCLE's AP VoteCast comparison with older voters, which is given in words only. Each Gallup band is now listed with the questions on the page that use it.",
+   "check": "The from text matches. Each new claim checks against the page. Gallup uses 18 to 34 for the Middle East sympathies and assault rifle ban questions, 18 to 29 for depression (n3.e0) and liberal identification (sp1), and generation bands for party identification (n8.e0, c4) and pride (c1). The CIRCLE AP VoteCast readings compare young voters with other age groups only in words (n6.e0 note: no figure for older voters; n6.a0). No number, date or source changes, and there are no em dashes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.record[0].did",
+   "action": "reword",
+   "from": "Voted for Kamala Harris over Donald Trump by 51% to 47% in 2024, a 4-point margin against the 25-point margin young voters gave Joe Biden in 2020.",
+   "to": "Voted for Kamala Harris over Donald Trump in 2024, by a much smaller margin than young voters gave Joe Biden in 2020.",
+   "why": "The headline repeated the figures in the evidence line word for word. It now states the act, and the 51% to 47% and the 25 points stay in the finding underneath.",
+   "check": "The from text matches. The headline now states the act, and the 51% to 47% and the 25 points stay in the finding. 'A much smaller margin than young voters gave Joe Biden in 2020' is the finding's own claim.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.record[1].did",
+   "action": "reword",
+   "from": "Turned out at an estimated 47% in the 2024 presidential election, with young women voting at 50% and young men at 41%.",
+   "to": "Voted in the 2024 presidential election at a slightly lower rate than in 2020, with young women voting more often than young men.",
+   "why": "The turnout row repeated its figures in the same way. The 47%, 50% and 41% stay in the finding, which also gives 'slightly below 2020'.",
+   "check": "The from text matches. 'Slightly lower rate than in 2020' comes from the finding ('slightly below 2020'; r1 note: 47% against 50%), and 'young women voting more often than young men' from the 50% and 41%. Those figures stay in the finding.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.record[2].did",
+   "action": "reword",
+   "from": "Split by gender in the 2024 vote, with young women choosing Harris 58% to 41% and young men choosing Trump 56% to 42%.",
+   "to": "Split by gender in the 2024 presidential vote, with young women choosing Kamala Harris and young men choosing Donald Trump.",
+   "why": "The headline now states the act. Its figures move into the finding (next edit), so they are given once.",
+   "check": "The from text matches. The headline states the act, and the vote shares move into the finding (edit 22), so they appear once.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.record[2].evidence.finding",
+   "action": "reword",
+   "from": "In AP VoteCast data analysed by CIRCLE, young women preferred Harris by 17 points and young men preferred Trump by 14 points.",
+   "to": "In AP VoteCast data analysed by CIRCLE, young women preferred Harris 58% to 41%, a 17-point margin, and young men preferred Trump 56% to 42%, a 14-point margin.",
+   "why": "This keeps on the page the vote shares taken out of the headline, as the research and the source give them (quote: 'by a 17-point margin: 58% to 41%'; the second reader's note on r2 gives 56% to 42%).",
+   "check": "The from text matches. 58% to 41% is in the quote, and 56% to 42% is in the research's own figures and the r2 note quoting the source. The margins of 17 and 14 points are unchanged and add up. The figures moved from the headline are kept, not changed.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.record[3].did",
+   "action": "reword",
+   "from": "Named the economy and jobs (40%), abortion (13%) and immigration (11%) as the most important issue facing the country in 2024.",
+   "to": "Most often named the economy and jobs as the most important issue facing the country in 2024, ahead of abortion and immigration.",
+   "why": "The top-issue headline repeated the finding's percentages. It now states the act, and the 40%, 13% and 11% stay in the finding.",
+   "check": "The from text matches. The finding supports 'Most often named the economy and jobs ... ahead of abortion and immigration' (40% against 13% and 11%), and those figures stay in it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.splits[0].split",
+   "action": "reword",
+   "from": "Young men and young women voted in opposite directions in 2024, and young women turned out at a higher rate.",
+   "to": "Young men and young women voted in opposite directions in the 2024 presidential election.",
+   "why": "The row's evidence supports only the vote split. The turnout half had no figure in this row, and the research cannot add a second finding, so that half is dropped. The turnout gap is still on the page in What They Did.",
+   "check": "The from text matches. The row's single finding supports only the vote split, and the evidence field holds one finding, so it cannot take a second. Dropping the unsupported turnout half is the narrower fix the fault offered, and the turnout gap stays in the What They Did finding.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.splits[2].evidence.finding",
+   "action": "reword",
+   "from": "In AP VoteCast data analysed by CIRCLE, white youth chose Trump 54% to 44%, while Black youth chose Harris 74% to 24% and Hispanic youth chose Harris 57% to 40%.",
+   "to": "In AP VoteCast data analysed by CIRCLE, white voters 18 to 29 chose Trump 54% to 44%, while Black voters 18 to 29 chose Harris 74% to 24% and Hispanic voters 18 to 29 chose Harris 57% to 40%.",
+   "why": "The page warns that 'youth' samples can run to age 34. These AP VoteCast groups are voters 18 to 29 (the row's comparison group already says 'Black voters 18 to 29'), so they are now named that way.",
+   "check": "The from text matches. CIRCLE's page defines youth as 18 to 29 (n7.a0 note). AP VoteCast is a survey of voters, and the row's comparison group already reads 'Black voters 18 to 29', so renaming the groups is supported and removes the ambiguous 'youth'. All figures are unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.splits[2].evidence.group_reading",
+   "action": "reword",
+   "from": "White youth Trump 54-44",
+   "to": "White voters 18 to 29: Trump 54-44",
+   "why": "The reading used the same ambiguous 'youth' as the finding.",
+   "check": "The from text matches. The group reading now names its population with the same supported band. Split readings do not show on the group page, so the change is harmless and consistent.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.splits[2].evidence.comparison_reading",
+   "action": "reword",
+   "from": "Black youth Harris 74-24",
+   "to": "Black voters 18 to 29: Harris 74-24",
+   "why": "The comparison reading used the same ambiguous 'youth' as the finding.",
+   "check": "The from text matches. read_as finds the comparison group already named in the reading, so it does not repeat it. Split readings do not show on the group page in any case, and the figures are unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.comparison",
+   "action": "reword",
+   "from": "U.S. adults of all ages, or the older age bands each source reports (30 to 64, 55 and older, 60 and older, 65 and older); within-party comparisons (young against older Republicans) where a source gives only those.",
+   "to": "The comparison is all U.S. adults where a source gives a figure for them, and otherwise the older group the source reports (voters 30 and older, adults 30 and older, adults 30 to 64, adults 55 and older, adults 60 and older or adults 61 and older), with Republicans 60 and older for the readings taken within one party and experienced workers in the same occupations for the reading on artificial intelligence and jobs.",
+   "why": "The verbless fragment listed bands that do not match the page. It is now one full sentence listing the comparisons the page uses. Because it opens with 'The comparison', the site adds no 'Compared with' in front of it. The heading's own comparison line comes from the group list, not from the research.",
+   "check": "The from text matches. apply.py adds no 'Compared with' to a comparison that begins 'The comparison', so the verbless fragment becomes one full sentence. Each band listed is one the page uses: voters 30 and older (n6.e0), adults 30 and older (the need 11 tie after edit 2), 30 to 64 (c3), 55 and older (c2, n5.a1), 60 and older (n3.e1), 61 and older (n12.e1), Republicans 60 and older (n4) and experienced workers (n10.e0). The heading line comes from the group list, so a reword is the most the research can do.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.needs[8].evidence[0].group_reading",
+   "action": "reword",
+   "from": "56% (Generation Z adults)",
+   "to": "56% independent (Generation Z adults)",
+   "why": "The question is named as a three-way choice, but the figure is only the share answering independent. The reading now says so.",
+   "check": "The from text matches. The finding and quote say the 56% is the share identifying as independents, so the reading now says what it counts.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.needs[8].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "45%",
+   "to": "45% independent",
+   "why": "Same fix for the all-adult figure, so both sides of the Measured line say what they count.",
+   "check": "The from text matches. The finding gives 45% as the all-adult share identifying as independents. This is the same fix as edit 29, and the number is unchanged.",
+   "round": 2
   }
  ],
  "turned_down": [],
@@ -314,6 +687,11 @@
   {
    "fault_id": 15,
    "reason": "A layout fault: the caption defining Drives sits under the first table and does not fit Common Ground. Captions are site code, not research wording."
+  },
+  {
+   "fault_id": 1,
+   "reason": "The tie on concern about rising prices needs either the under-30 share on the Fed's price-concern question (the research says it sits only in a chart image and was not found) or an all-adult figure on the Harvard cost-of-living question. Neither is in the research, so the tie cannot be put on one matched question by rewording. The other half, the line showing a bare '94%', comes from the site's code. The site shows the typed share without its population, while the finding's own reading already says '94% (likely voters 18 to 29)'. Writing the population into the typed share would stop it matching the reading, and the line would disappear.",
+   "round": 2
   }
  ]
 }

@@ -420,13 +420,398 @@
    "to": "In RTD's April 2025 surveys, 84.6% of bus riders agreed RTD provides value to the community, and 86% of households across the district, in a mail, email and text survey of 770, rated RTD valuable to the greater Denver region.",
    "why": "Keeps the sample size, which the second reader confirmed, now that it is out of the comparison label.",
    "check": "The from text matches. The n7.e0 note confirms the mail, email and text survey of 770, so the sample size is kept in the finding rather than lost."
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[7].tie_claim",
+   "action": "reword",
+   "from": "About the same share of RTD bus riders as of households across the RTD district say RTD provides value to the community.",
+   "to": "About the same share of RTD bus riders as of households across the RTD district rate RTD as valuable, bus riders when asked about value to the community and households when asked about value to the greater Denver region.",
+   "why": "Households were asked about value to the greater Denver region, not to the community. The tie now names both questions and keeps the 'About the same share of X as of Y' form.",
+   "check": "The from text matches. The new tie names both questions the n7.e0 note confirms: bus riders agreed RTD provides value to the community (84.6%), and households rated RTD valuable to the greater Denver region (86%). It keeps the 'About the same share of X as of Y' form, the SAME pattern still matches, and the comparison still parses as 'households across the RTD district'.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.splits[2].split",
+   "action": "reword",
+   "from": "Bus riders and rail riders: bus riders are much more likely to have low incomes, so fare and route decisions affect the two differently.",
+   "to": "Bus riders and rail riders: among all RTD riders, bus riders are much more likely than rail riders to have low incomes, so fare and route decisions affect the two differently.",
+   "why": "The 63% and 40% figures cover all RTD bus and rail riders, not car-free residents only. The headline is now limited to the population measured.",
+   "check": "The from text matches. Scoping the claim to all RTD riders is the fix the second reader asked for. The 63% against 40% sp2 figures support 'much more likely to have low incomes', and the claim is now narrower.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.stories[4].story",
+   "action": "reword",
+   "from": "Many hold that sidewalks are public infrastructure the city should build and repair, not a burden left to each property owner.",
+   "to": "Many car-free Denver residents and the groups that speak for them hold that sidewalks are public infrastructure the city should build and repair, not a burden left to each property owner.",
+   "why": "'Many hold' did not say who holds the story. It now names the holders the same way the first story does, which rests on the same advocacy group.",
+   "check": "The from text matches. It names the holders the same way the first story does, which rests on the same advocacy group. The Denver Streets Partnership, listed under who speaks for them, backs city-built sidewalks (s4 confirmed). This fixes fault 7 as the second reader framed it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.arguments[0].premise",
+   "action": "reword",
+   "from": "Accounts from riders who depend on RTD carry weight because they show who loses a ride to work when service is cut.",
+   "to": "Riders who depend on RTD argue that decisions on service cuts should weigh the riders who would be left without public transportation to get to work.",
+   "why": "The old line read as the site's own verdict. It is now an argument riders make, worded to fit the confirmed testimony that a rider would have to rely on family and friends for rides to work.",
+   "check": "The from text matches. The argument is now attributed to riders, so it no longer reads as the site's verdict. It rests on the corrected a0 finding: a rider would have to rely on family and friends for rides to work without public transportation. It claims nothing broader than the original's plural 'accounts from riders', and it passes the standalone check.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.arguments[3].premise",
+   "action": "reword",
+   "from": "Sidewalks, stops and vehicles must work for people who use wheelchairs and other mobility devices.",
+   "to": "Car-free Denver residents and the groups that speak for them argue that Denver's sidewalks must work for people who use wheelchairs and other mobility devices.",
+   "why": "The old line read as the site's command. It now says who makes the argument, and it covers only sidewalks, the one thing the confirmed coverage speaks to.",
+   "check": "The from text matches. The line now says who makes the argument, and it is narrowed from 'sidewalks, stops and vehicles' to sidewalks, the only thing the a3 coverage speaks to. 'Other mobility devices' matches the source's 'devices to help them walk'.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.not_found[3]",
+   "action": "reword",
+   "from": "Official certified results for RTD Ballot Issue 7A from the Colorado Secretary of State or Denver Elections; the 79 percent figure is from the Eno Center for Transportation.",
+   "to": "Official certified results for RTD Ballot Issue 7A of November 2024 from the Colorado Secretary of State or Denver Elections; the result that 7A passed with 79 percent of voters supporting it comes from the Eno Center for Transportation.",
+   "why": "'The 79 percent figure' pointed at a number shown nowhere else on the page. The line now states the result, and its date, as the confirmed Eno finding gives them.",
+   "check": "The from text matches. The n7.e1 and r1 findings state the date (November 2024) and the result (79 percent of voters supporting). The quote says 'passed with 79 percent of voters supporting the measure'. 'It' refers to 7A, which the same sentence names, so the line stands on its own.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    12
+   ],
+   "path": "research.needs[11].reasoning",
+   "action": "reword",
+   "from": "The board rejected modeling fare increases 6-9 in July 2026, but the deficit keeps growing; bus riders, most of whom report incomes under $50,000, rank fare price second only to frequency.",
+   "to": "In July 2026 a motion before RTD's board to model fare increases for 2027 failed by a vote of 6 to 9, but the deficit keeps growing; bus riders, most of whom report incomes under $50,000, rank fare price second only to frequency.",
+   "why": "The line now names RTD's board and says plainly that a motion to model fare increases failed, 6 to 9, as the Denver Gazette quote states. The checked What They Did evidence line is left alone.",
+   "check": "The from text matches. The n11.e2 quote is 'The motion to model fare increases for next year failed 6-9', and the finding gives July 2026 and 2027. The vote stays 6 to 9 and is not flipped to 9-6. RTD's board is now named, which fixes the unclear 'rejected ... 6-9' and 'the board'.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.needs[0].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "workers in Denver households with one or more vehicles",
+   "to": "workers in Denver households with at least one vehicle",
+   "why": "The comparison group gets one name, the one the header uses, which comes from the group's wave entry and cannot be changed here.",
+   "check": "The from text matches. 'At least one vehicle' means the same as 'one or more vehicles' and matches the header, which comes from the wave entry and cannot change. One name for the comparison group fixes fault 13.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.needs[1].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "workers in Denver households with one or more vehicles",
+   "to": "workers in Denver households with at least one vehicle",
+   "why": "One name for the comparison group, matching the header.",
+   "check": "The from text matches, and the meaning is the same. It uses the header's name for the comparison group.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.needs[3].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "Denver households with one or more vehicles",
+   "to": "Denver households with at least one vehicle",
+   "why": "One name for the comparison group, matching the header.",
+   "check": "The from text matches, and the meaning is the same. It uses the header's name for the comparison group.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.needs[4].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "workers in Denver households with one or more vehicles",
+   "to": "workers in Denver households with at least one vehicle",
+   "why": "One name for the comparison group, matching the header.",
+   "check": "The from text matches, and the meaning is the same. It uses the header's name for the comparison group.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    13,
+    18
+   ],
+   "path": "research.needs[5].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "Denver households with one or more vehicles",
+   "to": "Denver households with at least one vehicle",
+   "why": "One name for the comparison group, matching the header. It is now the only place the line names the comparison group.",
+   "check": "The from text matches, and the meaning is the same. Together with edit 27, the Measured line names the comparison group once, in brackets.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.needs[0].tie_claim",
+   "action": "reword",
+   "from": "A larger share of workers in Denver households without a vehicle than of workers in Denver households with a vehicle commute by public transportation.",
+   "to": "A larger share of workers in Denver households without a vehicle than of workers in Denver households with at least one vehicle commute by public transportation.",
+   "why": "The tie now uses the comparison group's one name.",
+   "check": "The from text matches. Only the comparison's name changes. The tie still parses to its comparison, so the Measured line is chosen the same way, and the n0.e0 figures support it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.needs[1].tie_claim",
+   "action": "reword",
+   "from": "A larger share of workers in Denver households without a vehicle than of workers in Denver households with a vehicle walk to work.",
+   "to": "A larger share of workers in Denver households without a vehicle than of workers in Denver households with at least one vehicle walk to work.",
+   "why": "The tie now uses the comparison group's one name.",
+   "check": "The from text matches. Only the comparison's name changes, and the n1.e0 figures support it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.needs[3].tie_claim",
+   "action": "reword",
+   "from": "A larger share of Denver households without a vehicle than of Denver households with a vehicle rent their homes.",
+   "to": "A larger share of Denver households without a vehicle than of Denver households with at least one vehicle rent their homes.",
+   "why": "The tie now uses the comparison group's one name.",
+   "check": "The from text matches. Only the comparison's name changes, and the n3.e0 figures support it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.needs[4].tie_claim",
+   "action": "reword",
+   "from": "A smaller share of workers in Denver households without a vehicle than of workers in Denver households with a vehicle work from home.",
+   "to": "A smaller share of workers in Denver households without a vehicle than of workers in Denver households with at least one vehicle work from home.",
+   "why": "The tie now uses the comparison group's one name.",
+   "check": "The from text matches. Only the comparison's name changes, and the n4.e0 figures support it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.needs[5].tie_claim",
+   "action": "reword",
+   "from": "Householders aged 65 and over make up a larger share of Denver households without a vehicle than of Denver households with a vehicle.",
+   "to": "Householders aged 65 and over make up a larger share of Denver households without a vehicle than of Denver households with at least one vehicle.",
+   "why": "The tie now uses the comparison group's one name.",
+   "check": "The from text matches. Only the comparison's name changes, and the n5.e0 figures support it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    13,
+    14
+   ],
+   "path": "research.needs[10].would_confirm",
+   "action": "reword",
+   "from": "Precinct or survey data from a 2028 RTD measure showing higher support among zero-vehicle households or heavy riders than among car-owning households.",
+   "to": "Precinct or survey data from a 2028 RTD measure showing higher support among households without a vehicle or heavy riders than among households with at least one vehicle.",
+   "why": "'Car-owning households' was a fifth name for the comparison group, and 'zero-vehicle households' another name for the group. Both now use the page's single names.",
+   "check": "The from text matches. 'Zero-vehicle' and 'car-owning' are replaced by the page's names, the meaning is the same, and nothing new is claimed.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[9].would_confirm",
+   "action": "reword",
+   "from": "A route-level analysis of the 2027 cuts showing that riders on the cut routes come disproportionately from zero-vehicle households, or rider testimony against specific route cuts before June 2027.",
+   "to": "A route-level analysis of the 2027 cuts showing that riders on the cut routes come disproportionately from households without a vehicle, or rider testimony against specific route cuts before June 2027.",
+   "why": "The group's name is now the same here as in the ties, not 'zero-vehicle'.",
+   "check": "The from text matches. 'Zero-vehicle households' becomes 'households without a vehicle', the name the ties use, with the meaning unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[10].evidence[1].year",
+   "action": "reword",
+   "from": "2024",
+   "to": "2025",
+   "why": "The source is the 2025 Customer and Community Survey Results page, as in its other citations. 2024 is the year of the data, and that now goes in the reading.",
+   "check": "The from text matches. The source title itself says 2025, and the other citations of the same page use 2025, so the citation now reads '...2025 Customer and Community Survey Results' with no second year. The 2024 data year is kept in the reading by edit 23, so no information is lost.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[10].evidence[1].group_reading",
+   "action": "reword",
+   "from": "RTD bus riders: Net Promoter Score +13",
+   "to": "RTD bus riders, 2024: Net Promoter Score +13",
+   "why": "The 2024 data year now sits in the reading, so the citation no longer shows two years.",
+   "check": "The from text matches. The n10.e1 finding and quote ('2024Bus NPS Score: +13') state that +13 is the 2024 figure. Adding the year keeps it after edit 22 removes it from the citation.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[10].evidence[1].comparison_reading",
+   "action": "reword",
+   "from": "Net Promoter Score -22",
+   "to": "-22",
+   "why": "The line now reads 'RTD bus riders, 2024: Net Promoter Score +13 against -22 (households across the RTD district)'. The year covers both figures, and the score's name is not repeated.",
+   "check": "The from text matches. The figure -22 is kept. read_as gives 'RTD bus riders, 2024: Net Promoter Score +13 against -22 (households across the RTD district)', which reads clearly without repeating the score's name.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.not_found[8]",
+   "action": "reword",
+   "from": "A Front Range Passenger Rail start date, funding plan or ballot measure; the district's page says only that service could begin within the decade.",
+   "to": "A Front Range Passenger Rail start date, funding plan or ballot measure; the Front Range Passenger Rail District's page says only that service could begin within the decade.",
+   "why": "'The district' read as RTD's district. The line now names the district it means.",
+   "check": "The from text matches. The line is about Front Range Passenger Rail, so 'the district' is the Front Range Passenger Rail District, the body that plans that service (other pages on the site name it). Naming it stops the reader from taking it as RTD's district.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.needs[5].evidence[0].group_reading",
+   "action": "reword",
+   "from": "25% of car-free householders are 65 or older",
+   "to": "25% of Denver households without a vehicle have a householder aged 65 or older",
+   "why": "The line was ungrammatical. It now reads '25% of households have a householder aged 65 or older against 18% (Denver households with at least one vehicle)'.",
+   "check": "The aim is right: the line was ungrammatical. But the new words drop the population the figure measures. '25% of households' reads as all households, and the rule asks a Measured figure to name its population when that is not the group itself; here the households measured are not the group's people. A narrower wording keeps it, uses the ties' name for these households, and gives '25% of Denver households without a vehicle have a householder aged 65 or older against 18% (Denver households with at least one vehicle)'.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.needs[5].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "18% of householders with a vehicle are 65 or older",
+   "to": "18%",
+   "why": "The comparison group was named twice in one line. It is now named once, in brackets.",
+   "check": "The from text matches, and the 18% is kept. The comparison group is now named once, in brackets, as read_as prints it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.needs[11].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "40% of RTD rail riders report household incomes under $50,000",
+   "to": "40%",
+   "why": "The fare line repeated its whole phrasing. It now reads '63% of RTD bus riders report household incomes under $50,000 against 40% (RTD rail riders)'.",
+   "check": "The from text matches, and the 40% is kept. read_as gives '63% of RTD bus riders report household incomes under $50,000 against 40% (RTD rail riders)'.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.splits[1].split",
+   "action": "reword",
+   "from": "Owners and renters: about 4,900 car-free households own their homes and pay the sidewalk fee and property taxes directly, while the large majority rent.",
+   "to": "Owners and renters: about 4,900 car-free households own their homes and directly pay property taxes and the fee Denver charges property owners to fund sidewalk repair, while the large majority rent.",
+   "why": "'The sidewalk fee' relied on the Stories section to explain it. The line now says what the fee is.",
+   "check": "The aim is right: the fee now says what it is, and the n1.e1 finding supports a fee on property owners that funds sidewalk repair. But moving 'directly' to the end makes the line read 'charges property owners for sidewalk repair directly'. Putting 'directly' before the verb and using the fee's wording from the Stories section fixes that. The 4,900 figure is kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.record[2].did",
+   "action": "reword",
+   "from": "Workers in Denver households without a vehicle got to work by public transportation (21%), walking (19%), driving alone (24%) and working from home (18%) in 2024.",
+   "to": "In 2024, workers in Denver households without a vehicle got to work by public transportation (21%), walking (19%) or driving alone (24%), and 18% worked from home.",
+   "why": "Working from home was listed as a way of getting to work. It is now its own clause, and the figures are unchanged.",
+   "check": "The from text matches. All four figures and the year are unchanged (r2 confirmed), and working from home is no longer listed as a way of getting to work.",
+   "round": 2
   }
  ],
- "turned_down": [],
+ "turned_down": [
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.aka[0]",
+   "action": "reword",
+   "from": "car-free households in Denver",
+   "to": "car-free Denver residents",
+   "why": "An 'also called' name must name the people the page is about, not their households.",
+   "check": "This does not fix fault 14. The header's two household names ('car-free Denver households; zero-vehicle households in Denver') come from the wave entry's 'also' list, which a research edit cannot change. Researcher aka[0] is hidden today because it repeats one of them. Rewording it only adds 'car-free Denver residents' as a third name, while both household names still show. That gives the group yet another name, against the one-name rule. The header part of the fault should be left unfixed and the reason given.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.aka[1]",
+   "action": "reword",
+   "from": "zero-vehicle households in Denver, Colorado",
+   "to": "people in Denver households with no vehicle available",
+   "why": "The name now refers to the people, in the Census's own term (no vehicle available), as the definition does.",
+   "check": "Same as edit 19. Researcher aka[1] is hidden today as a repeat of the wave entry's 'zero-vehicle households in Denver'. Rewording it adds a fourth name to the header ('people in Denver households with no vehicle available'), and both household names from the wave entry still print. The fault is not fixed, and the group gets more names, not one.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.aka[3]",
+   "action": "drop",
+   "from": "Denver households with no vehicle available",
+   "to": "",
+   "why": "This name refers to households, not the residents the group is about, and it repeats the reworded second name.",
+   "check": "The page never shows aka[3]: apply.py reads only the first three of the researcher's names. Dropping it changes nothing on the page and does not fix fault 14, whose household names come from the wave entry. Its second reason, that it repeats the reworded second name, falls with edit 20.",
+   "round": 2
+  }
+ ],
  "unfixed": [
   {
    "fault_id": 17,
    "reason": "The phrase 'like an age profile offered for a pension need' is not in the group's research or verdicts. It is the reviewers' reason for rejecting the tie, stored in tools/static-site/groups/audit.json (the unfit_why text for the paratransit and fare needs), so no edit to this file can change it. The fix has to be made in that audit record: 'An older age profile among car-free householders does not show that they rely on paratransit for medical trips more than car households do.' and 'Bus riders having lower incomes than rail riders does not show that fares weigh more on car-free residents than on car households.'"
+  },
+  {
+   "fault_id": 13,
+   "reason": "Only part of this fault is left. The comparison group's other names in the typed reasons ('car households', 'car-owning households') come from the tie audit's readers, not this research file, so no edit here can reach them. The repeated 'Compared with' sentence in Who They Are is a layout matter for the site's code. Every Measured line, tie and 'What would show it' line in the research now uses the header's name, 'Denver households with at least one vehicle'.",
+   "round": 2
+  },
+  {
+   "fault_id": 14,
+   "reason": "Only part of this fault is left. 'Carless' appears only in the typed reasons, which come from the tie audit's readers, not this research file, so no edit here can reach it. The 'also called' names and the research's own 'zero-vehicle' wording are fixed.",
+   "round": 2
   }
  ]
 }
