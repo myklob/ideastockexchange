@@ -66,9 +66,7 @@
    "comparison": "U.S. adults, and Orthodox and Conservative Jews where a source allows it",
    "brief": "Cover church-state separation, abortion as a religious-liberty matter, antisemitism and safety, Israel (attachment alongside criticism of its government, and the generational split), immigration and refugees, LGBTQ inclusion, racial justice, and partisanship.",
    "leads": "Pew Research Center 'Jewish Americans in 2020' (chapters on denominations, politics, Israel, antisemitism); Pew 2024 and 2025 reports on Jewish Americans and the Israel-Hamas war; Religious Action Center of Reform Judaism (rac.org) position pages and Union for Reform Judaism resolutions (urj.org); American Jewish Committee annual survey of American Jewish opinion and State of Antisemitism report; Jewish Electorate Institute polls; PRRI",
-   "also": [
-    "members of Reform congregations"
-   ],
+   "also": [],
    "stem": "reform-jews",
    "compare": "U.S. adults, and Orthodox and Conservative Jews where a source splits them"
   },
@@ -139,8 +137,7 @@
    "leads": "U.S. Census Bureau American Community Survey table B08201 or DP04 (vehicles available) for Denver city/county on data.census.gov or censusreporter.org; RTD (rtd-denver.com) customer satisfaction survey, Title VI and fare study and equity analysis, Reimagine RTD; Denver Streets Partnership; denvergov.org Department of Transportation and Infrastructure (Denver Moves, Vision Zero, sidewalk program, e-bike rebate); Denver Regional Council of Governments (drcog.org) travel survey; Ballotpedia or Denver Elections results for Initiated Ordinance 307 (2022); Colorado General Assembly HB24-1304",
    "also": [
     "car-free Denver households",
-    "zero-vehicle households in Denver",
-    "transit-dependent riders"
+    "zero-vehicle households in Denver"
    ],
    "stem": "car-free-denver",
    "compare": "Denver households with at least one vehicle"
@@ -154,9 +151,7 @@
    "leads": "Harvard Kennedy School Institute of Politics Harvard Youth Poll (iop.harvard.edu), latest editions; CIRCLE at Tufts (circle.tufts.edu) on the 2024 youth vote and issue priorities; Pew Research Center reports by age (issue priorities January 2025, views of parties, housing); AP VoteCast 2024 by age; Gallup on young adults; Federal Reserve data on student debt by age; Census Bureau homeownership and rent burden by age",
    "also": [
     "young people",
-    "young adults",
-    "young voters",
-    "Generation Z"
+    "young adults"
    ],
    "stem": "under-30",
    "compare": "U.S. adults 30 and older, or all U.S. adults"
@@ -169,8 +164,7 @@
    "brief": "Separate women who do not want children, women who have not had them yet, and women who could not. Cover reproductive autonomy and contraception, career and pay (the motherhood gap), tax and benefit rules built around children, workplace expectations, care in old age without children, housing and safety when living alone, social stigma (the 2024 'childless cat ladies' dispute), and the vote of unmarried and childless women in 2024.",
    "leads": "Pew Research Center July 2024 report 'The Experiences of U.S. Adults Who Don't Have Children' and its 2021 and 2024 reports on adults who say they are unlikely to have children; CDC National Survey of Family Growth childlessness tables; Census Bureau fertility tables (Current Population Survey June supplement); KFF Women's Health Survey; AEI Survey Center on American Life; AP VoteCast or CNN exit polls 2024 by marital and parental status; American Time Use Survey; research on childless older adults (Census 'Childless Older Americans: 2018')",
    "also": [
-    "childless women",
-    "child-free women"
+    "childless women"
    ],
    "stem": "no-kids-women",
    "compare": "mothers, or U.S. adults where a source does not split them"
