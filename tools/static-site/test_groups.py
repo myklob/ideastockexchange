@@ -247,6 +247,22 @@ class ThePages(unittest.TestCase):
         self.assertEqual(self.RS.need_mark({'side': 'current', 'shared': False, 'unfit': 'backwards'}), ' (its tie does not show it)')
         self.assertEqual(self.RS.need_mark({'side': 'likely', 'shared': False, 'unfit': 'elsewhere'}), ' (if things change; its tie does not show it)')
 
+    def test_a_measured_line_reads_as_one_sentence_and_the_tie_follows_it(self):
+        RS = self.RS
+        self.assertEqual(RS.in_line('35% against 30% (Adults who are not parents)'), '35% against 30% (adults who are not parents)')
+        self.assertEqual(RS.in_line('2% against No change (Households without children)'), '2% against no change (households without children)')
+        self.assertEqual(RS.in_line('79% (Democrats, used as a proxy) against 68% (U.S. adults)'), '79% (Democrats, used as a proxy) against 68% (U.S. adults)')
+        self.assertEqual(RS.shown_product(0.5, 0.586), RS.shown_product(0.5, 0.594), 'the same factors shown give the same product')
+        self.assertEqual(RS.shown_product(0.5, 0.594), '0.30')
+        first = self.page.split('id="needs"')[1].split('</table>')[0]
+        cells = [text(x) for x in re.findall(r'<td class="t">(.*?)</td>', first)]
+        street = next(t for t in cells if 'cannot hit them' in t)
+        self.assertLess(street.index('Measured (typed):'), street.index('Tied to this group by:'))
+        self.assertNotIn('Measured (typed): none', street)
+        lock = next(t for t in cells if 'lock a bike' in t)
+        self.assertIn('Measured (typed): none Tied to this group by:', lock, 'a need with no figure says so, and nothing is filed under its tie')
+        self.assertIn('Anything this page is missing (a need, story, argument, conclusion, action or division) goes in a GitHub issue', text(self.page))
+
     def test_a_name_for_what_was_measured_is_not_shown_as_the_sources_words(self):
         asked = self.RS.asked
         self.assertEqual(asked({'q': 'Which worry comes first?'}, 'q'), ', on “Which worry comes first?”')

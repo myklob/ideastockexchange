@@ -5478,6 +5478,24 @@ def source_line(e, x):
     return src + provenance_line(x, '../')
 
 
+# a common noun that opens a comparison reading or group was capitalised as if it began a sentence; inside the line
+# it does not ("against 35% (adults who are not parents)", "against no change"), and a proper name keeps its capital
+COMMON_OPENER = re.compile(r'(\(|\bagainst )(All|Adults|People|Women|Men|Parents|Fathers|Mothers|Households|Workers|Voters|'
+                           r'Residents|Children|Those|Other|Others|Experienced|Registered|Younger|Older|No)\b')
+
+
+def in_line(t): return COMMON_OPENER.sub(lambda m: m.group(1) + m.group(2).lower(), (t or '').strip())
+
+
+def shown_product(*vs):
+    """A product worked from its factors as they are shown, to two places with a half rounded up, so two rows that
+    show the same factors show the same result."""
+    from decimal import Decimal, ROUND_HALF_UP
+    p = Decimal(1)
+    for v in vs: p *= Decimal(f2(v))
+    return str(p.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))
+
+
 def asked(x, col):
     """What a typed figure answers, so a bare share says what it is a share of. A question or statement the source put
     to people is shown in quotation marks; a name for what was measured ("Respondent age", "Favor or oppose a border
@@ -5503,22 +5521,27 @@ def need_cell(H, c, n):
     if n['rung'] in RUNG_NAME: lines.append(f'<abbr title="{RUNG_TIP}">Kind of need</abbr>: {esc(RUNG_NAME[n["rung"]])}')
     # typed by a person, so shown only with its source (Rule 6)
     if (x.get('prevalence') or '').strip() and (x.get('prevalence_source') or '').strip():
-        lines.append(f'Share of the group (typed): {esc(x["prevalence"])}{asked(x, "prevalence_question")} ({esc(x["prevalence_source"])})')
+        lines.append(f'Share of the group (typed): {esc(in_line(x["prevalence"]))}{asked(x, "prevalence_question")} ({esc(x["prevalence_source"])})')
     if (x.get('reading') or '').strip() and (x.get('reading_source') or '').strip():
-        lines.append(f'Measured (typed): {esc(x["reading"])}{asked(x, "reading_question")} ({esc(x["reading_source"])})')
-    if n['side'] == 'likely' and (x.get('why') or '').strip(): lines.append(f'Why it would follow (typed): {esc(x["why"])}')
-    if n['side'] == 'likely' and (x.get('confirm') or '').strip(): lines.append(f'What would show it: {esc(x["confirm"])}')
+        lines.append(f'Measured (typed): {esc(in_line(x["reading"]))}{asked(x, "reading_question")} ({esc(x["reading_source"])})')
+    elif n['tie'] and not n['unfit']:
+        # a need with no figure typed says so, so a missing line is not read as a fault of the page
+        ev = (c.specs.get(n['tie']) or {}).get('evid') or {}
+        lines.append('Measured (typed): none' + ('; the findings are filed under the tie' if (ev.get('for') or ev.get('against')) else ''))
+    # the tie states the measured line as a claim, so it comes straight after it
     if n['tie'] and n['unfit']:
         lines.append(f'Tie offered: {H.a(n["tie"], strip_period(c.text(n["tie"])))}')
         if (x.get('unfit_why') or '').strip(): lines.append(f'Why it does not show this need (typed): {esc(x["unfit_why"])}')
     elif n['tie']: lines.append(f'Tied to this group by: {H.a(n["tie"], strip_period(c.text(n["tie"])))}')
+    if n['side'] == 'likely' and (x.get('why') or '').strip(): lines.append(f'Why it would follow (typed): {esc(x["why"])}')
+    if n['side'] == 'likely' and (x.get('confirm') or '').strip(): lines.append(f'What would show it: {esc(x["confirm"])}')
     beliefs = sorted(stake_beliefs(c, n['pid']), key=lambda b: c.text(b).lower())
     if beliefs: lines.append('Listed on: ' + '; '.join(H.a(b, strip_period(c.text(b))) for b in beliefs))
     o += [f'<div class="src">{l}</div>' for l in lines]
     tie_num = NOT_SHOWN if n['drives'] is None else H.num(n['drives'], n['tie'], const_label='No page argues the tie yet, so it reads 0.5')
     o.append(figure_line(fact('Validity', H.num(n['validity'], n['pid']), tip=VALIDITY_TIP)
                          + fact('Drives', tie_num, tip=DRIVES_SHARED_TIP if n['shared'] else DRIVES_GROUP_TIP),
-                         fact('Interest score', NOT_SHOWN if n['score'] is None else f'<b class="sc">{f2(n["score"])}</b>', tip=GROUP_TOTAL_TIP)))
+                         fact('Interest score', NOT_SHOWN if n['score'] is None else f'<b class="sc">{shown_product(n["validity"], n["drives"])}</b>', tip=GROUP_TOTAL_TIP)))
     return ''.join(o)
 
 
@@ -5599,7 +5622,7 @@ def render_group(c, gkey, title):
     cap = 'Drives is how sure the site is that a need moves this group more than the people it is compared with; Validity, whether the need should be honored.'
     for part, ns, blurb in (('needs', now, cap),
                             ('likely', likely, 'What this group would need under a named scenario, read from what it needs now.'),
-                            ('common', common, 'Needs this group holds about as often as the people each one compares it with: ground for a compromise. Here Drives is how sure the site is of that.')):
+                            ('common', common, 'Needs that move this group about as much as the group each need is compared with: ground for a compromise. Here Drives is how sure the site is of that.')):
         if not ns: continue
         o.append(H.section(GROUP_PART[part], blurb, GUIDE.link('group-' + part), anchor=part))
         o.append(need_table(H, c, ns) + '</section>')
@@ -5629,14 +5652,14 @@ def render_group(c, gkey, title):
             # figure with it is the same measure said twice, and only a reading the finding gives none of adds one
             r = (x.get('reading') or '').strip()
             if not r or set(figures(r)) & set(figures(x.get('finding'))): return ''
-            return f'<div class="src">Measured (typed): {esc(r)}{asked(x, "reading_question")}</div>'
+            return f'<div class="src">Measured (typed): {esc(in_line(r))}{asked(x, "reading_question")}</div>'
         acc = [e for e in by['group_conclusion'] if (e.get('side') or 'accepts') == 'accepts']
         rej = [e for e in by['group_conclusion'] if e.get('side') == 'rejects']
         o.append(two_sided(H, c, 'Most of the group accepts', 'Most of the group rejects',
                            said_table(H, acc, 'Conclusion', reading) if acc else '<p class="empty">None found.</p>',
                            said_table(H, rej, 'Conclusion', reading) if rej else '<p class="empty">None found.</p>') + '</section>')
     if has['record']:
-        o.append(H.section(GROUP_PART['record'], 'What the group did, beside the needs it fits and the needs it cuts against.', GUIDE.link('group-record'), anchor='record'))
+        o.append(H.section(GROUP_PART['record'], 'What the group did, beside the needs it fits, and any it cuts against.', GUIDE.link('group-record'), anchor='record'))
         names = {n['row'].get('claim'): n['pid'] for n in needs}
         def fits(e, x):
             out = ''
@@ -5655,7 +5678,7 @@ def render_group(c, gkey, title):
     o.append('<section id="contribute"><h2><span>Contribute</span></h2>'
              '<p class="take">Each need is a page of its own: argue there whether it should be honored, and on the page of the claim '
              'that ties it to this group whether it really moves them. Every one of those pages takes reasons and findings. '
-             f'A need, story or record this page is missing goes in a <a href="{NEW_ISSUE}?template=contribute.yml" rel="nofollow noopener" target="_blank">GitHub issue</a>.</p></section>')
+             f'Anything this page is missing (a need, story, argument, conclusion, action or division) goes in a <a href="{NEW_ISSUE}?template=contribute.yml" rel="nofollow noopener" target="_blank">GitHub issue</a>.</p></section>')
     o.append(stamp(c, '../') + RANK_JS + FOOT)
     return ''.join(o)
 
@@ -5750,7 +5773,7 @@ def render_conflicts(c, title):
             o.append('<table class="plain whole"><thead><tr><th>Group</th><th>Need</th></tr></thead><tbody>')
             for g, n in gns:
                 d = NOT_SHOWN if n['drives'] is None else H.num(n['drives'], n['tie'], const_label='No page argues the tie yet, so it reads 0.5')
-                total = NOT_SHOWN if n['score'] is None else f'<b class="sc">{f2(n["score"])}</b>'
+                total = NOT_SHOWN if n['score'] is None else f'<b class="sc">{shown_product(n["validity"], n["drives"])}</b>'
                 o.append(f'<tr><td class="u"><a href="g/{group_href(g)}">{esc(group_name(c, g))}</a></td><td class="t">{H.a(n["pid"])}{need_mark(n)}'
                          + figure_line(fact('Validity', H.num(n['validity'], n['pid']), tip=VALIDITY_TIP) + fact('Drives', d, tip=DRIVES_GROUP_TIP),
                                        fact('Interest score', total, tip=GROUP_TOTAL_TIP)) + '</td></tr>')

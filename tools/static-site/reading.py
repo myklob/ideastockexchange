@@ -551,7 +551,7 @@ GROUP_PARTS = [
      'bear on the need, the claim is shown as the tie offered, with a reader&rsquo;s reason, and Drives and the Interest '
      'score read <em>not shown</em>, so the need is listed last. A share of the group and a measured gap are typed '
      'from a source and shown only with it, with the question the source asked in quotation marks, or, where only a '
-     'name for what it measured was recorded, that name as the measure.'),
+     'name for what it measured was recorded, that name as the measure. A need with no figure typed says so.'),
     ('group-likely', 'Likely Needs, If Things Change',
      'Needs the group does not press today but would under a named scenario, each with the scenario, the reasoning from '
      'what it needs now (typed by the researcher and marked so), and the observation that would show it. Scored the same '
