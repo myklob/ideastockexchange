@@ -25,6 +25,8 @@ site), and its wording is corrected where the page misleads:
   writes checks/page/<key>.txt, the text of SITEDIR/g/<key>.html, and prints review.js's arguments
        python3 collect.py --review JOURNALDIR [JOURNALDIR ...]
   writes checks/faults/<key>.json, the faults review.js's second reader found real, and prints edit.js's arguments
+       python3 collect.py --held REPORT [FAULTSDIR]
+  adds the sentences a filing held back (apply.py's --report) to the faults, so the editor rewords them too
        python3 collect.py --edits [--round N] JOURNALDIR [JOURNALDIR ...]
   writes edits/<key>.json, the rewrites edit.js's third reader let stand (in its corrected words where it gave them),
   which apply.py applies before it files the group. A second review of the page as edited gets a second round, edited
@@ -264,6 +266,36 @@ def review_faults(dirs, out=os.path.join(HERE, 'checks', 'faults')):
     return {'keys': sorted(keys), 'in_dir': out, 'found': FOUND, 'pages': os.path.join(os.path.dirname(out), 'page')}
 
 
+HELD = 'Held back from the page'
+
+
+def held_faults(report, out=os.path.join(HERE, 'checks', 'faults')):
+    """Add to checks/faults/<key>.json, as faults for edit.js, every sentence a filing held back (apply.py's report:
+    one that points at something it does not name, or speaks in the first person). A held sentence is not on the page,
+    so no reviewer can see it, and what it says (often the one objection under a tie) is lost until it is reworded.
+    Running it again replaces the held faults it added before. Returns {key: how many}."""
+    with open(report, encoding='utf-8') as fh: rep = json.load(fh)
+    done = {}
+    for key, r in rep.items():
+        held = (r or {}).get('held') or []
+        path = os.path.join(out, key + '.json')
+        rec = json.load(open(path, encoding='utf-8')) if os.path.exists(path) else {'key': key, 'faults': []}
+        faults = [f for f in rec['faults'] if f.get('section') != HELD]
+        n = max([f['fault_id'] for f in faults] or [-1]) + 1
+        for i, h in enumerate(held):
+            faults.append({'fault_id': n + i, 'kind': 'content', 'section': HELD, 'quote': h.get('text'),
+                           'fault': f'This {h.get("what") or "sentence"} is held back from the page: {h.get("why")}',
+                           'why': 'A held sentence is not shown at all, so the finding or objection it carries is missing from the page.',
+                           'fix': 'Reword it where it is in the research so it names what it points at (the need, measure or group) and '
+                                  'does not speak in the first person, keeping every figure, date and source as they are.',
+                           'second_reader': 'found by the filing, not by a reader'})
+        if not faults: continue
+        os.makedirs(out, exist_ok=True)
+        with open(path, 'w', encoding='utf-8') as fh: json.dump({'key': key, 'faults': faults}, fh, indent=1, ensure_ascii=False)
+        done[key] = len(held)
+    return done
+
+
 def kept_edits(dirs, out=os.path.join(HERE, 'edits'), rnd=1):
     """Write edits/<key>.json from edit.js's journals (an editor labelled edit:<key>, a checker labelled check:<key>):
     the edits the checker let stand, in its corrected words where it gave them, then the ones it turned down and the
@@ -301,6 +333,10 @@ if __name__ == '__main__':
         print(json.dumps(page_text(sys.argv[i + 1], sys.argv[i + 2].split(',')))); sys.exit(0)
     if '--review' in sys.argv:
         print(json.dumps(review_faults([a for a in sys.argv[1:] if not a.startswith('--')]))); sys.exit(0)
+    if '--held' in sys.argv:
+        # python3 collect.py --held REPORT [FAULTSDIR]: the sentences a filing held back become faults for edit.js
+        i = sys.argv.index('--held')
+        print(json.dumps(held_faults(sys.argv[i + 1], *sys.argv[i + 2:i + 3]))); sys.exit(0)
     if '--edits' in sys.argv:
         # python3 collect.py --edits [--round N] JOURNALDIR ...: round 2 on is kept after the rounds before it
         rnd = int(sys.argv[sys.argv.index('--round') + 1]) if '--round' in sys.argv else 1

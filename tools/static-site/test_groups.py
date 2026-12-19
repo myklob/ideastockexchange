@@ -796,6 +796,17 @@ class TheEdits(unittest.TestCase):
         self.assertEqual(refused, [], 'the second round reads the words the first round left')
         self.assertTrue(done['research']['needs'][0]['tie_claim'].endswith('in the 2023 city poll.'))
 
+    def test_a_sentence_the_filing_held_back_goes_to_the_editor_once(self):
+        import collect as C
+        rep, out = os.path.join(self.dir, 'held.json'), os.path.join(self.dir, 'faults')
+        json.dump({'riders': {'held': [{'what': 'finding', 'text': 'These riders say so.', 'why': '"These riders" points at something'}]}}, open(rep, 'w'))
+        os.makedirs(out, exist_ok=True)
+        json.dump({'key': 'riders', 'faults': [{'fault_id': 4, 'section': 'Stories', 'quote': 'x'}]}, open(os.path.join(out, 'riders.json'), 'w'))
+        C.held_faults(rep, out); C.held_faults(rep, out)
+        fs = json.load(open(os.path.join(out, 'riders.json')))['faults']
+        self.assertEqual([(f['fault_id'], f['section'], f['quote']) for f in fs], [(4, 'Stories', 'x'), (5, C.HELD, 'These riders say so.')],
+                         'a held sentence is added once after the reviewers\' faults, however often it is run')
+
 
 if __name__ == '__main__':
     unittest.main()

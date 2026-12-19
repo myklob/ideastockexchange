@@ -1075,6 +1075,190 @@
    ]
   }
  },
+ "democrats": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Democrats calling health care affordability a very big problem more often than Republicans bears directly on needing affordable health care.",
+    "More Democrats than Republicans calling health care affordability a very big problem is a direct reason to think affordable care moves them more.",
+    "If more Democrats than Republicans call health care affordability a very big problem, the need for affordable care moves them more."
+   ]
+  },
+  "1": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Democrats calling gun violence a very big problem more often than Republicans bears directly on needing protection from it.",
+    "More Democrats than Republicans calling gun violence a very big problem bears directly on a greater need for protection from it.",
+    "If more Democrats than Republicans call gun violence a very big problem, the need for protection from it moves them more."
+   ]
+  },
+  "10": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "About equal shares of Democrats and Republicans naming the economy as a problem for government fits a shared need for a strong economy.",
+    "About equal shares of Democrats and Republicans naming the economy as a problem for government to work on fits a shared need for a strong economy.",
+    "If about the same share of Democrats and Republicans name the economy as a problem for the government, the need for a strong economy is shared about equally, as claimed."
+   ]
+  },
+  "11": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Democrats calling unemployment a very big problem more often than Republicans bears on needing protection for jobs and incomes if unemployment rises.",
+    "More Democrats than Republicans calling unemployment a very big problem bears on a greater need for job and income protection if unemployment rises.",
+    "If more Democrats than Republicans call unemployment a very big problem, protecting jobs and incomes against rising unemployment moves them more."
+   ]
+  },
+  "12": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Fewer Democrats than Republicans supporting significant changes to Social Security and Medicare bears directly on wanting those benefits protected.",
+    "Fewer Democrats than Republicans supporting significant changes to Social Security and Medicare bears directly on wanting those benefits protected.",
+    "If fewer Democrats than Republicans support significant changes to Social Security and Medicare, protecting those benefits moves them more."
+   ]
+  },
+  "2": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Democrats calling climate change a very big problem more often than Republicans bears directly on wanting government action to slow it.",
+    "More Democrats than Republicans calling climate change a very big problem bears directly on wanting government action to slow it.",
+    "If more Democrats than Republicans call climate change a very big problem, the need for government action on it moves them more."
+   ]
+  },
+  "3": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Democrats saying abortion should be legal in all or most cases more often than Republicans bears directly on the need for that freedom.",
+    "More Democrats than Republicans saying abortion should be legal in all or most cases directly shows they value that freedom more.",
+    "If more Democrats than Republicans say abortion should be legal in most circumstances, the need to keep that freedom moves them more."
+   ]
+  },
+  "4": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Democrats calling immigration good for the country more often than Republicans bears directly on wanting a country that welcomes immigrants.",
+    "More Democrats than Republicans saying immigration is good for the country bears directly on wanting a country that welcomes immigrants.",
+    "If more Democrats than Republicans say immigration is good for the country, the need for a country that welcomes immigrants moves them more."
+   ]
+  },
+  "5": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Democrats sympathizing with Palestinians more often than Republicans bears directly on wanting U.S. policy to protect Palestinians too.",
+    "Democrats sympathising more with Palestinians than Republicans do is a reason to think they want U.S. policy to protect Palestinians more.",
+    "If more Democrats than Republicans sympathize more with the Palestinians, the need for U.S. policy to protect Palestinians moves them more."
+   ]
+  },
+  "6": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Democrats saying upper-income people pay too little in taxes more often than Republicans bears directly on wanting them to pay a fair share.",
+    "More Democrats than Republicans saying upper-income people pay too little in tax bears directly on wanting them to pay a fair share.",
+    "If more Democrats than Republicans say upper-income people pay too little in taxes, the need for those people to pay a fair share moves them more."
+   ]
+  },
+  "7": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "Saying it really matters which party controls Congress measures partisan stakes in general and could be true while a Congress that checks presidential power moves Democrats no more than Republicans.",
+    "Saying it matters which party controls Congress is about partisan stakes in an election, not about Congress checking presidential power, so it could be true while that need moves Democrats no more than others.",
+    "Saying it really matters which party controls Congress is about partisan stakes in general (Republicans say it too), so it could be true while Democrats care no more than others about Congress checking the president."
+   ]
+  },
+  "8": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Democratic voters voting by mail or absentee more often than Republican voters is a revealed reliance on that access, with a clear comparison.",
+    "A larger share of Democratic than Republican voters actually voting by mail is a revealed preference that bears directly on needing easy mail voting.",
+    "If a larger share of Democratic voters than Republican voters cast mail or absentee ballots, they rely on easy mail voting more."
+   ]
+  },
+  "9": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "About equal shares of Democrats and Republicans calling the deficit a very big problem fits a need that is shared with most people.",
+    "About equal shares of Democrats and Republicans calling the deficit a very big problem fits a shared need to keep the debt under control.",
+    "If about the same share of Democrats and Republicans call the deficit a very big problem, the need to keep the debt under control is shared about equally, as claimed."
+   ]
+  }
+ },
  "denver-residents-without-cars": {
   "0": {
    "fault": "none",
@@ -1939,6 +2123,304 @@
    ]
   }
  },
+ "parents-of-children-under-18": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "If more parents than adults without children call child care costs a major problem, that is a reason to think affordable child care matters more to them.",
+    "More parents than non-parents calling child care costs a major problem bears directly on their need for affordable care.",
+    "If more parents than non-parents call the cost of child care a major problem, that directly shows the need for affordable child care weighs more on parents."
+   ]
+  },
+  "1": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "Only households with children got the monthly credit, so their larger fall in food insufficiency shows who was paid, not that parents need cash support more than adults without children.",
+    "Only households with children got the monthly child tax credit, so their larger drop in food insufficiency could appear even if parents needed cash support no more than anyone else.",
+    "The comparison group got no payments, so a bigger drop in food insufficiency among households with children measures what the credit did, and it could be true even if adults without children need cash support just as much."
+   ]
+  },
+  "2": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Parents worrying about gun violence every day more often than U.S. adults as a whole bears directly on their need for safety from it.",
+    "More parents than adults overall worrying almost daily about gun violence against someone they love bears on their need to keep their children safe from it.",
+    "If more parents than adults overall worry daily about gun violence hurting someone they love, that bears directly on parents needing their children to be safe from it."
+   ]
+  },
+  "3": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More K-12 parents than U.S. adults backing education savings accounts for all families is a direct comparison on school choice with public money.",
+    "More school parents than adults overall wanting education savings accounts open to all families bears directly on their need for school choice funded by public money.",
+    "If K-12 parents back universal education savings accounts more than adults overall, that shows school choice with public money moves parents more."
+   ]
+  },
+  "4": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Parents and all voters favoring a social media ban for children under 16 at equal rates fits a need held about as much as most people.",
+    "Parents favoring a social media ban for children under 16 about as often as all voters fits a need they share with most people.",
+    "If parents and all voters back a social media ban for under-16s in equal shares, that fits a need parents share with most people."
+   ]
+  },
+  "5": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Parents and other adults being equally worried that depression harms teenagers bears on a mental health care need held about as much as most people.",
+    "Parents worrying about teen depression about as often as adults overall fits a shared need for mental health care that children can reach.",
+    "Parents and adults overall being equally worried about depression harming teenagers is a close stand-in for a shared concern about children reaching mental health care."
+   ]
+  },
+  "6": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More parents than non-parents carrying medical or dental debt is a revealed sign that care they can pay for without debt matters more to them.",
+    "More parents than non-parents carrying medical or dental debt shows that the need to afford care without debt presses on them more.",
+    "If more parents than non-parents have medical or dental debt, that bears directly on parents needing care they can pay for without going into debt."
+   ]
+  },
+  "7": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More parents than adults without children at home saying the pandemic harmed their mental health bears on their need for caregiving time and support that protects it.",
+    "More parents than adults without children at home reporting mental health harm in the pandemic points to the strain of caring for children while schools and care were disrupted, which bears on this need.",
+    "If the pandemic harmed more parents' mental health than that of adults without children at home, that gives a reason to think the strain of caring for children weighs on parents more."
+   ]
+  },
+  "8": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "This compares children's private coverage with working-age adults' and says nothing about whether parents need a replacement for public coverage more than adults without children.",
+    "Children holding private coverage less often than working-age adults is a profile of how children are insured, not a sign that parents feel this need more than adults without children.",
+    "How children's coverage is split between private and public, compared with working-age adults, describes their insurance and says nothing about whether parents feel the need for affordable replacement coverage more than adults without children."
+   ]
+  },
+  "9": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "internal",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "It compares mothers with fathers, who are both parents, and not with adults or women without children, so it does not show that mothers need affordable child care more than the comparison group.",
+    "Mothers working less often than fathers is a gender gap that could come from many causes, so it does not show that mothers of young children need affordable care to stay in work more than women without children.",
+    "A gap in labor force participation between mothers and fathers could come from many causes besides child care prices, and fathers are not the comparison group, so it does not show the need for affordable care moves mothers more than women without children."
+   ]
+  }
+ },
+ "political-independents": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More independents than partisans saying a third major party is needed bears directly on their need for more parties to choose from.",
+    "More independents than partisans saying a third major party is needed bears directly on their wanting a choice beyond the two parties.",
+    "If more independents than partisans say a third major party is needed, that directly shows they want more parties to choose from."
+   ]
+  },
+  "1": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More independents than partisans saying neither party represents people like them shows the need for a party that does is less met for them and so matters more.",
+    "More independents than partisans saying neither party represents people like them shows this need goes unmet, and presses on them, more than on partisans.",
+    "If more independents than partisans say neither party represents people like them, that shows their need for a party that does is less met and felt more."
+   ]
+  },
+  "10": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More independents than Democrats or Republicans wanting immigration kept at its present level bears directly on a need for admissions to stay near present levels.",
+    "More independents than partisans wanting immigration kept at its present level bears directly on a need for policy that holds admissions steady.",
+    "If more independents than either party's identifiers want immigration kept at its present level, that bears directly on wanting admissions held near present levels."
+   ]
+  },
+  "2": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "elsewhere",
+    "none"
+   ],
+   "why": [
+    "Fewer leaning independents than partisans seeing that their votes can change the country's direction shows this need is less met for them than for the comparison group.",
+    "Leaners doubting more often that their votes matter measures lower confidence, which could mean disengagement as easily as a stronger wish to see their votes count, so it does not show that this need moves them more.",
+    "Fewer leaners than partisans believing their votes can change the country shows they lack, and so need more, a sign that votes like theirs matter, just as the representation gap does for need 1."
+   ]
+  },
+  "3": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Registered independents and partisans backing open primaries at about the same rate fits a primary-vote need held about as much as most people.",
+    "Independents backing open primaries about as often as partisans fits a need they share with most people.",
+    "Independents backing open primaries about as much as partisans do fits a need marked as shared with most people."
+   ]
+  },
+  "4": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "If more independents than Democrats and Republicans taken together say the federal government should make sure everyone has coverage, that bears directly on this need.",
+    "More independents than the two parties taken together saying the federal government should ensure everyone has coverage bears directly on this need.",
+    "If more independents than partisans taken together say the federal government should make sure everyone has health coverage, that bears directly on the need."
+   ]
+  },
+  "5": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Independents and Democrats and Republicans taken together favoring stricter laws on firearm sales at about the same rate fits a need held about as much as most people.",
+    "Independents wanting stricter gun-sale laws about as often as the two parties taken together fits a shared need for gun laws that keep communities safe.",
+    "Independents favoring stricter laws on firearm sales about as much as partisans taken together fits a need marked as shared."
+   ]
+  },
+  "6": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Independents and Democrats and Republicans taken together calling immigration good for the country at about the same rate fits a need held about as much as most people.",
+    "Independents calling immigration good for the country about as often as the two parties taken together fits a shared need to keep admitting immigrants.",
+    "Independents calling immigration good for the country about as often as partisans taken together fits a shared need to keep admitting immigrants they see as good."
+   ]
+  },
+  "7": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More leaning independents than partisans finding talks with people who disagree interesting and informative shows they value conversations that leave them better informed.",
+    "More leaners than partisans finding talks with people who disagree interesting and informative shows they value such talks more.",
+    "If more leaners than partisans find political talk with people they disagree with interesting and informative, that shows such talk means more to them."
+   ]
+  },
+  "8": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More independents who lean to neither party than Democrats and Republicans taken together saying the economy unfairly favors powerful interests bears directly on this need.",
+    "More non-leaning independents than the two parties taken together saying the economy unfairly favors powerful interests bears directly on their need for a fairer system.",
+    "If more independents who lean to neither party than partisans taken together said the economic system unfairly favors powerful interests, that bears directly on wanting a system that does not."
+   ]
+  },
+  "9": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More independents than partisans being very likely to vote for a third-party candidate gives them a greater stake in rules that let such candidates onto ballots and debate stages.",
+    "More independents than partisans saying they are very likely to vote third-party shows they have more at stake in rules that let such candidates reach voters.",
+    "If more independents than partisans are very likely to vote for a third-party candidate, they have more at stake in rules that let such candidates onto ballots and debate stages."
+   ]
+  }
+ },
  "progressive-activists": {
   "0": {
    "fault": "none",
@@ -2474,6 +2956,360 @@
     "More nones than U.S. adults would oppose exemptions that let hospitals refuse emergency abortion care, which bears directly on the need.",
     "More of the unaffiliated than of all adults opposing exemptions that let hospitals refuse emergency abortion care bears directly on the need.",
     "A larger share than of all adults opposing exemptions that let hospitals refuse emergency abortion care bears directly on the need, even though the one confirmed finding is about an advocacy group."
+   ]
+  }
+ },
+ "republicans": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More Republicans than Democrats calling illegal immigration a very big problem shows the group wants immigration law enforced more than Democrats do.",
+    "More Republicans than Democrats calling illegal immigration a very big problem bears directly on their wanting immigration law enforced against illegal entry and stay.",
+    "More Republicans than Democrats calling illegal immigration a very big problem bears directly on their need to have immigration laws enforced."
+   ]
+  },
+  "1": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More Republicans than Democrats ranking deficit reduction a top priority bears directly on the need to hold spending close to revenue.",
+    "More Republicans than Democrats ranking deficit reduction a top priority bears directly on their need to hold spending close to revenue.",
+    "More Republicans than Democrats ranking deficit reduction a top priority bears directly on their need to hold spending close to revenue."
+   ]
+  },
+  "10": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Equal shares of both parties calling K-12 school quality a very big problem bears on a shared need for schools that give a sound education.",
+    "About the same share of each party calling the quality of K-12 schools a very big problem fits a shared need for sound public schools.",
+    "About equal shares of Republicans and Democrats calling K-12 school quality a very big problem fits a shared need for schools that educate children well."
+   ]
+  },
+  "11": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "none",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "More Republicans than Democrats calling inflation a very big problem bears on the need for everyday goods to stay affordable, and the tariff condition is the scenario, not what the tie has to show.",
+    "The tie measures general worry about inflation, taken when Biden's term had just ended, not a need for relief from prices raised by tariffs, and the findings show most Republicans back those tariffs, so the tie could be true while this need moves Republicans no more than Democrats.",
+    "The tie measures general worry about inflation in early 2025, when rising prices were blamed on the other party, not worry about prices driven by tariffs, so it could be true while relief from tariff-driven prices moves Republicans no more than Democrats, who oppose tariffs more."
+   ]
+  },
+  "12": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "An older age profile among Republican voters is the age profile offered for a pension need, and it could be true while Republicans care no more than others about protecting benefits from cuts.",
+    "An age profile showing more Republican voters are 50 or older is offered for a need to protect benefits from cuts, which is the age-for-pension mismatch, and the platform pledge in the findings is a party's stand, not its voters'.",
+    "An older age profile among Republican voters is a fact about who they are, not a sign they want benefits protected more than Democrats do, and the platform pledge is a party position rather than the voters' own view."
+   ]
+  },
+  "2": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More Republicans than Democrats making a stronger military a top priority bears directly on the need for a military strong enough to deter attacks.",
+    "More Republicans than Democrats ranking a stronger military a top priority bears directly on their need for a military strong enough to deter attack.",
+    "More Republicans than Democrats ranking a stronger military as a top priority bears directly on their need for a military that deters attacks."
+   ]
+  },
+  "3": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More Republicans than Democrats making crime reduction a top priority bears directly on the need for protection from violent crime.",
+    "More Republicans than Democrats ranking crime reduction a top priority bears directly on their need for protection from violent crime.",
+    "More Republicans than Democrats ranking crime reduction as a top priority bears directly on their need for protection from violent crime."
+   ]
+  },
+  "4": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More Republicans than Democrats saying abortion should be illegal in all or most cases bears directly on the need for laws restricting abortion.",
+    "More Republicans than Democrats saying abortion should be illegal in all or most cases bears directly on their need for laws restricting abortion.",
+    "More Republicans than Democrats saying abortion should be illegal in all or most cases bears directly on their need for laws that protect unborn life."
+   ]
+  },
+  "5": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More Republicans than Democrats favoring photo ID to vote bears directly on the need for assurance that only eligible citizens vote.",
+    "More Republicans than Democrats favoring photo ID to vote bears directly on their need for voter ID and citizenship checks.",
+    "More Republicans than Democrats favoring photo ID to vote bears directly on their need for assurance that only eligible citizens vote."
+   ]
+  },
+  "6": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More Republicans than Democrats saying it matters to have a president who stands up for people with their religious beliefs matches the need almost word for word.",
+    "More Republicans than Democrats wanting a president who stands up for people with their religious beliefs matches the need almost word for word.",
+    "More Republicans than Democrats wanting a president who stands up for people with their religious beliefs matches the need almost word for word."
+   ]
+  },
+  "7": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More Republicans than Democrats favoring import restrictions to protect American jobs bears directly on the need to shield jobs from imports.",
+    "More Republicans than Democrats favoring import restrictions to protect American jobs bears directly on their need to protect jobs from imports.",
+    "More Republicans than Democrats favoring import restrictions to protect American jobs bears directly on their need for jobs protected from imports."
+   ]
+  },
+  "8": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "About equal shares of both parties putting Social Security's financial soundness first fits a need marked as shared with most people.",
+    "About the same share of each party ranking Social Security's soundness a top priority fits a need that Republicans share with most people.",
+    "About equal shares of Republicans and Democrats ranking a sound Social Security system as a top priority fits a need held about as much as most people."
+   ]
+  },
+  "9": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "About equal shares of both parties putting less money in politics first bears on a shared need for officials who answer to voters and not donors.",
+    "About the same share of each party ranking a smaller role for money in politics a top priority fits a shared need for officials who answer to voters and not donors.",
+    "About equal shares of Republicans and Democrats ranking less money in politics as a top priority fits a shared need for officials who answer to voters rather than donors."
+   ]
+  }
+ },
+ "rural-residents": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Rural adults saying more often than suburban adults that access to doctors and hospitals is a local problem bears directly on needing care within reach.",
+    "More rural than suburban adults calling access to good doctors and hospitals a local problem bears directly on needing care within reach.",
+    "If more rural than suburban adults call access to good doctors and hospitals a local problem, the need for care within reach presses on them more."
+   ]
+  },
+  "1": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Rural adults saying more often than urban adults that high-speed internet access is a local problem bears directly on needing reliable home internet.",
+    "More rural than urban adults calling high-speed internet access a local problem bears directly on needing reliable home internet.",
+    "If more rural than urban adults call high-speed internet access a local problem, the need for reliable home internet moves them more."
+   ]
+  },
+  "10": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "People leaving farming-dependent counties, compared only with other rural county types, is a population trend with many causes and could be true while farm prices move rural farmers no more than anyone else.",
+    "Net out-migration from farming-dependent counties compared with other rural counties is about population movement, which could have many causes, and does not show that farm prices matter to rural farmers more than to anyone.",
+    "The tie is about people moving out of farming-dependent counties compared with other rural counties, which could be true (from aging or other causes) while farmers need better prices and markets no more than anyone else."
+   ]
+  },
+  "11": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Rural adults objecting to how a nearby solar farm looks more often than urban adults gives a reason to think they care more about having a say in what is built near them.",
+    "More rural than urban adults saying a nearby solar farm would spoil the landscape is a reason to think they want more say over where such projects go.",
+    "If more rural than urban adults think a nearby solar farm would spoil the landscape, they have more reason to want a say in whether such projects are built near them."
+   ]
+  },
+  "2": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Rural adults calling job availability a major local problem more often than urban adults bears directly on needing good jobs nearby.",
+    "More rural than urban adults calling job availability a major local problem bears directly on needing good jobs nearby.",
+    "If more rural than urban adults call job availability a major local problem, the need for good jobs nearby presses on them more."
+   ]
+  },
+  "3": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Rural adults saying more often than urban adults that gun ownership increases safety bears directly on needing guns for protection.",
+    "More rural than urban adults saying gun ownership increases safety bears directly on needing to own guns for protection.",
+    "If more rural than urban adults think gun ownership makes people safer, they value owning guns for protection more than urban adults do."
+   ]
+  },
+  "4": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Rural adults saying more often than urban adults that rural areas get less than their fair share of federal dollars bears directly on the need for a fair share.",
+    "More rural than urban adults saying rural areas get less than their fair share of federal dollars bears directly on this need.",
+    "If more rural than urban adults say rural areas get less than their fair share of federal dollars, the need for a fair share moves them more."
+   ]
+  },
+  "5": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Rural adults seeing newcomers as a threat to traditional customs more often than urban adults bears directly on needing those customs to carry on.",
+    "More rural than urban adults saying newcomers threaten traditional customs and values bears directly on wanting those customs to carry on.",
+    "If more rural than urban adults see newcomers as a threat to traditional customs and values, keeping those customs moves them more."
+   ]
+  },
+  "6": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Rural adults calling public transportation access a major local problem more often than urban adults bears on needing transit for people who cannot drive.",
+    "More rural than urban adults calling access to public transportation a major local problem bears on a greater unmet need for it.",
+    "If more rural than urban adults call public transportation access a major local problem, the need for transit presses on them more."
+   ]
+  },
+  "7": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "About equal shares of rural and urban adults calling drug addiction a major local problem fits a need that is shared with most people.",
+    "About equal shares of rural and urban adults calling drug addiction a major local problem fits a shared need.",
+    "If about the same share of rural and urban adults call drug addiction a major local problem, the need is shared about equally, as claimed."
+   ]
+  },
+  "8": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "About equal shares of rural and urban adults calling roads and bridges a major local problem fits a need that is shared with most people.",
+    "About equal shares of rural and urban adults calling roads and bridges a major local problem fits a shared need.",
+    "If about the same share of rural and urban adults call road and bridge conditions a major local problem, the need is shared about equally, as claimed."
+   ]
+  },
+  "9": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Similar Medicaid coverage among rural and urban residents shows that about as many in each group depend on Medicaid, which fits a shared need for it to keep paying.",
+    "About equal Medicaid coverage in rural and urban areas shows a similar reliance on Medicaid paying for care, which fits a shared need.",
+    "If Medicaid covers about the same share of rural and urban residents, rural residents rely on Medicaid paying for their care about as much as others, which fits a shared need."
    ]
   }
  },
