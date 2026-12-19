@@ -43,6 +43,10 @@ CONFLICTS = ['abortion and reproductive rights', 'immigration', 'taxes and the s
              'Social Security, Medicare and the national debt', 'election rules and democracy reform',
              'Israel, Gaza and the Middle East', "Ukraine, China and America's role abroad", 'free speech and the press',
              'family policy (child care, parental leave, the child tax credit)', 'wealth, inequality and antitrust']
+# A need is common ground only when its tie says so: the tie is the claim Drives scores, so a tie that claims a gap
+# ("a larger share of ...") files the need with the group's distinctive needs, whatever the researcher flagged.
+SAME = re.compile(r"\b(?:about|roughly|nearly|almost) (?:the same|as (?:many|much|likely|often))\b|\bequally\b|\bsimilar (?:shares?|rates?)\b|"
+                  r"\bas (?:many|much|likely|often) as\b|\bno (?:more|less) (?:likely )?than\b", re.I)
 RUNGS = ('physiological', 'safety', 'belonging', 'esteem', 'self-actualization', 'below-floor')
 GOOD = ('confirmed', 'corrected')
 
@@ -101,6 +105,32 @@ def judged(verdicts, iid, ev):
     return out
 
 
+# the researcher's notes on the record are written in the first person; a page is not
+IMPERSONAL = [(r'\bbecause I found no (\w+)', r'because no \1 was found'), (r'\bI found no (\w+)', r'No \1 was found'),
+              (r'\breached us through (\w+)', r'is known only through \1')]
+
+
+FIRST_PERSON = re.compile(r"\b(?:I|I'm|I've|we|We|our|Our|me|my)\b|(?<!\.)\bus\b")
+
+
+def impersonal(text):
+    for a, b in IMPERSONAL: text = re.sub(a, b, text)
+    return text
+
+
+def read_as(gr, cr, cg):
+    """A typed reading: the group's figure against the comparison's, naming the comparison group only where the
+    figure does not already name every part of it."""
+    named = all(p.strip().lower() in cr.lower() for p in re.split(r';|,| and | or ', cg) if p.strip()) if cg else True
+    return f'{gr} against {cr}' + ('' if named else f' ({cg})')
+
+
+def after_need(text):
+    """What a need asks for: the words after its first "need" or "needs"."""
+    m = re.search(r'\bneeds?\b\s*(.*)', text)
+    return m.group(1) if m else text
+
+
 def bad_words(text):
     """Why a sentence cannot be a page of its own, or None."""
     if not text: return 'empty'
@@ -115,12 +145,13 @@ class Filer:
         self.report = {}
         self.text_key = {clean(p.get('text')): p['key'] for p in tables.pages if p.get('text')}
 
-    def page(self, text, kind='claim', **fields):
-        """The page for a sentence: an existing page with the same words and kind, or a new one."""
+    def page(self, text, kind='claim', key_text=None, **fields):
+        """The page for a sentence: an existing page with the same words and kind, or a new one, whose address is made
+        from key_text where one is given (a need's address leads with the group's stem, not its full name)."""
         text = clean(text)
         same = self.text_key.get(text)
         if same and (self.t.by_key.get(same) or {}).get('kind', 'claim') == kind: return same, False
-        key = self.t.new_key(text)
+        key = self.t.new_key(key_text or text)
         pg = {'key': key, 'kind': kind, 'text': text}
         pg.update({k: clean(v) if isinstance(v, str) else v for k, v in fields.items() if v not in (None, '')})
         self.pages.append(pg); self.t.by_key[key] = pg; self.text_key[text] = key
@@ -142,22 +173,32 @@ class Filer:
 
     def group(self, g, found):
         key, r, vs = g['key'], found['research'], found.get('verdicts') or {}
-        rep = self.report.setdefault(key, {'needs': 0, 'findings': 0, 'held': [], 'dropped': [], 'not_shown': [], 'rows': 0})
+        rep = self.report.setdefault(key, {'needs': 0, 'findings': 0, 'held': [], 'dropped': [], 'not_shown': [], 'not_common': [], 'rows': 0})
         verdicts = {v['id']: v for v in vs.get('items', []) if v.get('id')}
         ties = {t['need']: t for t in vs.get('ties', []) if isinstance(t.get('need'), int)}
-        name = g['name']
-        also = []
-        for a in [x.strip() for x in str(g.get('aka') or '').split(',')] + list(r.get('aka') or []):
+        name, stem = g['name'], g.get('stem') or key
+        # the other names are the wave file's list (the owner's word among them), then up to three the researcher
+        # found; a note about a name is never a name
+        also, seen = [], {name.lower()}
+        for a in list(g.get('also') or []) + [x for x in (r.get('aka') or []) if not re.search(r'\bowner\b|\bmust not\b', str(x))][:3]:
             a = clean(a)
-            if a and a.lower() != name.lower() and a.lower() not in (x.lower() for x in also): also.append(a)
+            if a and a.lower() not in seen: also.append(a); seen.add(a.lower())
+        # the line under the title names the comparison group; the researcher's account of which figures compare
+        # with whom goes with the note on how well the record speaks for the group
+        short = clean(g.get('compare') or g.get('comparison') or r.get('comparison'))
+        how = clean(r.get('comparison'))
+        if how == short: how = ''
+        elif how and not how.lower().startswith('the comparison'): how = 'Compared with ' + how
+        record = impersonal(' '.join(x for x in (clean(r.get('record_note')), how) if x))
         row = {'key': key, 'name': name, 'also': '; '.join(also), 'definition': clean(r.get('definition')),
-               'compare': clean(r.get('comparison') or g.get('comparison')), 'organised': clean(r.get('organised')),
-               'speaks_for': clean(r.get('speaks_for')), 'record': clean(r.get('record_note'))}
+               'compare': short, 'organised': clean(r.get('organised')),
+               'speaks_for': clean(r.get('speaks_for')), 'record': record}
         size = judged(verdicts, 'size', r.get('size_evidence'))
         if size:
             row.update(size=clean(r.get('size')) if size['_verdict'] == 'confirmed' else cap(size['finding']),
                        size_source=source_of(size, size['_moved']), size_url=size['url'])
         self.groups.append({k: v for k, v in row.items() if v})
+        rep['first_person'] = [f for f, v in row.items() if FIRST_PERSON.search(v or '')]
 
         filed = {}
         for i, n in enumerate(r.get('needs') or []):
@@ -167,8 +208,8 @@ class Filer:
             evid = [e for e in (judged(verdicts, f'n{i}.e{j}', ev) for j, ev in enumerate(n.get('evidence') or [])) if e]
             if not evid: rep['dropped'].append({'what': 'need', 'text': need, 'why': 'no finding confirmed'}); continue
             verdict = (ties.get(i) or {}).get('tie') or 'weak'
-            nk, _ = self.page(need, 'interest', value=cap(n.get('value')), measured_by=cap(n.get('measured_by')))
-            tk, _ = self.page(tie_text)
+            nk, _ = self.page(need, 'interest', key_text=f'{stem} need {after_need(need)}', value=cap(n.get('value')), measured_by=cap(n.get('measured_by')))
+            tk, _ = self.page(tie_text, key_text=f'{stem} tie {after_need(need)}')
             filed[i] = nk
             if verdict == 'not_shown':
                 rep['not_shown'].append(tie_text)
@@ -188,13 +229,15 @@ class Filer:
                     ck, _ = self.page(obj, parent=tk, etype=etype_of(url) if ok else None)
                     self.row(page=tk, section='argument', side='disagree', claim=ck, source=host(url) if ok else None,
                              extra=extra({'url': url if ok else '', 'checked': self.today if ok else ''}))
-            x = {'rung': n.get('rung') if n.get('rung') in RUNGS else '', 'shared': 'yes' if n.get('shared_with_most') else '',
+            shared = bool(n.get('shared_with_most')) and bool(SAME.search(tie_text))
+            if n.get('shared_with_most') and not shared: rep['not_common'].append(tie_text)
+            x = {'rung': n.get('rung') if n.get('rung') in RUNGS else '', 'shared': 'yes' if shared else '',
                  'confirm': cap(n.get('would_confirm')) if n.get('status') == 'likely' else '',
                  'why': cap(n.get('reasoning')) if n.get('status') == 'likely' else ''}
             both = next((e for e in evid if clean(e.get('group_reading')) and clean(e.get('comparison_reading'))), None)
             if both:
                 cg = clean(both.get('comparison_group'))
-                x.update(reading=f"{clean(both['group_reading'])} against {clean(both['comparison_reading'])}" + (f' ({cg})' if cg else ''),
+                x.update(reading=read_as(clean(both['group_reading']), clean(both['comparison_reading']), cg),
                          reading_source=source_of(both, both['_moved']))
             prev = clean(n.get('prevalence'))
             at = next((e for e in evid if prev and re.sub(r'[^\d.]', '', prev) and re.sub(r'[^\d.]', '', prev) in re.sub(r'[^\d.%]', ' ', clean(e.get('group_reading')))), None)
@@ -216,7 +259,7 @@ class Filer:
 
         def reading(it, ev):
             gr, cr, cg = clean(ev.get('group_reading')), clean(ev.get('comparison_reading')), clean(ev.get('comparison_group'))
-            return {'reading': f'{gr} against {cr}' + (f' ({cg})' if cg else '')} if gr and cr else {}
+            return {'reading': read_as(gr, cr, cg)} if gr and cr else {}
         said('group_conclusion', r.get('conclusions'), 'c', 'conclusion', reading, side=lambda it: 'rejects' if it.get('stance') == 'rejects' else 'accepts')
 
         def fits(it, ev):
@@ -253,7 +296,8 @@ def main():
         filer.group(waves[key], found)
         rep = filer.report[key]
         print(f"{key}: {rep['needs']} needs, {rep['findings']} findings, {len(rep['not_shown'])} ties not shown, "
-              f"{len(rep['held'])} held, {len(rep['dropped'])} dropped, {rep['rows']} group rows")
+              f"{len(rep['held'])} held, {len(rep['dropped'])} dropped, {len(rep['not_common'])} flagged common whose tie claims a gap, {rep['rows']} group rows")
+        if rep.get('first_person'): print(f"  {key}: first person left in {', '.join(rep['first_person'])}; reword it in IMPERSONAL")
     print(f'new pages {len(filer.pages)}, new rows {len(filer.edges)}, new groups {len(filer.groups)}')
     if get('--report'): json.dump(filer.report, open(get('--report'), 'w'), indent=1, ensure_ascii=False)
     if '--dry' in a or not filer.groups: return

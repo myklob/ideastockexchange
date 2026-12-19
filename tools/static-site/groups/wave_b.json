@@ -8,7 +8,13 @@
    "aka": "pro-life activists, the pro-life movement, right-to-life advocates",
    "comparison": "U.S. adults, and where a source allows it people who say abortion should be illegal in all or most cases but are not active",
    "brief": "The counterpart of the page on abortion-rights activists, so hold it to the same test. Separate three populations and say which each finding is about: the organised movement (National Right to Life, Susan B. Anthony Pro-Life America, March for Life, Students for Life, Americans United for Life, the U.S. Conference of Catholic Bishops' pro-life office, crisis pregnancy centre networks), people who call themselves pro-life in polls (Gallup), and people who say abortion should be illegal in all or most cases (Pew). Find the movement's stated needs and priorities after Dobbs (2022): state bans and their exceptions, a national limit, medication abortion and the Comstock Act, support for mothers and children, fetal personhood, IVF. Find its record: state laws passed, the 2022 to 2024 ballot measures and their results, spending, the 2024 Republican platform change on abortion and the movement's reaction, the Hyde Amendment. Find documented splits (abolitionists against incrementalists, exceptions for rape and incest, punishing women, IVF, a federal ban against leaving it to the states).",
-   "leads": "Gallup 'Abortion' topic page (pro-life and pro-choice identification), Pew Research Center abortion fact sheet and 2024 reports, KFF polling on abortion, AP-NORC, nrlc.org, sbaprolife.org, marchforlife.org, aul.org, Ballotpedia on 2022 to 2024 abortion ballot measures, Guttmacher state policy tracker, the 2024 Republican Party platform, usccb.org pro-life activities"
+   "leads": "Gallup 'Abortion' topic page (pro-life and pro-choice identification), Pew Research Center abortion fact sheet and 2024 reports, KFF polling on abortion, AP-NORC, nrlc.org, sbaprolife.org, marchforlife.org, aul.org, Ballotpedia on 2022 to 2024 abortion ballot measures, Guttmacher state policy tracker, the 2024 Republican Party platform, usccb.org pro-life activities",
+   "also": [
+    "pro-life activists",
+    "the anti-abortion movement"
+   ],
+   "stem": "pro-life",
+   "compare": "U.S. adults, and people who oppose legal abortion but are not active"
   },
   {
    "key": "white-evangelical-protestants",
@@ -16,7 +22,13 @@
    "aka": "white evangelicals, born-again Christians, conservative Protestants",
    "comparison": "U.S. adults, and where a source allows it Catholics, white mainline Protestants, Black Protestants and the religiously unaffiliated",
    "brief": "The largest single religious bloc in the Republican coalition and the usual comparison group on the Catholic, Latter-day Saint and Reform Jewish pages. Use the pollsters' own definition (white, non-Hispanic, Protestant, born-again or evangelical) and say which definition each source uses. Find what members say they need and fear: religious liberty and the sense of being discriminated against, abortion, sexuality and gender, schools and parental control, Israel, immigration, the place of Christianity in national life (Christian nationalism measures from PRRI and Pew), decline in numbers. Find the record: presidential vote share 2016 to 2024 (exit polls, AP VoteCast, Pew validated voters), church attendance, giving. Find documented splits: by age, by race (evangelicals of colour are a different electorate), attenders against non-attenders, on immigration and on Trump.",
-   "leads": "Pew Research Center Religious Landscape Study 2023-24, Pew validated voter reports for 2020 and 2024, PRRI American Values Atlas and Christian nationalism surveys, PRRI Census of American Religion, AP VoteCast 2024, Lifeway Research, National Association of Evangelicals resolutions (nae.org), Southern Baptist Convention resolutions (sbc.net), Gallup on Israel by religion"
+   "leads": "Pew Research Center Religious Landscape Study 2023-24, Pew validated voter reports for 2020 and 2024, PRRI American Values Atlas and Christian nationalism surveys, PRRI Census of American Religion, AP VoteCast 2024, Lifeway Research, National Association of Evangelicals resolutions (nae.org), Southern Baptist Convention resolutions (sbc.net), Gallup on Israel by religion",
+   "also": [
+    "white evangelicals",
+    "white born-again Christians"
+   ],
+   "stem": "evangelicals",
+   "compare": "U.S. adults, and other religious groups where a source splits them"
   },
   {
    "key": "religiously-unaffiliated-adults",
@@ -24,7 +36,13 @@
    "aka": "the nones; atheists, agnostics and people who say their religion is nothing in particular",
    "comparison": "U.S. adults, and where a source allows it Christians as a whole and white evangelical Protestants",
    "brief": "About three in ten U.S. adults. Keep the three parts apart wherever the source does (atheists, agnostics, nothing in particular), because they differ sharply in politics and in civic engagement. Find what they say about religion in public life (church and state, prayer in schools, religious exemptions), abortion, LGBTQ rights, science, trust in institutions, belonging and loneliness, voting and volunteering rates. Find the record: vote share 2016 to 2024, turnout, organisational membership (the Freedom From Religion Foundation, American Atheists, the Secular Coalition for America speak for few of them, and say so). Find documented splits and any evidence that the growth of the group has levelled off.",
-   "leads": "Pew Research Center 'Religious Nones in America: Who They Are and What They Believe' (2024), Pew Religious Landscape Study 2023-24, PRRI Census of American Religion, Gallup religion topic page, AP VoteCast 2024, Pew validated voters 2024, ffrf.org, secular.org, General Social Survey trend data on religious affiliation"
+   "leads": "Pew Research Center 'Religious Nones in America: Who They Are and What They Believe' (2024), Pew Religious Landscape Study 2023-24, PRRI Census of American Religion, Gallup religion topic page, AP VoteCast 2024, Pew validated voters 2024, ffrf.org, secular.org, General Social Survey trend data on religious affiliation",
+   "also": [
+    "the nones",
+    "religious nones"
+   ],
+   "stem": "nones",
+   "compare": "U.S. adults, and Christians where a source splits them"
   },
   {
    "key": "progressive-activists",
@@ -32,7 +50,13 @@
    "aka": "the progressive left, the activist left; Pew's Progressive Left and More in Common's Progressive Activists",
    "comparison": "U.S. adults, and where a source allows it Democrats who are not in the progressive group",
    "brief": "The counterpart of the page on MAGA Republicans, so hold it to the same test. Use published typologies and say which each finding rests on: Pew's 2021 political typology (Progressive Left, about 6 percent of the public, with Outsider Left beside it), More in Common's Hidden Tribes (Progressive Activists, about 8 percent), and membership organisations (Democratic Socialists of America, Sunrise Movement, Working Families Party, MoveOn, Indivisible, Justice Democrats). Find what the group says it needs and fears across conflicts: climate, racial justice and policing, immigration, health care, student debt, housing, labour, Israel and Gaza, democracy reform, wealth and corporate power. Find its record: primary challenges, turnout, donations, protest. Find documented splits (with moderate Democrats, on Israel and Gaza, on electoral strategy, on class against identity) and the evidence that the group is more white, educated and affluent than the Democratic coalition, where a source says so.",
-   "leads": "Pew Research Center 'Beyond Red vs. Blue: The Political Typology' (2021) and its Progressive Left profile, More in Common 'Hidden Tribes' (2018) and later reports, Pew 2023 to 2025 reports on Democrats' views of Israel, climate and immigration, dsausa.org platform, sunrisemovement.org, workingfamilies.org, Data for Progress, Gallup ideology trends, AP VoteCast 2024"
+   "leads": "Pew Research Center 'Beyond Red vs. Blue: The Political Typology' (2021) and its Progressive Left profile, More in Common 'Hidden Tribes' (2018) and later reports, Pew 2023 to 2025 reports on Democrats' views of Israel, climate and immigration, dsausa.org platform, sunrisemovement.org, workingfamilies.org, Data for Progress, Gallup ideology trends, AP VoteCast 2024",
+   "also": [
+    "progressives",
+    "the left"
+   ],
+   "stem": "progressives",
+   "compare": "U.S. adults, and Democrats outside the progressive group"
   },
   {
    "key": "adults-65-and-older",
@@ -40,7 +64,14 @@
    "aka": "older adults, seniors, retirees",
    "comparison": "U.S. adults under 65, or adults under 30 where a source allows it",
    "brief": "The counterpart of the page on adults under 30. Find what older adults say they need and fear: Social Security and Medicare (benefit levels, solvency, the retirement age), prescription drug costs, long-term care and ageing in place, housing costs and property taxes, loneliness, age discrimination, fraud, driving and transport, crime. Find where they differ from younger adults on immigration, climate, same-sex marriage, technology and artificial intelligence, Israel, trust in institutions and news sources. Find the record: turnout (Census Current Population Survey voting supplement), vote share 2016 to 2024, AARP's lobbying and membership, wealth and home-ownership figures (Federal Reserve Survey of Consumer Finances), poverty (Census Supplemental Poverty Measure), labour-force participation. Find documented splits by income, race, sex and between people in their late sixties and people over 80.",
-   "leads": "Census Bureau Current Population Survey Voting and Registration tables for 2020, 2022 and 2024, Pew Research Center generational and age-gap reports, KFF polling on Medicare and Social Security, AARP surveys and policy pages (aarp.org), Gallup on Social Security and retirement, AP-NORC, Social Security Administration and Medicare trustees reports, Federal Reserve Survey of Consumer Finances 2022, AP VoteCast 2024"
+   "leads": "Census Bureau Current Population Survey Voting and Registration tables for 2020, 2022 and 2024, Pew Research Center generational and age-gap reports, KFF polling on Medicare and Social Security, AARP surveys and policy pages (aarp.org), Gallup on Social Security and retirement, AP-NORC, Social Security Administration and Medicare trustees reports, Federal Reserve Survey of Consumer Finances 2022, AP VoteCast 2024",
+   "also": [
+    "seniors",
+    "older adults",
+    "retirees"
+   ],
+   "stem": "over-65",
+   "compare": "U.S. adults under 65"
   },
   {
    "key": "parents-of-children-under-18",
@@ -48,7 +79,13 @@
    "aka": "parents of minor children, mothers and fathers with children at home",
    "comparison": "U.S. adults without children under 18, and where a source allows it women without children",
    "brief": "The counterpart of the page on women without children. Find what parents say they need and fear: child care cost and supply, paid leave, the child tax credit, school quality and safety, school choice and control over curriculum, children's mental health, social media and phones, housing with room for a family, time, health coverage for children, gun violence at schools. Keep mothers and fathers apart wherever the source does, and Republican and Democratic parents apart on schools. Find the record: spending on children (USDA and Brookings estimates), labour-force participation of mothers (Bureau of Labor Statistics), turnout and vote share where measured, school board and ballot measure results, uptake of the 2021 expanded child tax credit. Find documented splits by income, party, marital status and the child's age.",
-   "leads": "Pew Research Center 'Parenting in America Today' (2023) and its reports on parents and K-12 schools and on teens and social media, Bureau of Labor Statistics 'Employment Characteristics of Families', Census Bureau Household Pulse and child care cost reports, KFF, Gallup on parents and schools, AP-NORC, Child Care Aware of America price reports, Treasury and Census reports on the 2021 child tax credit, AP VoteCast 2024"
+   "leads": "Pew Research Center 'Parenting in America Today' (2023) and its reports on parents and K-12 schools and on teens and social media, Bureau of Labor Statistics 'Employment Characteristics of Families', Census Bureau Household Pulse and child care cost reports, KFF, Gallup on parents and schools, AP-NORC, Child Care Aware of America price reports, Treasury and Census reports on the 2021 child tax credit, AP VoteCast 2024",
+   "also": [
+    "parents",
+    "parents of minor children"
+   ],
+   "stem": "parents",
+   "compare": "U.S. adults without children under 18"
   },
   {
    "key": "political-independents",
@@ -56,7 +93,13 @@
    "aka": "independent voters, unaffiliated voters, people who identify with neither major party",
    "comparison": "U.S. adults who identify as Democrats or Republicans",
    "brief": "The population most easily mistaken for Forward Party members, so be exact. Keep three groups apart and say which each finding is about: people who call themselves independent (Gallup's roughly 43 percent), independents who lean to a party (most of them, who vote much like partisans), and independents who lean to neither (under one in ten adults, less engaged). Also note registered unaffiliated voters where states publish counts (Colorado's largest bloc). Find what they say they want: dislike of both parties, demand for a third party, views on open primaries and ranked-choice voting, the issues where they sit between the parties and the ones where they do not, turnout and engagement. Find the record: vote share 2016 to 2024, turnout, primary participation where closed primaries shut them out, the results of the 2024 open-primary and ranked-choice ballot measures. Find documented splits, above all leaners against non-leaners.",
-   "leads": "Gallup party identification trend and its annual third-party poll, Pew Research Center 'Political Independents: Who They Are, What They Think' (2019) and 'Americans' Dismal Views of the Nation's Politics' (2023), Pew 'Changing Partisan Coalitions' (2024), Colorado Secretary of State voter registration statistics, Unite America and Open Primaries reports on closed primaries, Ballotpedia on 2024 ballot measures, AP VoteCast 2024, American National Election Studies on leaners"
+   "leads": "Gallup party identification trend and its annual third-party poll, Pew Research Center 'Political Independents: Who They Are, What They Think' (2019) and 'Americans' Dismal Views of the Nation's Politics' (2023), Pew 'Changing Partisan Coalitions' (2024), Colorado Secretary of State voter registration statistics, Unite America and Open Primaries reports on closed primaries, Ballotpedia on 2024 ballot measures, AP VoteCast 2024, American National Election Studies on leaners",
+   "also": [
+    "independents",
+    "unaffiliated voters"
+   ],
+   "stem": "independents",
+   "compare": "U.S. adults who call themselves Democrats or Republicans"
   },
   {
    "key": "rural-residents",
@@ -64,7 +107,13 @@
    "aka": "rural Americans, people in rural counties and small towns",
    "comparison": "U.S. adults in urban areas, and suburban adults where a source allows it",
    "brief": "The counterpart of the city pages, including Denver residents without cars. Say which definition of rural each source uses (Census, Office of Management and Budget nonmetropolitan counties, or self-described). Find what rural residents say they need and fear: hospitals and clinics closing, distance to care, broadband, jobs and wages, farm and land policy, guns, energy costs and energy siting, opioid deaths, schools consolidating, young people leaving, the sense that government and media overlook them (rural resentment research). Find where they differ from urban adults on immigration, guns, climate, abortion and trust. Find the record: vote share 2016 to 2024, population change, rural hospital closures (Sheps Center), broadband availability (FCC), federal spending per person, farm subsidy concentration. Find documented splits by race (rural Black, Hispanic and Native communities), by region and by farm against non-farm households.",
-   "leads": "Pew Research Center 'What Unites and Divides Urban, Suburban and Rural Communities' (2018) and later urban-rural reports, USDA Economic Research Service 'Rural America at a Glance', Census Bureau rural definitions and population estimates, KFF and Washington Post rural surveys, UNC Sheps Center rural hospital closures, FCC broadband data, AP VoteCast 2024, Pew validated voters 2024, Gallup on guns by community type"
+   "leads": "Pew Research Center 'What Unites and Divides Urban, Suburban and Rural Communities' (2018) and later urban-rural reports, USDA Economic Research Service 'Rural America at a Glance', Census Bureau rural definitions and population estimates, KFF and Washington Post rural surveys, UNC Sheps Center rural hospital closures, FCC broadband data, AP VoteCast 2024, Pew validated voters 2024, Gallup on guns by community type",
+   "also": [
+    "rural Americans",
+    "people in rural areas"
+   ],
+   "stem": "rural",
+   "compare": "U.S. adults in cities and suburbs"
   },
   {
    "key": "democrats",
@@ -72,7 +121,13 @@
    "aka": "Democratic voters, people who identify with or lean to the Democratic Party",
    "comparison": "U.S. adults, and Republicans and Republican-leaning independents",
    "brief": "The rank and file, not the party's officials: people who identify as Democrats or lean Democratic in surveys, about half the electorate. Find the needs and priorities that most separate them from Republicans across the conflicts (Pew's annual policy priorities, Gallup's most important problem, issue importance in 2024), the ones they share with Republicans, and where the party's voters differ from its platform and its activists. Find the record: who the coalition is (Pew 'Changing Partisan Coalitions'), vote share and turnout 2016 to 2024, primary results, ballot measures. Find documented splits: by age, race, education and ideology (liberal against moderate and conservative Democrats), on Israel and Gaza, on immigration, on crime, on the party's direction after 2024.",
-   "leads": "Pew Research Center annual 'public's policy priorities' report (2024, 2025, 2026 if out), Pew 'Changing Partisan Coalitions in a Politically Divided Nation' (2024), Pew validated voters 2024, Gallup party identification and most-important-problem trends, AP VoteCast 2024, the 2024 Democratic Party platform, Chicago Council on Global Affairs surveys, KFF"
+   "leads": "Pew Research Center annual 'public's policy priorities' report (2024, 2025, 2026 if out), Pew 'Changing Partisan Coalitions in a Politically Divided Nation' (2024), Pew validated voters 2024, Gallup party identification and most-important-problem trends, AP VoteCast 2024, the 2024 Democratic Party platform, Chicago Council on Global Affairs surveys, KFF",
+   "also": [
+    "Democratic voters",
+    "Democratic identifiers"
+   ],
+   "stem": "democrats",
+   "compare": "U.S. adults, and Republicans"
   },
   {
    "key": "republicans",
@@ -80,7 +135,14 @@
    "aka": "Republican voters, people who identify with or lean to the Republican Party",
    "comparison": "U.S. adults, and Democrats and Democratic-leaning independents",
    "brief": "The rank and file, not the party's officials: people who identify as Republicans or lean Republican in surveys, about half the electorate, and the comparison group on the MAGA Republicans page. Find the needs and priorities that most separate them from Democrats across the conflicts (Pew's annual policy priorities, Gallup's most important problem, issue importance in 2024), the ones they share with Democrats, and where the party's voters differ from its platform and its donors (trade, Social Security and Medicare, abortion limits, Ukraine). Find the record: who the coalition is (Pew 'Changing Partisan Coalitions'), vote share and turnout 2016 to 2024, primary results, ballot measures in Republican states. Find documented splits: by age, education and religion, MAGA against non-MAGA, on Ukraine and on trade, on abortion after Dobbs.",
-   "leads": "Pew Research Center annual 'public's policy priorities' report (2024, 2025, 2026 if out), Pew 'Changing Partisan Coalitions in a Politically Divided Nation' (2024), Pew validated voters 2024, Gallup party identification and most-important-problem trends, AP VoteCast 2024, the 2024 Republican Party platform, Chicago Council on Global Affairs surveys, KFF, Echelon Insights and other published Republican-electorate typologies"
+   "leads": "Pew Research Center annual 'public's policy priorities' report (2024, 2025, 2026 if out), Pew 'Changing Partisan Coalitions in a Politically Divided Nation' (2024), Pew validated voters 2024, Gallup party identification and most-important-problem trends, AP VoteCast 2024, the 2024 Republican Party platform, Chicago Council on Global Affairs surveys, KFF, Echelon Insights and other published Republican-electorate typologies",
+   "also": [
+    "Republican voters",
+    "Republican identifiers",
+    "GOP voters"
+   ],
+   "stem": "republicans",
+   "compare": "U.S. adults, and Democrats"
   }
  ]
 }

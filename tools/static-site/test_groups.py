@@ -303,7 +303,7 @@ def _ev(finding, url, kind='survey', gr='', cr='', cg=''):
 
 
 FOUND = {'key': 'riders', 'research': {
-    'name': 'Riders', 'aka': ['bike riders'], 'definition': 'People in Denver who ride a bicycle to work at least weekly.',
+    'name': 'Riders', 'aka': ['bike riders', 'what the owner of the site called them, which the page must not use', 'Cyclists'], 'definition': 'People in Denver who ride a bicycle to work at least weekly.',
     'size': 'About 9,000 commuters in 2023', 'size_evidence': _ev('About 9,000 Denver workers rode a bicycle to work in 2023.', 'https://data.census.gov/a', 'statistics'),
     'organised': 'Through advocacy groups.', 'speaks_for': 'Local advocacy groups.', 'record_note': 'One small city poll.', 'comparison': 'Denver adults',
     'needs': [
@@ -325,7 +325,10 @@ FOUND = {'key': 'riders', 'research': {
          'evidence': [_ev('In 2023, 80% of Denver bike commuters voted in the city election.', 'https://denvergov.org/poll')], 'against': []},
         {'need': 'Denver bike commuters need a city budget that holds.', 'rung': 'esteem', 'conflict': 'taxes and the size of government', 'status': 'current',
          'shared_with_most': True, 'tie_claim': 'Denver bike commuters and other Denver adults rank a balanced city budget about equally.',
-         'evidence': [_ev('In 2023, 50% of Denver bike commuters and 52% of other adults ranked a balanced budget as important.', 'https://denvergov.org/poll')], 'against': []}],
+         'evidence': [_ev('In 2023, 50% of Denver bike commuters and 52% of other adults ranked a balanced budget as important.', 'https://denvergov.org/poll')], 'against': []},
+        {'need': 'Denver bike commuters need parks near home.', 'rung': 'belonging', 'conflict': 'housing and zoning', 'status': 'current',
+         'shared_with_most': True, 'tie_claim': 'A larger share of Denver bike commuters than of other Denver adults visit a park weekly.',
+         'evidence': [_ev('In 2023, 70% of Denver bike commuters and 66% of other adults visited a park weekly.', 'https://denvergov.org/poll')], 'against': []}],
     'stories': [{'story': 'Many Denver bike commuters hold that the streets were built for cars and nobody else.', 'rejected_by': 'Most drivers',
                  'evidence': _ev('A Denver bike advocacy group says the streets were built for cars.', 'https://example.org/story', 'platform')},
                 {'story': 'Many Denver bike commuters hold that drivers hate them.', 'evidence': _ev('Drivers hate riders.', 'https://example.org/no')}],
@@ -348,13 +351,15 @@ FOUND = {'key': 'riders', 'research': {
         {'id': 'n2.e0', 'verdict': 'confirmed', 'note': ''},
         {'id': 'n3.e0', 'verdict': 'confirmed', 'note': ''},
         {'id': 'n4.e0', 'verdict': 'confirmed', 'note': ''},
+        {'id': 'n5.e0', 'verdict': 'confirmed', 'note': ''},
         {'id': 's0', 'verdict': 'confirmed', 'note': ''}, {'id': 's1', 'verdict': 'unsupported', 'note': ''},
         {'id': 'a0', 'verdict': 'confirmed', 'note': ''}, {'id': 'c0', 'verdict': 'confirmed', 'note': ''}, {'id': 'c1', 'verdict': 'confirmed', 'note': ''},
         {'id': 'r0', 'verdict': 'confirmed', 'note': ''}, {'id': 'sp0', 'verdict': 'confirmed', 'note': ''}],
         'ties': [{'need': 0, 'tie': 'shown', 'objection': 'A 2023 Denver city poll of 300 bike commuters cannot show a gap of a few points.', 'objection_url': 'https://denvergov.org/poll'},
                  {'need': 2, 'tie': 'not_shown', 'objection': 'Riding in winter does not show that Denver bike commuters would object to a snow budget cut.'},
                  {'need': 4, 'tie': 'shown', 'objection': 'Denver bike commuters and other Denver adults may read the word budget differently.'}]}}
-WAVE = {'key': 'riders', 'name': 'Denver bike commuters', 'aka': 'cyclists, bike people', 'comparison': 'Denver adults'}
+WAVE = {'key': 'riders', 'name': 'Denver bike commuters', 'aka': 'cyclists, bike people', 'also': ['cyclists', 'bike people'],
+        'stem': 'riders', 'comparison': 'Denver adults, and other cities where a source allows it', 'compare': 'Denver adults who do not ride'}
 
 
 class TheFiler(unittest.TestCase):
@@ -395,18 +400,30 @@ class TheFiler(unittest.TestCase):
         self.assertEqual(g['size'], 'About 9,000 commuters in 2023')
         self.assertEqual(g['size_url'], 'https://data.census.gov/a')
 
+    def test_the_line_under_the_title_names_the_comparison_group_and_the_record_says_how(self):
+        g, = self.groups
+        self.assertEqual(g['compare'], 'Denver adults who do not ride')
+        self.assertIn('One small city poll.', g['record'])
+        self.assertIn('Denver adults', g['record'])
+
+    def test_a_need_and_its_tie_have_addresses_a_reader_can_read(self):
+        for e in self.rows('group_need'):
+            self.assertTrue(e['claim'].startswith('riders-need-'), e['claim'])
+            self.assertTrue(e['drives'].startswith('riders-tie-'), e['drives'])
+
     def test_only_a_need_with_a_confirmed_finding_and_words_that_stand_alone_is_filed(self):
         needs = self.rows('group_need')
         names = [self.by[e['claim']]['text'] for e in needs]
         self.assertEqual(names, ['Denver bike commuters need streets where a driver cannot hit them.',
                                  'Denver bike commuters need lanes kept clear of snow.',
-                                 'Denver bike commuters need a city budget that holds.'])
+                                 'Denver bike commuters need a city budget that holds.',
+                                 'Denver bike commuters need parks near home.'])
         self.assertTrue(all(self.by[e['claim']]['kind'] == 'interest' for e in needs))
         self.assertNotIn('They need a city that listens.', self.key)
         self.assertNotIn('Denver bike commuters need secure places to lock a bike.', self.key)
 
     def test_a_need_row_carries_its_tie_conflict_and_typed_readings(self):
-        first, likely, shared = self.rows('group_need')
+        first, likely, shared, parks = self.rows('group_need')
         x = IT.parse_extra(first['extra'])
         self.assertEqual(self.by[first['drives']]['text'], 'A larger share of Denver bike commuters than of other Denver adults rank traffic safety first.')
         self.assertEqual(first['category'], 'Transportation (cars, transit, streets)')
@@ -419,9 +436,10 @@ class TheFiler(unittest.TestCase):
         self.assertEqual(lx['confirm'], 'Denver bike commuters testify at the snow budget hearing.')
         self.assertEqual(lx['why'], 'Denver bike commuters already ride in winter.')
         self.assertEqual(IT.parse_extra(shared['extra'])['shared'], 'yes')
+        self.assertNotIn('shared', IT.parse_extra(parks['extra']), 'a need whose tie claims a gap was filed as common ground')
 
     def test_only_confirmed_findings_go_under_a_tie_and_only_where_the_tie_was_shown(self):
-        first, likely, _ = self.rows('group_need')
+        first, likely = self.rows('group_need')[:2]
         under = [e for e in self.edges if e['page'] == first['drives']]
         agree = [self.by[e['claim']]['text'] for e in under if e['section'] == 'evidence' and e['side'] == 'agree']
         self.assertEqual(agree, ['In a 2023 city poll, 61% of Denver bike commuters ranked traffic safety first, against 30% of other adults.',
@@ -446,7 +464,7 @@ class TheFiler(unittest.TestCase):
         self.assertEqual(IT.parse_extra(self.rows('group_conclusion')[0]['extra'])['reading'], '80% against 40% (other adults)')
         rec, = self.rows('group_record')
         x = IT.parse_extra(rec['extra'])
-        first, _, shared = self.rows('group_need')
+        first, _, shared = self.rows('group_need')[:3]
         self.assertEqual((x['fits'], x['cuts']), (first['claim'], shared['claim']), 'a need that was not filed is named on the record')
         self.assertEqual([e['text'] for e in self.rows('group_gap')], ['No count of Denver bike commuters by income.'])
         self.assertEqual(len(self.rows('group_split')), 1)
@@ -462,7 +480,7 @@ class TheFiler(unittest.TestCase):
         import render_site as RS
         c = RS.Corpus(self.content, 'x')
         needs = {c.key[n['pid']]: n for n in RS.group_needs(c, 'riders')}
-        first, likely, shared = self.rows('group_need')
+        first, likely, shared = self.rows('group_need')[:3]
         self.assertGreater(needs[first['claim']]['drives'], 0.55)
         self.assertAlmostEqual(needs[likely['claim']]['drives'], 0.5, places=9)
         c.prov = {}  # set by build(), which this does not run

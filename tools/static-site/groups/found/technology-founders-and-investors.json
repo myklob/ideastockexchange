@@ -1165,5 +1165,1083 @@
    "No survey of founders on crypto rules, gun policy since 2017, or data centers and nuclear power was found."
   ]
  },
- "verdicts": null
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "confirmed",
+    "note": "NVCA Yearbook page says by the end of 2023 the U.S. VC ecosystem had 3,417 VC firms, with a total of $1.21 trillion under management in the next bullet."
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "confirmed",
+    "note": "Silicon Republic (24 June 2024) reports the Y Combinator letter, dated June 20, 2024, with the quoted line on the technology economy and competition, says responsibility for misuse should lie with those who abuse the tools, and cites Politico that about 140 AI startups also backed it."
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "confirmed",
+    "note": "FEC totals for LEADING THE FUTURE (C00916114) give receipts of 76021919.08 covering 2025-08-15 to 2026-11-23; the committee record lists it as a Super PAC first filed 2025-08-15. The FEC record does not state its purpose; news coverage (Fortune, SiliconANGLE, August 2025) describes it as a pro-AI super PAC backed by Andreessen Horowitz and OpenAI's Greg Brockman."
+   },
+   {
+    "id": "n0.e2",
+    "verdict": "confirmed",
+    "note": "Gallup: 80% of U.S. adults say government should maintain rules for AI safety and data security even if AI develops more slowly, 9% prefer speed, 11% unsure; Gallup Panel, 3,128 adults, April 25 to May 5, 2025, with SCSP."
+   },
+   {
+    "id": "n0.a0",
+    "verdict": "confirmed",
+    "note": "Anthropic post dated Feb 12, 2026 says Anthropic is contributing $20 million to Public First Action, a bipartisan 501(c)(4) that will promote AI safeguards."
+   },
+   {
+    "id": "n0.a1",
+    "verdict": "confirmed",
+    "note": "Reuters story on Khaleej Times, 28 Aug 2024: 225 of about 800 VCs for Kamala signers completed the self-selected survey, and 97% wanted leaders knowledgeable about AI and crypto to build effective regulations."
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "confirmed",
+    "note": "FEC page for FAIRSHAKE, a Super PAC, 2023-2024: total receipts $260,070,709.37 and independent expenditures $40,661,820.61. Itemized receipts show crypto firms and AH Capital Management as the main funders."
+   },
+   {
+    "id": "n1.e1",
+    "verdict": "confirmed",
+    "note": "FEC Schedule A shows RIPPLE LABS INC. 25000000.0 on 2024-05-15, AH CAPITAL MANAGEMENT 25000000.0 on 2024-05-30 marked SEE ATTRIBUTION BELOW (attributed to Marc Andreessen and Ben Horowitz), Coinbase entries of 25,000,000 and 24,999,995, and JUMP CRYPTO 10000000.0 on 2024-05-24 and 2024-12-24. Some Coinbase lines are memo entries."
+   },
+   {
+    "id": "n1.e2",
+    "verdict": "confirmed",
+    "note": "Federal Reserve SHED 2025 banking section: 10 percent of adults used cryptocurrency for either purpose, up 2 points, and 2 percent used it to make a financial transaction."
+   },
+   {
+    "id": "n1.a0",
+    "verdict": "confirmed",
+    "note": "Schedule A lists COINBASE 24999995.0 on 2024-05-30; the top 25 receipts are almost entirely Coinbase, Ripple, Jump Crypto and AH Capital Management or its partners."
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "confirmed",
+    "note": "Broockman, Ferenstein and Malhotra (AJPS) page 9: 56% favor increasing immigration, essentially equal to Democratic donors, more than any other sample, 15 points above Democratic citizens. Surveys were run in the last week of February 2017 among founders or CEOs listed in Crunchbase."
+   },
+   {
+    "id": "n2.e1",
+    "verdict": "confirmed",
+    "note": "Gallup, June 1-15, 2026: 35% keep at present level, 31% increase, 29% decrease."
+   },
+   {
+    "id": "n2.e2",
+    "verdict": "confirmed",
+    "note": "Reuters via Khaleej Times, 28 Aug 2024: 94% of the 225 self-selected VCs for Kamala respondents said the U.S. needed more high-skilled H-1B visas."
+   },
+   {
+    "id": "n2.a0",
+    "verdict": "confirmed",
+    "note": "The paper says the 56% is essentially equal to Democratic donors and more than any other sample."
+   },
+   {
+    "id": "n2.a1",
+    "verdict": "confirmed",
+    "note": "Gallup Panel web survey, June 1-15, 2026: 52% say legal immigration has a positive effect on contributing to the availability of science and technology workers. The main trend question asks about immigration in general."
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "confirmed",
+    "note": "Paper page 11: 74% of technology entrepreneurs want unions' influence to decrease, against 18% of Democratic donors and 33% of Democratic citizens."
+   },
+   {
+    "id": "n3.e1",
+    "verdict": "confirmed",
+    "note": "Gallup, Aug 3-24, 2026: 47% want more union influence, 23% less (a record low), 26% the same."
+   },
+   {
+    "id": "n3.e2",
+    "verdict": "confirmed",
+    "note": "Paper page 11: 82% say it is too difficult to fire workers and government should make it easier; majorities of Democratic donors and citizens say it should be made harder (a 50-point gap)."
+   },
+   {
+    "id": "n3.a0",
+    "verdict": "confirmed",
+    "note": "Paper page 7: 691 responses, a response rate of 16%, survey in late February 2017. Gallup's 2026 page puts union approval at 71%, the highest since the 1960s, which is higher than in 2017."
+   },
+   {
+    "id": "n3.a1",
+    "verdict": "confirmed",
+    "note": "Gallup 2026: the current 71% approval matches the 2022 reading and ties the highest since the 1960s."
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "confirmed",
+    "note": "Little Tech Agenda, posted July 5, 2024 by Marc Andreessen and Ben Horowitz: 'the government is currently proposing a tax on unrealized capital gains, which would absolutely kill both startups and the venture capital industry that funds them.' The post says 'the government' and does not use the word federal, but in July 2024 that was the federal proposal."
+   },
+   {
+    "id": "n4.e1",
+    "verdict": "confirmed",
+    "note": "AP story on VOA, September 15, 2024: Andreessen and Horowitz backed Trump, citing Biden's proposed higher taxes on the wealthy and corporations and regulation of blockchain and AI. The story does not mention unrealized gains."
+   },
+   {
+    "id": "n4.a0",
+    "verdict": "confirmed",
+    "note": "Paper page 10: 76% and 83% express some support for raising taxes on those making over $250,000 and over $1,000,000 a year."
+   },
+   {
+    "id": "n4.a1",
+    "verdict": "corrected",
+    "note": "The taxes finding comes from one of the authors' preliminary surveys, which were exploratory surveys run before the pre-registered February 2017 survey. The paper gives no date for it, so 'surveyed in 2017' is not supported. The comparison is with the general public.",
+    "finding": "In one of the authors' preliminary surveys, technology entrepreneurs asked to pick their three most important policy areas were, if anything, less likely than the general public to list taxes.",
+    "group_reading": "less likely to list taxes as an important problem",
+    "comparison_reading": "general public (more likely to list taxes)",
+    "quote": "They were, if anything, less likely to list taxes as representing an important problem",
+    "url": "https://gwern.net/doc/politics/2018-broockman.pdf",
+    "kind": "survey"
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "confirmed",
+    "note": "Paper page 10: 76% (over $250,000) and 83% (over $1 million) express some support, and a majority express strong support for both."
+   },
+   {
+    "id": "n5.e1",
+    "verdict": "confirmed",
+    "note": "Paper page 10: 75% support programs for the poor only, 59% want that spending increased, 82% support universal health care even if it means raising taxes."
+   },
+   {
+    "id": "n5.e2",
+    "verdict": "confirmed",
+    "note": "Gallup, Sept 2-16, 2025, 1,000 U.S. adults: 63% favor increasing income tax rates for upper-income Americans. The headline speaks of cutting the deficit, and the item was one of seven actions to reduce the federal debt."
+   },
+   {
+    "id": "n5.a0",
+    "verdict": "confirmed",
+    "note": "The Techno-Optimist Manifesto, by Marc Andreessen, posted October 16, 2023 on a16z.com, contains the quoted UBI sentence. It is one founder's manifesto, not a firm-wide or investor-wide position."
+   },
+   {
+    "id": "n5.a1",
+    "verdict": "confirmed",
+    "note": "Paper page 17: technology entrepreneurs favor privately run over government-run programs, essentially identical to Republican citizens and significantly different from Democratic donors and citizens."
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "confirmed",
+    "note": "Paper page 10: 96% same-sex marriage, 82% gun control, 67% oppose the death penalty, 79% abortion as a personal choice."
+   },
+   {
+    "id": "n6.e1",
+    "verdict": "confirmed",
+    "note": "Gallup, May 1-17, 2026: 65% favor legal same-sex marriage, down six points from the 2022 and 2023 peak."
+   },
+   {
+    "id": "n6.e2",
+    "verdict": "confirmed",
+    "note": "Paper page 2 states that technology companies pressured North Carolina to repeal the bathroom law. The 2016 date comes from its footnote citing TechCrunch, 2016/03/29. This is the authors citing a news report, closer to historical than expert data."
+   },
+   {
+    "id": "n6.a0",
+    "verdict": "confirmed",
+    "note": "Gallup 2026: Democrats at 87%, the same as in 2022. Paper page 8: 61.3% of technology entrepreneurs identify as Democrats, with leaners included."
+   },
+   {
+    "id": "n6.a1",
+    "verdict": "confirmed",
+    "note": "Gallup 2026: Republicans fell from 55% in 2021 and 2022 to 37%. The AP/VOA story read for n4.e1 confirms that prominent investors backed Trump in 2024."
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "confirmed",
+    "note": "Broockman, Ferenstein and Malhotra (AJPS) surveyed technology entrepreneurs (founders or CEOs listed in Crunchbase; 691 responses, U.S. citizens and residents analysed) in the last week of February 2017. Page 10 reads: they 'view abortion as a matter of personal choice (79%)'. The item is a scale with options (Table 1), and the sample is founders and CEOs, not investors. The text gives no figure for the general public on this item."
+   },
+   {
+    "id": "n7.e1",
+    "verdict": "confirmed",
+    "note": "Gallup, telephone poll May 1-17, 2026. The 53% is pro-choice self-identification ('The proportion has been largely unchanged since 2022, sitting at 53% today.'), and 42% describe themselves as pro-life."
+   },
+   {
+    "id": "n7.e2",
+    "verdict": "confirmed",
+    "note": "Reuters story on Khaleej Times, 28 August 2024. The survey was anonymous and run by the organisers of the VCs for Kamala letter. 225 of about 800 signers chose to detail their reasons, and nearly all of the 225 thought overturning Roe v. Wade was a mistake."
+   },
+   {
+    "id": "n7.a0",
+    "verdict": "confirmed",
+    "note": "The quote appears as written. The paper's item was a scaled abortion question and Gallup's is a pro-choice self-label. The Reuters sample was the 225 Harris letter signers who chose to give reasons."
+   },
+   {
+    "id": "n7.a1",
+    "verdict": "confirmed",
+    "note": "AP story on VOA, 15 September 2024: 'Doug Leone, the former managing partner of Sequoia Capital, endorsed Trump in June.' The article does not mention abortion. 'Despite his party's abortion stance' is the researcher's own inference, not a reported motive."
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "confirmed",
+    "note": "Page 9 of the 2019 AJPS paper (survey fielded February 2017): technology entrepreneurs tend 'to disagree that we should pay less attention to problems overseas (with 53% disagreeing), and to support free trade agreements (87%).' The item reads 'Free trade agreements are a good thing.' On the paper's globalism index the group is 0.14 to 0.36 points above every other group except Democratic donors, the general public included."
+   },
+   {
+    "id": "n8.e1",
+    "verdict": "confirmed",
+    "note": "The National News Desk (Cory Smith) on KATU, 4 March 2025, reporting Gallup results released that day: 81% saw trade as more of an opportunity, and 'Republicans, 78%, and Democrats, 86%' agreed. Fieldwork dates are not given. The Gallup question (trade as an opportunity or a threat) is not the founder survey's free-trade-agreements item."
+   },
+   {
+    "id": "n8.a0",
+    "verdict": "confirmed",
+    "note": "Gallup fieldwork ran Feb. 1-5, 2017 and was published February 16, 2017: 'A record-high 72% of Americans see foreign trade as an opportunity for economic growth.' The founder survey ran in the last week of February 2017, so 87 minus 72 is 15 points. The two questions are still worded differently."
+   },
+   {
+    "id": "n9.e0",
+    "verdict": "confirmed",
+    "note": "Little Tech Agenda by Marc Andreessen and Ben Horowitz, 5 July 2024. The page calls for U.S. technology success 'against a hostile China and a regulation-crazed EU' and says 'There is no reason the 21st Century cannot be a Second American Century.'"
+   },
+   {
+    "id": "n9.e1",
+    "verdict": "confirmed",
+    "note": "Gallup Panel web survey, April 25 to May 5, 2025 (3,128 adults, with SCSP), published September 16, 2025. Gallup reports that 85% agree global competition for the most advanced AI is already underway and 79% say a U.S. lead in AI technology is important."
+   },
+   {
+    "id": "n9.e2",
+    "verdict": "corrected",
+    "finding": "In February 2026 Anthropic, which backs AI safeguards, gave $20 million to Public First Action, a group whose stated priorities include smart export controls on AI chips to keep America ahead of its authoritarian adversaries.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "Supporting smart export controls on AI chips that will keep America ahead of its authoritarian adversaries",
+    "url": "https://www.anthropic.com/news/donate-public-first-action",
+    "kind": "platform",
+    "note": "The bulleted list belongs to Public First Action ('The organization will work with Republicans, Democrats, and Independents who share the same policy priorities'), not to Anthropic. Anthropic funds the group with $20 million. In its own voice Anthropic says only that it wants to keep 'critical AI technology out of the hands of America's adversaries'. The conclusion that both sides of the industry's AI split share the goal is the researcher's inference."
+   },
+   {
+    "id": "n9.a1",
+    "verdict": "confirmed",
+    "note": "Gallup page, April-May 2025 panel: 80% of U.S. adults say the government should maintain AI safety and data security rules even if it means developing AI capabilities more slowly. The page says nothing about what the group's firms argue. That clause is the researcher's characterisation."
+   },
+   {
+    "id": "n10.e0",
+    "verdict": "confirmed",
+    "note": "Matt Perault, a16z head of AI policy, 4 February 2025. Startups (Little Tech) 'are likely to be hit the hardest by a state-by-state, patchwork approach to regulating AI model development', and 'we must focus regulation on its use, rather than its development.'"
+   },
+   {
+    "id": "n10.e1",
+    "verdict": "confirmed",
+    "note": "TechCrunch, Rebecca Bellan, 20 February 2026. Leading the Future, a pro-AI super PAC backed by a16z, Greg Brockman and others, 'has already poured $1.1 million into ads attacking Bores', largely because he sponsored New York's RAISE Act. The Act requires major AI developers to disclose safety protocols and report serious misuse."
+   },
+   {
+    "id": "n10.a0",
+    "verdict": "corrected",
+    "finding": "In February 2026 Anthropic, an AI developer, gave $20 million to Public First Action, whose stated priorities include a robust federal AI governance framework while opposing preemption of state laws unless Congress enacts stronger safeguards, so the industry is split on preemption.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "opposing preemption of state laws unless Congress enacts stronger safeguards",
+    "url": "https://www.anthropic.com/news/donate-public-first-action",
+    "kind": "platform",
+    "note": "The federal-framework and anti-preemption positions are in Public First Action's list of priorities, which Anthropic funds. Anthropic does not state them in its own voice on this page."
+   },
+   {
+    "id": "n11.e0",
+    "verdict": "confirmed",
+    "note": "The Techno-Optimist Manifesto by Marc Andreessen, 16 October 2023: 'We have the silver bullet for virtually unlimited zero-emissions energy today - nuclear fission.' The fusion sentence appears as quoted."
+   },
+   {
+    "id": "n11.e1",
+    "verdict": "corrected",
+    "finding": "In Gallup's March 2-18, 2026 poll, 71% of U.S. adults opposed building AI data centers in their local area, 48% strongly, and in an April 1-15, 2026 Gallup Panel follow-up half of opponents cited the centers' excessive use of resources, including 18% each naming water and energy.",
+    "group_reading": "",
+    "comparison_reading": "71% oppose a local AI data center (48% strongly)",
+    "quote": "Half of opponents mention data centers' excessive use of resources, including 18% each mentioning their use of water and energy",
+    "url": "https://news.gallup.com/poll/709772/americans-oppose-data-centers-area",
+    "kind": "survey",
+    "note": "The 71% and 48% come from the March 2-18 telephone poll. The reasons come from a separate open-ended question in an April 1-15, 2026 web survey of Gallup Panel members, not from the March poll. Resource use is the top category at 50%. Water and energy are each 18%, about the size of the quality-of-life and economic categories (about one in five each)."
+   },
+   {
+    "id": "n11.e2",
+    "verdict": "confirmed",
+    "note": "Gallup Environment poll, March 2-18, 2026, published April 22, 2026: 46% want more emphasis on nuclear power, the highest to date, and 53% would oppose a nuclear plant in their area (34% strongly). The data-center article confirms the nuclear question was in 'the same March survey'."
+   },
+   {
+    "id": "n11.a1",
+    "verdict": "confirmed",
+    "note": "The quote appears on the Gallup page. Support for more emphasis on nuclear power is at a record 46%. Local opposition is 53% for a nuclear plant against 71% for a data center."
+   },
+   {
+    "id": "n12.e0",
+    "verdict": "confirmed",
+    "note": "Little Tech Agenda, 5 July 2024: 'Regulatory agencies are punitively blocking startups from being acquired by the same big companies the government is preferencing in so many other ways.'"
+   },
+   {
+    "id": "n12.e1",
+    "verdict": "confirmed",
+    "note": "AP story on VOA, 15 September 2024. Among 'some of the most influential VCs backing Harris', Reid Hoffman and Vinod Khosla 'have sharply criticized Khan's approach' to big tech."
+   },
+   {
+    "id": "n12.a0",
+    "verdict": "confirmed",
+    "note": "Little Tech Agenda: 'Dominant companies don't start out that way. They inject themselves into the political system and seek regulatory capture.'"
+   },
+   {
+    "id": "s0",
+    "verdict": "confirmed",
+    "note": "Broockman, Ferenstein and Malhotra (AJPS), p.17: the quote appears word for word. The surveys ran in the last week of February 2017 (p.7). Table 6 compares technology entrepreneurs with the Democratic samples (Democratic donors and Democratic partisans in the public), which matches 'Democratic citizens and donors'."
+   },
+   {
+    "id": "s1",
+    "verdict": "confirmed",
+    "note": "The a16z page, by Marc Andreessen and dated October 16, 2023, has 'We believe any deceleration of AI will cost lives.' and 'Our enemy is the Precautionary Principle, which would have prevented virtually all progress since man first harnessed fire.'"
+   },
+   {
+    "id": "s2",
+    "verdict": "confirmed",
+    "note": "The Little Tech Agenda, by Andreessen and Horowitz and dated July 5, 2024, has 'They inject themselves into the political system and seek regulatory capture', where 'they' means dominant companies, and 'The historical result of regulatory capture in market after market has been government-enforced monopolies and cartels.'"
+   },
+   {
+    "id": "s3",
+    "verdict": "confirmed",
+    "note": "The ADN reprint of a Washington Post article dated December 27, 2024 quotes the line and says Musk posted it on X on Christmas. The article also quotes him saying 'you need to recruit top talent wherever they may be', which supports the second half of the finding."
+   },
+   {
+    "id": "s4",
+    "verdict": "confirmed",
+    "note": "The quote appears on p.18. Table 7 reports a mean of 2.20 on a 1 to 4 scale for technology entrepreneurs. Republican donors are -0.06 from that and not significant, Democratic donors +0.43, Democratic citizens +0.76 and Republican citizens also +0.76. 'Rejected' is a fair reading of a mean below the midpoint, but the paper gives a mean and not a share who disagreed. Republican citizens also differ from the founders."
+   },
+   {
+    "id": "a0",
+    "verdict": "confirmed",
+    "note": "P.15: 93% of technology entrepreneurs said Uber's surge pricing was fair, against 43% of Democrats and 51% of Republicans in the mass public. 96% called florists raising holiday prices fair. The florist item went to a random half of each sample."
+   },
+   {
+    "id": "a1",
+    "verdict": "confirmed",
+    "note": "The Little Tech Agenda calls for 'a whole-of-government program to drive the success of US technology companies globally, against a hostile China and a regulation-crazed EU' and contains the quoted 'Second American Century' sentence. The source says 'regulation-crazed', which the finding paraphrases as 'regulation-heavy'."
+   },
+   {
+    "id": "a2",
+    "verdict": "confirmed",
+    "note": "The manifesto (Andreessen, October 16, 2023) contains the quoted Precautionary Principle sentence and 'We believe any deceleration of AI will cost lives.'"
+   },
+   {
+    "id": "a3",
+    "verdict": "confirmed",
+    "note": "Matt Perault, head of AI policy at Andreessen Horowitz, February 4, 2025. Large platforms 'typically have the resources and experience to manage it' and startups 'are likely to be hit the hardest by a state-by-state, patchwork approach to regulating AI model development.' The quoted sentence about regulating use rather than development is present."
+   },
+   {
+    "id": "a4",
+    "verdict": "confirmed",
+    "note": "P.17 has the quote word for word. The paper's own Table 7 lists the technology entrepreneurs' constant as 0.44, not 0.39, so the paper is inconsistent with itself, but the text the finding quotes says 0.39. The measure is approval of privately run programs (1-5) minus approval of government-run programs (1-5), a difference score rather than a single five-point item."
+   },
+   {
+    "id": "c0",
+    "verdict": "confirmed",
+    "note": "Table 3 (p.13) for 'Don't Regulate and Do Redistribute': technology entrepreneurs 60.1%, Democratic donors 34.7%, Republican donors 20.9%, Democrats in the public 36.3%, Republicans in the public 34.5%, millionaires in the public 30.3%. The quote is on p.11."
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "note": "P.15: 93% of technology entrepreneurs called surge pricing fair, against 43% of Democrats and 51% of Republicans in the mass public (p < .01). The surveys were fielded in February 2017."
+   },
+   {
+    "id": "c2",
+    "verdict": "confirmed",
+    "note": "P.11: 74% of technology entrepreneurs, 18% of Democratic donors and 33% of Democratic citizens, as quoted. In Gallup's poll of August 3-24, 2026 (news.gallup.com/poll/713936), 23% of U.S. adults wanted unions to have less influence, a record low, while 47% wanted more and 26% the same."
+   },
+   {
+    "id": "c3",
+    "verdict": "confirmed",
+    "note": "P.9 has the quote word for word: 56%, essentially equal to Democratic donors, 15 points above Democratic citizens. In Gallup's poll of June 1-15, 2026 (news.gallup.com/poll/712289), 31% of U.S. adults wanted immigration increased, 35% kept at present level and 29% decreased."
+   },
+   {
+    "id": "c4",
+    "verdict": "confirmed",
+    "note": "Table 2 (p.11): technology entrepreneurs 23.5%, Democratic donors 5.1%, Republican donors 68.4%, Democrats in the public 43.8%, Republicans in the public 62.5%. 'Agree' means somewhat or strongly agree. The question wording matches the quote."
+   },
+   {
+    "id": "c5",
+    "verdict": "confirmed",
+    "note": "P.11: 82% of technology entrepreneurs say firing should be made easier. Majorities of Democratic donors and citizens say the government should make it harder, 'a 50 percentage point difference from technology entrepreneurs, p < .01'."
+   },
+   {
+    "id": "r0",
+    "verdict": "confirmed",
+    "note": "P.8 has the sentence word for word: 75.2% Clinton, 8.8% Trump, 61.3% Democrats, 14.1% Republicans. Footnote 22 says party identification counts leaners as partisans."
+   },
+   {
+    "id": "r1",
+    "verdict": "confirmed",
+    "note": "The FEC committee page and the API totals endpoint for C00835959 (FAIRSHAKE), covering 2023-01-01 to 2024-12-31, both show receipts of 260070709.37."
+   },
+   {
+    "id": "r2",
+    "verdict": "confirmed",
+    "note": "The API lists A16Z CAPITAL MANAGEMENT LLC at $25,000,000 on 2025-08-22 and again on 2026-02-11, and BROCKMAN, GREG (OPENAI, PRESIDENT AND CO-FOUNDER) at $12,500,000 on 2025-09-12. BROCKMAN, ANNA also gave $12,500,000 the same day. The Andreessen and Horowitz rows of $12.5 million each are partnership-attribution memos of the a16z gifts, not separate money."
+   },
+   {
+    "id": "r3",
+    "verdict": "confirmed",
+    "note": "The veto letter is dated SEP 29 2024 and opens 'I am returning Senate Bill 1047 without my signature.' It also says 'California is home to 32 of the world's 50 leading AI companies'."
+   },
+   {
+    "id": "r4",
+    "verdict": "confirmed",
+    "note": "Anthropic's post, dated February 12, 2026, announces a $20 million contribution to Public First Action, which it describes as a new bipartisan 501(c)(4). The quoted sentence is present."
+   },
+   {
+    "id": "r5",
+    "verdict": "confirmed",
+    "note": "The AP article (VOA reprint, September 15, 2024) says Andreessen and Horowitz endorsed Trump and has the quoted sentence about crypto and the enforcement crackdown."
+   },
+   {
+    "id": "sp0",
+    "verdict": "confirmed",
+    "note": "The AP article (September 15, 2024) mentions 'the more than 700 venture capitalists who've voiced support for a movement called VCs for Kamala'. It says Andreessen and Horowitz endorsed Trump and that Doug Leone, Sequoia's former managing partner, endorsed him in June. Ro Khanna is quoted putting Trump supporters at a 'third or less' of the region's tech community."
+   },
+   {
+    "id": "sp1",
+    "verdict": "corrected",
+    "note": "The $30 million and three $25 million America PAC receipts are ordinary itemized contributions. The largest line, $40,495,178 on 2024-11-25, is a memo entry (memoed_subtotal true) for in-kind petition incentives attributed to Musk, not a cash contribution. The 'single contributions of $40.5 million' in the story line overstates it.",
+    "finding": "FEC itemized receipts list Elon Musk contributions to America PAC of $30,000,000 (2024-09-05) and $25,000,000 each on 2024-10-18, 2024-10-25 and 2024-10-31, plus a $40,495,178 memo entry dated 2024-11-25 recording in-kind petition incentives attributed to him.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "MUSK, ELON AMERICA PAC C00879510 40495178.0 2024-11-25 INKIND- PETITION INCENTIVES; ATTRIBUTION",
+    "url": "https://api.open.fec.gov/v1/schedules/schedule_a/?contributor_name=musk%2C%20elon&two_year_transaction_period=2024&sort=-contribution_receipt_amount&per_page=20&api_key=DEMO_KEY"
+   },
+   {
+    "id": "sp2",
+    "verdict": "corrected",
+    "note": "All four figures match the FEC by_employer endpoint: Google $3,121,141.49 in 11,406 contributions against $48,061.99 in 359; Microsoft $1,643,387.80 in 7,915 against $83,327.03 in 758. However, committee C00703975 was Biden for President until it was renamed Harris for President in July 2024 (FEC committee history), and the 2024-cycle totals cover 2023-2024. Part of the money therefore went to Biden's reelection campaign. The totals count only employer strings that exactly match GOOGLE or MICROSOFT, and other spellings appear separately.",
+    "finding": "In FEC itemized receipts for the 2023-2024 cycle, contributors listing their employer as 'GOOGLE' gave committee C00703975 (Biden for President until July 2024, then Harris for President) $3,121,141.49 in 11,406 contributions, against $48,061.99 in 359 contributions to Trump's campaign committee; for 'MICROSOFT' the figures were $1,643,387.80 in 7,915 contributions against $83,327.03 in 758.",
+    "group_reading": "Google-listed donors to the Biden-then-Harris committee: $3,121,141.49 in 11,406 contributions",
+    "comparison_reading": "Google-listed donors to Trump's committee (C00828541): $48,061.99 in 359 contributions",
+    "quote": "C00703975 GOOGLE 2024 total 3121141.49 count 11406",
+    "url": "https://api.open.fec.gov/v1/schedules/schedule_a/by_employer/?committee_id=C00703975&employer=GOOGLE&cycle=2024&sort=-total&per_page=5&api_key=DEMO_KEY"
+   },
+   {
+    "id": "sp3",
+    "verdict": "confirmed",
+    "note": "TechCrunch, Rebecca Bellan, February 20, 2026: Public First Action, 'a PAC backed by a $20 million donation from Anthropic', is spending $450,000 to boost Bores in NY-12. Leading the Future 'has already poured $1.1 million into ads attacking Bores' and is armed with more than $100 million from backers including Andreessen Horowitz and Greg Brockman. Bores sponsored New York's RAISE Act."
+   },
+   {
+    "id": "sp4",
+    "verdict": "confirmed",
+    "note": "Table 3 (p.13), titled as quoted, shows technology entrepreneurs at 17.9% for regulate and redistribute, 60.1% for don't regulate and do redistribute, 2.8% for regulate and don't redistribute, and 19.3% for neither."
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "weak",
+    "objection": "Technology founders, executives and venture investors have never been polled on AI safety rules the way U.S. adults were, and 97% of 225 Harris-backing venture investors surveyed in 2024 wanted leaders able to build effective AI and crypto regulations, so a letter from Y Combinator and about 140 startups and one super PAC's receipts cannot show the whole group backs such rules less than the public.",
+    "objection_url": "https://khaleejtimes.com/world/americas/silicon-valley-backers-want-harris-to-prioritise-abortion-rights-pro-tech-policies"
+   },
+   {
+    "need": 1,
+    "tie": "weak",
+    "objection": "Fairshake's receipts measure the stake of Coinbase, Ripple, Jump Crypto and Andreessen Horowitz's management company, which gave most of its money, not the stake of technology founders, executives and venture investors as a whole, and no poll compares the group's interest in crypto rules with that of U.S. adults.",
+    "objection_url": "https://api.open.fec.gov/v1/schedules/schedule_a/?committee_id=C00835959&two_year_transaction_period=2024&sort=-contribution_receipt_amount&per_page=25&api_key=DEMO_KEY"
+   },
+   {
+    "need": 2,
+    "tie": "shown",
+    "objection": "The 56% of technology founders who favored more immigration was measured in February 2017 and essentially equaled Democratic donors, so setting it against the 31% of U.S. adults in Gallup's 2026 poll mixes nine years of change with a gap that may reflect party more than industry.",
+    "objection_url": "https://gwern.net/doc/politics/2018-broockman.pdf"
+   },
+   {
+    "need": 3,
+    "tie": "shown",
+    "objection": "The 74% of technology founders who wanted weaker unions comes from a 2017 survey with a 16% response rate, while the 23% of U.S. adults comes from a 2026 Gallup poll taken after union approval rose to 71%, so the two readings are nine years and two survey methods apart.",
+    "objection_url": "https://news.gallup.com/poll/713936/record-high-unions-influence"
+   },
+   {
+    "need": 4,
+    "tie": "weak",
+    "objection": "The only sign that technology venture investors oppose a tax on unrealized capital gains is Andreessen Horowitz's own platform and its founders' Trump endorsement, with no poll of investors or of U.S. adults on that tax, and technology founders surveyed in 2017 broadly backed higher taxes on top earners.",
+    "objection_url": "https://a16z.com/the-little-tech-agenda/"
+   },
+   {
+    "need": 5,
+    "tie": "weak",
+    "objection": "The 76% and 83% of technology founders backing higher taxes on top earners count anyone expressing some support in a 2017 survey, while the 63% of U.S. adults answered a 2025 Gallup question about raising upper-income rates to reduce federal debt, so different wording, framing and years could account for the whole gap.",
+    "objection_url": "https://news.gallup.com/poll/696416/americans-favor-spending-cuts-taxes-cut-deficit"
+   },
+   {
+    "need": 6,
+    "tie": "shown",
+    "objection": "The 96% of technology founders backing same-sex marriage was measured in 2017, when 61% of the founders surveyed were Democrats, and Democrats in Gallup's 2026 poll stood at 87%, so much of the gap with U.S. adults may reflect the founders' party rather than their industry.",
+    "objection_url": "https://news.gallup.com/poll/710810"
+   },
+   {
+    "need": 7,
+    "tie": "weak",
+    "objection": "The 79% reading for technology founders, executives and venture investors comes from a February 2017 survey of startup founders and CEOs answering a scaled abortion item, while the 53% for U.S. adults is a 2026 pro-choice self-label, so the two numbers measure different things nine years apart.",
+    "objection_url": "https://gwern.net/doc/politics/2018-broockman.pdf"
+   },
+   {
+    "need": 8,
+    "tie": "weak",
+    "objection": "Technology founders, executives and venture investors were asked in 2017 whether free trade agreements are a good thing, while U.S. adults were asked by Gallup whether foreign trade is more an opportunity or a threat, so neither the 6-point nor the 15-point gap compares like with like.",
+    "objection_url": "https://news.gallup.com/poll/204044/record-high-foreign-trade-opportunity.aspx"
+   },
+   {
+    "need": 9,
+    "tie": "weak",
+    "objection": "No survey of technology founders, executives and venture investors on AI leadership is offered, while 79% of U.S. adults already call a U.S. lead in AI important and 80% would keep AI safety rules even if development slows, so the evidence shows a widely shared goal and only platform statements on the group's side.",
+    "objection_url": "https://news.gallup.com/poll/694685/americans-prioritize-safety-data-security.aspx"
+   },
+   {
+    "need": 10,
+    "tie": "weak",
+    "objection": "Technology founders, executives and venture investors are split on overriding state AI laws: Anthropic gave $20 million to Public First Action, which opposes preemption of state laws unless Congress enacts stronger safeguards, and no reading of U.S. adults on preemption is offered for comparison.",
+    "objection_url": "https://www.anthropic.com/news/donate-public-first-action"
+   },
+   {
+    "need": 11,
+    "tie": "weak",
+    "objection": "Technology founders, executives and venture investors appear here only through Marc Andreessen's 2023 manifesto, so nothing shows how members of the group would answer Gallup's question about a data center or a nuclear plant in their own area.",
+    "objection_url": "https://news.gallup.com/poll/709772/americans-oppose-data-centers-area"
+   },
+   {
+    "need": 12,
+    "tie": "weak",
+    "objection": "Andreessen Horowitz's Little Tech Agenda also attacks big technology companies for seeking regulatory capture, so technology founders, executives and venture investors want checks on incumbents too, and no reading of U.S. adults on blocking startup acquisitions is given to compare against.",
+    "objection_url": "https://a16z.com/the-little-tech-agenda/"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "confirmed",
+     "note": "NVCA Yearbook page says by the end of 2023 the U.S. VC ecosystem had 3,417 VC firms, with a total of $1.21 trillion under management in the next bullet."
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "confirmed",
+     "note": "Silicon Republic (24 June 2024) reports the Y Combinator letter, dated June 20, 2024, with the quoted line on the technology economy and competition, says responsibility for misuse should lie with those who abuse the tools, and cites Politico that about 140 AI startups also backed it."
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "confirmed",
+     "note": "FEC totals for LEADING THE FUTURE (C00916114) give receipts of 76021919.08 covering 2025-08-15 to 2026-11-23; the committee record lists it as a Super PAC first filed 2025-08-15. The FEC record does not state its purpose; news coverage (Fortune, SiliconANGLE, August 2025) describes it as a pro-AI super PAC backed by Andreessen Horowitz and OpenAI's Greg Brockman."
+    },
+    {
+     "id": "n0.e2",
+     "verdict": "confirmed",
+     "note": "Gallup: 80% of U.S. adults say government should maintain rules for AI safety and data security even if AI develops more slowly, 9% prefer speed, 11% unsure; Gallup Panel, 3,128 adults, April 25 to May 5, 2025, with SCSP."
+    },
+    {
+     "id": "n0.a0",
+     "verdict": "confirmed",
+     "note": "Anthropic post dated Feb 12, 2026 says Anthropic is contributing $20 million to Public First Action, a bipartisan 501(c)(4) that will promote AI safeguards."
+    },
+    {
+     "id": "n0.a1",
+     "verdict": "confirmed",
+     "note": "Reuters story on Khaleej Times, 28 Aug 2024: 225 of about 800 VCs for Kamala signers completed the self-selected survey, and 97% wanted leaders knowledgeable about AI and crypto to build effective regulations."
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "confirmed",
+     "note": "FEC page for FAIRSHAKE, a Super PAC, 2023-2024: total receipts $260,070,709.37 and independent expenditures $40,661,820.61. Itemized receipts show crypto firms and AH Capital Management as the main funders."
+    },
+    {
+     "id": "n1.e1",
+     "verdict": "confirmed",
+     "note": "FEC Schedule A shows RIPPLE LABS INC. 25000000.0 on 2024-05-15, AH CAPITAL MANAGEMENT 25000000.0 on 2024-05-30 marked SEE ATTRIBUTION BELOW (attributed to Marc Andreessen and Ben Horowitz), Coinbase entries of 25,000,000 and 24,999,995, and JUMP CRYPTO 10000000.0 on 2024-05-24 and 2024-12-24. Some Coinbase lines are memo entries."
+    },
+    {
+     "id": "n1.e2",
+     "verdict": "confirmed",
+     "note": "Federal Reserve SHED 2025 banking section: 10 percent of adults used cryptocurrency for either purpose, up 2 points, and 2 percent used it to make a financial transaction."
+    },
+    {
+     "id": "n1.a0",
+     "verdict": "confirmed",
+     "note": "Schedule A lists COINBASE 24999995.0 on 2024-05-30; the top 25 receipts are almost entirely Coinbase, Ripple, Jump Crypto and AH Capital Management or its partners."
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "confirmed",
+     "note": "Broockman, Ferenstein and Malhotra (AJPS) page 9: 56% favor increasing immigration, essentially equal to Democratic donors, more than any other sample, 15 points above Democratic citizens. Surveys were run in the last week of February 2017 among founders or CEOs listed in Crunchbase."
+    },
+    {
+     "id": "n2.e1",
+     "verdict": "confirmed",
+     "note": "Gallup, June 1-15, 2026: 35% keep at present level, 31% increase, 29% decrease."
+    },
+    {
+     "id": "n2.e2",
+     "verdict": "confirmed",
+     "note": "Reuters via Khaleej Times, 28 Aug 2024: 94% of the 225 self-selected VCs for Kamala respondents said the U.S. needed more high-skilled H-1B visas."
+    },
+    {
+     "id": "n2.a0",
+     "verdict": "confirmed",
+     "note": "The paper says the 56% is essentially equal to Democratic donors and more than any other sample."
+    },
+    {
+     "id": "n2.a1",
+     "verdict": "confirmed",
+     "note": "Gallup Panel web survey, June 1-15, 2026: 52% say legal immigration has a positive effect on contributing to the availability of science and technology workers. The main trend question asks about immigration in general."
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "confirmed",
+     "note": "Paper page 11: 74% of technology entrepreneurs want unions' influence to decrease, against 18% of Democratic donors and 33% of Democratic citizens."
+    },
+    {
+     "id": "n3.e1",
+     "verdict": "confirmed",
+     "note": "Gallup, Aug 3-24, 2026: 47% want more union influence, 23% less (a record low), 26% the same."
+    },
+    {
+     "id": "n3.e2",
+     "verdict": "confirmed",
+     "note": "Paper page 11: 82% say it is too difficult to fire workers and government should make it easier; majorities of Democratic donors and citizens say it should be made harder (a 50-point gap)."
+    },
+    {
+     "id": "n3.a0",
+     "verdict": "confirmed",
+     "note": "Paper page 7: 691 responses, a response rate of 16%, survey in late February 2017. Gallup's 2026 page puts union approval at 71%, the highest since the 1960s, which is higher than in 2017."
+    },
+    {
+     "id": "n3.a1",
+     "verdict": "confirmed",
+     "note": "Gallup 2026: the current 71% approval matches the 2022 reading and ties the highest since the 1960s."
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "confirmed",
+     "note": "Little Tech Agenda, posted July 5, 2024 by Marc Andreessen and Ben Horowitz: 'the government is currently proposing a tax on unrealized capital gains, which would absolutely kill both startups and the venture capital industry that funds them.' The post says 'the government' and does not use the word federal, but in July 2024 that was the federal proposal."
+    },
+    {
+     "id": "n4.e1",
+     "verdict": "confirmed",
+     "note": "AP story on VOA, September 15, 2024: Andreessen and Horowitz backed Trump, citing Biden's proposed higher taxes on the wealthy and corporations and regulation of blockchain and AI. The story does not mention unrealized gains."
+    },
+    {
+     "id": "n4.a0",
+     "verdict": "confirmed",
+     "note": "Paper page 10: 76% and 83% express some support for raising taxes on those making over $250,000 and over $1,000,000 a year."
+    },
+    {
+     "id": "n4.a1",
+     "verdict": "corrected",
+     "note": "The taxes finding comes from one of the authors' preliminary surveys, which were exploratory surveys run before the pre-registered February 2017 survey. The paper gives no date for it, so 'surveyed in 2017' is not supported. The comparison is with the general public.",
+     "finding": "In one of the authors' preliminary surveys, technology entrepreneurs asked to pick their three most important policy areas were, if anything, less likely than the general public to list taxes.",
+     "group_reading": "less likely to list taxes as an important problem",
+     "comparison_reading": "general public (more likely to list taxes)",
+     "quote": "They were, if anything, less likely to list taxes as representing an important problem",
+     "url": "https://gwern.net/doc/politics/2018-broockman.pdf",
+     "kind": "survey"
+    },
+    {
+     "id": "n5.e0",
+     "verdict": "confirmed",
+     "note": "Paper page 10: 76% (over $250,000) and 83% (over $1 million) express some support, and a majority express strong support for both."
+    },
+    {
+     "id": "n5.e1",
+     "verdict": "confirmed",
+     "note": "Paper page 10: 75% support programs for the poor only, 59% want that spending increased, 82% support universal health care even if it means raising taxes."
+    },
+    {
+     "id": "n5.e2",
+     "verdict": "confirmed",
+     "note": "Gallup, Sept 2-16, 2025, 1,000 U.S. adults: 63% favor increasing income tax rates for upper-income Americans. The headline speaks of cutting the deficit, and the item was one of seven actions to reduce the federal debt."
+    },
+    {
+     "id": "n5.a0",
+     "verdict": "confirmed",
+     "note": "The Techno-Optimist Manifesto, by Marc Andreessen, posted October 16, 2023 on a16z.com, contains the quoted UBI sentence. It is one founder's manifesto, not a firm-wide or investor-wide position."
+    },
+    {
+     "id": "n5.a1",
+     "verdict": "confirmed",
+     "note": "Paper page 17: technology entrepreneurs favor privately run over government-run programs, essentially identical to Republican citizens and significantly different from Democratic donors and citizens."
+    },
+    {
+     "id": "n6.e0",
+     "verdict": "confirmed",
+     "note": "Paper page 10: 96% same-sex marriage, 82% gun control, 67% oppose the death penalty, 79% abortion as a personal choice."
+    },
+    {
+     "id": "n6.e1",
+     "verdict": "confirmed",
+     "note": "Gallup, May 1-17, 2026: 65% favor legal same-sex marriage, down six points from the 2022 and 2023 peak."
+    },
+    {
+     "id": "n6.e2",
+     "verdict": "confirmed",
+     "note": "Paper page 2 states that technology companies pressured North Carolina to repeal the bathroom law. The 2016 date comes from its footnote citing TechCrunch, 2016/03/29. This is the authors citing a news report, closer to historical than expert data."
+    },
+    {
+     "id": "n6.a0",
+     "verdict": "confirmed",
+     "note": "Gallup 2026: Democrats at 87%, the same as in 2022. Paper page 8: 61.3% of technology entrepreneurs identify as Democrats, with leaners included."
+    },
+    {
+     "id": "n6.a1",
+     "verdict": "confirmed",
+     "note": "Gallup 2026: Republicans fell from 55% in 2021 and 2022 to 37%. The AP/VOA story read for n4.e1 confirms that prominent investors backed Trump in 2024."
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "weak",
+     "objection": "Technology founders, executives and venture investors have never been polled on AI safety rules the way U.S. adults were, and 97% of 225 Harris-backing venture investors surveyed in 2024 wanted leaders able to build effective AI and crypto regulations, so a letter from Y Combinator and about 140 startups and one super PAC's receipts cannot show the whole group backs such rules less than the public.",
+     "objection_url": "https://khaleejtimes.com/world/americas/silicon-valley-backers-want-harris-to-prioritise-abortion-rights-pro-tech-policies"
+    },
+    {
+     "need": 1,
+     "tie": "weak",
+     "objection": "Fairshake's receipts measure the stake of Coinbase, Ripple, Jump Crypto and Andreessen Horowitz's management company, which gave most of its money, not the stake of technology founders, executives and venture investors as a whole, and no poll compares the group's interest in crypto rules with that of U.S. adults.",
+     "objection_url": "https://api.open.fec.gov/v1/schedules/schedule_a/?committee_id=C00835959&two_year_transaction_period=2024&sort=-contribution_receipt_amount&per_page=25&api_key=DEMO_KEY"
+    },
+    {
+     "need": 2,
+     "tie": "shown",
+     "objection": "The 56% of technology founders who favored more immigration was measured in February 2017 and essentially equaled Democratic donors, so setting it against the 31% of U.S. adults in Gallup's 2026 poll mixes nine years of change with a gap that may reflect party more than industry.",
+     "objection_url": "https://gwern.net/doc/politics/2018-broockman.pdf"
+    },
+    {
+     "need": 3,
+     "tie": "shown",
+     "objection": "The 74% of technology founders who wanted weaker unions comes from a 2017 survey with a 16% response rate, while the 23% of U.S. adults comes from a 2026 Gallup poll taken after union approval rose to 71%, so the two readings are nine years and two survey methods apart.",
+     "objection_url": "https://news.gallup.com/poll/713936/record-high-unions-influence"
+    },
+    {
+     "need": 4,
+     "tie": "weak",
+     "objection": "The only sign that technology venture investors oppose a tax on unrealized capital gains is Andreessen Horowitz's own platform and its founders' Trump endorsement, with no poll of investors or of U.S. adults on that tax, and technology founders surveyed in 2017 broadly backed higher taxes on top earners.",
+     "objection_url": "https://a16z.com/the-little-tech-agenda/"
+    },
+    {
+     "need": 5,
+     "tie": "weak",
+     "objection": "The 76% and 83% of technology founders backing higher taxes on top earners count anyone expressing some support in a 2017 survey, while the 63% of U.S. adults answered a 2025 Gallup question about raising upper-income rates to reduce federal debt, so different wording, framing and years could account for the whole gap.",
+     "objection_url": "https://news.gallup.com/poll/696416/americans-favor-spending-cuts-taxes-cut-deficit"
+    },
+    {
+     "need": 6,
+     "tie": "shown",
+     "objection": "The 96% of technology founders backing same-sex marriage was measured in 2017, when 61% of the founders surveyed were Democrats, and Democrats in Gallup's 2026 poll stood at 87%, so much of the gap with U.S. adults may reflect the founders' party rather than their industry.",
+     "objection_url": "https://news.gallup.com/poll/710810"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n7.e0",
+     "verdict": "confirmed",
+     "note": "Broockman, Ferenstein and Malhotra (AJPS) surveyed technology entrepreneurs (founders or CEOs listed in Crunchbase; 691 responses, U.S. citizens and residents analysed) in the last week of February 2017. Page 10 reads: they 'view abortion as a matter of personal choice (79%)'. The item is a scale with options (Table 1), and the sample is founders and CEOs, not investors. The text gives no figure for the general public on this item."
+    },
+    {
+     "id": "n7.e1",
+     "verdict": "confirmed",
+     "note": "Gallup, telephone poll May 1-17, 2026. The 53% is pro-choice self-identification ('The proportion has been largely unchanged since 2022, sitting at 53% today.'), and 42% describe themselves as pro-life."
+    },
+    {
+     "id": "n7.e2",
+     "verdict": "confirmed",
+     "note": "Reuters story on Khaleej Times, 28 August 2024. The survey was anonymous and run by the organisers of the VCs for Kamala letter. 225 of about 800 signers chose to detail their reasons, and nearly all of the 225 thought overturning Roe v. Wade was a mistake."
+    },
+    {
+     "id": "n7.a0",
+     "verdict": "confirmed",
+     "note": "The quote appears as written. The paper's item was a scaled abortion question and Gallup's is a pro-choice self-label. The Reuters sample was the 225 Harris letter signers who chose to give reasons."
+    },
+    {
+     "id": "n7.a1",
+     "verdict": "confirmed",
+     "note": "AP story on VOA, 15 September 2024: 'Doug Leone, the former managing partner of Sequoia Capital, endorsed Trump in June.' The article does not mention abortion. 'Despite his party's abortion stance' is the researcher's own inference, not a reported motive."
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "confirmed",
+     "note": "Page 9 of the 2019 AJPS paper (survey fielded February 2017): technology entrepreneurs tend 'to disagree that we should pay less attention to problems overseas (with 53% disagreeing), and to support free trade agreements (87%).' The item reads 'Free trade agreements are a good thing.' On the paper's globalism index the group is 0.14 to 0.36 points above every other group except Democratic donors, the general public included."
+    },
+    {
+     "id": "n8.e1",
+     "verdict": "confirmed",
+     "note": "The National News Desk (Cory Smith) on KATU, 4 March 2025, reporting Gallup results released that day: 81% saw trade as more of an opportunity, and 'Republicans, 78%, and Democrats, 86%' agreed. Fieldwork dates are not given. The Gallup question (trade as an opportunity or a threat) is not the founder survey's free-trade-agreements item."
+    },
+    {
+     "id": "n8.a0",
+     "verdict": "confirmed",
+     "note": "Gallup fieldwork ran Feb. 1-5, 2017 and was published February 16, 2017: 'A record-high 72% of Americans see foreign trade as an opportunity for economic growth.' The founder survey ran in the last week of February 2017, so 87 minus 72 is 15 points. The two questions are still worded differently."
+    },
+    {
+     "id": "n9.e0",
+     "verdict": "confirmed",
+     "note": "Little Tech Agenda by Marc Andreessen and Ben Horowitz, 5 July 2024. The page calls for U.S. technology success 'against a hostile China and a regulation-crazed EU' and says 'There is no reason the 21st Century cannot be a Second American Century.'"
+    },
+    {
+     "id": "n9.e1",
+     "verdict": "confirmed",
+     "note": "Gallup Panel web survey, April 25 to May 5, 2025 (3,128 adults, with SCSP), published September 16, 2025. Gallup reports that 85% agree global competition for the most advanced AI is already underway and 79% say a U.S. lead in AI technology is important."
+    },
+    {
+     "id": "n9.e2",
+     "verdict": "corrected",
+     "finding": "In February 2026 Anthropic, which backs AI safeguards, gave $20 million to Public First Action, a group whose stated priorities include smart export controls on AI chips to keep America ahead of its authoritarian adversaries.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "Supporting smart export controls on AI chips that will keep America ahead of its authoritarian adversaries",
+     "url": "https://www.anthropic.com/news/donate-public-first-action",
+     "kind": "platform",
+     "note": "The bulleted list belongs to Public First Action ('The organization will work with Republicans, Democrats, and Independents who share the same policy priorities'), not to Anthropic. Anthropic funds the group with $20 million. In its own voice Anthropic says only that it wants to keep 'critical AI technology out of the hands of America's adversaries'. The conclusion that both sides of the industry's AI split share the goal is the researcher's inference."
+    },
+    {
+     "id": "n9.a1",
+     "verdict": "confirmed",
+     "note": "Gallup page, April-May 2025 panel: 80% of U.S. adults say the government should maintain AI safety and data security rules even if it means developing AI capabilities more slowly. The page says nothing about what the group's firms argue. That clause is the researcher's characterisation."
+    },
+    {
+     "id": "n10.e0",
+     "verdict": "confirmed",
+     "note": "Matt Perault, a16z head of AI policy, 4 February 2025. Startups (Little Tech) 'are likely to be hit the hardest by a state-by-state, patchwork approach to regulating AI model development', and 'we must focus regulation on its use, rather than its development.'"
+    },
+    {
+     "id": "n10.e1",
+     "verdict": "confirmed",
+     "note": "TechCrunch, Rebecca Bellan, 20 February 2026. Leading the Future, a pro-AI super PAC backed by a16z, Greg Brockman and others, 'has already poured $1.1 million into ads attacking Bores', largely because he sponsored New York's RAISE Act. The Act requires major AI developers to disclose safety protocols and report serious misuse."
+    },
+    {
+     "id": "n10.a0",
+     "verdict": "corrected",
+     "finding": "In February 2026 Anthropic, an AI developer, gave $20 million to Public First Action, whose stated priorities include a robust federal AI governance framework while opposing preemption of state laws unless Congress enacts stronger safeguards, so the industry is split on preemption.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "opposing preemption of state laws unless Congress enacts stronger safeguards",
+     "url": "https://www.anthropic.com/news/donate-public-first-action",
+     "kind": "platform",
+     "note": "The federal-framework and anti-preemption positions are in Public First Action's list of priorities, which Anthropic funds. Anthropic does not state them in its own voice on this page."
+    },
+    {
+     "id": "n11.e0",
+     "verdict": "confirmed",
+     "note": "The Techno-Optimist Manifesto by Marc Andreessen, 16 October 2023: 'We have the silver bullet for virtually unlimited zero-emissions energy today - nuclear fission.' The fusion sentence appears as quoted."
+    },
+    {
+     "id": "n11.e1",
+     "verdict": "corrected",
+     "finding": "In Gallup's March 2-18, 2026 poll, 71% of U.S. adults opposed building AI data centers in their local area, 48% strongly, and in an April 1-15, 2026 Gallup Panel follow-up half of opponents cited the centers' excessive use of resources, including 18% each naming water and energy.",
+     "group_reading": "",
+     "comparison_reading": "71% oppose a local AI data center (48% strongly)",
+     "quote": "Half of opponents mention data centers' excessive use of resources, including 18% each mentioning their use of water and energy",
+     "url": "https://news.gallup.com/poll/709772/americans-oppose-data-centers-area",
+     "kind": "survey",
+     "note": "The 71% and 48% come from the March 2-18 telephone poll. The reasons come from a separate open-ended question in an April 1-15, 2026 web survey of Gallup Panel members, not from the March poll. Resource use is the top category at 50%. Water and energy are each 18%, about the size of the quality-of-life and economic categories (about one in five each)."
+    },
+    {
+     "id": "n11.e2",
+     "verdict": "confirmed",
+     "note": "Gallup Environment poll, March 2-18, 2026, published April 22, 2026: 46% want more emphasis on nuclear power, the highest to date, and 53% would oppose a nuclear plant in their area (34% strongly). The data-center article confirms the nuclear question was in 'the same March survey'."
+    },
+    {
+     "id": "n11.a1",
+     "verdict": "confirmed",
+     "note": "The quote appears on the Gallup page. Support for more emphasis on nuclear power is at a record 46%. Local opposition is 53% for a nuclear plant against 71% for a data center."
+    },
+    {
+     "id": "n12.e0",
+     "verdict": "confirmed",
+     "note": "Little Tech Agenda, 5 July 2024: 'Regulatory agencies are punitively blocking startups from being acquired by the same big companies the government is preferencing in so many other ways.'"
+    },
+    {
+     "id": "n12.e1",
+     "verdict": "confirmed",
+     "note": "AP story on VOA, 15 September 2024. Among 'some of the most influential VCs backing Harris', Reid Hoffman and Vinod Khosla 'have sharply criticized Khan's approach' to big tech."
+    },
+    {
+     "id": "n12.a0",
+     "verdict": "confirmed",
+     "note": "Little Tech Agenda: 'Dominant companies don't start out that way. They inject themselves into the political system and seek regulatory capture.'"
+    }
+   ],
+   "ties": [
+    {
+     "need": 7,
+     "tie": "weak",
+     "objection": "The 79% reading for technology founders, executives and venture investors comes from a February 2017 survey of startup founders and CEOs answering a scaled abortion item, while the 53% for U.S. adults is a 2026 pro-choice self-label, so the two numbers measure different things nine years apart.",
+     "objection_url": "https://gwern.net/doc/politics/2018-broockman.pdf"
+    },
+    {
+     "need": 8,
+     "tie": "weak",
+     "objection": "Technology founders, executives and venture investors were asked in 2017 whether free trade agreements are a good thing, while U.S. adults were asked by Gallup whether foreign trade is more an opportunity or a threat, so neither the 6-point nor the 15-point gap compares like with like.",
+     "objection_url": "https://news.gallup.com/poll/204044/record-high-foreign-trade-opportunity.aspx"
+    },
+    {
+     "need": 9,
+     "tie": "weak",
+     "objection": "No survey of technology founders, executives and venture investors on AI leadership is offered, while 79% of U.S. adults already call a U.S. lead in AI important and 80% would keep AI safety rules even if development slows, so the evidence shows a widely shared goal and only platform statements on the group's side.",
+     "objection_url": "https://news.gallup.com/poll/694685/americans-prioritize-safety-data-security.aspx"
+    },
+    {
+     "need": 10,
+     "tie": "weak",
+     "objection": "Technology founders, executives and venture investors are split on overriding state AI laws: Anthropic gave $20 million to Public First Action, which opposes preemption of state laws unless Congress enacts stronger safeguards, and no reading of U.S. adults on preemption is offered for comparison.",
+     "objection_url": "https://www.anthropic.com/news/donate-public-first-action"
+    },
+    {
+     "need": 11,
+     "tie": "weak",
+     "objection": "Technology founders, executives and venture investors appear here only through Marc Andreessen's 2023 manifesto, so nothing shows how members of the group would answer Gallup's question about a data center or a nuclear plant in their own area.",
+     "objection_url": "https://news.gallup.com/poll/709772/americans-oppose-data-centers-area"
+    },
+    {
+     "need": 12,
+     "tie": "weak",
+     "objection": "Andreessen Horowitz's Little Tech Agenda also attacks big technology companies for seeking regulatory capture, so technology founders, executives and venture investors want checks on incumbents too, and no reading of U.S. adults on blocking startup acquisitions is given to compare against.",
+     "objection_url": "https://a16z.com/the-little-tech-agenda/"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "confirmed",
+     "note": "Broockman, Ferenstein and Malhotra (AJPS), p.17: the quote appears word for word. The surveys ran in the last week of February 2017 (p.7). Table 6 compares technology entrepreneurs with the Democratic samples (Democratic donors and Democratic partisans in the public), which matches 'Democratic citizens and donors'."
+    },
+    {
+     "id": "s1",
+     "verdict": "confirmed",
+     "note": "The a16z page, by Marc Andreessen and dated October 16, 2023, has 'We believe any deceleration of AI will cost lives.' and 'Our enemy is the Precautionary Principle, which would have prevented virtually all progress since man first harnessed fire.'"
+    },
+    {
+     "id": "s2",
+     "verdict": "confirmed",
+     "note": "The Little Tech Agenda, by Andreessen and Horowitz and dated July 5, 2024, has 'They inject themselves into the political system and seek regulatory capture', where 'they' means dominant companies, and 'The historical result of regulatory capture in market after market has been government-enforced monopolies and cartels.'"
+    },
+    {
+     "id": "s3",
+     "verdict": "confirmed",
+     "note": "The ADN reprint of a Washington Post article dated December 27, 2024 quotes the line and says Musk posted it on X on Christmas. The article also quotes him saying 'you need to recruit top talent wherever they may be', which supports the second half of the finding."
+    },
+    {
+     "id": "s4",
+     "verdict": "confirmed",
+     "note": "The quote appears on p.18. Table 7 reports a mean of 2.20 on a 1 to 4 scale for technology entrepreneurs. Republican donors are -0.06 from that and not significant, Democratic donors +0.43, Democratic citizens +0.76 and Republican citizens also +0.76. 'Rejected' is a fair reading of a mean below the midpoint, but the paper gives a mean and not a share who disagreed. Republican citizens also differ from the founders."
+    },
+    {
+     "id": "a0",
+     "verdict": "confirmed",
+     "note": "P.15: 93% of technology entrepreneurs said Uber's surge pricing was fair, against 43% of Democrats and 51% of Republicans in the mass public. 96% called florists raising holiday prices fair. The florist item went to a random half of each sample."
+    },
+    {
+     "id": "a1",
+     "verdict": "confirmed",
+     "note": "The Little Tech Agenda calls for 'a whole-of-government program to drive the success of US technology companies globally, against a hostile China and a regulation-crazed EU' and contains the quoted 'Second American Century' sentence. The source says 'regulation-crazed', which the finding paraphrases as 'regulation-heavy'."
+    },
+    {
+     "id": "a2",
+     "verdict": "confirmed",
+     "note": "The manifesto (Andreessen, October 16, 2023) contains the quoted Precautionary Principle sentence and 'We believe any deceleration of AI will cost lives.'"
+    },
+    {
+     "id": "a3",
+     "verdict": "confirmed",
+     "note": "Matt Perault, head of AI policy at Andreessen Horowitz, February 4, 2025. Large platforms 'typically have the resources and experience to manage it' and startups 'are likely to be hit the hardest by a state-by-state, patchwork approach to regulating AI model development.' The quoted sentence about regulating use rather than development is present."
+    },
+    {
+     "id": "a4",
+     "verdict": "confirmed",
+     "note": "P.17 has the quote word for word. The paper's own Table 7 lists the technology entrepreneurs' constant as 0.44, not 0.39, so the paper is inconsistent with itself, but the text the finding quotes says 0.39. The measure is approval of privately run programs (1-5) minus approval of government-run programs (1-5), a difference score rather than a single five-point item."
+    },
+    {
+     "id": "c0",
+     "verdict": "confirmed",
+     "note": "Table 3 (p.13) for 'Don't Regulate and Do Redistribute': technology entrepreneurs 60.1%, Democratic donors 34.7%, Republican donors 20.9%, Democrats in the public 36.3%, Republicans in the public 34.5%, millionaires in the public 30.3%. The quote is on p.11."
+    },
+    {
+     "id": "c1",
+     "verdict": "confirmed",
+     "note": "P.15: 93% of technology entrepreneurs called surge pricing fair, against 43% of Democrats and 51% of Republicans in the mass public (p < .01). The surveys were fielded in February 2017."
+    },
+    {
+     "id": "c2",
+     "verdict": "confirmed",
+     "note": "P.11: 74% of technology entrepreneurs, 18% of Democratic donors and 33% of Democratic citizens, as quoted. In Gallup's poll of August 3-24, 2026 (news.gallup.com/poll/713936), 23% of U.S. adults wanted unions to have less influence, a record low, while 47% wanted more and 26% the same."
+    },
+    {
+     "id": "c3",
+     "verdict": "confirmed",
+     "note": "P.9 has the quote word for word: 56%, essentially equal to Democratic donors, 15 points above Democratic citizens. In Gallup's poll of June 1-15, 2026 (news.gallup.com/poll/712289), 31% of U.S. adults wanted immigration increased, 35% kept at present level and 29% decreased."
+    },
+    {
+     "id": "c4",
+     "verdict": "confirmed",
+     "note": "Table 2 (p.11): technology entrepreneurs 23.5%, Democratic donors 5.1%, Republican donors 68.4%, Democrats in the public 43.8%, Republicans in the public 62.5%. 'Agree' means somewhat or strongly agree. The question wording matches the quote."
+    },
+    {
+     "id": "c5",
+     "verdict": "confirmed",
+     "note": "P.11: 82% of technology entrepreneurs say firing should be made easier. Majorities of Democratic donors and citizens say the government should make it harder, 'a 50 percentage point difference from technology entrepreneurs, p < .01'."
+    },
+    {
+     "id": "r0",
+     "verdict": "confirmed",
+     "note": "P.8 has the sentence word for word: 75.2% Clinton, 8.8% Trump, 61.3% Democrats, 14.1% Republicans. Footnote 22 says party identification counts leaners as partisans."
+    },
+    {
+     "id": "r1",
+     "verdict": "confirmed",
+     "note": "The FEC committee page and the API totals endpoint for C00835959 (FAIRSHAKE), covering 2023-01-01 to 2024-12-31, both show receipts of 260070709.37."
+    },
+    {
+     "id": "r2",
+     "verdict": "confirmed",
+     "note": "The API lists A16Z CAPITAL MANAGEMENT LLC at $25,000,000 on 2025-08-22 and again on 2026-02-11, and BROCKMAN, GREG (OPENAI, PRESIDENT AND CO-FOUNDER) at $12,500,000 on 2025-09-12. BROCKMAN, ANNA also gave $12,500,000 the same day. The Andreessen and Horowitz rows of $12.5 million each are partnership-attribution memos of the a16z gifts, not separate money."
+    },
+    {
+     "id": "r3",
+     "verdict": "confirmed",
+     "note": "The veto letter is dated SEP 29 2024 and opens 'I am returning Senate Bill 1047 without my signature.' It also says 'California is home to 32 of the world's 50 leading AI companies'."
+    },
+    {
+     "id": "r4",
+     "verdict": "confirmed",
+     "note": "Anthropic's post, dated February 12, 2026, announces a $20 million contribution to Public First Action, which it describes as a new bipartisan 501(c)(4). The quoted sentence is present."
+    },
+    {
+     "id": "r5",
+     "verdict": "confirmed",
+     "note": "The AP article (VOA reprint, September 15, 2024) says Andreessen and Horowitz endorsed Trump and has the quoted sentence about crypto and the enforcement crackdown."
+    },
+    {
+     "id": "sp0",
+     "verdict": "confirmed",
+     "note": "The AP article (September 15, 2024) mentions 'the more than 700 venture capitalists who've voiced support for a movement called VCs for Kamala'. It says Andreessen and Horowitz endorsed Trump and that Doug Leone, Sequoia's former managing partner, endorsed him in June. Ro Khanna is quoted putting Trump supporters at a 'third or less' of the region's tech community."
+    },
+    {
+     "id": "sp1",
+     "verdict": "corrected",
+     "note": "The $30 million and three $25 million America PAC receipts are ordinary itemized contributions. The largest line, $40,495,178 on 2024-11-25, is a memo entry (memoed_subtotal true) for in-kind petition incentives attributed to Musk, not a cash contribution. The 'single contributions of $40.5 million' in the story line overstates it.",
+     "finding": "FEC itemized receipts list Elon Musk contributions to America PAC of $30,000,000 (2024-09-05) and $25,000,000 each on 2024-10-18, 2024-10-25 and 2024-10-31, plus a $40,495,178 memo entry dated 2024-11-25 recording in-kind petition incentives attributed to him.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "MUSK, ELON AMERICA PAC C00879510 40495178.0 2024-11-25 INKIND- PETITION INCENTIVES; ATTRIBUTION",
+     "url": "https://api.open.fec.gov/v1/schedules/schedule_a/?contributor_name=musk%2C%20elon&two_year_transaction_period=2024&sort=-contribution_receipt_amount&per_page=20&api_key=DEMO_KEY"
+    },
+    {
+     "id": "sp2",
+     "verdict": "corrected",
+     "note": "All four figures match the FEC by_employer endpoint: Google $3,121,141.49 in 11,406 contributions against $48,061.99 in 359; Microsoft $1,643,387.80 in 7,915 against $83,327.03 in 758. However, committee C00703975 was Biden for President until it was renamed Harris for President in July 2024 (FEC committee history), and the 2024-cycle totals cover 2023-2024. Part of the money therefore went to Biden's reelection campaign. The totals count only employer strings that exactly match GOOGLE or MICROSOFT, and other spellings appear separately.",
+     "finding": "In FEC itemized receipts for the 2023-2024 cycle, contributors listing their employer as 'GOOGLE' gave committee C00703975 (Biden for President until July 2024, then Harris for President) $3,121,141.49 in 11,406 contributions, against $48,061.99 in 359 contributions to Trump's campaign committee; for 'MICROSOFT' the figures were $1,643,387.80 in 7,915 contributions against $83,327.03 in 758.",
+     "group_reading": "Google-listed donors to the Biden-then-Harris committee: $3,121,141.49 in 11,406 contributions",
+     "comparison_reading": "Google-listed donors to Trump's committee (C00828541): $48,061.99 in 359 contributions",
+     "quote": "C00703975 GOOGLE 2024 total 3121141.49 count 11406",
+     "url": "https://api.open.fec.gov/v1/schedules/schedule_a/by_employer/?committee_id=C00703975&employer=GOOGLE&cycle=2024&sort=-total&per_page=5&api_key=DEMO_KEY"
+    },
+    {
+     "id": "sp3",
+     "verdict": "confirmed",
+     "note": "TechCrunch, Rebecca Bellan, February 20, 2026: Public First Action, 'a PAC backed by a $20 million donation from Anthropic', is spending $450,000 to boost Bores in NY-12. Leading the Future 'has already poured $1.1 million into ads attacking Bores' and is armed with more than $100 million from backers including Andreessen Horowitz and Greg Brockman. Bores sponsored New York's RAISE Act."
+    },
+    {
+     "id": "sp4",
+     "verdict": "confirmed",
+     "note": "Table 3 (p.13), titled as quoted, shows technology entrepreneurs at 17.9% for regulate and redistribute, 60.1% for don't regulate and do redistribute, 2.8% for regulate and don't redistribute, and 19.3% for neither."
+    }
+   ],
+   "ties": []
+  }
+ }
 }
