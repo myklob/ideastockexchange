@@ -498,6 +498,9 @@ class TestOpeningAFactorPage(unittest.TestCase):
         filer = F._Filer(R.read(''), t, None, LOGIN, DATE, ISSUE)
         n = 0
         for e in base().edges:
+            # a group's need names the claim that ties it to the group in its drives cell; a group is not a page and
+            # its cells are never printed as a Reason Outline (ise_tables.GROUP_SECTIONS), so nothing opens that claim
+            if e.get('section') in IT.GROUP_SECTIONS: continue
             for cell in FACTOR_CELLS:
                 fp = base().by_key.get(e.get(cell) or '')
                 if not fp: continue
