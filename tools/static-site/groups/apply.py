@@ -54,7 +54,7 @@ SAME = re.compile(r"\b(?:about|roughly|nearly|almost) (?:the same|as (?:many|muc
 # readers judged every tie for that (audit.json). A tie at least two of them found unfit is filed all the same, since
 # nothing filed is ever taken down, but its row is marked with the fault and a reader's reason, and the group page
 # shows its Drives and Interest score as not shown and lists the need last.
-FAULTS = ('backwards', 'against', 'elsewhere', 'internal', 'no_comparison', 'institutional')
+FAULTS = ('backwards', 'against', 'elsewhere', 'internal', 'no_comparison', 'institutional', 'circular')
 
 
 def unfit_mark(v):

@@ -600,6 +600,259 @@
    "why": "Plain words for 'returned not found'.",
    "check": "Plain words for 'returned not found'.",
    "round": 1
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.needs[0].evidence[0].group_reading",
+   "action": "reword",
+   "from": "93% (illegal in all cases); 71% (illegal, some exceptions)",
+   "to": "93% of people who say abortion should be illegal in all cases and 71% of those who say illegal with some exceptions",
+   "why": "Names in words whose answers the figures are, as every other Measured line does.",
+   "check": "The from text matches. The new words name the two populations, and the confirmed note on n0.e0 gives those groups and figures. Read with edit 1, the line says whose answers the figures are and which answer is counted, which fixes fault 19. The leading 93% is kept, so the prevalence lookup still finds it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.needs[0].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "38%",
+   "to": "38% of U.S. adults say the statement describes their views extremely or very well",
+   "why": "Names the comparison population and the answer the figures count (extremely or very well), as the finding states.",
+   "check": "The from text matches. The finding and the second reader's note (38% of all U.S. adults, extremely/very well) support it. The quoted question follows right after on the same line, so 'the statement' is named. Fixes fault 19 together with edit 0.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.needs[2].evidence[2].group_reading",
+   "action": "reword",
+   "from": "32% of Republicans say illegal",
+   "to": "32% of Republicans",
+   "why": "Says 'say illegal' only once, in the comparison reading, so the line reads '32% of Republicans against 20% of U.S. adults say medication abortion should be illegal in their state'.",
+   "check": "The from text matches. Removing the repeated 'say illegal' leaves the population and the figure unchanged. Read with edit 3, the line no longer repeats itself (fault 5).",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.needs[2].evidence[2].comparison_reading",
+   "action": "reword",
+   "from": "20% of U.S. adults say illegal",
+   "to": "20% of U.S. adults say medication abortion should be illegal in their state",
+   "why": "States the counted answer once for both figures, in the finding's words.",
+   "check": "The from text matches. The words come from the confirmed finding (20% of U.S. adults say medication abortion should be illegal in their state), and the answer is now stated once for both figures. Fixes fault 5.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.needs[3].tie_claim",
+   "action": "reword",
+   "from": "A larger share of anti-abortion organisations than of U.S. adults treat the ban on federal abortion funding as non-negotiable.",
+   "to": "A larger share of anti-abortion organisations than of U.S. adults treat the Hyde Amendment, the ban on federal abortion funding, as non-negotiable.",
+   "why": "Puts the name Hyde Amendment beside 'the ban on federal abortion funding' in the tie. The tie is the line shown just above the typed reason that uses the name, so a reader learns they are one law where the name first appears. The reason line itself comes from the tie audit, not the research.",
+   "check": "The from text matches. The research itself treats the Hyde Amendment as the ban on federal abortion funding (not_found[5]), and evidence n3.e0 is about Hyde, so nothing new is claimed. The comparison wording is kept. The tie audit is keyed by need index, so its typed reason still attaches. With the name explained in the tie line just above, the reason line no longer introduces an unexplained name (fault 23).",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.needs[5].conflict",
+   "action": "reword",
+   "from": "family policy (child care, parental leave, the child tax credit)",
+   "to": "abortion and reproductive rights",
+   "why": "Telling a parent before a minor's abortion is an abortion law, measured by the number of states that require parental notice or consent. It is not about child care, parental leave or the child tax credit.",
+   "check": "The from text matches. The research measures this need by the number of states requiring parental notice or consent before a minor's abortion, which is an abortion law. 'abortion and reproductive rights' is a conflict value other needs already use. Fixes fault 13.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.record_note",
+   "action": "reword",
+   "from": "The record speaks unevenly for the activists, for the U.S. adults who call themselves pro-life, and for those who say abortion should be illegal in all or most cases. No survey of activists or members of the organised movement was found, so the movement's needs rest on its own platform pages, press releases, letters, testimony and self-reported spending. Gallup measures pro-life identification but published no breakdown of what pro-life identifiers want. Pew's March 2022 survey, taken before the Supreme Court's Dobbs ruling ended the national right to abortion, is the only source read that breaks views down by people who say abortion should be illegal in all or most cases; later Pew web reports could not be opened. Where no source covers the group, White evangelical Protestants or Republicans are used as look-alike populations and are named as such. The organisations and their wider population disagree on at least one point the reader must know: most people who say abortion should be illegal would penalise women, and the main organisations reject that.",
+   "to": "The record speaks unevenly for the activists, for the U.S. adults who call themselves pro-life, and for those who say abortion should be illegal in all or most cases. No survey of activists or members of the organised movement was found, so the movement's needs rest on its own platform pages, press releases, letters, testimony and self-reported spending. Gallup measures pro-life identification but published no breakdown of what pro-life identifiers want. Pew's March 2022 survey, taken before the Supreme Court's Dobbs ruling ended the national right to abortion, is the only Pew survey read that breaks views down by people who say abortion should be illegal in all or most cases; Pew's report on its April 2024 survey was read as a PDF and gives the figures used here for Republicans and U.S. adults, while the web pages of Pew's 2024 fact sheet and of its 2024 and 2026 reports could not be opened. Where no source covers the group, White evangelical Protestants or Republicans are used as look-alike populations and are named as such. The organisations and their wider population disagree on at least one point the reader must know: most people who say abortion should be illegal would penalise women, and the main organisations reject that.",
+   "why": "Says which Pew material was read and which could not be opened. The April 2024 Pew figures on the page no longer sit beside a line saying later Pew reports could not be opened, and the note now matches the Looked For and Not Found entry.",
+   "check": "The from text matches. 'The only source read' becomes 'the only Pew survey read', which is narrower and also truer, since PRRI too breaks views down by this population. The fault's second reader confirms the April 2024 report was read as a PDF and that only the web pages failed. The figures it supplies (Republicans and U.S. adults on medication abortion, 36% illegal) are on the page. Removes the contradiction in fault 8 and agrees with edit 7.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.not_found[2]",
+   "action": "reword",
+   "from": "Pew's web reports (2024 fact sheet, 2024 and 2026 reports) could not be opened; the only Pew breakdown by people who say abortion should be illegal is the March 2022 survey, taken before the Supreme Court's Dobbs ruling. No figures from after the Dobbs ruling on exceptions or penalties were found for people who say abortion should be illegal.",
+   "to": "The web pages of Pew's 2024 fact sheet and of its 2024 and 2026 reports could not be opened; Pew's report on its April 2024 survey, Broad Public Support for Legal Abortion Persists 2 Years After Dobbs, was read as a PDF, and the figures taken from it are for Republicans and U.S. adults. The only Pew breakdown by people who say abortion should be illegal that was found is the March 2022 survey, taken before the Supreme Court's Dobbs ruling. No figures from after the Dobbs ruling on exceptions or penalties were found for people who say abortion should be illegal.",
+   "why": "Separates what could not be opened (the web pages) from what was read: the report on the April 2024 survey, as a PDF, which the page cites for the Republican figure on pills and for its other April 2024 figures. The entry no longer contradicts the 2024 Pew figures on the page.",
+   "check": "The from text matches. The report's title is its exact source title. It separates the web pages that could not be opened from the PDF that was read, and 'that was found' narrows the original claim. Fixes fault 8 and matches edit 6.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    12
+   ],
+   "path": "research.stories[2].rejected_by",
+   "action": "reword",
+   "from": "Most U.S. adults; only a quarter say the statement describes their views extremely or very well.",
+   "to": "Most U.S. adults do not hold the view firmly: only a quarter say the statement that if legal abortions are too easy to get, some pregnant women will be pressured into abortion describes their views extremely or very well.",
+   "why": "The figure shows only that few U.S. adults hold the view strongly, not that most reject it. The row now says only that, and it names the statement instead of relying on the story above it.",
+   "check": "The from text matches. Three quarters not saying 'extremely or very well' supports 'do not hold the view firmly' and not outright rejection, which is the reading the fault asked for. The quarter (25%) is kept, and the statement is now named instead of leaning on the story above. Fixes fault 12.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.stories[3].rejected_by",
+   "action": "reword",
+   "from": "The Republican Party's 2024 platform, which credits the party with returning abortion to the states.",
+   "to": "No source rejecting the charge that Republican leaders back away from protecting the unborn was found.",
+   "why": "The 2024 platform's claim that the party returned abortion to the states does not deny the story, and the page elsewhere uses that platform as an example of the story. The research has no source that rejects it.",
+   "check": "The from text matches. Crediting the party with returning abortion to the states does not deny the story, and the research has no other rejecter. The fault's own fix asks for 'no source rejecting it was found', and the new words name the charge so the sentence stands on its own. Fixes fault 10.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.arguments[2].weighed_less_by",
+   "action": "reword",
+   "from": "Courts so far: the North Dakota Catholic Conference itself testified in 2025 that the U.S. Supreme Court has not held unborn children to be persons under the 14th Amendment.",
+   "to": "Courts so far: the U.S. Supreme Court has not held unborn children to be persons under the 14th Amendment, as the North Dakota Catholic Conference, which opposes abortion, told North Dakota legislators in 2025.",
+   "why": "Gives the courts' position first and introduces the conference where it appears. Drops 'itself', which relied on the conference being introduced elsewhere on the page.",
+   "check": "The from text matches. The claim, the year 2025 and the conference are unchanged. 'Itself' is gone, and the conference is introduced. The research places it with the movement: speaks_for lists state Catholic conferences, and its testimony sides with 'every major pro-life organization'. The courts' position now comes first, so the conference no longer reads as speaking for the courts. Fixes fault 17.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.conclusions[2].evidence.finding",
+   "action": "reword",
+   "from": "In Pew's March 2022 survey, 24% of those who say abortion should be illegal with some exceptions and 13% of those who say illegal in all cases said this describes their views extremely or very well, against 53% of U.S. adults.",
+   "to": "In Pew's March 2022 survey, 24% of those who say abortion should be illegal with some exceptions and 13% of those who say illegal in all cases said the statement that the decision about whether to have an abortion should belong solely to the pregnant woman describes their views extremely or very well, against 53% of U.S. adults, and only 41% of those who say abortion should be illegal in all or most cases said it describes their own view at least somewhat well.",
+   "why": "Adds, from the same Pew report, the share of the group who say the statement fits them at least somewhat well (41%). That shows fewer than half accept the statement even mildly, which a row under 'rejects' needs. Also names the statement instead of saying 'this'.",
+   "check": "The from text matches. The added 41% comes from the confirmed item n0.a0: the same Pew report and URL, with the quote 'four-in-ten abortion opponents (41%) ... at least somewhat well', and the second reader confirms opponents are those who say illegal in all or most cases. The addition shows that most of the group does not accept the statement even mildly, which the 'rejects' heading needs. The statement is now named instead of 'this'. Fixes fault 7 for this row.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.conclusions[3]",
+   "action": "drop",
+   "from": "If legal abortions are too hard to get, women will seek out unsafe abortions from unlicensed providers.",
+   "to": "",
+   "why": "The only evidence is the share who say the statement describes them extremely or very well (28% and 20%). The research has no share of the group saying it fits them not too well or not at all well, so 'most of the group rejects' is not shown, and no narrower wording of the conclusion fits the section. A drop marks the row and keeps it in the research.",
+   "check": "The research has no share of the group saying the unsafe-abortions statement fits them not too well or not at all, so 'most of the group rejects' cannot be shown. The section has only two headings, accepts and rejects, so no narrower wording fits. A reworded evidence line would leave the row under a heading it does not support. A drop only marks the row, as already done for conclusions[4]. Fixes the second half of fault 7.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.record[0].did",
+   "action": "reword",
+   "from": "Lost every statewide abortion vote in 2022 and 2023 where campaigns called themselves pro-life (three of three), then in 2024 won Nebraska's limit (about 55% yes) while Florida's abortion-rights amendment failed with 57% yes under a 60% threshold.",
+   "to": "Lost every statewide abortion vote in 2022 and 2023 where campaigns called themselves pro-life (three of three), then in 2024 won Nebraska's limit on abortion after the first trimester while Florida's abortion-rights amendment failed with 57% yes under a 60% threshold.",
+   "why": "Drops 'about 55% yes', a share no source in the research gives, and says what Nebraska's limit does, as the Ballotpedia article does.",
+   "check": "The from text matches. It drops 'about 55% yes', a share no source in the research gives, which narrows the claim and changes no sourced number. 'Limit on abortion after the first trimester' is what the second reader found in the same Ballotpedia article (note on n9.a1). Fixes fault 16 with edit 14.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.record[0].evidence.finding",
+   "action": "reword",
+   "from": "Ballotpedia reported that all three pro-life-described measures in 2022 and 2023 were rejected, and that Florida Amendment 4 received 57% of the vote in 2024, short of the 60% required.",
+   "to": "Ballotpedia reported that all three pro-life-described measures in 2022 and 2023 were rejected, that Nebraska voters approved Initiative 434, which limits abortion after the first trimester, and that Florida Amendment 4 received 57% of the vote in 2024, short of the 60% required.",
+   "why": "Adds the Nebraska result the row claims. The second reader found it in the same Ballotpedia article: Nebraska approved Initiative 434, which limits abortion after the first trimester.",
+   "check": "The from text matches. The Nebraska clause is what the second reader found in the same Ballotpedia article (news.ballotpedia.org/?p=39849): Nebraska approved Initiative 434, which limits abortion after the first trimester. The row's Nebraska claim now has support shown under it. Fixes fault 16.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.record[1].did",
+   "action": "reword",
+   "from": "Lost a 2026 Missouri measure to repeal the 2024 abortion-rights amendment, with 56% voting no, while Idaho voters rejected an abortion-rights measure by the same margin.",
+   "to": "Lost a 2026 Missouri measure to repeal the 2024 abortion-rights amendment, with 56% voting no.",
+   "why": "Ends the row at the Missouri loss. Idaho voters, not the activists, produced the Idaho result, and nothing shows the activists took part.",
+   "check": "The from text matches. The row now ends at the Missouri loss, as the fault asked. The Idaho result was something voters did, and nothing shows the activists took part. It remains in the research as an against point under the lawful-route need. Fixes fault 14.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.record[1].evidence.finding",
+   "action": "reword",
+   "from": "KFF, citing AP race calls and the NORC voter survey, reported that Missouri voters rejected Amendment 3 with 56% voting no and Idaho voters rejected Proposition 1 with 56% voting no.",
+   "to": "KFF, citing AP race calls and the NORC voter survey, reported that Missouri voters rejected Amendment 3 with 56% voting no.",
+   "why": "Limits the evidence line to the Missouri result the row now states.",
+   "check": "The from text matches. The evidence line now covers only the Missouri result the row states, and the quote is Missouri's. Fixes fault 14 with edit 15.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.record[2]",
+   "action": "drop",
+   "from": "Saw total abortion bans in force in 13 states and 6 to 12 week limits in 7 more by November 2026, the laws the movement lobbied for after the Supreme Court's Dobbs ruling.",
+   "to": "",
+   "why": "'Saw' is not something the group did, and no source in the research shows the movement lobbying for these laws. The KFF count of laws is already evidence under the personhood need, and no narrower wording fits What They Did.",
+   "check": "'Saw' is not an action, and no source in the research shows the movement lobbying for these laws, so no narrower wording fits What They Did. The same KFF count stays as evidence under the personhood need (n0.e2). A drop only marks the row. Fixes fault 15.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.record[4].did",
+   "action": "reword",
+   "from": "Accepted the 2024 Republican platform after it dropped the 40-year call for federal protection of the unborn, after first warning against the change.",
+   "to": "First warned against, then largely fell in line behind, the 2024 Republican platform, which dropped the explicit basis for a national abortion ban that Republican platforms had carried for 40 years; SBA Pro-Life America's president praised the platform committee for reaffirming a commitment to protect unborn life through the 14th Amendment.",
+   "why": "Puts the events in order with one 'then' instead of two 'after' clauses. Says the platform dropped the call for a national limit (PBS: the explicit basis for a national ban, left out for the first time in 40 years), not all 'federal protection of the unborn'. Also says what SBA's president praised the platform for, so the row agrees with the Arguments and Divisions rows.",
+   "check": "The aim is right. 'Largely fell in line' is the PBS wording, the order of events is now clear, and the 14th Amendment praise comes from the confirmed corrected item a2, from the same PBS article. But 'the call for a national abortion limit' is broader than the evidence. PBS says the platform omitted 'the explicit basis for a national ban', and the 2024 platform still says it will oppose late-term abortion, so saying it dropped any national limit goes beyond the source. The corrected words use the source's phrase.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    9,
+    21
+   ],
+   "path": "research.splits[2].split",
+   "action": "reword",
+   "from": "A federal standard against leaving abortion to the states: former Vice President Mike Pence called the 2024 Republican platform's dropping of its call for federal protection of the unborn a profound disappointment to pro-life Republicans, while SBA Pro-Life America accepted the platform.",
+   "to": "A federal standard against leaving abortion to the states: pro-life leaders split over the 2024 Republican platform's dropping of the explicit basis for a national abortion ban.",
+   "why": "States the division once and describes the platform change in the same words as the What They Did row. The evidence line keeps the Pence and SBA statements, so they are no longer said twice.",
+   "check": "The aim is right. The row states the division once, and the evidence line keeps the Pence and SBA statements (fault 21). It also matches the What They Did row's description of the change (fault 9). But it repeats 'call for a national abortion limit', which is broader than the source's 'explicit basis for a national ban'. The corrected words use the same phrase as the corrected edit 18.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.splits[0].split",
+   "action": "reword",
+   "from": "Exceptions for rape: people who say abortion should be illegal in all or most cases split three ways on abortion after rape, and only about half would allow it when the woman's life or health is threatened.",
+   "to": "Exceptions for rape and for a threat to the woman's life or health: people who say abortion should be illegal in all or most cases split three ways on abortion after rape, and only about half would allow it when the woman's life or health is threatened.",
+   "why": "The label now covers both halves of the row: the rape exception and the life-or-health exception.",
+   "check": "The from text matches. The label now covers both halves of the row, rape and a threat to the woman's life or health. Nothing else changes. Fixes fault 24.",
+   "round": 2
   }
  ],
  "turned_down": [],
@@ -623,6 +876,22 @@
    "fault_id": 10,
    "reason": "Partly fixed above: the Measured lines now name White evangelical Protestants and write out 'reduce'. The figures still measure a forecast (more support would reduce abortions) and not a want for the support; no measure of support for the policies is in the research, so whether the two common-ground ties show their needs is for the tie audit.",
    "round": 1
+  },
+  {
+   "fault_id": 2,
+   "reason": "The fix is to mark the lawful-route need's tie unfit, and only the tie audit can do that; rewording the research cannot. The only figure under the tie compares Missouri yes voters with all Missouri voters. The research has no source comparing activists, or a stand-in for them, with anyone on support for routes other than a popular vote, so no non-circular wording is available.",
+   "round": 2
+  },
+  {
+   "fault_id": 4,
+   "remove": null,
+   "reason": "The fix is to mark the two ties unfit (pregnancy support and paid leave or child care), and only the tie audit can do that. Both ties already say accurately that the figures are a forecast of whether support would reduce abortions. The research has no figure on whether the group wants those policies, so no rewording can make the ties show the needs.",
+   "round": 2
+  },
+  {
+   "fault_id": 22,
+   "reason": "The words 'inactive pro-life people' are not in the research. They come from the tie audit's typed reasons for the national-limit and IVF ties (tools/static-site/groups/audit.json), which these edits cannot reach. Those two reasons need rewording there to 'U.S. adults or people who oppose legal abortion but are not active'.",
+   "round": 2
   }
  ]
 }

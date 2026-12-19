@@ -389,6 +389,237 @@
    "why": "The same CPS acronym, in a finding published on the tie page. The new words follow the source as the second reader quotes it ('tend to yield higher voting rates than official results').",
    "check": "The from text matches. The new words follow the n9.a0 note's quote from the source ('tend to yield higher voting rates than official results') more closely than 'overstate', and the figures are unchanged. Fixes the same acronym fault in a point published on the tie page.",
    "round": 1
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.stories[0].rejected_by",
+   "action": "reword",
+   "from": "No group shown; about half of U.S. adults under 30 are not very or not at all confident that Social Security will be there when needed",
+   "to": "No group shown.",
+   "why": "The cell said no group is shown and then named one. Young adults doubting Social Security for themselves do not reject older adults' belief, and the figure is already in the finding above.",
+   "check": "The from text matches. Cutting the cell to 'No group shown.' is the fix fault 13 names. It removes the self-contradiction and a figure already given in the finding above.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.splits[4].evidence.finding",
+   "action": "reword",
+   "from": "In FTC data for 2024, the median reported fraud loss was $691 for people 60 to 69, $1,000 for 70 to 79 and $1,650 for 80 and older. About 16% of reports for people 80 and older were filed by someone else on their behalf.",
+   "to": "In FTC data for 2024, the median reported fraud loss was $691 for people 60 to 69, $1,000 for 70 to 79 and $1,650 for 80 and older. About 16% of reports for people 80 and older were filed by someone else on their behalf, a far higher rate than for any other age group.",
+   "why": "Adds the comparison the FTC quote states (\"a far higher rate than any other age group\"), so the split's \"far more often\" has something to compare against.",
+   "check": "The from text matches. The added clause is in the FTC quote ('a far higher rate than any other age group'), and every number is kept. It gives the split's comparison something to compare against, as fault 16 asks.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.splits[4].split",
+   "action": "reword",
+   "from": "Fraud harm grows sharply with age inside the group: the median reported loss for people 80 and older is more than twice that of people 60 to 69, and others file for the oldest far more often.",
+   "to": "Fraud harm grows sharply with age inside the group: the median reported loss for people 80 and older is more than twice that of people 60 to 69, and reports for people 80 and older are filed by someone else on their behalf far more often than for any other age group.",
+   "why": "Says what \"far more often\" is compared with, as the FTC quote does.",
+   "check": "The from text matches. The new wording states the comparison the FTC quote makes, keeps every figure and fixes fault 16.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.stories[2]",
+   "action": "drop",
+   "from": "Many adults 55 and older hold that in the Middle East conflict the Israelis deserve more sympathy than the Palestinians.",
+   "to": "",
+   "why": "The story restates the Israel need's tie and repeats its 49% and 31% figures. \"Deserve more sympathy\" also goes beyond a poll that asked where sympathies lie. The Israel need and the long-standing alliance argument already carry the finding.",
+   "check": "The from text matches. The story repeats the Israel need's 49% and 31% figures, and 'deserve more sympathy' goes beyond the poll's question. It is also not an account of how the world works. No narrower wording fits the Stories section, and the need and the alliance argument already carry the finding. Fault 17 asks for the drop.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.arguments[2].premise",
+   "action": "reword",
+   "from": "An appeal to the authority of law enforcement, such as immigration officers, as acting rightly.",
+   "to": "An appeal to the authority of immigration officers as acting rightly.",
+   "why": "The evidence covers only views of immigration officers, so the appeal is narrowed from law enforcement in general.",
+   "check": "The from text matches. Narrowing to immigration officers matches the evidence, which is only about ICE officers, and fault 18 suggests it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18,
+    23
+   ],
+   "path": "research.arguments[2].evidence.finding",
+   "action": "reword",
+   "from": "PRRI's February 2026 survey found older Americans more likely than younger Americans to view ICE officers favorably, and less likely to agree with a due-process statement on immigration.",
+   "to": "PRRI's February 2026 survey found older Americans more likely than younger Americans to view Immigration and Customs Enforcement (ICE) officers favorably, and less likely than younger Americans to agree that immigrants, regardless of legal status, should have the right to challenge deportation in court.",
+   "why": "Removes the unexplained \"due-process statement\", which neither the finding nor its quote names, keeps only what the quote states, and spells out ICE.",
+   "check": "Right to spell out ICE, but the edit drops the second half when a narrower wording can keep it. The second reader's note on a2 names the statement: immigrants regardless of legal status should have the right to challenge deportation in court, and older Americans are less likely than younger Americans to agree. Fault 18's own fix is to name the statement, not to remove it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.stories[4].evidence.finding",
+   "action": "reword",
+   "from": "PRRI's February 2026 survey of 5,479 adults found older Americans more likely than younger Americans to view ICE officers favorably.",
+   "to": "PRRI's February 2026 survey of 5,479 adults found older Americans more likely than younger Americans to view Immigration and Customs Enforcement (ICE) officers favorably.",
+   "why": "Spells out ICE for a general reader.",
+   "check": "The from text matches. Spelling out ICE where it first appears on the page fixes part of fault 23. Nothing else changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20,
+    21
+   ],
+   "path": "research.record[0].did",
+   "action": "reword",
+   "from": "Made up a larger share of 2024 voters than of eligible citizens: adults 65 and older were 28.1% of voters against 24.6% of citizens of voting age, their largest share of voters in the Census Bureau's voting surveys since 1980.",
+   "to": "Adults 65 and older made up a larger share of 2024 voters than of citizens of voting age, their largest share of voters in the Census Bureau's voting surveys since 1980.",
+   "why": "Gives the entry its subject and leaves the 28.1% and 24.6% figures to the finding under it, which already states them.",
+   "check": "The from text matches. The entry now names its subject (fault 20). The 28.1% and 24.6% figures stay in the finding under it, which states them (fault 21). 'Citizens of voting age' matches the finding's citizen voting-age population, and the since-1980 claim is in the r0 note.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.record[2].did",
+   "action": "reword",
+   "from": "AARP lobbied Congress on Medicare drug costs, family caregiving and fraud prevention, with about $19.9 million of in-house lobbying spending reported for 2024 ($4.37 million, $5.17 million, $4.82 million and $5.58 million by quarter).",
+   "to": "AARP lobbied Congress on Medicare drug costs, family caregiving and fraud prevention, with about $19.9 million of in-house lobbying spending reported for 2024.",
+   "why": "Keeps the total and leaves the four quarterly sums to the finding under it, which already lists them.",
+   "check": "The from text matches. It keeps the $19.9 million total and leaves the four quarterly sums to the finding, which is exactly fault 21's fix.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20,
+    21
+   ],
+   "path": "research.record[4].did",
+   "action": "reword",
+   "from": "Were more likely than younger voters to vote early in person or by mail in 2016, 2020 and 2024, and from 2020 to 2024 early in-person and mail voting fell less among voters 65 and older (8.1 points) than among voters 18 to 29 (10.9 points) or 30 to 44 (10.7 points).",
+   "to": "Voters 65 and older voted early in person or by mail more often than younger voters in 2016, 2020 and 2024, and from 2020 to 2024 early in-person and mail voting fell less among them than among voters 18 to 29 or 30 to 44.",
+   "why": "Gives the entry its subject and leaves the 8.1, 10.9 and 10.7 point figures to the finding under it, which already states them.",
+   "check": "The from text matches. The entry now names its subject, and 'them' refers to voters 65 and older, named in the same sentence. It keeps both comparison groups and leaves the point figures to the finding, which states them. The wording is the one fault 21 proposes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.record[5].did",
+   "action": "reword",
+   "from": "Mostly left paid work: 19.1% of adults 65 and older were in the labour force in 2025, against 83.6% of adults 25 to 54.",
+   "to": "Most adults 65 and older have left paid work: 19.1% of them were in the labour force in 2025, against 83.6% of adults 25 to 54.",
+   "why": "Gives the entry its subject.",
+   "check": "The from text matches. It adds the subject (fault 20) and keeps 19.1%, 83.6% and 2025. 'them' refers to adults 65 and older, named in the same sentence.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.record[5].evidence.finding",
+   "action": "reword",
+   "from": "BLS 2025 annual averages (11 months, October missing because of the shutdown) put labour-force participation at 19.1% for adults 65 and older, 33.3% for 65 to 69 and 8.5% for 75 and older.",
+   "to": "The Bureau of Labor Statistics' 2025 annual averages (11 months, October missing because of the shutdown) put labour-force participation at 19.1% for adults 65 and older, 33.3% for 65 to 69 and 8.5% for 75 and older.",
+   "why": "Spells out BLS for a general reader.",
+   "check": "The from text matches. The Bureau of Labor Statistics is the source's publisher, so spelling out BLS fixes fault 23 without changing anything else.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.splits[1].evidence.finding",
+   "action": "reword",
+   "from": "In BLS 2025 annual averages, labour-force participation was 33.3% for adults 65 to 69 and 8.5% for adults 75 and older.",
+   "to": "In the Bureau of Labor Statistics' 2025 annual averages, labour-force participation was 33.3% for adults 65 to 69 and 8.5% for adults 75 and older.",
+   "why": "Spells out BLS for a general reader.",
+   "check": "The from text matches. It spells out BLS from the source's publisher and keeps both figures.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.needs[1].reasoning",
+   "action": "reword",
+   "from": "The 2026 Trustees project the retirement fund's reserves running out in late 2032, after which income covers 78 percent of scheduled benefits. Because 62% of retirees count Social Security as a major income source, a cut of about a fifth would fall hardest on adults 65 and older.",
+   "to": "Because 62% of retirees count Social Security as a major income source, a Social Security benefit cut of about a fifth would fall hardest on adults 65 and older.",
+   "why": "Drops the Trustees sentence, which repeated the scenario line directly above it (late 2032, 78 percent), and names what is being cut.",
+   "check": "The from text matches. It drops the Trustees sentence that repeats the scenario line, as fault 22 asks, and keeps the 62% figure. 'A Social Security benefit cut of about a fifth' just says what is being cut, which the scenario's 78 percent supports.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.definition",
+   "action": "reword",
+   "from": "People living in the United States who are 65 or older. The group has no single body: it acts mainly as voters and through membership groups such as AARP, which lobbies Congress on Medicare, prescription drugs, caregiving and fraud. Adults 65 and older overlap with retirees, but the two are not the same. U.S. retirees report retiring at 59 to 62 on average, and 19.1% of adults 65 and older were in the labour force in 2025. Agencies also draw the line in different places: the FTC counts people 60 and older as older adults, and several polls report 55+, 60+ or over-45 groups instead of 65+.",
+   "to": "People living in the United States who are 65 or older. The group has no single body: it acts mainly as voters and through membership groups such as AARP, which lobbies Congress on Medicare, prescription drugs, caregiving and fraud. Adults 65 and older overlap with retirees, but the two are not the same. U.S. retirees report retiring at 59 to 62 on average, and 19.1% of adults 65 and older were in the labour force in 2025. Agencies also draw the line in different places: the Federal Trade Commission (FTC) counts people 60 and older as older adults, and several polls report 55+, 60+ or over-45 groups instead of 65+.",
+   "why": "Spells out the FTC where the page first uses it.",
+   "check": "The from text matches. The definition is where FTC first appears on the page, so spelling it out there fixes fault 23. Nothing else changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.record_note",
+   "action": "reword",
+   "from": "The record is strong on official statistics and records: Census voting and poverty reports, the Census housing survey, the Federal Reserve's Survey of Consumer Finances, BLS labour data, FTC fraud data, the 2026 Trustees message and AARP's lobbying filings. It is weaker on attitudes. Several polls report adults 55+, 60+, 50+ or over 45 rather than 65+, so those findings stand in for the group as look-alike populations. Pew Research Center and AARP pages refused access, so neither organisation's surveys are used. Exit-poll vote shares are estimates. The long-term care polls date from 2021 and 2022. AARP's membership size and age range could not be sourced, so how far AARP speaks for adults 65 and older is not shown here.",
+   "to": "The record is strong on official statistics and records: Census voting and poverty reports, the Census housing survey, the Federal Reserve's Survey of Consumer Finances, labour data from the Bureau of Labor Statistics, FTC fraud data, the Social Security and Medicare Trustees' 2026 message and AARP's lobbying filings. It is weaker on attitudes. Several polls report adults 55+, 60+, 50+ or over 45 rather than 65+, so those findings stand in for the group as look-alike populations. Pew Research Center and AARP pages refused access, so neither organisation's surveys are used. Exit-poll vote shares are estimates. The long-term care polls date from 2021 and 2022. AARP's membership size and age range could not be sourced, so how far AARP speaks for adults 65 and older is not shown here.",
+   "why": "Spells out BLS and says which Trustees wrote the 2026 message.",
+   "check": "The from text matches. It spells out BLS, and the publisher 'Social Security and Medicare Boards of Trustees' supports naming whose 2026 message it is. FTC is now spelled out earlier, in the definition. Nothing else changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.needs[1].scenario",
+   "action": "reword",
+   "from": "If Congress has not acted when the Old-Age and Survivors Insurance trust fund runs out in the fourth quarter of 2032, as the 2026 Trustees project, benefits would fall to 78 percent of scheduled levels.",
+   "to": "If Congress has not acted when the Old-Age and Survivors Insurance trust fund runs out in the fourth quarter of 2032, as the Social Security and Medicare Trustees project in their 2026 reports, benefits would fall to 78 percent of scheduled levels.",
+   "why": "Says which Trustees made the projection. The source is the summary of the 2026 Trustees Reports from the Social Security and Medicare Boards of Trustees.",
+   "check": "The from text matches. The source title ('Summary of the 2026 Trustees Reports') and its publisher support 'the Social Security and Medicare Trustees ... in their 2026 reports'. The date and the 78 percent figure are kept. This is the same plain-words fault (23) on another line.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    25
+   ],
+   "path": "research.needs[1].against[1].point",
+   "action": "reword",
+   "from": "Older adults are more confident than younger adults that Social Security will be there, so the alarm behind this need is weaker in the group than the tie implies.",
+   "to": "Older adults are more confident than younger adults that Social Security will be there, so the alarm behind older adults' need to keep Social Security retirement benefits at full scheduled levels is weaker than the gap in opposition to benefit cuts between adults over 45 and adults under 45 implies.",
+   "why": "Names the need and the tie that \"this need\" and \"the tie\" pointed at, so the objection stands on its own and can be shown.",
+   "check": "The edit rightly names the need and the tie, but 'the greater opposition to benefit cuts among adults over 45' never says whom it is greater than, so the tie's comparison is lost. Corrected words name both sides and keep the objection standing on its own.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    26
+   ],
+   "path": "research.needs[9].evidence[1].finding",
+   "action": "reword",
+   "from": "The Census Bureau found voters 65 and older more likely than younger voters to vote early in person or by mail in 2016, 2020 and 2024. Their use of these methods fell less from 2020 to 2024 (8.1 points) than among voters 18 to 29 (10.9 points).",
+   "to": "The Census Bureau found voters 65 and older more likely than younger voters to vote early in person or by mail in 2016, 2020 and 2024, and from 2020 to 2024 early in-person and mail voting fell less among voters 65 and older (8.1 points) than among voters 18 to 29 (10.9 points).",
+   "why": "Replaces \"Their use of these methods\" with the voting methods and the voters by name, so the finding stands on its own and can be shown.",
+   "check": "The from text matches. It replaces 'Their use of these methods' with the voting methods and the voters by name, so the finding stands on its own (fault 26). The 8.1 and 10.9 point figures and the years are kept, and the n9.e1 note supports the result.",
+   "round": 2
   }
  ],
  "turned_down": [],
@@ -402,6 +633,11 @@
    "fault_id": 11,
    "reason": "This is a layout fault. The line under the title comes from the wave file's short 'compare' value, not from the research, and the site's code adds the full comparison to the end of the record note. Which field shows where, and the repeated fragment, are being fixed in the site's code.",
    "round": 1
+  },
+  {
+   "fault_id": 8,
+   "reason": "The AARP row's Fits list is not built from words. It comes from record[2].predicts, a list of need numbers ([0, 1, 2, 3, 4]), and apply_edits can only reword or drop a sentence, so no edit can change that list. Removing the two Social Security needs (0 and 1) and keeping 2, 3 and 4 has to be done in that list directly or by the filer. Nothing in the research ties AARP's 2024 filings to Social Security: their issue codes are MMM, PHA, TAX, FAM and CSP.",
+   "round": 2
   }
  ]
 }

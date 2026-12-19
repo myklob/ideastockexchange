@@ -8,7 +8,7 @@ const DIR = args.dir
 const BATCHES = args.batches
 const SCHEMA = { type: 'object', properties: { verdicts: { type: 'array', items: { type: 'object', properties: {
   key: { type: 'string' }, need_id: { type: 'integer' },
-  fault: { type: 'string', enum: ['none', 'backwards', 'against', 'elsewhere', 'internal', 'no_comparison', 'institutional'] },
+  fault: { type: 'string', enum: ['none', 'backwards', 'against', 'elsewhere', 'internal', 'no_comparison', 'institutional', 'circular'] },
   why: { type: 'string' } }, required: ['key', 'need_id', 'fault', 'why'] } } }, required: ['verdicts'] }
 
 function prompt(keys, reader) {
@@ -26,6 +26,7 @@ For each need give one fault:
 - internal: it compares the group only with itself (one issue against another), not with another group.
 - no_comparison: a fact about the group with no comparison to anyone, stated or obvious. A revealed preference with an obvious comparison fits: a group that is a tiny fraction of people supplying a large share of the money spent on something acts on it more than others do.
 - institutional: a fact about organisations linked to the group (hospitals, charities, a party, a firm) that does not show the group's members hold the need more than others.
+- circular: the people the tie counts are picked out by the very view or act it reports (voters who backed a repeal favour the repeal), so it is true by definition and shows nothing about the group.
 - none: it fits.
 A stand-in population named in the tie (Republicans for MAGA Republicans, supporters for activists, independents for a party's members, Utah voters for a church's members) is not a fault by itself; the second reader already marked those weak. Judge only whether the tie, if true, bears on this need for this population. Do not judge whether the tie is true, and do not use the web. Be strict: when you are unsure whether the tie bears on the need, mark the fault you think most likely and say why. In "why" write one plain sentence. Return one verdict for every need in every file, with the file's key and the need's need_id.`
 }

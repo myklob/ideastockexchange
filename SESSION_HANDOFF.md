@@ -91,7 +91,8 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
    comparison group (`groups/audit.js`, run with the arguments `python3 groups/collect.py --audit-inputs key,key` prints
    after writing its inputs to `checks/audit-<key>.json`). `python3 groups/collect.py --audit <run dir>` writes
    `groups/audit.json`; a tie two of three readers find unfit (it runs backwards, says the reverse, is about another
-   group, compares the group with itself, names no comparison, or is about an institution and not its members) is
+   group, compares the group with itself, names no comparison, is about an institution and not its members, or is
+   true by the way its people were picked) is
    filed with `unfit` and `unfit_why` on its row, and the page shows its Drives and Interest score as "not shown" and
    lists it last with the reason. Nothing is deleted. Run `wf_db05ee61-2fc` judged the seven filed groups: 15 of 86 ties
    unfit, 5 of them on the three groups already published. Each new group gets the same audit before it is filed.

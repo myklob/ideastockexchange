@@ -343,7 +343,7 @@ researcher, then a second reader in three parts), `collect.py` (rebuilds `found/
 only what the second reader confirmed, and findings under a tie only where the tie was shown) fill it. `audit.js` has three
 readers judge whether each tie, if true, would show the need moves the group more than its comparison group; a tie two of
 them find unfit (it says who favors the group, points the other way, is about something else, compares the group with
-itself or with no one, or is about an institution and not its members) is recorded in `audit.json` and on its row
+itself or with no one, is about an institution and not its members, or is true by the way its people were picked) is recorded in `audit.json` and on its row
 (`unfit`, `unfit_why`), and the page shows that need's Drives and Interest score as "not shown" and lists it last with
 the reason. The need and its tie stay on the page. Before a new group is filed its page is read the way a visitor reads
 it: `review.js` has a reader list faults on a trial build and a second reader keep the real ones, `edit.js` has an editor

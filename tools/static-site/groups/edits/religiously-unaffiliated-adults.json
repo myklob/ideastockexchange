@@ -762,6 +762,323 @@
    "why": "Plain words instead of 'refused access' and 'report PDF'.",
    "check": "Plain words instead of 'refused access' and 'report PDF'. The source and figure are unchanged.",
    "round": 1
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.record[4]",
+   "action": "drop",
+   "from": "Through FFRF Action Fund, promoted Florida’s 2024 abortion-rights Amendment 4 with a billboard and gave $5,000 to each of the groups leading abortion-rights referenda in 10 states.",
+   "to": "",
+   "why": "The billboard and the grants were the FFRF Action Fund's, an advocacy fund the research itself says speaks for a small activist minority and not for religiously unaffiliated adults; no narrower wording makes it something members of the group did.",
+   "check": "The from text matches. The billboard and the grants were the FFRF Action Fund's own acts (the r4 quote says 'FFRF Action Fund, FFRF's advocacy arm, placed a billboard'), and the research says the organisations speak for a small activist minority. With the fund as subject the row would still be an organisation's act, not the group's, so dropping it is right. The fault's own fix allows a drop.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1,
+    24
+   ],
+   "path": "research.record[3].did",
+   "action": "reword",
+   "from": "Through FFRF, sued in federal court (Roake v. Brumley) to block Louisiana’s 2024 law requiring Ten Commandments displays in every public classroom.",
+   "to": "Some nonreligious families, alongside religious ones, challenged Louisiana’s 2024 law requiring Ten Commandments displays in every public classroom in federal court (Roake v. Brumley), represented by the Freedom From Religion Foundation and a coalition of groups for separation of church and state.",
+   "why": "The suit was brought by the Freedom From Religion Foundation and a coalition for nine religious and nonreligious families, so the narrower true act of members of the group is that some nonreligious families challenged the law; the abbreviation FFRF is spelled out.",
+   "check": "The from text matches. The FFRF report says it is suing with a coalition of state/church groups in federal court, 'representing a diversity of nine religious and nonreligious families' in Roake v. Brumley. Making the nonreligious families the subject is a narrower act that members of the group did. FFRF is spelled out and 'state/church groups' is in plain words. Every name and date is kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1,
+    24
+   ],
+   "path": "research.record[3].evidence.finding",
+   "action": "reword",
+   "from": "FFRF reported in 2024 that it was suing with a coalition of state/church groups against Louisiana’s classroom Ten Commandments law, on behalf of nine religious and nonreligious families.",
+   "to": "The Freedom From Religion Foundation reported in 2024 that it was suing with a coalition of groups for separation of church and state against Louisiana’s classroom Ten Commandments law, on behalf of nine religious and nonreligious families.",
+   "why": "Spells out FFRF in a standalone row and puts \"state/church groups\" in plain words.",
+   "check": "The from text matches. It spells out FFRF and puts 'state/church groups' in plain words, with no change of fact. Verdict r3 is confirmed.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.conclusions[2]",
+   "action": "drop",
+   "from": "Public school classrooms should display the Ten Commandments.",
+   "to": "",
+   "why": "Half of U.S. adults (50%) favor the displays, so most of the comparison group does not do the opposite; the same figures stay on the page under the likely need about classroom displays, and the abortion conclusion was dropped for the same reason.",
+   "check": "The from text matches. U.S. adults split 50% in favour, so most of the main comparison group does not do the opposite. The research dropped the abortion conclusion for the same reason (only white evangelicals do the opposite). No narrower wording of the conclusion fixes a comparison problem, and the need's reasoning still gives about a quarter against half.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.splits[1].split",
+   "action": "reword",
+   "from": "The nothing-in-particular part is a swing bloc that moved toward Trump in 2024, while atheists and agnostics stayed solidly Democratic.",
+   "to": "Among religiously unaffiliated voters, those whose religion is “nothing in particular” shifted 3 points toward Republicans from 2020 to 2024, while atheists and agnostics stayed consistently Democratic.",
+   "why": "Drops \"swing bloc\", which overstates a 3-point shift, and names the part of the group the claim is about so it stands on its own; every figure is the Cooperative Election Study finding beneath it.",
+   "check": "The from text matches. The CES finding (sp1 confirmed) says the nothing-in-particular group 'shifted 3 points right since 2020' and that only atheists and agnostics 'remained consistently Democratic'. The new text drops 'swing bloc', names the part of the group it means, and keeps every figure.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    9,
+    24
+   ],
+   "path": "research.needs[9].reasoning",
+   "action": "reword",
+   "from": "82% of religiously unaffiliated adults want abortion legal in all or most cases, and FFRF filed briefs backing the federal rule requiring hospitals to stabilize patients with emergency abortions, so wider provider exemptions would cut against a need the group already states.",
+   "to": "In PRRI’s 2024 American Values Survey, 83% of religiously unaffiliated Americans said abortion should be legal in all or most cases, and the Freedom From Religion Foundation weighed in on a case involving the federal rule requiring hospitals to stabilize patients, including with emergency abortions, so wider provider exemptions would cut against a need religiously unaffiliated adults already state.",
+   "why": "Uses the 83% PRRI 2024 figure already on the page (the unsourced 82% could not be checked), spells out FFRF, and says the foundation \"weighed in\" on the case, as the corrected finding does, instead of \"backing\" the rule, which the source does not state.",
+   "check": "The from text matches. The 83% is the confirmed PRRI 2024 American Values Survey figure (n3.e1), and it is named with its own source, which is the fault's own fix. The 82% in the reasoning named no source, and the need's own Pew evidence (n9.e1) could not be checked. 'Weighed in on a case involving' follows corrected n9.e0, which removed 'defending'. FFRF is spelled out.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.needs[5].need",
+   "action": "reword",
+   "from": "Religiously unaffiliated adults need climate and energy policy built on scientific evidence about human-caused warming.",
+   "to": "Religiously unaffiliated adults need climate and energy policy that treats climate change as a serious problem.",
+   "why": "The measure and the tie show only that more of the group calls climate change a serious problem, not a call for policy built on evidence about human-caused warming.",
+   "check": "The from text matches. The measure and the tie show only that 70% of the group, against 57% of U.S. adults, call climate change an extremely or very serious problem. The narrower need claims only that.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.needs[5].value",
+   "action": "reword",
+   "from": "scientific evidence",
+   "to": "care for the future",
+   "why": "\"Scientific evidence\" is not a value; the need as reworded serves care for the future.",
+   "check": "The from text matches. 'Scientific evidence' is not a value. 'Care for the future' is the fault's suggested value and fits the reworded need.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.needs[10].need",
+   "action": "reword",
+   "from": "Religiously unaffiliated adults need friendship, community and ways to serve others that do not depend on joining a religious congregation.",
+   "to": "Religiously unaffiliated adults need friendship and community that do not depend on joining a religious congregation.",
+   "why": "The measure is loneliness only, so \"ways to serve others\" is unsupported (the volunteering figure shows the group volunteers less, which does not show the need).",
+   "check": "The from text matches. The measure is loneliness only (26% against 17%), so dropping the unsupported 'ways to serve others' narrows the need to what the evidence shows.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.record[1].did",
+   "action": "reword",
+   "from": "Split their 2024 presidential vote by part: atheists 83% Harris, agnostics 79%, nothing in particular 60%, with Trump taking 38% of the nothing-in-particular vote, up from 27% in 2016.",
+   "to": "Voted for Harris in 2024 in different shares: 83% of atheist voters, 79% of agnostic voters and 60% of voters whose religion is “nothing in particular”, among whom Trump’s share rose from 27% in 2016 to 38% in 2024.",
+   "why": "Says plainly what the group did (voted) instead of \"split their vote by part\", and names the nothing-in-particular voters instead of leaning on the page for \"the nothing-in-particular vote\"; every figure is unchanged.",
+   "check": "The from text matches. Every figure agrees with the r1 table: atheists 83% Harris, agnostics 79%, nothing in particular 60% Harris and 38% Trump in 2024, and 27% Trump in 2016. The row now states an act (voted) and names the voters, not 'the nothing-in-particular vote'.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.stories[0].rejected_by",
+   "action": "reword",
+   "from": "About half of religiously affiliated adults, who did not agree a great deal or a fair amount in Pew’s July-August 2023 survey (50% of religiously affiliated adults agreed, against eight in ten nones).",
+   "to": "About half of religiously affiliated adults (50% of them agreed a great deal or a fair amount in Pew’s July-August 2023 survey).",
+   "why": "Removes the line saying the same thing twice and the repeat of the eight-in-ten figure already given above it.",
+   "check": "The from text matches. The s0 note gives 50% of religiously affiliated adults agreeing in the July-August 2023 survey. The new text removes the repeat of the group's eight-in-ten figure, as the fault asks.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.stories[1].rejected_by",
+   "action": "reword",
+   "from": "Most religiously affiliated adults (31% of them agreed a great deal or a fair amount in Pew’s 2023 survey, against 69% of nones).",
+   "to": "Most religiously affiliated adults (31% of them agreed a great deal or a fair amount in Pew’s 2023 survey).",
+   "why": "Removes the repeat of the 69% figure already given in the line above.",
+   "check": "The from text matches. The s1 note gives 31% of religiously affiliated adults. The new text removes the repeat of the 69% figure.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.stories[3].rejected_by",
+   "action": "reword",
+   "from": "Not measured among others; inside the group, the nothing-in-particular part cites doubt or disbelief less (55%) than atheists (91%).",
+   "to": "Not measured among religiously affiliated adults.",
+   "why": "The inside-group clause named no one who rejects the story (55% citing the reason is still a majority) and leaned on \"the nothing-in-particular part\"; the 55% is in neither the finding nor its quote, so it cannot be moved to the finding.",
+   "check": "The from text matches. The question asked why people are nonreligious, so it was not put to religiously affiliated adults. The dropped clause named no one who rejects the story (55% is still a majority), and the 55% is in neither the corrected s3 finding nor its quote. The 91% stays in the finding.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.record_note",
+   "action": "reword",
+   "from": "The record is strong for the group as a whole: large probability surveys (Pew’s July-August 2023 survey of 11,201 adults including 3,317 nones; the 2023-24 Religious Landscape Study; PRRI’s American Values Atlas of about 22,000 adults; Pew’s validated-voter studies of 2016, 2020 and 2024) cover views, turnout and votes, and many items separate atheists, agnostics and the nothing-in-particular group. The organisations’ platforms speak for a small, older, more activist minority and should not be read as the group’s voice. Some items are older (climate views, April 2022; loneliness, September 2022), the Gallup subgroup figure rests on a 1,001-adult poll, and estimates of the group’s size run from 22% (Gallup 2023) to 27-28% (General Social Survey 2021-22) to 29% (Pew 2023-24), depending on question wording.",
+   "to": "The record is strong for the group as a whole: large probability surveys (Pew’s July-August 2023 survey of 11,201 adults including 3,317 nones; the 2023-24 Religious Landscape Study; PRRI’s American Values Atlas of about 22,000 adults; Pew’s validated-voter studies of 2016, 2020 and 2024) cover views, turnout and votes, and many items separate atheists, agnostics and the nothing-in-particular group. The organisations’ platforms speak for a small, older, more activist minority and should not be read as the group’s voice. Some items are older (climate views, April 2022; loneliness, September 2022); Gallup’s May 2026 figure for nonreligious adults, on whether more religiousness would be positive for U.S. society, rests on a poll of 1,001 adults; and estimates of the group’s size run from 22% (Gallup 2023) to 27-28% (General Social Survey 2021-22) to 29% (Pew 2023-24), depending on question wording.",
+   "why": "Names the Gallup figure (May 2026, nonreligious adults, whether more religiousness would be positive for U.S. society) so the sentence does not point to a figure the reader meets only later.",
+   "check": "The from text matches, and only the Gallup clause changes. The s4 and c3 notes confirm a May 1-17, 2026 poll of 1,001 adults, with figures for nonreligious adults on whether more religiousness would be positive for U.S. society. The sentence now names the figure it points to.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.splits[4].split",
+   "action": "reword",
+   "from": "The group’s growth has levelled off overall at about 28% to 29% of adults, but not evenly: young women keep leaving religion while young men have not.",
+   "to": "The religiously unaffiliated share of U.S. adults has held at about 28% to 29%, but among adults aged 18 to 29 the share rose for women, from 29% in 2013 to 43% in 2025, and was 35% for men in both 2013 and 2025.",
+   "why": "Names what grew instead of \"the group’s growth\", and replaces \"young men have not\", which can read as young men not being unaffiliated, with the figure the PRRI finding gives.",
+   "check": "The from text matches. The sp4 note confirms the unaffiliated share flat at 28%, women aged 18 to 29 going from 29% in 2013 to 43% in 2025, and men at 35% in both 2013 and 2025. The 28% to 29% band was already in the original. The new text names what grew and removes the ambiguous 'young men have not'.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.stories[2]",
+   "action": "drop",
+   "from": "Many religiously unaffiliated adults hold that a person can be moral and have good values without believing in God.",
+   "to": "",
+   "why": "The story repeats the morality need’s Measured line figure for figure (89% against 65%) under a second title for the same Pew release, and is a belief rather than an account of what went wrong or how the world works.",
+   "check": "The from text matches. The corrected s2 finding repeats the morality need's Measured line figure for figure (89% against 65%) under a second title for the same Pew release. The fault's fix is to drop it, and the need keeps the figures.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23,
+    24
+   ],
+   "path": "research.organised",
+   "action": "reword",
+   "from": "Mostly unorganized. About 90% of nones seldom or never attend religious services, so most lack the congregational networks that religious groups organize through. A small minority belong to secular advocacy groups: the Freedom From Religion Foundation reported about 40,000 members in 2024; American Atheists (founded 1963) does not state its membership on its About page; the Secular Coalition for America is a Washington lobbying umbrella of 21 voting member organizations serving atheists, agnostics, humanists and freethinkers.",
+   "to": "Mostly unorganised. About 90% of nones seldom or never attend religious services, so most lack the congregational networks that religious groups organise through. A small minority belong to secular advocacy groups: the Freedom From Religion Foundation (FFRF) reported about 40,000 members in 2024; American Atheists (founded 1963) does not state its membership on its About page; the Secular Coalition for America is a Washington lobbying umbrella of 21 voting member organisations serving atheists, agnostics, humanists and freethinkers.",
+   "why": "Brings the -ize spellings into line with the page’s -ise spelling, and introduces FFRF at the Freedom From Religion Foundation’s first mention.",
+   "check": "The from text matches. The only changes are -ize to -ise in unorganised, organise and organisations (none inside a quotation), plus '(FFRF)' at the Freedom From Religion Foundation's first mention on the page. Every fact is unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.speaks_for",
+   "action": "reword",
+   "from": "On the record: the Freedom From Religion Foundation (litigation, plus lobbying through FFRF Action Fund), American Atheists and the Secular Coalition for America. These speak mainly for atheists and committed secularists. FFRF’s own 2024 member survey describes members with an average age of 66.6, 76% holding a four-year degree and 98% backing legal abortion, and says they are more liberal and care more about state/church separation than nones in general. No organisation speaks for the nothing-in-particular majority.",
+   "to": "On the record: the Freedom From Religion Foundation (litigation, plus lobbying through FFRF Action Fund), American Atheists and the Secular Coalition for America. These speak mainly for atheists and committed secularists. FFRF’s own 2024 member survey describes members with an average age of 66.6, 76% holding a four-year degree and 98% backing legal abortion, and says they are more liberal and care more about separation of church and state than nones in general. No organisation speaks for the nothing-in-particular majority.",
+   "why": "Puts \"state/church separation\" in plain words.",
+   "check": "The from text matches. The only change is 'state/church separation' to 'separation of church and state', which paraphrases FFRF's words without quoting them. FFRF is introduced in the earlier organised paragraph by edit 16.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.record[5].evidence.finding",
+   "action": "reword",
+   "from": "FFRF reported in 2024 that its membership held at about 40,000.",
+   "to": "The Freedom From Religion Foundation reported in 2024 that its membership held at about 40,000.",
+   "why": "Spells out FFRF in a standalone row.",
+   "check": "The from text matches. It spells out FFRF, and nothing else changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.needs[2].reasoning",
+   "action": "reword",
+   "from": "Pew found about a quarter of religiously unaffiliated adults favor classroom Ten Commandments displays against half of U.S. adults, and FFRF is already suing over Louisiana’s law, so wider mandates would turn a stated preference into a live need.",
+   "to": "Pew found about a quarter of religiously unaffiliated adults favor classroom Ten Commandments displays against half of U.S. adults, and the Freedom From Religion Foundation is already suing over Louisiana’s law, so wider mandates would turn a stated preference into a live need.",
+   "why": "Spells out FFRF in a standalone row.",
+   "check": "The from text matches. It spells out FFRF, and nothing else changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.needs[8].reasoning",
+   "action": "reword",
+   "from": "Pew finds the nones’ share steady at 28% or 29% since 2019 yet counts three unaffiliated members of the 119th Congress, and the Secular Coalition exists to give nontheistic Americans a voice in Washington.",
+   "to": "Pew finds the nones’ share steady at 28% or 29% since 2019 yet counts three unaffiliated members of the 119th Congress, and the Secular Coalition for America exists to give Americans who do not believe in a god a voice in Washington.",
+   "why": "Puts \"nontheistic Americans\" in plain words and gives the coalition its full name.",
+   "check": "The from text matches. The Secular Coalition's own words are 'provide nontheistic Americans a unified voice in Washington'. 'Americans who do not believe in a god' is the plain wording the fault asks for, and the coalition gets its full name.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    25,
+    24
+   ],
+   "path": "research.needs[0].against[1].point",
+   "action": "reword",
+   "from": "FFRF’s own 2024 member report says its members care much more about state/church separation than nones in general, so the salience of this need among ordinary nones may be lower than the advocacy groups suggest.",
+   "to": "The Freedom From Religion Foundation’s own 2024 member report says its members care much more about separation of church and state than nones in general, so a government that favors no faith may matter less to ordinary nones than advocacy groups suggest.",
+   "why": "Names what \"this need\" pointed at (a government that favors no faith), spells out FFRF and puts \"state/church separation\" in plain words; the hedged inference is kept as an inference.",
+   "check": "The from text matches. 'This need' now names need 0's own point (a government that does not favor any faith). FFRF is spelled out, 'state/church separation' is in plain words, and the inference stays hedged with 'may'. The quote ('care a lot more about ... state/church separation', compared with nones in general) supports the new text.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    26
+   ],
+   "path": "verdicts.items[15].finding",
+   "action": "reword",
+   "from": "In PRRI's July 2024 analysis, only 39% of Americans whose religion is nothing in particular said they will only vote for a candidate who shares their views on abortion, against 58% of atheists and 48% of agnostics, so how strongly the group holds this need varies inside it.",
+   "to": "In PRRI's July 2024 analysis, only 39% of Americans whose religion is nothing in particular said they will only vote for a candidate who shares their views on abortion, against 58% of atheists and 48% of agnostics, so among religiously unaffiliated adults, how much abortion weighs in the vote differs between atheists, agnostics and those whose religion is nothing in particular.",
+   "why": "Replaces \"this need\" and \"the group ... inside it\" with what the figures show, so the sentence stands on its own.",
+   "check": "The from text matches. The figures (39%, 58%, 48%, PRRI July 2024) are kept. The vague 'this need ... varies inside it' becomes what the figures show: how much abortion weighs in the vote differs across the three parts. The new text is narrower and stands on its own.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    27
+   ],
+   "path": "research.needs[3].against[1].point",
+   "action": "reword",
+   "from": "In 2024, 38% of nothing-in-particular voters backed Trump (Pew validated voters), so this need does not settle the vote of every none.",
+   "to": "In 2024, 38% of voters whose religion is nothing in particular backed Trump (Pew validated voters), so wanting abortion to stay legal does not settle the vote of every religiously unaffiliated voter.",
+   "why": "Names the need \"this need\" pointed at (abortion staying legal) and the voters \"every none\" meant.",
+   "check": "The from text matches. The n3.a1 verdict confirms 38% Trump among nothing-in-particular voters in Pew's validated-voter data. 'This need' becomes the abortion need it pointed at, and 'every none' becomes 'every religiously unaffiliated voter'.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    28
+   ],
+   "path": "research.needs[5].against[0].point",
+   "action": "reword",
+   "from": "Pew says these religious differences are heavily shaped by party, so the gap may shrink once party is held constant; the climate data are also from 2022.",
+   "to": "Pew says differences between religious groups in views on climate change are heavily influenced by politics, so the gap between religiously unaffiliated adults and U.S. adults may shrink once party is held constant; Pew’s climate figures are also from 2022.",
+   "why": "Names what \"these religious differences\" and \"the gap\" pointed at, in the source’s own words (\"heavily influenced by politics\").",
+   "check": "The from text matches. The source says 'These patterns are heavily influenced by politics' about religious groups' climate views (n5.a0 confirmed). The gap is named as the one the tie measures (unaffiliated against U.S. adults), the inference stays hedged, and 2022 is kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    29
+   ],
+   "path": "verdicts.items[45].finding",
+   "action": "reword",
+   "from": "Pew found that religious nones volunteer at the same rate (17%) as religiously affiliated people who do not attend services regularly, against 41% of monthly attenders, so on this measure the gap tracks attendance at services rather than religious affiliation.",
+   "to": "Pew found that religious nones volunteer at the same rate (17%) as religiously affiliated people who do not attend services regularly, against 41% of monthly attenders, so on volunteering the gap between religious nones and religiously affiliated adults tracks attendance at services rather than religious affiliation.",
+   "why": "Names the measure (\"volunteering\") and the gap that \"this measure\" pointed at.",
+   "check": "The from text matches. The figures (17%, 17%, 41%) and the attendance-against-affiliation reading follow the corrected n10.a1 item and its note. 'This measure' becomes volunteering, and the sentence now names the gap it meant.",
+   "round": 2
   }
  ],
  "turned_down": [],
@@ -785,6 +1102,16 @@
    "fault_id": 24,
    "reason": "Display only. The footer line is written by render_site.py on every page, not by the group's research.",
    "round": 1
+  },
+  {
+   "fault_id": 2,
+   "reason": "The line under the title ('Compared with U.S. adults, and Christians where a source splits them') is not in the research. It comes from the 'compare' field of this group's entry in tools/static-site/groups/wave_b.json, so a research edit cannot change it. That entry should read something like 'Compared with U.S. adults, or with religiously affiliated adults where a source gives only that; some figures also show white or all evangelical Protestants, or Christians.' The comparison sentence at the end of the record note comes from the research's comparison field, and it already lists religiously affiliated adults, Christians and white or all evangelical Protestants, which matches what the page shows.",
+   "round": 2
+  },
+  {
+   "fault_id": 6,
+   "reason": "The Measured line's source is the second reader's corrected item (verdicts.items[5]), which moved the finding to the Anchorage Daily News reprint of a Dallas Morning News report. For a moved source the site prints only the web address (source_of in groups/apply.py prints the host when corrected_host is set). A corrected item has no publisher or title field that an edit could reword, so naming 'Anchorage Daily News (from The Dallas Morning News), Half of Americans support placing the Ten Commandments in public schools, survey says (2026)' needs a code change or a title field on the corrected item.",
+   "round": 2
   }
  ]
 }
