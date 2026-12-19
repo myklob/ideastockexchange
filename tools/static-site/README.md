@@ -130,8 +130,10 @@ discount and is meant to be.
     groups/              a page for each group of people with a stake (g/<key>.html, groups.html, conflicts.html):
                          research.js has one researcher per group find sourced needs, stories, arguments, conclusions,
                          record and divisions, then a second reader open every source in three parts; collect.py
-                         rebuilds found/<key>.json from the run journals; apply.py files only what the second reader
-                         confirmed. A group is a row of content/groups.csv and its cells are edge rows in
+                         rebuilds found/<key>.json from the run journals; audit.js has three readers judge whether each
+                         tie bears on its need, and collect.py --audit keeps their verdicts in audit.json; apply.py files
+                         only what the second reader confirmed, and marks a tie two readers found unfit, whose need the
+                         page lists last with its Drives "not shown". A group is a row of content/groups.csv and its cells are edge rows in
                          ise_tables.GROUP_SECTIONS, which no scorer reads. A need is an interest page (its truth is
                          Validity); the claim tying it to the group is a claim page with the findings beneath it (its
                          truth is Drives); Interest score = Validity x Drives

@@ -340,7 +340,12 @@ cells are edge rows in `ise_tables.GROUP_SECTIONS`, skipped by `tables_to_specs`
 the need moves the group more than the group it is compared with is a claim page, whose truth is Drives, with the sourced
 findings beneath it; Interest score = Validity x Drives ranks the needs, and buttons re-rank by either. `research.js` (one
 researcher, then a second reader in three parts), `collect.py` (rebuilds `found/` from run journals) and `apply.py` (files
-only what the second reader confirmed, and findings under a tie only where the tie was shown) fill it.
+only what the second reader confirmed, and findings under a tie only where the tie was shown) fill it. `audit.js` has three
+readers judge whether each tie, if true, would show the need moves the group more than its comparison group; a tie two of
+them find unfit (it says who favors the group, points the other way, is about something else, compares the group with
+itself or with no one, or is about an institution and not its members) is recorded in `audit.json` and on its row
+(`unfit`, `unfit_why`), and the page shows that need's Drives and Interest score as "not shown" and lists it last with
+the reason. The need and its tie stay on the page.
 `factcheck/` re-checks published rows with a Workflow run (`batches.py` cuts the rows not yet judged,
 `factcheck.js` runs one adversarial check, a primary-source second look and a refute check, `verdicts.py` rebuilds every
 verdict from the run journals, `apply.py` files them); `factcheck/judged.json` is the record of every row's verdict, and a

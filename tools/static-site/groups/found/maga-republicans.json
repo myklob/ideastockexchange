@@ -1221,6 +1221,1113 @@
    "A discrepancy left unresolved: YouGov's May 2026 article says 34% of MAGA Republicans thought the economy was getting worse, while Brookings, citing mid-May Economist/YouGov polling, says 18%; only the 50% saying 'getting better' is used."
   ]
  },
- "verdicts": null,
- "parts": {}
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "confirmed",
+    "note": "YouGov article of May 26, 2026 (methodology from the May 15-18, 2026 Economist/YouGov poll) says 'the share of U.S. adult citizens who say they're MAGA Republicans: 19% today, up from 11% in 2022' and 'Today 62% of Republicans say they're MAGA supporters.' The article gives only the year for the 11%, not September; it says tracking began in September 2022, so comparison_group should read 'U.S. adult citizens, 2022'. Also checked from the 'what' line: Yahoo/YouGov Nov 21-24, 2025 Q32 shows 20% of U.S. adults identify as MAGA Republicans, and KFF April 2025 says MAGA supporters (Republicans and leaners) are 31% of U.S. adults. The NBC 36% figure was not opened.",
+    "quote": "the share of U.S. adult citizens who say they're MAGA Republicans: 19% today, up from 11% in 2022.",
+    "url": "https://yougov.com/en-us/articles/54843-who-are-the-non-maga-republicans"
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "confirmed",
+    "note": "Crosstab 6A (Yahoo/YouGov, Nov 21-24, 2025, 1,684 U.S. adults), columns Total, Dem, Rep, Ind, MAGA, Not MAGA: too much 53/87/17/57/8/34; about right 32/5/64/24/74/49; not enough 9/5/14/10/15/11. All figures match.",
+    "quote": "Arresting and deporting immigrants ... Focused on it too much 53% 87% 17% 57% 8% 34% ... Focused on it about the right amount 32% 5% 64% 24% 74% 49%",
+    "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/combined_pol.pdf"
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "confirmed",
+    "note": "CBS News article of Nov 24, 2025 on a CBS News/YouGov poll of 2,489 U.S. adults interviewed Nov 19-21, 2025: MAGA Republicans name immigration and deportation as most important, twice as many as the economy and inflation, and 'they rate Mr. Trump's handling of immigration at 97% approval', where 'they' is MAGA Republicans.",
+    "quote": "For MAGA Republicans, most important issues are immigration and deportation, with twice as many saying that",
+    "url": "https://www.cbsnews.com/news/trump-venezuela-cbs-news-poll-analysis/"
+   },
+   {
+    "id": "n0.e2",
+    "verdict": "confirmed",
+    "note": "The platform's twenty core promises list 'CARRY OUT THE LARGEST DEPORTATION OPERATION IN AMERICAN HISTORY' as number 2. Platform approved July 8, 2024.",
+    "quote": "CARRY OUT THE LARGEST DEPORTATION OPERATION IN AMERICAN HISTORY",
+    "url": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"
+   },
+   {
+    "id": "n0.a0",
+    "verdict": "confirmed",
+    "note": "PRRI 2026 AVS: Republican support for identifying and deporting undocumented immigrants (the option 'all immigrants living in the country illegally should be identified and deported') rose from 32% in 2013 to a high of 57% in 2024, then 48% in 2025 and 50% in 2026. Figures are for all Republicans, as the finding says.",
+    "quote": "before dropping to around half in 2025 (48%) and 2026 (50%).",
+    "url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "confirmed",
+    "note": "Crosstab 20C: 'They have forced companies to make things in America rather than elsewhere', mostly agree Total 47%, Dem 30%, Rep 70%, Ind 42%, MAGA 79%, Not MAGA 54%.",
+    "quote": "They have forced companies to make things in America rather than elsewhere ... Mostly agree 47% 30% 70% 42% 79% 54%",
+    "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/combined_pol.pdf"
+   },
+   {
+    "id": "n1.e1",
+    "verdict": "confirmed",
+    "note": "Economist/YouGov poll of February 20-23, 2026: 35% of MAGA Republicans want tariffs increased and 7% decreased; '10% or fewer of each of Democrats, Independents, and non-MAGA Republicans want tariffs increased'.",
+    "quote": "35% of MAGA Republicans want tariffs increased, and only 7% of them want tariffs decreased",
+    "url": "https://yougov.com/en-us/articles/54155-majorities-americans-want-lower-tariffs-approve-supreme-court-ruling-against-donald-trump-tariffs-february-20-23-2026-economist-yougov-poll"
+   },
+   {
+    "id": "n1.e2",
+    "verdict": "confirmed",
+    "note": "Promise 5 reads 'STOP OUTSOURCING, AND TURN THE UNITED STATES INTO A MANUFACTURING SUPERPOWER', and Chapter Five says 'Republicans will support baseline Tariffs on Foreign-made goods'.",
+    "quote": "STOP OUTSOURCING, AND TURN THE UNITED STATES INTO A MANUFACTURING SUPERPOWER",
+    "url": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"
+   },
+   {
+    "id": "n1.a0",
+    "verdict": "confirmed",
+    "note": "Crosstab 24 (Nov 21-24, 2025): MAGA column, all removed 7%, some removed and some continue 56%, all continue 24%, not sure 13%. Total for 'all continue' 9%.",
+    "quote": "I would like to see all of them continue 9% 2% 18% 8% 24% 9%",
+    "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/combined_pol.pdf"
+   },
+   {
+    "id": "n1.a1",
+    "verdict": "confirmed",
+    "note": "Crosstab 20D: 'They have increased the amount I personally pay for goods and services', mostly agree Total 66%, Dem 88%, Rep 43%, Ind 72%, MAGA 34%, Not MAGA 61%.",
+    "quote": "They have increased the amount I personally pay for goods and services ... Mostly agree 66% 88% 43% 72% 34% 61%",
+    "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/combined_pol.pdf"
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "confirmed",
+    "note": "KFF Health Tracking Poll, April 8-15, 2025: 87% of MAGA supporters vs 57% of non-MAGA Republicans and Republican-leaning independents; 41% of all adults chose 'carefully making cuts' and 59% 'recklessly'. KFF defines MAGA supporters as Republicans and Republican-leaning independents who support the MAGA movement (31% of adults).",
+    "quote": "MAGA supporters are much more likely to say that the administration is “carefully making cuts to programs and staff to reduce fraud and waste, and to improve government efficiency” compared to non-MAGA Republicans and Republican-leaning independents (87% vs. 57%).",
+    "url": "https://www.kff.org/health-costs/poll-finding/kff-health-tracking-poll-april-2025-publics-view-on-major-cuts-to-federal-health-agencies/"
+   },
+   {
+    "id": "n2.e1",
+    "verdict": "confirmed",
+    "note": "Same KFF poll: roughly eight in ten MAGA-aligned Republicans support major cuts to staff and spending at federal health agencies; non-MAGA Republicans 48% support, 52% oppose; the public overall 61% oppose and 38% support.",
+    "quote": "Roughly eight in ten MAGA-aligned Republicans say they generally support major cuts to staff and spending at federal health agencies, while non-MAGA Republicans are more divided (48% support and 52% oppose).",
+    "url": "https://www.kff.org/health-costs/poll-finding/kff-health-tracking-poll-april-2025-publics-view-on-major-cuts-to-federal-health-agencies/"
+   },
+   {
+    "id": "n2.a0",
+    "verdict": "confirmed",
+    "note": "Crosstab 33 (Nov 21-24, 2025), confidence in the U.S. Department of Justice, total a lot/some: Total 42%, Dem 31%, Rep 65%, Ind 32%, MAGA 69%, Not MAGA 58%. Trump was president at the time of the poll.",
+    "quote": "Total a lot/some 42% 31% 65% 32% 69% 58%",
+    "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/combined_pol.pdf"
+   },
+   {
+    "id": "n2.a1",
+    "verdict": "confirmed",
+    "note": "KFF: among MAGA Republicans, 'About half support major cuts ... for Medicaid (51%)', 38% support cutting Medicare funding and three in ten Social Security. The phrase 'programs MAGA supporters use' is the researcher's reading, not a KFF statement.",
+    "quote": "Yet, fewer than four in ten MAGA Republicans support cutting funding for Medicare (38%) and just three in ten support cutting funding for Social Security.",
+    "url": "https://www.kff.org/health-costs/poll-finding/kff-health-tracking-poll-april-2025-publics-view-on-major-cuts-to-federal-health-agencies/"
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "confirmed",
+    "note": "PRRI 2026 AVS, fielded online August 20 to September 7, 2026: 27% of Americans (down from 31% in 2024) say the 2020 election was stolen from Trump; 59% of Republicans; Republicans with favorable views of Trump 69% vs 28% of Republicans with unfavorable views. The 69% is a proxy, not MAGA self-identifiers, as the group_reading says.",
+    "quote": "Republicans who hold favorable views of Trump are more than twice as likely as those who hold unfavorable views to agree",
+    "url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
+   },
+   {
+    "id": "n3.e1",
+    "verdict": "confirmed",
+    "note": "Core promise 19 of the 2024 platform.",
+    "quote": "SECURE OUR ELECTIONS, INCLUDING SAME DAY VOTING, VOTER IDENTIFICATION, PAPER BALLOTS, AND PROOF OF CITIZENSHIP",
+    "url": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"
+   },
+   {
+    "id": "n3.a0",
+    "verdict": "confirmed",
+    "note": "PRRI: 'About six in ten Republicans (59%, down from 62% in 2024)' believe the 2020 election was stolen from Trump; the 69% is for Republicans favorable to Trump.",
+    "quote": "About six in ten Republicans (59%, down from 62% in 2024)",
+    "url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "confirmed",
+    "note": "Gallup, Sept. 2-16, 2025, 1,000 adults by telephone: 28% of U.S. adults have a great deal or fair amount of trust in newspapers, television and radio to report the news fully, accurately and fairly; Republicans 8%; Democrats 51%.",
+    "quote": "Republicans’ confidence, which hasn’t risen above 21% since 2015, has dropped to single digits (8%)",
+    "url": "https://news.gallup.com/poll/695762/trust-media-new-low.aspx"
+   },
+   {
+    "id": "n4.a0",
+    "verdict": "confirmed",
+    "note": "Gallup reports all Republicans and says their trust has not risen above 21% since 2015. The Yahoo/YouGov, CBS, KFF, PRRI and Vanderbilt sources opened here have no media-trust item for MAGA identifiers.",
+    "quote": "Republicans’ confidence, which hasn’t risen above 21% since 2015",
+    "url": "https://news.gallup.com/poll/695762/trust-media-new-low.aspx"
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "confirmed",
+    "note": "PRRI 2026 AVS: 67% of Christian nationalism Adherents hold favorable views of the MAGA movement (52% of Sympathizers); 31% of all Americans are favorable, 61% unfavorable.",
+    "quote": "More than two-thirds of Christian nationalism Adherents (67%) hold favorable views of the MAGA movement",
+    "url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
+   },
+   {
+    "id": "n5.e1",
+    "verdict": "confirmed",
+    "note": "PRRI 2026 AVS: 59% of Republicans qualify as Adherents or Sympathizers, against 26% of independents, 18% of Democrats and 33% of all Americans.",
+    "quote": "Nearly six in ten Republicans qualify as Christian nationalism Adherents or Sympathizers (59%),",
+    "url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
+   },
+   {
+    "id": "n5.e2",
+    "verdict": "confirmed",
+    "note": "Chapter Nine, section 3 'Republicans Will Defend Religious Liberty': the sentence opens 'To protect Religious Liberty, Republicans support a new Federal Task Force on Fighting Anti-Christian Bias'.",
+    "quote": "To protect Religious Liberty, Republicans support a new Federal Task Force on Fighting Anti-Christian Bias",
+    "url": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"
+   },
+   {
+    "id": "n5.a0",
+    "verdict": "confirmed",
+    "note": "PRRI gives MAGA favorability among Sympathizers as 52%, down from 58% in 2024, and gives no breakdown of religious views among MAGA self-identifiers (only Republicans 72% favorable to MAGA, independents 25%, Democrats 5%).",
+    "quote": "More than two-thirds of Christian nationalism Adherents (67%) hold favorable views of the MAGA movement, followed by 52% of Sympathizers, down from 58% in 2024.",
+    "url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "confirmed",
+    "note": "Crosstab 6C: Total too much 54%, about right 23%, not enough 9%; MAGA too much 11%, about right 55%, not enough 20%; Not MAGA 47/26/10.",
+    "quote": "Going after his political opponents ... Focused on it about the right amount 23% 7% 45% 19% 55% 26% ... Not focused on it enough 9% 3% 16% 6% 20% 10%",
+    "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/combined_pol.pdf"
+   },
+   {
+    "id": "n6.e1",
+    "verdict": "confirmed",
+    "note": "Vanderbilt Unity Poll, June 6-10, 2025, 1,029 adults: only 22% of the overall public say the president should have authority to decide whether colleges can enroll foreign students; 60% of MAGA voters vs 22% of traditional Republicans support it.",
+    "quote": "Among Republicans, 60 percent of MAGA voters support the policy, while only 22 percent of traditional Republicans do.",
+    "url": "https://news.vanderbilt.edu/2025/06/18/vanderbilt-unity-poll-public-strongly-rejects-presidential-power-over-university-enrollment-deportation-without-due-process/"
+   },
+   {
+    "id": "n6.e2",
+    "verdict": "confirmed",
+    "note": "Same Vanderbilt poll: 83% say the president should follow court rulings even if he disagrees; 80% of traditional GOP respondents and 60% of MAGA supporters agree.",
+    "quote": "An overwhelming 83 percent feel that he should, even if he disagrees with them.",
+    "url": "https://news.vanderbilt.edu/2025/06/18/vanderbilt-unity-poll-public-strongly-rejects-presidential-power-over-university-enrollment-deportation-without-due-process/"
+   },
+   {
+    "id": "n6.a1",
+    "verdict": "confirmed",
+    "note": "The checkable part holds: Q6 reads 'Here are some policies Donald Trump said he would prioritize during his second term. For each, do you think Trump has ...' with answers focused on it too much, about the right amount, not enough. The item measures his focus, not whether opponents should be punished. The second half (that many may see the targets as wrongdoers) is reasoning, not a fact to check.",
+    "quote": "Here are some policies Donald Trump said he would prioritize during his second term. For each, do you think Trump has ...",
+    "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/combined_pol.pdf"
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "confirmed",
+    "note": "Gallup, Oct. 1-16, 2025 (published Oct. 30, 2025): 29% of U.S. adults chose 'strengthening law enforcement' and 67% chose 'addressing social and economic problems'. The quoted sentence gives 63% of Republicans and 8% of Democrats preferring more law enforcement. The figures are for all Republicans, not MAGA identifiers, as the group_reading already says."
+   },
+   {
+    "id": "n7.e1",
+    "verdict": "confirmed",
+    "note": "The 'National Guard or Military Use' bullet says more than 80% of Republicans, against no more than 10% of Democrats, support using National Guard or military troops to control crime in cities. U.S. adults: National Guard 41% favor, 56% oppose (military troops 39% favor, 60% oppose). The figures are for all Republicans."
+   },
+   {
+    "id": "n7.e2",
+    "verdict": "confirmed",
+    "note": "In the platform's list of 20 promises, number 10 is 'STOP THE MIGRANT CRIME EPIDEMIC, DEMOLISH THE FOREIGN DRUG CARTELS, CRUSH GANG VIOLENCE, AND LOCK UP VIOLENT OFFENDERS'."
+   },
+   {
+    "id": "n7.a0",
+    "verdict": "confirmed",
+    "note": "The quote is on the page, but as the teaser for a linked Gallup article, 'Crime in U.S. Seen as Less Serious for Second Straight Year' (Oct. 30, 2025, same Oct. 1-16 poll). That article gives 49% seeing more crime nationally, down 15 points from 2024, 30% seeing more local crime, down 19 points, and a 36-point drop since 2024 among Republicans who think crime is rising. The primary address is https://news.gallup.com/poll/697124/crime-seen-less-serious-second-straight-year. The claim that no source asked MAGA identifiers about crime describes the research and cannot be checked against a source."
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "confirmed",
+    "note": "Chicago Council (Smeltz and Kafura, Aug. 15, 2025), fielded July 18-30, 2025: 'only a third of MAGA Republicans (35%) support additional economic aid, while nearly six in 10 non-MAGA Republicans endorse it (57%)'. Overall: 'Americans (61%, up from 52% in March) also favor providing economic assistance to Ukraine.'"
+   },
+   {
+    "id": "n8.e1",
+    "verdict": "confirmed",
+    "note": "The question asked about sending U.S. troops to help the Ukrainian government defend itself against Russia (35% of all adults support). 'Republicans are at their lowest level (20%; 17% among MAGA Republicans and 25% non-MAGA)'. The 17% and 25% are support figures, and overall 63% oppose sending troops."
+   },
+   {
+    "id": "n8.e2",
+    "verdict": "confirmed",
+    "note": "Promise 8 of the platform's 20 begins 'PREVENT WORLD WAR THREE, RESTORE PEACE IN EUROPE AND IN THE MIDDLE EAST'. The finding does not state the number."
+   },
+   {
+    "id": "n8.a0",
+    "verdict": "confirmed",
+    "note": "Anthony Salvanto's CBS News poll analysis (Nov. 24, 2025) says that after the June U.S. strikes on Iran, 'more than nine in 10 MAGA Republicans were supportive', a higher rate than among Republicans overall."
+   },
+   {
+    "id": "n8.a1",
+    "verdict": "confirmed",
+    "note": "Same CBS article. Among Trump's GOP base, 'MAGA Republicans in particular were even more supportive of potential action than non-MAGA Republicans', then 'It's a sizable two-thirds majority, and certainly far higher than the third of Americans overall'. The two-thirds refers to MAGA Republicans and potential U.S. military action in Venezuela. The figure is described in words; the article's text gives no exact percentage."
+   },
+   {
+    "id": "n8.a2",
+    "verdict": "confirmed",
+    "note": "Chicago Council: MAGA Republicans 'are divided (49% support vs. 50% oppose)' on additional arms and military supplies for Ukraine. Overall 62% support; non-MAGA Republicans 57% support, 41% oppose."
+   },
+   {
+    "id": "n9.e0",
+    "verdict": "confirmed",
+    "note": "Yahoo/YouGov, Nov. 21-24, 2025, 1,684 U.S. adults, Q42 crosstab. The columns run Total, Dem, Rep, Ind, MAGA, Not MAGA, and Approve reads 84, 91, 81, 87, 84, 75. So MAGA 84%, all adults 84%, non-MAGA Republicans 75%."
+   },
+   {
+    "id": "n9.e1",
+    "verdict": "confirmed",
+    "note": "Q38C crosstab, Agree: Total 80%, Dem 90%, Rep 75%, Ind 81%, MAGA 79%, Not MAGA 70%."
+   },
+   {
+    "id": "n9.e2",
+    "verdict": "confirmed",
+    "note": "Q43 crosstab (the bill Congress passed and Trump signed), Approve: Total 84%, Dem 90%, Rep 83%, Ind 87%, MAGA 88%, Not MAGA 76%."
+   },
+   {
+    "id": "n9.a0",
+    "verdict": "confirmed",
+    "note": "Q5D crosstab, Trump's handling of the Jeffrey Epstein investigation, Approve: Total 28%, Dem 6%, Rep 58%, Ind 20%, MAGA 70%, Not MAGA 35%."
+   },
+   {
+    "id": "n9.a1",
+    "verdict": "confirmed",
+    "note": "Q39 crosstab, 'Do you think the government has been hiding information about Epstein?', Yes: Total 74%, Dem 87%, Rep 60%, Ind 77%, MAGA 60%, Not MAGA 62%."
+   },
+   {
+    "id": "n10.e0",
+    "verdict": "confirmed",
+    "note": "Chicago Council, July 18-30, 2025: three-quarters of Republicans (74%, including 75% of MAGA Republicans) support increasing sanctions against Russia; 73% overall."
+   },
+   {
+    "id": "n10.e1",
+    "verdict": "confirmed",
+    "note": "Quote found verbatim: 'Overall 73 percent now, up from 66 percent in March, would support increasing sanctions against Russia.'"
+   },
+   {
+    "id": "n10.a0",
+    "verdict": "confirmed",
+    "note": "'Among MAGA Republicans, 17 percent are favorable; among non-MAGA Republicans, only 9 percent agree.' The public overall is 10% favorable toward Putin."
+   },
+   {
+    "id": "n11.e0",
+    "verdict": "confirmed",
+    "note": "YouGov article of May 26, 2026: 'MAGA Republicans are a little more likely than non-MAGA Republicans to be 65 and older (29% vs. 18%)'. The article's methodology note points to the May 15-18, 2026 Economist/YouGov poll (1,549 U.S. adult citizens) but does not tie the age figures to it explicitly."
+   },
+   {
+    "id": "n11.e1",
+    "verdict": "confirmed",
+    "note": "KFF Health Tracking Poll, April 8-15, 2025: 'fewer than four in ten MAGA Republicans support cutting funding for Medicare (38%) and just three in ten support cutting funding for Social Security'. At least three-quarters of the public oppose major cuts: Social Security 84%, Medicare 79%, Medicaid 76%."
+   },
+   {
+    "id": "n11.e2",
+    "verdict": "confirmed",
+    "note": "Promise 14 of the platform's 20 is 'FIGHT FOR AND PROTECT SOCIAL SECURITY AND MEDICARE WITH NO CUTS, INCLUDING NO CHANGES TO THE RETIREMENT AGE'."
+   },
+   {
+    "id": "n11.a0",
+    "verdict": "confirmed",
+    "note": "The quote is verbatim on the KFF page. About 30% of MAGA Republicans support Social Security cuts, while 84% of the public oppose them, which leaves at most 16% of the public in support. 'More willing than U.S. adults' follows from those figures, although KFF does not print the public's support share directly."
+   },
+   {
+    "id": "n12.e0",
+    "verdict": "confirmed",
+    "note": "Brookings, Elaine Kamarck and E.J. Dionne Jr., June 4, 2026. The article cites G. Elliott Morris's Strength in Numbers blog 'pointed to Economist/YouGov polling from mid-March to mid-April showing that while 83% of MAGA Republicans strongly or somewhat supported the Iran war, only 43% of non-MAGA Republicans did.' The figures reach Brookings through the blog, not from the crosstabs directly."
+   },
+   {
+    "id": "n12.e1",
+    "verdict": "confirmed",
+    "note": "CBS News analysis (Nov. 24, 2025): more than nine in 10 MAGA Republicans supported the June U.S. strikes on Iran, 'an even higher rate than the already-strong Republican support was for that overall'. No figure is given for Republicans overall."
+   },
+   {
+    "id": "n12.e2",
+    "verdict": "confirmed",
+    "note": "Quote found verbatim in the 2024 platform: 'War breeds Inflation while geopolitical stability brings price stability.'"
+   },
+   {
+    "id": "n12.a1",
+    "verdict": "confirmed",
+    "note": "PRRI 2026 American Values Survey (fielded Aug. 20 to Sept. 7, 2026, 5,539 adults): 36% of Americans agree the U.S. was justified in carrying out military strikes against Iran and 57% disagree. Republicans 71%, independents 32%, Democrats 14%. No MAGA-specific figure is given."
+   },
+   {
+    "id": "s0",
+    "verdict": "confirmed",
+    "note": "Yahoo/YouGov crosstab Q16, November 21-24, 2025 (columns Total, Dem, Rep, Ind, MAGA, Not MAGA): President Biden 31% 3% 67% 24% 79% 48%; President Trump 38% overall, 3% among MAGA. Comparison reading 31% Biden, 38% Trump is the U.S. adult total."
+   },
+   {
+    "id": "s1",
+    "verdict": "confirmed",
+    "note": "PRRI 2026 American Values Survey (fielded August 20 to September 7, 2026): 27% of Americans agree, down from 31% in 2024; 'Republicans who hold favorable views of Trump are more than twice as likely as those who hold unfavorable views to agree (69% vs. 28%).' The 69% is among Republicans with a favorable view of Trump, as stated; all Republicans are 59%."
+   },
+   {
+    "id": "s2",
+    "verdict": "confirmed",
+    "note": "PRRI 2026 AVS: 35% of Americans agree and 61% disagree; Republicans 66%, independents 30%, Democrats 14%. Quote matches."
+   },
+   {
+    "id": "s3",
+    "verdict": "confirmed",
+    "note": "YouGov article of May 26, 2026 (Economist/YouGov data): MAGA Republicans 50% better, 34% worse; non-MAGA Republicans 11% better, 65% worse; independents 7% better. Quote matches."
+   },
+   {
+    "id": "s4",
+    "verdict": "confirmed",
+    "note": "PRRI survey fielded May 1-18, 2026: 60% of Americans agree; Republicans 69%, independents 59%, Democrats 54%. Quote matches."
+   },
+   {
+    "id": "a0",
+    "verdict": "confirmed",
+    "note": "Yahoo/YouGov crosstab Q4, November 21-24, 2025: 'Focused on America's most important issues' 38% total, 7% Dem, 79% Rep, 27% Ind, 92% MAGA, 58% Not MAGA."
+   },
+   {
+    "id": "a1",
+    "verdict": "confirmed",
+    "note": "Vanderbilt Unity Poll fielded June 6-10, 2025: overall support 39% (46% oppose); Republicans 75%; independents 33%, Democrats 11%. No MAGA-specific figure, so the Republican proxy is correctly labelled."
+   },
+   {
+    "id": "a2",
+    "verdict": "confirmed",
+    "note": "PRRI 2026 AVS: 54% of Americans agree the U.S. should reduce NATO commitments unless European allies spend more (40% disagree); Republicans 77%, independents 55%, Democrats 34%. Quote matches."
+   },
+   {
+    "id": "a3",
+    "verdict": "confirmed",
+    "note": "PRRI May 1-18, 2026: 'Just 44% of Americans agree...'; Republican agreement dipped 'from 75% in 2012 to 63% in 2022, with about seven in ten agreeing today.' No exact 2026 Republican percentage is given, so 'about 70%' is the right reading."
+   },
+   {
+    "id": "a4",
+    "verdict": "confirmed",
+    "note": "PRRI 2026 AVS: 64% of Americans prefer a reliable neighbor and about 32% the mighty-nation statement; 'nearly six in ten Republicans (57%) agree with the second statement.'"
+   },
+   {
+    "id": "c0",
+    "verdict": "confirmed",
+    "note": "Same Yahoo/YouGov Q4 row as a0: 92% MAGA, 38% total."
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "note": "Economist/YouGov February 20-23, 2026: 57% of Americans approve, 23% disapprove; MAGA Republicans (59% of Republicans) 18% approve, 64% disapprove; non-MAGA Republicans 51% approve, 26% disapprove."
+   },
+   {
+    "id": "c2",
+    "verdict": "confirmed",
+    "note": "Yahoo/YouGov crosstab Q6A: 'Focused on it too much' 53% total, 87% Dem, 17% Rep, 57% Ind, 8% MAGA, 34% Not MAGA."
+   },
+   {
+    "id": "c3",
+    "verdict": "confirmed",
+    "note": "KFF poll fielded April 8-15, 2025: public 59% reckless, 41% careful; MAGA supporters 87% careful against 57% of non-MAGA Republicans and Republican-leaning independents. Quote matches."
+   },
+   {
+    "id": "c4",
+    "verdict": "confirmed",
+    "note": "Chicago Council survey fielded July 18-30, 2025: MAGA Republicans 55% say the U.S. strikes the right balance in its support for Israel against 33% of non-MAGA Republicans (41% figure belongs to military aid). Republicans overall 47%."
+   },
+   {
+    "id": "c5",
+    "verdict": "confirmed",
+    "note": "Chicago Council, July 18-30, 2025: 'only a third of MAGA Republicans (35%) support additional economic aid, while nearly six in 10 non-MAGA Republicans endorse it (57%)'; Americans overall 61%."
+   },
+   {
+    "id": "c6",
+    "verdict": "confirmed",
+    "note": "Brookings, Elaine Kamarck and E.J. Dionne Jr., June 4, 2026: 'An Economist/YouGov poll in February 2026 found that while 50% of Americans agreed that Trump was involved in Jeffrey Epstein's crimes, only 5% of MAGA Republicans said so.' Non-MAGA Republicans 29%."
+   },
+   {
+    "id": "c7",
+    "verdict": "corrected",
+    "note": "The question was narrower than the finding says: the Vanderbilt release states 'The poll asked about pardons by Trump of those convicted of violent crimes during the Jan. 6, 2021, attack on the U.S. Capitol, and it found little public support.' Figures (55% MAGA support, three in four Americans opposed) and dates (February 7-9, 2025) are right.",
+    "finding": "In Vanderbilt's February 7-9, 2025 Unity Poll, which asked about Trump's pardons of people convicted of violent crimes during the January 6, 2021 attack on the Capitol, 55% of MAGA supporters backed those pardons, the only group with majority support, while three out of four U.S. adults opposed them.",
+    "group_reading": "55% support (pardons of those convicted of violent crimes)",
+    "comparison_reading": "about 75% oppose",
+    "quote": "Only MAGA supporters show a majority support—55 percent—for the pardons.",
+    "url": "https://news.vanderbilt.edu/2025/02/24/majority-of-republicans-nationally-identify-as-maga-for-first-time-in-unity-poll/"
+   },
+   {
+    "id": "r0",
+    "verdict": "confirmed",
+    "note": "YouGov, May 26, 2026: '87% of current MAGA Republicans voted for Trump in 2024'; 'Among current non-MAGA Republicans, 74% voted for Trump in 2024.' Almost all MAGA Republicans who did not vote for Trump say they did not vote."
+   },
+   {
+    "id": "r1",
+    "verdict": "confirmed",
+    "note": "FEC 'Official 2024 Presidential General Election Results', election date 11/05/2024, page 1 total row: 538 electoral votes, 312 Donald J. Trump (R), 226 Kamala D. Harris (D)."
+   },
+   {
+    "id": "r2",
+    "verdict": "confirmed",
+    "note": "UCSB American Presidency Project text of the 2024 Republican platform: promise 14 reads 'FIGHT FOR AND PROTECT SOCIAL SECURITY AND MEDICARE WITH NO CUTS, INCLUDING NO CHANGES TO THE RETIREMENT AGE'; the quoted 'will not cut one penny' sentence is in Chapter Six. Twenty promises listed."
+   },
+   {
+    "id": "r3",
+    "verdict": "corrected",
+    "note": "The dose figures (60% vs 70%) are from the October 31 to November 7, 2023 Monitor, but KFF says that 10-point gap 'is within the margin of sampling error', and the safety-confidence figures (29% vs 44%) carry the chart source note 'KFF COVID-19 Vaccine Monitor (Sept. 6-13, 2023)', not the November survey. Article published December 14, 2023.",
+    "finding": "KFF's COVID-19 Vaccine Monitor of October 31 to November 7, 2023 found 60% of Republicans and Republican-leaning independents who support the MAGA movement and 70% of those who do not had received at least one dose of a COVID-19 vaccine, a gap KFF says is within the margin of sampling error; in KFF's September 6-13, 2023 survey, 29% of MAGA supporters against 44% of non-MAGA Republicans expressed confidence in the safety of COVID-19 vaccines.",
+    "group_reading": "60%",
+    "comparison_reading": "70% (gap within margin of sampling error)",
+    "quote": "similar majorities of both those who support the MAGA movement (60%) and those who do not support the MAGA movement (70%) say they have received at least one dose of a COVID-19 vaccine (10 percentage points is within the margin of sampling error).",
+    "url": "https://www.kff.org/health-information-trust/kff-covid-19-vaccine-monitor-maga-republicans-relationship-with-covid-19-vaccines/"
+   },
+   {
+    "id": "sp0",
+    "verdict": "confirmed",
+    "note": "UMass Amherst release: survey Aug. 21-26, 2026 found a 9-point drop since March; chart shows very much 34% to 31%, somewhat 43% to 37%, not at all 23% to 32% (so 77% to 68% at least somewhat). Quote matches."
+   },
+   {
+    "id": "sp1",
+    "verdict": "confirmed",
+    "note": "Yahoo/YouGov crosstab Q20D: Mostly agree 66% total, 34% MAGA, 61% Not MAGA; Mostly disagree 18% total, 38% MAGA; Not sure 16% total, 28% MAGA."
+   },
+   {
+    "id": "sp2",
+    "verdict": "confirmed",
+    "note": "Fox News Digital, Diana Stancy, November 12, 2025: Trump defended H-1B visas to Laura Ingraham as a way to 'bring in talent'; Greene quoted: 'I am solidly against you being replaced by foreign labor, like with H1Bs.' Article also reports Bannon calling the program a 'scam'."
+   },
+   {
+    "id": "sp3",
+    "verdict": "confirmed",
+    "note": "Chicago Council, July 18-30, 2025: MAGA Republicans 'divided (49% support vs. 50% oppose)'; non-MAGA Republicans 57% support, 41% oppose; Americans overall 62%, up from 52%. Quote matches."
+   },
+   {
+    "id": "sp4",
+    "verdict": "confirmed",
+    "note": "Yahoo/YouGov crosstab Q39: Yes 74% total, 60% MAGA (62% Not MAGA); No 14% MAGA; Not sure 26% MAGA. Q5D: Trump's handling of the Epstein investigation approved by 70% of MAGA Republicans."
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "shown",
+    "objection": "MAGA Republicans' 8% 'too much' answer rates how much Trump has focused on arrests and deportations, a question that sorts people by support for Trump more than by a need for border control, and PRRI found Republican support for identifying and deporting everyone in the country illegally fell from 57% in 2024 to about half in 2025 and 2026.",
+    "objection_url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
+   },
+   {
+    "need": 1,
+    "tie": "shown",
+    "objection": "Only 24% of MAGA Republicans wanted all of Trump's recent tariffs to continue and 34% said the tariffs raised what they personally pay, so the 79% of MAGA Republicans who say tariffs forced companies to make things in America are judging Trump's policy, not showing that MAGA Republicans need manufacturing work kept at home more than other Americans do.",
+    "objection_url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/combined_pol.pdf"
+   },
+   {
+    "need": 2,
+    "tie": "shown",
+    "objection": "MAGA Republicans' 87% reading measures trust in how the Trump administration is cutting, and 69% of MAGA Republicans also had a lot or some confidence in Trump's Justice Department against 42% of U.S. adults, so the gap tracks who runs federal agencies rather than a greater need among MAGA Republicans for agencies free of fraud and waste.",
+    "objection_url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/combined_pol.pdf"
+   },
+   {
+    "need": 3,
+    "tie": "weak",
+    "objection": "PRRI's 69% describes Republicans who view Trump favorably, not people who call themselves MAGA Republicans, and agreeing that the 2020 election was stolen from Trump is a verdict on one past result rather than a measure of how much MAGA Republicans need trustworthy counts and citizen-only voting.",
+    "objection_url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
+   },
+   {
+    "need": 4,
+    "tie": "weak",
+    "objection": "Gallup's 8% is for all Republicans, whose trust in the mass media has not risen above 21% since 2015, so the reading neither separates MAGA Republicans from other Republicans nor shows that distrust of the press is a need peculiar to MAGA Republicans.",
+    "objection_url": "https://news.gallup.com/poll/695762/trust-media-new-low.aspx"
+   },
+   {
+    "need": 5,
+    "tie": "weak",
+    "objection": "PRRI measures how Christian nationalism Adherents view the MAGA movement, not how MAGA Republicans view the place of Christianity in national life, and MAGA favorability among Christian nationalism Sympathizers fell from 58% in 2024 to 52% in 2026, so the evidence runs from the religious side and says little about what moves MAGA Republicans.",
+    "objection_url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
+   },
+   {
+    "need": 6,
+    "tie": "shown",
+    "objection": "MAGA Republicans' 55% 'about the right amount' answer rates how much attention Trump has given to going after opponents, and 60% of MAGA supporters in the Vanderbilt poll still said a president should follow court rulings he disagrees with, so the gap shows approval of Trump more than a need among MAGA Republicans for presidential power turned on opponents.",
+    "objection_url": "https://news.vanderbilt.edu/2025/06/18/vanderbilt-unity-poll-public-strongly-rejects-presidential-power-over-university-enrollment-deportation-without-due-process/"
+   },
+   {
+    "need": 7,
+    "tie": "shown",
+    "objection": "Gallup's 63% figure covers all Republicans rather than MAGA Republicans, and Gallup's October 2025 polling found the share of Republicans who think crime is rising had dropped 36 points since 2024, so the gap over U.S. adults neither isolates MAGA Republicans nor shows that crime weighs on them as heavily as it recently did.",
+    "objection_url": "https://news.gallup.com/poll/697124/crime-seen-less-serious-second-straight-year"
+   },
+   {
+    "need": 8,
+    "tie": "shown",
+    "objection": "MAGA Republicans are not consistently against foreign military involvement: more than nine in ten backed the June 2025 U.S. strikes on Iran and about two-thirds backed possible U.S. military action in Venezuela, against about a third of all Americans, so lower support for aid to Ukraine may reflect views about Ukraine rather than a need to keep American money and troops out of foreign wars.",
+    "objection_url": "https://www.cbsnews.com/news/trump-venezuela-cbs-news-poll-analysis/"
+   },
+   {
+    "need": 9,
+    "tie": "shown",
+    "objection": "Equal approval of releasing the Epstein files masks opposite suspicions: in the same November 2025 Yahoo/YouGov poll only 6% of MAGA Republicans thought the government was hiding Epstein information because it would implicate Trump, against 48% of U.S. adults, while 49% of MAGA Republicans thought it would implicate Democrats, against 36% of U.S. adults.",
+    "objection_url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/combined_pol.pdf"
+   },
+   {
+    "need": 10,
+    "tie": "shown",
+    "objection": "Answering yes to more sanctions in one July 2025 survey does not show that MAGA Republicans need Russia's war checked, since the same survey found 17% of MAGA Republicans viewing Vladimir Putin favorably, against 9% of non-MAGA Republicans and 10% of the public, and only 49% of MAGA Republicans backing military aid to Ukraine, against 62% of U.S. adults.",
+    "objection_url": "https://globalaffairs.org/research/public-opinion-survey/dramatic-rise-republican-support-ukraine"
+   },
+   {
+    "need": 11,
+    "tie": "shown",
+    "objection": "An older age profile does not show that MAGA Republicans press harder than others to keep Social Security and Medicare whole, because KFF found about three in ten MAGA Republicans supporting cuts to Social Security funding and 38% supporting cuts to Medicare funding, while 84% of all U.S. adults opposed major Social Security cuts.",
+    "objection_url": "https://www.kff.org/health-costs/poll-finding/kff-health-tracking-poll-april-2025-publics-view-on-major-cuts-to-federal-health-agencies/"
+   },
+   {
+    "need": 12,
+    "tie": "shown",
+    "objection": "Far higher support for the 2026 Iran war among MAGA Republicans (83%, against 43% of non-MAGA Republicans) points to comfort with military action in the Middle East, not to a need to keep that action short, and the figures reach the page secondhand, through a Brookings article citing a blog's reading of Economist/YouGov polls.",
+    "objection_url": "https://www.brookings.edu/articles/maga-republicans-won-the-party-but-may-lose-the-future/"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "confirmed",
+     "note": "YouGov article of May 26, 2026 (methodology from the May 15-18, 2026 Economist/YouGov poll) says 'the share of U.S. adult citizens who say they're MAGA Republicans: 19% today, up from 11% in 2022' and 'Today 62% of Republicans say they're MAGA supporters.' The article gives only the year for the 11%, not September; it says tracking began in September 2022, so comparison_group should read 'U.S. adult citizens, 2022'. Also checked from the 'what' line: Yahoo/YouGov Nov 21-24, 2025 Q32 shows 20% of U.S. adults identify as MAGA Republicans, and KFF April 2025 says MAGA supporters (Republicans and leaners) are 31% of U.S. adults. The NBC 36% figure was not opened.",
+     "quote": "the share of U.S. adult citizens who say they're MAGA Republicans: 19% today, up from 11% in 2022.",
+     "url": "https://yougov.com/en-us/articles/54843-who-are-the-non-maga-republicans"
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "confirmed",
+     "note": "Crosstab 6A (Yahoo/YouGov, Nov 21-24, 2025, 1,684 U.S. adults), columns Total, Dem, Rep, Ind, MAGA, Not MAGA: too much 53/87/17/57/8/34; about right 32/5/64/24/74/49; not enough 9/5/14/10/15/11. All figures match.",
+     "quote": "Arresting and deporting immigrants ... Focused on it too much 53% 87% 17% 57% 8% 34% ... Focused on it about the right amount 32% 5% 64% 24% 74% 49%",
+     "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/combined_pol.pdf"
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "confirmed",
+     "note": "CBS News article of Nov 24, 2025 on a CBS News/YouGov poll of 2,489 U.S. adults interviewed Nov 19-21, 2025: MAGA Republicans name immigration and deportation as most important, twice as many as the economy and inflation, and 'they rate Mr. Trump's handling of immigration at 97% approval', where 'they' is MAGA Republicans.",
+     "quote": "For MAGA Republicans, most important issues are immigration and deportation, with twice as many saying that",
+     "url": "https://www.cbsnews.com/news/trump-venezuela-cbs-news-poll-analysis/"
+    },
+    {
+     "id": "n0.e2",
+     "verdict": "confirmed",
+     "note": "The platform's twenty core promises list 'CARRY OUT THE LARGEST DEPORTATION OPERATION IN AMERICAN HISTORY' as number 2. Platform approved July 8, 2024.",
+     "quote": "CARRY OUT THE LARGEST DEPORTATION OPERATION IN AMERICAN HISTORY",
+     "url": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"
+    },
+    {
+     "id": "n0.a0",
+     "verdict": "confirmed",
+     "note": "PRRI 2026 AVS: Republican support for identifying and deporting undocumented immigrants (the option 'all immigrants living in the country illegally should be identified and deported') rose from 32% in 2013 to a high of 57% in 2024, then 48% in 2025 and 50% in 2026. Figures are for all Republicans, as the finding says.",
+     "quote": "before dropping to around half in 2025 (48%) and 2026 (50%).",
+     "url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "confirmed",
+     "note": "Crosstab 20C: 'They have forced companies to make things in America rather than elsewhere', mostly agree Total 47%, Dem 30%, Rep 70%, Ind 42%, MAGA 79%, Not MAGA 54%.",
+     "quote": "They have forced companies to make things in America rather than elsewhere ... Mostly agree 47% 30% 70% 42% 79% 54%",
+     "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/combined_pol.pdf"
+    },
+    {
+     "id": "n1.e1",
+     "verdict": "confirmed",
+     "note": "Economist/YouGov poll of February 20-23, 2026: 35% of MAGA Republicans want tariffs increased and 7% decreased; '10% or fewer of each of Democrats, Independents, and non-MAGA Republicans want tariffs increased'.",
+     "quote": "35% of MAGA Republicans want tariffs increased, and only 7% of them want tariffs decreased",
+     "url": "https://yougov.com/en-us/articles/54155-majorities-americans-want-lower-tariffs-approve-supreme-court-ruling-against-donald-trump-tariffs-february-20-23-2026-economist-yougov-poll"
+    },
+    {
+     "id": "n1.e2",
+     "verdict": "confirmed",
+     "note": "Promise 5 reads 'STOP OUTSOURCING, AND TURN THE UNITED STATES INTO A MANUFACTURING SUPERPOWER', and Chapter Five says 'Republicans will support baseline Tariffs on Foreign-made goods'.",
+     "quote": "STOP OUTSOURCING, AND TURN THE UNITED STATES INTO A MANUFACTURING SUPERPOWER",
+     "url": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"
+    },
+    {
+     "id": "n1.a0",
+     "verdict": "confirmed",
+     "note": "Crosstab 24 (Nov 21-24, 2025): MAGA column, all removed 7%, some removed and some continue 56%, all continue 24%, not sure 13%. Total for 'all continue' 9%.",
+     "quote": "I would like to see all of them continue 9% 2% 18% 8% 24% 9%",
+     "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/combined_pol.pdf"
+    },
+    {
+     "id": "n1.a1",
+     "verdict": "confirmed",
+     "note": "Crosstab 20D: 'They have increased the amount I personally pay for goods and services', mostly agree Total 66%, Dem 88%, Rep 43%, Ind 72%, MAGA 34%, Not MAGA 61%.",
+     "quote": "They have increased the amount I personally pay for goods and services ... Mostly agree 66% 88% 43% 72% 34% 61%",
+     "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/combined_pol.pdf"
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "confirmed",
+     "note": "KFF Health Tracking Poll, April 8-15, 2025: 87% of MAGA supporters vs 57% of non-MAGA Republicans and Republican-leaning independents; 41% of all adults chose 'carefully making cuts' and 59% 'recklessly'. KFF defines MAGA supporters as Republicans and Republican-leaning independents who support the MAGA movement (31% of adults).",
+     "quote": "MAGA supporters are much more likely to say that the administration is “carefully making cuts to programs and staff to reduce fraud and waste, and to improve government efficiency” compared to non-MAGA Republicans and Republican-leaning independents (87% vs. 57%).",
+     "url": "https://www.kff.org/health-costs/poll-finding/kff-health-tracking-poll-april-2025-publics-view-on-major-cuts-to-federal-health-agencies/"
+    },
+    {
+     "id": "n2.e1",
+     "verdict": "confirmed",
+     "note": "Same KFF poll: roughly eight in ten MAGA-aligned Republicans support major cuts to staff and spending at federal health agencies; non-MAGA Republicans 48% support, 52% oppose; the public overall 61% oppose and 38% support.",
+     "quote": "Roughly eight in ten MAGA-aligned Republicans say they generally support major cuts to staff and spending at federal health agencies, while non-MAGA Republicans are more divided (48% support and 52% oppose).",
+     "url": "https://www.kff.org/health-costs/poll-finding/kff-health-tracking-poll-april-2025-publics-view-on-major-cuts-to-federal-health-agencies/"
+    },
+    {
+     "id": "n2.a0",
+     "verdict": "confirmed",
+     "note": "Crosstab 33 (Nov 21-24, 2025), confidence in the U.S. Department of Justice, total a lot/some: Total 42%, Dem 31%, Rep 65%, Ind 32%, MAGA 69%, Not MAGA 58%. Trump was president at the time of the poll.",
+     "quote": "Total a lot/some 42% 31% 65% 32% 69% 58%",
+     "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/combined_pol.pdf"
+    },
+    {
+     "id": "n2.a1",
+     "verdict": "confirmed",
+     "note": "KFF: among MAGA Republicans, 'About half support major cuts ... for Medicaid (51%)', 38% support cutting Medicare funding and three in ten Social Security. The phrase 'programs MAGA supporters use' is the researcher's reading, not a KFF statement.",
+     "quote": "Yet, fewer than four in ten MAGA Republicans support cutting funding for Medicare (38%) and just three in ten support cutting funding for Social Security.",
+     "url": "https://www.kff.org/health-costs/poll-finding/kff-health-tracking-poll-april-2025-publics-view-on-major-cuts-to-federal-health-agencies/"
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "confirmed",
+     "note": "PRRI 2026 AVS, fielded online August 20 to September 7, 2026: 27% of Americans (down from 31% in 2024) say the 2020 election was stolen from Trump; 59% of Republicans; Republicans with favorable views of Trump 69% vs 28% of Republicans with unfavorable views. The 69% is a proxy, not MAGA self-identifiers, as the group_reading says.",
+     "quote": "Republicans who hold favorable views of Trump are more than twice as likely as those who hold unfavorable views to agree",
+     "url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
+    },
+    {
+     "id": "n3.e1",
+     "verdict": "confirmed",
+     "note": "Core promise 19 of the 2024 platform.",
+     "quote": "SECURE OUR ELECTIONS, INCLUDING SAME DAY VOTING, VOTER IDENTIFICATION, PAPER BALLOTS, AND PROOF OF CITIZENSHIP",
+     "url": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"
+    },
+    {
+     "id": "n3.a0",
+     "verdict": "confirmed",
+     "note": "PRRI: 'About six in ten Republicans (59%, down from 62% in 2024)' believe the 2020 election was stolen from Trump; the 69% is for Republicans favorable to Trump.",
+     "quote": "About six in ten Republicans (59%, down from 62% in 2024)",
+     "url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "confirmed",
+     "note": "Gallup, Sept. 2-16, 2025, 1,000 adults by telephone: 28% of U.S. adults have a great deal or fair amount of trust in newspapers, television and radio to report the news fully, accurately and fairly; Republicans 8%; Democrats 51%.",
+     "quote": "Republicans’ confidence, which hasn’t risen above 21% since 2015, has dropped to single digits (8%)",
+     "url": "https://news.gallup.com/poll/695762/trust-media-new-low.aspx"
+    },
+    {
+     "id": "n4.a0",
+     "verdict": "confirmed",
+     "note": "Gallup reports all Republicans and says their trust has not risen above 21% since 2015. The Yahoo/YouGov, CBS, KFF, PRRI and Vanderbilt sources opened here have no media-trust item for MAGA identifiers.",
+     "quote": "Republicans’ confidence, which hasn’t risen above 21% since 2015",
+     "url": "https://news.gallup.com/poll/695762/trust-media-new-low.aspx"
+    },
+    {
+     "id": "n5.e0",
+     "verdict": "confirmed",
+     "note": "PRRI 2026 AVS: 67% of Christian nationalism Adherents hold favorable views of the MAGA movement (52% of Sympathizers); 31% of all Americans are favorable, 61% unfavorable.",
+     "quote": "More than two-thirds of Christian nationalism Adherents (67%) hold favorable views of the MAGA movement",
+     "url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
+    },
+    {
+     "id": "n5.e1",
+     "verdict": "confirmed",
+     "note": "PRRI 2026 AVS: 59% of Republicans qualify as Adherents or Sympathizers, against 26% of independents, 18% of Democrats and 33% of all Americans.",
+     "quote": "Nearly six in ten Republicans qualify as Christian nationalism Adherents or Sympathizers (59%),",
+     "url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
+    },
+    {
+     "id": "n5.e2",
+     "verdict": "confirmed",
+     "note": "Chapter Nine, section 3 'Republicans Will Defend Religious Liberty': the sentence opens 'To protect Religious Liberty, Republicans support a new Federal Task Force on Fighting Anti-Christian Bias'.",
+     "quote": "To protect Religious Liberty, Republicans support a new Federal Task Force on Fighting Anti-Christian Bias",
+     "url": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"
+    },
+    {
+     "id": "n5.a0",
+     "verdict": "confirmed",
+     "note": "PRRI gives MAGA favorability among Sympathizers as 52%, down from 58% in 2024, and gives no breakdown of religious views among MAGA self-identifiers (only Republicans 72% favorable to MAGA, independents 25%, Democrats 5%).",
+     "quote": "More than two-thirds of Christian nationalism Adherents (67%) hold favorable views of the MAGA movement, followed by 52% of Sympathizers, down from 58% in 2024.",
+     "url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
+    },
+    {
+     "id": "n6.e0",
+     "verdict": "confirmed",
+     "note": "Crosstab 6C: Total too much 54%, about right 23%, not enough 9%; MAGA too much 11%, about right 55%, not enough 20%; Not MAGA 47/26/10.",
+     "quote": "Going after his political opponents ... Focused on it about the right amount 23% 7% 45% 19% 55% 26% ... Not focused on it enough 9% 3% 16% 6% 20% 10%",
+     "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/combined_pol.pdf"
+    },
+    {
+     "id": "n6.e1",
+     "verdict": "confirmed",
+     "note": "Vanderbilt Unity Poll, June 6-10, 2025, 1,029 adults: only 22% of the overall public say the president should have authority to decide whether colleges can enroll foreign students; 60% of MAGA voters vs 22% of traditional Republicans support it.",
+     "quote": "Among Republicans, 60 percent of MAGA voters support the policy, while only 22 percent of traditional Republicans do.",
+     "url": "https://news.vanderbilt.edu/2025/06/18/vanderbilt-unity-poll-public-strongly-rejects-presidential-power-over-university-enrollment-deportation-without-due-process/"
+    },
+    {
+     "id": "n6.e2",
+     "verdict": "confirmed",
+     "note": "Same Vanderbilt poll: 83% say the president should follow court rulings even if he disagrees; 80% of traditional GOP respondents and 60% of MAGA supporters agree.",
+     "quote": "An overwhelming 83 percent feel that he should, even if he disagrees with them.",
+     "url": "https://news.vanderbilt.edu/2025/06/18/vanderbilt-unity-poll-public-strongly-rejects-presidential-power-over-university-enrollment-deportation-without-due-process/"
+    },
+    {
+     "id": "n6.a1",
+     "verdict": "confirmed",
+     "note": "The checkable part holds: Q6 reads 'Here are some policies Donald Trump said he would prioritize during his second term. For each, do you think Trump has ...' with answers focused on it too much, about the right amount, not enough. The item measures his focus, not whether opponents should be punished. The second half (that many may see the targets as wrongdoers) is reasoning, not a fact to check.",
+     "quote": "Here are some policies Donald Trump said he would prioritize during his second term. For each, do you think Trump has ...",
+     "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/combined_pol.pdf"
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "shown",
+     "objection": "MAGA Republicans' 8% 'too much' answer rates how much Trump has focused on arrests and deportations, a question that sorts people by support for Trump more than by a need for border control, and PRRI found Republican support for identifying and deporting everyone in the country illegally fell from 57% in 2024 to about half in 2025 and 2026.",
+     "objection_url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
+    },
+    {
+     "need": 1,
+     "tie": "shown",
+     "objection": "Only 24% of MAGA Republicans wanted all of Trump's recent tariffs to continue and 34% said the tariffs raised what they personally pay, so the 79% of MAGA Republicans who say tariffs forced companies to make things in America are judging Trump's policy, not showing that MAGA Republicans need manufacturing work kept at home more than other Americans do.",
+     "objection_url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/combined_pol.pdf"
+    },
+    {
+     "need": 2,
+     "tie": "shown",
+     "objection": "MAGA Republicans' 87% reading measures trust in how the Trump administration is cutting, and 69% of MAGA Republicans also had a lot or some confidence in Trump's Justice Department against 42% of U.S. adults, so the gap tracks who runs federal agencies rather than a greater need among MAGA Republicans for agencies free of fraud and waste.",
+     "objection_url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/combined_pol.pdf"
+    },
+    {
+     "need": 3,
+     "tie": "weak",
+     "objection": "PRRI's 69% describes Republicans who view Trump favorably, not people who call themselves MAGA Republicans, and agreeing that the 2020 election was stolen from Trump is a verdict on one past result rather than a measure of how much MAGA Republicans need trustworthy counts and citizen-only voting.",
+     "objection_url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
+    },
+    {
+     "need": 4,
+     "tie": "weak",
+     "objection": "Gallup's 8% is for all Republicans, whose trust in the mass media has not risen above 21% since 2015, so the reading neither separates MAGA Republicans from other Republicans nor shows that distrust of the press is a need peculiar to MAGA Republicans.",
+     "objection_url": "https://news.gallup.com/poll/695762/trust-media-new-low.aspx"
+    },
+    {
+     "need": 5,
+     "tie": "weak",
+     "objection": "PRRI measures how Christian nationalism Adherents view the MAGA movement, not how MAGA Republicans view the place of Christianity in national life, and MAGA favorability among Christian nationalism Sympathizers fell from 58% in 2024 to 52% in 2026, so the evidence runs from the religious side and says little about what moves MAGA Republicans.",
+     "objection_url": "https://prri.org/research/darkening-mood-and-shifting-political-loyalties-ahead-of-midterm-elections-findings-from-the-2026-american-values-survey/"
+    },
+    {
+     "need": 6,
+     "tie": "shown",
+     "objection": "MAGA Republicans' 55% 'about the right amount' answer rates how much attention Trump has given to going after opponents, and 60% of MAGA supporters in the Vanderbilt poll still said a president should follow court rulings he disagrees with, so the gap shows approval of Trump more than a need among MAGA Republicans for presidential power turned on opponents.",
+     "objection_url": "https://news.vanderbilt.edu/2025/06/18/vanderbilt-unity-poll-public-strongly-rejects-presidential-power-over-university-enrollment-deportation-without-due-process/"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n7.e0",
+     "verdict": "confirmed",
+     "note": "Gallup, Oct. 1-16, 2025 (published Oct. 30, 2025): 29% of U.S. adults chose 'strengthening law enforcement' and 67% chose 'addressing social and economic problems'. The quoted sentence gives 63% of Republicans and 8% of Democrats preferring more law enforcement. The figures are for all Republicans, not MAGA identifiers, as the group_reading already says."
+    },
+    {
+     "id": "n7.e1",
+     "verdict": "confirmed",
+     "note": "The 'National Guard or Military Use' bullet says more than 80% of Republicans, against no more than 10% of Democrats, support using National Guard or military troops to control crime in cities. U.S. adults: National Guard 41% favor, 56% oppose (military troops 39% favor, 60% oppose). The figures are for all Republicans."
+    },
+    {
+     "id": "n7.e2",
+     "verdict": "confirmed",
+     "note": "In the platform's list of 20 promises, number 10 is 'STOP THE MIGRANT CRIME EPIDEMIC, DEMOLISH THE FOREIGN DRUG CARTELS, CRUSH GANG VIOLENCE, AND LOCK UP VIOLENT OFFENDERS'."
+    },
+    {
+     "id": "n7.a0",
+     "verdict": "confirmed",
+     "note": "The quote is on the page, but as the teaser for a linked Gallup article, 'Crime in U.S. Seen as Less Serious for Second Straight Year' (Oct. 30, 2025, same Oct. 1-16 poll). That article gives 49% seeing more crime nationally, down 15 points from 2024, 30% seeing more local crime, down 19 points, and a 36-point drop since 2024 among Republicans who think crime is rising. The primary address is https://news.gallup.com/poll/697124/crime-seen-less-serious-second-straight-year. The claim that no source asked MAGA identifiers about crime describes the research and cannot be checked against a source."
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "confirmed",
+     "note": "Chicago Council (Smeltz and Kafura, Aug. 15, 2025), fielded July 18-30, 2025: 'only a third of MAGA Republicans (35%) support additional economic aid, while nearly six in 10 non-MAGA Republicans endorse it (57%)'. Overall: 'Americans (61%, up from 52% in March) also favor providing economic assistance to Ukraine.'"
+    },
+    {
+     "id": "n8.e1",
+     "verdict": "confirmed",
+     "note": "The question asked about sending U.S. troops to help the Ukrainian government defend itself against Russia (35% of all adults support). 'Republicans are at their lowest level (20%; 17% among MAGA Republicans and 25% non-MAGA)'. The 17% and 25% are support figures, and overall 63% oppose sending troops."
+    },
+    {
+     "id": "n8.e2",
+     "verdict": "confirmed",
+     "note": "Promise 8 of the platform's 20 begins 'PREVENT WORLD WAR THREE, RESTORE PEACE IN EUROPE AND IN THE MIDDLE EAST'. The finding does not state the number."
+    },
+    {
+     "id": "n8.a0",
+     "verdict": "confirmed",
+     "note": "Anthony Salvanto's CBS News poll analysis (Nov. 24, 2025) says that after the June U.S. strikes on Iran, 'more than nine in 10 MAGA Republicans were supportive', a higher rate than among Republicans overall."
+    },
+    {
+     "id": "n8.a1",
+     "verdict": "confirmed",
+     "note": "Same CBS article. Among Trump's GOP base, 'MAGA Republicans in particular were even more supportive of potential action than non-MAGA Republicans', then 'It's a sizable two-thirds majority, and certainly far higher than the third of Americans overall'. The two-thirds refers to MAGA Republicans and potential U.S. military action in Venezuela. The figure is described in words; the article's text gives no exact percentage."
+    },
+    {
+     "id": "n8.a2",
+     "verdict": "confirmed",
+     "note": "Chicago Council: MAGA Republicans 'are divided (49% support vs. 50% oppose)' on additional arms and military supplies for Ukraine. Overall 62% support; non-MAGA Republicans 57% support, 41% oppose."
+    },
+    {
+     "id": "n9.e0",
+     "verdict": "confirmed",
+     "note": "Yahoo/YouGov, Nov. 21-24, 2025, 1,684 U.S. adults, Q42 crosstab. The columns run Total, Dem, Rep, Ind, MAGA, Not MAGA, and Approve reads 84, 91, 81, 87, 84, 75. So MAGA 84%, all adults 84%, non-MAGA Republicans 75%."
+    },
+    {
+     "id": "n9.e1",
+     "verdict": "confirmed",
+     "note": "Q38C crosstab, Agree: Total 80%, Dem 90%, Rep 75%, Ind 81%, MAGA 79%, Not MAGA 70%."
+    },
+    {
+     "id": "n9.e2",
+     "verdict": "confirmed",
+     "note": "Q43 crosstab (the bill Congress passed and Trump signed), Approve: Total 84%, Dem 90%, Rep 83%, Ind 87%, MAGA 88%, Not MAGA 76%."
+    },
+    {
+     "id": "n9.a0",
+     "verdict": "confirmed",
+     "note": "Q5D crosstab, Trump's handling of the Jeffrey Epstein investigation, Approve: Total 28%, Dem 6%, Rep 58%, Ind 20%, MAGA 70%, Not MAGA 35%."
+    },
+    {
+     "id": "n9.a1",
+     "verdict": "confirmed",
+     "note": "Q39 crosstab, 'Do you think the government has been hiding information about Epstein?', Yes: Total 74%, Dem 87%, Rep 60%, Ind 77%, MAGA 60%, Not MAGA 62%."
+    },
+    {
+     "id": "n10.e0",
+     "verdict": "confirmed",
+     "note": "Chicago Council, July 18-30, 2025: three-quarters of Republicans (74%, including 75% of MAGA Republicans) support increasing sanctions against Russia; 73% overall."
+    },
+    {
+     "id": "n10.e1",
+     "verdict": "confirmed",
+     "note": "Quote found verbatim: 'Overall 73 percent now, up from 66 percent in March, would support increasing sanctions against Russia.'"
+    },
+    {
+     "id": "n10.a0",
+     "verdict": "confirmed",
+     "note": "'Among MAGA Republicans, 17 percent are favorable; among non-MAGA Republicans, only 9 percent agree.' The public overall is 10% favorable toward Putin."
+    },
+    {
+     "id": "n11.e0",
+     "verdict": "confirmed",
+     "note": "YouGov article of May 26, 2026: 'MAGA Republicans are a little more likely than non-MAGA Republicans to be 65 and older (29% vs. 18%)'. The article's methodology note points to the May 15-18, 2026 Economist/YouGov poll (1,549 U.S. adult citizens) but does not tie the age figures to it explicitly."
+    },
+    {
+     "id": "n11.e1",
+     "verdict": "confirmed",
+     "note": "KFF Health Tracking Poll, April 8-15, 2025: 'fewer than four in ten MAGA Republicans support cutting funding for Medicare (38%) and just three in ten support cutting funding for Social Security'. At least three-quarters of the public oppose major cuts: Social Security 84%, Medicare 79%, Medicaid 76%."
+    },
+    {
+     "id": "n11.e2",
+     "verdict": "confirmed",
+     "note": "Promise 14 of the platform's 20 is 'FIGHT FOR AND PROTECT SOCIAL SECURITY AND MEDICARE WITH NO CUTS, INCLUDING NO CHANGES TO THE RETIREMENT AGE'."
+    },
+    {
+     "id": "n11.a0",
+     "verdict": "confirmed",
+     "note": "The quote is verbatim on the KFF page. About 30% of MAGA Republicans support Social Security cuts, while 84% of the public oppose them, which leaves at most 16% of the public in support. 'More willing than U.S. adults' follows from those figures, although KFF does not print the public's support share directly."
+    },
+    {
+     "id": "n12.e0",
+     "verdict": "confirmed",
+     "note": "Brookings, Elaine Kamarck and E.J. Dionne Jr., June 4, 2026. The article cites G. Elliott Morris's Strength in Numbers blog 'pointed to Economist/YouGov polling from mid-March to mid-April showing that while 83% of MAGA Republicans strongly or somewhat supported the Iran war, only 43% of non-MAGA Republicans did.' The figures reach Brookings through the blog, not from the crosstabs directly."
+    },
+    {
+     "id": "n12.e1",
+     "verdict": "confirmed",
+     "note": "CBS News analysis (Nov. 24, 2025): more than nine in 10 MAGA Republicans supported the June U.S. strikes on Iran, 'an even higher rate than the already-strong Republican support was for that overall'. No figure is given for Republicans overall."
+    },
+    {
+     "id": "n12.e2",
+     "verdict": "confirmed",
+     "note": "Quote found verbatim in the 2024 platform: 'War breeds Inflation while geopolitical stability brings price stability.'"
+    },
+    {
+     "id": "n12.a1",
+     "verdict": "confirmed",
+     "note": "PRRI 2026 American Values Survey (fielded Aug. 20 to Sept. 7, 2026, 5,539 adults): 36% of Americans agree the U.S. was justified in carrying out military strikes against Iran and 57% disagree. Republicans 71%, independents 32%, Democrats 14%. No MAGA-specific figure is given."
+    }
+   ],
+   "ties": [
+    {
+     "need": 7,
+     "tie": "shown",
+     "objection": "Gallup's 63% figure covers all Republicans rather than MAGA Republicans, and Gallup's October 2025 polling found the share of Republicans who think crime is rising had dropped 36 points since 2024, so the gap over U.S. adults neither isolates MAGA Republicans nor shows that crime weighs on them as heavily as it recently did.",
+     "objection_url": "https://news.gallup.com/poll/697124/crime-seen-less-serious-second-straight-year"
+    },
+    {
+     "need": 8,
+     "tie": "shown",
+     "objection": "MAGA Republicans are not consistently against foreign military involvement: more than nine in ten backed the June 2025 U.S. strikes on Iran and about two-thirds backed possible U.S. military action in Venezuela, against about a third of all Americans, so lower support for aid to Ukraine may reflect views about Ukraine rather than a need to keep American money and troops out of foreign wars.",
+     "objection_url": "https://www.cbsnews.com/news/trump-venezuela-cbs-news-poll-analysis/"
+    },
+    {
+     "need": 9,
+     "tie": "shown",
+     "objection": "Equal approval of releasing the Epstein files masks opposite suspicions: in the same November 2025 Yahoo/YouGov poll only 6% of MAGA Republicans thought the government was hiding Epstein information because it would implicate Trump, against 48% of U.S. adults, while 49% of MAGA Republicans thought it would implicate Democrats, against 36% of U.S. adults.",
+     "objection_url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/combined_pol.pdf"
+    },
+    {
+     "need": 10,
+     "tie": "shown",
+     "objection": "Answering yes to more sanctions in one July 2025 survey does not show that MAGA Republicans need Russia's war checked, since the same survey found 17% of MAGA Republicans viewing Vladimir Putin favorably, against 9% of non-MAGA Republicans and 10% of the public, and only 49% of MAGA Republicans backing military aid to Ukraine, against 62% of U.S. adults.",
+     "objection_url": "https://globalaffairs.org/research/public-opinion-survey/dramatic-rise-republican-support-ukraine"
+    },
+    {
+     "need": 11,
+     "tie": "shown",
+     "objection": "An older age profile does not show that MAGA Republicans press harder than others to keep Social Security and Medicare whole, because KFF found about three in ten MAGA Republicans supporting cuts to Social Security funding and 38% supporting cuts to Medicare funding, while 84% of all U.S. adults opposed major Social Security cuts.",
+     "objection_url": "https://www.kff.org/health-costs/poll-finding/kff-health-tracking-poll-april-2025-publics-view-on-major-cuts-to-federal-health-agencies/"
+    },
+    {
+     "need": 12,
+     "tie": "shown",
+     "objection": "Far higher support for the 2026 Iran war among MAGA Republicans (83%, against 43% of non-MAGA Republicans) points to comfort with military action in the Middle East, not to a need to keep that action short, and the figures reach the page secondhand, through a Brookings article citing a blog's reading of Economist/YouGov polls.",
+     "objection_url": "https://www.brookings.edu/articles/maga-republicans-won-the-party-but-may-lose-the-future/"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "confirmed",
+     "note": "Yahoo/YouGov crosstab Q16, November 21-24, 2025 (columns Total, Dem, Rep, Ind, MAGA, Not MAGA): President Biden 31% 3% 67% 24% 79% 48%; President Trump 38% overall, 3% among MAGA. Comparison reading 31% Biden, 38% Trump is the U.S. adult total."
+    },
+    {
+     "id": "s1",
+     "verdict": "confirmed",
+     "note": "PRRI 2026 American Values Survey (fielded August 20 to September 7, 2026): 27% of Americans agree, down from 31% in 2024; 'Republicans who hold favorable views of Trump are more than twice as likely as those who hold unfavorable views to agree (69% vs. 28%).' The 69% is among Republicans with a favorable view of Trump, as stated; all Republicans are 59%."
+    },
+    {
+     "id": "s2",
+     "verdict": "confirmed",
+     "note": "PRRI 2026 AVS: 35% of Americans agree and 61% disagree; Republicans 66%, independents 30%, Democrats 14%. Quote matches."
+    },
+    {
+     "id": "s3",
+     "verdict": "confirmed",
+     "note": "YouGov article of May 26, 2026 (Economist/YouGov data): MAGA Republicans 50% better, 34% worse; non-MAGA Republicans 11% better, 65% worse; independents 7% better. Quote matches."
+    },
+    {
+     "id": "s4",
+     "verdict": "confirmed",
+     "note": "PRRI survey fielded May 1-18, 2026: 60% of Americans agree; Republicans 69%, independents 59%, Democrats 54%. Quote matches."
+    },
+    {
+     "id": "a0",
+     "verdict": "confirmed",
+     "note": "Yahoo/YouGov crosstab Q4, November 21-24, 2025: 'Focused on America's most important issues' 38% total, 7% Dem, 79% Rep, 27% Ind, 92% MAGA, 58% Not MAGA."
+    },
+    {
+     "id": "a1",
+     "verdict": "confirmed",
+     "note": "Vanderbilt Unity Poll fielded June 6-10, 2025: overall support 39% (46% oppose); Republicans 75%; independents 33%, Democrats 11%. No MAGA-specific figure, so the Republican proxy is correctly labelled."
+    },
+    {
+     "id": "a2",
+     "verdict": "confirmed",
+     "note": "PRRI 2026 AVS: 54% of Americans agree the U.S. should reduce NATO commitments unless European allies spend more (40% disagree); Republicans 77%, independents 55%, Democrats 34%. Quote matches."
+    },
+    {
+     "id": "a3",
+     "verdict": "confirmed",
+     "note": "PRRI May 1-18, 2026: 'Just 44% of Americans agree...'; Republican agreement dipped 'from 75% in 2012 to 63% in 2022, with about seven in ten agreeing today.' No exact 2026 Republican percentage is given, so 'about 70%' is the right reading."
+    },
+    {
+     "id": "a4",
+     "verdict": "confirmed",
+     "note": "PRRI 2026 AVS: 64% of Americans prefer a reliable neighbor and about 32% the mighty-nation statement; 'nearly six in ten Republicans (57%) agree with the second statement.'"
+    },
+    {
+     "id": "c0",
+     "verdict": "confirmed",
+     "note": "Same Yahoo/YouGov Q4 row as a0: 92% MAGA, 38% total."
+    },
+    {
+     "id": "c1",
+     "verdict": "confirmed",
+     "note": "Economist/YouGov February 20-23, 2026: 57% of Americans approve, 23% disapprove; MAGA Republicans (59% of Republicans) 18% approve, 64% disapprove; non-MAGA Republicans 51% approve, 26% disapprove."
+    },
+    {
+     "id": "c2",
+     "verdict": "confirmed",
+     "note": "Yahoo/YouGov crosstab Q6A: 'Focused on it too much' 53% total, 87% Dem, 17% Rep, 57% Ind, 8% MAGA, 34% Not MAGA."
+    },
+    {
+     "id": "c3",
+     "verdict": "confirmed",
+     "note": "KFF poll fielded April 8-15, 2025: public 59% reckless, 41% careful; MAGA supporters 87% careful against 57% of non-MAGA Republicans and Republican-leaning independents. Quote matches."
+    },
+    {
+     "id": "c4",
+     "verdict": "confirmed",
+     "note": "Chicago Council survey fielded July 18-30, 2025: MAGA Republicans 55% say the U.S. strikes the right balance in its support for Israel against 33% of non-MAGA Republicans (41% figure belongs to military aid). Republicans overall 47%."
+    },
+    {
+     "id": "c5",
+     "verdict": "confirmed",
+     "note": "Chicago Council, July 18-30, 2025: 'only a third of MAGA Republicans (35%) support additional economic aid, while nearly six in 10 non-MAGA Republicans endorse it (57%)'; Americans overall 61%."
+    },
+    {
+     "id": "c6",
+     "verdict": "confirmed",
+     "note": "Brookings, Elaine Kamarck and E.J. Dionne Jr., June 4, 2026: 'An Economist/YouGov poll in February 2026 found that while 50% of Americans agreed that Trump was involved in Jeffrey Epstein's crimes, only 5% of MAGA Republicans said so.' Non-MAGA Republicans 29%."
+    },
+    {
+     "id": "c7",
+     "verdict": "corrected",
+     "note": "The question was narrower than the finding says: the Vanderbilt release states 'The poll asked about pardons by Trump of those convicted of violent crimes during the Jan. 6, 2021, attack on the U.S. Capitol, and it found little public support.' Figures (55% MAGA support, three in four Americans opposed) and dates (February 7-9, 2025) are right.",
+     "finding": "In Vanderbilt's February 7-9, 2025 Unity Poll, which asked about Trump's pardons of people convicted of violent crimes during the January 6, 2021 attack on the Capitol, 55% of MAGA supporters backed those pardons, the only group with majority support, while three out of four U.S. adults opposed them.",
+     "group_reading": "55% support (pardons of those convicted of violent crimes)",
+     "comparison_reading": "about 75% oppose",
+     "quote": "Only MAGA supporters show a majority support—55 percent—for the pardons.",
+     "url": "https://news.vanderbilt.edu/2025/02/24/majority-of-republicans-nationally-identify-as-maga-for-first-time-in-unity-poll/"
+    },
+    {
+     "id": "r0",
+     "verdict": "confirmed",
+     "note": "YouGov, May 26, 2026: '87% of current MAGA Republicans voted for Trump in 2024'; 'Among current non-MAGA Republicans, 74% voted for Trump in 2024.' Almost all MAGA Republicans who did not vote for Trump say they did not vote."
+    },
+    {
+     "id": "r1",
+     "verdict": "confirmed",
+     "note": "FEC 'Official 2024 Presidential General Election Results', election date 11/05/2024, page 1 total row: 538 electoral votes, 312 Donald J. Trump (R), 226 Kamala D. Harris (D)."
+    },
+    {
+     "id": "r2",
+     "verdict": "confirmed",
+     "note": "UCSB American Presidency Project text of the 2024 Republican platform: promise 14 reads 'FIGHT FOR AND PROTECT SOCIAL SECURITY AND MEDICARE WITH NO CUTS, INCLUDING NO CHANGES TO THE RETIREMENT AGE'; the quoted 'will not cut one penny' sentence is in Chapter Six. Twenty promises listed."
+    },
+    {
+     "id": "r3",
+     "verdict": "corrected",
+     "note": "The dose figures (60% vs 70%) are from the October 31 to November 7, 2023 Monitor, but KFF says that 10-point gap 'is within the margin of sampling error', and the safety-confidence figures (29% vs 44%) carry the chart source note 'KFF COVID-19 Vaccine Monitor (Sept. 6-13, 2023)', not the November survey. Article published December 14, 2023.",
+     "finding": "KFF's COVID-19 Vaccine Monitor of October 31 to November 7, 2023 found 60% of Republicans and Republican-leaning independents who support the MAGA movement and 70% of those who do not had received at least one dose of a COVID-19 vaccine, a gap KFF says is within the margin of sampling error; in KFF's September 6-13, 2023 survey, 29% of MAGA supporters against 44% of non-MAGA Republicans expressed confidence in the safety of COVID-19 vaccines.",
+     "group_reading": "60%",
+     "comparison_reading": "70% (gap within margin of sampling error)",
+     "quote": "similar majorities of both those who support the MAGA movement (60%) and those who do not support the MAGA movement (70%) say they have received at least one dose of a COVID-19 vaccine (10 percentage points is within the margin of sampling error).",
+     "url": "https://www.kff.org/health-information-trust/kff-covid-19-vaccine-monitor-maga-republicans-relationship-with-covid-19-vaccines/"
+    },
+    {
+     "id": "sp0",
+     "verdict": "confirmed",
+     "note": "UMass Amherst release: survey Aug. 21-26, 2026 found a 9-point drop since March; chart shows very much 34% to 31%, somewhat 43% to 37%, not at all 23% to 32% (so 77% to 68% at least somewhat). Quote matches."
+    },
+    {
+     "id": "sp1",
+     "verdict": "confirmed",
+     "note": "Yahoo/YouGov crosstab Q20D: Mostly agree 66% total, 34% MAGA, 61% Not MAGA; Mostly disagree 18% total, 38% MAGA; Not sure 16% total, 28% MAGA."
+    },
+    {
+     "id": "sp2",
+     "verdict": "confirmed",
+     "note": "Fox News Digital, Diana Stancy, November 12, 2025: Trump defended H-1B visas to Laura Ingraham as a way to 'bring in talent'; Greene quoted: 'I am solidly against you being replaced by foreign labor, like with H1Bs.' Article also reports Bannon calling the program a 'scam'."
+    },
+    {
+     "id": "sp3",
+     "verdict": "confirmed",
+     "note": "Chicago Council, July 18-30, 2025: MAGA Republicans 'divided (49% support vs. 50% oppose)'; non-MAGA Republicans 57% support, 41% oppose; Americans overall 62%, up from 52%. Quote matches."
+    },
+    {
+     "id": "sp4",
+     "verdict": "confirmed",
+     "note": "Yahoo/YouGov crosstab Q39: Yes 74% total, 60% MAGA (62% Not MAGA); No 14% MAGA; Not sure 26% MAGA. Q5D: Trump's handling of the Epstein investigation approved by 70% of MAGA Republicans."
+    }
+   ],
+   "ties": []
+  }
+ }
 }

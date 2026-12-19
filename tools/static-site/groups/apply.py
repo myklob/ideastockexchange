@@ -18,7 +18,7 @@ on the tie would raise Drives for a reason that is not one. Every sentence that 
 standalone.py, and one that fails is held back and listed, with whatever rested on it. A group already in groups.csv
 is left as it is: the tables only grow, and nothing argued is deleted.
 
-usage: python3 apply.py --today YYYY-MM-DD [--only key,key] [--content DIR] [--found DIR] [--waves DIR] [--report FILE] [--dry]
+usage: python3 apply.py --today YYYY-MM-DD [--only key,key] [--content DIR] [--found DIR] [--waves DIR] [--audit FILE] [--report FILE] [--dry]
 then:  python3 tools/static-site/sync_content.py --to-workbook, then --check
 """
 import glob
@@ -46,7 +46,19 @@ CONFLICTS = ['abortion and reproductive rights', 'immigration', 'taxes and the s
 # A need is common ground only when its tie says so: the tie is the claim Drives scores, so a tie that claims a gap
 # ("a larger share of ...") files the need with the group's distinctive needs, whatever the researcher flagged.
 SAME = re.compile(r"\b(?:about|roughly|nearly|almost) (?:the same|as (?:many|much|likely|often))\b|\bequally\b|\bsimilar (?:shares?|rates?)\b|"
-                  r"\bas (?:many|much|likely|often) as\b|\bno (?:more|less) (?:likely )?than\b", re.I)
+                  r"\bas (?:many|much|likely|often) as\b|\bno (?:more|less) (?:likely )?than\b|\bthe same (?:rate|share|level|proportion)\b", re.I)
+# A tie can be true and still not bear on its need (who favors the group, an age profile for a pension need). Three
+# readers judged every tie for that (audit.json). A tie at least two of them found unfit is filed all the same, since
+# nothing filed is ever taken down, but its row is marked with the fault and a reader's reason, and the group page
+# shows its Drives and Interest score as not shown and lists the need last.
+FAULTS = ('backwards', 'against', 'elsewhere', 'internal', 'no_comparison', 'institutional')
+
+
+def unfit_mark(v):
+    """The marks an audited tie leaves on its need's row: the fault most readers named and the first reason given for it."""
+    if not v or not v.get('unfit') or v.get('fault') not in FAULTS: return {}
+    why = next((w for f, w in zip(v.get('votes') or [], v.get('why') or []) if f == v['fault'] and clean(w)), '')
+    return {'unfit': v['fault'], 'unfit_why': cap(why)}
 RUNGS = ('physiological', 'safety', 'belonging', 'esteem', 'self-actualization', 'below-floor')
 GOOD = ('confirmed', 'corrected')
 
@@ -125,6 +137,12 @@ def read_as(gr, cr, cg):
     return f'{gr} against {cr}' + ('' if named else f' ({cg})')
 
 
+def alike(a, b):
+    """Whether two names for a group mostly repeat each other ("MAGA supporters" and "MAGA movement supporters")."""
+    x, y = set(re.findall(r"[\w'-]+", a.lower())), set(re.findall(r"[\w'-]+", b.lower()))
+    return bool(x and y) and len(x & y) / len(x | y) >= 0.6
+
+
 def after_need(text):
     """What a need asks for: the words after its first "need" or "needs"."""
     m = re.search(r'\bneeds?\b\s*(.*)', text)
@@ -171,18 +189,19 @@ class Filer:
                  extra=extra({'url': ev.get('url'), 'checked': self.today}))
         return True
 
-    def group(self, g, found):
+    def group(self, g, found, audit=None):
         key, r, vs = g['key'], found['research'], found.get('verdicts') or {}
-        rep = self.report.setdefault(key, {'needs': 0, 'findings': 0, 'held': [], 'dropped': [], 'not_shown': [], 'not_common': [], 'rows': 0})
+        audit = audit or {}
+        rep = self.report.setdefault(key, {'needs': 0, 'findings': 0, 'held': [], 'dropped': [], 'not_shown': [], 'not_common': [], 'unfit': [], 'rows': 0})
         verdicts = {v['id']: v for v in vs.get('items', []) if v.get('id')}
         ties = {t['need']: t for t in vs.get('ties', []) if isinstance(t.get('need'), int)}
         name, stem = g['name'], g.get('stem') or key
         # the other names are the wave file's list (the owner's word among them), then up to three the researcher
         # found; a note about a name is never a name
-        also, seen = [], {name.lower()}
+        also, seen = [], [name]
         for a in list(g.get('also') or []) + [x for x in (r.get('aka') or []) if not re.search(r'\bowner\b|\bmust not\b', str(x))][:3]:
             a = clean(a)
-            if a and a.lower() not in seen: also.append(a); seen.add(a.lower())
+            if a and not any(alike(a, b) for b in seen): also.append(a); seen.append(a)
         # the line under the title names the comparison group; the researcher's account of which figures compare
         # with whom goes with the note on how well the record speaks for the group
         short = clean(g.get('compare') or g.get('comparison') or r.get('comparison'))
@@ -198,11 +217,13 @@ class Filer:
             row.update(size=clean(r.get('size')) if size['_verdict'] == 'confirmed' else cap(size['finding']),
                        size_source=source_of(size, size['_moved']), size_url=size['url'])
         self.groups.append({k: v for k, v in row.items() if v})
-        rep['first_person'] = [f for f, v in row.items() if FIRST_PERSON.search(v or '')]
+        rep['first_person'] = [f for f, v in row.items() if not f.endswith('url') and FIRST_PERSON.search(v or '')]
 
         filed = {}
         for i, n in enumerate(r.get('needs') or []):
             need, tie_text = cap(n.get('need')), cap(n.get('tie_claim'))
+            mark = unfit_mark(audit.get(str(i)))
+            if mark: rep['unfit'].append({'need': need, 'tie': tie_text, 'fault': mark['unfit']})
             why = bad_words(need) or bad_words(tie_text)
             if why: rep['held'].append({'what': 'need', 'text': need, 'tie': tie_text, 'why': why}); continue
             evid = [e for e in (judged(verdicts, f'n{i}.e{j}', ev) for j, ev in enumerate(n.get('evidence') or [])) if e]
@@ -231,9 +252,10 @@ class Filer:
                              extra=extra({'url': url if ok else '', 'checked': self.today if ok else ''}))
             shared = bool(n.get('shared_with_most')) and bool(SAME.search(tie_text))
             if n.get('shared_with_most') and not shared: rep['not_common'].append(tie_text)
-            x = {'rung': n.get('rung') if n.get('rung') in RUNGS else '', 'shared': 'yes' if shared else '',
+            x = dict(mark, rung=n.get('rung') if n.get('rung') in RUNGS else '', shared='yes' if shared else '')
+            x.update({
                  'confirm': cap(n.get('would_confirm')) if n.get('status') == 'likely' else '',
-                 'why': cap(n.get('reasoning')) if n.get('status') == 'likely' else ''}
+                 'why': cap(n.get('reasoning')) if n.get('status') == 'likely' else ''})
             both = next((e for e in evid if clean(e.get('group_reading')) and clean(e.get('comparison_reading'))), None)
             if both:
                 cg = clean(both.get('comparison_group'))
@@ -273,6 +295,25 @@ class Filer:
         rep['rows'] = sum(1 for e in self.edges if e.get('page') == key)
 
 
+def mark_filed(tables, key, found, audit):
+    """Mark the rows of a group filed before its ties were audited: the need's row takes the same marks a new filing
+    gives it, and nothing else on the row or anywhere else changes. Returns how many rows were marked."""
+    text_of = {p['key']: clean(p.get('text')) for p in tables.pages}
+    needs = (found.get('research') or {}).get('needs') or []
+    n = 0
+    for i, v in audit.items():
+        mark = unfit_mark(v)
+        if not mark or not i.isdigit() or int(i) >= len(needs): continue
+        want = cap(needs[int(i)].get('need'))
+        for e in tables.edges:
+            if e.get('page') == key and e.get('section') == 'group_need' and text_of.get(e.get('claim')) == want:
+                x = IT.parse_extra(e.get('extra'))
+                if x.get('unfit'): continue
+                x.update({k: cell(v) for k, v in mark.items()})
+                e['extra'] = IT.fmt_extra(x); n += 1
+    return n
+
+
 def main():
     a = sys.argv[1:]
     get = lambda flag, default=None: a[a.index(flag) + 1] if flag in a else default
@@ -283,24 +324,29 @@ def main():
     waves = {}
     for f in sorted(glob.glob(os.path.join(get('--waves', HERE), 'wave_*.json'))):
         for g in json.load(open(f))['groups']: waves[g['key']] = g
+    audits = json.load(open(get('--audit', os.path.join(HERE, 'audit.json')))) if os.path.exists(get('--audit', os.path.join(HERE, 'audit.json'))) else {}
     tables = K.Tables(content)
     have = {g['key'] for g in tables.groups}
     filer = Filer(tables, today)
+    changed = False
     for f in sorted(glob.glob(os.path.join(get('--found', os.path.join(HERE, 'found')), '*.json'))):
         found = json.load(open(f))
         key = found['key']
         if only and key not in only: continue
-        if key in have: print(f'{key}: already filed, left as it is'); continue
+        if key in have:
+            marked = mark_filed(tables, key, found, {i: v for i, v in (audits.get(key) or {}).items() if v.get('unfit')})
+            print(f'{key}: already filed, left as it is' + (f'; {marked} unfit ties marked on its rows' if marked else '')); changed |= bool(marked)
+            continue
         if not found.get('verdicts'): print(f'{key}: owed a second reader, not filed'); continue
         if key not in waves: print(f'{key}: in no wave file, not filed'); continue
-        filer.group(waves[key], found)
+        filer.group(waves[key], found, {i: v for i, v in (audits.get(key) or {}).items() if v.get('unfit')})
         rep = filer.report[key]
         print(f"{key}: {rep['needs']} needs, {rep['findings']} findings, {len(rep['not_shown'])} ties not shown, "
-              f"{len(rep['held'])} held, {len(rep['dropped'])} dropped, {len(rep['not_common'])} flagged common whose tie claims a gap, {rep['rows']} group rows")
+              f"{len(rep['held'])} held, {len(rep['dropped'])} dropped, {len(rep['not_common'])} flagged common whose tie claims a gap, {len(rep['unfit'])} unfit ties, {rep['rows']} group rows")
         if rep.get('first_person'): print(f"  {key}: first person left in {', '.join(rep['first_person'])}; reword it in IMPERSONAL")
     print(f'new pages {len(filer.pages)}, new rows {len(filer.edges)}, new groups {len(filer.groups)}')
     if get('--report'): json.dump(filer.report, open(get('--report'), 'w'), indent=1, ensure_ascii=False)
-    if '--dry' in a or not filer.groups: return
+    if '--dry' in a or not (filer.groups or changed): return
     IT.write_csv(tables.pages + filer.pages, tables.edges + filer.edges, content, topics=tables.topics, groups=tables.groups + filer.groups)
     print('now run: python3 tools/static-site/sync_content.py --to-workbook, then --check '
           '(never sync_content.py with no flag: it overwrites the CSVs from the workbook)')
