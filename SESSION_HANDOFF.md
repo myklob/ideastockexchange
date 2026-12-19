@@ -63,7 +63,12 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
    `~/.claude/projects/-home-user-ideastockexchange/424c30b3-681a-5aa5-afb5-9df4d396a1ab/subagents/workflows/`
    (`wf_bf6fd00b-a29`: Forward Party, MAGA, Latter-day Saints, Catholics, abortion-rights activists, adults under 30;
    `wf_f5a915a2-acd`: billionaires, tech founders, Reform Jews, Muslim Americans, Denver residents without cars, women
-   without children). Those journals live only in the first session's container; run `python3 groups/collect.py <journal dir>`
+   without children). Both runs were cut off by the 5-hour usage limit at about 07:00 UTC: billionaires and tech
+   founders finished research (now in `found/`), the other ten did not. The second reading is now cut in three parts
+   (a, b, c; see `collect.py`), and `python3 groups/collect.py --checks key,key` writes each part a group is owed to
+   `checks/` and prints the groups to pass to `research.js` with `"dir"` set to the absolute path of `groups/`, so the
+   run's arguments stay small. Run `wf_7344fb1e-d9a` (10:45 UTC) is the Forward Party's research plus the second
+   reading of billionaires and tech founders. Those journals live only in the first session's container; run `python3 groups/collect.py <journal dir>`
    and commit `found/` whenever a group finishes. A group with `"verdicts": null` is owed a second reader: pass it
    to `research.js` with its `research` object in the args and the script skips straight to the second reader.
    Then wave B. Agents use `agentType: 'fact-checker'`; WebSearch is capped at about 200 calls a turn across all

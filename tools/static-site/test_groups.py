@@ -291,9 +291,6 @@ class TheLiveTables(unittest.TestCase):
         self.assertEqual(bool(rows), bool(self.groups))
 
 
-if __name__ == '__main__':
-    unittest.main()
-
 
 def _ev(finding, url, kind='survey', gr='', cr='', cg=''):
     return dict(kind=kind, finding=finding, group_reading=gr, comparison_reading=cr, comparison_group=cg, question='',
@@ -473,3 +470,7 @@ class TheFiler(unittest.TestCase):
         with open(os.path.join(self.content, 'edges.csv')) as fh: before = fh.read()
         self.assertIn('already filed', self.run_filer())
         with open(os.path.join(self.content, 'edges.csv')) as fh: self.assertEqual(fh.read(), before)
+
+
+if __name__ == '__main__':
+    unittest.main()

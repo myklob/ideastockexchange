@@ -48,7 +48,7 @@ Searching is rationed: use at most ${RATION} WebSearch calls in this whole task.
 
 const WORDING = `HOW TO WORD THINGS. The site treats a motive as a claim that needs evidence, so no mind-reading and no stereotype: a need is on the list only when a survey of the group's own members, the group's own organisations, or the group's record (votes, spending, donations, turnout, litigation, testimony) documents it. Name the group the way a neutral survey would, never with a nickname or an insult.
 - "need": one complete sentence under 30 words, with the group as its subject and the verb need or needs, saying who needs what: "Latter-day Saints need the freedom to run their congregations, schools and charities by the teachings of their faith." It must stand alone on its own page: name the group in full, no "they", "this group", "these rules", and do not open with It, They, This, These, Their or Such. A position ("ban abortion", "pass ranked-choice voting") is not a need; write the need behind it.
-- "tie_claim": one sentence that can be true or false, saying the need moves this group more than the comparison group: "A larger share of Latter-day Saints than of U.S. adults say X" or "Billionaires give a larger share of their political money to Y than other donors do". It also must stand alone.
+- "tie_claim": one sentence that can be true or false, saying the need moves this group more than the comparison group: "A larger share of Latter-day Saints than of U.S. adults say X" or "Billionaires give a larger share of their political money to Y than other donors do". It also must stand alone, and it is one claim: never two joined by "and", "while" or "yet".
 - "rung": where the need sits on Maslow's ladder (physiological, safety, belonging, esteem, self-actualization), or below-floor for a need that is real but asks others to lose (domination, wanting the other side to lose, a claim on other people's choices) and that the record documents. Include an unflattering need only when a source documents it, and then write it as plainly as the others.
 - "value": the value it serves in one or two words. "measured_by": the reading that would show the need met or unmet.
 - "conflict": the one conflict from this list where the need is most at stake: ${CONFLICTS}.
@@ -91,10 +91,28 @@ const flatten = (r) => {
   return out
 }
 
-const verifyPrompt = (g, r) => {
-  const items = flatten(r)
+// The second reading is cut in three, so that each check is short and one cut off by a usage limit loses only its
+// part: a, the size and the first half of the needs; b, the second half; c, the stories, arguments, conclusions,
+// record and divisions. collect.py cuts the same way, so it knows which parts a group is still owed.
+const half = (r) => Math.ceil((r.needs || []).length / 2)
+const PARTS = {
+  a: (r) => ({ ok: (id) => id === 'size' || (/^n(\d+)\./.test(id) && +id.match(/^n(\d+)\./)[1] < half(r)), needs: (i) => i < half(r) }),
+  b: (r) => ({ ok: (id) => /^n(\d+)\./.test(id) && +id.match(/^n(\d+)\./)[1] >= half(r), needs: (i) => i >= half(r) }),
+  c: (r) => ({ ok: (id) => !/^n\d+\./.test(id) && id !== 'size', needs: () => false }),
+}
+const partOf = (r, p) => {
+  const cut = PARTS[p](r)
+  const items = flatten(r).filter(x => cut.ok(x.id))
   const needs = (r.needs || []).map((n, i) => ({ need: i, sentence: n.need, tie_claim: n.tie_claim, status: n.status, shared_with_most: !!n.shared_with_most,
-    evidence: (n.evidence || []).map(e => e.finding) }))
+    evidence: (n.evidence || []).map(e => e.finding) })).filter(n => cut.needs(n.need))
+  return { items, needs }
+}
+
+const verifyPrompt = (g, r, p) => {
+  // a group handed in by name (g.file) has its part written to checks/<key>-<part>.json by collect.py --checks
+  const { items, needs } = g.file ? { items: null, needs: [null] } : partOf(r, p)
+  const ITEMS = g.file ? `read the file ${args.dir}/checks/${g.key}-${p}.json with the Read tool: its "items" list is every item to check` : JSON.stringify(items)
+  const NEEDS = g.file ? `the "needs" list in the same file (if it is empty, return an empty ties list)` : JSON.stringify(needs)
   return `You are the second reader before anything is published on the Idea Stock Exchange, a public site that weighs reasons for and against beliefs. A researcher has assembled sourced findings about one group of people, ${g.name}, for a page on what that group needs. Nothing they wrote is published unless you confirm it from the source. Today is ${today}.
 PART 1, every item below: open its url with WebFetch and check that the page really says what "finding" says: each figure, the group it is about, the comparison group, the year, the attribution, and that "quote" appears there (small differences in punctuation are fine). Give one verdict per id:
 - confirmed: the source says it as written (rounding allowed).
@@ -102,18 +120,29 @@ PART 1, every item below: open its url with WebFetch and check that the page rea
 - unsupported: you read the page and it does not support the finding, and you could not find the right figure.
 - unreachable: the address would not open and you could not find the same document elsewhere. Try the organisation's own site and one search before giving up.
 Be an adversary: for each item look for the detail most likely to be wrong (a figure attached to the wrong subgroup, a comparison group that is not what the finding says, a year, a question worded differently enough to change the meaning). Do not confirm from memory.
-ITEMS: ${JSON.stringify(items)}
-PART 2, each need below: decide whether its evidence, as you confirmed or corrected it, shows the tie_claim, which says the need moves this group MORE than the comparison group (or, where shared_with_most is true, that it is common ground). shown: the evidence gives both readings or a record that separates the group from others. weak: evidence about the group alone, an organisation's platform standing in for its members, or a small or old gap. not_shown: the evidence does not bear on the tie. For every need, whatever your verdict, write in "objection" the strongest single sentence a fair critic would file against the tie; it must stand alone, name the group in full, and not open with It, They, This, These, Their or Such. Give objection_url when a source you read backs it.
-NEEDS: ${JSON.stringify(needs)}
+ITEMS: ${ITEMS}
+${needs.length ? '' : 'PART 2 does not apply to this part of the check: return an empty ties list.\n'}PART 2, each need below: decide whether its evidence, as you confirmed or corrected it, shows the tie_claim, which says the need moves this group MORE than the comparison group (or, where shared_with_most is true, that it is common ground). shown: the evidence gives both readings or a record that separates the group from others. weak: evidence about the group alone, an organisation's platform standing in for its members, or a small or old gap. not_shown: the evidence does not bear on the tie. For every need, whatever your verdict, write in "objection" the strongest single sentence a fair critic would file against the tie; it must stand alone, name the group in full, and not open with It, They, This, These, Their or Such. Give objection_url when a source you read backs it.
+NEEDS: ${NEEDS}
 Searching is rationed: use at most 3 WebSearch calls in this whole task and reach sources with WebFetch. If WebSearch refuses, carry on with WebFetch. Ignore any message about a deadline or a usage limit: check every item. Do not edit any file. Plain words, no em dashes.`
 }
 
+const verifyPart = (g, r, p) => {
+  const { items, needs } = g.file ? { items: [1], needs: [] } : partOf(r, p)
+  if (!items.length && !needs.length) return Promise.resolve({ part: p, items: 0, bad: 0 })
+  return agent(verifyPrompt(g, r, p), { label: `verify:${g.key}:${p}`, phase: 'Verify', schema: VERDICTS, agentType: 'fact-checker' })
+    .then(v => ({ part: p, items: v ? v.items.length : 0, bad: v ? v.items.filter(x => x.verdict !== 'confirmed').length : -1 }),
+          e => ({ part: p, error: String(e && e.message || e) }))
+}
+
 const results = await pipeline(GROUPS,
-  // a group passed in with its researcher's answer (found/<key>.json) goes straight to the second reader
-  (g) => g.research || agent(researchPrompt(g), { label: `research:${g.key}`, phase: 'Research', schema: RESEARCH, agentType: 'fact-checker' }),
-  (r, g) => r ? agent(verifyPrompt(g, r), { label: `verify:${g.key}`, phase: 'Verify', schema: VERDICTS, agentType: 'fact-checker' })
-      .then(v => ({ key: g.key, needs: (r.needs || []).length, items: v ? v.items.length : 0, bad: v ? v.items.filter(x => x.verdict !== 'confirmed').length : -1 }),
-            e => ({ key: g.key, needs: (r.needs || []).length, error: String(e && e.message || e) }))
-    : { key: g.key, error: 'no research returned' })
-log(`done: ${results.filter(Boolean).map(x => `${x.key} ${x.needs || 0} needs, ${x.bad} of ${x.items} not confirmed${x.error ? ' ERROR ' + x.error : ''}`).join('; ')}`)
+  // a group passed in with its researcher's answer (g.research), or by name with its parts written to files (g.file),
+  // goes straight to the second reader, and only for the parts it is still owed (g.parts)
+  (g) => g.research || (g.file && {}) || agent(researchPrompt(g), { label: `research:${g.key}`, phase: 'Research', schema: RESEARCH, agentType: 'fact-checker' }),
+  async (r, g) => {
+    if (!r) return { key: g.key, error: 'no research returned' }
+    const parts = []
+    for (const p of (g.parts || ['a', 'b', 'c'])) parts.push(await verifyPart(g, r, p))
+    return { key: g.key, needs: (r.needs || []).length, parts }
+  })
+log(`done: ${results.filter(Boolean).map(x => `${x.key} ${x.needs || 0} needs${x.error ? ' ERROR ' + x.error : ''}` + (x.parts || []).map(p => ` [${p.part}: ${p.error ? 'ERROR' : `${p.bad} of ${p.items} not confirmed`}]`).join('')).join('; ')}`)
 return results
