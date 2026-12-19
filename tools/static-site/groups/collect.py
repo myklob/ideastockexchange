@@ -14,6 +14,10 @@ usage: python3 collect.py JOURNALDIR [JOURNALDIR ...]
   prints, for each group, how far it got, and the keys still owed a researcher or a second reader (with the parts)
        python3 collect.py --checks key,key
   writes checks/<key>-<part>.json for each part a group is owed and prints the groups to pass to research.js
+       python3 collect.py --audit-inputs key,key
+  writes checks/audit-<key>.json, what the three tie readers of audit.js are given, and prints the run's arguments
+       python3 collect.py --audit JOURNALDIR [JOURNALDIR ...]
+  keeps three readers' verdicts on whether each tie bears on its need in audit.json, which apply.py reads
 """
 import json, os, re, sys
 
@@ -141,7 +145,73 @@ def owed(keys, out=FOUND):
     return need_r, need_v
 
 
+def waves():
+    """key -> the group as research.js was given it, from every wave_*.json."""
+    return {g['key']: g for f in sorted(os.listdir(HERE)) if f.startswith('wave_') and f.endswith('.json')
+            for g in json.load(open(os.path.join(HERE, f), encoding='utf-8'))['groups']}
+
+
+def audit_inputs(keys, out=os.path.join(HERE, 'checks')):
+    """Write checks/audit-<key>.json: what audit.js's readers see of each need. That is its sentence, whether it is
+    current or likely and under what scenario, whether it is shared with most people, its tie, how the second reader
+    found the tie, and the findings the second reader confirmed (a corrected one in its corrected words). Returns
+    the batches to pass to audit.js, two groups to a batch."""
+    os.makedirs(out, exist_ok=True)
+    given = waves()
+    for key in keys:
+        rec = json.load(open(os.path.join(FOUND, key + '.json'), encoding='utf-8'))
+        r, v = rec['research'], rec.get('verdicts') or {}
+        by = {it['id']: it for it in v.get('items') or []}
+        ties = {t.get('need'): t.get('tie') for t in v.get('ties') or []}
+        needs = []
+        for i, n in enumerate(r.get('needs') or []):
+            got = []
+            for j, e in enumerate(n.get('evidence') or []):
+                it = by.get('n%d.e%d' % (i, j)) or {}
+                if it.get('verdict') == 'confirmed': got.append(e.get('finding'))
+                elif it.get('verdict') == 'corrected' and it.get('finding'): got.append(it['finding'])
+            needs.append({'need_id': i, 'need': n.get('need'), 'status': n.get('status'), 'scenario': n.get('scenario') or '',
+                          'shared_with_most': bool(n.get('shared_with_most')), 'tie_claim': n.get('tie_claim'),
+                          'second_reader': ties.get(i), 'confirmed_findings': got})
+        g = given.get(key, {})
+        doc = {'group': g.get('name') or r.get('name'), 'key': key, 'comparison_group': g.get('comparison') or r.get('comparison'), 'needs': needs}
+        with open(os.path.join(out, 'audit-%s.json' % key), 'w', encoding='utf-8') as fh: json.dump(doc, fh, indent=1, ensure_ascii=False)
+    return [keys[i:i + 2] for i in range(0, len(keys), 2)]
+
+
+def tie_audit(dirs, out=os.path.join(HERE, 'audit.json')):
+    """Three readers' judgement of every tie (agents labelled audit:r<reader>:b<batch>), kept in audit.json beside what
+    it already holds: a tie at least two readers found unfit is marked unfit, under the fault most of them named, and
+    every reader's verdict and reason is kept so the decision can be traced."""
+    kept = json.load(open(out, encoding='utf-8')) if os.path.exists(out) else {}
+    votes = {}
+    for lab, res in journals(dirs).items():
+        m = re.match(r'audit:r(\d+):b\d+$', lab or '')
+        if not m: continue
+        for v in res.get('verdicts') or []:
+            votes.setdefault(v['key'], {}).setdefault(str(v['need_id']), {})[int(m.group(1))] = (v['fault'], v.get('why') or '')
+    for key, needs in votes.items():
+        for i, by in needs.items():
+            fs = [by[r][0] for r in sorted(by)]
+            bad = [f for f in fs if f != 'none']
+            unfit = len(bad) >= 2
+            kept.setdefault(key, {})[i] = {'unfit': unfit, 'fault': max(bad, key=lambda f: (bad.count(f), -bad.index(f))) if unfit else 'none',
+                                           'votes': fs, 'why': [by[r][1] for r in sorted(by)]}
+    with open(out, 'w', encoding='utf-8') as fh: json.dump(kept, fh, indent=1, ensure_ascii=False, sort_keys=True)
+    return kept
+
+
 if __name__ == '__main__':
+    if '--audit' in sys.argv:
+        # python3 collect.py --audit JOURNALDIR ...: keep the readers' verdicts on every tie in audit.json
+        for key, needs in sorted(tie_audit([a for a in sys.argv[1:] if not a.startswith('--')]).items()):
+            bad = ['%d (%s)' % (i, needs[str(i)]['fault']) for i in sorted(int(i) for i, v in needs.items() if v['unfit'])]
+            print(f"{key}: {len(needs)} ties judged, unfit: {', '.join(bad) or 'none'}")
+        sys.exit(0)
+    if '--audit-inputs' in sys.argv:
+        # python3 collect.py --audit-inputs key,key: write what the tie readers see and print audit.js's arguments
+        keys = sys.argv[sys.argv.index('--audit-inputs') + 1].split(',')
+        print(json.dumps({'dir': HERE, 'batches': audit_inputs(keys)})); sys.exit(0)
     if '--checks' in sys.argv:
         # python3 collect.py --checks key,key: write the second readers' files and print the run's groups as JSON
         keys = sys.argv[sys.argv.index('--checks') + 1].split(',')
@@ -152,7 +222,6 @@ if __name__ == '__main__':
         r, v = rec.get('research') or {}, rec.get('verdicts')
         bad = sum(1 for it in (v or {}).get('items', []) if it.get('verdict') != 'confirmed')
         print(f"{key}: {len(r.get('needs') or [])} needs, " + (f"{len(v.get('items') or [])} sources read back, {bad} not confirmed as written" if v else 'no second reader yet'))
-    waves = [json.load(open(os.path.join(HERE, f), encoding='utf-8')) for f in sorted(os.listdir(HERE)) if f.startswith('wave_') and f.endswith('.json')]
-    need_r, need_v = owed([g['key'] for w in waves for g in w['groups']])
+    need_r, need_v = owed(list(waves()))
     print('owed a researcher:', ', '.join(need_r) or 'none')
     print('owed a second reader:', ', '.join(f"{k} ({', '.join(ps)})" for k, ps in need_v.items()) or 'none')

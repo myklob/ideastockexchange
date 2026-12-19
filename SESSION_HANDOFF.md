@@ -73,11 +73,19 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
    to `research.js` with its `research` object in the args and the script skips straight to the second reader.
    Then wave B. Agents use `agentType: 'fact-checker'`; WebSearch is capped at about 200 calls a turn across all
    agents, so run one wave per turn.
-   Filed so far (2026-12-19, `groups/apply.py`): billionaires, technology founders and investors, Forward Party
-   members. Run `wf_b33c4a3e-d28` (11:15 UTC) is researching MAGA Republicans, Latter-day Saints, Catholics and
-   abortion-rights activists. Still owed a researcher: Reform Jews, Muslim Americans, Denver residents without cars,
-   adults under 30, women without children, and all of wave B. A group already in `groups.csv` is skipped by
-   `apply.py`, so file each new group with `--only key` and never refile a filed one without reverting it first.
+   Filed (2026-12-19, `groups/apply.py`): billionaires, technology founders and investors, Forward Party members
+   (merged in the first pull request), then MAGA Republicans, Latter-day Saints, Catholics and abortion-rights
+   activists. Run `wf_1d3da436-f5a` (12:18 UTC) is researching Reform Jews, Muslim Americans, Denver residents without
+   cars, adults under 30 and women without children. Wave B is not started. A group already in `groups.csv` is skipped
+   by `apply.py` (only its tie marks, below, are added), so refiling everything is safe.
+2b. [x] Tie audit. Three readers judge whether each need's tie shows the need moves this group more than its
+   comparison group (`groups/audit.js`, run with the arguments `python3 groups/collect.py --audit-inputs key,key` prints
+   after writing its inputs to `checks/audit-<key>.json`). `python3 groups/collect.py --audit <run dir>` writes
+   `groups/audit.json`; a tie two of three readers find unfit (it runs backwards, says the reverse, is about another
+   group, compares the group with itself, names no comparison, or is about an institution and not its members) is
+   filed with `unfit` and `unfit_why` on its row, and the page shows its Drives and Interest score as "not shown" and
+   lists it last with the reason. Nothing is deleted. Run `wf_db05ee61-2fc` judged the seven filed groups: 15 of 86 ties
+   unfit, 5 of them on the three groups already published. Each new group gets the same audit before it is filed.
 3. [x] Tables: `GROUP_SECTIONS`, `GROUP_COLS`, `group_rows()`, `read_groups()`, the skip in `tables_to_specs`, the
    workbook sheet (`write_entry`, including `wb._sheets`), `write_csv`, `sync_content.py` in all three modes,
    `intake.Tables.keys`, `publish.py` (needed nothing: the gated build stages no `groups.csv`, so its site has no
@@ -95,7 +103,7 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
 7. [ ] Checks: `python3 tools/static-site/run_tests.py`, `python3 tools/check_templates.py`, a full build with its
    link check (0 broken), a look in a browser at 1280 and 390 pixels (done 2026-12-19: no overflow, no script errors,
    axe clean on a group page, `groups.html`, `conflicts.html`, a need page, a tie page and `interests.html`). Then merge `master` in, open a pull request, and merge it
-   once its checks pass.
+   once its checks pass. The first three groups were merged this way; each later batch goes the same route.
 8. [ ] Tell the owner in plain words what was built and decided, and answer the Forward Party questions directly
    from `found/forward-party-members.json` (needs, what sets members apart, stories, arguments, conclusions others
    reject), saying what could not be sourced.

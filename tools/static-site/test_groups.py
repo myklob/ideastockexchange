@@ -328,7 +328,10 @@ FOUND = {'key': 'riders', 'research': {
          'evidence': [_ev('In 2023, 50% of Denver bike commuters and 52% of other adults ranked a balanced budget as important.', 'https://denvergov.org/poll')], 'against': []},
         {'need': 'Denver bike commuters need parks near home.', 'rung': 'belonging', 'conflict': 'housing and zoning', 'status': 'current',
          'shared_with_most': True, 'tie_claim': 'A larger share of Denver bike commuters than of other Denver adults visit a park weekly.',
-         'evidence': [_ev('In 2023, 70% of Denver bike commuters and 66% of other adults visited a park weekly.', 'https://denvergov.org/poll')], 'against': []}],
+         'evidence': [_ev('In 2023, 70% of Denver bike commuters and 66% of other adults visited a park weekly.', 'https://denvergov.org/poll')], 'against': []},
+        {'need': 'Denver bike commuters need bike shops close to home.', 'rung': 'safety', 'conflict': 'transportation', 'status': 'current',
+         'tie_claim': 'A larger share of Denver bike shop owners than of other Denver business owners like Denver bike commuters.',
+         'evidence': [_ev('In 2023, 90% of Denver bike shop owners said they liked bike commuters.', 'https://denvergov.org/poll')], 'against': []}],
     'stories': [{'story': 'Many Denver bike commuters hold that the streets were built for cars and nobody else.', 'rejected_by': 'Most drivers',
                  'evidence': _ev('A Denver bike advocacy group says the streets were built for cars.', 'https://example.org/story', 'platform')},
                 {'story': 'Many Denver bike commuters hold that drivers hate them.', 'evidence': _ev('Drivers hate riders.', 'https://example.org/no')}],
@@ -352,6 +355,7 @@ FOUND = {'key': 'riders', 'research': {
         {'id': 'n3.e0', 'verdict': 'confirmed', 'note': ''},
         {'id': 'n4.e0', 'verdict': 'confirmed', 'note': ''},
         {'id': 'n5.e0', 'verdict': 'confirmed', 'note': ''},
+        {'id': 'n6.e0', 'verdict': 'confirmed', 'note': ''},
         {'id': 's0', 'verdict': 'confirmed', 'note': ''}, {'id': 's1', 'verdict': 'unsupported', 'note': ''},
         {'id': 'a0', 'verdict': 'confirmed', 'note': ''}, {'id': 'c0', 'verdict': 'confirmed', 'note': ''}, {'id': 'c1', 'verdict': 'confirmed', 'note': ''},
         {'id': 'r0', 'verdict': 'confirmed', 'note': ''}, {'id': 'sp0', 'verdict': 'confirmed', 'note': ''}],
@@ -360,6 +364,13 @@ FOUND = {'key': 'riders', 'research': {
                  {'need': 4, 'tie': 'shown', 'objection': 'Denver bike commuters and other Denver adults may read the word budget differently.'}]}}
 WAVE = {'key': 'riders', 'name': 'Denver bike commuters', 'aka': 'cyclists, bike people', 'also': ['cyclists', 'bike people'],
         'stem': 'riders', 'comparison': 'Denver adults, and other cities where a source allows it', 'compare': 'Denver adults who do not ride'}
+
+
+# two of three readers found the bike-shop tie backwards (it is about who likes the riders); one reader's lone
+# objection to the parks tie is not enough to set it aside
+AUDIT = {'riders': {'6': {'unfit': True, 'fault': 'backwards', 'votes': ['backwards', 'none', 'backwards'],
+                          'why': ['The tie is about how bike shop owners view the riders.', 'It fits.', 'Shop owners, not riders.']},
+                    '5': {'unfit': False, 'fault': 'none', 'votes': ['elsewhere', 'none', 'none'], 'why': ['Parks are elsewhere.', '', '']}}}
 
 
 class TheFiler(unittest.TestCase):
@@ -373,6 +384,7 @@ class TheFiler(unittest.TestCase):
         for sub in ('found', 'waves'): os.makedirs(os.path.join(cls.dir, sub))
         json.dump(FOUND, open(os.path.join(cls.dir, 'found', 'riders.json'), 'w'))
         json.dump({'groups': [WAVE]}, open(os.path.join(cls.dir, 'waves', 'wave_x.json'), 'w'))
+        json.dump(AUDIT, open(os.path.join(cls.dir, 'audit.json'), 'w'))
         cls.run_filer()
         cls.pages, cls.edges = IT.read_csv(cls.content)
         cls.groups = IT.read_groups(cls.content)
@@ -384,7 +396,8 @@ class TheFiler(unittest.TestCase):
         import subprocess
         here = os.path.dirname(os.path.abspath(__file__))
         out = subprocess.run([sys.executable, os.path.join(here, 'groups', 'apply.py'), '--today', '2026-12-19', '--content', cls.content,
-                              '--found', os.path.join(cls.dir, 'found'), '--waves', os.path.join(cls.dir, 'waves')], capture_output=True, text=True)
+                              '--found', os.path.join(cls.dir, 'found'), '--waves', os.path.join(cls.dir, 'waves'),
+                              '--audit', os.path.join(cls.dir, 'audit.json')], capture_output=True, text=True)
         assert out.returncode == 0, out.stderr
         return out.stdout
 
@@ -406,6 +419,21 @@ class TheFiler(unittest.TestCase):
         self.assertIn('One small city poll.', g['record'])
         self.assertIn('Denver adults', g['record'])
 
+    def test_a_need_whose_tie_two_readers_found_unfit_is_filed_with_the_fault_and_a_reason(self):
+        shop = next(e for e in self.rows('group_need') if self.by[e['claim']]['text'] == 'Denver bike commuters need bike shops close to home.')
+        x = IT.parse_extra(shop['extra'])
+        self.assertEqual(x['unfit'], 'backwards')
+        self.assertEqual(x['unfit_why'], 'The tie is about how bike shop owners view the riders.')
+        self.assertEqual(self.by[shop['drives']]['text'], 'A larger share of Denver bike shop owners than of other Denver business owners like Denver bike commuters.')
+        parks = next(e for e in self.rows('group_need') if self.by[e['claim']]['text'] == 'Denver bike commuters need parks near home.')
+        self.assertNotIn('unfit', IT.parse_extra(parks['extra']), 'one reader alone does not set a tie aside')
+
+    def test_a_tie_of_the_same_rate_is_common_ground(self):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'groups'))
+        import apply as A
+        self.assertTrue(A.SAME.search('MAGA Republicans approve of releasing the files at the same rate as U.S. adults.'))
+        self.assertFalse(A.SAME.search('A larger share of MAGA Republicans than of U.S. adults favor tariffs.'))
+
     def test_a_need_and_its_tie_have_addresses_a_reader_can_read(self):
         for e in self.rows('group_need'):
             self.assertTrue(e['claim'].startswith('riders-need-'), e['claim'])
@@ -417,13 +445,14 @@ class TheFiler(unittest.TestCase):
         self.assertEqual(names, ['Denver bike commuters need streets where a driver cannot hit them.',
                                  'Denver bike commuters need lanes kept clear of snow.',
                                  'Denver bike commuters need a city budget that holds.',
-                                 'Denver bike commuters need parks near home.'])
+                                 'Denver bike commuters need parks near home.',
+                                 'Denver bike commuters need bike shops close to home.'])
         self.assertTrue(all(self.by[e['claim']]['kind'] == 'interest' for e in needs))
         self.assertNotIn('They need a city that listens.', self.key)
         self.assertNotIn('Denver bike commuters need secure places to lock a bike.', self.key)
 
     def test_a_need_row_carries_its_tie_conflict_and_typed_readings(self):
-        first, likely, shared, parks = self.rows('group_need')
+        first, likely, shared, parks, _shop = self.rows('group_need')
         x = IT.parse_extra(first['extra'])
         self.assertEqual(self.by[first['drives']]['text'], 'A larger share of Denver bike commuters than of other Denver adults rank traffic safety first.')
         self.assertEqual(first['category'], 'Transportation (cars, transit, streets)')
@@ -466,7 +495,7 @@ class TheFiler(unittest.TestCase):
         x = IT.parse_extra(rec['extra'])
         first, _, shared = self.rows('group_need')[:3]
         self.assertEqual((x['fits'], x['cuts']), (first['claim'], shared['claim']), 'a need that was not filed is named on the record')
-        self.assertEqual([e['text'] for e in self.rows('group_gap')], ['No count of Denver bike commuters by income.'])
+        self.assertEqual([e['text'] for e in self.rows('group_gap')][0], 'No count of Denver bike commuters by income.')
         self.assertEqual(len(self.rows('group_split')), 1)
 
     def test_every_new_page_stands_alone(self):
@@ -489,6 +518,40 @@ class TheFiler(unittest.TestCase):
         self.assertNotIn('Listed on:', text(h), 'a need no belief lists names a belief')
         common = h[h.index('id="common"'):]
         self.assertIn(RS.DRIVES_SHARED_TIP[:40], common, 'Drives in Common Ground says the need moves the group more than others')
+        shop = next(n for n in needs.values() if RS.strip_period(c.text(n['pid'])) == 'Denver bike commuters need bike shops close to home')
+        self.assertIsNone(shop['drives']); self.assertIsNone(shop['score'])
+        now = h[h.index('id="needs"'):h.index('id="likely"')]
+        last = now.rindex('<tr data-score')
+        self.assertIn('bike shops close to home', text(now[last:]), 'a need whose tie does not bear on it is listed last')
+        self.assertIn('Tie offered:', text(now[last:]))
+        self.assertIn('Why it does not show this need (typed): The tie is about how bike shop owners view the riders.', text(now[last:]))
+        self.assertEqual(text(now[last:]).count('not shown'), 2, 'Drives and the Interest score both read not shown')
+        self.assertIn('data-score="-1.000000"', now[last:])
+
+    def test_marking_a_group_already_filed_changes_only_the_marked_row(self):
+        d = tempfile.mkdtemp()
+        try:
+            content = os.path.join(d, 'content'); shutil.copytree(self.content, content)
+            first = self.rows('group_need')[0]
+            json.dump({'riders': {'0': {'unfit': True, 'fault': 'elsewhere', 'votes': ['elsewhere'] * 3, 'why': ['Crashes are not streets.'] * 3}}},
+                      open(os.path.join(d, 'audit.json'), 'w'))
+            import subprocess
+            here = os.path.dirname(os.path.abspath(__file__))
+            out = subprocess.run([sys.executable, os.path.join(here, 'groups', 'apply.py'), '--today', '2026-12-19', '--content', content,
+                                  '--found', os.path.join(self.dir, 'found'), '--waves', os.path.join(self.dir, 'waves'),
+                                  '--audit', os.path.join(d, 'audit.json')], capture_output=True, text=True)
+            self.assertEqual(out.returncode, 0, out.stderr)
+            self.assertIn('1 unfit ties marked', out.stdout)
+            pages, edges = IT.read_csv(content)
+            self.assertEqual(len(edges), len(self.edges)); self.assertEqual(len(pages), len(self.pages))
+            changed = [(a, b) for a, b in zip(self.edges, edges) if a != b]
+            self.assertEqual(len(changed), 1)
+            (was, now), = changed
+            self.assertEqual(was['claim'], first['claim'])
+            self.assertEqual({k: v for k, v in now.items() if k != 'extra'}, {k: v for k, v in was.items() if k != 'extra'})
+            self.assertEqual(IT.parse_extra(now['extra'])['unfit'], 'elsewhere')
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
 
     def test_filing_again_changes_nothing(self):
         with open(os.path.join(self.content, 'edges.csv')) as fh: before = fh.read()

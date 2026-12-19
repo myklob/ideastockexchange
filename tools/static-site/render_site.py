@@ -50,6 +50,7 @@ EQUIV_MERGE = EQUIV_BANDS[0][0]   # the score at which two claims are a merge ca
 # A blank cell in a column of numbers reads as a zero. Where a number genuinely cannot be computed, say which.
 UNPRICED = '<span class="c" title="No magnitude typed for it, so no expected value">not priced</span>'
 MIXED = '<span class="c" title="The costs and benefits under this interest are in more than one unit, so they do not add">mixed units</span>'
+NOT_SHOWN = '<span class="c" title="The claim offered as the tie does not bear on this need, so nothing measures how much it moves this group">not shown</span>'
 KINDNAME = {'belief': 'Belief', 'claim': 'Claim', 'linkage': 'Linkage', 'importance': 'Importance', 'interest': 'Interest',
             'uniqueness': 'Uniqueness', 'equivalence': 'Equivalence', 'driver': 'Driver', 'media': 'Media'}
 
@@ -5426,8 +5427,11 @@ def group_needs(c, gkey):
         if not pid or c.kind(pid) != 'interest': continue
         tie = group_page(c, e.get('drives'))
         x = group_extra(e)
-        v = c.truth(pid); d = c.truth(tie) if tie else UNARG
-        out.append(dict(row=e, at=i, pid=pid, tie=tie, x=x, validity=v, drives=d, score=v * d,
+        # a tie that is true but does not bear on the need (three readers judged it so, groups/audit.json) measures
+        # nothing about the group: Drives and the Interest score are blank, and the need ranks last
+        unfit = (x.get('unfit') or '').strip()
+        v = c.truth(pid); d = None if unfit else (c.truth(tie) if tie else UNARG)
+        out.append(dict(row=e, at=i, pid=pid, tie=tie, x=x, validity=v, drives=d, score=None if d is None else v * d, unfit=unfit,
                         side=(e.get('side') or 'current'), shared=(x.get('shared') or '').lower() in ('yes', 'true', '1'),
                         conflict=str(e.get('category') or '').strip(), rung=(x.get('rung') or '').strip().lower()))
     return out
@@ -5437,7 +5441,7 @@ def need_order(n):
     """Strongest first: Interest score, then the lower rung (a need for survival before one for esteem), then the
     order the needs were filed in."""
     r = RUNGS.index(n['rung']) if n['rung'] in RUNGS else len(RUNGS)
-    return (-round(n['score'], 9), r, n['at'])
+    return (n['score'] is None, -round(n['score'] or 0, 9), r, n['at'])
 
 
 def interest_groups(c):
@@ -5479,14 +5483,17 @@ def need_cell(H, c, n):
         lines.append(f'Measured (typed): {esc(x["reading"])} ({esc(x["reading_source"])})')
     if n['side'] == 'likely' and (x.get('why') or '').strip(): lines.append(f'Why it would follow (typed): {esc(x["why"])}')
     if n['side'] == 'likely' and (x.get('confirm') or '').strip(): lines.append(f'What would show it: {esc(x["confirm"])}')
-    if n['tie']: lines.append(f'Tied to this group by: {H.a(n["tie"], strip_period(c.text(n["tie"])))}')
+    if n['tie'] and n['unfit']:
+        lines.append(f'Tie offered: {H.a(n["tie"], strip_period(c.text(n["tie"])))}')
+        if (x.get('unfit_why') or '').strip(): lines.append(f'Why it does not show this need (typed): {esc(x["unfit_why"])}')
+    elif n['tie']: lines.append(f'Tied to this group by: {H.a(n["tie"], strip_period(c.text(n["tie"])))}')
     beliefs = sorted(stake_beliefs(c, n['pid']), key=lambda b: c.text(b).lower())
     if beliefs: lines.append('Listed on: ' + '; '.join(H.a(b, strip_period(c.text(b))) for b in beliefs))
     o += [f'<div class="src">{l}</div>' for l in lines]
-    tie_num = H.num(n['drives'], n['tie'], const_label='No page argues the tie yet, so it reads 0.5')
+    tie_num = NOT_SHOWN if n['drives'] is None else H.num(n['drives'], n['tie'], const_label='No page argues the tie yet, so it reads 0.5')
     o.append(figure_line(fact('Validity', H.num(n['validity'], n['pid']), tip=VALIDITY_TIP)
                          + fact('Drives', tie_num, tip=DRIVES_SHARED_TIP if n['shared'] else DRIVES_GROUP_TIP),
-                         fact('Interest score', f'<b class="sc">{f2(n["score"])}</b>', tip=GROUP_TOTAL_TIP)))
+                         fact('Interest score', NOT_SHOWN if n['score'] is None else f'<b class="sc">{f2(n["score"])}</b>', tip=GROUP_TOTAL_TIP)))
     return ''.join(o)
 
 
@@ -5496,7 +5503,8 @@ def need_table(H, c, needs):
     o = ['<table class="scored whole needs" data-rank><thead><tr><th>Need</th></tr></thead><tbody>']
     for n in sorted(needs, key=need_order):
         r = RUNGS.index(n['rung']) if n['rung'] in RUNGS else len(RUNGS)
-        o.append(f'<tr data-score="{n["score"]:.6f}" data-drives="{n["drives"]:.6f}" data-validity="{n["validity"]:.6f}" '
+        sc, dr = (-1 if n['score'] is None else n['score']), (-1 if n['drives'] is None else n['drives'])
+        o.append(f'<tr data-score="{sc:.6f}" data-drives="{dr:.6f}" data-validity="{n["validity"]:.6f}" '
                  f'data-rung="{r}" data-at="{n["at"]}"><td class="t">{need_cell(H, c, n)}</td></tr>')
     return ''.join(o) + '</tbody></table>'
 
@@ -5617,7 +5625,12 @@ def render_group(c, gkey, title):
 def group_rank(c, gkey):
     """How well a group's needs are tied to it: how many have something standing behind the tie, then how many there are."""
     ns = group_needs(c, gkey)
-    return (-sum(1 for n in ns if n['tie'] and abs(n['drives'] - UNARG) > 1e-9), -len(ns), group_name(c, gkey).lower())
+    return (-sum(1 for n in ns if tied(n)), -len(ns), group_name(c, gkey).lower())
+
+
+def tied(n):
+    """Whether something stands behind the claim that a need moves its group: a tie that bears on the need and has been argued."""
+    return bool(n['tie']) and n['drives'] is not None and abs(n['drives'] - UNARG) > 1e-9
 
 
 def render_groups(c, title):
@@ -5636,10 +5649,10 @@ def render_groups(c, title):
              '<table class="plain"><thead><tr><th>Group</th><th>Needs</th><th>Tied</th></tr></thead><tbody>']
         for g in pg['rows']:
             ns = group_needs(c, g)
-            tied = sum(1 for n in ns if n['tie'] and abs(n['drives'] - UNARG) > 1e-9)
+            held = sum(1 for n in ns if tied(n))
             top = min(ns, key=need_order) if ns else None
             under = f'<div class="src">{esc(strip_period(c.text(top["pid"])))}</div>' if top else ''
-            o.append(f'<tr><td class="t"><a href="g/{group_href(g)}">{esc(group_name(c, g))}</a>{under}</td><td>{len(ns)}</td><td>{tied}</td></tr>')
+            o.append(f'<tr><td class="t"><a href="g/{group_href(g)}">{esc(group_name(c, g))}</a>{under}</td><td>{len(ns)}</td><td>{held}</td></tr>')
         if not keys: o.append('<tr><td colspan="3" class="empty">No group has a page yet.</td></tr>')
         o.append('</tbody></table>' + pager(pages, i, 'Pages of this list, at its foot') + '</section>')
         return ''.join(o)
@@ -5685,10 +5698,11 @@ def render_conflicts(c, title):
             o.append(f'<section><h2 id="{conflict_anchor(k)}"><span>{esc(k)}</span></h2>' if opens else f'<section><h2><span>{esc(k)}, continued</span></h2>')
             o.append('<table class="plain whole"><thead><tr><th>Group</th><th>Need</th></tr></thead><tbody>')
             for g, n in gns:
-                d = H.num(n['drives'], n['tie'], const_label='No page argues the tie yet, so it reads 0.5')
+                d = NOT_SHOWN if n['drives'] is None else H.num(n['drives'], n['tie'], const_label='No page argues the tie yet, so it reads 0.5')
+                total = NOT_SHOWN if n['score'] is None else f'<b class="sc">{f2(n["score"])}</b>'
                 o.append(f'<tr><td class="u"><a href="g/{group_href(g)}">{esc(group_name(c, g))}</a></td><td class="t">{H.a(n["pid"])}'
                          + figure_line(fact('Validity', H.num(n['validity'], n['pid']), tip=VALIDITY_TIP) + fact('Drives', d, tip=DRIVES_GROUP_TIP),
-                                       fact('Interest score', f'<b class="sc">{f2(n["score"])}</b>', tip=GROUP_TOTAL_TIP)) + '</td></tr>')
+                                       fact('Interest score', total, tip=GROUP_TOTAL_TIP)) + '</td></tr>')
             o.append('</tbody></table></section>')
         if not items: o.append('<p class="empty">No group has a need filed under a conflict yet.</p>')
         return ''.join(o) + pager(pages, i, 'Pages of this list, at its foot') + '</div>'

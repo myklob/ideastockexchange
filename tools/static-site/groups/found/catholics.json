@@ -1,0 +1,2083 @@
+{
+ "key": "catholics",
+ "research": {
+  "name": "Catholics",
+  "aka": [
+   "U.S. Catholics",
+   "Roman Catholics",
+   "American Catholics"
+  ],
+  "definition": "U.S. Catholics are people in the United States who identify with the Roman Catholic Church, which is organized into parishes and dioceses led by bishops in communion with the pope, who act together nationally through the U.S. Conference of Catholic Bishops. About 55% are white and 37% Hispanic, with smaller shares who are Black, Asian or multiracial (PRRI 2025; CARA 2023). Self-identified Catholics include many who rarely attend Mass, so they are a much larger and less observant group than weekly Mass-goers (19% of Catholics in CARA's 2023 survey). They are distinct from Protestants, including Episcopalians and Lutherans who share some liturgical forms, and from Eastern Orthodox Christians.",
+  "size": "About one in five U.S. adults (2024), including 12% of U.S. adults who are white Catholics and 8% who are Hispanic Catholics.",
+  "size_evidence": {
+   "kind": "survey",
+   "finding": "PRRI's 2024 Census of American Religion found that about one in five U.S. adults identify as Catholic, including 12% who are white Catholics and 8% who are Hispanic Catholics.",
+   "source_title": "American Catholics' Views as Pope Leo XIV Becomes the First American-Born Pope",
+   "publisher": "PRRI",
+   "year": "2024",
+   "url": "https://prri.org/spotlight/american-catholics-views-as-pope-leo-xiv-becomes-the-first-american-born-pope/",
+   "quote": "About one in five Americans identify as Catholic, according to newly released data from PRRI ... this includes 12% of Americans who are white Catholics, 8% who are Hispanic Catholics",
+   "group_reading": "about 20% of U.S. adults",
+   "question": "Religious identification"
+  },
+  "organised": "Through parishes and dioceses under bishops, who adopt national guidance by vote in the U.S. Conference of Catholic Bishops (225 to 11 for the 2023 note to the Faithful Citizenship voting guide); through about 170 diocesan Catholic Charities agencies federated in Catholic Charities USA; through Catholic hospitals in the Catholic Health Association, which calls itself the largest group of nonprofit health care providers in the country; and through Catholic schools and dioceses that litigate, as in Fulton v. Philadelphia (2021), Catholic Charities Bureau v. Wisconsin (2025) and the St. Isidore religious charter case (2025).",
+  "speaks_for": "On the record, the U.S. Conference of Catholic Bishops speaks for the Church's hierarchy in the United States, Catholic Charities USA for its social service agencies, the Catholic Health Association for its hospitals, and the pope and the Catechism for the universal Church. None is chosen by lay Catholics, and surveys show many lay Catholics disagree with them on abortion, the death penalty, same-sex marriage and immigration enforcement.",
+  "record_note": "The laity's record here rests on PRRI (2023 to 2025, large probability samples), CARA's December 2023 survey of 1,342 Catholics drawn from an opt-in panel (credibility interval 2.8 points, no non-Catholic comparison), AP VoteCast 2024 as reported in AP's own story, AP-NORC (June 2025, 1,158 adults, so a small Catholic subsample), and an EWTN News/RealClear poll of 1,000 Catholic voters commissioned by a Catholic network. Pew Research Center, the usual primary source on Catholics, refused automated access, so no Pew figure is used. Gallup's Catholic comparisons on abortion and the death penalty pool data from 2001 to 2016 and are old. The bishops' positions come from the Catechism, the Vatican, court records and a diocesan newspaper's account of the bishops' 2023 vote; the bishops, Catholic Charities USA and the Catholic Health Association speak for the institution, not for lay opinion. On most issues Catholics as a whole sit within a few points of U.S. adults; the large gaps run inside the group, by race and ethnicity and by Mass attendance.",
+  "comparison": "U.S. adults by default; white evangelical Protestants and the religiously unaffiliated where PRRI, Gallup or AP report them; and splits inside the group by race and ethnicity and Mass attendance where sources allow.",
+  "needs": [
+   {
+    "need": "U.S. Catholics need immigrant neighbors and fellow parishioners who lack legal status to have a lawful path to stay and become citizens.",
+    "rung": "belonging",
+    "conflict": "immigration",
+    "status": "current",
+    "tie_claim": "A larger share of U.S. Catholics than of white evangelical Protestants say immigrants living in the U.S. illegally should be given a way to become citizens.",
+    "value": "solidarity",
+    "measured_by": "Share of Catholics who say immigrants living in the U.S. illegally should be given a way to become citizens, and whether Congress creates such a path.",
+    "shared_with_most": true,
+    "prevalence": "55%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2024 American Values Survey, 55% of Catholics said immigrants living in the U.S. illegally should be given a way to become citizens, down from 65% in 2013.",
+      "source_title": "American Catholics' Views as Pope Leo XIV Becomes the First American-Born Pope",
+      "publisher": "PRRI",
+      "year": "2024",
+      "url": "https://prri.org/spotlight/american-catholics-views-as-pope-leo-xiv-becomes-the-first-american-born-pope/",
+      "quote": "should be given a way to become citizens (55%)",
+      "group_reading": "55%",
+      "question": "Should immigrants living in the U.S. illegally be given a way to become citizens, permanent residency, or be identified and deported?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2024 American Values Survey, 56% of U.S. adults and 40% of white evangelical Protestants supported a pathway to citizenship for immigrants living in the U.S. illegally.",
+      "source_title": "Challenges to Democracy: The 2024 Election in Focus. Findings from the 2024 American Values Survey",
+      "publisher": "PRRI",
+      "year": "2024",
+      "url": "https://www.prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/",
+      "quote": "A majority of Americans (56%) ... white evangelical Protestants (40%) support a pathway to citizenship",
+      "group_reading": "Catholics 55%",
+      "comparison_group": "white evangelical Protestants (U.S. adults 56%)",
+      "comparison_reading": "40%",
+      "question": "Support for a pathway to citizenship for immigrants living in the U.S. illegally"
+     }
+    ],
+    "against": [
+     {
+      "point": "Catholics as a whole (55%) sit a point below U.S. adults (56%), so the gap exists only against white evangelical Protestants.",
+      "source_title": "Challenges to Democracy: The 2024 Election in Focus. Findings from the 2024 American Values Survey",
+      "url": "https://www.prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/",
+      "quote": "A majority of Americans (56%)"
+     },
+     {
+      "point": "Fewer than half of white Catholics (48%) support a path to citizenship, and Catholic support overall fell from 65% in 2013.",
+      "source_title": "American Catholics' Views as Pope Leo XIV Becomes the First American-Born Pope",
+      "url": "https://prri.org/spotlight/american-catholics-views-as-pope-leo-xiv-becomes-the-first-american-born-pope/",
+      "quote": "white Catholics are less likely than Hispanic Catholics to agree with a creating a pathway to citizenship (48% vs. 64%)"
+     },
+     {
+      "point": "In a November 2025 poll, 54% of Catholic voters supported broad detention and deportation policies.",
+      "source_title": "Catholic Voters Still Back Trump, EWTN News/RealClear Poll Finds",
+      "url": "https://www.ncregister.com/news/catholic-voters-still-back-trump-ewtn-news-realclear-opinion-research-poll-shows",
+      "quote": "a majority of Catholic voters (54%) say they support Trump's policies calling for the detention and deportation"
+     }
+    ]
+   },
+   {
+    "need": "Hispanic Catholics in the United States need undocumented relatives, neighbors and fellow parishioners protected from deportation.",
+    "rung": "safety",
+    "conflict": "immigration",
+    "status": "current",
+    "tie_claim": "A smaller share of Hispanic Catholics than of U.S. adults favor rounding up and deporting undocumented immigrants into camps guarded by the military.",
+    "value": "family unity",
+    "measured_by": "Share of Hispanic Catholics who oppose mass deportation, and deportations of long-settled immigrants from Catholic parishes.",
+    "shared_with_most": false,
+    "prevalence": "64%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2024 American Values Survey, 33% of Hispanic Catholics favored rounding up and deporting undocumented immigrants even into military-guarded encampments, against 47% of U.S. adults and 75% of white evangelical Protestants.",
+      "source_title": "Challenges to Democracy: The 2024 Election in Focus. Findings from the 2024 American Values Survey",
+      "publisher": "PRRI",
+      "year": "2024",
+      "url": "https://www.prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/",
+      "quote": "(47% favor, 50% oppose) ... 33% of Hispanic Catholics favor this policy",
+      "group_reading": "33% favor",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "47% favor",
+      "question": "Favor or oppose rounding up and deporting undocumented immigrants, even if it means encampments guarded by the U.S. military"
+     },
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2024 American Values Survey, 15% of Hispanic Catholics said all immigrants living in the country illegally should be identified and deported, against 42% of white Catholics; 64% of Hispanic Catholics backed a path to citizenship.",
+      "source_title": "American Catholics' Views as Pope Leo XIV Becomes the First American-Born Pope",
+      "publisher": "PRRI",
+      "year": "2024",
+      "url": "https://prri.org/spotlight/american-catholics-views-as-pope-leo-xiv-becomes-the-first-american-born-pope/",
+      "quote": "are significantly more likely to agree with deporting undocumented immigrants (42% vs. 15%)",
+      "group_reading": "15% say deport",
+      "comparison_group": "white Catholics",
+      "comparison_reading": "42% say deport",
+      "question": "Should immigrants living in the U.S. illegally be identified and deported?"
+     }
+    ],
+    "against": [
+     {
+      "point": "In November 2025, Hispanic Catholic voters were split on Trump's detention and deportation policies, 41% in support and 39% opposed.",
+      "source_title": "Catholic Voters Still Back Trump, EWTN News/RealClear Poll Finds",
+      "url": "https://www.ncregister.com/news/catholic-voters-still-back-trump-ewtn-news-realclear-opinion-research-poll-shows",
+      "quote": "41% say they support it, while 39% are opposed."
+     },
+     {
+      "point": "About 4 in 10 Latino Catholics voted for Trump in 2024.",
+      "source_title": "AP VoteCast shows Trump boosted his level of support among Catholic voters",
+      "url": "https://www.bangordailynews.com/2024/11/08/nation/ap-votecast-shows-trump-boosted-his-level-of-support-among-catholic-voters/",
+      "quote": "By contrast, about 6 in 10 Latino Catholics supported Harris, and about 4 in 10 supported Trump."
+     },
+     {
+      "point": "No source found compares Hispanic Catholics with Hispanic adults of other faiths, so the gap may reflect ethnicity and immigrant family ties more than Catholic faith."
+     }
+    ]
+   },
+   {
+    "need": "White Catholics in the United States need the southern border secured and immigration laws enforced.",
+    "rung": "safety",
+    "conflict": "immigration",
+    "status": "current",
+    "tie_claim": "A larger share of white Catholics than of U.S. adults favor building a wall along the U.S. southern border.",
+    "value": "order",
+    "measured_by": "Share of white Catholics who favor a border wall and who call immigration a critical issue, and border crossing levels.",
+    "shared_with_most": false,
+    "prevalence": "68%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2024 American Values Survey, 68% of white Catholics favored building a wall along the southern border, against 51% of U.S. adults and 37% of Hispanic Catholics.",
+      "source_title": "Challenges to Democracy: The 2024 Election in Focus. Findings from the 2024 American Values Survey",
+      "publisher": "PRRI",
+      "year": "2024",
+      "url": "https://www.prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/",
+      "quote": "71% of Latter-day Saints, 68% of white Catholics ... (51% favor, 46% oppose)",
+      "group_reading": "68%",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "51%",
+      "question": "Favor or oppose building a wall along the U.S. border with Mexico"
+     },
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2024 American Values Survey, 55% of white Catholics called immigration a critical issue, against 44% of U.S. adults.",
+      "source_title": "Challenges to Democracy: The 2024 Election in Focus. Findings from the 2024 American Values Survey",
+      "publisher": "PRRI",
+      "year": "2024",
+      "url": "https://www.prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/",
+      "quote": "majorities of white Catholics say immigration (55%) is a critical issue",
+      "group_reading": "55%",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "44%",
+      "question": "Share calling immigration a critical issue"
+     },
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2024 American Values Survey, 61% of white Catholics favored rounding up and deporting undocumented immigrants even into military-guarded encampments, against 47% of U.S. adults.",
+      "source_title": "Challenges to Democracy: The 2024 Election in Focus. Findings from the 2024 American Values Survey",
+      "publisher": "PRRI",
+      "year": "2024",
+      "url": "https://www.prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/",
+      "quote": "followed by the majority of white Catholics (61%)",
+      "group_reading": "61%",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "47%",
+      "question": "Favor rounding up and deporting undocumented immigrants, even into military-guarded encampments"
+     }
+    ],
+    "against": [
+     {
+      "point": "White evangelical Protestants favor the wall at a higher rate (82%) than white Catholics, so the need is not distinctively Catholic, and white Catholics lean Republican, so party may explain much of the gap.",
+      "source_title": "Challenges to Democracy: The 2024 Election in Focus. Findings from the 2024 American Values Survey",
+      "url": "https://www.prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/"
+     },
+     {
+      "point": "Two-thirds of Catholics say Church teaching calls them to welcome immigrants seeking work and to end family separation through deportation.",
+      "source_title": "U.S. Catholics' Attitudes about Immigration, Migrants, and Refugees",
+      "url": "https://static1.squarespace.com/static/629c7d00b33f845b6435b6ab/t/667c79aaf0d6b004371ab208/1719433643088/ImmigrationReport.pdf",
+      "quote": "Two-thirds of Catholics (66%) correctly identify that the following is \"very\" or \"somewhat\" reflective of Catholic Church teachings: \"Catholics are called to welcome immigrants seeking work"
+     }
+    ]
+   },
+   {
+    "need": "U.S. Catholics need women facing a pregnancy decision to keep a lawful choice about abortion in most circumstances.",
+    "rung": "safety",
+    "conflict": "abortion and reproductive rights",
+    "status": "current",
+    "tie_claim": "A larger share of U.S. Catholics than of white evangelical Protestants say abortion should be legal in all or most cases.",
+    "value": "autonomy",
+    "measured_by": "Share of Catholics who say abortion should be legal in all or most cases, and state abortion law.",
+    "shared_with_most": true,
+    "prevalence": "57%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "PRRI reported in May 2025 that 57% of Catholics say abortion should be legal in all or most cases, up from 49% in 2014.",
+      "source_title": "American Catholics' Views as Pope Leo XIV Becomes the First American-Born Pope",
+      "publisher": "PRRI",
+      "year": "2024-2025",
+      "url": "https://prri.org/spotlight/american-catholics-views-as-pope-leo-xiv-becomes-the-first-american-born-pope/",
+      "quote": "the majority of Catholics say abortion should be legal in all or most cases (57%) ... Support for abortion legality has grown since 2014, when only 49% of Catholics favored it.",
+      "group_reading": "57%",
+      "question": "Should abortion be legal in all or most cases?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2024 American Values Survey, 59% of white Catholics and 58% of Hispanic Catholics said abortion should be legal in most or all cases, against 62% of U.S. adults and 29% of white evangelical Protestants.",
+      "source_title": "Challenges to Democracy: The 2024 Election in Focus. Findings from the 2024 American Values Survey",
+      "publisher": "PRRI",
+      "year": "2024",
+      "url": "https://www.prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/",
+      "quote": "white mainline/non-evangelical Protestants (66%), white Catholics (59%), and Hispanic Catholics (58%). ... fewer than three in ten white evangelical Protestants (29%)",
+      "group_reading": "white Catholics 59%, Hispanic Catholics 58%",
+      "comparison_group": "white evangelical Protestants (U.S. adults 62%)",
+      "comparison_reading": "29%",
+      "question": "Should abortion be legal in most or all cases?"
+     }
+    ],
+    "against": [
+     {
+      "point": "The U.S. Catholic bishops call the threat of abortion their preeminent priority, so the institution opposes this need.",
+      "source_title": "Bishops OK supplements to Faithful Citizenship, affirm abortion preeminent among issues",
+      "url": "https://catholicreview.org/bishops-ok-supplements-to-faithful-citizenship-affirm-abortion-preeminent-among-issues/",
+      "quote": "The threat of abortion remains our preeminent priority because it directly attacks our most vulnerable and voiceless"
+     },
+     {
+      "point": "Catholics who attend Mass weekly are 37 points more likely than those who rarely or never attend to call Church teaching on abortion very important.",
+      "source_title": "American Catholics' Views on Climate Justice",
+      "url": "https://static1.squarespace.com/static/629c7d00b33f845b6435b6ab/t/6602fd9106a5ba15b86f076e/1711472018262/CARAclimate.pdf",
+      "quote": "37pp more likely to consider Church's teachings on abortion to be \"very\" important"
+     }
+    ]
+   },
+   {
+    "need": "U.S. Catholics need the law to protect unborn human life, the issue the U.S. Catholic bishops call their preeminent priority.",
+    "rung": "safety",
+    "conflict": "abortion and reproductive rights",
+    "status": "current",
+    "tie_claim": "A smaller share of U.S. Catholics than of religiously unaffiliated Americans say abortion should be legal in all or most cases.",
+    "value": "sanctity of life",
+    "measured_by": "Share of Catholics, and of weekly Mass-goers, who say abortion should be illegal in all or most cases, and state abortion law.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2024 American Values Survey, 59% of white Catholics and 58% of Hispanic Catholics said abortion should be legal in most or all cases, against 83% of religiously unaffiliated Americans.",
+      "source_title": "Challenges to Democracy: The 2024 Election in Focus. Findings from the 2024 American Values Survey",
+      "publisher": "PRRI",
+      "year": "2024",
+      "url": "https://www.prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/",
+      "quote": "Majorities of religious traditions support abortion legality, including unaffiliated Americans (83%),",
+      "group_reading": "white Catholics 59%, Hispanic Catholics 58% legal",
+      "comparison_group": "religiously unaffiliated Americans",
+      "comparison_reading": "83% legal",
+      "question": "Should abortion be legal in most or all cases?"
+     },
+     {
+      "kind": "news",
+      "finding": "In November 2023 the U.S. Catholic bishops approved, 225 to 11 with seven abstaining, a note to their voting guide that calls the threat of abortion their preeminent priority.",
+      "source_title": "Bishops OK supplements to Faithful Citizenship, affirm abortion preeminent among issues",
+      "publisher": "Catholic Review (Archdiocese of Baltimore)",
+      "year": "2023",
+      "url": "https://catholicreview.org/bishops-ok-supplements-to-faithful-citizenship-affirm-abortion-preeminent-among-issues/",
+      "quote": "The threat of abortion remains our preeminent priority because it directly attacks our most vulnerable and voiceless ... A majority of 225 bishops voted yes, 11 voted no, and seven abstained."
+     },
+     {
+      "kind": "survey",
+      "finding": "In Gallup's pooled 2001 to 2016 surveys, 38% of Catholics called abortion morally acceptable, against 73% of those with no religion and 33% of Protestants (old data).",
+      "source_title": "Religious Groups Disagree on Five Key Moral Issues",
+      "publisher": "Gallup",
+      "year": "2001-2016",
+      "url": "https://news.gallup.com/poll/191903/religious-groups-disagree-five-key-moral-issues.aspx",
+      "quote": "These differences are most apparent on abortion",
+      "group_reading": "38% morally acceptable",
+      "comparison_group": "no religion",
+      "comparison_reading": "73% morally acceptable",
+      "question": "Is abortion morally acceptable or morally wrong?"
+     }
+    ],
+    "against": [
+     {
+      "point": "A majority of Catholics (57%) say abortion should be legal in all or most cases, within a few points of U.S. adults, so the gap exists only against the unaffiliated and the bishops speak for a minority of lay Catholics on this.",
+      "source_title": "American Catholics' Views as Pope Leo XIV Becomes the First American-Born Pope",
+      "url": "https://prri.org/spotlight/american-catholics-views-as-pope-leo-xiv-becomes-the-first-american-born-pope/",
+      "quote": "the majority of Catholics say abortion should be legal in all or most cases (57%)"
+     },
+     {
+      "point": "In CARA's December 2023 survey only 29% of Catholics called Church teaching on abortion very important to them and 32% said not at all, ranking it below teaching on marriage and the environment.",
+      "source_title": "U.S. Catholics' Attitudes about Immigration, Migrants, and Refugees",
+      "url": "https://static1.squarespace.com/static/629c7d00b33f845b6435b6ab/t/667c79aaf0d6b004371ab208/1719433643088/ImmigrationReport.pdf",
+      "quote": "Teachings regarding marriage and care for the environment are the most important to adult Catholics followed by abortion."
+     }
+    ]
+   },
+   {
+    "need": "U.S. Catholics need public education funding to follow children whose parents choose Catholic or other private schools.",
+    "rung": "belonging",
+    "conflict": "education and schools",
+    "status": "current",
+    "tie_claim": "A larger share of U.S. Catholic voters than of U.S. adults favor tax-funded vouchers for private or religious schools.",
+    "value": "parental choice",
+    "measured_by": "Share of Catholics favoring vouchers or education savings accounts, and enrollment in voucher programs at Catholic schools.",
+    "shared_with_most": false,
+    "prevalence": "65%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In a November 2025 EWTN News/RealClear Opinion Research poll of 1,000 Catholic voters, 65% favored states giving parents tax-funded vouchers for private or religious schools, 14% opposed and 21% were neutral.",
+      "source_title": "Catholic Voters Still Back Trump, EWTN News/RealClear Poll Finds",
+      "publisher": "National Catholic Register (EWTN News)",
+      "year": "2025",
+      "url": "https://www.ncregister.com/news/catholic-voters-still-back-trump-ewtn-news-realclear-opinion-research-poll-shows",
+      "quote": "Catholic voters expressed a clear consensus (65%) in favor of states giving parents tax-funded vouchers",
+      "group_reading": "65% favor",
+      "question": "Favor or oppose states giving parents tax-funded vouchers for private or religious schools"
+     },
+     {
+      "kind": "survey",
+      "finding": "In an AP-NORC poll of 1,158 U.S. adults in June 2025, U.S. adults were roughly split on tax-funded vouchers, and Catholics were more likely than the religiously unaffiliated to support such policies.",
+      "source_title": "The public holds nuanced views on the role of religion in public schools",
+      "publisher": "AP-NORC Center for Public Affairs Research",
+      "year": "2025",
+      "url": "https://apnorc.org/?p=10728",
+      "quote": "People are roughly split on their support or opposition to tax funded vouchers",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "roughly split",
+      "question": "Support for tax-funded vouchers"
+     }
+    ],
+    "against": [
+     {
+      "point": "The two figures come from different polls with different wording; the 65% is from voters only in a poll commissioned by a Catholic media network, and AP-NORC published no Catholic percentage.",
+      "source_title": "The public holds nuanced views on the role of religion in public schools",
+      "url": "https://apnorc.org/?p=10728",
+      "quote": "Aside from religious exemptions for childhood vaccines, Catholics are also more likely to support the policies"
+     }
+    ]
+   },
+   {
+    "need": "U.S. Catholics need Catholic hospitals, charities and adoption agencies free to serve the public while following Catholic moral teaching.",
+    "rung": "self-actualization",
+    "conflict": "religion in public life and religious liberty",
+    "status": "current",
+    "tie_claim": "Catholic hospitals make up a larger share of U.S. nonprofit health care than the hospitals of any other faith.",
+    "value": "religious freedom",
+    "measured_by": "Court rulings and rules on religious exemptions for Catholic agencies, and whether Catholic agencies keep public contracts.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "The Catholic Health Association says the Catholic health ministry is the largest group of nonprofit health care providers in the country and that more than one in seven U.S. patients is cared for in a Catholic hospital each day.",
+      "source_title": "Facts and Statistics",
+      "publisher": "Catholic Health Association of the United States",
+      "year": "undated (read 2026)",
+      "url": "https://www.chausa.org/about/about/facts-statistics",
+      "quote": "the Catholic health ministry is the largest group of nonprofit health care providers in the nation ... Every day, more than one in seven patients in the U.S. is cared for in a Catholic hospital."
+     },
+     {
+      "kind": "record",
+      "finding": "In Fulton v. City of Philadelphia (June 17, 2021), the Supreme Court held that Philadelphia's refusal to contract with Catholic Social Services unless it certified same-sex couples as foster parents violated the Free Exercise Clause.",
+      "source_title": "Fulton v. City of Philadelphia, No. 19-123",
+      "publisher": "Supreme Court of the United States",
+      "year": "2021",
+      "url": "https://www.supremecourt.gov/opinions/20pdf/19-123_g3bi.pdf",
+      "quote": "Held: The refusal of Philadelphia to contract with CSS for the provision of foster care services unless CSS agrees to certify same-sex couples as foster parents violates the Free Exercise Clause of the First Amendment."
+     },
+     {
+      "kind": "record",
+      "finding": "In Catholic Charities Bureau v. Wisconsin Labor and Industry Review Commission (June 5, 2025), the Supreme Court held that denying a Catholic charity a religious unemployment-tax exemption because it neither proselytized nor served only Catholics violated the First Amendment.",
+      "source_title": "Catholic Charities Bureau, Inc. v. Wisconsin Labor and Industry Review Commission, No. 24-154",
+      "publisher": "Supreme Court of the United States",
+      "year": "2025",
+      "url": "https://www.supremecourt.gov/opinions/24pdf/24-154new2_4gdj.pdf",
+      "quote": "Held: The Wisconsin Supreme Court's application of §108.02(15)(h)(2) to petitioners violates the First Amendment."
+     }
+    ],
+    "against": [
+     {
+      "point": "Lay Catholics do not back broad religious exemptions more than U.S. adults: in 2023, 57% of white Catholics and 70% of Hispanic Catholics opposed letting small businesses refuse service to gay and lesbian people on religious grounds, against 60% of U.S. adults.",
+      "source_title": "Views on LGBTQ Rights in All 50 States: Findings from PRRI's 2023 American Values Atlas",
+      "url": "https://www.prri.org/research/views-on-lgbtq-rights-in-all-50-states-findings-from-prris-2023-american-values-atlas/",
+      "quote": "60% opposed it in 2023."
+     },
+     {
+      "point": "The evidence is the institutions' own record and litigation, not a survey of lay Catholics, and the tie claim rests on the Catholic Health Association's own description."
+     }
+    ]
+   },
+   {
+    "need": "U.S. Catholics need gay and lesbian relatives and neighbors to have equal standing under civil marriage law.",
+    "rung": "belonging",
+    "conflict": "LGBTQ rights and gender",
+    "status": "current",
+    "tie_claim": "A larger share of U.S. Catholics than of U.S. adults support allowing same-sex couples to marry legally.",
+    "value": "equal dignity",
+    "measured_by": "Share of Catholics who support legal same-sex marriage.",
+    "shared_with_most": true,
+    "prevalence": "70%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "PRRI found in 2025 that 70% of Catholics supported same-sex marriage, against 65% of U.S. adults, up from 60% of Catholics in 2014.",
+      "source_title": "American Catholics' Views as Pope Leo XIV Becomes the First American-Born Pope",
+      "publisher": "PRRI",
+      "year": "2025",
+      "url": "https://prri.org/spotlight/american-catholics-views-as-pope-leo-xiv-becomes-the-first-american-born-pope/",
+      "quote": "In 2025, seven in ten Catholics (70%) support same-sex marriage, compared with 65% of all Americans.",
+      "group_reading": "70%",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "65%",
+      "question": "Support allowing same-sex couples to marry legally"
+     },
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2023 American Values Atlas, 67% of U.S. adults and 37% of white evangelical Protestants supported same-sex marriage.",
+      "source_title": "Views on LGBTQ Rights in All 50 States: Findings from PRRI's 2023 American Values Atlas",
+      "publisher": "PRRI",
+      "year": "2023",
+      "url": "https://www.prri.org/research/views-on-lgbtq-rights-in-all-50-states-findings-from-prris-2023-american-values-atlas/",
+      "quote": "Two-thirds of Americans (67%) support allowing same-sex couples to marry legally. ... roughly four in ten white evangelical Protestants (37%)",
+      "comparison_group": "white evangelical Protestants",
+      "comparison_reading": "37%",
+      "question": "Support allowing same-sex couples to marry legally"
+     }
+    ],
+    "against": [
+     {
+      "point": "The bishops' 2023 note to their voting guide names the redefinition of marriage among grave threats, so the institution opposes this need.",
+      "source_title": "Bishops OK supplements to Faithful Citizenship, affirm abortion preeminent among issues",
+      "url": "https://catholicreview.org/bishops-ok-supplements-to-faithful-citizenship-affirm-abortion-preeminent-among-issues/",
+      "quote": "There is also the redefinition of marriage and gender, threats to religious freedom at home and abroad,"
+     },
+     {
+      "point": "Hispanic Catholic support fell from 75% to 68% between 2022 and 2023.",
+      "source_title": "Views on LGBTQ Rights in All 50 States: Findings from PRRI's 2023 American Values Atlas",
+      "url": "https://www.prri.org/research/views-on-lgbtq-rights-in-all-50-states-findings-from-prris-2023-american-values-atlas/",
+      "quote": "Hispanic Catholics show the most decline in their support since 2022, from 75% to 68% in 2023."
+     }
+    ]
+   },
+   {
+    "need": "U.S. Catholics need protection for Catholic families and poor communities from the harm a warming climate brings.",
+    "rung": "safety",
+    "conflict": "climate and energy",
+    "status": "current",
+    "tie_claim": "A larger share of U.S. Catholics call Church teaching on care for the environment important to them than say the same of Church teaching on abortion.",
+    "value": "care for creation",
+    "measured_by": "Share of Catholics concerned that climate change will harm them, and the share acting on Laudato Si.",
+    "shared_with_most": false,
+    "prevalence": "62%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In CARA's December 2023 survey of 1,342 U.S. Catholics, 62% were concerned that climate change will harm them personally and 66% agreed rising greenhouse gases are largely the result of human activity.",
+      "source_title": "American Catholics' Views on Climate Justice",
+      "publisher": "CARA, Georgetown University",
+      "year": "2023",
+      "url": "https://static1.squarespace.com/static/629c7d00b33f845b6435b6ab/t/6602fd9106a5ba15b86f076e/1711472018262/CARAclimate.pdf",
+      "quote": "Three in five (62%) are concerned that climate change will harm them personally at some point in their life, as compared to 38% who are not concerned.",
+      "group_reading": "62%",
+      "question": "Concerned that climate change will harm you personally at some point in your life?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In CARA's December 2023 survey, 66% of Catholics called Church teaching on care for the environment somewhat or very important, against 53% for teaching on abortion.",
+      "source_title": "American Catholics' Views on Climate Justice",
+      "publisher": "CARA, Georgetown University",
+      "year": "2023",
+      "url": "https://static1.squarespace.com/static/629c7d00b33f845b6435b6ab/t/6602fd9106a5ba15b86f076e/1711472018262/CARAclimate.pdf",
+      "quote": "as compared to teachings on the care for the environment (66%), migration, refugees, immigrants (56%), abortion (53%), death penalty (52%), birth control (48%), and euthanasia (47%).",
+      "group_reading": "environment 66%",
+      "comparison_group": "same Catholics, on Church teaching on abortion",
+      "comparison_reading": "abortion 53%",
+      "question": "How important to you are the Catholic Church teachings on the following issues?"
+     },
+     {
+      "kind": "platform",
+      "finding": "Pope Francis's 2015 encyclical Laudato Si' states that a solid scientific consensus shows a disturbing warming of the climate and that developing countries will probably feel the worst impact.",
+      "source_title": "Laudato Si'",
+      "publisher": "The Holy See",
+      "year": "2015",
+      "url": "https://www.vatican.va/content/francesco/en/encyclicals/documents/papa-francesco_20150524_enciclica-laudato-si.html",
+      "quote": "A very solid scientific consensus indicates that we are presently witnessing a disturbing warming of the climatic system. ... Its worst impact will probably be felt by developing countries in coming decades."
+     }
+    ],
+    "against": [
+     {
+      "point": "Only a third of Catholics had heard of Laudato Si', Catholics ranked environment and climate 14th of 15 national problems on average, and Catholic Republicans were 33 points less likely than Catholic Democrats to fear personal harm.",
+      "source_title": "American Catholics' Views on Climate Justice",
+      "url": "https://static1.squarespace.com/static/629c7d00b33f845b6435b6ab/t/6602fd9106a5ba15b86f076e/1711472018262/CARAclimate.pdf",
+      "quote": "One third (33%) heard about Pope Francis' encyclical Laudato Si, as compared to two thirds (67%) who did not hear about it."
+     },
+     {
+      "point": "No survey found compares Catholics with U.S. adults on the same climate questions, and CARA's sample came from an opt-in panel."
+     }
+    ]
+   },
+   {
+    "need": "U.S. Catholics need public food, housing and health programs strong enough that Catholic charities are not left alone to care for the poor.",
+    "rung": "physiological",
+    "conflict": "taxes and the size of government",
+    "status": "likely",
+    "scenario": "If Congress and the states cut SNAP, Medicaid and housing aid over the next five years, the people Catholic Charities agencies serve lose part of their public support.",
+    "reasoning": "Catholic Charities agencies served more than 15 million people in one year, and their national body lobbies to protect food programs, Medicaid access and affordable housing, so cuts would shift need onto Catholic agencies and parishes.",
+    "would_confirm": "Catholic Charities agencies reporting rising demand after cuts, or Catholic Charities USA and the bishops formally opposing the cuts in Congress.",
+    "tie_claim": "Catholic Charities agencies in the United States served more than 15 million people in need in a single year.",
+    "value": "care for the poor",
+    "measured_by": "Demand at Catholic Charities agencies and funding levels for SNAP, Medicaid and housing aid.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "Catholic Charities USA says its 170 diocesan member agencies served more than 15 million people in the most recent year it reports.",
+      "source_title": "About Us",
+      "publisher": "Catholic Charities USA",
+      "year": "undated (read 2026)",
+      "url": "https://www.catholiccharitiesusa.org/about-us/",
+      "quote": "Last year, Catholic Charities agencies nationwide served more than 15 million of our at-risk neighbors. ... The membership of CCUSA is made up of 170 diocesan Catholic Charities agencies."
+     },
+     {
+      "kind": "platform",
+      "finding": "Catholic Charities USA lists housing, food and nutrition, and immigration among its advocacy priorities and in 2026 urged support for federal food programs and welcomed a ruling protecting Medicaid access.",
+      "source_title": "Advocacy",
+      "publisher": "Catholic Charities USA",
+      "year": "2026",
+      "url": "https://www.catholiccharitiesusa.org/advocacy/",
+      "quote": "CCUSA urges lawmakers to support measures to combat our nation's affordable housing crisis."
+     }
+    ],
+    "against": [
+     {
+      "point": "In CARA's December 2023 survey, Catholics ranked poverty, hunger and homelessness sixth of 16 national problems; only 6.7% named it the most important, behind cost of living, the economy, guns and immigration.",
+      "source_title": "U.S. Catholics' Attitudes about Immigration, Migrants, and Refugees",
+      "url": "https://static1.squarespace.com/static/629c7d00b33f845b6435b6ab/t/667c79aaf0d6b004371ab208/1719433643088/ImmigrationReport.pdf",
+      "quote": "At the time of polling, adult Catholics felt that the most important problems facing the country were the high cost of living/inflation, the economy in general, guns/gun control, and immigration."
+     },
+     {
+      "point": "The tie claim shows the size of the Catholic stake, not a comparison with U.S. adults; no survey found compares Catholics with U.S. adults on government aid to the poor."
+     }
+    ]
+   },
+   {
+    "need": "Hispanic Catholics in the United States need health care their families can afford.",
+    "rung": "physiological",
+    "conflict": "health care",
+    "status": "current",
+    "tie_claim": "A larger share of Hispanic Catholics than of U.S. adults call health care a critical issue.",
+    "value": "health",
+    "measured_by": "Share of Hispanic Catholics calling health care a critical issue, and their insurance coverage rates.",
+    "shared_with_most": false,
+    "prevalence": "55%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2024 American Values Survey, 55% of Hispanic Catholics called health care a critical issue, against 42% of U.S. adults.",
+      "source_title": "Challenges to Democracy: The 2024 Election in Focus. Findings from the 2024 American Values Survey",
+      "publisher": "PRRI",
+      "year": "2024",
+      "url": "https://www.prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/",
+      "quote": "Similarly, most Hispanic Catholics rate crime (56%), health care (55%), and access to guns (53%) as critical issues.",
+      "group_reading": "55%",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "42%",
+      "question": "Share calling health care a critical issue"
+     }
+    ],
+    "against": [
+     {
+      "point": "Hispanic Catholics rate crime (56%) and guns (53%) as critical at similar rates, and no source compares them with Hispanic adults of other faiths, so the gap may reflect income or ethnicity more than faith.",
+      "source_title": "Challenges to Democracy: The 2024 Election in Focus. Findings from the 2024 American Values Survey",
+      "url": "https://www.prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/",
+      "quote": "Similarly, most Hispanic Catholics rate crime (56%), health care (55%), and access to guns (53%) as critical issues."
+     }
+    ]
+   },
+   {
+    "need": "U.S. Catholics need Catholic schools allowed to compete for public charter school funding on the same terms as secular schools.",
+    "rung": "belonging",
+    "conflict": "education and schools",
+    "status": "likely",
+    "scenario": "If a state approves another religious charter school and the U.S. Supreme Court decides the question with all nine justices taking part, Catholic dioceses could open publicly funded Catholic charter schools.",
+    "reasoning": "In 2025 the Supreme Court split evenly on Oklahoma's St. Isidore of Seville Catholic Virtual School with one justice not taking part, leaving the question unsettled, and 65% of Catholic voters already favor tax-funded vouchers for religious schools.",
+    "would_confirm": "A Catholic diocese applying for or opening a religious charter school in another state, or polls showing most Catholics favor religious charter schools.",
+    "tie_claim": "A larger share of U.S. Catholics than of religiously unaffiliated Americans support letting religious schools become tax-funded public charter schools.",
+    "value": "equal treatment",
+    "measured_by": "Approvals of Catholic charter schools and Catholic support for religious charters in polls.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "record",
+      "finding": "On May 22, 2025, the Supreme Court affirmed the Oklahoma judgment in the case brought by St. Isidore of Seville Catholic Virtual School by an equally divided Court, with one justice not taking part.",
+      "source_title": "Oklahoma Statewide Charter School Board v. Drummond; St. Isidore of Seville Catholic Virtual School v. Drummond, Nos. 24-394 and 24-396",
+      "publisher": "Supreme Court of the United States",
+      "year": "2025",
+      "url": "https://www.supremecourt.gov/opinions/24pdf/24-394_9p6b.pdf",
+      "quote": "The judgment is affirmed by an equally divided Court. JUSTICE BARRETT took no part in the consideration or decision of these cases."
+     },
+     {
+      "kind": "survey",
+      "finding": "AP-NORC's June 2025 poll found more U.S. adults oppose than support letting religious schools become tax-funded charter schools, and Catholics more likely than the unaffiliated to support such policies.",
+      "source_title": "The public holds nuanced views on the role of religion in public schools",
+      "publisher": "AP-NORC Center for Public Affairs Research",
+      "year": "2025",
+      "url": "https://apnorc.org/?p=10728",
+      "quote": "More people oppose than support policies that would allow religious schools to become tax-funded public charter schools.",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "more oppose than support"
+     }
+    ],
+    "against": [
+     {
+      "point": "AP-NORC published no Catholic percentage on religious charters, and more U.S. adults oppose than support them, so a court win could still meet public resistance.",
+      "source_title": "The public holds nuanced views on the role of religion in public schools",
+      "url": "https://apnorc.org/?p=10728",
+      "quote": "More people oppose than support policies that would allow religious schools to become tax-funded public charter schools."
+     }
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "story": "Many white Catholics hold that immigrants increase crime rates in local communities.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In PRRI's 2024 American Values Survey, 58% of white Catholics agreed that immigrants increase crime rates in local communities, against 43% of U.S. adults and 39% of Hispanic Catholics.",
+     "source_title": "Challenges to Democracy: The 2024 Election in Focus. Findings from the 2024 American Values Survey",
+     "publisher": "PRRI",
+     "year": "2024",
+     "url": "https://www.prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/",
+     "quote": "followed by 58% of white Catholics and 49% of white mainline/non-evangelical Protestants ... Around four in ten Americans (43%)",
+     "group_reading": "white Catholics 58%",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "43%",
+     "question": "Agree that immigrants increase crime rates in local communities"
+    },
+    "rejected_by": "Most Hispanic Catholics (39% agree) and most U.S. adults (43% agree)."
+   },
+   {
+    "story": "Many U.S. Catholics hold that immigration brings a mixture of good and bad to the country rather than being simply good or bad.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In CARA's December 2023 survey, 57% of Catholics called immigration a mixture of good and bad things for the country, 20% a good thing and 20% a bad thing.",
+     "source_title": "U.S. Catholics' Attitudes about Immigration, Migrants, and Refugees",
+     "publisher": "CARA, Georgetown University",
+     "year": "2023",
+     "url": "https://static1.squarespace.com/static/629c7d00b33f845b6435b6ab/t/667c79aaf0d6b004371ab208/1719433643088/ImmigrationReport.pdf",
+     "quote": "Fifty-seven percent of Catholics believe immigration is a mixture of good and bad things.",
+     "group_reading": "57%",
+     "question": "On the whole, do you think immigration is a good thing or a bad thing for the country today?"
+    },
+    "rejected_by": "The one in five Catholics who call immigration plainly good, mostly Democrats and adults under 35, and the one in five who call it plainly bad, mostly Republicans."
+   },
+   {
+    "story": "Many U.S. Catholics hold that Catholic teaching calls them to welcome immigrants seeking work and to end the separation of families through deportation.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In CARA's December 2023 survey, 66% of Catholics said a Faithful Citizenship passage on welcoming immigrants and ending family separation through deportation was very or somewhat reflective of Church teaching.",
+     "source_title": "U.S. Catholics' Attitudes about Immigration, Migrants, and Refugees",
+     "publisher": "CARA, Georgetown University",
+     "year": "2023",
+     "url": "https://static1.squarespace.com/static/629c7d00b33f845b6435b6ab/t/667c79aaf0d6b004371ab208/1719433643088/ImmigrationReport.pdf",
+     "quote": "Two-thirds of Catholics (66%) correctly identify that the following is \"very\" or \"somewhat\" reflective of Catholic Church teachings: \"Catholics are called to welcome immigrants seeking work",
+     "group_reading": "66%",
+     "question": "How much does the following reflect teachings of the Catholic Church?"
+    },
+    "rejected_by": "Catholics who rarely or never attend Mass (21% say it is not at all reflective) and the 54% of Catholic voters who backed broad detention and deportation policies in November 2025."
+   },
+   {
+    "story": "Many U.S. Catholics hold that human activity is warming the planet and that they carry a moral responsibility to act on it.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In CARA's December 2023 survey, 66% of Catholics agreed rising greenhouse gases are largely the result of human activity and 76% said they have a moral responsibility to do what they can to combat climate change.",
+     "source_title": "American Catholics' Views on Climate Justice",
+     "publisher": "CARA, Georgetown University",
+     "year": "2023",
+     "url": "https://static1.squarespace.com/static/629c7d00b33f845b6435b6ab/t/6602fd9106a5ba15b86f076e/1711472018262/CARAclimate.pdf",
+     "quote": "Seven in ten (66%) agree that \"increasing concentrations of heat-trapping greenhouse gasses in our atmosphere like carbon dioxide and methane are largely a result of human activity",
+     "group_reading": "66%",
+     "question": "Agree that increasing greenhouse gas concentrations are largely a result of human activity"
+    },
+    "rejected_by": "Catholic Republicans, who were 29 points less likely than Catholic Democrats to agree strongly that greenhouse gases are largely the result of human activity."
+   },
+   {
+    "story": "Many U.S. Catholic bishops hold that abortion is the gravest threat facing voters because it directly attacks the most vulnerable and voiceless.",
+    "evidence": {
+     "kind": "news",
+     "finding": "The U.S. Catholic bishops voted 225 to 11 in November 2023 to approve a note calling the threat of abortion their preeminent priority.",
+     "source_title": "Bishops OK supplements to Faithful Citizenship, affirm abortion preeminent among issues",
+     "publisher": "Catholic Review (Archdiocese of Baltimore)",
+     "year": "2023",
+     "url": "https://catholicreview.org/bishops-ok-supplements-to-faithful-citizenship-affirm-abortion-preeminent-among-issues/",
+     "quote": "The threat of abortion remains our preeminent priority because it directly attacks our most vulnerable and voiceless"
+    },
+    "rejected_by": "Most lay Catholics, 57% of whom say abortion should be legal in all or most cases (PRRI, 2025), and the religiously unaffiliated (83% legal)."
+   }
+  ],
+  "arguments": [
+   {
+    "premise": "An appeal to the teaching authority of the pope: what the pope says on a public question carries moral weight.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "AP-NORC found in June 2025 that 65% of Catholics held a favorable opinion of Pope Leo XIV, against 44% of U.S. adults, of whom 46% did not know enough to say.",
+     "source_title": "Most Catholics have a favorable opinion of Pope Leo XIV",
+     "publisher": "AP-NORC Center for Public Affairs Research",
+     "year": "2025",
+     "url": "https://apnorc.org/projects/most-catholics-have-a-favorable-opinion-of-pope-leo-xiv/",
+     "quote": "Forty-four percent of the public, including 65% of Catholics, hold a favorable opinion of the new pope.",
+     "group_reading": "65%",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "44%",
+     "question": "Favorable or unfavorable opinion of Pope Leo XIV"
+    },
+    "weighed_less_by": "U.S. adults outside the Church, nearly half of whom had no opinion of the pope."
+   },
+   {
+    "premise": "An appeal to Scripture's call to welcome the stranger, read through the bishops' teaching on immigrants and families.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In CARA's December 2023 survey, 66% of Catholics said a passage on welcoming immigrants seeking work reflects Church teaching, with weekly Mass attenders most likely to call it very reflective (38%).",
+     "source_title": "U.S. Catholics' Attitudes about Immigration, Migrants, and Refugees",
+     "publisher": "CARA, Georgetown University",
+     "year": "2023",
+     "url": "https://static1.squarespace.com/static/629c7d00b33f845b6435b6ab/t/667c79aaf0d6b004371ab208/1719433643088/ImmigrationReport.pdf",
+     "quote": "Those most likely to believe the text above is \"not at all reflective\" are: those who attend Mass rarely or never (21%) and those ages 55 or older (21%).",
+     "group_reading": "66% very or somewhat reflective"
+    },
+    "weighed_less_by": "Catholics who rarely or never attend Mass and Catholics 55 and older."
+   },
+   {
+    "premise": "An appeal to Catholic teaching that a nation may, for the common good, set conditions on immigration and uphold its borders.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In CARA's December 2023 survey, 61% of Catholics said a statement that political authorities may set conditions on immigration and uphold borders reflects Church teaching.",
+     "source_title": "U.S. Catholics' Attitudes about Immigration, Migrants, and Refugees",
+     "publisher": "CARA, Georgetown University",
+     "year": "2023",
+     "url": "https://static1.squarespace.com/static/629c7d00b33f845b6435b6ab/t/667c79aaf0d6b004371ab208/1719433643088/ImmigrationReport.pdf",
+     "quote": "Sixty-one percent of Catholics correctly identify that the following is \"very\" or \"somewhat\" reflective of Catholic Church teachings: \"Political authorities, for the sake of the common good, may make the exercise of the right to immigrate subject to various judicial conditions",
+     "group_reading": "61%"
+    },
+    "weighed_less_by": "Catholics 55 and older (25% not at all reflective) and those who rarely or never attend Mass (22%)."
+   },
+   {
+    "premise": "An appeal to the sanctity of human life from conception, which the bishops hold makes abortion the preeminent issue.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In CARA's December 2023 survey, Catholics who attend Mass weekly were 37 points more likely than those who rarely or never attend to call Church teaching on abortion very important.",
+     "source_title": "American Catholics' Views on Climate Justice",
+     "publisher": "CARA, Georgetown University",
+     "year": "2023",
+     "url": "https://static1.squarespace.com/static/629c7d00b33f845b6435b6ab/t/6602fd9106a5ba15b86f076e/1711472018262/CARAclimate.pdf",
+     "quote": "37pp more likely to consider Church's teachings on abortion to be \"very\" important",
+     "group_reading": "weekly Mass attenders, 37 points higher",
+     "comparison_group": "Catholics who attend Mass rarely or never"
+    },
+    "weighed_less_by": "Catholics who rarely attend Mass and the religiously unaffiliated, 83% of whom say abortion should be legal in all or most cases."
+   },
+   {
+    "premise": "An appeal to the preferential concern owed to the weak, the vulnerable and those most in need.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In CARA's December 2023 survey, 67% of Catholics said the statement that the weak, vulnerable and most in need deserve preferential concern reflects Church teaching.",
+     "source_title": "U.S. Catholics' Attitudes about Immigration, Migrants, and Refugees",
+     "publisher": "CARA, Georgetown University",
+     "year": "2023",
+     "url": "https://static1.squarespace.com/static/629c7d00b33f845b6435b6ab/t/667c79aaf0d6b004371ab208/1719433643088/ImmigrationReport.pdf",
+     "quote": "Sixty-seven percent of Catholics correctly identify that the following is \"very\" or \"somewhat\" reflective of Catholic Church teachings: \"Those who are weak, vulnerable, and most in need deserve preferential concern.\"",
+     "group_reading": "67%"
+    },
+    "weighed_less_by": "Catholics who rarely or never attend Mass (20% not at all reflective) and Catholic Republicans (17%)."
+   }
+  ],
+  "conclusions": [
+   {
+    "conclusion": "Pope Leo XIV deserves a favorable rating.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "AP-NORC found in June 2025 that 65% of Catholics viewed Pope Leo XIV favorably, against 44% of U.S. adults.",
+     "source_title": "Most Catholics have a favorable opinion of Pope Leo XIV",
+     "publisher": "AP-NORC Center for Public Affairs Research",
+     "year": "2025",
+     "url": "https://apnorc.org/projects/most-catholics-have-a-favorable-opinion-of-pope-leo-xiv/",
+     "quote": "Forty-four percent of the public, including 65% of Catholics, hold a favorable opinion of the new pope.",
+     "group_reading": "65%",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "44%"
+    }
+   },
+   {
+    "conclusion": "Abortion should be legal in all or most cases.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In PRRI's 2024 American Values Survey, 59% of white Catholics and 58% of Hispanic Catholics said abortion should be legal in most or all cases, against 29% of white evangelical Protestants.",
+     "source_title": "Challenges to Democracy: The 2024 Election in Focus. Findings from the 2024 American Values Survey",
+     "publisher": "PRRI",
+     "year": "2024",
+     "url": "https://www.prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/",
+     "quote": "white mainline/non-evangelical Protestants (66%), white Catholics (59%), and Hispanic Catholics (58%). ... fewer than three in ten white evangelical Protestants (29%)",
+     "group_reading": "white Catholics 59%, Hispanic Catholics 58%",
+     "comparison_group": "white evangelical Protestants",
+     "comparison_reading": "29%"
+    }
+   },
+   {
+    "conclusion": "Same-sex couples should be allowed to marry legally.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In PRRI's 2023 American Values Atlas, 68% of Hispanic Catholics supported same-sex marriage, against 37% of white evangelical Protestants; PRRI put all Catholics at 70% in 2025.",
+     "source_title": "Views on LGBTQ Rights in All 50 States: Findings from PRRI's 2023 American Values Atlas",
+     "publisher": "PRRI",
+     "year": "2023",
+     "url": "https://www.prri.org/research/views-on-lgbtq-rights-in-all-50-states-findings-from-prris-2023-american-values-atlas/",
+     "quote": "Hispanic Catholics show the most decline in their support since 2022, from 75% to 68% in 2023. ... roughly four in ten white evangelical Protestants (37%)",
+     "group_reading": "Hispanic Catholics 68%",
+     "comparison_group": "white evangelical Protestants",
+     "comparison_reading": "37%"
+    }
+   },
+   {
+    "conclusion": "Immigrants living in the U.S. illegally should be given a way to become citizens.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In PRRI's 2024 American Values Survey, 55% of Catholics (64% of Hispanic Catholics, 48% of white Catholics) backed a path to citizenship, against 40% of white evangelical Protestants.",
+     "source_title": "Challenges to Democracy: The 2024 Election in Focus. Findings from the 2024 American Values Survey",
+     "publisher": "PRRI",
+     "year": "2024",
+     "url": "https://www.prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/",
+     "quote": "white evangelical Protestants (40%) support a pathway to citizenship ... Hispanic Catholics (64%) and unaffiliated Americans (64%)",
+     "group_reading": "Catholics 55%",
+     "comparison_group": "white evangelical Protestants",
+     "comparison_reading": "40%"
+    }
+   },
+   {
+    "conclusion": "States should give parents tax-funded vouchers for private or religious schools.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "An EWTN News/RealClear poll in November 2025 found 65% of Catholic voters favored tax-funded vouchers for private or religious schools, while AP-NORC found U.S. adults roughly split in June 2025.",
+     "source_title": "Catholic Voters Still Back Trump, EWTN News/RealClear Poll Finds",
+     "publisher": "National Catholic Register (EWTN News)",
+     "year": "2025",
+     "url": "https://www.ncregister.com/news/catholic-voters-still-back-trump-ewtn-news-realclear-opinion-research-poll-shows",
+     "quote": "Catholic voters expressed a clear consensus (65%) in favor of states giving parents tax-funded vouchers",
+     "group_reading": "65%",
+     "comparison_group": "U.S. adults (AP-NORC, June 2025)",
+     "comparison_reading": "roughly split"
+    }
+   },
+   {
+    "conclusion": "Immigrants entering the country illegally are poisoning the blood of the country.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In PRRI's 2024 American Values Survey, 46% of white Catholics and 27% of Hispanic Catholics agreed that immigrants entering illegally are poisoning the blood of the country, against 60% of white evangelical Protestants and 34% of U.S. adults.",
+     "source_title": "Challenges to Democracy: The 2024 Election in Focus. Findings from the 2024 American Values Survey",
+     "publisher": "PRRI",
+     "year": "2024",
+     "url": "https://www.prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/",
+     "quote": "Fewer than half of white Catholics (46%) ... around one-quarter of Hispanic Catholics (27%) ... White evangelical Protestants (60%)",
+     "group_reading": "white Catholics 46%, Hispanic Catholics 27%",
+     "comparison_group": "white evangelical Protestants",
+     "comparison_reading": "60%"
+    }
+   },
+   {
+    "conclusion": "Small business owners should be allowed to refuse service to gay and lesbian people on religious grounds.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In PRRI's 2023 American Values Atlas, 57% of white Catholics and 70% of Hispanic Catholics opposed religiously based service refusals, against 30% of white evangelical Protestants and 60% of U.S. adults.",
+     "source_title": "Views on LGBTQ Rights in All 50 States: Findings from PRRI's 2023 American Values Atlas",
+     "publisher": "PRRI",
+     "year": "2023",
+     "url": "https://www.prri.org/research/views-on-lgbtq-rights-in-all-50-states-findings-from-prris-2023-american-values-atlas/",
+     "quote": "white Catholics (57%) ... Hispanic Catholics (70%) ... white evangelical Protestants (30%)",
+     "group_reading": "white Catholics 57% oppose, Hispanic Catholics 70% oppose",
+     "comparison_group": "white evangelical Protestants",
+     "comparison_reading": "30% oppose"
+    }
+   }
+  ],
+  "record": [
+   {
+    "did": "Catholic voters backed Donald Trump over Kamala Harris 54% to 44% in the 2024 presidential election, up from an even split in 2020, with about 6 in 10 white Catholics for Trump and about 6 in 10 Latino Catholics for Harris.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "AP VoteCast found that 54% of Catholic voters supported Trump and 44% Harris in 2024, against 50% Trump and 49% Biden in 2020, and about 8 in 10 white evangelical Christians for Trump.",
+     "source_title": "AP VoteCast shows Trump boosted his level of support among Catholic voters",
+     "publisher": "Associated Press (republished by Bangor Daily News)",
+     "year": "2024",
+     "url": "https://www.bangordailynews.com/2024/11/08/nation/ap-votecast-shows-trump-boosted-his-level-of-support-among-catholic-voters/",
+     "quote": "54% of Catholic voters supported Trump and 44% backed Harris ... About 6 in 10 white Catholics supported Trump, and about 4 in 10 supported Harris.",
+     "group_reading": "54% Trump, 44% Harris",
+     "comparison_group": "white evangelical Christians",
+     "comparison_reading": "about 8 in 10 Trump"
+    },
+    "predicts": [
+     1,
+     2
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "The U.S. Conference of Catholic Bishops sued the State Department in February 2025 over suspended refugee resettlement funding, was denied a preliminary injunction in March 2025, and then agreed to wind down its part in federal refugee resettlement.",
+    "evidence": {
+     "kind": "record",
+     "finding": "USCCB filed suit on February 18, 2025; the court denied its amended motion for a preliminary injunction on March 11, 2025; the parties agreed to wind down USCCB's participation and the case was dismissed without prejudice in January 2026.",
+     "source_title": "United States Conference of Catholic Bishops v. U.S. Department of State, No. 1:25-cv-00465 (D.D.C.)",
+     "publisher": "Civil Rights Litigation Clearinghouse",
+     "year": "2025",
+     "url": "https://clearinghouse.net/case/46140/",
+     "quote": "wind down the [plaintiff's] participation in the government's refugee resettlement program."
+    },
+    "predicts": [
+     0,
+     9
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Catholic Social Services of the Archdiocese of Philadelphia went to court rather than certify same-sex couples as foster parents, and won at the Supreme Court in 2021.",
+    "evidence": {
+     "kind": "record",
+     "finding": "In Fulton v. City of Philadelphia (2021), the Supreme Court held the city's refusal to contract with Catholic Social Services unless it certified same-sex couples violated the Free Exercise Clause.",
+     "source_title": "Fulton v. City of Philadelphia, No. 19-123",
+     "publisher": "Supreme Court of the United States",
+     "year": "2021",
+     "url": "https://www.supremecourt.gov/opinions/20pdf/19-123_g3bi.pdf",
+     "quote": "Held: The refusal of Philadelphia to contract with CSS for the provision of foster care services unless CSS agrees to certify same-sex couples as foster parents violates the Free Exercise Clause of the First Amendment."
+    },
+    "predicts": [
+     6
+    ],
+    "contradicts": [
+     7
+    ]
+   },
+   {
+    "did": "Catholic Charities Bureau of the Diocese of Superior sued Wisconsin for a religious exemption from unemployment taxes and won unanimously at the Supreme Court in 2025.",
+    "evidence": {
+     "kind": "record",
+     "finding": "The Supreme Court reversed the Wisconsin Supreme Court on June 5, 2025, in an opinion by Justice Sotomayor for a unanimous Court.",
+     "source_title": "Docket No. 24-154, Catholic Charities Bureau, Inc. v. Wisconsin Labor and Industry Review Commission",
+     "publisher": "Supreme Court of the United States",
+     "year": "2025",
+     "url": "https://www.supremecourt.gov/search.aspx?filename=/docket/docketfiles/html/public/24-154.html",
+     "quote": "Sotomayor, J., delivered the opinion for a unanimous Court."
+    },
+    "predicts": [
+     6,
+     9
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "St. Isidore of Seville Catholic Virtual School sought to become Oklahoma's first religious public charter school and took its case to the Supreme Court, which split evenly in 2025.",
+    "evidence": {
+     "kind": "record",
+     "finding": "The Supreme Court affirmed the Oklahoma judgment by an equally divided Court on May 22, 2025, with Justice Barrett not taking part.",
+     "source_title": "Oklahoma Statewide Charter School Board v. Drummond; St. Isidore of Seville Catholic Virtual School v. Drummond, Nos. 24-394 and 24-396",
+     "publisher": "Supreme Court of the United States",
+     "year": "2025",
+     "url": "https://www.supremecourt.gov/opinions/24pdf/24-394_9p6b.pdf",
+     "quote": "The judgment is affirmed by an equally divided Court."
+    },
+    "predicts": [
+     5,
+     11
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "The U.S. Catholic bishops voted 225 to 11, with seven abstaining, in November 2023 to approve a note to their voting guide calling the threat of abortion their preeminent priority.",
+    "evidence": {
+     "kind": "news",
+     "finding": "At their November 2023 plenary assembly the bishops approved the introductory note to Forming Consciences for Faithful Citizenship by 225 votes to 11.",
+     "source_title": "Bishops OK supplements to Faithful Citizenship, affirm abortion preeminent among issues",
+     "publisher": "Catholic Review (Archdiocese of Baltimore)",
+     "year": "2023",
+     "url": "https://catholicreview.org/bishops-ok-supplements-to-faithful-citizenship-affirm-abortion-preeminent-among-issues/",
+     "quote": "A majority of 225 bishops voted yes, 11 voted no, and seven abstained."
+    },
+    "predicts": [
+     4
+    ],
+    "contradicts": [
+     3
+    ]
+   }
+  ],
+  "splits": [
+   {
+    "split": "White and Hispanic Catholics divide sharply on immigration: white Catholics are far more likely to favor deportation and far less likely to back a path to citizenship.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In PRRI's 2024 American Values Survey, 48% of white Catholics and 64% of Hispanic Catholics backed a path to citizenship, while 42% of white Catholics and 15% of Hispanic Catholics favored identifying and deporting all immigrants living in the country illegally.",
+     "source_title": "American Catholics' Views as Pope Leo XIV Becomes the First American-Born Pope",
+     "publisher": "PRRI",
+     "year": "2024",
+     "url": "https://prri.org/spotlight/american-catholics-views-as-pope-leo-xiv-becomes-the-first-american-born-pope/",
+     "quote": "white Catholics are less likely than Hispanic Catholics to agree with a creating a pathway to citizenship (48% vs. 64%)",
+     "group_reading": "white Catholics 48%",
+     "comparison_group": "Hispanic Catholics",
+     "comparison_reading": "64%"
+    }
+   },
+   {
+    "split": "White and Latino Catholics voted in opposite directions in 2024.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "AP VoteCast found about 6 in 10 white Catholics voted for Trump and about 6 in 10 Latino Catholics voted for Harris in 2024.",
+     "source_title": "AP VoteCast shows Trump boosted his level of support among Catholic voters",
+     "publisher": "Associated Press (republished by Bangor Daily News)",
+     "year": "2024",
+     "url": "https://www.bangordailynews.com/2024/11/08/nation/ap-votecast-shows-trump-boosted-his-level-of-support-among-catholic-voters/",
+     "quote": "By contrast, about 6 in 10 Latino Catholics supported Harris, and about 4 in 10 supported Trump.",
+     "group_reading": "white Catholics about 6 in 10 Trump",
+     "comparison_group": "Latino Catholics",
+     "comparison_reading": "about 6 in 10 Harris"
+    }
+   },
+   {
+    "split": "Frequent Mass-goers are a minority of Catholics and differ from the rest, leaning more Republican and, in one 2025 poll, more favorable to mass deportation.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In a November 2025 EWTN News/RealClear poll of Catholic voters, about 75% of those attending Mass daily or more than weekly favored mass deportations, against 49% of weekly attendees; CARA found only 19% of Catholics attend weekly or more.",
+     "source_title": "Catholic Voters Still Back Trump, EWTN News/RealClear Poll Finds",
+     "publisher": "National Catholic Register (EWTN News)",
+     "year": "2025",
+     "url": "https://www.ncregister.com/news/catholic-voters-still-back-trump-ewtn-news-realclear-opinion-research-poll-shows",
+     "quote": "Among daily and more-than-weekly Mass attendees, about 75% strongly or somewhat favor mass deportations.",
+     "group_reading": "daily or more-than-weekly attendees about 75%",
+     "comparison_group": "weekly attendees",
+     "comparison_reading": "49%"
+    }
+   },
+   {
+    "split": "Lay Catholics and the bishops rank issues differently: the bishops call abortion their preeminent priority, while lay Catholics rate Church teaching on marriage and the environment as more important to them than its teaching on abortion.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In CARA's December 2023 survey, 29% of Catholics called Church teaching on abortion very important to them and 32% not at all, against 48% very important for marriage and 35% for care for the environment.",
+     "source_title": "U.S. Catholics' Attitudes about Immigration, Migrants, and Refugees",
+     "publisher": "CARA, Georgetown University",
+     "year": "2023",
+     "url": "https://static1.squarespace.com/static/629c7d00b33f845b6435b6ab/t/667c79aaf0d6b004371ab208/1719433643088/ImmigrationReport.pdf",
+     "quote": "Teachings regarding marriage and care for the environment are the most important to adult Catholics followed by abortion.",
+     "group_reading": "abortion very important 29%",
+     "comparison_group": "same Catholics on marriage teaching",
+     "comparison_reading": "48% very important"
+    }
+   },
+   {
+    "split": "Many lay Catholics accept the death penalty although Church teaching since 2018 calls it inadmissible; the only survey found is old.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's pooled 2001 to 2016 surveys, 61% of Catholics called the death penalty morally acceptable, against 66% of Protestants and 62% of those with no religion; the Catechism, revised in 2018, calls it inadmissible.",
+     "source_title": "Religious Groups Disagree on Five Key Moral Issues",
+     "publisher": "Gallup",
+     "year": "2001-2016",
+     "url": "https://news.gallup.com/poll/191903/religious-groups-disagree-five-key-moral-issues.aspx",
+     "quote": "A majority in each of the five major U.S. religious groups agree that the death penalty",
+     "group_reading": "61% morally acceptable",
+     "comparison_group": "Protestants; no religion",
+     "comparison_reading": "66%; 62%"
+    }
+   }
+  ],
+  "not_found": [
+   "Pew Research Center refused automated access (HTTP 403) to its Religious Landscape Study 2023-24 Catholic profile, its 2025 and 2026 reports on U.S. Catholics and the pope, and its 2024 validated-voter study, so no Pew figure is used.",
+   "usccb.org refused access (HTTP 403); the bishops' positions on immigration, the death penalty, poverty and school choice could not be read on their own pages and are taken from the Catechism, the Vatican, court records and a diocesan newspaper's account of the 2023 voting-guide note.",
+   "AP VoteCast's own results page could not be fetched; the 2024 vote figures come from AP's story as republished by a newspaper.",
+   "No survey since 2016 was found giving U.S. Catholics' support for the death penalty beside U.S. adults; Gallup's comparison pools 2001 to 2016 data.",
+   "No survey was found comparing U.S. Catholics with U.S. adults on climate change; CARA's 2023 survey covered Catholics only.",
+   "No survey was found comparing U.S. Catholics with U.S. adults on government aid to the poor, SNAP or Medicaid.",
+   "No single poll was found giving a Catholic percentage on school vouchers or religious charter schools beside U.S. adults; AP-NORC 2025 reported only the direction of the Catholic difference.",
+   "No recent survey was found giving weekly Mass-goers' views on abortion legality; Gallup's attendance analysis pools 2006 to 2008 data and its charts were not readable.",
+   "No source was found comparing Hispanic Catholics with Hispanic adults of other faiths, so ethnicity and faith cannot be separated in the immigration and health care gaps.",
+   "Catholic school enrollment and the share of Catholic school students using public choice programs (NCEA) were not retrieved.",
+   "CARA's report text says 34% of Catholics want immigration increased and 23% kept the same, but its table shows 34% kept the same and 23% increased; the figure was not used."
+  ]
+ },
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "confirmed",
+    "note": "PRRI spotlight of May 8, 2025 says about one in five Americans identify as Catholic, including 12% white Catholics and 8% Hispanic Catholics, citing newly released PRRI data (its related research is the 2024 Census of American Religion). Quote appears as written."
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "confirmed",
+    "note": "Spotlight: 'According to the 2024 PRRI American Values Survey, a slim majority of Catholics say that immigrants living in the United States illegally should be given a way to become citizens (55%), provided they meet certain requirements, a significant decline from 65% when the question was first asked in 2013.'"
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "confirmed",
+    "note": "2024 AVS report: 'A majority of Americans (56%)' appears in the pathway section, and the religion paragraph ends 'Fewer than half of white Catholics (48%) Latter-day Saints (41%), and white evangelical Protestants (40%) support a pathway to citizenship.' Catholic 55% comes from the PRRI spotlight citing the same survey."
+   },
+   {
+    "id": "n0.a0",
+    "verdict": "corrected",
+    "finding": "In PRRI's 2024 American Values Survey, Catholics as a whole (55%) sat a point below U.S. adults (56%) and well below Black Protestants (67%) and unaffiliated Americans (64%) in backing a path to citizenship, clearly exceeding only white evangelical Protestants (40%) and Latter-day Saints (41%).",
+    "group_reading": "Catholics 55%",
+    "comparison_reading": "U.S. adults 56%; white evangelical Protestants 40%; Latter-day Saints 41%",
+    "quote": "Fewer than half of white Catholics (48%) Latter-day Saints (41%), and white evangelical Protestants (40%) support a pathway to citizenship.",
+    "url": "https://www.prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/",
+    "kind": "survey",
+    "note": "The figures are right (55% from the PRRI spotlight citing the 2024 AVS; 56% overall from the AVS report), but 'the gap exists only against white evangelical Protestants' is wrong: Latter-day Saints sit at 41%, a gap nearly as large."
+   },
+   {
+    "id": "n0.a1",
+    "verdict": "confirmed",
+    "note": "Spotlight: 'white Catholics are less likely than Hispanic Catholics to agree with a creating a pathway to citizenship (48% vs. 64%)' and Catholic support fell from 65% in 2013 to 55% in the 2024 AVS."
+   },
+   {
+    "id": "n0.a2",
+    "verdict": "confirmed",
+    "note": "NCRegister (Dec 11, 2025) on the EWTN News/RealClear Opinion Research poll of 1,000 Catholic voters, Nov. 9-11: 'a majority of Catholic voters (54%) say they support Trump's policies calling for the detention and deportation of unauthorized immigrants on a broad scale; 30% are opposed, and 17% neither favor nor oppose.'"
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "confirmed",
+    "note": "2024 AVS: 'Americans are divided on whether they favor (47%) or oppose (50%) rounding up and deporting immigrants who are in the country illegally, even if it takes setting up encampments guarded by the U.S. military.' Religion paragraph: 'White evangelical Protestants (75%) are most likely...' and 'around 47% of Hispanic Protestants, 42% of Black Protestants, and 33% of Hispanic Catholics favor this policy.'"
+   },
+   {
+    "id": "n1.e1",
+    "verdict": "confirmed",
+    "note": "Spotlight (citing the 2024 AVS): white Catholics vs Hispanic Catholics 'are significantly more likely to agree with deporting undocumented immigrants (42% vs. 15%)', following the item that all immigrants living in the country illegally should be identified and deported (31% of Catholics). 64% of Hispanic Catholics back a pathway (48% vs. 64%)."
+   },
+   {
+    "id": "n1.a0",
+    "verdict": "confirmed",
+    "note": "NCRegister: 'Notably, Latinos ... are split on the issue: 41% say they support it, while 39% are opposed.' In a poll of 1,000 Catholic voters taken Nov. 9-11, 2025, so the Latinos are Latino Catholic voters."
+   },
+   {
+    "id": "n1.a1",
+    "verdict": "confirmed",
+    "note": "AP VoteCast story republished by the Bangor Daily News, Nov 8, 2024: 'By contrast, about 6 in 10 Latino Catholics supported Harris, and about 4 in 10 supported Trump.' VoteCast surveys voters, so 'voted for' is fair."
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "confirmed",
+    "note": "2024 AVS: '(51% favor, 46% oppose)' appears; religion paragraph lists '82% of white evangelical Protestants, 71% of Latter-day Saints, 68% of white Catholics'; Hispanic Catholics 37%."
+   },
+   {
+    "id": "n2.e1",
+    "verdict": "confirmed",
+    "note": "2024 AVS: 'Fewer than half of Americans say immigration (44%), crime (43%), health care (42%), abortion (40%), and access to guns (38%) are critical issues.' and 'Similarly, majorities of white Catholics say immigration (55%) is a critical issue'. White evangelical Protestants were higher still at 65%."
+   },
+   {
+    "id": "n2.e2",
+    "verdict": "confirmed",
+    "note": "2024 AVS: 'White evangelical Protestants (75%) are most likely to favor militarized encampments for undocumented immigrants, followed by the majority of white Catholics (61%), white mainline/non-evangelical Protestants (58%), and Latter-day Saints (56%).' Overall 47% favor."
+   },
+   {
+    "id": "n2.a0",
+    "verdict": "confirmed",
+    "quote": "82% of white evangelical Protestants, 71% of Latter-day Saints, 68% of white Catholics",
+    "note": "The 82% for white evangelical Protestants is on the 2024 AVS page. The clause that white Catholics lean Republican and party may explain the gap is reasoning, not checked against this page. White mainline Protestants (58%) also favor encampments, so the pattern is broadly white Christian."
+   },
+   {
+    "id": "n2.a1",
+    "verdict": "confirmed",
+    "note": "CARA, U.S. Catholics' Attitudes about Immigration, Migrants, and Refugees (June 2024; survey of 1,342 Catholics, Dec 13-28): 66% call the statement 'Catholics are called to welcome immigrants seeking work ... and by ending the practice of separating families through deportation' very or somewhat reflective of Church teachings. The same report finds half of Catholics favor expanding border walls."
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "confirmed",
+    "note": "Spotlight dated May 8, 2025: 'the majority of Catholics say abortion should be legal in all or most cases (57%)' and 'Support for abortion legality has grown since 2014, when only 49% of Catholics favored it.' The spotlight names no survey for the 57%."
+   },
+   {
+    "id": "n3.e1",
+    "verdict": "confirmed",
+    "note": "2024 AVS: 'About six in ten Americans (62%) say abortion should be legal in most or all cases'; 'white mainline/non-evangelical Protestants (66%), white Catholics (59%), and Hispanic Catholics (58%)'; 'fewer than three in ten white evangelical Protestants (29%)'."
+   },
+   {
+    "id": "n3.a0",
+    "verdict": "confirmed",
+    "note": "Catholic Review / OSV News, Nov 15, 2023: the bishops' approved introductory note says 'The threat of abortion remains our preeminent priority because it directly attacks our most vulnerable and voiceless brothers and sisters'."
+   },
+   {
+    "id": "n3.a1",
+    "verdict": "confirmed",
+    "note": "CARA, American Catholics' Views on Climate Justice (March 2024), p. 9: compared with those who attend Mass rarely or never, Catholics who attend weekly or more often are '37pp more likely to consider Church's teachings on abortion to be \"very\" important'."
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "confirmed",
+    "note": "2024 AVS: 'Majorities of religious traditions support abortion legality, including unaffiliated Americans (83%), Jewish Americans (79%) ... white Catholics (59%), and Hispanic Catholics (58%).'"
+   },
+   {
+    "id": "n4.e1",
+    "verdict": "confirmed",
+    "note": "Catholic Review / OSV News, Nov 15, 2023: at the November 2023 Baltimore assembly, the bishops approved supplements to Forming Consciences for Faithful Citizenship, including a new introductory note with the preeminent-priority sentence. 225 bishops voted yes, 11 voted no, 7 abstained."
+   },
+   {
+    "id": "n4.e2",
+    "verdict": "confirmed",
+    "note": "Gallup, May 26, 2016, combined 2001 to 2016 Values and Beliefs samples: abortion morally acceptable, No religion 73%, Catholic 38%, Protestant 33% (Jewish 76%, Mormon 18%). 'These differences are most apparent on abortion' appears."
+   },
+   {
+    "id": "n4.a0",
+    "verdict": "corrected",
+    "finding": "PRRI reported in May 2025 that a majority of Catholics (57%) say abortion should be legal in all or most cases, a few points below U.S. adults (62% in PRRI's 2024 American Values Survey), so most lay Catholics part from the U.S. bishops on legal abortion.",
+    "group_reading": "57%",
+    "comparison_reading": "62% (U.S. adults, 2024 American Values Survey)",
+    "quote": "the majority of Catholics say abortion should be legal in all or most cases (57%)",
+    "url": "https://prri.org/spotlight/american-catholics-views-as-pope-leo-xiv-becomes-the-first-american-born-pope/",
+    "kind": "survey",
+    "note": "The 57% is right. 'The gap exists only against the unaffiliated' is wrong: in the 2024 AVS, white and Hispanic Catholics (59%, 58%) also trail Jewish Americans (79%), other non-Christian religions (78%), Black Protestants (74%) and white mainline Protestants (66%), not only the unaffiliated (83%). The 62% figure is from the AVS report page."
+   },
+   {
+    "id": "n4.a1",
+    "verdict": "confirmed",
+    "note": "CARA June 2024 immigration report, p. 5: 'Teachings regarding marriage and care for the environment are the most important to adult Catholics followed by abortion.' Table: abortion very much 29%, not at all 32% (marriage 48%, environment 35% very much). The survey ran Dec 13-28 (2023)."
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "confirmed",
+    "note": "NCRegister: 1,000 Catholic voters, Nov. 9-11, 2025; 'a clear consensus (65%) in favor of states giving parents tax-funded vouchers', 'only 14% oppose, and 21% neither favor nor oppose.'"
+   },
+   {
+    "id": "n5.e1",
+    "verdict": "confirmed",
+    "note": "AP-NORC, June 26, 2025, fielded June 5-9 with 1,158 adults: 'People are roughly split on their support or opposition to tax funded vouchers that help parents pay for tuition...'; 'Aside from religious exemptions for childhood vaccines, Catholics are also more likely to support the policies' than the unaffiliated, and vouchers are among those policies. The page gives no Catholic voucher percentage."
+   },
+   {
+    "id": "n5.a0",
+    "verdict": "confirmed",
+    "note": "AP-NORC gives no Catholic percentage on vouchers and compares Catholics only with the unaffiliated. The 65% is from Catholic voters in the EWTN News/RealClear Opinion Research poll, which offered a neutral option. The NCRegister article names the poll but does not say who commissioned it."
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "confirmed",
+    "note": "The Catholic Health Association's facts page says the Catholic health ministry is \"the largest group of nonprofit health care providers in the nation\" and \"Every day, more than one in seven patients in the U.S. is cared for in a Catholic hospital.\" The page is undated, and it gives two different hospital counts: more than 650 in one section and 600 in the Facts and Statistics summary."
+   },
+   {
+    "id": "n6.e1",
+    "verdict": "confirmed",
+    "note": "I read the slip opinion syllabus, No. 19-123. It was decided June 17, 2021, and the Held sentence matches the quote word for word. The plaintiff was Catholic Social Services, and the issue was certifying same-sex couples as foster parents."
+   },
+   {
+    "id": "n6.e2",
+    "verdict": "confirmed",
+    "note": "I read the slip opinion syllabus, No. 24-154. It was decided June 5, 2025, by a unanimous Court in an opinion by Justice Sotomayor. The Held sentence matches the quote. The Wisconsin Supreme Court had denied the exemption because petitioners \"neither engaged in proselytization nor limited their charitable services to Catholics.\""
+   },
+   {
+    "id": "n6.a0",
+    "verdict": "confirmed",
+    "note": "PRRI's 2023 American Values Atlas page says \"In 2015, 59% opposed the idea; 60% opposed it in 2023.\" It gives white Catholics at 57% and Hispanic Catholics at 70% opposed. The question asks about allowing a small business owner to refuse products or services to gay or lesbian people if doing so would violate their religious beliefs. The finding's opening clause about 'broad religious exemptions' is inference: the question covers business service refusals, not exemptions for Catholic hospitals or charities."
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "confirmed",
+    "note": "The PRRI spotlight on Pope Leo XIV says: \"In 2025, seven in ten Catholics (70%) support same-sex marriage, compared with 65% of all Americans.\" It also says Catholic support has risen steadily since 2014, \"when six in ten Catholics (60%) favored same-sex marriage.\""
+   },
+   {
+    "id": "n7.e1",
+    "verdict": "confirmed",
+    "note": "PRRI's 2023 American Values Atlas page says \"Two-thirds of Americans (67%) support allowing same-sex couples to marry legally\" and puts white evangelical Protestants at \"roughly four in ten ... (37%)\". Support was 69% in 2022."
+   },
+   {
+    "id": "n7.a0",
+    "verdict": "corrected",
+    "finding": "In November 2023 the U.S. bishops approved a new introductory note to Forming Consciences for Faithful Citizenship that names abortion the preeminent priority and euthanasia, gun violence, terrorism, the death penalty and human trafficking as grave threats, then adds in a separate sentence the redefinition of marriage and gender alongside religious freedom, justice for the poor, migrants and care for the environment.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "There is also the redefinition of marriage and gender, threats to religious freedom at home and abroad,",
+    "url": "https://catholicreview.org/bishops-ok-supplements-to-faithful-citizenship-affirm-abortion-preeminent-among-issues/",
+    "kind": "news",
+    "note": "The Catholic Review (OSV News, November 15, 2023) article says the letter \"identifies grave threats to the life and dignity of the human person, including euthanasia, gun violence, terrorism, the death penalty and human trafficking.\" The redefinition of marriage comes in the next, separate sentence of the letter, which begins \"There is also\" and lists it with poverty, migrants, health care and the environment. The source does not call marriage redefinition one of the grave threats. The inference that the institution opposes civil same-sex marriage still stands."
+   },
+   {
+    "id": "n7.a1",
+    "verdict": "confirmed",
+    "note": "PRRI's 2023 American Values Atlas says: \"Hispanic Catholics show the most decline in their support since 2022, from 75% to 68% in 2023.\" The figures are support for same-sex marriage."
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "confirmed",
+    "note": "In CARA's 'American Catholics' Views on Climate Justice' (March 2024), the poll ran December 13 to 28, 2023, with 1,342 responses. The executive summary has 62% concerned that climate change will harm them personally, against 38% not concerned. It also has 66% agreeing that rising heat-trapping greenhouse gases are 'largely a result of human activity.' The sample is an opt-in online panel that reports a credibility interval, not a margin of error."
+   },
+   {
+    "id": "n8.e1",
+    "verdict": "confirmed",
+    "note": "CARA's executive summary has the quote word for word. 'Important' means 'somewhat' or 'very' important. Teaching on marriage ranked highest at 74%, above the environment at 66% and abortion at 53%."
+   },
+   {
+    "id": "n8.e2",
+    "verdict": "confirmed",
+    "note": "On the Vatican text of Laudato Si', paragraph 23 reads \"A very solid scientific consensus indicates that we are presently witnessing a disturbing warming of the climatic system.\" Paragraph 25 reads \"Its worst impact will probably be felt by developing countries in coming decades.\""
+   },
+   {
+    "id": "n8.a0",
+    "verdict": "confirmed",
+    "note": "CARA's climate report has all three points. 33% heard of Laudato Si' and 67% did not. Catholics ranked \"environment/pollution/climate, on average, number 14 out 15 issues.\" Compared with Democrats, Republicans were \"33pp less likely to share the concern that climate change will harm them personally.\""
+   },
+   {
+    "id": "n9.e0",
+    "verdict": "confirmed",
+    "note": "Catholic Charities USA's About Us page says \"Last year, Catholic Charities agencies nationwide served more than 15 million of our at-risk neighbors\" and \"The membership of CCUSA is made up of 170 diocesan Catholic Charities agencies.\" The page does not say which year 'last year' is."
+   },
+   {
+    "id": "n9.e1",
+    "verdict": "confirmed",
+    "note": "The CCUSA advocacy page lists Food and Nutrition, Housing and Homelessness, and Immigration and Refugee Policy among its eight priorities, and it carries the housing quote word for word. It also lists two 2026 items. On April 29, 2026: 'CCUSA and Catholic organizations urge support for critical food programs in agriculture appropriations legislation'. On November 2, 2026: 'CHA, CCUSA welcome ruling protecting Medicaid access'."
+   },
+   {
+    "id": "n9.a0",
+    "verdict": "corrected",
+    "finding": "In CARA's December 2023 survey of 1,342 U.S. Catholics, 6.7% named poverty, hunger and homelessness the most important national problem. That put it sixth of 16 options, behind cost of living (18.3%), the economy (12.4%), guns (8.9%), immigration (7.9%) and crime (7.4%). By average rank (7.5) it placed fifth, ahead of guns and immigration (8.2 each).",
+    "group_reading": "poverty/hunger/homelessness: 6.7% most important, average rank 7.5",
+    "comparison_reading": "cost of living: 18.3% most important, average rank 5.5; guns and immigration average rank 8.2",
+    "quote": "At the time of polling, adult Catholics felt that the most important problems facing the country were the high cost of living/inflation, the economy in general, guns/gun control, and immigration.",
+    "url": "https://static1.squarespace.com/static/629c7d00b33f845b6435b6ab/t/667c79aaf0d6b004371ab208/1719433643088/ImmigrationReport.pdf",
+    "kind": "survey",
+    "note": "The table on page 6 of the report lists 16 items, including Other, ordered by the share naming each the top problem. Crime/Violence at 7.4% is also ahead of poverty, which the finding left out. On average rank, the report's other measure, poverty (7.5) sits ahead of guns and immigration (8.2 each) and behind only cost of living, the economy, crime and healthcare. So the finding's implication that Catholics rank poverty below guns and immigration holds only for first-place mentions."
+   },
+   {
+    "id": "n10.e0",
+    "verdict": "confirmed",
+    "note": "PRRI's 2024 American Values Survey report (fielded August 16 to September 4, 2024) says: \"Similarly, most Hispanic Catholics rate crime (56%), health care (55%), and access to guns (53%) as critical issues.\" Elsewhere it says: \"Fewer than half of Americans say immigration (44%), crime (43%), health care (42%), abortion (40%), and access to guns (38%) are critical issues.\""
+   },
+   {
+    "id": "n10.a0",
+    "verdict": "confirmed",
+    "note": "The figures of 56% for crime and 53% for guns are on the PRRI 2024 page, and the page gives no health care figure for Hispanic Protestants. One point cuts against the 'ethnicity more than faith' inference. The same page says \"The only other critical issue reported by most Hispanic Americans is crime (52%)\" besides housing and everyday expenses. That implies fewer than half of Hispanic Americans overall rate health care critical, below the 55% of Hispanic Catholics."
+   },
+   {
+    "id": "n11.e0",
+    "verdict": "confirmed",
+    "note": "I read the per curiam in Nos. 24-394 and 24-396 (Oklahoma Statewide Charter School Board v. Drummond, and St. Isidore of Seville Catholic Virtual School v. Drummond), dated May 22, 2025. It reads \"The judgment is affirmed by an equally divided Court. JUSTICE BARRETT took no part in the consideration or decision of these cases.\" The affirmed judgment is the Oklahoma Supreme Court ruling against the religious charter."
+   },
+   {
+    "id": "n11.e1",
+    "verdict": "confirmed",
+    "note": "The AP-NORC release 'The public holds nuanced views on the role of religion in public schools' is dated June 26, 2025. The poll was fielded June 5 to 9, 2025, with 1,158 adults. The release says \"More people oppose than support policies that would allow religious schools to become tax-funded public charter schools.\" It also says \"Aside from religious exemptions for childhood vaccines, Catholics are also more likely to support the policies than those who are not religiously affiliated.\" The policies in that sentence include religious charter schools. No percentages are given for Catholics, for the unaffiliated or for all adults; the only figures given are Republicans at 32% and Democrats at 15%."
+   },
+   {
+    "id": "n11.a0",
+    "verdict": "confirmed",
+    "note": "The AP-NORC release text gives no Catholic percentage on religious charter schools and says more people oppose than support them. The linked topline reports all respondents unless labeled otherwise. A public-use data file is posted, so a Catholic figure could be computed, but AP-NORC did not publish one."
+   },
+   {
+    "id": "s0",
+    "verdict": "confirmed",
+    "note": "PRRI 2024 AVS report, Immigrants Increase Crime Rates section: white Catholics 58% ('followed by 58% of white Catholics and 49% of white mainline/non-evangelical Protestants'), Hispanic Catholics 39%, all Americans 43% in the executive summary."
+   },
+   {
+    "id": "s1",
+    "verdict": "confirmed",
+    "note": "CARA report (June 2024) on a survey of 1,342 Catholics taken December 13 to 28, 2023, page 7: 57% mixture, 20% good, 20% bad, 3% no opinion."
+   },
+   {
+    "id": "s2",
+    "verdict": "confirmed",
+    "note": "CARA immigration report, page 11: 66% very or somewhat reflective (28% very, 38% somewhat). A footnote says the wording is 'inspired by' the USCCB's Faithful Citizenship text."
+   },
+   {
+    "id": "s3",
+    "verdict": "confirmed",
+    "note": "CARA climate report (March 2024), executive summary page 3, from the December 13 to 28, 2023 poll: 66% human activity, as quoted ('Seven in ten (66%)'), and 76% moral responsibility to personally do what they can to combat climate change."
+   },
+   {
+    "id": "s4",
+    "verdict": "confirmed",
+    "note": "OSV News via Catholic Review, November 15, 2023: 225 yes, 11 no, 7 abstained on supplements to Forming Consciences for Faithful Citizenship, including the introductory note. The quoted sentence appears."
+   },
+   {
+    "id": "a0",
+    "verdict": "confirmed",
+    "note": "AP-NORC poll of June 5 to 9, 2025: 44% of the public and 65% of Catholics were favorable, and 46% of the public did not know enough to have an opinion. The quoted sentence matches."
+   },
+   {
+    "id": "a1",
+    "verdict": "confirmed",
+    "note": "CARA immigration report, page 11: 66% very or somewhat reflective. Weekly Mass attenders (38%) top the list for 'very reflective', ahead of Democrats (37%). The quoted 'not at all reflective' sentence appears."
+   },
+   {
+    "id": "a2",
+    "verdict": "confirmed",
+    "note": "CARA immigration report, page 14: 61% very or somewhat reflective (23% very, 38% somewhat). The quoted wording matches."
+   },
+   {
+    "id": "a3",
+    "verdict": "confirmed",
+    "note": "CARA climate report, page 9: compared with Catholics who attend Mass rarely or never, those who attend weekly or more often are '37pp more likely to consider Church's teachings on abortion to be \"very\" important'."
+   },
+   {
+    "id": "a4",
+    "verdict": "confirmed",
+    "note": "CARA immigration report, page 12: 67% very or somewhat reflective (31% very, 36% somewhat). The quoted wording matches."
+   },
+   {
+    "id": "c0",
+    "verdict": "confirmed",
+    "note": "AP-NORC, June 5 to 9, 2025: 65% of Catholics and 44% of the public were favorable toward Pope Leo XIV."
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "note": "PRRI 2024 AVS report: white Catholics 59%, Hispanic Catholics 58%, white evangelical Protestants 29% say abortion should be legal in most or all cases."
+   },
+   {
+    "id": "c2",
+    "verdict": "confirmed",
+    "note": "The PRRI 2023 American Values Atlas page shows Hispanic Catholics falling from 75% to 68%, with white evangelical Protestants at 37%. The 70% figure for all Catholics is not on this page. It is on PRRI's spotlight (prri.org/spotlight/american-catholics-views-as-pope-leo-xiv-becomes-the-first-american-born-pope/): 'In 2025, seven in ten Catholics (70%) support same-sex marriage, compared with 65% of all Americans.'"
+   },
+   {
+    "id": "c3",
+    "verdict": "confirmed",
+    "note": "The PRRI 2024 AVS report gives Hispanic Catholics 64%, white Catholics 48% and white evangelical Protestants 40% for a pathway to citizenship, but no figure for all Catholics. The 55% for all Catholics is attributed to the 2024 AVS on PRRI's spotlight page on Pope Leo XIV, which says 'a way to become citizens (55%)'."
+   },
+   {
+    "id": "c4",
+    "verdict": "confirmed",
+    "note": "NC Register (December 11, 2025) reports an EWTN News/RealClear poll of 1,000 Catholic voters taken November 9 to 11, 2025: 65% favor, 14% oppose. The AP-NORC comparison is not on this page. AP's own story on the June 5 to 9, 2025 AP-NORC poll (ksat.com, June 26, 2025) says U.S. adults 'are more divided on tax-funded vouchers' and 'Similar shares oppose and favor this'."
+   },
+   {
+    "id": "c5",
+    "verdict": "confirmed",
+    "note": "PRRI 2024 AVS report: white Catholics 46%, Hispanic Catholics 27%, white evangelical Protestants 60%, all Americans 34% agree that immigrants entering illegally are 'poisoning the blood of our country'."
+   },
+   {
+    "id": "c6",
+    "verdict": "confirmed",
+    "note": "PRRI 2023 American Values Atlas: 57% of white Catholics and 70% of Hispanic Catholics oppose religiously based service refusals, against 30% of white evangelical Protestants and 60% of all Americans in 2023."
+   },
+   {
+    "id": "r0",
+    "verdict": "confirmed",
+    "note": "AP story (Bangor Daily News, November 8, 2024) on AP VoteCast: Catholics 54% Trump and 44% Harris, 50% Trump and 49% Biden in 2020, white Catholics about 6 in 10 for Trump, white evangelical Christians about 8 in 10 for Trump."
+   },
+   {
+    "id": "r1",
+    "verdict": "confirmed",
+    "note": "Civil Rights Litigation Clearinghouse, USCCB v. Department of State, No. 1:25-cv-00465 (D.D.C.): filed February 18, 2025; amended preliminary injunction motion denied March 11, 2025; wind-down reported in a July 29, 2025 consent motion; voluntary dismissal without prejudice on January 22 to 23, 2026."
+   },
+   {
+    "id": "r2",
+    "verdict": "confirmed",
+    "note": "Syllabus of Fulton v. City of Philadelphia, No. 19-123, decided June 17, 2021. The 'Held' sentence matches the quote."
+   },
+   {
+    "id": "r3",
+    "verdict": "confirmed",
+    "note": "Supreme Court docket 24-154, Catholic Charities Bureau v. Wisconsin Labor and Industry Review Commission: judgment June 5, 2025, reversed and remanded, with 'Sotomayor, J., delivered the opinion for a unanimous Court.'"
+   },
+   {
+    "id": "r4",
+    "verdict": "confirmed",
+    "note": "Per curiam in Nos. 24-394 and 24-396, May 22, 2025: 'The judgment is affirmed by an equally divided Court.' Justice Barrett took no part."
+   },
+   {
+    "id": "r5",
+    "verdict": "confirmed",
+    "note": "Catholic Review (OSV News, November 15, 2023): 'A majority of 225 bishops voted yes, 11 voted no, and seven abstained' at the fall plenary assembly in Baltimore."
+   },
+   {
+    "id": "sp0",
+    "verdict": "confirmed",
+    "note": "PRRI spotlight (May 8, 2025), citing the 2024 AVS: white versus Hispanic Catholics on a pathway to citizenship, 48% vs. 64%, and on deporting undocumented immigrants, 42% vs. 15%. The spotlight's wording is 'deporting undocumented immigrants'."
+   },
+   {
+    "id": "sp1",
+    "verdict": "confirmed",
+    "note": "AP VoteCast story: about 6 in 10 white Catholics supported Trump and about 6 in 10 Latino Catholics supported Harris."
+   },
+   {
+    "id": "sp2",
+    "verdict": "confirmed",
+    "note": "NC Register: about 75% of daily and more-than-weekly attendees favor mass deportations, against weekly attenders (49%) and those who attend once or twice a month (45%). The 19% figure is not on this page. It comes from CARA's immigration report, page 3: '19% of adult Catholics attended Mass weekly or more often.'"
+   },
+   {
+    "id": "sp3",
+    "verdict": "confirmed",
+    "note": "CARA immigration report, page 5, 'very much' important: marriage 48%, care for the environment 35%, abortion 29%. Abortion 'not at all' is 32%. The quoted sentence appears."
+   },
+   {
+    "id": "sp4",
+    "verdict": "confirmed",
+    "note": "Gallup, pooled 2001 to 2016: Catholics 61%, Protestants 66%, no religion 62% say the death penalty is morally acceptable. The Vatican press office rescript of August 2, 2018 revises Catechism 2267 to say 'the death penalty is inadmissible'."
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "shown",
+    "objection": "White Catholics in the United States back a path to citizenship at 48%, closer to white evangelical Protestants (40%) than to Hispanic Catholics (64%), so the U.S. Catholic lead over white evangelical Protestants comes largely from Hispanic Catholics rather than from Catholic identity as such.",
+    "objection_url": "https://www.prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/"
+   },
+   {
+    "need": 1,
+    "tie": "shown",
+    "objection": "In a November 2025 EWTN News/RealClear poll, Latino Catholic voters split 41% for and 39% against broad detention and deportation of unauthorized immigrants, and about 4 in 10 Latino Catholics voted for Trump in 2024, so protection from deportation is far from a settled need among Hispanic Catholics in the United States.",
+    "objection_url": "https://www.ncregister.com/news/catholic-voters-still-back-trump-ewtn-news-realclear-opinion-research-poll-shows"
+   },
+   {
+    "need": 2,
+    "tie": "shown",
+    "objection": "White Catholics in the United States favor a border wall (68%) less than white evangelical Protestants (82%) do, and white mainline Protestants also back militarized deportation camps (58%), so the gap over U.S. adults may reflect the politics of white Christians generally rather than anything Catholic.",
+    "objection_url": "https://www.prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/"
+   },
+   {
+    "need": 3,
+    "tie": "shown",
+    "objection": "U.S. Catholics who attend Mass weekly or more are 37 points more likely than those who rarely or never attend to call Church teaching on abortion very important, so support for legal abortion among U.S. Catholics may come mostly from the Catholics least tied to the Church.",
+    "objection_url": "https://static1.squarespace.com/static/629c7d00b33f845b6435b6ab/t/6602fd9106a5ba15b86f076e/1711472018262/CARAclimate.pdf"
+   },
+   {
+    "need": 4,
+    "tie": "shown",
+    "objection": "A majority of U.S. Catholics (57%) say abortion should be legal in all or most cases, only a few points below U.S. adults, so a need for the law to protect unborn life speaks for the U.S. Catholic bishops and a minority of lay Catholics rather than for U.S. Catholics as a whole.",
+    "objection_url": "https://prri.org/spotlight/american-catholics-views-as-pope-leo-xiv-becomes-the-first-american-born-pope/"
+   },
+   {
+    "need": 5,
+    "tie": "weak",
+    "objection": "The 65% figure for U.S. Catholic voters comes from the EWTN News/RealClear poll, which used its own wording and a neutral option, while AP-NORC published no Catholic voucher figure and compared Catholics only with the religiously unaffiliated, so no single survey shows U.S. Catholic voters favoring vouchers more than U.S. adults.",
+    "objection_url": "https://apnorc.org/?p=10728"
+   },
+   {
+    "need": 6,
+    "tie": "weak",
+    "objection": "The Catholic Health Association's statement that Catholic hospitals are the largest group of U.S. nonprofit health care providers is the trade body's own undated claim. Its page gives two different hospital counts, 600 and 650, and offers no figure for the hospitals of any other faith, so the lead held by U.S. Catholic hospitals is asserted rather than measured.",
+    "objection_url": "https://www.chausa.org/about/about/facts-statistics"
+   },
+   {
+    "need": 7,
+    "tie": "shown",
+    "objection": "PRRI's 2025 lead of U.S. Catholics over all U.S. adults in support for same-sex marriage is only five points (70% against 65%). PRRI's 2023 American Values Atlas found Hispanic Catholic support falling from 75% to 68% in a single year, so the Catholic margin may not be stable.",
+    "objection_url": "https://www.prri.org/research/views-on-lgbtq-rights-in-all-50-states-findings-from-prris-2023-american-values-atlas/"
+   },
+   {
+    "need": 8,
+    "tie": "shown",
+    "objection": "CARA's December 2023 survey of U.S. Catholics drew on an opt-in online panel reported with a credibility interval rather than a probability sample. The same U.S. Catholics ranked environment and climate 14th of 15 national problems on average, so calling Church teaching on the environment somewhat important does not show that climate harm moves U.S. Catholics.",
+    "objection_url": "https://static1.squarespace.com/static/629c7d00b33f845b6435b6ab/t/6602fd9106a5ba15b86f076e/1711472018262/CARAclimate.pdf"
+   },
+   {
+    "need": 9,
+    "tie": "weak",
+    "objection": "Catholic Charities USA's count of more than 15 million people served is the network's own undated figure for 'last year' and measures agency caseloads, not what U.S. Catholics want. CARA's December 2023 survey found only 6.7% of U.S. Catholics named poverty, hunger and homelessness the most important national problem.",
+    "objection_url": "https://static1.squarespace.com/static/629c7d00b33f845b6435b6ab/t/667c79aaf0d6b004371ab208/1719433643088/ImmigrationReport.pdf"
+   },
+   {
+    "need": 10,
+    "tie": "shown",
+    "objection": "In PRRI's 2024 American Values Survey, Hispanic Catholics outpaced all Americans by about as much on crime (56% against 43%) and access to guns (53% against 38%) as on health care (55% against 42%). So the health care gap may reflect a tendency among Hispanic Catholics to rate many issues critical, not a need particular to health care.",
+    "objection_url": "https://www.prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/"
+   },
+   {
+    "need": 11,
+    "tie": "weak",
+    "objection": "AP-NORC's June 2025 release gives no percentage for U.S. Catholics or for religiously unaffiliated adults on religious charter schools, and states the Catholic comparison only for a bundle of school policies, from a poll of 1,158 adults. It also reports that more U.S. adults oppose than support such charters, so the size of any Catholic lead is unknown.",
+    "objection_url": "https://apnorc.org/?p=10728"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "confirmed",
+     "note": "PRRI spotlight of May 8, 2025 says about one in five Americans identify as Catholic, including 12% white Catholics and 8% Hispanic Catholics, citing newly released PRRI data (its related research is the 2024 Census of American Religion). Quote appears as written."
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "confirmed",
+     "note": "Spotlight: 'According to the 2024 PRRI American Values Survey, a slim majority of Catholics say that immigrants living in the United States illegally should be given a way to become citizens (55%), provided they meet certain requirements, a significant decline from 65% when the question was first asked in 2013.'"
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "confirmed",
+     "note": "2024 AVS report: 'A majority of Americans (56%)' appears in the pathway section, and the religion paragraph ends 'Fewer than half of white Catholics (48%) Latter-day Saints (41%), and white evangelical Protestants (40%) support a pathway to citizenship.' Catholic 55% comes from the PRRI spotlight citing the same survey."
+    },
+    {
+     "id": "n0.a0",
+     "verdict": "corrected",
+     "finding": "In PRRI's 2024 American Values Survey, Catholics as a whole (55%) sat a point below U.S. adults (56%) and well below Black Protestants (67%) and unaffiliated Americans (64%) in backing a path to citizenship, clearly exceeding only white evangelical Protestants (40%) and Latter-day Saints (41%).",
+     "group_reading": "Catholics 55%",
+     "comparison_reading": "U.S. adults 56%; white evangelical Protestants 40%; Latter-day Saints 41%",
+     "quote": "Fewer than half of white Catholics (48%) Latter-day Saints (41%), and white evangelical Protestants (40%) support a pathway to citizenship.",
+     "url": "https://www.prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/",
+     "kind": "survey",
+     "note": "The figures are right (55% from the PRRI spotlight citing the 2024 AVS; 56% overall from the AVS report), but 'the gap exists only against white evangelical Protestants' is wrong: Latter-day Saints sit at 41%, a gap nearly as large."
+    },
+    {
+     "id": "n0.a1",
+     "verdict": "confirmed",
+     "note": "Spotlight: 'white Catholics are less likely than Hispanic Catholics to agree with a creating a pathway to citizenship (48% vs. 64%)' and Catholic support fell from 65% in 2013 to 55% in the 2024 AVS."
+    },
+    {
+     "id": "n0.a2",
+     "verdict": "confirmed",
+     "note": "NCRegister (Dec 11, 2025) on the EWTN News/RealClear Opinion Research poll of 1,000 Catholic voters, Nov. 9-11: 'a majority of Catholic voters (54%) say they support Trump's policies calling for the detention and deportation of unauthorized immigrants on a broad scale; 30% are opposed, and 17% neither favor nor oppose.'"
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "confirmed",
+     "note": "2024 AVS: 'Americans are divided on whether they favor (47%) or oppose (50%) rounding up and deporting immigrants who are in the country illegally, even if it takes setting up encampments guarded by the U.S. military.' Religion paragraph: 'White evangelical Protestants (75%) are most likely...' and 'around 47% of Hispanic Protestants, 42% of Black Protestants, and 33% of Hispanic Catholics favor this policy.'"
+    },
+    {
+     "id": "n1.e1",
+     "verdict": "confirmed",
+     "note": "Spotlight (citing the 2024 AVS): white Catholics vs Hispanic Catholics 'are significantly more likely to agree with deporting undocumented immigrants (42% vs. 15%)', following the item that all immigrants living in the country illegally should be identified and deported (31% of Catholics). 64% of Hispanic Catholics back a pathway (48% vs. 64%)."
+    },
+    {
+     "id": "n1.a0",
+     "verdict": "confirmed",
+     "note": "NCRegister: 'Notably, Latinos ... are split on the issue: 41% say they support it, while 39% are opposed.' In a poll of 1,000 Catholic voters taken Nov. 9-11, 2025, so the Latinos are Latino Catholic voters."
+    },
+    {
+     "id": "n1.a1",
+     "verdict": "confirmed",
+     "note": "AP VoteCast story republished by the Bangor Daily News, Nov 8, 2024: 'By contrast, about 6 in 10 Latino Catholics supported Harris, and about 4 in 10 supported Trump.' VoteCast surveys voters, so 'voted for' is fair."
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "confirmed",
+     "note": "2024 AVS: '(51% favor, 46% oppose)' appears; religion paragraph lists '82% of white evangelical Protestants, 71% of Latter-day Saints, 68% of white Catholics'; Hispanic Catholics 37%."
+    },
+    {
+     "id": "n2.e1",
+     "verdict": "confirmed",
+     "note": "2024 AVS: 'Fewer than half of Americans say immigration (44%), crime (43%), health care (42%), abortion (40%), and access to guns (38%) are critical issues.' and 'Similarly, majorities of white Catholics say immigration (55%) is a critical issue'. White evangelical Protestants were higher still at 65%."
+    },
+    {
+     "id": "n2.e2",
+     "verdict": "confirmed",
+     "note": "2024 AVS: 'White evangelical Protestants (75%) are most likely to favor militarized encampments for undocumented immigrants, followed by the majority of white Catholics (61%), white mainline/non-evangelical Protestants (58%), and Latter-day Saints (56%).' Overall 47% favor."
+    },
+    {
+     "id": "n2.a0",
+     "verdict": "confirmed",
+     "quote": "82% of white evangelical Protestants, 71% of Latter-day Saints, 68% of white Catholics",
+     "note": "The 82% for white evangelical Protestants is on the 2024 AVS page. The clause that white Catholics lean Republican and party may explain the gap is reasoning, not checked against this page. White mainline Protestants (58%) also favor encampments, so the pattern is broadly white Christian."
+    },
+    {
+     "id": "n2.a1",
+     "verdict": "confirmed",
+     "note": "CARA, U.S. Catholics' Attitudes about Immigration, Migrants, and Refugees (June 2024; survey of 1,342 Catholics, Dec 13-28): 66% call the statement 'Catholics are called to welcome immigrants seeking work ... and by ending the practice of separating families through deportation' very or somewhat reflective of Church teachings. The same report finds half of Catholics favor expanding border walls."
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "confirmed",
+     "note": "Spotlight dated May 8, 2025: 'the majority of Catholics say abortion should be legal in all or most cases (57%)' and 'Support for abortion legality has grown since 2014, when only 49% of Catholics favored it.' The spotlight names no survey for the 57%."
+    },
+    {
+     "id": "n3.e1",
+     "verdict": "confirmed",
+     "note": "2024 AVS: 'About six in ten Americans (62%) say abortion should be legal in most or all cases'; 'white mainline/non-evangelical Protestants (66%), white Catholics (59%), and Hispanic Catholics (58%)'; 'fewer than three in ten white evangelical Protestants (29%)'."
+    },
+    {
+     "id": "n3.a0",
+     "verdict": "confirmed",
+     "note": "Catholic Review / OSV News, Nov 15, 2023: the bishops' approved introductory note says 'The threat of abortion remains our preeminent priority because it directly attacks our most vulnerable and voiceless brothers and sisters'."
+    },
+    {
+     "id": "n3.a1",
+     "verdict": "confirmed",
+     "note": "CARA, American Catholics' Views on Climate Justice (March 2024), p. 9: compared with those who attend Mass rarely or never, Catholics who attend weekly or more often are '37pp more likely to consider Church's teachings on abortion to be \"very\" important'."
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "confirmed",
+     "note": "2024 AVS: 'Majorities of religious traditions support abortion legality, including unaffiliated Americans (83%), Jewish Americans (79%) ... white Catholics (59%), and Hispanic Catholics (58%).'"
+    },
+    {
+     "id": "n4.e1",
+     "verdict": "confirmed",
+     "note": "Catholic Review / OSV News, Nov 15, 2023: at the November 2023 Baltimore assembly, the bishops approved supplements to Forming Consciences for Faithful Citizenship, including a new introductory note with the preeminent-priority sentence. 225 bishops voted yes, 11 voted no, 7 abstained."
+    },
+    {
+     "id": "n4.e2",
+     "verdict": "confirmed",
+     "note": "Gallup, May 26, 2016, combined 2001 to 2016 Values and Beliefs samples: abortion morally acceptable, No religion 73%, Catholic 38%, Protestant 33% (Jewish 76%, Mormon 18%). 'These differences are most apparent on abortion' appears."
+    },
+    {
+     "id": "n4.a0",
+     "verdict": "corrected",
+     "finding": "PRRI reported in May 2025 that a majority of Catholics (57%) say abortion should be legal in all or most cases, a few points below U.S. adults (62% in PRRI's 2024 American Values Survey), so most lay Catholics part from the U.S. bishops on legal abortion.",
+     "group_reading": "57%",
+     "comparison_reading": "62% (U.S. adults, 2024 American Values Survey)",
+     "quote": "the majority of Catholics say abortion should be legal in all or most cases (57%)",
+     "url": "https://prri.org/spotlight/american-catholics-views-as-pope-leo-xiv-becomes-the-first-american-born-pope/",
+     "kind": "survey",
+     "note": "The 57% is right. 'The gap exists only against the unaffiliated' is wrong: in the 2024 AVS, white and Hispanic Catholics (59%, 58%) also trail Jewish Americans (79%), other non-Christian religions (78%), Black Protestants (74%) and white mainline Protestants (66%), not only the unaffiliated (83%). The 62% figure is from the AVS report page."
+    },
+    {
+     "id": "n4.a1",
+     "verdict": "confirmed",
+     "note": "CARA June 2024 immigration report, p. 5: 'Teachings regarding marriage and care for the environment are the most important to adult Catholics followed by abortion.' Table: abortion very much 29%, not at all 32% (marriage 48%, environment 35% very much). The survey ran Dec 13-28 (2023)."
+    },
+    {
+     "id": "n5.e0",
+     "verdict": "confirmed",
+     "note": "NCRegister: 1,000 Catholic voters, Nov. 9-11, 2025; 'a clear consensus (65%) in favor of states giving parents tax-funded vouchers', 'only 14% oppose, and 21% neither favor nor oppose.'"
+    },
+    {
+     "id": "n5.e1",
+     "verdict": "confirmed",
+     "note": "AP-NORC, June 26, 2025, fielded June 5-9 with 1,158 adults: 'People are roughly split on their support or opposition to tax funded vouchers that help parents pay for tuition...'; 'Aside from religious exemptions for childhood vaccines, Catholics are also more likely to support the policies' than the unaffiliated, and vouchers are among those policies. The page gives no Catholic voucher percentage."
+    },
+    {
+     "id": "n5.a0",
+     "verdict": "confirmed",
+     "note": "AP-NORC gives no Catholic percentage on vouchers and compares Catholics only with the unaffiliated. The 65% is from Catholic voters in the EWTN News/RealClear Opinion Research poll, which offered a neutral option. The NCRegister article names the poll but does not say who commissioned it."
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "shown",
+     "objection": "White Catholics in the United States back a path to citizenship at 48%, closer to white evangelical Protestants (40%) than to Hispanic Catholics (64%), so the U.S. Catholic lead over white evangelical Protestants comes largely from Hispanic Catholics rather than from Catholic identity as such.",
+     "objection_url": "https://www.prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/"
+    },
+    {
+     "need": 1,
+     "tie": "shown",
+     "objection": "In a November 2025 EWTN News/RealClear poll, Latino Catholic voters split 41% for and 39% against broad detention and deportation of unauthorized immigrants, and about 4 in 10 Latino Catholics voted for Trump in 2024, so protection from deportation is far from a settled need among Hispanic Catholics in the United States.",
+     "objection_url": "https://www.ncregister.com/news/catholic-voters-still-back-trump-ewtn-news-realclear-opinion-research-poll-shows"
+    },
+    {
+     "need": 2,
+     "tie": "shown",
+     "objection": "White Catholics in the United States favor a border wall (68%) less than white evangelical Protestants (82%) do, and white mainline Protestants also back militarized deportation camps (58%), so the gap over U.S. adults may reflect the politics of white Christians generally rather than anything Catholic.",
+     "objection_url": "https://www.prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/"
+    },
+    {
+     "need": 3,
+     "tie": "shown",
+     "objection": "U.S. Catholics who attend Mass weekly or more are 37 points more likely than those who rarely or never attend to call Church teaching on abortion very important, so support for legal abortion among U.S. Catholics may come mostly from the Catholics least tied to the Church.",
+     "objection_url": "https://static1.squarespace.com/static/629c7d00b33f845b6435b6ab/t/6602fd9106a5ba15b86f076e/1711472018262/CARAclimate.pdf"
+    },
+    {
+     "need": 4,
+     "tie": "shown",
+     "objection": "A majority of U.S. Catholics (57%) say abortion should be legal in all or most cases, only a few points below U.S. adults, so a need for the law to protect unborn life speaks for the U.S. Catholic bishops and a minority of lay Catholics rather than for U.S. Catholics as a whole.",
+     "objection_url": "https://prri.org/spotlight/american-catholics-views-as-pope-leo-xiv-becomes-the-first-american-born-pope/"
+    },
+    {
+     "need": 5,
+     "tie": "weak",
+     "objection": "The 65% figure for U.S. Catholic voters comes from the EWTN News/RealClear poll, which used its own wording and a neutral option, while AP-NORC published no Catholic voucher figure and compared Catholics only with the religiously unaffiliated, so no single survey shows U.S. Catholic voters favoring vouchers more than U.S. adults.",
+     "objection_url": "https://apnorc.org/?p=10728"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n6.e0",
+     "verdict": "confirmed",
+     "note": "The Catholic Health Association's facts page says the Catholic health ministry is \"the largest group of nonprofit health care providers in the nation\" and \"Every day, more than one in seven patients in the U.S. is cared for in a Catholic hospital.\" The page is undated, and it gives two different hospital counts: more than 650 in one section and 600 in the Facts and Statistics summary."
+    },
+    {
+     "id": "n6.e1",
+     "verdict": "confirmed",
+     "note": "I read the slip opinion syllabus, No. 19-123. It was decided June 17, 2021, and the Held sentence matches the quote word for word. The plaintiff was Catholic Social Services, and the issue was certifying same-sex couples as foster parents."
+    },
+    {
+     "id": "n6.e2",
+     "verdict": "confirmed",
+     "note": "I read the slip opinion syllabus, No. 24-154. It was decided June 5, 2025, by a unanimous Court in an opinion by Justice Sotomayor. The Held sentence matches the quote. The Wisconsin Supreme Court had denied the exemption because petitioners \"neither engaged in proselytization nor limited their charitable services to Catholics.\""
+    },
+    {
+     "id": "n6.a0",
+     "verdict": "confirmed",
+     "note": "PRRI's 2023 American Values Atlas page says \"In 2015, 59% opposed the idea; 60% opposed it in 2023.\" It gives white Catholics at 57% and Hispanic Catholics at 70% opposed. The question asks about allowing a small business owner to refuse products or services to gay or lesbian people if doing so would violate their religious beliefs. The finding's opening clause about 'broad religious exemptions' is inference: the question covers business service refusals, not exemptions for Catholic hospitals or charities."
+    },
+    {
+     "id": "n7.e0",
+     "verdict": "confirmed",
+     "note": "The PRRI spotlight on Pope Leo XIV says: \"In 2025, seven in ten Catholics (70%) support same-sex marriage, compared with 65% of all Americans.\" It also says Catholic support has risen steadily since 2014, \"when six in ten Catholics (60%) favored same-sex marriage.\""
+    },
+    {
+     "id": "n7.e1",
+     "verdict": "confirmed",
+     "note": "PRRI's 2023 American Values Atlas page says \"Two-thirds of Americans (67%) support allowing same-sex couples to marry legally\" and puts white evangelical Protestants at \"roughly four in ten ... (37%)\". Support was 69% in 2022."
+    },
+    {
+     "id": "n7.a0",
+     "verdict": "corrected",
+     "finding": "In November 2023 the U.S. bishops approved a new introductory note to Forming Consciences for Faithful Citizenship that names abortion the preeminent priority and euthanasia, gun violence, terrorism, the death penalty and human trafficking as grave threats, then adds in a separate sentence the redefinition of marriage and gender alongside religious freedom, justice for the poor, migrants and care for the environment.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "There is also the redefinition of marriage and gender, threats to religious freedom at home and abroad,",
+     "url": "https://catholicreview.org/bishops-ok-supplements-to-faithful-citizenship-affirm-abortion-preeminent-among-issues/",
+     "kind": "news",
+     "note": "The Catholic Review (OSV News, November 15, 2023) article says the letter \"identifies grave threats to the life and dignity of the human person, including euthanasia, gun violence, terrorism, the death penalty and human trafficking.\" The redefinition of marriage comes in the next, separate sentence of the letter, which begins \"There is also\" and lists it with poverty, migrants, health care and the environment. The source does not call marriage redefinition one of the grave threats. The inference that the institution opposes civil same-sex marriage still stands."
+    },
+    {
+     "id": "n7.a1",
+     "verdict": "confirmed",
+     "note": "PRRI's 2023 American Values Atlas says: \"Hispanic Catholics show the most decline in their support since 2022, from 75% to 68% in 2023.\" The figures are support for same-sex marriage."
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "confirmed",
+     "note": "In CARA's 'American Catholics' Views on Climate Justice' (March 2024), the poll ran December 13 to 28, 2023, with 1,342 responses. The executive summary has 62% concerned that climate change will harm them personally, against 38% not concerned. It also has 66% agreeing that rising heat-trapping greenhouse gases are 'largely a result of human activity.' The sample is an opt-in online panel that reports a credibility interval, not a margin of error."
+    },
+    {
+     "id": "n8.e1",
+     "verdict": "confirmed",
+     "note": "CARA's executive summary has the quote word for word. 'Important' means 'somewhat' or 'very' important. Teaching on marriage ranked highest at 74%, above the environment at 66% and abortion at 53%."
+    },
+    {
+     "id": "n8.e2",
+     "verdict": "confirmed",
+     "note": "On the Vatican text of Laudato Si', paragraph 23 reads \"A very solid scientific consensus indicates that we are presently witnessing a disturbing warming of the climatic system.\" Paragraph 25 reads \"Its worst impact will probably be felt by developing countries in coming decades.\""
+    },
+    {
+     "id": "n8.a0",
+     "verdict": "confirmed",
+     "note": "CARA's climate report has all three points. 33% heard of Laudato Si' and 67% did not. Catholics ranked \"environment/pollution/climate, on average, number 14 out 15 issues.\" Compared with Democrats, Republicans were \"33pp less likely to share the concern that climate change will harm them personally.\""
+    },
+    {
+     "id": "n9.e0",
+     "verdict": "confirmed",
+     "note": "Catholic Charities USA's About Us page says \"Last year, Catholic Charities agencies nationwide served more than 15 million of our at-risk neighbors\" and \"The membership of CCUSA is made up of 170 diocesan Catholic Charities agencies.\" The page does not say which year 'last year' is."
+    },
+    {
+     "id": "n9.e1",
+     "verdict": "confirmed",
+     "note": "The CCUSA advocacy page lists Food and Nutrition, Housing and Homelessness, and Immigration and Refugee Policy among its eight priorities, and it carries the housing quote word for word. It also lists two 2026 items. On April 29, 2026: 'CCUSA and Catholic organizations urge support for critical food programs in agriculture appropriations legislation'. On November 2, 2026: 'CHA, CCUSA welcome ruling protecting Medicaid access'."
+    },
+    {
+     "id": "n9.a0",
+     "verdict": "corrected",
+     "finding": "In CARA's December 2023 survey of 1,342 U.S. Catholics, 6.7% named poverty, hunger and homelessness the most important national problem. That put it sixth of 16 options, behind cost of living (18.3%), the economy (12.4%), guns (8.9%), immigration (7.9%) and crime (7.4%). By average rank (7.5) it placed fifth, ahead of guns and immigration (8.2 each).",
+     "group_reading": "poverty/hunger/homelessness: 6.7% most important, average rank 7.5",
+     "comparison_reading": "cost of living: 18.3% most important, average rank 5.5; guns and immigration average rank 8.2",
+     "quote": "At the time of polling, adult Catholics felt that the most important problems facing the country were the high cost of living/inflation, the economy in general, guns/gun control, and immigration.",
+     "url": "https://static1.squarespace.com/static/629c7d00b33f845b6435b6ab/t/667c79aaf0d6b004371ab208/1719433643088/ImmigrationReport.pdf",
+     "kind": "survey",
+     "note": "The table on page 6 of the report lists 16 items, including Other, ordered by the share naming each the top problem. Crime/Violence at 7.4% is also ahead of poverty, which the finding left out. On average rank, the report's other measure, poverty (7.5) sits ahead of guns and immigration (8.2 each) and behind only cost of living, the economy, crime and healthcare. So the finding's implication that Catholics rank poverty below guns and immigration holds only for first-place mentions."
+    },
+    {
+     "id": "n10.e0",
+     "verdict": "confirmed",
+     "note": "PRRI's 2024 American Values Survey report (fielded August 16 to September 4, 2024) says: \"Similarly, most Hispanic Catholics rate crime (56%), health care (55%), and access to guns (53%) as critical issues.\" Elsewhere it says: \"Fewer than half of Americans say immigration (44%), crime (43%), health care (42%), abortion (40%), and access to guns (38%) are critical issues.\""
+    },
+    {
+     "id": "n10.a0",
+     "verdict": "confirmed",
+     "note": "The figures of 56% for crime and 53% for guns are on the PRRI 2024 page, and the page gives no health care figure for Hispanic Protestants. One point cuts against the 'ethnicity more than faith' inference. The same page says \"The only other critical issue reported by most Hispanic Americans is crime (52%)\" besides housing and everyday expenses. That implies fewer than half of Hispanic Americans overall rate health care critical, below the 55% of Hispanic Catholics."
+    },
+    {
+     "id": "n11.e0",
+     "verdict": "confirmed",
+     "note": "I read the per curiam in Nos. 24-394 and 24-396 (Oklahoma Statewide Charter School Board v. Drummond, and St. Isidore of Seville Catholic Virtual School v. Drummond), dated May 22, 2025. It reads \"The judgment is affirmed by an equally divided Court. JUSTICE BARRETT took no part in the consideration or decision of these cases.\" The affirmed judgment is the Oklahoma Supreme Court ruling against the religious charter."
+    },
+    {
+     "id": "n11.e1",
+     "verdict": "confirmed",
+     "note": "The AP-NORC release 'The public holds nuanced views on the role of religion in public schools' is dated June 26, 2025. The poll was fielded June 5 to 9, 2025, with 1,158 adults. The release says \"More people oppose than support policies that would allow religious schools to become tax-funded public charter schools.\" It also says \"Aside from religious exemptions for childhood vaccines, Catholics are also more likely to support the policies than those who are not religiously affiliated.\" The policies in that sentence include religious charter schools. No percentages are given for Catholics, for the unaffiliated or for all adults; the only figures given are Republicans at 32% and Democrats at 15%."
+    },
+    {
+     "id": "n11.a0",
+     "verdict": "confirmed",
+     "note": "The AP-NORC release text gives no Catholic percentage on religious charter schools and says more people oppose than support them. The linked topline reports all respondents unless labeled otherwise. A public-use data file is posted, so a Catholic figure could be computed, but AP-NORC did not publish one."
+    }
+   ],
+   "ties": [
+    {
+     "need": 6,
+     "tie": "weak",
+     "objection": "The Catholic Health Association's statement that Catholic hospitals are the largest group of U.S. nonprofit health care providers is the trade body's own undated claim. Its page gives two different hospital counts, 600 and 650, and offers no figure for the hospitals of any other faith, so the lead held by U.S. Catholic hospitals is asserted rather than measured.",
+     "objection_url": "https://www.chausa.org/about/about/facts-statistics"
+    },
+    {
+     "need": 7,
+     "tie": "shown",
+     "objection": "PRRI's 2025 lead of U.S. Catholics over all U.S. adults in support for same-sex marriage is only five points (70% against 65%). PRRI's 2023 American Values Atlas found Hispanic Catholic support falling from 75% to 68% in a single year, so the Catholic margin may not be stable.",
+     "objection_url": "https://www.prri.org/research/views-on-lgbtq-rights-in-all-50-states-findings-from-prris-2023-american-values-atlas/"
+    },
+    {
+     "need": 8,
+     "tie": "shown",
+     "objection": "CARA's December 2023 survey of U.S. Catholics drew on an opt-in online panel reported with a credibility interval rather than a probability sample. The same U.S. Catholics ranked environment and climate 14th of 15 national problems on average, so calling Church teaching on the environment somewhat important does not show that climate harm moves U.S. Catholics.",
+     "objection_url": "https://static1.squarespace.com/static/629c7d00b33f845b6435b6ab/t/6602fd9106a5ba15b86f076e/1711472018262/CARAclimate.pdf"
+    },
+    {
+     "need": 9,
+     "tie": "weak",
+     "objection": "Catholic Charities USA's count of more than 15 million people served is the network's own undated figure for 'last year' and measures agency caseloads, not what U.S. Catholics want. CARA's December 2023 survey found only 6.7% of U.S. Catholics named poverty, hunger and homelessness the most important national problem.",
+     "objection_url": "https://static1.squarespace.com/static/629c7d00b33f845b6435b6ab/t/667c79aaf0d6b004371ab208/1719433643088/ImmigrationReport.pdf"
+    },
+    {
+     "need": 10,
+     "tie": "shown",
+     "objection": "In PRRI's 2024 American Values Survey, Hispanic Catholics outpaced all Americans by about as much on crime (56% against 43%) and access to guns (53% against 38%) as on health care (55% against 42%). So the health care gap may reflect a tendency among Hispanic Catholics to rate many issues critical, not a need particular to health care.",
+     "objection_url": "https://www.prri.org/research/challenges-to-democracy-the-2024-election-in-focus-findings-from-the-2024-american-values-survey/"
+    },
+    {
+     "need": 11,
+     "tie": "weak",
+     "objection": "AP-NORC's June 2025 release gives no percentage for U.S. Catholics or for religiously unaffiliated adults on religious charter schools, and states the Catholic comparison only for a bundle of school policies, from a poll of 1,158 adults. It also reports that more U.S. adults oppose than support such charters, so the size of any Catholic lead is unknown.",
+     "objection_url": "https://apnorc.org/?p=10728"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "confirmed",
+     "note": "PRRI 2024 AVS report, Immigrants Increase Crime Rates section: white Catholics 58% ('followed by 58% of white Catholics and 49% of white mainline/non-evangelical Protestants'), Hispanic Catholics 39%, all Americans 43% in the executive summary."
+    },
+    {
+     "id": "s1",
+     "verdict": "confirmed",
+     "note": "CARA report (June 2024) on a survey of 1,342 Catholics taken December 13 to 28, 2023, page 7: 57% mixture, 20% good, 20% bad, 3% no opinion."
+    },
+    {
+     "id": "s2",
+     "verdict": "confirmed",
+     "note": "CARA immigration report, page 11: 66% very or somewhat reflective (28% very, 38% somewhat). A footnote says the wording is 'inspired by' the USCCB's Faithful Citizenship text."
+    },
+    {
+     "id": "s3",
+     "verdict": "confirmed",
+     "note": "CARA climate report (March 2024), executive summary page 3, from the December 13 to 28, 2023 poll: 66% human activity, as quoted ('Seven in ten (66%)'), and 76% moral responsibility to personally do what they can to combat climate change."
+    },
+    {
+     "id": "s4",
+     "verdict": "confirmed",
+     "note": "OSV News via Catholic Review, November 15, 2023: 225 yes, 11 no, 7 abstained on supplements to Forming Consciences for Faithful Citizenship, including the introductory note. The quoted sentence appears."
+    },
+    {
+     "id": "a0",
+     "verdict": "confirmed",
+     "note": "AP-NORC poll of June 5 to 9, 2025: 44% of the public and 65% of Catholics were favorable, and 46% of the public did not know enough to have an opinion. The quoted sentence matches."
+    },
+    {
+     "id": "a1",
+     "verdict": "confirmed",
+     "note": "CARA immigration report, page 11: 66% very or somewhat reflective. Weekly Mass attenders (38%) top the list for 'very reflective', ahead of Democrats (37%). The quoted 'not at all reflective' sentence appears."
+    },
+    {
+     "id": "a2",
+     "verdict": "confirmed",
+     "note": "CARA immigration report, page 14: 61% very or somewhat reflective (23% very, 38% somewhat). The quoted wording matches."
+    },
+    {
+     "id": "a3",
+     "verdict": "confirmed",
+     "note": "CARA climate report, page 9: compared with Catholics who attend Mass rarely or never, those who attend weekly or more often are '37pp more likely to consider Church's teachings on abortion to be \"very\" important'."
+    },
+    {
+     "id": "a4",
+     "verdict": "confirmed",
+     "note": "CARA immigration report, page 12: 67% very or somewhat reflective (31% very, 36% somewhat). The quoted wording matches."
+    },
+    {
+     "id": "c0",
+     "verdict": "confirmed",
+     "note": "AP-NORC, June 5 to 9, 2025: 65% of Catholics and 44% of the public were favorable toward Pope Leo XIV."
+    },
+    {
+     "id": "c1",
+     "verdict": "confirmed",
+     "note": "PRRI 2024 AVS report: white Catholics 59%, Hispanic Catholics 58%, white evangelical Protestants 29% say abortion should be legal in most or all cases."
+    },
+    {
+     "id": "c2",
+     "verdict": "confirmed",
+     "note": "The PRRI 2023 American Values Atlas page shows Hispanic Catholics falling from 75% to 68%, with white evangelical Protestants at 37%. The 70% figure for all Catholics is not on this page. It is on PRRI's spotlight (prri.org/spotlight/american-catholics-views-as-pope-leo-xiv-becomes-the-first-american-born-pope/): 'In 2025, seven in ten Catholics (70%) support same-sex marriage, compared with 65% of all Americans.'"
+    },
+    {
+     "id": "c3",
+     "verdict": "confirmed",
+     "note": "The PRRI 2024 AVS report gives Hispanic Catholics 64%, white Catholics 48% and white evangelical Protestants 40% for a pathway to citizenship, but no figure for all Catholics. The 55% for all Catholics is attributed to the 2024 AVS on PRRI's spotlight page on Pope Leo XIV, which says 'a way to become citizens (55%)'."
+    },
+    {
+     "id": "c4",
+     "verdict": "confirmed",
+     "note": "NC Register (December 11, 2025) reports an EWTN News/RealClear poll of 1,000 Catholic voters taken November 9 to 11, 2025: 65% favor, 14% oppose. The AP-NORC comparison is not on this page. AP's own story on the June 5 to 9, 2025 AP-NORC poll (ksat.com, June 26, 2025) says U.S. adults 'are more divided on tax-funded vouchers' and 'Similar shares oppose and favor this'."
+    },
+    {
+     "id": "c5",
+     "verdict": "confirmed",
+     "note": "PRRI 2024 AVS report: white Catholics 46%, Hispanic Catholics 27%, white evangelical Protestants 60%, all Americans 34% agree that immigrants entering illegally are 'poisoning the blood of our country'."
+    },
+    {
+     "id": "c6",
+     "verdict": "confirmed",
+     "note": "PRRI 2023 American Values Atlas: 57% of white Catholics and 70% of Hispanic Catholics oppose religiously based service refusals, against 30% of white evangelical Protestants and 60% of all Americans in 2023."
+    },
+    {
+     "id": "r0",
+     "verdict": "confirmed",
+     "note": "AP story (Bangor Daily News, November 8, 2024) on AP VoteCast: Catholics 54% Trump and 44% Harris, 50% Trump and 49% Biden in 2020, white Catholics about 6 in 10 for Trump, white evangelical Christians about 8 in 10 for Trump."
+    },
+    {
+     "id": "r1",
+     "verdict": "confirmed",
+     "note": "Civil Rights Litigation Clearinghouse, USCCB v. Department of State, No. 1:25-cv-00465 (D.D.C.): filed February 18, 2025; amended preliminary injunction motion denied March 11, 2025; wind-down reported in a July 29, 2025 consent motion; voluntary dismissal without prejudice on January 22 to 23, 2026."
+    },
+    {
+     "id": "r2",
+     "verdict": "confirmed",
+     "note": "Syllabus of Fulton v. City of Philadelphia, No. 19-123, decided June 17, 2021. The 'Held' sentence matches the quote."
+    },
+    {
+     "id": "r3",
+     "verdict": "confirmed",
+     "note": "Supreme Court docket 24-154, Catholic Charities Bureau v. Wisconsin Labor and Industry Review Commission: judgment June 5, 2025, reversed and remanded, with 'Sotomayor, J., delivered the opinion for a unanimous Court.'"
+    },
+    {
+     "id": "r4",
+     "verdict": "confirmed",
+     "note": "Per curiam in Nos. 24-394 and 24-396, May 22, 2025: 'The judgment is affirmed by an equally divided Court.' Justice Barrett took no part."
+    },
+    {
+     "id": "r5",
+     "verdict": "confirmed",
+     "note": "Catholic Review (OSV News, November 15, 2023): 'A majority of 225 bishops voted yes, 11 voted no, and seven abstained' at the fall plenary assembly in Baltimore."
+    },
+    {
+     "id": "sp0",
+     "verdict": "confirmed",
+     "note": "PRRI spotlight (May 8, 2025), citing the 2024 AVS: white versus Hispanic Catholics on a pathway to citizenship, 48% vs. 64%, and on deporting undocumented immigrants, 42% vs. 15%. The spotlight's wording is 'deporting undocumented immigrants'."
+    },
+    {
+     "id": "sp1",
+     "verdict": "confirmed",
+     "note": "AP VoteCast story: about 6 in 10 white Catholics supported Trump and about 6 in 10 Latino Catholics supported Harris."
+    },
+    {
+     "id": "sp2",
+     "verdict": "confirmed",
+     "note": "NC Register: about 75% of daily and more-than-weekly attendees favor mass deportations, against weekly attenders (49%) and those who attend once or twice a month (45%). The 19% figure is not on this page. It comes from CARA's immigration report, page 3: '19% of adult Catholics attended Mass weekly or more often.'"
+    },
+    {
+     "id": "sp3",
+     "verdict": "confirmed",
+     "note": "CARA immigration report, page 5, 'very much' important: marriage 48%, care for the environment 35%, abortion 29%. Abortion 'not at all' is 32%. The quoted sentence appears."
+    },
+    {
+     "id": "sp4",
+     "verdict": "confirmed",
+     "note": "Gallup, pooled 2001 to 2016: Catholics 61%, Protestants 66%, no religion 62% say the death penalty is morally acceptable. The Vatican press office rescript of August 2, 2018 revises Catechism 2267 to say 'the death penalty is inadmissible'."
+    }
+   ],
+   "ties": []
+  }
+ }
+}

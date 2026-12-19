@@ -1,0 +1,1220 @@
+{
+ "abortion-rights-activists": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Abortion-rights supporters saying more often than U.S. adults that the decision belongs solely to the pregnant woman bears directly on this need, and supporters are an accepted stand-in for activists.",
+    "Supporters saying more often than U.S. adults that the decision belongs solely to the pregnant woman bears directly on this need.",
+    "Supporters saying more often than U.S. adults that the abortion decision belongs solely to the pregnant woman bears directly on the need."
+   ]
+  },
+  "1": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Saying more often than U.S. adults that local abortion access should be easier bears on needing care that patients can reach and afford.",
+    "More supporters than U.S. adults wanting local abortion access made easier bears directly on a need for care patients can reach.",
+    "More supporters than U.S. adults wanting local abortion access made easier bears on needing care patients can reach and afford."
+   ]
+  },
+  "10": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Activists favouring the lifting of bans on public insurance coverage of abortion more than U.S. adults bears directly on needing insurance to cover abortion.",
+    "More activists than U.S. adults favouring an end to bans on public insurance coverage of abortion bears directly on the need for coverage.",
+    "More activists than U.S. adults favouring an end to bans on public insurance coverage of abortion bears directly on needing insurance to cover it."
+   ]
+  },
+  "11": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Activists backing shield laws for clinicians who mail pills into states with bans more than U.S. adults bears directly on this need.",
+    "More activists than U.S. adults backing shield laws for clinicians who mail pills into ban states is the need, compared with U.S. adults.",
+    "More activists than U.S. adults backing shield laws for clinicians who mail pills into states with bans bears directly on the need."
+   ]
+  },
+  "12": {
+   "fault": "institutional",
+   "unfit": true,
+   "votes": [
+    "institutional",
+    "institutional",
+    "institutional"
+   ],
+   "why": [
+    "Money raised by ballot campaign committees, much of it from large organisations and donors, is a fact about the movement's organisations and does not show that activists themselves care more than U.S. adults about keeping the initiative process open.",
+    "The tie is about how much money ballot campaign committees raised, largely from organisations and large donors, compared with opposing campaigns, so it does not show that activists themselves value keeping the initiative process open more than others do.",
+    "Ballot campaign committees outraising their opponents is a fact about organisations, largely funded by large groups, and does not show that activists themselves value keeping the initiative process open more than others do."
+   ]
+  },
+  "2": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Wanting medication abortion legal in their state more often than U.S. adults bears on needing abortion pills to stay legal and obtainable.",
+    "More supporters than U.S. adults wanting medication abortion legal in their state bears on the need to keep the pills legal and obtainable.",
+    "More supporters than U.S. adults wanting medication abortion legal in their state bears on needing abortion pills to stay legal and obtainable."
+   ]
+  },
+  "3": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Activists opposing criminal charges against people who end their own pregnancies more than U.S. adults do bears directly on this need.",
+    "More activists than U.S. adults opposing criminal charges against people who end their own pregnancies is the need itself, compared with U.S. adults.",
+    "More activists than U.S. adults opposing criminal charges against people who end their own pregnancies bears directly on the need."
+   ]
+  },
+  "4": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Activists backing protection for abortion doctors from fines and prison at least as much as U.S. adults bears directly on this shared need.",
+    "Activists backing protection of abortion doctors from fines or prison at least as much as U.S. adults, who largely back it too, fits a shared need.",
+    "Activists backing protection of abortion doctors from fines or prison at least as much as U.S. adults bears directly on the need and fits a shared need."
+   ]
+  },
+  "5": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Activists opposing laws that make it a crime to mail abortion pills at least as much as U.S. adults bears directly on this shared need.",
+    "Activists opposing laws that criminalise mailing abortion pills, as most U.S. adults also do, bears directly on this shared need.",
+    "Activists opposing laws that criminalise mailing or receiving abortion pills at least as much as U.S. adults bears directly on the need and fits a shared need."
+   ]
+  },
+  "6": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Activists worrying more than U.S. adults that health or phone data will be used to prosecute abortion bears on needing that data kept from police.",
+    "More activists than U.S. adults worrying that health or phone data will be used to prosecute abortion bears directly on the need to keep that data from police.",
+    "More activists than U.S. adults worrying that health or phone data will be used to prosecute abortion bears on needing that data kept from police."
+   ]
+  },
+  "7": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Supporters seeing the right to contraception as threatened more often than U.S. adults bears on needing it protected in law.",
+    "Supporters seeing the right to contraception as threatened more often than U.S. adults bears on a need to protect that right in law.",
+    "Seeing the right to contraception as threatened more often than U.S. adults bears on wanting it protected in law rather than left to the courts."
+   ]
+  },
+  "8": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Fewer supporters than U.S. adults calling an embryo a person with rights bears on needing the law to stop short of embryo personhood.",
+    "Fewer supporters than U.S. adults holding that an embryo is a person with rights bears directly on the need to keep the law from treating embryos as persons.",
+    "Fewer supporters than U.S. adults calling an embryo a person with rights bears on wanting the law to stop short of embryo personhood."
+   ]
+  },
+  "9": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Activists ranking paid parental leave as a top priority more often than U.S. adults bears directly on this need.",
+    "More activists than U.S. adults ranking paid parental leave as a top priority bears directly on this need.",
+    "More activists than U.S. adults ranking paid parental leave as a top priority bears directly on the need."
+   ]
+  }
+ },
+ "billionaires": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "If the very wealthy want a lower tax rate on large estates than U.S. adults do, that bears directly on a need to pass fortunes to heirs without heavy estate taxes.",
+    "Very wealthy Americans, standing in for billionaires, wanting a lower estate tax rate than U.S. adults do bears directly on a need to pass fortunes to heirs without heavy taxes.",
+    "The tie compares the very wealthy's own preferred tax rate on large estates with the rate U.S. adults prefer, so it bears on wanting fortunes to pass to heirs without heavy taxes."
+   ]
+  },
+  "1": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "A larger share of the very wealthy than of U.S. adults favoring cuts to domestic programs to reduce deficits bears directly on this need.",
+    "More very wealthy Americans than U.S. adults favoring cuts to programs such as Medicare to reduce deficits bears directly on the need.",
+    "The tie compares how many of the very wealthy and how many U.S. adults favor cutting domestic programs such as Medicare to reduce deficits, which is the need itself."
+   ]
+  },
+  "10": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "A larger share of billionaires than of U.S. adults moving house partly for tax reasons bears directly on a need to move to lighter-tax places.",
+    "More billionaires than U.S. adults having moved home partly for tax reasons bears directly on a need to move to places that tax wealth more lightly.",
+    "A larger share of billionaires than of U.S. adults moving home partly for tax reasons bears directly on needing the freedom to move to places that tax wealth lightly."
+   ]
+  },
+  "11": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "A larger share of billionaires than of U.S. adults naming tariffs as a top worry bears on a need for stable trade rules.",
+    "More billionaires than U.S. adults naming tariffs as a top worry bears directly on a need for stable trade rules.",
+    "A larger share of billionaires than of U.S. adults naming tariffs as a top worry bears on needing trade rules that tariffs do not disrupt."
+   ]
+  },
+  "2": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "A tiny group supplying one in six election dollars, and giving far more often than U.S. adults, is a revealed preference for the freedom to spend large sums on elections.",
+    "A tiny group supplying about one in six dollars spent in federal elections, and the wealthy giving far more often than U.S. adults, is a revealed preference with an obvious comparison.",
+    "Billionaire families supplying a sixth of all 2024 federal election money, and giving far more often than adults, is a revealed preference for large political spending with a plain comparison."
+   ]
+  },
+  "3": {
+   "fault": "no_comparison",
+   "unfit": true,
+   "votes": [
+    "no_comparison",
+    "no_comparison",
+    "no_comparison"
+   ],
+   "why": [
+    "Only the funding half is compared with U.S. adults; the silence on Social Security, which carries the need to hide positions, is compared with no one, and ordinary adults are silent in public too.",
+    "The secrecy half of the tie, that 96% said nothing in public about Social Security, is compared with no one, though most U.S. adults and other donors also say nothing in public, so it does not show billionaires hide their positions more than others.",
+    "Only the giving half is compared with adults, while the silence on Social Security, which is what the need is about, is compared with no one, and most adults say nothing in public about it either."
+   ]
+  },
+  "4": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Technology billionaires putting more than $100 million into electing candidates for uniform federal AI rules is a revealed preference with an obvious comparison, though the adults' figure is about safety rules rather than uniformity.",
+    "A few technology billionaires and their firms committing more than $100 million to elect candidates who favor uniform federal AI rules is a revealed preference with an obvious comparison.",
+    "Technology billionaires committing over $100 million to elect candidates who back uniform federal AI rules is a revealed preference with an obvious comparison, though the 80% figure for adults is about safety rules, not about one national rule set."
+   ]
+  },
+  "5": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "More support for charter schools and far less support for spending whatever is needed, both compared with U.S. adults, bears directly on this need.",
+    "More very wealthy Americans than U.S. adults favoring charter schools, and far fewer favoring unlimited school spending, bears directly on the need.",
+    "The tie compares the wealthy's support for charter schools and their reluctance to spend whatever is necessary with the views of U.S. adults, which matches the need."
+   ]
+  },
+  "6": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Favoring more infrastructure spending by about the same net margin as U.S. adults fits a need shared with most people.",
+    "Very wealthy Americans favoring more infrastructure spending by about the same margin as U.S. adults fits a need shared with most people.",
+    "For this shared need, the tie says the wealthy favor more infrastructure spending by about the same margin as U.S. adults."
+   ]
+  },
+  "7": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "About the same share as U.S. adults saying government has gone too far in regulating business fits a shared need to be free of such regulation.",
+    "About the same share of very wealthy Americans as of U.S. adults saying business regulation has gone too far fits a need shared with most people.",
+    "For this shared need, the tie says about the same share of the wealthy as of U.S. adults think federal regulation of business has gone too far."
+   ]
+  },
+  "8": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "About the same share as U.S. adults saying income differences are too large fits a shared need for income differences to stay within fair bounds.",
+    "About the same share of very wealthy Americans as of U.S. adults saying income differences are too large fits a need shared with most people.",
+    "For this shared need, the tie says about the same share of the wealthy as of U.S. adults think income differences are too large."
+   ]
+  },
+  "9": {
+   "fault": "internal",
+   "unfit": true,
+   "votes": [
+    "internal",
+    "internal",
+    "internal"
+   ],
+   "why": [
+    "The tie compares only where the group's own giving goes, to its own foundations or to other charities, and never compares the group with anyone else.",
+    "The tie sets Giving Pledge signers' gifts to their own foundations against their gifts to other charities, comparing the group only with itself and not with any other donors.",
+    "The tie compares what pledgers give to their own foundations with what they give to other charities, and never compares them with how anyone else gives."
+   ]
+  }
+ },
+ "catholics": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Catholics backing a path to citizenship more than white evangelicals, a comparison group the file allows, bears on the need, and the findings put them level with U.S. adults, which fits a shared need.",
+    "More Catholics than white evangelicals backing a path to citizenship bears on this shared need, and the findings put Catholics level with U.S. adults.",
+    "The tie compares Catholics' own view with another religious group on a path to citizenship and bears on the need, though beating white evangelicals shows less about matching most people than a comparison with U.S. adults would."
+   ]
+  },
+  "1": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Fewer Hispanic Catholics than U.S. adults favouring mass round-ups and deportation bears on needing undocumented relatives and neighbours protected from deportation.",
+    "Fewer Hispanic Catholics than U.S. adults favouring mass roundups and deportation bears directly on a need to protect undocumented people from deportation.",
+    "Fewer Hispanic Catholics than U.S. adults favouring mass deportation into camps bears directly on needing protection from deportation."
+   ]
+  },
+  "10": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Hispanic Catholics calling health care a critical issue more often than U.S. adults bears on needing affordable health care.",
+    "More Hispanic Catholics than U.S. adults calling health care a critical issue bears directly on a need for affordable care.",
+    "More Hispanic Catholics than U.S. adults calling health care a critical issue bears on needing affordable health care."
+   ]
+  },
+  "11": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Catholics backing religious charter schools more than the religiously unaffiliated, a comparison group the file allows, bears on needing Catholic schools able to compete for charter funding.",
+    "More Catholics than the religiously unaffiliated supporting tax-funded religious charter schools bears directly on this need.",
+    "More Catholics than the religiously unaffiliated supporting tax-funded religious charter schools is the group's own view compared with another group and bears directly on the need."
+   ]
+  },
+  "2": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "White Catholics favouring a border wall more than U.S. adults bears directly on needing the border secured and immigration law enforced.",
+    "More white Catholics than U.S. adults favouring a border wall bears directly on a need for a secured border.",
+    "More white Catholics than U.S. adults favouring a border wall bears directly on needing the border secured."
+   ]
+  },
+  "3": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Catholics saying abortion should be legal more often than white evangelicals bears on this shared need, and the findings put them close to U.S. adults.",
+    "More Catholics than white evangelicals wanting abortion legal in all or most cases fits this shared need, and the findings put Catholics close to U.S. adults.",
+    "The tie compares Catholics' own view on legal abortion with another religious group and bears on the need, though beating white evangelicals shows less about matching most people than a comparison with U.S. adults would."
+   ]
+  },
+  "4": {
+   "fault": "against",
+   "unfit": true,
+   "votes": [
+    "against",
+    "against",
+    "against"
+   ],
+   "why": [
+    "The confirmed findings show 58 to 59 percent of Catholics want abortion legal in most or all cases, close to 62 percent of U.S. adults and far more than white evangelicals, so the members lean against a law protecting unborn life, and the bishops' priority is the church's position, not its members'.",
+    "The confirmed findings show 57 to 59 percent of Catholics want abortion legal in all or most cases, close to U.S. adults' 62 percent, so most of the group thinks against legal protection of unborn life, and a gap appears only against the unaffiliated.",
+    "The findings show 58 to 59 percent of Catholics want abortion legal in most or all cases, nearly the 62 percent of U.S. adults, so most of the group thinks against legal protection of unborn life, and the tie only looks good next to the most pro-choice group."
+   ]
+  },
+  "5": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Catholic voters favouring tax-funded private-school vouchers more than U.S. adults bears directly on needing education funding to follow children to Catholic schools.",
+    "More Catholic voters than U.S. adults favouring tax-funded vouchers for private or religious schools bears directly on this need.",
+    "More Catholic voters than U.S. adults favouring tax-funded vouchers for private or religious schools bears directly on wanting funding to follow children to those schools."
+   ]
+  },
+  "6": {
+   "fault": "institutional",
+   "unfit": true,
+   "votes": [
+    "institutional",
+    "institutional",
+    "institutional"
+   ],
+   "why": [
+    "The size of Catholic hospitals' share of nonprofit health care is a fact about church institutions and does not show that lay Catholics care more than others whether those institutions can follow Catholic teaching.",
+    "The size of the Catholic hospital system is a fact about church-linked institutions and shows nothing about whether Catholics themselves hold this need more than others.",
+    "The size of Catholic hospitals in nonprofit health care is a fact about church-linked institutions and does not show that Catholics themselves want those institutions free to follow church teaching more than others do."
+   ]
+  },
+  "7": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Catholics supporting legal same-sex marriage at least as often as U.S. adults bears on this shared need for equal standing under civil marriage law.",
+    "More Catholics than U.S. adults supporting legal same-sex marriage bears directly on this shared need.",
+    "More Catholics than U.S. adults supporting legal same-sex marriage bears on wanting equal civil marriage standing, and fits a shared need."
+   ]
+  },
+  "8": {
+   "fault": "internal",
+   "unfit": true,
+   "votes": [
+    "internal",
+    "internal",
+    "internal"
+   ],
+   "why": [
+    "The tie compares how much Catholics value Church teaching on the environment with how much they value its teaching on abortion, not how Catholics compare with any other group.",
+    "The tie compares how much Catholics value Church teaching on the environment with how much they value its teaching on abortion, not Catholics with any other group.",
+    "The tie compares how much Catholics value church teaching on the environment with how much they value its teaching on abortion, not Catholics with any other group."
+   ]
+  },
+  "9": {
+   "fault": "institutional",
+   "unfit": true,
+   "votes": [
+    "institutional",
+    "institutional",
+    "institutional"
+   ],
+   "why": [
+    "The number of people Catholic Charities agencies serve is a fact about church charities and does not show that Catholics themselves want strong public aid programmes more than others do.",
+    "The number of people Catholic Charities served is a fact about a church-linked charity, with no comparison, and does not show Catholics want strong public programs more than others.",
+    "The number of people Catholic Charities agencies serve is a fact about church-linked charities, with no comparison showing Catholics themselves want strong public aid programs more than others."
+   ]
+  }
+ },
+ "forward-party-members": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "A larger share of members than of U.S. adults favoring ranked-choice voting bears directly on this need.",
+    "Forward Party members favoring ranked-choice voting more than U.S. adults do bears directly on a need for voting methods that make third-party votes count.",
+    "A larger share of members than of U.S. adults favoring ranked-choice voting bears directly on the need for such voting methods."
+   ]
+  },
+  "1": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "A larger share of members than of U.S. adults favoring primaries open to every voter bears directly on this need.",
+    "Forward Party members favoring primaries open to all voters more than U.S. adults do is the need itself.",
+    "A larger share of members than of U.S. adults favoring primaries open to all voters is the need itself, set against a comparison."
+   ]
+  },
+  "2": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "elsewhere"
+   ],
+   "why": [
+    "Members being more likely than U.S. adults to say a third major party is needed bears on a need for ballot rules that let new parties qualify.",
+    "Members who say a third major party is needed more often than U.S. adults do have more reason to want new parties able to get on the ballot, so the tie bears on fair ballot access.",
+    "Saying a third major party is needed is about wanting more parties, not about the rules for getting on the ballot, so it could be true while ballot-access rules move members no more than anyone else."
+   ]
+  },
+  "3": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "none",
+    "elsewhere"
+   ],
+   "why": [
+    "Feeling that neither major party represents them is about dissatisfaction with both parties and could be true even if a party without a set line on every issue moves them no more than anyone.",
+    "Members saying more often than U.S. adults that neither major party represents them well gives a reason to think they need a political home outside the two parties' lines.",
+    "Feeling that neither major party represents them is general discontent, not a wish for a party with no party line, so it could be true while that need moves members no more than others."
+   ]
+  },
+  "4": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "A smaller share of members than of Democrats or Republicans wanting one national party position on abortion bears directly on this need.",
+    "Fewer Forward Party members than Democrats or Republicans wanting one national party position on abortion bears directly on a need to leave such stances to candidates and communities.",
+    "Fewer members than Democrats or Republicans wanting their party to set one national position on abortion bears directly on wanting stances left to candidates and communities."
+   ]
+  },
+  "5": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "Saying partisan conflict gets too much attention is not about campaigns free of personal attacks and dehumanizing language, and the tie claims more where the need is marked as shared.",
+    "Saying conflicts between the parties get too much attention is about how much attention partisan fights get, not about personal attacks in campaigns, and it claims a larger share where the need is marked as shared with most people.",
+    "Saying conflicts between the parties get too much attention is about news coverage, not about whether campaigns avoid personal attacks and dehumanizing language."
+   ]
+  },
+  "6": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "Limits on campaign spending are a different matter from officials trading stocks or becoming lobbyists, and the tie claims more where the need is marked as shared.",
+    "Favoring limits on campaign spending is about money in elections, not about banning officials' stock trades or lobbying jobs after office, so it could be true while this need moves members no more than anyone.",
+    "Favoring limits on campaign spending is about money in elections, not about officials profiting from stock trades or later lobbying jobs."
+   ]
+  },
+  "7": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "A larger share of members than of U.S. adults supporting a universal basic income bears directly on this need.",
+    "More Forward Party members than U.S. adults supporting a universal basic income bears directly on a need for a guaranteed income floor.",
+    "A larger share of members than of U.S. adults supporting a universal basic income bears directly on wanting an income floor for workers displaced by automation."
+   ]
+  },
+  "8": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Members favoring alliance commitments more than Republicans, a comparison the file allows, bears directly on this need.",
+    "More Forward Party members than Republicans favoring keeping U.S. alliance commitments bears directly on the need, and Republicans are a comparison group the file allows.",
+    "Members favoring alliance commitments more than Republicans do bears on the need, and the file names Republicans as an allowed comparison."
+   ]
+  },
+  "9": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "A larger share of members than of U.S. adults naming balanced budgets as a priority bears directly on this need.",
+    "More Forward Party members than U.S. adults naming balanced budgets as a priority bears directly on the need.",
+    "A larger share of members than of U.S. adults naming balanced budgets as a priority bears directly on the need."
+   ]
+  }
+ },
+ "latter-day-saints": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "If fewer Latter-day Saints than U.S. adults oppose faith-based refusals to serve gay people, they back religious freedom on sexuality more than others do, which bears on this need.",
+    "Fewer Latter-day Saints than U.S. adults opposing faith-based refusals to serve gay people shows more support for acting on religious teaching about sexuality, which bears on this need.",
+    "If fewer Latter-day Saints than U.S. adults oppose religious refusals to serve gay people, they put religious freedom on sexuality ahead of nondiscrimination more often, which bears on wanting faith-run institutions free to follow church teaching."
+   ]
+  },
+  "1": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Opposing legal same-sex marriage more than U.S. adults shows the members hold the man-woman view of marriage more, and only people who hold that view need the freedom to teach and practise it.",
+    "Fewer Latter-day Saints than U.S. adults favouring legal same-sex marriage shows they hold the man-and-woman view of marriage more, which bears on needing freedom to teach and practise it.",
+    "Holding the man-woman view of marriage more often than U.S. adults is what makes the freedom to teach and practise it matter more to them, so the tie bears on the need."
+   ]
+  },
+  "10": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Saying at least as often as U.S. adults that racial and ethnic diversity strengthens society bears on this shared need for every race to be accepted.",
+    "Latter-day Saints saying racial and ethnic diversity strengthens society at least as often as U.S. adults bears directly on this shared need.",
+    "Saying at least as often as U.S. adults that racial diversity strengthens society bears on wanting every race accepted, and fits a shared need."
+   ]
+  },
+  "11": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Fewer members than U.S. adults backing a federal LGBTQ law with no religious exemptions bears directly on needing exemptions in any such law, even though the findings under it are church statements.",
+    "Fewer Latter-day Saints than U.S. adults supporting a federal LGBTQ law with no religious exemptions bears directly on a need for such exemptions.",
+    "Fewer Latter-day Saints than U.S. adults backing a federal LGBTQ law with no religious exemptions bears directly on needing such a law to carry exemptions."
+   ]
+  },
+  "12": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "The tie is about members opposing deportations that split families more than U.S. adults do, which bears directly on the need, and none of the findings under it point the other way.",
+    "More Latter-day Saints than U.S. adults opposing deportations that separate parents from children is the need, compared with U.S. adults.",
+    "More Latter-day Saints than U.S. adults opposing deportations that separate parents from children bears directly on the need."
+   ]
+  },
+  "2": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Wanting abortion illegal in all or most cases more often than U.S. adults bears on protecting unborn life, and 'most cases' leaves room for the exceptions in the need.",
+    "More Latter-day Saints than U.S. adults saying abortion should be illegal in all or most cases bears directly on a need for law protecting unborn life.",
+    "A larger share wanting abortion illegal in all or most cases, which leaves room for exceptions, bears directly on wanting the law to protect unborn life with exceptions."
+   ]
+  },
+  "3": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Holding America's openness to be essential at least as often as U.S. adults bears on this shared need, and the findings show an equal 69%, which fits a need held about as much as most people.",
+    "Latter-day Saints calling America's openness to people from everywhere essential at least as often as U.S. adults bears directly on this shared need.",
+    "The tie compares the group's own view of America's openness with U.S. adults and, if true, shows the need moves them at least as much, which fits a shared need."
+   ]
+  },
+  "4": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Favouring a border wall more often than U.S. adults bears directly on wanting borders secured and immigration law enforced.",
+    "More Latter-day Saints than U.S. adults favouring a border wall bears directly on a need for secured borders.",
+    "Greater support than U.S. adults for a border wall is the group's own stance on border enforcement and bears directly on the need."
+   ]
+  },
+  "5": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Saying more often than U.S. adults that children are better off with one parent at home bears on needing incomes and policy that let a parent stay home.",
+    "More Latter-day Saints than U.S. adults saying children do better with one parent at home bears directly on a need for policy that lets a parent stay home.",
+    "Believing more often than U.S. adults that children do better with a parent at home bears on needing incomes and policy that make a stay-at-home parent possible."
+   ]
+  },
+  "6": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Preferring a smaller government with fewer services more often than U.S. adults bears on wanting help for the needy to come through work, family and church rather than government.",
+    "More Latter-day Saints than U.S. adults preferring smaller government with fewer services bears directly on wanting government in a smaller role in helping people in need.",
+    "Preferring a smaller government with fewer services more often than U.S. adults bears on wanting government in a smaller role in helping people in need."
+   ]
+  },
+  "7": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Latter-day Saint voters in Utah opposing legal sports betting more than all Utah voters bears on wanting gambling kept out, and Utah voters are an accepted stand-in population.",
+    "More Latter-day Saint voters than all Utah voters opposing legal sports betting bears on the need, using a stand-in population.",
+    "Latter-day Saint voters opposing legal sports betting more than all Utah voters is the group's own view compared with others, and it bears on keeping gambling out by law."
+   ]
+  },
+  "8": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Holding mostly positive views of churches more often than U.S. adults is the members' own view and bears on wanting churches to keep a respected place in community life.",
+    "More Latter-day Saints than U.S. adults holding mostly positive views of churches and religious organisations bears directly on this need.",
+    "Holding positive views of churches more often than U.S. adults bears on wanting churches to keep a trusted, respected place in community life."
+   ]
+  },
+  "9": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Saying more often than U.S. adults that stricter environmental rules cost too many jobs bears on needing environmental rules that do not cost local jobs.",
+    "More Latter-day Saints than U.S. adults saying stricter environmental rules cost too many jobs bears directly on this need.",
+    "Saying more often than U.S. adults that stricter environmental rules cost too many jobs bears on wanting rules that do not cost local jobs."
+   ]
+  }
+ },
+ "maga-republicans": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "A far smaller share than U.S. adults saying Trump focuses too much on deportation shows the group wants immigration enforced more.",
+    "Fewer MAGA Republicans than U.S. adults saying deportations have gone too far is their own view that enforcement should be at least this strong, which bears directly on the need.",
+    "Fewer MAGA Republicans than U.S. adults saying Trump overdoes arrests and deportations shows they back the enforcement the need describes, against a comparison."
+   ]
+  },
+  "1": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "Believing that Trump's tariffs brought manufacturing home rates a leader's policy, and could be true even if keeping manufacturing in the U.S. moves the group no more than anyone.",
+    "Agreeing that Trump's tariffs have brought production home is a judgment of his record that loyalty to him could explain, so it could be true while keeping manufacturing at home moves MAGA Republicans no more than U.S. adults who doubt the tariffs work.",
+    "Believing Trump's tariffs have made companies build in America is a verdict on Trump's policy, which could be true out of support for him while keeping manufacturing at home moves them no more than others."
+   ]
+  },
+  "10": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Supporting more sanctions on Russia at about the same rate as U.S. adults fits a shared need to check Russia by economic pressure.",
+    "MAGA Republicans and U.S. adults backing tougher sanctions on Russia at about the same rate fits a shared need to check Russia by economic pressure.",
+    "For this shared need, the tie says MAGA Republicans and U.S. adults support tougher sanctions on Russia at about the same rate."
+   ]
+  },
+  "11": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "An older age profile could be true even if keeping Social Security and Medicare whole moves the group no more than anyone, and the findings beneath show sizable MAGA support for cuts.",
+    "An older age profile says nothing about whether MAGA Republicans want Social Security and Medicare protected more than others do, and the findings beneath it show them more willing than U.S. adults to cut both.",
+    "Being older on average is an age profile offered for a retirement-benefits need, and the findings also show many MAGA Republicans backing cuts, so the tie could be true while the need moves them no more than others."
+   ]
+  },
+  "12": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "Supporting the 2026 Iran war says nothing about wanting military action kept short, and could be true even if that need moves the group no more than anyone.",
+    "Supporting the 2026 Iran war more than other Republicans do is about backing military action, not about wanting it kept short and free of a ground war, so it could be true while that need moves them no more than anyone.",
+    "Supporting the 2026 war with Iran says nothing about wanting such wars kept short and free of ground troops, and if anything it points the other way."
+   ]
+  },
+  "2": {
+   "fault": "elsewhere",
+   "unfit": true,
+   "votes": [
+    "elsewhere",
+    "elsewhere",
+    "elsewhere"
+   ],
+   "why": [
+    "Saying the administration is cutting programs carefully to reduce fraud shows trust in that administration, which could be true even if agencies free of fraud matter to the group no more than to anyone.",
+    "Saying the administration is carefully cutting programs to reduce fraud is approval of Trump's cuts, which could be true while the wish for agencies that spend without fraud moves MAGA supporters no more than anyone.",
+    "Believing the administration is cutting carefully to reduce fraud is a verdict on Trump's administration, which could hold while honest spending by agencies matters to them no more than to anyone."
+   ]
+  },
+  "3": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Saying the 2020 election was stolen more often than U.S. adults do shows greater distrust of election counts, which bears on a need for trustworthy counts.",
+    "Far more Trump-favorable Republicans than U.S. adults distrust the 2020 count, which is the group's own distrust of election results and makes trustworthy elections a more pressing need for it.",
+    "Far more Trump-favorable Republicans than U.S. adults saying the 2020 election was stolen shows a distrust of vote counts, which bears directly on needing counts they can trust."
+   ]
+  },
+  "4": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Trusting the media much less than U.S. adults do bears on a need for news outlets the group can trust.",
+    "Republicans trusting the media far less than U.S. adults do is the group's own distrust of news outlets, which is what makes fair reporting a stronger need for it.",
+    "Far fewer Republicans than U.S. adults trusting the news media bears directly on needing outlets they can trust to report fairly."
+   ]
+  },
+  "5": {
+   "fault": "backwards",
+   "unfit": true,
+   "votes": [
+    "backwards",
+    "backwards",
+    "backwards"
+   ],
+   "why": [
+    "The tie is about how Christian nationalists view the MAGA movement, not about MAGA Republicans' own views on Christianity's place in national identity.",
+    "The tie says how Christian nationalism Adherents view the MAGA movement, not how far MAGA Republicans themselves want Christianity treated as part of the nation's identity.",
+    "The tie is about how Christian nationalists view the MAGA movement, not about what MAGA Republicans themselves think about faith in national life."
+   ]
+  },
+  "6": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "A larger share than U.S. adults approving of how much Trump goes after opponents bears directly on a need for the president to act against opponents.",
+    "More MAGA Republicans than U.S. adults approve of the amount of effort Trump puts into going after his opponents, which is their own view in favour of the need.",
+    "More MAGA Republicans than U.S. adults saying Trump goes after opponents about the right amount shows they approve of the president using his powers against opponents."
+   ]
+  },
+  "7": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Republicans, a stand-in, preferring stronger law enforcement against crime more than U.S. adults do bears directly on this need.",
+    "Republicans, standing in for MAGA Republicans, preferring stronger law enforcement to reduce crime more often than U.S. adults bears directly on a need for firm policing.",
+    "A larger share of Republicans than of U.S. adults preferring stronger law enforcement to cut crime bears directly on the need for firm policing."
+   ]
+  },
+  "8": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "A smaller share than U.S. adults supporting more aid to Ukraine bears on a need to keep U.S. money out of foreign wars.",
+    "Fewer MAGA Republicans than U.S. adults supporting more aid to Ukraine is their own reluctance to spend American money on a foreign war, which is the need.",
+    "Fewer MAGA Republicans than U.S. adults supporting more aid to Ukraine bears on wanting U.S. money kept out of foreign wars."
+   ]
+  },
+  "9": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Approving release of the Epstein files at the same rate as U.S. adults fits a need marked as shared with most people.",
+    "MAGA Republicans and U.S. adults approving of releasing the Epstein files at the same rate fits a need shared with most people.",
+    "For this shared need, the tie says MAGA Republicans and U.S. adults approve of releasing the Epstein files at the same rate."
+   ]
+  }
+ },
+ "technology-founders-and-investors": {
+  "0": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Backing binding AI safety rules less than U.S. adults do bears directly on a need to release models without state safety mandates.",
+    "The group backing binding AI safety rules less than U.S. adults do is its own view in favor of releasing models without state safety mandates.",
+    "The group backing binding AI safety rules less than U.S. adults do bears on its need to release AI models without having to meet safety mandates first."
+   ]
+  },
+  "1": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "If crypto rules matter more to this group than to U.S. adults, that gives a reason to think clear federal crypto rules move it more, though the tie does not say which direction they want.",
+    "The tie says crypto rules matter more to this group than to U.S. adults, few of whom use crypto, which bears directly on the need for clear crypto rules.",
+    "Crypto rules mattering more to this group than to U.S. adults bears on its need for clear federal crypto rules, though the tie says how much the rules matter, not which rules the group wants."
+   ]
+  },
+  "10": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Favoring federal rules that override state AI laws more than U.S. adults do bears directly on this need.",
+    "The group favoring federal rules that override state AI laws more than U.S. adults do is the need itself.",
+    "The group favoring federal rules that override state AI laws more than U.S. adults do is the need itself, set against a comparison."
+   ]
+  },
+  "11": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Favoring nuclear plants and data centers more than U.S. adults, most of whom oppose a local data center, bears directly on this need.",
+    "The group favoring new nuclear plants and AI data centers more than U.S. adults do, most of whom oppose a local data center, bears directly on the need for power and sites.",
+    "The group favoring new nuclear plants and AI data centers more than U.S. adults do bears directly on needing power and sites for data centers."
+   ]
+  },
+  "12": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Opposing antitrust challenges to big-company purchases of startups more than U.S. adults do bears directly on this need.",
+    "Venture investors opposing antitrust challenges to big-company purchases of startups more than U.S. adults do bears directly on the need.",
+    "Venture investors opposing antitrust challenges to big companies buying startups more than U.S. adults do bears directly on the need."
+   ]
+  },
+  "2": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "A larger share of technology founders than of U.S. adults favoring more immigration bears on a need to hire skilled workers from abroad.",
+    "Founders favoring more immigration more often than U.S. adults do gives a reason to think they want skilled workers admitted through visas such as the H-1B.",
+    "A larger share of founders than of U.S. adults favoring more immigration bears on their need to hire skilled engineers from abroad."
+   ]
+  },
+  "3": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "A larger share of technology founders than of U.S. adults wanting unions to have less influence bears directly on a need to manage without unions.",
+    "Founders wanting labor unions to have less influence far more often than U.S. adults do bears directly on a need to hire and fire without union bargaining.",
+    "A larger share of founders than of U.S. adults wanting less union influence bears directly on wanting to hire and fire without union bargaining."
+   ]
+  },
+  "4": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Opposing taxes on unrealized gains more than U.S. adults do bears directly on a need for taxes to fall due only when shares are sold.",
+    "Venture investors opposing a tax on unrealized gains more than U.S. adults do is the need itself.",
+    "Venture investors opposing a tax on unrealized gains more than U.S. adults do is the need itself, set against a comparison."
+   ]
+  },
+  "5": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "A larger share of founders than of U.S. adults supporting higher taxes on high earners bears on a need for a safety net funded partly by those taxes.",
+    "Founders supporting higher taxes on high earners more often than U.S. adults do bears on a need for a safety net partly paid for by those taxes.",
+    "A larger share of founders than of U.S. adults supporting higher taxes on high earners bears on a need for a safety net that those taxes partly fund."
+   ]
+  },
+  "6": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "A larger share of founders than of U.S. adults supporting legal same-sex marriage bears directly on this need.",
+    "Founders supporting same-sex marriage more often than U.S. adults do bears directly on the need.",
+    "A larger share of founders than of U.S. adults supporting legal same-sex marriage bears directly on the need."
+   ]
+  },
+  "7": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "A larger share of founders than of U.S. adults treating abortion as a personal choice bears directly on this need.",
+    "Founders seeing abortion as a personal choice more often than U.S. adults do bears directly on the need.",
+    "A larger share of founders than of U.S. adults holding that abortion should be a personal choice is the need itself, set against a comparison."
+   ]
+  },
+  "8": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Founders support free trade agreements at least as much as U.S. adults, so the tie bears on open trade, although it claims more where the need is marked as shared with most people.",
+    "Founders supporting free trade agreements at least as much as U.S. adults do bears on open trade, though the tie claims a larger share where the need is marked as shared.",
+    "The tie bears on open trade and compares the group with adults, but it says founders support it more where this shared slot asks whether they hold it about as much."
+   ]
+  },
+  "9": {
+   "fault": "none",
+   "unfit": false,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "why": [
+    "Putting more weight than U.S. adults on the U.S. leading rivals in AI bears on this need, although the tie claims more where the need is marked as shared with most people.",
+    "The group caring at least as much as U.S. adults about America leading rivals in AI bears on a shared need to stay ahead in technology, though the tie claims more where the need is marked as shared.",
+    "The tie bears on the United States staying ahead of rivals and compares the group with adults, but it says founders weigh it more where this shared slot asks whether they hold it about as much."
+   ]
+  }
+ }
+}

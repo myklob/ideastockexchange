@@ -1,0 +1,1942 @@
+{
+ "key": "abortion-rights-activists",
+ "research": {
+  "name": "Abortion-rights activists",
+  "aka": [
+   "pro-choice activists",
+   "reproductive-rights advocates",
+   "reproductive-justice advocates",
+   "pro-abortion rights activists"
+  ],
+  "definition": "Abortion-rights activists are people in the United States who give organised time, money or political work to keeping abortion legal and reachable: the staff, volunteers, members and donors of groups such as Planned Parenthood Action Fund, Reproductive Freedom for All (formerly NARAL), the Center for Reproductive Rights, the roughly 100 local abortion funds in the National Network of Abortion Funds, and reproductive-justice organisations such as SisterSong. They work through advocacy, litigation, direct payment for patients' care and travel, and state ballot campaigns. They are a small, active part of a much larger public that tells pollsters abortion should be legal in all or most cases (60% of U.S. adults in January 2026), most of whom are not active on the issue, and they are distinct from clinicians who provide abortions without a political role.",
+  "size": "No count of activists exists. The narrowest documented core is in the tens of thousands (8,999 individual members and 19,970 Fund-a-Thon donors in the National Network of Abortion Funds in 2022); a broader measure is the 17% of registered voters who in 2022 and 2023 told Gallup they are pro-choice and will only vote for candidates who share that view; Reproductive Freedom for All says it has 4.5 million members (2026).",
+  "size_evidence": {
+   "kind": "survey",
+   "finding": "In Gallup's May 2022 and May 2023 Values and Beliefs surveys, 17% of all registered voters said they are pro-choice and will only vote for candidates for major office who share their view, against 10% who said the same as pro-life voters.",
+   "source_title": "Abortion Remains Potent Issue for Pro-Choice Voters",
+   "publisher": "Gallup",
+   "year": "2022-2023",
+   "url": "https://news.gallup.com/poll/507527/abortion-remains-potent-issue-pro-choice-voters.aspx",
+   "quote": "Seventeen percent of all voters in 2022 and 2023 have said they are pro-choice on abortion and will only vote for candidates for major offices who share their views on the issue.",
+   "group_reading": "17% of registered voters",
+   "comparison_group": "Pro-life single-issue voters",
+   "comparison_reading": "10% of registered voters",
+   "question": "Pro-choice or pro-life, and whether a candidate must share your views on abortion to get your vote"
+  },
+  "organised": "In national advocacy and electoral groups (Reproductive Freedom for All, Planned Parenthood Action Fund), litigation groups (Center for Reproductive Rights, ACLU), a network of about 100 local abortion funds (National Network of Abortion Funds) that pay for patients' abortions, travel and lodging, reproductive-justice organisations such as SisterSong, digital-security and legal-defense groups (Digital Defense Fund, If/When/How), and state ballot coalitions such as Stop the Ban Missouri, funded in part by national donors such as the Fairness Project and the Sixteen Thirty Fund.",
+  "speaks_for": "On the record, the national organisations speak for the movement: Reproductive Freedom for All (which claims 4.5 million members), Planned Parenthood Action Fund, the Center for Reproductive Rights and the ACLU; the National Network of Abortion Funds speaks for local funds; SisterSong and similar groups speak for the reproductive-justice wing; state coalitions (for example the Missouri coalition of the ACLU of Missouri, Abortion Action Missouri and Planned Parenthood affiliates) speak in ballot campaigns. No elected body or survey speaks for activists as individuals.",
+  "record_note": "No survey of abortion-rights activists themselves (staff, volunteers, donors) was found. The needs below rest on the organisations' own platforms (Reproductive Freedom for All, NNAF, Center for Reproductive Rights, SisterSong, All* Above All, Digital Defense Fund), their spending and casework records, ballot-measure finance records, and surveys of proxies: Democrats and Democratic leaners for the broad pro-choice public, and pro-choice voters who vote on the issue for the active core. The proxies are imperfect: KFF found that about one in three voters who call abortion their most important issue want it illegal, and Democrats include many who are not active. Planned Parenthood's websites refused access, so the largest organisation's platform is not quoted. Several organisation figures (NNAF caller counts, If/When/How bail totals) are self-reported.",
+  "comparison": "U.S. adults. Where a source allows, Democrats and Democratic-leaning independents (85% of whom said abortion should be legal in all or most cases in 2024) stand in for the broad, mostly inactive pro-choice public, and pro-choice voters who say they vote only for candidates sharing their view stand in for the active core.",
+  "needs": [
+   {
+    "need": "Abortion-rights activists need the decision whether to continue a pregnancy to rest with the pregnant person, not with lawmakers or prosecutors.",
+    "rung": "self-actualization",
+    "conflict": "abortion and reproductive rights",
+    "status": "current",
+    "tie_claim": "Abortion-rights supporters say more often than U.S. adults that the decision about whether to have an abortion should belong solely to the pregnant woman.",
+    "value": "bodily autonomy",
+    "measured_by": "Share of supporters and of U.S. adults who say the abortion decision should belong solely to the pregnant woman; number of states whose law leaves the decision to the patient.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's April 2024 survey, 76% of Democrats and Democratic leaners said the statement that the abortion decision should belong solely to the pregnant woman describes their views extremely or very well, against 54% of U.S. adults.",
+      "source_title": "Broad Public Support for Legal Abortion Persists 2 Years After Dobbs",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/05/PP_2024.5.13_abortion_REPORT.pdf",
+      "quote": "Democrats (76%) overwhelmingly say this statement describes their views extremely or very well, with just 8% saying it does not describe their views well.",
+      "group_reading": "76% (Democrats and leaners, used as a proxy)",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "54%",
+      "question": "Does the statement 'the decision about whether to have an abortion should belong solely to the pregnant woman' describe your views extremely or very well?"
+     },
+     {
+      "kind": "platform",
+      "finding": "SisterSong, whose reproductive-justice framework is widely used by abortion-rights groups, defines its aim as a human right to bodily autonomy and to decide whether to have children.",
+      "source_title": "Reproductive Justice",
+      "publisher": "SisterSong",
+      "year": "2026",
+      "url": "https://www.sistersong.net/reproductive-justice",
+      "quote": "SisterSong defines Reproductive Justice as the human right to maintain personal bodily autonomy, have children,"
+     }
+    ],
+    "against": [
+     {
+      "point": "On softer wording the need is near-consensus: in KFF's February 2024 poll 80% of U.S. adults said women with their health care providers, not lawmakers, should decide on abortion, so the gap depends on the word 'solely'.",
+      "source_title": "KFF Health Tracking Poll March 2024: Abortion in the 2024 Election and Beyond, Findings",
+      "url": "https://www.kff.org/report-section/kff-health-tracking-poll-march-2024-abortion-in-the-2024-election-and-beyond-findings/"
+     },
+     {
+      "point": "Democrats are only a proxy, and the public is cross-pressured: in 2024, 32% of U.S. adults said both this statement and 'an embryo is a person with rights' describe their views at least somewhat well.",
+      "quote": "But for nearly a third of U.S. adults (32%), both statements describe their views at least somewhat well.",
+      "source_title": "Broad Public Support for Legal Abortion Persists 2 Years After Dobbs",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/05/PP_2024.5.13_abortion_REPORT.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Abortion-rights activists need abortion care that patients can reach and afford, including help with travel, lodging and childcare when the nearest clinic is in another state.",
+    "rung": "safety",
+    "conflict": "health care",
+    "status": "current",
+    "tie_claim": "A larger share of abortion-rights supporters than of U.S. adults say local access to abortion should be easier than it is now.",
+    "value": "access",
+    "measured_by": "Share of abortion-fund callers who receive support; share of adults in states with bans who say getting an abortion locally would be difficult.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's April 2024 survey, 48% of Democrats said getting an abortion in their area should be easier than it is now, against 31% of U.S. adults and 15% of Republicans.",
+      "source_title": "Broad Public Support for Legal Abortion Persists 2 Years After Dobbs",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/05/PP_2024.5.13_abortion_REPORT.pdf",
+      "quote": "48% of Democrats say that obtaining an abortion should be easier than it is now, while just 15% of Republicans say this.",
+      "group_reading": "48% (Democrats and leaners, used as a proxy)",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "31%",
+      "question": "Should it be easier, harder, or about what it is now for someone to get an abortion in the area where you live?"
+     },
+     {
+      "kind": "statistics",
+      "finding": "Abortion funds in the National Network of Abortion Funds received 56% more requests in fiscal 2024 than in 2023, and the share of callers they could support fell from 70% in 2022 to 54% in 2024.",
+      "source_title": "Traveling Farther, Spending More: Abortion Funding in a Post-Roe World",
+      "publisher": "National Network of Abortion Funds",
+      "year": "2024",
+      "url": "https://abortionfunds.org/wp-content/uploads/2026/03/NNAF-EOY-Appeal-MESOnePager-Edited-Oct2025-WithBleed.pdf",
+      "quote": "56% MORE REQUESTS WERE RECEIVED FROM 2023 TO 2024 ... BUT FROM 2022 TO 2024, THE PERCENTAGE OF CALLERS WHO RECEIVED SUPPORT DROPPED",
+      "group_reading": "54% of callers supported in 2024",
+      "comparison_group": "Same funds in 2022",
+      "comparison_reading": "70% of callers supported"
+     }
+    ],
+    "against": [
+     {
+      "point": "Even among Democrats, easier access is not a majority view: 40% said access should stay about what it is now (Pew 2024), so the need is strongest in the active core, which no survey measures directly.",
+      "source_title": "Broad Public Support for Legal Abortion Persists 2 Years After Dobbs",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/05/PP_2024.5.13_abortion_REPORT.pdf"
+     },
+     {
+      "point": "NNAF's figures are self-reported by member funds and describe callers' needs, not activists' own views; they also rise and fall with donations, not only with need."
+     }
+    ]
+   },
+   {
+    "need": "Abortion-rights activists need abortion pills to stay legal and obtainable through telehealth and the mail.",
+    "rung": "safety",
+    "conflict": "abortion and reproductive rights",
+    "status": "current",
+    "tie_claim": "A larger share of abortion-rights supporters than of U.S. adults say medication abortion should be legal in their state.",
+    "value": "health access",
+    "measured_by": "Whether the FDA label for mifepristone still allows telehealth prescribing and mail dispensing; share of U.S. abortions provided by telehealth.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's January 2026 survey, 76% of Democrats and Democratic leaners said medication abortion should be legal in their state, against 55% of U.S. adults.",
+      "source_title": "Majority of Americans Continue To Say Abortion Should Be Legal in All or Most Cases",
+      "publisher": "Pew Research Center",
+      "year": "2026",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/03/PP_2026.3.12_abortion_report.pdf",
+      "quote": "Democrats and Democratic leaning independents overwhelmingly say medication abortion should be legal in their state (76%).",
+      "group_reading": "76% (Democrats and leaners, used as a proxy)",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "55%",
+      "question": "Should medication abortion be legal or illegal in your state?"
+     },
+     {
+      "kind": "platform",
+      "finding": "Reproductive Freedom for All campaigns to protect mifepristone and in April 2026 described the HHS secretary and FDA commissioner as having confirmed a review of the drug.",
+      "source_title": "7 Ways Anti-Abortion Extremists Are Coming for Mifepristone and Abortion Access Nationwide",
+      "publisher": "Reproductive Freedom for All",
+      "year": "2026",
+      "url": "https://reproductivefreedomforall.org/resources/7-ways-anti-abortion-extremists-are-coming-for-mifepristone-and-abortion-access-nationwide/",
+      "quote": "confirmed their sweeping \"review\" of mifepristone in a letter sent to Republican anti-abortion state attorneys general."
+     },
+     {
+      "kind": "expert_data",
+      "finding": "KFF, citing #WeCount data, reports that 27% of all U.S. abortions in the first half of 2025 were provided by telehealth.",
+      "source_title": "The Availability and Use of Medication Abortion",
+      "publisher": "KFF",
+      "year": "2025",
+      "url": "https://www.kff.org/womens-health-policy/fact-sheet/the-availability-and-use-of-medication-abortion/",
+      "quote": "In the first half of 2025, 27% of all abortions were provided via telehealth."
+     }
+    ],
+    "against": [
+     {
+      "point": "The pill is becoming more contested, not less: the share of U.S. adults saying medication abortion should be illegal rose from 20% in 2024 to 26% in 2026, driven by Republicans (43%).",
+      "quote": "the share who say it should be illegal has grown modestly, and the share who say they are not sure is now down somewhat, from 25% in 2024 to 18% in 2026.",
+      "source_title": "Majority of Americans Continue To Say Abortion Should Be Legal in All or Most Cases",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/03/PP_2026.3.12_abortion_report.pdf"
+     },
+     {
+      "point": "Pew reports this by party, not by activism, so the activists' own rate is inferred."
+     }
+    ]
+   },
+   {
+    "need": "Abortion-rights activists need people who end their own pregnancies, and those who help them, to be free from arrest and criminal prosecution.",
+    "rung": "safety",
+    "conflict": "race, policing and criminal justice",
+    "status": "current",
+    "tie_claim": "A larger share of abortion-rights activists than of U.S. adults oppose criminal charges against people who end their own pregnancies.",
+    "value": "liberty",
+    "measured_by": "Number of pregnancy-related criminal cases per year; number of people charged over self-managed abortion.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "platform",
+      "finding": "The National Network of Abortion Funds' 2021-22 annual report says the movement must decriminalize abortion, and ties that aim to abolishing prisons.",
+      "source_title": "30 Years of Building Power for Our Collective Liberation (Annual Report July 2021 to June 2022)",
+      "publisher": "National Network of Abortion Funds",
+      "year": "2022",
+      "url": "https://abortionfunds.org/wp-content/uploads/2023/12/NNAF_AnnualReport2023_ENG_Digital-1.pdf",
+      "quote": "WE ARE IN A PLACE WHERE WE MUST DECRIMINALIZE ABORTION, ABOLISH PRISONS, AND INVEST IN THE LIVES OF BLACK PEOPLE WHILE MANIFESTING QUEER AND TRANS LIBERATION."
+     },
+     {
+      "kind": "statistics",
+      "finding": "If/When/How reports that its Repro Legal Defense Fund has paid $4.8 million in bail and bond since 2021 and its Repro Legal Helpline has fielded more than 13,000 inquiries.",
+      "source_title": "Self-Care, Criminalized: 2023 Findings (impact figures)",
+      "publisher": "If/When/How",
+      "year": "2021-2026",
+      "url": "https://www.ifwhenhow.org/resources/self-care-criminalized-2023-findings/",
+      "quote": "dollars our Repro Legal Defense Fund has paid in bail and bond since 2021"
+     },
+     {
+      "kind": "expert_data",
+      "finding": "Pregnancy Justice counted at least 902 criminal cases nationwide against people for conduct tied to pregnancy, pregnancy loss or delivery from June 2022 to June 2025.",
+      "source_title": "Pregnancy as a Crime: An Interim Update on the First Three Years After Dobbs",
+      "publisher": "Pregnancy Justice",
+      "year": "2022-2025",
+      "url": "https://www.pregnancyjusticeus.org/resources/pregnancy-as-a-crime-an-interim-update-on-the-first-three-years-after-dobbs/",
+      "quote": "prosecutors initiated at least 902 cases across the country charging individuals"
+     }
+    ],
+    "against": [
+     {
+      "point": "No survey opened measures U.S. adults' or activists' views on prosecuting self-managed abortion, so the gap in the tie is not measured."
+     },
+     {
+      "point": "Most of the 902 cases may not involve abortion: the Pregnancy Justice page does not say how many do, and before Dobbs If/When/How counted 61 people investigated or arrested over self-managed abortion in two decades.",
+      "quote": "we identified 61 cases of people who were criminally investigated or arrested",
+      "source_title": "Self-Care, Criminalized: Preliminary Findings",
+      "url": "https://www.ifwhenhow.org/resources/self-care-criminalized-preliminary-findings/"
+     },
+     {
+      "point": "NNAF's tie to prison abolition is one organisation's framing; no source shows the whole movement shares it."
+     }
+    ]
+   },
+   {
+    "need": "Abortion-rights activists need doctors who provide abortions to be free from fines and prison time for that care.",
+    "rung": "safety",
+    "conflict": "health care",
+    "status": "current",
+    "tie_claim": "Abortion-rights activists support protecting doctors who perform abortions from fines or prison at a higher rate than U.S. adults do.",
+    "value": "professional freedom",
+    "measured_by": "Number of states with criminal penalties for abortion providers; share of U.S. adults who back protecting providers.",
+    "shared_with_most": true,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In KFF's February 2024 poll, 67% of U.S. adults supported protecting doctors who perform abortions from fines or prison time, which KFF lists among proposals with consensus support across partisans.",
+      "source_title": "KFF Health Tracking Poll March 2024: Abortion in the 2024 Election and Beyond, Findings",
+      "publisher": "KFF",
+      "year": "2024",
+      "url": "https://www.kff.org/report-section/kff-health-tracking-poll-march-2024-abortion-in-the-2024-election-and-beyond-findings/",
+      "quote": "and protecting doctors who perform abortions from receiving fines or facing prison time (67%).",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "67%",
+      "question": "Support or oppose protecting doctors who perform abortions from receiving fines or facing prison time"
+     }
+    ],
+    "against": [
+     {
+      "point": "KFF describes this as consensus across partisans, so it is common ground rather than a distinguishing need; the activists' own rate is not measured, and a third of U.S. adults did not support it."
+     }
+    ]
+   },
+   {
+    "need": "Abortion-rights activists need abortion pills sent through the mail to carry no criminal penalty for the clinician who sends them or the patient who receives them.",
+    "rung": "safety",
+    "conflict": "abortion and reproductive rights",
+    "status": "current",
+    "tie_claim": "A larger share of abortion-rights activists than of U.S. adults oppose laws making it a crime to send or receive abortion pills by mail.",
+    "value": "liberty",
+    "measured_by": "State or federal laws (including enforcement of the Comstock Act) that criminalise mailing or receiving abortion pills.",
+    "shared_with_most": true,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2023 survey of 22,465 adults, 68% of U.S. adults opposed laws making it illegal to use or receive FDA-approved abortion pills through the mail, including 79% of Democrats and 54% of Republicans.",
+      "source_title": "Abortion Views in All 50 States",
+      "publisher": "PRRI",
+      "year": "2023",
+      "url": "https://www.prri.org/research/abortion-views-in-all-50-states/",
+      "quote": "Among all Americans, over two-thirds (68%) oppose laws that make it illegal to use or receive through the mail",
+      "group_reading": "79% (Democrats, used as a proxy)",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "68%",
+      "question": "Favor or oppose laws that make it illegal to use or receive FDA-approved abortion pills through the mail"
+     },
+     {
+      "kind": "survey",
+      "finding": "In KFF's February 2024 poll, 62% of U.S. adults opposed making it a crime for providers to mail medication abortion to patients in states where abortion is banned.",
+      "source_title": "KFF Health Tracking Poll March 2024: Abortion in the 2024 Election and Beyond, Findings",
+      "publisher": "KFF",
+      "year": "2024",
+      "url": "https://www.kff.org/report-section/kff-health-tracking-poll-march-2024-abortion-in-the-2024-election-and-beyond-findings/",
+      "quote": "making it a crime for health care provider to mail medication abortion to patients ... living in states where abortions are banned (62%)",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "62% oppose"
+     }
+    ],
+    "against": [
+     {
+      "point": "Majorities of every party in PRRI's survey oppose such laws, so this is common ground; the group's own rate is unmeasured and could exceed the public's by more than 5 points, since 29% of U.S. adults favoured such laws.",
+      "source_title": "Abortion Views in All 50 States",
+      "url": "https://www.prri.org/research/abortion-views-in-all-50-states/"
+     }
+    ]
+   },
+   {
+    "need": "Abortion-rights activists need health, location and phone data about pregnancy and abortion kept out of the hands of police and prosecutors.",
+    "rung": "safety",
+    "conflict": "technology, AI and platform regulation",
+    "status": "current",
+    "tie_claim": "A larger share of abortion-rights activists than of U.S. adults worry that health or phone data will be used to prosecute abortion.",
+    "value": "privacy",
+    "measured_by": "Laws barring use of reproductive health data in investigations; number of abortion-related cases built on digital evidence.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "platform",
+      "finding": "Digital Defense Fund says it was founded in 2017 to meet the abortion-rights movement's growing need for digital security and technology help.",
+      "source_title": "About Digital Defense Fund",
+      "publisher": "Digital Defense Fund",
+      "year": "2017",
+      "url": "https://digitaldefensefund.org/about",
+      "quote": "in response to the increased need for security and technology resources in the abortion rights movement"
+     },
+     {
+      "kind": "platform",
+      "finding": "The National Network of Abortion Funds reports that its member funds have been updating intake systems to be more secure as they build capacity.",
+      "source_title": "30 Years of Building Power for Our Collective Liberation (Annual Report July 2021 to June 2022)",
+      "publisher": "National Network of Abortion Funds",
+      "year": "2022",
+      "url": "https://abortionfunds.org/wp-content/uploads/2023/12/NNAF_AnnualReport2023_ENG_Digital-1.pdf",
+      "quote": "Abortion funds have been investing in their internal capacity: updating intake systems to be more secure and values aligned, hiring and supporting staff and volunteers, and stepping up in their organizing work."
+     },
+     {
+      "kind": "platform",
+      "finding": "The National Network of Abortion Funds' 2025 appeal names surveillance alongside criminalization and an FDA review of mifepristone as threats to abortion access.",
+      "source_title": "Traveling Farther, Spending More: Abortion Funding in a Post-Roe World",
+      "publisher": "National Network of Abortion Funds",
+      "year": "2025",
+      "url": "https://abortionfunds.org/wp-content/uploads/2026/03/NNAF-EOY-Appeal-MESOnePager-Edited-Oct2025-WithBleed.pdf",
+      "quote": "increasing criminalization of abortion seekers, federal cuts to Medicaid, and an overall climate of oppression, surveillance, and punishment"
+     }
+    ],
+    "against": [
+     {
+      "point": "No survey was found comparing activists with U.S. adults on reproductive data privacy; the evidence is two organisations' own statements."
+     },
+     {
+      "point": "The federal record (the 2024 HIPAA reproductive health privacy rule and its later court challenge) could not be read: the HHS page refused access."
+     }
+    ]
+   },
+   {
+    "need": "Abortion-rights activists need the right to birth control protected in law so that access does not depend on future court rulings.",
+    "rung": "safety",
+    "conflict": "health care",
+    "status": "current",
+    "tie_claim": "Abortion-rights supporters consider the right to contraception threatened more often than U.S. adults do.",
+    "value": "family planning",
+    "measured_by": "Federal or state statutes guaranteeing contraception; share of supporters and of U.S. adults who see the right as secure.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In KFF's February 2024 poll, 38% of Democrats called the right to contraception threatened, against 21% of U.S. adults and about one in ten Republicans.",
+      "source_title": "KFF Health Tracking Poll March 2024: Abortion in the 2024 Election and Beyond, Findings",
+      "publisher": "KFF",
+      "year": "2024",
+      "url": "https://www.kff.org/report-section/kff-health-tracking-poll-march-2024-abortion-in-the-2024-election-and-beyond-findings/",
+      "quote": "About four in ten Democrats (38%) ... consider the right to contraception threatened",
+      "group_reading": "38% (Democrats, used as a proxy)",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "21%",
+      "question": "Is the right to contraception a secure right likely to remain in place, or threatened?"
+     },
+     {
+      "kind": "platform",
+      "finding": "Reproductive Freedom for All lists birth control alongside abortion in its mission.",
+      "source_title": "About Reproductive Freedom for All",
+      "publisher": "Reproductive Freedom for All",
+      "year": "2026",
+      "url": "https://reproductivefreedomforall.org/about/",
+      "quote": "to fight for access to abortion, birth control, paid parental leave, and protections from pregnancy discrimination."
+     }
+    ],
+    "against": [
+     {
+      "point": "Most Democrats did not call contraception threatened (38%), and 34% of U.S. adults were not sure, so the worry is a minority view even among the proxy group.",
+      "source_title": "KFF Health Tracking Poll March 2024: Abortion in the 2024 Election and Beyond, Findings",
+      "url": "https://www.kff.org/report-section/kff-health-tracking-poll-march-2024-abortion-in-the-2024-election-and-beyond-findings/"
+     },
+     {
+      "point": "Reproductive Freedom for All's 'Protect the Right to Contraception' sign-on page carried placeholder text, so its specific demand could not be read."
+     }
+    ]
+   },
+   {
+    "need": "Abortion-rights activists need the law to stop short of treating embryos as persons with rights, so that IVF stays legal and covered by insurance.",
+    "rung": "belonging",
+    "conflict": "religion in public life and religious liberty",
+    "status": "current",
+    "tie_claim": "A smaller share of abortion-rights supporters than of U.S. adults say an embryo is a person with rights.",
+    "value": "family formation",
+    "measured_by": "State fetal or embryo personhood laws and rulings; insurance coverage of IVF.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's April 2024 survey, 18% of Democrats said 'human life begins at conception, so an embryo is a person with rights' describes their views extremely or very well, against 35% of U.S. adults and 53% of Republicans.",
+      "source_title": "Broad Public Support for Legal Abortion Persists 2 Years After Dobbs",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/05/PP_2024.5.13_abortion_REPORT.pdf",
+      "quote": "Republicans are about three times as likely as Democrats to say \"an embryo is a person with rights\" describes their views extremely or very well (53% vs. 18%).",
+      "group_reading": "18% (Democrats, used as a proxy)",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "35%",
+      "question": "Does 'human life begins at conception, so an embryo is a person with rights' describe your views?"
+     },
+     {
+      "kind": "platform",
+      "finding": "Reproductive Freedom for All calls for health coverage that includes IVF alongside abortion and contraception.",
+      "source_title": "About Reproductive Freedom for All",
+      "publisher": "Reproductive Freedom for All",
+      "year": "2026",
+      "url": "https://reproductivefreedomforall.org/about/",
+      "quote": "including for abortion, contraception, IVF, and gender-affirming care"
+     }
+    ],
+    "against": [
+     {
+      "point": "Reproductive Freedom for All mentions IVF only in the LGBTQIA+ section of its about page, and Pew's IVF data could not be opened, so IVF's weight for the movement is thinly documented."
+     },
+     {
+      "point": "The line does not split cleanly: by January 2026, 39% of U.S. adults said embryo personhood describes their views extremely or very well, and a third say both it and the pregnant-woman-decides statement describe them.",
+      "source_title": "Majority of Americans Continue To Say Abortion Should Be Legal in All or Most Cases",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/03/PP_2026.3.12_abortion_report.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Abortion-rights activists need paid parental leave and protection from pregnancy discrimination so that having and raising a child is a real choice.",
+    "rung": "belonging",
+    "conflict": "family policy (child care, parental leave, the child tax credit)",
+    "status": "current",
+    "tie_claim": "A larger share of abortion-rights activists than of U.S. adults rank paid parental leave as a top priority.",
+    "value": "family security",
+    "measured_by": "Number of states with paid family leave; pregnancy-discrimination complaints.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "platform",
+      "finding": "Reproductive Freedom for All, which says it has 4.5 million members, names paid parental leave and protection from pregnancy discrimination in its mission.",
+      "source_title": "About Reproductive Freedom for All",
+      "publisher": "Reproductive Freedom for All",
+      "year": "2026",
+      "url": "https://reproductivefreedomforall.org/about/",
+      "quote": "to fight for access to abortion, birth control, paid parental leave, and protections from pregnancy discrimination."
+     },
+     {
+      "kind": "platform",
+      "finding": "SisterSong's definition of reproductive justice includes the right to parent children in safe and sustainable communities, not only the right not to have children.",
+      "source_title": "Reproductive Justice",
+      "publisher": "SisterSong",
+      "year": "2026",
+      "url": "https://www.sistersong.net/reproductive-justice",
+      "quote": "not have children, and parent the children we have in safe and sustainable communities."
+     }
+    ],
+    "against": [
+     {
+      "point": "No survey was opened that compares activists with U.S. adults on paid leave; the evidence is two organisations' platforms, and paid leave may be popular far beyond this group."
+     }
+    ]
+   },
+   {
+    "need": "Abortion-rights activists need public and private health insurance to cover abortion, so that cost does not decide whether a patient can end a pregnancy.",
+    "rung": "safety",
+    "conflict": "taxes and the size of government",
+    "status": "current",
+    "tie_claim": "A larger share of abortion-rights activists than of U.S. adults favour lifting bans on public insurance coverage of abortion.",
+    "value": "equality",
+    "measured_by": "Medicaid coverage of abortion by state; amounts abortion funds pay toward patients' abortions and travel.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "platform",
+      "finding": "All* Above All says it began as a campaign against abortion insurance coverage bans, which it says fall hardest on people of color and people struggling to make ends meet.",
+      "source_title": "About All* Above All",
+      "publisher": "All* Above All",
+      "year": "2026",
+      "url": "https://allaboveall.org/about/",
+      "quote": "started as a campaign with the goal of lifting up the harmful and discriminatory abortion insurance coverage bans"
+     },
+     {
+      "kind": "statistics",
+      "finding": "Funds in the National Network of Abortion Funds spent $37,602,401 on abortion costs and $13,072,358 on practical support in fiscal 2024, up from $8,083,200 and $1,353,804 in 2020.",
+      "source_title": "Traveling Farther, Spending More: Abortion Funding in a Post-Roe World",
+      "publisher": "National Network of Abortion Funds",
+      "year": "2024",
+      "url": "https://abortionfunds.org/wp-content/uploads/2026/03/NNAF-EOY-Appeal-MESOnePager-Edited-Oct2025-WithBleed.pdf",
+      "quote": "Because of increased travel needs, abortion funding and practical support costs have increased over the past year.",
+      "group_reading": "$37.6 million abortion funding, $13.1 million practical support (2024)",
+      "comparison_group": "Same funds in 2020",
+      "comparison_reading": "$8.1 million and $1.4 million"
+     }
+    ],
+    "against": [
+     {
+      "point": "No public-opinion data on insurance coverage bans (the Hyde Amendment) were opened, so the gap with U.S. adults is not measured."
+     },
+     {
+      "point": "Rising fund spending reflects donor giving and travel costs after bans as well as coverage gaps, so it does not isolate the coverage need."
+     }
+    ]
+   },
+   {
+    "need": "Abortion-rights activists need clinicians in shield-law states to keep prescribing abortion pills by telehealth to patients who live in states with bans.",
+    "rung": "safety",
+    "conflict": "health care",
+    "status": "likely",
+    "scenario": "If the FDA's review of mifepristone ends or narrows prescribing by telehealth and mail, abortion-rights activists will need shield-law clinicians and other regimens to keep pills reaching patients.",
+    "reasoning": "Telehealth supplied 27% of U.S. abortions in the first half of 2025 and eight states had shield laws by July 2025, so a federal label change would hit the channel the movement now leans on most; Reproductive Freedom for All is already campaigning against the review.",
+    "would_confirm": "Abortion-rights groups lobbying for new or stronger shield laws, or abortion funds paying for misoprostol-only regimens, after an FDA label change.",
+    "tie_claim": "A larger share of abortion-rights activists than of U.S. adults would back state laws shielding clinicians who mail abortion pills into states with bans.",
+    "value": "continuity of care",
+    "measured_by": "Monthly telehealth abortions to patients in states with bans; number of states with shield laws.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "expert_data",
+      "finding": "KFF reports that on May 14, 2026 the Supreme Court blocked a lower-court order in Louisiana v. FDA that would have restricted nationwide mifepristone distribution, leaving current FDA rules in place while litigation continues.",
+      "source_title": "The Availability and Use of Medication Abortion",
+      "publisher": "KFF",
+      "year": "2026",
+      "url": "https://www.kff.org/womens-health-policy/fact-sheet/the-availability-and-use-of-medication-abortion/",
+      "quote": "leaves current FDA rules in place"
+     },
+     {
+      "kind": "expert_data",
+      "finding": "KFF, citing #WeCount data, reports that 27% of all U.S. abortions in the first half of 2025 were provided by telehealth.",
+      "source_title": "The Availability and Use of Medication Abortion",
+      "publisher": "KFF",
+      "year": "2025",
+      "url": "https://www.kff.org/womens-health-policy/fact-sheet/the-availability-and-use-of-medication-abortion/",
+      "quote": "In the first half of 2025, 27% of all abortions were provided via telehealth."
+     },
+     {
+      "kind": "platform",
+      "finding": "Reproductive Freedom for All reports that the HHS secretary and FDA commissioner confirmed a review of mifepristone in a letter to Republican state attorneys general.",
+      "source_title": "7 Ways Anti-Abortion Extremists Are Coming for Mifepristone and Abortion Access Nationwide",
+      "publisher": "Reproductive Freedom for All",
+      "year": "2026",
+      "url": "https://reproductivefreedomforall.org/resources/7-ways-anti-abortion-extremists-are-coming-for-mifepristone-and-abortion-access-nationwide/",
+      "quote": "confirmed their sweeping \"review\" of mifepristone in a letter sent to Republican anti-abortion state attorneys general."
+     }
+    ],
+    "against": [
+     {
+      "point": "The Supreme Court's May 2026 order kept current FDA rules in place, so the scenario may not arise within five years."
+     },
+     {
+      "point": "Opposition to criminalising pills by mail is broad (68% of U.S. adults in PRRI's 2023 survey), so support for keeping pills flowing may not separate activists from the public.",
+      "source_title": "Abortion Views in All 50 States",
+      "url": "https://www.prri.org/research/abortion-views-in-all-50-states/"
+     }
+    ]
+   },
+   {
+    "need": "Abortion-rights activists need the citizen ballot initiative to stay open on equal terms, so that voters can settle abortion law directly.",
+    "rung": "esteem",
+    "conflict": "election rules and democracy reform",
+    "status": "likely",
+    "scenario": "If more state legislatures raise the vote share needed to pass initiatives or refer repeal amendments to the ballot, abortion-rights activists will need to defend the initiative process itself.",
+    "reasoning": "Abortion-rights campaigns raised $246.9 million for 2024 ballot measures and won seven of ten, but Florida's measure failed with 57% under a 60% rule, and Missouri's legislature put a repeal of the 2024 amendment on the 2026 ballot.",
+    "would_confirm": "Abortion-rights organisations funding campaigns or lawsuits over initiative thresholds and signature rules on measures that do not mention abortion.",
+    "tie_claim": "Abortion-rights campaigns raise more money for state ballot measures than abortion opponents do.",
+    "value": "self-government",
+    "measured_by": "Vote and signature thresholds for citizen initiatives; number of abortion measures reaching the ballot; money raised by each side.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "Ballotpedia's compilation of 2024 campaign finance reports shows abortion-rights ballot campaigns reported $246.9 million in contributions against $30.2 million for opposing campaigns.",
+      "source_title": "Campaigns for abortion-rights measures raised eight times more than opposing campaigns in 2024",
+      "publisher": "Ballotpedia News",
+      "year": "2024",
+      "url": "https://news.ballotpedia.org/2024/12/19/campaigns-for-abortion-rights-measures-raised-eight-times-more-than-opposing-campaigns-in-2024/",
+      "quote": "reported $246.9 million in contributions.",
+      "group_reading": "$246.9 million",
+      "comparison_group": "Opposing campaigns",
+      "comparison_reading": "$30.2 million"
+     },
+     {
+      "kind": "statistics",
+      "finding": "Florida's 2024 abortion-rights amendment won 57% of the vote but was defeated because the state requires 60%.",
+      "source_title": "Campaigns for abortion-rights measures raised eight times more than opposing campaigns in 2024",
+      "publisher": "Ballotpedia News",
+      "year": "2024",
+      "url": "https://news.ballotpedia.org/2024/12/19/campaigns-for-abortion-rights-measures-raised-eight-times-more-than-opposing-campaigns-in-2024/",
+      "quote": "with 57% voting 'yes' and 43% voting 'no.'"
+     },
+     {
+      "kind": "news",
+      "finding": "Missouri's Republican-led legislature referred a 2026 amendment asking voters to repeal the abortion-rights amendment they approved in 2024.",
+      "source_title": "Missouri abortion-rights coalition launches campaign against Amendment 3",
+      "publisher": "KCUR",
+      "year": "2026",
+      "url": "https://www.kcur.org/politics-elections-and-government/2026-05-27/missouri-amendment-3-abortion-stop-the-ban",
+      "quote": "Repeal the 2024 voter-approved Amendment providing reproductive healthcare rights, including abortion through fetal viability."
+     }
+    ],
+    "against": [
+     {
+      "point": "Initiatives do not reliably favour the abortion-rights side: protective measures failed in Florida, Nebraska and South Dakota in 2024 and in Idaho in 2026.",
+      "quote": "Measures protecting abortion rights succeeded in 7 states ... and failed in 3",
+      "source_title": "The Status of Abortion-related State Ballot Initiatives Since Dobbs",
+      "url": "https://www.kff.org/womens-health-policy/the-status-of-abortion-related-state-ballot-initiatives-since-dobbs/"
+     },
+     {
+      "point": "The money gap reflects a few national donors (the Fairness Project gave more than $22.3 million across five states in 2024), not necessarily a broad base of activists.",
+      "source_title": "Campaigns for abortion-rights measures raised eight times more than opposing campaigns in 2024",
+      "url": "https://news.ballotpedia.org/2024/12/19/campaigns-for-abortion-rights-measures-raised-eight-times-more-than-opposing-campaigns-in-2024/"
+     }
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "story": "Many abortion-rights activists hold that abortion bans do not end abortion but push patients to travel farther and pay more for it.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "In the National Network of Abortion Funds' survey of its member funds, 62% reported more out-of-state callers after bans and restrictions spread.",
+     "source_title": "Traveling Farther, Spending More: Abortion Funding in a Post-Roe World",
+     "publisher": "National Network of Abortion Funds",
+     "year": "2024",
+     "url": "https://abortionfunds.org/wp-content/uploads/2026/03/NNAF-EOY-Appeal-MESOnePager-Edited-Oct2025-WithBleed.pdf",
+     "quote": "62% of funds reported increased out-of-state callers in the wake of increased bans and restrictions."
+    },
+    "rejected_by": "Abortion opponents, who credit bans with reducing abortions; this task opened no source giving their counts."
+   },
+   {
+    "story": "Many reproductive-justice activists hold that a legal right to abortion means little to people who cannot afford or reach care.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "SisterSong says keeping abortion legal as an individual choice is necessary but not enough, because choice requires access.",
+     "source_title": "Reproductive Justice",
+     "publisher": "SisterSong",
+     "year": "2026",
+     "url": "https://www.sistersong.net/reproductive-justice",
+     "quote": "There is no choice where there is no access."
+    },
+    "rejected_by": "Abortion opponents reject the premise; within the movement, groups that lead with legal-rights campaigns accept access as a goal but give it less weight, which SisterSong calls 'necessary, but not enough.'"
+   },
+   {
+    "story": "Many abortion-rights activists hold that the fall of Roe opened the way to prosecuting people for what happens in their pregnancies.",
+    "evidence": {
+     "kind": "expert_data",
+     "finding": "Pregnancy Justice counted at least 902 criminal cases tied to pregnancy, pregnancy loss or delivery from June 2022 to June 2025.",
+     "source_title": "Pregnancy as a Crime: An Interim Update on the First Three Years After Dobbs",
+     "publisher": "Pregnancy Justice",
+     "year": "2022-2025",
+     "url": "https://www.pregnancyjusticeus.org/resources/pregnancy-as-a-crime-an-interim-update-on-the-first-three-years-after-dobbs/",
+     "quote": "prosecutors initiated at least 902 cases across the country charging individuals"
+    },
+    "rejected_by": "No source opened in this task records who rejects it; the Pregnancy Justice page does not say how many cases involved abortion or how the count compares with years before Dobbs."
+   },
+   {
+    "story": "Many abortion-rights activists hold that voters protect abortion rights whenever the question is put to them directly.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "KFF's ballot tracker records that in 2026 Virginia and Nevada voters wrote abortion rights into their constitutions and Missouri voters rejected a repeal of their 2024 abortion-rights amendment.",
+     "source_title": "The Status of Abortion-related State Ballot Initiatives Since Dobbs",
+     "publisher": "KFF",
+     "year": "2026",
+     "url": "https://www.kff.org/womens-health-policy/the-status-of-abortion-related-state-ballot-initiatives-since-dobbs/",
+     "quote": "voters in Virginia and Nevada affirmed the right to abortion in their state constitutions"
+    },
+    "rejected_by": "Contradicted in part by results: protective measures failed in Florida, Nebraska and South Dakota in 2024 and in Idaho in 2026, and abortion opponents point to these."
+   },
+   {
+    "story": "Many abortion-rights activists hold that the campaign against abortion will move on to birth control and IVF.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In KFF's February 2024 poll, 38% of Democrats called the right to contraception threatened, against 21% of U.S. adults.",
+     "source_title": "KFF Health Tracking Poll March 2024: Abortion in the 2024 Election and Beyond, Findings",
+     "publisher": "KFF",
+     "year": "2024",
+     "url": "https://www.kff.org/report-section/kff-health-tracking-poll-march-2024-abortion-in-the-2024-election-and-beyond-findings/",
+     "quote": "About four in ten Democrats (38%) ... consider the right to contraception threatened",
+     "group_reading": "38% (Democrats)",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "21%"
+    },
+    "rejected_by": "Most Republicans: about six in ten Republicans (57%) called contraception a secure right in the same KFF poll."
+   }
+  ],
+  "arguments": [
+   {
+    "premise": "Reproductive rights are fundamental human rights, so courts and human-rights bodies should enforce them as they enforce other rights.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The Center for Reproductive Rights describes its mission as using law to advance reproductive rights as fundamental human rights, and says it has taken part in every major U.S. Supreme Court abortion case since its founding.",
+     "source_title": "About Us",
+     "publisher": "Center for Reproductive Rights",
+     "year": "2026",
+     "url": "https://reproductiverights.org/about-us/",
+     "quote": "The Center for Reproductive Rights uses the power of law to advance reproductive rights as fundamental human rights"
+    },
+    "weighed_less_by": "People who say an embryo is a person with rights (53% of Republicans in Pew's 2024 survey), who place a competing right on the other side."
+   },
+   {
+    "premise": "Most U.S. adults support legal abortion, so the law should follow the majority.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "Reproductive Freedom for All rests its case for protecting mifepristone partly on public support for abortion access; Pew found 60% of U.S. adults said abortion should be legal in all or most cases in January 2026.",
+     "source_title": "7 Ways Anti-Abortion Extremists Are Coming for Mifepristone and Abortion Access Nationwide",
+     "publisher": "Reproductive Freedom for All",
+     "year": "2026",
+     "url": "https://reproductivefreedomforall.org/resources/7-ways-anti-abortion-extremists-are-coming-for-mifepristone-and-abortion-access-nationwide/",
+     "quote": "Americans overwhelmingly support abortion access."
+    },
+    "weighed_less_by": "Abortion opponents who treat abortion as a question of rights that majorities cannot settle; Florida's 60% rule also shows a simple majority does not always decide."
+   },
+   {
+    "premise": "The people most affected by barriers to abortion should shape the debate and the remedies.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The National Network of Abortion Funds says it works to make sure the conversation about racial, economic and reproductive justice includes the people most affected.",
+     "source_title": "About",
+     "publisher": "National Network of Abortion Funds",
+     "year": "2026",
+     "url": "https://abortionfunds.org/about/",
+     "quote": "committed to ensuring the conversation about racial, economic, and reproductive justice includes the people most affected"
+    },
+    "weighed_less_by": "Those who weigh expert testimony, law or the interests of the fetus above the testimony of people seeking abortions."
+   },
+   {
+    "premise": "The long safety record of mifepristone means restrictions on it are not medically justified.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "Reproductive Freedom for All argues that mifepristone has been used safely for more than 20 years.",
+     "source_title": "7 Ways Anti-Abortion Extremists Are Coming for Mifepristone and Abortion Access Nationwide",
+     "publisher": "Reproductive Freedom for All",
+     "year": "2026",
+     "url": "https://reproductivefreedomforall.org/resources/7-ways-anti-abortion-extremists-are-coming-for-mifepristone-and-abortion-access-nationwide/",
+     "quote": "Mifepristone (a commonly used abortion pill) has been used safely for more than 20 years."
+    },
+    "weighed_less_by": "Federal health officials who opened a review of mifepristone (as reported by Reproductive Freedom for All), and the 43% of Republicans who told Pew in 2026 that medication abortion should be illegal."
+   },
+   {
+    "premise": "Control over one's own body is a human right that covers deciding whether and when to have children.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "SisterSong defines reproductive justice as the human right to bodily autonomy, to have children, not to have children, and to parent in safe communities.",
+     "source_title": "Reproductive Justice",
+     "publisher": "SisterSong",
+     "year": "2026",
+     "url": "https://www.sistersong.net/reproductive-justice",
+     "quote": "SisterSong defines Reproductive Justice as the human right to maintain personal bodily autonomy, have children,"
+    },
+    "weighed_less_by": "People who say human life begins at conception (35% of U.S. adults said this describes them extremely or very well in Pew's 2024 survey)."
+   }
+  ],
+  "conclusions": [
+   {
+    "conclusion": "The decision about whether to have an abortion should belong solely to the pregnant woman.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's April 2024 survey, 76% of Democrats said this statement describes their views extremely or very well, against 54% of U.S. adults.",
+     "source_title": "Broad Public Support for Legal Abortion Persists 2 Years After Dobbs",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/05/PP_2024.5.13_abortion_REPORT.pdf",
+     "quote": "Democrats (76%) overwhelmingly say this statement describes their views extremely or very well, with just 8% saying it does not describe their views well.",
+     "group_reading": "76% (Democrats, proxy)",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "54%",
+     "question": "Does 'the decision about whether to have an abortion should belong solely to the pregnant woman' describe your views extremely or very well?"
+    }
+   },
+   {
+    "conclusion": "Human life begins at conception, so an embryo is a person with rights.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's April 2024 survey, 18% of Democrats said this statement describes their views extremely or very well, against 35% of U.S. adults.",
+     "source_title": "Broad Public Support for Legal Abortion Persists 2 Years After Dobbs",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/05/PP_2024.5.13_abortion_REPORT.pdf",
+     "quote": "Fewer Americans (35%) say the statement \"human life begins at conception, so an embryo is a person with rights\" describes their views extremely or very well.",
+     "group_reading": "18% (Democrats, proxy)",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "35%"
+    }
+   },
+   {
+    "conclusion": "Abortion should be legal in all cases.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's April 2024 survey, 25% of U.S. adults said abortion should be legal in all cases; the report's chart shows 53% of liberal Democrats saying so.",
+     "source_title": "Broad Public Support for Legal Abortion Persists 2 Years After Dobbs",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/05/PP_2024.5.13_abortion_REPORT.pdf",
+     "quote": "As in the past, relatively few Americans (25%) say abortion should be legal in all cases, while even fewer (8%) say it should be illegal in all cases.",
+     "group_reading": "53% (liberal Democrats, read from the report's chart; proxy)",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "25%"
+    }
+   },
+   {
+    "conclusion": "The right to contraception in the United States is under threat.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In KFF's February 2024 poll, 38% of Democrats called the right to contraception threatened, against 21% of U.S. adults.",
+     "source_title": "KFF Health Tracking Poll March 2024: Abortion in the 2024 Election and Beyond, Findings",
+     "publisher": "KFF",
+     "year": "2024",
+     "url": "https://www.kff.org/report-section/kff-health-tracking-poll-march-2024-abortion-in-the-2024-election-and-beyond-findings/",
+     "quote": "About four in ten Democrats (38%) ... consider the right to contraception threatened",
+     "group_reading": "38% (Democrats, proxy)",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "21%"
+    }
+   },
+   {
+    "conclusion": "Getting an abortion in one's own area should be easier than it is now.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's April 2024 survey, 48% of Democrats said getting an abortion in their area should be easier, against 31% of U.S. adults.",
+     "source_title": "Broad Public Support for Legal Abortion Persists 2 Years After Dobbs",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/05/PP_2024.5.13_abortion_REPORT.pdf",
+     "quote": "31% say it should be easier for someone to get an abortion in their area, while 25% say it should be harder.",
+     "group_reading": "48% (Democrats, proxy)",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "31%"
+    }
+   },
+   {
+    "conclusion": "A voter should back only candidates for major office who share the voter's views on abortion.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's May 2024 survey, 40% of pro-choice voters said they would only vote for a candidate who shares their abortion views, against 32% of all voters and 22% of pro-life voters.",
+     "source_title": "Record Share of Electorate Is Pro-Choice and Voting on It",
+     "publisher": "Gallup",
+     "year": "2024",
+     "url": "https://news.gallup.com/poll/645836/record-share-electorate-pro-choice-voting.aspx",
+     "quote": "nearly twice as many pro-choice voters (40%) as pro-life voters (22%)",
+     "group_reading": "40% (pro-choice voters)",
+     "comparison_group": "All U.S. voters",
+     "comparison_reading": "32%"
+    }
+   },
+   {
+    "conclusion": "Medication abortion should be legal in every state.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's January 2026 survey, 76% of Democrats said medication abortion should be legal in their state, against 55% of U.S. adults.",
+     "source_title": "Majority of Americans Continue To Say Abortion Should Be Legal in All or Most Cases",
+     "publisher": "Pew Research Center",
+     "year": "2026",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/03/PP_2026.3.12_abortion_report.pdf",
+     "quote": "More than half of Americans (55%) say medication abortion should be legal in their state, while a much smaller share (26%) say it should be illegal.",
+     "group_reading": "76% (Democrats, proxy)",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "55%"
+    }
+   }
+  ],
+  "record": [
+   {
+    "did": "Abortion-rights ballot campaigns reported $246.9 million in contributions for 2024 state measures, about eight times the $30.2 million reported by opposing campaigns.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "Ballotpedia's compilation of campaign finance reports shows abortion-rights campaigns outraised opponents $246.9 million to $30.2 million in 2024, with the Fairness Project giving more than $22.3 million.",
+     "source_title": "Campaigns for abortion-rights measures raised eight times more than opposing campaigns in 2024",
+     "publisher": "Ballotpedia News",
+     "year": "2024",
+     "url": "https://news.ballotpedia.org/2024/12/19/campaigns-for-abortion-rights-measures-raised-eight-times-more-than-opposing-campaigns-in-2024/",
+     "quote": "reported $246.9 million in contributions."
+    },
+    "predicts": [
+     12,
+     0
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "The Missouri coalition headed by the ACLU of Missouri, Abortion Action Missouri and Planned Parenthood affiliates chose an amendment protecting abortion through fetal viability, raised more than $31 million, and passed it with 51.6% of the vote in 2024.",
+    "evidence": {
+     "kind": "news",
+     "finding": "KCUR reports that Missouri's Amendment 3, backed by more than $31 million in donations, passed with 51.6% of the vote in November 2024.",
+     "source_title": "These activists wanted more from Missouri's abortion amendment. They're not done yet.",
+     "publisher": "KCUR",
+     "year": "2024",
+     "url": "https://www.kcur.org/health/2024-12-01/these-activists-wanted-more-from-missouris-abortion-amendment-theyre-not-done-yet",
+     "quote": "Amendment 3 ultimately passed with 51.6% of the vote."
+    },
+    "predicts": [
+     0,
+     12
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "In the days after the Dobbs draft opinion leaked in May 2022, individual donors gave over $2.4 million to local abortion funds, and funds reported spikes in donations and volunteers after the decision.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "The National Network of Abortion Funds reports that donors gave over $2.4 million to local funds in the days after the leak, and that funds saw spikes in donations and volunteers right after Dobbs.",
+     "source_title": "30 Years of Building Power for Our Collective Liberation (Annual Report July 2021 to June 2022)",
+     "publisher": "National Network of Abortion Funds",
+     "year": "2022",
+     "url": "https://abortionfunds.org/wp-content/uploads/2023/12/NNAF_AnnualReport2023_ENG_Digital-1.pdf",
+     "quote": "Immediately after the Dobbs decision, abortion funds experienced spikes in donations and volunteers."
+    },
+    "predicts": [
+     1,
+     10
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Abortion funds in NNAF's network spent $37.6 million on abortion costs and $13.1 million on travel and other practical support in fiscal 2024, yet supported only 54% of callers.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "NNAF's survey of member funds shows abortion funding rising from $8.1 million in 2020 to $37.6 million in 2024 while the share of callers supported fell from 70% in 2022 to 54% in 2024.",
+     "source_title": "Traveling Farther, Spending More: Abortion Funding in a Post-Roe World",
+     "publisher": "National Network of Abortion Funds",
+     "year": "2024",
+     "url": "https://abortionfunds.org/wp-content/uploads/2026/03/NNAF-EOY-Appeal-MESOnePager-Edited-Oct2025-WithBleed.pdf",
+     "quote": "Because of increased travel needs, abortion funding and practical support costs have increased over the past year."
+    },
+    "predicts": [
+     1,
+     10
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "If/When/How's Repro Legal Defense Fund paid $4.8 million in bail and bond for people facing pregnancy-related charges from 2021 onward.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "If/When/How reports $4.8 million paid in bail and bond since 2021 and more than 13,000 inquiries to its Repro Legal Helpline.",
+     "source_title": "Self-Care, Criminalized: 2023 Findings (impact figures)",
+     "publisher": "If/When/How",
+     "year": "2021-2026",
+     "url": "https://www.ifwhenhow.org/resources/self-care-criminalized-2023-findings/",
+     "quote": "dollars our Repro Legal Defense Fund has paid in bail and bond since 2021"
+    },
+    "predicts": [
+     3
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "In November 2026, Missouri voters rejected a legislature-referred repeal of their 2024 abortion-rights amendment, Virginia and Nevada voters wrote abortion rights into their constitutions, and an Idaho abortion-rights statute failed.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "KFF's ballot tracker, updated November 4, 2026, records the Missouri repeal rejected, Virginia and Nevada amendments passed, and the Idaho measure failed.",
+     "source_title": "The Status of Abortion-related State Ballot Initiatives Since Dobbs",
+     "publisher": "KFF",
+     "year": "2026",
+     "url": "https://www.kff.org/womens-health-policy/the-status-of-abortion-related-state-ballot-initiatives-since-dobbs/",
+     "quote": "Voters in Missouri rejected a constitutional amendment that would have repealed the"
+    },
+    "predicts": [
+     12,
+     0
+    ],
+    "contradicts": []
+   }
+  ],
+  "splits": [
+   {
+    "split": "Viability limit versus no gestational limit: in Missouri in 2024 the main coalition chose an amendment that lets the state regulate abortion after fetal viability, while a Kansas City reproductive-justice group refused to support it and a former coalition member who had pushed for language allowing abortion at any point in pregnancy left.",
+    "evidence": {
+     "kind": "news",
+     "finding": "KCUR reports that the Reale Justice Network announced in February 2024 that its reproductive-justice workers could not support Amendment 3, because it did not go far enough in expanding access.",
+     "source_title": "These activists wanted more from Missouri's abortion amendment. They're not done yet.",
+     "publisher": "KCUR",
+     "year": "2024",
+     "url": "https://www.kcur.org/health/2024-12-01/these-activists-wanted-more-from-missouris-abortion-amendment-theyre-not-done-yet",
+     "quote": "announced its reproductive justice workers could not support the measure"
+    }
+   },
+   {
+    "split": "Reproductive-justice framing versus choice framing: reproductive-justice groups treat legal abortion as one part of a wider agenda (access, parenting, and for some, decriminalisation and prison abolition), and criticise mainstream groups for centring individual legal choice.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "SisterSong writes that mainstream movements have focused on keeping abortion legal as an individual choice, which it calls necessary but not enough.",
+     "source_title": "Reproductive Justice",
+     "publisher": "SisterSong",
+     "year": "2026",
+     "url": "https://www.sistersong.net/reproductive-justice",
+     "quote": "Mainstream movements have focused on keeping abortion legal as an individual choice."
+    }
+   },
+   {
+    "split": "Partisan mix of the wider base: many people who vote for abortion-rights measures do not vote with the movement on candidates, so the activists' electoral allies and the measure voters are different groups.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "KFF's analysis of AP VoteCast found that about three in ten voters who backed abortion-access measures in Arizona, Nevada and Missouri in 2024 also voted for Donald Trump.",
+     "source_title": "Abortion was a motivating factor for many voters in Tuesday's election, but ranked lower than concerns about the economy",
+     "publisher": "KFF",
+     "year": "2024",
+     "url": "https://www.kff.org/womens-health-policy/press-release/abortion-was-a-motivating-factor-for-many-voters-in-tuesdays-election-but-ranked-lower-than-concerns-about-the-economy/",
+     "quote": "Trump won support from about three in ten voters who voted in favor of abortion access"
+    }
+   },
+   {
+    "split": "Active core versus broad supporters: most people who favour legal abortion do not make it decisive, so the intensity seen in organisations is not typical of the pro-choice public.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In PRRI's 2023 survey, 38% of people who say abortion should be legal in all or most cases said they will only vote for a candidate who shares their views, close to the 36% of U.S. adults overall.",
+     "source_title": "Abortion Views in All 50 States",
+     "publisher": "PRRI",
+     "year": "2023",
+     "url": "https://www.prri.org/research/abortion-views-in-all-50-states/",
+     "quote": "Among people who say that abortion should be legal in all or most cases, 38% say that they will only vote for a candidate",
+     "group_reading": "38%",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "36%"
+    }
+   }
+  ],
+  "not_found": [
+   "Any survey of abortion-rights activists themselves (staff, volunteers, donors, members) on their needs, views on viability limits, or priorities; every survey figure here is for a proxy (Democrats, pro-choice voters, people favouring legal abortion).",
+   "Planned Parenthood Action Fund and Planned Parenthood Federation pages: both refused access (HTTP 403), so the largest organisation's platform, spending and volunteer figures are not quoted.",
+   "Pew crosstabs of the 'decision solely to the pregnant woman', medication abortion and embryo personhood items by abortion view rather than by party; Pew's HTML pages and its 2022 report on views by stage of pregnancy refused access.",
+   "Public opinion on prosecuting people who self-manage abortion, on the Hyde Amendment and insurance coverage bans, on paid parental leave, and on IVF (Pew's IVF page refused access).",
+   "A survey comparing activists with U.S. adults on reproductive health data privacy; the HHS page on the 2024 HIPAA reproductive health privacy rule refused access.",
+   "How many of the 902 post-Dobbs pregnancy-related prosecutions involved abortion, and a pre-Dobbs comparison from the same source.",
+   "Ballotpedia's main measure pages returned no text, so per-measure 2022 and 2024 donor lists and vote shares (other than Florida's 57% and Missouri's 51.6%) were not read from a primary source; 2026 vote percentages for Missouri, Nevada, Virginia and Idaho were not read from an official tally.",
+   "Guttmacher Institute pages refused access; #WeCount shield-law telehealth counts were not read directly.",
+   "Any national count of abortion-rights volunteers or activists after Dobbs beyond NNAF's own network figures."
+  ]
+ },
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "confirmed",
+    "note": "Gallup article (2023) says: 'Seventeen percent of all voters in 2022 and 2023 have said they are pro-choice on abortion and will only vote for candidates for major offices who share their views on the issue', and 'Ten percent of voters in both years' said the same as pro-life voters. The article's analysis is of registered voters. A companion Gallup article (506759) says Gallup measures abortion attitudes each May in its Values and Beliefs poll, and the surveys ran May 2-22, 2022 and May 1-24, 2023. Also checked in passing: NNAF's July 2021-June 2022 annual report gives 8,999 individual members as of June 2022 and 19,970 donors to the 2022 Fund-a-Thon. The 4.5 million member figure for Reproductive Freedom for All was not checked."
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "confirmed",
+    "note": "Pew report of May 13, 2024 (survey April 8-14, 2024, 8,709 adults), page 14: 54% of all adults and 76% of Dem/Lean Dem said the 'solely to the pregnant woman' statement describes their views extremely or very well. The quote matches word for word."
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "confirmed",
+    "note": "The SisterSong page defines Reproductive Justice as 'the human right to maintain personal bodily autonomy, have children, not have children, and parent the children we have in safe and sustainable communities.' The claim that the framework is 'widely used by abortion-rights groups' is the researcher's description. The page says only that SisterSong trains other groups to use the framework."
+   },
+   {
+    "id": "n0.a0",
+    "verdict": "confirmed",
+    "note": "KFF Health Tracking Poll, February 20-28, 2024: 'The public overwhelmingly thinks decisions about abortions should be made by women in consultation with their health care providers (80%)'. The other option was lawmakers (19%). The point about the word 'solely' is the researcher's inference."
+   },
+   {
+    "id": "n0.a1",
+    "verdict": "confirmed",
+    "note": "Pew 2024 report, page 15: 'But for nearly a third of U.S. adults (32%), both statements describe their views at least somewhat well.' The second statement reads in full 'Human life begins at conception, so an embryo is a person with rights.'"
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "confirmed",
+    "note": "Pew 2024 report, page 6: 31% of all adults, 48% of Dem/Lean Dem and 15% of Rep/Lean Rep said getting an abortion in their area should be easier. The quote matches."
+   },
+   {
+    "id": "n1.e1",
+    "verdict": "confirmed",
+    "note": "The NNAF one-pager 'Traveling Farther, Spending More' (edited October 2025) shows '56% MORE REQUESTS WERE RECEIVED FROM 2023 TO 2024' (162,778 to 254,651) and 'BUT FROM 2022 TO 2024, THE PERCENTAGE OF CALLERS WHO RECEIVED SUPPORT DROPPED 70% to 54%'. The data are by fiscal year and come from NNAF's annual survey of its member funds."
+   },
+   {
+    "id": "n1.a0",
+    "verdict": "confirmed",
+    "note": "Pew 2024 chart, page 6: among Dem/Lean Dem, 48% said easier, 40% said about what it is now and 11% said harder. Easier access is therefore a plurality view among Democrats, not a majority one."
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "confirmed",
+    "note": "Pew report of March 12, 2026 (survey January 20-26, 2026, 8,512 adults), page 8: 55% of all adults and 76% of Dem/Lean Dem said medication abortion should be legal in their state. The quote matches."
+   },
+   {
+    "id": "n2.e1",
+    "verdict": "confirmed",
+    "note": "The RFFA page is dated April 30, 2026. It names HHS Secretary Robert F. Kennedy Jr. and FDA Commissioner Martin Makary as having 'confirmed their sweeping \"review\" of mifepristone in a letter' to Republican state attorneys general, and urges readers to 'Protect Medication Abortion Access'."
+   },
+   {
+    "id": "n2.e2",
+    "verdict": "confirmed",
+    "note": "KFF fact sheet (first published March 20, 2024, updated May 14, 2026): 'In the first half of 2025, 27% of all abortions were provided via telehealth.' The figure is cited to #WeCount, a project of the Society of Family Planning."
+   },
+   {
+    "id": "n2.a0",
+    "verdict": "confirmed",
+    "note": "Pew 2026 report, page 9: the share of all adults saying illegal went from 20% in 2024 to 26% in 2026, and Rep/Lean Rep went to 43% from 32% in 2024. Pew says the change 'is largely driven by a shift in attitudes among Republicans.' The quote matches."
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "confirmed",
+    "note": "NNAF annual report 'Thirty Years of Building Power', covering July 2021 to June 2022, page 4. In the Executive Director's letter: 'WE ARE IN A PLACE WHERE WE MUST DECRIMINALIZE ABORTION, ABOLISH PRISONS, AND INVEST IN THE LIVES OF BLACK PEOPLE WHILE MANIFESTING QUEER AND TRANS LIBERATION.'"
+   },
+   {
+    "id": "n3.e1",
+    "verdict": "confirmed",
+    "note": "The If/When/How page shows '$4.8M' with the label 'dollars our Repro Legal Defense Fund has paid in bail and bond since 2021', and '13,000+' with the label 'inquiries fielded by our Repro Legal Helpline'. These are the organisation's own program figures."
+   },
+   {
+    "id": "n3.e2",
+    "verdict": "confirmed",
+    "note": "Pregnancy Justice interim update: from June 2022 to June 2025, 'prosecutors initiated at least 902 cases across the country charging individuals' with crimes related to their pregnancy, pregnancy loss or birth. The page does not say how many of the cases involve abortion."
+   },
+   {
+    "id": "n3.a1",
+    "verdict": "confirmed",
+    "note": "The Pregnancy Justice page gives no count of abortion-related cases. The If/When/How preliminary findings page (August 1, 2022) says 'we identified 61 cases of people who were criminally investigated or arrested' for ending their own pregnancy or helping someone else do so, from 2000 to 2020."
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "confirmed",
+    "note": "KFF poll, February 20-28, 2024: a majority of all adults support 'protecting doctors who perform abortions from receiving fines or facing prison time (67%)'. KFF lists this item among proposals with 'consensus support across partisans'. The text gives no breakdown by party."
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "confirmed",
+    "note": "PRRI report of May 2, 2024 (22,465 adults, interviewed online March 9 to December 7, 2023): 68% of all Americans oppose laws making it illegal to use or receive FDA-approved abortion pills through the mail. Democrats 79%, independents 71% and Republicans 54% oppose, and 29% of all Americans favour such laws."
+   },
+   {
+    "id": "n5.e1",
+    "verdict": "confirmed",
+    "note": "KFF February 2024 poll: most of the public opposes 'making it a crime for health care provider to mail medication abortion to patients living in states where abortions are banned (62%)'."
+   },
+   {
+    "id": "n5.a0",
+    "verdict": "confirmed",
+    "note": "PRRI: 79% of Democrats, 71% of independents and 54% of Republicans oppose such laws, and 29% of all Americans favour them. The statement that the group's own rate is unmeasured is the researcher's reasoning."
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "confirmed",
+    "note": "Digital Defense Fund's About page says it began in 2017, after the 2016 election, 'in response to the increased need for security and technology resources in the abortion rights movement.'"
+   },
+   {
+    "id": "n6.e1",
+    "verdict": "confirmed",
+    "note": "NNAF annual report covering July 2021 to June 2022, 'Our Network at a Glance' page. The quote matches word for word."
+   },
+   {
+    "id": "n6.e2",
+    "verdict": "confirmed",
+    "note": "The NNAF one-pager (edited October 2025) reads: 'As new threats compound, an FDA review of the medication abortion pill mifepristone, increasing criminalization of abortion seekers, federal cuts to Medicaid, and an overall climate of oppression, surveillance, and punishment'."
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "confirmed",
+    "note": "KFF Health Tracking Poll fielded Feb 20-28, 2024 (published March 7 under a March 2024 title). Page says 21% of adults consider the right to use contraception threatened, 'About four in ten Democrats (38%)' do, against 10% of Republicans ('38% vs. 10%'). The question is not broken down by abortion views, so Democrats are a proxy as labelled."
+   },
+   {
+    "id": "n7.e1",
+    "verdict": "confirmed",
+    "note": "RFFA About page: 'organizes and mobilizes our 4.5 million members to fight for access to abortion, birth control, paid parental leave, and protections from pregnancy discrimination.' Quote matches."
+   },
+   {
+    "id": "n7.a0",
+    "verdict": "confirmed",
+    "note": "KFF page gives 38% of Democrats calling the right to contraception threatened and 'A third (34%) are \"not sure\" if the right to use contraception is threatened or secured' among all adults. Both figures as stated."
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "confirmed",
+    "note": "Pew report released May 13, 2024, survey April 8-14, 2024 (8,709 adults). Page 14: Total 35% extremely/very well, Rep/Lean Rep 53%, Dem/Lean Dem 18%; quote 'Republicans are about three times as likely as Democrats to say \"an embryo is a person with rights\" describes their views extremely or very well (53% vs. 18%)' appears verbatim."
+   },
+   {
+    "id": "n8.e1",
+    "verdict": "confirmed",
+    "note": "RFFA About page, in its LGBTQIA+ rights section, supports everyone having 'access to comprehensive health care and coverage, including for abortion, contraception, IVF, and gender-affirming care'. The call sits in the LGBTQIA+ section rather than the mission line, but the finding is accurate."
+   },
+   {
+    "id": "n8.a1",
+    "verdict": "confirmed",
+    "note": "Pew report released March 12, 2026, survey Jan 20-26, 2026: 'roughly four-in-ten (39%)' say the embryo-personhood statement describes their views extremely or very well, and 'a third of Americans say both statements describe their views at least somewhat well.' Finding's 'describe them' omits 'at least somewhat well' but is not misleading."
+   },
+   {
+    "id": "n9.e0",
+    "verdict": "confirmed",
+    "note": "RFFA About page states 4.5 million members and a mission 'to fight for access to abortion, birth control, paid parental leave, and protections from pregnancy discrimination.' Member count is the organisation's own claim."
+   },
+   {
+    "id": "n9.e1",
+    "verdict": "confirmed",
+    "note": "SisterSong defines Reproductive Justice as 'the human right to maintain personal bodily autonomy, have children, not have children, and parent the children we have in safe and sustainable communities.' Quote matches."
+   },
+   {
+    "id": "n10.e0",
+    "verdict": "confirmed",
+    "note": "All* Above All About page: 'All* Above All started as a campaign with the goal of lifting up the harmful and discriminatory abortion insurance coverage bans that disproportionately impact people of color and those working to make ends meet.' The finding paraphrases 'disproportionately impact' as 'fall hardest on' and 'those working to make ends meet' as 'people struggling to make ends meet'. The meaning holds."
+   },
+   {
+    "id": "n10.e1",
+    "verdict": "confirmed",
+    "note": "NNAF one-pager 'Traveling Farther, Spending More' (from its annual survey of 90+ member funds): spending chart shows 2020 abortion funding $8,083,200 and practical support $1,353,804; 2024 abortion funding $37,602,401 and practical support $13,072,358; 'Data shown corresponds to fiscal year periods of June 30th through July 1 in the following year.' Quote about increased travel needs appears verbatim. Figures are self-reported by member funds."
+   },
+   {
+    "id": "n11.e0",
+    "verdict": "confirmed",
+    "note": "KFF fact sheet (updated May 14, 2026): 'On May 14, 2026, the U.S. Supreme Court blocked a lower court order in Louisiana v. FDA that would have restricted the nationwide distribution of mifepristone' and 'The Court's action leaves current FDA rules in place ... while the litigation continues.'"
+   },
+   {
+    "id": "n11.e1",
+    "verdict": "confirmed",
+    "note": "KFF fact sheet: 'In the first half of 2025, 27% of all abortions were provided via telehealth.' The figure links to the Society of Family Planning's WeCount June 2025 data, so attributing it to #WeCount is fair."
+   },
+   {
+    "id": "n11.e2",
+    "verdict": "confirmed",
+    "note": "RFFA article dated April 30, 2026 says HHS Secretary Robert F. Kennedy Jr. and FDA Commissioner Martin Makary 'confirmed their sweeping \"review\" of mifepristone in a letter sent to Republican anti-abortion state attorneys general.' The article does not date the letter."
+   },
+   {
+    "id": "n11.a1",
+    "verdict": "confirmed",
+    "note": "PRRI 2023 American Values Atlas: 'Among all Americans, over two-thirds (68%) oppose laws that make it illegal to use or receive through the mail FDA-approved drugs for medical abortion.' The question asks about making use or receipt illegal, which matches 'criminalising' closely enough. The same page gives Democrats at 79%, so a gap does exist on this question."
+   },
+   {
+    "id": "n12.e0",
+    "verdict": "confirmed",
+    "note": "Ballotpedia, Dec 19, 2024: 'the pro-choice campaigns reported $246.9 million in contributions' and 'pro-life campaigns reported $30.2 million in contributions', covering measures in ten states, from the latest campaign finance reports."
+   },
+   {
+    "id": "n12.e1",
+    "verdict": "confirmed",
+    "note": "Ballotpedia: Florida's measure 'was defeated, with 57% voting 'yes' and 43% voting 'no'' and 'In Florida, constitutional amendments need a 60% supermajority to pass'."
+   },
+   {
+    "id": "n12.e2",
+    "verdict": "confirmed",
+    "note": "KCUR/Missouri Independent, May 27, 2026: the amendment was 'drafted and approved for the ballot by lawmakers in 2025'. Its first ballot bullet reads 'Repeal the 2024 voter-approved Amendment providing reproductive healthcare rights, including abortion through fetal viability;'. The article calls them Republican lawmakers. The measure also bans gender-affirming care for minors. KFF reports that Missouri voters rejected it in November 2026."
+   },
+   {
+    "id": "n12.a0",
+    "verdict": "confirmed",
+    "note": "KFF page (updated Nov 4, 2026): 'Measures protecting abortion rights succeeded in 7 states ... and failed in 3 - Florida, Nebraska, and South Dakota' (2024). The 2026 Idaho statute guaranteeing abortion until viability 'failed'. The same page notes that in 2026 Virginia and Nevada passed protective measures and Missouri voters rejected the repeal."
+   },
+   {
+    "id": "n12.a1",
+    "verdict": "confirmed",
+    "note": "Ballotpedia: 'The organization contributing the most funds across multiple states was the Fairness Project', at more than $22.3 million across Arizona, Florida, Missouri, Montana and Nebraska. The article names other multi-state donors (Sixteen Thirty Fund, ACLU, Advocacy Action Fund, Think Big America) without amounts. 'A few national donors' is the researcher's reading."
+   },
+   {
+    "id": "s0",
+    "verdict": "confirmed",
+    "note": "I read the NNAF one-pager 'Traveling Farther, Spending More'. It says NNAF surveys the more than 90 funds in its network each year, and it states that 62% of funds reported more out-of-state callers. The one-pager covers fiscal years through 2024. The 62% figure is not given its own year, but it sits in the 2023-to-2024 panel."
+   },
+   {
+    "id": "s1",
+    "verdict": "confirmed",
+    "note": "The SisterSong page has these sentences in one bullet: 'Mainstream movements have focused on keeping abortion legal as an individual choice. That is necessary, but not enough. Even when abortion is legal, many women of color cannot afford it, or cannot travel hundreds of miles to the nearest clinic. There is no choice where there is no access.' So the finding's 'because' link is SisterSong's own reasoning."
+   },
+   {
+    "id": "s2",
+    "verdict": "confirmed",
+    "note": "On my first fetch the Pregnancy Justice page said prosecutors 'initiated at least 902 cases across the country' charging people with 'crimes related to their pregnancy, pregnancy loss, or birth' from June 2022 to June 2025. Two later re-fetches returned HTTP 503, but the first read covered every figure in the finding."
+   },
+   {
+    "id": "s3",
+    "verdict": "confirmed",
+    "note": "KFF's tracker was last updated November 4, 2026. It says 'Voters in Virginia and Nevada affirmed the right to abortion in their state constitutions.' It also says Missouri voters rejected an amendment that would have repealed the 2024 'Right to Reproductive Freedom Initiative'."
+   },
+   {
+    "id": "s4",
+    "verdict": "confirmed",
+    "note": "KFF's poll page carries a March 2024 title but was fielded February 20 to 28, 2024. It gives 'about one in five (21%) adults' as saying the right to use contraception is threatened, and 38% of Democrats ('About four in ten Democrats (38%) - including four in ten (41%) Democratic women - consider the right to contraception threatened'). Both figures are shares of adults, broken down by party ID."
+   },
+   {
+    "id": "a0",
+    "verdict": "confirmed",
+    "note": "The Center for Reproductive Rights' About page says it 'uses the power of law to advance reproductive rights as fundamental human rights around the world.' It also says it 'Participated in every major U.S. Supreme Court abortion case since our founding.'"
+   },
+   {
+    "id": "a1",
+    "verdict": "corrected",
+    "note": "The cited Reproductive Freedom for All page (April 30, 2026) does say 'Americans overwhelmingly support abortion access.', in an argument that attacks on mifepristone override voters. However, it cites no poll and never mentions Pew. The Pew figure is real: Pew's March 12, 2026 report (survey Jan. 20-26, 2026) says 'A 60% majority of U.S. adults say abortion should be legal in all or most cases' (https://www.pewresearch.org/wp-content/uploads/sites/20/2026/03/PP_2026.3.12_abortion_report.pdf). It cannot be attributed to this URL, so the corrected finding keeps only what this page says.",
+    "finding": "Reproductive Freedom for All's April 2026 explainer on mifepristone states that Americans overwhelmingly support abortion access, without citing any poll.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "Americans overwhelmingly support abortion access.",
+    "url": "https://reproductivefreedomforall.org/resources/7-ways-anti-abortion-extremists-are-coming-for-mifepristone-and-abortion-access-nationwide/",
+    "kind": "platform"
+   },
+   {
+    "id": "a2",
+    "verdict": "confirmed",
+    "note": "NNAF's About page says it is 'committed to ensuring the conversation about racial, economic, and reproductive justice includes the people most affected.'"
+   },
+   {
+    "id": "a3",
+    "verdict": "confirmed",
+    "note": "The Reproductive Freedom for All page's TL;DR reads 'Mifepristone (a commonly used abortion pill) has been used safely for more than 20 years.' Its key takeaways add that the pill has been 'used by millions over more for than 20 years' (sic)."
+   },
+   {
+    "id": "a4",
+    "verdict": "confirmed",
+    "note": "SisterSong's page reads: 'SisterSong defines Reproductive Justice as the human right to maintain personal bodily autonomy, have children, not have children, and parent the children we have in safe and sustainable communities.'"
+   },
+   {
+    "id": "c0",
+    "verdict": "confirmed",
+    "note": "Pew's May 13, 2024 report (survey April 8-14, 2024, 8,709 adults), page 14, has 54% of all adults and 76% of Dem/Lean Dem saying the statement describes their views extremely or very well. The quoted sentence appears word for word. Note that the 'Democrats' figure includes Democratic-leaning independents."
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "note": "Same Pew 2024 report, page 14: 35% of all adults and 18% of Dem/Lean Dem say the statement about an embryo having rights describes their views extremely or very well. The report also says 'Republicans are about three times as likely as Democrats ... (53% vs. 18%)'. The quoted sentence appears."
+   },
+   {
+    "id": "c2",
+    "verdict": "confirmed",
+    "note": "Pew 2024 report, page 4: 'relatively few Americans (25%) say abortion should be legal in all cases', which matches the quote. The page-8 chart shows Liberal Democrats at 53% for 'Legal in all cases' (43% legal in most cases, 96% NET). The 53% is read from the chart, as the finding says."
+   },
+   {
+    "id": "c3",
+    "verdict": "confirmed",
+    "note": "Same KFF page as s4: 38% of Democrats against 21% of all adults say the right to contraception is threatened. The poll was fielded February 20-28, 2024, under a March 2024 title. Party ID is among adults, not voters."
+   },
+   {
+    "id": "c4",
+    "verdict": "confirmed",
+    "note": "Pew 2024 report, page 6: '31% say it should be easier for someone to get an abortion in their area, while 25% say it should be harder' and '48% of Democrats say that obtaining an abortion should be easier than it is now, while just 15% of Republicans say this.' The chart labels the group Dem/Lean Dem."
+   },
+   {
+    "id": "c5",
+    "verdict": "confirmed",
+    "note": "Gallup's poll was fielded May 1-23, 2024. It reports 'A record-high 32% of U.S. voters' (registered voters) would only vote for a candidate who shares their abortion views. It also says 'nearly twice as many pro-choice voters (40%) as pro-life voters (22%)' say so. The comparison group 'All U.S. voters' means registered voters."
+   },
+   {
+    "id": "c6",
+    "verdict": "confirmed",
+    "note": "Pew's March 12, 2026 report (survey Jan. 20-26, 2026, 8,512 adults), page 8: 'More than half of Americans (55%) say medication abortion should be legal in their state, while a much smaller share (26%) say it should be illegal.' It says Dem/Lean Dem 'overwhelmingly say medication abortion should be legal in their state (76%).'"
+   },
+   {
+    "id": "r0",
+    "verdict": "confirmed",
+    "note": "Ballotpedia (Dec. 19, 2024) reports that campaigns for abortion-rights measures 'reported $246.9 million in contributions' and opposing campaigns '$30.2 million', across 11 measures in ten states in November 2024. It says the Fairness Project gave 'more than $22.3 million' in Arizona, Florida, Missouri, Montana and Nebraska."
+   },
+   {
+    "id": "r1",
+    "verdict": "confirmed",
+    "note": "KCUR (Dec. 1, 2024): 'Amendment 3 ultimately passed with 51.6% of the vote', and 'the Amendment 3 campaign - backed by more than $31 million in donations'. It names the coalition as 'headed by the ACLU of Missouri, Abortion Action Missouri, Planned Parenthood Great Plains and Planned Parenthood Great Rivers.'"
+   },
+   {
+    "id": "r2",
+    "verdict": "confirmed",
+    "note": "The NNAF annual report covers July 2021 to June 2022. Its May 2022 timeline entry says 'in the days following the leak individual donors gave over $2.4 million to the local abortion funds in our network.' The director's letter says 'Immediately after the Dobbs decision, abortion funds experienced spikes in donations and volunteers.'"
+   },
+   {
+    "id": "r3",
+    "verdict": "confirmed",
+    "note": "The NNAF one-pager's charts show abortion funding of $8,083,200 in 2020 and $37,602,401 in 2024, with practical support of $13,072,358 in 2024. Callers supported were 70% in 2022 and 54% in 2024 ('BUT FROM 2022 TO 2024, THE PERCENTAGE OF CALLERS WHO RECEIVED SUPPORT DROPPED 70% 54%'). The quote appears. The data run on fiscal years from June 30 to July 1."
+   },
+   {
+    "id": "r4",
+    "verdict": "confirmed",
+    "note": "The URL returned If/When/How content that shows '$4.8M' with the caption 'dollars our Repro Legal Defense Fund has paid in bail and bond since 2021', and '13,000+' with 'inquiries fielded by our Repro Legal Helpline'. The page carries no date; it shows a 2026 copyright."
+   },
+   {
+    "id": "r5",
+    "verdict": "confirmed",
+    "note": "KFF's tracker reads 'Last updated on November 4, 2026'. It records Missouri voters rejecting an amendment that 'would have repealed' the 2024 Right to Reproductive Freedom Initiative, Virginia and Nevada affirming abortion rights in their constitutions, and the failure of an Idaho measure for a statute guaranteeing abortion until viability. KFF does not say whether the Missouri measure was referred by the legislature, but the finding does not claim that."
+   },
+   {
+    "id": "sp0",
+    "verdict": "confirmed",
+    "note": "KCUR says 'The Reale Justice Network in a February press release' 'announced its reproductive justice workers could not support the measure', saying the measure followed Roe by 'offering up the most impacted people as a sacrifice for others.' Its leader said 'the amendment didn't go far enough in expanding abortion access.' The article does not print the year, but it is dated Dec. 2024 and covers the 2024 campaign, so February 2024 is the plain reading. KCUR also describes Pamela Merritt pushing for no-limit language and stepping away from the coalition."
+   },
+   {
+    "id": "sp1",
+    "verdict": "confirmed",
+    "note": "SisterSong: 'Mainstream movements have focused on keeping abortion legal as an individual choice. That is necessary, but not enough.'"
+   },
+   {
+    "id": "sp2",
+    "verdict": "confirmed",
+    "note": "KFF's press release (Nov. 6, 2024), drawing on AP VoteCast, says 'Trump won support from about three in ten voters who voted in favor of abortion access' in Nevada, Arizona and Missouri, and about a quarter in Montana."
+   },
+   {
+    "id": "sp3",
+    "verdict": "confirmed",
+    "note": "PRRI's 2023 American Values Atlas: 36% of Americans say they would only vote for a candidate who shares their views on abortion. Among those saying abortion should be legal in all or most cases the figure is 38% (47% call it one of many factors, 15% not a major issue). The figure is 36% among those saying it should be illegal in all or most cases."
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "shown",
+    "objection": "Pew's 76% reading is for Democrats and Democratic leaners, not abortion-rights activists, and when KFF asked whether women with their health care providers or lawmakers should decide on abortion, 80% of all U.S. adults chose women, so the gap between abortion-rights activists and the public may come from the word 'solely' more than from the need.",
+    "objection_url": "https://www.kff.org/report-section/kff-health-tracking-poll-march-2024-abortion-in-the-2024-election-and-beyond-findings/"
+   },
+   {
+    "need": 1,
+    "tie": "shown",
+    "objection": "Even among Democrats, the proxy used for abortion-rights activists, only 48% said getting an abortion in their area should be easier and 40% said access should stay about as it is, so the evidence shows easier local access as a plurality view among likely supporters, not one most of them hold.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/05/PP_2024.5.13_abortion_REPORT.pdf"
+   },
+   {
+    "need": 2,
+    "tie": "shown",
+    "objection": "Pew measured Democrats and Democratic leaners rather than abortion-rights activists, and the 21-point gap with U.S. adults on legal medication abortion follows party as much as any commitment to abortion rights, with 10% of those Democrats saying the pill should be illegal and 14% unsure.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/03/PP_2026.3.12_abortion_report.pdf"
+   },
+   {
+    "need": 3,
+    "tie": "weak",
+    "objection": "Every item offered for abortion-rights activists on prosecution is an advocacy organisation's statement or program tally with no reading for U.S. adults, and Pregnancy Justice does not say how many of its 902 cases involve abortion at all, so no gap between abortion-rights activists and the public on charging people who end their own pregnancies has been measured.",
+    "objection_url": "https://www.pregnancyjusticeus.org/resources/pregnancy-as-a-crime-an-interim-update-on-the-first-three-years-after-dobbs/"
+   },
+   {
+    "need": 4,
+    "tie": "shown",
+    "objection": "KFF's text gives no reading for abortion-rights supporters and no figure by party for protecting doctors who perform abortions from fines or prison, so the claim of common ground rests on a 67% national reading and KFF's description of cross-party consensus, and about a third of U.S. adults did not back the protection.",
+    "objection_url": "https://www.kff.org/report-section/kff-health-tracking-poll-march-2024-abortion-in-the-2024-election-and-beyond-findings/"
+   },
+   {
+    "need": 5,
+    "tie": "shown",
+    "objection": "Republican opposition in PRRI's survey was only 54% and 29% of U.S. adults favoured laws against using or receiving abortion pills by mail, so keeping mailed pills free of criminal penalty is common ground only by a narrow margin among Republicans, the party most likely to pass such laws.",
+    "objection_url": "https://www.prri.org/research/abortion-views-in-all-50-states/"
+   },
+   {
+    "need": 6,
+    "tie": "weak",
+    "objection": "The evidence on surveillance comes from the stated missions and capacity reports of Digital Defense Fund and the National Network of Abortion Funds, not from any survey of abortion-rights activists or of U.S. adults, so no gap in worry about health or phone data being used to prosecute abortion has been measured.",
+    "objection_url": "https://digitaldefensefund.org/about"
+   },
+   {
+    "need": 7,
+    "tie": "shown",
+    "objection": "The KFF poll measured Democrats, not Abortion-rights activists, and the question was not broken down by abortion views, so the 38% against 21% gap rests on a party proxy in which most members did not call the right to contraception threatened.",
+    "objection_url": "https://www.kff.org/report-section/kff-health-tracking-poll-march-2024-abortion-in-the-2024-election-and-beyond-findings/"
+   },
+   {
+    "need": 8,
+    "tie": "shown",
+    "objection": "Pew's 18% figure describes Democrats rather than Abortion-rights activists, and nearly a third of U.S. adults (32% in 2024) say both the embryo-personhood statement and the pregnant-woman-decides statement describe their views, so rejecting embryo personhood does not cleanly separate Abortion-rights activists from the public.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/05/PP_2024.5.13_abortion_REPORT.pdf"
+   },
+   {
+    "need": 9,
+    "tie": "weak",
+    "objection": "Reproductive Freedom for All's mission and SisterSong's definition show what two organisations stand for, not what share of Abortion-rights activists rank paid parental leave as a top priority, and paid leave is popular across the public, with 76% of Americans in an August 2024 Navigator poll calling a national program important.",
+    "objection_url": "https://navigatorresearch.org/creating-a-nationwide-paid-leave-program-and-bolstering-medicares-negotiating-power-are-overwhelmingly-popular/"
+   },
+   {
+    "need": 10,
+    "tie": "weak",
+    "objection": "Neither All* Above All's founding campaign nor abortion funds' rising spending measures how many Abortion-rights activists, compared with U.S. adults, favour lifting bans on public insurance coverage of abortion; the spending shows a cost burden, not a difference in opinion.",
+    "objection_url": "https://allaboveall.org/about/"
+   },
+   {
+    "need": 11,
+    "tie": "not_shown",
+    "objection": "None of the evidence measures how many Abortion-rights activists or U.S. adults would back shield laws for clinicians who mail pills into ban states; the findings describe a court order, telehealth volume and a federal review, and PRRI found that 68% of all U.S. adults oppose laws making it illegal to receive abortion pills by mail.",
+    "objection_url": "https://www.prri.org/research/abortion-views-in-all-50-states/"
+   },
+   {
+    "need": 12,
+    "tie": "shown",
+    "objection": "Abortion-rights ballot campaigns outraised opponents in 2024 partly through national groups such as the Fairness Project, which gave more than $22.3 million across five states, so the money gap shows where institutional donors spent and not that Abortion-rights activists depend on the citizen initiative more than abortion opponents do.",
+    "objection_url": "https://news.ballotpedia.org/2024/12/19/campaigns-for-abortion-rights-measures-raised-eight-times-more-than-opposing-campaigns-in-2024/"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "confirmed",
+     "note": "Gallup article (2023) says: 'Seventeen percent of all voters in 2022 and 2023 have said they are pro-choice on abortion and will only vote for candidates for major offices who share their views on the issue', and 'Ten percent of voters in both years' said the same as pro-life voters. The article's analysis is of registered voters. A companion Gallup article (506759) says Gallup measures abortion attitudes each May in its Values and Beliefs poll, and the surveys ran May 2-22, 2022 and May 1-24, 2023. Also checked in passing: NNAF's July 2021-June 2022 annual report gives 8,999 individual members as of June 2022 and 19,970 donors to the 2022 Fund-a-Thon. The 4.5 million member figure for Reproductive Freedom for All was not checked."
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "confirmed",
+     "note": "Pew report of May 13, 2024 (survey April 8-14, 2024, 8,709 adults), page 14: 54% of all adults and 76% of Dem/Lean Dem said the 'solely to the pregnant woman' statement describes their views extremely or very well. The quote matches word for word."
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "confirmed",
+     "note": "The SisterSong page defines Reproductive Justice as 'the human right to maintain personal bodily autonomy, have children, not have children, and parent the children we have in safe and sustainable communities.' The claim that the framework is 'widely used by abortion-rights groups' is the researcher's description. The page says only that SisterSong trains other groups to use the framework."
+    },
+    {
+     "id": "n0.a0",
+     "verdict": "confirmed",
+     "note": "KFF Health Tracking Poll, February 20-28, 2024: 'The public overwhelmingly thinks decisions about abortions should be made by women in consultation with their health care providers (80%)'. The other option was lawmakers (19%). The point about the word 'solely' is the researcher's inference."
+    },
+    {
+     "id": "n0.a1",
+     "verdict": "confirmed",
+     "note": "Pew 2024 report, page 15: 'But for nearly a third of U.S. adults (32%), both statements describe their views at least somewhat well.' The second statement reads in full 'Human life begins at conception, so an embryo is a person with rights.'"
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "confirmed",
+     "note": "Pew 2024 report, page 6: 31% of all adults, 48% of Dem/Lean Dem and 15% of Rep/Lean Rep said getting an abortion in their area should be easier. The quote matches."
+    },
+    {
+     "id": "n1.e1",
+     "verdict": "confirmed",
+     "note": "The NNAF one-pager 'Traveling Farther, Spending More' (edited October 2025) shows '56% MORE REQUESTS WERE RECEIVED FROM 2023 TO 2024' (162,778 to 254,651) and 'BUT FROM 2022 TO 2024, THE PERCENTAGE OF CALLERS WHO RECEIVED SUPPORT DROPPED 70% to 54%'. The data are by fiscal year and come from NNAF's annual survey of its member funds."
+    },
+    {
+     "id": "n1.a0",
+     "verdict": "confirmed",
+     "note": "Pew 2024 chart, page 6: among Dem/Lean Dem, 48% said easier, 40% said about what it is now and 11% said harder. Easier access is therefore a plurality view among Democrats, not a majority one."
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "confirmed",
+     "note": "Pew report of March 12, 2026 (survey January 20-26, 2026, 8,512 adults), page 8: 55% of all adults and 76% of Dem/Lean Dem said medication abortion should be legal in their state. The quote matches."
+    },
+    {
+     "id": "n2.e1",
+     "verdict": "confirmed",
+     "note": "The RFFA page is dated April 30, 2026. It names HHS Secretary Robert F. Kennedy Jr. and FDA Commissioner Martin Makary as having 'confirmed their sweeping \"review\" of mifepristone in a letter' to Republican state attorneys general, and urges readers to 'Protect Medication Abortion Access'."
+    },
+    {
+     "id": "n2.e2",
+     "verdict": "confirmed",
+     "note": "KFF fact sheet (first published March 20, 2024, updated May 14, 2026): 'In the first half of 2025, 27% of all abortions were provided via telehealth.' The figure is cited to #WeCount, a project of the Society of Family Planning."
+    },
+    {
+     "id": "n2.a0",
+     "verdict": "confirmed",
+     "note": "Pew 2026 report, page 9: the share of all adults saying illegal went from 20% in 2024 to 26% in 2026, and Rep/Lean Rep went to 43% from 32% in 2024. Pew says the change 'is largely driven by a shift in attitudes among Republicans.' The quote matches."
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "confirmed",
+     "note": "NNAF annual report 'Thirty Years of Building Power', covering July 2021 to June 2022, page 4. In the Executive Director's letter: 'WE ARE IN A PLACE WHERE WE MUST DECRIMINALIZE ABORTION, ABOLISH PRISONS, AND INVEST IN THE LIVES OF BLACK PEOPLE WHILE MANIFESTING QUEER AND TRANS LIBERATION.'"
+    },
+    {
+     "id": "n3.e1",
+     "verdict": "confirmed",
+     "note": "The If/When/How page shows '$4.8M' with the label 'dollars our Repro Legal Defense Fund has paid in bail and bond since 2021', and '13,000+' with the label 'inquiries fielded by our Repro Legal Helpline'. These are the organisation's own program figures."
+    },
+    {
+     "id": "n3.e2",
+     "verdict": "confirmed",
+     "note": "Pregnancy Justice interim update: from June 2022 to June 2025, 'prosecutors initiated at least 902 cases across the country charging individuals' with crimes related to their pregnancy, pregnancy loss or birth. The page does not say how many of the cases involve abortion."
+    },
+    {
+     "id": "n3.a1",
+     "verdict": "confirmed",
+     "note": "The Pregnancy Justice page gives no count of abortion-related cases. The If/When/How preliminary findings page (August 1, 2022) says 'we identified 61 cases of people who were criminally investigated or arrested' for ending their own pregnancy or helping someone else do so, from 2000 to 2020."
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "confirmed",
+     "note": "KFF poll, February 20-28, 2024: a majority of all adults support 'protecting doctors who perform abortions from receiving fines or facing prison time (67%)'. KFF lists this item among proposals with 'consensus support across partisans'. The text gives no breakdown by party."
+    },
+    {
+     "id": "n5.e0",
+     "verdict": "confirmed",
+     "note": "PRRI report of May 2, 2024 (22,465 adults, interviewed online March 9 to December 7, 2023): 68% of all Americans oppose laws making it illegal to use or receive FDA-approved abortion pills through the mail. Democrats 79%, independents 71% and Republicans 54% oppose, and 29% of all Americans favour such laws."
+    },
+    {
+     "id": "n5.e1",
+     "verdict": "confirmed",
+     "note": "KFF February 2024 poll: most of the public opposes 'making it a crime for health care provider to mail medication abortion to patients living in states where abortions are banned (62%)'."
+    },
+    {
+     "id": "n5.a0",
+     "verdict": "confirmed",
+     "note": "PRRI: 79% of Democrats, 71% of independents and 54% of Republicans oppose such laws, and 29% of all Americans favour them. The statement that the group's own rate is unmeasured is the researcher's reasoning."
+    },
+    {
+     "id": "n6.e0",
+     "verdict": "confirmed",
+     "note": "Digital Defense Fund's About page says it began in 2017, after the 2016 election, 'in response to the increased need for security and technology resources in the abortion rights movement.'"
+    },
+    {
+     "id": "n6.e1",
+     "verdict": "confirmed",
+     "note": "NNAF annual report covering July 2021 to June 2022, 'Our Network at a Glance' page. The quote matches word for word."
+    },
+    {
+     "id": "n6.e2",
+     "verdict": "confirmed",
+     "note": "The NNAF one-pager (edited October 2025) reads: 'As new threats compound, an FDA review of the medication abortion pill mifepristone, increasing criminalization of abortion seekers, federal cuts to Medicaid, and an overall climate of oppression, surveillance, and punishment'."
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "shown",
+     "objection": "Pew's 76% reading is for Democrats and Democratic leaners, not abortion-rights activists, and when KFF asked whether women with their health care providers or lawmakers should decide on abortion, 80% of all U.S. adults chose women, so the gap between abortion-rights activists and the public may come from the word 'solely' more than from the need.",
+     "objection_url": "https://www.kff.org/report-section/kff-health-tracking-poll-march-2024-abortion-in-the-2024-election-and-beyond-findings/"
+    },
+    {
+     "need": 1,
+     "tie": "shown",
+     "objection": "Even among Democrats, the proxy used for abortion-rights activists, only 48% said getting an abortion in their area should be easier and 40% said access should stay about as it is, so the evidence shows easier local access as a plurality view among likely supporters, not one most of them hold.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/05/PP_2024.5.13_abortion_REPORT.pdf"
+    },
+    {
+     "need": 2,
+     "tie": "shown",
+     "objection": "Pew measured Democrats and Democratic leaners rather than abortion-rights activists, and the 21-point gap with U.S. adults on legal medication abortion follows party as much as any commitment to abortion rights, with 10% of those Democrats saying the pill should be illegal and 14% unsure.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/03/PP_2026.3.12_abortion_report.pdf"
+    },
+    {
+     "need": 3,
+     "tie": "weak",
+     "objection": "Every item offered for abortion-rights activists on prosecution is an advocacy organisation's statement or program tally with no reading for U.S. adults, and Pregnancy Justice does not say how many of its 902 cases involve abortion at all, so no gap between abortion-rights activists and the public on charging people who end their own pregnancies has been measured.",
+     "objection_url": "https://www.pregnancyjusticeus.org/resources/pregnancy-as-a-crime-an-interim-update-on-the-first-three-years-after-dobbs/"
+    },
+    {
+     "need": 4,
+     "tie": "shown",
+     "objection": "KFF's text gives no reading for abortion-rights supporters and no figure by party for protecting doctors who perform abortions from fines or prison, so the claim of common ground rests on a 67% national reading and KFF's description of cross-party consensus, and about a third of U.S. adults did not back the protection.",
+     "objection_url": "https://www.kff.org/report-section/kff-health-tracking-poll-march-2024-abortion-in-the-2024-election-and-beyond-findings/"
+    },
+    {
+     "need": 5,
+     "tie": "shown",
+     "objection": "Republican opposition in PRRI's survey was only 54% and 29% of U.S. adults favoured laws against using or receiving abortion pills by mail, so keeping mailed pills free of criminal penalty is common ground only by a narrow margin among Republicans, the party most likely to pass such laws.",
+     "objection_url": "https://www.prri.org/research/abortion-views-in-all-50-states/"
+    },
+    {
+     "need": 6,
+     "tie": "weak",
+     "objection": "The evidence on surveillance comes from the stated missions and capacity reports of Digital Defense Fund and the National Network of Abortion Funds, not from any survey of abortion-rights activists or of U.S. adults, so no gap in worry about health or phone data being used to prosecute abortion has been measured.",
+     "objection_url": "https://digitaldefensefund.org/about"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n7.e0",
+     "verdict": "confirmed",
+     "note": "KFF Health Tracking Poll fielded Feb 20-28, 2024 (published March 7 under a March 2024 title). Page says 21% of adults consider the right to use contraception threatened, 'About four in ten Democrats (38%)' do, against 10% of Republicans ('38% vs. 10%'). The question is not broken down by abortion views, so Democrats are a proxy as labelled."
+    },
+    {
+     "id": "n7.e1",
+     "verdict": "confirmed",
+     "note": "RFFA About page: 'organizes and mobilizes our 4.5 million members to fight for access to abortion, birth control, paid parental leave, and protections from pregnancy discrimination.' Quote matches."
+    },
+    {
+     "id": "n7.a0",
+     "verdict": "confirmed",
+     "note": "KFF page gives 38% of Democrats calling the right to contraception threatened and 'A third (34%) are \"not sure\" if the right to use contraception is threatened or secured' among all adults. Both figures as stated."
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "confirmed",
+     "note": "Pew report released May 13, 2024, survey April 8-14, 2024 (8,709 adults). Page 14: Total 35% extremely/very well, Rep/Lean Rep 53%, Dem/Lean Dem 18%; quote 'Republicans are about three times as likely as Democrats to say \"an embryo is a person with rights\" describes their views extremely or very well (53% vs. 18%)' appears verbatim."
+    },
+    {
+     "id": "n8.e1",
+     "verdict": "confirmed",
+     "note": "RFFA About page, in its LGBTQIA+ rights section, supports everyone having 'access to comprehensive health care and coverage, including for abortion, contraception, IVF, and gender-affirming care'. The call sits in the LGBTQIA+ section rather than the mission line, but the finding is accurate."
+    },
+    {
+     "id": "n8.a1",
+     "verdict": "confirmed",
+     "note": "Pew report released March 12, 2026, survey Jan 20-26, 2026: 'roughly four-in-ten (39%)' say the embryo-personhood statement describes their views extremely or very well, and 'a third of Americans say both statements describe their views at least somewhat well.' Finding's 'describe them' omits 'at least somewhat well' but is not misleading."
+    },
+    {
+     "id": "n9.e0",
+     "verdict": "confirmed",
+     "note": "RFFA About page states 4.5 million members and a mission 'to fight for access to abortion, birth control, paid parental leave, and protections from pregnancy discrimination.' Member count is the organisation's own claim."
+    },
+    {
+     "id": "n9.e1",
+     "verdict": "confirmed",
+     "note": "SisterSong defines Reproductive Justice as 'the human right to maintain personal bodily autonomy, have children, not have children, and parent the children we have in safe and sustainable communities.' Quote matches."
+    },
+    {
+     "id": "n10.e0",
+     "verdict": "confirmed",
+     "note": "All* Above All About page: 'All* Above All started as a campaign with the goal of lifting up the harmful and discriminatory abortion insurance coverage bans that disproportionately impact people of color and those working to make ends meet.' The finding paraphrases 'disproportionately impact' as 'fall hardest on' and 'those working to make ends meet' as 'people struggling to make ends meet'. The meaning holds."
+    },
+    {
+     "id": "n10.e1",
+     "verdict": "confirmed",
+     "note": "NNAF one-pager 'Traveling Farther, Spending More' (from its annual survey of 90+ member funds): spending chart shows 2020 abortion funding $8,083,200 and practical support $1,353,804; 2024 abortion funding $37,602,401 and practical support $13,072,358; 'Data shown corresponds to fiscal year periods of June 30th through July 1 in the following year.' Quote about increased travel needs appears verbatim. Figures are self-reported by member funds."
+    },
+    {
+     "id": "n11.e0",
+     "verdict": "confirmed",
+     "note": "KFF fact sheet (updated May 14, 2026): 'On May 14, 2026, the U.S. Supreme Court blocked a lower court order in Louisiana v. FDA that would have restricted the nationwide distribution of mifepristone' and 'The Court's action leaves current FDA rules in place ... while the litigation continues.'"
+    },
+    {
+     "id": "n11.e1",
+     "verdict": "confirmed",
+     "note": "KFF fact sheet: 'In the first half of 2025, 27% of all abortions were provided via telehealth.' The figure links to the Society of Family Planning's WeCount June 2025 data, so attributing it to #WeCount is fair."
+    },
+    {
+     "id": "n11.e2",
+     "verdict": "confirmed",
+     "note": "RFFA article dated April 30, 2026 says HHS Secretary Robert F. Kennedy Jr. and FDA Commissioner Martin Makary 'confirmed their sweeping \"review\" of mifepristone in a letter sent to Republican anti-abortion state attorneys general.' The article does not date the letter."
+    },
+    {
+     "id": "n11.a1",
+     "verdict": "confirmed",
+     "note": "PRRI 2023 American Values Atlas: 'Among all Americans, over two-thirds (68%) oppose laws that make it illegal to use or receive through the mail FDA-approved drugs for medical abortion.' The question asks about making use or receipt illegal, which matches 'criminalising' closely enough. The same page gives Democrats at 79%, so a gap does exist on this question."
+    },
+    {
+     "id": "n12.e0",
+     "verdict": "confirmed",
+     "note": "Ballotpedia, Dec 19, 2024: 'the pro-choice campaigns reported $246.9 million in contributions' and 'pro-life campaigns reported $30.2 million in contributions', covering measures in ten states, from the latest campaign finance reports."
+    },
+    {
+     "id": "n12.e1",
+     "verdict": "confirmed",
+     "note": "Ballotpedia: Florida's measure 'was defeated, with 57% voting 'yes' and 43% voting 'no'' and 'In Florida, constitutional amendments need a 60% supermajority to pass'."
+    },
+    {
+     "id": "n12.e2",
+     "verdict": "confirmed",
+     "note": "KCUR/Missouri Independent, May 27, 2026: the amendment was 'drafted and approved for the ballot by lawmakers in 2025'. Its first ballot bullet reads 'Repeal the 2024 voter-approved Amendment providing reproductive healthcare rights, including abortion through fetal viability;'. The article calls them Republican lawmakers. The measure also bans gender-affirming care for minors. KFF reports that Missouri voters rejected it in November 2026."
+    },
+    {
+     "id": "n12.a0",
+     "verdict": "confirmed",
+     "note": "KFF page (updated Nov 4, 2026): 'Measures protecting abortion rights succeeded in 7 states ... and failed in 3 - Florida, Nebraska, and South Dakota' (2024). The 2026 Idaho statute guaranteeing abortion until viability 'failed'. The same page notes that in 2026 Virginia and Nevada passed protective measures and Missouri voters rejected the repeal."
+    },
+    {
+     "id": "n12.a1",
+     "verdict": "confirmed",
+     "note": "Ballotpedia: 'The organization contributing the most funds across multiple states was the Fairness Project', at more than $22.3 million across Arizona, Florida, Missouri, Montana and Nebraska. The article names other multi-state donors (Sixteen Thirty Fund, ACLU, Advocacy Action Fund, Think Big America) without amounts. 'A few national donors' is the researcher's reading."
+    }
+   ],
+   "ties": [
+    {
+     "need": 7,
+     "tie": "shown",
+     "objection": "The KFF poll measured Democrats, not Abortion-rights activists, and the question was not broken down by abortion views, so the 38% against 21% gap rests on a party proxy in which most members did not call the right to contraception threatened.",
+     "objection_url": "https://www.kff.org/report-section/kff-health-tracking-poll-march-2024-abortion-in-the-2024-election-and-beyond-findings/"
+    },
+    {
+     "need": 8,
+     "tie": "shown",
+     "objection": "Pew's 18% figure describes Democrats rather than Abortion-rights activists, and nearly a third of U.S. adults (32% in 2024) say both the embryo-personhood statement and the pregnant-woman-decides statement describe their views, so rejecting embryo personhood does not cleanly separate Abortion-rights activists from the public.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/05/PP_2024.5.13_abortion_REPORT.pdf"
+    },
+    {
+     "need": 9,
+     "tie": "weak",
+     "objection": "Reproductive Freedom for All's mission and SisterSong's definition show what two organisations stand for, not what share of Abortion-rights activists rank paid parental leave as a top priority, and paid leave is popular across the public, with 76% of Americans in an August 2024 Navigator poll calling a national program important.",
+     "objection_url": "https://navigatorresearch.org/creating-a-nationwide-paid-leave-program-and-bolstering-medicares-negotiating-power-are-overwhelmingly-popular/"
+    },
+    {
+     "need": 10,
+     "tie": "weak",
+     "objection": "Neither All* Above All's founding campaign nor abortion funds' rising spending measures how many Abortion-rights activists, compared with U.S. adults, favour lifting bans on public insurance coverage of abortion; the spending shows a cost burden, not a difference in opinion.",
+     "objection_url": "https://allaboveall.org/about/"
+    },
+    {
+     "need": 11,
+     "tie": "not_shown",
+     "objection": "None of the evidence measures how many Abortion-rights activists or U.S. adults would back shield laws for clinicians who mail pills into ban states; the findings describe a court order, telehealth volume and a federal review, and PRRI found that 68% of all U.S. adults oppose laws making it illegal to receive abortion pills by mail.",
+     "objection_url": "https://www.prri.org/research/abortion-views-in-all-50-states/"
+    },
+    {
+     "need": 12,
+     "tie": "shown",
+     "objection": "Abortion-rights ballot campaigns outraised opponents in 2024 partly through national groups such as the Fairness Project, which gave more than $22.3 million across five states, so the money gap shows where institutional donors spent and not that Abortion-rights activists depend on the citizen initiative more than abortion opponents do.",
+     "objection_url": "https://news.ballotpedia.org/2024/12/19/campaigns-for-abortion-rights-measures-raised-eight-times-more-than-opposing-campaigns-in-2024/"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "confirmed",
+     "note": "I read the NNAF one-pager 'Traveling Farther, Spending More'. It says NNAF surveys the more than 90 funds in its network each year, and it states that 62% of funds reported more out-of-state callers. The one-pager covers fiscal years through 2024. The 62% figure is not given its own year, but it sits in the 2023-to-2024 panel."
+    },
+    {
+     "id": "s1",
+     "verdict": "confirmed",
+     "note": "The SisterSong page has these sentences in one bullet: 'Mainstream movements have focused on keeping abortion legal as an individual choice. That is necessary, but not enough. Even when abortion is legal, many women of color cannot afford it, or cannot travel hundreds of miles to the nearest clinic. There is no choice where there is no access.' So the finding's 'because' link is SisterSong's own reasoning."
+    },
+    {
+     "id": "s2",
+     "verdict": "confirmed",
+     "note": "On my first fetch the Pregnancy Justice page said prosecutors 'initiated at least 902 cases across the country' charging people with 'crimes related to their pregnancy, pregnancy loss, or birth' from June 2022 to June 2025. Two later re-fetches returned HTTP 503, but the first read covered every figure in the finding."
+    },
+    {
+     "id": "s3",
+     "verdict": "confirmed",
+     "note": "KFF's tracker was last updated November 4, 2026. It says 'Voters in Virginia and Nevada affirmed the right to abortion in their state constitutions.' It also says Missouri voters rejected an amendment that would have repealed the 2024 'Right to Reproductive Freedom Initiative'."
+    },
+    {
+     "id": "s4",
+     "verdict": "confirmed",
+     "note": "KFF's poll page carries a March 2024 title but was fielded February 20 to 28, 2024. It gives 'about one in five (21%) adults' as saying the right to use contraception is threatened, and 38% of Democrats ('About four in ten Democrats (38%) - including four in ten (41%) Democratic women - consider the right to contraception threatened'). Both figures are shares of adults, broken down by party ID."
+    },
+    {
+     "id": "a0",
+     "verdict": "confirmed",
+     "note": "The Center for Reproductive Rights' About page says it 'uses the power of law to advance reproductive rights as fundamental human rights around the world.' It also says it 'Participated in every major U.S. Supreme Court abortion case since our founding.'"
+    },
+    {
+     "id": "a1",
+     "verdict": "corrected",
+     "note": "The cited Reproductive Freedom for All page (April 30, 2026) does say 'Americans overwhelmingly support abortion access.', in an argument that attacks on mifepristone override voters. However, it cites no poll and never mentions Pew. The Pew figure is real: Pew's March 12, 2026 report (survey Jan. 20-26, 2026) says 'A 60% majority of U.S. adults say abortion should be legal in all or most cases' (https://www.pewresearch.org/wp-content/uploads/sites/20/2026/03/PP_2026.3.12_abortion_report.pdf). It cannot be attributed to this URL, so the corrected finding keeps only what this page says.",
+     "finding": "Reproductive Freedom for All's April 2026 explainer on mifepristone states that Americans overwhelmingly support abortion access, without citing any poll.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "Americans overwhelmingly support abortion access.",
+     "url": "https://reproductivefreedomforall.org/resources/7-ways-anti-abortion-extremists-are-coming-for-mifepristone-and-abortion-access-nationwide/",
+     "kind": "platform"
+    },
+    {
+     "id": "a2",
+     "verdict": "confirmed",
+     "note": "NNAF's About page says it is 'committed to ensuring the conversation about racial, economic, and reproductive justice includes the people most affected.'"
+    },
+    {
+     "id": "a3",
+     "verdict": "confirmed",
+     "note": "The Reproductive Freedom for All page's TL;DR reads 'Mifepristone (a commonly used abortion pill) has been used safely for more than 20 years.' Its key takeaways add that the pill has been 'used by millions over more for than 20 years' (sic)."
+    },
+    {
+     "id": "a4",
+     "verdict": "confirmed",
+     "note": "SisterSong's page reads: 'SisterSong defines Reproductive Justice as the human right to maintain personal bodily autonomy, have children, not have children, and parent the children we have in safe and sustainable communities.'"
+    },
+    {
+     "id": "c0",
+     "verdict": "confirmed",
+     "note": "Pew's May 13, 2024 report (survey April 8-14, 2024, 8,709 adults), page 14, has 54% of all adults and 76% of Dem/Lean Dem saying the statement describes their views extremely or very well. The quoted sentence appears word for word. Note that the 'Democrats' figure includes Democratic-leaning independents."
+    },
+    {
+     "id": "c1",
+     "verdict": "confirmed",
+     "note": "Same Pew 2024 report, page 14: 35% of all adults and 18% of Dem/Lean Dem say the statement about an embryo having rights describes their views extremely or very well. The report also says 'Republicans are about three times as likely as Democrats ... (53% vs. 18%)'. The quoted sentence appears."
+    },
+    {
+     "id": "c2",
+     "verdict": "confirmed",
+     "note": "Pew 2024 report, page 4: 'relatively few Americans (25%) say abortion should be legal in all cases', which matches the quote. The page-8 chart shows Liberal Democrats at 53% for 'Legal in all cases' (43% legal in most cases, 96% NET). The 53% is read from the chart, as the finding says."
+    },
+    {
+     "id": "c3",
+     "verdict": "confirmed",
+     "note": "Same KFF page as s4: 38% of Democrats against 21% of all adults say the right to contraception is threatened. The poll was fielded February 20-28, 2024, under a March 2024 title. Party ID is among adults, not voters."
+    },
+    {
+     "id": "c4",
+     "verdict": "confirmed",
+     "note": "Pew 2024 report, page 6: '31% say it should be easier for someone to get an abortion in their area, while 25% say it should be harder' and '48% of Democrats say that obtaining an abortion should be easier than it is now, while just 15% of Republicans say this.' The chart labels the group Dem/Lean Dem."
+    },
+    {
+     "id": "c5",
+     "verdict": "confirmed",
+     "note": "Gallup's poll was fielded May 1-23, 2024. It reports 'A record-high 32% of U.S. voters' (registered voters) would only vote for a candidate who shares their abortion views. It also says 'nearly twice as many pro-choice voters (40%) as pro-life voters (22%)' say so. The comparison group 'All U.S. voters' means registered voters."
+    },
+    {
+     "id": "c6",
+     "verdict": "confirmed",
+     "note": "Pew's March 12, 2026 report (survey Jan. 20-26, 2026, 8,512 adults), page 8: 'More than half of Americans (55%) say medication abortion should be legal in their state, while a much smaller share (26%) say it should be illegal.' It says Dem/Lean Dem 'overwhelmingly say medication abortion should be legal in their state (76%).'"
+    },
+    {
+     "id": "r0",
+     "verdict": "confirmed",
+     "note": "Ballotpedia (Dec. 19, 2024) reports that campaigns for abortion-rights measures 'reported $246.9 million in contributions' and opposing campaigns '$30.2 million', across 11 measures in ten states in November 2024. It says the Fairness Project gave 'more than $22.3 million' in Arizona, Florida, Missouri, Montana and Nebraska."
+    },
+    {
+     "id": "r1",
+     "verdict": "confirmed",
+     "note": "KCUR (Dec. 1, 2024): 'Amendment 3 ultimately passed with 51.6% of the vote', and 'the Amendment 3 campaign - backed by more than $31 million in donations'. It names the coalition as 'headed by the ACLU of Missouri, Abortion Action Missouri, Planned Parenthood Great Plains and Planned Parenthood Great Rivers.'"
+    },
+    {
+     "id": "r2",
+     "verdict": "confirmed",
+     "note": "The NNAF annual report covers July 2021 to June 2022. Its May 2022 timeline entry says 'in the days following the leak individual donors gave over $2.4 million to the local abortion funds in our network.' The director's letter says 'Immediately after the Dobbs decision, abortion funds experienced spikes in donations and volunteers.'"
+    },
+    {
+     "id": "r3",
+     "verdict": "confirmed",
+     "note": "The NNAF one-pager's charts show abortion funding of $8,083,200 in 2020 and $37,602,401 in 2024, with practical support of $13,072,358 in 2024. Callers supported were 70% in 2022 and 54% in 2024 ('BUT FROM 2022 TO 2024, THE PERCENTAGE OF CALLERS WHO RECEIVED SUPPORT DROPPED 70% 54%'). The quote appears. The data run on fiscal years from June 30 to July 1."
+    },
+    {
+     "id": "r4",
+     "verdict": "confirmed",
+     "note": "The URL returned If/When/How content that shows '$4.8M' with the caption 'dollars our Repro Legal Defense Fund has paid in bail and bond since 2021', and '13,000+' with 'inquiries fielded by our Repro Legal Helpline'. The page carries no date; it shows a 2026 copyright."
+    },
+    {
+     "id": "r5",
+     "verdict": "confirmed",
+     "note": "KFF's tracker reads 'Last updated on November 4, 2026'. It records Missouri voters rejecting an amendment that 'would have repealed' the 2024 Right to Reproductive Freedom Initiative, Virginia and Nevada affirming abortion rights in their constitutions, and the failure of an Idaho measure for a statute guaranteeing abortion until viability. KFF does not say whether the Missouri measure was referred by the legislature, but the finding does not claim that."
+    },
+    {
+     "id": "sp0",
+     "verdict": "confirmed",
+     "note": "KCUR says 'The Reale Justice Network in a February press release' 'announced its reproductive justice workers could not support the measure', saying the measure followed Roe by 'offering up the most impacted people as a sacrifice for others.' Its leader said 'the amendment didn't go far enough in expanding abortion access.' The article does not print the year, but it is dated Dec. 2024 and covers the 2024 campaign, so February 2024 is the plain reading. KCUR also describes Pamela Merritt pushing for no-limit language and stepping away from the coalition."
+    },
+    {
+     "id": "sp1",
+     "verdict": "confirmed",
+     "note": "SisterSong: 'Mainstream movements have focused on keeping abortion legal as an individual choice. That is necessary, but not enough.'"
+    },
+    {
+     "id": "sp2",
+     "verdict": "confirmed",
+     "note": "KFF's press release (Nov. 6, 2024), drawing on AP VoteCast, says 'Trump won support from about three in ten voters who voted in favor of abortion access' in Nevada, Arizona and Missouri, and about a quarter in Montana."
+    },
+    {
+     "id": "sp3",
+     "verdict": "confirmed",
+     "note": "PRRI's 2023 American Values Atlas: 36% of Americans say they would only vote for a candidate who shares their views on abortion. Among those saying abortion should be legal in all or most cases the figure is 38% (47% call it one of many factors, 15% not a major issue). The figure is 36% among those saying it should be illegal in all or most cases."
+    }
+   ],
+   "ties": []
+  }
+ }
+}
