@@ -345,7 +345,12 @@ readers judge whether each tie, if true, would show the need moves the group mor
 them find unfit (it says who favors the group, points the other way, is about something else, compares the group with
 itself or with no one, or is about an institution and not its members) is recorded in `audit.json` and on its row
 (`unfit`, `unfit_why`), and the page shows that need's Drives and Interest score as "not shown" and lists it last with
-the reason. The need and its tie stay on the page.
+the reason. The need and its tie stay on the page. Before a new group is filed its page is read the way a visitor reads
+it: `review.js` has a reader list faults on a trial build and a second reader keep the real ones, `edit.js` has an editor
+rewrite the research's words for each and a third reader try to break each rewrite, and `collect.py --page-text`,
+`--review` and `--edits` carry each step to the next; `apply.py` applies `edits/<key>.json` to a copy of the research
+(an edit whose words are no longer there is refused, a drop marks and never removes, a whole need is never dropped, a
+group already filed takes none). A fault in the layout is fixed in `render_site.py` for every group instead.
 `factcheck/` re-checks published rows with a Workflow run (`batches.py` cuts the rows not yet judged,
 `factcheck.js` runs one adversarial check, a primary-source second look and a refute check, `verdicts.py` rebuilds every
 verdict from the run journals, `apply.py` files them); `factcheck/judged.json` is the record of every row's verdict, and a
