@@ -1,0 +1,2022 @@
+{
+ "key": "anti-abortion-activists",
+ "research": {
+  "name": "Anti-abortion activists",
+  "aka": [
+   "pro-life activists",
+   "the pro-life movement",
+   "right-to-life advocates",
+   "the anti-abortion movement"
+  ],
+  "definition": "Anti-abortion activists are people in the United States who work through advocacy groups, campaigns, churches and pregnancy-help centres to end or limit legal abortion. The organised movement includes National Right to Life, SBA Pro-Life America, March for Life, Students for Life of America, Americans United for Life, the U.S. Conference of Catholic Bishops' pro-life office and pregnancy centre networks, plus a smaller abolitionist wing that wants abortion treated as homicide. The activists are a small, engaged part of two much larger populations that are easily confused with them: the 42% of U.S. adults who call themselves pro-life (Gallup, 2026) and the 36% who say abortion should be illegal in all or most cases (Pew, 2024). Those wider populations do not always share the organisations' positions, most clearly on penalties for women and on exceptions.",
+  "size": "No count of activists exists. About 42 percent of U.S. adults called themselves pro-life in May 2026 (Gallup), and 36 percent said abortion should be illegal in all or most cases in April 2024 (Pew). The organised core is far smaller: SBA Pro-Life America claims over 1 million advocates and Students for Life of America over 1,500 student groups (2026 websites).",
+  "size_evidence": {
+   "kind": "survey",
+   "finding": "In Gallup's May 1-17, 2026 telephone poll of 1,001 U.S. adults, 42% described themselves as pro-life and 53% as pro-choice.",
+   "source_title": "Dobbs' Lasting Impact on Abortion",
+   "publisher": "Gallup",
+   "year": "2026",
+   "url": "https://news.gallup.com/poll/711401/dobbs-lasting-impact-abortion.aspx",
+   "quote": "42% of Americans currently describe themselves as \"pro-life,\"",
+   "question": "With respect to the abortion issue, would you consider yourself to be pro-choice or pro-life?",
+   "group_reading": "42% pro-life",
+   "comparison_reading": "53% pro-choice",
+   "comparison_group": "U.S. adults identifying as pro-choice"
+  },
+  "organised": "National advocacy and lobbying groups (National Right to Life with state affiliates; SBA Pro-Life America with its Women Speak Out PAC and door-to-door voter-contact program; Americans United for Life writing model state laws and litigating), mass events (the annual March for Life in Washington and state marches), campus chapters (Students for Life of America, 1,500+ groups), the Catholic bishops' pro-life office and parish networks such as Walking with Moms in Need, and about 2,775 pregnancy centres. A smaller abolitionist wing works through state bills that would treat abortion as homicide, against the opposition of the main organisations.",
+  "speaks_for": "On the record: SBA Pro-Life America (president Marjorie Dannenfelser), National Right to Life (president Carol Tobias), Students for Life of America (Kristan Hawkins), March for Life, Americans United for Life, and the USCCB Committee on Pro-Life Activities. More than 70 such leaders signed the May 2022 letter opposing penalties for women. State Catholic conferences and state right-to-life affiliates testify on state bills.",
+  "record_note": "The record speaks unevenly for the three populations. No survey of activists or members of the organised movement was found, so the movement's needs rest on its own platform pages, press releases, letters, testimony and self-reported spending. Gallup measures pro-life identification but published no breakdown of what pro-life identifiers want. Pew's March 2022 survey (before Dobbs) is the only source opened that breaks views down by people who say abortion should be illegal in all or most cases; later Pew web reports refused access. Where no source covers the group, White evangelical Protestants or Republicans are used as look-alike populations and are named as such. The organisations and their wider population disagree on at least one point the reader must know: most people who say abortion should be illegal would penalise women, and the main organisations reject that.",
+  "comparison": "U.S. adults; where Pew allows it, people who say abortion should be illegal in all or most cases are set against U.S. adults, with White evangelical Protestants or Republicans as named look-alikes where no source separates the group. No source separated people who hold the view but are not active.",
+  "needs": [
+   {
+    "need": "Anti-abortion activists need the law to protect unborn children from conception onward as persons with a right to life.",
+    "rung": "safety",
+    "value": "Right to life",
+    "measured_by": "Number of states banning abortion throughout pregnancy, and whether courts or legislatures treat the unborn as legal persons.",
+    "conflict": "abortion and reproductive rights",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "93%",
+    "tie_claim": "A larger share of people who say abortion should be illegal in all cases than of U.S. adults say a fetus is a person with rights.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's March 2022 survey, 93% of those who say abortion should be illegal in all cases, and 71% of those who say illegal with some exceptions, said the statement that human life begins at conception, so a fetus is a person with rights, describes their views extremely or very well, against 38% of U.S. adults.",
+      "source_title": "America's Abortion Quandary",
+      "publisher": "Pew Research Center",
+      "year": "2022",
+      "url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf",
+      "quote": "Nearly four-in-ten endorse the notion that \"human life begins at conception, so a fetus is a person with rights\" (26% say this describes their views extremely well, 12% very well)",
+      "question": "How well does the statement 'Human life begins at conception, so a fetus is a person with rights' describe your views?",
+      "group_reading": "93% (illegal in all cases); 71% (illegal, some exceptions)",
+      "comparison_reading": "38%",
+      "comparison_group": "U.S. adults"
+     },
+     {
+      "kind": "platform",
+      "finding": "The March for Life's home page calls abortion the most significant human rights abuse of the present day.",
+      "source_title": "March for Life home page",
+      "publisher": "March for Life",
+      "year": "2026",
+      "url": "https://marchforlife.org/",
+      "quote": "Abortion is the most significant human rights abuse of our time."
+     },
+     {
+      "kind": "statistics",
+      "finding": "As of November 16, 2026, abortion was banned in 13 states, with gestational limits between 6 and 12 weeks in 7 more.",
+      "source_title": "Abortion in the U.S. Dashboard",
+      "publisher": "KFF",
+      "year": "2026",
+      "url": "https://www.kff.org/womens-health-policy/dashboard/abortion-in-the-u-s-dashboard/",
+      "quote": "Abortion banned in 13 states: Alabama, Arkansas, Idaho, Indiana, Kentucky, Louisiana, Mississippi"
+     }
+    ],
+    "against": [
+     {
+      "point": "Many in the wider population hold the view only partly: in 2022, 41% of people who said abortion should be illegal in all or most cases also said the decision should belong solely to the pregnant woman at least somewhat well, and 36% would allow abortion after rape.",
+      "quote": "And four-in-ten abortion opponents (41%) say the statement \"the decision about whether to have an abortion should belong solely to the pregnant woman\" describes their own view at least \"somewhat\" well.",
+      "source_title": "America's Abortion Quandary (Pew Research Center, 2022)",
+      "url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf"
+     },
+     {
+      "point": "The Pew data were collected before Dobbs and describe people who say abortion should be illegal, not activists."
+     }
+    ]
+   },
+   {
+    "need": "Anti-abortion activists need a national limit on abortion so that protection for unborn children does not depend on the state their mother lives in.",
+    "rung": "safety",
+    "value": "Equal protection",
+    "measured_by": "Whether Congress passes a national gestational limit or other federal protection for the unborn.",
+    "conflict": "abortion and reproductive rights",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "",
+    "tie_claim": "Anti-abortion organisations back a national abortion standard more strongly than the Republican Party's 2024 platform does.",
+    "evidence": [
+     {
+      "kind": "platform",
+      "finding": "In December 2026 SBA Pro-Life America wrote that the movement must push for a national standard, citing abortions that rose after Dobbs despite state protections.",
+      "source_title": "5 Reasons the GOP Must Rally Around National Pro-Life Protections",
+      "publisher": "SBA Pro-Life America",
+      "year": "2026",
+      "url": "https://sbaprolife.org/latest-news/5-reasons-the-gop-must-rally-around-national-pro-life-protections",
+      "quote": "To reverse this trend, the pro-life movement must push for a national standard."
+     },
+     {
+      "kind": "record",
+      "finding": "The 2024 Republican platform said the power over abortion had been given to the states and to a vote of the people, and dropped the earlier call for federal protection.",
+      "source_title": "2024 Republican Party Platform",
+      "publisher": "The American Presidency Project, UC Santa Barbara",
+      "year": "2024",
+      "url": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform",
+      "quote": "After 51 years, because of us, that power has been given to the States and to a vote of the People.",
+      "group_reading": "SBA: national standard needed",
+      "comparison_reading": "Platform: decided by the states",
+      "comparison_group": "Republican Party platform, 2024"
+     },
+     {
+      "kind": "news",
+      "finding": "On July 2, 2024 SBA's president warned that removing national protections for the unborn from the platform would hurt party unity and pro-life enthusiasm.",
+      "source_title": "Pro-life activists react to GOP platform change on abortion at Trump's direction",
+      "publisher": "Catholic Review (OSV News)",
+      "year": "2024",
+      "url": "https://catholicreview.org/pro-life-activists-react-to-gop-platform-change-on-abortion-at-trumps-direction/",
+      "quote": "would be a miscalculation that would hurt party unity and destroy pro-life enthusiasm"
+     }
+    ],
+    "against": [
+     {
+      "point": "The movement accepted the platform that dropped national protection: on July 8, 2024 SBA's president said the party remained strongly pro-life at the national level, and PBS reported that critics largely fell in line.",
+      "quote": "The Republican Party remains strongly pro-life at the national level.",
+      "source_title": "Pro-life activists react to GOP platform change on abortion at Trump's direction",
+      "url": "https://catholicreview.org/pro-life-activists-react-to-gop-platform-change-on-abortion-at-trumps-direction/"
+     },
+     {
+      "point": "No survey was found that measures support for a federal limit, as against leaving abortion to the states, among pro-life identifiers or people who say abortion should be illegal."
+     }
+    ]
+   },
+   {
+    "need": "Anti-abortion activists need state limits on abortion to hold against abortion pills mailed in from other states.",
+    "rung": "safety",
+    "value": "Rule of law",
+    "measured_by": "Abortions by mailed pills in states with bans; FDA dispensing rules; court rulings on shield laws and the Comstock Act.",
+    "conflict": "abortion and reproductive rights",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "",
+    "tie_claim": "A larger share of Republicans than of U.S. adults say medication abortion should be illegal in their state.",
+    "evidence": [
+     {
+      "kind": "platform",
+      "finding": "SBA Pro-Life America estimated in December 2026 that mail-order abortion drugs end 15,000 unborn lives a month in states with pro-life laws.",
+      "source_title": "5 Reasons the GOP Must Rally Around National Pro-Life Protections",
+      "publisher": "SBA Pro-Life America",
+      "year": "2026",
+      "url": "https://sbaprolife.org/latest-news/5-reasons-the-gop-must-rally-around-national-pro-life-protections",
+      "quote": "mail-order abortion drugs end the lives of 15,000 unborn babies every month in pro-life states alone."
+     },
+     {
+      "kind": "platform",
+      "finding": "Students for Life of America delivered nearly 13,000 petitions to the Justice Department in 2026 calling for enforcement of the Comstock Act, as Louisiana, Alabama and Arkansas sued California, Massachusetts and New York over shield laws.",
+      "source_title": "NO MORE: Louisiana, Arkansas, Alabama AGs Take Shield Law States to SUPREME COURT",
+      "publisher": "Students for Life of America",
+      "year": "2026",
+      "url": "https://studentsforlife.org/2026/10/02/no-more-louisiana-arkansas-alabama-ags-take-shield-law-states-to-supreme-court-for-trafficking-chemical-abortion-pills-into-pro-life-states-breaking-laws/",
+      "quote": "Earlier this year, Students for Life of America (SFLA) delivered nearly 13,000 petitions"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's April 2024 survey, 32% of Republicans said medication abortion should be illegal in their state, against 20% of U.S. adults.",
+      "source_title": "Broad Public Support for Legal Abortion Persists 2 Years After Dobbs",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/05/PP_2024.5.13_abortion_REPORT.pdf",
+      "quote": "Republicans are closely split but are slightly more likely to say it should be legal (37%) than illegal (32%).",
+      "question": "Should medication abortion be legal or illegal in your state?",
+      "group_reading": "32% illegal",
+      "comparison_reading": "20% illegal",
+      "comparison_group": "U.S. adults"
+     }
+    ],
+    "against": [
+     {
+      "point": "The look-alike population is divided: more Republicans say medication abortion should be legal (37%) than illegal (32%), and 51% of White evangelical Protestants oppose laws making it illegal to receive abortion pills by mail.",
+      "quote": "Latter-day Saints (53%) and white evangelical Protestants (51%) are the least likely to do so.",
+      "source_title": "Abortion Views in All 50 States (PRRI, 2023)",
+      "url": "https://www.prri.org/research/abortion-views-in-all-50-states/"
+     },
+     {
+      "point": "Most U.S. adults back the pill: 61% favoured mifepristone being available as a prescription drug in May 2024.",
+      "source_title": "Gallup Poll Social Series final topline, May 1-23, 2024",
+      "url": "https://news.gallup.com/file/poll/645839/2024_06_13_Abortion.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Anti-abortion activists need federal tax money kept from paying for abortion.",
+    "rung": "self-actualization",
+    "value": "Conscience",
+    "measured_by": "Whether the Hyde Amendment and similar riders remain in federal spending and health laws.",
+    "conflict": "taxes and the size of government",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "",
+    "tie_claim": "A larger share of anti-abortion organisations than of U.S. adults treat the ban on federal abortion funding as non-negotiable.",
+    "evidence": [
+     {
+      "kind": "platform",
+      "finding": "When President Trump suggested in early 2026 that Republicans be flexible on the Hyde Amendment, SBA, Students for Life, Live Action, March for Life, AUL and others answered that Hyde was not negotiable.",
+      "source_title": "No Hyde, No Deal: Pro-Life Leaders Respond to Trump's Call for 'Flexibility'",
+      "publisher": "SBA Pro-Life America",
+      "year": "2026",
+      "url": "https://sbaprolife.org/latest-news/no-hyde-no-deal-pro-life-leaders-respond-to-trumps-call-for-flexibility",
+      "quote": "Hyde must be included in any Obamacare reform bill or it will be a pro-abortion vote."
+     },
+     {
+      "kind": "platform",
+      "finding": "Americans United for Life describes the Hyde Amendment as protecting taxpayers' conscience and cites a Knights of Columbus survey that nearly 6 in 10 U.S. adults support it.",
+      "source_title": "Why the Hyde Amendment Matters",
+      "publisher": "Americans United for Life",
+      "year": "2025",
+      "url": "https://aul.org/hyde-amendment/",
+      "quote": "protects the conscience rights of millions of Americans",
+      "group_reading": "Treated as non-negotiable by the organisations",
+      "comparison_reading": "Nearly 6 in 10 support Hyde",
+      "comparison_group": "U.S. adults (Knights of Columbus survey cited by AUL)"
+     }
+    ],
+    "against": [
+     {
+      "point": "By AUL's own figure the need is widely shared: nearly 6 in 10 U.S. adults support Hyde, and that figure comes from a survey sponsored by a Catholic fraternal group.",
+      "quote": "nearly 6 in 10 Americans support Hyde",
+      "source_title": "Why the Hyde Amendment Matters",
+      "url": "https://aul.org/hyde-amendment/"
+     },
+     {
+      "point": "No survey was found that compares support for Hyde among pro-life identifiers or people who say abortion should be illegal with U.S. adults."
+     }
+    ]
+   },
+   {
+    "need": "Anti-abortion activists need to act on religious teaching about the sanctity of unborn life in public law and in pregnancy-help work.",
+    "rung": "self-actualization",
+    "value": "Religious faith",
+    "measured_by": "Whether laws and courts let believers and religious institutions act on their convictions about abortion.",
+    "conflict": "religion in public life and religious liberty",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "",
+    "tie_claim": "A larger share of White evangelical Protestants than of U.S. adults say religion is extremely or very important in shaping their views on abortion.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's March 2022 survey, 73% of White evangelical Protestants said religion is extremely or very important in shaping their views on abortion, against 36% of U.S. adults.",
+      "source_title": "America's Abortion Quandary",
+      "publisher": "Pew Research Center",
+      "year": "2022",
+      "url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf",
+      "quote": "White evangelical Protestants stand out: 73% say religion is at least \"very\" important in shaping their views on abortion, including about half (52%) who say it is extremely important.",
+      "question": "How important is religion in shaping your views on abortion?",
+      "group_reading": "73%",
+      "comparison_reading": "36%",
+      "comparison_group": "U.S. adults"
+     },
+     {
+      "kind": "survey",
+      "finding": "Among U.S. adults who say religion is extremely important in shaping their views about abortion, 81% say abortion should generally be illegal, against 37% of all U.S. adults.",
+      "source_title": "America's Abortion Quandary",
+      "publisher": "Pew Research Center",
+      "year": "2022",
+      "url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf",
+      "quote": "Among those who say religion is extremely important to their views, 81% say abortion should generally be illegal",
+      "group_reading": "81% illegal",
+      "comparison_reading": "37% illegal",
+      "comparison_group": "U.S. adults"
+     },
+     {
+      "kind": "platform",
+      "finding": "The Catholic bishops' pro-life office runs Walking with Moms in Need, which connects pregnant women with help through their local parish.",
+      "source_title": "Pro-Life Activities",
+      "publisher": "U.S. Conference of Catholic Bishops",
+      "year": "2026",
+      "url": "https://www.usccb.org/prolife",
+      "quote": "can turn to her local Catholic Church and be connected with the resources she needs."
+     }
+    ],
+    "against": [
+     {
+      "point": "Religion weighs much less for some anti-abortion constituencies: only 41% of Catholics say it is very or extremely important in shaping their abortion views.",
+      "quote": "Catholics are significantly less likely to say religion is important in shaping their views: 41% say it is important, including 21% who say it is extremely important.",
+      "source_title": "America's Abortion Quandary (Pew Research Center, 2022)",
+      "url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf"
+     },
+     {
+      "point": "The figures describe White evangelicals as a look-alike population; no survey of activists' religious practice was found."
+     }
+    ]
+   },
+   {
+    "need": "Anti-abortion activists need parents to be told before a doctor performs an abortion on a minor daughter.",
+    "rung": "belonging",
+    "value": "Parental authority",
+    "measured_by": "Number of states requiring parental notice or consent before a minor's abortion.",
+    "conflict": "family policy (child care, parental leave, the child tax credit)",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "",
+    "tie_claim": "A larger share of White evangelical Protestants than of U.S. adults say doctors should notify a parent before performing an abortion on a minor.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's March 2022 survey, 89% of White evangelical Protestants said doctors should be required to notify a parent or guardian before an abortion on a minor, against 70% of U.S. adults.",
+      "source_title": "America's Abortion Quandary",
+      "publisher": "Pew Research Center",
+      "year": "2022",
+      "url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf",
+      "quote": "Seven-in-ten U.S. adults say that doctors or other health care providers should be required to notify a parent or legal guardian if the pregnant woman seeking an abortion is under 18",
+      "question": "Before performing an abortion, should doctors or providers be required to notify a parent or legal guardian if the pregnant woman is under 18?",
+      "group_reading": "89%",
+      "comparison_reading": "70%",
+      "comparison_group": "U.S. adults"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same survey, 90% of conservative Republicans backed parental notification, against 70% of U.S. adults.",
+      "source_title": "America's Abortion Quandary",
+      "publisher": "Pew Research Center",
+      "year": "2022",
+      "url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf",
+      "quote": "conservative Republicans are somewhat more likely than moderate and liberal Republicans to take this position (90% vs. 77%).",
+      "group_reading": "90%",
+      "comparison_reading": "70%",
+      "comparison_group": "U.S. adults"
+     }
+    ],
+    "against": [
+     {
+      "point": "Most U.S. adults (70%) already agree, so the gap is one of degree; the figures describe look-alike populations, not activists, and were collected before Dobbs."
+     }
+    ]
+   },
+   {
+    "need": "Anti-abortion activists need pregnancy centres to be free to counsel women toward birth without state-scripted notices about abortion.",
+    "rung": "esteem",
+    "value": "Free speech",
+    "measured_by": "Court rulings and state laws on what pregnancy centres must tell clients; number of centres operating.",
+    "conflict": "free speech and the press",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "",
+    "tie_claim": "Anti-abortion pregnancy centres, not U.S. health providers in general, won the Supreme Court ruling against California's required abortion notices.",
+    "evidence": [
+     {
+      "kind": "record",
+      "finding": "In NIFLA v. Becerra (June 26, 2018, 5-4), two crisis pregnancy centres and an organisation of such centres won a ruling that California's required notice to licensed centres likely violates the First Amendment.",
+      "source_title": "National Institute of Family and Life Advocates v. Becerra, 585 U.S. (2018)",
+      "publisher": "Legal Information Institute, Cornell Law School",
+      "year": "2018",
+      "url": "https://www.law.cornell.edu/supremecourt/text/16-1140",
+      "quote": "The licensed notice likely violates the First Amendment."
+     },
+     {
+      "kind": "expert_data",
+      "finding": "The Charlotte Lozier Institute counted 2,775 pregnancy centres in 2024 that saw over 1 million new clients and provided services and goods it valued at over $452 million.",
+      "source_title": "New: Pregnancy Centers Provided Over $452 Million in Services and Goods to Families",
+      "publisher": "Charlotte Lozier Institute",
+      "year": "2024",
+      "url": "https://lozierinstitute.org/new-pregnancy-centers-provided-over-452-million-in-services-and-goods-to-families/",
+      "quote": "2,775 pregnancy centers provided a value of over $452 million"
+     }
+    ],
+    "against": [
+     {
+      "point": "The ruling was 5-4 and dates from 2018; the centre counts and dollar values are the Lozier Institute's own estimates from centres' reports, not an independent audit.",
+      "source_title": "Legal Information Institute; Charlotte Lozier Institute",
+      "url": "https://www.law.cornell.edu/supremecourt/text/16-1140"
+     }
+    ]
+   },
+   {
+    "need": "Anti-abortion activists in the abolitionist wing need women who obtain abortions to face the criminal law that applies to killing a born person.",
+    "rung": "below-floor",
+    "value": "Equal protection",
+    "measured_by": "Whether state bills that would prosecute women for their own abortions pass.",
+    "conflict": "race, policing and criminal justice",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "78%",
+    "tie_claim": "A larger share of people who say abortion should be illegal in all cases than of U.S. adults say a woman who has an illegal abortion should face a penalty.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's March 2022 survey, 78% of those who say abortion should be illegal in all cases, and 73% of those who say illegal with some exceptions, said a woman who had an abortion where it was illegal should face a penalty, against 47% of U.S. adults.",
+      "source_title": "America's Abortion Quandary",
+      "publisher": "Pew Research Center",
+      "year": "2022",
+      "url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf",
+      "quote": "While about half of the public (47%) says a woman who has an illegal abortion should face a penalty, a nearly identical share (50%) says she should not.",
+      "question": "If an abortion was carried out in a situation where it was illegal, should the woman who had the abortion face a penalty?",
+      "group_reading": "78% (illegal in all cases); 73% (illegal, some exceptions)",
+      "comparison_reading": "47%",
+      "comparison_group": "U.S. adults"
+     },
+     {
+      "kind": "record",
+      "finding": "Testimony on North Dakota House Bill 1373 (February 2025) records that its proponents held that the U.S. and state constitutions require the state to treat abortion as murder, with a criminal penalty for the woman.",
+      "source_title": "Testimony on House Bill 1373, Criminalizing Women Who Have Abortions",
+      "publisher": "North Dakota Legislative Assembly (testimony of the North Dakota Catholic Conference)",
+      "year": "2025",
+      "url": "https://ndlegis.gov/assembly/69-2025/testimony/HHUMSER-1373-20250205-35194-A-DODSON_CHRISTOPHER.pdf",
+      "quote": "Proponents of HB 1373 claim that the 14th Amendment of the United States Constitution and Article 1, Section 1 of the North Dakota Constitution require the state to treat abortion statutorily the same as murder."
+     }
+    ],
+    "against": [
+     {
+      "point": "The main organisations reject the need: in May 2022 more than 70 leaders, including those of National Right to Life, SBA, March for Life, AUL and the bishops' pro-life committee, called any measure punishing women not pro-life.",
+      "quote": "We state unequivocally that any measure seeking to criminalize or punish women is not pro-life",
+      "source_title": "Catholic, pro-life leaders: Women shouldn't be punished for abortion (EWTN News)",
+      "url": "https://www.ewtnnews.com/world/us/catholic-pro-life-leaders-women-shouldnt-be-punished-for-abortion?redirectedfrom=cna"
+     },
+     {
+      "point": "The Pew figures come from a poll population, not activists, and were collected before Dobbs; Pew did not ask what penalty, and many chose 'not sure' over jail."
+     }
+    ]
+   },
+   {
+    "need": "Anti-abortion activists need embryos created in fertility treatment to be treated as human lives rather than as disposable material.",
+    "rung": "safety",
+    "value": "Right to life",
+    "measured_by": "State laws on creating, storing and discarding embryos in IVF, and movement scorecards on them.",
+    "conflict": "health care",
+    "status": "likely",
+    "scenario": "If more state courts or legislatures follow Alabama's Supreme Court in treating IVF embryos as more than property, anti-abortion activists will need rules on how fertility clinics create and dispose of embryos.",
+    "reasoning": "SBA Pro-Life America praised the 2024 Alabama ruling that embryos are not inanimate objects, urged a Louisiana-style law requiring IVF to be practised more ethically, and opposed the federal Right to IVF Act for having no respect for created embryos. More such rulings would turn that stated position into a legislative demand.",
+    "would_confirm": "Anti-abortion organisations lobbying for, or scoring votes on, state bills that limit embryo destruction in IVF.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "tie_claim": "Anti-abortion organisations seek more protection for IVF embryos than the Republican Party's 2024 platform does.",
+    "evidence": [
+     {
+      "kind": "platform",
+      "finding": "In February 2024 SBA Pro-Life America said it favoured Alabama adopting a law like Louisiana's, which it described as requiring IVF to be practised in a more ethical way.",
+      "source_title": "America's Leading Political Pro-Life Group Urges More Ethical IVF Policies",
+      "publisher": "SBA Pro-Life America",
+      "year": "2024",
+      "url": "https://sbaprolife.org/newsroom/press-releases/americas-leading-political-pro-life-group-urges-more-ethical-ivf-policies",
+      "quote": "SBA Pro-Life America is in favor of Alabama adopting a law similar to Louisiana's."
+     },
+     {
+      "kind": "platform",
+      "finding": "In June 2024 SBA opposed the Senate Right to IVF package because it funds assisted reproduction without respect for created embryos.",
+      "source_title": "TODAY: Senate Dems Push 'Anything Goes' IVF Bill, No Protections for Parents or Embryos",
+      "publisher": "SBA Pro-Life America",
+      "year": "2024",
+      "url": "https://sbaprolife.org/newsroom/press-releases/today-senate-dems-push-anything-goes-ivf-bill-no-protections-for-parents-or-embryos",
+      "quote": "funds assisted reproductive technologies with no respect for created embryos"
+     },
+     {
+      "kind": "record",
+      "finding": "The 2024 Republican platform promised to support access to IVF with no mention of protecting embryos.",
+      "source_title": "2024 Republican Party Platform",
+      "publisher": "The American Presidency Project, UC Santa Barbara",
+      "year": "2024",
+      "url": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform",
+      "quote": "We will oppose Late Term Abortion, while supporting mothers and policies that advance Prenatal Care, access to Birth Control, and IVF (fertility treatments)."
+     }
+    ],
+    "against": [
+     {
+      "point": "SBA itself backs continued IVF, saying Alabama can allow IVF while respecting embryos, so the movement's largest political group avoids restricting the treatment.",
+      "quote": "allow the continued practice of IVF with care for those suffering from infertility and respect life created through the IVF",
+      "source_title": "America's Leading Political Pro-Life Group Urges More Ethical IVF Policies",
+      "url": "https://sbaprolife.org/newsroom/press-releases/americas-leading-political-pro-life-group-urges-more-ethical-ivf-policies"
+     },
+     {
+      "point": "No survey of pro-life identifiers or of people who say abortion should be illegal on IVF was opened; the Catholic bishops' page on reproductive technology refused access."
+     }
+    ]
+   },
+   {
+    "need": "Anti-abortion activists need a lawful route to restore protection for unborn children after voters write an abortion right into a state constitution.",
+    "rung": "safety",
+    "value": "Self-government",
+    "measured_by": "Repeal referrals, amendment rules and court cases on voter-approved abortion rights, and their results.",
+    "conflict": "election rules and democracy reform",
+    "status": "likely",
+    "scenario": "If abortion-rights amendments keep winning statewide votes, as seven did in 2024, anti-abortion activists will need routes other than a fresh popular vote to restore protections.",
+    "reasoning": "Campaigns describing themselves as pro-life lost all three of their ballot measures in 2022 and 2023, and in 2026 a Missouri measure to repeal the 2024 abortion-rights amendment failed with 56% voting no. Repeated losses at the ballot make other routes the only remaining ones.",
+    "would_confirm": "Anti-abortion organisations backing new repeal referrals, higher thresholds for constitutional amendments, or lawsuits to narrow voter-approved abortion rights.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "tie_claim": "Missouri voters who backed the 2026 repeal measure favour repealing the state's abortion-rights amendment at a far higher rate than Missouri voters overall.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In the NORC/KFF survey of 2026 voters, about eight in ten Missouri voters who voted yes on Amendment 3 supported each provision, including repeal of the abortion right, while 58% of all Missouri voters opposed repeal.",
+      "source_title": "Abortion on the Ballot in 2026: Polling Insights from Voters in Four States",
+      "publisher": "KFF",
+      "year": "2026",
+      "url": "https://www.kff.org/public-opinion/abortion-on-the-ballot-in-2026-polling-insights-from-voters-in-four-states/",
+      "quote": "About eight in ten Missouri voters who voted 'yes' on Amendment 3 support each of the provisions.",
+      "group_reading": "About 80% support repeal",
+      "comparison_reading": "58% oppose repeal",
+      "comparison_group": "All Missouri voters, 2026"
+     },
+     {
+      "kind": "news",
+      "finding": "Ballotpedia counted seven abortion-related measures in 2022 and 2023; all three whose campaigns called themselves pro-life were rejected.",
+      "source_title": "Right-to-abortion amendments adopted in seven states and rejected in three",
+      "publisher": "Ballotpedia News",
+      "year": "2024",
+      "url": "https://news.ballotpedia.org/?p=39849",
+      "quote": "Three of the abortion-related measures on the ballot had campaigns that described themselves as pro-life."
+     }
+    ],
+    "against": [
+     {
+      "point": "Reversal is unpopular where it was tried: 58% of Missouri voters opposed repeal in 2026.",
+      "quote": "a majority of Missouri voters (58%) oppose repealing the constitutional right to abortion passed by voters in 2024",
+      "source_title": "Abortion on the Ballot in 2026 (KFF)",
+      "url": "https://www.kff.org/public-opinion/abortion-on-the-ballot-in-2026-polling-insights-from-voters-in-four-states/"
+     },
+     {
+      "point": "The movement also wins some votes outright: Idaho voters rejected an abortion-rights measure in 2026 with 56% voting no, and Nebraska approved a limit in 2024, so new routes may not be needed everywhere.",
+      "quote": "Voters in Idaho rejected Proposition 1, with 56% voting 'no.'",
+      "source_title": "Abortion on the Ballot in 2026 (KFF)",
+      "url": "https://www.kff.org/public-opinion/abortion-on-the-ballot-in-2026-polling-insights-from-voters-in-four-states/"
+     }
+    ]
+   },
+   {
+    "need": "Anti-abortion activists need pregnant women to get financial help and affordable medical care so that cost does not end a pregnancy.",
+    "rung": "safety",
+    "value": "Care for mothers",
+    "measured_by": "Out-of-pocket costs of pregnancy and childbirth; number of women served by pregnancy centres.",
+    "conflict": "health care",
+    "status": "current",
+    "shared_with_most": true,
+    "prevalence": "",
+    "tie_claim": "About the same share of White evangelical Protestants as of U.S. adults say more support for women during pregnancy would reduce the number of abortions.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's March 2022 survey, 70% of White evangelical Protestants and 65% of U.S. adults said more support for women during pregnancy, such as financial assistance or employment protections, would reduce the number of abortions.",
+      "source_title": "America's Abortion Quandary",
+      "publisher": "Pew Research Center",
+      "year": "2022",
+      "url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf",
+      "quote": "Majorities across both parties and other subgroups analyzed in this report say that more support for women during pregnancy would reduce the number of abortions in America.",
+      "question": "How much would more support for women during pregnancy, such as financial assistance or employment protections, change the number of abortions in the U.S.?",
+      "group_reading": "70% reduce",
+      "comparison_reading": "65% reduce",
+      "comparison_group": "U.S. adults"
+     },
+     {
+      "kind": "platform",
+      "finding": "Americans United for Life's Make Birth Free proposal calls for zero out-of-pocket costs for pregnancy and childbirth care, citing an average childbirth cost of nearly $19,000.",
+      "source_title": "Make Birth Free",
+      "publisher": "Americans United for Life",
+      "year": "2025",
+      "url": "https://aul.org/law-and-policy/make-birth-free/",
+      "quote": "The Act aims to ensure that families incur zero out-of-pocket costs for pregnancy, childbirth, prenatal, and post-partum healthcare."
+     }
+    ],
+    "against": [
+     {
+      "point": "The White evangelical figure is 5 points above U.S. adults, at the edge of 'shared'; it describes a look-alike population, and was collected before Dobbs."
+     },
+     {
+      "point": "The SBA and March for Life home pages opened in this task list abortion drugs, late-term abortion and funding as top issues; only AUL's proposal and SBA's Her PLAN referral service address mothers' costs directly.",
+      "source_title": "SBA Pro-Life America home page",
+      "url": "https://sbaprolife.org/"
+     }
+    ]
+   },
+   {
+    "need": "Anti-abortion activists need parents to have paid family leave and child care so that raising a child stays within reach.",
+    "rung": "belonging",
+    "value": "Family stability",
+    "measured_by": "Access to paid family leave and affordable child care for parents of young children.",
+    "conflict": "family policy (child care, parental leave, the child tax credit)",
+    "status": "current",
+    "shared_with_most": true,
+    "prevalence": "",
+    "tie_claim": "About the same share of White evangelical Protestants as of U.S. adults say more support for parents, such as paid family leave or child care, would reduce the number of abortions.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew's March 2022 survey, 58% of White evangelical Protestants and 58% of U.S. adults said more support for parents, such as paid family leave or more child care options, would reduce the number of abortions.",
+      "source_title": "America's Abortion Quandary",
+      "publisher": "Pew Research Center",
+      "year": "2022",
+      "url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf",
+      "quote": "Six-in-ten say the same about expanding sex education and similar shares say more support for parents (58%), making it easier to place children for adoption in good homes (57%) and passing stricter abortion laws (57%) would have this effect.",
+      "question": "How much would more support for parents, such as paid family leave or more child care options, change the number of abortions in the U.S.?",
+      "group_reading": "58% reduce",
+      "comparison_reading": "58% reduce",
+      "comparison_group": "U.S. adults"
+     }
+    ],
+    "against": [
+     {
+      "point": "In the same survey Republicans (53%) were less likely than Democrats (64%) to see support for parents as reducing abortions, so the shared figure hides a party gap.",
+      "source_title": "America's Abortion Quandary (Pew Research Center, 2022)",
+      "url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf"
+     },
+     {
+      "point": "None of the movement pages opened in this task (SBA, March for Life, Students for Life, AUL home page) names paid leave or child care as a priority, so the organised movement's stake in this need is not documented."
+     }
+    ]
+   },
+   {
+    "need": "Anti-abortion activists need elected officials who share the activists' view on abortion.",
+    "rung": "esteem",
+    "value": "Representation",
+    "measured_by": "Number of officeholders endorsed by anti-abortion groups who win; votes on abortion bills.",
+    "conflict": "abortion and reproductive rights",
+    "status": "current",
+    "shared_with_most": true,
+    "prevalence": "36%",
+    "tie_claim": "About the same share of people who say abortion should be illegal in all or most cases as of U.S. adults say they will only vote for a candidate who shares their abortion views.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2023 American Values Atlas, 36% of people who say abortion should be illegal in all or most cases said they will only vote for a candidate who shares their views, the same as the 36% of U.S. adults.",
+      "source_title": "Abortion Views in All 50 States",
+      "publisher": "PRRI",
+      "year": "2023",
+      "url": "https://www.prri.org/research/abortion-views-in-all-50-states/",
+      "quote": "People who say abortion should be illegal in all or most cases have similar evaluations of candidates",
+      "question": "Would you only vote for a candidate who shares your views on abortion, consider it one of many factors, or not see it as a major issue?",
+      "group_reading": "36%",
+      "comparison_reading": "36%",
+      "comparison_group": "U.S. adults"
+     },
+     {
+      "kind": "platform",
+      "finding": "SBA Pro-Life America and Women Speak Out PAC reported spending over $92 million in the 2024 cycle, the largest in their history, with 4.3 million visits to voter homes in eight battleground states.",
+      "source_title": "2024 Election Report",
+      "publisher": "SBA Pro-Life America",
+      "year": "2024",
+      "url": "https://sbaprolife.org/voter-contact-program/2024-election-report",
+      "quote": "spent over $92 million, the largest investment in the organizations' history"
+     }
+    ],
+    "against": [
+     {
+      "point": "The share rises among some Republicans who say abortion should be illegal (45% in red and battleground states), and activists are by definition more engaged than a poll population.",
+      "quote": "Abortion matters more for voting among Republicans who say that abortion should be illegal in all or most cases.",
+      "source_title": "Abortion Views in All 50 States (PRRI)",
+      "url": "https://www.prri.org/research/abortion-views-in-all-50-states/"
+     }
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "story": "Many anti-abortion activists hold that a woman who has an abortion is a second victim of abortion, not a criminal.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "The May 12, 2022 letter signed by more than 70 national and state pro-life leaders called the mother who aborts her child a victim of Roe and rejected penalties for women.",
+     "source_title": "Catholic, pro-life leaders: Women shouldn't be punished for abortion",
+     "publisher": "EWTN News (Catholic News Agency)",
+     "year": "2022",
+     "url": "https://www.ewtnnews.com/world/us/catholic-pro-life-leaders-women-shouldnt-be-punished-for-abortion?redirectedfrom=cna",
+     "quote": "The mother who aborts her child is also Roe's victim"
+    },
+    "rejected_by": "The abolitionist wing behind bills such as North Dakota HB 1373, and most people who say abortion should be illegal, 73% to 78% of whom told Pew in 2022 that the woman should face a penalty."
+   },
+   {
+    "story": "Many anti-abortion activists hold that abortion pills taken without an in-person doctor visit are dangerous to women.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "SBA Pro-Life America's issue page on abortion drugs says up to 15% of women taking them suffer hemorrhage and that the FDA should never have removed in-person safeguards.",
+     "source_title": "Abortion Drugs",
+     "publisher": "SBA Pro-Life America",
+     "year": "2026",
+     "url": "https://sbaprolife.org/issues/abortion-drugs",
+     "quote": "As many as 15% of women taking abortion drugs suffer hemorrhage."
+    },
+    "rejected_by": "Most U.S. adults: 61% favoured mifepristone being available as a prescription drug (Gallup, May 2024) and 54% said medication abortion should be legal against 20% illegal (Pew, April 2024)."
+   },
+   {
+    "story": "Many anti-abortion activists hold that easy access to abortion leads women to be pressured into abortions they do not want.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's March 2022 survey, 55% of those who say abortion should be illegal in all cases, and 42% of those who say illegal with some exceptions, said easy access means some women will be pressured into abortion (extremely or very well), against 25% of U.S. adults.",
+     "source_title": "America's Abortion Quandary",
+     "publisher": "Pew Research Center",
+     "year": "2022",
+     "url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf",
+     "quote": "If legal abortions are too easy to get, then some pregnant women will be pressured into having an abortion even when they don't want to.",
+     "question": "How well does this statement describe your views?",
+     "group_reading": "55% (illegal in all cases); 42% (illegal, some exceptions)",
+     "comparison_reading": "25%",
+     "comparison_group": "U.S. adults"
+    },
+    "rejected_by": "Most U.S. adults; only a quarter say the statement describes their views extremely or very well."
+   },
+   {
+    "story": "Many anti-abortion activists hold that Republican leaders, once in power, back away from protecting the unborn.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "In March 2026 SBA Pro-Life America accused the Trump administration's Justice Department of siding with abortion-drug providers by moving to dismiss a state lawsuit over mail-order mifepristone.",
+     "source_title": "SHAMEFUL: Trump-Vance DOJ Sides With Abortion Drug Dealers Again in Late Friday Filing",
+     "publisher": "SBA Pro-Life America",
+     "year": "2026",
+     "url": "https://sbaprolife.org/newsroom/press-releases/shameful-trump-vance-doj-sides-with-abortion-drug-dealers-again-in-late-friday-filing",
+     "quote": "Once again, the Trump-Vance Justice Department is taking the side of abortion drug dealers."
+    },
+    "rejected_by": "The Republican Party's 2024 platform, which credits the party with returning abortion to the states."
+   }
+  ],
+  "arguments": [
+   {
+    "premise": "An argument from the personhood of the unborn: a fetus is a human being from conception, so abortion is killing a person.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In open-ended answers to Pew in March 2022, the most common reason given by respondents who disapproved of abortion was that a fetus is a person or that abortion is murder.",
+     "source_title": "America's Abortion Quandary",
+     "publisher": "Pew Research Center",
+     "year": "2022",
+     "url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf",
+     "quote": "the most common reason being a belief that a fetus is a person or that abortion is murder"
+    },
+    "weighed_less_by": "Most U.S. adults: 38% say the statement that life begins at conception and a fetus is a person with rights describes them extremely or very well."
+   },
+   {
+    "premise": "An appeal to religious teaching on the sanctity of life.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Pew found in 2022 that 81% of U.S. adults who say religion is extremely important to their abortion views say abortion should generally be illegal, against 37% of all U.S. adults.",
+     "source_title": "America's Abortion Quandary",
+     "publisher": "Pew Research Center",
+     "year": "2022",
+     "url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf",
+     "quote": "Among those who say religion is extremely important to their views, 81% say abortion should generally be illegal",
+     "group_reading": "81% illegal",
+     "comparison_reading": "37% illegal",
+     "comparison_group": "U.S. adults"
+    },
+    "weighed_less_by": "Religiously unaffiliated adults, 7% of whom say religion shapes their abortion views."
+   },
+   {
+    "premise": "An appeal to the Constitution and the founders: the 14th Amendment's guarantee that no person be denied life applies to the unborn.",
+    "evidence": {
+     "kind": "news",
+     "finding": "In July 2024 SBA's president praised the Republican platform committee for its commitment to protect unborn life through the 14th Amendment, while noting that Congress enforces it.",
+     "source_title": "Republicans change platform to reflect Trump's position opposing federal abortion ban",
+     "publisher": "PBS NewsHour (Associated Press)",
+     "year": "2024",
+     "url": "https://www.pbs.org/newshour/politics/republicans-change-platform-to-reflect-trumps-position-opposing-federal-abortion-ban",
+     "quote": "its commitment to protect unborn life through the 14th Amendment"
+    },
+    "weighed_less_by": "Courts so far: the North Dakota Catholic Conference itself testified in 2025 that the U.S. Supreme Court has not held unborn children to be persons under the 14th Amendment."
+   },
+   {
+    "premise": "An appeal to international comparison: the United States is an outlier in having no national limit on abortion.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "SBA Pro-Life America argued in December 2026 that the United States was one of eight of 193 U.N. member countries with no federal gestational limit on abortion.",
+     "source_title": "5 Reasons the GOP Must Rally Around National Pro-Life Protections",
+     "publisher": "SBA Pro-Life America",
+     "year": "2026",
+     "url": "https://sbaprolife.org/latest-news/5-reasons-the-gop-must-rally-around-national-pro-life-protections",
+     "quote": "the United States was one of just eight of the 193 U.N. member countries with no federal gestational limit on abortion"
+    },
+    "weighed_less_by": "No survey opened measures how far this argument moves U.S. adults."
+   }
+  ],
+  "conclusions": [
+   {
+    "conclusion": "Human life begins at conception, so a fetus is a person with rights.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's March 2022 survey, 93% of those who say abortion should be illegal in all cases and 71% of those who say illegal with some exceptions said this describes their views extremely or very well, against 38% of U.S. adults.",
+     "source_title": "America's Abortion Quandary",
+     "publisher": "Pew Research Center",
+     "year": "2022",
+     "url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf",
+     "quote": "Nearly four-in-ten endorse the notion that \"human life begins at conception, so a fetus is a person with rights\" (26% say this describes their views extremely well, 12% very well)",
+     "group_reading": "93% (illegal in all cases); 71% (illegal, some exceptions)",
+     "comparison_reading": "38%",
+     "comparison_group": "U.S. adults"
+    }
+   },
+   {
+    "conclusion": "Abortion is morally wrong in all or most cases.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's March 2022 survey, 86% of those who say abortion should be illegal with some exceptions said it is morally wrong in all (17%) or most (69%) cases, against 46% of U.S. adults (13% all, 33% most).",
+     "source_title": "America's Abortion Quandary",
+     "publisher": "Pew Research Center",
+     "year": "2022",
+     "url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf",
+     "quote": "Most Americans who say abortion should be illegal with some exceptions take the view that abortion is morally wrong in most cases (69%).",
+     "group_reading": "86%",
+     "comparison_reading": "46%",
+     "comparison_group": "U.S. adults"
+    }
+   },
+   {
+    "conclusion": "The decision about whether to have an abortion should belong solely to the pregnant woman.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's March 2022 survey, 24% of those who say abortion should be illegal with some exceptions and 13% of those who say illegal in all cases said this describes their views extremely or very well, against 53% of U.S. adults.",
+     "source_title": "America's Abortion Quandary",
+     "publisher": "Pew Research Center",
+     "year": "2022",
+     "url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf",
+     "quote": "The first two of these resonate with the greatest number of Americans, with about half (53%) saying each describes their views \"extremely\" or \"very\" well.",
+     "group_reading": "24% (illegal, some exceptions); 13% (illegal in all cases)",
+     "comparison_reading": "53%",
+     "comparison_group": "U.S. adults"
+    }
+   },
+   {
+    "conclusion": "If legal abortions are too hard to get, women will seek out unsafe abortions from unlicensed providers.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's March 2022 survey, 28% of those who say abortion should be illegal with some exceptions and 20% of those who say illegal in all cases said this describes their views extremely or very well, against 53% of U.S. adults.",
+     "source_title": "America's Abortion Quandary",
+     "publisher": "Pew Research Center",
+     "year": "2022",
+     "url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf",
+     "quote": "The first two of these resonate with the greatest number of Americans, with about half (53%) saying each describes their views \"extremely\" or \"very\" well.",
+     "group_reading": "28% (illegal, some exceptions); 20% (illegal in all cases)",
+     "comparison_reading": "53%",
+     "comparison_group": "U.S. adults"
+    }
+   },
+   {
+    "conclusion": "A woman who has an abortion where it is illegal should face a legal penalty.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's March 2022 survey, 78% of those who say abortion should be illegal in all cases and 73% of those who say illegal with some exceptions said the woman should face a penalty, against 47% of U.S. adults; the organised movement rejects this conclusion.",
+     "source_title": "America's Abortion Quandary",
+     "publisher": "Pew Research Center",
+     "year": "2022",
+     "url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf",
+     "quote": "Views about penalties are closely correlated with overall attitudes about whether abortion should be legal or illegal.",
+     "group_reading": "78% (illegal in all cases); 73% (illegal, some exceptions)",
+     "comparison_reading": "47%",
+     "comparison_group": "U.S. adults"
+    }
+   },
+   {
+    "conclusion": "If legal abortions are too easy to get, people will not be as careful with sex and contraception.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's March 2022 survey, 66% of those who say abortion should be illegal in all cases and 63% of those who say illegal with some exceptions said this describes their views extremely or very well, against 35% of U.S. adults.",
+     "source_title": "America's Abortion Quandary",
+     "publisher": "Pew Research Center",
+     "year": "2022",
+     "url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf",
+     "quote": "while about a third say that \"if legal abortions are too easy to get, then people won't be as careful with sex and contraception\" (20% extremely well, 15% very well).",
+     "group_reading": "66% (illegal in all cases); 63% (illegal, some exceptions)",
+     "comparison_reading": "35%",
+     "comparison_group": "U.S. adults"
+    }
+   }
+  ],
+  "record": [
+   {
+    "did": "Lost every statewide abortion vote in 2022 and 2023 where campaigns called themselves pro-life (three of three), then in 2024 won Nebraska's limit (about 55% yes) while Florida's abortion-rights amendment failed with 57% yes under a 60% threshold.",
+    "evidence": {
+     "kind": "news",
+     "finding": "Ballotpedia reported that all three pro-life-described measures in 2022 and 2023 were rejected, and that Florida Amendment 4 received 57% of the vote in 2024, short of the 60% required.",
+     "source_title": "Right-to-abortion amendments adopted in seven states and rejected in three",
+     "publisher": "Ballotpedia News",
+     "year": "2024",
+     "url": "https://news.ballotpedia.org/?p=39849",
+     "quote": "All three of these measures were rejected by voters."
+    },
+    "predicts": [
+     9,
+     0
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Lost a 2026 Missouri measure to repeal the 2024 abortion-rights amendment, with 56% voting no, while Idaho voters rejected an abortion-rights measure by the same margin.",
+    "evidence": {
+     "kind": "expert_data",
+     "finding": "KFF, citing AP race calls and the NORC voter survey, reported that Missouri voters rejected Amendment 3 with 56% voting no and Idaho voters rejected Proposition 1 with 56% voting no.",
+     "source_title": "Abortion on the Ballot in 2026: Polling Insights from Voters in Four States",
+     "publisher": "KFF",
+     "year": "2026",
+     "url": "https://www.kff.org/public-opinion/abortion-on-the-ballot-in-2026-polling-insights-from-voters-in-four-states/",
+     "quote": "Missouri voters rejected Amendment 3, with 56% voting 'no,'"
+    },
+    "predicts": [
+     9
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Saw total abortion bans in force in 13 states and 6 to 12 week limits in 7 more by November 2026, the laws the movement lobbied for after Dobbs.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "KFF's dashboard showed abortion banned in 13 states and gestational limits between 6 and 12 weeks in 7 states as of November 16, 2026.",
+     "source_title": "Abortion in the U.S. Dashboard",
+     "publisher": "KFF",
+     "year": "2026",
+     "url": "https://www.kff.org/womens-health-policy/dashboard/abortion-in-the-u-s-dashboard/",
+     "quote": "Gestational limit between 6 and 12 weeks LMP in effect in 7 states: Florida (6 weeks)"
+    },
+    "predicts": [
+     0
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Spent over $92 million through SBA Pro-Life America and Women Speak Out PAC in the 2024 election cycle, with 4.3 million visits to voter homes in eight battleground states.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "SBA's own 2024 election report says it and its PAC spent over $92 million, its largest investment ever.",
+     "source_title": "2024 Election Report",
+     "publisher": "SBA Pro-Life America",
+     "year": "2024",
+     "url": "https://sbaprolife.org/voter-contact-program/2024-election-report",
+     "quote": "spent over $92 million, the largest investment in the organizations' history"
+    },
+    "predicts": [
+     12,
+     1
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Accepted the 2024 Republican platform after it dropped the 40-year call for federal protection of the unborn, after first warning against the change.",
+    "evidence": {
+     "kind": "news",
+     "finding": "PBS reported that the 2024 platform omitted the explicit basis for a national ban for the first time in 40 years, and that critics in the anti-abortion movement largely fell in line.",
+     "source_title": "Republicans change platform to reflect Trump's position opposing federal abortion ban",
+     "publisher": "PBS NewsHour (Associated Press)",
+     "year": "2024",
+     "url": "https://www.pbs.org/newshour/politics/republicans-change-platform-to-reflect-trumps-position-opposing-federal-abortion-ban",
+     "quote": "the explicit basis for a national ban for the first time in 40 years"
+    },
+    "predicts": [],
+    "contradicts": [
+     1
+    ]
+   },
+   {
+    "did": "Signed, through more than 70 national and state leaders, a May 2022 letter urging state lawmakers not to criminalise or punish women who have abortions.",
+    "evidence": {
+     "kind": "news",
+     "finding": "The May 12, 2022 letter, signed by leaders of National Right to Life, SBA List, March for Life, Americans United for Life and the bishops' pro-life committee, called any measure punishing women not pro-life.",
+     "source_title": "Catholic, pro-life leaders: Women shouldn't be punished for abortion",
+     "publisher": "EWTN News (Catholic News Agency)",
+     "year": "2022",
+     "url": "https://www.ewtnnews.com/world/us/catholic-pro-life-leaders-women-shouldnt-be-punished-for-abortion?redirectedfrom=cna",
+     "quote": "turning women who have abortions into criminals is not the way."
+    },
+    "predicts": [],
+    "contradicts": [
+     7
+    ]
+   }
+  ],
+  "splits": [
+   {
+    "split": "Exceptions for rape: people who say abortion should be illegal in all or most cases split three ways on abortion after rape, and only about half would allow it when the woman's life or health is threatened.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew's March 2022 survey of people who say abortion should be illegal in all or most cases, 36% said it should be legal after rape, 27% said it depends and 37% said illegal; on a threat to the woman's life or health, 46% said legal, 27% depends and 27% illegal.",
+     "source_title": "America's Abortion Quandary",
+     "publisher": "Pew Research Center",
+     "year": "2022",
+     "url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf",
+     "quote": "More than a third of abortion opponents (36%) say it should be legal if the pregnancy results from rape, with 27% saying \"it depends\" and 37% expressing opposition to legal abortion even in this situation."
+    }
+   },
+   {
+    "split": "Abolitionists against the established organisations: an abolitionist wing backs bills that would prosecute women for their own abortions, which state Catholic conferences and every major organisation oppose.",
+    "evidence": {
+     "kind": "record",
+     "finding": "Testifying against North Dakota HB 1373 in February 2025, the North Dakota Catholic Conference said the bill's supporters were departing from every major pro-life organisation by seeking to criminalise women.",
+     "source_title": "Testimony on House Bill 1373, Criminalizing Women Who Have Abortions",
+     "publisher": "North Dakota Legislative Assembly (testimony of the North Dakota Catholic Conference)",
+     "year": "2025",
+     "url": "https://ndlegis.gov/assembly/69-2025/testimony/HHUMSER-1373-20250205-35194-A-DODSON_CHRISTOPHER.pdf",
+     "quote": "Supporters of HB 1373 are asking this legislative body to depart from the wisdom and experience of every major pro-life organization in the country, criminalize all women who get abortions"
+    }
+   },
+   {
+    "split": "A federal standard against leaving abortion to the states: some leaders call any retreat from national protection a surrender, while the largest political group accepted the 2024 platform's states-first position.",
+    "evidence": {
+     "kind": "news",
+     "finding": "Former Vice President Mike Pence called the 2024 platform change a profound disappointment to pro-life Republicans, while SBA's president said the party remained strongly pro-life at the national level.",
+     "source_title": "Pro-life activists react to GOP platform change on abortion at Trump's direction",
+     "publisher": "Catholic Review (OSV News)",
+     "year": "2024",
+     "url": "https://catholicreview.org/pro-life-activists-react-to-gop-platform-change-on-abortion-at-trumps-direction/",
+     "quote": "profound disappointment to the millions of pro-life Republicans"
+    }
+   },
+   {
+    "split": "Gender: men are far more likely than women to call themselves pro-life, a gap Gallup called historic in 2025.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's May 2025 poll, 54% of men and 32% of women identified as pro-life, and a record-high 78% of Republicans did.",
+     "source_title": "Gender Gaps on Abortion Reach Historic Highs",
+     "publisher": "Gallup",
+     "year": "2025",
+     "url": "https://news.gallup.com/poll/691370/gender-gaps-abortion-reach-historic-highs.aspx",
+     "quote": "Currently, 32% of women and 54% of men identify as pro-life.",
+     "group_reading": "54% of men",
+     "comparison_reading": "32% of women",
+     "comparison_group": "U.S. women"
+    }
+   }
+  ],
+  "not_found": [
+   "No survey of activists or members of the organised movement (National Right to Life, SBA Pro-Life America, March for Life, Students for Life, AUL) on their own needs or priorities was found.",
+   "Gallup published no breakdown of pro-life identifiers' views on exceptions, penalties, IVF, medication abortion or a federal ban (2024 topline, 2025 and 2026 articles).",
+   "Pew's web reports (2024 fact sheet, 2024 and 2026 reports) refused access; the only Pew breakdown by people who say abortion should be illegal is the March 2022 survey, taken before Dobbs. No post-Dobbs figures for that group on exceptions or penalties were opened.",
+   "No survey was found on support for a national abortion limit versus leaving abortion to the states among pro-life identifiers or people who say abortion should be illegal.",
+   "No survey of the group on IVF; the USCCB page on reproductive technology refused access, so the Catholic bishops' teaching on IVF is not quoted.",
+   "No survey breakdown of support for the Hyde Amendment by abortion view; AUL's 'nearly 6 in 10' figure is for U.S. adults from a Knights of Columbus survey not opened here.",
+   "nrlc.org refused access, so National Right to Life's mission statement and stated positions were read only through other sources.",
+   "OpenSecrets refused access; no movement-wide totals for anti-abortion PAC contributions, outside spending or lobbying were found, only SBA's self-reported $92 million.",
+   "Ballotpedia result pages returned empty and Guttmacher refused access; the Kansas 2022 vote share and per-state 2022 results were not sourced.",
+   "The outcome of North Dakota HB 1373 (2025) was not found.",
+   "The 2026 midterm election results, and the movement's response to them, were not sourced.",
+   "March for Life attendance figures were not on its home page; its mission page was not opened successfully.",
+   "SBA Pro-Life America's site shows no position on the Comstock Act; only Students for Life's call for its enforcement was found.",
+   "Pregnancy centre counts and dollar values come only from the Charlotte Lozier Institute; no independent count was found.",
+   "AP-NORC's abortion topic page returned not found, so no AP-NORC data were used."
+  ]
+ },
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "confirmed",
+    "note": "Gallup page: May 1-17, 2026, telephone (ReconMR, random-digit-dial), 1,001 adults, 53% pro-choice and 42% pro-life. The quote is there, after 'Meanwhile,'."
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "confirmed",
+    "note": "Pew 'America's Abortion Quandary', fielded March 7-13, 2022 among 10,441 adults. The table on p.60 gives 'extremely/very well': 93% of those who say illegal in all cases, 71% of 'illegal, some exceptions', 38% of all U.S. adults. The quote is on p.57."
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "confirmed",
+    "note": "The March for Life home page says 'Abortion is the most significant human rights abuse of our time.'"
+   },
+   {
+    "id": "n0.e2",
+    "verdict": "confirmed",
+    "note": "KFF dashboard, current as of November 16, 2026: 'Abortion banned in 13 states', with gestational limits between 6 and 12 weeks LMP in 7 states. The dashboard also lists 4 states with 15-22 week limits."
+   },
+   {
+    "id": "n0.a0",
+    "verdict": "confirmed",
+    "note": "Pew 2022 report, p.9. Among the 37% who say illegal in most or all cases, 36% say legal if the pregnancy results from rape and 41% say the 'solely to the pregnant woman' statement describes their view at least somewhat well. The quote matches."
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "confirmed",
+    "note": "SBA article by Tom Olohan, dated December 18, 2026. It says abortions rose after Dobbs, with 'nullification of state-level protections', then: 'To reverse this trend, the pro-life movement must push for a national standard.'"
+   },
+   {
+    "id": "n1.e1",
+    "verdict": "confirmed",
+    "note": "The American Presidency Project text of the 2024 platform (dated July 8, 2024) contains the quote and no call for federal abortion protection. The 'dropped' comparison with earlier platforms is reported by OSV News in the Catholic Review article."
+   },
+   {
+    "id": "n1.e2",
+    "verdict": "confirmed",
+    "note": "Catholic Review (OSV News, July 10, 2024): Dannenfelser's July 2 statement said removing national protections 'would be a miscalculation that would hurt party unity and destroy pro-life enthusiasm between now and the election.'"
+   },
+   {
+    "id": "n1.a0",
+    "verdict": "corrected",
+    "note": "The article does not mention PBS or critics falling in line. It quotes Mike Pence calling the change a 'profound disappointment' and saying the pro-life movement will never retreat. It also reports activists' letter urging delegates to vote down any platform that weakens the commitment. So 'the movement accepted' overstates. Only Dannenfelser's July 8 acceptance is in the source.",
+    "finding": "On July 8, 2024, after the Republican platform dropped national abortion protection, SBA Pro-Life America's president Marjorie Dannenfelser said the party remained strongly pro-life at the national level, while former Vice President Mike Pence called the change a profound disappointment to millions of pro-life Republicans.",
+    "group_reading": "SBA president: party remains strongly pro-life nationally",
+    "comparison_reading": "Pence: a profound disappointment",
+    "quote": "The Republican Party remains strongly pro-life at the national level.",
+    "url": "https://catholicreview.org/pro-life-activists-react-to-gop-platform-change-on-abortion-at-trumps-direction/",
+    "kind": "news"
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "confirmed",
+    "note": "SBA article dated December 18, 2026. The 15,000-a-month figure is SBA's own estimate, linked to its Supreme Court brief article. The quote matches."
+   },
+   {
+    "id": "n2.e1",
+    "verdict": "confirmed",
+    "note": "SFLA article dated October 2, 2026. The nearly 13,000 petitions went to the Department of Justice 'earlier this year', calling for Comstock Act enforcement. Louisiana, Alabama and Arkansas went to the U.S. Supreme Court against California, Massachusetts and New York. The petitions came months before the suit, so 'as' is loose but fair."
+   },
+   {
+    "id": "n2.e2",
+    "verdict": "confirmed",
+    "note": "Pew, April 8-14, 2024, 8,709 adults, p.7. Republicans/leaners: 32% say medication abortion should be illegal in their state, 37% legal, 30% not sure. All adults: 20% illegal, 54% legal. The quote matches."
+   },
+   {
+    "id": "n2.a0",
+    "verdict": "corrected",
+    "note": "The cited PRRI page has the 51% White evangelical figure (2023 American Values Atlas, which asked about laws on receiving pills by mail). It does not have the 37% legal vs 32% illegal Republican split, which is from Pew's April 2024 survey. PRRI's own Republican figure is 54% opposing such laws. The finding is rewritten to stand on the page cited.",
+    "finding": "In PRRI's 2023 American Values Atlas, 54% of Republicans and 51% of White evangelical Protestants opposed laws making it illegal to use or receive abortion pills through the mail, against 68% of all Americans.",
+    "group_reading": "54% of Republicans and 51% of White evangelical Protestants oppose such laws",
+    "comparison_reading": "68% of all Americans oppose",
+    "quote": "Majorities across all religious groups oppose laws that make it illegal to access abortion pills by mail, but Latter-day Saints (53%) and white evangelical Protestants (51%) are the least likely to do so.",
+    "url": "https://www.prri.org/research/abortion-views-in-all-50-states/",
+    "kind": "survey"
+   },
+   {
+    "id": "n2.a1",
+    "verdict": "confirmed",
+    "note": "Gallup topline, telephone, May 1-23, 2024, 1,024 adults. Q18 asked 'Do you, personally, favor or oppose allowing Mifepristone, the abortion pill, to be available in the United States as a prescription drug?' 61% favor, 32% oppose."
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "confirmed",
+    "note": "SBA article dated January 8, 2026. Trump had recently said Republicans should be 'flexible' on Hyde. SBA, Live Action, March for Life, Students for Life, AUL and others answered, and the article says 'the Hyde Amendment is not negotiable.' The quote is Kristan Hawkins of Students for Life."
+   },
+   {
+    "id": "n3.e1",
+    "verdict": "confirmed",
+    "note": "The AUL page says 'taxpayer conscience rights deserve respect' and 'Hyde protects the conscience rights of millions of Americans.' It also says 'As of 2025, nearly 6 in 10 Americans support Hyde', credited to the Knights of Columbus. The page shows no date. The 2025 is the survey's year."
+   },
+   {
+    "id": "n3.a0",
+    "verdict": "confirmed",
+    "note": "The AUL page says 'nearly 6 in 10 Americans support Hyde' and credits the Knights of Columbus. The page does not itself call the Knights a Catholic fraternal group, but that is what the organisation is."
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "confirmed",
+    "note": "Pew 2022 report, p.68: 36% of all adults say religion is extremely or very important in shaping their abortion views, against 73% of White evangelical Protestants (52% extremely). The quote matches."
+   },
+   {
+    "id": "n4.e1",
+    "verdict": "confirmed",
+    "note": "Pew 2022 report, p.69: 81% of those for whom religion is extremely important say abortion should generally be illegal (31% in all cases), against 37% of all adults. The quote matches."
+   },
+   {
+    "id": "n4.e2",
+    "verdict": "confirmed",
+    "note": "The USCCB pro-life page, run by its Committee on Pro-Life Activities, describes Walking with Moms in Need as parish-based. A woman 'can turn to her local Catholic Church and be connected with the resources she needs.'"
+   },
+   {
+    "id": "n4.a0",
+    "verdict": "corrected",
+    "note": "The 41% is right (Pew 2022, p.68), but it covers all U.S. Catholics. Catholics are not an anti-abortion constituency: 56% of them say abortion should be legal in all or most cases (p.30). The label is dropped and the figure set against White evangelicals.",
+    "finding": "In Pew's March 2022 survey, 41% of all U.S. Catholics, most of whom (56%) said abortion should be legal in all or most cases, said religion is extremely or very important in shaping their abortion views, against 73% of White evangelical Protestants.",
+    "group_reading": "41% (Catholics)",
+    "comparison_reading": "73% (White evangelical Protestants)",
+    "quote": "Catholics are significantly less likely to say religion is important in shaping their views: 41% say it is important, including 21% who say it is extremely important.",
+    "url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf",
+    "kind": "survey"
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "confirmed",
+    "note": "Pew 2022 report, p.45: 70% of all adults say yes, against 89% of White evangelical Protestants. The quote matches."
+   },
+   {
+    "id": "n5.e1",
+    "verdict": "confirmed",
+    "note": "Pew 2022 report, p.45: 90% of conservative Republicans, against 70% of all adults. The quote matches."
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "confirmed",
+    "note": "Cornell LII: decided June 26, 2018, 5-4 (Thomas for the Court). The syllabus describes the petitioners as two crisis pregnancy centers (one licensed, one unlicensed) and an organization of such centers, and says 'The licensed notice likely violates the First Amendment.'"
+   },
+   {
+    "id": "n6.e1",
+    "verdict": "confirmed",
+    "note": "Lozier Institute article dated November 17, 2025, on 2024 data: 2,775 centers, over 1 million new clients, over $452 million in value. The data come from a national survey of centers run with partner networks, NIFLA among them."
+   },
+   {
+    "id": "n6.a0",
+    "verdict": "confirmed",
+    "note": "The 5-4 vote and 2018 date are on the Cornell page. The Lozier half is supported by the Lozier page, not the Cornell one. The Lozier figures come from a survey of pregnancy centers the Institute ran with Care Net, Heartbeat International, NIFLA and others, so they are self-reported. 'Not an independent audit' is a fair reading."
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "confirmed",
+    "note": "Pew report 'America's Abortion Quandary' (released May 6, 2022; 10,441 U.S. adults surveyed March 7-13, 2022), printed page 47. The chart of who should face a penalty if an abortion is carried out where it is illegal gives, for 'The woman who had the abortion': Legal in all cases 12, Legal some exceptions 40, Illegal some exceptions 73, Illegal in all cases no exceptions 78, and the overall bar gives 47% should and 50% should not. The quote appears on that page. 'Penalty' here is any penalty: on page 49 the 47% splits into 14% jail time, 16% fine or community service and 17% not sure."
+   },
+   {
+    "id": "n7.e1",
+    "verdict": "confirmed",
+    "note": "The PDF is testimony dated Feb 5, 2025 from Christopher Dodson, co-director of the North Dakota Catholic Conference, to the House Human Services Committee, headed 'Re: House Bill 1373 - Criminalizing Women Who Have Abortions'. It urges a Do Not Pass and says 'The central problem with HB 1373 is the imposition of a criminal punishment on women who have abortions.' The quoted sentence appears word for word on page 2. The finding correctly reports it as what the bill's opponents say its proponents claim. The file also attaches the May 12, 2022 open letter from pro-life leaders."
+   },
+   {
+    "id": "n7.a0",
+    "verdict": "confirmed",
+    "note": "EWTN/CNA article dated May 12, 2022: more than 70 pro-life leaders signed a letter coordinated by National Right to Life. Signers named include Carol Tobias (NRLC), Marjorie Dannenfelser (Susan B. Anthony List, now SBA Pro-Life America), Jeanne Mancini (March for Life), Catherine Glenn Foster (AUL) and Archbishop William Lori, chairman of the USCCB pro-life committee. The article's quote reads 'We state unequivocally that any measure seeking to criminalize or punish women is not pro-life and we stand firmly opposed to such efforts.' The copy of the letter attached to the North Dakota testimony words it slightly differently ('we do not support any measure seeking to criminalize or punish women'), and that testimony counts 75 signers."
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "confirmed",
+    "note": "SBA Pro-Life America press release of February 28, 2024: 'SBA Pro-Life America is in favor of Alabama adopting a law similar to Louisiana's.' It says 'Louisiana has had a law in place since the 1980s that requires IVF be practiced in a more ethical way.'"
+   },
+   {
+    "id": "n8.e1",
+    "verdict": "confirmed",
+    "note": "SBA Pro-Life America press release of June 13, 2024, on the Senate Democrats' package of four bills led by Sen. Tammy Duckworth, which it calls the 'Right to IVF Act'. It reads: 'The legislation funds assisted reproductive technologies with no respect for created embryos.'"
+   },
+   {
+    "id": "n8.e2",
+    "verdict": "confirmed",
+    "note": "The 2024 Republican Party platform (approved by the platform committee July 8, 2024 and adopted at the convention in July 2024), Chapter Nine, item 4, contains the quoted sentence word for word. The text as published by the American Presidency Project does not mention embryos."
+   },
+   {
+    "id": "n8.a0",
+    "verdict": "corrected",
+    "finding": "In February 2024 SBA Pro-Life America, jointly with the Alabama Policy Institute, the Alabama Pro-Life Coalition and Eagle Forum of Alabama, said Alabama can allow the continued practice of IVF while respecting life created through it, and urged a law like Louisiana's, which it said requires IVF to be practiced in a more ethical way, rather than an end to IVF.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "Alabama can do both: allow the continued practice of IVF with care for those suffering from infertility and respect life created through the IVF",
+    "url": "https://sbaprolife.org/newsroom/press-releases/americas-leading-political-pro-life-group-urges-more-ethical-ivf-policies",
+    "kind": "platform",
+    "note": "The quoted words are from a joint statement by SBA and three Alabama groups, not SBA alone. The finding's conclusion that SBA 'avoids restricting the treatment' goes beyond the source: the same release backs a Louisiana-style law that sets conditions on how IVF is practiced, which is a restriction. 'The movement's largest political group' is the researcher's description, not the release's."
+   },
+   {
+    "id": "n9.e0",
+    "verdict": "confirmed",
+    "note": "KFF page reporting the NORC Civic Health and Elections Project survey of voters (fieldwork from Oct. 28 to the close of polls on Nov. 3, 2026). Amendment 3 would repeal Missouri's 2024 abortion right and prohibit gender-transition procedures for minors. The page reads: 'About eight in ten Missouri voters who voted 'yes' on Amendment 3 support each of the provisions,' and 'a majority of Missouri voters (58%) oppose repealing the constitutional right to abortion passed by voters in 2024.' The page gives no figure for the share of all voters who support repeal, so the 58% comparison measures opposition, not support. It also says only 11% of 'no' voters support repeal, and that Amendment 3 failed with 56% voting no."
+   },
+   {
+    "id": "n9.e1",
+    "verdict": "confirmed",
+    "note": "Ballotpedia News, November 7, 2024. The article is mainly about the 11 measures of 2024. It says: 'Between 2022 and 2023, there were seven abortion-related measures that appeared on the ballot - six in 2022 and one in 2023.' Then: 'Three of the abortion-related measures on the ballot had campaigns that described themselves as pro-life... All three of these measures were rejected by voters.' The states are not named. The year 2024 is the publication year."
+   },
+   {
+    "id": "n9.a0",
+    "verdict": "confirmed",
+    "note": "The KFF/NORC page contains the quote word for word. It also says Missouri voters rejected Amendment 3, with 56% voting no."
+   },
+   {
+    "id": "n9.a1",
+    "verdict": "corrected",
+    "finding": "Idaho voters in November 2026 rejected Proposition 1, which would have established a right to reproductive freedom including abortion before fetal viability, with 56% voting no.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "Voters in Idaho rejected Proposition 1, with 56% voting 'no.'",
+    "url": "https://www.kff.org/public-opinion/abortion-on-the-ballot-in-2026-polling-insights-from-voters-in-four-states/",
+    "note": "The KFF page supports the Idaho half: Proposition 1 'would have established a right to reproductive freedom, including abortion before fetal viability'. The page covers Idaho, Missouri, Nevada and Virginia and does not mention Nebraska. The Nebraska claim is true, but its source is Ballotpedia (news.ballotpedia.org/?p=39849, Nov 7, 2024: Nebraska approved Initiative 434, which limits abortion after the first trimester). It should be filed separately with that address."
+   },
+   {
+    "id": "n10.e0",
+    "verdict": "confirmed",
+    "note": "Pew 2022 report, printed page 54 table: 'More support for women during pregnancy, such as financial assistance or employment protections' would reduce the number of abortions: All U.S. adults 65, White evangelical 70. The quote appears on that page. The question asks whether the measure would reduce abortions, not whether respondents want it."
+   },
+   {
+    "id": "n10.e1",
+    "verdict": "confirmed",
+    "note": "The AUL page reads 'The Act aims to ensure that families incur zero out-of-pocket costs for pregnancy, childbirth, prenatal, and post-partum healthcare' and 'The average cost of childbirth in the United States is nearly $19,000.' The page has no date. It describes Senate and House bills introduced in May and June 2025, so 2025 is a fair year."
+   },
+   {
+    "id": "n10.a1",
+    "verdict": "corrected",
+    "finding": "SBA Pro-Life America's home page features abortion drugs, taxpayer-funded abortion and late-term abortion, and its one offer on mothers' costs is Her PLAN, which connects pregnant women with ultrasounds, baby supplies and other support at little or no cost; the March for Life home page promotes its annual march and names none of those issues.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "Ultrasounds, baby supplies, caring support & more… at little or no cost to you!",
+    "url": "https://sbaprolife.org/",
+    "kind": "platform",
+    "note": "The SBA home page has headings 'The Truth About Abortion Drugs', 'Taxpayer-Funded Abortion' and 'Confronting Late-Term Abortion', plus the Her PLAN section. The March for Life home page (marchforlife.org), read today, does not mention abortion drugs, late-term abortion, taxpayer funding or mothers' costs; it promotes the January 22, 2027 march. So the finding was wrong to say both home pages list those issues. The claim that 'only AUL's proposal and SBA's Her PLAN' address mothers' costs cannot be checked from these pages and was dropped. These are home pages as of December 2026 and will change."
+   },
+   {
+    "id": "n11.e0",
+    "verdict": "confirmed",
+    "note": "Pew 2022 report, printed page 54 table: 'More support for parents, such as paid family leave or more child care options' would reduce abortions: All U.S. adults 58, White evangelical 58. The quote appears on printed page 53. The question asks whether the measure would reduce abortions, not whether respondents want it."
+   },
+   {
+    "id": "n11.a0",
+    "verdict": "confirmed",
+    "note": "Pew 2022 report, printed page 53: 'Democrats are somewhat more likely than Republicans to say support for parents - such as paid family leave or more child care options - would reduce the number of abortions in the country (64% vs. 53%, respectively).' The table on page 54 gives Rep/lean Rep 53 and Dem/lean Dem 64. The 'hides a party gap' part is the researcher's reasoning."
+   },
+   {
+    "id": "n12.e0",
+    "verdict": "confirmed",
+    "note": "PRRI, 'Abortion Views in All 50 States', from the 2023 American Values Atlas, published May 2, 2024. It reads: 'Over one-third of Americans (36%) say they would only vote for a candidate who shares their views on abortion' and 'People who say abortion should be illegal in all or most cases have similar evaluations of candidates, with 36% saying that they will only vote for a candidate who shares their views.' The figure for those who say legal in all or most cases is 38%."
+   },
+   {
+    "id": "n12.e1",
+    "verdict": "confirmed",
+    "note": "SBA's 2024 election report says SBA Pro-Life America and its partner Women Speak Out PAC 'spent over $92 million, the largest investment in the organizations' history', with 4.3 million visits to voter homes in eight battleground states: Arizona, Georgia, Michigan, Montana, North Carolina, Ohio, Pennsylvania and Wisconsin. These are self-reported figures."
+   },
+   {
+    "id": "n12.a0",
+    "verdict": "confirmed",
+    "note": "PRRI reads: 'Abortion matters more for voting among Republicans who say that abortion should be illegal in all or most cases.' Those in red states (45%) and battleground states (45%) are slightly more likely than those in blue states (40%) to say they will only vote for a candidate who shares their views. The claim that activists are more engaged than a poll population is reasoning, not a figure from the source."
+   },
+   {
+    "id": "s0",
+    "verdict": "confirmed",
+    "note": "EWTN News (Katie Yoder, May 12, 2022) reports the May 12 letter from more than 70 pro-life leaders and quotes \"The mother who aborts her child is also Roe's victim\" and its rejection of criminalising or punishing women. The letter itself, attached to North Dakota testimony, has the same sentence. The page is a news report of the letter, so the kind could fairly be news."
+   },
+   {
+    "id": "s1",
+    "verdict": "corrected",
+    "finding": "SBA Pro-Life America's issue page on abortion drugs says as many as 15% of women taking them suffer hemorrhage and that the Biden administration removed long-standing safety rules, so the drugs are delivered by mail order with zero in-person medical oversight.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "As many as 15% of women taking abortion drugs suffer hemorrhage.",
+    "url": "https://sbaprolife.org/issues/abortion-drugs",
+    "note": "The 15% hemorrhage line is there word for word. The page never says the FDA should never have removed in-person safeguards. It blames the Biden administration for removing the safety rules (\"with zero in-person medical oversight\"), and separately says mail-order drugs \"never should have been approved.\""
+   },
+   {
+    "id": "s2",
+    "verdict": "confirmed",
+    "note": "Pew report p.60 table: extremely or very well for the pressure statement is 55% (illegal in all cases), 42% (illegal, some exceptions) and 25% (all U.S. adults). The statement wording on p.57 matches the quote. The survey ran March 7-13, 2022."
+   },
+   {
+    "id": "s3",
+    "verdict": "confirmed",
+    "note": "SBA press release dated March 6, 2026. It quotes the sentence and objects to the DOJ's motion to dismiss in Missouri v. FDA, a suit over the FDA policy that lets mifepristone be mailed. \"Abortion-drug providers\" paraphrases SBA's \"abortion drug dealers.\""
+   },
+   {
+    "id": "a0",
+    "verdict": "confirmed",
+    "note": "Pew report p.64: \"About one-in-five of the people who responded to the question expressed disapproval of abortion – the most common reason being a belief that a fetus is a person or that abortion is murder.\" These were open-ended answers in the March 2022 survey."
+   },
+   {
+    "id": "a1",
+    "verdict": "confirmed",
+    "note": "Pew report p.69: among those who say religion is extremely important to their views, 81% say abortion should generally be illegal, against a total of 37% NET illegal. The quote matches the text."
+   },
+   {
+    "id": "a2",
+    "verdict": "corrected",
+    "finding": "In July 2024 SBA Pro-Life America's president praised the Republican platform committee for reaffirming its commitment to protect unborn life through the 14th Amendment, but stopped short of endorsing the platform's view that abortion rests entirely with the states.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "its commitment to protect unborn life through the 14th Amendment",
+    "url": "https://www.pbs.org/newshour/politics/republicans-change-platform-to-reflect-trumps-position-opposing-federal-abortion-ban",
+    "note": "The AP story on PBS (July 9, 2024) attributes the praise and the \"stopped short of endorsing\" point to Dannenfelser. The line \"it is Congress that enacts and enforces its provisions\" stands in a separate sentence that does not name her, so the page does not clearly show her \"noting that Congress enforces it.\""
+   },
+   {
+    "id": "a3",
+    "verdict": "corrected",
+    "finding": "SBA Pro-Life America argued in December 2026 that, by a 2024 Charlotte Lozier Institute count, the United States was one of eight of 193 U.N. member countries with no federal gestational limit on abortion on demand.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "the United States was one of just eight of the 193 U.N. member countries with no federal gestational limit on abortion on demand",
+    "url": "https://sbaprolife.org/latest-news/5-reasons-the-gop-must-rally-around-national-pro-life-protections",
+    "note": "The article by Tom Olohan is dated December 18, 2026. The figure is not SBA's own count. The sentence opens \"In 2024, the Charlotte Lozier Institute found that\" and ends \"on abortion on demand,\" so the corrected finding adds who made the count and the qualifier."
+   },
+   {
+    "id": "c0",
+    "verdict": "confirmed",
+    "note": "Pew report p.60 table: extremely or very well for \"human life begins at conception\" is 93% (illegal in all cases), 71% (illegal, some exceptions) and 38% (all U.S. adults). The quote is on p.57."
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "note": "Pew report p.50 table: among those who say illegal with some exceptions, 17% say morally wrong in all cases and 69% in most (86%). All U.S. adults are 13% and 33% (46%). The quote is on p.51."
+   },
+   {
+    "id": "c2",
+    "verdict": "confirmed",
+    "note": "Pew report p.58 table: extremely or very well for \"the decision... should belong solely to the pregnant woman\" is 24% (illegal, some exceptions), 13% (illegal in all cases) and 53% (all U.S. adults). The quote is on p.56."
+   },
+   {
+    "id": "c3",
+    "verdict": "confirmed",
+    "note": "Pew report p.58 table: extremely or very well for the unsafe-abortions statement is 28% (illegal, some exceptions), 20% (illegal in all cases) and 53% (all U.S. adults). The quote is on p.56."
+   },
+   {
+    "id": "c4",
+    "verdict": "corrected",
+    "finding": "In Pew's March 2022 survey, 78% of those who say abortion should be illegal in all cases and 73% of those who say illegal with some exceptions said a woman who had an abortion in a situation where it was illegal should face a penalty, against 47% of U.S. adults.",
+    "group_reading": "78% (illegal in all cases); 73% (illegal, some exceptions)",
+    "comparison_reading": "47%",
+    "quote": "Views about penalties are closely correlated with overall attitudes about whether abortion should be legal or illegal.",
+    "url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf",
+    "note": "The figures are right (Pew p.47 chart: 78, 73 and 47 overall). The closing clause \"the organised movement rejects this conclusion\" is not in the Pew report, so it is dropped here. The May 2022 letter supports it (s0, r5), so it belongs on that row. The question also asks about an abortion carried out where it was illegal, which the corrected finding now says."
+   },
+   {
+    "id": "c5",
+    "verdict": "confirmed",
+    "note": "Pew report p.60 table: extremely or very well for the \"won't be as careful with sex and contraception\" statement is 66% (illegal in all cases), 63% (illegal, some exceptions) and 35% (all U.S. adults). The quote is on p.57."
+   },
+   {
+    "id": "r0",
+    "verdict": "confirmed",
+    "note": "Ballotpedia News, November 7, 2024: three of the measures on the ballot in 2022 and 2023 had campaigns that described themselves as pro-life, and \"All three of these measures were rejected by voters.\" Florida Amendment 4 \"received 57% of the vote,\" short of the 60% required."
+   },
+   {
+    "id": "r1",
+    "verdict": "confirmed",
+    "note": "KFF page, last updated December 18, 2026: \"Missouri voters rejected Amendment 3, with 56% voting 'no,'\" (it would have repealed the 2024 amendment). Idaho Proposition 1 was also rejected with 56% voting no. Vote shares come from AP race calls of Nov. 3-4, 2026, and the voter survey from NORC's CH&EP."
+   },
+   {
+    "id": "r2",
+    "verdict": "confirmed",
+    "note": "KFF dashboard as of November 16, 2026: \"Abortion banned in 13 states\" and \"Gestational limit between 6 and 12 weeks LMP in effect in 7 states.\" The six-week states listed are Florida, Georgia, Iowa, South Carolina and Wyoming. The 12-week states are Nebraska and North Carolina."
+   },
+   {
+    "id": "r3",
+    "verdict": "confirmed",
+    "note": "SBA's 2024 election report says it and Women Speak Out PAC \"spent over $92 million, the largest investment in the organizations' history.\" It also reports 4.3 million voter-home visits in eight battleground states."
+   },
+   {
+    "id": "r4",
+    "verdict": "confirmed",
+    "note": "AP story on PBS, July 9, 2024: the platform was \"omitting the explicit basis for a national ban for the first time in 40 years,\" and anti-abortion advocates who had criticized the Trump campaign's efforts \"largely fell in line Monday.\" The page does not name SBA as an earlier critic, but the finding does not claim that."
+   },
+   {
+    "id": "r5",
+    "verdict": "confirmed",
+    "note": "EWTN News (May 12, 2022) names the signers: Tobias (National Right to Life), Dannenfelser (SBA List), Mancini (March for Life), Foster (AUL) and Archbishop Lori (bishops' pro-life committee). It quotes the letter: \"any measure seeking to criminalize or punish women is not pro-life.\" The quote \"turning women who have abortions into criminals is not the way\" appears. One caution: the copy of the letter attached to North Dakota testimony reads \"we do not support any measure seeking to criminalize or punish women\" at that point, so the \"not pro-life\" wording rests on EWTN's text."
+   },
+   {
+    "id": "sp0",
+    "verdict": "confirmed",
+    "note": "Pew report p.9: among the 37% who say abortion should be illegal in most or all cases, 36% say legal, 27% depends and 37% illegal on rape. On a threat to the woman's life or health, the shares are 46%, 27% and 27%. The quote matches the text."
+   },
+   {
+    "id": "sp1",
+    "verdict": "confirmed",
+    "note": "Testimony by Christopher Dodson, Co-Director of the North Dakota Catholic Conference, dated Feb 5, 2025, to the House Human Services Committee, urging Do Not Pass on HB 1373. The quoted sentence is on page 3 word for word and continues \"criminalize all women who get abortions.\""
+   },
+   {
+    "id": "sp2",
+    "verdict": "confirmed",
+    "note": "Catholic Review, July 10, 2024: Pence called the change a \"profound disappointment to the millions of pro-life Republicans.\" Dannenfelser's July 8 statement said \"The Republican Party remains strongly pro-life at the national level.\""
+   },
+   {
+    "id": "sp3",
+    "verdict": "confirmed",
+    "note": "Gallup, June 9, 2025 (fieldwork May 1-18, 2025): \"Currently, 32% of women and 54% of men identify as pro-life\" and \"A record-high 78% of Republicans now identify as pro-life.\" Gallup uses \"historic\" for the gender gaps on abortion in general and does not give the size of the pro-life gap, but the finding does not claim either."
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "shown",
+    "objection": "A group picked out because it wants abortion illegal in all cases, about 8 percent of U.S. adults in Pew's 2022 survey, will say a fetus is a person with rights almost by definition, so the 93 percent against 38 percent gap restates that group's position and is not a measure of anti-abortion activists, who are not the same people.",
+    "objection_url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf"
+   },
+   {
+    "need": 1,
+    "tie": "weak",
+    "objection": "SBA Pro-Life America is one organisation standing in for anti-abortion activists, and its own president accepted the 2024 Republican platform on July 8, 2024, saying the party remained strongly pro-life at the national level, so the record does not show anti-abortion activists as a whole holding out for a national standard the party refused.",
+    "objection_url": "https://catholicreview.org/pro-life-activists-react-to-gop-platform-change-on-abortion-at-trumps-direction/"
+   },
+   {
+    "need": 2,
+    "tie": "shown",
+    "objection": "Republicans are a loose stand-in for anti-abortion activists, and in the same April 2024 Pew survey more Republicans said medication abortion should be legal in their state (37 percent) than illegal (32 percent), so the tie rests on a minority of a look-alike group.",
+    "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/05/PP_2024.5.13_abortion_REPORT.pdf"
+   },
+   {
+    "need": 3,
+    "tie": "weak",
+    "objection": "No figure shows how many U.S. adults would treat the Hyde Amendment as non-negotiable, and the only public figure offered, nearly 6 in 10 support cited by Americans United for Life from a Knights of Columbus survey, measures support and not refusal to compromise, so the gap between anti-abortion activists and other Americans on federal abortion funding is asserted and not measured.",
+    "objection_url": "https://aul.org/hyde-amendment/"
+   },
+   {
+    "need": 4,
+    "tie": "shown",
+    "objection": "White evangelical Protestants are a look-alike group and not anti-abortion activists, and Catholics, whose bishops run the Walking with Moms in Need pregnancy-help work, were far less likely in Pew's 2022 survey to call religion very or extremely important to their abortion views (41 percent against 73 percent), so a religious motive fits one wing of anti-abortion activists better than the movement as a whole.",
+    "objection_url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf"
+   },
+   {
+    "need": 5,
+    "tie": "shown",
+    "objection": "Parental notification is common ground and does not set anti-abortion activists apart: 70 percent of all U.S. adults, and 56 percent of those who say abortion should be legal in all or most cases, backed it in Pew's 2022 survey.",
+    "objection_url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf"
+   },
+   {
+    "need": 6,
+    "tie": "weak",
+    "objection": "In the Supreme Court's own words, California enacted the FACT Act to regulate crisis pregnancy centers. The NIFLA v. Becerra win therefore shows which institutions the notice was aimed at, not that freedom from state-scripted notices moves anti-abortion activists more than U.S. health providers in general, who were never bound by it.",
+    "objection_url": "https://www.law.cornell.edu/supremecourt/text/16-1140"
+   },
+   {
+    "need": 7,
+    "tie": "shown",
+    "objection": "Pew's 78% counts anyone who chose jail, a fine, community service or an unsure penalty, and only 14% of U.S. adults chose jail, so the survey does not show that anti-abortion activists in the abolitionist wing stand apart in wanting women punished under the law that applies to killing a born person.",
+    "objection_url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf"
+   },
+   {
+    "need": 8,
+    "tie": "weak",
+    "objection": "One organisation's press releases stand in for all anti-abortion activists here, and SBA Pro-Life America's own February 2024 statement said Alabama should allow the continued practice of IVF, so the record shows neither what anti-abortion activists as a whole want for IVF embryos nor a demand that goes far beyond the Republican Party's 2024 support for IVF access.",
+    "objection_url": "https://sbaprolife.org/newsroom/press-releases/americas-leading-political-pro-life-group-urges-more-ethical-ivf-policies"
+   },
+   {
+    "need": 9,
+    "tie": "shown",
+    "objection": "Missouri voters who voted yes on Amendment 3 are picked out by the very vote being measured, so their support for repeal is close to true by definition and says nothing about whether anti-abortion activists need a new route to restore protection, especially since the measure failed with 56% voting no.",
+    "objection_url": "https://www.kff.org/public-opinion/abortion-on-the-ballot-in-2026-polling-insights-from-voters-in-four-states/"
+   },
+   {
+    "need": 10,
+    "tie": "shown",
+    "objection": "Pew asked whether more support for women during pregnancy would reduce the number of abortions, which is a forecast and not a demand, and White evangelical Protestants are not anti-abortion activists, so the 70% and 65% readings do not show that anti-abortion activists need pregnant women to get financial help and affordable care.",
+    "objection_url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf"
+   },
+   {
+    "need": 11,
+    "tie": "shown",
+    "objection": "Pew asked whether more support for parents would reduce abortions, not whether people want paid family leave or child care, and Republicans (53%) were less likely than Democrats (64%) to say so, so the shared 58% among White evangelical Protestants and U.S. adults does not show that anti-abortion activists need either policy.",
+    "objection_url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf"
+   },
+   {
+    "need": 12,
+    "tie": "shown",
+    "objection": "PRRI's 36% covers everyone who says abortion should be illegal in all or most cases, while the same report found 45% of Republicans with that view in red and battleground states will vote only for a candidate who shares it, so the shared figure probably understates how firmly anti-abortion activists, the most engaged opponents, insist on officials who agree with them.",
+    "objection_url": "https://www.prri.org/research/abortion-views-in-all-50-states/"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "confirmed",
+     "note": "Gallup page: May 1-17, 2026, telephone (ReconMR, random-digit-dial), 1,001 adults, 53% pro-choice and 42% pro-life. The quote is there, after 'Meanwhile,'."
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "confirmed",
+     "note": "Pew 'America's Abortion Quandary', fielded March 7-13, 2022 among 10,441 adults. The table on p.60 gives 'extremely/very well': 93% of those who say illegal in all cases, 71% of 'illegal, some exceptions', 38% of all U.S. adults. The quote is on p.57."
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "confirmed",
+     "note": "The March for Life home page says 'Abortion is the most significant human rights abuse of our time.'"
+    },
+    {
+     "id": "n0.e2",
+     "verdict": "confirmed",
+     "note": "KFF dashboard, current as of November 16, 2026: 'Abortion banned in 13 states', with gestational limits between 6 and 12 weeks LMP in 7 states. The dashboard also lists 4 states with 15-22 week limits."
+    },
+    {
+     "id": "n0.a0",
+     "verdict": "confirmed",
+     "note": "Pew 2022 report, p.9. Among the 37% who say illegal in most or all cases, 36% say legal if the pregnancy results from rape and 41% say the 'solely to the pregnant woman' statement describes their view at least somewhat well. The quote matches."
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "confirmed",
+     "note": "SBA article by Tom Olohan, dated December 18, 2026. It says abortions rose after Dobbs, with 'nullification of state-level protections', then: 'To reverse this trend, the pro-life movement must push for a national standard.'"
+    },
+    {
+     "id": "n1.e1",
+     "verdict": "confirmed",
+     "note": "The American Presidency Project text of the 2024 platform (dated July 8, 2024) contains the quote and no call for federal abortion protection. The 'dropped' comparison with earlier platforms is reported by OSV News in the Catholic Review article."
+    },
+    {
+     "id": "n1.e2",
+     "verdict": "confirmed",
+     "note": "Catholic Review (OSV News, July 10, 2024): Dannenfelser's July 2 statement said removing national protections 'would be a miscalculation that would hurt party unity and destroy pro-life enthusiasm between now and the election.'"
+    },
+    {
+     "id": "n1.a0",
+     "verdict": "corrected",
+     "note": "The article does not mention PBS or critics falling in line. It quotes Mike Pence calling the change a 'profound disappointment' and saying the pro-life movement will never retreat. It also reports activists' letter urging delegates to vote down any platform that weakens the commitment. So 'the movement accepted' overstates. Only Dannenfelser's July 8 acceptance is in the source.",
+     "finding": "On July 8, 2024, after the Republican platform dropped national abortion protection, SBA Pro-Life America's president Marjorie Dannenfelser said the party remained strongly pro-life at the national level, while former Vice President Mike Pence called the change a profound disappointment to millions of pro-life Republicans.",
+     "group_reading": "SBA president: party remains strongly pro-life nationally",
+     "comparison_reading": "Pence: a profound disappointment",
+     "quote": "The Republican Party remains strongly pro-life at the national level.",
+     "url": "https://catholicreview.org/pro-life-activists-react-to-gop-platform-change-on-abortion-at-trumps-direction/",
+     "kind": "news"
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "confirmed",
+     "note": "SBA article dated December 18, 2026. The 15,000-a-month figure is SBA's own estimate, linked to its Supreme Court brief article. The quote matches."
+    },
+    {
+     "id": "n2.e1",
+     "verdict": "confirmed",
+     "note": "SFLA article dated October 2, 2026. The nearly 13,000 petitions went to the Department of Justice 'earlier this year', calling for Comstock Act enforcement. Louisiana, Alabama and Arkansas went to the U.S. Supreme Court against California, Massachusetts and New York. The petitions came months before the suit, so 'as' is loose but fair."
+    },
+    {
+     "id": "n2.e2",
+     "verdict": "confirmed",
+     "note": "Pew, April 8-14, 2024, 8,709 adults, p.7. Republicans/leaners: 32% say medication abortion should be illegal in their state, 37% legal, 30% not sure. All adults: 20% illegal, 54% legal. The quote matches."
+    },
+    {
+     "id": "n2.a0",
+     "verdict": "corrected",
+     "note": "The cited PRRI page has the 51% White evangelical figure (2023 American Values Atlas, which asked about laws on receiving pills by mail). It does not have the 37% legal vs 32% illegal Republican split, which is from Pew's April 2024 survey. PRRI's own Republican figure is 54% opposing such laws. The finding is rewritten to stand on the page cited.",
+     "finding": "In PRRI's 2023 American Values Atlas, 54% of Republicans and 51% of White evangelical Protestants opposed laws making it illegal to use or receive abortion pills through the mail, against 68% of all Americans.",
+     "group_reading": "54% of Republicans and 51% of White evangelical Protestants oppose such laws",
+     "comparison_reading": "68% of all Americans oppose",
+     "quote": "Majorities across all religious groups oppose laws that make it illegal to access abortion pills by mail, but Latter-day Saints (53%) and white evangelical Protestants (51%) are the least likely to do so.",
+     "url": "https://www.prri.org/research/abortion-views-in-all-50-states/",
+     "kind": "survey"
+    },
+    {
+     "id": "n2.a1",
+     "verdict": "confirmed",
+     "note": "Gallup topline, telephone, May 1-23, 2024, 1,024 adults. Q18 asked 'Do you, personally, favor or oppose allowing Mifepristone, the abortion pill, to be available in the United States as a prescription drug?' 61% favor, 32% oppose."
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "confirmed",
+     "note": "SBA article dated January 8, 2026. Trump had recently said Republicans should be 'flexible' on Hyde. SBA, Live Action, March for Life, Students for Life, AUL and others answered, and the article says 'the Hyde Amendment is not negotiable.' The quote is Kristan Hawkins of Students for Life."
+    },
+    {
+     "id": "n3.e1",
+     "verdict": "confirmed",
+     "note": "The AUL page says 'taxpayer conscience rights deserve respect' and 'Hyde protects the conscience rights of millions of Americans.' It also says 'As of 2025, nearly 6 in 10 Americans support Hyde', credited to the Knights of Columbus. The page shows no date. The 2025 is the survey's year."
+    },
+    {
+     "id": "n3.a0",
+     "verdict": "confirmed",
+     "note": "The AUL page says 'nearly 6 in 10 Americans support Hyde' and credits the Knights of Columbus. The page does not itself call the Knights a Catholic fraternal group, but that is what the organisation is."
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "confirmed",
+     "note": "Pew 2022 report, p.68: 36% of all adults say religion is extremely or very important in shaping their abortion views, against 73% of White evangelical Protestants (52% extremely). The quote matches."
+    },
+    {
+     "id": "n4.e1",
+     "verdict": "confirmed",
+     "note": "Pew 2022 report, p.69: 81% of those for whom religion is extremely important say abortion should generally be illegal (31% in all cases), against 37% of all adults. The quote matches."
+    },
+    {
+     "id": "n4.e2",
+     "verdict": "confirmed",
+     "note": "The USCCB pro-life page, run by its Committee on Pro-Life Activities, describes Walking with Moms in Need as parish-based. A woman 'can turn to her local Catholic Church and be connected with the resources she needs.'"
+    },
+    {
+     "id": "n4.a0",
+     "verdict": "corrected",
+     "note": "The 41% is right (Pew 2022, p.68), but it covers all U.S. Catholics. Catholics are not an anti-abortion constituency: 56% of them say abortion should be legal in all or most cases (p.30). The label is dropped and the figure set against White evangelicals.",
+     "finding": "In Pew's March 2022 survey, 41% of all U.S. Catholics, most of whom (56%) said abortion should be legal in all or most cases, said religion is extremely or very important in shaping their abortion views, against 73% of White evangelical Protestants.",
+     "group_reading": "41% (Catholics)",
+     "comparison_reading": "73% (White evangelical Protestants)",
+     "quote": "Catholics are significantly less likely to say religion is important in shaping their views: 41% say it is important, including 21% who say it is extremely important.",
+     "url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf",
+     "kind": "survey"
+    },
+    {
+     "id": "n5.e0",
+     "verdict": "confirmed",
+     "note": "Pew 2022 report, p.45: 70% of all adults say yes, against 89% of White evangelical Protestants. The quote matches."
+    },
+    {
+     "id": "n5.e1",
+     "verdict": "confirmed",
+     "note": "Pew 2022 report, p.45: 90% of conservative Republicans, against 70% of all adults. The quote matches."
+    },
+    {
+     "id": "n6.e0",
+     "verdict": "confirmed",
+     "note": "Cornell LII: decided June 26, 2018, 5-4 (Thomas for the Court). The syllabus describes the petitioners as two crisis pregnancy centers (one licensed, one unlicensed) and an organization of such centers, and says 'The licensed notice likely violates the First Amendment.'"
+    },
+    {
+     "id": "n6.e1",
+     "verdict": "confirmed",
+     "note": "Lozier Institute article dated November 17, 2025, on 2024 data: 2,775 centers, over 1 million new clients, over $452 million in value. The data come from a national survey of centers run with partner networks, NIFLA among them."
+    },
+    {
+     "id": "n6.a0",
+     "verdict": "confirmed",
+     "note": "The 5-4 vote and 2018 date are on the Cornell page. The Lozier half is supported by the Lozier page, not the Cornell one. The Lozier figures come from a survey of pregnancy centers the Institute ran with Care Net, Heartbeat International, NIFLA and others, so they are self-reported. 'Not an independent audit' is a fair reading."
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "shown",
+     "objection": "A group picked out because it wants abortion illegal in all cases, about 8 percent of U.S. adults in Pew's 2022 survey, will say a fetus is a person with rights almost by definition, so the 93 percent against 38 percent gap restates that group's position and is not a measure of anti-abortion activists, who are not the same people.",
+     "objection_url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf"
+    },
+    {
+     "need": 1,
+     "tie": "weak",
+     "objection": "SBA Pro-Life America is one organisation standing in for anti-abortion activists, and its own president accepted the 2024 Republican platform on July 8, 2024, saying the party remained strongly pro-life at the national level, so the record does not show anti-abortion activists as a whole holding out for a national standard the party refused.",
+     "objection_url": "https://catholicreview.org/pro-life-activists-react-to-gop-platform-change-on-abortion-at-trumps-direction/"
+    },
+    {
+     "need": 2,
+     "tie": "shown",
+     "objection": "Republicans are a loose stand-in for anti-abortion activists, and in the same April 2024 Pew survey more Republicans said medication abortion should be legal in their state (37 percent) than illegal (32 percent), so the tie rests on a minority of a look-alike group.",
+     "objection_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/05/PP_2024.5.13_abortion_REPORT.pdf"
+    },
+    {
+     "need": 3,
+     "tie": "weak",
+     "objection": "No figure shows how many U.S. adults would treat the Hyde Amendment as non-negotiable, and the only public figure offered, nearly 6 in 10 support cited by Americans United for Life from a Knights of Columbus survey, measures support and not refusal to compromise, so the gap between anti-abortion activists and other Americans on federal abortion funding is asserted and not measured.",
+     "objection_url": "https://aul.org/hyde-amendment/"
+    },
+    {
+     "need": 4,
+     "tie": "shown",
+     "objection": "White evangelical Protestants are a look-alike group and not anti-abortion activists, and Catholics, whose bishops run the Walking with Moms in Need pregnancy-help work, were far less likely in Pew's 2022 survey to call religion very or extremely important to their abortion views (41 percent against 73 percent), so a religious motive fits one wing of anti-abortion activists better than the movement as a whole.",
+     "objection_url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf"
+    },
+    {
+     "need": 5,
+     "tie": "shown",
+     "objection": "Parental notification is common ground and does not set anti-abortion activists apart: 70 percent of all U.S. adults, and 56 percent of those who say abortion should be legal in all or most cases, backed it in Pew's 2022 survey.",
+     "objection_url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf"
+    },
+    {
+     "need": 6,
+     "tie": "weak",
+     "objection": "In the Supreme Court's own words, California enacted the FACT Act to regulate crisis pregnancy centers. The NIFLA v. Becerra win therefore shows which institutions the notice was aimed at, not that freedom from state-scripted notices moves anti-abortion activists more than U.S. health providers in general, who were never bound by it.",
+     "objection_url": "https://www.law.cornell.edu/supremecourt/text/16-1140"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n7.e0",
+     "verdict": "confirmed",
+     "note": "Pew report 'America's Abortion Quandary' (released May 6, 2022; 10,441 U.S. adults surveyed March 7-13, 2022), printed page 47. The chart of who should face a penalty if an abortion is carried out where it is illegal gives, for 'The woman who had the abortion': Legal in all cases 12, Legal some exceptions 40, Illegal some exceptions 73, Illegal in all cases no exceptions 78, and the overall bar gives 47% should and 50% should not. The quote appears on that page. 'Penalty' here is any penalty: on page 49 the 47% splits into 14% jail time, 16% fine or community service and 17% not sure."
+    },
+    {
+     "id": "n7.e1",
+     "verdict": "confirmed",
+     "note": "The PDF is testimony dated Feb 5, 2025 from Christopher Dodson, co-director of the North Dakota Catholic Conference, to the House Human Services Committee, headed 'Re: House Bill 1373 - Criminalizing Women Who Have Abortions'. It urges a Do Not Pass and says 'The central problem with HB 1373 is the imposition of a criminal punishment on women who have abortions.' The quoted sentence appears word for word on page 2. The finding correctly reports it as what the bill's opponents say its proponents claim. The file also attaches the May 12, 2022 open letter from pro-life leaders."
+    },
+    {
+     "id": "n7.a0",
+     "verdict": "confirmed",
+     "note": "EWTN/CNA article dated May 12, 2022: more than 70 pro-life leaders signed a letter coordinated by National Right to Life. Signers named include Carol Tobias (NRLC), Marjorie Dannenfelser (Susan B. Anthony List, now SBA Pro-Life America), Jeanne Mancini (March for Life), Catherine Glenn Foster (AUL) and Archbishop William Lori, chairman of the USCCB pro-life committee. The article's quote reads 'We state unequivocally that any measure seeking to criminalize or punish women is not pro-life and we stand firmly opposed to such efforts.' The copy of the letter attached to the North Dakota testimony words it slightly differently ('we do not support any measure seeking to criminalize or punish women'), and that testimony counts 75 signers."
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "confirmed",
+     "note": "SBA Pro-Life America press release of February 28, 2024: 'SBA Pro-Life America is in favor of Alabama adopting a law similar to Louisiana's.' It says 'Louisiana has had a law in place since the 1980s that requires IVF be practiced in a more ethical way.'"
+    },
+    {
+     "id": "n8.e1",
+     "verdict": "confirmed",
+     "note": "SBA Pro-Life America press release of June 13, 2024, on the Senate Democrats' package of four bills led by Sen. Tammy Duckworth, which it calls the 'Right to IVF Act'. It reads: 'The legislation funds assisted reproductive technologies with no respect for created embryos.'"
+    },
+    {
+     "id": "n8.e2",
+     "verdict": "confirmed",
+     "note": "The 2024 Republican Party platform (approved by the platform committee July 8, 2024 and adopted at the convention in July 2024), Chapter Nine, item 4, contains the quoted sentence word for word. The text as published by the American Presidency Project does not mention embryos."
+    },
+    {
+     "id": "n8.a0",
+     "verdict": "corrected",
+     "finding": "In February 2024 SBA Pro-Life America, jointly with the Alabama Policy Institute, the Alabama Pro-Life Coalition and Eagle Forum of Alabama, said Alabama can allow the continued practice of IVF while respecting life created through it, and urged a law like Louisiana's, which it said requires IVF to be practiced in a more ethical way, rather than an end to IVF.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "Alabama can do both: allow the continued practice of IVF with care for those suffering from infertility and respect life created through the IVF",
+     "url": "https://sbaprolife.org/newsroom/press-releases/americas-leading-political-pro-life-group-urges-more-ethical-ivf-policies",
+     "kind": "platform",
+     "note": "The quoted words are from a joint statement by SBA and three Alabama groups, not SBA alone. The finding's conclusion that SBA 'avoids restricting the treatment' goes beyond the source: the same release backs a Louisiana-style law that sets conditions on how IVF is practiced, which is a restriction. 'The movement's largest political group' is the researcher's description, not the release's."
+    },
+    {
+     "id": "n9.e0",
+     "verdict": "confirmed",
+     "note": "KFF page reporting the NORC Civic Health and Elections Project survey of voters (fieldwork from Oct. 28 to the close of polls on Nov. 3, 2026). Amendment 3 would repeal Missouri's 2024 abortion right and prohibit gender-transition procedures for minors. The page reads: 'About eight in ten Missouri voters who voted 'yes' on Amendment 3 support each of the provisions,' and 'a majority of Missouri voters (58%) oppose repealing the constitutional right to abortion passed by voters in 2024.' The page gives no figure for the share of all voters who support repeal, so the 58% comparison measures opposition, not support. It also says only 11% of 'no' voters support repeal, and that Amendment 3 failed with 56% voting no."
+    },
+    {
+     "id": "n9.e1",
+     "verdict": "confirmed",
+     "note": "Ballotpedia News, November 7, 2024. The article is mainly about the 11 measures of 2024. It says: 'Between 2022 and 2023, there were seven abortion-related measures that appeared on the ballot - six in 2022 and one in 2023.' Then: 'Three of the abortion-related measures on the ballot had campaigns that described themselves as pro-life... All three of these measures were rejected by voters.' The states are not named. The year 2024 is the publication year."
+    },
+    {
+     "id": "n9.a0",
+     "verdict": "confirmed",
+     "note": "The KFF/NORC page contains the quote word for word. It also says Missouri voters rejected Amendment 3, with 56% voting no."
+    },
+    {
+     "id": "n9.a1",
+     "verdict": "corrected",
+     "finding": "Idaho voters in November 2026 rejected Proposition 1, which would have established a right to reproductive freedom including abortion before fetal viability, with 56% voting no.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "Voters in Idaho rejected Proposition 1, with 56% voting 'no.'",
+     "url": "https://www.kff.org/public-opinion/abortion-on-the-ballot-in-2026-polling-insights-from-voters-in-four-states/",
+     "note": "The KFF page supports the Idaho half: Proposition 1 'would have established a right to reproductive freedom, including abortion before fetal viability'. The page covers Idaho, Missouri, Nevada and Virginia and does not mention Nebraska. The Nebraska claim is true, but its source is Ballotpedia (news.ballotpedia.org/?p=39849, Nov 7, 2024: Nebraska approved Initiative 434, which limits abortion after the first trimester). It should be filed separately with that address."
+    },
+    {
+     "id": "n10.e0",
+     "verdict": "confirmed",
+     "note": "Pew 2022 report, printed page 54 table: 'More support for women during pregnancy, such as financial assistance or employment protections' would reduce the number of abortions: All U.S. adults 65, White evangelical 70. The quote appears on that page. The question asks whether the measure would reduce abortions, not whether respondents want it."
+    },
+    {
+     "id": "n10.e1",
+     "verdict": "confirmed",
+     "note": "The AUL page reads 'The Act aims to ensure that families incur zero out-of-pocket costs for pregnancy, childbirth, prenatal, and post-partum healthcare' and 'The average cost of childbirth in the United States is nearly $19,000.' The page has no date. It describes Senate and House bills introduced in May and June 2025, so 2025 is a fair year."
+    },
+    {
+     "id": "n10.a1",
+     "verdict": "corrected",
+     "finding": "SBA Pro-Life America's home page features abortion drugs, taxpayer-funded abortion and late-term abortion, and its one offer on mothers' costs is Her PLAN, which connects pregnant women with ultrasounds, baby supplies and other support at little or no cost; the March for Life home page promotes its annual march and names none of those issues.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "Ultrasounds, baby supplies, caring support & more… at little or no cost to you!",
+     "url": "https://sbaprolife.org/",
+     "kind": "platform",
+     "note": "The SBA home page has headings 'The Truth About Abortion Drugs', 'Taxpayer-Funded Abortion' and 'Confronting Late-Term Abortion', plus the Her PLAN section. The March for Life home page (marchforlife.org), read today, does not mention abortion drugs, late-term abortion, taxpayer funding or mothers' costs; it promotes the January 22, 2027 march. So the finding was wrong to say both home pages list those issues. The claim that 'only AUL's proposal and SBA's Her PLAN' address mothers' costs cannot be checked from these pages and was dropped. These are home pages as of December 2026 and will change."
+    },
+    {
+     "id": "n11.e0",
+     "verdict": "confirmed",
+     "note": "Pew 2022 report, printed page 54 table: 'More support for parents, such as paid family leave or more child care options' would reduce abortions: All U.S. adults 58, White evangelical 58. The quote appears on printed page 53. The question asks whether the measure would reduce abortions, not whether respondents want it."
+    },
+    {
+     "id": "n11.a0",
+     "verdict": "confirmed",
+     "note": "Pew 2022 report, printed page 53: 'Democrats are somewhat more likely than Republicans to say support for parents - such as paid family leave or more child care options - would reduce the number of abortions in the country (64% vs. 53%, respectively).' The table on page 54 gives Rep/lean Rep 53 and Dem/lean Dem 64. The 'hides a party gap' part is the researcher's reasoning."
+    },
+    {
+     "id": "n12.e0",
+     "verdict": "confirmed",
+     "note": "PRRI, 'Abortion Views in All 50 States', from the 2023 American Values Atlas, published May 2, 2024. It reads: 'Over one-third of Americans (36%) say they would only vote for a candidate who shares their views on abortion' and 'People who say abortion should be illegal in all or most cases have similar evaluations of candidates, with 36% saying that they will only vote for a candidate who shares their views.' The figure for those who say legal in all or most cases is 38%."
+    },
+    {
+     "id": "n12.e1",
+     "verdict": "confirmed",
+     "note": "SBA's 2024 election report says SBA Pro-Life America and its partner Women Speak Out PAC 'spent over $92 million, the largest investment in the organizations' history', with 4.3 million visits to voter homes in eight battleground states: Arizona, Georgia, Michigan, Montana, North Carolina, Ohio, Pennsylvania and Wisconsin. These are self-reported figures."
+    },
+    {
+     "id": "n12.a0",
+     "verdict": "confirmed",
+     "note": "PRRI reads: 'Abortion matters more for voting among Republicans who say that abortion should be illegal in all or most cases.' Those in red states (45%) and battleground states (45%) are slightly more likely than those in blue states (40%) to say they will only vote for a candidate who shares their views. The claim that activists are more engaged than a poll population is reasoning, not a figure from the source."
+    }
+   ],
+   "ties": [
+    {
+     "need": 7,
+     "tie": "shown",
+     "objection": "Pew's 78% counts anyone who chose jail, a fine, community service or an unsure penalty, and only 14% of U.S. adults chose jail, so the survey does not show that anti-abortion activists in the abolitionist wing stand apart in wanting women punished under the law that applies to killing a born person.",
+     "objection_url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf"
+    },
+    {
+     "need": 8,
+     "tie": "weak",
+     "objection": "One organisation's press releases stand in for all anti-abortion activists here, and SBA Pro-Life America's own February 2024 statement said Alabama should allow the continued practice of IVF, so the record shows neither what anti-abortion activists as a whole want for IVF embryos nor a demand that goes far beyond the Republican Party's 2024 support for IVF access.",
+     "objection_url": "https://sbaprolife.org/newsroom/press-releases/americas-leading-political-pro-life-group-urges-more-ethical-ivf-policies"
+    },
+    {
+     "need": 9,
+     "tie": "shown",
+     "objection": "Missouri voters who voted yes on Amendment 3 are picked out by the very vote being measured, so their support for repeal is close to true by definition and says nothing about whether anti-abortion activists need a new route to restore protection, especially since the measure failed with 56% voting no.",
+     "objection_url": "https://www.kff.org/public-opinion/abortion-on-the-ballot-in-2026-polling-insights-from-voters-in-four-states/"
+    },
+    {
+     "need": 10,
+     "tie": "shown",
+     "objection": "Pew asked whether more support for women during pregnancy would reduce the number of abortions, which is a forecast and not a demand, and White evangelical Protestants are not anti-abortion activists, so the 70% and 65% readings do not show that anti-abortion activists need pregnant women to get financial help and affordable care.",
+     "objection_url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf"
+    },
+    {
+     "need": 11,
+     "tie": "shown",
+     "objection": "Pew asked whether more support for parents would reduce abortions, not whether people want paid family leave or child care, and Republicans (53%) were less likely than Democrats (64%) to say so, so the shared 58% among White evangelical Protestants and U.S. adults does not show that anti-abortion activists need either policy.",
+     "objection_url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf"
+    },
+    {
+     "need": 12,
+     "tie": "shown",
+     "objection": "PRRI's 36% covers everyone who says abortion should be illegal in all or most cases, while the same report found 45% of Republicans with that view in red and battleground states will vote only for a candidate who shares it, so the shared figure probably understates how firmly anti-abortion activists, the most engaged opponents, insist on officials who agree with them.",
+     "objection_url": "https://www.prri.org/research/abortion-views-in-all-50-states/"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "confirmed",
+     "note": "EWTN News (Katie Yoder, May 12, 2022) reports the May 12 letter from more than 70 pro-life leaders and quotes \"The mother who aborts her child is also Roe's victim\" and its rejection of criminalising or punishing women. The letter itself, attached to North Dakota testimony, has the same sentence. The page is a news report of the letter, so the kind could fairly be news."
+    },
+    {
+     "id": "s1",
+     "verdict": "corrected",
+     "finding": "SBA Pro-Life America's issue page on abortion drugs says as many as 15% of women taking them suffer hemorrhage and that the Biden administration removed long-standing safety rules, so the drugs are delivered by mail order with zero in-person medical oversight.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "As many as 15% of women taking abortion drugs suffer hemorrhage.",
+     "url": "https://sbaprolife.org/issues/abortion-drugs",
+     "note": "The 15% hemorrhage line is there word for word. The page never says the FDA should never have removed in-person safeguards. It blames the Biden administration for removing the safety rules (\"with zero in-person medical oversight\"), and separately says mail-order drugs \"never should have been approved.\""
+    },
+    {
+     "id": "s2",
+     "verdict": "confirmed",
+     "note": "Pew report p.60 table: extremely or very well for the pressure statement is 55% (illegal in all cases), 42% (illegal, some exceptions) and 25% (all U.S. adults). The statement wording on p.57 matches the quote. The survey ran March 7-13, 2022."
+    },
+    {
+     "id": "s3",
+     "verdict": "confirmed",
+     "note": "SBA press release dated March 6, 2026. It quotes the sentence and objects to the DOJ's motion to dismiss in Missouri v. FDA, a suit over the FDA policy that lets mifepristone be mailed. \"Abortion-drug providers\" paraphrases SBA's \"abortion drug dealers.\""
+    },
+    {
+     "id": "a0",
+     "verdict": "confirmed",
+     "note": "Pew report p.64: \"About one-in-five of the people who responded to the question expressed disapproval of abortion – the most common reason being a belief that a fetus is a person or that abortion is murder.\" These were open-ended answers in the March 2022 survey."
+    },
+    {
+     "id": "a1",
+     "verdict": "confirmed",
+     "note": "Pew report p.69: among those who say religion is extremely important to their views, 81% say abortion should generally be illegal, against a total of 37% NET illegal. The quote matches the text."
+    },
+    {
+     "id": "a2",
+     "verdict": "corrected",
+     "finding": "In July 2024 SBA Pro-Life America's president praised the Republican platform committee for reaffirming its commitment to protect unborn life through the 14th Amendment, but stopped short of endorsing the platform's view that abortion rests entirely with the states.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "its commitment to protect unborn life through the 14th Amendment",
+     "url": "https://www.pbs.org/newshour/politics/republicans-change-platform-to-reflect-trumps-position-opposing-federal-abortion-ban",
+     "note": "The AP story on PBS (July 9, 2024) attributes the praise and the \"stopped short of endorsing\" point to Dannenfelser. The line \"it is Congress that enacts and enforces its provisions\" stands in a separate sentence that does not name her, so the page does not clearly show her \"noting that Congress enforces it.\""
+    },
+    {
+     "id": "a3",
+     "verdict": "corrected",
+     "finding": "SBA Pro-Life America argued in December 2026 that, by a 2024 Charlotte Lozier Institute count, the United States was one of eight of 193 U.N. member countries with no federal gestational limit on abortion on demand.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "the United States was one of just eight of the 193 U.N. member countries with no federal gestational limit on abortion on demand",
+     "url": "https://sbaprolife.org/latest-news/5-reasons-the-gop-must-rally-around-national-pro-life-protections",
+     "note": "The article by Tom Olohan is dated December 18, 2026. The figure is not SBA's own count. The sentence opens \"In 2024, the Charlotte Lozier Institute found that\" and ends \"on abortion on demand,\" so the corrected finding adds who made the count and the qualifier."
+    },
+    {
+     "id": "c0",
+     "verdict": "confirmed",
+     "note": "Pew report p.60 table: extremely or very well for \"human life begins at conception\" is 93% (illegal in all cases), 71% (illegal, some exceptions) and 38% (all U.S. adults). The quote is on p.57."
+    },
+    {
+     "id": "c1",
+     "verdict": "confirmed",
+     "note": "Pew report p.50 table: among those who say illegal with some exceptions, 17% say morally wrong in all cases and 69% in most (86%). All U.S. adults are 13% and 33% (46%). The quote is on p.51."
+    },
+    {
+     "id": "c2",
+     "verdict": "confirmed",
+     "note": "Pew report p.58 table: extremely or very well for \"the decision... should belong solely to the pregnant woman\" is 24% (illegal, some exceptions), 13% (illegal in all cases) and 53% (all U.S. adults). The quote is on p.56."
+    },
+    {
+     "id": "c3",
+     "verdict": "confirmed",
+     "note": "Pew report p.58 table: extremely or very well for the unsafe-abortions statement is 28% (illegal, some exceptions), 20% (illegal in all cases) and 53% (all U.S. adults). The quote is on p.56."
+    },
+    {
+     "id": "c4",
+     "verdict": "corrected",
+     "finding": "In Pew's March 2022 survey, 78% of those who say abortion should be illegal in all cases and 73% of those who say illegal with some exceptions said a woman who had an abortion in a situation where it was illegal should face a penalty, against 47% of U.S. adults.",
+     "group_reading": "78% (illegal in all cases); 73% (illegal, some exceptions)",
+     "comparison_reading": "47%",
+     "quote": "Views about penalties are closely correlated with overall attitudes about whether abortion should be legal or illegal.",
+     "url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2022/05/PF_05.06.22_abortion.views_.fullreport.pdf",
+     "note": "The figures are right (Pew p.47 chart: 78, 73 and 47 overall). The closing clause \"the organised movement rejects this conclusion\" is not in the Pew report, so it is dropped here. The May 2022 letter supports it (s0, r5), so it belongs on that row. The question also asks about an abortion carried out where it was illegal, which the corrected finding now says."
+    },
+    {
+     "id": "c5",
+     "verdict": "confirmed",
+     "note": "Pew report p.60 table: extremely or very well for the \"won't be as careful with sex and contraception\" statement is 66% (illegal in all cases), 63% (illegal, some exceptions) and 35% (all U.S. adults). The quote is on p.57."
+    },
+    {
+     "id": "r0",
+     "verdict": "confirmed",
+     "note": "Ballotpedia News, November 7, 2024: three of the measures on the ballot in 2022 and 2023 had campaigns that described themselves as pro-life, and \"All three of these measures were rejected by voters.\" Florida Amendment 4 \"received 57% of the vote,\" short of the 60% required."
+    },
+    {
+     "id": "r1",
+     "verdict": "confirmed",
+     "note": "KFF page, last updated December 18, 2026: \"Missouri voters rejected Amendment 3, with 56% voting 'no,'\" (it would have repealed the 2024 amendment). Idaho Proposition 1 was also rejected with 56% voting no. Vote shares come from AP race calls of Nov. 3-4, 2026, and the voter survey from NORC's CH&EP."
+    },
+    {
+     "id": "r2",
+     "verdict": "confirmed",
+     "note": "KFF dashboard as of November 16, 2026: \"Abortion banned in 13 states\" and \"Gestational limit between 6 and 12 weeks LMP in effect in 7 states.\" The six-week states listed are Florida, Georgia, Iowa, South Carolina and Wyoming. The 12-week states are Nebraska and North Carolina."
+    },
+    {
+     "id": "r3",
+     "verdict": "confirmed",
+     "note": "SBA's 2024 election report says it and Women Speak Out PAC \"spent over $92 million, the largest investment in the organizations' history.\" It also reports 4.3 million voter-home visits in eight battleground states."
+    },
+    {
+     "id": "r4",
+     "verdict": "confirmed",
+     "note": "AP story on PBS, July 9, 2024: the platform was \"omitting the explicit basis for a national ban for the first time in 40 years,\" and anti-abortion advocates who had criticized the Trump campaign's efforts \"largely fell in line Monday.\" The page does not name SBA as an earlier critic, but the finding does not claim that."
+    },
+    {
+     "id": "r5",
+     "verdict": "confirmed",
+     "note": "EWTN News (May 12, 2022) names the signers: Tobias (National Right to Life), Dannenfelser (SBA List), Mancini (March for Life), Foster (AUL) and Archbishop Lori (bishops' pro-life committee). It quotes the letter: \"any measure seeking to criminalize or punish women is not pro-life.\" The quote \"turning women who have abortions into criminals is not the way\" appears. One caution: the copy of the letter attached to North Dakota testimony reads \"we do not support any measure seeking to criminalize or punish women\" at that point, so the \"not pro-life\" wording rests on EWTN's text."
+    },
+    {
+     "id": "sp0",
+     "verdict": "confirmed",
+     "note": "Pew report p.9: among the 37% who say abortion should be illegal in most or all cases, 36% say legal, 27% depends and 37% illegal on rape. On a threat to the woman's life or health, the shares are 46%, 27% and 27%. The quote matches the text."
+    },
+    {
+     "id": "sp1",
+     "verdict": "confirmed",
+     "note": "Testimony by Christopher Dodson, Co-Director of the North Dakota Catholic Conference, dated Feb 5, 2025, to the House Human Services Committee, urging Do Not Pass on HB 1373. The quoted sentence is on page 3 word for word and continues \"criminalize all women who get abortions.\""
+    },
+    {
+     "id": "sp2",
+     "verdict": "confirmed",
+     "note": "Catholic Review, July 10, 2024: Pence called the change a \"profound disappointment to the millions of pro-life Republicans.\" Dannenfelser's July 8 statement said \"The Republican Party remains strongly pro-life at the national level.\""
+    },
+    {
+     "id": "sp3",
+     "verdict": "confirmed",
+     "note": "Gallup, June 9, 2025 (fieldwork May 1-18, 2025): \"Currently, 32% of women and 54% of men identify as pro-life\" and \"A record-high 78% of Republicans now identify as pro-life.\" Gallup uses \"historic\" for the gender gaps on abortion in general and does not give the size of the pro-life gap, but the finding does not claim either."
+    }
+   ],
+   "ties": []
+  }
+ }
+}

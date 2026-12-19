@@ -1,0 +1,2110 @@
+{
+ "key": "adults-65-and-older",
+ "research": {
+  "name": "Adults 65 and older (United States)",
+  "aka": [
+   "older adults",
+   "seniors",
+   "senior citizens",
+   "retirees (overlapping, not identical)",
+   "people 65 and over"
+  ],
+  "definition": "People living in the United States who are 65 or older. The group has no single body: it acts mainly as voters and through membership groups such as AARP, which lobbies Congress on Medicare, prescription drugs, caregiving and fraud. Adults 65 and older overlap with retirees, but the two are not the same. U.S. retirees report retiring at 59 to 62 on average, and 19.1% of adults 65 and older were in the labour force in 2025. Agencies also draw the line in different places: the FTC counts people 60 and older as older adults, and several polls report 55+, 60+ or over-45 groups instead of 65+.",
+  "size": "About 61.2 million people in 2024",
+  "size_evidence": {
+   "kind": "statistics",
+   "finding": "The Census Bureau's 2024 population estimates put the U.S. population 65 and older at 61.2 million, up 3.1% in a year, while the population under 18 fell to 73.1 million.",
+   "source_title": "Older Adults Outnumber Children in 11 States and Nearly Half of U.S. Counties",
+   "publisher": "U.S. Census Bureau",
+   "year": "2024",
+   "url": "https://www.census.gov/newsroom/press-releases/2025/older-adults-outnumber-children.html",
+   "quote": "The U.S. population age 65 and older rose by 3.1% (to 61.2 million)",
+   "group_reading": "61.2 million",
+   "comparison_group": "population under 18",
+   "comparison_reading": "73.1 million"
+  },
+  "comparison": "U.S. adults under 65 where a source allows it. Where a source splits by age differently, the comparison is adults under 30 (or 18 to 34, or under 45), retirees against nonretirees, or all U.S. adults, and each finding names the group it used.",
+  "organised": "Loosely. Adults 65 and older are organised mainly as voters: they were 28.1% of 2024 voters against 24.6% of citizens of voting age. Membership organisations also act for them, chiefly AARP, which reported about $19.9 million of in-house federal lobbying across its four 2024 quarterly filings. Federal agencies such as the FTC run programmes aimed at older adults under the Elder Abuse Prevention and Prosecution Act.",
+  "speaks_for": "AARP speaks for older adults on the lobbying record. Its 2024 LD-2 filings cover the Medicare Prescription Payment Plan, the Connecting Family Caregivers to Medicare Act and fraud prevention. No single body speaks for all adults 65 and older, and the group's vote split almost evenly in 2024 (49% Harris, 50% Trump in the CBS News exit poll).",
+  "record_note": "The record is strong on official statistics and records: Census voting and poverty reports, the Census housing survey, the Federal Reserve's Survey of Consumer Finances, BLS labour data, FTC fraud data, the 2026 Trustees message and AARP's lobbying filings. It is weaker on attitudes. Several polls report adults 55+, 60+, 50+ or over 45 rather than 65+, so those findings stand in for the group as look-alike populations. Pew Research Center and AARP pages refused access, so neither organisation's surveys are used. Exit-poll vote shares are estimates. The long-term care polls date from 2021 and 2022. AARP's membership size and age range could not be sourced, so how far AARP speaks for adults 65 and older is not shown here.",
+  "needs": [
+   {
+    "need": "Adults 65 and older need Social Security benefits paid in full and on time as a major source of retirement income.",
+    "rung": "safety",
+    "value": "economic security",
+    "measured_by": "Share of retirees receiving full scheduled benefits; Supplemental Poverty Measure rate of adults 65 and older",
+    "conflict": "Social Security, Medicare and the national debt",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "62%",
+    "tie_claim": "A larger share of U.S. retirees count Social Security as a major source of retirement income than U.S. nonretirees expect to.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Gallup's April 2026 Economy and Personal Finance poll, 62% of U.S. retirees said Social Security is a major source of their retirement income, against 36% of nonretirees who expect it to be.",
+      "source_title": "Nonretirees' Worry Remains High",
+      "publisher": "Gallup",
+      "year": "2026",
+      "url": "https://news.gallup.com/poll/709319/nonretirees-worry-remains-high.aspx",
+      "quote": "Social Security is a major source of retirement income for 62% of current retirees",
+      "question": "Whether Social Security is (retirees) or will be (nonretirees) a major source of retirement income",
+      "group_reading": "62% of retirees",
+      "comparison_group": "U.S. nonretirees",
+      "comparison_reading": "36%"
+     },
+     {
+      "kind": "statistics",
+      "finding": "The Census Bureau found Social Security moved 28.7 million people out of poverty under the Supplemental Poverty Measure in 2024, more than any other program.",
+      "source_title": "Poverty in the United States: 2024 (P60-287)",
+      "publisher": "U.S. Census Bureau",
+      "year": "2024",
+      "url": "https://www2.census.gov/library/publications/2025/demo/p60-287.pdf",
+      "quote": "Social Security continues to be the largest antipoverty program, moving 28.7 million individuals out of SPM poverty in 2024"
+     },
+     {
+      "kind": "statistics",
+      "finding": "BLS 2025 annual averages put labour-force participation at 19.1% for adults 65 and older, against 83.6% for adults 25 to 54, so most older adults live on income other than wages.",
+      "source_title": "Labor Force Statistics from the Current Population Survey, Table 3",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "year": "2025",
+      "url": "https://www.bls.gov/cps/cpsaat03.htm",
+      "quote": "65 years and over 61,668 11,766 19.1",
+      "group_reading": "19.1% in the labour force",
+      "comparison_group": "adults 25 to 54",
+      "comparison_reading": "83.6%"
+     }
+    ],
+    "against": [
+     {
+      "point": "Retirees are not the same as adults 65 and older: Gallup finds U.S. retirees actually retired at 59 to 62 on average. The comparison group's figure is an expectation, not a measure of current reliance.",
+      "source_title": "Nonretirees' Worry Remains High",
+      "url": "https://news.gallup.com/poll/709319/nonretirees-worry-remains-high.aspx",
+      "quote": "retirees' actual retirement age has ranged narrowly between 59 and 62 over the same period."
+     },
+     {
+      "point": "Most retirees report being comfortable, so dependence on Social Security does not mean hardship for most of the group.",
+      "source_title": "Nonretirees' Worry Remains High",
+      "url": "https://news.gallup.com/poll/709319/nonretirees-worry-remains-high.aspx",
+      "quote": "More than four in five retirees (82%) say they have enough money to live comfortably"
+     }
+    ]
+   },
+   {
+    "need": "Adults 65 and older need Congress to keep Social Security retirement benefits at full scheduled levels after the retirement trust fund's reserves run out.",
+    "rung": "safety",
+    "value": "promise keeping",
+    "measured_by": "Whether benefits paid after late 2032 equal 100 percent of scheduled levels",
+    "conflict": "Social Security, Medicare and the national debt",
+    "status": "likely",
+    "scenario": "If Congress has not acted when the Old-Age and Survivors Insurance trust fund runs out in the fourth quarter of 2032, as the 2026 Trustees project, benefits would fall to 78 percent of scheduled levels.",
+    "reasoning": "The 2026 Trustees project the retirement fund's reserves running out in late 2032, after which income covers 78 percent of scheduled benefits. Because 62% of retirees count Social Security as a major income source, a cut of about a fifth would fall hardest on adults 65 and older.",
+    "would_confirm": "A survey of adults 65 and older taken after a cut is scheduled showing most rank preventing it above other federal priorities, or a rise in older adults' turnout or lobbying on the issue.",
+    "shared_with_most": false,
+    "prevalence": "88%",
+    "tie_claim": "A larger share of U.S. adults over 45 than of adults under 45 oppose cutting Social Security benefits.",
+    "evidence": [
+     {
+      "kind": "record",
+      "finding": "The 2026 Social Security and Medicare Trustees project that the Old-Age and Survivors Insurance Trust Fund can pay full scheduled benefits until the fourth quarter of 2032, after which income would cover 78 percent.",
+      "source_title": "A Message to the Public: Summary of the 2026 Trustees Reports",
+      "publisher": "Social Security and Medicare Boards of Trustees (hosted by U.S. Treasury)",
+      "year": "2026",
+      "url": "https://home.treasury.gov/system/files/136/2026-Message-to-the-Public.pdf",
+      "quote": "At that time, the fund’s reserves will become depleted and continuing program income will be sufficient to pay 78 percent of total scheduled benefits."
+     },
+     {
+      "kind": "survey",
+      "finding": "In an AP-NORC poll of March 2023, 88% of U.S. adults over 45 opposed cutting Social Security benefits, against 70% of adults under 45.",
+      "source_title": "Younger generations are not confident that Social Security or Medicare will be there for them",
+      "publisher": "AP-NORC Center for Public Affairs Research",
+      "year": "2023",
+      "url": "https://apnorc.org/projects/ayounger-generations-are-not-confident-that-social-security-or-medicare-will-be-there-for-them-a/",
+      "quote": "Eighty-eight percent of adults over the age of 45 oppose cutting Social Security benefits compared to 70% of those under 45.",
+      "question": "Favor or oppose cutting Social Security benefits",
+      "group_reading": "88% oppose (adults over 45)",
+      "comparison_group": "U.S. adults under 45",
+      "comparison_reading": "70% oppose"
+     }
+    ],
+    "against": [
+     {
+      "point": "The poll splits at 45, not 65. A large majority of younger adults also oppose cuts, so the gap is one of degree.",
+      "source_title": "Younger generations are not confident that Social Security or Medicare will be there for them",
+      "url": "https://apnorc.org/projects/ayounger-generations-are-not-confident-that-social-security-or-medicare-will-be-there-for-them-a/"
+     },
+     {
+      "point": "Older adults are more confident than younger adults that Social Security will be there, so the alarm behind this need is weaker in the group than the tie implies.",
+      "source_title": "More older Americans worry Social Security won't be there for them, an AP-NORC poll finds",
+      "url": "https://www.clickorlando.com/health/2025/05/08/more-older-americans-worry-social-security-wont-be-there-for-them-an-ap-norc-poll-finds/",
+      "quote": "about 3 in 10 U.S. adults age 60 or older are “not very” or “not at all” confident"
+     }
+    ]
+   },
+   {
+    "need": "Adults 65 and older need prescription drugs and medical care priced within reach of a fixed retirement income.",
+    "rung": "safety",
+    "value": "health",
+    "measured_by": "Share of adults 65 and older who skip or ration prescriptions because of cost; out-of-pocket medical spending as a share of income",
+    "conflict": "health care",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "60%",
+    "tie_claim": "A larger share of U.S. adults 65 and older than of younger adults take four or more prescription medicines.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In the KFF Health Tracking Poll of February and March 2026, six in ten adults 65 and older said they take four or more prescription medicines, against fewer than half of younger adults.",
+      "source_title": "Public Opinion on Prescription Drugs and Their Prices",
+      "publisher": "KFF",
+      "year": "2026",
+      "url": "https://www.kff.org/health-costs/poll-finding/public-opinion-on-prescription-drugs-and-their-prices/",
+      "quote": "Six in ten adults ages 65 and older report taking four or more prescription medications",
+      "question": "Number of prescription medications currently taken",
+      "group_reading": "60% take four or more",
+      "comparison_group": "younger U.S. adults",
+      "comparison_reading": "fewer than half"
+     },
+     {
+      "kind": "statistics",
+      "finding": "In 2024 the Supplemental Poverty Measure rate for adults 65 and older was 15.0%, against 9.9% under the official measure and 12.2% for adults 18 to 64. The Census Bureau attributes the gap mainly to medical expenses, which the SPM subtracts from resources.",
+      "source_title": "Poverty in the United States: 2024 (P60-287)",
+      "publisher": "U.S. Census Bureau",
+      "year": "2024",
+      "url": "https://www2.census.gov/library/publications/2025/demo/p60-287.pdf",
+      "quote": "Those 65 years and older had the largest gap between measures (5.1 percentage points), with an SPM rate of 15.0 percent and an official+ rate of 9.9 percent.",
+      "group_reading": "SPM 15.0%",
+      "comparison_group": "people 18 to 64",
+      "comparison_reading": "SPM 12.2%"
+     },
+     {
+      "kind": "record",
+      "finding": "AARP's own first-quarter 2024 lobbying report lists pharmacy issues, including the Medicare Prescription Payment Plan and the Medicare PBM Accountability Act.",
+      "source_title": "Lobbying Disclosure Act filings: AARP, 2024",
+      "publisher": "U.S. Senate and House Lobbying Disclosure (lda.gov)",
+      "year": "2024",
+      "url": "https://lda.gov/api/v1/filings/?registrant_name=AARP&client_name=AARP&filing_year=2024",
+      "quote": "No bill number. Discussed the Medicare Prescription Payment Plan program."
+     }
+    ],
+    "against": [
+     {
+      "point": "Taking more medicines is not the same as struggling to pay for them. KFF's text gives no age breakdown for difficulty affording drugs, and it reports fewer Medicare enrollees (19%) than uninsured adults under 65 (32%) are very worried about drug costs, so Medicare may shield many older adults.",
+      "source_title": "Public Opinion on Prescription Drugs and Their Prices",
+      "url": "https://www.kff.org/health-costs/poll-finding/public-opinion-on-prescription-drugs-and-their-prices/"
+     },
+     {
+      "point": "AARP's filings speak for AARP. Its membership could not be sourced, so how far AARP speaks for adults 65 and older is not established here."
+     }
+    ]
+   },
+   {
+    "need": "Adults 65 and older need help with daily living delivered at home or with family, at a cost that does not exhaust a lifetime of savings.",
+    "rung": "safety",
+    "value": "independence",
+    "measured_by": "Share of adults 65 and older needing daily help who receive it at home without spending down their savings",
+    "conflict": "health care",
+    "status": "likely",
+    "scenario": "If Medicare goes on covering only limited ongoing living assistance while the population 65 and older keeps growing, adults 65 and older will need another way to pay for care at home.",
+    "reasoning": "In AP-NORC polling, 88% of U.S. adults prefer to receive ongoing living assistance at home, and 49% of those 40 and older expect Medicare to pay, yet Medicare covers only limited services of this kind. The population 65 and older grew 3.1% in 2024 to 61.2 million.",
+    "would_confirm": "A recent survey of adults 65 and older showing most worry about paying for long-term care, or rising numbers of older adults spending down to Medicaid eligibility.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "tie_claim": "A larger share of U.S. adults 50 and older than of younger adults support proposals to have Medicare pay for long-term care.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In AP-NORC's March 2021 Long-Term Care poll, 88% of U.S. adults said they would prefer to receive ongoing living assistance at home or with loved ones, and 49% of those 40 and older expected to rely on Medicare to pay for it.",
+      "source_title": "Long-Term Care in America: Americans Want to Age at Home",
+      "publisher": "AP-NORC Center for Public Affairs Research",
+      "year": "2021",
+      "url": "https://www.apnorc.org/projects/long-term-care-in-america-americans-want-to-age-at-home/",
+      "quote": "88% of Americans would prefer to receive any ongoing living assistance they need as they age at home or with loved ones.",
+      "group_reading": "49% of adults 40 and older expect Medicare to pay",
+      "comparison_group": "all U.S. adults",
+      "comparison_reading": "88% prefer care at home"
+     },
+     {
+      "kind": "survey",
+      "finding": "In AP-NORC's July and August 2022 poll, 81% of U.S. adults said Medicare should be expanded to cover long-term care, and AP-NORC reported more support for some of these policies among adults 50 and older, without giving the figures.",
+      "source_title": "Support for greater government role in health care for older adults",
+      "publisher": "AP-NORC Center for Public Affairs Research",
+      "year": "2022",
+      "url": "https://apnorc.org/projects/support-for-greater-government-role-in-health-care-for-older-adults/",
+      "quote": "Some of these policies have more support among those age 50 and older."
+     },
+     {
+      "kind": "record",
+      "finding": "AARP's first-quarter 2024 lobbying report lists the Connecting Family Caregivers to Medicare Act and the Alleviating Barriers for Caregivers Act.",
+      "source_title": "Lobbying Disclosure Act filings: AARP, 2024",
+      "publisher": "U.S. Senate and House Lobbying Disclosure (lda.gov)",
+      "year": "2024",
+      "url": "https://lda.gov/api/v1/filings/?registrant_name=AARP&client_name=AARP&filing_year=2024",
+      "quote": "S. 3766/H.R. 7274, the Connecting Family Caregivers to Medicare Act."
+     }
+    ],
+    "against": [
+     {
+      "point": "The preference for care at home is held by 88% of all adults, so it may be common ground rather than distinctive. The 2022 poll gave no figures for the age gap.",
+      "source_title": "Support for greater government role in health care for older adults",
+      "url": "https://apnorc.org/projects/support-for-greater-government-role-in-health-care-for-older-adults/"
+     },
+     {
+      "point": "Both polls are four to five years old and neither reports adults 65 and older separately; AARP and University of Michigan surveys of older adults could not be opened."
+     }
+    ]
+   },
+   {
+    "need": "Adults 65 and older need protection from investment, romance and impersonation scams that can wipe out retirement savings.",
+    "rung": "safety",
+    "value": "financial security",
+    "measured_by": "FTC-reported fraud losses and median loss for adults 60 and older and 80 and older",
+    "conflict": "technology, AI and platform regulation",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "",
+    "tie_claim": "U.S. adults 80 and older who report losing money to fraud report a higher median loss than any younger age group.",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "In FTC Consumer Sentinel data for 2024, people 80 and older who reported losing money to fraud lost a median of $1,650, against $417 for people 20 to 29 and $520 for people 50 to 59.",
+      "source_title": "Protecting Older Consumers 2024-2025: A Report of the Federal Trade Commission",
+      "publisher": "Federal Trade Commission",
+      "year": "2024",
+      "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/P144400-OlderAdultsReportDec2025.pdf",
+      "quote": "For people 80 and over, the reported median individual loss was $1,650, far higher than any other age group.",
+      "question": "Median individual monetary loss reported to the FTC, by age",
+      "group_reading": "$1,650 (80 and over)",
+      "comparison_group": "people 20 to 29",
+      "comparison_reading": "$417"
+     },
+     {
+      "kind": "statistics",
+      "finding": "The FTC found that, controlling for population size, adults 60 and older were nearly twice as likely as younger adults to report a fraud loss over $100,000, and their reported losses rose from about $600 million in 2020 to $2.4 billion in 2024.",
+      "source_title": "Protecting Older Consumers 2024-2025: A Report of the Federal Trade Commission",
+      "publisher": "Federal Trade Commission",
+      "year": "2024",
+      "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/P144400-OlderAdultsReportDec2025.pdf",
+      "quote": "Controlling for population size, older adults were nearly twice as likely as younger adults to report a six-figure fraud loss.",
+      "group_reading": "nearly twice as likely",
+      "comparison_group": "adults 18 to 59"
+     },
+     {
+      "kind": "record",
+      "finding": "AARP's fourth-quarter 2024 lobbying report lists fraud prevention and data broker facilitation of fraud under consumer issues.",
+      "source_title": "Lobbying Disclosure Act filings: AARP, fourth quarter 2024",
+      "publisher": "U.S. Senate and House Lobbying Disclosure (lda.gov)",
+      "year": "2024",
+      "url": "https://lda.gov/api/v1/filings/?registrant_name=AARP&client_name=AARP&filing_year=2024&filing_period=fourth_quarter",
+      "quote": "No bill number. Discussed fraud prevention."
+     }
+    ],
+    "against": [
+     {
+      "point": "Adults 60 and older report losing money to fraud at a lower rate than younger adults, so the harm is concentrated in larger losses, not in more frequent ones. The FTC also counts adults 60 and older, not 65 and older.",
+      "source_title": "Protecting Older Consumers 2024-2025",
+      "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/P144400-OlderAdultsReportDec2025.pdf",
+      "quote": "Older adults also reported losing money to fraud at a lower rate than younger adults."
+     },
+     {
+      "point": "Consumer Sentinel reports are self-selected and most fraud goes unreported. The FTC puts the true 2024 cost to older adults anywhere from $10.1 billion to $81.5 billion.",
+      "source_title": "Protecting Older Consumers 2024-2025",
+      "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/P144400-OlderAdultsReportDec2025.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Adults 65 and older need ways to reach banks, doctors and government offices that do not depend on artificial intelligence tools.",
+    "rung": "safety",
+    "value": "access",
+    "measured_by": "Share of adults 65 and older able to complete banking, health and government tasks without AI tools",
+    "conflict": "technology, AI and platform regulation",
+    "status": "likely",
+    "scenario": "If banks, health systems and government agencies move routine service to artificial intelligence tools over the next five years, adults 65 and older will need a human or non-digital route to the same service.",
+    "reasoning": "AP-NORC found young adults adopting AI at much higher rates than older age groups: about 2 in 10 adults 60 and older had used it to come up with ideas, against 6 in 10 under 30. A switch to AI-only service would therefore reach older adults least ready for it.",
+    "would_confirm": "A survey showing adults 65 and older unable to finish tasks after a switch to AI-only service, or complaints to regulators about it.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "tie_claim": "A smaller share of U.S. adults 60 and older than of adults under 30 have used artificial intelligence to come up with ideas.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In an AP-NORC poll of July 2025, about 2 in 10 U.S. adults 60 and older had used AI to come up with ideas, against about 6 in 10 adults under 30.",
+      "source_title": "How US adults are using AI, according to AP-NORC polling",
+      "publisher": "Associated Press",
+      "year": "2025",
+      "url": "https://www.clickondetroit.com/business/2025/07/29/how-us-adults-are-using-ai-according-to-ap-norc-polling/",
+      "quote": "About 6 in 10 adults under age 30 have used AI for coming up with ideas, compared with only 2 in 10 of those age 60 or older.",
+      "question": "Ever used AI for coming up with ideas",
+      "group_reading": "about 2 in 10 (60 and older)",
+      "comparison_group": "U.S. adults under 30",
+      "comparison_reading": "about 6 in 10"
+     },
+     {
+      "kind": "survey",
+      "finding": "AP-NORC's report on the same July 10-14, 2025 poll of 1,437 adults concludes that young adults are adopting AI far faster than older age groups.",
+      "source_title": "Young adults are leading the way in AI adoption",
+      "publisher": "AP-NORC Center for Public Affairs Research",
+      "year": "2025",
+      "url": "https://apnorc.org/projects/young-adults-leading-the-way-in-ai-adoption/",
+      "quote": "Young adults are adopting artificial intelligence at much higher rates than older age groups."
+     }
+    ],
+    "against": [
+     {
+      "point": "Lower use may reflect choice rather than need. The poll did not ask whether older adults have trouble reaching services, it covers one kind of use, and it splits at 60, not 65.",
+      "source_title": "Young adults are leading the way in AI adoption",
+      "url": "https://apnorc.org/projects/young-adults-leading-the-way-in-ai-adoption/"
+     }
+    ]
+   },
+   {
+    "need": "Adults 65 and older need immigration laws enforced in a way that keeps entry to the country orderly and lawful.",
+    "rung": "safety",
+    "value": "rule of law",
+    "measured_by": "Share of adults 65 and older who say immigration enforcement is orderly and lawful",
+    "conflict": "immigration",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "47%",
+    "tie_claim": "A larger share of U.S. adults 65 and older than of adults under 30 support detaining immigrants in the country illegally in internment camps until deportation.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In PRRI's August and September 2025 survey of 5,543 adults, 47% of adults 65 and older supported detaining immigrants in the country illegally in internment camps until deportation, against 33% of adults under 30 and 37% of all U.S. adults.",
+      "source_title": "The New Immigration Crackdown: Where Americans Stand",
+      "publisher": "PRRI",
+      "year": "2025",
+      "url": "https://prri.org/research/the-new-immigration-crackdown-where-americans-stand/",
+      "quote": "The widest age gap is between Americans younger than 30 (33%) and Americans aged 65 and older (47%)",
+      "question": "The federal government should detain immigrants in the country illegally in internment camps until they can be deported",
+      "group_reading": "47%",
+      "comparison_group": "U.S. adults under 30",
+      "comparison_reading": "33%"
+     },
+     {
+      "kind": "survey",
+      "finding": "PRRI found support for President Trump's immigration agenda fell among adults 65 and older from 56% in March 2025 to 47% in August-September 2025, and among adults 18 to 29 from 41% to 32%.",
+      "source_title": "The New Immigration Crackdown: Where Americans Stand",
+      "publisher": "PRRI",
+      "year": "2025",
+      "url": "https://prri.org/research/the-new-immigration-crackdown-where-americans-stand/",
+      "quote": "and seniors (65+, from 56% to 47%).",
+      "group_reading": "47% (from 56%)",
+      "comparison_group": "U.S. adults 18 to 29",
+      "comparison_reading": "32% (from 41%)"
+     },
+     {
+      "kind": "survey",
+      "finding": "PRRI's February 2026 survey found older Americans more likely than younger Americans to hold favorable views of ICE officers.",
+      "source_title": "Americans' Views on Immigration Enforcement, ICE, and Civil Liberties in the Second Trump Administration",
+      "publisher": "PRRI",
+      "year": "2026",
+      "url": "https://prri.org/research/americans-views-on-immigration-enforcement-ice-and-civil-liberties-in-the-second-trump-administration/",
+      "quote": "white Americans, older Americans, and men are more likely to hold favorable views of ICE officers"
+     }
+    ],
+    "against": [
+     {
+      "point": "Fewer than half of adults 65 and older back the camps (47%), and their support for the administration's immigration agenda fell 9 points in a few months. The group is split, not united.",
+      "source_title": "The New Immigration Crackdown: Where Americans Stand",
+      "url": "https://prri.org/research/the-new-immigration-crackdown-where-americans-stand/"
+     },
+     {
+      "point": "The measure is support for a specific detention policy, which may reflect party loyalty more than a need for order. PRRI did not report the gap with party held constant.",
+      "source_title": "The New Immigration Crackdown: Where Americans Stand",
+      "url": "https://prri.org/research/the-new-immigration-crackdown-where-americans-stand/"
+     }
+    ]
+   },
+   {
+    "need": "Adults 65 and older need United States policy in the Middle East to keep the long-standing American support for Israel.",
+    "rung": "safety",
+    "value": "loyalty to allies",
+    "measured_by": "Share of adults 65 and older who sympathize more with the Israelis and approve of U.S. policy toward Israel",
+    "conflict": "Israel, Gaza and the Middle East",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "49%",
+    "tie_claim": "A larger share of U.S. adults 55 and older than of adults 18 to 34 sympathize more with the Israelis than with the Palestinians.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Gallup's February 2026 World Affairs poll, 49% of U.S. adults 55 and older sympathized more with the Israelis and 31% with the Palestinians, against 23% and 53% among adults 18 to 34.",
+      "source_title": "Israelis No Longer Ahead in Americans' Middle East Sympathies",
+      "publisher": "Gallup",
+      "year": "2026",
+      "url": "https://news.gallup.com/poll/702440/israelis-no-longer-ahead-americans-middle-east-sympathies.aspx",
+      "quote": "Among adults aged 55 and older, 49% sympathize more with the Israelis and 31% with the Palestinians",
+      "question": "In the Middle East situation, are your sympathies more with the Israelis or more with the Palestinians?",
+      "group_reading": "49% Israelis, 31% Palestinians (55 and older)",
+      "comparison_group": "U.S. adults 18 to 34",
+      "comparison_reading": "23% Israelis, 53% Palestinians"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same 2026 Gallup poll, 53% of adults 18 to 34 sympathized more with the Palestinians, and 41% of all U.S. adults did, against 36% for the Israelis.",
+      "source_title": "Israelis No Longer Ahead in Americans' Middle East Sympathies",
+      "publisher": "Gallup",
+      "year": "2026",
+      "url": "https://news.gallup.com/poll/702440/israelis-no-longer-ahead-americans-middle-east-sympathies.aspx",
+      "quote": "Among those aged 18 to 34, 53% say they sympathize more with the Palestinians",
+      "group_reading": "49% Israelis (55 and older)",
+      "comparison_group": "U.S. adults 18 to 34",
+      "comparison_reading": "53% Palestinians"
+     }
+    ],
+    "against": [
+     {
+      "point": "Fewer than half of adults 55 and older (49%) now sympathize more with the Israelis. Gallup splits at 55, not 65. Sympathy in a poll is not the same as wanting a particular U.S. policy.",
+      "source_title": "Israelis No Longer Ahead in Americans' Middle East Sympathies",
+      "url": "https://news.gallup.com/poll/702440/israelis-no-longer-ahead-americans-middle-east-sympathies.aspx"
+     }
+    ]
+   },
+   {
+    "need": "Adults 65 and older need news organizations that report the news fully, accurately and fairly.",
+    "rung": "safety",
+    "value": "reliable information",
+    "measured_by": "Share of adults 65 and older who trust newspapers, television and radio to report the news fully, accurately and fairly",
+    "conflict": "free speech and the press",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "43%",
+    "tie_claim": "A larger share of U.S. adults 65 and older than of any younger age group trust the mass media to report the news fully, accurately and fairly.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Gallup's 2023 to 2025 polls combined, 43% of U.S. adults 65 and older trusted the mass media, against no more than 28% in any younger age group.",
+      "source_title": "Trust in Media at New Low of 28% in U.S.",
+      "publisher": "Gallup",
+      "year": "2025",
+      "url": "https://news.gallup.com/poll/695762/trust-media-new-low.aspx",
+      "quote": "In the most recent three-year period, spanning 2023 to 2025, 43% of adults aged 65 and older trust the media",
+      "question": "Trust in newspapers, television and radio to report the news fully, accurately and fairly",
+      "group_reading": "43%",
+      "comparison_group": "every U.S. age group under 65",
+      "comparison_reading": "no more than 28%"
+     },
+     {
+      "kind": "survey",
+      "finding": "The age gap holds within one party: 69% of Democrats 65 and older trusted the media, against 38% of Democrats 18 to 29.",
+      "source_title": "Trust in Media at New Low of 28% in U.S.",
+      "publisher": "Gallup",
+      "year": "2025",
+      "url": "https://news.gallup.com/poll/695762/trust-media-new-low.aspx",
+      "quote": "38% of Democrats aged 18 to 29 and 42% of those aged 30 to 49 express trust in the media",
+      "group_reading": "69% (Democrats 65 and older)",
+      "comparison_group": "Democrats 18 to 29",
+      "comparison_reading": "38%"
+     }
+    ],
+    "against": [
+     {
+      "point": "Most adults 65 and older (57%) still do not trust the media. The figure pools three years of polls, and overall trust is at a record low of 28%.",
+      "source_title": "Trust in Media at New Low of 28% in U.S.",
+      "url": "https://news.gallup.com/poll/695762/trust-media-new-low.aspx"
+     }
+    ]
+   },
+   {
+    "need": "Adults 65 and older need ways to vote by mail or early that work when illness or disability rules out a trip to the polls.",
+    "rung": "esteem",
+    "value": "equal voice",
+    "measured_by": "Turnout of adults 65 and older with illness or disability; share of older registered nonvoters citing illness or disability",
+    "conflict": "election rules and democracy reform",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "",
+    "tie_claim": "A larger share of registered nonvoters 65 and older than of registered nonvoters 18 to 29 name illness or disability as the main reason for not voting in 2024.",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "In the Census Bureau's November 2024 CPS Voting Supplement, 35.0% of registered nonvoters 65 and older gave illness or disability as the main reason they did not vote, against 3.6% of registered nonvoters 18 to 29.",
+      "source_title": "Voting and Registration in the Election of November 2024 (P20-590)",
+      "publisher": "U.S. Census Bureau",
+      "year": "2024",
+      "url": "https://www2.census.gov/library/publications/2026/demo/p20-590.pdf",
+      "quote": "By contrast, registered nonvoters age 65 and older were most likely to cite an illness or disability as their reason for not voting (35.0 percent).",
+      "question": "Main reason registered citizens did not vote",
+      "group_reading": "35.0%",
+      "comparison_group": "registered nonvoters 18 to 29",
+      "comparison_reading": "3.6%"
+     },
+     {
+      "kind": "statistics",
+      "finding": "The Census Bureau found voters 65 and older more likely than younger voters to vote early in person or by mail in 2016, 2020 and 2024. Their use of these methods fell less from 2020 to 2024 (8.1 points) than among voters 18 to 29 (10.9 points).",
+      "source_title": "Voting and Registration in the Election of November 2024 (P20-590)",
+      "publisher": "U.S. Census Bureau",
+      "year": "2024",
+      "url": "https://www2.census.gov/library/publications/2026/demo/p20-590.pdf",
+      "quote": "In the last three presidential elections, voters age 65 and over were more likely to vote early in-person or by mail than those in younger age groups."
+     }
+    ],
+    "against": [
+     {
+      "point": "The 35.0% is a share of about 3.1 million registered nonvoters 65 and older, not of all older adults. Adults 65 and older already turn out at a high rate (43.3 million of 58.0 million citizens in 2024), and CPS self-reports tend to overstate turnout.",
+      "source_title": "Voting and Registration in the Election of November 2024 (P20-590)",
+      "url": "https://www2.census.gov/library/publications/2026/demo/p20-590.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Adults 65 and older need to stay in homes already owned, with property taxes and upkeep held within reach of retirement income.",
+    "rung": "safety",
+    "value": "security of home",
+    "measured_by": "Share of homeowners 65 and older able to stay in their homes; property tax and upkeep as a share of retirement income",
+    "conflict": "housing and zoning",
+    "status": "current",
+    "shared_with_most": false,
+    "prevalence": "79.1%",
+    "tie_claim": "A larger share of U.S. householders 65 and older than of householders under 35 own the homes they live in.",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "In the third quarter of 2026 the homeownership rate was 79.1% for householders 65 and older, against 36.6% for householders under 35.",
+      "source_title": "Quarterly Residential Vacancies and Homeownership, Third Quarter 2026",
+      "publisher": "U.S. Census Bureau",
+      "year": "2026",
+      "url": "https://www.census.gov/housing/hvs/files/currenthvspress.pdf",
+      "quote": "The third quarter 2026 homeownership rate was highest for those householders aged 65 years and over (79.1 percent) and lowest for those householders under 35 years of age (36.6 percent).",
+      "group_reading": "79.1%",
+      "comparison_group": "householders under 35",
+      "comparison_reading": "36.6%"
+     },
+     {
+      "kind": "statistics",
+      "finding": "In the Federal Reserve's 2022 Survey of Consumer Finances, median family net worth was $409,900 where the head was 65 to 74 and $335,600 where the head was 75 or older, against $39,000 for families under 35. Housing dominates the balance sheets of middle-wealth families.",
+      "source_title": "Changes in U.S. Family Finances from 2019 to 2022: Evidence from the Survey of Consumer Finances",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "year": "2022",
+      "url": "https://www.federalreserve.gov/publications/files/scf23.pdf",
+      "quote": "The largest growth was among families younger than 35 years old, who saw their median and mean net worth more than double between surveys but remained the least wealthy age group.",
+      "group_reading": "$409,900 (65 to 74); $335,600 (75 or more)",
+      "comparison_group": "families with head under 35",
+      "comparison_reading": "$39,000"
+     }
+    ],
+    "against": [
+     {
+      "point": "Owning a home shows a stake, not a hardship. Older owners gained most from rising house prices, and under the Supplemental Poverty Measure owners without a mortgage are poor at half the rate of renters (11.7% against 23.3%, all ages), so young renters may need housing help more.",
+      "source_title": "Poverty in the United States: 2024 (P60-287)",
+      "url": "https://www2.census.gov/library/publications/2025/demo/p60-287.pdf"
+     },
+     {
+      "point": "No survey of property-tax burden or worry by age could be found, so the property-tax part of this need is not directly documented."
+     }
+    ]
+   },
+   {
+    "need": "Adults 65 and older need laws that protect gay, lesbian, bisexual and transgender people from discrimination in jobs, housing and public places.",
+    "rung": "belonging",
+    "value": "fairness",
+    "measured_by": "Share of adults 65 and older who favor nondiscrimination protections for LGBTQ people",
+    "conflict": "LGBTQ rights and gender",
+    "status": "current",
+    "shared_with_most": true,
+    "prevalence": "74%",
+    "tie_claim": "About the same share of U.S. adults 65 and older as of adults 18 to 29 favor nondiscrimination protections for LGBTQ people.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2025 American Values Atlas (22,111 adults), support for LGBTQ nondiscrimination protections among adults 65 and older rose from 61% in 2015 to 74% in 2025, while among adults 18 to 29 it fell from 80% to 70%.",
+      "source_title": "Mapping Support for LGBTQ Rights Across the 50 States: Insights from PRRI's 2025 American Values Atlas",
+      "publisher": "PRRI",
+      "year": "2025",
+      "url": "https://www.prri.org/research/mapping-support-for-lgbtq-rights-across-the-50-states-insights-from-prris-2025-american-values-atlas",
+      "quote": "seniors 65 and over have increased their support from 61% to 74% over the same period",
+      "question": "Favor or oppose laws that would protect LGBTQ people against discrimination in jobs, public accommodations and housing",
+      "group_reading": "74%",
+      "comparison_group": "U.S. adults 18 to 29",
+      "comparison_reading": "70%"
+     },
+     {
+      "kind": "survey",
+      "finding": "PRRI reports about seven in ten adults in every age group in favor, with 72% of all U.S. adults supporting the protections in 2025.",
+      "source_title": "Mapping Support for LGBTQ Rights Across the 50 States: Insights from PRRI's 2025 American Values Atlas",
+      "publisher": "PRRI",
+      "year": "2025",
+      "url": "https://www.prri.org/research/mapping-support-for-lgbtq-rights-across-the-50-states-insights-from-prris-2025-american-values-atlas",
+      "quote": "with around seven in ten Americans in all age groups in favor",
+      "group_reading": "74%",
+      "comparison_group": "all U.S. adults",
+      "comparison_reading": "72%"
+     }
+    ],
+    "against": [
+     {
+      "point": "The sameness is recent. Seniors' support rose 13 points while young adults' fell 10 over a decade, so the convergence may not last. The question also measures a policy view, not a need older adults have for themselves.",
+      "source_title": "Mapping Support for LGBTQ Rights Across the 50 States",
+      "url": "https://www.prri.org/research/mapping-support-for-lgbtq-rights-across-the-50-states-insights-from-prris-2025-american-values-atlas"
+     }
+    ]
+   },
+   {
+    "need": "Adults 65 and older need marriage law that treats the unions of same-sex couples as legal marriages.",
+    "rung": "belonging",
+    "value": "equal treatment of families",
+    "measured_by": "Share of adults 65 and older who favor allowing same-sex couples to marry legally",
+    "conflict": "LGBTQ rights and gender",
+    "status": "current",
+    "shared_with_most": true,
+    "prevalence": "61%",
+    "tie_claim": "About the same share of U.S. adults 65 and older as of all U.S. adults favor allowing same-sex couples to marry legally.",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In PRRI's 2025 American Values Atlas, 61% of adults 65 and older favored legal same-sex marriage, up from 41% in 2015, against 65% of all U.S. adults and 67% of adults 18 to 29.",
+      "source_title": "Mapping Support for LGBTQ Rights Across the 50 States: Insights from PRRI's 2025 American Values Atlas",
+      "publisher": "PRRI",
+      "year": "2025",
+      "url": "https://www.prri.org/research/mapping-support-for-lgbtq-rights-across-the-50-states-insights-from-prris-2025-american-values-atlas",
+      "quote": "Among senior Americans, support for same-sex marriage increased by 20 percentage points, from 41% to 61%.",
+      "question": "Favor or oppose allowing gay and lesbian couples to marry legally",
+      "group_reading": "61%",
+      "comparison_group": "all U.S. adults",
+      "comparison_reading": "65%"
+     },
+     {
+      "kind": "survey",
+      "finding": "PRRI found national support at 65% in 2025, down from 67% in 2023 and 2024.",
+      "source_title": "Mapping Support for LGBTQ Rights Across the 50 States: Insights from PRRI's 2025 American Values Atlas",
+      "publisher": "PRRI",
+      "year": "2025",
+      "url": "https://www.prri.org/research/mapping-support-for-lgbtq-rights-across-the-50-states-insights-from-prris-2025-american-values-atlas",
+      "quote": "However, support for same-sex marriage has declined slightly since then, from 67% in both 2023 and 2024 to 65% in 2025.",
+      "group_reading": "61%",
+      "comparison_group": "all U.S. adults",
+      "comparison_reading": "65%"
+     }
+    ],
+    "against": [
+     {
+      "point": "Against adults 18 to 29 the gap is 6 points (61% against 67%), at the edge of 'about the same'. Gallup's May 2026 poll puts overall support at 65%, six points below its 2022-2023 peak, so the common ground is not fixed.",
+      "source_title": "U.S. Support for LGBTQ+ Issues Remains Down From Peak",
+      "url": "https://news.gallup.com/poll/710810/support-lgbtq-issues-remains-down-peak.aspx",
+      "quote": "the 65% who do so today is down six percentage points from the peak in 2022 and 2023."
+     }
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "story": "Many adults 60 and older hold that Social Security will be there for them when they need it.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In an AP-NORC poll of April 2025, about 3 in 10 U.S. adults 60 and older were not very or not at all confident Social Security would be there when needed, against about half of adults under 30.",
+     "source_title": "More older Americans worry Social Security won't be there for them, an AP-NORC poll finds",
+     "publisher": "Associated Press",
+     "year": "2025",
+     "url": "https://www.clickorlando.com/health/2025/05/08/more-older-americans-worry-social-security-wont-be-there-for-them-an-ap-norc-poll-finds/",
+     "quote": "about 3 in 10 U.S. adults age 60 or older are “not very” or “not at all” confident",
+     "group_reading": "about 3 in 10 not confident",
+     "comparison_group": "U.S. adults under 30",
+     "comparison_reading": "about half not confident"
+    },
+    "rejected_by": "About half of U.S. adults under 30, and about half of Democrats 60 and older"
+   },
+   {
+    "story": "Many retirees hold that retirement turned out financially better than working people fear, with enough money to live comfortably.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's April 2026 poll, 82% of U.S. retirees said they have enough money to live comfortably, against 45% of nonretirees who expect to when they retire.",
+     "source_title": "Nonretirees' Worry Remains High",
+     "publisher": "Gallup",
+     "year": "2026",
+     "url": "https://news.gallup.com/poll/709319/nonretirees-worry-remains-high.aspx",
+     "quote": "More than four in five retirees (82%) say they have enough money to live comfortably",
+     "group_reading": "82%",
+     "comparison_group": "U.S. nonretirees",
+     "comparison_reading": "45%"
+    },
+    "rejected_by": "Most U.S. nonretirees"
+   },
+   {
+    "story": "Many adults 55 and older hold that in the Middle East conflict the Israelis deserve more sympathy than the Palestinians.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's February 2026 poll, 49% of U.S. adults 55 and older sympathized more with the Israelis and 31% with the Palestinians.",
+     "source_title": "Israelis No Longer Ahead in Americans' Middle East Sympathies",
+     "publisher": "Gallup",
+     "year": "2026",
+     "url": "https://news.gallup.com/poll/702440/israelis-no-longer-ahead-americans-middle-east-sympathies.aspx",
+     "quote": "Among adults aged 55 and older, 49% sympathize more with the Israelis and 31% with the Palestinians",
+     "group_reading": "49% Israelis",
+     "comparison_group": "U.S. adults 18 to 34",
+     "comparison_reading": "23% Israelis, 53% Palestinians"
+    },
+    "rejected_by": "A majority of U.S. adults 18 to 34"
+   },
+   {
+    "story": "Many adults 65 and older hold that newspapers, television and radio report the news fully, accurately and fairly.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Gallup's combined 2023 to 2025 data show 43% of U.S. adults 65 and older trust the mass media, against no more than 28% in any younger age group.",
+     "source_title": "Trust in Media at New Low of 28% in U.S.",
+     "publisher": "Gallup",
+     "year": "2025",
+     "url": "https://news.gallup.com/poll/695762/trust-media-new-low.aspx",
+     "quote": "In the most recent three-year period, spanning 2023 to 2025, 43% of adults aged 65 and older trust the media",
+     "group_reading": "43%",
+     "comparison_group": "every U.S. age group under 65",
+     "comparison_reading": "no more than 28%"
+    },
+    "rejected_by": "More than seven in ten U.S. adults under 65, and a majority of adults 65 and older themselves"
+   },
+   {
+    "story": "Many older adults hold that immigration officers are doing work that deserves a favorable view.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "PRRI's February 2026 survey of 5,479 adults found older Americans more likely than younger Americans to view ICE officers favorably.",
+     "source_title": "Americans' Views on Immigration Enforcement, ICE, and Civil Liberties in the Second Trump Administration",
+     "publisher": "PRRI",
+     "year": "2026",
+     "url": "https://prri.org/research/americans-views-on-immigration-enforcement-ice-and-civil-liberties-in-the-second-trump-administration/",
+     "quote": "white Americans, older Americans, and men are more likely to hold favorable views of ICE officers"
+    },
+    "rejected_by": "Younger U.S. adults, and the 57% of all U.S. adults who say the surge of ICE officers is making communities less safe"
+   }
+  ],
+  "arguments": [
+   {
+    "premise": "An appeal to income already counted on: cutting a benefit that retirees live on now is treated as breaking a promise, not as trimming a future plan.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's April 2026 poll, 62% of U.S. retirees said Social Security is a major source of their retirement income, against 36% of nonretirees who expect it to be.",
+     "source_title": "Nonretirees' Worry Remains High",
+     "publisher": "Gallup",
+     "year": "2026",
+     "url": "https://news.gallup.com/poll/709319/nonretirees-worry-remains-high.aspx",
+     "quote": "36% of nonretirees expect Social Security to be a major source of retirement income",
+     "group_reading": "62% of retirees",
+     "comparison_group": "U.S. nonretirees",
+     "comparison_reading": "36%"
+    },
+    "weighed_less_by": "U.S. adults under 45, who oppose benefit cuts less often (70% against 88% of adults over 45) and have little confidence of receiving benefits"
+   },
+   {
+    "premise": "An appeal to the reporting of established newspapers, television and radio as a trustworthy account of the facts.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "Gallup's 2023 to 2025 data show 43% of U.S. adults 65 and older trust the mass media, against no more than 28% in any younger age group.",
+     "source_title": "Trust in Media at New Low of 28% in U.S.",
+     "publisher": "Gallup",
+     "year": "2025",
+     "url": "https://news.gallup.com/poll/695762/trust-media-new-low.aspx",
+     "quote": "In the most recent three-year period, spanning 2023 to 2025, 43% of adults aged 65 and older trust the media",
+     "group_reading": "43%",
+     "comparison_group": "every U.S. age group under 65",
+     "comparison_reading": "no more than 28%"
+    },
+    "weighed_less_by": "U.S. adults under 65"
+   },
+   {
+    "premise": "An appeal to the authority of law enforcement, such as immigration officers, as acting rightly.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "PRRI's February 2026 survey found older Americans more likely than younger Americans to view ICE officers favorably, and less likely to agree with a due-process statement on immigration.",
+     "source_title": "Americans' Views on Immigration Enforcement, ICE, and Civil Liberties in the Second Trump Administration",
+     "publisher": "PRRI",
+     "year": "2026",
+     "url": "https://prri.org/research/americans-views-on-immigration-enforcement-ice-and-civil-liberties-in-the-second-trump-administration/",
+     "quote": "white Americans, older Americans, and men are more likely to hold favorable views of ICE officers"
+    },
+    "weighed_less_by": "Younger U.S. adults"
+   },
+   {
+    "premise": "An appeal to a long-standing alliance: the United States should stand by Israel, as most Americans did for decades.",
+    "evidence": {
+     "kind": "historical",
+     "finding": "Gallup's trend shows more U.S. adults sympathizing with the Israelis than the Palestinians in every February reading from 2001 to 2025 (51% to 27% in 2024). Adults 55 and older still favored the Israelis 49% to 31% in 2026, after the public as a whole had shifted.",
+     "source_title": "Gallup Poll Social Series: World Affairs, Final Topline, February 3-16, 2025",
+     "publisher": "Gallup",
+     "year": "2025",
+     "url": "https://news.gallup.com/file/poll/657467/2025_02_28%20Middle%20East%20Topline%20and%20Tabs.pdf",
+     "quote": "In the Middle East situation, are your sympathies more with the Israelis or more with the Palestinians?",
+     "group_reading": "49% Israelis (55 and older, 2026)",
+     "comparison_group": "U.S. adults 18 to 34 (2026)",
+     "comparison_reading": "23% Israelis"
+    },
+    "weighed_less_by": "U.S. adults 18 to 34"
+   }
+  ],
+  "conclusions": [
+   {
+    "conclusion": "Social Security will be there for retirees when they need it.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In AP-NORC's April 2025 poll, about 3 in 10 U.S. adults 60 and older lacked confidence that Social Security would be there for them, against about half of adults under 30.",
+     "source_title": "More older Americans worry Social Security won't be there for them, an AP-NORC poll finds",
+     "publisher": "Associated Press",
+     "year": "2025",
+     "url": "https://www.clickorlando.com/health/2025/05/08/more-older-americans-worry-social-security-wont-be-there-for-them-an-ap-norc-poll-finds/",
+     "quote": "About half of U.S. adults under age 30 are “not very” or “not at all” confident",
+     "group_reading": "about 7 in 10 at least somewhat confident (3 in 10 not)",
+     "comparison_group": "U.S. adults under 30",
+     "comparison_reading": "about half not confident"
+    }
+   },
+   {
+    "conclusion": "Retired people in the United States have enough money to live comfortably.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's April 2026 poll, 82% of retirees said they have enough money to live comfortably, while less than half of nonretirees (45%) expect the same when they retire.",
+     "source_title": "Nonretirees' Worry Remains High",
+     "publisher": "Gallup",
+     "year": "2026",
+     "url": "https://news.gallup.com/poll/709319/nonretirees-worry-remains-high.aspx",
+     "quote": "less than half of nonretirees (45%) expect the same when they retire",
+     "group_reading": "82% of retirees",
+     "comparison_group": "U.S. nonretirees",
+     "comparison_reading": "45%"
+    }
+   },
+   {
+    "conclusion": "In the Middle East conflict, Americans' sympathies should lie more with the Israelis than with the Palestinians.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's February 2026 poll, a plurality of U.S. adults 55 and older (49%) sympathized more with the Israelis, while a majority of adults 18 to 34 (53%) sympathized more with the Palestinians.",
+     "source_title": "Israelis No Longer Ahead in Americans' Middle East Sympathies",
+     "publisher": "Gallup",
+     "year": "2026",
+     "url": "https://news.gallup.com/poll/702440/israelis-no-longer-ahead-americans-middle-east-sympathies.aspx",
+     "quote": "Among adults aged 55 and older, 49% sympathize more with the Israelis and 31% with the Palestinians",
+     "group_reading": "49% Israelis (plurality)",
+     "comparison_group": "U.S. adults 18 to 34",
+     "comparison_reading": "23% Israelis"
+    }
+   },
+   {
+    "conclusion": "President Trump's immigration agenda deserves support.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In PRRI polling, 56% of adults 65 and older supported President Trump's immigration agenda in March 2025, falling to 47% by August-September 2025, against 41% and then 32% of adults 18 to 29. The majority among seniors did not hold.",
+     "source_title": "The New Immigration Crackdown: Where Americans Stand",
+     "publisher": "PRRI",
+     "year": "2025",
+     "url": "https://prri.org/research/the-new-immigration-crackdown-where-americans-stand/",
+     "quote": "and seniors (65+, from 56% to 47%).",
+     "group_reading": "56% (March 2025), 47% (Aug-Sep 2025)",
+     "comparison_group": "U.S. adults 18 to 29",
+     "comparison_reading": "41% (March 2025), 32% (Aug-Sep 2025)"
+    }
+   }
+  ],
+  "record": [
+   {
+    "did": "Made up a larger share of 2024 voters than of eligible citizens: adults 65 and older were 28.1% of voters against 24.6% of citizens of voting age, their largest share of voters in the CPS series since 1980.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "In the November 2024 CPS Voting Supplement, 43.3 million of 58.0 million citizens 65 and older voted, making them 28.1% of voters against 24.6% of the citizen voting-age population, an overrepresentation of 3.5 points.",
+     "source_title": "Voting and Registration in the Election of November 2024 (P20-590)",
+     "publisher": "U.S. Census Bureau",
+     "year": "2024",
+     "url": "https://www2.census.gov/library/publications/2026/demo/p20-590.pdf",
+     "quote": "Voters age 65 and older made up more than one-quarter (28.1 percent) of the voting population and approximately one-quarter (24.6 percent) of the CVAP, resulting in an overrepresentation of 3.5 percentage points.",
+     "group_reading": "28.1% of voters, 24.6% of eligible citizens",
+     "comparison_group": "citizens 18 to 29",
+     "comparison_reading": "15.3% of voters, 19.6% of eligible citizens"
+    },
+    "predicts": [
+     9
+    ]
+   },
+   {
+    "did": "Split almost evenly in the 2024 presidential vote, 49% for Harris and 50% for Trump, after backing Trump 52% to 45% in 2016.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the CBS News 2024 exit poll compiled by the Roper Center, voters 65 and older were 28% of the electorate and voted 49% Harris, 50% Trump, against 54% Harris, 43% Trump among voters 18 to 29.",
+     "source_title": "How Groups Voted in 2024",
+     "publisher": "Roper Center for Public Opinion Research, Cornell University (CBS News exit poll)",
+     "year": "2024",
+     "url": "https://ropercenter.cornell.edu/how-groups-voted-2024",
+     "quote": "65 & over 28 49 50",
+     "group_reading": "49% Harris, 50% Trump",
+     "comparison_group": "voters 18 to 29",
+     "comparison_reading": "54% Harris, 43% Trump"
+    },
+    "predicts": [
+     6
+    ]
+   },
+   {
+    "did": "Through AARP, lobbied Congress on Medicare drug costs, family caregiving and fraud prevention, with about $19.9 million of in-house lobbying spending reported for 2024 ($4.37 million, $5.17 million, $4.82 million and $5.58 million by quarter).",
+    "evidence": {
+     "kind": "record",
+     "finding": "AARP's 2024 quarterly LD-2 reports list in-house lobbying expenses of $4.37 million, $5.17 million, $4.82 million and $5.58 million, on issue codes including Medicare and Medicaid, pharmacy, taxes, family and consumer issues.",
+     "source_title": "Lobbying Disclosure Act filings: AARP, 2024",
+     "publisher": "U.S. Senate and House Lobbying Disclosure (lda.gov)",
+     "year": "2024",
+     "url": "https://lda.gov/api/v1/filings/?registrant_name=AARP&client_name=AARP&filing_year=2024",
+     "quote": "S. 3766/H.R. 7274, the Connecting Family Caregivers to Medicare Act. S. 3109, the Alleviating Barriers for Caregivers Act."
+    },
+    "predicts": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "did": "Reported frauds they spotted but did not lose money to far more often than younger adults, filing no-loss reports to the FTC at a 62% higher rate per person in 2024.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "Controlling for population size, adults 60 and older filed no-loss fraud reports at a much higher rate than adults 18 to 59 in 2024 (62% more likely), and were 13% less likely to file a loss report.",
+     "source_title": "Protecting Older Consumers 2024-2025: A Report of the Federal Trade Commission",
+     "publisher": "Federal Trade Commission",
+     "year": "2024",
+     "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/P144400-OlderAdultsReportDec2025.pdf",
+     "quote": "Figure 3, which controls for population size, shows that older adults filed reports about frauds they spotted but avoided losing money to (“no loss-reports”) at a much higher rate than people ages 18-59.",
+     "group_reading": "62% more likely to file a no-loss report",
+     "comparison_group": "adults 18 to 59"
+    },
+    "predicts": [
+     4
+    ]
+   },
+   {
+    "did": "Voted early or by mail more than younger voters in each of the last three presidential elections, and kept doing so more in 2024 as these methods declined.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "From 2020 to 2024, nontraditional voting fell 8.1 points among voters 65 and older, against 10.9 points among voters 18 to 29 and 10.7 points among voters 30 to 44.",
+     "source_title": "Voting and Registration in the Election of November 2024 (P20-590)",
+     "publisher": "U.S. Census Bureau",
+     "year": "2024",
+     "url": "https://www2.census.gov/library/publications/2026/demo/p20-590.pdf",
+     "quote": "In the last three presidential elections, voters age 65 and over were more likely to vote early in-person or by mail than those in younger age groups."
+    },
+    "predicts": [
+     9
+    ]
+   },
+   {
+    "did": "Mostly left paid work: 19.1% of adults 65 and older were in the labour force in 2025, against 83.6% of adults 25 to 54.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "BLS 2025 annual averages (11 months, October missing because of the shutdown) put labour-force participation at 19.1% for adults 65 and older, 33.3% for 65 to 69 and 8.5% for 75 and older.",
+     "source_title": "Labor Force Statistics from the Current Population Survey, Table 3",
+     "publisher": "U.S. Bureau of Labor Statistics",
+     "year": "2025",
+     "url": "https://www.bls.gov/cps/cpsaat03.htm",
+     "quote": "Annual estimates for 2025 are 11-month averages that exclude October.",
+     "group_reading": "19.1%",
+     "comparison_group": "adults 25 to 54",
+     "comparison_reading": "83.6%"
+    },
+    "predicts": [
+     0,
+     1
+    ]
+   }
+  ],
+  "splits": [
+   {
+    "split": "People in their late sixties and early seventies are wealthier than those 75 and older, and wealth inequality is widening among the oldest families (median net worth $409,900 for heads 65 to 74 against $335,600 for 75 or more in 2022).",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "In the 2022 Survey of Consumer Finances, median net worth grew 33% for families headed by someone 65 to 74 but only 14% for those 75 or older, whose mean grew 43%. The Federal Reserve reads this as rising inequality among the oldest families.",
+     "source_title": "Changes in U.S. Family Finances from 2019 to 2022: Evidence from the Survey of Consumer Finances",
+     "publisher": "Board of Governors of the Federal Reserve System",
+     "year": "2022",
+     "url": "https://www.federalreserve.gov/publications/files/scf23.pdf",
+     "quote": "In comparison with other age groups, families older than 75 years saw relatively modest median wealth growth (14 percent) and relatively large mean income growth (43 percent), indicating wealth inequality among these older families increased between surveys.",
+     "group_reading": "$335,600 median (75 or more)",
+     "comparison_group": "families with head 65 to 74",
+     "comparison_reading": "$409,900 median"
+    }
+   },
+   {
+    "split": "Work divides the group by age: a third of people 65 to 69 are in the labour force, against fewer than one in ten of those 75 and older.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "In BLS 2025 annual averages, labour-force participation was 33.3% for adults 65 to 69 and 8.5% for adults 75 and older.",
+     "source_title": "Labor Force Statistics from the Current Population Survey, Table 3",
+     "publisher": "U.S. Bureau of Labor Statistics",
+     "year": "2025",
+     "url": "https://www.bls.gov/cps/cpsaat03.htm",
+     "quote": "65 to 69 years 19,524 6,507 33.3",
+     "group_reading": "8.5% (75 and older)",
+     "comparison_group": "adults 65 to 69",
+     "comparison_reading": "33.3%"
+    }
+   },
+   {
+    "split": "Party divides older adults on whether Social Security is safe: Democrats 60 and older are far less confident than Republicans of the same age.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In AP-NORC's April 2025 poll, about half of Democrats 60 and older were not very or not at all confident Social Security would be there, while about 6 in 10 Republicans 60 and older were extremely or very confident.",
+     "source_title": "More older Americans worry Social Security won't be there for them, an AP-NORC poll finds",
+     "publisher": "Associated Press",
+     "year": "2025",
+     "url": "https://www.clickorlando.com/health/2025/05/08/more-older-americans-worry-social-security-wont-be-there-for-them-an-ap-norc-poll-finds/",
+     "quote": "About half of Democrats age 60 or older are “not very” or “not at all confident”",
+     "group_reading": "about half not confident (Democrats 60 and older)",
+     "comparison_group": "Republicans 60 and older",
+     "comparison_reading": "about 6 in 10 extremely or very confident"
+    }
+   },
+   {
+    "split": "Older voters are not one bloc: in 2024 voters 65 and older split almost exactly in half between the two presidential candidates.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "The CBS News 2024 exit poll, as compiled by the Roper Center, shows voters 65 and older at 49% Harris and 50% Trump.",
+     "source_title": "How Groups Voted in 2024",
+     "publisher": "Roper Center for Public Opinion Research, Cornell University (CBS News exit poll)",
+     "year": "2024",
+     "url": "https://ropercenter.cornell.edu/how-groups-voted-2024",
+     "quote": "65 & over 28 49 50",
+     "group_reading": "49% Harris, 50% Trump"
+    }
+   },
+   {
+    "split": "Fraud harm grows sharply with age inside the group: the median reported loss for people 80 and older is more than twice that of people 60 to 69, and others file for the oldest far more often.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "In FTC data for 2024, the median reported fraud loss was $691 for people 60 to 69, $1,000 for 70 to 79 and $1,650 for 80 and older. About 16% of reports for people 80 and older were filed by someone else on their behalf.",
+     "source_title": "Protecting Older Consumers 2024-2025: A Report of the Federal Trade Commission",
+     "publisher": "Federal Trade Commission",
+     "year": "2024",
+     "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/P144400-OlderAdultsReportDec2025.pdf",
+     "quote": "In 2024, about 16% of reports filed for people 80 and over indicated they were submitted by a person on behalf of the consumer, a far higher rate than any other age group.",
+     "group_reading": "$1,650 median (80 and older)",
+     "comparison_group": "people 60 to 69",
+     "comparison_reading": "$691 median"
+    }
+   }
+  ],
+  "not_found": [
+   "Pew Research Center pages (pewresearch.org) refused every request (HTTP 403), so no Pew generational data on immigration, climate, AI, Israel or institutional trust, and no Pew validated-voter vote shares by age for 2016 to 2024, are used. Vote shares come from exit polls via the Roper Center.",
+   "AARP pages (aarp.org, including its Public Policy Institute) refused access, so AARP's membership size and age range, its loneliness, age-discrimination and Home and Community Preferences (aging in place) surveys, and its policy positions are not sourced. AARP appears only through its federal lobbying filings.",
+   "OpenSecrets could not be fetched. The AARP lobbying total is the sum of AARP's four self-filed 2024 LD-2 reports on lda.gov and leaves out outside lobbying firms AARP hired.",
+   "The Social Security Administration (ssa.gov) refused access. The 2026 trust fund figures come from the Trustees' Message to the Public hosted by the Treasury.",
+   "Climate change views of adults 65 and older against younger adults: the Gallup 2025 climate article gave party breakdowns only, and no other accessible source with 65+ figures was found.",
+   "Immigration levels by age (more, fewer, or the same immigrants): Gallup's 2026 immigration article gave party breakdowns only. PRRI's age figures used here cover detention camps and the administration's agenda.",
+   "Loneliness: the University of Michigan National Poll on Healthy Aging refused access. CDC's 2022 BRFSS data show loneliness lower among adults 65 and older (23.8%) than among adults 18 to 34 (43.3%), so no loneliness need distinctive to older adults is listed.",
+   "Age discrimination: EEOC charge tables are published only as spreadsheets that could not be read, ADEA covers workers 40 and older rather than 65 and older, and no survey of older workers could be opened.",
+   "Driving and transport: no survey of older adults on driving or transit was found. The only figure is the CPS share of registered nonvoters citing transportation problems (3.8% at 65 and older, 2.0% at 18 to 29).",
+   "Crime: Gallup's crime pages had no age breakdown of worry about crime, and no other source was found.",
+   "Property taxes: no survey of property-tax burden or worry by age was found.",
+   "Splits by race and by sex within adults 65 and older: the Census poverty pages read give SPM rates by race and sex for all ages, not for adults 65 and older. Homeownership by race is likewise for all ages.",
+   "Census 2024 turnout for ages 65 to 74 against 75 and older: the CPS table is a spreadsheet that could not be read.",
+   "AP VoteCast 2024 results by age were not opened.",
+   "A recent survey of adults 65 and older on worry about paying for long-term care or Medicare's future: Gallup's 2024 Medicare and Social Security worry article reported only adults under 65, and the AP-NORC long-term care polls found date from 2021 and 2022."
+  ]
+ },
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "confirmed",
+    "note": "Census Vintage 2024 release: 65 and older rose 3.1% to 61.2 million from 2023 to 2024; under 18 fell 0.2% to 73.1 million. Quote is there word for word."
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "confirmed",
+    "note": "Gallup Economy and Personal Finance poll, April 1-15, 2026: Social Security is a major source for 62% of current retirees, and 36% of nonretirees expect it to be. Quote matches."
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "confirmed",
+    "note": "P60-287 Highlights: 'Social Security continues to be the largest antipoverty program, moving 28.7 million individuals out of SPM poverty in 2024.' Page 14 adds that about 70% of them (20.1 million) were 65 and older."
+   },
+   {
+    "id": "n0.e2",
+    "verdict": "confirmed",
+    "note": "BLS CPS table 3, 2025 annual averages: 65 and over 61,668 / 11,766 / 19.1; 25 to 54 131,082 / 109,534 / 83.6. BLS says the 2025 figures average 11 months, because October was not collected during the shutdown."
+   },
+   {
+    "id": "n0.a0",
+    "verdict": "confirmed",
+    "note": "Gallup: nonretirees expect to retire at 66 on average, five years later than the average age current retirees say they retired, and 'retirees' actual retirement age has ranged narrowly between 59 and 62' since 2002. The rest of the finding is reasoning."
+   },
+   {
+    "id": "n0.a1",
+    "verdict": "confirmed",
+    "note": "Gallup April 2026: 'More than four in five retirees (82%) say they have enough money to live comfortably,' against 45% of nonretirees who expect to. The conclusion about hardship is an inference."
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "confirmed",
+    "note": "2026 Trustees Message to the Public: OASI can pay 100 percent of scheduled benefits until the fourth quarter of 2032, then 78 percent. Quote matches. The combined OASDI fund is projected to the third quarter of 2034 at 83 percent."
+   },
+   {
+    "id": "n1.e1",
+    "verdict": "confirmed",
+    "note": "AP-NORC poll, March 16-20, 2023: 'Eighty-eight percent of adults over the age of 45 oppose cutting Social Security benefits compared to 70% of those under 45.'"
+   },
+   {
+    "id": "n1.a0",
+    "verdict": "confirmed",
+    "note": "Same AP-NORC page: the split is at 45, and 70% of adults under 45 also oppose cuts."
+   },
+   {
+    "id": "n1.a1",
+    "verdict": "confirmed",
+    "note": "AP-NORC poll of April 17-21, 2025, via the AP story: 'Older Americans are generally more confident that Social Security will be available to them than younger adults are.' About 3 in 10 adults 60 or older are not confident, against about half of adults under 30. The article's main point is that this share among adults 60 and older rose from about 2 in 10 in 2023."
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "confirmed",
+    "note": "KFF page (published March 31, 2026, citing the Feb. 24 to Mar. 2, 2026 tracking poll): 'Six in ten adults ages 65 and older report taking four or more prescription medications, compared to fewer than half of younger adults.' The page does not define 'younger adults' or give their exact figure. Overall, 31% of adults take four or more."
+   },
+   {
+    "id": "n2.e1",
+    "verdict": "confirmed",
+    "note": "P60-287 page 9: 65 and older SPM 15.0% against official+ 9.9% (gap 5.1 points); 18 to 64 SPM 12.2%. The report says the larger gap was 'primarily due to differences in the treatment of medical expenses.' Strictly, 9.9% is the official+ measure."
+   },
+   {
+    "id": "n2.e2",
+    "verdict": "confirmed",
+    "note": "LDA filing for AARP, first quarter 2024 (posted 2024-04-17), PHA (Pharmacy) code: 'No bill number. Discussed the Medicare Prescription Payment Plan program.' and 'H.R. 5385, the Medicare PBM Accountability Act.'"
+   },
+   {
+    "id": "n2.a0",
+    "verdict": "confirmed",
+    "note": "KFF page: 19% of Medicare enrollees and 32% of uninsured adults under 65 are 'very worried' about affording their prescription drugs. The written text gives no affordability figures by age (a chart has them)."
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "confirmed",
+    "note": "AP-NORC, March 25-29, 2021, 1,113 interviews: 88% of Americans prefer care at home or with loved ones; '49% of those age 40 and older expect to rely on the program' (Medicare). The two readings answer different questions and are not a group-to-group comparison."
+   },
+   {
+    "id": "n3.e1",
+    "verdict": "corrected",
+    "finding": "In AP-NORC's July and August 2022 poll, 81% of U.S. adults said Medicare coverage should be expanded to cover long-term care, which AP-NORC called popular across age groups; it said some other long-term care policies have more support among adults 50 and older, with majorities of adults 18 to 49 also in favor, and it gave no figures by age.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "Some of these policies have more support among those age 50 and older, but majorities of those age 18-49 are also in favor of them.",
+    "url": "https://apnorc.org/projects/support-for-greater-government-role-in-health-care-for-older-adults/",
+    "kind": "survey",
+    "note": "The 'more support among those age 50 and older' sentence comes in the paragraph before the Medicare-expansion paragraph and refers to the policies listed above it: Medicare Advantage long-term care coverage, a government long-term care insurance program, home care funding, caregiver credits and tax breaks. The next paragraph says expanding Medicare coverage, long-term care at 81% among it, 'is also popular across age groups.' So the finding wrongly ties the age gap to Medicare covering long-term care."
+   },
+   {
+    "id": "n3.e2",
+    "verdict": "confirmed",
+    "note": "LDA filing for AARP, first quarter 2024, MMM code: 'S. 3766/H.R. 7274, the Connecting Family Caregivers to Medicare Act.' and 'S. 3109, the Alleviating Barriers for Caregivers Act.' (The FAM code lists both too.)"
+   },
+   {
+    "id": "n3.a0",
+    "verdict": "confirmed",
+    "note": "The 2021 AP-NORC page gives 88% for all Americans with no age breakdown. The 2022 page gives no age figures for any long-term care item."
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "confirmed",
+    "note": "FTC Protecting Older Consumers 2024-2025, Figure 2: median losses of 80 and over $1,650, 20-29 $417, 50-59 $520. The text says 80 and over was 'far higher than any other age group.'"
+   },
+   {
+    "id": "n4.e1",
+    "verdict": "confirmed",
+    "note": "FTC report p. 20: 'Controlling for population size, older adults were nearly twice as likely as younger adults to report a six-figure fraud loss.' Losses rose from about $600 million in 2020 to $2.4 billion in 2024. The FTC defines older adults as 60 and older, and its younger comparison group is 18-59."
+   },
+   {
+    "id": "n4.e2",
+    "verdict": "confirmed",
+    "note": "LDA query filtered to AARP fourth quarter 2024, filed under CSP (Consumer Issues/Safety/Products): 'No bill number. Discussed fraud prevention.' and 'No bill number. Discussed data broker facilitation of fraud.'"
+   },
+   {
+    "id": "n4.a0",
+    "verdict": "confirmed",
+    "note": "FTC report p. 22: 'Older adults also reported losing money to fraud at a lower rate than younger adults.' Figure 3 shows them 13% less likely to file a loss report. The report defines older adults as 60 and older (footnote 1)."
+   },
+   {
+    "id": "n4.a1",
+    "verdict": "confirmed",
+    "note": "FTC report: 'Sentinel data is self-reported and not a survey'; 'the vast majority of frauds are not reported'; and the overall 2024 cost to older adults is estimated at between $10.1 billion and $81.5 billion."
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "confirmed",
+    "note": "AP story on the AP-NORC poll of July 10-14, 2025 (1,437 adults): 'About 6 in 10 adults under age 30 have used AI for coming up with ideas, compared with only 2 in 10 of those age 60 or older.'"
+   },
+   {
+    "id": "n5.e1",
+    "verdict": "confirmed",
+    "note": "AP-NORC: 'Young adults are adopting artificial intelligence at much higher rates than older age groups.' July 10-14, 2025, 1,437 adults."
+   },
+   {
+    "id": "n5.a0",
+    "verdict": "corrected",
+    "finding": "Lower use may reflect choice rather than need: the AP-NORC poll asked about eight uses of AI and the cited figure covers only one, coming up with ideas, which 40% of all adults had done; it did not ask whether older adults have trouble reaching banks, doctors or government offices, and its age cut falls at 60, not 65.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "Other uses of AI include idea generation (40%)",
+    "url": "https://apnorc.org/projects/young-adults-leading-the-way-in-ai-adoption/",
+    "note": "The poll asked about eight uses (searching for information 60%, ideas 40%, work 37%, email 34%, images 33%, entertainment 30%, shopping 26%, companionship 16%). The original wording, 'it covers one kind of use', is true only of the cited figure. The other points check out."
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "confirmed",
+    "note": "PRRI, August 15 to September 8, 2025, 5,543 adults (plus a 412-person opt-in boost): 37% of Americans agree with detaining immigrants in the country illegally in internment camps, against 33% of those under 30 and 47% of those 65 and older."
+   },
+   {
+    "id": "n6.e1",
+    "verdict": "corrected",
+    "finding": "PRRI found support for President Trump's handling of immigration fell among adults 65 and older from 56% in March 2025 to 47% in August-September 2025, and among adults 18 to 29 from 41% to 32%.",
+    "group_reading": "47% (from 56%)",
+    "comparison_reading": "32% (from 41%)",
+    "quote": "Support has also declined by nearly 10 points among the youngest American adults (aged 18-29, from 41% to 32%) and seniors (65+, from 56% to 47%).",
+    "url": "https://prri.org/research/the-new-immigration-crackdown-where-americans-stand/",
+    "kind": "survey",
+    "note": "The figures measure support for Trump's handling of immigration (43% overall, down 5 points since March 2025). They do not measure support for his 'immigration agenda', which PRRI reports separately ('Just three in ten Americans support Trump's immigration agenda')."
+   },
+   {
+    "id": "n6.e2",
+    "verdict": "confirmed",
+    "note": "PRRI survey, February 10-18, 2026, 5,479 adults, published March 26, 2026: 'white Americans, older Americans, and men are more likely to hold favorable views of ICE officers.' No age figures are given."
+   },
+   {
+    "id": "n6.a0",
+    "verdict": "corrected",
+    "finding": "Fewer than half of adults 65 and older back the internment camps (47%), and their support for President Trump's handling of immigration fell 9 points between March and August-September 2025, so the group is split, not united.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "and seniors (65+, from 56% to 47%).",
+    "url": "https://prri.org/research/the-new-immigration-crackdown-where-americans-stand/",
+    "note": "The 56% to 47% fall is in support for Trump's handling of immigration, not his immigration agenda, which PRRI measures separately. The 47% for the camps is correct."
+   },
+   {
+    "id": "n6.a1",
+    "verdict": "confirmed",
+    "note": "PRRI gives the camps item by party (Republicans 69%, independents 32%, Democrats 13%) and by age, but gives no age gap within a party and no model holding party constant for this item. Its regressions cover only the combined immigration agenda scale."
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "confirmed",
+    "note": "Gallup page (published Feb. 27, 2026; phone poll Feb. 2-16, 2026, 1,001 adults) says 49% of adults 55 and older sympathize more with the Israelis and 31% with the Palestinians. It also says 53% of 18 to 34 year olds side with the Palestinians and 23% with the Israelis, a record low for that age group. The page calls this a Gallup Poll Social Series poll and does not use the name 'World Affairs', but nothing on it contradicts the label."
+   },
+   {
+    "id": "n7.e1",
+    "verdict": "corrected",
+    "note": "The figures in the finding are right: 53% of 18 to 34 year olds side with the Palestinians, and nationally 41% side with the Palestinians against 36% with the Israelis. The stated readings compared two different things, though: 49% siding with the Israelis among 55+ against 53% siding with the Palestinians among 18 to 34. Both readings now measure sympathy with the Palestinians, and the finding now gives the 55+ figure.",
+    "finding": "In Gallup's February 2026 poll, 53% of U.S. adults 18 to 34 sympathized more with the Palestinians, against 31% of adults 55 and older, and across all U.S. adults 41% sympathized more with the Palestinians and 36% with the Israelis.",
+    "group_reading": "31% Palestinians (55 and older)",
+    "comparison_reading": "53% Palestinians (18 to 34)",
+    "quote": "Among those aged 18 to 34, 53% say they sympathize more with the Palestinians",
+    "url": "https://news.gallup.com/poll/702440/israelis-no-longer-ahead-americans-middle-east-sympathies.aspx",
+    "kind": "survey"
+   },
+   {
+    "id": "n7.a0",
+    "verdict": "confirmed",
+    "note": "Page: among 55+, 49% side with the Israelis, 'the first time since 2005 that less than half of older Americans have said they sympathize more with the Israelis.' Gallup's oldest age group is 55 and older. The point that sympathy is not a policy preference is reasoning, not a checkable fact."
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "confirmed",
+    "note": "Page: 'In the most recent three-year period, spanning 2023 to 2025, 43% of adults aged 65 and older trust the media, compared with no more than 28% in any younger age group.'"
+   },
+   {
+    "id": "n8.e1",
+    "verdict": "confirmed",
+    "note": "Page: '38% of Democrats aged 18 to 29 and 42% of those aged 30 to 49 express trust in the media, compared with 59% of Democrats aged 50 to 64 and 69% of those aged 65 and older.'"
+   },
+   {
+    "id": "n8.a0",
+    "verdict": "confirmed",
+    "note": "43% trust, so 57% do not express a great deal or fair amount of trust. The age figure pools 2023 to 2025. Overall trust is 28%, which the page calls 'a new low'."
+   },
+   {
+    "id": "n9.e0",
+    "verdict": "confirmed",
+    "note": "Census P20-590 (August 2026), Table 3: illness or disability was the reason for 35.0% of registered nonvoters 65 and older and 3.6% of those 18 to 29. The quote is on page 17."
+   },
+   {
+    "id": "n9.e1",
+    "verdict": "confirmed",
+    "note": "P20-590, page 15: 65+ voters were more likely to vote early in person or by mail in the last three presidential elections. Nontraditional voting fell by 8.1 points for 65+ against 10.9 for 18 to 29 and 10.7 for 30 to 44."
+   },
+   {
+    "id": "n9.a0",
+    "verdict": "confirmed",
+    "note": "P20-590 Table 3: 3,115 thousand registered nonvoters 65+. Table 2: 43,320 thousand voted out of 57,990 thousand citizens 65+. The report's text box says surveys like the CPS 'tend to yield higher voting rates than official results.'"
+   },
+   {
+    "id": "n10.e0",
+    "verdict": "confirmed",
+    "note": "Census quarterly vacancy and homeownership release CB26-161 (Oct. 28, 2026), Table 6: Q3 2026 homeownership rate 79.1% for 65+ and 36.6% for under 35. The quote is verbatim."
+   },
+   {
+    "id": "n10.e1",
+    "verdict": "confirmed",
+    "note": "Fed SCF bulletin (October 2023), Table 2: 2022 median net worth $409.9k (65 to 74), $335.6k (75+), $39.0k (under 35). The quote is on page 13. Page 14: 'The balance sheet of families in the middle of the net worth distribution is dominated by housing.'"
+   },
+   {
+    "id": "n10.a0",
+    "verdict": "corrected",
+    "note": "The poverty rates are confirmed: Census P60-287 (Poverty in the United States: 2024) gives 2024 SPM rates of 23.3% for renters, 11.7% for owners without a mortgage and 6.1% for owners with one. The claim that older owners gained most from rising house prices is not in this report. The Fed SCF bulletin says the largest net worth growth from 2019 to 2022 was among families under 35, so that clause was dropped. The report also puts the SPM rate for people 65 and older at 15.0%, above the 12.9% overall.",
+    "finding": "Owning a home shows a stake, not a hardship: in 2024 the Supplemental Poverty Measure counted 23.3% of renters as poor, against 11.7% of owners without a mortgage and 6.1% of owners with one (all ages), so young renters may need housing help more.",
+    "group_reading": "11.7% (owners without a mortgage, all ages)",
+    "comparison_reading": "23.3% (renters, all ages)",
+    "quote": "In 2024, the SPM poverty rate was highest among renters (23.3 percent), followed by owners without a mortgage (11.7 percent) and owners with a mortgage (6.1 percent).",
+    "url": "https://www2.census.gov/library/publications/2025/demo/p60-287.pdf",
+    "kind": "statistics"
+   },
+   {
+    "id": "n11.e0",
+    "verdict": "confirmed",
+    "note": "PRRI page: 2025 American Values Atlas, 22,111 adults. Support among 18 to 29 year olds went from 80% in 2015 to 70% in 2025, and 'seniors 65 and over have increased their support from 61% to 74% over the same period'."
+   },
+   {
+    "id": "n11.e1",
+    "verdict": "confirmed",
+    "note": "PRRI page: 'around seven in ten Americans in all age groups in favor' and 'Support has since declined to 72% in 2025'."
+   },
+   {
+    "id": "n11.a0",
+    "verdict": "confirmed",
+    "note": "The arithmetic matches PRRI: seniors rose 13 points (61 to 74) and 18 to 29 year olds fell 10 (80 to 70), 2015 to 2025. The rest is reasoning."
+   },
+   {
+    "id": "n12.e0",
+    "verdict": "confirmed",
+    "note": "PRRI: seniors went from 41% to 61%, in a passage framed as 'over the last decade' with 2015 and 2025 endpoints. Adults 18 to 29 are at 67%, and national support is 65% in 2025. PRRI also says younger Americans remain more supportive than Americans older than 50."
+   },
+   {
+    "id": "n12.e1",
+    "verdict": "confirmed",
+    "note": "Quote verbatim on the PRRI page: national support fell from 67% in 2023 and 2024 to 65% in 2025."
+   },
+   {
+    "id": "n12.a0",
+    "verdict": "confirmed",
+    "note": "Gallup page (poll May 1-17, 2026, published June 3, 2026): 'the 65% who do so today is down six percentage points from the peak in 2022 and 2023.' The 61% against 67% gap matches PRRI."
+   },
+   {
+    "id": "s0",
+    "verdict": "confirmed",
+    "note": "AP-NORC poll of 1,260 adults, April 17-21, 2025: about 3 in 10 adults 60 or older not very or not at all confident, about half of adults under 30. Quote appears verbatim."
+   },
+   {
+    "id": "s1",
+    "verdict": "confirmed",
+    "note": "Gallup Economy and Personal Finance poll, April 1-15, 2026: 82% of retirees have enough to live comfortably; 45% of nonretirees expect the same. Quote verbatim."
+   },
+   {
+    "id": "s2",
+    "verdict": "confirmed",
+    "note": "Gallup poll fielded Feb. 2-16, 2026: adults 55+ 49% Israelis, 31% Palestinians; adults 18 to 34 23% Israelis (a record low) and 53% Palestinians. Quote verbatim."
+   },
+   {
+    "id": "s3",
+    "verdict": "confirmed",
+    "note": "Gallup: in the 2023 to 2025 aggregate, 43% of adults 65 and older trust the media, compared with no more than 28% in any younger age group. Quote verbatim."
+   },
+   {
+    "id": "s4",
+    "verdict": "confirmed",
+    "note": "PRRI survey fielded online Feb. 10-18, 2026 among 5,479 adults. Text: white Americans, older Americans, and men are more likely to hold favorable views of ICE officers than Americans of color, younger Americans, and women. No age percentages given."
+   },
+   {
+    "id": "a0",
+    "verdict": "confirmed",
+    "note": "Gallup April 1-15, 2026: Social Security is a major source of retirement income for 62% of current retirees; 36% of nonretirees expect it to be. Quote verbatim."
+   },
+   {
+    "id": "a1",
+    "verdict": "confirmed",
+    "note": "Same Gallup page as s3: 43% of adults 65+ trust the media in 2023 to 2025, no more than 28% in any younger group."
+   },
+   {
+    "id": "a2",
+    "verdict": "confirmed",
+    "note": "PRRI Feb. 2026: older Americans more likely to view ICE officers favorably. On the statement that immigrants regardless of legal status should have the right to challenge deportation in court (61% agree overall), the page says white Americans (52%) are less likely to agree, as are older than younger Americans."
+   },
+   {
+    "id": "a3",
+    "verdict": "corrected",
+    "note": "The cited topline (Feb. 3-16, 2025) confirms the question wording and that Israelis led in every February reading 2001 to 2025 (51% to 27% in 2024). But the 2026 figures for adults 55+ (49% to 31%) and 18 to 34 (23% Israelis) are not in this document; they come from Gallup's Feb. 2026 article (poll/702440), which I read and which does report them. Corrected to the figures this document carries: its age crosstab for Feb. 2025 shows 55+ at 56% Israelis, 26% Palestinians, and 18 to 34 at 29% Israelis, 48% Palestinians. The source is a survey topline.",
+    "finding": "Gallup's February trend shows more U.S. adults sympathizing with the Israelis than the Palestinians in every reading from 2001 to 2025 (51% to 27% in 2024, 46% to 33% in 2025), and in February 2025, 56% of U.S. adults 55 and older sympathized more with the Israelis, against 29% of adults 18 to 34.",
+    "group_reading": "56% Israelis, 26% Palestinians (55 and older, February 2025)",
+    "comparison_reading": "29% Israelis, 48% Palestinians (18 to 34, February 2025)",
+    "quote": "In the Middle East situation, are your sympathies more with the Israelis or more with the Palestinians?",
+    "url": "https://news.gallup.com/file/poll/657467/2025_02_28%20Middle%20East%20Topline%20and%20Tabs.pdf",
+    "kind": "survey"
+   },
+   {
+    "id": "c0",
+    "verdict": "corrected",
+    "note": "The finding sentence and quote are right (about 3 in 10 adults 60+ not very or not at all confident; about half of adults under 30). But the group_reading claims about 7 in 10 at least somewhat confident, which the article never states; it gives no somewhat-confident figure. The reading is restated as the figure the source prints.",
+    "finding": "In AP-NORC's April 2025 poll, about 3 in 10 U.S. adults 60 and older were not very or not at all confident that Social Security would be there for them, against about half of U.S. adults under 30.",
+    "group_reading": "about 3 in 10 not very or not at all confident",
+    "comparison_reading": "about half not very or not at all confident",
+    "quote": "About half of U.S. adults under age 30 are “not very” or “not at all” confident",
+    "url": "https://www.clickorlando.com/health/2025/05/08/more-older-americans-worry-social-security-wont-be-there-for-them-an-ap-norc-poll-finds/"
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "note": "Gallup April 1-15, 2026: 82% of retirees; less than half of nonretirees (45%) expect the same. Quote verbatim."
+   },
+   {
+    "id": "c2",
+    "verdict": "confirmed",
+    "note": "Gallup Feb. 2026: 55+ 49% Israelis (plurality), 31% Palestinians; 18 to 34 53% Palestinians, 23% Israelis."
+   },
+   {
+    "id": "c3",
+    "verdict": "corrected",
+    "note": "The 56% to 47% (65+) and 41% to 32% (18 to 29) figures measure approval of Trump's handling of (job performance on) immigration since March 2025, fielded Aug. 15 to Sep. 8, 2025, not support for his immigration agenda. PRRI uses 'immigration agenda' for a separate policy scale on which only three in ten Americans favor it, so the wording changes the meaning.",
+    "finding": "In PRRI polling, approval of President Trump's handling of immigration among U.S. adults 65 and older fell from 56% in March 2025 to 47% in August-September 2025, against a fall from 41% to 32% among U.S. adults 18 to 29.",
+    "group_reading": "56% approve (March 2025), 47% (Aug-Sep 2025)",
+    "comparison_reading": "41% approve (March 2025), 32% (Aug-Sep 2025)",
+    "quote": "and seniors (65+, from 56% to 47%).",
+    "url": "https://prri.org/research/the-new-immigration-crackdown-where-americans-stand/"
+   },
+   {
+    "id": "r0",
+    "verdict": "confirmed",
+    "note": "Census P20-590 (Aug. 2026), Table 2: 65 and older CVAP 57,990 thousand (24.6%), voted 43,320 thousand (28.1%), +3.5; 18 to 29 at 19.6% of CVAP and 15.3% of voters (-4.4). Text also says 28.1% is the largest 65+ voter share in the CPS series since 1980. Quote verbatim (p. 7)."
+   },
+   {
+    "id": "r1",
+    "verdict": "confirmed",
+    "note": "Roper Center page credits CBS News exit polls (Dec. 13, 2024); rows read '65 & over 28 49 50' and '18-29 14 54 43'. The 2016 figure in the row's 'what' was not checked here."
+   },
+   {
+    "id": "r2",
+    "verdict": "confirmed",
+    "note": "LDA API: AARP 2024 LD-2 filings Q1 4,370,000; Q2 5,170,000; Q3 4,820,000; Q4 5,580,000 in expenses (total about $19.94 million). Issue codes include MMM, PHA, TAX, FAM and CSP. The quoted caregiver bills appear in the MMM description."
+   },
+   {
+    "id": "r3",
+    "verdict": "confirmed",
+    "note": "FTC 'Protecting Older Consumers 2024-2025' (Dec. 1, 2025), Figure 3: adults 60+ were 62% more likely to file a no-loss report and 13% less likely to file a loss report than ages 18 to 59, per million population. Quote verbatim (report p. 22)."
+   },
+   {
+    "id": "r4",
+    "verdict": "confirmed",
+    "note": "Census P20-590 p. 15: in the last three presidential elections, 65+ more likely to vote early in-person or by mail; nontraditional voting fell 8.1 points for 65+ vs 10.9 (18 to 29) and 10.7 (30 to 44) from 2020 to 2024."
+   },
+   {
+    "id": "r5",
+    "verdict": "confirmed",
+    "note": "BLS cpsaat03, 2025 annual averages: 65+ 19.1%, 65 to 69 33.3%, 75+ 8.5%, 25 to 54 83.6%. Note: 2025 estimates are 11-month averages excluding October (not collected due to the shutdown)."
+   },
+   {
+    "id": "sp0",
+    "verdict": "confirmed",
+    "note": "Fed SCF bulletin (Oct. 2023), Table 2: median net worth 65 to 74 $409,900 (+33%), 75 or more $335,600 (+14%), mean 75 or more +43%. The quoted sentence is verbatim; the Fed text calls the 43% 'mean income growth' but Table 2 shows it is mean net worth growth, as the finding says."
+   },
+   {
+    "id": "sp1",
+    "verdict": "confirmed",
+    "note": "BLS cpsaat03 2025: 65 to 69 row 19,524 / 6,507 / 33.3; 75 and over 8.5%."
+   },
+   {
+    "id": "sp2",
+    "verdict": "confirmed",
+    "note": "AP-NORC April 2025: about half of Democrats 60+ not very or not at all confident; about 6 in 10 Republicans 60+ extremely or very confident. Quote verbatim."
+   },
+   {
+    "id": "sp3",
+    "verdict": "confirmed",
+    "note": "Roper Center, CBS News 2024 exit poll: 65 & over 49% Harris, 50% Trump."
+   },
+   {
+    "id": "sp4",
+    "verdict": "confirmed",
+    "note": "FTC report Figure 2 (2024): median loss $691 (60 to 69), $1,000 (70 to 79), $1,650 (80 and over). Text: about 16% of reports filed for people 80 and over were submitted on behalf of the consumer (15.8% in the footnote, excluding data-contributor reports). Quote verbatim."
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "shown",
+    "objection": "Gallup's retirees are not the same group as adults 65 and older, and the 36% for nonretirees is only an expectation of future income, which may reflect doubt that Social Security will last rather than less need for it.",
+    "objection_url": "https://news.gallup.com/poll/709319/nonretirees-worry-remains-high.aspx"
+   },
+   {
+    "need": 1,
+    "tie": "shown",
+    "objection": "The AP-NORC poll behind the tie splits at age 45, not 65, dates from March 2023, and found 70% of adults under 45 also opposing cuts, so the gap says little about adults 65 and older in particular.",
+    "objection_url": "https://apnorc.org/projects/ayounger-generations-are-not-confident-that-social-security-or-medicare-will-be-there-for-them-a/"
+   },
+   {
+    "need": 2,
+    "tie": "shown",
+    "objection": "Adults 65 and older taking more prescriptions does not show they struggle more to pay for them: KFF found 19% of Medicare enrollees very worried about affording their drugs, against 32% of uninsured adults under 65.",
+    "objection_url": "https://www.kff.org/health-costs/poll-finding/public-opinion-on-prescription-drugs-and-their-prices/"
+   },
+   {
+    "need": 3,
+    "tie": "weak",
+    "objection": "AP-NORC called expanding Medicare to cover long-term care popular across age groups and gave no figures showing that adults 50 and older, let alone adults 65 and older, support it more than younger adults do.",
+    "objection_url": "https://apnorc.org/projects/support-for-greater-government-role-in-health-care-for-older-adults/"
+   },
+   {
+    "need": 4,
+    "tie": "shown",
+    "objection": "Fraud medians for adults 65 and older rest on self-selected FTC Consumer Sentinel reports. About 16% of reports for people 80 and over were filed by someone else on the victim's behalf, and reports filed that way show higher median losses at every age, so the gap may reflect who files as much as who loses.",
+    "objection_url": "https://www.ftc.gov/system/files/ftc_gov/pdf/P144400-OlderAdultsReportDec2025.pdf"
+   },
+   {
+    "need": 5,
+    "tie": "shown",
+    "objection": "Adults 65 and older using AI less often to come up with ideas says nothing about whether they have trouble reaching banks, doctors or government offices, which the AP-NORC poll never asked, and the poll's age cut falls at 60, not 65.",
+    "objection_url": "https://apnorc.org/projects/young-adults-leading-the-way-in-ai-adoption/"
+   },
+   {
+    "need": 6,
+    "tie": "shown",
+    "objection": "Adults 65 and older are split on internment camps, with 47% in favor, and party divides the question far more than age (69% of Republicans against 13% of Democrats), so the age gap may reflect party makeup rather than a need for orderly entry.",
+    "objection_url": "https://prri.org/research/the-new-immigration-crackdown-where-americans-stand/"
+   },
+   {
+    "need": 7,
+    "tie": "shown",
+    "objection": "Gallup's age figures cover adults 55 and older, not Adults 65 and older, and only 49% of that group now sympathize more with the Israelis, the first time since 2005 below half, so a poll of sympathies does not show that Adults 65 and older need United States policy to keep its support for Israel.",
+    "objection_url": "https://news.gallup.com/poll/702440/israelis-no-longer-ahead-americans-middle-east-sympathies.aspx"
+   },
+   {
+    "need": 8,
+    "tie": "shown",
+    "objection": "Adults 65 and older trust the mass media more than any younger age group (43% against no more than 28% in 2023 to 2025), but greater trust shows satisfaction with the news as it is, not a greater need for full, accurate and fair reporting, which younger adults may want just as much while doubting they get it.",
+    "objection_url": "https://news.gallup.com/poll/695762/trust-media-new-low.aspx"
+   },
+   {
+    "need": 9,
+    "tie": "shown",
+    "objection": "Registered nonvoters 65 and older numbered only about 3.1 million in 2024, against 43.3 million Adults 65 and older who voted, so the 35.0% who cited illness or disability explains why a small minority of Adults 65 and older stayed home, not that most Adults 65 and older need new ways to vote by mail or early.",
+    "objection_url": "https://www2.census.gov/library/publications/2026/demo/p20-590.pdf"
+   },
+   {
+    "need": 10,
+    "tie": "shown",
+    "objection": "Adults 65 and older own their homes far more often than householders under 35 (79.1% against 36.6%), but a high ownership rate shows a stake in housing, not trouble paying property taxes or upkeep, and in 2024 renters were poor under the Supplemental Poverty Measure at twice the rate of owners without a mortgage (23.3% against 11.7%).",
+    "objection_url": "https://www2.census.gov/library/publications/2025/demo/p60-287.pdf"
+   },
+   {
+    "need": 11,
+    "tie": "shown",
+    "objection": "Support for LGBTQ nondiscrimination protections among Adults 65 and older rose from 61% in 2015 to 74% in 2025 while support among adults 18 to 29 fell from 80% to 70%, so the near match in 2025 is two trends crossing, not settled common ground.",
+    "objection_url": "https://www.prri.org/research/mapping-support-for-lgbtq-rights-across-the-50-states-insights-from-prris-2025-american-values-atlas"
+   },
+   {
+    "need": 12,
+    "tie": "weak",
+    "objection": "Adults 65 and older are the least supportive age group on same-sex marriage in PRRI's 2025 American Values Atlas (61%, against 63% to 68% in every younger age group and 65% overall), and PRRI itself says younger Americans remain more supportive than Americans older than 50, so the gap is a real difference, not common ground.",
+    "objection_url": "https://www.prri.org/research/mapping-support-for-lgbtq-rights-across-the-50-states-insights-from-prris-2025-american-values-atlas"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "confirmed",
+     "note": "Census Vintage 2024 release: 65 and older rose 3.1% to 61.2 million from 2023 to 2024; under 18 fell 0.2% to 73.1 million. Quote is there word for word."
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "confirmed",
+     "note": "Gallup Economy and Personal Finance poll, April 1-15, 2026: Social Security is a major source for 62% of current retirees, and 36% of nonretirees expect it to be. Quote matches."
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "confirmed",
+     "note": "P60-287 Highlights: 'Social Security continues to be the largest antipoverty program, moving 28.7 million individuals out of SPM poverty in 2024.' Page 14 adds that about 70% of them (20.1 million) were 65 and older."
+    },
+    {
+     "id": "n0.e2",
+     "verdict": "confirmed",
+     "note": "BLS CPS table 3, 2025 annual averages: 65 and over 61,668 / 11,766 / 19.1; 25 to 54 131,082 / 109,534 / 83.6. BLS says the 2025 figures average 11 months, because October was not collected during the shutdown."
+    },
+    {
+     "id": "n0.a0",
+     "verdict": "confirmed",
+     "note": "Gallup: nonretirees expect to retire at 66 on average, five years later than the average age current retirees say they retired, and 'retirees' actual retirement age has ranged narrowly between 59 and 62' since 2002. The rest of the finding is reasoning."
+    },
+    {
+     "id": "n0.a1",
+     "verdict": "confirmed",
+     "note": "Gallup April 2026: 'More than four in five retirees (82%) say they have enough money to live comfortably,' against 45% of nonretirees who expect to. The conclusion about hardship is an inference."
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "confirmed",
+     "note": "2026 Trustees Message to the Public: OASI can pay 100 percent of scheduled benefits until the fourth quarter of 2032, then 78 percent. Quote matches. The combined OASDI fund is projected to the third quarter of 2034 at 83 percent."
+    },
+    {
+     "id": "n1.e1",
+     "verdict": "confirmed",
+     "note": "AP-NORC poll, March 16-20, 2023: 'Eighty-eight percent of adults over the age of 45 oppose cutting Social Security benefits compared to 70% of those under 45.'"
+    },
+    {
+     "id": "n1.a0",
+     "verdict": "confirmed",
+     "note": "Same AP-NORC page: the split is at 45, and 70% of adults under 45 also oppose cuts."
+    },
+    {
+     "id": "n1.a1",
+     "verdict": "confirmed",
+     "note": "AP-NORC poll of April 17-21, 2025, via the AP story: 'Older Americans are generally more confident that Social Security will be available to them than younger adults are.' About 3 in 10 adults 60 or older are not confident, against about half of adults under 30. The article's main point is that this share among adults 60 and older rose from about 2 in 10 in 2023."
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "confirmed",
+     "note": "KFF page (published March 31, 2026, citing the Feb. 24 to Mar. 2, 2026 tracking poll): 'Six in ten adults ages 65 and older report taking four or more prescription medications, compared to fewer than half of younger adults.' The page does not define 'younger adults' or give their exact figure. Overall, 31% of adults take four or more."
+    },
+    {
+     "id": "n2.e1",
+     "verdict": "confirmed",
+     "note": "P60-287 page 9: 65 and older SPM 15.0% against official+ 9.9% (gap 5.1 points); 18 to 64 SPM 12.2%. The report says the larger gap was 'primarily due to differences in the treatment of medical expenses.' Strictly, 9.9% is the official+ measure."
+    },
+    {
+     "id": "n2.e2",
+     "verdict": "confirmed",
+     "note": "LDA filing for AARP, first quarter 2024 (posted 2024-04-17), PHA (Pharmacy) code: 'No bill number. Discussed the Medicare Prescription Payment Plan program.' and 'H.R. 5385, the Medicare PBM Accountability Act.'"
+    },
+    {
+     "id": "n2.a0",
+     "verdict": "confirmed",
+     "note": "KFF page: 19% of Medicare enrollees and 32% of uninsured adults under 65 are 'very worried' about affording their prescription drugs. The written text gives no affordability figures by age (a chart has them)."
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "confirmed",
+     "note": "AP-NORC, March 25-29, 2021, 1,113 interviews: 88% of Americans prefer care at home or with loved ones; '49% of those age 40 and older expect to rely on the program' (Medicare). The two readings answer different questions and are not a group-to-group comparison."
+    },
+    {
+     "id": "n3.e1",
+     "verdict": "corrected",
+     "finding": "In AP-NORC's July and August 2022 poll, 81% of U.S. adults said Medicare coverage should be expanded to cover long-term care, which AP-NORC called popular across age groups; it said some other long-term care policies have more support among adults 50 and older, with majorities of adults 18 to 49 also in favor, and it gave no figures by age.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "Some of these policies have more support among those age 50 and older, but majorities of those age 18-49 are also in favor of them.",
+     "url": "https://apnorc.org/projects/support-for-greater-government-role-in-health-care-for-older-adults/",
+     "kind": "survey",
+     "note": "The 'more support among those age 50 and older' sentence comes in the paragraph before the Medicare-expansion paragraph and refers to the policies listed above it: Medicare Advantage long-term care coverage, a government long-term care insurance program, home care funding, caregiver credits and tax breaks. The next paragraph says expanding Medicare coverage, long-term care at 81% among it, 'is also popular across age groups.' So the finding wrongly ties the age gap to Medicare covering long-term care."
+    },
+    {
+     "id": "n3.e2",
+     "verdict": "confirmed",
+     "note": "LDA filing for AARP, first quarter 2024, MMM code: 'S. 3766/H.R. 7274, the Connecting Family Caregivers to Medicare Act.' and 'S. 3109, the Alleviating Barriers for Caregivers Act.' (The FAM code lists both too.)"
+    },
+    {
+     "id": "n3.a0",
+     "verdict": "confirmed",
+     "note": "The 2021 AP-NORC page gives 88% for all Americans with no age breakdown. The 2022 page gives no age figures for any long-term care item."
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "confirmed",
+     "note": "FTC Protecting Older Consumers 2024-2025, Figure 2: median losses of 80 and over $1,650, 20-29 $417, 50-59 $520. The text says 80 and over was 'far higher than any other age group.'"
+    },
+    {
+     "id": "n4.e1",
+     "verdict": "confirmed",
+     "note": "FTC report p. 20: 'Controlling for population size, older adults were nearly twice as likely as younger adults to report a six-figure fraud loss.' Losses rose from about $600 million in 2020 to $2.4 billion in 2024. The FTC defines older adults as 60 and older, and its younger comparison group is 18-59."
+    },
+    {
+     "id": "n4.e2",
+     "verdict": "confirmed",
+     "note": "LDA query filtered to AARP fourth quarter 2024, filed under CSP (Consumer Issues/Safety/Products): 'No bill number. Discussed fraud prevention.' and 'No bill number. Discussed data broker facilitation of fraud.'"
+    },
+    {
+     "id": "n4.a0",
+     "verdict": "confirmed",
+     "note": "FTC report p. 22: 'Older adults also reported losing money to fraud at a lower rate than younger adults.' Figure 3 shows them 13% less likely to file a loss report. The report defines older adults as 60 and older (footnote 1)."
+    },
+    {
+     "id": "n4.a1",
+     "verdict": "confirmed",
+     "note": "FTC report: 'Sentinel data is self-reported and not a survey'; 'the vast majority of frauds are not reported'; and the overall 2024 cost to older adults is estimated at between $10.1 billion and $81.5 billion."
+    },
+    {
+     "id": "n5.e0",
+     "verdict": "confirmed",
+     "note": "AP story on the AP-NORC poll of July 10-14, 2025 (1,437 adults): 'About 6 in 10 adults under age 30 have used AI for coming up with ideas, compared with only 2 in 10 of those age 60 or older.'"
+    },
+    {
+     "id": "n5.e1",
+     "verdict": "confirmed",
+     "note": "AP-NORC: 'Young adults are adopting artificial intelligence at much higher rates than older age groups.' July 10-14, 2025, 1,437 adults."
+    },
+    {
+     "id": "n5.a0",
+     "verdict": "corrected",
+     "finding": "Lower use may reflect choice rather than need: the AP-NORC poll asked about eight uses of AI and the cited figure covers only one, coming up with ideas, which 40% of all adults had done; it did not ask whether older adults have trouble reaching banks, doctors or government offices, and its age cut falls at 60, not 65.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "Other uses of AI include idea generation (40%)",
+     "url": "https://apnorc.org/projects/young-adults-leading-the-way-in-ai-adoption/",
+     "note": "The poll asked about eight uses (searching for information 60%, ideas 40%, work 37%, email 34%, images 33%, entertainment 30%, shopping 26%, companionship 16%). The original wording, 'it covers one kind of use', is true only of the cited figure. The other points check out."
+    },
+    {
+     "id": "n6.e0",
+     "verdict": "confirmed",
+     "note": "PRRI, August 15 to September 8, 2025, 5,543 adults (plus a 412-person opt-in boost): 37% of Americans agree with detaining immigrants in the country illegally in internment camps, against 33% of those under 30 and 47% of those 65 and older."
+    },
+    {
+     "id": "n6.e1",
+     "verdict": "corrected",
+     "finding": "PRRI found support for President Trump's handling of immigration fell among adults 65 and older from 56% in March 2025 to 47% in August-September 2025, and among adults 18 to 29 from 41% to 32%.",
+     "group_reading": "47% (from 56%)",
+     "comparison_reading": "32% (from 41%)",
+     "quote": "Support has also declined by nearly 10 points among the youngest American adults (aged 18-29, from 41% to 32%) and seniors (65+, from 56% to 47%).",
+     "url": "https://prri.org/research/the-new-immigration-crackdown-where-americans-stand/",
+     "kind": "survey",
+     "note": "The figures measure support for Trump's handling of immigration (43% overall, down 5 points since March 2025). They do not measure support for his 'immigration agenda', which PRRI reports separately ('Just three in ten Americans support Trump's immigration agenda')."
+    },
+    {
+     "id": "n6.e2",
+     "verdict": "confirmed",
+     "note": "PRRI survey, February 10-18, 2026, 5,479 adults, published March 26, 2026: 'white Americans, older Americans, and men are more likely to hold favorable views of ICE officers.' No age figures are given."
+    },
+    {
+     "id": "n6.a0",
+     "verdict": "corrected",
+     "finding": "Fewer than half of adults 65 and older back the internment camps (47%), and their support for President Trump's handling of immigration fell 9 points between March and August-September 2025, so the group is split, not united.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "and seniors (65+, from 56% to 47%).",
+     "url": "https://prri.org/research/the-new-immigration-crackdown-where-americans-stand/",
+     "note": "The 56% to 47% fall is in support for Trump's handling of immigration, not his immigration agenda, which PRRI measures separately. The 47% for the camps is correct."
+    },
+    {
+     "id": "n6.a1",
+     "verdict": "confirmed",
+     "note": "PRRI gives the camps item by party (Republicans 69%, independents 32%, Democrats 13%) and by age, but gives no age gap within a party and no model holding party constant for this item. Its regressions cover only the combined immigration agenda scale."
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "shown",
+     "objection": "Gallup's retirees are not the same group as adults 65 and older, and the 36% for nonretirees is only an expectation of future income, which may reflect doubt that Social Security will last rather than less need for it.",
+     "objection_url": "https://news.gallup.com/poll/709319/nonretirees-worry-remains-high.aspx"
+    },
+    {
+     "need": 1,
+     "tie": "shown",
+     "objection": "The AP-NORC poll behind the tie splits at age 45, not 65, dates from March 2023, and found 70% of adults under 45 also opposing cuts, so the gap says little about adults 65 and older in particular.",
+     "objection_url": "https://apnorc.org/projects/ayounger-generations-are-not-confident-that-social-security-or-medicare-will-be-there-for-them-a/"
+    },
+    {
+     "need": 2,
+     "tie": "shown",
+     "objection": "Adults 65 and older taking more prescriptions does not show they struggle more to pay for them: KFF found 19% of Medicare enrollees very worried about affording their drugs, against 32% of uninsured adults under 65.",
+     "objection_url": "https://www.kff.org/health-costs/poll-finding/public-opinion-on-prescription-drugs-and-their-prices/"
+    },
+    {
+     "need": 3,
+     "tie": "weak",
+     "objection": "AP-NORC called expanding Medicare to cover long-term care popular across age groups and gave no figures showing that adults 50 and older, let alone adults 65 and older, support it more than younger adults do.",
+     "objection_url": "https://apnorc.org/projects/support-for-greater-government-role-in-health-care-for-older-adults/"
+    },
+    {
+     "need": 4,
+     "tie": "shown",
+     "objection": "Fraud medians for adults 65 and older rest on self-selected FTC Consumer Sentinel reports. About 16% of reports for people 80 and over were filed by someone else on the victim's behalf, and reports filed that way show higher median losses at every age, so the gap may reflect who files as much as who loses.",
+     "objection_url": "https://www.ftc.gov/system/files/ftc_gov/pdf/P144400-OlderAdultsReportDec2025.pdf"
+    },
+    {
+     "need": 5,
+     "tie": "shown",
+     "objection": "Adults 65 and older using AI less often to come up with ideas says nothing about whether they have trouble reaching banks, doctors or government offices, which the AP-NORC poll never asked, and the poll's age cut falls at 60, not 65.",
+     "objection_url": "https://apnorc.org/projects/young-adults-leading-the-way-in-ai-adoption/"
+    },
+    {
+     "need": 6,
+     "tie": "shown",
+     "objection": "Adults 65 and older are split on internment camps, with 47% in favor, and party divides the question far more than age (69% of Republicans against 13% of Democrats), so the age gap may reflect party makeup rather than a need for orderly entry.",
+     "objection_url": "https://prri.org/research/the-new-immigration-crackdown-where-americans-stand/"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n7.e0",
+     "verdict": "confirmed",
+     "note": "Gallup page (published Feb. 27, 2026; phone poll Feb. 2-16, 2026, 1,001 adults) says 49% of adults 55 and older sympathize more with the Israelis and 31% with the Palestinians. It also says 53% of 18 to 34 year olds side with the Palestinians and 23% with the Israelis, a record low for that age group. The page calls this a Gallup Poll Social Series poll and does not use the name 'World Affairs', but nothing on it contradicts the label."
+    },
+    {
+     "id": "n7.e1",
+     "verdict": "corrected",
+     "note": "The figures in the finding are right: 53% of 18 to 34 year olds side with the Palestinians, and nationally 41% side with the Palestinians against 36% with the Israelis. The stated readings compared two different things, though: 49% siding with the Israelis among 55+ against 53% siding with the Palestinians among 18 to 34. Both readings now measure sympathy with the Palestinians, and the finding now gives the 55+ figure.",
+     "finding": "In Gallup's February 2026 poll, 53% of U.S. adults 18 to 34 sympathized more with the Palestinians, against 31% of adults 55 and older, and across all U.S. adults 41% sympathized more with the Palestinians and 36% with the Israelis.",
+     "group_reading": "31% Palestinians (55 and older)",
+     "comparison_reading": "53% Palestinians (18 to 34)",
+     "quote": "Among those aged 18 to 34, 53% say they sympathize more with the Palestinians",
+     "url": "https://news.gallup.com/poll/702440/israelis-no-longer-ahead-americans-middle-east-sympathies.aspx",
+     "kind": "survey"
+    },
+    {
+     "id": "n7.a0",
+     "verdict": "confirmed",
+     "note": "Page: among 55+, 49% side with the Israelis, 'the first time since 2005 that less than half of older Americans have said they sympathize more with the Israelis.' Gallup's oldest age group is 55 and older. The point that sympathy is not a policy preference is reasoning, not a checkable fact."
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "confirmed",
+     "note": "Page: 'In the most recent three-year period, spanning 2023 to 2025, 43% of adults aged 65 and older trust the media, compared with no more than 28% in any younger age group.'"
+    },
+    {
+     "id": "n8.e1",
+     "verdict": "confirmed",
+     "note": "Page: '38% of Democrats aged 18 to 29 and 42% of those aged 30 to 49 express trust in the media, compared with 59% of Democrats aged 50 to 64 and 69% of those aged 65 and older.'"
+    },
+    {
+     "id": "n8.a0",
+     "verdict": "confirmed",
+     "note": "43% trust, so 57% do not express a great deal or fair amount of trust. The age figure pools 2023 to 2025. Overall trust is 28%, which the page calls 'a new low'."
+    },
+    {
+     "id": "n9.e0",
+     "verdict": "confirmed",
+     "note": "Census P20-590 (August 2026), Table 3: illness or disability was the reason for 35.0% of registered nonvoters 65 and older and 3.6% of those 18 to 29. The quote is on page 17."
+    },
+    {
+     "id": "n9.e1",
+     "verdict": "confirmed",
+     "note": "P20-590, page 15: 65+ voters were more likely to vote early in person or by mail in the last three presidential elections. Nontraditional voting fell by 8.1 points for 65+ against 10.9 for 18 to 29 and 10.7 for 30 to 44."
+    },
+    {
+     "id": "n9.a0",
+     "verdict": "confirmed",
+     "note": "P20-590 Table 3: 3,115 thousand registered nonvoters 65+. Table 2: 43,320 thousand voted out of 57,990 thousand citizens 65+. The report's text box says surveys like the CPS 'tend to yield higher voting rates than official results.'"
+    },
+    {
+     "id": "n10.e0",
+     "verdict": "confirmed",
+     "note": "Census quarterly vacancy and homeownership release CB26-161 (Oct. 28, 2026), Table 6: Q3 2026 homeownership rate 79.1% for 65+ and 36.6% for under 35. The quote is verbatim."
+    },
+    {
+     "id": "n10.e1",
+     "verdict": "confirmed",
+     "note": "Fed SCF bulletin (October 2023), Table 2: 2022 median net worth $409.9k (65 to 74), $335.6k (75+), $39.0k (under 35). The quote is on page 13. Page 14: 'The balance sheet of families in the middle of the net worth distribution is dominated by housing.'"
+    },
+    {
+     "id": "n10.a0",
+     "verdict": "corrected",
+     "note": "The poverty rates are confirmed: Census P60-287 (Poverty in the United States: 2024) gives 2024 SPM rates of 23.3% for renters, 11.7% for owners without a mortgage and 6.1% for owners with one. The claim that older owners gained most from rising house prices is not in this report. The Fed SCF bulletin says the largest net worth growth from 2019 to 2022 was among families under 35, so that clause was dropped. The report also puts the SPM rate for people 65 and older at 15.0%, above the 12.9% overall.",
+     "finding": "Owning a home shows a stake, not a hardship: in 2024 the Supplemental Poverty Measure counted 23.3% of renters as poor, against 11.7% of owners without a mortgage and 6.1% of owners with one (all ages), so young renters may need housing help more.",
+     "group_reading": "11.7% (owners without a mortgage, all ages)",
+     "comparison_reading": "23.3% (renters, all ages)",
+     "quote": "In 2024, the SPM poverty rate was highest among renters (23.3 percent), followed by owners without a mortgage (11.7 percent) and owners with a mortgage (6.1 percent).",
+     "url": "https://www2.census.gov/library/publications/2025/demo/p60-287.pdf",
+     "kind": "statistics"
+    },
+    {
+     "id": "n11.e0",
+     "verdict": "confirmed",
+     "note": "PRRI page: 2025 American Values Atlas, 22,111 adults. Support among 18 to 29 year olds went from 80% in 2015 to 70% in 2025, and 'seniors 65 and over have increased their support from 61% to 74% over the same period'."
+    },
+    {
+     "id": "n11.e1",
+     "verdict": "confirmed",
+     "note": "PRRI page: 'around seven in ten Americans in all age groups in favor' and 'Support has since declined to 72% in 2025'."
+    },
+    {
+     "id": "n11.a0",
+     "verdict": "confirmed",
+     "note": "The arithmetic matches PRRI: seniors rose 13 points (61 to 74) and 18 to 29 year olds fell 10 (80 to 70), 2015 to 2025. The rest is reasoning."
+    },
+    {
+     "id": "n12.e0",
+     "verdict": "confirmed",
+     "note": "PRRI: seniors went from 41% to 61%, in a passage framed as 'over the last decade' with 2015 and 2025 endpoints. Adults 18 to 29 are at 67%, and national support is 65% in 2025. PRRI also says younger Americans remain more supportive than Americans older than 50."
+    },
+    {
+     "id": "n12.e1",
+     "verdict": "confirmed",
+     "note": "Quote verbatim on the PRRI page: national support fell from 67% in 2023 and 2024 to 65% in 2025."
+    },
+    {
+     "id": "n12.a0",
+     "verdict": "confirmed",
+     "note": "Gallup page (poll May 1-17, 2026, published June 3, 2026): 'the 65% who do so today is down six percentage points from the peak in 2022 and 2023.' The 61% against 67% gap matches PRRI."
+    }
+   ],
+   "ties": [
+    {
+     "need": 7,
+     "tie": "shown",
+     "objection": "Gallup's age figures cover adults 55 and older, not Adults 65 and older, and only 49% of that group now sympathize more with the Israelis, the first time since 2005 below half, so a poll of sympathies does not show that Adults 65 and older need United States policy to keep its support for Israel.",
+     "objection_url": "https://news.gallup.com/poll/702440/israelis-no-longer-ahead-americans-middle-east-sympathies.aspx"
+    },
+    {
+     "need": 8,
+     "tie": "shown",
+     "objection": "Adults 65 and older trust the mass media more than any younger age group (43% against no more than 28% in 2023 to 2025), but greater trust shows satisfaction with the news as it is, not a greater need for full, accurate and fair reporting, which younger adults may want just as much while doubting they get it.",
+     "objection_url": "https://news.gallup.com/poll/695762/trust-media-new-low.aspx"
+    },
+    {
+     "need": 9,
+     "tie": "shown",
+     "objection": "Registered nonvoters 65 and older numbered only about 3.1 million in 2024, against 43.3 million Adults 65 and older who voted, so the 35.0% who cited illness or disability explains why a small minority of Adults 65 and older stayed home, not that most Adults 65 and older need new ways to vote by mail or early.",
+     "objection_url": "https://www2.census.gov/library/publications/2026/demo/p20-590.pdf"
+    },
+    {
+     "need": 10,
+     "tie": "shown",
+     "objection": "Adults 65 and older own their homes far more often than householders under 35 (79.1% against 36.6%), but a high ownership rate shows a stake in housing, not trouble paying property taxes or upkeep, and in 2024 renters were poor under the Supplemental Poverty Measure at twice the rate of owners without a mortgage (23.3% against 11.7%).",
+     "objection_url": "https://www2.census.gov/library/publications/2025/demo/p60-287.pdf"
+    },
+    {
+     "need": 11,
+     "tie": "shown",
+     "objection": "Support for LGBTQ nondiscrimination protections among Adults 65 and older rose from 61% in 2015 to 74% in 2025 while support among adults 18 to 29 fell from 80% to 70%, so the near match in 2025 is two trends crossing, not settled common ground.",
+     "objection_url": "https://www.prri.org/research/mapping-support-for-lgbtq-rights-across-the-50-states-insights-from-prris-2025-american-values-atlas"
+    },
+    {
+     "need": 12,
+     "tie": "weak",
+     "objection": "Adults 65 and older are the least supportive age group on same-sex marriage in PRRI's 2025 American Values Atlas (61%, against 63% to 68% in every younger age group and 65% overall), and PRRI itself says younger Americans remain more supportive than Americans older than 50, so the gap is a real difference, not common ground.",
+     "objection_url": "https://www.prri.org/research/mapping-support-for-lgbtq-rights-across-the-50-states-insights-from-prris-2025-american-values-atlas"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "confirmed",
+     "note": "AP-NORC poll of 1,260 adults, April 17-21, 2025: about 3 in 10 adults 60 or older not very or not at all confident, about half of adults under 30. Quote appears verbatim."
+    },
+    {
+     "id": "s1",
+     "verdict": "confirmed",
+     "note": "Gallup Economy and Personal Finance poll, April 1-15, 2026: 82% of retirees have enough to live comfortably; 45% of nonretirees expect the same. Quote verbatim."
+    },
+    {
+     "id": "s2",
+     "verdict": "confirmed",
+     "note": "Gallup poll fielded Feb. 2-16, 2026: adults 55+ 49% Israelis, 31% Palestinians; adults 18 to 34 23% Israelis (a record low) and 53% Palestinians. Quote verbatim."
+    },
+    {
+     "id": "s3",
+     "verdict": "confirmed",
+     "note": "Gallup: in the 2023 to 2025 aggregate, 43% of adults 65 and older trust the media, compared with no more than 28% in any younger age group. Quote verbatim."
+    },
+    {
+     "id": "s4",
+     "verdict": "confirmed",
+     "note": "PRRI survey fielded online Feb. 10-18, 2026 among 5,479 adults. Text: white Americans, older Americans, and men are more likely to hold favorable views of ICE officers than Americans of color, younger Americans, and women. No age percentages given."
+    },
+    {
+     "id": "a0",
+     "verdict": "confirmed",
+     "note": "Gallup April 1-15, 2026: Social Security is a major source of retirement income for 62% of current retirees; 36% of nonretirees expect it to be. Quote verbatim."
+    },
+    {
+     "id": "a1",
+     "verdict": "confirmed",
+     "note": "Same Gallup page as s3: 43% of adults 65+ trust the media in 2023 to 2025, no more than 28% in any younger group."
+    },
+    {
+     "id": "a2",
+     "verdict": "confirmed",
+     "note": "PRRI Feb. 2026: older Americans more likely to view ICE officers favorably. On the statement that immigrants regardless of legal status should have the right to challenge deportation in court (61% agree overall), the page says white Americans (52%) are less likely to agree, as are older than younger Americans."
+    },
+    {
+     "id": "a3",
+     "verdict": "corrected",
+     "note": "The cited topline (Feb. 3-16, 2025) confirms the question wording and that Israelis led in every February reading 2001 to 2025 (51% to 27% in 2024). But the 2026 figures for adults 55+ (49% to 31%) and 18 to 34 (23% Israelis) are not in this document; they come from Gallup's Feb. 2026 article (poll/702440), which I read and which does report them. Corrected to the figures this document carries: its age crosstab for Feb. 2025 shows 55+ at 56% Israelis, 26% Palestinians, and 18 to 34 at 29% Israelis, 48% Palestinians. The source is a survey topline.",
+     "finding": "Gallup's February trend shows more U.S. adults sympathizing with the Israelis than the Palestinians in every reading from 2001 to 2025 (51% to 27% in 2024, 46% to 33% in 2025), and in February 2025, 56% of U.S. adults 55 and older sympathized more with the Israelis, against 29% of adults 18 to 34.",
+     "group_reading": "56% Israelis, 26% Palestinians (55 and older, February 2025)",
+     "comparison_reading": "29% Israelis, 48% Palestinians (18 to 34, February 2025)",
+     "quote": "In the Middle East situation, are your sympathies more with the Israelis or more with the Palestinians?",
+     "url": "https://news.gallup.com/file/poll/657467/2025_02_28%20Middle%20East%20Topline%20and%20Tabs.pdf",
+     "kind": "survey"
+    },
+    {
+     "id": "c0",
+     "verdict": "corrected",
+     "note": "The finding sentence and quote are right (about 3 in 10 adults 60+ not very or not at all confident; about half of adults under 30). But the group_reading claims about 7 in 10 at least somewhat confident, which the article never states; it gives no somewhat-confident figure. The reading is restated as the figure the source prints.",
+     "finding": "In AP-NORC's April 2025 poll, about 3 in 10 U.S. adults 60 and older were not very or not at all confident that Social Security would be there for them, against about half of U.S. adults under 30.",
+     "group_reading": "about 3 in 10 not very or not at all confident",
+     "comparison_reading": "about half not very or not at all confident",
+     "quote": "About half of U.S. adults under age 30 are “not very” or “not at all” confident",
+     "url": "https://www.clickorlando.com/health/2025/05/08/more-older-americans-worry-social-security-wont-be-there-for-them-an-ap-norc-poll-finds/"
+    },
+    {
+     "id": "c1",
+     "verdict": "confirmed",
+     "note": "Gallup April 1-15, 2026: 82% of retirees; less than half of nonretirees (45%) expect the same. Quote verbatim."
+    },
+    {
+     "id": "c2",
+     "verdict": "confirmed",
+     "note": "Gallup Feb. 2026: 55+ 49% Israelis (plurality), 31% Palestinians; 18 to 34 53% Palestinians, 23% Israelis."
+    },
+    {
+     "id": "c3",
+     "verdict": "corrected",
+     "note": "The 56% to 47% (65+) and 41% to 32% (18 to 29) figures measure approval of Trump's handling of (job performance on) immigration since March 2025, fielded Aug. 15 to Sep. 8, 2025, not support for his immigration agenda. PRRI uses 'immigration agenda' for a separate policy scale on which only three in ten Americans favor it, so the wording changes the meaning.",
+     "finding": "In PRRI polling, approval of President Trump's handling of immigration among U.S. adults 65 and older fell from 56% in March 2025 to 47% in August-September 2025, against a fall from 41% to 32% among U.S. adults 18 to 29.",
+     "group_reading": "56% approve (March 2025), 47% (Aug-Sep 2025)",
+     "comparison_reading": "41% approve (March 2025), 32% (Aug-Sep 2025)",
+     "quote": "and seniors (65+, from 56% to 47%).",
+     "url": "https://prri.org/research/the-new-immigration-crackdown-where-americans-stand/"
+    },
+    {
+     "id": "r0",
+     "verdict": "confirmed",
+     "note": "Census P20-590 (Aug. 2026), Table 2: 65 and older CVAP 57,990 thousand (24.6%), voted 43,320 thousand (28.1%), +3.5; 18 to 29 at 19.6% of CVAP and 15.3% of voters (-4.4). Text also says 28.1% is the largest 65+ voter share in the CPS series since 1980. Quote verbatim (p. 7)."
+    },
+    {
+     "id": "r1",
+     "verdict": "confirmed",
+     "note": "Roper Center page credits CBS News exit polls (Dec. 13, 2024); rows read '65 & over 28 49 50' and '18-29 14 54 43'. The 2016 figure in the row's 'what' was not checked here."
+    },
+    {
+     "id": "r2",
+     "verdict": "confirmed",
+     "note": "LDA API: AARP 2024 LD-2 filings Q1 4,370,000; Q2 5,170,000; Q3 4,820,000; Q4 5,580,000 in expenses (total about $19.94 million). Issue codes include MMM, PHA, TAX, FAM and CSP. The quoted caregiver bills appear in the MMM description."
+    },
+    {
+     "id": "r3",
+     "verdict": "confirmed",
+     "note": "FTC 'Protecting Older Consumers 2024-2025' (Dec. 1, 2025), Figure 3: adults 60+ were 62% more likely to file a no-loss report and 13% less likely to file a loss report than ages 18 to 59, per million population. Quote verbatim (report p. 22)."
+    },
+    {
+     "id": "r4",
+     "verdict": "confirmed",
+     "note": "Census P20-590 p. 15: in the last three presidential elections, 65+ more likely to vote early in-person or by mail; nontraditional voting fell 8.1 points for 65+ vs 10.9 (18 to 29) and 10.7 (30 to 44) from 2020 to 2024."
+    },
+    {
+     "id": "r5",
+     "verdict": "confirmed",
+     "note": "BLS cpsaat03, 2025 annual averages: 65+ 19.1%, 65 to 69 33.3%, 75+ 8.5%, 25 to 54 83.6%. Note: 2025 estimates are 11-month averages excluding October (not collected due to the shutdown)."
+    },
+    {
+     "id": "sp0",
+     "verdict": "confirmed",
+     "note": "Fed SCF bulletin (Oct. 2023), Table 2: median net worth 65 to 74 $409,900 (+33%), 75 or more $335,600 (+14%), mean 75 or more +43%. The quoted sentence is verbatim; the Fed text calls the 43% 'mean income growth' but Table 2 shows it is mean net worth growth, as the finding says."
+    },
+    {
+     "id": "sp1",
+     "verdict": "confirmed",
+     "note": "BLS cpsaat03 2025: 65 to 69 row 19,524 / 6,507 / 33.3; 75 and over 8.5%."
+    },
+    {
+     "id": "sp2",
+     "verdict": "confirmed",
+     "note": "AP-NORC April 2025: about half of Democrats 60+ not very or not at all confident; about 6 in 10 Republicans 60+ extremely or very confident. Quote verbatim."
+    },
+    {
+     "id": "sp3",
+     "verdict": "confirmed",
+     "note": "Roper Center, CBS News 2024 exit poll: 65 & over 49% Harris, 50% Trump."
+    },
+    {
+     "id": "sp4",
+     "verdict": "confirmed",
+     "note": "FTC report Figure 2 (2024): median loss $691 (60 to 69), $1,000 (70 to 79), $1,650 (80 and over). Text: about 16% of reports filed for people 80 and over were submitted on behalf of the consumer (15.8% in the footnote, excluding data-contributor reports). Quote verbatim."
+    }
+   ],
+   "ties": []
+  }
+ }
+}
