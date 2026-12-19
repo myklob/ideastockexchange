@@ -470,6 +470,457 @@
    "why": "The conclusion spoke in the first person; it now says the same of a voter in the third person, keeping the question's scope (each respondent's own views).",
    "check": "The 'from' text matches. The first person is removed, and the third-person wording keeps the question's scope (each voter's own views). Nothing is broadened, and the stance and evidence are unchanged.",
    "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.conclusions[3]",
+   "action": "drop",
+   "from": "A voter usually has at least one candidate on the ballot who shares most of the voter's views.",
+   "to": "",
+   "why": "The only figure is for U.S. adults who say neither party represents them well. That population is a stand-in that takes in 41% of independents and people who identify with other parties, plus some Democrats and Republicans. No figure shows what most political independents conclude, so the row does not show what most of the group rejects, and no narrower wording about the group fits the section.",
+   "check": "The from text matches. The only figure is for adults who say neither party represents them well, a stand-in population (the c3 note says so). It holds 41% of independents and others plus some Democrats and Republicans, so it cannot show what most political independents reject. Adding a stand-in note would leave the claim under 'Most of the group rejects' unsupported. The fault's own fix allows marking the row as not showing that, and no narrower wording about the group fits the section.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.needs[10].tie_claim",
+   "action": "reword",
+   "from": "A larger share of political independents than of Democrats want immigration kept at its present level.",
+   "to": "A larger share of political independents than of Democrats, and about the same share as of Republicans, want immigration kept at its present level.",
+   "why": "The tie now names both parties in the comparison group. Gallup's tables show 36% of independents, 36% of Republicans and 31% of Democrats wanting the present level.",
+   "check": "The from text matches. The n10.a0 corrected item and the n10.e0 note give the present-level shares from Gallup's tables: 36% of independents, 36% of Republicans, 31% of Democrats. That supports 'larger than of Democrats, about the same as of Republicans'. The tie now covers both parties, which fixes fault 3, and it keeps the house comparison form.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.needs[10].evidence[0].group_reading",
+   "action": "reword",
+   "from": "Most common answer: independents, the present level (37%)",
+   "to": "36% of independents in Gallup's tables (37% in its article) chose the present level",
+   "why": "The Measured line now gives the present-level share, which is the figure the tie compares, taken from Gallup's tables as the second reader found them.",
+   "check": "The from text matches. The n10.e0 note and the n10.a0 corrected group_reading give 36% in the tables and 37% in the article. The Measured line now shows the present-level share that the tie compares, which fixes fault 3. 'its' refers to Gallup, which the same phrase names.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.needs[10].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "Democrats, an increase (47%); Republicans, a decrease (48%)",
+   "to": "31% of Democrats; 36% of Republicans",
+   "why": "Gives each party's present-level share from Gallup's tables instead of each party's most common answer, so the comparison matches the tie.",
+   "check": "The from text matches. 31% of Democrats and 36% of Republicans for the present level come from Gallup's tables, as given in the n10.e0 note and the n10.a0 corrected item. The comparison now matches the tie's answer, which fixes fault 3.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.needs[10].evidence[0].finding",
+   "action": "reword",
+   "from": "In Gallup's June 2026 poll, a plurality of independents (37%) wanted immigration kept at its present level, while a plurality of Democrats (47%) wanted it increased and a plurality of Republicans (48%) wanted it decreased.",
+   "to": "In Gallup's June 2026 poll, a plurality of independents (37%) wanted immigration kept at its present level, while a plurality of Democrats (47%) wanted it increased and a plurality of Republicans (48%) wanted it decreased; the tables Gallup released with the poll show 36% of independents, 36% of Republicans and 31% of Democrats wanting it kept at its present level.",
+   "why": "The finding now carries the present-level shares that the Measured line shows, as the second reader found them in Gallup's tables.",
+   "check": "The from text matches. The added clause carries the present-level shares (36%, 36%, 31%) from the tables that the second reader says were released with the article, so the finding agrees with the new Measured line. 'it' refers to immigration, which the same sentence names. No number is changed.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    3,
+    24
+   ],
+   "path": "research.needs[10].would_confirm",
+   "action": "reword",
+   "from": "A later party breakdown showing more independents than Republicans choosing 'kept at its present level', or independents backing such a bill in polls.",
+   "to": "A later party breakdown showing a larger share of independents than of Republicans wanting immigration kept at its present level, or polls showing independents backing a major immigration bill that holds admissions near present levels.",
+   "why": "Names the bill instead of saying 'such a bill', so the sentence stands on its own, and states the comparison as shares.",
+   "check": "The from text matches. It names the bill as fault 24 asks ('a major immigration bill that holds admissions near present levels'), so the sentence stands on its own. It states the comparison as shares, in line with the tie as reworded. It claims nothing new.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.arguments[2]",
+   "action": "drop",
+   "from": "Arguments heard from people on the other side of a political divide carry more weight with independents who lean to a party than with party identifiers.",
+   "to": "",
+   "why": "The evidence shows only that independents who lean to a party more often find talking politics with people they disagree with interesting and informative. It does not show that arguments from the other side carry more weight with them, and the same figures already appear under the need for such conversations.",
+   "check": "The from text matches. The evidence (the a2 note) shows only that leaners more often find such talk interesting and informative, not that arguments from the other side carry more weight with them. The figures repeat need 7's Measured line. The fault's fix asks for the drop, and there is no other finding to support a narrower argument.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    10,
+    20
+   ],
+   "path": "research.arguments[3]",
+   "action": "drop",
+   "from": "Doubt about a party's ideas carries more weight with independents who lean to that party than with the party's own identifiers.",
+   "to": "",
+   "why": "The evidence is how independents who lean to a party rate that party (61% against 84% and 85% saying it has at least some good ideas). That is a rating, not an argument that carries more weight with them. The matching row about both parties was dropped for the same reason.",
+   "check": "The from text matches. The a3 evidence is a rating of the party (61% against 84% and 85% saying it has at least some good ideas), not the weight of an argument. The restatement fault 10 offers would still claim weight that the figures do not show. The research dropped the matching both-parties row (a1) for the same reason, and fault 10 allows the drop.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.needs[2].evidence[0].group_reading",
+   "action": "reword",
+   "from": "40% of Republican-leaning independents; 59% of Democratic-leaning independents",
+   "to": "59% of Democratic-leaning and 40% of Republican-leaning independents said a lot or some",
+   "why": "Names the answer that was counted (a lot or some) and puts each leaner figure in the same order as its party's figures in the comparison.",
+   "check": "The from text matches. 'A lot or some' is the counted answer: the n2.e0 note says 'NET a lot/some' and the finding says 'at least some'. Both figures are unchanged, and the order now matches the reordered comparison, so the pairs line up. That is the fix fault 13 allows within a single Measured line.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.needs[2].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "60% of strong and 53% of not-strong Republicans; 73% of strong and 62% of not-strong Democrats",
+   "to": "73% of strong and 62% of not-strong Democrats; 60% of strong and 53% of not-strong Republicans",
+   "why": "The same figures, put in the same order as the leaner figures so each pair lines up.",
+   "check": "The from text matches. The same four figures, reordered to Democrats first to match the group reading's order. Nothing is added.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[2].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "Republican and Democratic identifiers",
+   "to": "Democrats and Republicans",
+   "why": "Uses one name for the comparison group.",
+   "check": "The from text matches. It applies fault 20's single name for the comparison group. Pew's party figures are for people who call themselves Democrats or Republicans, which is the page's stated comparison.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[2].tie_claim",
+   "action": "reword",
+   "from": "Smaller shares of Republican-leaning and Democratic-leaning independents than of Republican and Democratic identifiers, each compared with the party it leans to, say voting by people like them can affect the country's direction.",
+   "to": "Smaller shares of Democratic-leaning and Republican-leaning independents than of Democrats and Republicans, each compared with the party it leans to, say voting by people like them can affect the country's direction.",
+   "why": "Replaces 'Republican and Democratic identifiers' with the one plain name for the comparison group.",
+   "check": "The from text matches. It uses the single name for the comparison group (fault 20), and the order matches the Measured line. The tie still holds: 59% against 73% and 62%, and 40% against 60% and 53%. 'it' refers to 'each', inside the same sentence, as before.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[1].tie_claim",
+   "action": "reword",
+   "from": "A larger share of political independents than of Republican or Democratic identifiers say neither major party represents people like them well.",
+   "to": "A larger share of political independents than of Democrats or Republicans say neither major party represents people like them well.",
+   "why": "Replaces 'Republican or Democratic identifiers' with the one plain name for the comparison group.",
+   "check": "The from text matches. A pure renaming to the single comparison-group name (fault 20). The comparison and the claim are unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[1].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "Republican and Democratic identifiers",
+   "to": "Democrats and Republicans",
+   "why": "Uses one name for the comparison group.",
+   "check": "The from text matches. It renames the comparison group to the single name (fault 20).",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[7].tie_claim",
+   "action": "reword",
+   "from": "A larger share of independents who lean to a party than of Republican or Democratic identifiers say talking politics with people they disagree with is interesting and informative.",
+   "to": "A larger share of independents who lean to a party than of Democrats or Republicans say talking politics with people they disagree with is interesting and informative.",
+   "why": "Replaces 'Republican or Democratic identifiers' with the one plain name for the comparison group.",
+   "check": "The from text matches. A pure renaming to the single comparison-group name (fault 20). The tie is unchanged otherwise.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[7].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "Republican and Democratic identifiers",
+   "to": "Democrats and Republicans",
+   "why": "Uses one name for the comparison group.",
+   "check": "The from text matches. It renames the comparison group to the single name (fault 20).",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.arguments[0].premise",
+   "action": "reword",
+   "from": "The case for voting one's conscience for a third-party candidate, even one unlikely to win, carries more weight with political independents than with partisans.",
+   "to": "The case for voting one's conscience for a third-party candidate, even one unlikely to win, carries more weight with political independents than with Democrats and Republicans.",
+   "why": "Replaces 'partisans' with the one name for the comparison group.",
+   "check": "The from text matches. It replaces 'partisans' with the single comparison-group name, which is the exact phrase fault 20 quotes. The claim is otherwise unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.arguments[0].evidence.finding",
+   "action": "reword",
+   "from": "Gallup's September 2025 polling found independents less worried than partisans that a third-party vote is wasted or helps elect the candidate they like least, and 29% of independents were very likely to vote third party, against 9% of Democrats and 7% of Republicans.",
+   "to": "Gallup's September 2025 polling found independents less worried than Democrats and Republicans that a third-party vote is wasted or helps elect the candidate they like least, and 29% of independents were very likely to vote third party, against 9% of Democrats and 7% of Republicans.",
+   "why": "Replaces 'partisans' with the one name for the comparison group.",
+   "check": "The from text matches. It replaces 'partisans' with 'Democrats and Republicans', the same population under the page's one name. The figures (29%, 9%, 7%) are unchanged and confirmed in the a0 note.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.needs[9].reasoning",
+   "action": "reword",
+   "from": "In 2025, 29% of independents told Gallup they were very likely to vote for a third-party candidate, against 9% of Democrats and 7% of Republicans, and 74% of independents said a third major party is needed. Such a candidate can win those votes only if ballot and debate rules let voters see the candidate.",
+   "to": "In 2025, 74% of independents told Gallup that a third major party is needed, and an independent or third-party presidential candidate can win independents' votes only if ballot and debate rules let voters see that candidate.",
+   "why": "Removes the 29%, 9% and 7% that the Measured line and the tie already give, and keeps the reasoning.",
+   "check": "The from text matches. It removes the 29%, 9% and 7% that the Measured line and the tie already give, as fault 22 asks. It keeps the confirmed 74% (Gallup 2025) and the reasoning, nearly in the fault's own suggested words. Naming the candidate makes the sentence stand on its own.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.stories[0].rejected_by",
+   "action": "reword",
+   "from": "Most Republicans; 43% of Republicans agreed in 2025.",
+   "to": "Most Republicans.",
+   "why": "The 43% already appears in What shows it.",
+   "check": "The from text matches. The 43% already appears in What shows it, and fault 22 asks for exactly 'Most Republicans.' 43% agreeing leaves most not holding the view.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    22,
+    20
+   ],
+   "path": "research.stories[1].rejected_by",
+   "action": "reword",
+   "from": "Republican and Democratic identifiers, of whom 15% and 12% agreed in 2023.",
+   "to": "Most Democrats and Republicans.",
+   "why": "The 15% and 12% already appear in What shows it, and the comparison group now has its one name.",
+   "check": "The from text matches. It drops the 15% and 12% repeated from What shows it (fault 22) and uses the single name (fault 20). 'Most' is supported, since only 15% and 12% agreed.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.stories[2].rejected_by",
+   "action": "reword",
+   "from": "Republican and Democratic identifiers, who mostly rate their own party favorably.",
+   "to": "Democrats and Republicans, who mostly rate their own party favorably.",
+   "why": "Replaces 'Republican and Democratic identifiers' with the one plain name for the comparison group.",
+   "check": "The from text matches. It only renames the comparison group (fault 20). The rest of the clause is unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    19,
+    20
+   ],
+   "path": "research.record_note",
+   "action": "reword",
+   "from": "The record is mostly large national surveys (Gallup, Pew Research Center) that define independents by how people describe themselves, so most findings include leaners, who vote much like partisans; Pew often pools independents with people who identify with minor parties. Figures for independents who lean to neither party come from small subsamples, and the latest that report them separately on issues are from 2018. Polls of registered independents in closed-primary states were commissioned by Unite America, an advocacy group, and asked no partisans. Registered unaffiliated voters are a different population, counted only where states register by party (Colorado figures are used here).",
+   "to": "The record is mostly large national surveys (Gallup, Pew Research Center) that define independents by how people describe themselves, so most findings include independents who lean to a party, who vote much like the Democrats or Republicans whose party they lean to; Pew often pools independents with people who identify with minor parties. Figures for independents who lean to neither party come from small subsamples, and the latest that report them separately on issues are from 2018. Polls of registered independents in closed-primary states were commissioned by Unite America, an advocacy group, and asked no Democrats or Republicans. Registered unaffiliated voters are a different population, counted only where states register by party (Colorado figures are used here).",
+   "why": "Uses plain words for 'leaners' and replaces 'partisans' with the one name for the comparison group.",
+   "check": "The from text matches. It replaces 'leaners' with plain words and 'partisans' with the Democrats and Republicans name (faults 19 and 20). The meaning is the same, and every number, date and name is kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.record[0].did",
+   "action": "reword",
+   "from": "Independents (including leaners) were 34% of 2024 presidential voters and voted 49% for Kamala Harris and 46% for Donald Trump in the CBS News exit poll.",
+   "to": "Independents were 34% of 2024 presidential voters and voted 49% for Kamala Harris and 46% for Donald Trump in the CBS News exit poll.",
+   "why": "Removes the term 'leaners'. The second reader found the exit poll does not say it counts independents who lean to a party, so a plain-word version would claim more than the source states.",
+   "check": "The from text matches. The r0 note says the exit poll asks self-identified party with no leaner follow-up, so '(including leaners)' is not stated by the source. Removing it is narrower and removes the jargon (fault 19). The figures are unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.record[1].did",
+   "action": "reword",
+   "from": "Independents (including leaners) were 26% of 2020 presidential voters and voted 54% for Joe Biden and 41% for Donald Trump in the CBS News exit poll.",
+   "to": "Independents were 26% of 2020 presidential voters and voted 54% for Joe Biden and 41% for Donald Trump in the CBS News exit poll.",
+   "why": "Removes the term 'leaners'. The exit poll does not say it counts independents who lean to a party.",
+   "check": "The from text matches. The r1 note says the r0 leaner note applies here too, so removing '(including leaners)' is narrower and plain. The figures are unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.record[2].did",
+   "action": "reword",
+   "from": "Independents (including leaners) were 31% of 2016 presidential voters and voted 46% for Donald Trump and 42% for Hillary Clinton in the national exit poll.",
+   "to": "Independents were 31% of 2016 presidential voters and voted 46% for Donald Trump and 42% for Hillary Clinton in the national exit poll.",
+   "why": "Removes the term 'leaners'. The exit poll does not say it counts independents who lean to a party.",
+   "check": "The from text matches. The r2 note says the page does not define independents, so dropping '(including leaners)' is narrower. The figures are unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.record[3].did",
+   "action": "reword",
+   "from": "Independents who lean to neither party made up 1% of validated 2024 voters but 8% of eligible nonvoters.",
+   "to": "Independents who lean to neither party made up 1% of 2024 voters but 8% of eligible nonvoters, in a Pew study that used voting records to confirm who voted.",
+   "why": "Uses plain words for 'validated voters'.",
+   "check": "The from text matches, and replacing 'validated' with plain words fixes fault 19. But 'voters whose votes were confirmed' can read as their vote choices being confirmed, when Pew confirmed only whether people voted. The record also covers nonvoters. The corrected words say what was checked and keep 1% and 8%.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.record[0].evidence.finding",
+   "action": "reword",
+   "from": "In the CBS News 2024 exit poll compiled by the Roper Center, independents were 34% of voters and split 49% Harris, 46% Trump.",
+   "to": "In the CBS News 2024 exit poll compiled by the Roper Center, Democrats voted 95% for Kamala Harris and Republicans 94% for Donald Trump, while independents were far more divided.",
+   "why": "What shows it now gives the comparison with the two parties instead of repeating the row's own figures.",
+   "check": "The from text matches. The r0 note confirms Democrats 95% Harris and Republicans 94% Trump. Independents at 49/46 are far more divided. What shows it now adds the comparison instead of repeating the headline (fault 23, which suggests exactly this).",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.record[1].evidence.finding",
+   "action": "reword",
+   "from": "In the CBS News 2020 exit poll compiled by the Roper Center, independents were 26% of voters and split 54% Biden, 41% Trump.",
+   "to": "In the CBS News 2020 exit poll compiled by the Roper Center, Democrats voted 94% for Joe Biden and Republicans 94% for Donald Trump, while independents were far more divided.",
+   "why": "What shows it now gives the comparison with the two parties instead of repeating the row's own figures.",
+   "check": "The from text matches. The r1 note confirms Democrats 94% Biden and Republicans 94% Trump. Independents at 54/41 are far more divided. The repeat is removed (fault 23).",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.record[2].evidence.finding",
+   "action": "reword",
+   "from": "In the 2016 national exit poll reported by CNN and compiled by the Roper Center, independents were 31% of voters and split 46% Trump, 42% Clinton.",
+   "to": "In the 2016 national exit poll reported by CNN and compiled by the Roper Center, Democrats voted 89% for Hillary Clinton and Republicans 88% for Donald Trump, while independents were far more divided.",
+   "why": "What shows it now gives the comparison with the two parties instead of repeating the row's own figures.",
+   "check": "The from text matches. The r2 note confirms Democrats 89% Clinton and Republicans 88% Trump. Independents at 46/42 are far more divided. The repeat is removed (fault 23).",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23,
+    19
+   ],
+   "path": "research.record[3].evidence.finding",
+   "action": "reword",
+   "from": "In Pew's study of validated 2024 voters, independents who lean to neither party were 1% of voters and 8% of nonvoters.",
+   "to": "In Pew's study of the 2024 election, which used voting records to confirm who voted, Republicans and Republican-leaning independents were 51% of voters and 45% of nonvoters, and Democrats and Democratic-leaning independents 48% of both voters and nonvoters, while independents who lean to neither party made up a far larger share of nonvoters than of voters.",
+   "why": "What shows it now gives the comparison with the two parties instead of repeating the row's own figures, and uses plain words for 'validated'.",
+   "check": "The from text matches. The r3 note confirms 51/45 and 48/48, and the comparison replaces the repeat (fault 23). But 'study of 2024 voters whose votes were confirmed' makes it a study of voters that then reports nonvoters, and 'votes were confirmed' can read as vote choice. The corrected words describe the check plainly and keep every figure.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.splits[0].split",
+   "action": "reword",
+   "from": "Most independents lean to a party: of the 45% of U.S. adults who called themselves independent in 2025, 20% leaned Democratic, 15% leaned Republican and 10% leaned to neither party.",
+   "to": "In 2025, most political independents leaned to the Democratic or Republican Party.",
+   "why": "States the division once. Its figures appear in What shows it, which had repeated them.",
+   "check": "The from text matches. 35 of the 45 points lean to a party, so 'most' is supported (the sp0 note). The figures stay in What shows it, which removes the repeat (fault 23). The sentence stands on its own.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23,
+    19
+   ],
+   "path": "research.splits[0].evidence.finding",
+   "action": "reword",
+   "from": "Gallup's 2025 party identification data divided the 45% of adults who identified as independents into 20% Democratic leaners, 15% Republican leaners and 10% who lean to neither party.",
+   "to": "Gallup's 2025 party identification data divided the 45% of U.S. adults who identified as independents into 20% who lean Democratic, 15% who lean Republican and 10% who lean to neither party.",
+   "why": "Uses plain words for 'leaners'. The figures now appear only here.",
+   "check": "The from text matches. It replaces 'leaners' with plain words (fault 19). 'U.S. adults' is stated by the size note and the source title. The figures 45, 20, 15 and 10 are unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.splits[1].split",
+   "action": "reword",
+   "from": "Republican-leaning and Democratic-leaning independents divide much as the parties do: in 2023, 81% of Democratic-leaning but 50% of Republican-leaning independents favored electing the president by popular vote.",
+   "to": "In 2023, Democratic-leaning independents favored electing the president by popular vote far more often than Republican-leaning independents did.",
+   "why": "States the division once. Its figures (81% and 50%) appear in What shows it, which had repeated them. The claim is narrowed to what the one survey question shows.",
+   "check": "The from text matches. 81% against 50% (the sp1 note) supports 'far more often'. Dropping 'much as the parties do' is narrower. The figures remain in What shows it, so the repeat is gone (fault 23).",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.splits[2].split",
+   "action": "reword",
+   "from": "Democratic-leaning independents wish for more parties more often than Republican-leaning independents do: 56% against 43% in 2023.",
+   "to": "In 2023, a larger share of Democratic-leaning than of Republican-leaning independents said they often wish there were more political parties to choose from.",
+   "why": "States the division once. Its figures (56% and 43%) appear in What shows it, which had repeated them.",
+   "check": "The from text matches and the aim is right (fault 23). But 'wished for more political parties ... more often' reads as how often each person wishes. The measure is the share for whom 'I often wish there were more political parties to choose from' fits (the sp2 note). The corrected words state it as shares, in the finding's own words.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.splits[3].split",
+   "action": "reword",
+   "from": "Younger adults are far more likely to be independents: 56% of Gen Z adults called themselves independent in 2025, against one-third or less of baby boomers and older adults.",
+   "to": "In 2025, Gen Z adults were far more likely than baby boomers and older adults to call themselves political independents.",
+   "why": "States the division once. Its figures appear in What shows it, which had repeated them.",
+   "check": "The from text matches. 56% of Gen Z against one-third or less of baby boomers and Silent Generation adults in 2025 (the sp3 note) supports 'far more likely'. Narrowing from 'younger adults' to Gen Z is allowed. The figures stay in What shows it, so the repeat is gone (fault 23).",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    24,
+    20
+   ],
+   "path": "research.needs[9].would_confirm",
+   "action": "reword",
+   "from": "Polls in 2027 or 2028 showing independents back such a candidate, or favor opening debates to candidates outside the two parties, at higher rates than partisans.",
+   "to": "Polls in 2027 or 2028 showing independents back an independent or third-party presidential candidate, or favor opening presidential debates to candidates outside the two parties, at higher rates than Democrats and Republicans.",
+   "why": "Names the candidate instead of saying 'such a candidate', so the sentence stands on its own, and replaces 'partisans' with the name of the comparison group.",
+   "check": "The from text matches. It names the candidate instead of 'such a candidate' (fault 24), uses the single comparison-group name (fault 20), and narrows to presidential debates. This is the fault's own suggested wording.",
+   "round": 2
   }
  ],
  "turned_down": [],
@@ -493,6 +944,16 @@
    "fault_id": 24,
    "reason": "A layout fault: the labels 'Measured (typed)' and 'Why it would follow (typed)' are printed by the site's code on every group page, not taken from the research.",
    "round": 1
+  },
+  {
+   "fault_id": 16,
+   "reason": "This is a layout fault, and the site's code now handles it. The renderer (asked() in render_site.py) quotes a question field only when it ends in a question mark or full stop. Any other question field is shown as 'measure: ...' without quotation marks. So 'Support for open primaries', 'Whether the Republican and Democratic parties do such a poor job...', 'Which party, if either, represents...' and 'How much voting by people like you can affect...' will no longer appear as quoted survey wording. The research also does not contain the surveys' exact question wording, so none can be supplied.",
+   "round": 2
+  },
+  {
+   "fault_id": 20,
+   "reason": "This is a partial fix. Every tie, argument, rejected-by line, record note and what-would-show-it line in the research now uses 'Democrats and Republicans'. The line under the title ('Compared with U.S. adults who call themselves Democrats or Republicans') comes from the group's filing in groups/wave_b.json ('compare'), not from the research file, so it cannot be changed here.",
+   "round": 2
   }
  ]
 }

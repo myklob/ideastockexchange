@@ -305,6 +305,534 @@
    "why": "'This fall' pointed at a time the sentence did not name. The source's title, 'As the 2026 Midterms Approach', names the elections, so the finding can stand on its own page. Every figure is unchanged.",
    "check": "The 'from' matches the second reader's corrected finding (item 24, verdict corrected, so it may be reworded). 'This fall' becomes 'in the 2026 midterm elections', which the source title 'As the 2026 Midterms Approach' states. Every figure and population is unchanged. bad_words passes on the new text, so the finding is no longer held back (fault 21).",
    "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.record_note",
+   "action": "reword",
+   "from": "The record speaks well for the whole group on views and less well on action. Large probability surveys (Pew Research Center's American Trends Panel, the AP-NORC AmeriSpeak panel, Gallup) report Democrats directly, but Gallup's Democratic subsamples are small, about 440 people with a margin near plus or minus 6 points. Many readings shift with which party holds the White House, so gaps measured in 2025 and 2026, during President Trump's second term, may shrink or reverse later. Vote records describe the Democratic candidate's voters rather than Democrats as such, and the 2024 platform speaks for the party's convention, not its voters.",
+   "to": "The record speaks well for the whole group on views and less well on action. Large probability surveys (Pew Research Center's American Trends Panel, the AP-NORC AmeriSpeak panel, Gallup) report Democrats directly, but Gallup's figures here count only Democrats, not Democratic-leaning independents, and Gallup's Democratic subsamples are small, about 440 people with a margin near plus or minus 6 points. Many readings shift with which party holds the White House, so gaps measured in 2025 and 2026, during President Trump's second term, may shrink or reverse later. Vote records describe the Democratic candidate's voters rather than Democrats as such, and the 2024 platform speaks for the party's convention, not its voters.",
+   "why": "Pew's figures count Democratic-leaning independents and Gallup's do not. The note now says so, so a reader can tell that a Gallup figure is about a narrower population than the group as defined.",
+   "check": "The from text matches and the clause fixes fault 2's request. But \"Gallup counts Democrats without Democratic-leaning independents\" reads as a claim about all of Gallup's reporting, which the evidence does not show; Gallup sometimes publishes figures that include leaners. What the evidence does show is that the Gallup rows used here list independents separately from Democrats. The corrected words narrow the clause to those figures.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.definition",
+   "action": "reword",
+   "from": "Democrats, as used here, are U.S. adults who call themselves Democrats or lean toward the Democratic Party when surveys ask. They are the rank and file, not party officials, officeholders or activists. In 2023 they were about half of registered voters, and in 2025 about half of them called themselves liberal while most of the rest called themselves moderate. They are not the same as independents in general, many of whom lean to neither party, and not the same as the party's progressive wing, which is one part of the coalition.",
+   "to": "Democrats, as used here, are U.S. adults who call themselves Democrats or lean toward the Democratic Party when surveys ask. They are the rank and file, not party officials, officeholders or activists. In 2025 about half of them called themselves liberal while most of the rest called themselves moderate. They are not the same as independents in general, many of whom lean to neither party, and not the same as the party's progressive wing, which is one part of the coalition.",
+   "why": "The share of registered voters now appears once, on the How many line with its figure and source. The definition keeps the liberal and moderate shares.",
+   "check": "The from text matches. The edit makes exactly the cut that fault 20's fix asks for and keeps the sentence about liberals and moderates. Nothing new is stated.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.size",
+   "action": "reword",
+   "from": "About half of U.S. registered voters: 49% identified as Democrats or leaned Democratic in 2023.",
+   "to": "About half of U.S. registered voters: 49% identified as Democrats or were Democratic-leaning independents in 2023.",
+   "why": "The leaners are now called Democratic-leaning independents on every line of the page, the name used under Also called.",
+   "check": "The aim is right (fault 21: one name for leaners). But \"were Democrats\" drops the source's \"identify as\" (Pew: \"identify as Democrats or lean toward the Democratic Party\"), and a narrower wording keeps it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[0].evidence[0].group_reading",
+   "action": "reword",
+   "from": "85%",
+   "to": "85% of Democrats and Democratic-leaning independents",
+   "why": "The Measured line now names who each figure counts, as Pew reports them: Democrats and Democratic-leaning independents against Republicans and Republican-leaning independents.",
+   "check": "The from text matches. The quote says \"Democrats and Democratic-leaning independents (85%)\" and the second reader's note says the chart gives 85 Dem/Lean Dem. The new words name the population, as fault 2 asks.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[0].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "60%",
+   "to": "60% of Republicans and Republican-leaning independents",
+   "why": "The Measured line now names who each figure counts, as Pew reports them: Democrats and Democratic-leaning independents against Republicans and Republican-leaning independents.",
+   "check": "The from text matches. The second reader's note gives 60 Rep/Lean Rep, and the against quote says \"Republicans and GOP leaners (60%)\". The comparison group's name is already in the reading, so the renderer adds no repeat in brackets.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[1].evidence[0].group_reading",
+   "action": "reword",
+   "from": "68%",
+   "to": "68% of Democrats and Democratic-leaning independents",
+   "why": "The Measured line now names who each figure counts, as Pew reports them: Democrats and Democratic-leaning independents against Republicans and Republican-leaning independents.",
+   "check": "The from text matches. The second reader's note gives the chart as 68 Dem/Lean Dem. The new words name the population.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[1].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "27%",
+   "to": "27% of Republicans and Republican-leaning independents",
+   "why": "The Measured line now names who each figure counts, as Pew reports them: Democrats and Democratic-leaning independents against Republicans and Republican-leaning independents.",
+   "check": "The from text matches. The second reader's note gives 27 Rep/Lean Rep.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[2].evidence[0].group_reading",
+   "action": "reword",
+   "from": "63%",
+   "to": "63% of Democrats and Democratic-leaning independents",
+   "why": "The Measured line now names who each figure counts, as Pew reports them: Democrats and Democratic-leaning independents against Republicans and Republican-leaning independents.",
+   "check": "The from text matches. The second reader's note gives 63 Dem/Lean Dem.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[2].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "14%",
+   "to": "14% of Republicans and Republican-leaning independents",
+   "why": "The Measured line now names who each figure counts, as Pew reports them: Democrats and Democratic-leaning independents against Republicans and Republican-leaning independents.",
+   "check": "The from text matches. The second reader's note gives 14 Rep/Lean Rep.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1,
+    2
+   ],
+   "path": "research.needs[3].evidence[0].group_reading",
+   "action": "reword",
+   "from": "75%",
+   "to": "75% of Democrats say legal in all or most circumstances",
+   "why": "The Measured line now says the figure counts Democrats who answered legal in all or most circumstances, and that the 15% counts Republicans.",
+   "check": "The from text matches. The quote says \"75% of Democrats versus 15% of Republicans saying abortion should be legal in all or most circumstances\". The edit names both the population and the answer counted, in the form fault 1's fix gives. Edit 0 covers the leaner caveat for Gallup.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1,
+    2
+   ],
+   "path": "research.needs[3].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "15%",
+   "to": "15% of Republicans",
+   "why": "The Measured line now says the figure counts Democrats who answered legal in all or most circumstances, and that the 15% counts Republicans.",
+   "check": "The from text matches. The quote supports 15% of Republicans for the same answer.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1,
+    2
+   ],
+   "path": "research.needs[4].evidence[0].group_reading",
+   "action": "reword",
+   "from": "91%",
+   "to": "91% of Democrats say a good thing",
+   "why": "The Measured line now says the figure counts Democrats who answered a good thing, and that the 50% counts Republicans.",
+   "check": "The from text matches. The finding and the second reader's note give 91% of Democrats calling immigration a good thing. The edit names the answer counted.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1,
+    2
+   ],
+   "path": "research.needs[4].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "50%",
+   "to": "50% of Republicans",
+   "why": "The Measured line now says the figure counts Democrats who answered a good thing, and that the 50% counts Republicans.",
+   "check": "The from text matches. The note says Republicans' positive view fell to 50%.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1,
+    2
+   ],
+   "path": "research.needs[5].evidence[0].group_reading",
+   "action": "reword",
+   "from": "65%",
+   "to": "65% of Democrats say more with the Palestinians",
+   "why": "The Measured line now says the figure counts Democrats whose sympathies lie more with the Palestinians, so the 65% cannot be read as sympathy with the Israelis.",
+   "check": "The from text matches. The quote reads \"65% of Democrats say their sympathies lie more with the Palestinians\". The edit names the answer, so the figure cannot be read as sympathy with the Israelis.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1,
+    2
+   ],
+   "path": "research.needs[5].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "13%",
+   "to": "13% of Republicans",
+   "why": "The Measured line now says the figure counts Democrats whose sympathies lie more with the Palestinians, so the 65% cannot be read as sympathy with the Israelis.",
+   "check": "The from text matches. The note gives 13% of Republicans sympathizing more with the Palestinians, the same answer.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1,
+    2
+   ],
+   "path": "research.needs[6].evidence[0].group_reading",
+   "action": "reword",
+   "from": "87%",
+   "to": "87% of Democrats say too little",
+   "why": "The Measured line now says the figure counts Democrats who answered too little, and that the 34% counts Republicans.",
+   "check": "The from text matches. The quote reads \"87% of Democrats think upper-income people pay too little in taxes\".",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1,
+    2
+   ],
+   "path": "research.needs[6].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "34%",
+   "to": "34% of Republicans",
+   "why": "The Measured line now says the figure counts Democrats who answered too little, and that the 34% counts Republicans.",
+   "check": "The from text matches. The note gives 34% of Republicans saying too little.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1,
+    2
+   ],
+   "path": "research.needs[8].evidence[0].group_reading",
+   "action": "reword",
+   "from": "43% of validated voters who chose the Democratic candidate",
+   "to": "43% of validated voters who chose the Democratic candidate cast their ballot by mail or absentee",
+   "why": "The Measured line now says the figure counts voters who cast their ballot by mail or absentee, and names who the 25% counts.",
+   "check": "The from text matches. The second reader's note confirms that 43% of validated voters who chose the Democratic candidate cast their ballot by mail or absentee. The edit adds the answer counted.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1,
+    2
+   ],
+   "path": "research.needs[8].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "25%",
+   "to": "25% of validated voters who chose the Republican candidate",
+   "why": "The Measured line now says the figure counts voters who cast their ballot by mail or absentee, and names who the 25% counts.",
+   "check": "The from text matches. The note gives 25% of validated voters who chose the Republican candidate. The reading now names the comparison group itself, so the renderer drops the bracketed repeat.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[9].evidence[0].group_reading",
+   "action": "reword",
+   "from": "66%",
+   "to": "66% of Democrats and Democratic-leaning independents",
+   "why": "The Measured line now names who each figure counts, as Pew reports them: Democrats and Democratic-leaning independents against Republicans and Republican-leaning independents.",
+   "check": "The from text matches. The second reader's note says the chart gives Dem/Lean Dem 66.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[9].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "62%",
+   "to": "62% of Republicans and Republican-leaning independents",
+   "why": "The Measured line now names who each figure counts, as Pew reports them: Democrats and Democratic-leaning independents against Republicans and Republican-leaning independents.",
+   "check": "The from text matches. The second reader's note says the chart gives Rep/Lean Rep 62.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    2,
+    16
+   ],
+   "path": "research.needs[10].evidence[0].group_reading",
+   "action": "reword",
+   "from": "18%",
+   "to": "18% of Democrats, listing up to five problems in their own words, name the economy in general",
+   "why": "The Measured line now says the figure counts Democrats who named the economy in general, which the note inside the quoted question used to say, and that the 22% counts Republicans.",
+   "check": "The aim is right. Edit 27 removes the editor's note from inside the quotation marks, and this reading now carries the answer counted. But together the two edits drop \"up to five, in respondents' own words\", which tells the reader the question was open-ended and which fault 16's fix wanted kept outside the quotation marks. The second reader's notes confirm it (open-ended answers, up to five problems). Of the two edits, only this reading can hold it, so the corrected words add it here.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    2,
+    16
+   ],
+   "path": "research.needs[10].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "22%",
+   "to": "22% of Republicans",
+   "why": "The Measured line now says the figure counts Democrats who named the economy in general, which the note inside the quoted question used to say, and that the 22% counts Republicans.",
+   "check": "The from text matches. The note gives 22% of Republicans for 'Economy (general mentions)'.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[11].evidence[0].group_reading",
+   "action": "reword",
+   "from": "47%",
+   "to": "47% of Democrats and Democratic-leaning independents",
+   "why": "The Measured line now names who each figure counts, as Pew reports them: Democrats and Democratic-leaning independents against Republicans and Republican-leaning independents.",
+   "check": "The from text matches. The second reader's note says the same report's chart labels the figure Dem/Lean Dem, and the tie already names that population.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[11].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "25%",
+   "to": "25% of Republicans and Republican-leaning independents",
+   "why": "The Measured line now names who each figure counts, as Pew reports them: Democrats and Democratic-leaning independents against Republicans and Republican-leaning independents.",
+   "check": "The from text matches. The second reader's note says the chart gives 25 Rep/Lean Rep.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[12].evidence[0].group_reading",
+   "action": "reword",
+   "from": "no more than 26%",
+   "to": "no more than 26% of Democrats",
+   "why": "The Measured line now names who each figure counts. The ceiling, no more than 26%, stays as Gallup gives it.",
+   "check": "The from text matches. The ceiling stays as Gallup gives it (\"no more than ... 26% of Democrats\"), and the population is now named.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[12].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "56%",
+   "to": "56% of Republicans",
+   "why": "The Measured line now names who each figure counts. The ceiling, no more than 26%, stays as Gallup gives it.",
+   "check": "The from text matches. The second reader's note gives the 56% as Republicans' support.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[10].evidence[0].question",
+   "action": "reword",
+   "from": "Which problems would you like the government to be working on in 2026? (up to five, in respondents' own words; the share naming the economy in general)",
+   "to": "Which problems would you like the government to be working on in 2026?",
+   "why": "The quotation marks now hold only the question respondents were asked. The reading before it says what the figure counts.",
+   "check": "The from text matches. The quotation marks now hold only the question, which fixes fault 16. The open-ended note it removes is carried into the reading by the corrected words for edit 21, and the share named is in that reading too.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.needs[8].tie_claim",
+   "action": "reword",
+   "from": "A larger share of 2024 voters for the Democratic presidential candidate than of 2024 voters for the Republican candidate cast their ballot by mail or absentee.",
+   "to": "A larger share of 2024 voters for the Democratic candidate than of 2024 voters for the Republican candidate cast their ballot by mail or absentee.",
+   "why": "The 2024 nominee is now called the Democratic candidate, as on the Measured line above the tie and in the record note.",
+   "check": "The from text matches. \"The Democratic candidate\" is the label Pew's chart uses (\"Voted for Democratic candidate\"), the Measured line uses it, and fault 21's fix offers it as the one name. No figure, date or population changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.needs[12].reasoning",
+   "action": "reword",
+   "from": "In September 2025 no more than 26% of Democrats backed significant changes to Social Security and Medicare, against 56% of Republicans, and most Democrats backed higher taxes on upper-income Americans to cut the deficit. A deficit package that changed benefits would run against what most Democrats want.",
+   "to": "In September 2025 most Democrats backed higher taxes on upper-income Americans to cut the deficit. A deficit package that changed benefits would run against what most Democrats want.",
+   "why": "The Measured line just above already gives no more than 26% against 56%, so this line keeps only what it adds.",
+   "check": "The from text matches. The edit cuts the repeated 26% and 56% and keeps the claim about higher taxes on upper-income Americans, which n12.e1 confirms. The closing sentence still rests on the Measured line directly above it. The words are the ones fault 17's fix gives.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.stories[1]",
+   "action": "drop",
+   "from": "Many Democrats hold that climate change is one of the biggest problems the country faces.",
+   "to": "",
+   "why": "Its 63% against 14%, from the same Pew survey and question, is already the climate need's Measured line, and the need's tie states the same comparison.",
+   "check": "The from text matches stories[1]. Its evidence is the climate need's Measured line (63% against 14%, the same Pew survey and question), as fault 9 and its second reader say. A drop marks the row and never removes it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.stories[3].story",
+   "action": "reword",
+   "from": "Many Democrats hold that the U.S. economy will not get better in 2026.",
+   "to": "In December 2025, many Democrats held that the U.S. economy would not get better in 2026.",
+   "why": "The story is now dated to the December 2025 poll it rests on, so it does not read as a view Democrats hold now about a year that is nearly over.",
+   "check": "The from text matches. The AP-NORC poll ran December 4-8, 2025, so the added date is stated by the source, and the claim itself is unchanged. The story no longer reads as a present view about 2026.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.arguments[2].premise",
+   "action": "reword",
+   "from": "An appeal to acting together with a broad coalition of allies carries more weight with Democrats than with Republicans.",
+   "to": "An appeal to developing artificial intelligence with a broad coalition of allies and friendly countries carries more weight with Democrats than with Republicans.",
+   "why": "The claim is narrowed to what its only figure shows: developing AI with a broad coalition of allies, not acting with allies in general.",
+   "check": "The from text matches. The narrowed premise is what the only evidence shows: the second reader confirms that 58% of Democrats against 30% of Republicans favor developing AI 'in partnership with a broad coalition of allies and friendly countries'. The claim is now narrower, as fault 7 asks.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "research.arguments[3].evidence.finding",
+   "action": "reword",
+   "from": "In Pew Research Center's July 2026 survey, 81% of Democrats said they consider their vote for Congress a vote against President Trump, while half of Republicans said he is not much of a factor in their vote.",
+   "to": "In Pew Research Center's July 2026 survey, 81% of Democratic and Democratic-leaning registered voters said they consider their vote for Congress a vote against President Trump, against 5% of Republican and Republican-leaning registered voters, while half of Republican and Republican-leaning registered voters said Trump is not much of a factor in their vote.",
+   "why": "Both figures now count the same answer, a vote for Congress as a vote against President Trump, among registered voters. The 5% is the second reader's reading of Pew's chart in the corrected item on the Congress need (Rep/Lean Rep: 5 against, 44 for, 50 not a factor). Check it against the source when the row is filed.",
+   "check": "The from text matches. The 5% is in the second reader's note on n7.e1 for the same Pew chart (Rep/Lean Rep: 5 against), and the a3 note confirms the figures are among registered voters. But the edit drops that half of Republicans said Trump is not much of a factor (the a3 note confirms 50%), which is the figure the row's \"Who weighs it less\" line rests on. A wording that compares like with like can keep it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.arguments[4]",
+   "action": "drop",
+   "from": "An appeal to the good that immigration does for the country carries more weight with Democrats than with Republicans.",
+   "to": "",
+   "why": "Its 91% against 50%, from the same Gallup poll, is the immigration need's Measured line, and its claim restates that need's tie.",
+   "check": "The from text matches arguments[4]. Its 91% against 50% from the same Gallup poll is the immigration need's Measured line, and its claim restates that need's tie, as fault 18 says. A drop marks the row and keeps it on record.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.conclusions[2].evidence.finding",
+   "action": "reword",
+   "from": "In Pew Research Center's April 2026 survey, 17% of Democrats and Democratic leaners called illegal immigration a very big problem, against 60% of Republicans and Republican leaners.",
+   "to": "In Pew Research Center's April 2026 survey, 17% of Democrats and Democratic-leaning independents called illegal immigration a very big problem, against 60% of Republicans and Republican-leaning independents.",
+   "why": "The leaners are now called Democratic-leaning and Republican-leaning independents, the names used on every other line of the page.",
+   "check": "The from text matches. Only the names change, to Pew's Dem/Lean Dem and Rep/Lean Rep as the c2 note gives them. The figures and date stay.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.record[0].evidence.finding",
+   "action": "reword",
+   "from": "Unofficial results put the uncommitted share at close to 13% of the Michigan Democratic presidential primary vote on February 27, 2024, a protest against President Biden's support for Israel's war in Gaza.",
+   "to": "Unofficial results put the uncommitted share at close to 13% of the Michigan Democratic presidential primary vote on February 27, 2024.",
+   "why": "The row's own sentence states the motive once and calls the war Israel's war against Hamas in Gaza, so the evidence line no longer repeats it under another name.",
+   "check": "The from text matches. The edit cuts the repeated motive and its second name for the war, as fault 24's fix gives. The sentence stands on its own, and the quote still supports it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.record[1].evidence.finding",
+   "action": "reword",
+   "from": "In Pew Research Center's validated-voter study, 85% of Joe Biden's 2020 voters voted in 2024, against 89% of Donald Trump's 2020 voters, and Harris received 79% of Biden's 2020 voters.",
+   "to": "In Pew Research Center's validated-voter study, 85% of Joe Biden's 2020 voters voted in 2024, against 89% of Donald Trump's 2020 voters, and Kamala Harris, the Democratic candidate, received 79% of Biden's 2020 voters.",
+   "why": "The finding now says Harris was the Democratic candidate, so a reader knows she is the candidate the mail-ballot line names.",
+   "check": "The from text matches. The figures stay. Naming Harris in full as the 2024 Democratic candidate follows fault 21's fix, and the same Pew report counts her vote against Trump's. No number changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.record[2]",
+   "action": "drop",
+   "from": "In 2024, voters who chose the Democratic presidential candidate cast their ballot by mail or absentee more often than those who chose the Republican.",
+   "to": "",
+   "why": "Its 43% against 25%, from the same Pew validated-voter chart, is the mail-ballot need's Measured line, and its sentence restates that need's tie.",
+   "check": "The from text matches record[2]. It repeats the mail-ballot need's Measured line and tie (the same Pew chart, 43% against 25%), as fault 19 says. A drop marks the row and keeps it on record.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.record[3].did",
+   "action": "reword",
+   "from": "Democrats and Democratic leaners made up a large share of the eligible adults who did not vote in 2024.",
+   "to": "Democrats and Democratic-leaning independents made up a large share of the eligible adults who did not vote in 2024.",
+   "why": "The leaners are now called Democratic-leaning independents, the name used under Also called.",
+   "check": "The from text matches. Pew's 'leaned Democratic' are its Democratic-leaning independents, so only the name changes, to the one used under Also called.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.record[3].evidence.finding",
+   "action": "reword",
+   "from": "In Pew Research Center's validated-voter study, 48% of 2024 nonvoters identified with or leaned to the Democratic Party, while 40% said they would have voted for Harris.",
+   "to": "In Pew Research Center's validated-voter study, 48% of 2024 nonvoters identified with or leaned to the Democratic Party, while 40% said they would have voted for Kamala Harris, the Democratic candidate.",
+   "why": "The finding now says Harris was the Democratic candidate, so a reader knows she is the candidate the mail-ballot line names.",
+   "check": "The from text matches. The finding stands on its own, so naming Harris in full there is right. The 48% and 40% stay.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.splits[1].evidence.finding",
+   "action": "reword",
+   "from": "In Pew Research Center's 2023 survey, 23% of registered voters were liberal Democrats or Democratic leaners and 25% were moderate or conservative Democrats or leaners.",
+   "to": "In Pew Research Center's 2023 survey, 23% of registered voters were Democrats or Democratic-leaning independents who called themselves liberal, and 25% were Democrats or Democratic-leaning independents who called themselves moderate or conservative.",
+   "why": "The leaners are now called Democratic-leaning independents, the name used under Also called.",
+   "check": "The aim is right. But \"liberal Democrats or Democratic-leaning independents\" reads naturally as liberal Democrats plus every Democratic-leaning independent, which misstates the 23%. Pew's chart (sp1 note) gives 23% liberal Dem/Lean Dem and 25% conservative or moderate Dem/Lean Dem. The quote says those voters 'describe their views' that way. The corrected words make plain that both figures count Democrats and leaners together, split by how they describe themselves.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.splits[2].split",
+   "action": "reword",
+   "from": "The age gap among Democrats in views of Israel narrowed sharply between 2022 and 2025.",
+   "to": "Democrats ages 18 to 49 viewed Israel unfavorably more often than Democrats 50 and older, though the gap between the two age groups narrowed sharply between 2022 and 2025.",
+   "why": "The row now leads with the division the figures show (71% against 66% in 2025) and says the gap narrowed, so it no longer argues against its section heading. The computed point gaps are left out because the research does not state them.",
+   "check": "The from text matches. The finding confirms both sides of the new sentence: 71% against 66% in 2025 and 62% against 43% in 2022, so the younger group was more unfavorable in both years and the gap narrowed sharply. The sentence names both age groups, adds no computed point gaps, and now leads with the division, so it fits its section.",
+   "round": 2
   }
  ],
  "turned_down": [],
@@ -328,6 +856,11 @@
    "fault_id": 11,
    "reason": "Only partly fixed. The corporate-taxes line now says the half who reject the story are those who did not agree with it. The label 'Mostly rejected by', which clashes with 'about half', is written by the site's code on every story and has to be changed in render_site.py.",
    "round": 1
+  },
+  {
+   "fault_id": 4,
+   "reason": "The fault is the quotation marks around a description of what was measured, on the Social Security line and the mail-ballot line. The site's code now fixes this for every group: a field that does not end in a question mark or full stop shows as \"measure:\" without quotation marks, so both lines lose them with no change to the wording. The fault asks to keep \"no more than 26%\", and it is kept (with \"of Democrats\" added for fault 2). Typing the item as Gallup listed it, as one of seven ways to reduce the federal debt, would mean adding words that only the second reader's note gives, not the finding, its quote or its source title.",
+   "round": 2
   }
  ]
 }

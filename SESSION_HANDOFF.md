@@ -84,7 +84,12 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
    half finished at 16:20 UTC (its five `found/` files are committed) and run `wf_ec80974d-1f6` is its tie audit (7 of 64
    ties unfit, in `audit.json`). The second half finished at 19:30 UTC (committed) and run `wf_27a761c3-135` is its tie
    audit (cut off by a usage limit at 19:31, resumed 20:41). Filed after three rounds of page review and edits:
-   Reform Jews, Muslim Americans, Denver residents without cars, adults under 30 and women without children. A group
+   Reform Jews, Muslim Americans, Denver residents without cars, adults under 30 and women without children; then,
+   after two rounds each, all ten groups of wave B (runs `wf_a92b2355-df1` and `wf_48da5ef0-a54` reviewed the edited
+   pages, `wf_f90c172e-511` and `wf_05c41daf-b93` wrote the second round of edits, and `wf_45a6b5ad-599` judged three
+   anti-abortion ties again with the new `circular` fault). Twenty-two groups are filed. Wave C (`wave_c.json`: gun
+   owners, union members, Black, Hispanic and Asian Americans, small business owners, veterans, LGBTQ adults,
+   immigrants, renters) started at 22:35 UTC: run `wf_5beba825-5aa` researches the first five. A group
    already in `groups.csv` is skipped
    by `apply.py` (only its tie marks, below, are added), so refiling everything is safe.
 2b. [x] Tie audit. Three readers judge whether each need's tie shows the need moves this group more than its
