@@ -44,7 +44,7 @@ def tables(with_group=True):
     if with_group:
         groups = [GROUP]
         edges += [dict(page='cyclists', section='group_need', side='current', claim='n1', drives='t1', category='transportation (cars, transit, streets)',
-                       extra='rung: safety | prevalence: 61% | prevalence_source: City of Denver poll, 2023 | reading: 61% of cyclists, 30% of other adults | reading_source: City of Denver, 2023'),
+                       extra='rung: safety | prevalence: 61% | prevalence_source: City of Denver poll, 2023 | reading: 61% of cyclists, 30% of other adults | reading_source: City of Denver, 2023 | reading_question: Which worry about city streets comes first?'),
                   dict(page='cyclists', section='group_need', side='current', claim='n2', drives='t2', category='crime and policing', extra='rung: safety'),
                   dict(page='cyclists', section='group_need', side='current', claim='n3', category='taxes and the size of government', extra='rung: esteem | shared: yes'),
                   dict(page='cyclists', section='group_need', side='likely', claim='n4', category='transportation (cars, transit, streets)',
@@ -54,7 +54,8 @@ def tables(with_group=True):
                        source='Bike advocacy group, 2024', extra='finding: The group says so on its own page. | rejected_by: Most drivers | url: https://example.org/story'),
                   dict(page='cyclists', section='group_premise', text='Crash counts outweigh anecdotes about traffic.', extra='weighed_less_by: Drivers'),
                   dict(page='cyclists', section='group_conclusion', side='accepts', text='Protected lanes make streets safer for everyone.', extra='reading: 80% of cyclists, 40% of other adults'),
-                  dict(page='cyclists', section='group_conclusion', side='rejects', text='Bike lanes slow emergency vehicles.'),
+                  dict(page='cyclists', section='group_conclusion', side='rejects', text='Bike lanes slow emergency vehicles.',
+                       extra='reading: 10% against 45% (other adults) | finding: In 2023, 10% of cyclists and 45% of other adults said lanes slow ambulances.'),
                   dict(page='cyclists', section='group_record', text='Riders filled the 2023 council hearing on the Broadway lanes.', extra='fits: n1 | cuts: n3'),
                   dict(page='cyclists', section='group_split', text='Commuters and weekend riders want different routes.'),
                   dict(page='cyclists', section='group_gap', text='No count of cyclists by income could be found.')]
@@ -177,7 +178,7 @@ class ThePages(unittest.TestCase):
         for cell in cells:
             self.assertEqual(re.findall(r'<span class="w">(?:<abbr title="[^"]*">)?([^<]+)', cell), ['Validity', 'Drives', 'Interest score'])
         self.assertIn('Share of the group (typed): 61% (City of Denver poll, 2023)', text(cells[0]))
-        self.assertIn('Measured (typed): 61% of cyclists, 30% of other adults (City of Denver, 2023)', text(cells[0]))
+        self.assertIn('Measured (typed): 61% of cyclists, 30% of other adults, on “Which worry about city streets comes first?” (City of Denver, 2023)', text(cells[0]))
         self.assertIn('Tied to this group by:', text(cells[0]))
         self.assertIn('href="../p/t1.html"', cells[0])
 
@@ -202,6 +203,20 @@ class ThePages(unittest.TestCase):
         left, right = sides.split('<div class="side disagree">')
         self.assertIn('Protected lanes make streets safer', left)
         self.assertIn('Bike lanes slow emergency vehicles', right)
+
+    def test_a_measured_line_says_what_it_answers_and_a_conclusion_repeats_no_figure(self):
+        needs = text(self.page.split('id="needs"')[1].split('</section>')[0])
+        self.assertIn('Measured (typed): 61% of cyclists, 30% of other adults, on “Which worry about city streets comes first?” (City of Denver, 2023)', needs)
+        con = text(self.page.split('id="conclusions"')[1].split('</section>')[0])
+        self.assertIn('Measured (typed): 80% of cyclists, 40% of other adults', con, 'a reading the finding does not give is shown')
+        self.assertNotIn('10% against 45%', con, 'a reading whose figures the finding above it gives is left off')
+        self.assertIn('10% of cyclists and 45% of other adults', con)
+
+    def test_the_conflicts_table_marks_a_need_that_follows_a_scenario_or_is_shared(self):
+        at = text(self.page.split('id="conflicts"')[1].split('</section>')[0])
+        self.assertIn('Denver cyclists need lanes kept clear of snow (if things change)', at)
+        self.assertIn('Denver cyclists need a city budget that holds (common ground)', at)
+        self.assertRegex(at, r'Denver cyclists need streets where a driver cannot hit them ?;', 'a current need carries no mark')
 
     def test_the_record_names_the_needs_it_fits_and_cuts_against(self):
         rec = text(self.page.split('id="record"')[1].split('</section>')[0])
@@ -467,6 +482,20 @@ class TheFiler(unittest.TestCase):
                                         [men, parents]), men)
         self.assertIs(A.measured_by_tie('Women without children mostly live alone.', [men, parents]), men, 'with no comparison named, the first stands')
 
+    def test_a_reading_names_its_comparison_once_and_keeps_its_caveats_without_nesting(self):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'groups'))
+        import apply as A
+        self.assertEqual(A.read_as('58% of Reform Jews', '37% of U.S. adults; 23% of Orthodox Jews', 'U.S. adults'),
+                         '58% of Reform Jews against 37% of U.S. adults; 23% of Orthodox Jews')
+        self.assertEqual(A.read_as('80% Democratic', '29% Democratic', 'Orthodox Jewish voters (small sample)'),
+                         '80% Democratic against 29% Democratic (Orthodox Jewish voters, small sample)', 'a caveat stays')
+        self.assertEqual(A.read_as('84% approve', '84% approve (non-MAGA Republicans 75%)', 'U.S. adults voters in 2025'),
+                         '84% approve against 84% approve, non-MAGA Republicans 75% (U.S. adults voters in 2025)')
+        self.assertEqual(A.read_as('50%', '39%', 'men 50 and older without children'), '50% against 39% (men 50 and older without children)')
+        import render_site as R
+        self.assertEqual(R.strip_period('Women need IVF.'), 'Women need IVF')
+        self.assertEqual(R.strip_period('Adults born in the U.S.'), 'Adults born in the U.S.')
+
     def test_a_researcher_writing_in_the_first_person_is_reworded(self):
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'groups'))
         import apply as A
@@ -605,6 +634,92 @@ class TheFiler(unittest.TestCase):
         with open(os.path.join(self.content, 'edges.csv')) as fh: before = fh.read()
         self.assertIn('already filed', self.run_filer())
         with open(os.path.join(self.content, 'edges.csv')) as fh: self.assertEqual(fh.read(), before)
+
+
+EDITS = [
+    {'path': 'research.needs[0].tie_claim', 'action': 'reword', 'from': 'A larger share of Denver bike commuters than of other Denver adults rank traffic safety first.',
+     'to': 'A larger share of Denver bike commuters than of other Denver adults ranked traffic safety first in 2023.', 'why': 'the poll is from 2023'},
+    {'path': 'research.stories[0]', 'action': 'drop', 'from': 'Many Denver bike commuters hold that the streets were built for cars and nobody else.', 'to': '',
+     'why': 'an advocacy group said it, not the riders'},
+    {'path': 'research.aka[0]', 'action': 'drop', 'from': 'bike riders', 'to': '', 'why': 'a wider population'},
+    {'path': 'research.not_found[0]', 'action': 'drop', 'from': 'No count of Denver bike commuters by income.', 'to': '', 'why': 'said twice'},
+    {'path': 'verdicts.items[2].finding', 'action': 'reword', 'from': 'In a 2023 city poll, 52% of Denver bike commuters called crashes their top worry | a bar.',
+     'to': 'In a 2023 city poll, 52% of Denver bike commuters called crashes their top worry.', 'why': 'a stray bar'},
+    # each of these is refused, and filing goes on without it
+    {'path': 'research.needs[1]', 'action': 'drop', 'from': 'Denver bike commuters need secure places to lock a bike.', 'to': '', 'why': 'weak'},
+    {'path': 'research.splits[0].split', 'action': 'reword', 'from': 'Commuters and weekend riders want other routes.', 'to': 'Anything.', 'why': 'stale words'},
+    {'path': 'verdicts.items[1].finding', 'action': 'reword', 'from': '', 'to': 'Anything.', 'why': 'a confirmed item'},
+    {'path': 'research.needs[40].need', 'action': 'reword', 'from': 'x', 'to': 'y', 'why': 'no such need'},
+]
+
+
+class TheEdits(unittest.TestCase):
+    """A rewrite a third reader let stand (edits/<key>.json) is applied to a copy of the research before it is filed;
+    one whose words are no longer where it says is refused, a whole need is never dropped, and the research file itself
+    is never changed."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'groups'))
+        import apply as A
+        cls.A = A
+        cls.dir = tempfile.mkdtemp()
+        cls.content = write(os.path.join(cls.dir, 'content'), with_group=False)
+        for sub in ('found', 'waves', 'edits'): os.makedirs(os.path.join(cls.dir, sub))
+        cls.found_file = os.path.join(cls.dir, 'found', 'riders.json')
+        json.dump(FOUND, open(cls.found_file, 'w'))
+        json.dump({'groups': [WAVE]}, open(os.path.join(cls.dir, 'waves', 'wave_x.json'), 'w'))
+        json.dump({'key': 'riders', 'edits': EDITS}, open(os.path.join(cls.dir, 'edits', 'riders.json'), 'w'))
+        import subprocess
+        here = os.path.dirname(os.path.abspath(__file__))
+        cls.out = subprocess.run([sys.executable, os.path.join(here, 'groups', 'apply.py'), '--today', '2026-12-19', '--content', cls.content,
+                                  '--found', os.path.join(cls.dir, 'found'), '--waves', os.path.join(cls.dir, 'waves'), '--audit', os.path.join(cls.dir, 'none.json'),
+                                  '--edits', os.path.join(cls.dir, 'edits'), '--report', os.path.join(cls.dir, 'report.json')], capture_output=True, text=True)
+        assert cls.out.returncode == 0, cls.out.stderr
+        cls.pages, cls.edges = IT.read_csv(cls.content)
+        cls.groups = IT.read_groups(cls.content)
+        cls.text = {p['key']: p['text'] for p in cls.pages}
+        cls.report = json.load(open(os.path.join(cls.dir, 'report.json')))['riders']
+
+    @classmethod
+    def tearDownClass(cls): shutil.rmtree(cls.dir, ignore_errors=True)
+
+    def rows(self, section): return [e for e in self.edges if e.get('page') == 'riders' and e.get('section') == section]
+
+    def test_a_reword_is_filed_in_its_new_words(self):
+        ties = {self.text[e['drives']] for e in self.rows('group_need')}
+        self.assertIn('A larger share of Denver bike commuters than of other Denver adults ranked traffic safety first in 2023.', ties)
+        self.assertNotIn('A larger share of Denver bike commuters than of other Denver adults rank traffic safety first.', ties)
+        self.assertIn('In a 2023 city poll, 52% of Denver bike commuters called crashes their top worry.', self.text.values())
+
+    def test_a_drop_leaves_the_entry_out_and_says_why(self):
+        self.assertEqual(self.rows('group_story'), [], 'the one confirmed story was dropped')
+        self.assertIn({'what': 'group_story', 'text': 'Many Denver bike commuters hold that the streets were built for cars and nobody else.',
+                       'why': 'an advocacy group said it, not the riders'}, self.report['dropped'])
+        self.assertNotIn('No count of Denver bike commuters by income.', [e.get('text') for e in self.rows('group_gap')])
+        g, = self.groups
+        self.assertEqual(g['also'], 'cyclists; bike people', 'a dropped name is left out and no name the reader never saw takes its place')
+
+    def test_an_edit_that_does_not_fit_is_refused_and_filing_goes_on(self):
+        self.assertEqual(self.report['edits'], 5)
+        self.assertEqual(sorted(e['refused'] for e in self.report['edits_refused']),
+                         sorted(['a whole need is never dropped', 'the words are no longer there', 'no such place',
+                                 "a confirmed item shows the researcher's words, and a verdict is never dropped: edit the research"]))
+        self.assertIn('5 wording edits applied, 4 refused', self.out.stdout)
+        self.assertEqual(len(self.rows('group_split')), 1, 'the split refused an edit is filed in its own words')
+        self.assertEqual(self.rows('group_split')[0]['text'], 'Commuters and weekend riders want different routes.')
+
+    def test_the_research_file_is_never_changed(self):
+        self.assertEqual(json.load(open(self.found_file)), json.loads(json.dumps(FOUND)))
+
+    def test_edits_apply_in_order_and_to_a_copy(self):
+        twice = [dict(EDITS[0]), dict(EDITS[0], **{'from': EDITS[0]['to'], 'to': EDITS[0]['to'].replace('2023', 'the 2023 city poll')})]
+        out, done, refused = self.A.apply_edits(FOUND, twice)
+        self.assertEqual((len(done), refused), (2, []))
+        self.assertTrue(out['research']['needs'][0]['tie_claim'].endswith('in the 2023 city poll.'))
+        self.assertEqual(FOUND['research']['needs'][0]['tie_claim'], EDITS[0]['from'])
+        _, _, refused = self.A.apply_edits(FOUND, [EDITS[0], EDITS[0]])
+        self.assertEqual([r['refused'] for r in refused], ['the words are no longer there'], 'an edit written for words already changed is refused')
 
 
 if __name__ == '__main__':

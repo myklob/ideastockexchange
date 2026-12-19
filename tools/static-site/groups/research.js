@@ -68,12 +68,25 @@ const SHAPE = `WHAT TO RETURN for the group.
 - splits: 2 to 5 documented divisions inside the group that a reader must know before treating it as one bloc.
 - not_found: what you looked for and could not source. Missing data is reported, never filled in.`
 
+// Added after readers went over the first twelve group pages (review.js) and found the same faults again and again.
+// Only a run given style 2 or more sees it, so a run started before it resumes from its journal unchanged.
+const READER = `WHAT READERS OF THE FIRST PAGES CAUGHT, so avoid it from the start. Everything you write except quote and url is shown to a general reader:
+- No words about how you searched: no HTTP codes, "fetch", "WebFetch", "search", "ration", "this task", "topline", "returned 403". A source you could not read "could not be opened". A not_found entry says what is missing about the group ("No survey of Forward Party members' own views was found"), never what you tried.
+- Date what is old. A need, tie, finding, story, conclusion or record entry that rests on data collected before 2022 says its year in the sentence; one about a president or an office names the term ("in his first term").
+- Name a stand-in. Where a figure is for a look-alike population (adults 50 and older without children, Jewish Democratic voters), group_reading names it ("37% of adults 50 and older without children") and the tie's subject is that population, not the group.
+- comparison_group names only who the comparison is. A sample size, a survey mode or a caveat goes in the finding or under against.
+- A conclusion is one most of the group accepts (more than half) and most of the comparison group does not, or the reverse. One most of the comparison group also accepts is not a conclusion that sets the group apart; leave it out.
+- A record entry is something the group itself did, not only its leaders (unless the sentence says leaders) and not what others did to it.
+- An argument is a kind of argument the group weighs more than others do, with evidence of that difference, not only evidence that the group uses it.
+- aka holds only other names for these same people: never an organisation, a movement, or a wider or narrower population.
+- Every sentence is grammatical and complete, one claim to a sentence.`
+
 const researchPrompt = (g) => `You are researching one group of people for the Idea Stock Exchange, a public site that weighs reasons for and against beliefs and maps the needs behind each side of a conflict. The site is adding a page for each group with a stake. Your group: ${g.name}${g.aka ? ` (also called: ${g.aka})` : ''}, in the United States unless the name says otherwise. Default comparison group: ${g.comparison}.
 ${g.brief}
 Leads to start from (open them, do not trust this list for facts): ${g.leads}
 ${HOW}
 ${WORDING}
-${SHAPE}`
+${SHAPE}${(args.style || 1) >= 2 ? '\n' + READER : ''}`
 
 const flatten = (r) => {
   const out = []

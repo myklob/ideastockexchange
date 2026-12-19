@@ -18,7 +18,10 @@ on the tie would raise Drives for a reason that is not one. Every sentence that 
 standalone.py, and one that fails is held back and listed, with whatever rested on it. A group already in groups.csv
 is left as it is: the tables only grow, and nothing argued is deleted.
 
-usage: python3 apply.py --today YYYY-MM-DD [--only key,key] [--content DIR] [--found DIR] [--waves DIR] [--audit FILE] [--report FILE] [--dry]
+Before a group is filed, the wording edits in edits/<key>.json that a third reader let stand are applied to a copy of
+what was found (apply_edits); found/<key>.json itself is never changed, so the research stays as it was written.
+
+usage: python3 apply.py --today YYYY-MM-DD [--only key,key] [--content DIR] [--found DIR] [--waves DIR] [--audit FILE] [--edits DIR] [--report FILE] [--dry]
 then:  python3 tools/static-site/sync_content.py --to-workbook, then --check
 """
 import glob
@@ -103,7 +106,7 @@ def judged(verdicts, iid, ev):
     """The item as the second reader left it, or None when it was not confirmed. A correction replaces the words,
     the readings, the address and the quotation with what the source says."""
     v = verdicts.get(iid)
-    if not v or v.get('verdict') not in GOOD or not ev: return None
+    if not v or v.get('verdict') not in GOOD or not ev or ev.get('_drop'): return None
     out = dict(ev)
     out['_moved'] = False
     if v['verdict'] == 'corrected':
@@ -166,11 +169,20 @@ def measured_by_tie(tie, cands):
     return best if near(best) > near(cands[0]) else cands[0]
 
 
+FILLER = {'the', 'of', 'in', 'on', 'at', 'to', 'for', 'and', 'or', 'a', 'an', 'who', 'with', 'all', 'other'}
+
+
 def read_as(gr, cr, cg):
     """A typed reading: the group's figure against the comparison's, naming the comparison group only where the
-    figure does not already name every part of it."""
-    named = all(p.strip().lower() in cr.lower() for p in re.split(r';|,| and | or ', cg) if p.strip()) if cg else True
-    return f'{gr} against {cr}' + ('' if named else f' ({cg})')
+    figure does not already name most of it. A sample size or a note in brackets is not who the comparison is, so it
+    does not count toward the name; it stays as a caveat, and brackets are never set inside brackets."""
+    who = re.sub(r'\s*\([^)]*\)', '', cg or '').strip(' ,;')
+    words = name_words(who) - FILLER
+    named = not words or all(p.strip().lower() in cr.lower() for p in re.split(r';|,| and | or ', who) if p.strip()) \
+        or len(words & name_words(cr)) >= 0.6 * len(words)
+    if named: return f'{gr} against {cr}'
+    flat = lambda t: re.sub(r' ?[(]([^)]*)[)]', r', \1', t)
+    return f'{gr} against {flat(cr)} ({flat(cg)})'
 
 
 def alike(a, b):
@@ -181,6 +193,63 @@ def alike(a, b):
     if not (x and y): return False
     small, big = sorted((x, y), key=len)
     return len(x & y) / len(x | y) >= 0.6 or (len(small) >= 2 and small <= big and len(big - small) <= 2)
+
+
+# A reader went over each new group's page before it was filed (review.js), a second reader kept the faults that
+# were real, an editor rewrote the research's words to fix them and a third reader tried to break each rewrite
+# (edit.js). The rewrites that survived are edits/<key>.json, applied to a copy of the research before it is filed.
+# An edit names where it applies and the words it found there; one whose words are no longer there is refused, so
+# an edit can never land on a sentence it was not written for. A drop marks an entry and never removes it, because
+# the second reader's verdicts and the tie audit name entries by their place in the list; a whole need is never
+# dropped. A group already filed takes no edits: what is published is argued, not rewritten.
+STEP = re.compile(r'([A-Za-z_]+)|\[(\d+)\]')
+MAIN = ('need', 'tie_claim', 'story', 'premise', 'conclusion', 'did', 'split', 'point', 'finding')
+
+
+def same_words(a, b): return ' '.join(str(a or '').split()) == ' '.join(str(b or '').split())
+
+
+def apply_edits(found, edits):
+    """A copy of the group's file with the edits applied, the edits applied and the ones refused with the reason."""
+    out = json.loads(json.dumps(found))
+    done, refused = [], []
+    for ed in edits or []:
+        path, action, frm = str(ed.get('path') or ''), ed.get('action'), ed.get('from')
+        steps = [int(i) if i else k for k, i in STEP.findall(path)]
+        no = lambda why: refused.append(dict(ed, refused=why))
+        if not steps or steps[0] not in ('research', 'verdicts') or ''.join(f'[{s}]' if isinstance(s, int) else f'.{s}' for s in steps).lstrip('.') != path:
+            no('no such place'); continue
+        if steps[0] == 'verdicts':
+            items = (out.get('verdicts') or {}).get('items') or []
+            item = items[steps[2]] if len(steps) == 4 and steps[1] == 'items' and isinstance(steps[2], int) and steps[2] < len(items) else None
+            if action != 'reword' or not item or item.get('verdict') != 'corrected':
+                no("a confirmed item shows the researcher's words, and a verdict is never dropped: edit the research"); continue
+        at, ok = out, True
+        for s in steps[:-1]:
+            nxt = at[s] if isinstance(s, int) and isinstance(at, list) and s < len(at) else at.get(s) if isinstance(s, str) and isinstance(at, dict) else None
+            if nxt is None: ok = False; break
+            at = nxt
+        last = steps[-1]
+        if not ok or (isinstance(last, int) and not (isinstance(at, list) and last < len(at))) or (isinstance(last, str) and not (isinstance(at, dict) and last in at)):
+            no('no such place'); continue
+        cur = at[last]
+        if action == 'reword':
+            if not isinstance(cur, str): no('only a sentence can be reworded'); continue
+            if not same_words(cur, frm): no('the words are no longer there'); continue
+            if not clean(ed.get('to')): no('a reword with no new words'); continue
+            at[last] = ed['to']
+        elif action == 'drop':
+            if steps[:2] == ['research', 'needs'] and len(steps) == 3: no('a whole need is never dropped'); continue
+            if isinstance(cur, dict):
+                if not any(same_words(cur.get(k), frm) for k in MAIN if isinstance(cur.get(k), str)): no('the words are no longer there'); continue
+                cur['_drop'] = clean(ed.get('why')) or 'dropped in review'
+            elif isinstance(cur, str):
+                if not same_words(cur, frm): no('the words are no longer there'); continue
+                at[last] = ''
+            else: no('nothing there to drop'); continue
+        else: no('no such action'); continue
+        done.append(ed)
+    return out, done, refused
 
 
 def after_need(text):
@@ -267,6 +336,8 @@ class Filer:
             if mark: rep['unfit'].append({'need': need, 'tie': tie_text, 'fault': mark['unfit']})
             why = bad_words(need) or bad_words(tie_text)
             if why: rep['held'].append({'what': 'need', 'text': need, 'tie': tie_text, 'why': why}); continue
+            for ev in [x for x in (n.get('evidence') or []) + (n.get('against') or []) if x.get('_drop')]:
+                rep['dropped'].append({'what': 'finding', 'text': cap(ev.get('finding') or ev.get('point')), 'why': ev['_drop']})
             evid = [e for e in (judged(verdicts, f'n{i}.e{j}', ev) for j, ev in enumerate(n.get('evidence') or [])) if e]
             if not evid: rep['dropped'].append({'what': 'need', 'text': need, 'why': 'no finding confirmed'}); continue
             verdict = (ties.get(i) or {}).get('tie') or 'weak'
@@ -278,6 +349,7 @@ class Filer:
             else:
                 rep['findings'] += sum(self.finding(tk, ev, 'agree', rep) for ev in evid)
             for j, a in enumerate(n.get('against') or []):
+                if a.get('_drop'): continue
                 ev = judged(verdicts, f'n{i}.a{j}', {'finding': a.get('point'), 'url': a.get('url'), 'quote': a.get('quote'),
                                                      'source_title': a.get('source_title')})
                 if ev: self.finding(tk, ev, 'disagree', rep)
@@ -301,18 +373,19 @@ class Filer:
             if both:
                 cg = clean(both.get('comparison_group'))
                 x.update(reading=read_as(clean(both['group_reading']), clean(both['comparison_reading']), cg),
-                         reading_source=source_of(both, both['_moved']))
+                         reading_source=source_of(both, both['_moved']), reading_question=clean(both.get('question')))
             prev = clean(n.get('prevalence'))
             at = next((e for e in evid if prev and re.sub(r'[^\d.]', '', prev) and re.sub(r'[^\d.]', '', prev) in re.sub(r'[^\d.%]', ' ', clean(e.get('group_reading')))), None)
-            if at and not both: x.update(prevalence=prev, prevalence_source=source_of(at, at['_moved']))
+            if at and not both: x.update(prevalence=prev, prevalence_source=source_of(at, at['_moved']), prevalence_question=clean(at.get('question')))
             self.row(page=key, section='group_need', side='likely' if n.get('status') == 'likely' else 'current', claim=nk, drives=tk,
                      category=conflict(n.get('conflict')), text=cap(n.get('scenario')) if n.get('status') == 'likely' else None, extra=extra(x))
             rep['needs'] += 1
 
         def said(section, items, prefix, words, more=None, side=None):
             for i, it in enumerate(items or []):
-                ev = judged(verdicts, f'{prefix}{i}', it.get('evidence'))
                 text = cap(it.get(words))
+                if it.get('_drop'): rep['dropped'].append({'what': section, 'text': text, 'why': it['_drop']}); continue
+                ev = judged(verdicts, f'{prefix}{i}', it.get('evidence'))
                 if not ev or not text: rep['dropped'].append({'what': section, 'text': text, 'why': 'not confirmed'}); continue
                 if speaks(text): rep['held'].append({'what': section, 'text': text, 'why': bad_words(text)}); continue
                 x = {'finding': cap(ev.get('finding')), 'url': ev['url'], 'checked': self.today}
@@ -323,7 +396,7 @@ class Filer:
 
         def reading(it, ev):
             gr, cr, cg = clean(ev.get('group_reading')), clean(ev.get('comparison_reading')), clean(ev.get('comparison_group'))
-            return {'reading': read_as(gr, cr, cg)} if gr and cr else {}
+            return {'reading': read_as(gr, cr, cg), 'reading_question': clean(ev.get('question'))} if gr and cr else {}
         said('group_conclusion', r.get('conclusions'), 'c', 'conclusion', reading, side=lambda it: 'rejects' if it.get('stance') == 'rejects' else 'accepts')
 
         def fits(it, ev):
@@ -383,8 +456,12 @@ def main():
             continue
         if not found.get('verdicts'): print(f'{key}: owed a second reader, not filed'); continue
         if key not in waves: print(f'{key}: in no wave file, not filed'); continue
+        ef = os.path.join(get('--edits', os.path.join(HERE, 'edits')), key + '.json')
+        found, done, refused = apply_edits(found, json.load(open(ef)).get('edits') if os.path.exists(ef) else [])
         filer.group(waves[key], found, {i: v for i, v in (audits.get(key) or {}).items() if v.get('unfit')})
         rep = filer.report[key]
+        rep.update(edits=len(done), edits_refused=refused)
+        if done or refused: print(f'{key}: {len(done)} wording edits applied' + (f', {len(refused)} refused (see the report)' if refused else ''))
         print(f"{key}: {rep['needs']} needs, {rep['findings']} findings, {len(rep['not_shown'])} ties not shown, "
               f"{len(rep['held'])} held, {len(rep['dropped'])} dropped, {len(rep['not_common'])} flagged common whose tie claims a gap, {len(rep['unfit'])} unfit ties, {rep['rows']} group rows")
         if rep.get('first_person'): print(f"  {key}: first person left in {', '.join(rep['first_person'])}; reword it in IMPERSONAL")

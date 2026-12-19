@@ -3972,7 +3972,7 @@ class TestTheBeliefPageReadsInPlainOrder(unittest.TestCase):
         """A claim's sentence carries its own full stop, so a line that names claims and then ends its own sentence
         printed two: "...a party or top-two/top-four primary.." among the pages read that are one-sided or empty, and
         "...what enriches the decider., Voters..." among the interests argued below 0.50. Each claim is named
-        without its stop, which strip_period keeps only after a capital ("U.S.")."""
+        without its stop, which strip_period keeps only after an abbreviation written with stops ("U.S.")."""
         names = 0
         for pid, h in self.html.items():
             if isinstance(pid, str): continue

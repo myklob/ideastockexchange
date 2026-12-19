@@ -446,8 +446,10 @@ def provenance_line(d, up='../'):
 
 
 def strip_period(t):
+    """A sentence without its closing full stop, which stays only where it ends an abbreviation (U.S., D.C.). An
+    acronym written without stops (IVF, NATO) ends a sentence like any other word."""
     t = (t or '').strip()
-    if t.endswith('.') and not (len(t) > 1 and t[-2].isupper()): return t[:-1]
+    if t.endswith('.') and not re.search(r'(?:^|[\s(])(?:[A-Za-z]+\.){2,}$', t): return t[:-1]
     return t
 
 # ------------------------------------------------------------------------------------------------ html helpers
@@ -5387,6 +5389,7 @@ GROUP_PARTS = [('who', 'Who They Are'), ('needs', 'What This Group Needs'), ('li
                ('premises', 'Arguments That Carry Weight With Them'), ('conclusions', 'Conclusions Others Do Not Share'),
                ('record', 'What They Did'), ('splits', 'Divisions Inside the Group'), ('gaps', 'Looked For and Not Found')]
 GROUP_PART = dict(GROUP_PARTS)
+NEED_MARK = {'likely': ' (if things change)', 'common': ' (common ground)'}
 DRIVES_GROUP_TIP = ('How sure the site is that this need moves this group more than it moves other people: the truth '
                     'score of the claim that says so, argued on its own page with the findings beneath it')
 DRIVES_SHARED_TIP = ('How sure the site is that this group holds this need about as much as most people do: the truth '
@@ -5466,6 +5469,15 @@ def source_line(e, x):
     return src + provenance_line(x, '../')
 
 
+def asked(x, col):
+    """What a typed figure answers, in the source's own words, so a bare share says what it is a share of."""
+    q = (x.get(col) or '').strip()
+    return f', on “{esc(strip_period(q))}”' if q else ''
+
+
+def figures(t): return [f.rstrip('.,') for f in re.findall(r'\d[\d,.]*', t or '')]
+
+
 def need_cell(H, c, n):
     """One need on a group page: the need, what it is at stake in, what reads it, then its three numbers."""
     x, e = n['x'], n['row']
@@ -5478,9 +5490,9 @@ def need_cell(H, c, n):
     if n['rung'] in RUNG_NAME: lines.append(f'Kind of need: {esc(RUNG_NAME[n["rung"]])}')
     # typed by a person, so shown only with its source (Rule 6)
     if (x.get('prevalence') or '').strip() and (x.get('prevalence_source') or '').strip():
-        lines.append(f'Share of the group (typed): {esc(x["prevalence"])} ({esc(x["prevalence_source"])})')
+        lines.append(f'Share of the group (typed): {esc(x["prevalence"])}{asked(x, "prevalence_question")} ({esc(x["prevalence_source"])})')
     if (x.get('reading') or '').strip() and (x.get('reading_source') or '').strip():
-        lines.append(f'Measured (typed): {esc(x["reading"])} ({esc(x["reading_source"])})')
+        lines.append(f'Measured (typed): {esc(x["reading"])}{asked(x, "reading_question")} ({esc(x["reading_source"])})')
     if n['side'] == 'likely' and (x.get('why') or '').strip(): lines.append(f'Why it would follow (typed): {esc(x["why"])}')
     if n['side'] == 'likely' and (x.get('confirm') or '').strip(): lines.append(f'What would show it: {esc(x["confirm"])}')
     if n['tie'] and n['unfit']:
@@ -5566,7 +5578,7 @@ def render_group(c, gkey, title):
     cap = 'Drives is how sure the site is that a need moves this group more than other people; Validity, whether the need should be honored.'
     for part, ns, blurb in (('needs', now, cap),
                             ('likely', likely, 'What this group would need under a named scenario, read from what it needs now.'),
-                            ('common', common, 'Needs this group holds at about the rate most people do: ground a compromise can be built on.')):
+                            ('common', common, 'Needs this group holds at about the rate most people do: ground a compromise can be built on. Here Drives is how sure the site is of that.')):
         if not ns: continue
         o.append(H.section(GROUP_PART[part], blurb, GUIDE.link('group-' + part), anchor=part))
         o.append(need_table(H, c, ns) + '</section>')
@@ -5579,7 +5591,8 @@ def render_group(c, gkey, title):
         o.append('<table class="plain whole"><thead><tr><th>Conflict</th><th>Needs of this group</th></tr></thead><tbody>')
         for k in sorted(at, key=lambda k: (-len(at[k]), k.lower())):
             o.append(f'<tr><td class="t"><a href="../{conflict_href(c, k)}">{esc(k)}</a></td><td class="u">'
-                     + '; '.join(H.a(n['pid'], strip_period(c.text(n['pid']))) for n in sorted(at[k], key=need_order)) + '</td></tr>')
+                     + '; '.join(H.a(n['pid'], strip_period(c.text(n['pid']))) + NEED_MARK.get('likely' if n['side'] == 'likely' else 'common' if n['shared'] else '', '')
+                                 for n in sorted(at[k], key=need_order)) + '</td></tr>')
         o.append('</tbody></table></section>')
 
     if has['stories']:
@@ -5591,7 +5604,10 @@ def render_group(c, gkey, title):
     if has['conclusions']:
         o.append(H.section(GROUP_PART['conclusions'], 'Conclusions most of this group accepts or rejects where most of the comparison group does the opposite.', GUIDE.link('group-conclusions'), anchor='conclusions'))
         def reading(e, x):
-            return f'<div class="src">Measured: {esc(x["reading"])}</div>' if (x.get('reading') or '').strip() else ''
+            # a reading whose figures the finding above it already gives says nothing the reader has not read
+            r = (x.get('reading') or '').strip()
+            if not r or set(figures(r)) <= set(figures(x.get('finding'))): return ''
+            return f'<div class="src">Measured (typed): {esc(r)}{asked(x, "reading_question")}</div>'
         acc = [e for e in by['group_conclusion'] if (e.get('side') or 'accepts') == 'accepts']
         rej = [e for e in by['group_conclusion'] if e.get('side') == 'rejects']
         o.append(two_sided(H, c, 'Most of the group accepts', 'Most of the group rejects',
