@@ -220,6 +220,9 @@ class ThePages(unittest.TestCase):
         self.assertIn('Who rejects it: Most drivers', said)
         self.assertIn('Who weighs it less: Not measured among drivers in any survey found.', said)
         self.assertNotIn('Mostly rejected by', said, 'a label that says "mostly" is wrong under a line that names a split or no one')
+        row = said[said.index('streets were built for cars'):]
+        self.assertLess(row.index('What shows it'), row.index('Bike advocacy group, 2024'))
+        self.assertLess(row.index('Bike advocacy group, 2024'), row.index('Who rejects it'), 'the source backs what shows it, so it comes before who rejects the story')
 
     def test_a_need_says_what_its_kind_is_and_the_captions_name_the_comparison(self):
         needs = self.page.split('id="needs"')[1].split('</section>')[0]
@@ -271,6 +274,10 @@ class ThePages(unittest.TestCase):
         self.assertEqual(RS.in_line('40% (Students for Fair Admissions members) of Gun Owners of America'), '40% (Students for Fair Admissions members) of Gun Owners of America',
                          'a name keeps its capital')
         self.assertEqual(RS.asked({'q': 'Whether they voted'}, 'q'), '; measure: whether they voted')
+        self.assertEqual(RS.asked({'prevalence': '79% of founders viewed abortion as a matter of personal choice', 'prevalence_question': 'View on abortion'},
+                                  'prevalence_question'), '', 'a measure the figure already says in other words is not said again')
+        self.assertEqual(RS.asked({'reading': '61% of cyclists', 'reading_question': 'Favor or oppose a border wall'}, 'reading_question'),
+                         '; measure: favor or oppose a border wall')
         self.assertEqual(RS.lower_lead('Workers not in a union'), 'workers not in a union')
         self.assertEqual(RS.lower_lead('U.S. adults'), 'U.S. adults')
         self.assertEqual(RS.shown_product(0.5, 0.586), RS.shown_product(0.5, 0.594), 'the same factors shown give the same product')

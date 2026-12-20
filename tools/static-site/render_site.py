@@ -5519,6 +5519,12 @@ def asked(x, col):
     q = (x.get(col) or '').strip()
     if not q: return ''
     if re.search(r'[?.]["”’]?$', q): return f', on “{esc(strip_period(q))}”'
+    # a name for what was measured that the figure already says in other words ("View on abortion" under "79% viewed
+    # abortion as a matter of personal choice") adds nothing
+    shown = re.findall(r'[a-z]+', (x.get(col[:-len('_question')]) or '').lower()) if col.endswith('_question') else []
+    words = [w for w in re.findall(r'[a-z]+', q.lower()) if len(w) >= 4]
+    if shown and words and all(any(len(t) >= 4 and (t.startswith(w) or w.startswith(t)) for t in shown) for w in words):
+        return ''
     return f'; measure: {esc(lower_lead(q))}'
 
 
@@ -5548,8 +5554,8 @@ def need_cell(H, c, n):
         # on the page of the tie, offered or shown
         ev = (c.specs.get(n['tie']) or {}).get('evid') or {}
         if ev.get('for') or ev.get('against'):
-            lines.append('Measured: no one source gives both groups&rsquo; figures (findings on the '
-                         + ('tie offered' if n['unfit'] else 'page linked') + ' below)')
+            lines.append('Measured: no figure sets this group against its comparison; the findings are on the '
+                         + ('tie offered' if n['unfit'] else 'page linked') + ' below')
         else: lines.append('Measured: no figure sets this group against its comparison')
     # the tie states the measured line as a claim, so it comes straight after it
     if n['tie'] and n['unfit']:
@@ -5598,8 +5604,10 @@ def said_table(H, rows, head, extra=None):
         x = group_extra(e)
         more = ''
         if (x.get('finding') or '').strip(): more += f'<div class="src">What shows it: {esc(x["finding"])}</div>'
+        # the source backs what shows it, so it comes straight after it and not after who rejects the line
+        more += source_line(e, x)
         if extra: more += extra(e, x)
-        o.append(f'<tr><td class="t"><span class="typed">{esc(e.get("text") or "")}</span>{more}{source_line(e, x)}</td></tr>')
+        o.append(f'<tr><td class="t"><span class="typed">{esc(e.get("text") or "")}</span>{more}</td></tr>')
     return ''.join(o) + '</tbody></table>'
 
 
@@ -5637,7 +5645,7 @@ def render_group(c, gkey, title):
         src = esc(g.get('size_source') or '')
         link = f' <a href="{esc(g["size_url"])}" rel="nofollow noopener">read the source</a>' if re.match(r'^https?://', str(g.get('size_url') or '')) else ''
         facts.append(('How many', esc(g['size']) + (f' <span class="src">({src}{link})</span>' if src or link else '')))
-    for lab, col in (('How they are organised', 'organised'), ('Who speaks for them', 'speaks_for'),
+    for lab, col in (('How they are organized', 'organised'), ('Who speaks for them', 'speaks_for'),
                      ('How well the record speaks for all of them', 'record')):
         if (g.get(col) or '').strip(): facts.append((lab, esc(g[col])))
     if facts: o.append('<dl class="who">' + ''.join(f'<dt>{lab}</dt><dd>{v}</dd>' for lab, v in facts) + '</dl>')

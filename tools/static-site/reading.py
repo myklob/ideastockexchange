@@ -532,7 +532,7 @@ WORK_PARTS = [
 # A group page (g/<key>.html) keeps one line under each section and links that section's account here.
 GROUP_PARTS = [
     ('group-who', 'Who They Are',
-     'Who the group is, how many of them there are and who counted, how they are organised, who speaks for them on the '
+     'Who the group is, how many of them there are and who counted, how they are organized, who speaks for them on the '
      'record, and how well that record speaks for all of them. A group is named the way a neutral survey names it; the '
      'other names people use are on the line under its heading, with the group it is compared with.'),
     ('group-needs', 'What This Group Needs',
