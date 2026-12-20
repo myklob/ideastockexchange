@@ -251,15 +251,22 @@ class ThePages(unittest.TestCase):
         self.assertEqual(RS.in_line('35% against 30% (Adults who are not parents)'), '35% against 30% (adults who are not parents)')
         self.assertEqual(RS.in_line('2% against No change (Households without children)'), '2% against no change (households without children)')
         self.assertEqual(RS.in_line('79% (Democrats, used as a proxy) against 68% (U.S. adults)'), '79% (Democrats, used as a proxy) against 68% (U.S. adults)')
+        self.assertEqual(RS.in_line('50% against About 11% of Nonunion workers'), '50% against about 11% of nonunion workers')
+        self.assertEqual(RS.in_line('40% (Students for Fair Admissions members) of Gun Owners of America'), '40% (Students for Fair Admissions members) of Gun Owners of America',
+                         'a name keeps its capital')
+        self.assertEqual(RS.asked({'q': 'Whether they voted'}, 'q'), '; measure: whether they voted')
+        self.assertEqual(RS.lower_lead('Workers not in a union'), 'workers not in a union')
+        self.assertEqual(RS.lower_lead('U.S. adults'), 'U.S. adults')
         self.assertEqual(RS.shown_product(0.5, 0.586), RS.shown_product(0.5, 0.594), 'the same factors shown give the same product')
         self.assertEqual(RS.shown_product(0.5, 0.594), '0.30')
         first = self.page.split('id="needs"')[1].split('</table>')[0]
         cells = [text(x) for x in re.findall(r'<td class="t">(.*?)</td>', first)]
         street = next(t for t in cells if 'cannot hit them' in t)
         self.assertLess(street.index('Measured (typed):'), street.index('Tied to this group by:'))
-        self.assertNotIn('Measured (typed): none', street)
+        self.assertNotIn('Measured (typed): no figure', street)
         lock = next(t for t in cells if 'lock a bike' in t)
-        self.assertIn('Measured (typed): none Tied to this group by:', lock, 'a need with no figure says so, and nothing is filed under its tie')
+        self.assertIn('Measured (typed): no figure sets the group against its comparison Tied to this group by:', lock,
+                      'a need with no figure says so, and nothing is filed under its tie')
         self.assertIn('Anything this page is missing (a need, story, argument, conclusion, action or division) goes in a GitHub issue', text(self.page))
 
     def test_a_name_for_what_was_measured_is_not_shown_as_the_sources_words(self):
@@ -548,7 +555,27 @@ class TheFiler(unittest.TestCase):
                          '80% Democratic against 29% Democratic (Orthodox Jewish voters, small sample)', 'a caveat stays')
         self.assertEqual(A.read_as('84% approve', '84% approve (non-MAGA Republicans 75%)', 'U.S. adults voters in 2025'),
                          '84% approve against 84% approve, non-MAGA Republicans 75% (U.S. adults voters in 2025)')
-        self.assertEqual(A.read_as('50%', '39%', 'men 50 and older without children'), '50% against 39% (men 50 and older without children)')
+        self.assertEqual(A.read_as('50%', '39%', 'men 50 and older without children'), '50% against 39% of men 50 and older without children',
+                         'a bare share is a share of the comparison group')
+        self.assertEqual(A.read_as('About 8 in 10 Asian adults', 'About 8 in 10', 'U.S. adults'), 'About 8 in 10 Asian adults against About 8 in 10 U.S. adults')
+        self.assertEqual(A.read_as('$52,000', '$75,000', 'White households (2022)'), '$52,000 against $75,000 (White households, 2022)',
+                         'a figure that is not a share is not a share of anyone')
+        self.assertEqual(A.read_as('284,101 unionized workers on strike', '5,577 nonunionized workers on strike', 'Nonunion workers'),
+                         '284,101 unionized workers on strike against 5,577 nonunionized workers on strike',
+                         'a figure that names its group in a longer form of the word names it')
+
+    def test_an_answer_both_figures_count_is_said_once(self):
+        from groups import apply as A
+        self.assertEqual(A.read_as('43% of gun owners favor a ban', '77% favor a ban', 'U.S. adults who do not own a gun'),
+                         'Favor a ban: 43% of gun owners against 77% of U.S. adults who do not own a gun')
+        self.assertEqual(A.read_as('29% aged 65 or older', '18% aged 65 or older', 'Non-MAGA Republicans'), 'Aged 65 or older: 29% against 18% of non-MAGA Republicans')
+        self.assertEqual(A.read_as('85% very important', '81% very important', 'All registered voters'), 'Very important: 85% against 81% of all registered voters')
+        for gr, cr in (('30% of Black adults', '20% of White adults'), ('58% of Reform Jews', '37% of U.S. adults; 23% of Orthodox Jews'),
+                       ('80% Democratic', '29% Democratic'), ('About 8 in 10', '6 in 10'),
+                       ('51% cost too many jobs, 46% worth the cost', '38% cost too many jobs, 60% worth the cost'),
+                       ('$246.9 million', '$30.2 million'), ('62% of bus riders', '62% of rail riders'),
+                       ('85% of Democrats and Democratic-leaning independents', '60% of Republicans and Republican-leaning independents')):
+            self.assertNotIn(':', A.read_as(gr, cr, 'U.S. adults'), 'who is counted, a name or a figure is not an answer both share')
         import render_site as R
         self.assertEqual(R.strip_period('Women need IVF.'), 'Women need IVF')
         self.assertEqual(R.strip_period('Adults born in the U.S.'), 'Adults born in the U.S.')
@@ -592,7 +619,7 @@ class TheFiler(unittest.TestCase):
         x = IT.parse_extra(first['extra'])
         self.assertEqual(self.by[first['drives']]['text'], 'A larger share of Denver bike commuters than of other Denver adults rank traffic safety first.')
         self.assertEqual(first['category'], 'Transportation (cars, transit, streets)')
-        self.assertEqual(x['reading'], '61% against 30% (other Denver adults)')
+        self.assertEqual(x['reading'], '61% against 30% of other Denver adults')
         self.assertEqual(x['reading_source'], 'City of Denver, City poll (2023)')
         self.assertEqual(likely['side'], 'likely')
         self.assertEqual(likely['text'], 'If Denver cuts its snow budget, the bike lanes stay buried from December to March.')
@@ -626,7 +653,7 @@ class TheFiler(unittest.TestCase):
         self.assertEqual([e['text'] for e in stories], ['Many Denver bike commuters hold that the streets were built for cars and nobody else.'])
         self.assertEqual(IT.parse_extra(stories[0]['extra'])['url'], 'https://example.org/story')
         self.assertEqual([e['side'] for e in self.rows('group_conclusion')], ['accepts', 'rejects'])
-        self.assertEqual(IT.parse_extra(self.rows('group_conclusion')[0]['extra'])['reading'], '80% against 40% (other adults)')
+        self.assertEqual(IT.parse_extra(self.rows('group_conclusion')[0]['extra'])['reading'], '80% against 40% of other adults')
         rec, = self.rows('group_record')
         x = IT.parse_extra(rec['extra'])
         first, _, shared = self.rows('group_need')[:3]
@@ -650,7 +677,7 @@ class TheFiler(unittest.TestCase):
         self.assertAlmostEqual(needs[likely['claim']]['drives'], 0.5, places=9)
         c.prov = {}  # set by build(), which this does not run
         h = RS.render_group(c, 'riders', 'x')
-        self.assertIn('Why it would follow (typed): Denver bike commuters already ride in winter.', text(h))
+        self.assertIn('Why the need would follow (typed): Denver bike commuters already ride in winter.', text(h))
         self.assertNotIn('Listed on:', text(h), 'a need no belief lists names a belief')
         common = h[h.index('id="common"'):]
         self.assertIn(RS.DRIVES_SHARED_TIP[:40], common, 'Drives in Common Ground says the need moves the group more than others')
@@ -660,7 +687,7 @@ class TheFiler(unittest.TestCase):
         last = now.rindex('<tr data-score')
         self.assertIn('bike shops close to home', text(now[last:]), 'a need whose tie does not bear on it is listed last')
         self.assertIn('Tie offered:', text(now[last:]))
-        self.assertIn('Why it does not show this need (typed): The tie is about how bike shop owners view the riders.', text(now[last:]))
+        self.assertIn('Why the tie does not show this need (typed): The tie is about how bike shop owners view the riders.', text(now[last:]))
         self.assertEqual(text(now[last:]).count('not shown'), 2, 'Drives and the Interest score both read not shown')
         self.assertIn('data-score="-1.000000"', now[last:])
 
@@ -747,6 +774,27 @@ class TheFiler(unittest.TestCase):
                 g, = IT.read_groups(content)
                 self.assertEqual(g['record'], want)
                 self.assertEqual(IT.read_csv(content), (self.pages, self.edges), 'only the note moves')
+            finally:
+                shutil.rmtree(d, ignore_errors=True)
+
+    def test_a_reading_filed_the_first_way_is_restated_and_an_edited_one_is_not(self):
+        from groups import apply as A
+        old = A.read_as_first('61%', '30%', 'other Denver adults')
+        self.assertEqual(old, '61% against 30% (other Denver adults)')
+        for stored, want in ((old, '61% against 30% of other Denver adults'),
+                             ('61% against 30% (other Denver adults, by hand)', '61% against 30% (other Denver adults, by hand)')):
+            d = tempfile.mkdtemp()
+            try:
+                content = os.path.join(d, 'content'); shutil.copytree(self.content, content)
+                pages, edges = IT.read_csv(content)
+                first = next(e for e in edges if e['page'] == 'riders' and e['section'] == 'group_need')
+                x = IT.parse_extra(first['extra']); x['reading'] = stored; first['extra'] = IT.fmt_extra(x)
+                IT.write_csv(pages, edges, content)
+                out = self.refile(d)
+                self.assertEqual(stored != want, '1 typed figures restated' in out, out)
+                _, after = IT.read_csv(content)
+                got = next(e for e in after if e['page'] == 'riders' and e['section'] == 'group_need')
+                self.assertEqual(IT.parse_extra(got['extra'])['reading'], want)
             finally:
                 shutil.rmtree(d, ignore_errors=True)
 

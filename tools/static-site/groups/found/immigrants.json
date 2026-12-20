@@ -1,0 +1,2214 @@
+{
+ "key": "immigrants",
+ "research": {
+  "name": "Immigrants living in the U.S.",
+  "aka": [
+   "foreign-born U.S. residents",
+   "immigrant adults",
+   "foreign-born population of the U.S.",
+   "first-generation immigrants"
+  ],
+  "definition": "Immigrants living in the U.S. are people born in another country who now live in the United States, whatever their legal status. By Pew Research Center's 2023 estimates, 46% are naturalized citizens, 23% are lawful permanent residents (green card holders), 4% are lawful temporary residents and 27% are unauthorized immigrants. They are a different population from their U.S.-born children, the second generation. They also differ from Latino or Asian Americans as a whole: in 2023, 54% of Latino adults were U.S.-born citizens.",
+  "size": "About 51.9 million people in June 2025, or 15.4% of the U.S. population, down from a record 53.3 million in January 2025.",
+  "size_evidence": {
+   "kind": "statistics",
+   "finding": "Pew Research Center estimates that 51.9 million immigrants lived in the U.S. in June 2025, making up 15.4% of the population.",
+   "source_title": "Key findings about U.S. immigrants",
+   "publisher": "Pew Research Center",
+   "year": "2025",
+   "url": "https://www.pewresearch.org/short-reads/2025/08/21/key-findings-about-us-immigrants/",
+   "quote": "As of June 2025, 51.9 million immigrants lived in the U.S., making up 15.4% of the nation's population."
+  },
+  "organised": "Immigrants are not organised as one body. Groups form around legal status, national origin and faith. The National TPS Alliance, for example, represents holders of Temporary Protected Status and was lead plaintiff in the 2025 lawsuit over ending that status for Venezuelans and Haitians. Naturalized citizens also act through the vote: they made up 9% of 2024 voters.",
+  "speaks_for": "No organisation speaks for all immigrants. Groups organised around one legal status speak for their own members on the record. One example is the National TPS Alliance, which says it represents hundreds of thousands of holders of Temporary Protected Status. Its coordinator said in October 2025 that Venezuelan TPS holders \"followed all the rules\" and were stripped of lawful status overnight.",
+  "record_note": "The record is strong for a group of this size. Two large probability surveys asked immigrants themselves: the 2023 KFF/Los Angeles Times Survey of Immigrants (3,358 adults) and the fall 2025 KFF/New York Times survey (1,805 adults). Pew Research Center surveys set immigrants beside U.S.-born adults, and federal agencies publish counts. There are limits. The likely undocumented sample in fall 2025 was small (151 people, plus or minus 10 points). Many immigrant-to-U.S.-born comparisons come from 2023, before the 2025 enforcement expansion. Some comparisons cover only Latinos.",
+  "comparison": "U.S.-born adults. Where a source covers only Latinos, the comparison is U.S.-born Latinos. Where it covers only voters, the comparison is registered voters or U.S. adults overall.",
+  "needs": [
+   {
+    "need": "Immigrants living in the U.S. need safety from detention and deportation for themselves and their family members.",
+    "rung": "safety",
+    "conflict": "immigration",
+    "status": "current",
+    "tie_claim": "A larger share of immigrants than of U.S.-born adults worry that they or someone close to them could be deported.",
+    "value": "security",
+    "measured_by": "Share of immigrants who worry that they or a family member could be detained or deported",
+    "prevalence": "41%",
+    "shared_with_most": false,
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In a Pew Research Center survey published in March 2025, 33% of immigrants worried that they or someone close to them could be deported, against 16% of U.S.-born adults.",
+      "group_reading": "33%",
+      "comparison_group": "U.S.-born adults",
+      "comparison_reading": "16%",
+      "question": "Worry that you or someone close to you could be deported",
+      "source_title": "Personal impacts of deportations and arrests on U.S. adults",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/race-and-ethnicity/2025/03/26/personal-impacts-of-deportations-and-arrests-on-u-s-adults",
+      "quote": "One-in-three immigrants in the country worry they or someone close to them could be deported."
+     },
+     {
+      "kind": "survey",
+      "finding": "In Pew's June 2025 survey, 43% of immigrants worried a lot or some that deportations could affect them, their family or close friends, against 17% of U.S.-born adults whose parents were also born in the U.S.",
+      "group_reading": "43%",
+      "comparison_group": "U.S.-born adults of the third or higher generation",
+      "comparison_reading": "17%",
+      "question": "Worry a lot or some that you, a family member or a close friend could be deported",
+      "source_title": "About 1 in 4 U.S. adults worry they or someone close to them could be deported",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/short-reads/2025/06/27/about-1-in-4-us-adults-worry-they-or-someone-close-to-them-could-be-deported/",
+      "quote": "About four-in-ten immigrants (43%) say they worry a lot or some, up from 33% in March."
+     },
+     {
+      "kind": "survey",
+      "finding": "In the KFF/New York Times survey of August to October 2025, 41% of immigrants feared that they or a family member could be detained or deported, up from 26% in 2023.",
+      "group_reading": "41%",
+      "question": "Worry that you or a family member could be detained or deported",
+      "source_title": "Immigrants Report Rising Fear, Negative Economic and Health Impacts, and Changing Political Views During the First Year of President Trump's Second Term",
+      "publisher": "KFF",
+      "year": "2025",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/immigrants-report-rising-fear-negative-economic-and-health-impacts-and-changing-political-views-during-the-first-year-of-president-trumps-second-term/",
+      "quote": "Forty-one percent of immigrants now fear they or a family member could be detained or deported, up sharply from 26% in 2023."
+     }
+    ],
+    "against": [
+     {
+      "point": "The worry reaches U.S.-born children of immigrants too: in June 2025, 34% of second-generation U.S.-born adults were worried, so part of the gap is about having immigrant relatives rather than being an immigrant.",
+      "quote": "34% of U.S.-born adults with at least one immigrant parent (second generation) are worried about deportations.",
+      "source_title": "About 1 in 4 U.S. adults worry they or someone close to them could be deported",
+      "url": "https://www.pewresearch.org/short-reads/2025/06/27/about-1-in-4-us-adults-worry-they-or-someone-close-to-them-could-be-deported/"
+     },
+     {
+      "point": "Among Latinos in October 2025, 46% of the U.S.-born also worried that someone close to them could be deported, so part of the gap follows ethnicity rather than birthplace.",
+      "quote": "63% of immigrants worry they or someone close to them might be deported, compared with 46% of the U.S. born.",
+      "source_title": "Latinos' experiences with immigration enforcement in the second Trump administration",
+      "url": "https://www.pewresearch.org/race-and-ethnicity/2025/11/24/latinos-experiences-with-immigration-enforcement-in-the-second-trump-administration/"
+     },
+     {
+      "point": "The worry is concentrated among noncitizens: in fall 2025, 31% of naturalized citizens held it, so most naturalized citizens did not.",
+      "quote": "compared to 2023 (31% vs. 12%)",
+      "source_title": "KFF/New York Times 2025 Survey of Immigrants: Worries and Experiences Amid Increased Immigration Enforcement",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/kff-new-york-times-2025-survey-of-immigrants-worries-and-experiences-amid-increased-immigration-enforcement/"
+     }
+    ]
+   },
+   {
+    "need": "Immigrants living in the U.S. need to go about daily life without being stopped and made to prove their immigration status.",
+    "rung": "safety",
+    "conflict": "immigration",
+    "status": "current",
+    "tie_claim": "A larger share of immigrants than of U.S.-born adults worry about being asked to prove their legal status.",
+    "value": "freedom of movement",
+    "measured_by": "Share of immigrants who worry about being asked to prove their status, or who carry papers to prove it",
+    "prevalence": "30%",
+    "shared_with_most": false,
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Pew Research Center's March 2025 report, 30% of immigrants worried about being asked to prove their legal status, against 9% of U.S.-born adults.",
+      "group_reading": "30%",
+      "comparison_group": "U.S.-born adults",
+      "comparison_reading": "9%",
+      "question": "Worry about being asked to prove your legal status",
+      "source_title": "Personal impacts of deportations and arrests on U.S. adults",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/race-and-ethnicity/2025/03/26/personal-impacts-of-deportations-and-arrests-on-u-s-adults",
+      "quote": "higher than the share among U.S.-born adults (9%)"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same March 2025 report, 12% of immigrants said they had recently begun carrying documents that prove their status, against 2% of U.S.-born adults.",
+      "group_reading": "12%",
+      "comparison_group": "U.S.-born adults",
+      "comparison_reading": "2%",
+      "question": "Recently began carrying documents that prove citizenship or legal status",
+      "source_title": "Personal impacts of deportations and arrests on U.S. adults",
+      "publisher": "Pew Research Center",
+      "year": "2025",
+      "url": "https://www.pewresearch.org/race-and-ethnicity/2025/03/26/personal-impacts-of-deportations-and-arrests-on-u-s-adults",
+      "quote": "Immigrants (12%) are more likely than those who are U.S. born (2%) to say they recently began to carry such documents."
+     },
+     {
+      "kind": "survey",
+      "finding": "In fall 2025, 43% of immigrants said they or a family member had started carrying proof of status since January 2025, including 62% of lawfully present immigrants and 31% of naturalized citizens.",
+      "group_reading": "43%",
+      "question": "Since January 2025, started carrying proof of immigration status",
+      "source_title": "KFF/New York Times 2025 Survey of Immigrants: Worries and Experiences Amid Increased Immigration Enforcement",
+      "publisher": "KFF",
+      "year": "2025",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/kff-new-york-times-2025-survey-of-immigrants-worries-and-experiences-amid-increased-immigration-enforcement/",
+      "quote": "carrying proof of status (43%)"
+     }
+    ],
+    "against": [
+     {
+      "point": "Among Latinos in October 2025, the U.S.-born were as likely as immigrants to report being stopped and asked about their status in the past six months (6% and 4%), so the gap lies in worry more than in stops.",
+      "quote": "Those born in the U.S. are just as likely as immigrants to say this has happened to them (6% and 4%, respectively).",
+      "source_title": "Latinos' experiences with immigration enforcement in the second Trump administration",
+      "url": "https://www.pewresearch.org/race-and-ethnicity/2025/11/24/latinos-experiences-with-immigration-enforcement-in-the-second-trump-administration/"
+     },
+     {
+      "point": "Most immigrants, about seven in ten, did not report this worry in March 2025."
+     }
+    ]
+   },
+   {
+    "need": "Immigrants living in the U.S. need a path to citizenship for people without legal status, including those brought to the country as children.",
+    "rung": "belonging",
+    "conflict": "immigration",
+    "status": "current",
+    "tie_claim": "A larger share of immigrants than of U.S.-born adults call a path to citizenship for immigrants brought to the U.S. as children a good idea.",
+    "value": "belonging",
+    "measured_by": "Share who call a path to citizenship for immigrants brought as children a good idea",
+    "prevalence": "79%",
+    "shared_with_most": false,
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In the 2023 KFF/Los Angeles Times Survey of Immigrants, 79% of immigrants called a path to citizenship for immigrants brought to the U.S. as children a good idea, against about two-thirds of U.S.-born adults.",
+      "group_reading": "79%",
+      "comparison_group": "U.S.-born adults",
+      "comparison_reading": "about two-thirds",
+      "question": "Is a path to citizenship for immigrants brought to the U.S. illegally as children a good idea?",
+      "source_title": "Political Preferences and Views on U.S. Immigration Policy Among Immigrants in the U.S.: A Snapshot from the 2023 KFF/LA Times Survey of Immigrants",
+      "publisher": "KFF",
+      "year": "2023",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/political-preferences-and-views-on-us-immigration-policy-among-immigrants-in-the-us/",
+      "quote": "with about eight in ten immigrants (79%) and two-thirds of U.S.-born adults saying this is a “good idea.”"
+     },
+     {
+      "kind": "survey",
+      "finding": "In fall 2025, 69% of immigrant voters disapproved of efforts to end birthright citizenship, against 56% of U.S. adults in a February 2025 Pew survey.",
+      "group_reading": "69% of immigrant voters",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "56%",
+      "question": "Approve or disapprove of efforts to end birthright citizenship",
+      "source_title": "KFF/New York Times 2025 Survey of Immigrants: Political Implications of Immigrant Voters' Views on Immigration Enforcement",
+      "publisher": "KFF",
+      "year": "2025",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/kff-new-york-times-2025-survey-of-immigrants-political-implications-of-immigrant-voters-views-on-immigration-enforcement/",
+      "quote": "immigrant voters disapprove of efforts to end birthright citizenship, compared to 56% of U.S. adults overall"
+     }
+    ],
+    "against": [
+     {
+      "point": "Large majorities of both groups favor the idea, so the gap is one of degree, and only 55% of Republican-leaning immigrants called it a good idea in 2023.",
+      "quote": "though fewer (55%) Republican-leaning immigrants say this is a good idea.",
+      "source_title": "Political Preferences and Views on U.S. Immigration Policy Among Immigrants in the U.S.",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/political-preferences-and-views-on-us-immigration-policy-among-immigrants-in-the-us/"
+     },
+     {
+      "point": "The birthright citizenship comparison sets immigrant voters against all U.S. adults, who include immigrants, and the two figures come from different surveys."
+     },
+     {
+      "point": "The path-to-citizenship data were collected in 2023, before the 2025 enforcement expansion."
+     }
+    ]
+   },
+   {
+    "need": "Immigrants living in the U.S. need health insurance they can obtain whatever their immigration status.",
+    "rung": "safety",
+    "conflict": "health care",
+    "status": "current",
+    "tie_claim": "A larger share of immigrant adults than of U.S.-born adults lack health insurance.",
+    "value": "health",
+    "measured_by": "Uninsured rate of immigrant adults by status",
+    "prevalence": "59%",
+    "shared_with_most": false,
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In the fall 2025 KFF/New York Times survey, 15% of immigrant adults were uninsured, against 6% of U.S.-born adults, with rates of 7% for naturalized citizens, 21% for lawfully present immigrants and 46% for likely undocumented immigrants.",
+      "group_reading": "15%",
+      "comparison_group": "U.S.-born adults",
+      "comparison_reading": "6%",
+      "question": "Lacks health insurance coverage",
+      "source_title": "KFF/New York Times 2025 Survey of Immigrants: Health and Health Care Experiences During the Second Trump Administration",
+      "publisher": "KFF",
+      "year": "2025",
+      "url": "https://www.kff.org/immigrant-health/kff-new-york-times-2025-survey-of-immigrants-health-and-health-care-experiences-during-the-second-trump-administration/",
+      "quote": "In comparison, 6% of U.S.-born adults ages 18 and older and 8% of U.S.-born adults ages 18-64 say they lack coverage."
+     },
+     {
+      "kind": "survey",
+      "finding": "In 2023, 59% of immigrants called government health insurance for undocumented immigrants a good idea, against 30% of U.S.-born adults.",
+      "group_reading": "59%",
+      "comparison_group": "U.S.-born adults",
+      "comparison_reading": "30%",
+      "question": "Is government health insurance for undocumented immigrants a good idea?",
+      "source_title": "Political Preferences and Views on U.S. Immigration Policy Among Immigrants in the U.S.: A Snapshot from the 2023 KFF/LA Times Survey of Immigrants",
+      "publisher": "KFF",
+      "year": "2023",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/political-preferences-and-views-on-us-immigration-policy-among-immigrants-in-the-us/",
+      "quote": "Nearly twice the share (59%) of immigrants than U.S.-born adults (30%) say this policy is a “good idea.”"
+     }
+    ],
+    "against": [
+     {
+      "point": "The gap is among noncitizens: naturalized citizens are uninsured at about the U.S.-born rate.",
+      "quote": "less than one in ten naturalized citizen (7%) and U.S.-born citizen (6%) adults",
+      "source_title": "Key Facts on Health Coverage of Immigrants",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/key-facts-on-health-coverage-of-immigrants/"
+     },
+     {
+      "point": "Naturalized citizens split evenly on government health insurance for undocumented immigrants in 2023.",
+      "quote": "naturalized citizens are split, with half saying it is a “good idea” (49%)",
+      "source_title": "Political Preferences and Views on U.S. Immigration Policy Among Immigrants in the U.S.",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/political-preferences-and-views-on-us-immigration-policy-among-immigrants-in-the-us/"
+     },
+     {
+      "point": "Much of the coverage gap follows eligibility rules, since undocumented immigrants are barred from federally funded coverage, so it may not show a stronger wish for insurance.",
+      "quote": "undocumented immigrants are not eligible for any federally-funded health coverage",
+      "source_title": "KFF/New York Times 2025 Survey of Immigrants: Health and Health Care Experiences During the Second Trump Administration",
+      "url": "https://www.kff.org/immigrant-health/kff-new-york-times-2025-survey-of-immigrants-health-and-health-care-experiences-during-the-second-trump-administration/"
+     }
+    ]
+   },
+   {
+    "need": "Immigrants living in the U.S. need paid work and the legal permission to hold a job.",
+    "rung": "safety",
+    "conflict": "trade, jobs and wages",
+    "status": "current",
+    "tie_claim": "A larger share of foreign-born adults than of U.S.-born adults are in the labor force.",
+    "value": "livelihood",
+    "measured_by": "Labor force participation rate of the foreign born against the native born",
+    "prevalence": "66.3%",
+    "shared_with_most": false,
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "In 2025, 66.3% of foreign-born adults were in the labor force, against 61.6% of U.S.-born adults, by the Bureau of Labor Statistics.",
+      "group_reading": "66.3%",
+      "comparison_group": "U.S.-born adults",
+      "comparison_reading": "61.6%",
+      "question": "Labor force participation rate, 2025 annual average",
+      "source_title": "Foreign-Born Workers: Labor Force Characteristics, 2025",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "year": "2025",
+      "url": "https://www.bls.gov/news.release/forbrn.nr0.htm",
+      "quote": "The labor force participation rate of the foreign born was little changed at 66.3 percent in 2025."
+     },
+     {
+      "kind": "survey",
+      "finding": "In 2023, 75% of immigrants named seeking better economic and job opportunities as a major reason they came to the U.S.",
+      "group_reading": "75%",
+      "question": "Major reasons for moving to the U.S.",
+      "source_title": "Understanding the U.S. Immigrant Experience: The 2023 KFF/LA Times Survey of Immigrants",
+      "publisher": "KFF",
+      "year": "2023",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/kff-la-times-survey-of-immigrants/",
+      "quote": "seeking better economic and job opportunities (75% say this is a major reason they came to the U.S.)"
+     }
+    ],
+    "against": [
+     {
+      "point": "Once in the labor force, immigrants and U.S.-born workers were unemployed at nearly the same rate in 2025 (4.2% and 4.3%).",
+      "quote": "The unemployment rate of the foreign born was 4.2 percent in 2025, unchanged from the year prior.",
+      "source_title": "Foreign-Born Workers: Labor Force Characteristics, 2025",
+      "url": "https://www.bls.gov/news.release/forbrn.nr0.htm"
+     },
+     {
+      "point": "The release compares raw rates for everyone 16 and older without adjusting for age, so part of the gap may reflect age differences between the two populations."
+     },
+     {
+      "point": "The 2025 figures rest on 11 months of data because the October 2025 survey was not collected during the federal government shutdown.",
+      "source_title": "Foreign-Born Workers: Labor Force Characteristics, 2025",
+      "url": "https://www.bls.gov/news.release/forbrn.nr0.htm"
+     }
+    ]
+   },
+   {
+    "need": "Immigrants living in the U.S. need equal treatment from employers, police and businesses regardless of where they were born.",
+    "rung": "esteem",
+    "conflict": "race, policing and criminal justice",
+    "status": "current",
+    "tie_claim": "About four in ten immigrants say they have received worse treatment than people born in the U.S.",
+    "value": "fairness",
+    "measured_by": "Share of immigrants reporting worse treatment than U.S.-born people at work, with police or in stores",
+    "prevalence": "38%",
+    "shared_with_most": false,
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In the 2023 KFF/Los Angeles Times survey, 38% of immigrants said they had ever received worse treatment than people born in the U.S.",
+      "group_reading": "38%",
+      "question": "Ever received worse treatment than people born in the U.S.",
+      "source_title": "Understanding the U.S. Immigrant Experience: The 2023 KFF/LA Times Survey of Immigrants",
+      "publisher": "KFF",
+      "year": "2023",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/kff-la-times-survey-of-immigrants/",
+      "quote": "About four in ten (38%) immigrants say they have ever received worse treatment than people born in the U.S."
+     },
+     {
+      "kind": "survey",
+      "finding": "In 2023, 47% of working immigrants said they had ever been treated differently or unfairly at work.",
+      "group_reading": "47%",
+      "question": "Ever treated differently or unfairly at work",
+      "source_title": "Understanding the U.S. Immigrant Experience: The 2023 KFF/LA Times Survey of Immigrants",
+      "publisher": "KFF",
+      "year": "2023",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/kff-la-times-survey-of-immigrants/",
+      "quote": "About half (47%) of all working immigrants say they have ever been treated differently or unfairly at work."
+     },
+     {
+      "kind": "survey",
+      "finding": "In 2023, 22% of working immigrants said they had not been paid for all their hours or overtime.",
+      "group_reading": "22%",
+      "question": "Not paid for all hours worked or overtime",
+      "source_title": "Understanding the U.S. Immigrant Experience: The 2023 KFF/LA Times Survey of Immigrants",
+      "publisher": "KFF",
+      "year": "2023",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/kff-la-times-survey-of-immigrants/",
+      "quote": "About one in five working immigrants say they have not been paid for all their hours or overtime (22%)"
+     }
+    ],
+    "against": [
+     {
+      "point": "The 2023 survey asked only immigrants, so no U.S.-born figure on the same questions exists to set beside these, and the data predate the 2025 enforcement expansion."
+     },
+     {
+      "point": "Reports vary widely by race: 21% of all immigrants reported worse treatment by police, against 38% of Black immigrants, so the experience is far from uniform.",
+      "quote": "in interactions with the police (21%)",
+      "source_title": "Understanding the U.S. Immigrant Experience: The 2023 KFF/LA Times Survey of Immigrants",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/kff-la-times-survey-of-immigrants/"
+     }
+    ]
+   },
+   {
+    "need": "Immigrants living in the U.S. need English classes, interpreters and good schools so that they and their children can get ahead.",
+    "rung": "self-actualization",
+    "conflict": "education and schools",
+    "status": "current",
+    "tie_claim": "Immigrant voters rank education as a more important issue than U.S.-born voters do.",
+    "value": "opportunity",
+    "measured_by": "Share naming education as a major reason for coming, share with limited English, and issue rankings of immigrant voters",
+    "prevalence": "62%",
+    "shared_with_most": false,
+    "evidence": [
+     {
+      "kind": "expert_data",
+      "finding": "Brookings analysts, citing a Washington Post/YouGov survey of about 43,000 immigrant voters in October 2024, report that immigrant voters ranked crime and education as more salient than U.S.-born voters did.",
+      "group_reading": "immigrant voters ranked education as more salient",
+      "comparison_group": "U.S.-born voters",
+      "comparison_reading": "ranked education as less salient",
+      "source_title": "America's immigrant voters and the 2024 presidential election",
+      "publisher": "Brookings Institution",
+      "year": "2024",
+      "url": "https://www.brookings.edu/articles/americas-immigrant-voters-and-the-2024-presidential-election",
+      "quote": "migrant voters ranked crime and education as more salient than the U.S. native-born electorate."
+     },
+     {
+      "kind": "survey",
+      "finding": "In 2023, 62% of immigrants named better educational opportunities as a major reason they moved to the U.S.",
+      "group_reading": "62%",
+      "question": "Major reasons for moving to the U.S.",
+      "source_title": "Understanding the U.S. Immigrant Experience: The 2023 KFF/LA Times Survey of Immigrants",
+      "publisher": "KFF",
+      "year": "2023",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/kff-la-times-survey-of-immigrants/",
+      "quote": "for better educational opportunities (62%)"
+     },
+     {
+      "kind": "survey",
+      "finding": "In KFF's 2023 survey, 47% of immigrant adults in the U.S. had limited English proficiency.",
+      "group_reading": "47%",
+      "question": "Speaks English less than very well",
+      "source_title": "Five Key Facts About Immigrants with Limited English Proficiency",
+      "publisher": "KFF",
+      "year": "2023",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/five-key-facts-about-immigrants-with-limited-english-proficiency/",
+      "quote": "About half (47%) of immigrant adults in the U.S. have limited English proficiency (LEP)"
+     }
+    ],
+    "against": [
+     {
+      "point": "The education ranking comes from a secondary account of a newspaper poll that gives no figures, so the size of the gap is unknown."
+     },
+     {
+      "point": "English proficiency rises with time in the U.S., so the need for language help falls mostly on recent arrivals.",
+      "quote": "Some 57% of immigrants who came to the U.S. before 2000 are proficient English speakers",
+      "source_title": "Key findings about U.S. immigrants",
+      "url": "https://www.pewresearch.org/short-reads/2025/08/21/key-findings-about-us-immigrants/"
+     },
+     {
+      "point": "No national U.S.-born figure for limited English proficiency was found to set beside the immigrant figure."
+     }
+    ]
+   },
+   {
+    "need": "Immigrants living in the U.S. need to keep their families together and to support relatives who still live abroad.",
+    "rung": "belonging",
+    "conflict": "immigration",
+    "status": "current",
+    "tie_claim": "A larger share of immigrants than of U.S.-born adults send money to relatives living in another country.",
+    "value": "family",
+    "measured_by": "Share sending money to relatives abroad, and share of green cards granted through family ties",
+    "prevalence": "42%",
+    "shared_with_most": false,
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In 2023, close to half of immigrants said they send money to relatives or friends in their country of birth at least occasionally.",
+      "group_reading": "close to half",
+      "question": "How often do you send money to relatives or friends in your country of birth?",
+      "source_title": "Understanding the U.S. Immigrant Experience: The 2023 KFF/LA Times Survey of Immigrants",
+      "publisher": "KFF",
+      "year": "2023",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/kff-la-times-survey-of-immigrants/",
+      "quote": "close to half of immigrants say they send money to relatives or friends in their country of birth at least occasionally."
+     },
+     {
+      "kind": "survey",
+      "finding": "In 2023, 42% of immigrants named joining family members as a major reason they came to the U.S.",
+      "group_reading": "42%",
+      "question": "Major reasons for moving to the U.S.",
+      "source_title": "Understanding the U.S. Immigrant Experience: The 2023 KFF/LA Times Survey of Immigrants",
+      "publisher": "KFF",
+      "year": "2023",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/kff-la-times-survey-of-immigrants/",
+      "quote": "joining family members (42%)"
+     },
+     {
+      "kind": "statistics",
+      "finding": "Of 1,172,910 people who became lawful permanent residents in fiscal year 2023, 755,830 (about 64%) qualified as immediate relatives of U.S. citizens or through family-sponsored preferences.",
+      "group_reading": "755,830 of 1,172,910",
+      "question": "Persons obtaining lawful permanent resident status by class of admission, fiscal year 2023",
+      "source_title": "Yearbook of Immigration Statistics 2023, Table 6",
+      "publisher": "U.S. Department of Homeland Security, Office of Homeland Security Statistics",
+      "year": "2023",
+      "url": "https://ohss.dhs.gov/topics/immigration/yearbook/2023/table6",
+      "quote": "Total 1,172,910; Immediate relatives of U.S. citizens 551,590; Family-sponsored preferences 204,240"
+     }
+    ],
+    "against": [
+     {
+      "point": "No U.S.-born figure for sending money abroad was found, and a majority of immigrants (55% in 2023) send none."
+     },
+     {
+      "point": "The family share of green cards reflects how the law allots them, not only what immigrants want."
+     }
+    ]
+   },
+   {
+    "need": "Immigrants living in the U.S. need public help with food, housing or health care when their own income falls short.",
+    "rung": "physiological",
+    "conflict": "taxes and the size of government",
+    "status": "current",
+    "tie_claim": "About the same share of immigrants as of U.S.-born adults received government help with food, housing or health care in the past year.",
+    "value": "basic security",
+    "measured_by": "Share receiving government help with food, housing or health care in the past year",
+    "prevalence": "28%",
+    "shared_with_most": true,
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In 2023, 28% of immigrants said they had received government help with food, housing or health care in the past year, the same share as U.S.-born adults.",
+      "group_reading": "28%",
+      "comparison_group": "U.S.-born adults",
+      "comparison_reading": "28%",
+      "question": "Received government assistance with food, housing or health care in the past year",
+      "source_title": "Health and Health Care Experiences of Immigrants: The 2023 KFF/LA Times Survey of Immigrants",
+      "publisher": "KFF",
+      "year": "2023",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/health-and-health-care-experiences-of-immigrants-the-2023-kff-la-times-survey-of-immigrants/",
+      "quote": "the same share as U.S.-born adults (28%)"
+     },
+     {
+      "kind": "survey",
+      "finding": "In fall 2025, about half of immigrants reported struggling to pay for housing, food or health care, up from 31% in 2023.",
+      "group_reading": "about half",
+      "question": "Struggling to pay for housing, food or health care",
+      "source_title": "Immigrants Report Rising Fear, Negative Economic and Health Impacts, and Changing Political Views During the First Year of President Trump's Second Term",
+      "publisher": "KFF",
+      "year": "2025",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/immigrants-report-rising-fear-negative-economic-and-health-impacts-and-changing-political-views-during-the-first-year-of-president-trumps-second-term/",
+      "quote": "About half of immigrants report struggling to pay for housing, food, or health care"
+     }
+    ],
+    "against": [
+     {
+      "point": "Use of public programs may have fallen since 2023: in fall 2025, 11% of immigrant adults said they had stopped taking part in a government program since January 2025 because of immigration-related concerns.",
+      "quote": "11% of immigrant adults say that they stopped participating in a government program",
+      "source_title": "KFF/New York Times 2025 Survey of Immigrants: Health and Health Care Experiences During the Second Trump Administration",
+      "url": "https://www.kff.org/immigrant-health/kff-new-york-times-2025-survey-of-immigrants-health-and-health-care-experiences-during-the-second-trump-administration/"
+     },
+     {
+      "point": "Eligibility rules differ sharply by status, so equal use overall may hide much lower use among noncitizens and higher use among naturalized citizens."
+     }
+    ]
+   },
+   {
+    "need": "Immigrants living in the U.S. need regular visits with a doctor or other health care provider.",
+    "rung": "physiological",
+    "conflict": "health care",
+    "status": "current",
+    "tie_claim": "About the same share of immigrants as of U.S.-born adults saw a health care provider in the past year.",
+    "value": "health",
+    "measured_by": "Share with a health care visit in the past year",
+    "prevalence": "77%",
+    "shared_with_most": true,
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In 2023, 77% of immigrants said they saw a health care provider in the past year, against roughly eight in ten U.S.-born adults.",
+      "group_reading": "77%",
+      "comparison_group": "U.S.-born adults",
+      "comparison_reading": "roughly eight in ten",
+      "question": "Had a health care visit in the past year",
+      "source_title": "Health and Health Care Experiences of Immigrants: The 2023 KFF/LA Times Survey of Immigrants",
+      "publisher": "KFF",
+      "year": "2023",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/health-and-health-care-experiences-of-immigrants-the-2023-kff-la-times-survey-of-immigrants/",
+      "quote": "Roughly eight in ten of U.S.-born adults also say they had a health care visit in the past year."
+     }
+    ],
+    "against": [
+     {
+      "point": "Fewer immigrants than U.S.-born adults had a trusted provider in 2023 (74% against 83%), so access is not fully equal.",
+      "quote": "This is lower than the share of U.S.-born adults (83%) who say they have a trusted health care provider.",
+      "source_title": "Health and Health Care Experiences of Immigrants: The 2023 KFF/LA Times Survey of Immigrants",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/health-and-health-care-experiences-of-immigrants-the-2023-kff-la-times-survey-of-immigrants/"
+     },
+     {
+      "point": "By fall 2025, 14% of immigrant adults and 48% of likely undocumented immigrants said they or a family member had avoided medical care since January 2025 over immigration-related concerns, so the 2023 parity may no longer hold.",
+      "quote": "Nearly half (48%) of likely undocumented immigrants and 14% of immigrant adults overall",
+      "source_title": "KFF/New York Times 2025 Survey of Immigrants: Health and Health Care Experiences During the Second Trump Administration",
+      "url": "https://www.kff.org/immigrant-health/kff-new-york-times-2025-survey-of-immigrants-health-and-health-care-experiences-during-the-second-trump-administration/"
+     }
+    ]
+   },
+   {
+    "need": "Lawfully present immigrants in the U.S. who lack green cards, such as refugees and asylees, need an affordable source of health coverage.",
+    "rung": "safety",
+    "conflict": "health care",
+    "status": "likely",
+    "scenario": "If the 2025 budget law limits Medicare and subsidized Marketplace coverage to lawful permanent residents in 2027 as scheduled, lawfully present immigrants without green cards will lose those routes to coverage.",
+    "reasoning": "KFF reports that 21% of lawfully present immigrant adults were already uninsured in 2025, against 6% of U.S.-born adults. The law also limits Medicaid and Medicare to lawful permanent residents, closing the programs that now cover some of those without green cards.",
+    "would_confirm": "A rise in the uninsured rate among lawfully present immigrants without green cards in surveys taken in 2027 and 2028.",
+    "tie_claim": "A larger share of lawfully present immigrants than of U.S.-born adults lack health insurance.",
+    "value": "health",
+    "measured_by": "Uninsured rate among lawfully present immigrants who are not lawful permanent residents",
+    "prevalence": "21%",
+    "shared_with_most": false,
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In 2025, 21% of lawfully present immigrant adults reported being uninsured, against 6% of U.S.-born citizen adults.",
+      "group_reading": "21%",
+      "comparison_group": "U.S.-born citizen adults",
+      "comparison_reading": "6%",
+      "question": "Lacks health insurance coverage",
+      "source_title": "Key Facts on Health Coverage of Immigrants",
+      "publisher": "KFF",
+      "year": "2025",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/key-facts-on-health-coverage-of-immigrants/",
+      "quote": "one in five (21%) lawfully present immigrant adults reported being uninsured."
+     },
+     {
+      "kind": "expert_data",
+      "finding": "KFF reports that under the 2025 budget law, Medicare eligibility will be limited to lawfully present immigrants who are lawful permanent residents.",
+      "source_title": "Key Facts on Health Coverage of Immigrants",
+      "publisher": "KFF",
+      "year": "2026",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/key-facts-on-health-coverage-of-immigrants/",
+      "quote": "Medicare eligibility also will be limited to lawfully present immigrants who are LPRs"
+     }
+    ],
+    "against": [
+     {
+      "point": "States can soften the loss: immigrant adults in states with broader coverage rules were about half as likely to be uninsured in 2025 (11% against 23%).",
+      "quote": "are about half as likely to be uninsured compared with those living in states with less expansive policies (11% vs. 23%)",
+      "source_title": "KFF/New York Times 2025 Survey of Immigrants: Health and Health Care Experiences During the Second Trump Administration",
+      "url": "https://www.kff.org/immigrant-health/kff-new-york-times-2025-survey-of-immigrants-health-and-health-care-experiences-during-the-second-trump-administration/"
+     },
+     {
+      "point": "The number expected to lose coverage is a projection, and many affected immigrants may gain green cards and keep eligibility."
+     }
+    ]
+   },
+   {
+    "need": "Naturalized U.S. citizens need to be secure in their citizenship and free from the threat of having it revoked.",
+    "rung": "belonging",
+    "conflict": "immigration",
+    "status": "likely",
+    "scenario": "If the Justice Department turns its June 2025 priority on denaturalization into many more cases, naturalized citizens would need firm protection of their citizenship.",
+    "reasoning": "A June 2025 Justice Department memo told Civil Division lawyers to pursue denaturalization in all cases the law and evidence allow. In fall 2025, 31% of naturalized citizens already worried that they or a family member could be detained or deported, up from 12% in 2023.",
+    "would_confirm": "A rise in denaturalization filings, and a growing share of naturalized citizens in later surveys who say they fear losing their citizenship.",
+    "tie_claim": "A larger share of naturalized citizens than of U.S.-born adults worry that they or a family member could be detained or deported.",
+    "value": "citizenship",
+    "measured_by": "Share of naturalized citizens who fear detention, deportation or loss of citizenship",
+    "prevalence": "31%",
+    "shared_with_most": false,
+    "evidence": [
+     {
+      "kind": "record",
+      "finding": "A June 11, 2025 Justice Department memo directed the Civil Division to prioritize and pursue denaturalization in all cases the law and evidence support.",
+      "source_title": "Civil Division Enforcement Priorities (memorandum from Assistant Attorney General Brett A. Shumate)",
+      "publisher": "U.S. Department of Justice",
+      "year": "2025",
+      "url": "https://www.mintz.com/sites/default/files/media/documents/2025-06-18/civil-division-memo.pdf",
+      "quote": "The Civil Division shall prioritize and maximally pursue denaturalization proceedings in all cases permitted by law and supported by the evidence."
+     },
+     {
+      "kind": "survey",
+      "finding": "In fall 2025, 31% of naturalized citizens worried that they or a family member could be detained or deported, up from 12% in 2023.",
+      "group_reading": "31%",
+      "question": "Worry that you or a family member could be detained or deported",
+      "source_title": "KFF/New York Times 2025 Survey of Immigrants: Worries and Experiences Amid Increased Immigration Enforcement",
+      "publisher": "KFF",
+      "year": "2025",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/kff-new-york-times-2025-survey-of-immigrants-worries-and-experiences-amid-increased-immigration-enforcement/",
+      "quote": "compared to 2023 (31% vs. 12%)"
+     }
+    ],
+    "against": [
+     {
+      "point": "Most of the memo's listed priorities involve crimes, fraud or concealment during naturalization, though the memo says the list does not limit which cases may be brought.",
+      "quote": "these categories do not limit the Civil Division from pursuing any particular case",
+      "source_title": "Civil Division Enforcement Priorities",
+      "url": "https://www.mintz.com/sites/default/files/media/documents/2025-06-18/civil-division-memo.pdf"
+     },
+     {
+      "point": "The survey question covers family members, so naturalized citizens' worry may be about relatives with other statuses, and the U.S.-born comparison (16%) comes from a separate Pew survey with different wording."
+     }
+    ]
+   },
+   {
+    "need": "Immigrant parents in the U.S. need a legal plan for who will care for their children if a parent is detained or deported.",
+    "rung": "safety",
+    "conflict": "family policy (child care, parental leave, the child tax credit)",
+    "status": "likely",
+    "scenario": "If immigration arrests stay at or above 2025 levels, more immigrant parents will need standing arrangements for their children's care.",
+    "reasoning": "In fall 2025, 21% of immigrants said they or a family member had made plans in case someone was detained or deported. In the same survey, 22% personally knew someone arrested, detained or deported since January 2025, and 18% of immigrant parents said their child's well-being had been affected.",
+    "would_confirm": "A rising share of immigrant parents in later surveys who report naming a caregiver or signing guardianship papers.",
+    "tie_claim": "A larger share of immigrant parents than of U.S.-born parents have made plans for their children's care in case of detention or deportation.",
+    "value": "children's welfare",
+    "measured_by": "Share of immigrant families with a plan in case of detention or deportation",
+    "prevalence": "21%",
+    "shared_with_most": false,
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In fall 2025, 21% of immigrants said they or a family member had made plans in case someone was detained or deported.",
+      "group_reading": "21%",
+      "question": "Since January 2025, made family plans in case of detention or deportation",
+      "source_title": "KFF/New York Times 2025 Survey of Immigrants: Worries and Experiences Amid Increased Immigration Enforcement",
+      "publisher": "KFF",
+      "year": "2025",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/kff-new-york-times-2025-survey-of-immigrants-worries-and-experiences-amid-increased-immigration-enforcement/",
+      "quote": "making family plans in case of detention or deportation (21%)"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the fall 2025 KFF/New York Times survey on immigration enforcement, 18% of immigrant parents said their child's well-being had been affected.",
+      "group_reading": "18%",
+      "source_title": "Immigrants Report Rising Fear, Negative Economic and Health Impacts, and Changing Political Views During the First Year of President Trump's Second Term",
+      "publisher": "KFF",
+      "year": "2025",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/immigrants-report-rising-fear-negative-economic-and-health-impacts-and-changing-political-views-during-the-first-year-of-president-trumps-second-term/",
+      "quote": "About one in five (18%) immigrant parents say that their child's well-being has been impacted"
+     },
+     {
+      "kind": "survey",
+      "finding": "In fall 2025, 22% of immigrants said they personally knew someone arrested, detained or deported since January 2025.",
+      "group_reading": "22%",
+      "source_title": "KFF/New York Times 2025 Survey of Immigrants: Worries and Experiences Amid Increased Immigration Enforcement",
+      "publisher": "KFF",
+      "year": "2025",
+      "url": "https://www.kff.org/racial-equity-and-health-policy/kff-new-york-times-2025-survey-of-immigrants-worries-and-experiences-amid-increased-immigration-enforcement/",
+      "quote": "More than one in five (22%) immigrants say they personally know someone"
+     }
+    ],
+    "against": [
+     {
+      "point": "No survey of U.S.-born parents on the same question was found, and about eight in ten immigrants had made no such plan in fall 2025."
+     }
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "story": "Many immigrants hold that moving to the U.S. gave them and their children better chances in school and at work than their birth country offered.",
+    "rejected_by": "A small minority of immigrants: in fall 2025, 9% said they would not move to the U.S. again.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In fall 2025, 74% of immigrants said educational opportunities for themselves or their children were better because they moved to the U.S.",
+     "group_reading": "74%",
+     "question": "Compared with your birth country, are educational opportunities for you or your children better?",
+     "source_title": "KFF/New York Times 2025 Survey of Immigrants: Worries and Experiences Amid Increased Immigration Enforcement",
+     "publisher": "KFF",
+     "year": "2025",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/kff-new-york-times-2025-survey-of-immigrants-worries-and-experiences-amid-increased-immigration-enforcement/",
+     "quote": "the educational opportunities for themselves or their children (74%)"
+    }
+   },
+   {
+    "story": "Many immigrants hold that the Democratic Party represents the interests of immigrants better than the Republican Party does.",
+    "rejected_by": "Republican-leaning immigrants, and immigrants from South America, Central America and the Caribbean more often than immigrants from Mexico.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In 2023, 46% of immigrants said the Democratic Party represents the interests of immigrants, against 20% who said so of the Republican Party.",
+     "group_reading": "46% Democratic Party",
+     "question": "Which party represents the interests of immigrants?",
+     "source_title": "Political Preferences and Views on U.S. Immigration Policy Among Immigrants in the U.S.: A Snapshot from the 2023 KFF/LA Times Survey of Immigrants",
+     "publisher": "KFF",
+     "year": "2023",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/political-preferences-and-views-on-us-immigration-policy-among-immigrants-in-the-us/",
+     "quote": "Nearly half of immigrants (46%) say they think the Democratic Party represents the interests of immigrants"
+    }
+   },
+   {
+    "story": "Many immigrants hold that immigrants in the U.S. were better off under President Biden than under President Trump in his second term.",
+    "rejected_by": "Republican immigrant voters, 80% of whom approved of increased deportation efforts in fall 2025.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In fall 2025, 49% of immigrants said immigrants in the U.S. were better off under President Biden than under President Trump, up from a third in 2023.",
+     "group_reading": "49%",
+     "question": "Were immigrants better off under President Biden or President Trump?",
+     "source_title": "KFF/New York Times 2025 Survey of Immigrants: Political Implications of Immigrant Voters' Views on Immigration Enforcement",
+     "publisher": "KFF",
+     "year": "2025",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/kff-new-york-times-2025-survey-of-immigrants-political-implications-of-immigrant-voters-views-on-immigration-enforcement/",
+     "quote": "Half (49%) of immigrants overall now say immigrants in the U.S. were better off under President Biden than President Trump"
+    }
+   },
+   {
+    "story": "Many immigrants hold that the Trump administration's immigration actions in his second term have harmed them and their families.",
+    "rejected_by": "Republican immigrant voters, most of whom approve of the administration's deportation efforts.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In fall 2025, 35% of immigrants said the Trump administration's immigration enforcement had a negative impact on them and their families, including 60% of likely undocumented immigrants.",
+     "group_reading": "35%",
+     "question": "Impact of the Trump administration's immigration activities on you and your family",
+     "source_title": "KFF/New York Times 2025 Survey of Immigrants: Worries and Experiences Amid Increased Immigration Enforcement",
+     "publisher": "KFF",
+     "year": "2025",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/kff-new-york-times-2025-survey-of-immigrants-worries-and-experiences-amid-increased-immigration-enforcement/",
+     "quote": "About one-third (35%) of immigrants say"
+    }
+   }
+  ],
+  "arguments": [
+   {
+    "premise": "A person's need, not legal status, should decide access to basic health coverage.",
+    "weighed_less_by": "U.S.-born adults, 30% of whom called government health insurance for undocumented immigrants a good idea in 2023.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In 2023, 59% of immigrants called government health insurance for undocumented immigrants a good idea, against 30% of U.S.-born adults.",
+     "group_reading": "59%",
+     "comparison_group": "U.S.-born adults",
+     "comparison_reading": "30%",
+     "source_title": "Political Preferences and Views on U.S. Immigration Policy Among Immigrants in the U.S.: A Snapshot from the 2023 KFF/LA Times Survey of Immigrants",
+     "publisher": "KFF",
+     "year": "2023",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/political-preferences-and-views-on-us-immigration-policy-among-immigrants-in-the-us/",
+     "quote": "Nearly twice the share (59%) of immigrants than U.S.-born adults (30%) say this policy is a “good idea.”"
+    }
+   },
+   {
+    "premise": "Each immigrant's case should be judged on its own circumstances rather than by a rule that deports everyone without legal status.",
+    "weighed_less_by": "U.S.-born Latinos, more of whom backed deportation in all cases in October 2025.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In October 2025, 7% of Latino immigrants supported deporting immigrants living in the U.S. illegally in all cases, against 17% of U.S.-born Latinos, while similar shares of both backed deportation in some cases.",
+     "group_reading": "7% of Latino immigrants",
+     "comparison_group": "U.S.-born Latinos",
+     "comparison_reading": "17%",
+     "question": "Should immigrants living in the U.S. illegally be deported in all cases, some cases or no cases?",
+     "source_title": "What Latinos think about the Trump administration's deportation efforts",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/race-and-ethnicity/2025/11/24/what-latinos-think-about-the-trump-administrations-deportation-efforts/",
+     "quote": "those born in the U.S. are more likely than immigrants to say they support deportation in all cases"
+    }
+   },
+   {
+    "premise": "Children born in the U.S. are citizens by birth, whatever their parents' immigration status.",
+    "weighed_less_by": "U.S. adults overall, of whom a smaller majority (56%) disapproved of efforts to end birthright citizenship in February 2025.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In fall 2025, 69% of immigrant voters disapproved of efforts to end birthright citizenship, against 56% of U.S. adults in a February 2025 Pew survey.",
+     "group_reading": "69% of immigrant voters",
+     "comparison_group": "U.S. adults",
+     "comparison_reading": "56%",
+     "source_title": "KFF/New York Times 2025 Survey of Immigrants: Political Implications of Immigrant Voters' Views on Immigration Enforcement",
+     "publisher": "KFF",
+     "year": "2025",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/kff-new-york-times-2025-survey-of-immigrants-political-implications-of-immigrant-voters-views-on-immigration-enforcement/",
+     "quote": "immigrant voters disapprove of efforts to end birthright citizenship, compared to 56% of U.S. adults overall"
+    }
+   },
+   {
+    "premise": "Life in the U.S. should be judged against life in the country a person left.",
+    "weighed_less_by": "U.S.-born adults, who have no birth country abroad to measure the U.S. against.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In fall 2025, 70% of immigrants said they would still choose to move to the U.S., despite rising fear of enforcement.",
+     "group_reading": "70%",
+     "question": "Knowing what you know now, would you still choose to move to the U.S.?",
+     "source_title": "KFF/New York Times 2025 Survey of Immigrants: Worries and Experiences Amid Increased Immigration Enforcement",
+     "publisher": "KFF",
+     "year": "2025",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/kff-new-york-times-2025-survey-of-immigrants-worries-and-experiences-amid-increased-immigration-enforcement/",
+     "quote": "seven in ten (70%) immigrants say they would still choose to move to the U.S."
+    }
+   }
+  ],
+  "conclusions": [
+   {
+    "conclusion": "Government health insurance for immigrants living in the U.S. without legal status is a good idea.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In 2023, 59% of immigrants called government health insurance for undocumented immigrants a good idea, against 30% of U.S.-born adults.",
+     "group_reading": "59%",
+     "comparison_group": "U.S.-born adults",
+     "comparison_reading": "30%",
+     "source_title": "Political Preferences and Views on U.S. Immigration Policy Among Immigrants in the U.S.: A Snapshot from the 2023 KFF/LA Times Survey of Immigrants",
+     "publisher": "KFF",
+     "year": "2023",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/political-preferences-and-views-on-us-immigration-policy-among-immigrants-in-the-us/",
+     "quote": "Nearly twice the share (59%) of immigrants than U.S.-born adults (30%) say this policy is a “good idea.”"
+    }
+   },
+   {
+    "conclusion": "U.S. enforcement of immigration laws is not tough enough.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In 2023, 18% of immigrants said U.S. enforcement of immigration laws was not tough enough, against 52% of U.S.-born adults; 35% of immigrants were not sure.",
+     "group_reading": "18%",
+     "comparison_group": "U.S.-born adults",
+     "comparison_reading": "52%",
+     "question": "Is U.S. enforcement of immigration laws too tough, about right or not tough enough?",
+     "source_title": "Political Preferences and Views on U.S. Immigration Policy Among Immigrants in the U.S.: A Snapshot from the 2023 KFF/LA Times Survey of Immigrants",
+     "publisher": "KFF",
+     "year": "2023",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/political-preferences-and-views-on-us-immigration-policy-among-immigrants-in-the-us/",
+     "quote": "U.S.-born adults are much more likely to say that enforcement of these laws is “not tough enough” (52%)"
+    }
+   },
+   {
+    "conclusion": "Stepped-up immigration enforcement in 2025 has left Latinos in the U.S. feeling less safe.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In October 2025, 52% of Latino immigrants said they felt less safe because of immigration enforcement, against 45% of U.S.-born Latinos.",
+     "group_reading": "52% of Latino immigrants",
+     "comparison_group": "U.S.-born Latinos",
+     "comparison_reading": "45%",
+     "source_title": "Latinos' experiences with immigration enforcement in the second Trump administration",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/race-and-ethnicity/2025/11/24/latinos-experiences-with-immigration-enforcement-in-the-second-trump-administration/",
+     "quote": "52% of immigrants say they feel less safe, versus 45% of those born in the U.S."
+    }
+   },
+   {
+    "conclusion": "Latino immigrants have reason to worry that someone close to them could be deported.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In October 2025, 63% of Latino immigrants worried that they or someone close to them might be deported, against 46% of U.S.-born Latinos.",
+     "group_reading": "63% of Latino immigrants",
+     "comparison_group": "U.S.-born Latinos",
+     "comparison_reading": "46%",
+     "source_title": "Latinos' experiences with immigration enforcement in the second Trump administration",
+     "publisher": "Pew Research Center",
+     "year": "2025",
+     "url": "https://www.pewresearch.org/race-and-ethnicity/2025/11/24/latinos-experiences-with-immigration-enforcement-in-the-second-trump-administration/",
+     "quote": "63% of immigrants worry they or someone close to them might be deported, compared with 46% of the U.S. born."
+    }
+   }
+  ],
+  "record": [
+   {
+    "did": "Naturalized citizens split their 2024 presidential votes almost evenly, 51% for Harris and 47% for Trump, after backing Biden 59% to 38% in 2020.",
+    "predicts": [],
+    "contradicts": [
+     0,
+     2
+    ],
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Pew Research Center's study of validated 2024 voters, naturalized citizens made up 9% of voters and split 51% for Harris and 47% for Trump.",
+     "group_reading": "51% Harris, 47% Trump",
+     "source_title": "Behind Trump's 2024 victory, a more racially and ethnically diverse voter coalition",
+     "publisher": "Pew Research Center",
+     "year": "2024",
+     "url": "https://www.pewresearch.org/politics/2025/06/26/behind-trumps-2024-victory-a-more-racially-and-ethnically-diverse-voter-coalition/",
+     "quote": "split their votes about evenly, with 51% voting for Harris and 47% for Trump."
+    }
+   },
+   {
+    "did": "Immigrants took U.S. citizenship in large numbers: 818,500 people were naturalized in fiscal year 2024.",
+    "predicts": [
+     2,
+     11
+    ],
+    "evidence": {
+     "kind": "statistics",
+     "finding": "U.S. Citizenship and Immigration Services naturalized 818,500 people in fiscal year 2024, and more than 2.6 million over three years.",
+     "group_reading": "818,500",
+     "source_title": "Naturalization Statistics",
+     "publisher": "U.S. Citizenship and Immigration Services",
+     "year": "2024",
+     "url": "https://www.uscis.gov/citizenship-resource-center/naturalization-statistics",
+     "quote": "USCIS welcomed 818,500 new citizens in fiscal year 2024."
+    }
+   },
+   {
+    "did": "Immigrants worked or looked for work at a higher rate than U.S.-born adults in 2025 and made up 19.1% of the U.S. civilian labor force.",
+    "predicts": [
+     4
+    ],
+    "evidence": {
+     "kind": "statistics",
+     "finding": "In 2025, the foreign born made up 19.1% of the U.S. civilian labor force, with a participation rate of 66.3% against 61.6% for the native born.",
+     "group_reading": "66.3%",
+     "comparison_group": "U.S.-born adults",
+     "comparison_reading": "61.6%",
+     "source_title": "Foreign-Born Workers: Labor Force Characteristics, 2025",
+     "publisher": "U.S. Bureau of Labor Statistics",
+     "year": "2025",
+     "url": "https://www.bls.gov/news.release/forbrn.nr0.htm",
+     "quote": "In 2025, the foreign born accounted for 19.1 percent of the U.S. civilian labor force."
+    }
+   },
+   {
+    "did": "U.S. residents sent $106.5 billion in personal remittances abroad in 2025, a World Bank figure that counts transfers by all residents and not only immigrants.",
+    "predicts": [
+     7
+    ],
+    "evidence": {
+     "kind": "statistics",
+     "finding": "World Bank data put personal remittances paid from the United States at $106.5 billion in 2025, up from $98.4 billion in 2023.",
+     "group_reading": "$106,528,000,000",
+     "source_title": "Personal remittances, paid (current US$): United States",
+     "publisher": "World Bank",
+     "year": "2025",
+     "url": "https://api.worldbank.org/v2/country/USA/indicator/BM.TRF.PWKR.CD.DT?format=json&date=2019:2025",
+     "quote": "Personal remittances, paid (current US$)"
+    }
+   },
+   {
+    "did": "Holders of Temporary Protected Status, led by the National TPS Alliance, sued in 2025 to stop the federal government from ending that status for Venezuelans and Haitians.",
+    "predicts": [
+     0,
+     2,
+     4
+    ],
+    "evidence": {
+     "kind": "news",
+     "finding": "The National TPS Alliance, which represents hundreds of thousands of TPS holders, was lead plaintiff in the suit, which the Supreme Court let the government's termination for Venezuelans proceed in pending appeal on October 3, 2025.",
+     "source_title": "TPS Holders and Advocates Denounce Supreme Court Ruling in NTPSA 1 v. Noem",
+     "publisher": "UCLA School of Law",
+     "year": "2025",
+     "url": "https://law.ucla.edu/news/tps-holders-and-advocates-denounce-supreme-court-ruling-ntpsa-1-v-noem",
+     "quote": "the lead plaintiff which represents hundreds of thousands of TPS holder members"
+    }
+   },
+   {
+    "did": "Since January 2025, 43% of immigrants say they or a family member started carrying proof of immigration status.",
+    "predicts": [
+     0,
+     1
+    ],
+    "evidence": {
+     "kind": "survey",
+     "finding": "In fall 2025, 43% of immigrants said they or a family member had started carrying proof of status since January 2025, including 62% of lawfully present immigrants.",
+     "group_reading": "43%",
+     "source_title": "KFF/New York Times 2025 Survey of Immigrants: Worries and Experiences Amid Increased Immigration Enforcement",
+     "publisher": "KFF",
+     "year": "2025",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/kff-new-york-times-2025-survey-of-immigrants-worries-and-experiences-amid-increased-immigration-enforcement/",
+     "quote": "carrying proof of status (43%)"
+    }
+   }
+  ],
+  "splits": [
+   {
+    "split": "Worry about detention or deportation rises steeply from naturalized citizens to lawfully present immigrants to likely undocumented immigrants.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In fall 2025, 50% of lawfully present immigrants worried that they or a family member could be detained or deported, against 31% of naturalized citizens and 75% of likely undocumented immigrants.",
+     "group_reading": "50% of lawfully present immigrants",
+     "comparison_group": "naturalized citizens",
+     "comparison_reading": "31%",
+     "source_title": "KFF/New York Times 2025 Survey of Immigrants: Worries and Experiences Amid Increased Immigration Enforcement",
+     "publisher": "KFF",
+     "year": "2025",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/kff-new-york-times-2025-survey-of-immigrants-worries-and-experiences-amid-increased-immigration-enforcement/",
+     "quote": "half (50%) of lawfully present immigrants now say they worry about this"
+    }
+   },
+   {
+    "split": "Immigrant voters back border security more readily than President Trump's immigration policy as a whole in his second term.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In fall 2025, 62% of immigrant voters approved of President Trump's handling of security at the southern border, against 44% who approved of his handling of immigration policy overall.",
+     "group_reading": "62% approve of border security handling",
+     "comparison_reading": "44% approve of immigration handling overall",
+     "source_title": "KFF/New York Times 2025 Survey of Immigrants: Political Implications of Immigrant Voters' Views on Immigration Enforcement",
+     "publisher": "KFF",
+     "year": "2025",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/kff-new-york-times-2025-survey-of-immigrants-political-implications-of-immigrant-voters-views-on-immigration-enforcement/",
+     "quote": "most immigrant voters (62%) approve of the president’s handling of security at the southern border"
+    }
+   },
+   {
+    "split": "Immigrant voters split sharply by party on deportations from inside the country.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In fall 2025, 80% of Republican immigrant voters approved of increased deportation efforts, against 17% of Democratic immigrant voters.",
+     "group_reading": "80% of Republican immigrant voters",
+     "comparison_group": "Democratic immigrant voters",
+     "comparison_reading": "17%",
+     "source_title": "KFF/New York Times 2025 Survey of Immigrants: Political Implications of Immigrant Voters' Views on Immigration Enforcement",
+     "publisher": "KFF",
+     "year": "2025",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/kff-new-york-times-2025-survey-of-immigrants-political-implications-of-immigrant-voters-views-on-immigration-enforcement/",
+     "quote": "Republican immigrant voters are about four times as likely as Democrats to say they approve"
+    }
+   },
+   {
+    "split": "Immigrants from South America, Central America and the Caribbean pick the Republican Party as their best fit more often than immigrants from Mexico.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In 2023, 18% of immigrants from South America, 15% from Central America and 18% from the Caribbean said the Republican Party best represents their views, against 7% of immigrants from Mexico.",
+     "group_reading": "18% from South America",
+     "comparison_group": "immigrants from Mexico",
+     "comparison_reading": "7%",
+     "source_title": "Political Preferences and Views on U.S. Immigration Policy Among Immigrants in the U.S.: A Snapshot from the 2023 KFF/LA Times Survey of Immigrants",
+     "publisher": "KFF",
+     "year": "2023",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/political-preferences-and-views-on-us-immigration-policy-among-immigrants-in-the-us/",
+     "quote": "Immigrants from South America (18%), Central America (15%), and the Caribbean (18%)"
+    }
+   },
+   {
+    "split": "Long-settled immigrants speak English proficiently more often than recent arrivals.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "In 2023, 57% of immigrants who came to the U.S. before 2000 were proficient English speakers, against 47% of those who arrived in 2010 or later.",
+     "group_reading": "57% of immigrants who arrived before 2000",
+     "comparison_group": "immigrants who arrived in 2010 or later",
+     "comparison_reading": "47%",
+     "source_title": "Key findings about U.S. immigrants",
+     "publisher": "Pew Research Center",
+     "year": "2023",
+     "url": "https://www.pewresearch.org/short-reads/2025/08/21/key-findings-about-us-immigrants/",
+     "quote": "Some 57% of immigrants who came to the U.S. before 2000 are proficient English speakers"
+    }
+   }
+  ],
+  "not_found": [
+   "No AP VoteCast figure for how naturalized citizens voted in 2024 was found; the 2024 vote figure here is Pew's, from its study of validated voters.",
+   "No current count of people waiting abroad for family-sponsored immigrant visas was found.",
+   "No survey asking immigrants themselves about visa backlogs or waiting times for relatives was found.",
+   "No national U.S.-born figure for limited English proficiency was found to set beside the immigrant figure.",
+   "No survey comparing immigrant and U.S.-born workers on unfair treatment at work or unpaid wages was found.",
+   "No survey of immigrants' views on work permits for people with pending asylum, parole or Temporary Protected Status cases was found.",
+   "No fiscal year 2025 naturalization total was found.",
+   "No survey of immigrants' views on enforcement broken down by years in the U.S. was found.",
+   "No survey of U.S.-born adults on sending money abroad was found.",
+   "Migration Policy Institute data could not be opened."
+  ]
+ },
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "confirmed",
+    "note": "Pew short read of Aug. 21, 2025 gives 51.9 million immigrants as of June 2025, 15.4% of the population, and names the record 53.3 million in January 2025.",
+    "quote": "As of June 2025, 51.9 million immigrants lived in the U.S., making up 15.4% of the nation's population.",
+    "url": "https://www.pewresearch.org/short-reads/2025/08/21/key-findings-about-us-immigrants/"
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "confirmed",
+    "note": "The report of March 26, 2025 (American Trends Panel Wave 164) says one in three immigrants worry, against 16% of U.S.-born adults. Pew's June short read gives the March figure as exactly 33%.",
+    "quote": "One-in-three immigrants in the country worry they or someone close to them could be deported.",
+    "url": "https://www.pewresearch.org/race-and-ethnicity/2025/03/26/personal-impacts-of-deportations-and-arrests-on-u-s-adults"
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "confirmed",
+    "note": "Survey of June 2 to 8, 2025: 43% of immigrants, 34% of the second generation and 17% of the third or higher generation (U.S.-born parents) worry a lot or some.",
+    "quote": "About four-in-ten immigrants (43%) say they worry a lot or some, up from 33% in March.",
+    "url": "https://www.pewresearch.org/short-reads/2025/06/27/about-1-in-4-us-adults-worry-they-or-someone-close-to-them-could-be-deported/"
+   },
+   {
+    "id": "n0.e2",
+    "verdict": "confirmed",
+    "note": "KFF/New York Times 2025 Survey of Immigrants, Aug. 28 to Oct. 20, 2025, 1,805 immigrant adults. The comparison is with immigrants in 2023, not with U.S.-born adults.",
+    "quote": "Forty-one percent of immigrants now fear they or a family member could be detained or deported, up sharply from 26% in 2023.",
+    "url": "https://www.kff.org/racial-equity-and-health-policy/immigrants-report-rising-fear-negative-economic-and-health-impacts-and-changing-political-views-during-the-first-year-of-president-trumps-second-term/"
+   },
+   {
+    "id": "n0.a0",
+    "verdict": "confirmed",
+    "note": "The June 2025 short read gives 34% for second-generation U.S.-born adults, against 43% of immigrants and 17% of the third or higher generation.",
+    "quote": "34% of U.S.-born adults with at least one immigrant parent (second generation) are worried about deportations",
+    "url": "https://www.pewresearch.org/short-reads/2025/06/27/about-1-in-4-us-adults-worry-they-or-someone-close-to-them-could-be-deported/"
+   },
+   {
+    "id": "n0.a1",
+    "verdict": "confirmed",
+    "note": "Pew's survey of Latino adults, Oct. 6 to 16, 2025: 63% of Latino immigrants and 46% of U.S.-born Latinos worry that they or someone close to them might be deported.",
+    "quote": "63% of immigrants worry they or someone close to them might be deported, compared with 46% of the U.S. born.",
+    "url": "https://www.pewresearch.org/race-and-ethnicity/2025/11/24/latinos-experiences-with-immigration-enforcement-in-the-second-trump-administration/"
+   },
+   {
+    "id": "n0.a2",
+    "verdict": "confirmed",
+    "note": "KFF says the share of naturalized citizens who worry that they or a family member could be detained or deported rose from 12% in 2023 to 31% in 2025. The overall figure is 41%, so noncitizens are higher.",
+    "quote": "compared to 2023 (31% vs. 12%)",
+    "url": "https://www.kff.org/racial-equity-and-health-policy/kff-new-york-times-2025-survey-of-immigrants-worries-and-experiences-amid-increased-immigration-enforcement/"
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "confirmed",
+    "note": "Pew's March 26, 2025 report gives 30% of immigrants worried about being asked to prove their status, against 9% of U.S.-born adults.",
+    "quote": "higher than the share among U.S.-born adults (9%)",
+    "url": "https://www.pewresearch.org/race-and-ethnicity/2025/03/26/personal-impacts-of-deportations-and-arrests-on-u-s-adults"
+   },
+   {
+    "id": "n1.e1",
+    "verdict": "confirmed",
+    "note": "The quote appears in the same March 2025 report.",
+    "quote": "Immigrants (12%) are more likely than those who are U.S. born (2%) to say they recently began to carry such documents.",
+    "url": "https://www.pewresearch.org/race-and-ethnicity/2025/03/26/personal-impacts-of-deportations-and-arrests-on-u-s-adults"
+   },
+   {
+    "id": "n1.e2",
+    "verdict": "confirmed",
+    "note": "KFF: 43% say they or a family member started carrying proof of status since January 2025. A separate sentence gives 62% of lawfully present immigrants and 31% of naturalized citizens who say they have started carrying it. That 31% is a different measure from the 31% of naturalized citizens who worry about detention.",
+    "quote": "carrying proof of status (43%)",
+    "url": "https://www.kff.org/racial-equity-and-health-policy/kff-new-york-times-2025-survey-of-immigrants-worries-and-experiences-amid-increased-immigration-enforcement/"
+   },
+   {
+    "id": "n1.a0",
+    "verdict": "confirmed",
+    "note": "Pew, October 2025 survey of Latinos: 5% of Latinos overall were stopped by authorities and questioned about their status in the last six months. The figure is 6% for the U.S.-born and 4% for immigrants.",
+    "quote": "Those born in the U.S. are just as likely as immigrants to say this has happened to them (6% and 4%, respectively).",
+    "url": "https://www.pewresearch.org/race-and-ethnicity/2025/11/24/latinos-experiences-with-immigration-enforcement-in-the-second-trump-administration/"
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "confirmed",
+    "note": "KFF/LA Times Survey of Immigrants, April 10 to June 12, 2023. The U.S.-born figure comes from a separate KFF comparison survey of 1,049 U.S.-born adults, June 29 to July 9, 2023.",
+    "quote": "with about eight in ten immigrants (79%) and two-thirds of U.S.-born adults saying this is a \"good idea.\"",
+    "url": "https://www.kff.org/racial-equity-and-health-policy/political-preferences-and-views-on-us-immigration-policy-among-immigrants-in-the-us/"
+   },
+   {
+    "id": "n2.e1",
+    "verdict": "confirmed",
+    "note": "KFF says 69% of immigrant voters (registered voters, n=1,055) disapprove, compared to 56% of U.S. adults overall in a February 2025 Pew survey. The comparison group is all U.S. adults, immigrants included, not U.S.-born adults, and it comes from a different survey.",
+    "quote": "immigrant voters disapprove of efforts to end birthright citizenship, compared to 56% of U.S. adults overall",
+    "url": "https://www.kff.org/racial-equity-and-health-policy/kff-new-york-times-2025-survey-of-immigrants-political-implications-of-immigrant-voters-views-on-immigration-enforcement/"
+   },
+   {
+    "id": "n2.a0",
+    "verdict": "confirmed",
+    "note": "The 2023 KFF report gives 55% of Republican-leaning immigrants.",
+    "quote": "though fewer (55%) Republican-leaning immigrants say this is a good idea.",
+    "url": "https://www.kff.org/racial-equity-and-health-policy/political-preferences-and-views-on-us-immigration-policy-among-immigrants-in-the-us/"
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "corrected",
+    "note": "All four immigrant figures come from the KFF/New York Times survey, but the 6% for U.S.-born adults does not. KFF takes it from its own analysis of the 2025 Current Population Survey (CPS-ASEC), endnote 1. As written, the finding attributes both readings to one survey.",
+    "finding": "In the fall 2025 KFF/New York Times survey, 15% of immigrant adults ages 18 and older were uninsured (7% of naturalized citizens, 21% of lawfully present immigrants and 46% of likely undocumented immigrants), against 6% of U.S.-born adults in KFF's analysis of the 2025 Current Population Survey.",
+    "group_reading": "15%",
+    "comparison_reading": "6%",
+    "quote": "In comparison, 6% of U.S.-born adults ages 18 and older and 8% of U.S.-born adults ages 18-64 say they lack coverage.",
+    "url": "https://www.kff.org/immigrant-health/kff-new-york-times-2025-survey-of-immigrants-health-and-health-care-experiences-during-the-second-trump-administration/",
+    "kind": "survey"
+   },
+   {
+    "id": "n3.e1",
+    "verdict": "confirmed",
+    "note": "2023 KFF/LA Times survey, with the U.S.-born comparison survey: 59% of immigrants against 30% of U.S.-born adults.",
+    "quote": "Nearly twice the share (59%) of immigrants than U.S.-born adults (30%) say this policy is a \"good idea.\"",
+    "url": "https://www.kff.org/racial-equity-and-health-policy/political-preferences-and-views-on-us-immigration-policy-among-immigrants-in-the-us/"
+   },
+   {
+    "id": "n3.a0",
+    "verdict": "confirmed",
+    "note": "As of 2025, 46% of likely undocumented and 21% of lawfully present immigrant adults were uninsured, against 7% of naturalized citizens and 6% of U.S.-born citizens.",
+    "quote": "less than one in ten naturalized citizen (7%) and U.S.-born citizen (6%) adults",
+    "url": "https://www.kff.org/racial-equity-and-health-policy/key-facts-on-health-coverage-of-immigrants/"
+   },
+   {
+    "id": "n3.a1",
+    "verdict": "confirmed",
+    "note": "Naturalized citizens: 49% good idea, 48% bad idea (2023). Likely undocumented immigrants were at 85% and lawfully present immigrants at 68%.",
+    "quote": "naturalized citizens are split, with half saying it is a \"good idea\" (49%)",
+    "url": "https://www.kff.org/racial-equity-and-health-policy/political-preferences-and-views-on-us-immigration-policy-among-immigrants-in-the-us/"
+   },
+   {
+    "id": "n3.a2",
+    "verdict": "confirmed",
+    "note": "The sentence appears in the Findings section. The Key Takeaways say undocumented immigrants are prohibited from federally funded coverage. The inference about wanting insurance is reasoning, not a fact to check.",
+    "quote": "Undocumented immigrants are not eligible for any federally-funded health coverage",
+    "url": "https://www.kff.org/immigrant-health/kff-new-york-times-2025-survey-of-immigrants-health-and-health-care-experiences-during-the-second-trump-administration/"
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "confirmed",
+    "note": "BLS release of May 19, 2026: foreign born 66.3%, native born 61.6%. The population is people 16 and over, not strictly adults, and the 2025 averages use 11 months of data.",
+    "quote": "The labor force participation rate of the foreign born was little changed at 66.3 percent in 2025.",
+    "url": "https://www.bls.gov/news.release/forbrn.nr0.htm"
+   },
+   {
+    "id": "n4.e1",
+    "verdict": "confirmed",
+    "note": "The 2023 KFF/LA Times survey lists this as the most common major reason for coming.",
+    "quote": "seeking better economic and job opportunities (75% say this is a major reason they came to the U.S.)",
+    "url": "https://www.kff.org/racial-equity-and-health-policy/kff-la-times-survey-of-immigrants/"
+   },
+   {
+    "id": "n4.a0",
+    "verdict": "confirmed",
+    "note": "BLS gives 4.2% for the foreign born and says the native-born jobless rate rose to 4.3% in 2025.",
+    "quote": "The unemployment rate of the foreign born was 4.2 percent in 2025, unchanged from the year prior.",
+    "url": "https://www.bls.gov/news.release/forbrn.nr0.htm"
+   },
+   {
+    "id": "n4.a2",
+    "verdict": "confirmed",
+    "note": "BLS says 2025 annual estimates were 11-month averages that exclude October and are not strictly comparable with other years.",
+    "quote": "The Current Population Survey (CPS) for October 2025 was not collected due to the federal government shutdown.",
+    "url": "https://www.bls.gov/news.release/forbrn.nr0.htm"
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "confirmed",
+    "note": "The settings listed are a store or restaurant (27%), police (21%) and buying or renting a home (17%).",
+    "quote": "About four in ten (38%) immigrants say they have ever received worse treatment than people born in the U.S.",
+    "url": "https://www.kff.org/racial-equity-and-health-policy/kff-la-times-survey-of-immigrants/"
+   },
+   {
+    "id": "n5.e1",
+    "verdict": "confirmed",
+    "note": "The sentence continues: in at least one of five ways asked about on the survey.",
+    "quote": "About half (47%) of all working immigrants say they have ever been treated differently or unfairly at work",
+    "url": "https://www.kff.org/racial-equity-and-health-policy/kff-la-times-survey-of-immigrants/"
+   },
+   {
+    "id": "n5.e2",
+    "verdict": "confirmed",
+    "note": "The figure appears in the workplace section's list of forms of unfair treatment.",
+    "quote": "About one in five working immigrants say they have not been paid for all their hours or overtime (22%)",
+    "url": "https://www.kff.org/racial-equity-and-health-policy/kff-la-times-survey-of-immigrants/"
+   },
+   {
+    "id": "n5.a1",
+    "verdict": "confirmed",
+    "note": "The 21% is for all immigrants: worse treatment than U.S.-born people in interactions with the police. The 38% for Black immigrants is on the same police measure ('four in ten (38%) Black immigrants say they have ever received worse treatment than people born in the U.S. ... in interactions with the police'). It is not the overall 38% across all settings.",
+    "quote": "in interactions with the police (21%)",
+    "url": "https://www.kff.org/racial-equity-and-health-policy/kff-la-times-survey-of-immigrants/"
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "corrected",
+    "note": "Brookings (Frimpong and Sanchez, Nov. 13, 2024) calls the source 'a YouGov national survey' of 'over roughly 43,000 immigrant voters', taken October 25 to 27, and links to a Washington Post article. It never calls it a Washington Post/YouGov poll. The Post article returned 403, so the joint label could not be confirmed. Brookings gives no percentages for education and says 'migrant voters'.",
+    "finding": "Brookings analysts, citing a YouGov national survey of roughly 43,000 immigrant voters taken October 25 to 27, 2024 and linked to a Washington Post report, say that immigrant voters ranked crime and education as more salient issues than U.S.-born voters did.",
+    "group_reading": "immigrant voters ranked education as more salient",
+    "comparison_reading": "U.S.-born voters ranked education as less salient",
+    "quote": "migrant voters ranked crime and education as more salient than the U.S. native-born electorate",
+    "url": "https://www.brookings.edu/articles/americas-immigrant-voters-and-the-2024-presidential-election",
+    "kind": "expert_data"
+   },
+   {
+    "id": "n6.e1",
+    "verdict": "confirmed",
+    "note": "From the same sentence on major reasons for coming, in the 2023 KFF/LA Times survey.",
+    "quote": "for better educational opportunities (62%)",
+    "url": "https://www.kff.org/racial-equity-and-health-policy/kff-la-times-survey-of-immigrants/"
+   },
+   {
+    "id": "n6.e2",
+    "verdict": "confirmed",
+    "note": "The LEP brief does not tie the 47% to a source. The main KFF/LA Times 2023 survey report says: 'Slightly less than half (47%) of immigrant adults report having limited English proficiency'. KFF defines LEP as speaking English less than very well.",
+    "quote": "About half (47%) of immigrant adults in the U.S. have limited English proficiency (LEP)",
+    "url": "https://www.kff.org/racial-equity-and-health-policy/five-key-facts-about-immigrants-with-limited-english-proficiency/"
+   },
+   {
+    "id": "n6.a1",
+    "verdict": "corrected",
+    "note": "Pew: 52% of immigrants ages 5 and older are proficient, 57% of those who arrived before 2000 and 47% of those who arrived in 2010 or later. So 43% of pre-2000 arrivals are still not proficient, against 53% of recent arrivals. The source supports a modest gap by arrival period, not a need for language help that falls mostly on recent arrivals.",
+    "finding": "Pew Research Center reported in 2025 that 57% of immigrants who came to the U.S. before 2000 are proficient English speakers, against 47% of those who arrived in 2010 or later, so limited English is somewhat more common among recent arrivals but far from confined to them.",
+    "group_reading": "47% of immigrants arriving in 2010 or later are proficient",
+    "comparison_reading": "57% of immigrants arriving before 2000 are proficient",
+    "quote": "Some 57% of immigrants who came to the U.S. before 2000 are proficient English speakers",
+    "url": "https://www.pewresearch.org/short-reads/2025/08/21/key-findings-about-us-immigrants/",
+    "kind": "statistics"
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "confirmed",
+    "note": "The 2023 KFF/LA Times Survey of Immigrants (fielded April 10 to June 12, 2023) says close to half of immigrants send money at least occasionally: 8% send small amounts regularly, 2% large amounts regularly and 35% occasionally or when able, while 55% send none. The page has no U.S.-born comparison."
+   },
+   {
+    "id": "n7.e1",
+    "verdict": "confirmed",
+    "note": "Source: 'Smaller but sizeable shares say other factors such as joining family members (42%) or escaping unsafe or violent conditions (31%) were major reasons they came.' The share is of all immigrant adults in the 2023 survey."
+   },
+   {
+    "id": "n7.e2",
+    "verdict": "confirmed",
+    "note": "DHS OHSS Yearbook 2023, Table 6, gives FY2023 Total 1,172,910, Immediate relatives of U.S. citizens 551,590 and Family-sponsored preferences 204,240. These sum to 755,830 (64.4%). The table rounds cells to the nearest ten."
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "corrected",
+    "finding": "In 2023, 28% of immigrant adults said they or someone living with them had received government assistance with food, housing or health care in the past 12 months, the same share as U.S.-born adults (28%).",
+    "group_reading": "28%",
+    "comparison_reading": "28%",
+    "quote": "with food, housing, or health care in the past 12 months, the same share as U.S.-born adults (28%)",
+    "url": "https://www.kff.org/racial-equity-and-health-policy/health-and-health-care-experiences-of-immigrants-the-2023-kff-la-times-survey-of-immigrants/",
+    "note": "The figures and comparison are right, but the source measures receipt by 'they or someone living with them'. The finding says the immigrants themselves received the help."
+   },
+   {
+    "id": "n8.e1",
+    "verdict": "confirmed",
+    "note": "KFF news release of November 18, 2025, on the KFF/New York Times 2025 Survey of Immigrants (fielded August 28 to October 20, 2025): 'About half of immigrants report struggling to pay for housing, food, or health care, up from 31% in 2023.'"
+   },
+   {
+    "id": "n8.a0",
+    "verdict": "confirmed",
+    "note": "The source says 11% of immigrant adults stopped participating in a government program that helps pay for food, housing or health care since January 2025, because they did not want to draw attention to their own or a family member's immigration status. The rate is 42% among likely undocumented immigrants and 17% among immigrant parents."
+   },
+   {
+    "id": "n9.e0",
+    "verdict": "confirmed",
+    "note": "Source: 'most say they saw a health care provider in the past year (77%)' and 'Roughly eight in ten of U.S.-born adults also say they had a health care visit in the past year.' Both come from the 2023 KFF/LA Times survey."
+   },
+   {
+    "id": "n9.a0",
+    "verdict": "confirmed",
+    "note": "Source: 74% of immigrant adults have a doctor or other provider in the U.S. they trust to answer health questions. 'This is lower than the share of U.S.-born adults (83%)...'"
+   },
+   {
+    "id": "n9.a1",
+    "verdict": "confirmed",
+    "note": "Source: 'Nearly half (48%) of likely undocumented immigrants and 14% of immigrant adults overall say they or a family member have avoided seeking medical care since January 2025 due to immigration-related concerns.'"
+   },
+   {
+    "id": "n10.e0",
+    "verdict": "confirmed",
+    "note": "Source: 'As of 2025, almost half (46%) of likely undocumented immigrant adults and one in five (21%) lawfully present immigrant adults reported being uninsured compared to less than one in ten naturalized citizen (7%) and U.S.-born citizen (6%) adults.' Two caveats. KFF's 'lawfully present' includes green card holders. Figure 3 cites both the 2025 survey and CPS-ASEC 2025, and since the survey sampled only people born abroad, the 6% U.S.-born figure likely comes from CPS-ASEC."
+   },
+   {
+    "id": "n10.e1",
+    "verdict": "corrected",
+    "finding": "KFF reports that under the 2025 reconciliation law, Medicare eligibility will be limited to lawfully present immigrants who are lawful permanent residents, Cuban and Haitian entrants, or people living in the U.S. under a Compact of Free Association, with current beneficiaries outside those groups losing coverage no later than January 4, 2027.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "Medicare eligibility also will be limited to lawfully present immigrants who are LPRs, Cuban and Haitian entrants, and people residing in the U.S. under COFA",
+    "url": "https://www.kff.org/racial-equity-and-health-policy/key-facts-on-health-coverage-of-immigrants/",
+    "kind": "expert_claim",
+    "note": "The finding left out Cuban and Haitian entrants and COFA residents, so it overstated the restriction. The same page also says refugees and asylees without green cards lose Medicaid and CHIP eligibility (effective October 1, 2026) and subsidized Marketplace coverage (from January 1, 2027). Those facts bear more directly on need 10. The page was published May 19, 2026 and updated June 12, 2026."
+   },
+   {
+    "id": "n10.a0",
+    "verdict": "confirmed",
+    "note": "Source: 'Immigrant adults who live in states that provide more expansive coverage are about half as likely to be uninsured compared with those living in states with less expansive policies (11% vs. 23%).' Fall 2025 KFF/New York Times survey."
+   },
+   {
+    "id": "n11.e0",
+    "verdict": "confirmed",
+    "note": "Read the PDF: a DOJ Civil Division memo dated June 11, 2025, from AAG Brett A. Shumate to all Civil Division employees, titled 'Civil Division Enforcement Priorities'. Section 5 has the quoted sentence word for word."
+   },
+   {
+    "id": "n11.e1",
+    "verdict": "confirmed",
+    "note": "Source: more than twice as many naturalized citizens now say they worry that they or a family member could be detained or deported, compared to 2023 (31% vs. 12%). The survey was fielded August 28 to October 20, 2025. It sampled only people born abroad, so it has no U.S.-born comparison."
+   },
+   {
+    "id": "n11.a0",
+    "verdict": "confirmed",
+    "note": "Nine of the memo's ten categories involve national security, war crimes, gangs, undisclosed felonies, violent or sex crimes, fraud, or fraud and misrepresentation in naturalization. The tenth is any other case the Division finds sufficiently important. The memo says 'these categories do not limit the Civil Division from pursuing any particular case' and that it may pursue cases outside them."
+   },
+   {
+    "id": "n12.e0",
+    "verdict": "confirmed",
+    "note": "Source: 'Some immigrants also report taking precautionary measures such as carrying proof of status (43%) or making family plans in case of detention or deportation (21%).' The base is all immigrants, not parents, and the chart counts things they or a family member did since January 2025."
+   },
+   {
+    "id": "n12.e1",
+    "verdict": "confirmed",
+    "note": "Source: 'About one in five (18%) immigrant parents say that their child's well-being has been impacted due to immigration-related worries since January 2025.' This is a KFF news release of November 18, 2025 on the KFF/New York Times 2025 Survey of Immigrants."
+   },
+   {
+    "id": "n12.e2",
+    "verdict": "confirmed",
+    "note": "Source: 22% of immigrants say they personally know someone who has been arrested, detained or deported 'since President Trump took office' (January 2025)."
+   },
+   {
+    "id": "s0",
+    "verdict": "confirmed",
+    "note": "The KFF/New York Times 2025 Survey of Immigrants (fielded Aug 28 to Oct 20, 2025) says 74% of immigrants see educational opportunities for themselves or their children as better as a result of moving to the U.S. The figure is for all immigrants."
+   },
+   {
+    "id": "s1",
+    "verdict": "confirmed",
+    "note": "The KFF report on the 2023 KFF/LA Times Survey of Immigrants (fielded Apr 10 to Jun 12, 2023) says 46% of immigrants think the Democratic Party represents the interests of immigrants, \"more than twice the share who say the same about the Republican Party (20%).\""
+   },
+   {
+    "id": "s2",
+    "verdict": "confirmed",
+    "note": "The KFF political-implications report quotes the sentence exactly and says the share is \"up from a third who said the same in 2023.\" Survey fielded Aug 28 to Oct 20, 2025."
+   },
+   {
+    "id": "s3",
+    "verdict": "confirmed",
+    "note": "The chart title reads \"About One-Third of Immigrants Say the Trump Administration's Immigration Enforcement Activities Have Had a Negative Impact on Their Families.\" The text gives 35% overall, including 60% of likely undocumented immigrants. It also gives 38% for lawfully present immigrants and 40% for immigrant parents."
+   },
+   {
+    "id": "a0",
+    "verdict": "confirmed",
+    "note": "Quote appears verbatim in the 2023 KFF/LA Times survey report. The 59% figure is for immigrants and the 30% for U.S.-born adults."
+   },
+   {
+    "id": "a1",
+    "verdict": "confirmed",
+    "note": "Pew (survey fielded Oct 6 to 16, 2025): \"those born in the U.S. are more likely than immigrants to say they support deportation in all cases (17% vs. 7%, respectively).\" The page also says \"similar shares of U.S.-born (54%) and immigrant (55%) Latinos support deportations in some cases.\" Both figures are among Latinos only."
+   },
+   {
+    "id": "a2",
+    "verdict": "confirmed",
+    "note": "KFF: \"Seven in ten (69%) immigrant voters disapprove of efforts to end birthright citizenship, compared to 56% of U.S. adults overall\". The 56% comes from a February 2025 Pew Research Center survey. That means two different surveys and two different populations (immigrant voters against all U.S. adults), and the finding says so correctly."
+   },
+   {
+    "id": "a3",
+    "verdict": "corrected",
+    "note": "The 70% is right. However, the source does not tie the 70% to \"rising fear of enforcement\". The 70% appears in a passage about whether immigrants would make the move again if they could go back in time. The page reports rising worry about detention or deportation (41% in 2025, up from 26% in 2023) separately. The rewrite keeps both facts as the source gives them and drops the unsupported \"despite\".",
+    "finding": "In fall 2025, 70% of immigrants said they would still choose to move to the U.S. if they could go back in time, even as the share worried that they or a family member could be detained or deported rose to 41% from 26% in 2023.",
+    "group_reading": "70%",
+    "comparison_reading": "",
+    "quote": "seven in ten (70%) immigrants say they would still choose to move to the U.S.",
+    "url": "https://www.kff.org/racial-equity-and-health-policy/kff-new-york-times-2025-survey-of-immigrants-worries-and-experiences-amid-increased-immigration-enforcement/"
+   },
+   {
+    "id": "c0",
+    "verdict": "confirmed",
+    "note": "Same 2023 KFF/LA Times figure as a0, and the quote is verbatim: 59% of immigrants against 30% of U.S.-born adults."
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "note": "The 2023 KFF report gives 18% of immigrants saying \"not tough enough\" against \"U.S.-born adults are much more likely to say that enforcement of these laws is 'not tough enough' (52%)\". It adds that \"about one-third (35%) say they are not sure.\""
+   },
+   {
+    "id": "c2",
+    "verdict": "confirmed",
+    "note": "Pew (Oct 6 to 16, 2025, Latino adults) quotes the line verbatim. The underlying question asks whether respondents feel less safe in their local area because of the administration's deportation actions, under the heading \"Whose sense of safety has been affected by immigration enforcement?\" The finding's \"because of immigration enforcement\" is a fair short form. Among all Latinos the figure is 47%."
+   },
+   {
+    "id": "c3",
+    "verdict": "confirmed",
+    "note": "Pew quotes the line verbatim: \"63% of immigrants worry they or someone close to them might be deported, compared with 46% of the U.S. born.\" The figures are among Latinos. The question covers themselves, a family member or a close friend."
+   },
+   {
+    "id": "r0",
+    "verdict": "confirmed",
+    "note": "Pew's validated-voter report: \"In 2024, naturalized citizens made up 9% of voters\" and they \"split their votes about evenly, with 51% voting for Harris and 47% for Trump\". It also says \"In 2020, naturalized citizens favored Biden by 21 percentage points: 59% to 38%.\""
+   },
+   {
+    "id": "r1",
+    "verdict": "confirmed",
+    "note": "USCIS: \"USCIS welcomed 818,500 new citizens in fiscal year 2024\" and \"Although a 7% decrease from last year, the 3-year total is more than 2.6 million new citizens.\""
+   },
+   {
+    "id": "r2",
+    "verdict": "confirmed",
+    "note": "BLS release USDL-26-0760 (May 19, 2026) gives all three figures: 19.1% of the civilian labor force, a foreign-born participation rate of 66.3% and a native-born rate of 61.6%. The release cautions that the 2025 annual figures are 11-month averages, because October 2025 data were not collected during the shutdown."
+   },
+   {
+    "id": "r3",
+    "verdict": "confirmed",
+    "note": "The World Bank API returns \"Personal remittances, paid (current US$)\" for the USA: 106,528,000,000 for 2025, 105,308,000,000 for 2024 and 98,356,000,000 for 2023. The finding rounds these correctly."
+   },
+   {
+    "id": "r4",
+    "verdict": "corrected",
+    "note": "The facts check out. The UCLA Law article of Oct 3, 2025 calls the National TPS Alliance \"the lead plaintiff which represents hundreds of thousands of TPS holder members.\" Judge Chen's Sept 5, 2025 ruling covered Venezuelans and Haitians. On Oct 3, 2025 the Supreme Court granted the administration's request to stay the lower court ruling that protected Venezuelans while the appeal proceeds. The submitted sentence is ungrammatical and cannot stand alone, so it is rewritten with the same facts. The UCLA page is a law school news post by a party aligned with the plaintiffs.",
+    "finding": "The National TPS Alliance, which represents hundreds of thousands of Temporary Protected Status holders, was lead plaintiff in the suit over ending that status for Venezuelans and Haitians, and on October 3, 2025 the Supreme Court granted the government's request to pause a lower-court ruling protecting Venezuelans while the appeal proceeds.",
+    "group_reading": "",
+    "comparison_reading": "",
+    "quote": "the lead plaintiff which represents hundreds of thousands of TPS holder members",
+    "url": "https://law.ucla.edu/news/tps-holders-and-advocates-denounce-supreme-court-ruling-ntpsa-1-v-noem",
+    "kind": "news"
+   },
+   {
+    "id": "r5",
+    "verdict": "confirmed",
+    "note": "KFF gives \"carrying proof of status (43%)\" for all immigrants. The chart is titled \"Four in Ten Immigrants Say They or a Family Member Started Carrying Proof of Immigration Status\". The text gives six in ten (62%) lawfully present immigrants and 31% of naturalized citizens starting since January."
+   },
+   {
+    "id": "sp0",
+    "verdict": "confirmed",
+    "note": "KFF: \"half (50%) of lawfully present immigrants now say they worry about this\". Naturalized citizens stand at 31% (up from 12% in 2023) and likely undocumented immigrants at 75% in 2025. Overall, 41% of immigrants worry."
+   },
+   {
+    "id": "sp1",
+    "verdict": "confirmed",
+    "note": "KFF: \"most immigrant voters (62%) approve of the president's handling of security at the southern border\". The page adds that on immigration overall, \"a substantial 44% approve.\" Both figures are among immigrant voters."
+   },
+   {
+    "id": "sp2",
+    "verdict": "confirmed",
+    "note": "KFF: Republican immigrant voters are \"about four times as likely as Democrats to say they approve\" of efforts to deport more people living in the U.S. illegally (80% vs. 17%)."
+   },
+   {
+    "id": "sp3",
+    "verdict": "confirmed",
+    "note": "KFF 2023: \"Immigrants from South America (18%), Central America (15%), and the Caribbean (18%) are about twice as likely as those from Mexico (7%) to say the Republican Party best represents their political views.\""
+   },
+   {
+    "id": "sp4",
+    "verdict": "confirmed",
+    "note": "Pew (Aug 21, 2025), data as of 2023: \"Some 57% of immigrants who came to the U.S. before 2000 are proficient English speakers\", compared with 47% of those who arrived in 2010 or later. Proficient means speaking English very well or speaking only English at home. Overall, 52% of immigrants age 5 and older are proficient."
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "shown",
+    "objection": "Immigrants living in the U.S. are not alone in fearing deportation: in June 2025, 34% of U.S.-born adults with an immigrant parent worried that they or someone close to them could be deported, so much of the gap tracks having immigrant family rather than being an immigrant.",
+    "objection_url": "https://www.pewresearch.org/short-reads/2025/06/27/about-1-in-4-us-adults-worry-they-or-someone-close-to-them-could-be-deported/"
+   },
+   {
+    "need": 1,
+    "tie": "shown",
+    "objection": "Among Latinos in October 2025, immigrants living in the U.S. were no more likely than the U.S.-born to report being stopped and asked about their immigration status in the past six months (4% against 6%), so the evidence shows a gap in worry about stops, not in stops themselves.",
+    "objection_url": "https://www.pewresearch.org/race-and-ethnicity/2025/11/24/latinos-experiences-with-immigration-enforcement-in-the-second-trump-administration/"
+   },
+   {
+    "need": 2,
+    "tie": "shown",
+    "objection": "About two-thirds of U.S.-born adults also called a path to citizenship for people brought to the U.S. as children a good idea in 2023, against 79% of immigrants living in the U.S., so the gap is one of degree, measured in two separate surveys more than three years ago.",
+    "objection_url": "https://www.kff.org/racial-equity-and-health-policy/political-preferences-and-views-on-us-immigration-policy-among-immigrants-in-the-us/"
+   },
+   {
+    "need": 3,
+    "tie": "shown",
+    "objection": "Naturalized citizens among immigrants living in the U.S. were uninsured at 7% in 2025, close to the 6% of U.S.-born adults, so the coverage gap sits among noncitizens and follows federal eligibility rules rather than showing a stronger wish for insurance.",
+    "objection_url": "https://www.kff.org/immigrant-health/kff-new-york-times-2025-survey-of-immigrants-health-and-health-care-experiences-during-the-second-trump-administration/"
+   },
+   {
+    "need": 4,
+    "tie": "shown",
+    "objection": "Higher labor force participation among immigrants living in the U.S. in 2025 came from foreign-born men (76.9% against 65.8% of native-born men) and a labor force weighted toward ages 25 to 54, while foreign-born women took part slightly less than native-born women (56.2% against 57.5%).",
+    "objection_url": "https://www.bls.gov/news.release/forbrn.nr0.htm"
+   },
+   {
+    "need": 5,
+    "tie": "weak",
+    "objection": "The 38% of immigrants living in the U.S. who reported worse treatment than people born in the U.S. in 2023 has no matching reading from U.S.-born adults, so the survey shows the group's own experience but not that equal treatment moves the group more than anyone else.",
+    "objection_url": "https://www.kff.org/racial-equity-and-health-policy/kff-la-times-survey-of-immigrants/"
+   },
+   {
+    "need": 6,
+    "tie": "weak",
+    "objection": "Brookings gives no figures for how immigrants living in the U.S. who vote ranked education against U.S.-born voters, rests the claim on a single late-October 2024 YouGov survey of voters only, and says U.S.-born voters rated most issues as more important than foreign-born voters did.",
+    "objection_url": "https://www.brookings.edu/articles/americas-immigrant-voters-and-the-2024-presidential-election"
+   },
+   {
+    "need": 7,
+    "tie": "weak",
+    "objection": "The 2023 KFF/LA Times survey asked only immigrants living in the U.S. about sending money abroad, and 55% of them said they send none, so the larger share the tie claims over U.S.-born adults rests on no measured U.S.-born figure.",
+    "objection_url": "https://www.kff.org/racial-equity-and-health-policy/kff-la-times-survey-of-immigrants/"
+   },
+   {
+    "need": 8,
+    "tie": "shown",
+    "objection": "The 28% parity between immigrants living in the U.S. and U.S.-born adults was measured in 2023 and counted help received by anyone in the household, and by fall 2025 11% of immigrant adults said they had stopped using a program that helps pay for food, housing or health care over immigration worries, so the parity may no longer hold.",
+    "objection_url": "https://www.kff.org/immigrant-health/kff-new-york-times-2025-survey-of-immigrants-health-and-health-care-experiences-during-the-second-trump-administration/"
+   },
+   {
+    "need": 9,
+    "tie": "shown",
+    "objection": "Immigrants living in the U.S. matched U.S.-born adults on yearly health care visits in 2023, but by fall 2025 14% of immigrant adults and 48% of likely undocumented immigrants said they or a family member had avoided medical care since January 2025 over immigration concerns, so the 2023 parity may not describe the group today.",
+    "objection_url": "https://www.kff.org/immigrant-health/kff-new-york-times-2025-survey-of-immigrants-health-and-health-care-experiences-during-the-second-trump-administration/"
+   },
+   {
+    "need": 10,
+    "tie": "shown",
+    "objection": "KFF's 21% uninsured figure for lawfully present immigrant adults counts green card holders, so lawfully present immigrants in the U.S. who lack green cards, such as refugees and asylees, are not measured separately, and the 6% for U.S.-born citizen adults may come from a different dataset (CPS-ASEC) than the immigrant figure.",
+    "objection_url": "https://www.kff.org/racial-equity-and-health-policy/key-facts-on-health-coverage-of-immigrants/"
+   },
+   {
+    "need": 11,
+    "tie": "weak",
+    "objection": "Naturalized U.S. citizens in the KFF/New York Times survey were asked whether they or a family member could be detained or deported, so the 31% may reflect fear for noncitizen relatives rather than for their own citizenship, and no U.S.-born adults were asked the same question.",
+    "objection_url": "https://www.kff.org/racial-equity-and-health-policy/kff-new-york-times-2025-survey-of-immigrants-worries-and-experiences-amid-increased-immigration-enforcement/"
+   },
+   {
+    "need": 12,
+    "tie": "weak",
+    "objection": "Immigrant parents in the U.S. are not measured on their own in the 21% figure, which counts every immigrant adult who said they or a family member made plans in case of detention or deportation, and the fall 2025 KFF/New York Times survey asked no U.S.-born parents, so neither side of the comparison has a number.",
+    "objection_url": "https://www.kff.org/racial-equity-and-health-policy/kff-new-york-times-2025-survey-of-immigrants-worries-and-experiences-amid-increased-immigration-enforcement/"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "confirmed",
+     "note": "Pew short read of Aug. 21, 2025 gives 51.9 million immigrants as of June 2025, 15.4% of the population, and names the record 53.3 million in January 2025.",
+     "quote": "As of June 2025, 51.9 million immigrants lived in the U.S., making up 15.4% of the nation's population.",
+     "url": "https://www.pewresearch.org/short-reads/2025/08/21/key-findings-about-us-immigrants/"
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "confirmed",
+     "note": "The report of March 26, 2025 (American Trends Panel Wave 164) says one in three immigrants worry, against 16% of U.S.-born adults. Pew's June short read gives the March figure as exactly 33%.",
+     "quote": "One-in-three immigrants in the country worry they or someone close to them could be deported.",
+     "url": "https://www.pewresearch.org/race-and-ethnicity/2025/03/26/personal-impacts-of-deportations-and-arrests-on-u-s-adults"
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "confirmed",
+     "note": "Survey of June 2 to 8, 2025: 43% of immigrants, 34% of the second generation and 17% of the third or higher generation (U.S.-born parents) worry a lot or some.",
+     "quote": "About four-in-ten immigrants (43%) say they worry a lot or some, up from 33% in March.",
+     "url": "https://www.pewresearch.org/short-reads/2025/06/27/about-1-in-4-us-adults-worry-they-or-someone-close-to-them-could-be-deported/"
+    },
+    {
+     "id": "n0.e2",
+     "verdict": "confirmed",
+     "note": "KFF/New York Times 2025 Survey of Immigrants, Aug. 28 to Oct. 20, 2025, 1,805 immigrant adults. The comparison is with immigrants in 2023, not with U.S.-born adults.",
+     "quote": "Forty-one percent of immigrants now fear they or a family member could be detained or deported, up sharply from 26% in 2023.",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/immigrants-report-rising-fear-negative-economic-and-health-impacts-and-changing-political-views-during-the-first-year-of-president-trumps-second-term/"
+    },
+    {
+     "id": "n0.a0",
+     "verdict": "confirmed",
+     "note": "The June 2025 short read gives 34% for second-generation U.S.-born adults, against 43% of immigrants and 17% of the third or higher generation.",
+     "quote": "34% of U.S.-born adults with at least one immigrant parent (second generation) are worried about deportations",
+     "url": "https://www.pewresearch.org/short-reads/2025/06/27/about-1-in-4-us-adults-worry-they-or-someone-close-to-them-could-be-deported/"
+    },
+    {
+     "id": "n0.a1",
+     "verdict": "confirmed",
+     "note": "Pew's survey of Latino adults, Oct. 6 to 16, 2025: 63% of Latino immigrants and 46% of U.S.-born Latinos worry that they or someone close to them might be deported.",
+     "quote": "63% of immigrants worry they or someone close to them might be deported, compared with 46% of the U.S. born.",
+     "url": "https://www.pewresearch.org/race-and-ethnicity/2025/11/24/latinos-experiences-with-immigration-enforcement-in-the-second-trump-administration/"
+    },
+    {
+     "id": "n0.a2",
+     "verdict": "confirmed",
+     "note": "KFF says the share of naturalized citizens who worry that they or a family member could be detained or deported rose from 12% in 2023 to 31% in 2025. The overall figure is 41%, so noncitizens are higher.",
+     "quote": "compared to 2023 (31% vs. 12%)",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/kff-new-york-times-2025-survey-of-immigrants-worries-and-experiences-amid-increased-immigration-enforcement/"
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "confirmed",
+     "note": "Pew's March 26, 2025 report gives 30% of immigrants worried about being asked to prove their status, against 9% of U.S.-born adults.",
+     "quote": "higher than the share among U.S.-born adults (9%)",
+     "url": "https://www.pewresearch.org/race-and-ethnicity/2025/03/26/personal-impacts-of-deportations-and-arrests-on-u-s-adults"
+    },
+    {
+     "id": "n1.e1",
+     "verdict": "confirmed",
+     "note": "The quote appears in the same March 2025 report.",
+     "quote": "Immigrants (12%) are more likely than those who are U.S. born (2%) to say they recently began to carry such documents.",
+     "url": "https://www.pewresearch.org/race-and-ethnicity/2025/03/26/personal-impacts-of-deportations-and-arrests-on-u-s-adults"
+    },
+    {
+     "id": "n1.e2",
+     "verdict": "confirmed",
+     "note": "KFF: 43% say they or a family member started carrying proof of status since January 2025. A separate sentence gives 62% of lawfully present immigrants and 31% of naturalized citizens who say they have started carrying it. That 31% is a different measure from the 31% of naturalized citizens who worry about detention.",
+     "quote": "carrying proof of status (43%)",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/kff-new-york-times-2025-survey-of-immigrants-worries-and-experiences-amid-increased-immigration-enforcement/"
+    },
+    {
+     "id": "n1.a0",
+     "verdict": "confirmed",
+     "note": "Pew, October 2025 survey of Latinos: 5% of Latinos overall were stopped by authorities and questioned about their status in the last six months. The figure is 6% for the U.S.-born and 4% for immigrants.",
+     "quote": "Those born in the U.S. are just as likely as immigrants to say this has happened to them (6% and 4%, respectively).",
+     "url": "https://www.pewresearch.org/race-and-ethnicity/2025/11/24/latinos-experiences-with-immigration-enforcement-in-the-second-trump-administration/"
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "confirmed",
+     "note": "KFF/LA Times Survey of Immigrants, April 10 to June 12, 2023. The U.S.-born figure comes from a separate KFF comparison survey of 1,049 U.S.-born adults, June 29 to July 9, 2023.",
+     "quote": "with about eight in ten immigrants (79%) and two-thirds of U.S.-born adults saying this is a \"good idea.\"",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/political-preferences-and-views-on-us-immigration-policy-among-immigrants-in-the-us/"
+    },
+    {
+     "id": "n2.e1",
+     "verdict": "confirmed",
+     "note": "KFF says 69% of immigrant voters (registered voters, n=1,055) disapprove, compared to 56% of U.S. adults overall in a February 2025 Pew survey. The comparison group is all U.S. adults, immigrants included, not U.S.-born adults, and it comes from a different survey.",
+     "quote": "immigrant voters disapprove of efforts to end birthright citizenship, compared to 56% of U.S. adults overall",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/kff-new-york-times-2025-survey-of-immigrants-political-implications-of-immigrant-voters-views-on-immigration-enforcement/"
+    },
+    {
+     "id": "n2.a0",
+     "verdict": "confirmed",
+     "note": "The 2023 KFF report gives 55% of Republican-leaning immigrants.",
+     "quote": "though fewer (55%) Republican-leaning immigrants say this is a good idea.",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/political-preferences-and-views-on-us-immigration-policy-among-immigrants-in-the-us/"
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "corrected",
+     "note": "All four immigrant figures come from the KFF/New York Times survey, but the 6% for U.S.-born adults does not. KFF takes it from its own analysis of the 2025 Current Population Survey (CPS-ASEC), endnote 1. As written, the finding attributes both readings to one survey.",
+     "finding": "In the fall 2025 KFF/New York Times survey, 15% of immigrant adults ages 18 and older were uninsured (7% of naturalized citizens, 21% of lawfully present immigrants and 46% of likely undocumented immigrants), against 6% of U.S.-born adults in KFF's analysis of the 2025 Current Population Survey.",
+     "group_reading": "15%",
+     "comparison_reading": "6%",
+     "quote": "In comparison, 6% of U.S.-born adults ages 18 and older and 8% of U.S.-born adults ages 18-64 say they lack coverage.",
+     "url": "https://www.kff.org/immigrant-health/kff-new-york-times-2025-survey-of-immigrants-health-and-health-care-experiences-during-the-second-trump-administration/",
+     "kind": "survey"
+    },
+    {
+     "id": "n3.e1",
+     "verdict": "confirmed",
+     "note": "2023 KFF/LA Times survey, with the U.S.-born comparison survey: 59% of immigrants against 30% of U.S.-born adults.",
+     "quote": "Nearly twice the share (59%) of immigrants than U.S.-born adults (30%) say this policy is a \"good idea.\"",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/political-preferences-and-views-on-us-immigration-policy-among-immigrants-in-the-us/"
+    },
+    {
+     "id": "n3.a0",
+     "verdict": "confirmed",
+     "note": "As of 2025, 46% of likely undocumented and 21% of lawfully present immigrant adults were uninsured, against 7% of naturalized citizens and 6% of U.S.-born citizens.",
+     "quote": "less than one in ten naturalized citizen (7%) and U.S.-born citizen (6%) adults",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/key-facts-on-health-coverage-of-immigrants/"
+    },
+    {
+     "id": "n3.a1",
+     "verdict": "confirmed",
+     "note": "Naturalized citizens: 49% good idea, 48% bad idea (2023). Likely undocumented immigrants were at 85% and lawfully present immigrants at 68%.",
+     "quote": "naturalized citizens are split, with half saying it is a \"good idea\" (49%)",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/political-preferences-and-views-on-us-immigration-policy-among-immigrants-in-the-us/"
+    },
+    {
+     "id": "n3.a2",
+     "verdict": "confirmed",
+     "note": "The sentence appears in the Findings section. The Key Takeaways say undocumented immigrants are prohibited from federally funded coverage. The inference about wanting insurance is reasoning, not a fact to check.",
+     "quote": "Undocumented immigrants are not eligible for any federally-funded health coverage",
+     "url": "https://www.kff.org/immigrant-health/kff-new-york-times-2025-survey-of-immigrants-health-and-health-care-experiences-during-the-second-trump-administration/"
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "confirmed",
+     "note": "BLS release of May 19, 2026: foreign born 66.3%, native born 61.6%. The population is people 16 and over, not strictly adults, and the 2025 averages use 11 months of data.",
+     "quote": "The labor force participation rate of the foreign born was little changed at 66.3 percent in 2025.",
+     "url": "https://www.bls.gov/news.release/forbrn.nr0.htm"
+    },
+    {
+     "id": "n4.e1",
+     "verdict": "confirmed",
+     "note": "The 2023 KFF/LA Times survey lists this as the most common major reason for coming.",
+     "quote": "seeking better economic and job opportunities (75% say this is a major reason they came to the U.S.)",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/kff-la-times-survey-of-immigrants/"
+    },
+    {
+     "id": "n4.a0",
+     "verdict": "confirmed",
+     "note": "BLS gives 4.2% for the foreign born and says the native-born jobless rate rose to 4.3% in 2025.",
+     "quote": "The unemployment rate of the foreign born was 4.2 percent in 2025, unchanged from the year prior.",
+     "url": "https://www.bls.gov/news.release/forbrn.nr0.htm"
+    },
+    {
+     "id": "n4.a2",
+     "verdict": "confirmed",
+     "note": "BLS says 2025 annual estimates were 11-month averages that exclude October and are not strictly comparable with other years.",
+     "quote": "The Current Population Survey (CPS) for October 2025 was not collected due to the federal government shutdown.",
+     "url": "https://www.bls.gov/news.release/forbrn.nr0.htm"
+    },
+    {
+     "id": "n5.e0",
+     "verdict": "confirmed",
+     "note": "The settings listed are a store or restaurant (27%), police (21%) and buying or renting a home (17%).",
+     "quote": "About four in ten (38%) immigrants say they have ever received worse treatment than people born in the U.S.",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/kff-la-times-survey-of-immigrants/"
+    },
+    {
+     "id": "n5.e1",
+     "verdict": "confirmed",
+     "note": "The sentence continues: in at least one of five ways asked about on the survey.",
+     "quote": "About half (47%) of all working immigrants say they have ever been treated differently or unfairly at work",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/kff-la-times-survey-of-immigrants/"
+    },
+    {
+     "id": "n5.e2",
+     "verdict": "confirmed",
+     "note": "The figure appears in the workplace section's list of forms of unfair treatment.",
+     "quote": "About one in five working immigrants say they have not been paid for all their hours or overtime (22%)",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/kff-la-times-survey-of-immigrants/"
+    },
+    {
+     "id": "n5.a1",
+     "verdict": "confirmed",
+     "note": "The 21% is for all immigrants: worse treatment than U.S.-born people in interactions with the police. The 38% for Black immigrants is on the same police measure ('four in ten (38%) Black immigrants say they have ever received worse treatment than people born in the U.S. ... in interactions with the police'). It is not the overall 38% across all settings.",
+     "quote": "in interactions with the police (21%)",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/kff-la-times-survey-of-immigrants/"
+    },
+    {
+     "id": "n6.e0",
+     "verdict": "corrected",
+     "note": "Brookings (Frimpong and Sanchez, Nov. 13, 2024) calls the source 'a YouGov national survey' of 'over roughly 43,000 immigrant voters', taken October 25 to 27, and links to a Washington Post article. It never calls it a Washington Post/YouGov poll. The Post article returned 403, so the joint label could not be confirmed. Brookings gives no percentages for education and says 'migrant voters'.",
+     "finding": "Brookings analysts, citing a YouGov national survey of roughly 43,000 immigrant voters taken October 25 to 27, 2024 and linked to a Washington Post report, say that immigrant voters ranked crime and education as more salient issues than U.S.-born voters did.",
+     "group_reading": "immigrant voters ranked education as more salient",
+     "comparison_reading": "U.S.-born voters ranked education as less salient",
+     "quote": "migrant voters ranked crime and education as more salient than the U.S. native-born electorate",
+     "url": "https://www.brookings.edu/articles/americas-immigrant-voters-and-the-2024-presidential-election",
+     "kind": "expert_data"
+    },
+    {
+     "id": "n6.e1",
+     "verdict": "confirmed",
+     "note": "From the same sentence on major reasons for coming, in the 2023 KFF/LA Times survey.",
+     "quote": "for better educational opportunities (62%)",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/kff-la-times-survey-of-immigrants/"
+    },
+    {
+     "id": "n6.e2",
+     "verdict": "confirmed",
+     "note": "The LEP brief does not tie the 47% to a source. The main KFF/LA Times 2023 survey report says: 'Slightly less than half (47%) of immigrant adults report having limited English proficiency'. KFF defines LEP as speaking English less than very well.",
+     "quote": "About half (47%) of immigrant adults in the U.S. have limited English proficiency (LEP)",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/five-key-facts-about-immigrants-with-limited-english-proficiency/"
+    },
+    {
+     "id": "n6.a1",
+     "verdict": "corrected",
+     "note": "Pew: 52% of immigrants ages 5 and older are proficient, 57% of those who arrived before 2000 and 47% of those who arrived in 2010 or later. So 43% of pre-2000 arrivals are still not proficient, against 53% of recent arrivals. The source supports a modest gap by arrival period, not a need for language help that falls mostly on recent arrivals.",
+     "finding": "Pew Research Center reported in 2025 that 57% of immigrants who came to the U.S. before 2000 are proficient English speakers, against 47% of those who arrived in 2010 or later, so limited English is somewhat more common among recent arrivals but far from confined to them.",
+     "group_reading": "47% of immigrants arriving in 2010 or later are proficient",
+     "comparison_reading": "57% of immigrants arriving before 2000 are proficient",
+     "quote": "Some 57% of immigrants who came to the U.S. before 2000 are proficient English speakers",
+     "url": "https://www.pewresearch.org/short-reads/2025/08/21/key-findings-about-us-immigrants/",
+     "kind": "statistics"
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "shown",
+     "objection": "Immigrants living in the U.S. are not alone in fearing deportation: in June 2025, 34% of U.S.-born adults with an immigrant parent worried that they or someone close to them could be deported, so much of the gap tracks having immigrant family rather than being an immigrant.",
+     "objection_url": "https://www.pewresearch.org/short-reads/2025/06/27/about-1-in-4-us-adults-worry-they-or-someone-close-to-them-could-be-deported/"
+    },
+    {
+     "need": 1,
+     "tie": "shown",
+     "objection": "Among Latinos in October 2025, immigrants living in the U.S. were no more likely than the U.S.-born to report being stopped and asked about their immigration status in the past six months (4% against 6%), so the evidence shows a gap in worry about stops, not in stops themselves.",
+     "objection_url": "https://www.pewresearch.org/race-and-ethnicity/2025/11/24/latinos-experiences-with-immigration-enforcement-in-the-second-trump-administration/"
+    },
+    {
+     "need": 2,
+     "tie": "shown",
+     "objection": "About two-thirds of U.S.-born adults also called a path to citizenship for people brought to the U.S. as children a good idea in 2023, against 79% of immigrants living in the U.S., so the gap is one of degree, measured in two separate surveys more than three years ago.",
+     "objection_url": "https://www.kff.org/racial-equity-and-health-policy/political-preferences-and-views-on-us-immigration-policy-among-immigrants-in-the-us/"
+    },
+    {
+     "need": 3,
+     "tie": "shown",
+     "objection": "Naturalized citizens among immigrants living in the U.S. were uninsured at 7% in 2025, close to the 6% of U.S.-born adults, so the coverage gap sits among noncitizens and follows federal eligibility rules rather than showing a stronger wish for insurance.",
+     "objection_url": "https://www.kff.org/immigrant-health/kff-new-york-times-2025-survey-of-immigrants-health-and-health-care-experiences-during-the-second-trump-administration/"
+    },
+    {
+     "need": 4,
+     "tie": "shown",
+     "objection": "Higher labor force participation among immigrants living in the U.S. in 2025 came from foreign-born men (76.9% against 65.8% of native-born men) and a labor force weighted toward ages 25 to 54, while foreign-born women took part slightly less than native-born women (56.2% against 57.5%).",
+     "objection_url": "https://www.bls.gov/news.release/forbrn.nr0.htm"
+    },
+    {
+     "need": 5,
+     "tie": "weak",
+     "objection": "The 38% of immigrants living in the U.S. who reported worse treatment than people born in the U.S. in 2023 has no matching reading from U.S.-born adults, so the survey shows the group's own experience but not that equal treatment moves the group more than anyone else.",
+     "objection_url": "https://www.kff.org/racial-equity-and-health-policy/kff-la-times-survey-of-immigrants/"
+    },
+    {
+     "need": 6,
+     "tie": "weak",
+     "objection": "Brookings gives no figures for how immigrants living in the U.S. who vote ranked education against U.S.-born voters, rests the claim on a single late-October 2024 YouGov survey of voters only, and says U.S.-born voters rated most issues as more important than foreign-born voters did.",
+     "objection_url": "https://www.brookings.edu/articles/americas-immigrant-voters-and-the-2024-presidential-election"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n7.e0",
+     "verdict": "confirmed",
+     "note": "The 2023 KFF/LA Times Survey of Immigrants (fielded April 10 to June 12, 2023) says close to half of immigrants send money at least occasionally: 8% send small amounts regularly, 2% large amounts regularly and 35% occasionally or when able, while 55% send none. The page has no U.S.-born comparison."
+    },
+    {
+     "id": "n7.e1",
+     "verdict": "confirmed",
+     "note": "Source: 'Smaller but sizeable shares say other factors such as joining family members (42%) or escaping unsafe or violent conditions (31%) were major reasons they came.' The share is of all immigrant adults in the 2023 survey."
+    },
+    {
+     "id": "n7.e2",
+     "verdict": "confirmed",
+     "note": "DHS OHSS Yearbook 2023, Table 6, gives FY2023 Total 1,172,910, Immediate relatives of U.S. citizens 551,590 and Family-sponsored preferences 204,240. These sum to 755,830 (64.4%). The table rounds cells to the nearest ten."
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "corrected",
+     "finding": "In 2023, 28% of immigrant adults said they or someone living with them had received government assistance with food, housing or health care in the past 12 months, the same share as U.S.-born adults (28%).",
+     "group_reading": "28%",
+     "comparison_reading": "28%",
+     "quote": "with food, housing, or health care in the past 12 months, the same share as U.S.-born adults (28%)",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/health-and-health-care-experiences-of-immigrants-the-2023-kff-la-times-survey-of-immigrants/",
+     "note": "The figures and comparison are right, but the source measures receipt by 'they or someone living with them'. The finding says the immigrants themselves received the help."
+    },
+    {
+     "id": "n8.e1",
+     "verdict": "confirmed",
+     "note": "KFF news release of November 18, 2025, on the KFF/New York Times 2025 Survey of Immigrants (fielded August 28 to October 20, 2025): 'About half of immigrants report struggling to pay for housing, food, or health care, up from 31% in 2023.'"
+    },
+    {
+     "id": "n8.a0",
+     "verdict": "confirmed",
+     "note": "The source says 11% of immigrant adults stopped participating in a government program that helps pay for food, housing or health care since January 2025, because they did not want to draw attention to their own or a family member's immigration status. The rate is 42% among likely undocumented immigrants and 17% among immigrant parents."
+    },
+    {
+     "id": "n9.e0",
+     "verdict": "confirmed",
+     "note": "Source: 'most say they saw a health care provider in the past year (77%)' and 'Roughly eight in ten of U.S.-born adults also say they had a health care visit in the past year.' Both come from the 2023 KFF/LA Times survey."
+    },
+    {
+     "id": "n9.a0",
+     "verdict": "confirmed",
+     "note": "Source: 74% of immigrant adults have a doctor or other provider in the U.S. they trust to answer health questions. 'This is lower than the share of U.S.-born adults (83%)...'"
+    },
+    {
+     "id": "n9.a1",
+     "verdict": "confirmed",
+     "note": "Source: 'Nearly half (48%) of likely undocumented immigrants and 14% of immigrant adults overall say they or a family member have avoided seeking medical care since January 2025 due to immigration-related concerns.'"
+    },
+    {
+     "id": "n10.e0",
+     "verdict": "confirmed",
+     "note": "Source: 'As of 2025, almost half (46%) of likely undocumented immigrant adults and one in five (21%) lawfully present immigrant adults reported being uninsured compared to less than one in ten naturalized citizen (7%) and U.S.-born citizen (6%) adults.' Two caveats. KFF's 'lawfully present' includes green card holders. Figure 3 cites both the 2025 survey and CPS-ASEC 2025, and since the survey sampled only people born abroad, the 6% U.S.-born figure likely comes from CPS-ASEC."
+    },
+    {
+     "id": "n10.e1",
+     "verdict": "corrected",
+     "finding": "KFF reports that under the 2025 reconciliation law, Medicare eligibility will be limited to lawfully present immigrants who are lawful permanent residents, Cuban and Haitian entrants, or people living in the U.S. under a Compact of Free Association, with current beneficiaries outside those groups losing coverage no later than January 4, 2027.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "Medicare eligibility also will be limited to lawfully present immigrants who are LPRs, Cuban and Haitian entrants, and people residing in the U.S. under COFA",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/key-facts-on-health-coverage-of-immigrants/",
+     "kind": "expert_claim",
+     "note": "The finding left out Cuban and Haitian entrants and COFA residents, so it overstated the restriction. The same page also says refugees and asylees without green cards lose Medicaid and CHIP eligibility (effective October 1, 2026) and subsidized Marketplace coverage (from January 1, 2027). Those facts bear more directly on need 10. The page was published May 19, 2026 and updated June 12, 2026."
+    },
+    {
+     "id": "n10.a0",
+     "verdict": "confirmed",
+     "note": "Source: 'Immigrant adults who live in states that provide more expansive coverage are about half as likely to be uninsured compared with those living in states with less expansive policies (11% vs. 23%).' Fall 2025 KFF/New York Times survey."
+    },
+    {
+     "id": "n11.e0",
+     "verdict": "confirmed",
+     "note": "Read the PDF: a DOJ Civil Division memo dated June 11, 2025, from AAG Brett A. Shumate to all Civil Division employees, titled 'Civil Division Enforcement Priorities'. Section 5 has the quoted sentence word for word."
+    },
+    {
+     "id": "n11.e1",
+     "verdict": "confirmed",
+     "note": "Source: more than twice as many naturalized citizens now say they worry that they or a family member could be detained or deported, compared to 2023 (31% vs. 12%). The survey was fielded August 28 to October 20, 2025. It sampled only people born abroad, so it has no U.S.-born comparison."
+    },
+    {
+     "id": "n11.a0",
+     "verdict": "confirmed",
+     "note": "Nine of the memo's ten categories involve national security, war crimes, gangs, undisclosed felonies, violent or sex crimes, fraud, or fraud and misrepresentation in naturalization. The tenth is any other case the Division finds sufficiently important. The memo says 'these categories do not limit the Civil Division from pursuing any particular case' and that it may pursue cases outside them."
+    },
+    {
+     "id": "n12.e0",
+     "verdict": "confirmed",
+     "note": "Source: 'Some immigrants also report taking precautionary measures such as carrying proof of status (43%) or making family plans in case of detention or deportation (21%).' The base is all immigrants, not parents, and the chart counts things they or a family member did since January 2025."
+    },
+    {
+     "id": "n12.e1",
+     "verdict": "confirmed",
+     "note": "Source: 'About one in five (18%) immigrant parents say that their child's well-being has been impacted due to immigration-related worries since January 2025.' This is a KFF news release of November 18, 2025 on the KFF/New York Times 2025 Survey of Immigrants."
+    },
+    {
+     "id": "n12.e2",
+     "verdict": "confirmed",
+     "note": "Source: 22% of immigrants say they personally know someone who has been arrested, detained or deported 'since President Trump took office' (January 2025)."
+    }
+   ],
+   "ties": [
+    {
+     "need": 7,
+     "tie": "weak",
+     "objection": "The 2023 KFF/LA Times survey asked only immigrants living in the U.S. about sending money abroad, and 55% of them said they send none, so the larger share the tie claims over U.S.-born adults rests on no measured U.S.-born figure.",
+     "objection_url": "https://www.kff.org/racial-equity-and-health-policy/kff-la-times-survey-of-immigrants/"
+    },
+    {
+     "need": 8,
+     "tie": "shown",
+     "objection": "The 28% parity between immigrants living in the U.S. and U.S.-born adults was measured in 2023 and counted help received by anyone in the household, and by fall 2025 11% of immigrant adults said they had stopped using a program that helps pay for food, housing or health care over immigration worries, so the parity may no longer hold.",
+     "objection_url": "https://www.kff.org/immigrant-health/kff-new-york-times-2025-survey-of-immigrants-health-and-health-care-experiences-during-the-second-trump-administration/"
+    },
+    {
+     "need": 9,
+     "tie": "shown",
+     "objection": "Immigrants living in the U.S. matched U.S.-born adults on yearly health care visits in 2023, but by fall 2025 14% of immigrant adults and 48% of likely undocumented immigrants said they or a family member had avoided medical care since January 2025 over immigration concerns, so the 2023 parity may not describe the group today.",
+     "objection_url": "https://www.kff.org/immigrant-health/kff-new-york-times-2025-survey-of-immigrants-health-and-health-care-experiences-during-the-second-trump-administration/"
+    },
+    {
+     "need": 10,
+     "tie": "shown",
+     "objection": "KFF's 21% uninsured figure for lawfully present immigrant adults counts green card holders, so lawfully present immigrants in the U.S. who lack green cards, such as refugees and asylees, are not measured separately, and the 6% for U.S.-born citizen adults may come from a different dataset (CPS-ASEC) than the immigrant figure.",
+     "objection_url": "https://www.kff.org/racial-equity-and-health-policy/key-facts-on-health-coverage-of-immigrants/"
+    },
+    {
+     "need": 11,
+     "tie": "weak",
+     "objection": "Naturalized U.S. citizens in the KFF/New York Times survey were asked whether they or a family member could be detained or deported, so the 31% may reflect fear for noncitizen relatives rather than for their own citizenship, and no U.S.-born adults were asked the same question.",
+     "objection_url": "https://www.kff.org/racial-equity-and-health-policy/kff-new-york-times-2025-survey-of-immigrants-worries-and-experiences-amid-increased-immigration-enforcement/"
+    },
+    {
+     "need": 12,
+     "tie": "weak",
+     "objection": "Immigrant parents in the U.S. are not measured on their own in the 21% figure, which counts every immigrant adult who said they or a family member made plans in case of detention or deportation, and the fall 2025 KFF/New York Times survey asked no U.S.-born parents, so neither side of the comparison has a number.",
+     "objection_url": "https://www.kff.org/racial-equity-and-health-policy/kff-new-york-times-2025-survey-of-immigrants-worries-and-experiences-amid-increased-immigration-enforcement/"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "confirmed",
+     "note": "The KFF/New York Times 2025 Survey of Immigrants (fielded Aug 28 to Oct 20, 2025) says 74% of immigrants see educational opportunities for themselves or their children as better as a result of moving to the U.S. The figure is for all immigrants."
+    },
+    {
+     "id": "s1",
+     "verdict": "confirmed",
+     "note": "The KFF report on the 2023 KFF/LA Times Survey of Immigrants (fielded Apr 10 to Jun 12, 2023) says 46% of immigrants think the Democratic Party represents the interests of immigrants, \"more than twice the share who say the same about the Republican Party (20%).\""
+    },
+    {
+     "id": "s2",
+     "verdict": "confirmed",
+     "note": "The KFF political-implications report quotes the sentence exactly and says the share is \"up from a third who said the same in 2023.\" Survey fielded Aug 28 to Oct 20, 2025."
+    },
+    {
+     "id": "s3",
+     "verdict": "confirmed",
+     "note": "The chart title reads \"About One-Third of Immigrants Say the Trump Administration's Immigration Enforcement Activities Have Had a Negative Impact on Their Families.\" The text gives 35% overall, including 60% of likely undocumented immigrants. It also gives 38% for lawfully present immigrants and 40% for immigrant parents."
+    },
+    {
+     "id": "a0",
+     "verdict": "confirmed",
+     "note": "Quote appears verbatim in the 2023 KFF/LA Times survey report. The 59% figure is for immigrants and the 30% for U.S.-born adults."
+    },
+    {
+     "id": "a1",
+     "verdict": "confirmed",
+     "note": "Pew (survey fielded Oct 6 to 16, 2025): \"those born in the U.S. are more likely than immigrants to say they support deportation in all cases (17% vs. 7%, respectively).\" The page also says \"similar shares of U.S.-born (54%) and immigrant (55%) Latinos support deportations in some cases.\" Both figures are among Latinos only."
+    },
+    {
+     "id": "a2",
+     "verdict": "confirmed",
+     "note": "KFF: \"Seven in ten (69%) immigrant voters disapprove of efforts to end birthright citizenship, compared to 56% of U.S. adults overall\". The 56% comes from a February 2025 Pew Research Center survey. That means two different surveys and two different populations (immigrant voters against all U.S. adults), and the finding says so correctly."
+    },
+    {
+     "id": "a3",
+     "verdict": "corrected",
+     "note": "The 70% is right. However, the source does not tie the 70% to \"rising fear of enforcement\". The 70% appears in a passage about whether immigrants would make the move again if they could go back in time. The page reports rising worry about detention or deportation (41% in 2025, up from 26% in 2023) separately. The rewrite keeps both facts as the source gives them and drops the unsupported \"despite\".",
+     "finding": "In fall 2025, 70% of immigrants said they would still choose to move to the U.S. if they could go back in time, even as the share worried that they or a family member could be detained or deported rose to 41% from 26% in 2023.",
+     "group_reading": "70%",
+     "comparison_reading": "",
+     "quote": "seven in ten (70%) immigrants say they would still choose to move to the U.S.",
+     "url": "https://www.kff.org/racial-equity-and-health-policy/kff-new-york-times-2025-survey-of-immigrants-worries-and-experiences-amid-increased-immigration-enforcement/"
+    },
+    {
+     "id": "c0",
+     "verdict": "confirmed",
+     "note": "Same 2023 KFF/LA Times figure as a0, and the quote is verbatim: 59% of immigrants against 30% of U.S.-born adults."
+    },
+    {
+     "id": "c1",
+     "verdict": "confirmed",
+     "note": "The 2023 KFF report gives 18% of immigrants saying \"not tough enough\" against \"U.S.-born adults are much more likely to say that enforcement of these laws is 'not tough enough' (52%)\". It adds that \"about one-third (35%) say they are not sure.\""
+    },
+    {
+     "id": "c2",
+     "verdict": "confirmed",
+     "note": "Pew (Oct 6 to 16, 2025, Latino adults) quotes the line verbatim. The underlying question asks whether respondents feel less safe in their local area because of the administration's deportation actions, under the heading \"Whose sense of safety has been affected by immigration enforcement?\" The finding's \"because of immigration enforcement\" is a fair short form. Among all Latinos the figure is 47%."
+    },
+    {
+     "id": "c3",
+     "verdict": "confirmed",
+     "note": "Pew quotes the line verbatim: \"63% of immigrants worry they or someone close to them might be deported, compared with 46% of the U.S. born.\" The figures are among Latinos. The question covers themselves, a family member or a close friend."
+    },
+    {
+     "id": "r0",
+     "verdict": "confirmed",
+     "note": "Pew's validated-voter report: \"In 2024, naturalized citizens made up 9% of voters\" and they \"split their votes about evenly, with 51% voting for Harris and 47% for Trump\". It also says \"In 2020, naturalized citizens favored Biden by 21 percentage points: 59% to 38%.\""
+    },
+    {
+     "id": "r1",
+     "verdict": "confirmed",
+     "note": "USCIS: \"USCIS welcomed 818,500 new citizens in fiscal year 2024\" and \"Although a 7% decrease from last year, the 3-year total is more than 2.6 million new citizens.\""
+    },
+    {
+     "id": "r2",
+     "verdict": "confirmed",
+     "note": "BLS release USDL-26-0760 (May 19, 2026) gives all three figures: 19.1% of the civilian labor force, a foreign-born participation rate of 66.3% and a native-born rate of 61.6%. The release cautions that the 2025 annual figures are 11-month averages, because October 2025 data were not collected during the shutdown."
+    },
+    {
+     "id": "r3",
+     "verdict": "confirmed",
+     "note": "The World Bank API returns \"Personal remittances, paid (current US$)\" for the USA: 106,528,000,000 for 2025, 105,308,000,000 for 2024 and 98,356,000,000 for 2023. The finding rounds these correctly."
+    },
+    {
+     "id": "r4",
+     "verdict": "corrected",
+     "note": "The facts check out. The UCLA Law article of Oct 3, 2025 calls the National TPS Alliance \"the lead plaintiff which represents hundreds of thousands of TPS holder members.\" Judge Chen's Sept 5, 2025 ruling covered Venezuelans and Haitians. On Oct 3, 2025 the Supreme Court granted the administration's request to stay the lower court ruling that protected Venezuelans while the appeal proceeds. The submitted sentence is ungrammatical and cannot stand alone, so it is rewritten with the same facts. The UCLA page is a law school news post by a party aligned with the plaintiffs.",
+     "finding": "The National TPS Alliance, which represents hundreds of thousands of Temporary Protected Status holders, was lead plaintiff in the suit over ending that status for Venezuelans and Haitians, and on October 3, 2025 the Supreme Court granted the government's request to pause a lower-court ruling protecting Venezuelans while the appeal proceeds.",
+     "group_reading": "",
+     "comparison_reading": "",
+     "quote": "the lead plaintiff which represents hundreds of thousands of TPS holder members",
+     "url": "https://law.ucla.edu/news/tps-holders-and-advocates-denounce-supreme-court-ruling-ntpsa-1-v-noem",
+     "kind": "news"
+    },
+    {
+     "id": "r5",
+     "verdict": "confirmed",
+     "note": "KFF gives \"carrying proof of status (43%)\" for all immigrants. The chart is titled \"Four in Ten Immigrants Say They or a Family Member Started Carrying Proof of Immigration Status\". The text gives six in ten (62%) lawfully present immigrants and 31% of naturalized citizens starting since January."
+    },
+    {
+     "id": "sp0",
+     "verdict": "confirmed",
+     "note": "KFF: \"half (50%) of lawfully present immigrants now say they worry about this\". Naturalized citizens stand at 31% (up from 12% in 2023) and likely undocumented immigrants at 75% in 2025. Overall, 41% of immigrants worry."
+    },
+    {
+     "id": "sp1",
+     "verdict": "confirmed",
+     "note": "KFF: \"most immigrant voters (62%) approve of the president's handling of security at the southern border\". The page adds that on immigration overall, \"a substantial 44% approve.\" Both figures are among immigrant voters."
+    },
+    {
+     "id": "sp2",
+     "verdict": "confirmed",
+     "note": "KFF: Republican immigrant voters are \"about four times as likely as Democrats to say they approve\" of efforts to deport more people living in the U.S. illegally (80% vs. 17%)."
+    },
+    {
+     "id": "sp3",
+     "verdict": "confirmed",
+     "note": "KFF 2023: \"Immigrants from South America (18%), Central America (15%), and the Caribbean (18%) are about twice as likely as those from Mexico (7%) to say the Republican Party best represents their political views.\""
+    },
+    {
+     "id": "sp4",
+     "verdict": "confirmed",
+     "note": "Pew (Aug 21, 2025), data as of 2023: \"Some 57% of immigrants who came to the U.S. before 2000 are proficient English speakers\", compared with 47% of those who arrived in 2010 or later. Proficient means speaking English very well or speaking only English at home. Overall, 52% of immigrants age 5 and older are proficient."
+    }
+   ],
+   "ties": []
+  }
+ }
+}

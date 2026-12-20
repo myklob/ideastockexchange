@@ -1,0 +1,1796 @@
+{
+ "key": "renters",
+ "research": {
+  "name": "Renters",
+  "aka": [
+   "tenants",
+   "renter households"
+  ],
+  "definition": "Renters are U.S. adults and households who pay rent to live in a home someone else owns, whether an apartment, a house or a mobile home. Most renters belong to no organisation, though some join local tenant unions, five of which formed a national federation in 2024. Renters differ from homeowners, who own the home they live in, and from adults who live rent-free with family or have no home at all. Renters are not all low-income: about 8.5 million renter households earned $100,000 or more in 2022.",
+  "size": "About 46.3 million renter households in the third quarter of 2026, roughly a third of occupied U.S. homes (homeownership rate 65.5%).",
+  "size_evidence": {
+   "kind": "statistics",
+   "finding": "The Census Bureau estimated 46,251,000 renter-occupied homes and 87,749,000 owner-occupied homes in the third quarter of 2026, a homeownership rate of 65.5%.",
+   "source_title": "Quarterly Residential Vacancies and Homeownership, Third Quarter 2026",
+   "publisher": "U.S. Census Bureau",
+   "year": "2026",
+   "url": "https://www.census.gov/housing/hvs/files/currenthvspress.pdf",
+   "quote": "The homeownership rate of 65.5 percent was not statistically different from the rate in the third quarter 2025 (65.3 percent)",
+   "group_reading": "46,251,000 renter-occupied homes",
+   "comparison_group": "Owner-occupied homes",
+   "comparison_reading": "87,749,000"
+  },
+  "organised": "Mostly unorganised. Some renters belong to local tenant unions and tenant associations; in 2024 five local unions (KC Tenants, Louisville Tenants Union, Connecticut Tenants Union, Not Me We in Chicago and Bozeman Tenants United) each voted to form the Tenant Union Federation. Advocacy groups such as the National Low Income Housing Coalition work for low-income renters but are not membership bodies of renters.",
+  "speaks_for": "The National Low Income Housing Coalition speaks on the record for low-income renters on federal budgets and voting. Local tenant unions such as KC Tenants, and the Tenant Union Federation formed in 2024, speak for their own members. No body speaks for all renters.",
+  "record_note": "Most of the record is federal statistics on renters' costs, wealth and moves, plus general-population surveys broken out by tenure: Redfin's online samples run by Ipsos and Qualtrics (adults 18 to 65), a Berkeley IGS poll of California likely voters, a Bipartisan Policy Center poll, and a Gallup poll with only 241 renters. Tenant unions and the National Low Income Housing Coalition speak for their members and causes, not for all renters. No national survey splitting renters from homeowners on rent control, vouchers or eviction law could be opened, so those needs rest partly on California data and on organisations' platforms.",
+  "comparison": "Homeowners (U.S. households and adults who own the home they live in)",
+  "needs": [
+   {
+    "need": "Renters need rents that leave enough income for food, health care and other necessities.",
+    "rung": "physiological",
+    "value": "affordability",
+    "measured_by": "Share of renter households spending more than 30% of income on rent and utilities",
+    "conflict": "housing and zoning",
+    "status": "current",
+    "tie_claim": "A larger share of renter households than of homeowner households with a mortgage spend more than 30% of income on housing.",
+    "shared_with_most": false,
+    "prevalence": "49.7%",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "In the Census Bureau's 2023 American Community Survey, as analysed by Pew Research Center, 49.7% of renting households were cost burdened, against 27.1% of households with a mortgage.",
+      "source_title": "A look at the state of affordable housing in the U.S.",
+      "publisher": "Pew Research Center",
+      "year": "2023",
+      "url": "https://www.pewresearch.org/short-reads/2024/10/25/a-look-at-the-state-of-affordable-housing-in-the-us/",
+      "quote": "31.3% of American households were cost burdened in 2023, including 27.1% of households with a mortgage and 49.7% of households that rent",
+      "group_reading": "49.7% of renting households",
+      "comparison_group": "Households with a mortgage",
+      "comparison_reading": "27.1%",
+      "question": "Share of households spending more than 30% of income on housing costs"
+     },
+     {
+      "kind": "survey",
+      "finding": "In a May 2024 national poll for the Bipartisan Policy Center, 49% of renters said they had difficulty paying rent in the past 12 months, against 33% of homeowners who had difficulty paying their mortgage.",
+      "source_title": "Housing affordability poll (Bipartisan Policy Center, National Housing Conference and Morning Consult)",
+      "publisher": "Bipartisan Policy Center",
+      "year": "2024",
+      "url": "https://bipartisanpolicy.org/blog/opinions-on-housing-affordability-poll",
+      "quote": "Nearly half of renters (49%) and 33% of homeowners had difficulty paying",
+      "group_reading": "49% of renters",
+      "comparison_group": "Homeowners",
+      "comparison_reading": "33%",
+      "question": "Difficulty paying rent or mortgage over the past 12 months"
+     },
+     {
+      "kind": "survey",
+      "finding": "In a September 2024 Ipsos survey for Redfin, 31.6% of renters ranked housing affordability among their top three issues in choosing a president, against 17.1% of homeowners.",
+      "source_title": "Renters Are Nearly Twice as Likely as Homeowners to Say Housing Affordability Impacts Their Pick for President: Survey",
+      "publisher": "Redfin",
+      "year": "2024",
+      "url": "https://www.redfin.com/news/renters-vs-homeowners-housing-affordability-election/",
+      "quote": "Nearly one-third (31.6%) of U.S. renters say housing affordability is a top-three issue",
+      "group_reading": "31.6% of renters",
+      "comparison_group": "Homeowners",
+      "comparison_reading": "17.1%",
+      "question": "Rank of housing affordability among 14 issues in choosing a presidential candidate"
+     }
+    ],
+    "against": [
+     {
+      "point": "Renters are not all hard-pressed: about 8.5 million renter households earned $100,000 or more in 2022, and some higher-income households rent by choice.",
+      "quote": "In 2022, about 8.5 million renter households made at least $100,000 per year",
+      "source_title": "America's Rental Housing 2024",
+      "url": "https://www.jchs.harvard.edu/sites/default/files/reports/files/Harvard_JCHS_Americas_Rental_Housing_2024.pdf"
+     },
+     {
+      "point": "Homeowners with a mortgage also carry cost burdens (27.1% in 2023), so the gap is one of degree, not kind.",
+      "source_title": "A look at the state of affordable housing in the U.S.",
+      "url": "https://www.pewresearch.org/short-reads/2024/10/25/a-look-at-the-state-of-affordable-housing-in-the-us/"
+     }
+    ]
+   },
+   {
+    "need": "Renters need protection from being evicted or forced to move from a rented home.",
+    "rung": "safety",
+    "value": "security",
+    "measured_by": "Share of renters behind on rent and share who move because of eviction or its threat",
+    "conflict": "housing and zoning",
+    "status": "current",
+    "tie_claim": "A smaller share of renters than of homeowners are confident they can make their next housing payment on time.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In a May 2024 national poll for the Bipartisan Policy Center, 78% of renters were confident they could pay next month's rent on time, against 90% of homeowners for their mortgage.",
+      "source_title": "Housing affordability poll (Bipartisan Policy Center, National Housing Conference and Morning Consult)",
+      "publisher": "Bipartisan Policy Center",
+      "year": "2024",
+      "url": "https://bipartisanpolicy.org/blog/opinions-on-housing-affordability-poll",
+      "quote": "90% of homeowners and 78% of renters are confident they can pay their next mortgage or rent on time.",
+      "group_reading": "78% of renters",
+      "comparison_group": "Homeowners",
+      "comparison_reading": "90%",
+      "question": "Confidence in paying the next rent or mortgage payment on time"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the Federal Reserve's survey of 2025, 23% of renters had been behind on rent at some point in the past year, up 6 points since 2021.",
+      "source_title": "Economic Well-Being of U.S. Households in 2025: Housing",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "year": "2025",
+      "url": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-housing.htm",
+      "quote": "Twenty-three percent of renters reported that they had been behind on their rent at some point in the past year,",
+      "group_reading": "23% of renters",
+      "question": "Behind on rent at some point in the past year"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the Federal Reserve's survey of 2025, 2% of renters had moved in the prior year because of eviction or the threat of eviction, which was 16% of renters who moved.",
+      "source_title": "Economic Well-Being of U.S. Households in 2025: Housing",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "year": "2025",
+      "url": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-housing.htm",
+      "quote": "In 2025, 2 percent of renters moved in the prior year because of eviction or threat of eviction, similar to the prior year.",
+      "group_reading": "2% of renters (16% of renters who moved)",
+      "question": "Moved in the prior year because of eviction or threat of eviction"
+     }
+    ],
+    "against": [
+     {
+      "point": "Only about 2% of renters moved because of eviction or its threat in 2025, so most renters did not face it directly in that year.",
+      "source_title": "Economic Well-Being of U.S. Households in 2025: Housing",
+      "url": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-housing.htm"
+     },
+     {
+      "point": "No source compared renters' risk of eviction with homeowners' risk of foreclosure in the same survey, so the tie rests on confidence in paying, not on losing a home."
+     }
+    ]
+   },
+   {
+    "need": "Renters need limits on how fast rent can rise for a home a renter already lives in.",
+    "rung": "safety",
+    "value": "stability",
+    "measured_by": "Support for and existence of local limits on rent increases for sitting tenants",
+    "conflict": "housing and zoning",
+    "status": "current",
+    "tie_claim": "A larger share of California renters than of California homeowners backed Proposition 33 to expand local rent control in August 2024.",
+    "shared_with_most": false,
+    "prevalence": "54%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In a Berkeley IGS poll of California likely voters taken July 31 to August 11, 2024, 54% of renters and others who do not own backed Proposition 33, against 29% of homeowners.",
+      "source_title": "Berkeley IGS Poll Release #2024-15: Divided views about Prop. 33, to expand local authority to enact rent control laws",
+      "publisher": "Institute of Governmental Studies, University of California, Berkeley",
+      "year": "2024",
+      "url": "https://escholarship.org/content/qt4wr927qr/qt4wr927qr.pdf?t=si9its",
+      "quote": "Democrats, liberals, renters, voters under age 40, and Black voters are the voting segments voicing greatest support for the initiative, while homeowners, Republicans, conservatives, and voters ages 65 or older are opposed.",
+      "group_reading": "54% yes, 19% no among California likely voters who rent or have another arrangement",
+      "comparison_group": "California homeowners who are likely voters",
+      "comparison_reading": "29% yes, 45% no",
+      "question": "If the election were held today, how would you vote on Proposition 33?"
+     },
+     {
+      "kind": "news",
+      "finding": "The Tenant Union Federation, founded in 2024 by five local tenant unions, made federal rent regulation its main goal.",
+      "source_title": "Building on success in Kansas City, KC Tenants helps form first-ever national tenant federation",
+      "publisher": "KCUR (Kansas City Public Radio)",
+      "year": "2024",
+      "url": "https://www.kcur.org/news/2024-08-08/building-on-success-in-kansas-city-kc-tenants-helps-form-first-ever-national-tenant-federation",
+      "quote": "pushing for tenant protections, such as rent caps, at the federal level"
+     }
+    ],
+    "against": [
+     {
+      "point": "The poll counted renters together with others who do not own, and 27% of that group were still undecided in August 2024.",
+      "source_title": "Berkeley IGS Poll Release #2024-15",
+      "url": "https://escholarship.org/content/qt4wr927qr/qt4wr927qr.pdf?t=si9its"
+     },
+     {
+      "point": "The figures cover California likely voters only; no national survey splitting renters from homeowners on rent control could be opened."
+     },
+     {
+      "point": "The Tenant Union Federation began with five local unions, so its platform speaks for a small share of renters."
+     }
+    ]
+   },
+   {
+    "need": "Renters need more homes, including apartments, allowed and built in the neighborhoods where renters live.",
+    "rung": "safety",
+    "value": "housing supply",
+    "measured_by": "Support for new apartments nearby and the volume of new rental homes completed",
+    "conflict": "housing and zoning",
+    "status": "current",
+    "tie_claim": "A smaller share of renters than of homeowners would feel negative about a new apartment complex built in their neighborhood.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In a May and June 2023 Qualtrics survey for Redfin, 24% of renters would feel negative about a new apartment complex in their neighborhood, against 40% of homeowners.",
+      "source_title": "Most Housing-Survey Respondents Support More Homebuilding, But Many Don't Want a Complex in Their Neighborhood",
+      "publisher": "Redfin",
+      "year": "2023",
+      "url": "https://www.redfin.com/news/?p=76805",
+      "quote": "Two in five (40%) owners would feel negative about a new apartment complex built in their neighborhood",
+      "group_reading": "24% of renters",
+      "comparison_group": "Homeowners",
+      "comparison_reading": "40%",
+      "question": "How would you feel about a new large apartment complex built in your neighborhood?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same 2023 Redfin survey, 80% of renters supported policies that promote building more housing, against 74% of homeowners.",
+      "source_title": "Most Housing-Survey Respondents Support More Homebuilding, But Many Don't Want a Complex in Their Neighborhood",
+      "publisher": "Redfin",
+      "year": "2023",
+      "url": "https://www.redfin.com/news/?p=76805",
+      "quote": "74% of owners support policies that promote building more housing, compared with 80% of renters.",
+      "group_reading": "80% of renters",
+      "comparison_group": "Homeowners",
+      "comparison_reading": "74%"
+     },
+     {
+      "kind": "expert_data",
+      "finding": "Harvard's Joint Center for Housing Studies reported in its 2024 rental report that rents were cooling as a decades-high volume of new rental supply came online.",
+      "source_title": "America's Rental Housing 2024",
+      "publisher": "Joint Center for Housing Studies of Harvard University",
+      "year": "2023",
+      "url": "https://www.jchs.harvard.edu/sites/default/files/reports/files/Harvard_JCHS_Americas_Rental_Housing_2024.pdf",
+      "quote": "Rental markets are finally cooling as a decades-high volume of new supply has come online, outpacing demand."
+     }
+    ],
+    "against": [
+     {
+      "point": "Renters were barely more likely than owners to feel positive about a new complex nearby (28% against 25%), and nearly half of renters (49%) were neutral.",
+      "source_title": "Most Housing-Survey Respondents Support More Homebuilding, But Many Don't Want a Complex in Their Neighborhood",
+      "url": "https://www.redfin.com/news/?p=76805"
+     },
+     {
+      "point": "The 2023 sample was 5,079 people who had moved, planned to move or rent, not a random sample of all adults, and the 6-point gap on building policies is small.",
+      "source_title": "Most Housing-Survey Respondents Support More Homebuilding, But Many Don't Want a Complex in Their Neighborhood",
+      "url": "https://www.redfin.com/news/?p=76805"
+     },
+     {
+      "point": "No source opened measured how many renters fear that new building nearby will displace them."
+     }
+    ]
+   },
+   {
+    "need": "Renters need a realistic way to save a down payment and buy a home.",
+    "rung": "safety",
+    "value": "opportunity",
+    "measured_by": "Share of renters who say a down payment keeps them from buying, and the renter-owner wealth gap",
+    "conflict": "wealth, inequality and antitrust",
+    "status": "current",
+    "tie_claim": "Renter families hold a far smaller median net worth than homeowner families.",
+    "shared_with_most": false,
+    "prevalence": "68%",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "In the Federal Reserve's 2022 Survey of Consumer Finances, the median net worth of renter and other non-owner families was $10,400, against $396,200 for homeowner families.",
+      "source_title": "Changes in U.S. Family Finances from 2019 to 2022: Evidence from the Survey of Consumer Finances",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "year": "2022",
+      "url": "https://www.federalreserve.gov/publications/files/scf23.pdf",
+      "quote": "Housing status Owner 295.5 396.2 34 1,277.5 1,530.9 20 Renter or other 7.3 10.4 43 110.8 154.9 40",
+      "group_reading": "$10,400 median net worth (renter or other)",
+      "comparison_group": "Homeowner families",
+      "comparison_reading": "$396,200",
+      "question": "Family median net worth, thousands of 2022 dollars"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the Federal Reserve's survey of 2024, 68% of renters said they rent because they cannot afford a down payment, the most cited reason.",
+      "source_title": "Economic Well-Being of U.S. Households in 2024: Housing",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "year": "2024",
+      "url": "https://www.federalreserve.gov/publications/2025-economic-well-being-of-us-households-in-2024-housing.htm",
+      "quote": "The most cited reason for renting was an inability to afford a down payment",
+      "group_reading": "68% of renters",
+      "question": "Reasons for renting"
+     },
+     {
+      "kind": "expert_data",
+      "finding": "Pew Research Center found that 56% of renter households under 40 could afford the monthly cost of owning a home in 2019, against 37% in 2024.",
+      "source_title": "Buying a home has gotten harder for young adults in most U.S. metro areas",
+      "publisher": "Pew Research Center",
+      "year": "2024",
+      "url": "https://www.pewresearch.org/short-reads/2026/06/24/buying-a-home-has-gotten-harder-for-young-adults-in-most-us-metro-areas/",
+      "quote": "In 2019, 56% of renter households younger than 40 had enough income to afford the monthly cost of owning a home. By 2024, that share had dropped to 37%.",
+      "group_reading": "37% of renter households under 40 (2024)",
+      "comparison_group": "Renter households under 40 in 2019",
+      "comparison_reading": "56%"
+     }
+    ],
+    "against": [
+     {
+      "point": "More than one-third of renters (39% in 2024) told the Federal Reserve they prefer renting to owning.",
+      "quote": "More than one-third of renters preferred to rent than to own.",
+      "source_title": "Economic Well-Being of U.S. Households in 2024: Housing",
+      "url": "https://www.federalreserve.gov/publications/2025-economic-well-being-of-us-households-in-2024-housing.htm"
+     },
+     {
+      "point": "Part of the wealth gap reflects age, since householders under 35 own at far lower rates (36.6% in late 2026) than those 65 and older (79.1%), and the Fed's category mixes renters with other non-owners.",
+      "source_title": "Quarterly Residential Vacancies and Homeownership, Third Quarter 2026",
+      "url": "https://www.census.gov/housing/hvs/files/currenthvspress.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Renters need voter registration rules that keep up with frequent moves, so that renters vote at rates closer to homeowners.",
+    "rung": "esteem",
+    "value": "representation",
+    "measured_by": "Turnout gap between eligible renters and eligible homeowners",
+    "conflict": "election rules and democracy reform",
+    "status": "current",
+    "tie_claim": "Renters change residence within a year at about four times the rate of homeowners.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "expert_data",
+      "finding": "Harvard's Joint Center for Housing Studies reported that about 16% of renters had moved in the past year, against 4% of homeowners.",
+      "source_title": "America's Rental Housing 2024",
+      "publisher": "Joint Center for Housing Studies of Harvard University",
+      "year": "c. 2022",
+      "url": "https://www.jchs.harvard.edu/sites/default/files/reports/files/Harvard_JCHS_Americas_Rental_Housing_2024.pdf",
+      "quote": "About 16 percent of renters report having moved in the past year, compared to just 4 percent of homeowners.",
+      "group_reading": "16% of renters",
+      "comparison_group": "Homeowners",
+      "comparison_reading": "4%"
+     },
+     {
+      "kind": "expert_data",
+      "finding": "The National Low Income Housing Coalition reported that 52.1% of eligible renters voted in 2024, against 70.3% of eligible homeowners.",
+      "source_title": "Press release on the Our Homes, Our Votes campaign report",
+      "publisher": "National Low Income Housing Coalition",
+      "year": "2024",
+      "url": "https://nlihc.org/news/our-homes-our-votes-nonpartisan-campaign-report-captures-lessons-engaging-low-income",
+      "quote": "in 2024, only 52.1% of eligible renters voted, compared to 70.3% of eligible homeowners,",
+      "group_reading": "52.1% of eligible renters",
+      "comparison_group": "Eligible homeowners",
+      "comparison_reading": "70.3%",
+      "question": "Voted in the 2024 general election"
+     }
+    ],
+    "against": [
+     {
+      "point": "The National Low Income Housing Coalition's release did not name the source of its 2024 turnout figures."
+     },
+     {
+      "point": "Part of the turnout gap may reflect renters' younger ages and lower incomes rather than moving, and no survey asked renters about registration rules."
+     }
+    ]
+   },
+   {
+    "need": "Renters with low incomes need federal rental assistance, such as housing vouchers, that lasts as long as the need for help does.",
+    "rung": "safety",
+    "value": "security",
+    "measured_by": "Number of renter households receiving HUD rental assistance and the share of eligible households served",
+    "conflict": "taxes and the size of government",
+    "status": "likely",
+    "scenario": "If Congress adopts cuts or time limits on HUD rental assistance like those in the President's fiscal 2026 budget request, low-income renters would lose help paying rent.",
+    "reasoning": "HUD rental assistance goes to renter households, and Harvard's Joint Center reports it already reaches only one in four income-eligible households, so cuts or time limits would fall on renters.",
+    "would_confirm": "Surveys of assisted renters or statements by renters' organisations opposing the cuts, or a rise in evictions among households whose assistance ended.",
+    "tie_claim": "Cuts to HUD rental assistance would fall on renter households rather than on homeowners.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "expert_claim",
+      "finding": "The National Low Income Housing Coalition reported in June 2025 that the President's fiscal 2026 budget request would cut HUD rental assistance by $26.72 billion, 43%, and set two-year time limits for many households.",
+      "source_title": "Trump Administration Releases Additional Details of FY26 Budget Request, Slashing HUD Rental Assistance",
+      "publisher": "National Low Income Housing Coalition",
+      "year": "2025",
+      "url": "https://nlihc.org/resource/trump-administration-releases-additional-details-fy26-budget-request-slashing-hud-rental",
+      "quote": "would slash funding for HUD rental assistance programs by $26.72 billion from the previous year"
+     },
+     {
+      "kind": "expert_data",
+      "finding": "Harvard's Joint Center for Housing Studies reported that federal rental assistance reaches only one in four income-eligible households.",
+      "source_title": "America's Rental Housing 2024",
+      "publisher": "Joint Center for Housing Studies of Harvard University",
+      "year": "2022",
+      "url": "https://www.jchs.harvard.edu/sites/default/files/reports/files/Harvard_JCHS_Americas_Rental_Housing_2024.pdf",
+      "quote": "Because rental assistance programs are not an entitlement, they only serve one in four income-eligible households."
+     }
+    ],
+    "against": [
+     {
+      "point": "Most renters do not receive HUD assistance, so a cut would directly touch a minority of renters."
+     },
+     {
+      "point": "No survey of renters' own views on vouchers or federal rental assistance was found."
+     }
+    ]
+   },
+   {
+    "need": "Renters aged 65 and older need retirement income that keeps pace with rising rents.",
+    "rung": "safety",
+    "value": "security in old age",
+    "measured_by": "Share of renters 65 and older paying more than 30% of income on rent",
+    "conflict": "Social Security, Medicare and the national debt",
+    "status": "likely",
+    "scenario": "If renter households headed by someone 65 or older keep growing as the oldest baby boomers reach 80 in 2026 and after, more older adults will pay rent from fixed incomes.",
+    "reasoning": "Harvard's Joint Center counts more than 1 million more older renter households in five years and finds 28% of lower-income renter households are headed by someone 65 or older, while renter families hold a small fraction of owners' wealth.",
+    "would_confirm": "A survey showing older renters rank Social Security benefit levels as a top concern more often than older homeowners do.",
+    "tie_claim": "Renter families have far less wealth than homeowner families to fall back on in retirement.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "expert_data",
+      "finding": "Harvard's Joint Center for Housing Studies reported that renter households headed by someone 65 or older grew by more than 1 million in the five years to 2022.",
+      "source_title": "America's Rental Housing 2024",
+      "publisher": "Joint Center for Housing Studies of Harvard University",
+      "year": "2022",
+      "url": "https://www.jchs.harvard.edu/sites/default/files/reports/files/Harvard_JCHS_Americas_Rental_Housing_2024.pdf",
+      "quote": "In the last five years alone, renter households headed by someone age 65 and over increased by more than 1 million."
+     },
+     {
+      "kind": "expert_data",
+      "finding": "In 2022, 28% of renter households with incomes under $30,000 were headed by someone 65 or older, 11 points more than among all renter households.",
+      "source_title": "America's Rental Housing 2024",
+      "publisher": "Joint Center for Housing Studies of Harvard University",
+      "year": "2022",
+      "url": "https://www.jchs.harvard.edu/sites/default/files/reports/files/Harvard_JCHS_Americas_Rental_Housing_2024.pdf",
+      "quote": "Over a quarter (28 percent) of renter households with lower incomes are headed by someone at least 65 years old",
+      "group_reading": "28% of lower-income renter households"
+     },
+     {
+      "kind": "statistics",
+      "finding": "In the Federal Reserve's 2022 Survey of Consumer Finances, the median net worth of renter and other non-owner families was $10,400, against $396,200 for homeowner families.",
+      "source_title": "Changes in U.S. Family Finances from 2019 to 2022: Evidence from the Survey of Consumer Finances",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "year": "2022",
+      "url": "https://www.federalreserve.gov/publications/files/scf23.pdf",
+      "quote": "Housing status Owner 295.5 396.2 34 1,277.5 1,530.9 20 Renter or other 7.3 10.4 43 110.8 154.9 40",
+      "group_reading": "$10,400",
+      "comparison_group": "Homeowner families",
+      "comparison_reading": "$396,200"
+     }
+    ],
+    "against": [
+     {
+      "point": "Social Security matters to most older adults, homeowners included, so the gap in this need may be small."
+     },
+     {
+      "point": "The wealth figures cover families of all ages; no figure for renters 65 and older alone was found, and no survey of older renters' own priorities was found."
+     }
+    ]
+   },
+   {
+    "need": "Renters need prices for everyday goods and services to stop rising faster than pay.",
+    "rung": "physiological",
+    "value": "purchasing power",
+    "measured_by": "Share ranking inflation a top voting issue; real wage growth",
+    "conflict": "trade, jobs and wages",
+    "status": "current",
+    "tie_claim": "About the same share of renters as of homeowners rank inflation among the top three issues in choosing a president.",
+    "shared_with_most": true,
+    "prevalence": "39.5%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In a September 2024 Ipsos survey for Redfin, 39.5% of renters ranked inflation among their top three issues in choosing a president, against 42.2% of homeowners.",
+      "source_title": "Renters Are Nearly Twice as Likely as Homeowners to Say Housing Affordability Impacts Their Pick for President: Survey",
+      "publisher": "Redfin",
+      "year": "2024",
+      "url": "https://www.redfin.com/news/renters-vs-homeowners-housing-affordability-election/",
+      "quote": "Next came inflation (40.4%), health care (26.3%), housing affordability (25.1%) and crime and safety (23.5%).",
+      "group_reading": "39.5% of renters",
+      "comparison_group": "Homeowners",
+      "comparison_reading": "42.2%",
+      "question": "Rank of inflation (cost of living) among 14 issues in choosing a presidential candidate"
+     }
+    ],
+    "against": [
+     {
+      "point": "The survey covered adults aged 18 to 65 only, with 894 renters and 805 homeowners, so older adults were left out."
+     },
+     {
+      "point": "Ranking an issue in a top three measures priority, not how hard rising prices bite; renters' lower savings may make inflation weigh more than the ranking shows."
+     }
+    ]
+   },
+   {
+    "need": "Renters need health care at a cost renters can afford.",
+    "rung": "safety",
+    "value": "health",
+    "measured_by": "Share ranking health care a top voting issue; out-of-pocket health spending",
+    "conflict": "health care",
+    "status": "current",
+    "tie_claim": "About the same share of renters as of homeowners rank health care among the top three issues in choosing a president.",
+    "shared_with_most": true,
+    "prevalence": "27.7%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In a September 2024 Ipsos survey for Redfin, 27.7% of renters ranked health care among their top three issues in choosing a president, against 25.7% of homeowners.",
+      "source_title": "Renters Are Nearly Twice as Likely as Homeowners to Say Housing Affordability Impacts Their Pick for President: Survey",
+      "publisher": "Redfin",
+      "year": "2024",
+      "url": "https://www.redfin.com/news/renters-vs-homeowners-housing-affordability-election/",
+      "quote": "Next came inflation (40.4%), health care (26.3%), housing affordability (25.1%) and crime and safety (23.5%).",
+      "group_reading": "27.7% of renters",
+      "comparison_group": "Homeowners",
+      "comparison_reading": "25.7%",
+      "question": "Rank of health care among 14 issues in choosing a presidential candidate"
+     },
+     {
+      "kind": "expert_data",
+      "finding": "Harvard's Joint Center for Housing Studies found that in 2022 the lowest-spending renter households paying more than half their income for housing spent 42% less on health care than similar renters without cost burdens.",
+      "source_title": "America's Rental Housing 2024",
+      "publisher": "Joint Center for Housing Studies of Harvard University",
+      "year": "2022",
+      "url": "https://www.jchs.harvard.edu/sites/default/files/reports/files/Harvard_JCHS_Americas_Rental_Housing_2024.pdf",
+      "quote": "severely cost-burdened renter households in the lowest expenditure quartile spent 39 percent less on food and 42 percent less on healthcare than their unburdened counterparts."
+     }
+    ],
+    "against": [
+     {
+      "point": "The Joint Center's figure suggests rent squeezes health spending for the poorest renters, so the shared ranking may understate the need among them."
+     },
+     {
+      "point": "The survey left out adults over 65, who use the most health care."
+     }
+    ]
+   },
+   {
+    "need": "Renters need neighborhoods that are safe from crime.",
+    "rung": "safety",
+    "value": "safety",
+    "measured_by": "Share ranking crime and safety a top voting issue; local crime rates",
+    "conflict": "race, policing and criminal justice",
+    "status": "current",
+    "tie_claim": "About the same share of renters as of homeowners rank crime and safety among the top three issues in choosing a president.",
+    "shared_with_most": true,
+    "prevalence": "23.5%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In a September 2024 Ipsos survey for Redfin, 23.5% of renters ranked crime and safety among their top three issues in choosing a president, against 24.3% of homeowners.",
+      "source_title": "Renters Are Nearly Twice as Likely as Homeowners to Say Housing Affordability Impacts Their Pick for President: Survey",
+      "publisher": "Redfin",
+      "year": "2024",
+      "url": "https://www.redfin.com/news/renters-vs-homeowners-housing-affordability-election/",
+      "quote": "Next came inflation (40.4%), health care (26.3%), housing affordability (25.1%) and crime and safety (23.5%).",
+      "group_reading": "23.5% of renters",
+      "comparison_group": "Homeowners",
+      "comparison_reading": "24.3%",
+      "question": "Rank of crime and safety among 14 issues in choosing a presidential candidate"
+     }
+    ],
+    "against": [
+     {
+      "point": "This rests on a single online survey of adults 18 to 65; no other source compared renters with homeowners on crime."
+     },
+     {
+      "point": "A top-three ranking says nothing about which crime policies renters favor."
+     }
+    ]
+   },
+   {
+    "need": "Renters need homes stable enough to put down roots and feel part of a neighborhood.",
+    "rung": "belonging",
+    "value": "community",
+    "measured_by": "Share of renters who feel a sense of belonging in their neighborhood",
+    "conflict": "housing and zoning",
+    "status": "current",
+    "tie_claim": "A smaller share of renters than of homeowners say they feel a sense of belonging in their neighborhood.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In a September 2024 Ipsos survey for Redfin, 46.7% of renters said they feel a sense of belonging in their neighborhood, against 63.6% of homeowners.",
+      "source_title": "Renters Are Less Likely Than Homeowners to Feel a Sense of Belonging in Their Neighborhood",
+      "publisher": "Redfin",
+      "year": "2024",
+      "url": "https://www.redfin.com/news/?p=79000",
+      "quote": "Less than half (46.7%) of U.S. renters feel a sense of belonging in their neighborhood",
+      "group_reading": "46.7% of renters",
+      "comparison_group": "Homeowners",
+      "comparison_reading": "63.6%",
+      "question": "Agree or disagree: I feel a sense of belonging in my neighborhood"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same September 2024 survey, 38.9% of renters said they have things in common with their neighbors, against 58.5% of homeowners.",
+      "source_title": "Renters Are Less Likely Than Homeowners to Feel a Sense of Belonging in Their Neighborhood",
+      "publisher": "Redfin",
+      "year": "2024",
+      "url": "https://www.redfin.com/news/?p=79000",
+      "quote": "Just 38.9% of renters feel they have things in common with their neighbors, compared with 58.5% of homeowners.",
+      "group_reading": "38.9% of renters",
+      "comparison_group": "Homeowners",
+      "comparison_reading": "58.5%"
+     }
+    ],
+    "against": [
+     {
+      "point": "The gap shows the need is less often met for renters, not that renters want belonging more than homeowners do."
+     },
+     {
+      "point": "Some renters choose renting for ease of moving: 58% of renters told the Federal Reserve in 2024 that renting is more convenient or flexible.",
+      "quote": "The majority of renters (58 percent) said that renting is more convenient.",
+      "source_title": "Economic Well-Being of U.S. Households in 2024: Housing",
+      "url": "https://www.federalreserve.gov/publications/2025-economic-well-being-of-us-households-in-2024-housing.htm"
+     }
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "story": "Many renters hold that renters rent because buying a home is out of financial reach, not because renting is preferred.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's April 2025 poll, 68% of renters named being unable to afford to buy or lacking money for a down payment as a reason they rent, against 45% of renters in 2013.",
+     "source_title": "Gallup Poll Social Series: Economy and Personal Finance, April 1-14, 2025",
+     "publisher": "Gallup",
+     "year": "2025",
+     "url": "https://news.gallup.com/file/poll/660245/250507Housing.pdf",
+     "quote": "Can’t afford to buy/Lack money for down payment 68 45",
+     "group_reading": "68% of renters (2025)",
+     "comparison_group": "Renters in Gallup's April 2013 poll",
+     "comparison_reading": "45%",
+     "question": "What are some of the reasons why you decided to rent rather than buy a home? (open-ended; 241 renters, margin of error 8 points)"
+    },
+    "rejected_by": "No group was found on record rejecting it; a minority of renters themselves, 39% in the Federal Reserve's 2024 survey, say they prefer renting."
+   },
+   {
+    "story": "Many renters hold that buying a home is unlikely for them in the foreseeable future.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's April 2025 poll, 45% of adults who do not own a home said they are unlikely to buy one in the foreseeable future, up from 37% in 2018.",
+     "source_title": "Gallup Poll Social Series: Economy and Personal Finance, April 1-14, 2025",
+     "publisher": "Gallup",
+     "year": "2025",
+     "url": "https://news.gallup.com/file/poll/660245/250507Housing.pdf",
+     "quote": "2025 Apr 1-14 5 25 23 45 2 2018 Apr 2-11 11 34 17 37 1",
+     "group_reading": "45% of non-homeowners (2025)",
+     "comparison_group": "Non-homeowners in Gallup's April 2018 poll",
+     "comparison_reading": "37%",
+     "question": "Do you think you will buy a home in the next year, in the next five years, in the next 10 years, or are you unlikely to buy a home in the foreseeable future? (272 non-homeowners)"
+    },
+    "rejected_by": "About half of non-homeowners: 53% expected to buy within ten years in the same 2025 poll."
+   },
+   {
+    "story": "Many renters hold that limits on rent increases protect tenants from being priced out.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In a Berkeley IGS poll of California likely voters in August 2024, 54% of renters and others who do not own backed Proposition 33 to expand local rent control, against 29% of homeowners.",
+     "source_title": "Berkeley IGS Poll Release #2024-15: Divided views about Prop. 33, to expand local authority to enact rent control laws",
+     "publisher": "Institute of Governmental Studies, University of California, Berkeley",
+     "year": "2024",
+     "url": "https://escholarship.org/content/qt4wr927qr/qt4wr927qr.pdf?t=si9its",
+     "quote": "Democrats, liberals, renters, voters under age 40, and Black voters are the voting segments voicing greatest support for the initiative, while homeowners, Republicans, conservatives, and voters ages 65 or older are opposed.",
+     "group_reading": "54% yes",
+     "comparison_group": "California homeowners who are likely voters",
+     "comparison_reading": "29% yes, 45% no"
+    },
+    "rejected_by": "California homeowners, Republicans, conservatives and voters 65 and older, who opposed Proposition 33 in the same poll."
+   },
+   {
+    "story": "Many renters hold that a new apartment complex nearby would not harm their neighborhood.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In a 2023 Qualtrics survey for Redfin, 24% of renters said they would feel negative about a new apartment complex in their neighborhood, against 40% of homeowners.",
+     "source_title": "Most Housing-Survey Respondents Support More Homebuilding, But Many Don't Want a Complex in Their Neighborhood",
+     "publisher": "Redfin",
+     "year": "2023",
+     "url": "https://www.redfin.com/news/?p=76805",
+     "quote": "Two in five (40%) owners would feel negative about a new apartment complex built in their neighborhood",
+     "group_reading": "24% of renters negative",
+     "comparison_group": "Homeowners",
+     "comparison_reading": "40% negative"
+    },
+    "rejected_by": "Homeowners more often: two in five owners would feel negative about a new complex nearby."
+   }
+  ],
+  "arguments": [
+   {
+    "premise": "Housing affordability should be among the top three issues in choosing a president.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In a September 2024 Ipsos survey for Redfin, 31.6% of renters ranked housing affordability among their top three issues in choosing a president, against 17.1% of homeowners.",
+     "source_title": "Renters Are Nearly Twice as Likely as Homeowners to Say Housing Affordability Impacts Their Pick for President: Survey",
+     "publisher": "Redfin",
+     "year": "2024",
+     "url": "https://www.redfin.com/news/renters-vs-homeowners-housing-affordability-election/",
+     "quote": "Nearly one-third (31.6%) of U.S. renters say housing affordability is a top-three issue",
+     "group_reading": "31.6% of renters",
+     "comparison_group": "Homeowners",
+     "comparison_reading": "17.1%"
+    },
+    "weighed_less_by": "Homeowners, 17.1% of whom ranked it in their top three."
+   },
+   {
+    "premise": "Local governments should be free to limit rent increases.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In an August 2024 Berkeley IGS poll of California likely voters, 54% of renters and others who do not own backed expanding local rent control, against 29% of homeowners.",
+     "source_title": "Berkeley IGS Poll Release #2024-15: Divided views about Prop. 33, to expand local authority to enact rent control laws",
+     "publisher": "Institute of Governmental Studies, University of California, Berkeley",
+     "year": "2024",
+     "url": "https://escholarship.org/content/qt4wr927qr/qt4wr927qr.pdf?t=si9its",
+     "quote": "Democrats, liberals, renters, voters under age 40, and Black voters are the voting segments voicing greatest support for the initiative, while homeowners, Republicans, conservatives, and voters ages 65 or older are opposed.",
+     "group_reading": "54% yes",
+     "comparison_group": "California homeowners who are likely voters",
+     "comparison_reading": "29% yes"
+    },
+    "weighed_less_by": "Homeowners, 45% of whom opposed Proposition 33."
+   },
+   {
+    "premise": "A new apartment complex in one's own neighborhood is acceptable.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In a 2023 Qualtrics survey for Redfin, 24% of renters would feel negative about a new apartment complex in their neighborhood, against 40% of homeowners.",
+     "source_title": "Most Housing-Survey Respondents Support More Homebuilding, But Many Don't Want a Complex in Their Neighborhood",
+     "publisher": "Redfin",
+     "year": "2023",
+     "url": "https://www.redfin.com/news/?p=76805",
+     "quote": "Two in five (40%) owners would feel negative about a new apartment complex built in their neighborhood",
+     "group_reading": "24% negative",
+     "comparison_group": "Homeowners",
+     "comparison_reading": "40% negative"
+    },
+    "weighed_less_by": "Homeowners, two in five of whom would feel negative about a complex nearby."
+   }
+  ],
+  "conclusions": [
+   {
+    "conclusion": "California should repeal the state limits on local rent control, as Proposition 33 proposed in 2024.",
+    "stance": "accepts",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In an August 2024 Berkeley IGS poll of California likely voters, 54% of renters and others who do not own would vote yes on Proposition 33, against 29% of homeowners.",
+     "source_title": "Berkeley IGS Poll Release #2024-15: Divided views about Prop. 33, to expand local authority to enact rent control laws",
+     "publisher": "Institute of Governmental Studies, University of California, Berkeley",
+     "year": "2024",
+     "url": "https://escholarship.org/content/qt4wr927qr/qt4wr927qr.pdf?t=si9its",
+     "quote": "Democrats, liberals, renters, voters under age 40, and Black voters are the voting segments voicing greatest support for the initiative, while homeowners, Republicans, conservatives, and voters ages 65 or older are opposed.",
+     "group_reading": "54% yes, 19% no, 27% undecided",
+     "comparison_group": "California homeowners who are likely voters",
+     "comparison_reading": "29% yes, 45% no, 26% undecided",
+     "question": "If the election were held today, how would you vote on Proposition 33?"
+    }
+   },
+   {
+    "conclusion": "One's own household is better off financially than it was four years ago.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In a September 2024 Ipsos survey for Redfin, 44.2% of renters said they were better off financially than four years earlier, against 52.1% of homeowners.",
+     "source_title": "Renters Are Nearly Twice as Likely as Homeowners to Say Housing Affordability Impacts Their Pick for President: Survey",
+     "publisher": "Redfin",
+     "year": "2024",
+     "url": "https://www.redfin.com/news/renters-vs-homeowners-housing-affordability-election/",
+     "quote": "Just over half (52.1%) of surveyed homeowners said they're better off financially than they were four years ago, compared with less than half (44.2%) of renters.",
+     "group_reading": "44.2% of renters",
+     "comparison_group": "Homeowners",
+     "comparison_reading": "52.1%"
+    }
+   },
+   {
+    "conclusion": "One feels a sense of belonging in the neighborhood where one lives.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In a September 2024 Ipsos survey for Redfin, 46.7% of renters agreed they feel a sense of belonging in their neighborhood, against 63.6% of homeowners.",
+     "source_title": "Renters Are Less Likely Than Homeowners to Feel a Sense of Belonging in Their Neighborhood",
+     "publisher": "Redfin",
+     "year": "2024",
+     "url": "https://www.redfin.com/news/?p=79000",
+     "quote": "Less than half (46.7%) of U.S. renters feel a sense of belonging in their neighborhood",
+     "group_reading": "46.7% of renters",
+     "comparison_group": "Homeowners",
+     "comparison_reading": "63.6%"
+    }
+   },
+   {
+    "conclusion": "One has things in common with one's neighbors.",
+    "stance": "rejects",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In a September 2024 Ipsos survey for Redfin, 38.9% of renters said they have things in common with their neighbors, against 58.5% of homeowners.",
+     "source_title": "Renters Are Less Likely Than Homeowners to Feel a Sense of Belonging in Their Neighborhood",
+     "publisher": "Redfin",
+     "year": "2024",
+     "url": "https://www.redfin.com/news/?p=79000",
+     "quote": "Just 38.9% of renters feel they have things in common with their neighbors, compared with 58.5% of homeowners.",
+     "group_reading": "38.9% of renters",
+     "comparison_group": "Homeowners",
+     "comparison_reading": "58.5%"
+    }
+   }
+  ],
+  "record": [
+   {
+    "did": "In the 2024 general election, 52.1% of eligible renters voted, against 70.3% of eligible homeowners.",
+    "evidence": {
+     "kind": "expert_data",
+     "finding": "The National Low Income Housing Coalition reported that 52.1% of eligible renters voted in 2024, against 70.3% of eligible homeowners.",
+     "source_title": "Press release on the Our Homes, Our Votes campaign report",
+     "publisher": "National Low Income Housing Coalition",
+     "year": "2024",
+     "url": "https://nlihc.org/news/our-homes-our-votes-nonpartisan-campaign-report-captures-lessons-engaging-low-income",
+     "quote": "in 2024, only 52.1% of eligible renters voted, compared to 70.3% of eligible homeowners,",
+     "group_reading": "52.1% of eligible renters",
+     "comparison_group": "Eligible homeowners",
+     "comparison_reading": "70.3%"
+    },
+    "predicts": [
+     5
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Tenants at Independence Towers in Kansas City, Missouri, withheld rent for about eight months from October 1, 2024, and won a one-year contract that also waived the unpaid rent.",
+    "evidence": {
+     "kind": "news",
+     "finding": "In These Times reported in June 2025 that Independence Towers tenants won a contract after eight months on rent strike, with rents held steady, renewal increases under 5% and no back rent owed.",
+     "source_title": "Striking Tenants Withhold Rent for 247 Days and Win",
+     "publisher": "In These Times",
+     "year": "2025",
+     "url": "https://inthesetimes.com/article/rent-strike-victory-kansas-city",
+     "quote": "Tenants will not be required to pay back rent from their eight months on strike"
+    },
+    "predicts": [
+     1,
+     2
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "Five local tenant unions each voted internally in 2024 to found the Tenant Union Federation, which seeks federal rent regulation.",
+    "evidence": {
+     "kind": "news",
+     "finding": "KCUR reported in August 2024 that KC Tenants, Louisville Tenants Union, Connecticut Tenants Union, Not Me We and Bozeman Tenants United founded the Tenant Union Federation after internal votes.",
+     "source_title": "Building on success in Kansas City, KC Tenants helps form first-ever national tenant federation",
+     "publisher": "KCUR (Kansas City Public Radio)",
+     "year": "2024",
+     "url": "https://www.kcur.org/news/2024-08-08/building-on-success-in-kansas-city-kc-tenants-helps-form-first-ever-national-tenant-federation",
+     "quote": "Each member union held an internal election to decide whether or not they would join the Federation."
+    },
+    "predicts": [
+     2,
+     1
+    ],
+    "contradicts": []
+   },
+   {
+    "did": "About 16% of renters moved home in the past year, against 4% of homeowners.",
+    "evidence": {
+     "kind": "expert_data",
+     "finding": "Harvard's Joint Center for Housing Studies reported that about 16% of renters had moved in the past year, against 4% of homeowners, and described ease of moving as a benefit of renting.",
+     "source_title": "America's Rental Housing 2024",
+     "publisher": "Joint Center for Housing Studies of Harvard University",
+     "year": "c. 2022",
+     "url": "https://www.jchs.harvard.edu/sites/default/files/reports/files/Harvard_JCHS_Americas_Rental_Housing_2024.pdf",
+     "quote": "About 16 percent of renters report having moved in the past year, compared to just 4 percent of homeowners.",
+     "group_reading": "16% of renters",
+     "comparison_group": "Homeowners",
+     "comparison_reading": "4%"
+    },
+    "predicts": [
+     5
+    ],
+    "contradicts": [
+     11
+    ]
+   }
+  ],
+  "splits": [
+   {
+    "split": "Income divides renters' hardship: renters with low incomes fall behind on rent far more often than renters with high incomes.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the Federal Reserve's survey of 2025, 33% of renters with family incomes under $25,000 had been behind on rent in the past year, against 5% of renters with incomes of $100,000 or more.",
+     "source_title": "Economic Well-Being of U.S. Households in 2025: Housing",
+     "publisher": "Board of Governors of the Federal Reserve System",
+     "year": "2025",
+     "url": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-housing.htm",
+     "quote": "Lower-income renters were more likely to fall behind on rent than higher-income renters.",
+     "group_reading": "33% of renters with incomes under $25,000",
+     "comparison_group": "Renters with incomes of $100,000 or more",
+     "comparison_reading": "5%"
+    }
+   },
+   {
+    "split": "Renters span the income range: nearly a third had incomes under $30,000 in 2022, while about 8.5 million renter households earned $100,000 or more.",
+    "evidence": {
+     "kind": "expert_data",
+     "finding": "Harvard's Joint Center for Housing Studies reported that 32% of renters, 14.6 million households, had incomes below $30,000 in 2022.",
+     "source_title": "America's Rental Housing 2024",
+     "publisher": "Joint Center for Housing Studies of Harvard University",
+     "year": "2022",
+     "url": "https://www.jchs.harvard.edu/sites/default/files/reports/files/Harvard_JCHS_Americas_Rental_Housing_2024.pdf",
+     "quote": "Thirty-two percent of renters (14.6 million) had household incomes below $30,000 in 2022."
+    }
+   },
+   {
+    "split": "Renters are not one party: renting is common among Democrats and independents and far from rare among Republicans.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Gallup's April 2025 poll, 23% of Republicans, 39% of independents and 36% of Democrats said they rent their primary residence.",
+     "source_title": "Gallup Poll Social Series: Economy and Personal Finance, April 1-14, 2025",
+     "publisher": "Gallup",
+     "year": "2025",
+     "url": "https://news.gallup.com/file/poll/660245/250507Housing.pdf",
+     "quote": "Rent 34% 33% 34% 23% 55% 59% 33% 17% 25% 27% 47% 23% 39% 36% 60% 35% 15%",
+     "question": "Do you own or rent your primary residence? (by party identification)"
+    }
+   },
+   {
+    "split": "Younger renters feel less rooted than older renters: millennial and Gen Z renters were the least likely to feel they belong in their neighborhood.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In a September 2024 Ipsos survey for Redfin, 44.4% of millennial and Gen Z renters felt a sense of belonging in their neighborhood, against 52.5% of baby boomer renters aged up to 65.",
+     "source_title": "Renters Are Less Likely Than Homeowners to Feel a Sense of Belonging in Their Neighborhood",
+     "publisher": "Redfin",
+     "year": "2024",
+     "url": "https://www.redfin.com/news/?p=79000",
+     "quote": "Millennial/Gen Z renters were least likely to feel a sense of belonging, at 44.4%.",
+     "group_reading": "44.4% of millennial and Gen Z renters",
+     "comparison_group": "Baby boomer renters aged 60 to 65",
+     "comparison_reading": "52.5%"
+    }
+   },
+   {
+    "split": "Renters are divided on new building nearby: about a quarter would welcome a new apartment complex, about a quarter would not, and about half are neutral.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In a 2023 Qualtrics survey for Redfin, 28% of renters would feel positive about a new apartment complex in their neighborhood, 24% negative and 49% neutral.",
+     "source_title": "Most Housing-Survey Respondents Support More Homebuilding, But Many Don't Want a Complex in Their Neighborhood",
+     "publisher": "Redfin",
+     "year": "2023",
+     "url": "https://www.redfin.com/news/?p=76805",
+     "quote": "about one-quarter (24%) of renters feeling negative about the prospect of a new apartment complex nearby",
+     "group_reading": "28% positive, 24% negative, 49% neutral"
+    }
+   }
+  ],
+  "not_found": [
+   "No national survey that splits renters from homeowners on rent control could be opened; a 2023 California survey reported to show a wide gap could not be opened.",
+   "No source showed how renters themselves voted on California's Propositions 10 (2018), 21 (2020) or 33 (2024), or on St. Paul's 2021 rent-control measure; the official statewide and city tallies could not be opened.",
+   "Eviction Lab's national counts of eviction filings could not be opened.",
+   "The Pew Research Center housing reports from 2024 to 2026 that were read do not split views by renters and homeowners.",
+   "No survey of renters' own views on housing vouchers or federal rental assistance was found.",
+   "No figures were found on how renters voted for president in 2024 compared with homeowners.",
+   "Census Household Pulse Survey and American Housing Survey tables comparing renters with homeowners could not be opened.",
+   "No results from the NMHC renter preferences survey were found.",
+   "No count of tenant union members nationwide was found.",
+   "No measure was found of how many renters fear being displaced by new building nearby."
+  ]
+ },
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "confirmed",
+    "note": "Census CPS/HVS release CB26-161 (October 28, 2026), Table 3: third quarter 2026 renter-occupied 46,251 thousand, owner-occupied 87,749 thousand, homeownership rate 65.5%. The quoted sentence appears word for word. Renters are 34.5% of occupied units (30.9% of all units including vacant), so 'roughly a third' holds."
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "confirmed",
+    "note": "Pew short read of October 25, 2024 says 31.3% of households were cost burdened in 2023, 'including 27.1% of households with a mortgage and 49.7% of households that rent', from ACS 1-year estimates, with cost burdened meaning more than 30% of income on housing. The comparison group is households with a mortgage, not all homeowners, as the finding says."
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "confirmed",
+    "note": "BPC Terwilliger Center poll with the National Housing Conference, run by Morning Consult May 17-19, 2024, 2,200 adults online. The page says 'Nearly half of renters (49%) and 33% of homeowners had difficulty paying their rent or mortgage payments' over the past 12 months. 'Difficulty' is not defined on the page."
+   },
+   {
+    "id": "n0.e2",
+    "verdict": "confirmed",
+    "note": "Ipsos for Redfin, September 2024, 894 renters and 805 homeowners aged 18 to 65. 31.6% of renters and 17.1% of homeowners ranked housing affordability 1 to 3 of 14 issues in 'your choice of which candidate to support'. The question does not name the office, but the article frames it as the presidential election. The sample leaves out people over 65."
+   },
+   {
+    "id": "n0.a0",
+    "verdict": "confirmed",
+    "note": "JCHS America's Rental Housing 2024, p. 13: 'In 2022, about 8.5 million renter households made at least $100,000 per year'. The same page says amenities and flexibility 'may make renting a more attractive option than homebuying, even for households that could afford to become homeowners', which supports the claim that some rent by choice."
+   },
+   {
+    "id": "n0.a1",
+    "verdict": "confirmed",
+    "note": "Pew gives 27.1% of households with a mortgage cost burdened in 2023. 'Degree, not kind' is the researcher's own inference."
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "confirmed",
+    "note": "BPC/Morning Consult, May 2024: '90% of homeowners and 78% of renters are confident they can pay their next mortgage or rent on time.' The quote matches."
+   },
+   {
+    "id": "n1.e1",
+    "verdict": "confirmed",
+    "note": "Fed SHED report on 2025 (published 2026): 'Twenty-three percent of renters reported that they had been behind on their rent at some point in the past year, up 2 percentage points from 2024 and 6 percentage points since 2021'."
+   },
+   {
+    "id": "n1.e2",
+    "verdict": "confirmed",
+    "note": "Fed SHED report on 2025: 2 percent of renters moved in the prior year because of eviction or threat of eviction, 'This represents 16 percent of renters who moved during 2025.'"
+   },
+   {
+    "id": "n1.a0",
+    "verdict": "confirmed",
+    "note": "The 2% figure for 2025 is on the Fed page. The claim that most renters did not face eviction directly is an inference: the measure counts only renters who moved, not filings or threats that did not end in a move."
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "confirmed",
+    "note": "Berkeley IGS Poll Release #2024-15 (August 16, 2024), fielded online July 31 to August 11, 2024 among 3,765 likely voters. Table 3 'Tenure': Homeowner 29 yes, 45 no, 26 undecided; Renter/other 54 yes, 19 no, 27 undecided. The quoted sentence is on p. 5."
+   },
+   {
+    "id": "n2.e1",
+    "verdict": "confirmed",
+    "note": "KCUR, August 8, 2024: five founding unions (KC Tenants, Louisville Tenants Union, Connecticut Tenants Union, Not Me We, Bozeman Tenants United), begun in April 2024. The article quotes 'a national campaign pushing for tenant protections, such as rent caps, at the federal level' and says Raghuveer 'believes that pushing for such federal protections will be the main focus of TUF for the foreseeable future'. 'Main goal' therefore rests on one leader's expectation of the group's main focus. The article also lists other aims, such as organizing methods and training."
+   },
+   {
+    "id": "n2.a0",
+    "verdict": "confirmed",
+    "note": "IGS Table 3 labels the group 'Renter/other', and 27% of it was undecided. The poll closed on August 11, 2024 and was released on August 16, 2024."
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "confirmed",
+    "note": "Redfin-commissioned Qualtrics survey, May and June 2023: 'Two in five (40%) owners would feel negative about a new apartment complex built in their neighborhood' and 'about one-quarter (24%) of renters feeling negative'. The article does not state the base for the owner and renter split. The pro-building subgroup reads 32% positive and 20% negative, outside both the owner and renter readings, so the split is evidently among all respondents and not only pro-building ones."
+   },
+   {
+    "id": "n3.e1",
+    "verdict": "confirmed",
+    "note": "Redfin: 'Broken down by homeowners versus renters, 74% of owners support policies that promote building more housing, compared with 80% of renters.'"
+   },
+   {
+    "id": "n3.a0",
+    "verdict": "confirmed",
+    "note": "Redfin: 25% of owners against 'about on par with 28% of renters' would feel positive, and 'nearly half (49%)' of renters would feel neutral."
+   },
+   {
+    "id": "n3.a1",
+    "verdict": "confirmed",
+    "note": "Redfin methodology: 'fielded to 5,079 U.S. residents who either moved in the last year, plan to move in the next year, or rent their home'. The 74% against 80% gap is 6 points. 'Small' is a judgment."
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "confirmed",
+    "note": "Fed SCF bulletin (Changes in U.S. Family Finances from 2019 to 2022), Table 2, thousands of 2022 dollars: Owner median 396.2, Renter or other median 10.4. The text on p. 14 gives $10,400 for 'renters or other non-homeowners' and $396,200 for homeowners. The quoted table row matches."
+   },
+   {
+    "id": "n4.e1",
+    "verdict": "confirmed",
+    "note": "Fed SHED report on 2024, housing section: 'The most cited reason for renting was an inability to afford a down payment'. Table 40 shows 68% of renters in 2024. Respondents could give more than one reason."
+   },
+   {
+    "id": "n4.e2",
+    "verdict": "confirmed",
+    "note": "Pew short read of June 24, 2026: 'In 2019, 56% of renter households younger than 40 had enough income to afford the monthly cost of owning a home. By 2024, that share had dropped to 37%.' This is Pew's own analysis of CPS ASEC income data against JCHS-style ownership costs."
+   },
+   {
+    "id": "n4.a0",
+    "verdict": "confirmed",
+    "note": "Fed SHED report on 2024: 'More than one-third of renters preferred to rent than to own.' Table 40 shows 39% for 2024."
+   },
+   {
+    "id": "n4.a1",
+    "verdict": "confirmed",
+    "note": "Census release CB26-161, Table 6: third quarter 2026 homeownership rate is 36.6% for householders under 35 and 79.1% for 65 and over. The period is the third quarter of 2026 (July to September), so 'late 2026' is loose wording. The SCF 'Renter or other' category, read separately in the Fed bulletin, does mix renters with other non-owners. That the gap partly reflects age is the researcher's inference."
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "confirmed",
+    "note": "JCHS America's Rental Housing 2024, p. 15: 'About 16 percent of renters report having moved in the past year, compared to just 4 percent of homeowners.' Page 16 dates the 16% to the CPS, holding from 2021 through 2023, so the year is better given as 2023 than c. 2022."
+   },
+   {
+    "id": "n5.e1",
+    "verdict": "confirmed",
+    "note": "The NLIHC page says 'only 52.1% of eligible renters voted, compared to 70.3% of eligible homeowners' in 2024. NLIHC cites only linked 'research' and does not name the underlying survey."
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "confirmed",
+    "note": "NLIHC article dated Jun 02, 2025 says the FY26 request 'would slash funding for HUD rental assistance programs by $26.72 billion from the previous year - an unprecedented 43% cut'. On time limits, the request tells the HUD Secretary to set requirements 'including but not limited to two-year time limits on assistance for households in which neither the elderly nor persons with disabilities reside', so 'many households' means households with no elderly or disabled member, and NLIHC notes no details were given on how the limit would work. This was a budget request, not an enacted cut."
+   },
+   {
+    "id": "n6.e1",
+    "verdict": "confirmed",
+    "note": "America's Rental Housing 2024 (JCHS), Executive Summary p. 4: 'Because rental assistance programs are not an entitlement, they only serve one in four income-eligible households.' The sentence carries no year of its own; the report was published in 2024."
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "confirmed",
+    "note": "America's Rental Housing 2024, p. 12: 'In the last five years alone, renter households headed by someone age 65 and over increased by more than 1 million.' The report does not name the end year in that sentence; its household data in that section run to 2022, so 'five years to 2022' is a fair reading."
+   },
+   {
+    "id": "n7.e1",
+    "verdict": "confirmed",
+    "note": "America's Rental Housing 2024, p. 14: 'Over a quarter (28 percent) of renter households with lower incomes are headed by someone at least 65 years old, a full 11 percentage points more than that of all renter households.' Figure 11 defines lower-income as under $30,000, source 2022 American Community Survey."
+   },
+   {
+    "id": "n7.e2",
+    "verdict": "confirmed",
+    "note": "Changes in U.S. Family Finances from 2019 to 2022 (Federal Reserve, SCF), Table 2, thousands of 2022 dollars: Owner median net worth 295.5 (2019), 396.2 (2022); Renter or other 7.3 (2019), 10.4 (2022). The comparison covers families of every age, not retirees only."
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "confirmed",
+    "note": "Redfin article (Oct 15, 2024) table: Inflation, overall 40.4%, homeowners 42.2%, renters 39.5%, share ranking it a top-three issue. Survey by Ipsos for Redfin in September 2024 of 894 renters and 805 homeowners aged 18 to 65, so renters over 65 are not covered. The stored quote is the all-respondents sentence (inflation 40.4%), not the renter figure; the renter and homeowner figures come from the table headed 'Share of renters who ranked it a top-three issue' and 'Share of homeowners who ranked it a top-three issue'."
+   },
+   {
+    "id": "n9.e0",
+    "verdict": "confirmed",
+    "note": "Same Redfin table: Health care, overall 26.3%, homeowners 25.7%, renters 27.7%. Ipsos for Redfin, September 2024, ages 18 to 65. The stored quote gives the all-respondents figure (26.3%), not the renter figure."
+   },
+   {
+    "id": "n9.e1",
+    "verdict": "confirmed",
+    "note": "America's Rental Housing 2024, p. 3: 'Center tabulations of the 2022 Consumer Expenditure Survey indicate that severely cost-burdened renter households in the lowest expenditure quartile spent 39 percent less on food and 42 percent less on healthcare than their unburdened counterparts.' Severe burden means spending more than 50 percent of income on rent and utilities. The comparison is with other renters, not homeowners."
+   },
+   {
+    "id": "n10.e0",
+    "verdict": "confirmed",
+    "note": "Same Redfin table: Crime and safety, overall 23.5%, homeowners 24.3%, renters 23.5%. Ipsos for Redfin, September 2024, ages 18 to 65. The stored quote gives the all-respondents figure, which happens to equal the renter figure here."
+   },
+   {
+    "id": "n11.e0",
+    "verdict": "confirmed",
+    "note": "Redfin, 'Renters Are Less Likely Than Homeowners to Feel a Sense of Belonging in Their Neighborhood', Dec 13, 2024: 'Less than half (46.7%) of U.S. renters feel a sense of belonging in their neighborhood', against almost two-thirds (63.6%) of homeowners. Figures are strongly or slightly agree with 'I feel a sense of belonging in my neighborhood'. Ipsos, September 2024, 894 renters and 805 homeowners aged 18 to 65."
+   },
+   {
+    "id": "n11.e1",
+    "verdict": "confirmed",
+    "note": "Same Redfin article: 'Just 38.9% of renters feel they have things in common with their neighbors, compared with 58.5% of homeowners.' Same September 2024 Ipsos survey."
+   },
+   {
+    "id": "n11.a1",
+    "verdict": "confirmed",
+    "note": "Federal Reserve, Economic Well-Being of U.S. Households in 2024 (May 2025), Housing: 'The majority of renters (58 percent) said that renting is more convenient.' Table 40 labels the answer 'More convenient or flexible to rent', 58 percent; respondents could pick several reasons, and more renters (68 percent) said they cannot afford a down payment. 'Ease of moving' is the researcher's gloss, not the survey's wording."
+   },
+   {
+    "id": "s0",
+    "verdict": "confirmed",
+    "note": "Gallup topline for April 1-14, 2025, Q103, asked only of renters (n=241), open-ended: 'Can't afford to buy/Lack money for down payment' 68 in 2025 and 45 in April 2013. The figures, years and group all match. Respondents could give more than one reason.",
+    "quote": "Can’t afford to buy/Lack money for down payment 68 45",
+    "url": "https://news.gallup.com/file/poll/660245/250507Housing.pdf"
+   },
+   {
+    "id": "s1",
+    "verdict": "confirmed",
+    "note": "Gallup Q104 was asked of non-homeowners (n=272, +/-8 points). 'Not for foreseeable future' was 45 in April 2025 and 37 in April 2018. The group is all non-homeowners, not only renters, and the finding says so correctly.",
+    "quote": "2025 Apr 1-14 5 25 23 45 2 2018 Apr 2-11 11 34 17 37 1",
+    "url": "https://news.gallup.com/file/poll/660245/250507Housing.pdf"
+   },
+   {
+    "id": "s2",
+    "verdict": "confirmed",
+    "note": "Berkeley IGS Poll release of August 16, 2024, fielded online July 31 to August 11, 2024, among 3,765 California likely voters. Table 3 (Tenure): Homeowner 29 yes, 45 no, 26 undecided; Renter/other 54 yes, 19 no, 27 undecided. The quoted sentence is on page 5 of the release.",
+    "quote": "Democrats, liberals, renters, voters under age 40, and Black voters are the voting segments voicing greatest support for the initiative, while homeowners, Republicans, conservatives, and voters ages 65 or older are opposed.",
+    "url": "https://escholarship.org/content/qt4wr927qr/qt4wr927qr.pdf?t=si9its"
+   },
+   {
+    "id": "s3",
+    "verdict": "corrected",
+    "note": "The figures are right: 24% of renters and 40% of owners negative. But the survey (Qualtrics for Redfin, May to June 2023, 5,079 respondents) reached only U.S. residents who moved in the past year, planned to move in the next year, or rent. Every renter could take part, but the only owners in it were recent or planned movers. So the comparison group is not homeowners in general.",
+    "finding": "In a May to June 2023 Qualtrics survey for Redfin, 24% of renters said they would feel negative about a new apartment complex built in their neighborhood, against 40% of homeowners who had moved in the past year or planned to move in the next year, the only owners the survey reached.",
+    "group_reading": "24% of renters negative",
+    "comparison_reading": "40% negative",
+    "quote": "Two in five (40%) owners would feel negative about a new apartment complex built in their neighborhood",
+    "url": "https://www.redfin.com/news/?p=76805",
+    "kind": "survey"
+   },
+   {
+    "id": "a0",
+    "verdict": "confirmed",
+    "note": "Redfin article dated October 15, 2024: Ipsos survey for Redfin in September 2024 of 894 renters and 805 homeowners aged 18 to 65. 31.6% of renters said housing affordability is a top-three issue in choosing a candidate for president; 'That compares with 17.1% of homeowners.'",
+    "quote": "Nearly one-third (31.6%) of U.S. renters say housing affordability is a top-three issue",
+    "url": "https://www.redfin.com/news/renters-vs-homeowners-housing-affordability-election/"
+   },
+   {
+    "id": "a1",
+    "verdict": "confirmed",
+    "note": "Same Berkeley IGS release (August 16, 2024; fielded July 31 to August 11, 2024). Table 3: Renter/other 54% yes, Homeowner 29% yes on Proposition 33, which would expand local authority to enact rent control.",
+    "quote": "Democrats, liberals, renters, voters under age 40, and Black voters are the voting segments voicing greatest support for the initiative, while homeowners, Republicans, conservatives, and voters ages 65 or older are opposed.",
+    "url": "https://escholarship.org/content/qt4wr927qr/qt4wr927qr.pdf?t=si9its"
+   },
+   {
+    "id": "a2",
+    "verdict": "corrected",
+    "note": "Same survey as s3. The figures match (24% of renters and 40% of owners negative), but the survey reached only owners who had moved in the past year or planned to move in the next year (all renters qualified). So the comparison group is that subset of homeowners, not homeowners in general.",
+    "finding": "In a May to June 2023 Qualtrics survey for Redfin, 24% of renters would feel negative about a new apartment complex built in their neighborhood, against 40% of homeowners who had moved in the past year or planned to move in the next year, the only owners the survey reached.",
+    "group_reading": "24% negative",
+    "comparison_reading": "40% negative",
+    "quote": "Two in five (40%) owners would feel negative about a new apartment complex built in their neighborhood",
+    "url": "https://www.redfin.com/news/?p=76805",
+    "kind": "survey"
+   },
+   {
+    "id": "c0",
+    "verdict": "confirmed",
+    "note": "Berkeley IGS Table 3, among likely voters: Renter/other 54 yes, 19 no, 27 undecided; Homeowner 29 yes, 45 no, 26 undecided. The question text says Proposition 33 would repeal the state law that limits local rent control, which matches the conclusion's wording.",
+    "quote": "Democrats, liberals, renters, voters under age 40, and Black voters are the voting segments voicing greatest support for the initiative, while homeowners, Republicans, conservatives, and voters ages 65 or older are opposed.",
+    "url": "https://escholarship.org/content/qt4wr927qr/qt4wr927qr.pdf?t=si9its"
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "note": "Same Redfin/Ipsos September 2024 survey (renters and homeowners aged 18 to 65). 52.1% of homeowners and 44.2% of renters said they are better off financially than four years ago. The article does not give the exact question wording.",
+    "quote": "Just over half (52.1%) of surveyed homeowners said they're better off financially than they were four years ago, compared with less than half (44.2%) of renters.",
+    "url": "https://www.redfin.com/news/renters-vs-homeowners-housing-affordability-election/"
+   },
+   {
+    "id": "c2",
+    "verdict": "confirmed",
+    "note": "Redfin article dated December 13, 2024, on an Ipsos survey for Redfin in September 2024 of 894 renters and 805 homeowners aged 18 to 65: 46.7% of renters and 63.6% of homeowners feel a sense of belonging in their neighborhood.",
+    "quote": "Less than half (46.7%) of U.S. renters feel a sense of belonging in their neighborhood",
+    "url": "https://www.redfin.com/news/?p=79000"
+   },
+   {
+    "id": "c3",
+    "verdict": "confirmed",
+    "note": "Same Redfin/Ipsos September 2024 survey. The sentence on the page matches the quote exactly.",
+    "quote": "Just 38.9% of renters feel they have things in common with their neighbors, compared with 58.5% of homeowners.",
+    "url": "https://www.redfin.com/news/?p=79000"
+   },
+   {
+    "id": "r0",
+    "verdict": "confirmed",
+    "note": "The NLIHC press release of October 9, 2025, quotes its Our Homes, Our Votes project manager, Tia Turner, citing research that 52.1% of eligible renters and 70.3% of eligible homeowners voted in 2024. NLIHC's own resource page (nlihc.org/resource/17-2-why-voting-matters...) repeats the figures for the 2024 general election and cites NLIHC's report Turning Renters into Voters. Neither page names the underlying dataset.",
+    "quote": "in 2024, only 52.1% of eligible renters voted, compared to 70.3% of eligible homeowners,",
+    "url": "https://nlihc.org/news/our-homes-our-votes-nonpartisan-campaign-report-captures-lessons-engaging-low-income"
+   },
+   {
+    "id": "r1",
+    "verdict": "confirmed",
+    "note": "In These Times, 'Striking Tenants Withhold Rent for 247 Days and Win', by Rebecca Burns, June 5, 2025. Independence Towers in Kansas City, Missouri; strike began October 1, 2024. The new one-year agreement with Dynasty Properties holds rents steady this year and keeps lease renewal increases under 5%. Tenants owe no back rent for the eight months on strike.",
+    "quote": "Tenants will not be required to pay back rent from their eight months on strike",
+    "url": "https://inthesetimes.com/article/rent-strike-victory-kansas-city"
+   },
+   {
+    "id": "r2",
+    "verdict": "confirmed",
+    "note": "KCUR, August 8, 2024 (Zach Perez). It lists the founding members as KC Tenants, Louisville Tenants Union, Connecticut Tenants Union, Not Me We (Chicago) and Bozeman Tenants United. It says each member union held an internal election, and that the Federation aims to win federal rent regulation.",
+    "quote": "Each member union held an internal election to decide whether or not they would join the Federation.",
+    "url": "https://www.kcur.org/news/2024-08-08/building-on-success-in-kansas-city-kc-tenants-helps-form-first-ever-national-tenant-federation"
+   },
+   {
+    "id": "r3",
+    "verdict": "confirmed",
+    "note": "America's Rental Housing 2024 (Harvard JCHS), page 15, section 'Renting Benefits Mobile Populations', which opens: 'One benefit of renting compared to owning a home is the relative ease of moving.' The 16% vs 4% sentence is there verbatim. Page 16 says, from the Current Population Survey, that the renter mobility rate was 16 percent in 2021 and held there through 2023, so the year is roughly 2021 to 2023.",
+    "quote": "About 16 percent of renters report having moved in the past year, compared to just 4 percent of homeowners.",
+    "url": "https://www.jchs.harvard.edu/sites/default/files/reports/files/Harvard_JCHS_Americas_Rental_Housing_2024.pdf"
+   },
+   {
+    "id": "sp0",
+    "verdict": "confirmed",
+    "note": "The Federal Reserve's Economic Well-Being of U.S. Households in 2025, housing section, Table 48 (behind on rent at some point in the past year, by income): less than $25,000 is 33 in 2025 and $100,000 or more is 5. The quoted sentence appears on the page.",
+    "quote": "Lower-income renters were more likely to fall behind on rent than higher-income renters.",
+    "url": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-housing.htm"
+   },
+   {
+    "id": "sp1",
+    "verdict": "confirmed",
+    "note": "JCHS America's Rental Housing 2024, page 14, has the sentence verbatim. Page 13 also says 'In 2022, about 8.5 million renter households made at least $100,000 per year', which backs the rest of the split.",
+    "quote": "Thirty-two percent of renters (14.6 million) had household incomes below $30,000 in 2022.",
+    "url": "https://www.jchs.harvard.edu/sites/default/files/reports/files/Harvard_JCHS_Americas_Rental_Housing_2024.pdf"
+   },
+   {
+    "id": "sp2",
+    "verdict": "confirmed",
+    "note": "Gallup April 2025 crosstab for QN28 (own or rent primary residence), Party I.D. columns: Republican 23%, Independent 39%, Democrat 36% rent. The quoted row matches the column order Total, gender, race, age, education, party, income.",
+    "quote": "Rent 34% 33% 34% 23% 55% 59% 33% 17% 25% 27% 47% 23% 39% 36% 60% 35% 15%",
+    "url": "https://news.gallup.com/file/poll/660245/250507Housing.pdf"
+   },
+   {
+    "id": "sp3",
+    "verdict": "confirmed",
+    "note": "Redfin/Ipsos September 2024 survey: millennial/Gen Z renters 44.4% (the lowest), Gen X renters 47.5%, baby boomer renters 52.5% (from the article's table). The survey covered only ages 18 to 65, so its baby boomers are ages 60 to 65, as the comparison group says. 'aged up to 65' in the finding is accurate but less precise.",
+    "quote": "Millennial/Gen Z renters were least likely to feel a sense of belonging, at 44.4%.",
+    "url": "https://www.redfin.com/news/?p=79000"
+   },
+   {
+    "id": "sp4",
+    "verdict": "confirmed",
+    "note": "Redfin, September 20, 2023, on a Qualtrics survey of May to June 2023: 28% of renters would feel positive, 24% negative and 49% neutral about a new apartment complex nearby. The three figures sum to 101 through rounding. Every renter was eligible for the sample.",
+    "quote": "about one-quarter (24%) of renters feeling negative about the prospect of a new apartment complex nearby",
+    "url": "https://www.redfin.com/news/?p=76805"
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "shown",
+    "objection": "The higher cost-burden rate among Renters tracks lower incomes as much as housing costs: the Federal Reserve's 2022 Survey of Consumer Finances put the median income of renter and other non-owner families at $42,300 against $94,000 for homeowner families, so a 30 percent benchmark may be measuring income more than rent.",
+    "objection_url": "https://www.federalreserve.gov/publications/files/scf23.pdf"
+   },
+   {
+    "need": 1,
+    "tie": "shown",
+    "objection": "Lower confidence about paying the next rent shows financial strain among Renters but not a need for eviction protection as such, and the Federal Reserve found that only 2 percent of renters moved in 2025 because of eviction or the threat of eviction.",
+    "objection_url": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-housing.htm"
+   },
+   {
+    "need": 2,
+    "tie": "shown",
+    "objection": "The Berkeley IGS poll counted California renters together with voters in other non-owning arrangements, 27 percent of whom were still undecided, so a 54 percent yes reading in August 2024 is a soft measure of how strongly Renters want limits on rent increases.",
+    "objection_url": "https://escholarship.org/content/qt4wr927qr/qt4wr927qr.pdf?t=si9its"
+   },
+   {
+    "need": 3,
+    "tie": "shown",
+    "objection": "The Redfin survey reached only people who had recently moved, planned to move or rented, so its homeowners are not typical homeowners, and Renters were barely more positive than owners about a new apartment complex nearby (28 percent against 25 percent), with nearly half of renters neutral.",
+    "objection_url": "https://www.redfin.com/news/?p=76805"
+   },
+   {
+    "need": 4,
+    "tie": "shown",
+    "objection": "A gap in median net worth between Renters and homeowner families largely reflects the home itself and the householder's age, and the Federal Reserve's 2024 survey found that 39 percent of renters prefer renting to owning, so the gap does not show that most Renters need a way to buy.",
+    "objection_url": "https://www.federalreserve.gov/publications/2025-economic-well-being-of-us-households-in-2024-housing.htm"
+   },
+   {
+    "need": 5,
+    "tie": "shown",
+    "objection": "Most moves by Renters are short, with 61 percent of renter moves in 2023 staying within the same county, so a fourfold moving rate overstates how often a move puts a renter's voter registration under a different election office.",
+    "objection_url": "https://www.jchs.harvard.edu/sites/default/files/reports/files/Harvard_JCHS_Americas_Rental_Housing_2024.pdf"
+   },
+   {
+    "need": 6,
+    "tie": "weak",
+    "objection": "Cuts to HUD rental assistance fall on Renters with low incomes only because the programs are defined to serve renters, so the evidence shows the size of a proposed 2025 budget cut described by an advocacy group, not how strongly Renters themselves want assistance that lasts, and the two-year limit in the request exempted households with elderly or disabled members.",
+    "objection_url": "https://nlihc.org/resource/trump-administration-releases-additional-details-fy26-budget-request-slashing-hud-rental"
+   },
+   {
+    "need": 7,
+    "tie": "shown",
+    "objection": "The Federal Reserve's net worth comparison covers renter and homeowner families of every age, so the gap partly reflects that Renters skew younger, and much of homeowner wealth is home equity that pays no monthly bills in retirement, so the figures do not isolate Renters aged 65 and older.",
+    "objection_url": "https://www.federalreserve.gov/publications/files/scf23.pdf"
+   },
+   {
+    "need": 8,
+    "tie": "shown",
+    "objection": "The Redfin and Ipsos survey asked only adults aged 18 to 65 how they ranked election issues in September 2024, so a similar ranking of inflation by Renters and homeowners says nothing about Renters aged 65 and older and does not measure how much harder rising prices press on Renters, whose largest bill can rise each year while many homeowners hold fixed mortgage payments.",
+    "objection_url": "https://www.redfin.com/news/renters-vs-homeowners-housing-affordability-election/"
+   },
+   {
+    "need": 9,
+    "tie": "shown",
+    "objection": "Ranking health care among the top three issues in choosing a candidate is not the same as needing affordable care, and the only spending figure offered compares severely cost-burdened Renters with other Renters, not with homeowners.",
+    "objection_url": "https://www.jchs.harvard.edu/sites/default/files/reports/files/Harvard_JCHS_Americas_Rental_Housing_2024.pdf"
+   },
+   {
+    "need": 10,
+    "tie": "shown",
+    "objection": "A ranking of election issues by Renters aged 18 to 65 in one 2024 survey shows how Renters weighed crime against other issues when choosing a candidate, not how much safety from crime matters in Renters' daily lives, and the survey left out everyone over 65.",
+    "objection_url": "https://www.redfin.com/news/renters-vs-homeowners-housing-affordability-election/"
+   },
+   {
+    "need": 11,
+    "tie": "shown",
+    "objection": "The Redfin survey's own figures show belonging rising with years at an address and differing by generation, so the gap between Renters and homeowners may come from Renters being younger and newer to their neighborhoods, and 58 percent of Renters told the Federal Reserve in 2024 that renting is more convenient or flexible.",
+    "objection_url": "https://www.redfin.com/news/?p=79000"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "confirmed",
+     "note": "Census CPS/HVS release CB26-161 (October 28, 2026), Table 3: third quarter 2026 renter-occupied 46,251 thousand, owner-occupied 87,749 thousand, homeownership rate 65.5%. The quoted sentence appears word for word. Renters are 34.5% of occupied units (30.9% of all units including vacant), so 'roughly a third' holds."
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "confirmed",
+     "note": "Pew short read of October 25, 2024 says 31.3% of households were cost burdened in 2023, 'including 27.1% of households with a mortgage and 49.7% of households that rent', from ACS 1-year estimates, with cost burdened meaning more than 30% of income on housing. The comparison group is households with a mortgage, not all homeowners, as the finding says."
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "confirmed",
+     "note": "BPC Terwilliger Center poll with the National Housing Conference, run by Morning Consult May 17-19, 2024, 2,200 adults online. The page says 'Nearly half of renters (49%) and 33% of homeowners had difficulty paying their rent or mortgage payments' over the past 12 months. 'Difficulty' is not defined on the page."
+    },
+    {
+     "id": "n0.e2",
+     "verdict": "confirmed",
+     "note": "Ipsos for Redfin, September 2024, 894 renters and 805 homeowners aged 18 to 65. 31.6% of renters and 17.1% of homeowners ranked housing affordability 1 to 3 of 14 issues in 'your choice of which candidate to support'. The question does not name the office, but the article frames it as the presidential election. The sample leaves out people over 65."
+    },
+    {
+     "id": "n0.a0",
+     "verdict": "confirmed",
+     "note": "JCHS America's Rental Housing 2024, p. 13: 'In 2022, about 8.5 million renter households made at least $100,000 per year'. The same page says amenities and flexibility 'may make renting a more attractive option than homebuying, even for households that could afford to become homeowners', which supports the claim that some rent by choice."
+    },
+    {
+     "id": "n0.a1",
+     "verdict": "confirmed",
+     "note": "Pew gives 27.1% of households with a mortgage cost burdened in 2023. 'Degree, not kind' is the researcher's own inference."
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "confirmed",
+     "note": "BPC/Morning Consult, May 2024: '90% of homeowners and 78% of renters are confident they can pay their next mortgage or rent on time.' The quote matches."
+    },
+    {
+     "id": "n1.e1",
+     "verdict": "confirmed",
+     "note": "Fed SHED report on 2025 (published 2026): 'Twenty-three percent of renters reported that they had been behind on their rent at some point in the past year, up 2 percentage points from 2024 and 6 percentage points since 2021'."
+    },
+    {
+     "id": "n1.e2",
+     "verdict": "confirmed",
+     "note": "Fed SHED report on 2025: 2 percent of renters moved in the prior year because of eviction or threat of eviction, 'This represents 16 percent of renters who moved during 2025.'"
+    },
+    {
+     "id": "n1.a0",
+     "verdict": "confirmed",
+     "note": "The 2% figure for 2025 is on the Fed page. The claim that most renters did not face eviction directly is an inference: the measure counts only renters who moved, not filings or threats that did not end in a move."
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "confirmed",
+     "note": "Berkeley IGS Poll Release #2024-15 (August 16, 2024), fielded online July 31 to August 11, 2024 among 3,765 likely voters. Table 3 'Tenure': Homeowner 29 yes, 45 no, 26 undecided; Renter/other 54 yes, 19 no, 27 undecided. The quoted sentence is on p. 5."
+    },
+    {
+     "id": "n2.e1",
+     "verdict": "confirmed",
+     "note": "KCUR, August 8, 2024: five founding unions (KC Tenants, Louisville Tenants Union, Connecticut Tenants Union, Not Me We, Bozeman Tenants United), begun in April 2024. The article quotes 'a national campaign pushing for tenant protections, such as rent caps, at the federal level' and says Raghuveer 'believes that pushing for such federal protections will be the main focus of TUF for the foreseeable future'. 'Main goal' therefore rests on one leader's expectation of the group's main focus. The article also lists other aims, such as organizing methods and training."
+    },
+    {
+     "id": "n2.a0",
+     "verdict": "confirmed",
+     "note": "IGS Table 3 labels the group 'Renter/other', and 27% of it was undecided. The poll closed on August 11, 2024 and was released on August 16, 2024."
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "confirmed",
+     "note": "Redfin-commissioned Qualtrics survey, May and June 2023: 'Two in five (40%) owners would feel negative about a new apartment complex built in their neighborhood' and 'about one-quarter (24%) of renters feeling negative'. The article does not state the base for the owner and renter split. The pro-building subgroup reads 32% positive and 20% negative, outside both the owner and renter readings, so the split is evidently among all respondents and not only pro-building ones."
+    },
+    {
+     "id": "n3.e1",
+     "verdict": "confirmed",
+     "note": "Redfin: 'Broken down by homeowners versus renters, 74% of owners support policies that promote building more housing, compared with 80% of renters.'"
+    },
+    {
+     "id": "n3.a0",
+     "verdict": "confirmed",
+     "note": "Redfin: 25% of owners against 'about on par with 28% of renters' would feel positive, and 'nearly half (49%)' of renters would feel neutral."
+    },
+    {
+     "id": "n3.a1",
+     "verdict": "confirmed",
+     "note": "Redfin methodology: 'fielded to 5,079 U.S. residents who either moved in the last year, plan to move in the next year, or rent their home'. The 74% against 80% gap is 6 points. 'Small' is a judgment."
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "confirmed",
+     "note": "Fed SCF bulletin (Changes in U.S. Family Finances from 2019 to 2022), Table 2, thousands of 2022 dollars: Owner median 396.2, Renter or other median 10.4. The text on p. 14 gives $10,400 for 'renters or other non-homeowners' and $396,200 for homeowners. The quoted table row matches."
+    },
+    {
+     "id": "n4.e1",
+     "verdict": "confirmed",
+     "note": "Fed SHED report on 2024, housing section: 'The most cited reason for renting was an inability to afford a down payment'. Table 40 shows 68% of renters in 2024. Respondents could give more than one reason."
+    },
+    {
+     "id": "n4.e2",
+     "verdict": "confirmed",
+     "note": "Pew short read of June 24, 2026: 'In 2019, 56% of renter households younger than 40 had enough income to afford the monthly cost of owning a home. By 2024, that share had dropped to 37%.' This is Pew's own analysis of CPS ASEC income data against JCHS-style ownership costs."
+    },
+    {
+     "id": "n4.a0",
+     "verdict": "confirmed",
+     "note": "Fed SHED report on 2024: 'More than one-third of renters preferred to rent than to own.' Table 40 shows 39% for 2024."
+    },
+    {
+     "id": "n4.a1",
+     "verdict": "confirmed",
+     "note": "Census release CB26-161, Table 6: third quarter 2026 homeownership rate is 36.6% for householders under 35 and 79.1% for 65 and over. The period is the third quarter of 2026 (July to September), so 'late 2026' is loose wording. The SCF 'Renter or other' category, read separately in the Fed bulletin, does mix renters with other non-owners. That the gap partly reflects age is the researcher's inference."
+    },
+    {
+     "id": "n5.e0",
+     "verdict": "confirmed",
+     "note": "JCHS America's Rental Housing 2024, p. 15: 'About 16 percent of renters report having moved in the past year, compared to just 4 percent of homeowners.' Page 16 dates the 16% to the CPS, holding from 2021 through 2023, so the year is better given as 2023 than c. 2022."
+    },
+    {
+     "id": "n5.e1",
+     "verdict": "confirmed",
+     "note": "The NLIHC page says 'only 52.1% of eligible renters voted, compared to 70.3% of eligible homeowners' in 2024. NLIHC cites only linked 'research' and does not name the underlying survey."
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "shown",
+     "objection": "The higher cost-burden rate among Renters tracks lower incomes as much as housing costs: the Federal Reserve's 2022 Survey of Consumer Finances put the median income of renter and other non-owner families at $42,300 against $94,000 for homeowner families, so a 30 percent benchmark may be measuring income more than rent.",
+     "objection_url": "https://www.federalreserve.gov/publications/files/scf23.pdf"
+    },
+    {
+     "need": 1,
+     "tie": "shown",
+     "objection": "Lower confidence about paying the next rent shows financial strain among Renters but not a need for eviction protection as such, and the Federal Reserve found that only 2 percent of renters moved in 2025 because of eviction or the threat of eviction.",
+     "objection_url": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-housing.htm"
+    },
+    {
+     "need": 2,
+     "tie": "shown",
+     "objection": "The Berkeley IGS poll counted California renters together with voters in other non-owning arrangements, 27 percent of whom were still undecided, so a 54 percent yes reading in August 2024 is a soft measure of how strongly Renters want limits on rent increases.",
+     "objection_url": "https://escholarship.org/content/qt4wr927qr/qt4wr927qr.pdf?t=si9its"
+    },
+    {
+     "need": 3,
+     "tie": "shown",
+     "objection": "The Redfin survey reached only people who had recently moved, planned to move or rented, so its homeowners are not typical homeowners, and Renters were barely more positive than owners about a new apartment complex nearby (28 percent against 25 percent), with nearly half of renters neutral.",
+     "objection_url": "https://www.redfin.com/news/?p=76805"
+    },
+    {
+     "need": 4,
+     "tie": "shown",
+     "objection": "A gap in median net worth between Renters and homeowner families largely reflects the home itself and the householder's age, and the Federal Reserve's 2024 survey found that 39 percent of renters prefer renting to owning, so the gap does not show that most Renters need a way to buy.",
+     "objection_url": "https://www.federalreserve.gov/publications/2025-economic-well-being-of-us-households-in-2024-housing.htm"
+    },
+    {
+     "need": 5,
+     "tie": "shown",
+     "objection": "Most moves by Renters are short, with 61 percent of renter moves in 2023 staying within the same county, so a fourfold moving rate overstates how often a move puts a renter's voter registration under a different election office.",
+     "objection_url": "https://www.jchs.harvard.edu/sites/default/files/reports/files/Harvard_JCHS_Americas_Rental_Housing_2024.pdf"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n6.e0",
+     "verdict": "confirmed",
+     "note": "NLIHC article dated Jun 02, 2025 says the FY26 request 'would slash funding for HUD rental assistance programs by $26.72 billion from the previous year - an unprecedented 43% cut'. On time limits, the request tells the HUD Secretary to set requirements 'including but not limited to two-year time limits on assistance for households in which neither the elderly nor persons with disabilities reside', so 'many households' means households with no elderly or disabled member, and NLIHC notes no details were given on how the limit would work. This was a budget request, not an enacted cut."
+    },
+    {
+     "id": "n6.e1",
+     "verdict": "confirmed",
+     "note": "America's Rental Housing 2024 (JCHS), Executive Summary p. 4: 'Because rental assistance programs are not an entitlement, they only serve one in four income-eligible households.' The sentence carries no year of its own; the report was published in 2024."
+    },
+    {
+     "id": "n7.e0",
+     "verdict": "confirmed",
+     "note": "America's Rental Housing 2024, p. 12: 'In the last five years alone, renter households headed by someone age 65 and over increased by more than 1 million.' The report does not name the end year in that sentence; its household data in that section run to 2022, so 'five years to 2022' is a fair reading."
+    },
+    {
+     "id": "n7.e1",
+     "verdict": "confirmed",
+     "note": "America's Rental Housing 2024, p. 14: 'Over a quarter (28 percent) of renter households with lower incomes are headed by someone at least 65 years old, a full 11 percentage points more than that of all renter households.' Figure 11 defines lower-income as under $30,000, source 2022 American Community Survey."
+    },
+    {
+     "id": "n7.e2",
+     "verdict": "confirmed",
+     "note": "Changes in U.S. Family Finances from 2019 to 2022 (Federal Reserve, SCF), Table 2, thousands of 2022 dollars: Owner median net worth 295.5 (2019), 396.2 (2022); Renter or other 7.3 (2019), 10.4 (2022). The comparison covers families of every age, not retirees only."
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "confirmed",
+     "note": "Redfin article (Oct 15, 2024) table: Inflation, overall 40.4%, homeowners 42.2%, renters 39.5%, share ranking it a top-three issue. Survey by Ipsos for Redfin in September 2024 of 894 renters and 805 homeowners aged 18 to 65, so renters over 65 are not covered. The stored quote is the all-respondents sentence (inflation 40.4%), not the renter figure; the renter and homeowner figures come from the table headed 'Share of renters who ranked it a top-three issue' and 'Share of homeowners who ranked it a top-three issue'."
+    },
+    {
+     "id": "n9.e0",
+     "verdict": "confirmed",
+     "note": "Same Redfin table: Health care, overall 26.3%, homeowners 25.7%, renters 27.7%. Ipsos for Redfin, September 2024, ages 18 to 65. The stored quote gives the all-respondents figure (26.3%), not the renter figure."
+    },
+    {
+     "id": "n9.e1",
+     "verdict": "confirmed",
+     "note": "America's Rental Housing 2024, p. 3: 'Center tabulations of the 2022 Consumer Expenditure Survey indicate that severely cost-burdened renter households in the lowest expenditure quartile spent 39 percent less on food and 42 percent less on healthcare than their unburdened counterparts.' Severe burden means spending more than 50 percent of income on rent and utilities. The comparison is with other renters, not homeowners."
+    },
+    {
+     "id": "n10.e0",
+     "verdict": "confirmed",
+     "note": "Same Redfin table: Crime and safety, overall 23.5%, homeowners 24.3%, renters 23.5%. Ipsos for Redfin, September 2024, ages 18 to 65. The stored quote gives the all-respondents figure, which happens to equal the renter figure here."
+    },
+    {
+     "id": "n11.e0",
+     "verdict": "confirmed",
+     "note": "Redfin, 'Renters Are Less Likely Than Homeowners to Feel a Sense of Belonging in Their Neighborhood', Dec 13, 2024: 'Less than half (46.7%) of U.S. renters feel a sense of belonging in their neighborhood', against almost two-thirds (63.6%) of homeowners. Figures are strongly or slightly agree with 'I feel a sense of belonging in my neighborhood'. Ipsos, September 2024, 894 renters and 805 homeowners aged 18 to 65."
+    },
+    {
+     "id": "n11.e1",
+     "verdict": "confirmed",
+     "note": "Same Redfin article: 'Just 38.9% of renters feel they have things in common with their neighbors, compared with 58.5% of homeowners.' Same September 2024 Ipsos survey."
+    },
+    {
+     "id": "n11.a1",
+     "verdict": "confirmed",
+     "note": "Federal Reserve, Economic Well-Being of U.S. Households in 2024 (May 2025), Housing: 'The majority of renters (58 percent) said that renting is more convenient.' Table 40 labels the answer 'More convenient or flexible to rent', 58 percent; respondents could pick several reasons, and more renters (68 percent) said they cannot afford a down payment. 'Ease of moving' is the researcher's gloss, not the survey's wording."
+    }
+   ],
+   "ties": [
+    {
+     "need": 6,
+     "tie": "weak",
+     "objection": "Cuts to HUD rental assistance fall on Renters with low incomes only because the programs are defined to serve renters, so the evidence shows the size of a proposed 2025 budget cut described by an advocacy group, not how strongly Renters themselves want assistance that lasts, and the two-year limit in the request exempted households with elderly or disabled members.",
+     "objection_url": "https://nlihc.org/resource/trump-administration-releases-additional-details-fy26-budget-request-slashing-hud-rental"
+    },
+    {
+     "need": 7,
+     "tie": "shown",
+     "objection": "The Federal Reserve's net worth comparison covers renter and homeowner families of every age, so the gap partly reflects that Renters skew younger, and much of homeowner wealth is home equity that pays no monthly bills in retirement, so the figures do not isolate Renters aged 65 and older.",
+     "objection_url": "https://www.federalreserve.gov/publications/files/scf23.pdf"
+    },
+    {
+     "need": 8,
+     "tie": "shown",
+     "objection": "The Redfin and Ipsos survey asked only adults aged 18 to 65 how they ranked election issues in September 2024, so a similar ranking of inflation by Renters and homeowners says nothing about Renters aged 65 and older and does not measure how much harder rising prices press on Renters, whose largest bill can rise each year while many homeowners hold fixed mortgage payments.",
+     "objection_url": "https://www.redfin.com/news/renters-vs-homeowners-housing-affordability-election/"
+    },
+    {
+     "need": 9,
+     "tie": "shown",
+     "objection": "Ranking health care among the top three issues in choosing a candidate is not the same as needing affordable care, and the only spending figure offered compares severely cost-burdened Renters with other Renters, not with homeowners.",
+     "objection_url": "https://www.jchs.harvard.edu/sites/default/files/reports/files/Harvard_JCHS_Americas_Rental_Housing_2024.pdf"
+    },
+    {
+     "need": 10,
+     "tie": "shown",
+     "objection": "A ranking of election issues by Renters aged 18 to 65 in one 2024 survey shows how Renters weighed crime against other issues when choosing a candidate, not how much safety from crime matters in Renters' daily lives, and the survey left out everyone over 65.",
+     "objection_url": "https://www.redfin.com/news/renters-vs-homeowners-housing-affordability-election/"
+    },
+    {
+     "need": 11,
+     "tie": "shown",
+     "objection": "The Redfin survey's own figures show belonging rising with years at an address and differing by generation, so the gap between Renters and homeowners may come from Renters being younger and newer to their neighborhoods, and 58 percent of Renters told the Federal Reserve in 2024 that renting is more convenient or flexible.",
+     "objection_url": "https://www.redfin.com/news/?p=79000"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "confirmed",
+     "note": "Gallup topline for April 1-14, 2025, Q103, asked only of renters (n=241), open-ended: 'Can't afford to buy/Lack money for down payment' 68 in 2025 and 45 in April 2013. The figures, years and group all match. Respondents could give more than one reason.",
+     "quote": "Can’t afford to buy/Lack money for down payment 68 45",
+     "url": "https://news.gallup.com/file/poll/660245/250507Housing.pdf"
+    },
+    {
+     "id": "s1",
+     "verdict": "confirmed",
+     "note": "Gallup Q104 was asked of non-homeowners (n=272, +/-8 points). 'Not for foreseeable future' was 45 in April 2025 and 37 in April 2018. The group is all non-homeowners, not only renters, and the finding says so correctly.",
+     "quote": "2025 Apr 1-14 5 25 23 45 2 2018 Apr 2-11 11 34 17 37 1",
+     "url": "https://news.gallup.com/file/poll/660245/250507Housing.pdf"
+    },
+    {
+     "id": "s2",
+     "verdict": "confirmed",
+     "note": "Berkeley IGS Poll release of August 16, 2024, fielded online July 31 to August 11, 2024, among 3,765 California likely voters. Table 3 (Tenure): Homeowner 29 yes, 45 no, 26 undecided; Renter/other 54 yes, 19 no, 27 undecided. The quoted sentence is on page 5 of the release.",
+     "quote": "Democrats, liberals, renters, voters under age 40, and Black voters are the voting segments voicing greatest support for the initiative, while homeowners, Republicans, conservatives, and voters ages 65 or older are opposed.",
+     "url": "https://escholarship.org/content/qt4wr927qr/qt4wr927qr.pdf?t=si9its"
+    },
+    {
+     "id": "s3",
+     "verdict": "corrected",
+     "note": "The figures are right: 24% of renters and 40% of owners negative. But the survey (Qualtrics for Redfin, May to June 2023, 5,079 respondents) reached only U.S. residents who moved in the past year, planned to move in the next year, or rent. Every renter could take part, but the only owners in it were recent or planned movers. So the comparison group is not homeowners in general.",
+     "finding": "In a May to June 2023 Qualtrics survey for Redfin, 24% of renters said they would feel negative about a new apartment complex built in their neighborhood, against 40% of homeowners who had moved in the past year or planned to move in the next year, the only owners the survey reached.",
+     "group_reading": "24% of renters negative",
+     "comparison_reading": "40% negative",
+     "quote": "Two in five (40%) owners would feel negative about a new apartment complex built in their neighborhood",
+     "url": "https://www.redfin.com/news/?p=76805",
+     "kind": "survey"
+    },
+    {
+     "id": "a0",
+     "verdict": "confirmed",
+     "note": "Redfin article dated October 15, 2024: Ipsos survey for Redfin in September 2024 of 894 renters and 805 homeowners aged 18 to 65. 31.6% of renters said housing affordability is a top-three issue in choosing a candidate for president; 'That compares with 17.1% of homeowners.'",
+     "quote": "Nearly one-third (31.6%) of U.S. renters say housing affordability is a top-three issue",
+     "url": "https://www.redfin.com/news/renters-vs-homeowners-housing-affordability-election/"
+    },
+    {
+     "id": "a1",
+     "verdict": "confirmed",
+     "note": "Same Berkeley IGS release (August 16, 2024; fielded July 31 to August 11, 2024). Table 3: Renter/other 54% yes, Homeowner 29% yes on Proposition 33, which would expand local authority to enact rent control.",
+     "quote": "Democrats, liberals, renters, voters under age 40, and Black voters are the voting segments voicing greatest support for the initiative, while homeowners, Republicans, conservatives, and voters ages 65 or older are opposed.",
+     "url": "https://escholarship.org/content/qt4wr927qr/qt4wr927qr.pdf?t=si9its"
+    },
+    {
+     "id": "a2",
+     "verdict": "corrected",
+     "note": "Same survey as s3. The figures match (24% of renters and 40% of owners negative), but the survey reached only owners who had moved in the past year or planned to move in the next year (all renters qualified). So the comparison group is that subset of homeowners, not homeowners in general.",
+     "finding": "In a May to June 2023 Qualtrics survey for Redfin, 24% of renters would feel negative about a new apartment complex built in their neighborhood, against 40% of homeowners who had moved in the past year or planned to move in the next year, the only owners the survey reached.",
+     "group_reading": "24% negative",
+     "comparison_reading": "40% negative",
+     "quote": "Two in five (40%) owners would feel negative about a new apartment complex built in their neighborhood",
+     "url": "https://www.redfin.com/news/?p=76805",
+     "kind": "survey"
+    },
+    {
+     "id": "c0",
+     "verdict": "confirmed",
+     "note": "Berkeley IGS Table 3, among likely voters: Renter/other 54 yes, 19 no, 27 undecided; Homeowner 29 yes, 45 no, 26 undecided. The question text says Proposition 33 would repeal the state law that limits local rent control, which matches the conclusion's wording.",
+     "quote": "Democrats, liberals, renters, voters under age 40, and Black voters are the voting segments voicing greatest support for the initiative, while homeowners, Republicans, conservatives, and voters ages 65 or older are opposed.",
+     "url": "https://escholarship.org/content/qt4wr927qr/qt4wr927qr.pdf?t=si9its"
+    },
+    {
+     "id": "c1",
+     "verdict": "confirmed",
+     "note": "Same Redfin/Ipsos September 2024 survey (renters and homeowners aged 18 to 65). 52.1% of homeowners and 44.2% of renters said they are better off financially than four years ago. The article does not give the exact question wording.",
+     "quote": "Just over half (52.1%) of surveyed homeowners said they're better off financially than they were four years ago, compared with less than half (44.2%) of renters.",
+     "url": "https://www.redfin.com/news/renters-vs-homeowners-housing-affordability-election/"
+    },
+    {
+     "id": "c2",
+     "verdict": "confirmed",
+     "note": "Redfin article dated December 13, 2024, on an Ipsos survey for Redfin in September 2024 of 894 renters and 805 homeowners aged 18 to 65: 46.7% of renters and 63.6% of homeowners feel a sense of belonging in their neighborhood.",
+     "quote": "Less than half (46.7%) of U.S. renters feel a sense of belonging in their neighborhood",
+     "url": "https://www.redfin.com/news/?p=79000"
+    },
+    {
+     "id": "c3",
+     "verdict": "confirmed",
+     "note": "Same Redfin/Ipsos September 2024 survey. The sentence on the page matches the quote exactly.",
+     "quote": "Just 38.9% of renters feel they have things in common with their neighbors, compared with 58.5% of homeowners.",
+     "url": "https://www.redfin.com/news/?p=79000"
+    },
+    {
+     "id": "r0",
+     "verdict": "confirmed",
+     "note": "The NLIHC press release of October 9, 2025, quotes its Our Homes, Our Votes project manager, Tia Turner, citing research that 52.1% of eligible renters and 70.3% of eligible homeowners voted in 2024. NLIHC's own resource page (nlihc.org/resource/17-2-why-voting-matters...) repeats the figures for the 2024 general election and cites NLIHC's report Turning Renters into Voters. Neither page names the underlying dataset.",
+     "quote": "in 2024, only 52.1% of eligible renters voted, compared to 70.3% of eligible homeowners,",
+     "url": "https://nlihc.org/news/our-homes-our-votes-nonpartisan-campaign-report-captures-lessons-engaging-low-income"
+    },
+    {
+     "id": "r1",
+     "verdict": "confirmed",
+     "note": "In These Times, 'Striking Tenants Withhold Rent for 247 Days and Win', by Rebecca Burns, June 5, 2025. Independence Towers in Kansas City, Missouri; strike began October 1, 2024. The new one-year agreement with Dynasty Properties holds rents steady this year and keeps lease renewal increases under 5%. Tenants owe no back rent for the eight months on strike.",
+     "quote": "Tenants will not be required to pay back rent from their eight months on strike",
+     "url": "https://inthesetimes.com/article/rent-strike-victory-kansas-city"
+    },
+    {
+     "id": "r2",
+     "verdict": "confirmed",
+     "note": "KCUR, August 8, 2024 (Zach Perez). It lists the founding members as KC Tenants, Louisville Tenants Union, Connecticut Tenants Union, Not Me We (Chicago) and Bozeman Tenants United. It says each member union held an internal election, and that the Federation aims to win federal rent regulation.",
+     "quote": "Each member union held an internal election to decide whether or not they would join the Federation.",
+     "url": "https://www.kcur.org/news/2024-08-08/building-on-success-in-kansas-city-kc-tenants-helps-form-first-ever-national-tenant-federation"
+    },
+    {
+     "id": "r3",
+     "verdict": "confirmed",
+     "note": "America's Rental Housing 2024 (Harvard JCHS), page 15, section 'Renting Benefits Mobile Populations', which opens: 'One benefit of renting compared to owning a home is the relative ease of moving.' The 16% vs 4% sentence is there verbatim. Page 16 says, from the Current Population Survey, that the renter mobility rate was 16 percent in 2021 and held there through 2023, so the year is roughly 2021 to 2023.",
+     "quote": "About 16 percent of renters report having moved in the past year, compared to just 4 percent of homeowners.",
+     "url": "https://www.jchs.harvard.edu/sites/default/files/reports/files/Harvard_JCHS_Americas_Rental_Housing_2024.pdf"
+    },
+    {
+     "id": "sp0",
+     "verdict": "confirmed",
+     "note": "The Federal Reserve's Economic Well-Being of U.S. Households in 2025, housing section, Table 48 (behind on rent at some point in the past year, by income): less than $25,000 is 33 in 2025 and $100,000 or more is 5. The quoted sentence appears on the page.",
+     "quote": "Lower-income renters were more likely to fall behind on rent than higher-income renters.",
+     "url": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-housing.htm"
+    },
+    {
+     "id": "sp1",
+     "verdict": "confirmed",
+     "note": "JCHS America's Rental Housing 2024, page 14, has the sentence verbatim. Page 13 also says 'In 2022, about 8.5 million renter households made at least $100,000 per year', which backs the rest of the split.",
+     "quote": "Thirty-two percent of renters (14.6 million) had household incomes below $30,000 in 2022.",
+     "url": "https://www.jchs.harvard.edu/sites/default/files/reports/files/Harvard_JCHS_Americas_Rental_Housing_2024.pdf"
+    },
+    {
+     "id": "sp2",
+     "verdict": "confirmed",
+     "note": "Gallup April 2025 crosstab for QN28 (own or rent primary residence), Party I.D. columns: Republican 23%, Independent 39%, Democrat 36% rent. The quoted row matches the column order Total, gender, race, age, education, party, income.",
+     "quote": "Rent 34% 33% 34% 23% 55% 59% 33% 17% 25% 27% 47% 23% 39% 36% 60% 35% 15%",
+     "url": "https://news.gallup.com/file/poll/660245/250507Housing.pdf"
+    },
+    {
+     "id": "sp3",
+     "verdict": "confirmed",
+     "note": "Redfin/Ipsos September 2024 survey: millennial/Gen Z renters 44.4% (the lowest), Gen X renters 47.5%, baby boomer renters 52.5% (from the article's table). The survey covered only ages 18 to 65, so its baby boomers are ages 60 to 65, as the comparison group says. 'aged up to 65' in the finding is accurate but less precise.",
+     "quote": "Millennial/Gen Z renters were least likely to feel a sense of belonging, at 44.4%.",
+     "url": "https://www.redfin.com/news/?p=79000"
+    },
+    {
+     "id": "sp4",
+     "verdict": "confirmed",
+     "note": "Redfin, September 20, 2023, on a Qualtrics survey of May to June 2023: 28% of renters would feel positive, 24% negative and 49% neutral about a new apartment complex nearby. The three figures sum to 101 through rounding. Every renter was eligible for the sample.",
+     "quote": "about one-quarter (24%) of renters feeling negative about the prospect of a new apartment complex nearby",
+     "url": "https://www.redfin.com/news/?p=76805"
+    }
+   ],
+   "ties": []
+  }
+ }
+}

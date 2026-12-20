@@ -1,0 +1,1776 @@
+{
+ "key": "small-business-owners",
+ "research": {
+  "name": "Small business owners",
+  "aka": [
+   "owners of small businesses",
+   "small employers",
+   "self-employed business owners",
+   "entrepreneurs"
+  ],
+  "definition": "Small business owners are people who own and run independent firms in the United States, from self-employed people with no employees to employers with up to 499 workers, the size range the Federal Reserve's Small Business Credit Survey covers. They are not organised as one body: competing groups such as NFIB, the U.S. Chamber of Commerce, Small Business Majority and Main Street Alliance each claim to speak for them and disagree with each other. They differ from executives of large corporations and from hired managers who do not own the firm. Owners with employees face payroll, hiring and benefit decisions that the self-employed without employees do not.",
+  "size": "About 36.2 million small businesses by the SBA Office of Advocacy's count reported in 2025, making up 99.9% of U.S. businesses; new business applications ran at 513,508 in November 2026 by the Census Bureau's count.",
+  "size_evidence": {
+   "kind": "statistics",
+   "finding": "USAFacts, drawing on the SBA's 2025 Small Business Profile, reports 36.2 million small businesses in the United States, 99.9% of all businesses, employing 62.3 million people or 45.9% of private-sector employees.",
+   "source_title": "What role do small businesses play in the economy?",
+   "publisher": "USAFacts (citing the SBA Office of Advocacy)",
+   "year": "2025",
+   "url": "https://usafacts.org/articles/what-role-do-small-businesses-play-in-the-economy/",
+   "quote": "By June 2025, there were 36.2 million small businesses in the US, making up nearly all businesses in the country"
+  },
+  "organised": "No single body speaks for all owners. NFIB is a membership federation whose monthly survey sample is drawn from its own member files. Small Business Majority polls owners through online panels and its own national network. Main Street Alliance is a network that reports 30,000 members. The U.S. Chamber of Commerce speaks for businesses of every size and runs a small business index. Most owners belong to none of these groups.",
+  "speaks_for": "On the record: NFIB, which surveys its members monthly, campaigned to make the 20% pass-through deduction permanent and was the lead applicant in the Supreme Court case against OSHA's 2021 employer vaccine-or-test rule; Small Business Majority, which polls owners in favor of shifting tax breaks toward the smallest firms and extending Affordable Care Act subsidies; Main Street Alliance, which endorsed the Ultra Millionaire Tax Act of 2026; and the U.S. Chamber of Commerce. NFIB and Small Business Majority take opposite sides on the form of the pass-through deduction.",
+  "record_note": "The record speaks for owners unevenly. The longest series, NFIB's monthly Small Business Economic Trends, samples only NFIB members (514 usable responses from 5,000 mailed in November 2026, a 10.3% response rate). The Federal Reserve's Small Business Credit Survey is large (6,525 employer firms in fall 2025) but is a convenience sample, not a random one. Small Business Majority's polls come from an advocacy group that uses online panels of 336 to 504 owners and a network sample of 228, and NFIB's tax poll was commissioned to support its own campaign. No independent random-sample survey asking owners and U.S. adults the same questions was found, so most comparisons with U.S. adults set two different polls side by side.",
+  "comparison": "U.S. adults where a separate poll asked them a matching question (Gallup, KFF, Pew); larger firms or their workers where a source compares by firm size (KFF, Bureau of Labor Statistics); and NFIB's own historical averages for trends among owners.",
+  "needs": [
+   {
+    "need": "Small business owners need a low and predictable federal tax on the business income that passes through to their personal tax returns.",
+    "rung": "safety",
+    "conflict": "taxes and the size of government",
+    "status": "current",
+    "tie_claim": "Small business owners have a larger direct stake in the 20% qualified business income deduction than wage and salary workers have.",
+    "value": "Keeping what they earn",
+    "measured_by": "The share of owners naming taxes as their single most important problem in NFIB's monthly survey.",
+    "shared_with_most": false,
+    "prevalence": "78%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In NFIB's March 2025 poll, 78% of the 500 small business owners surveyed said the 20% Small Business Deduction had a significant impact on their business.",
+      "source_title": "The 20% Small Business Tax Deduction: Quantitative Findings, March 2025",
+      "publisher": "NFIB and Seven Letter Insight",
+      "year": "2025",
+      "url": "https://nfib.com/wp-content/uploads/2025/04/NFIB-Survey-March2025.pdf",
+      "quote": "78% of small business owners say the deduction has had a SIGNIFICANT impact on their business.",
+      "group_reading": "78% of small business owners",
+      "question": "What impact has the 20% Small Business Deduction had on YOUR business?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In NFIB's November 2026 survey of its members, 14% of small business owners named taxes as their single most important problem, down from October's reading, the highest since May 2021.",
+      "source_title": "NFIB Small Business Economic Trends, November 2026",
+      "publisher": "NFIB Research Center",
+      "year": "2026",
+      "url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf",
+      "quote": "Fourteen percent of small business owners reported taxes as their single most important problem, down 7 points from October's highest level since May 2021.",
+      "group_reading": "14% of NFIB member owners",
+      "question": "What is the single most important problem facing your business today?"
+     },
+     {
+      "kind": "record",
+      "finding": "The IRS describes the qualified business income deduction as letting eligible taxpayers deduct up to 20 percent of their qualified business income from a domestic business.",
+      "source_title": "Qualified business income deduction",
+      "publisher": "Internal Revenue Service",
+      "year": "2026",
+      "url": "https://www.irs.gov/newsroom/qualified-business-income-deduction",
+      "quote": "allows eligible taxpayers to deduct up to 20 percent of their QBI"
+     }
+    ],
+    "against": [
+     {
+      "point": "Joint Committee on Taxation analyses cited in 2026 House testimony found that half of the deduction's benefit went to millionaires, so the largest stake sits with a small, high-income share of owners.",
+      "quote": "Half of the benefit of the 199A deduction went to millionaires, and this trend will continue",
+      "source_title": "Testimony of Michael Negron, Center for American Progress, House Small Business Committee, April 15, 2026",
+      "url": "https://democrats-smallbusiness.house.gov/UploadedFiles/04-15-26_Mr._Negron_Testimony.pdf"
+     },
+     {
+      "point": "Owners split on the deduction's form: 74% in Small Business Majority's April 2025 poll backed replacing the 20% deduction with a deduction of the first $25,000.",
+      "quote": "74% of small business owners support a policy that would allow business owners to deduct their first $25,000 of qualifying business income.",
+      "source_title": "Opinion Poll: Small businesses support Section 199A reform and bottom-up tax benefits",
+      "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-section-199a-reform-tax-benefits-poll.pdf"
+     },
+     {
+      "point": "The 2025 tax law made the deduction permanent, so this need is largely met for now.",
+      "quote": "The OBBBA made permanent the qualified business income deduction in section 199A of the Internal Revenue Code",
+      "source_title": "Testimony of Michael Negron, Center for American Progress, House Small Business Committee, April 15, 2026",
+      "url": "https://democrats-smallbusiness.house.gov/UploadedFiles/04-15-26_Mr._Negron_Testimony.pdf"
+     },
+     {
+      "point": "22% of owners in NFIB's own poll said the deduction had not had a significant impact on their business.",
+      "quote": "It has not had a significant impact on my business",
+      "source_title": "The 20% Small Business Tax Deduction: Quantitative Findings, March 2025",
+      "url": "https://nfib.com/wp-content/uploads/2025/04/NFIB-Survey-March2025.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Small business owners need a federal tax system that treats small firms as well as it treats large corporations.",
+    "rung": "esteem",
+    "conflict": "wealth, inequality and antitrust",
+    "status": "current",
+    "tie_claim": "About the same share of small business owners as of U.S. adults say large corporations pay less than their fair share of taxes.",
+    "value": "Fair treatment",
+    "measured_by": "The share of owners who say the tax system favors large corporations over firms like theirs.",
+    "shared_with_most": true,
+    "prevalence": "68%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Small Business Majority's April 2025 online poll of 504 owners, 68% said large corporations do not pay their fair share of taxes, while 17% said they do.",
+      "source_title": "Opinion Poll: Small businesses support Section 199A reform and bottom-up tax benefits",
+      "publisher": "Small Business Majority",
+      "year": "2025",
+      "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-section-199a-reform-tax-benefits-poll.pdf",
+      "quote": "Nearly 7 in 10 (68%) entrepreneurs think that large corporations do not pay their fair share of taxes, while only 17% say they do.",
+      "group_reading": "68% of small business owners",
+      "question": "Large corporations do not pay their fair share of taxes (agree or disagree)"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Gallup's March 2025 poll, 70% of U.S. adults said corporations pay too little income tax.",
+      "source_title": "U.S. Perceptions of 'Fair' Income Taxes Hold Near Record Low",
+      "publisher": "Gallup",
+      "year": "2025",
+      "url": "https://news.gallup.com/poll/659003/perceptions-fair-income-taxes-hold-near-record-low",
+      "quote": "70% of Americans believe corporations pay too little income tax",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "70%",
+      "question": "Do corporations pay their fair share of income tax, too much or too little?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same April 2025 Small Business Majority poll, 76% of owners agreed the tax system favors large corporations over small businesses like theirs, and 9% disagreed.",
+      "source_title": "Opinion Poll: Small businesses support Section 199A reform and bottom-up tax benefits",
+      "publisher": "Small Business Majority",
+      "year": "2025",
+      "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-section-199a-reform-tax-benefits-poll.pdf",
+      "quote": "More than three-quarters (76%) of small business owners agree that the tax system favors large corporations over small businesses like theirs.",
+      "group_reading": "76% of small business owners"
+     }
+    ],
+    "against": [
+     {
+      "point": "The two polls were run by different pollsters with different wording, so the 2-point gap cannot be read precisely."
+     },
+     {
+      "point": "Owners split by party: 91% of Democratic owners against 64% of Republican owners said large corporations are favored.",
+      "quote": "91% of Democrats, 70% of Independents and 64% of Republicans say that large corporations are favored.",
+      "source_title": "Opinion Poll: Small businesses support Section 199A reform and bottom-up tax benefits",
+      "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-section-199a-reform-tax-benefits-poll.pdf"
+     },
+     {
+      "point": "Small Business Majority campaigns for this view, and its poll drew on an online panel rather than a random sample of owners."
+     }
+    ]
+   },
+   {
+    "need": "Small business owners with employees need health insurance they can afford to offer their workers.",
+    "rung": "safety",
+    "conflict": "health care",
+    "status": "current",
+    "tie_claim": "Firms with 10 to 199 workers offer health benefits less often than firms with 200 or more workers do.",
+    "value": "Health security",
+    "measured_by": "The share of small firms offering health benefits and what covered workers at small firms pay toward family premiums.",
+    "shared_with_most": false,
+    "prevalence": "73%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "KFF's 2025 Employer Health Benefits Survey found 59% of firms with 10 to 199 workers offered health benefits, against 97% of firms with 200 or more workers.",
+      "source_title": "2025 Employer Health Benefits Survey",
+      "publisher": "KFF",
+      "year": "2025",
+      "url": "https://www.kff.org/health-costs/report/2025-employer-health-benefits-survey/",
+      "quote": "Firms with 200 or more workers are much more likely than smaller firms to offer health benefits (97% vs. 59%).",
+      "group_reading": "59% of firms with 10 to 199 workers",
+      "comparison_group": "firms with 200 or more workers",
+      "comparison_reading": "97%",
+      "question": "Does the firm offer health benefits?"
+     },
+     {
+      "kind": "survey",
+      "finding": "KFF found covered workers at firms with 10 to 199 workers contributed $8,889 on average toward family coverage in 2025, against $6,227 at larger firms.",
+      "source_title": "2025 Employer Health Benefits Survey",
+      "publisher": "KFF",
+      "year": "2025",
+      "url": "https://www.kff.org/health-costs/report/2025-employer-health-benefits-survey/",
+      "quote": "The average contribution amount for family coverage for covered workers at firms with 10 to 199 workers ($8,889)",
+      "group_reading": "$8,889 at firms with 10 to 199 workers",
+      "comparison_group": "covered workers at firms with 200 or more workers",
+      "comparison_reading": "$6,227"
+     },
+     {
+      "kind": "survey",
+      "finding": "In Small Business Majority's network poll of 228 owners (June to August 2025), 73% worried about financial stress from higher health care costs and 43% about losing workers for lack of coverage.",
+      "source_title": "Voice of Main Street, August 20, 2025",
+      "publisher": "Small Business Majority",
+      "year": "2025",
+      "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-August-Voice-of-Main-Street-Report.pdf",
+      "quote": "They worry about increased financial stress due to potentially higher healthcare costs (73%), having to provide or obtain private healthcare coverage to employees (44%) and being unable to recruit and retain employees due to lack of coverage (43%).",
+      "group_reading": "73% of owners in the network"
+     }
+    ],
+    "against": [
+     {
+      "point": "Since 2025 KFF's survey leaves out firms with 3 to 9 employees, where many small employers sit, so the gap for the smallest firms is not measured.",
+      "source_title": "2025 Employer Health Benefits Survey",
+      "url": "https://www.kff.org/health-costs/report/2025-employer-health-benefits-survey/"
+     },
+     {
+      "point": "Only 9% of NFIB member owners named the cost or availability of insurance as their single most important problem in November 2026.",
+      "quote": "Nine percent cited the cost or availability of insurance as their single most important problem, up 2 points from October and the highest reading since March.",
+      "source_title": "NFIB Small Business Economic Trends, November 2026",
+      "url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf"
+     },
+     {
+      "point": "Lower offer rates may partly reflect workers getting coverage elsewhere: owners in Small Business Majority's network reported employees on marketplace plans (32%), Medicaid (8%) or both (13%).",
+      "source_title": "Voice of Main Street, August 20, 2025",
+      "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-August-Voice-of-Main-Street-Report.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Small business owners need affordable health coverage for themselves and their families when they buy insurance on their own.",
+    "rung": "safety",
+    "conflict": "health care",
+    "status": "current",
+    "tie_claim": "About the same share of small business owners as of U.S. adults favor extending the enhanced Affordable Care Act premium tax credits.",
+    "value": "Health security",
+    "measured_by": "Marketplace premiums paid by self-employed owners and the share of owners without coverage.",
+    "shared_with_most": true,
+    "prevalence": "74%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Small Business Majority's April 2025 online poll of 504 owners, 74% supported extending the enhanced Affordable Care Act premium tax credits and 14% wanted them to expire.",
+      "source_title": "Opinion Poll: Small businesses support Section 199A reform and bottom-up tax benefits",
+      "publisher": "Small Business Majority",
+      "year": "2025",
+      "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-section-199a-reform-tax-benefits-poll.pdf",
+      "quote": "a large majority (74%) of small business owners support extending them, while only 14% want to let them expire.",
+      "group_reading": "74% of small business owners"
+     },
+     {
+      "kind": "survey",
+      "finding": "In KFF's June 2025 poll of 1,321 U.S. adults, 77% said Congress should extend the enhanced tax credits and 22% said Congress should let them expire.",
+      "source_title": "KFF Health Tracking Poll: ACA Enhanced Subsidies",
+      "publisher": "KFF",
+      "year": "2025",
+      "url": "https://www.kff.org/affordable-care-act/poll-finding/kff-health-tracking-poll-aca-enhanced-subsidies/",
+      "quote": "Three in four adults (77%) say Congress should extend the enhanced tax credits",
+      "comparison_group": "U.S. adults",
+      "comparison_reading": "77%"
+     },
+     {
+      "kind": "expert_claim",
+      "finding": "Testimony to the House Small Business Committee in April 2026 said about half of those with subsidized marketplace coverage are small business owners, self-employed people or employees of firms with fewer than 25 workers.",
+      "source_title": "Testimony of Michael Negron, Center for American Progress, House Small Business Committee, April 15, 2026",
+      "publisher": "Center for American Progress",
+      "year": "2026",
+      "url": "https://democrats-smallbusiness.house.gov/UploadedFiles/04-15-26_Mr._Negron_Testimony.pdf",
+      "quote": "About half of these affected individuals are small business owners, self-employed individuals, or employees at businesses with fewer than 25 employees."
+     }
+    ],
+    "against": [
+     {
+      "point": "The enhanced credits expired despite this support, and marketplace premiums roughly doubled for subsidized enrollees, so owners' stated support did not carry the policy.",
+      "quote": "Health care premiums doubled on average among the 20 million Americans with subsidized marketplace coverage due to the expiration of their Affordable Care Act premium tax credits.",
+      "source_title": "Testimony of Michael Negron, Center for American Progress, House Small Business Committee, April 15, 2026",
+      "url": "https://democrats-smallbusiness.house.gov/UploadedFiles/04-15-26_Mr._Negron_Testimony.pdf"
+     },
+     {
+      "point": "The owner figure comes from an advocacy group that backs the credits, and the two polls used different wording and methods."
+     }
+    ]
+   },
+   {
+    "need": "Small business owners with employees need enough qualified applicants to fill the jobs they have open.",
+    "rung": "safety",
+    "conflict": "trade, jobs and wages",
+    "status": "current",
+    "tie_claim": "Small business owners name labor quality or availability as their single most important problem twice as often now as in NFIB's historical average.",
+    "value": "A capable workforce",
+    "measured_by": "NFIB's share of owners naming labor quality as their top problem and the share with job openings they cannot fill.",
+    "shared_with_most": false,
+    "prevalence": "24%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In November 2026, 24% of NFIB member owners named labor quality or availability as their single most important problem, the top issue for a fifth month, against a historical average of 12%.",
+      "source_title": "NFIB Small Business Economic Trends, November 2026",
+      "publisher": "NFIB Research Center",
+      "year": "2026",
+      "url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf",
+      "quote": "Twenty-four percent of small business owners identified “labor quality or availability” as their single most important problem, down 1 point from October and making it the top reported issue for the fifth consecutive month.",
+      "group_reading": "24% of NFIB member owners",
+      "comparison_group": "NFIB member owners in the survey's historical average month",
+      "comparison_reading": "12%",
+      "question": "What is the single most important problem facing your business today?"
+     },
+     {
+      "kind": "survey",
+      "finding": "In November 2026, 51% of NFIB member owners, 88% of those hiring or trying to hire, reported few or no qualified applicants for their open positions.",
+      "source_title": "NFIB Small Business Economic Trends, November 2026",
+      "publisher": "NFIB Research Center",
+      "year": "2026",
+      "url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf",
+      "quote": "Fifty-one percent of owners (88% of those hiring or trying to hire) reported few or no qualified applicants for the positions they were trying to fill (up 3 points).",
+      "group_reading": "51% of owners; 88% of those hiring"
+     },
+     {
+      "kind": "survey",
+      "finding": "In November 2026, 35% of NFIB member owners had job openings they could not fill, 10 points above the survey's historical average.",
+      "source_title": "NFIB Small Business Economic Trends, November 2026",
+      "publisher": "NFIB Research Center",
+      "year": "2026",
+      "url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf",
+      "quote": "In November, 35% (seasonally adjusted) of all owners reported job openings they could not fill in the current period, down 1 point from October but 10 points above the historical average.",
+      "group_reading": "35% of NFIB member owners"
+     }
+    ],
+    "against": [
+     {
+      "point": "NFIB samples only its own members, and November 2026 drew 514 usable responses from 5,000 mailed.",
+      "quote": "A sample of 5,000 small-business owners/members was drawn. Five hundred fourteen (514) usable responses were received",
+      "source_title": "NFIB Small Business Economic Trends, November 2026",
+      "url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf"
+     },
+     {
+      "point": "Hiring demand is softening: plans to create jobs fell to a net 15%, the lowest since June 2026.",
+      "quote": "Looking ahead, a seasonally adjusted net 15% of owners plan to create new jobs over the next three months, down 3 points from October and marking the lowest level since June.",
+      "source_title": "NFIB Small Business Economic Trends, November 2026",
+      "url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf"
+     },
+     {
+      "point": "No source compares owners with U.S. adults or with large employers on this measure, so the comparison here is with owners' own past."
+     }
+    ]
+   },
+   {
+    "need": "Small business owners need stable, predictable prices for the imported materials and goods their businesses buy.",
+    "rung": "safety",
+    "conflict": "trade, jobs and wages",
+    "status": "current",
+    "tie_claim": "A larger share of small business owners than of U.S. adults report that tariffs have raised their own costs.",
+    "value": "Predictable costs",
+    "measured_by": "The share of small firms citing tariff costs as a financial challenge in the Federal Reserve's Small Business Credit Survey.",
+    "shared_with_most": false,
+    "prevalence": "60%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Small Business Majority's network poll of 228 owners (June to August 2025), 60% said they had paid higher costs for imported materials or goods because of recent tariff increases.",
+      "source_title": "Voice of Main Street, August 20, 2025",
+      "publisher": "Small Business Majority",
+      "year": "2025",
+      "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-August-Voice-of-Main-Street-Report.pdf",
+      "quote": "Many are already impacted as 60% report that they’ve experienced higher costs for imported materials or goods due to recent tariff increases.",
+      "group_reading": "60% of owners in the network"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the Federal Reserve's fall 2025 Small Business Credit Survey of 6,525 small employer firms, more than four in 10 said increased costs tied to tariffs were a financial challenge.",
+      "source_title": "2026 Report on Employer Firms: Findings from the 2025 Small Business Credit Survey",
+      "publisher": "Federal Reserve Banks",
+      "year": "2025",
+      "url": "https://www.fedsmallbusiness.org/reports/survey/2026/2026-report-on-employer-firms",
+      "quote": "more than four in 10 firms reported that increased costs associated with tariffs were a financial challenge.",
+      "group_reading": "more than 40% of small employer firms"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the same mid-2025 network poll, 75% of owners supported exempting small businesses from tariffs and 5% opposed it.",
+      "source_title": "Voice of Main Street, August 20, 2025",
+      "publisher": "Small Business Majority",
+      "year": "2025",
+      "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-August-Voice-of-Main-Street-Report.pdf",
+      "quote": "The overwhelming majority (75%) of small business owners would support an exemption from tariffs for small businesses.",
+      "group_reading": "75% of owners in the network"
+     }
+    ],
+    "against": [
+     {
+      "point": "No poll asking U.S. adults whether tariffs raised their own costs was found, and U.S. adults disapproved of the tariff policies (61% in August 2025) more often than owners in an April 2025 poll called tariffs harmful to the economy (51%).",
+      "quote": "61% of Americans disapprove of Trump’s tariff policies, while 38% approve.",
+      "source_title": "Trump's Tariffs and 'One Big Beautiful Bill' Face More Opposition Than Support as His Job Rating Slips",
+      "url": "https://www.pewresearch.org/politics/2025/08/14/trumps-tariffs-and-one-big-beautiful-bill-face-more-opposition-than-support-as-his-job-rating-slips/"
+     },
+     {
+      "point": "Owners are split: in an April 2025 online poll of 336 small business decision makers, 31% expected tariffs to help the U.S. economy and 51% expected harm.",
+      "quote": "What impact do you believe tariffs are having and will have on the U.S. economy?",
+      "source_title": "Small business owners oppose government agency cuts, worry about tariffs (Survey Toplines)",
+      "url": "https://smallbusinessmajority.org/sites/default/files/April-2025-survey-small-business-oppose-government-agency-cuts-tariffs.pdf"
+     },
+     {
+      "point": "The 60% figure comes from 228 owners in an advocacy group's own network, not a random sample."
+     }
+    ]
+   },
+   {
+    "need": "Small business owners with employees need paid leave rules that small firms can afford to fund.",
+    "rung": "safety",
+    "conflict": "family policy (child care, parental leave, the child tax credit)",
+    "status": "likely",
+    "scenario": "If Congress or more states require employers to provide paid sick or family leave, small employers would add more new cost per worker than large employers, which already give paid sick leave to more of their workers.",
+    "reasoning": "The Bureau of Labor Statistics finds 75% of workers at establishments with 1 to 49 workers have paid sick leave, against 91% at establishments with 500 or more, so a mandate reaches more small-firm workers who lack it. NFIB owners already report rising pay, with a net 26% raising compensation in November 2026.",
+    "would_confirm": "The share of NFIB owners naming labor costs or government regulation as their top problem rising after a paid leave mandate takes effect.",
+    "tie_claim": "Workers at establishments with fewer than 50 workers have paid sick leave less often than workers at establishments with 500 or more workers.",
+    "value": "Affordability",
+    "measured_by": "Owners naming labor costs as their top problem before and after a leave mandate.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "statistics",
+      "finding": "In March 2026, 75% of private industry workers at establishments with 1 to 49 workers had access to paid sick leave, against 91% at establishments with 500 or more workers.",
+      "source_title": "Employee Benefits in the United States, Table 6. Selected paid leave benefits: Access, March 2026",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "year": "2026",
+      "url": "https://www.bls.gov/news.release/ebs2.t06.htm",
+      "quote": "Table 6. Selected paid leave benefits: Access, March 2026",
+      "group_reading": "75% of workers at establishments with 1 to 49 workers",
+      "comparison_group": "workers at establishments with 500 or more workers",
+      "comparison_reading": "91%"
+     },
+     {
+      "kind": "survey",
+      "finding": "In November 2026, a net 26% of NFIB member owners reported raising compensation.",
+      "source_title": "NFIB Small Business Economic Trends, November 2026",
+      "publisher": "NFIB Research Center",
+      "year": "2026",
+      "url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf",
+      "quote": "A seasonally adjusted net 26% reported raising compensation, down 3 points from October and the lowest level since November 2025.",
+      "group_reading": "net 26% of NFIB member owners"
+     },
+     {
+      "kind": "survey",
+      "finding": "In November 2026, 7% of NFIB member owners named labor costs as their single most important problem.",
+      "source_title": "NFIB Small Business Economic Trends, November 2026",
+      "publisher": "NFIB Research Center",
+      "year": "2026",
+      "url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf",
+      "quote": "Seven percent of business owners reported labor costs as their single most important problem, unchanged from October.",
+      "group_reading": "7% of NFIB member owners"
+     }
+    ],
+    "against": [
+     {
+      "point": "No survey of small business owners' own views of a paid leave mandate was found, so the need rests on cost data rather than owners' stated views."
+     },
+     {
+      "point": "The BLS figures describe workers, not owners, and establishments with 50 to 99 workers (73%) trail large ones as much as the smallest do, so the gap is not only a small-firm one.",
+      "source_title": "Employee Benefits in the United States, Table 6, March 2026",
+      "url": "https://www.bls.gov/news.release/ebs2.t06.htm"
+     }
+    ]
+   },
+   {
+    "need": "Small business owners need a steady, lawful supply of workers and customers when immigration enforcement tightens.",
+    "rung": "safety",
+    "conflict": "immigration",
+    "status": "likely",
+    "scenario": "If large-scale deportations continue through 2028, small firms in labor-short trades and Latino-owned businesses would lose workers and customers faster than other small firms.",
+    "reasoning": "In mid-2025, Latino-owned firms in Small Business Majority's network cut headcount far more often than the network as a whole, and NFIB's economists report construction is very short of workers with trade skills.",
+    "would_confirm": "Repeated surveys showing headcount and revenue losses concentrated in Latino-owned and construction firms after enforcement actions.",
+    "tie_claim": "Latino-owned small businesses reported cutting headcount more often than small businesses overall in mid-2025.",
+    "value": "A stable workforce",
+    "measured_by": "Headcount change at Latino-owned and construction firms in repeated owner surveys.",
+    "shared_with_most": false,
+    "prevalence": "39%",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "In Small Business Majority's network poll (June to August 2025), 35% of Latino-owned businesses reported a reduction in headcount over three months, against 15% of all small businesses in the poll.",
+      "source_title": "Voice of Main Street, August 20, 2025",
+      "publisher": "Small Business Majority",
+      "year": "2025",
+      "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-August-Voice-of-Main-Street-Report.pdf",
+      "quote": "Latino-owned businesses saw the largest decrease in employee headcount, with 35% reporting a reduction and are seeing less growth than other groups.",
+      "group_reading": "35% of Latino-owned businesses",
+      "comparison_group": "small businesses overall in the same poll",
+      "comparison_reading": "15%"
+     },
+     {
+      "kind": "survey",
+      "finding": "In an April 2025 online poll of 336 small business decision makers, 39% rated their concern that mass deportation would hurt their business or suppliers at 4 or 5 on a 5-point scale, and 61% did so for the U.S. economy.",
+      "source_title": "Small business owners oppose government agency cuts, worry about tariffs (Survey Toplines)",
+      "publisher": "Small Business Majority",
+      "year": "2025",
+      "url": "https://smallbusinessmajority.org/sites/default/files/April-2025-survey-small-business-oppose-government-agency-cuts-tariffs.pdf",
+      "quote": "How concerned are you about mass deportation policies negatively affecting your business and/or your suppliers’ businesses and the U.S. economy, where 5 is very concerned and 1 is not concerned at all.",
+      "group_reading": "39% for own business or suppliers; 61% for the U.S. economy"
+     },
+     {
+      "kind": "expert_claim",
+      "finding": "NFIB's economists wrote in their November 2026 report that construction is very short of labor, mostly workers with trade skills.",
+      "source_title": "NFIB Small Business Economic Trends, November 2026",
+      "publisher": "NFIB Research Center",
+      "year": "2026",
+      "url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf",
+      "quote": "Some sectors such as construction are very short on labor, mostly those with trade skills."
+     }
+    ],
+    "against": [
+     {
+      "point": "The Latino-owned figure comes from a network sample of 228 owners, and the report does not say how many were Latino-owned or show that enforcement caused the cuts."
+     },
+     {
+      "point": "In the April 2025 poll, 40% of respondents rated their concern for their own business at 1 or 2, so many owners do not expect harm.",
+      "source_title": "Small business owners oppose government agency cuts, worry about tariffs (Survey Toplines)",
+      "url": "https://smallbusinessmajority.org/sites/default/files/April-2025-survey-small-business-oppose-government-agency-cuts-tariffs.pdf"
+     }
+    ]
+   },
+   {
+    "need": "Small business owners need affordable credit, including government-backed small business loans, to cover operating costs and growth.",
+    "rung": "safety",
+    "conflict": "taxes and the size of government",
+    "status": "likely",
+    "scenario": "If the Federal Reserve raises interest rates in 2027 to fight inflation, small business owners who borrow regularly would pay more on short-term loans that already average close to 9%.",
+    "reasoning": "NFIB reported an average short-term loan rate of 8.9% in November 2026, and its economists wrote that inflation is prompting the Fed to move rates higher. The Fed's own survey found only 42% of small employer applicants got the full amount they sought in 2025.",
+    "would_confirm": "The share of NFIB owners naming financing and interest rates as their top problem rising above 4%, or the Fed survey's full-approval share falling below 42%.",
+    "tie_claim": "Owners of small firms without employees rely on personal funds to meet financial challenges more often than owners of small employer firms do.",
+    "value": "Access to capital",
+    "measured_by": "NFIB's average short-term loan rate and the Fed survey's share of applicants fully approved.",
+    "shared_with_most": false,
+    "prevalence": "",
+    "evidence": [
+     {
+      "kind": "survey",
+      "finding": "The Federal Reserve's 2025 Small Business Credit Survey found 64% of nonemployer firms relied on their owners' personal funds to meet financial challenges, against 54% of employer firms.",
+      "source_title": "2026 Report on Nonemployer Firms: Findings from the 2025 Small Business Credit Survey",
+      "publisher": "Federal Reserve Banks",
+      "year": "2025",
+      "url": "https://www.fedsmallbusiness.org/reports/survey/2026/2026-report-on-nonemployer-firms",
+      "quote": "Nonemployer firms were more likely than employer firms to rely on their owners’ personal funds",
+      "group_reading": "64% of nonemployer firms",
+      "comparison_group": "small employer firms",
+      "comparison_reading": "54%"
+     },
+     {
+      "kind": "survey",
+      "finding": "NFIB member owners paid an average of 8.9% on short-maturity loans in November 2026, the highest reading since January.",
+      "source_title": "NFIB Small Business Economic Trends, November 2026",
+      "publisher": "NFIB Research Center",
+      "year": "2026",
+      "url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf",
+      "quote": "The average interest rate paid on short-maturity loans was 8.9% in November, up 0.4 points from October and the highest reading since January.",
+      "group_reading": "8.9% average short-term loan rate"
+     },
+     {
+      "kind": "survey",
+      "finding": "In the Federal Reserve's fall 2025 survey, 42% of small employer firms that applied for financing received the full amount, 36% received some and 22% received none.",
+      "source_title": "2026 Report on Employer Firms: Findings from the 2025 Small Business Credit Survey",
+      "publisher": "Federal Reserve Banks",
+      "year": "2025",
+      "url": "https://www.fedsmallbusiness.org/reports/survey/2026/2026-report-on-employer-firms",
+      "quote": "Forty-two percent of applicants received the full amount of financing they sought.",
+      "group_reading": "42% of applicants fully funded"
+     }
+    ],
+    "against": [
+     {
+      "point": "Only 4% of NFIB member owners named financing and interest rates as their top problem in November 2026.",
+      "quote": "Four percent cited financing and interest rates as their top business problem in November, up 1 point from October.",
+      "source_title": "NFIB Small Business Economic Trends, November 2026",
+      "url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf"
+     },
+     {
+      "point": "Owners' expectations for credit conditions sat 1 point above the survey's historical average in November 2026, so credit was not unusually tight.",
+      "quote": "This marks the lowest level since September 2025, although the current reading is 1 point above the historical average.",
+      "source_title": "NFIB Small Business Economic Trends, November 2026",
+      "url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf"
+     }
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "story": "Many small business owners hold that the federal tax system favors large corporations over small businesses like theirs.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Small Business Majority's April 2025 online poll of 504 owners, 76% agreed the tax system favors large corporations over small businesses like theirs, 45% strongly, and 9% disagreed.",
+     "source_title": "Opinion Poll: Small businesses support Section 199A reform and bottom-up tax benefits",
+     "publisher": "Small Business Majority",
+     "year": "2025",
+     "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-section-199a-reform-tax-benefits-poll.pdf",
+     "quote": "More than three-quarters (76%) of small business owners agree that the tax system favors large corporations over small businesses like theirs.",
+     "group_reading": "76%"
+    },
+    "rejected_by": "The 9% of owners in the same poll who disagreed; no poll of large-company leaders on the question was found."
+   },
+   {
+    "story": "Many small business owners hold that the 20% pass-through deduction has kept their businesses open.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In NFIB's March 2025 poll of 500 small business owners, 33% said the 20% deduction had allowed them to stay in business, the most common answer.",
+     "source_title": "The 20% Small Business Tax Deduction: Quantitative Findings, March 2025",
+     "publisher": "NFIB and Seven Letter Insight",
+     "year": "2025",
+     "url": "https://nfib.com/wp-content/uploads/2025/04/NFIB-Survey-March2025.pdf",
+     "quote": "It has allowed me to stay in business",
+     "group_reading": "33% of small business owners"
+    },
+    "rejected_by": "Analysts at the Center for American Progress, who cite Joint Committee on Taxation figures showing half the benefit going to millionaires and studies finding no change in employment from the deduction."
+   },
+   {
+    "story": "Many small business owners hold that tariffs are already driving up what they pay for materials and goods.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Small Business Majority's network poll of 228 owners (June to August 2025), 60% said they had paid higher costs for imported materials or goods because of tariffs, 29% had not and 11% were unsure.",
+     "source_title": "Voice of Main Street, August 20, 2025",
+     "publisher": "Small Business Majority",
+     "year": "2025",
+     "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-August-Voice-of-Main-Street-Report.pdf",
+     "quote": "Many are already impacted as 60% report that they’ve experienced higher costs for imported materials or goods due to recent tariff increases.",
+     "group_reading": "60%"
+    },
+    "rejected_by": "The 31% of small business decision makers in an April 2025 poll who expected tariffs to help the U.S. economy."
+   },
+   {
+    "story": "Many small business owners hold that qualified workers are hard to find.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In November 2026, 88% of NFIB member owners who were hiring or trying to hire reported few or no qualified applicants.",
+     "source_title": "NFIB Small Business Economic Trends, November 2026",
+     "publisher": "NFIB Research Center",
+     "year": "2026",
+     "url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf",
+     "quote": "Fifty-one percent of owners (88% of those hiring or trying to hire) reported few or no qualified applicants for the positions they were trying to fill (up 3 points).",
+     "group_reading": "88% of owners who were hiring"
+    },
+    "rejected_by": ""
+   }
+  ],
+  "arguments": [
+   {
+    "premise": "An appeal to job creation carries more weight when a tax cut goes to a small business than when it goes to a large company.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Small Business Majority's April 2025 online poll of 504 owners, 87% agreed that tax cuts for small businesses let owners reinvest and create jobs, while 43% agreed that tax cuts for larger firms let them create more jobs.",
+     "source_title": "Opinion Poll: Small businesses support Section 199A reform and bottom-up tax benefits",
+     "publisher": "Small Business Majority",
+     "year": "2025",
+     "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-section-199a-reform-tax-benefits-poll.pdf",
+     "quote": "The overwhelming majority (87%) of small businesses agree that providing small businesses with tax cuts allows owners to reinvest in their companies and create more jobs.",
+     "group_reading": "87% for small business tax cuts",
+     "comparison_group": "the same owners asked about tax cuts for larger firms",
+     "comparison_reading": "43%"
+    },
+    "weighed_less_by": "Analysts citing Joint Committee on Taxation data and studies that found little change in real economic activity or employment from the 20% deduction."
+   },
+   {
+    "premise": "Policy uncertainty is itself a cost to a small business, so stable and permanent rules have value apart from what they say.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "NFIB's Uncertainty Index, built from its member owners' answers, stood at 89 in November 2026, well above its historical average of 68.",
+     "source_title": "NFIB Small Business Economic Trends, November 2026",
+     "publisher": "NFIB Research Center",
+     "year": "2026",
+     "url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf",
+     "quote": "The Uncertainty Index rose 5 points from October to 89, well above its historical average of 68.",
+     "group_reading": "89",
+     "comparison_group": "NFIB member owners in the survey's historical average",
+     "comparison_reading": "68"
+    },
+    "weighed_less_by": "Owners who would trade permanence for a different design, such as the 74% in Small Business Majority's 2025 poll who backed replacing the 20% deduction with a $25,000 one."
+   },
+   {
+    "premise": "A tax break is fair only if it serves small firms at least as well as large companies.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Small Business Majority's April 2025 online poll of 504 owners, 78% said tax cuts should primarily benefit smaller businesses, and 6% disagreed.",
+     "source_title": "Opinion Poll: Small businesses support Section 199A reform and bottom-up tax benefits",
+     "publisher": "Small Business Majority",
+     "year": "2025",
+     "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-section-199a-reform-tax-benefits-poll.pdf",
+     "quote": "more than three-quarters (78%) of entrepreneurs say tax cuts should primarily benefit smaller businesses, as opposed to the current system in which the vast majority of tax breaks flow to a small percentage of larger companies.",
+     "group_reading": "78%"
+    },
+    "weighed_less_by": "Republican owners, 64% of whom said the tax system favors large corporations, against 91% of Democratic owners."
+   }
+  ],
+  "conclusions": [],
+  "record": [
+   {
+    "did": "Small businesses took out 11.8 million Paycheck Protection Program loans worth about $800 billion in 2020 and 2021.",
+    "evidence": {
+     "kind": "statistics",
+     "finding": "SBA data through May 31, 2021 show 11,823,594 Paycheck Protection Program loans approved for $799.8 billion in total, and 3,724,470 of the 3,768,309 first-draw loans made in 2021 went to firms with 10 or fewer employees.",
+     "source_title": "Paycheck Protection Program (PPP) Report, Approvals through 05/31/2021",
+     "publisher": "U.S. Small Business Administration",
+     "year": "2021",
+     "url": "https://cdn.www.sba.gov/app/uploads/2021/06/23211428/PPP_Report_Public_210531-508.pdf?download=1",
+     "quote": "Summary of All PPP Approved Lending"
+    },
+    "predicts": [
+     8
+    ]
+   },
+   {
+    "did": "In November 2026, a net 30% of NFIB member owners raised their average selling prices.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In November 2026, a seasonally adjusted net 30% of NFIB member owners reported raising average selling prices, against a historical average of net 14%.",
+     "source_title": "NFIB Small Business Economic Trends, November 2026",
+     "publisher": "NFIB Research Center",
+     "year": "2026",
+     "url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf",
+     "quote": "A seasonally adjusted net 30% of owners reported raising average selling prices, down 3 points from October but still well above the historical average of net 14%.",
+     "group_reading": "net 30%",
+     "comparison_group": "NFIB member owners in the survey's historical average",
+     "comparison_reading": "net 14%"
+    },
+    "predicts": [
+     5
+    ]
+   },
+   {
+    "did": "In mid-2025, owners in Small Business Majority's network responded to tariffs by raising prices, delaying expansion and delaying hiring.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Small Business Majority's network poll of 228 owners (June to August 2025), owners said they had raised or would likely raise prices (31%), delay expansion (27%), delay imports (21%) and delay hiring (21%) because of tariffs.",
+     "source_title": "Voice of Main Street, August 20, 2025",
+     "publisher": "Small Business Majority",
+     "year": "2025",
+     "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-August-Voice-of-Main-Street-Report.pdf",
+     "quote": "They say that they have or will likely increase the price of certain materials or products (31%), delay business growth expansion plans (27%), delay importing materials or goods due to uncertainty around tariffs (21%) and delay hiring new employees (21%).",
+     "group_reading": "31% raised prices; 21% delayed hiring"
+    },
+    "predicts": [
+     5
+    ],
+    "contradicts": [
+     4
+    ]
+   },
+   {
+    "did": "NFIB, a small business membership group, was the lead applicant in the case that won a Supreme Court stay of OSHA's vaccine-or-test rule for employers with 100 or more workers in January 2022.",
+    "evidence": {
+     "kind": "record",
+     "finding": "In National Federation of Independent Business v. Department of Labor (January 13, 2022), the Supreme Court stayed OSHA's rule covering roughly 84 million workers at employers with at least 100 employees.",
+     "source_title": "National Federation of Independent Business v. Department of Labor, Occupational Safety and Health Administration, 595 U.S. (2022)",
+     "publisher": "Supreme Court of the United States",
+     "year": "2022",
+     "url": "https://www.supremecourt.gov/opinions/21pdf/21a244_hgci.pdf",
+     "quote": "Agreeing that applicants are likely to prevail, we grant their applications and stay the rule."
+    },
+    "predicts": [
+     6
+    ]
+   },
+   {
+    "did": "Sixty percent of small employer firms applied for financing in the 12 months before the Federal Reserve's fall 2025 survey.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the Federal Reserve's 2025 Small Business Credit Survey, fielded September 3 to November 14, 2025, 60% of small employer firms had applied for financing in the prior 12 months.",
+     "source_title": "2026 Report on Employer Firms: Findings from the 2025 Small Business Credit Survey",
+     "publisher": "Federal Reserve Banks",
+     "year": "2025",
+     "url": "https://www.fedsmallbusiness.org/reports/survey/2026/2026-report-on-employer-firms",
+     "quote": "Sixty percent of firms applied for financing in the 12 months leading up to the survey.",
+     "group_reading": "60% of small employer firms"
+    },
+    "predicts": [
+     8
+    ]
+   },
+   {
+    "did": "Main Street Alliance, a small business network that reports 30,000 members, endorsed the Ultra Millionaire Tax Act of 2026.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "Main Street Alliance's home page announced in March 2026 that the group endorsed the Ultra Millionaire Tax Act of 2026.",
+     "source_title": "Main Street Alliance home page",
+     "publisher": "Main Street Alliance",
+     "year": "2026",
+     "url": "https://mainstreetalliance.org/",
+     "quote": "Main Street Alliance Endorses Ultra Millionaire Tax Act of 2026"
+    },
+    "predicts": [
+     1
+    ]
+   }
+  ],
+  "splits": [
+   {
+    "split": "Owners without employees lean on their own money more than owners with employees: in 2025, 64% of nonemployer firms used their owners' personal funds to meet financial challenges, against 54% of employer firms.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "The Federal Reserve's 2025 Small Business Credit Survey found 64% of nonemployer firms relied on owners' personal funds to meet financial challenges, against 54% of employer firms.",
+     "source_title": "2026 Report on Nonemployer Firms: Findings from the 2025 Small Business Credit Survey",
+     "publisher": "Federal Reserve Banks",
+     "year": "2025",
+     "url": "https://www.fedsmallbusiness.org/reports/survey/2026/2026-report-on-nonemployer-firms",
+     "quote": "Nonemployer firms were more likely than employer firms to rely on their owners’ personal funds",
+     "group_reading": "64% of nonemployer firms",
+     "comparison_group": "small employer firms",
+     "comparison_reading": "54%"
+    }
+   },
+   {
+    "split": "Tariff costs fall unevenly by industry: small retailers and manufacturers cite them far more often than small employer firms as a whole.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In the Federal Reserve's fall 2025 survey, tariff-related cost challenges were reported by 69% of small retail employers and 62% of small manufacturers, against more than four in 10 small employer firms overall.",
+     "source_title": "2026 Report on Employer Firms: Findings from the 2025 Small Business Credit Survey",
+     "publisher": "Federal Reserve Banks",
+     "year": "2025",
+     "url": "https://www.fedsmallbusiness.org/reports/survey/2026/2026-report-on-employer-firms",
+     "quote": "Tariff-related cost challenges were most prevalent in the retail (69%) and manufacturing (62%) industries.",
+     "group_reading": "69% of retail and 62% of manufacturing small employers",
+     "comparison_group": "small employer firms overall",
+     "comparison_reading": "more than 40%"
+    }
+   },
+   {
+    "split": "The groups that speak for owners disagree on the 20% pass-through deduction: NFIB campaigned to make it permanent, while Small Business Majority polled owners in favor of replacing it with a deduction of the first $25,000.",
+    "evidence": {
+     "kind": "platform",
+     "finding": "NFIB's March 2025 polling deck argued for making the 20% Small Business Tax Deduction permanent, while Small Business Majority's April 2025 poll reported 74% of owners backing a $25,000 replacement.",
+     "source_title": "The 20% Small Business Tax Deduction: Quantitative Findings, March 2025",
+     "publisher": "NFIB and Seven Letter Insight",
+     "year": "2025",
+     "url": "https://nfib.com/wp-content/uploads/2025/04/NFIB-Survey-March2025.pdf",
+     "quote": "That’s why it’s important that we make the 20% Small Business Tax Deduction permanent, so American small businesses can plan for the future."
+    }
+   },
+   {
+    "split": "Owners split by party on whether the tax system favors large corporations, with Democratic owners far more likely to say so than Republican owners.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Small Business Majority's April 2025 online poll, 91% of Democratic owners, 70% of independent owners and 64% of Republican owners said the tax system favors large corporations.",
+     "source_title": "Opinion Poll: Small businesses support Section 199A reform and bottom-up tax benefits",
+     "publisher": "Small Business Majority",
+     "year": "2025",
+     "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-section-199a-reform-tax-benefits-poll.pdf",
+     "quote": "Majorities across party lines agree with this statement: 91% of Democrats, 70% of Independents and 64% of Republicans say that large corporations are favored.",
+     "group_reading": "91% of Democratic owners",
+     "comparison_group": "Republican owners",
+     "comparison_reading": "64%"
+    }
+   },
+   {
+    "split": "Latino-owned businesses fared worse than others in 2025: in Small Business Majority's network, 62% reported falling revenue over three months, against 46% of all owners polled.",
+    "evidence": {
+     "kind": "survey",
+     "finding": "In Small Business Majority's network poll of 228 owners (June to August 2025), 62% of Latino-owned businesses reported a revenue decrease in the past quarter, against 46% of all owners polled.",
+     "source_title": "Voice of Main Street, August 20, 2025",
+     "publisher": "Small Business Majority",
+     "year": "2025",
+     "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-August-Voice-of-Main-Street-Report.pdf",
+     "quote": "Latino-owned businesses saw the largest share of revenue decline, however, with 62% noting a decrease in the past quarter.",
+     "group_reading": "62% of Latino-owned businesses",
+     "comparison_group": "all owners in the poll",
+     "comparison_reading": "46%"
+    }
+   }
+  ],
+  "not_found": [
+   "No survey was found that asked small business owners and U.S. adults the same question and found most of one group on the opposite side from most of the other. Where matching questions exist (large corporations' taxes, Affordable Care Act subsidies), the two groups agree, so no conclusion setting owners apart from U.S. adults could be sourced.",
+   "No survey of small business owners' own views of a federal or state paid leave mandate or a minimum wage increase was found.",
+   "No survey comparing small business owners with U.S. adults on regulation, permits or red tape was found; NFIB reports only that 9% of its member owners named government regulation and red tape as their top problem in November 2026.",
+   "The U.S. Chamber of Commerce's small business index could not be opened.",
+   "Lobbying spending and political donations by NFIB and the other small business groups could not be opened.",
+   "The SBA Office of Advocacy's own count of small businesses with and without employees could not be opened.",
+   "NFIB's 2024 Small Business Problems and Priorities report could not be opened.",
+   "No Gallup poll of small business owners themselves from 2022 or later was found.",
+   "No survey measuring how many U.S. adults say tariffs raised their own costs was found, so the tariff comparison rests on owners' figures alone."
+  ]
+ },
+ "verdicts": {
+  "items": [
+   {
+    "id": "size",
+    "verdict": "confirmed",
+    "note": "USAFacts says: 'By June 2025, there were 36.2 million small businesses in the US, making up nearly all businesses in the country, 99.9%' and 'These small firms employed 62.3 million people, or 45.9% of all private-sector employees.' It cites the SBA's 2025 Small Business Profile. The Census Bureau's Business Formation Statistics release of December 11, 2026 gives 513,508 seasonally adjusted business applications for November 2026, which matches the figure in the 'what' field.",
+    "quote": "By June 2025, there were 36.2 million small businesses in the US, making up nearly all businesses in the country",
+    "url": "https://usafacts.org/articles/what-role-do-small-businesses-play-in-the-economy/"
+   },
+   {
+    "id": "n0.e0",
+    "verdict": "confirmed",
+    "note": "The NFIB and Seven Letter Insight deck 'The 20% Small Business Tax Deduction, Quantitative Findings, March 2025' surveyed a national voter sample of 2,000 plus an oversample of 500 small business owners, fielded March 21 to 25, 2025. The slide reads '78% of small business owners say the deduction has had a SIGNIFICANT impact on their business.' That 78% is the complement of the 22% who picked 'It has not had a significant impact on my business' on a select-all question asked only of small business owners. The deck does not say whether those owners claim the deduction.",
+    "quote": "78% of small business owners say the deduction has had a SIGNIFICANT impact on their business.",
+    "url": "https://nfib.com/wp-content/uploads/2025/04/NFIB-Survey-March2025.pdf"
+   },
+   {
+    "id": "n0.e1",
+    "verdict": "confirmed",
+    "note": "Page 3 of the NFIB Small Business Economic Trends report for November 2026 has this sentence word for word. The sample was drawn from NFIB's membership files.",
+    "quote": "Fourteen percent of small business owners reported taxes as their single most important problem, down 7 points from October's highest level since May 2021.",
+    "url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf"
+   },
+   {
+    "id": "n0.e2",
+    "verdict": "confirmed",
+    "note": "The IRS page (last reviewed October 30, 2026) says the deduction 'allows eligible taxpayers to deduct up to 20 percent of their QBI' and refers to QBI 'from a domestic business operated as a sole proprietorship' and similar entities. The same page lists 'Wage income' among items that are not QBI and says 'Income earned through a C corporation or by providing services as an employee is not eligible for the deduction.' That is the line that separates owners from wage earners.",
+    "quote": "allows eligible taxpayers to deduct up to 20 percent of their QBI",
+    "url": "https://www.irs.gov/newsroom/qualified-business-income-deduction"
+   },
+   {
+    "id": "n0.a0",
+    "verdict": "confirmed",
+    "note": "Michael Negron of the Center for American Progress testified to the House Small Business Committee on April 15, 2026. Citing two Joint Committee on Taxation analyses, he lists: 'Half of the benefit of the 199A deduction went to millionaires, and this trend will continue'. He adds that 65.5 percent went to people making over $500,000 and that 84 percent of the businesses claiming the deduction had no employees.",
+    "quote": "Half of the benefit of the 199A deduction went to millionaires, and this trend will continue",
+    "url": "https://democrats-smallbusiness.house.gov/UploadedFiles/04-15-26_Mr._Negron_Testimony.pdf"
+   },
+   {
+    "id": "n0.a1",
+    "verdict": "confirmed",
+    "note": "The Small Business Majority poll was an online panel of 504 owners, April 18 to 22, 2025, published May 8, 2025. It has the 74% figure word for word. Only 4% opposed the change and 16% were neither for nor against, so 'split' describes the choice between two forms of the deduction, not a close division among owners.",
+    "quote": "74% of small business owners support a policy that would allow business owners to deduct their first $25,000 of qualifying business income.",
+    "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-section-199a-reform-tax-benefits-poll.pdf"
+   },
+   {
+    "id": "n0.a2",
+    "verdict": "confirmed",
+    "note": "Page 2 of the April 15, 2026 testimony has this sentence word for word. It goes on: 'and increased the types of business income qualifying for the deduction.'",
+    "quote": "The OBBBA made permanent the qualified business income deduction in section 199A of the Internal Revenue Code",
+    "url": "https://democrats-smallbusiness.house.gov/UploadedFiles/04-15-26_Mr._Negron_Testimony.pdf"
+   },
+   {
+    "id": "n0.a3",
+    "verdict": "confirmed",
+    "note": "On the slide '78% of small business owners feel impacts of deduction', 22% chose 'It has not had a significant impact on my business'. The question was select-all and was asked only of small business owners in the March 21 to 25, 2025 NFIB and Seven Letter Insight poll.",
+    "quote": "It has not had a significant impact on my business",
+    "url": "https://nfib.com/wp-content/uploads/2025/04/NFIB-Survey-March2025.pdf"
+   },
+   {
+    "id": "n1.e0",
+    "verdict": "confirmed",
+    "note": "The key findings bullet is word for word. The methodology describes an online panel of 504 small business owners nationwide, April 18 to 22, 2025, with a margin of error of plus or minus 4 points.",
+    "quote": "Nearly 7 in 10 (68%) entrepreneurs think that large corporations do not pay their fair share of taxes, while only 17% say they do.",
+    "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-section-199a-reform-tax-benefits-poll.pdf"
+   },
+   {
+    "id": "n1.e1",
+    "verdict": "confirmed",
+    "note": "Gallup interviewed a random sample of 1,002 adults by telephone, March 3 to 16, 2025. The page says: 'Additionally, 70% of Americans believe corporations pay too little income tax, while 21% believe they pay their fair share and 7% too much.' By party: Democrats 95%, independents 70%, Republicans 48%.",
+    "quote": "70% of Americans believe corporations pay too little income tax",
+    "url": "https://news.gallup.com/poll/659003/perceptions-fair-income-taxes-hold-near-record-low"
+   },
+   {
+    "id": "n1.e2",
+    "verdict": "confirmed",
+    "note": "The key findings bullet is word for word. It continues: 'Forty-five percent strongly agree while only 9% think that the tax system does not favor large corporations.'",
+    "quote": "More than three-quarters (76%) of small business owners agree that the tax system favors large corporations over small businesses like theirs.",
+    "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-section-199a-reform-tax-benefits-poll.pdf"
+   },
+   {
+    "id": "n1.a1",
+    "verdict": "confirmed",
+    "note": "Page 3 of the poll has this sentence word for word. It refers to agreeing that the tax system favors large corporations over small businesses, not to the fair-share question.",
+    "quote": "91% of Democrats, 70% of Independents and 64% of Republicans say that large corporations are favored.",
+    "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-section-199a-reform-tax-benefits-poll.pdf"
+   },
+   {
+    "id": "n2.e0",
+    "verdict": "confirmed",
+    "note": "KFF defines small firms as 10 to 199 workers. It also says: 'The percentage of firms with 10 to 199 workers that offer health benefits (59%) is similar to the percentage last year (64%)'.",
+    "quote": "Firms with 200 or more workers are much more likely than smaller firms to offer health benefits (97% vs. 59%).",
+    "url": "https://www.kff.org/health-costs/report/2025-employer-health-benefits-survey/"
+   },
+   {
+    "id": "n2.e1",
+    "verdict": "confirmed",
+    "note": "The full sentence reads: 'The average contribution amount for family coverage for covered workers at firms with 10 to 199 workers ($8,889) is higher than the amount for covered workers at larger firms ($6,227)'.",
+    "quote": "The average contribution amount for family coverage for covered workers at firms with 10 to 199 workers ($8,889)",
+    "url": "https://www.kff.org/health-costs/report/2025-employer-health-benefits-survey/"
+   },
+   {
+    "id": "n2.e2",
+    "verdict": "confirmed",
+    "note": "Small Business Majority's third Voice of Main Street survey polled 228 owners in its national network, June 12 to August 1, 2025, with a margin of error of plus or minus 6 points. The 43% item is worded 'being unable to recruit and retain employees due to lack of coverage', which covers hiring as well as losing workers. The same page says only 31% of these businesses offer employer-sponsored insurance.",
+    "quote": "They worry about increased financial stress due to potentially higher healthcare costs (73%), having to provide or obtain private healthcare coverage to employees (44%) and being unable to recruit and retain employees due to lack of coverage (43%).",
+    "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-August-Voice-of-Main-Street-Report.pdf"
+   },
+   {
+    "id": "n2.a0",
+    "verdict": "confirmed",
+    "note": "KFF states the change in its 2025 report. It adds: 'Since the majority of firms have fewer than 10 employees, this change will affect certain statistics, such as offer rates' and 'excluding these smaller firms will lead to higher overall offer rates compared to previous years.'",
+    "quote": "Beginning in 2025, the survey will no longer include firms with 3 to 9 employees.",
+    "url": "https://www.kff.org/health-costs/report/2025-employer-health-benefits-survey/"
+   },
+   {
+    "id": "n2.a1",
+    "verdict": "confirmed",
+    "note": "Page 3 of the November 2026 report has this sentence word for word. The category covers insurance of any kind, not only health insurance, and 9% is its highest reading since March.",
+    "quote": "Nine percent cited the cost or availability of insurance as their single most important problem, up 2 points from October and the highest reading since March.",
+    "url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf"
+   },
+   {
+    "id": "n2.a2",
+    "verdict": "confirmed",
+    "note": "Page 4 of the August 2025 Voice of Main Street report has these figures. They are the shares of owners who report that some of their employees have each kind of coverage. The same page says 'Just 31% of small businesses offer employer-sponsored health insurance to their employees while 69% do not.'",
+    "quote": "Small business owners report that some of their employees have health coverage through an ACA marketplace plan (32%), Medicaid (8%) or both (13%).",
+    "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-August-Voice-of-Main-Street-Report.pdf"
+   },
+   {
+    "id": "n3.e0",
+    "verdict": "confirmed",
+    "note": "The key findings bullet is word for word. The poll is an online panel of 504 owners, April 18 to 22, 2025. The other 12% of owners took neither side.",
+    "quote": "a large majority (74%) of small business owners support extending them, while only 14% want to let them expire.",
+    "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-section-199a-reform-tax-benefits-poll.pdf"
+   },
+   {
+    "id": "n3.e1",
+    "verdict": "confirmed",
+    "note": "The KFF Health Tracking Poll was fielded June 4 to 8, 2025, among 1,321 U.S. adults. The sentence continues: 'about one in five (22%) say Congress should let them expire.'",
+    "quote": "Three in four adults (77%) say Congress should extend the enhanced tax credits",
+    "url": "https://www.kff.org/affordable-care-act/poll-finding/kff-health-tracking-poll-aca-enhanced-subsidies/"
+   },
+   {
+    "id": "n3.e2",
+    "verdict": "confirmed",
+    "note": "Michael Negron of the Center for American Progress testified to the House Small Business Committee on April 15, 2026. In his text, 'these affected individuals' means the 20 million Americans with subsidized marketplace coverage named in the sentence before.",
+    "quote": "About half of these affected individuals are small business owners, self-employed individuals, or employees at businesses with fewer than 25 employees.",
+    "url": "https://democrats-smallbusiness.house.gov/UploadedFiles/04-15-26_Mr._Negron_Testimony.pdf"
+   },
+   {
+    "id": "n3.a0",
+    "verdict": "confirmed",
+    "note": "Page 2 of the April 15, 2026 testimony has this sentence word for word. The claim that owners' support did not carry the policy is an inference from it, not a figure in the source.",
+    "quote": "Health care premiums doubled on average among the 20 million Americans with subsidized marketplace coverage due to the expiration of their Affordable Care Act premium tax credits.",
+    "url": "https://democrats-smallbusiness.house.gov/UploadedFiles/04-15-26_Mr._Negron_Testimony.pdf"
+   },
+   {
+    "id": "n4.e0",
+    "verdict": "confirmed",
+    "note": "Page 1 of the November 2026 report has this sentence word for word. It continues: 'The current reading is 12 points above the historical average of 12%.'",
+    "quote": "Twenty-four percent of small business owners identified “labor quality or availability” as their single most important problem, down 1 point from October and making it the top reported issue for the fifth consecutive month.",
+    "url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf"
+   },
+   {
+    "id": "n4.e1",
+    "verdict": "confirmed",
+    "note": "Page 1 of the November 2026 report has this sentence word for word. The same page says 59% of owners were hiring or trying to hire.",
+    "quote": "Fifty-one percent of owners (88% of those hiring or trying to hire) reported few or no qualified applicants for the positions they were trying to fill (up 3 points).",
+    "url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf"
+   },
+   {
+    "id": "n4.e2",
+    "verdict": "confirmed",
+    "note": "Page 1 of the November 2026 report has this sentence word for word.",
+    "quote": "In November, 35% (seasonally adjusted) of all owners reported job openings they could not fill in the current period, down 1 point from October but 10 points above the historical average.",
+    "url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf"
+   },
+   {
+    "id": "n4.a0",
+    "verdict": "confirmed",
+    "note": "The footnote on page 1 reads: 'This survey was conducted in November 2026. A sample of 5,000 small-business owners/members was drawn. Five hundred fourteen (514) usable responses were received, a response rate of 10.3 percent.' The front matter says the sample is drawn from NFIB's membership files and each was mailed a questionnaire.",
+    "quote": "A sample of 5,000 small-business owners/members was drawn. Five hundred fourteen (514) usable responses were received",
+    "url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf"
+   },
+   {
+    "id": "n4.a1",
+    "verdict": "confirmed",
+    "note": "Page 1 of the November 2026 report has this sentence word for word; 'since June' means June 2026. The same paragraph says actual hiring activity rose 3 points from October, to 59% of owners hiring or trying to hire, so it is the hiring plans that softened.",
+    "quote": "Looking ahead, a seasonally adjusted net 15% of owners plan to create new jobs over the next three months, down 3 points from October and marking the lowest level since June.",
+    "url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf"
+   },
+   {
+    "id": "n5.e0",
+    "verdict": "confirmed",
+    "note": "I read the PDF. The poll covered 228 small business owners in Small Business Majority's national network, fielded June 12 to Aug. 1, 2025, margin of error +/-6%. The key findings give 60% reporting higher costs for imported materials or goods due to recent tariff increases (29% no, 11% don't know). The quote appears word for word."
+   },
+   {
+    "id": "n5.e1",
+    "verdict": "confirmed",
+    "note": "The Fed page says the 2025 SBCS was fielded September 3 to November 14, 2025 and drew 6,525 responses from a nationwide convenience sample of small employer firms. The quote appears as written. Tariff cost challenges were highest in retail (69%) and manufacturing (62%)."
+   },
+   {
+    "id": "n5.e2",
+    "verdict": "confirmed",
+    "note": "Same PDF: 75% would support a small business exemption from tariffs, 62% strongly, and 'only 5% would oppose this type of exemption.' The quote appears as written."
+   },
+   {
+    "id": "n5.a0",
+    "verdict": "corrected",
+    "finding": "In the November 15 to 17, 2025 Economist/YouGov poll, 73% of U.S. adults said Trump's tariffs had increased the prices they paid (40% a lot, 33% slightly), a larger share than the 60% of owners in Small Business Majority's mid-2025 network poll who reported higher costs for imported materials or goods because of tariffs.",
+    "group_reading": "60% of owners in the Small Business Majority network (June 12 to Aug. 1, 2025)",
+    "comparison_reading": "73% of U.S. adults (Nov. 15 to 17, 2025)",
+    "quote": "Nearly three-quarters (73%) of Americans say that Trump's tariffs have increased the prices they've paid either a lot (40%) or slightly (33%)",
+    "url": "https://yougov.com/en-us/articles/53432-opposition-to-tariffs-widespread-few-americans-expect-supreme-court-strike-them-down-november-15-17-2025-economist-yougov-poll",
+    "kind": "survey",
+    "note": "Pew does say 61% disapprove and 38% approve (3,554 adults, Aug. 4 to 10, 2025), and the April 2025 SBM toplines do give 51% total negative. The opening claim is wrong, though: a poll of U.S. adults asking whether tariffs raised the prices they paid exists. One search found it and I read it: Economist/YouGov, 73%. The original also compares two different questions (approval of a policy against expected harm to the economy). Pew's chapter 3 has a closer match: 55% of adults expect mostly negative effects on the country and 55% on themselves and their families."
+   },
+   {
+    "id": "n5.a1",
+    "verdict": "confirmed",
+    "note": "Toplines: 336 small business decisionmakers, April 8 to 9, 2025, SurveyMonkey online panel, +/-5%. Q5 'What impact do you believe tariffs are having and will have on the U.S. economy?' Total positive 31%, total negative 51%, neutral 13%, don't know 6%. Note that 16% of respondents were managers, not owners."
+   },
+   {
+    "id": "n6.e0",
+    "verdict": "confirmed",
+    "note": "BLS Table 6, March 2026, private industry workers. Paid sick leave access: 1 to 49 workers 75%, 50 to 99 workers 73%, 100 to 499 workers 87%, 500 or more 91%, all private industry 81%. The table title matches the quote."
+   },
+   {
+    "id": "n6.e1",
+    "verdict": "confirmed",
+    "note": "NFIB SBET November 2026, Summary, Compensation section. The quote appears word for word. The sample was 5,000 members, with 514 usable responses (10.3%)."
+   },
+   {
+    "id": "n6.e2",
+    "verdict": "confirmed",
+    "note": "The sentence appears word for word in both the Labor Markets summary and the Single Most Important Problem section of the November 2026 SBET."
+   },
+   {
+    "id": "n6.a1",
+    "verdict": "confirmed",
+    "note": "Same BLS table: 50 to 99 workers 73% against 75% for 1 to 49 and 91% for 500 or more, so the mid-size group trails slightly further than the smallest. The figures are percent of workers with access."
+   },
+   {
+    "id": "n7.e0",
+    "verdict": "confirmed",
+    "note": "PDF page 5: headcount stayed the same for 77%, decreased for 15% and increased for 8% over the past three months. 'Latino-owned businesses saw the largest decrease in employee headcount, with 35% reporting a reduction.' The report does not give the size of the Latino-owned subgroup within the 228 owners."
+   },
+   {
+    "id": "n7.e1",
+    "verdict": "confirmed",
+    "note": "Toplines Q4. Business and suppliers: 1=27%, 2=13%, 3=20%, 4=17%, 5=22%, so 4 or 5 = 39%. U.S. economy: 15%, 7%, 16%, 14%, 47%, so 4 or 5 = 61%. The August 2025 report summarises the same poll as 37% and 69%, which do not match these toplines. The toplines are the primary record."
+   },
+   {
+    "id": "n7.e2",
+    "verdict": "confirmed",
+    "note": "NFIB November 2026 SBET Commentary (page 4), by William C. Dunkelberg (chief economist) and Holly Wade: 'Some sectors such as construction are very short on labor, mostly those with trade skills..'"
+   },
+   {
+    "id": "n7.a1",
+    "verdict": "confirmed",
+    "note": "Toplines Q4 'Your business / supplier businesses': 1=27% plus 2=13%, which is 40%. The item covers suppliers' businesses as well as the respondent's own."
+   },
+   {
+    "id": "n8.e0",
+    "verdict": "confirmed",
+    "note": "The Fed 2026 Report on Nonemployer Firms (2025 SBCS, published July 7, 2026) key findings say nonemployer firms were more likely than employer firms to rely on their owners' personal funds to address financial challenges: 64% and 54%. The source says 'address', not 'meet'; the meaning is the same."
+   },
+   {
+    "id": "n8.e1",
+    "verdict": "confirmed",
+    "note": "November 2026 SBET Credit Markets section: the quote appears word for word. This is the average rate paid by owners who borrowed; 24% of owners report borrowing regularly."
+   },
+   {
+    "id": "n8.e2",
+    "verdict": "confirmed",
+    "note": "The Fed employer report says 42% of applicants received the full amount, '36% received some or most, and 22% received none.' The base is firms that applied for financing (60% of firms applied in the prior 12 months)."
+   },
+   {
+    "id": "n8.a0",
+    "verdict": "confirmed",
+    "note": "November 2026 SBET Single Most Important Problem section: the quote appears word for word."
+   },
+   {
+    "id": "n8.a1",
+    "verdict": "confirmed",
+    "note": "November 2026 SBET Credit Markets: the net share of owners expecting easier credit conditions fell 1 point to a net -6%, 'the lowest level since September 2025, although the current reading is 1 point above the historical average.' This measures expectations, not credit conditions themselves; 'not unusually tight' is the researcher's inference. A net 4% said their last loan was harder to obtain."
+   },
+   {
+    "id": "s0",
+    "verdict": "confirmed",
+    "note": "I read the PDF (5 pages). The methodology says the online panel of 504 small business owners was fielded April 18 to 22, 2025. Page 2 has the quote word for word. It gives 76% agreeing, 45% strongly agreeing and only 9% saying the tax system does not favor large corporations."
+   },
+   {
+    "id": "s1",
+    "verdict": "confirmed",
+    "note": "The slide 'What impact has the 20% Small Business Deduction had on YOUR business? Please select all that apply. (asked only among small business owners)' lists 'It has allowed me to stay in business' at 33%, the top answer, and 22% said it had no significant impact. Seven Letter Insight ran the poll for NFIB: a national voter sample of 2,000 with an oversample of 500 small business owners, fielded March 21 to 25, 2025. The 500 are an oversample inside a voter poll, and the question allowed more than one answer."
+   },
+   {
+    "id": "s2",
+    "verdict": "confirmed",
+    "note": "The report (August 20, 2025) gives 60% yes, 29% no and 11% unsure on higher costs from tariffs. The quote appears word for word in the key findings. The methodology describes a poll of 228 small business owners in Small Business Majority's national network, conducted June 12 to August 1, 2025, with a margin of error of plus or minus 6%."
+   },
+   {
+    "id": "s3",
+    "verdict": "confirmed",
+    "note": "The NFIB SBET for November 2026 (summary, Labor Markets) has the quoted sentence word for word. The survey was conducted in November 2026 from a sample of 5,000 NFIB members, with 514 usable responses. 59% of owners were hiring or trying to hire."
+   },
+   {
+    "id": "a0",
+    "verdict": "confirmed",
+    "note": "The poll's key findings and page 4 give 87% agreeing that small business tax cuts let owners reinvest and create jobs, half of them strongly. Only 43% agreed that tax cuts for large businesses let them create more jobs, with 29% disagreeing and 25% neutral. The same 504 owners answered both questions, and the quote is present."
+   },
+   {
+    "id": "a1",
+    "verdict": "confirmed",
+    "note": "The November 2026 SBET summary reads: 'The Uncertainty Index rose 5 points from October to 89, well above its historical average of 68.'"
+   },
+   {
+    "id": "a2",
+    "verdict": "confirmed",
+    "note": "Page 4 text has the quote with 78% and 'Only 6% disagree with that statement.' Within the source, the chart on the same page shows 44% strongly and 32% somewhat agreeing for this item, which adds to 76%, not 78%. The finding follows the report's own text."
+   },
+   {
+    "id": "r0",
+    "verdict": "confirmed",
+    "note": "The SBA PPP Report (approvals through 05/31/2021), slide 2, 'Summary of All PPP Approved Lending', shows 11,823,594 loans approved for $799,832,866,520. Slide 3, 'Loan Breakdown for 2021 PPP', shows Total First Draw Loans of 3,768,309 and 'First Draw Loans with 10 or fewer employees' of 3,724,470."
+   },
+   {
+    "id": "r1",
+    "verdict": "confirmed",
+    "note": "The November 2026 SBET, Inflation section, has the quote word for word. The figure is a seasonally adjusted net 30%, down 3 points, against a historical average of net 14%."
+   },
+   {
+    "id": "r2",
+    "verdict": "corrected",
+    "finding": "In Small Business Majority's network poll of 228 owners (June 12 to August 1, 2025), owners said that because of tariffs they had raised or would likely raise prices (31%), delay expansion plans (27%), delay importing (21%) and delay hiring (21%), while 39% said none of these changes applied to them.",
+    "group_reading": "31% have raised or will likely raise prices; 21% have delayed or will likely delay hiring",
+    "comparison_reading": "",
+    "quote": "They say that they have or will likely increase the price of certain materials or products (31%), delay business growth expansion plans (27%), delay importing materials or goods due to uncertainty around tariffs (21%) and delay hiring new employees (21%).",
+    "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-August-Voice-of-Main-Street-Report.pdf",
+    "note": "The figures and the finding sentence match page 3. The group_reading '31% raised prices; 21% delayed hiring' drops the source's 'have or will likely', so it presents intentions as actions already taken. Only the group_reading needed correcting. The source adds that 'Only 39% say these changes are not applicable to their businesses.'"
+   },
+   {
+    "id": "r3",
+    "verdict": "confirmed",
+    "note": "The slip opinion caption is National Federation of Independent Business, et al., Applicants v. Department of Labor, Occupational Safety and Health Administration, et al. (No. 21A244), consolidated with Ohio v. Department of Labor (No. 21A247), decided January 13, 2022, per curiam. The opinion says the mandate 'applies to roughly 84 million workers, covering virtually all employers with at least 100 employees'. The quoted sentence is on page 2."
+   },
+   {
+    "id": "r4",
+    "verdict": "confirmed",
+    "note": "The Fed's 2026 Report on Employer Firms says: 'The 2025 SBCS was fielded from September 3 to November 14, 2025.' It also reads: 'Sixty percent of firms applied for financing in the 12 months leading up to the survey.' Employer firms have 1 to 499 employees. The survey uses a convenience sample, weighted."
+   },
+   {
+    "id": "r5",
+    "verdict": "confirmed",
+    "note": "The press release list on mainstreetalliance.org includes 'Main Street Alliance Endorses Ultra Millionaire Tax Act of 2026', dated March 26, 2026. The site states '30,000 Members. One Clear Message.'"
+   },
+   {
+    "id": "sp0",
+    "verdict": "corrected",
+    "finding": "In the Federal Reserve Banks' 2025 Small Business Credit Survey (fielded September to November 2025), 64% of nonemployer firms that had financial challenges in the prior 12 months used their owners' personal funds in response, against 54% of employer firms with financial challenges.",
+    "group_reading": "64% of nonemployer firms with financial challenges",
+    "comparison_reading": "54%",
+    "quote": "Actions taken in response to financial challenges, prior 12 months (% of firms with financial challenges)",
+    "url": "https://www.fedsmallbusiness.org/-/media/project/clevelandfedtenant/fsbsite/reports/2026/2026-nonemployer-firms/2026-chartbook-on-nonemployer-firms.pdf",
+    "kind": "survey",
+    "note": "The figures are right, but the denominator is not all firms. The HTML report says only '(64% and 54%, respectively)'. The chartbook (page 23) puts the figures on the base 'firms with financial challenges' (N=4,617 nonemployer, N=6,183 employer). Page 22 shows that 91% of nonemployer firms and 94% of employer firms had at least one financial challenge. Read as a share of all firms, the figures would be about 58% and 51%."
+   },
+   {
+    "id": "sp1",
+    "verdict": "confirmed",
+    "note": "The 2026 Report on Employer Firms says 'more than four in 10 firms reported that increased costs associated with tariffs were a financial challenge' and 'Tariff-related cost challenges were most prevalent in the retail (69%) and manufacturing (62%) industries.' The SBCS chart 'Financial challenges, prior 12 months (% of firms)' puts tariff costs at 42% of all employer firms, so the overall comparison is to all employer firms. The survey was fielded September 3 to November 14, 2025."
+   },
+   {
+    "id": "sp2",
+    "verdict": "confirmed",
+    "note": "NFIB's March 2025 deck (with Seven Letter Insight) carries the quoted sentence on the slide 'THE SMALL BUSINESS DEDUCTION PROVIDES CERTAINTY.' The slide pairs it with 94% agreement, which shows the sentence was also a poll statement put to respondents. The Small Business Majority PDF of May 8, 2025, from a poll fielded April 18 to 22, 2025, reports '74% of small business owners support a policy that would allow business owners to deduct their first $25,000 of qualifying business income' instead of the 20% deduction, with 4% opposed."
+   },
+   {
+    "id": "sp3",
+    "verdict": "confirmed",
+    "note": "Page 3 of the Small Business Majority poll has the quote word for word: 91% of Democrats, 70% of Independents and 64% of Republicans. In the methodology the party groups include leaners ('are/lean Republican', 'are/lean Democrat'), and 21% of the sample are true independents."
+   },
+   {
+    "id": "sp4",
+    "verdict": "confirmed",
+    "note": "Page 5 says revenues decreased for a plurality (46%) of entrepreneurs over the past three months, and has the Latino-owned quote word for word with 62%. The report does not give how many Latino-owned firms were in the 228-owner network sample, and the 46% overall figure includes them."
+   }
+  ],
+  "ties": [
+   {
+    "need": 0,
+    "tie": "shown",
+    "objection": "Small business owners as a group hold an uneven stake in the 20% qualified business income deduction: Joint Committee on Taxation analyses cited in April 2026 House testimony found half the benefit went to millionaires and 84 percent of the businesses claiming the deduction had no employees, while owners of C corporations cannot claim it at all.",
+    "objection_url": "https://democrats-smallbusiness.house.gov/UploadedFiles/04-15-26_Mr._Negron_Testimony.pdf"
+   },
+   {
+    "need": 1,
+    "tie": "shown",
+    "objection": "The 68 percent of small business owners and the 70 percent of U.S. adults come from two polls with different methods and wording: a Small Business Majority online panel in April 2025 asked whether large corporations do not pay their fair share, and a Gallup telephone poll in March 2025 asked whether corporations pay too little income tax, so the two figures being close may owe something to method.",
+    "objection_url": "https://news.gallup.com/poll/659003/perceptions-fair-income-taxes-hold-near-record-low"
+   },
+   {
+    "need": 2,
+    "tie": "shown",
+    "objection": "KFF's lower health benefit offer rate for firms with 10 to 199 workers describes firms rather than small business owners. Since 2025 the survey leaves out firms with fewer than 10 workers, where most small employers sit. The gap may partly reflect workers already covered through the marketplace or Medicaid rather than a need of the owners going unmet.",
+    "objection_url": "https://www.kff.org/health-costs/report/2025-employer-health-benefits-survey/"
+   },
+   {
+    "need": 3,
+    "tie": "shown",
+    "objection": "In the Small Business Majority poll, 12 percent of small business owners took neither side, while nearly every U.S. adult in KFF's poll chose extend or expire. Counting only those who took a side, small business owners favored extending the enhanced Affordable Care Act premium tax credits by about 84 to 16 against about 78 to 22 for U.S. adults, so the two groups may not be as alike as the headline 74 and 77 percent suggest.",
+    "objection_url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-section-199a-reform-tax-benefits-poll.pdf"
+   },
+   {
+    "need": 4,
+    "tie": "shown",
+    "objection": "Comparing small business owners with their own historical average shows that labor shortages weigh on them more now than usual. It does not show that the shortage moves small business owners more than large employers or other groups. NFIB's sample is also drawn only from its own members, with a 10.3 percent response rate in November 2026.",
+    "objection_url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf"
+   },
+   {
+    "need": 5,
+    "tie": "not_shown",
+    "objection": "Small business owners in Small Business Majority's mid-2025 network poll reported tariff-driven cost increases less often (60%) than U.S. adults reported higher prices from tariffs in the November 2025 Economist/YouGov poll (73%), so the only comparison available runs against the claim that a larger share of small business owners than of U.S. adults feel tariff costs.",
+    "objection_url": "https://yougov.com/en-us/articles/53432-opposition-to-tariffs-widespread-few-americans-expect-supreme-court-strike-them-down-november-15-17-2025-economist-yougov-poll"
+   },
+   {
+    "need": 6,
+    "tie": "shown",
+    "objection": "Small business owners are not whom the BLS figures describe: the 75% against 91% gap is workers' access to paid sick leave, and workers at establishments with 50 to 99 workers (73%) trail large employers as much as those at the smallest, so the figures do not show which leave rules small business owners can afford to fund.",
+    "objection_url": "https://www.bls.gov/news.release/ebs2.t06.htm"
+   },
+   {
+    "need": 7,
+    "tie": "shown",
+    "objection": "Latino small business owners were a subgroup of unreported size in Small Business Majority's poll of 228 owners drawn from its own network, so the 35% against 15% headcount gap may rest on a few dozen respondents, and the report only says the trend 'may be linked' to immigration enforcement.",
+    "objection_url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-August-Voice-of-Main-Street-Report.pdf"
+   },
+   {
+    "need": 8,
+    "tie": "shown",
+    "objection": "Small business owners without employees may draw on personal funds more often (64% against 54% for small employer firms) simply because a one-person firm's money and its owner's are hard to separate, and the Federal Reserve's survey uses a convenience sample, so the gap shows how owners cope rather than a greater need for affordable or government-backed credit.",
+    "objection_url": "https://www.fedsmallbusiness.org/reports/survey/2026/2026-report-on-nonemployer-firms"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "items": [
+    {
+     "id": "size",
+     "verdict": "confirmed",
+     "note": "USAFacts says: 'By June 2025, there were 36.2 million small businesses in the US, making up nearly all businesses in the country, 99.9%' and 'These small firms employed 62.3 million people, or 45.9% of all private-sector employees.' It cites the SBA's 2025 Small Business Profile. The Census Bureau's Business Formation Statistics release of December 11, 2026 gives 513,508 seasonally adjusted business applications for November 2026, which matches the figure in the 'what' field.",
+     "quote": "By June 2025, there were 36.2 million small businesses in the US, making up nearly all businesses in the country",
+     "url": "https://usafacts.org/articles/what-role-do-small-businesses-play-in-the-economy/"
+    },
+    {
+     "id": "n0.e0",
+     "verdict": "confirmed",
+     "note": "The NFIB and Seven Letter Insight deck 'The 20% Small Business Tax Deduction, Quantitative Findings, March 2025' surveyed a national voter sample of 2,000 plus an oversample of 500 small business owners, fielded March 21 to 25, 2025. The slide reads '78% of small business owners say the deduction has had a SIGNIFICANT impact on their business.' That 78% is the complement of the 22% who picked 'It has not had a significant impact on my business' on a select-all question asked only of small business owners. The deck does not say whether those owners claim the deduction.",
+     "quote": "78% of small business owners say the deduction has had a SIGNIFICANT impact on their business.",
+     "url": "https://nfib.com/wp-content/uploads/2025/04/NFIB-Survey-March2025.pdf"
+    },
+    {
+     "id": "n0.e1",
+     "verdict": "confirmed",
+     "note": "Page 3 of the NFIB Small Business Economic Trends report for November 2026 has this sentence word for word. The sample was drawn from NFIB's membership files.",
+     "quote": "Fourteen percent of small business owners reported taxes as their single most important problem, down 7 points from October's highest level since May 2021.",
+     "url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf"
+    },
+    {
+     "id": "n0.e2",
+     "verdict": "confirmed",
+     "note": "The IRS page (last reviewed October 30, 2026) says the deduction 'allows eligible taxpayers to deduct up to 20 percent of their QBI' and refers to QBI 'from a domestic business operated as a sole proprietorship' and similar entities. The same page lists 'Wage income' among items that are not QBI and says 'Income earned through a C corporation or by providing services as an employee is not eligible for the deduction.' That is the line that separates owners from wage earners.",
+     "quote": "allows eligible taxpayers to deduct up to 20 percent of their QBI",
+     "url": "https://www.irs.gov/newsroom/qualified-business-income-deduction"
+    },
+    {
+     "id": "n0.a0",
+     "verdict": "confirmed",
+     "note": "Michael Negron of the Center for American Progress testified to the House Small Business Committee on April 15, 2026. Citing two Joint Committee on Taxation analyses, he lists: 'Half of the benefit of the 199A deduction went to millionaires, and this trend will continue'. He adds that 65.5 percent went to people making over $500,000 and that 84 percent of the businesses claiming the deduction had no employees.",
+     "quote": "Half of the benefit of the 199A deduction went to millionaires, and this trend will continue",
+     "url": "https://democrats-smallbusiness.house.gov/UploadedFiles/04-15-26_Mr._Negron_Testimony.pdf"
+    },
+    {
+     "id": "n0.a1",
+     "verdict": "confirmed",
+     "note": "The Small Business Majority poll was an online panel of 504 owners, April 18 to 22, 2025, published May 8, 2025. It has the 74% figure word for word. Only 4% opposed the change and 16% were neither for nor against, so 'split' describes the choice between two forms of the deduction, not a close division among owners.",
+     "quote": "74% of small business owners support a policy that would allow business owners to deduct their first $25,000 of qualifying business income.",
+     "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-section-199a-reform-tax-benefits-poll.pdf"
+    },
+    {
+     "id": "n0.a2",
+     "verdict": "confirmed",
+     "note": "Page 2 of the April 15, 2026 testimony has this sentence word for word. It goes on: 'and increased the types of business income qualifying for the deduction.'",
+     "quote": "The OBBBA made permanent the qualified business income deduction in section 199A of the Internal Revenue Code",
+     "url": "https://democrats-smallbusiness.house.gov/UploadedFiles/04-15-26_Mr._Negron_Testimony.pdf"
+    },
+    {
+     "id": "n0.a3",
+     "verdict": "confirmed",
+     "note": "On the slide '78% of small business owners feel impacts of deduction', 22% chose 'It has not had a significant impact on my business'. The question was select-all and was asked only of small business owners in the March 21 to 25, 2025 NFIB and Seven Letter Insight poll.",
+     "quote": "It has not had a significant impact on my business",
+     "url": "https://nfib.com/wp-content/uploads/2025/04/NFIB-Survey-March2025.pdf"
+    },
+    {
+     "id": "n1.e0",
+     "verdict": "confirmed",
+     "note": "The key findings bullet is word for word. The methodology describes an online panel of 504 small business owners nationwide, April 18 to 22, 2025, with a margin of error of plus or minus 4 points.",
+     "quote": "Nearly 7 in 10 (68%) entrepreneurs think that large corporations do not pay their fair share of taxes, while only 17% say they do.",
+     "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-section-199a-reform-tax-benefits-poll.pdf"
+    },
+    {
+     "id": "n1.e1",
+     "verdict": "confirmed",
+     "note": "Gallup interviewed a random sample of 1,002 adults by telephone, March 3 to 16, 2025. The page says: 'Additionally, 70% of Americans believe corporations pay too little income tax, while 21% believe they pay their fair share and 7% too much.' By party: Democrats 95%, independents 70%, Republicans 48%.",
+     "quote": "70% of Americans believe corporations pay too little income tax",
+     "url": "https://news.gallup.com/poll/659003/perceptions-fair-income-taxes-hold-near-record-low"
+    },
+    {
+     "id": "n1.e2",
+     "verdict": "confirmed",
+     "note": "The key findings bullet is word for word. It continues: 'Forty-five percent strongly agree while only 9% think that the tax system does not favor large corporations.'",
+     "quote": "More than three-quarters (76%) of small business owners agree that the tax system favors large corporations over small businesses like theirs.",
+     "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-section-199a-reform-tax-benefits-poll.pdf"
+    },
+    {
+     "id": "n1.a1",
+     "verdict": "confirmed",
+     "note": "Page 3 of the poll has this sentence word for word. It refers to agreeing that the tax system favors large corporations over small businesses, not to the fair-share question.",
+     "quote": "91% of Democrats, 70% of Independents and 64% of Republicans say that large corporations are favored.",
+     "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-section-199a-reform-tax-benefits-poll.pdf"
+    },
+    {
+     "id": "n2.e0",
+     "verdict": "confirmed",
+     "note": "KFF defines small firms as 10 to 199 workers. It also says: 'The percentage of firms with 10 to 199 workers that offer health benefits (59%) is similar to the percentage last year (64%)'.",
+     "quote": "Firms with 200 or more workers are much more likely than smaller firms to offer health benefits (97% vs. 59%).",
+     "url": "https://www.kff.org/health-costs/report/2025-employer-health-benefits-survey/"
+    },
+    {
+     "id": "n2.e1",
+     "verdict": "confirmed",
+     "note": "The full sentence reads: 'The average contribution amount for family coverage for covered workers at firms with 10 to 199 workers ($8,889) is higher than the amount for covered workers at larger firms ($6,227)'.",
+     "quote": "The average contribution amount for family coverage for covered workers at firms with 10 to 199 workers ($8,889)",
+     "url": "https://www.kff.org/health-costs/report/2025-employer-health-benefits-survey/"
+    },
+    {
+     "id": "n2.e2",
+     "verdict": "confirmed",
+     "note": "Small Business Majority's third Voice of Main Street survey polled 228 owners in its national network, June 12 to August 1, 2025, with a margin of error of plus or minus 6 points. The 43% item is worded 'being unable to recruit and retain employees due to lack of coverage', which covers hiring as well as losing workers. The same page says only 31% of these businesses offer employer-sponsored insurance.",
+     "quote": "They worry about increased financial stress due to potentially higher healthcare costs (73%), having to provide or obtain private healthcare coverage to employees (44%) and being unable to recruit and retain employees due to lack of coverage (43%).",
+     "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-August-Voice-of-Main-Street-Report.pdf"
+    },
+    {
+     "id": "n2.a0",
+     "verdict": "confirmed",
+     "note": "KFF states the change in its 2025 report. It adds: 'Since the majority of firms have fewer than 10 employees, this change will affect certain statistics, such as offer rates' and 'excluding these smaller firms will lead to higher overall offer rates compared to previous years.'",
+     "quote": "Beginning in 2025, the survey will no longer include firms with 3 to 9 employees.",
+     "url": "https://www.kff.org/health-costs/report/2025-employer-health-benefits-survey/"
+    },
+    {
+     "id": "n2.a1",
+     "verdict": "confirmed",
+     "note": "Page 3 of the November 2026 report has this sentence word for word. The category covers insurance of any kind, not only health insurance, and 9% is its highest reading since March.",
+     "quote": "Nine percent cited the cost or availability of insurance as their single most important problem, up 2 points from October and the highest reading since March.",
+     "url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf"
+    },
+    {
+     "id": "n2.a2",
+     "verdict": "confirmed",
+     "note": "Page 4 of the August 2025 Voice of Main Street report has these figures. They are the shares of owners who report that some of their employees have each kind of coverage. The same page says 'Just 31% of small businesses offer employer-sponsored health insurance to their employees while 69% do not.'",
+     "quote": "Small business owners report that some of their employees have health coverage through an ACA marketplace plan (32%), Medicaid (8%) or both (13%).",
+     "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-August-Voice-of-Main-Street-Report.pdf"
+    },
+    {
+     "id": "n3.e0",
+     "verdict": "confirmed",
+     "note": "The key findings bullet is word for word. The poll is an online panel of 504 owners, April 18 to 22, 2025. The other 12% of owners took neither side.",
+     "quote": "a large majority (74%) of small business owners support extending them, while only 14% want to let them expire.",
+     "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-section-199a-reform-tax-benefits-poll.pdf"
+    },
+    {
+     "id": "n3.e1",
+     "verdict": "confirmed",
+     "note": "The KFF Health Tracking Poll was fielded June 4 to 8, 2025, among 1,321 U.S. adults. The sentence continues: 'about one in five (22%) say Congress should let them expire.'",
+     "quote": "Three in four adults (77%) say Congress should extend the enhanced tax credits",
+     "url": "https://www.kff.org/affordable-care-act/poll-finding/kff-health-tracking-poll-aca-enhanced-subsidies/"
+    },
+    {
+     "id": "n3.e2",
+     "verdict": "confirmed",
+     "note": "Michael Negron of the Center for American Progress testified to the House Small Business Committee on April 15, 2026. In his text, 'these affected individuals' means the 20 million Americans with subsidized marketplace coverage named in the sentence before.",
+     "quote": "About half of these affected individuals are small business owners, self-employed individuals, or employees at businesses with fewer than 25 employees.",
+     "url": "https://democrats-smallbusiness.house.gov/UploadedFiles/04-15-26_Mr._Negron_Testimony.pdf"
+    },
+    {
+     "id": "n3.a0",
+     "verdict": "confirmed",
+     "note": "Page 2 of the April 15, 2026 testimony has this sentence word for word. The claim that owners' support did not carry the policy is an inference from it, not a figure in the source.",
+     "quote": "Health care premiums doubled on average among the 20 million Americans with subsidized marketplace coverage due to the expiration of their Affordable Care Act premium tax credits.",
+     "url": "https://democrats-smallbusiness.house.gov/UploadedFiles/04-15-26_Mr._Negron_Testimony.pdf"
+    },
+    {
+     "id": "n4.e0",
+     "verdict": "confirmed",
+     "note": "Page 1 of the November 2026 report has this sentence word for word. It continues: 'The current reading is 12 points above the historical average of 12%.'",
+     "quote": "Twenty-four percent of small business owners identified “labor quality or availability” as their single most important problem, down 1 point from October and making it the top reported issue for the fifth consecutive month.",
+     "url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf"
+    },
+    {
+     "id": "n4.e1",
+     "verdict": "confirmed",
+     "note": "Page 1 of the November 2026 report has this sentence word for word. The same page says 59% of owners were hiring or trying to hire.",
+     "quote": "Fifty-one percent of owners (88% of those hiring or trying to hire) reported few or no qualified applicants for the positions they were trying to fill (up 3 points).",
+     "url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf"
+    },
+    {
+     "id": "n4.e2",
+     "verdict": "confirmed",
+     "note": "Page 1 of the November 2026 report has this sentence word for word.",
+     "quote": "In November, 35% (seasonally adjusted) of all owners reported job openings they could not fill in the current period, down 1 point from October but 10 points above the historical average.",
+     "url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf"
+    },
+    {
+     "id": "n4.a0",
+     "verdict": "confirmed",
+     "note": "The footnote on page 1 reads: 'This survey was conducted in November 2026. A sample of 5,000 small-business owners/members was drawn. Five hundred fourteen (514) usable responses were received, a response rate of 10.3 percent.' The front matter says the sample is drawn from NFIB's membership files and each was mailed a questionnaire.",
+     "quote": "A sample of 5,000 small-business owners/members was drawn. Five hundred fourteen (514) usable responses were received",
+     "url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf"
+    },
+    {
+     "id": "n4.a1",
+     "verdict": "confirmed",
+     "note": "Page 1 of the November 2026 report has this sentence word for word; 'since June' means June 2026. The same paragraph says actual hiring activity rose 3 points from October, to 59% of owners hiring or trying to hire, so it is the hiring plans that softened.",
+     "quote": "Looking ahead, a seasonally adjusted net 15% of owners plan to create new jobs over the next three months, down 3 points from October and marking the lowest level since June.",
+     "url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf"
+    }
+   ],
+   "ties": [
+    {
+     "need": 0,
+     "tie": "shown",
+     "objection": "Small business owners as a group hold an uneven stake in the 20% qualified business income deduction: Joint Committee on Taxation analyses cited in April 2026 House testimony found half the benefit went to millionaires and 84 percent of the businesses claiming the deduction had no employees, while owners of C corporations cannot claim it at all.",
+     "objection_url": "https://democrats-smallbusiness.house.gov/UploadedFiles/04-15-26_Mr._Negron_Testimony.pdf"
+    },
+    {
+     "need": 1,
+     "tie": "shown",
+     "objection": "The 68 percent of small business owners and the 70 percent of U.S. adults come from two polls with different methods and wording: a Small Business Majority online panel in April 2025 asked whether large corporations do not pay their fair share, and a Gallup telephone poll in March 2025 asked whether corporations pay too little income tax, so the two figures being close may owe something to method.",
+     "objection_url": "https://news.gallup.com/poll/659003/perceptions-fair-income-taxes-hold-near-record-low"
+    },
+    {
+     "need": 2,
+     "tie": "shown",
+     "objection": "KFF's lower health benefit offer rate for firms with 10 to 199 workers describes firms rather than small business owners. Since 2025 the survey leaves out firms with fewer than 10 workers, where most small employers sit. The gap may partly reflect workers already covered through the marketplace or Medicaid rather than a need of the owners going unmet.",
+     "objection_url": "https://www.kff.org/health-costs/report/2025-employer-health-benefits-survey/"
+    },
+    {
+     "need": 3,
+     "tie": "shown",
+     "objection": "In the Small Business Majority poll, 12 percent of small business owners took neither side, while nearly every U.S. adult in KFF's poll chose extend or expire. Counting only those who took a side, small business owners favored extending the enhanced Affordable Care Act premium tax credits by about 84 to 16 against about 78 to 22 for U.S. adults, so the two groups may not be as alike as the headline 74 and 77 percent suggest.",
+     "objection_url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-section-199a-reform-tax-benefits-poll.pdf"
+    },
+    {
+     "need": 4,
+     "tie": "shown",
+     "objection": "Comparing small business owners with their own historical average shows that labor shortages weigh on them more now than usual. It does not show that the shortage moves small business owners more than large employers or other groups. NFIB's sample is also drawn only from its own members, with a 10.3 percent response rate in November 2026.",
+     "objection_url": "https://www.nfib.com/wp-content/uploads/2026/12/NFIB-Nov.-2026-SBET-Report.pdf"
+    }
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "n5.e0",
+     "verdict": "confirmed",
+     "note": "I read the PDF. The poll covered 228 small business owners in Small Business Majority's national network, fielded June 12 to Aug. 1, 2025, margin of error +/-6%. The key findings give 60% reporting higher costs for imported materials or goods due to recent tariff increases (29% no, 11% don't know). The quote appears word for word."
+    },
+    {
+     "id": "n5.e1",
+     "verdict": "confirmed",
+     "note": "The Fed page says the 2025 SBCS was fielded September 3 to November 14, 2025 and drew 6,525 responses from a nationwide convenience sample of small employer firms. The quote appears as written. Tariff cost challenges were highest in retail (69%) and manufacturing (62%)."
+    },
+    {
+     "id": "n5.e2",
+     "verdict": "confirmed",
+     "note": "Same PDF: 75% would support a small business exemption from tariffs, 62% strongly, and 'only 5% would oppose this type of exemption.' The quote appears as written."
+    },
+    {
+     "id": "n5.a0",
+     "verdict": "corrected",
+     "finding": "In the November 15 to 17, 2025 Economist/YouGov poll, 73% of U.S. adults said Trump's tariffs had increased the prices they paid (40% a lot, 33% slightly), a larger share than the 60% of owners in Small Business Majority's mid-2025 network poll who reported higher costs for imported materials or goods because of tariffs.",
+     "group_reading": "60% of owners in the Small Business Majority network (June 12 to Aug. 1, 2025)",
+     "comparison_reading": "73% of U.S. adults (Nov. 15 to 17, 2025)",
+     "quote": "Nearly three-quarters (73%) of Americans say that Trump's tariffs have increased the prices they've paid either a lot (40%) or slightly (33%)",
+     "url": "https://yougov.com/en-us/articles/53432-opposition-to-tariffs-widespread-few-americans-expect-supreme-court-strike-them-down-november-15-17-2025-economist-yougov-poll",
+     "kind": "survey",
+     "note": "Pew does say 61% disapprove and 38% approve (3,554 adults, Aug. 4 to 10, 2025), and the April 2025 SBM toplines do give 51% total negative. The opening claim is wrong, though: a poll of U.S. adults asking whether tariffs raised the prices they paid exists. One search found it and I read it: Economist/YouGov, 73%. The original also compares two different questions (approval of a policy against expected harm to the economy). Pew's chapter 3 has a closer match: 55% of adults expect mostly negative effects on the country and 55% on themselves and their families."
+    },
+    {
+     "id": "n5.a1",
+     "verdict": "confirmed",
+     "note": "Toplines: 336 small business decisionmakers, April 8 to 9, 2025, SurveyMonkey online panel, +/-5%. Q5 'What impact do you believe tariffs are having and will have on the U.S. economy?' Total positive 31%, total negative 51%, neutral 13%, don't know 6%. Note that 16% of respondents were managers, not owners."
+    },
+    {
+     "id": "n6.e0",
+     "verdict": "confirmed",
+     "note": "BLS Table 6, March 2026, private industry workers. Paid sick leave access: 1 to 49 workers 75%, 50 to 99 workers 73%, 100 to 499 workers 87%, 500 or more 91%, all private industry 81%. The table title matches the quote."
+    },
+    {
+     "id": "n6.e1",
+     "verdict": "confirmed",
+     "note": "NFIB SBET November 2026, Summary, Compensation section. The quote appears word for word. The sample was 5,000 members, with 514 usable responses (10.3%)."
+    },
+    {
+     "id": "n6.e2",
+     "verdict": "confirmed",
+     "note": "The sentence appears word for word in both the Labor Markets summary and the Single Most Important Problem section of the November 2026 SBET."
+    },
+    {
+     "id": "n6.a1",
+     "verdict": "confirmed",
+     "note": "Same BLS table: 50 to 99 workers 73% against 75% for 1 to 49 and 91% for 500 or more, so the mid-size group trails slightly further than the smallest. The figures are percent of workers with access."
+    },
+    {
+     "id": "n7.e0",
+     "verdict": "confirmed",
+     "note": "PDF page 5: headcount stayed the same for 77%, decreased for 15% and increased for 8% over the past three months. 'Latino-owned businesses saw the largest decrease in employee headcount, with 35% reporting a reduction.' The report does not give the size of the Latino-owned subgroup within the 228 owners."
+    },
+    {
+     "id": "n7.e1",
+     "verdict": "confirmed",
+     "note": "Toplines Q4. Business and suppliers: 1=27%, 2=13%, 3=20%, 4=17%, 5=22%, so 4 or 5 = 39%. U.S. economy: 15%, 7%, 16%, 14%, 47%, so 4 or 5 = 61%. The August 2025 report summarises the same poll as 37% and 69%, which do not match these toplines. The toplines are the primary record."
+    },
+    {
+     "id": "n7.e2",
+     "verdict": "confirmed",
+     "note": "NFIB November 2026 SBET Commentary (page 4), by William C. Dunkelberg (chief economist) and Holly Wade: 'Some sectors such as construction are very short on labor, mostly those with trade skills..'"
+    },
+    {
+     "id": "n7.a1",
+     "verdict": "confirmed",
+     "note": "Toplines Q4 'Your business / supplier businesses': 1=27% plus 2=13%, which is 40%. The item covers suppliers' businesses as well as the respondent's own."
+    },
+    {
+     "id": "n8.e0",
+     "verdict": "confirmed",
+     "note": "The Fed 2026 Report on Nonemployer Firms (2025 SBCS, published July 7, 2026) key findings say nonemployer firms were more likely than employer firms to rely on their owners' personal funds to address financial challenges: 64% and 54%. The source says 'address', not 'meet'; the meaning is the same."
+    },
+    {
+     "id": "n8.e1",
+     "verdict": "confirmed",
+     "note": "November 2026 SBET Credit Markets section: the quote appears word for word. This is the average rate paid by owners who borrowed; 24% of owners report borrowing regularly."
+    },
+    {
+     "id": "n8.e2",
+     "verdict": "confirmed",
+     "note": "The Fed employer report says 42% of applicants received the full amount, '36% received some or most, and 22% received none.' The base is firms that applied for financing (60% of firms applied in the prior 12 months)."
+    },
+    {
+     "id": "n8.a0",
+     "verdict": "confirmed",
+     "note": "November 2026 SBET Single Most Important Problem section: the quote appears word for word."
+    },
+    {
+     "id": "n8.a1",
+     "verdict": "confirmed",
+     "note": "November 2026 SBET Credit Markets: the net share of owners expecting easier credit conditions fell 1 point to a net -6%, 'the lowest level since September 2025, although the current reading is 1 point above the historical average.' This measures expectations, not credit conditions themselves; 'not unusually tight' is the researcher's inference. A net 4% said their last loan was harder to obtain."
+    }
+   ],
+   "ties": [
+    {
+     "need": 5,
+     "tie": "not_shown",
+     "objection": "Small business owners in Small Business Majority's mid-2025 network poll reported tariff-driven cost increases less often (60%) than U.S. adults reported higher prices from tariffs in the November 2025 Economist/YouGov poll (73%), so the only comparison available runs against the claim that a larger share of small business owners than of U.S. adults feel tariff costs.",
+     "objection_url": "https://yougov.com/en-us/articles/53432-opposition-to-tariffs-widespread-few-americans-expect-supreme-court-strike-them-down-november-15-17-2025-economist-yougov-poll"
+    },
+    {
+     "need": 6,
+     "tie": "shown",
+     "objection": "Small business owners are not whom the BLS figures describe: the 75% against 91% gap is workers' access to paid sick leave, and workers at establishments with 50 to 99 workers (73%) trail large employers as much as those at the smallest, so the figures do not show which leave rules small business owners can afford to fund.",
+     "objection_url": "https://www.bls.gov/news.release/ebs2.t06.htm"
+    },
+    {
+     "need": 7,
+     "tie": "shown",
+     "objection": "Latino small business owners were a subgroup of unreported size in Small Business Majority's poll of 228 owners drawn from its own network, so the 35% against 15% headcount gap may rest on a few dozen respondents, and the report only says the trend 'may be linked' to immigration enforcement.",
+     "objection_url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-August-Voice-of-Main-Street-Report.pdf"
+    },
+    {
+     "need": 8,
+     "tie": "shown",
+     "objection": "Small business owners without employees may draw on personal funds more often (64% against 54% for small employer firms) simply because a one-person firm's money and its owner's are hard to separate, and the Federal Reserve's survey uses a convenience sample, so the gap shows how owners cope rather than a greater need for affordable or government-backed credit.",
+     "objection_url": "https://www.fedsmallbusiness.org/reports/survey/2026/2026-report-on-nonemployer-firms"
+    }
+   ]
+  },
+  "c": {
+   "items": [
+    {
+     "id": "s0",
+     "verdict": "confirmed",
+     "note": "I read the PDF (5 pages). The methodology says the online panel of 504 small business owners was fielded April 18 to 22, 2025. Page 2 has the quote word for word. It gives 76% agreeing, 45% strongly agreeing and only 9% saying the tax system does not favor large corporations."
+    },
+    {
+     "id": "s1",
+     "verdict": "confirmed",
+     "note": "The slide 'What impact has the 20% Small Business Deduction had on YOUR business? Please select all that apply. (asked only among small business owners)' lists 'It has allowed me to stay in business' at 33%, the top answer, and 22% said it had no significant impact. Seven Letter Insight ran the poll for NFIB: a national voter sample of 2,000 with an oversample of 500 small business owners, fielded March 21 to 25, 2025. The 500 are an oversample inside a voter poll, and the question allowed more than one answer."
+    },
+    {
+     "id": "s2",
+     "verdict": "confirmed",
+     "note": "The report (August 20, 2025) gives 60% yes, 29% no and 11% unsure on higher costs from tariffs. The quote appears word for word in the key findings. The methodology describes a poll of 228 small business owners in Small Business Majority's national network, conducted June 12 to August 1, 2025, with a margin of error of plus or minus 6%."
+    },
+    {
+     "id": "s3",
+     "verdict": "confirmed",
+     "note": "The NFIB SBET for November 2026 (summary, Labor Markets) has the quoted sentence word for word. The survey was conducted in November 2026 from a sample of 5,000 NFIB members, with 514 usable responses. 59% of owners were hiring or trying to hire."
+    },
+    {
+     "id": "a0",
+     "verdict": "confirmed",
+     "note": "The poll's key findings and page 4 give 87% agreeing that small business tax cuts let owners reinvest and create jobs, half of them strongly. Only 43% agreed that tax cuts for large businesses let them create more jobs, with 29% disagreeing and 25% neutral. The same 504 owners answered both questions, and the quote is present."
+    },
+    {
+     "id": "a1",
+     "verdict": "confirmed",
+     "note": "The November 2026 SBET summary reads: 'The Uncertainty Index rose 5 points from October to 89, well above its historical average of 68.'"
+    },
+    {
+     "id": "a2",
+     "verdict": "confirmed",
+     "note": "Page 4 text has the quote with 78% and 'Only 6% disagree with that statement.' Within the source, the chart on the same page shows 44% strongly and 32% somewhat agreeing for this item, which adds to 76%, not 78%. The finding follows the report's own text."
+    },
+    {
+     "id": "r0",
+     "verdict": "confirmed",
+     "note": "The SBA PPP Report (approvals through 05/31/2021), slide 2, 'Summary of All PPP Approved Lending', shows 11,823,594 loans approved for $799,832,866,520. Slide 3, 'Loan Breakdown for 2021 PPP', shows Total First Draw Loans of 3,768,309 and 'First Draw Loans with 10 or fewer employees' of 3,724,470."
+    },
+    {
+     "id": "r1",
+     "verdict": "confirmed",
+     "note": "The November 2026 SBET, Inflation section, has the quote word for word. The figure is a seasonally adjusted net 30%, down 3 points, against a historical average of net 14%."
+    },
+    {
+     "id": "r2",
+     "verdict": "corrected",
+     "finding": "In Small Business Majority's network poll of 228 owners (June 12 to August 1, 2025), owners said that because of tariffs they had raised or would likely raise prices (31%), delay expansion plans (27%), delay importing (21%) and delay hiring (21%), while 39% said none of these changes applied to them.",
+     "group_reading": "31% have raised or will likely raise prices; 21% have delayed or will likely delay hiring",
+     "comparison_reading": "",
+     "quote": "They say that they have or will likely increase the price of certain materials or products (31%), delay business growth expansion plans (27%), delay importing materials or goods due to uncertainty around tariffs (21%) and delay hiring new employees (21%).",
+     "url": "https://smallbusinessmajority.org/sites/default/files/research-reports/2025-August-Voice-of-Main-Street-Report.pdf",
+     "note": "The figures and the finding sentence match page 3. The group_reading '31% raised prices; 21% delayed hiring' drops the source's 'have or will likely', so it presents intentions as actions already taken. Only the group_reading needed correcting. The source adds that 'Only 39% say these changes are not applicable to their businesses.'"
+    },
+    {
+     "id": "r3",
+     "verdict": "confirmed",
+     "note": "The slip opinion caption is National Federation of Independent Business, et al., Applicants v. Department of Labor, Occupational Safety and Health Administration, et al. (No. 21A244), consolidated with Ohio v. Department of Labor (No. 21A247), decided January 13, 2022, per curiam. The opinion says the mandate 'applies to roughly 84 million workers, covering virtually all employers with at least 100 employees'. The quoted sentence is on page 2."
+    },
+    {
+     "id": "r4",
+     "verdict": "confirmed",
+     "note": "The Fed's 2026 Report on Employer Firms says: 'The 2025 SBCS was fielded from September 3 to November 14, 2025.' It also reads: 'Sixty percent of firms applied for financing in the 12 months leading up to the survey.' Employer firms have 1 to 499 employees. The survey uses a convenience sample, weighted."
+    },
+    {
+     "id": "r5",
+     "verdict": "confirmed",
+     "note": "The press release list on mainstreetalliance.org includes 'Main Street Alliance Endorses Ultra Millionaire Tax Act of 2026', dated March 26, 2026. The site states '30,000 Members. One Clear Message.'"
+    },
+    {
+     "id": "sp0",
+     "verdict": "corrected",
+     "finding": "In the Federal Reserve Banks' 2025 Small Business Credit Survey (fielded September to November 2025), 64% of nonemployer firms that had financial challenges in the prior 12 months used their owners' personal funds in response, against 54% of employer firms with financial challenges.",
+     "group_reading": "64% of nonemployer firms with financial challenges",
+     "comparison_reading": "54%",
+     "quote": "Actions taken in response to financial challenges, prior 12 months (% of firms with financial challenges)",
+     "url": "https://www.fedsmallbusiness.org/-/media/project/clevelandfedtenant/fsbsite/reports/2026/2026-nonemployer-firms/2026-chartbook-on-nonemployer-firms.pdf",
+     "kind": "survey",
+     "note": "The figures are right, but the denominator is not all firms. The HTML report says only '(64% and 54%, respectively)'. The chartbook (page 23) puts the figures on the base 'firms with financial challenges' (N=4,617 nonemployer, N=6,183 employer). Page 22 shows that 91% of nonemployer firms and 94% of employer firms had at least one financial challenge. Read as a share of all firms, the figures would be about 58% and 51%."
+    },
+    {
+     "id": "sp1",
+     "verdict": "confirmed",
+     "note": "The 2026 Report on Employer Firms says 'more than four in 10 firms reported that increased costs associated with tariffs were a financial challenge' and 'Tariff-related cost challenges were most prevalent in the retail (69%) and manufacturing (62%) industries.' The SBCS chart 'Financial challenges, prior 12 months (% of firms)' puts tariff costs at 42% of all employer firms, so the overall comparison is to all employer firms. The survey was fielded September 3 to November 14, 2025."
+    },
+    {
+     "id": "sp2",
+     "verdict": "confirmed",
+     "note": "NFIB's March 2025 deck (with Seven Letter Insight) carries the quoted sentence on the slide 'THE SMALL BUSINESS DEDUCTION PROVIDES CERTAINTY.' The slide pairs it with 94% agreement, which shows the sentence was also a poll statement put to respondents. The Small Business Majority PDF of May 8, 2025, from a poll fielded April 18 to 22, 2025, reports '74% of small business owners support a policy that would allow business owners to deduct their first $25,000 of qualifying business income' instead of the 20% deduction, with 4% opposed."
+    },
+    {
+     "id": "sp3",
+     "verdict": "confirmed",
+     "note": "Page 3 of the Small Business Majority poll has the quote word for word: 91% of Democrats, 70% of Independents and 64% of Republicans. In the methodology the party groups include leaners ('are/lean Republican', 'are/lean Democrat'), and 21% of the sample are true independents."
+    },
+    {
+     "id": "sp4",
+     "verdict": "confirmed",
+     "note": "Page 5 says revenues decreased for a plurality (46%) of entrepreneurs over the past three months, and has the Latino-owned quote word for word with 62%. The report does not give how many Latino-owned firms were in the 228-owner network sample, and the 46% overall figure includes them."
+    }
+   ],
+   "ties": []
+  }
+ }
+}

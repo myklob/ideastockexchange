@@ -27,7 +27,7 @@
     "white born-again Christians"
    ],
    "stem": "evangelicals",
-   "compare": "U.S. adults, and other religious groups where a source splits them"
+   "compare": "U.S. adults, and other religious groups where a source reports them separately"
   },
   {
    "key": "religiously-unaffiliated-adults",
@@ -41,7 +41,7 @@
     "religious nones"
    ],
    "stem": "nones",
-   "compare": "U.S. adults, and Christians where a source splits them"
+   "compare": "U.S. adults, and Christians where a source reports them separately"
   },
   {
    "key": "progressive-activists",
@@ -106,7 +106,7 @@
     "people in rural areas"
    ],
    "stem": "rural",
-   "compare": "U.S. adults in cities, and in suburbs where a source splits them"
+   "compare": "U.S. adults in cities, and in suburbs where a source reports them separately"
   },
   {
    "key": "democrats",

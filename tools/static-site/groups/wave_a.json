@@ -15,7 +15,7 @@
     "Forwardists"
    ],
    "stem": "forward",
-   "compare": "U.S. adults, and Democrats, Republicans and independents where a source splits them"
+   "compare": "U.S. adults, and Democrats, Republicans and independents where a source reports them separately"
   },
   {
    "key": "billionaires",
@@ -28,7 +28,7 @@
     "the ultra-wealthy"
    ],
    "stem": "billionaires",
-   "compare": "U.S. adults, and other political donors where a source splits them"
+   "compare": "U.S. adults, and other political donors where a source reports them separately"
   },
   {
    "key": "technology-founders-and-investors",
@@ -43,7 +43,7 @@
     "tech founders and venture capitalists"
    ],
    "stem": "tech",
-   "compare": "U.S. adults, and other wealthy donors and partisans where a source splits them"
+   "compare": "U.S. adults, and other wealthy donors and partisans where a source reports them separately"
   },
   {
    "key": "latter-day-saints",
@@ -57,7 +57,7 @@
     "members of The Church of Jesus Christ of Latter-day Saints"
    ],
    "stem": "lds",
-   "compare": "U.S. adults, and other religious groups where a source splits them"
+   "compare": "U.S. adults, and other religious groups where a source reports them separately"
   },
   {
    "key": "reform-jews",
@@ -68,7 +68,7 @@
    "leads": "Pew Research Center 'Jewish Americans in 2020' (chapters on denominations, politics, Israel, antisemitism); Pew 2024 and 2025 reports on Jewish Americans and the Israel-Hamas war; Religious Action Center of Reform Judaism (rac.org) position pages and Union for Reform Judaism resolutions (urj.org); American Jewish Committee annual survey of American Jewish opinion and State of Antisemitism report; Jewish Electorate Institute polls; PRRI",
    "also": [],
    "stem": "reform-jews",
-   "compare": "U.S. adults, and Orthodox and Conservative Jews where a source splits them"
+   "compare": "U.S. adults, and Orthodox and Conservative Jews where a source reports them separately"
   },
   {
    "key": "catholics",
@@ -82,7 +82,7 @@
     "Roman Catholics"
    ],
    "stem": "catholics",
-   "compare": "U.S. adults, and white evangelicals and the unaffiliated where a source splits them"
+   "compare": "U.S. adults, and white evangelicals and the unaffiliated where a source reports them separately"
   },
   {
    "key": "muslim-americans",
@@ -96,7 +96,7 @@
     "U.S. Muslims"
    ],
    "stem": "muslims",
-   "compare": "U.S. adults, and other religious groups where a source splits them"
+   "compare": "U.S. adults, and other religious groups where a source reports them separately"
   },
   {
    "key": "abortion-rights-activists",
@@ -167,7 +167,7 @@
     "childless women"
    ],
    "stem": "no-kids-women",
-   "compare": "mothers, or U.S. adults where a source does not split them"
+   "compare": "mothers, or U.S. adults where a source does not report mothers separately"
   }
  ]
 }

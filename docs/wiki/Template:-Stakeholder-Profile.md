@@ -100,7 +100,7 @@ Drives is how sure the site is that a need moves this group more than other peop
 
 | Need | Validity | Drives | Interest score |
 |---|---|---|---|
-| [Group] need [what], as a complete sentence<br>At stake in: [one conflict] · Value it serves: [e.g. security] · Kind of need: [Maslow rung]<br>Share of the group (typed): [e.g. 62%] ([source]) · Measured (typed): [e.g. 72% against 51% (U.S. adults)] ([source])<br>Tied to this group by: [the claim, e.g. "A larger share of [group] than of U.S. adults say ..."]<br>Listed on: [the beliefs that list this need, if any] | [Score] | [Score] | [Score] |
+| [Group] need [what], as a complete sentence<br>At stake in: [one conflict] · Value it serves: [e.g. security] · Kind of need: [Maslow rung]<br>Share of the group (typed): [e.g. 62%] ([source]) · Measured (typed): [e.g. 72% of [group] against 51% of U.S. adults, or "Favor a ban: 43% of [group] against 77% of U.S. adults" where both count the same answer] ([source])<br>Tied to this group by: [the claim, e.g. "A larger share of [group] than of U.S. adults say ..."]<br>Listed on: [the beliefs that list this need, if any] | [Score] | [Score] | [Score] |
 | [need]<br>At stake in: [conflict] · Tied to this group by: [claim] | [Score] | [Score] | [Score] |
 | [a need that is real and fails the mirror test, written as plainly as the others]<br>Kind of need: Asks others to lose · Tied to this group by: [claim] | [Score] | [Score] | [Score] |
 
@@ -114,7 +114,7 @@ What this group would need under a named scenario, read from what it needs now.
 
 | Need | Validity | Drives | Interest score |
 |---|---|---|---|
-| [Group] need [what]<br>Scenario: [If ..., one sentence] · Why it would follow (typed): [one or two sentences from documented facts] · What would show it: [the observation]<br>Tied to this group by: [claim] | [Score] | [Score] | [Score] |
+| [Group] need [what]<br>Scenario: [If ..., one sentence] · Why the need would follow (typed): [one or two sentences from documented facts] · What would show it: [the observation]<br>Tied to this group by: [claim] | [Score] | [Score] | [Score] |
 
 ---
 
@@ -164,7 +164,7 @@ Conclusions most of this group accepts or rejects where most of the comparison g
 
 | Most of the group accepts | Most of the group rejects |
 |---|---|
-| [a conclusion that could headline a page as a claim]<br>Measured: [e.g. 70% against 35% (U.S. adults)] · [source] | [a conclusion]<br>Measured: [reading] · [source] |
+| [a conclusion that could headline a page as a claim]<br>Measured: [e.g. 70% of [group] against 35% of U.S. adults] · [source] | [a conclusion]<br>Measured: [reading] · [source] |
 
 ---
 

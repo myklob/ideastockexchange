@@ -193,10 +193,9 @@ def measured_by_tie(tie, cands):
 FILLER = {'the', 'of', 'in', 'on', 'at', 'to', 'for', 'and', 'or', 'a', 'an', 'who', 'with', 'all', 'other'}
 
 
-def read_as(gr, cr, cg):
-    """A typed reading: the group's figure against the comparison's, naming the comparison group only where the
-    figure does not already name most of it. A sample size or a note in brackets is not who the comparison is, so it
-    does not count toward the name; it stays as a caveat, and brackets are never set inside brackets."""
+def read_as_first(gr, cr, cg):
+    """How readings were written until December 2026, kept so a reading filed that way can be told from one a person
+    has edited since (restate_reading)."""
     who = re.sub(r'\s*\([^)]*\)', '', cg or '').strip(' ,;')
     words = name_words(who) - FILLER
     named = not words or all(p.strip().lower() in cr.lower() for p in re.split(r';|,| and | or ', who) if p.strip()) \
@@ -204,6 +203,62 @@ def read_as(gr, cr, cg):
     if named: return f'{gr} against {cr}'
     flat = lambda t: re.sub(r' ?[(]([^)]*)[)]', r', \1', t)
     return f'{gr} against {flat(cr)} ({flat(cg)})'
+
+
+ABOUT = r'(?:(?:about|around|nearly|roughly|almost|approximately|over|under|just|only|more than|less than|fewer than|at least) )?'
+FIGURE = re.compile(rf'^{ABOUT}[$]?\d', re.I)
+SHARE = re.compile(rf'^{ABOUT}\d[\d,.]*(%| percent| in \d+| out of \d+)$', re.I)
+# a word that names who is counted, not what they answered, so two readings ending in it share no answer
+WHO_WORDS = {'adults', 'people', 'voters', 'workers', 'members', 'owners', 'parents', 'women', 'men', 'households',
+             'residents', 'children', 'americans', 'citizens', 'immigrants', 'renters', 'homeowners', 'veterans', 'teens',
+             'students', 'employees', 'families', 'respondents', 'population', 'public', 'in', 'out', 'of', 'percent'}
+
+
+def shared_answer(gr, cr):
+    """The words two readings end in alike when they are the answer both figures count ("favor a ban", "very
+    important"), with what is left of each; None where they share no answer, or where a reading gives more than one
+    figure ("51% cost too many jobs, 46% worth the cost"), whose last answer is not what its first figure counts. The
+    comparison's side must be a bare share once the answer is taken off, so a unit ("$30.2 million") or a second
+    population ("62% of rail riders") is never read as an answer."""
+    g, c = gr.split(), cr.split()
+    n = 0
+    while n < min(len(g), len(c)) - 1 and g[-1 - n].lower().strip(',.') == c[-1 - n].lower().strip(',.'): n += 1
+    if not n: return None
+    said = g[len(g) - n:]
+    mine, theirs = ' '.join(g[:len(g) - n]).rstrip(' ,'), ' '.join(c[:len(c) - n]).rstrip(' ,')
+    first = said[0]
+    if (not re.search(r'[A-Za-z]', ' '.join(said)) or first[:1].isupper() or first[:1].isdigit()
+            or first.lower().strip(',.') in WHO_WORDS or not (FIGURE.match(mine) and SHARE.match(theirs))
+            or re.search(r'[;,]', mine + theirs)):
+        return None
+    return ' '.join(said), mine, theirs
+
+
+def read_as(gr, cr, cg):
+    """A typed reading: the group's figure against the comparison's, naming the comparison group only where the
+    figure does not already name most of it. Where both figures end in the same answer ("43% of gun owners favor a
+    ban", "77% favor a ban") the answer is said once, first; a bare share is a share of the comparison group ("against
+    49% of U.S. adults", "against about 8 in 10 U.S. adults"). A sample size or a note in brackets is not who the
+    comparison is, so it does not count toward the name; it stays as a caveat, and brackets are never set inside
+    brackets."""
+    from render_site import lower_lead
+    who = re.sub(r'\s*\([^)]*\)', '', cg or '').strip(' ,;')
+    flat = lambda t: re.sub(r' ?[(]([^)]*)[)]', r', \1', t)
+    words = name_words(who) - FILLER
+    # a word of the name counts as said where the figure has it or a longer form of it ("nonunion", "nonunionized")
+    said_in = lambda w, ws: any(x == w or (min(len(x), len(w)) >= 4 and (x.startswith(w) or w.startswith(x))) for x in ws)
+    named = lambda t: not words or all(p.strip().lower() in t.lower() for p in re.split(r';|,| and | or ', who) if p.strip()) \
+        or sum(said_in(w, name_words(t)) for w in words) >= 0.6 * len(words)
+
+    def theirs(t):
+        m = SHARE.match(t)
+        if m: return f'{t} {"of " if m.group(1) in ("%", " percent") else ""}{lower_lead(flat(cg))}'
+        return t if named(t) else f'{flat(t)} ({flat(cg)})'
+    both = shared_answer(gr, cr) if who else None
+    if both:
+        said, mine, other = both
+        return f'{said[:1].upper()}{said[1:]}: {lower_lead(mine)} against {lower_lead(theirs(other))}'
+    return f'{gr} against {theirs(cr)}'
 
 
 def alike(a, b):
@@ -482,11 +537,8 @@ def question_of(ev):
     return re.sub(r'\s*\((?:columns?|rows?|table|crosstabs?)\b[^)]*\)', '', clean(ev.get('question'))).strip()
 
 
-def ask_filed(tables, key, found):
-    """Give the typed figures of a group filed before its readings carried their question the question each answers,
-    from the finding whose two figures the reading shows (or, for a share of the group, whose figure it shows). Only
-    that one field is added; a row that already has it, or whose figure no confirmed finding gives, is left alone.
-    Returns how many rows took a question."""
+def filed_findings(tables, key, found):
+    """Each need and conclusion filed for a group, with the confirmed findings of the research it was filed from."""
     r, vs = found.get('research') or {}, found.get('verdicts') or {}
     verdicts = {v['id']: v for v in vs.get('items', []) if v.get('id')}
     text_of = {p['key']: clean(p.get('text')) for p in tables.pages}
@@ -496,11 +548,38 @@ def ask_filed(tables, key, found):
     for i, it in enumerate(r.get('conclusions') or []):
         ev = judged(verdicts, f'c{i}', it.get('evidence'))
         if ev: cands[('group_conclusion', cap(it.get('conclusion')))] = [ev]
-    n = 0
     for e in tables.edges:
         if e.get('page') != key or e.get('section') not in ('group_need', 'group_conclusion'): continue
         evs = cands.get((e['section'], text_of.get(e.get('claim')) if e['section'] == 'group_need' else clean(e.get('text'))))
-        if not evs: continue
+        if evs: yield e, evs
+
+
+def restate_reading(tables, key, found):
+    """Restate the typed figures of a group filed before a reading said a shared answer once and a bare share as a
+    share of its comparison group. Only a reading that is word for word what read_as_first wrote from one of the
+    row's findings is restated, so a reading anyone has edited since is left alone. Returns how many rows changed."""
+    n = 0
+    for e, evs in filed_findings(tables, key, found):
+        x = IT.parse_extra(e.get('extra'))
+        t = clean(x.get('reading')).replace('%7C', '|')
+        if not t: continue
+        for ev in evs:
+            gr, cr, cg = clean(ev.get('group_reading')), clean(ev.get('comparison_reading')), clean(ev.get('comparison_group'))
+            if not (gr and cr) or read_as_first(gr, cr, cg) != t: continue
+            new = read_as(gr, cr, cg)
+            if new != t:
+                x['reading'] = cell(new); e['extra'] = IT.fmt_extra(x); n += 1
+            break
+    return n
+
+
+def ask_filed(tables, key, found):
+    """Give the typed figures of a group filed before its readings carried their question the question each answers,
+    from the finding whose two figures the reading shows (or, for a share of the group, whose figure it shows). Only
+    that one field is added; a row that already has it, or whose figure no confirmed finding gives, is left alone.
+    Returns how many rows took a question."""
+    n = 0
+    for e, evs in filed_findings(tables, key, found):
         x = IT.parse_extra(e.get('extra'))
         got = False
         for col, ask, shows in (('reading', 'reading_question', lambda ev, t: clean(ev.get('group_reading')) in t and clean(ev.get('comparison_reading')) in t),
@@ -542,9 +621,11 @@ def main():
             marked = mark_filed(tables, key, found, {i: v for i, v in (audits.get(key) or {}).items() if v.get('unfit')})
             asked = ask_filed(tables, key, found)
             restated = restate_record(tables, key, found)
+            reread = restate_reading(tables, key, found)
             print(f'{key}: already filed, left as it is' + (f'; {marked} unfit ties marked on its rows' if marked else '')
                   + (f'; {asked} typed figures given the question they answer' if asked else '')
-                  + ('; its record note no longer repeats the comparison' if restated else '')); changed |= bool(marked or asked or restated)
+                  + ('; its record note no longer repeats the comparison' if restated else '')
+                  + (f'; {reread} typed figures restated' if reread else '')); changed |= bool(marked or asked or restated or reread)
             continue
         if not found.get('verdicts'): print(f'{key}: owed a second reader, not filed'); continue
         if key not in waves: print(f'{key}: in no wave file, not filed'); continue
