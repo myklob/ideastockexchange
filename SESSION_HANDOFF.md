@@ -1,8 +1,22 @@
 # Session handoff
 
-## In progress: a page for each group with a stake (started 2026-12-19, branch `claude/wonderful-turing-vtdyto`)
+## Paused at the owner's request (2026-12-20): a page for each group with a stake (branch `claude/wonderful-turing-vtdyto`)
 
-Replace this section when the work is merged. The notes from the session before it follow below, unchanged.
+**Where it stands.** All 32 group pages are published, and every one has now had the same checks: sourced research, a
+second reader on every source, three readers on every tie, and two rounds of page review and edits. On 2026-12-20 the
+owner asked to capture the progress in a pull request and stop until his token week resets, so no agent run is in
+flight and the hourly check-in is deleted. Nothing is half done. What could come next, none of it started:
+
+- The 59 faults the editors of the seven early groups could not fix by rewording (28 from the first round, 31 from
+  the second) are listed under `unfixed` in each `groups/edits/<key>.json`, with the reason. Most need a row taken
+  off a section it does not fit (a conclusion most U.S. adults share listed under Conclusions Others Do Not Share, a
+  division that is not inside the group), and a published group takes no drop. A way to refile a row under another
+  section, or to mark one "does not fit here" the way an unfit tie is marked, would settle them.
+- Every need's Validity reads 0.50 because nobody has argued any need's own page, so sorting by Validity does nothing
+  yet and Interest score is Drives halved.
+- More groups: `research.js` takes any list (see the steps below).
+
+The notes from the session before it follow below, unchanged.
 
 ### What the owner asked for (his words)
 
@@ -59,7 +73,7 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
 1. [x] Research tool in `tools/static-site/groups/`: `research.js` (the Workflow script: one researcher per group,
    then a second reader on every source), `wave_a.json` and `wave_b.json` (its args), `collect.py` (rebuilds
    `found/<key>.json` from run journals; prints which groups are still owed a researcher or a second reader).
-2. [ ] Research: wave A (12 groups) is running in two Workflow runs whose journals are under
+2. [x] Research: wave A (12 groups) is running in two Workflow runs whose journals are under
    `~/.claude/projects/-home-user-ideastockexchange/424c30b3-681a-5aa5-afb5-9df4d396a1ab/subagents/workflows/`
    (`wf_bf6fd00b-a29`: Forward Party, MAGA, Latter-day Saints, Catholics, abortion-rights activists, adults under 30;
    `wf_f5a915a2-acd`: billionaires, tech founders, Reform Jews, Muslim Americans, Denver residents without cars, women
@@ -121,7 +135,8 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
    on the page texts in the scratchpad's `a7r1/pages`, 105 faults kept; its six layout faults were fixed in
    `render_site.py` (the source under what shows it, a plain Measured line, no measure the figure already says, American
    spelling) and the rest went to edit run `wf_cb8f5e53-3cb` (round 2, on the research with round 1 applied, in the
-   scratchpad's `found_a7e1`). Then `collect.py --edits --round 2 <run dir>` and the real filing.
+   scratchpad's `found_a7e1`). Both rounds were filed on 2026-12-20: 470 rewrites a third reader let stand restate
+   387 published sentences and figures in place, with no page or row added, moved or taken down.
 2b. [x] Tie audit. Three readers judge whether each need's tie shows the need moves this group more than its
    comparison group (`groups/audit.js`, run with the arguments `python3 groups/collect.py --audit-inputs key,key` prints
    after writing its inputs to `checks/audit-<key>.json`). `python3 groups/collect.py --audit <run dir>` writes
@@ -131,7 +146,7 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
    filed with `unfit` and `unfit_why` on its row, and the page shows its Drives and Interest score as "not shown" and
    lists it last with the reason. Nothing is deleted. Run `wf_db05ee61-2fc` judged the seven filed groups: 15 of 86 ties
    unfit, 5 of them on the three groups already published. Each new group gets the same audit before it is filed.
-2c. [ ] Page review and wording edits, before a group is filed. File it into a scratch copy of the content, build
+2c. [x] Page review and wording edits, before a group is filed. File it into a scratch copy of the content, build
    that, and `python3 groups/collect.py --page-text <site> key,key` writes each page's text to `checks/page/` and prints
    the arguments for `groups/review.js` (a reader lists faults on each page; a second reader keeps the real ones).
    `collect.py --review <run dir>` writes `checks/faults/<key>.json` and prints the arguments for `groups/edit.js` (an
@@ -166,11 +181,11 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
    `python3 sync_content.py --to-workbook` and `--check` (never run it with no flag).
 6. [x] Bring `templates/stakeholder-profile.html`, `templates/stakeholder-index.html`, `docs/BELIEF_PAGE_RULES.md`,
    the wiki copies (`tools/wiki_templates.py --check`), the static-site README and `CLAUDE.md` into step.
-7. [ ] Checks: `python3 tools/static-site/run_tests.py`, `python3 tools/check_templates.py`, a full build with its
+7. [x] Checks: `python3 tools/static-site/run_tests.py`, `python3 tools/check_templates.py`, a full build with its
    link check (0 broken), a look in a browser at 1280 and 390 pixels (done 2026-12-19: no overflow, no script errors,
    axe clean on a group page, `groups.html`, `conflicts.html`, a need page, a tie page and `interests.html`). Then merge `master` in, open a pull request, and merge it
    once its checks pass. The first three groups were merged this way; each later batch goes the same route.
-8. [ ] Tell the owner in plain words what was built and decided, and answer the Forward Party questions directly
+8. [x] Tell the owner in plain words what was built and decided, and answer the Forward Party questions directly
    from `found/forward-party-members.json` (needs, what sets members apart, stories, arguments, conclusions others
    reject), saying what could not be sourced.
 
