@@ -544,7 +544,8 @@ GROUP_PARTS = [
      'compared with. The findings that show it are filed beneath that claim, each typed by the kind of source it rests on, '
      'and the strongest objection a second reader could find is filed against it; argue either there. <strong>Interest '
      'score</strong> is Validity x Drives, and the needs are ranked by it, the lower rung of Maslow&rsquo;s ladder first '
-     'where two tie. The buttons above the table re-rank it by Drives or by Validity. A need nobody has argued reads 0.50 '
+     'where two tie. A need&rsquo;s kind is its rung: physical survival, safety, belonging, esteem, or growth and purpose '
+     '(Maslow&rsquo;s self-actualization), left off where the value it serves already says it. The buttons above the table re-rank it by Drives or by Validity. A need nobody has argued reads 0.50 '
      'for Validity, and a tie nothing stands behind reads 0.50 for Drives. A claim can be true and still not show that the '
      'need moves the group: it may be about how other people see the group, about something other than the need, or a '
      'comparison of the group with itself, or true by the way its people were picked (voters who backed a repeal favour it). Three readers judge every tie for that, and where two of them find it does not '
@@ -573,8 +574,8 @@ GROUP_PARTS = [
      'experience, to market outcomes, to peer-reviewed data. Where a source shows who weighs one less, the page names them; '
      'where none was read, the line says so. Knowing them says which reasons can reach the group.'),
     ('group-conclusions', 'Conclusions Others Do Not Share',
-     'Conclusions most of the group accepts, on the left, or rejects, on the right, where most of the comparison group does '
-     'the opposite, with the readings that show the gap.'),
+     'Conclusions more of the group accepts than rejects, on the left, or rejects than accepts, on the right, where the '
+     'comparison group leans the other way, with the readings that show the gap.'),
     ('group-record', 'What They Did',
      'Votes, spending, ballot measures, lawsuits and decisions, each beside the needs it fits and the needs it cuts against. '
      'A record that cuts against a need is a reason to doubt the need moves the group, and belongs on the page of its tie.'),

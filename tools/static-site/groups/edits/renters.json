@@ -1,0 +1,298 @@
+{
+ "key": "renters",
+ "edits": [
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[3].evidence[0].group_reading",
+   "action": "reword",
+   "from": "24% of renters",
+   "to": "24% of renters would feel negative",
+   "why": "The Measured line did not say which answer the 24% counts. With the same answer on both readings, the line now opens 'Would feel negative:'.",
+   "check": "The from text matches n3.e0.group_reading. The finding and quote support 'would feel negative'. Run through read_as together with edits 1 and 2, the line reads 'Would feel negative: 24% of renters against 40% of homeowners who had moved in the past year or planned to move in the next year, on \"How would you feel...\"', which fixes fault 0.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[3].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "40%",
+   "to": "40% would feel negative",
+   "why": "Names the answer the 40% counts, so the line says it once for both figures.",
+   "check": "The from text matches. The words end the same as the group's reading, so shared_answer says the answer once at the front of the line. The quote supports it: 'Two in five (40%) owners would feel negative'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[3].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "Homeowners",
+   "to": "Homeowners who had moved in the past year or planned to move in the next year",
+   "why": "The survey reached only owners who had moved or planned to move, as the corrected story and argument findings say. The Measured line now names that narrower group instead of homeowners in general.",
+   "check": "The from text matches. The narrower owner group is what the corrected s3 and a2 items and the n3.a1 note give: the only owners in the sample were those who had moved or planned to move. The change is narrower and names only who the group is, and it fixes the 'homeowners' half of fault 0.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[3].evidence[1].comparison_group",
+   "action": "reword",
+   "from": "Homeowners",
+   "to": "Homeowners who had moved in the past year or planned to move in the next year",
+   "why": "Same survey, same owners. Without this change the 74% policy-support figure would match the tie's word 'homeowners' better and replace the 40% on the Measured line.",
+   "check": "The from text matches, and the change is a necessary companion to edit 2. Simulated with measured_by_tie: with edit 2 alone, the tie word 'homeowners' matches n3.e1 better and the Measured line switches to 80% against 74%. With edit 3 the line stays on n3.e0. The narrowing is true for that survey, since n3.a1 gives its sample.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.needs[7].tie_claim",
+   "action": "reword",
+   "from": "Renter families have far less wealth than homeowner families to fall back on in retirement.",
+   "to": "Renter families of all ages have far less wealth than homeowner families of all ages.",
+   "why": "The Fed figures cover families of every age, not retirees. 'To fall back on in retirement' made them read as figures about older renters.",
+   "check": "The from text matches. The n7.e2 note says the figures cover families of every age, not retirees. 'To fall back on in retirement' was a reading the evidence does not state, and the second reader's tie objection disputes it, so dropping it loses nothing a narrower true wording could keep. The comparison with homeowner families is kept, as fault 3's fix asks.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    10,
+    3
+   ],
+   "path": "research.needs[7].evidence[2].group_reading",
+   "action": "reword",
+   "from": "$10,400",
+   "to": "$10,400 median net worth (renter or other families of all ages)",
+   "why": "The bare dollar figure did not say what it measures or whose it is. It now names median net worth and the population, families of all ages, as the verdict note states.",
+   "check": "The from text matches n7.e2.group_reading. The measure and population match the finding and n4.e0's wording ('renter or other'), and the n7.e2 note supports 'of all ages'. The line now reads '$10,400 median net worth (renter or other families of all ages) against $396,200 (Homeowner families of all ages)', which fixes faults 10 and 3.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.needs[7].evidence[2].comparison_group",
+   "action": "reword",
+   "from": "Homeowner families",
+   "to": "Homeowner families of all ages",
+   "why": "Makes clear that the comparison figure also covers every age, not retired owners.",
+   "check": "The from text matches. 'Of all ages' is stated in the n7.e2 note ('families of every age'). The narrower label fixes the comparison half of fault 10.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.needs[4].evidence[0].question",
+   "action": "reword",
+   "from": "Family median net worth, thousands of 2022 dollars",
+   "to": "Family median net worth, 2022 dollars",
+   "why": "The figures appear in full dollars ($10,400, $396,200), so a unit of thousands made them read a thousand times too large.",
+   "check": "The from text matches n4.e0.question, and the change is exactly the fix fault 9 gives. The figures are in full dollars, and the n4.e0 note says the table's unit is thousands (396.2, 10.4).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.needs[5].evidence[0].group_reading",
+   "action": "reword",
+   "from": "16% of renters",
+   "to": "16% of renters moved in the past year",
+   "why": "The evidence row has no question field, so the reading names the measure itself. The line now opens 'Moved in the past year:', as the source's quote words it.",
+   "check": "The from text matches. The quote says renters 'report having moved in the past year'. Together with edit 9 the line renders 'Moved in the past year: 16% of renters against 4% of homeowners', which fixes fault 8 without a question field.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.needs[5].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "4%",
+   "to": "4% moved in the past year",
+   "why": "Names the same measure for the comparison figure, so the line states it once for both.",
+   "check": "The from text matches. It completes the shared answer for edit 8, and the quote supports it.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.needs[9].evidence[0].question",
+   "action": "reword",
+   "from": "Rank of health care among 14 issues in choosing a presidential candidate",
+   "to": "Share ranking health care among the top three of 14 issues in choosing a presidential candidate",
+   "why": "The figure is the share who ranked the issue in their top three, not a rank.",
+   "check": "The from text matches n9.e0.question. The n9.e0 note and the Redfin table heading ('Share of renters who ranked it a top-three issue') support 'share ranking ... among the top three'. It renders as 'measure: share ranking health care among the top three of 14 issues...', which fixes fault 11.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.needs[8].evidence[0].question",
+   "action": "reword",
+   "from": "Rank of inflation (cost of living) among 14 issues in choosing a presidential candidate",
+   "to": "Share ranking inflation (cost of living) among the top three of 14 issues in choosing a presidential candidate",
+   "why": "Same mislabel: the figure is a top-three share, not a rank.",
+   "check": "The from text matches n8.e0.question. The n8.e0 note gives the top-three share table, and this is the same mislabel fault 11 names for inflation.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.needs[10].evidence[0].question",
+   "action": "reword",
+   "from": "Rank of crime and safety among 14 issues in choosing a presidential candidate",
+   "to": "Share ranking crime and safety among the top three of 14 issues in choosing a presidential candidate",
+   "why": "Same mislabel: the figure is a top-three share, not a rank.",
+   "check": "The from text matches n10.e0.question. The n10.e0 note supports the change, and this is the same mislabel fault 11 names for crime.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.needs[0].evidence[2].question",
+   "action": "reword",
+   "from": "Rank of housing affordability among 14 issues in choosing a presidential candidate",
+   "to": "Share ranking housing affordability among the top three of 14 issues in choosing a presidential candidate",
+   "why": "The same mislabel appears on the housing-affordability figure from the same Redfin table. It is fixed here so the mistake does not show up wherever that figure is used.",
+   "check": "The from text matches n0.e2.question. The n0.e2 note says the figures are the share who ranked the issue 1 to 3 of 14, so the new label is accurate and no broader. It does not show on the page today: measured_by_tie picks n0.e0 for need 0. It is still the same mislabel from the same Redfin table that fault 11 names, so correcting it is harmless and in scope.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    5,
+    13
+   ],
+   "path": "research.conclusions[0]",
+   "action": "drop",
+   "from": "California should repeal the state limits on local rent control, as Proposition 33 proposed in 2024.",
+   "to": "",
+   "why": "The section needs most of the comparison group to take the opposite view, but only 45% of California homeowners said no (29% yes, 26% undecided). The row also repeated the argument 'Local governments should be free to limit rent increases' on the same Proposition 33 figure, which stays under the need, the story and the argument.",
+   "check": "The from text matches c0. One note: since commit 5426e26, render_site.py captions the section 'more ... accepts than rejects ... where the comparison group leans the other way', and 29 yes against 45 no would now meet that test. So the why's first reason no longer holds. The drop still stands on fault 13: argument a1 makes nearly the same claim on the same 54% against 29% sentence, and fault 13's own fix is to drop this row. Fault 5 also notes the row offers a California-only measure as the view of U.S. renters. Nothing unique is lost, because the need, story and argument keep the figure, and no rewording would end the duplication.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.conclusions[1]",
+   "action": "drop",
+   "from": "One's own household is better off financially than it was four years ago.",
+   "to": "",
+   "why": "The only figure is that 44.2% of renters said they were better off. That does not show most renters reject the statement, because the rest may have been neutral or unsure. The source gives no share who said otherwise.",
+   "check": "The from text matches c1. The only figure is 44.2% better off. The source gives no share worse off or the same, so no figure shows that most renters, or even more than half, reject the conclusion. That holds under the old caption and under the new 'more rejects than accepts' heading. No true narrower wording fits either side.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.conclusions[2]",
+   "action": "drop",
+   "from": "One feels a sense of belonging in the neighborhood where one lives.",
+   "to": "",
+   "why": "The only figure is that 46.7% of renters agreed. Fewer than half agreeing does not show that most rejected the statement, since a neutral answer was possible. The figure stays under the belonging need.",
+   "check": "The from text matches c2. Only the share agreeing (46.7%) is known, and the n11.e0 note shows the figure is strongly or slightly agree, with the disagree share not given. It does not show that more renters reject than accept. The figure stays under need 11 (n11.e0).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.conclusions[3]",
+   "action": "drop",
+   "from": "One has things in common with one's neighbors.",
+   "to": "",
+   "why": "The only figure is that 38.9% of renters agreed. That does not show most renters reject the statement, and no share who disagreed is given. The figure stays under the belonging need.",
+   "check": "The from text matches c3. Only 38.9% agreeing is known, and no share disagreeing is given. The figure stays under need 11 (n11.e1).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    19,
+    6
+   ],
+   "path": "research.arguments[2]",
+   "action": "drop",
+   "from": "A new apartment complex in one's own neighborhood is acceptable.",
+   "to": "",
+   "why": "It repeated the story that a new complex nearby would not harm the neighborhood, on nearly the same finding, which is also need 1's Measured figure. Its 'Who weighs it less' line also called the survey's narrow set of owners plain 'homeowners'.",
+   "check": "The from text matches a2. Its corrected finding is nearly word for word the story s3 finding and is also need 1's Measured figure. Fault 19's fix is to drop the argument, and no other confirmed finding supports its own claim. The drop also removes the 'Who weighs it less' line that fault 6 names.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "research.stories[3].rejected_by",
+   "action": "reword",
+   "from": "Homeowners more often: two in five owners would feel negative about a new complex nearby.",
+   "to": "Homeowners who had moved in the past year or planned to move in the next year, more often than renters: two in five of them would feel negative about a new complex nearby.",
+   "why": "The survey reached only owners who had moved or planned to move, as the corrected finding just above says. The line no longer turns that narrow group into owners in general.",
+   "check": "Right in aim, and the from text matches. But the line still opens 'Homeowners more often:', which still says homeowners in general reject the story, the very point fault 6 makes. The corrected words narrow the lead as well. The s3 corrected finding supports 40% against 24% of renters.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.record[0].evidence.finding",
+   "action": "reword",
+   "from": "The National Low Income Housing Coalition reported that 52.1% of eligible renters voted in 2024, against 70.3% of eligible homeowners.",
+   "to": "The National Low Income Housing Coalition put 2024 turnout at 52.1% of eligible renters and 70.3% of eligible homeowners in a press release on its “Our Homes, Our Votes” campaign report, without naming the survey behind the figures.",
+   "why": "The 'What shows it' line repeated the row word for word. It now says where the figures appeared and that the coalition did not name the survey behind them, as the research and the verdict note record. The campaign name is in quotation marks because its words 'Our' are a title, not first person.",
+   "check": "The from text matches r0's evidence finding, and r0 is a confirmed item, so the research text is what shows. The new line no longer repeats the row word for word. Every added fact is supported: the source title names the press release on the campaign report, and the r0 and n5.e1 notes say the underlying survey or dataset is not named. It avoids the fix's pointer 'these figures' and its unsupported 'Census'. The quotation marks keep speaks() from reading 'Our' as first person; checked, speaks() is False.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.needs[5].evidence[0].year",
+   "action": "reword",
+   "from": "c. 2022",
+   "to": "2024",
+   "why": "'c.' is not plain English, and a bracketed year after the title read as a publication date that clashed with '2024'. The year now matches the title, so the source shows as 'America's Rental Housing 2024' with no bracket.",
+   "check": "The from text matches n5.e0.year. 2024 is stated in the source title, the n6.e1 note confirms it is the publication year, and fault 22 offers this option. source_of drops the bracket when the year is in the title, so the Measured line ends '...America's Rental Housing 2024)' with no nested bracket and no 'c.'. The imprecise data year is lost, but the second reader had already flagged it as off.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.record[3].evidence.year",
+   "action": "reword",
+   "from": "c. 2022",
+   "to": "2024",
+   "why": "Same report, so it gets the same name. The year in the source title replaces 'c. 2022'.",
+   "check": "The from text matches r3's evidence year, and the change gives the same report the same label on the record row.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.splits[1].evidence.year",
+   "action": "reword",
+   "from": "2022",
+   "to": "2024",
+   "why": "Same report, so it gets one name on every line. The finding itself still says 'in 2022' for the income figure.",
+   "check": "The from text matches sp1's evidence year. The finding keeps 'in 2022', so the data year is not lost, and all three uses on the page now read 'America's Rental Housing 2024'.",
+   "round": 1
+  }
+ ],
+ "turned_down": [],
+ "unfixed": []
+}

@@ -203,6 +203,9 @@ class ThePages(unittest.TestCase):
         left, right = sides.split('<div class="side disagree">')
         self.assertIn('Protected lanes make streets safer', left)
         self.assertIn('Bike lanes slow emergency vehicles', right)
+        self.assertIn('More of the group accepts than rejects', left, 'a side claims no more than a plurality shows')
+        self.assertIn('More of the group rejects than accepts', right)
+        self.assertNotIn('Most of the group', sides)
 
     def test_a_measured_line_says_what_it_answers_and_a_conclusion_repeats_no_figure(self):
         needs = text(self.page.split('id="needs"')[1].split('</section>')[0])
@@ -222,7 +225,18 @@ class ThePages(unittest.TestCase):
         needs = self.page.split('id="needs"')[1].split('</section>')[0]
         self.assertRegex(needs, r'<abbr title="[^"]*Maslow[^"]*">Kind of need</abbr>: ')
         self.assertIn('more than the people it is compared with', text(needs))
+        self.assertIn('Interest score, the two multiplied', text(needs), 'the caption says what the needs are ranked by')
         self.assertNotIn('other people', text(needs))
+        self.assertNotIn('Self-actualization', self.page, 'the top rung is named in plain words')
+        self.assertEqual(self.RS.RUNG_NAME['self-actualization'], 'Growth and purpose')
+
+    def test_a_value_that_says_the_rung_is_not_followed_by_the_same_word(self):
+        cells = [text(x) for x in re.findall(r'<td class="t">(.*?)</td>', self.page, re.S)]
+        street = next(t for t in cells if 'cannot hit them' in t)
+        self.assertIn('Value it serves: Safety', street)
+        self.assertNotIn('Kind of need', street, 'the value already says Safety')
+        lock = next(t for t in cells if 'lock a bike' in t)
+        self.assertRegex(lock, r'Value it serves: Security Kind of need ?: Safety', 'a value that says something else keeps the rung')
 
     def test_the_record_note_does_not_repeat_the_comparison_under_the_title(self):
         from groups import apply as A
@@ -263,11 +277,18 @@ class ThePages(unittest.TestCase):
         cells = [text(x) for x in re.findall(r'<td class="t">(.*?)</td>', first)]
         street = next(t for t in cells if 'cannot hit them' in t)
         self.assertLess(street.index('Measured (typed):'), street.index('Tied to this group by:'))
-        self.assertNotIn('Measured (typed): no figure', street)
+        self.assertNotIn('Measured: no figure', street)
         lock = next(t for t in cells if 'lock a bike' in t)
-        self.assertIn('Measured (typed): no figure sets the group against its comparison Tied to this group by:', lock,
+        self.assertIn('Measured: no figure sets this group against its comparison Tied to this group by:', lock,
                       'a need with no figure says so, and nothing is filed under its tie')
         self.assertIn('Anything this page is missing (a need, story, argument, conclusion, action or division) goes in a GitHub issue', text(self.page))
+
+    def test_the_build_stamp_says_what_it_promises_in_plain_words(self):
+        import types
+        said = self.RS._stamp(types.SimpleNamespace(prov={'rev': 'abc1234', 'date': '2026-01-01', 'dirty': False}, specs={'x': {}}))
+        self.assertIn('Built from revision <code>abc1234</code> of 2026-01-01', said)
+        self.assertIn('Every score above', said, 'a typed figure is not computed, so the stamp promises the scores')
+        for word in ('edges', 'fetch', 'committed', ' pages.'): self.assertNotIn(word, said)
 
     def test_a_name_for_what_was_measured_is_not_shown_as_the_sources_words(self):
         asked = self.RS.asked
@@ -308,6 +329,15 @@ class ThePages(unittest.TestCase):
         self.assertIn('<p class="crumb"><em><a href="../index.html">Home</a> › <a href="../groups.html">Groups</a></em></p>', self.page)
         self.assertIn('<p class="kind">Group</p><h1>Denver cyclists</h1>', self.page)
         self.assertIn('Also called bike commuters; people who ride to work. Compared with Denver adults who do not ride.', text(self.page))
+
+    def test_a_name_ending_in_an_abbreviation_ends_its_sentence_once(self):
+        was = self.c.groups['cyclists']
+        try:
+            self.c.groups['cyclists'] = dict(was, also='riders in the U.S.', compare='Workers in the U.S.')
+            meta = text(re.search(r'<p class="meta">.*?</p>', self.RS.render_group(self.c, 'cyclists', 'x')).group(0))
+        finally:
+            self.c.groups['cyclists'] = was
+        self.assertEqual(meta.strip(), 'Also called riders in the U.S. Compared with workers in the U.S.')
 
     def test_a_need_names_the_beliefs_that_list_it(self):
         row = self.page[self.page.index('href="../p/n1.html"'):]
@@ -560,6 +590,11 @@ class TheFiler(unittest.TestCase):
         self.assertEqual(A.read_as('About 8 in 10 Asian adults', 'About 8 in 10', 'U.S. adults'), 'About 8 in 10 Asian adults against About 8 in 10 U.S. adults')
         self.assertEqual(A.read_as('$52,000', '$75,000', 'White households (2022)'), '$52,000 against $75,000 (White households, 2022)',
                          'a figure that is not a share is not a share of anyone')
+        self.assertEqual(A.read_as('81% (61% same, 20% more)', '86% (67% same, 19% more)', 'U.S. adults'),
+                         '81% (61% same, 20% more) against 86% of U.S. adults (67% same, 19% more)',
+                         'a share with a note names whose share it is before the note, as the group\'s figure does')
+        self.assertEqual(A.read_as('56%', 'about 40% (16 points lower)', 'Religiously affiliated adults'),
+                         '56% against about 40% of religiously affiliated adults (16 points lower)')
         self.assertEqual(A.read_as('284,101 unionized workers on strike', '5,577 nonunionized workers on strike', 'Nonunion workers'),
                          '284,101 unionized workers on strike against 5,577 nonunionized workers on strike',
                          'a figure that names its group in a longer form of the word names it')
@@ -922,6 +957,18 @@ class TheEdits(unittest.TestCase):
         self.assertIn('6 wording edits applied, 5 refused', self.out.stdout)
         self.assertEqual([e['text'] for e in self.rows('group_split')], ['Commuters and weekend riders want different bike routes.'],
                          'the edit naming the whole entry lands on its sentence, and the one written for other words is refused')
+
+    def test_a_wrong_link_on_a_record_entry_is_unlinked_and_the_entry_kept(self):
+        found = {'research': {'needs': [{'need': 'a'}, {'need': 'b'}],
+                              'record': [{'did': 'They struck.', 'predicts': [0], 'contradicts': [1]}]}}
+        out, done, refused = self.A.apply_edits(found, [
+            {'path': 'research.record[0].contradicts', 'action': 'unlink', 'from': '1', 'to': ''},
+            {'path': 'research.record[0].predicts', 'action': 'unlink', 'from': '1', 'to': ''},
+            {'path': 'research.needs[0].need', 'action': 'unlink', 'from': '0', 'to': ''}])
+        self.assertEqual(out['research']['record'][0], {'did': 'They struck.', 'predicts': [0], 'contradicts': []})
+        self.assertEqual(len(done), 1)
+        self.assertEqual([r['refused'] for r in refused], ['that need is not on the line', 'only a need number on a record entry can be unlinked'])
+        self.assertEqual(found['research']['record'][0]['contradicts'], [1], 'the research itself is never changed')
 
     def test_the_research_file_is_never_changed(self):
         self.assertEqual(json.load(open(self.found_file)), json.loads(json.dumps(FOUND)))

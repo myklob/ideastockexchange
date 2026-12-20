@@ -1,0 +1,640 @@
+{
+ "key": "lgbtq-adults",
+ "edits": [
+  {
+   "fault_ids": [
+    0,
+    19
+   ],
+   "path": "research.needs[11].prevalence",
+   "action": "reword",
+   "from": "79.3%",
+   "to": "79.3% of married LGBTQ+ people surveyed (very or somewhat concerned)",
+   "why": "The 79.3% is a share of the Williams Institute's 484 married LGBTQ+ people, not of all LGBTQ adults, and counts the very and the somewhat concerned.",
+   "check": "The from text matches. The Williams finding states 484 married LGBTQ+ people and 'very or somewhat concerned'. The prevalence still matches the finding's group_reading, so the Share of the group line now names who was asked.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.record_note",
+   "action": "reword",
+   "from": "The record for this group is unusually good: Pew Research Center surveyed 3,959 LGBTQ adults in January 2025, Gallup measures the group every year, and KFF compared 521 LGBT adults with other adults in 2023. But Pew asked most of its 2025 policy questions of LGBTQ adults only, so comparisons rest on a separate Pew survey of all U.S. adults (which includes LGBTQ adults) taken a month later. Several figures cover only part of the group: voters (the NBC News exit poll), Gen Z adults (a 2026 Williams Institute survey whose sample size is not stated), or married same-sex couples (a 2024 Williams Institute survey of 484 people). Transgender adults are a small share of every sample (305 in Pew's survey), and federal victimization data date from 2017 to 2020.",
+   "to": "The record for this group is unusually good: Pew Research Center surveyed 3,959 LGBTQ adults in January 2025, Gallup measures the group every year, and KFF compared 521 LGBT adults with other adults in 2023. But Pew asked most of its 2025 policy questions of LGBTQ adults only, so comparisons rest on a separate Pew survey of all U.S. adults (which includes LGBTQ adults) taken a month later. Several figures cover only part of the group: voters (the NBC News exit poll), Gen Z adults (a 2026 Williams Institute survey whose sample size is not stated), or married LGBTQ+ people (a 2024 Williams Institute survey of 484 of them). Transgender adults are a small share of every sample (305 in Pew's survey), and federal victimization data date from 2017 to 2020.",
+   "why": "The Williams Institute describes its 484 respondents as married LGBTQ+ people, the name What They Did uses; one sample keeps one name.",
+   "check": "The from text matches. The second reader's note quotes Williams describing its sample as 484 married LGBTQ+ people. The number and date are kept, and the sample now has one name on the page.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.comparison",
+   "action": "reword",
+   "from": "U.S. adults who are not LGBTQ. Where a source reports only all U.S. adults, which include LGBTQ adults, the comparison is all U.S. adults and the finding says so; where a source covers only voters, Gen Z adults or married couples, that population is named.",
+   "to": "U.S. adults who are not LGBTQ. Where a source reports only all U.S. adults, which include LGBTQ adults, the comparison is all U.S. adults and the finding says so; where a source covers only voters, Gen Z adults or married LGBTQ+ people, that population is named.",
+   "why": "Same sample, same name as the rest of the page.",
+   "check": "The from text matches. It gives the stand-in population the same name as the marriage tie and record note, and adds nothing new.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.needs[11].tie_claim",
+   "action": "reword",
+   "from": "A larger share of married same-sex couples than of U.S. adults are concerned that the Supreme Court will overturn Obergefell v. Hodges.",
+   "to": "A larger share of married LGBTQ+ people than of U.S. adults are concerned that the Supreme Court will overturn Obergefell v. Hodges.",
+   "why": "The Williams Institute describes its 484 respondents as married LGBTQ+ people, the name What They Did uses; the comparison is kept.",
+   "check": "The from text matches. The population is renamed as the source describes it, and the comparison with U.S. adults is kept.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.needs[6].tie_claim",
+   "action": "reword",
+   "from": "A larger share of LGBT voters than of other voters say abortion should be legal in all cases.",
+   "to": "A larger share of LGBT voters than of non-LGBT voters say abortion should be legal in all cases.",
+   "why": "The Measured line names the comparison non-LGBT voters; the tie called the same people other voters.",
+   "check": "The from text matches. The tie now names the comparison 'non-LGBT voters', as the Measured line and the NBC finding do.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.needs[6].need",
+   "action": "reword",
+   "from": "LGBTQ adults need the freedom to decide for themselves whether to continue a pregnancy.",
+   "to": "LGBTQ adults need abortion to be legal.",
+   "why": "Deciding for themselves whether to continue a pregnancy does not apply to much of the group; the figure under the need is LGBT voters' view on whether abortion should be legal.",
+   "check": "The from text matches. The new need no longer claims a personal capacity that much of the group lacks, and it matches what the voter figure measures. Abortion is not legal in every state, so 'to be legal' is safer than 'remain legal'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.arguments[1].weighed_less_by",
+   "action": "reword",
+   "from": "Non-LGBT adults, fewer of whom report discrimination themselves; their support for protections for transgender people is 56% against 86% among LGBTQ adults (Pew, 2025).",
+   "to": "Non-LGBT adults, fewer of whom report discrimination themselves; in Pew's 2025 surveys, 56% of all U.S. adults favored policies protecting transgender people from discrimination, against 86% of LGBTQ adults.",
+   "why": "The 56% is Pew's figure for all U.S. adults (LGBTQ adults included), not for non-LGBT adults; the line now names its population and source.",
+   "check": "The from text matches. The 56% is Pew's February 2025 figure for all U.S. adults and the 86% is its January 2025 figure for LGBTQ adults (n0.e1 and n0.e0, both confirmed). The line now names the right population and the source.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4,
+    17
+   ],
+   "path": "research.needs[0].tie_claim",
+   "action": "reword",
+   "from": "A larger share of LGBTQ adults than of U.S. adults favor laws that protect transgender people from discrimination in jobs, housing and public spaces.",
+   "to": "A larger share of LGBT adults than of non-LGBT adults say they experienced at least one type of discrimination in daily life at least a few times in the past year.",
+   "why": "The need is legal protection from discrimination for the whole group; the Pew tie measured only support for protecting transgender people. KFF's corrected finding (65% against 40%) covers the whole group, so the Measured line and the tie now come from it.",
+   "check": "The from text matches. The new tie follows the corrected KFF item word for word ('at least a few times in the past year', LGBT against non-LGBT adults) and covers the whole group, as fault 4's fix asks. It keeps its comparison.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.needs[0].evidence[2].question",
+   "action": "reword",
+   "from": "Experienced at least one type of discrimination in daily life in the past year",
+   "to": "experienced at least one type of discrimination in daily life at least a few times in the past year",
+   "why": "This becomes the need's measure; the second reader corrected the finding to 'at least a few times in the past year', so the measure says the same.",
+   "check": "The from text matches. The measure now matches the corrected finding. Simulated, the line renders as '65% of LGBT adults against 40% of non-LGBT adults; measure: experienced ... at least a few times in the past year'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.needs[0].evidence[0]",
+   "action": "drop",
+   "from": "In Pew Research Center's January 2025 survey of 3,959 LGBTQ adults, 86% favored laws protecting transgender people from discrimination in jobs, housing and public spaces, including 90% of transgender adults.",
+   "to": "",
+   "why": "Support for protecting transgender people does not bear on the new tie (discrimination LGBT adults report), so it would be filed as evidence for a claim it does not show.",
+   "check": "The from text matches the finding. Support for protecting transgender people would be filed as evidence for the KFF tie, which it does not show. The 86% stays on the page in the argument row.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4,
+    16,
+    17
+   ],
+   "path": "research.needs[0].evidence[1]",
+   "action": "drop",
+   "from": "In Pew Research Center's February 2025 survey of 5,097 U.S. adults, which asked the same question, 56% supported policies protecting transgender people from discrimination, 8 points fewer than in 2022.",
+   "to": "",
+   "why": "U.S. adults' support for protecting transgender people does not bear on the new tie; the 86% against 56% comparison stays on the page in the argument row on firsthand discrimination.",
+   "check": "The from text matches the finding. It does not bear on the new tie, and the 56% stays in the reworded argument line (edit 6).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.needs[0].against[0]",
+   "action": "drop",
+   "from": "Most U.S. adults also favor such protections (56% in Pew's 2025 survey, and 72% for LGBTQ people generally in PRRI's 2025 American Values Atlas), so the gap is one of degree rather than of kind.",
+   "to": "",
+   "why": "An objection to the Pew comparison the tie no longer uses; the reworded objection to the tie carries the PRRI figure.",
+   "check": "The from text matches the point. As an objection to the KFF tie it argues nothing, and its PRRI figure is carried by the reworded tie objection, so a narrower wording would only repeat that objection.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "verdicts.ties[0].objection",
+   "action": "reword",
+   "from": "Most U.S. adults also favor nondiscrimination protections (56% in Pew's February 2025 survey, and 72% for LGBTQ people in PRRI's 2025 American Values Atlas), and the Pew question asked only about protecting transgender people, so the gap between LGBTQ adults and U.S. adults is one of degree on a narrower question than the need states.",
+   "to": "Most U.S. adults favor nondiscrimination protections for LGBTQ people (72% in PRRI's 2025 American Values Atlas), so the gap between LGBT and non-LGBT adults in discrimination reported may not mean a like gap in the need for legal protection from discrimination.",
+   "why": "The objection argued against the Pew tie on protecting transgender people, which is no longer the tie; it now argues against the KFF tie from the same PRRI source.",
+   "check": "The path is the tie objection, which may be reworded, and the from text matches. Without the change the objection would argue against a Pew question that is no longer the tie. The PRRI 72% is confirmed (n0.a0). 'Also' leans on a figure for LGBT adults that the tie page no longer shows, so it is dropped.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.arguments[2].premise",
+   "action": "reword",
+   "from": "Seeing openly LGBTQ politicians, public figures and characters makes the public more accepting of LGBTQ people.",
+   "to": "Having more openly LGBTQ politicians and public officials would make the public more accepting of LGBTQ people.",
+   "why": "Pew asked only about openly LGBTQ politicians or public officials; public figures and characters were not measured.",
+   "check": "The from text matches. Public figures and characters were not measured and are now gone, so the premise claims only what the 60% covers. 'Politicians and public officials' is no broader than the source's 'or'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.arguments[0]",
+   "action": "drop",
+   "from": "Civil law on marriage, sex and gender should not rest on religious teaching.",
+   "to": "",
+   "why": "Nothing on the row shows the argument carries weight with LGBTQ adults: the only basis is religious affiliation, which the row itself says is an inference, and its second line repeats the figures above it. The same PRRI figures stay in Divisions.",
+   "check": "The from text matches the premise. The only basis is religious affiliation, which the row admits is inferred, so nothing shows the group weighs the argument more. No narrower premise is measured. The PRRI figures stay in Divisions.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    7,
+    23
+   ],
+   "path": "research.splits[4].split",
+   "action": "reword",
+   "from": "About half of LGBTQ Americans are religiously unaffiliated, while the other half belong to Christian or other faiths.",
+   "to": "About half of LGBTQ Americans are religiously unaffiliated, and the rest include white Christians and people of non-Christian faiths.",
+   "why": "The figures under the row (51%, 18%, 12%) do not show an 'other half' belonging to Christian or other faiths; the headline now says only what they show, without repeating them.",
+   "check": "The from text matches. The figures shown (51%, 18%, 12%) support 'the rest include white Christians and people of non-Christian faiths', which fixes the unshown 'other half'. The headline repeats no figure.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.needs[9].tie_claim",
+   "action": "reword",
+   "from": "About the same share of LGBT Gen Z adults as of non-LGBT Gen Z adults say they will definitely or likely vote in the 2026 midterm elections.",
+   "to": "About the same share of LGBT Gen Z adults as of non-LGBT Gen Z adults say they will definitely or probably vote in the 2026 midterm elections.",
+   "why": "The Measured line's answer is 'probably'; the tie called it 'likely'.",
+   "check": "The from text matches. The corrected item says 'probably'. The tie now uses the Measured line's word for the same answer and keeps its comparison.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.needs[10].evidence[0].question",
+   "action": "reword",
+   "from": "Is rising prices an urgent crisis or a serious issue?",
+   "to": "Whether rising prices are an urgent crisis or a serious issue",
+   "why": "'Is rising prices ...?' was printed in quotation marks as the source's question, but it is ungrammatical and not the source's wording; as a measure it is shown without quotation marks.",
+   "check": "The from text matches. With no question mark the line renders as '; measure: whether rising prices are an urgent crisis or a serious issue' (simulated). It is no longer shown in quotation marks as if the source had asked it.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.stories[0].rejected_by",
+   "action": "reword",
+   "from": "Most LGBTQ Republicans: only 35% of them expected a negative impact on transgender people.",
+   "to": "Most LGBTQ Republicans did not say they expected harm to transgender people from the Trump administration's policies; only 35% of them expected a negative impact.",
+   "why": "That 35% expected a negative impact shows most did not say they expected harm, not that most reject the story.",
+   "check": "The from text matches. That 35% expected a negative impact supports only that most did not say they expected harm, and the new line claims no more. It stands alone without 'it'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.stories[1].rejected_by",
+   "action": "reword",
+   "from": "Not asked of other adults in the same survey.",
+   "to": "A minority of LGBTQ adults: 5% said the Republican Party is friendly toward gay, lesbian or bisexual people; Pew's January 2025 survey did not ask other adults.",
+   "why": "The line said only that other adults were not asked; the survey's own answer within the group (5% friendly) names who rejects the story.",
+   "check": "The from text matches, and naming the 5% fills the label. The second reader's note gives 13% neutral as well, who also do not say 'unfriendly', so 'few' understates who rejects the story. 'A minority' is true either way and matches the third story's wording.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.stories[3].rejected_by",
+   "action": "reword",
+   "from": "Not measured among other adults in the same survey.",
+   "to": "Not known: Pew's January 2025 survey did not ask other adults.",
+   "why": "The line did not answer who rejects the story; it now says that is not known and why.",
+   "check": "The from text matches. The line now answers the label ('Not known') and says why, with nothing added.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[2].evidence[1].group_reading",
+   "action": "reword",
+   "from": "28% of LGBTQ adults favor (January 2025)",
+   "to": "28% of LGBTQ adults (January 2025)",
+   "why": "'Favor' moves into the measure, so the line names the population and date first.",
+   "check": "The from text matches. 'Favor' moves into the measure, and the rendered line is '28% of LGBTQ adults (January 2025) against 56% of U.S. adults (February 2025)' (simulated).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[2].evidence[1].comparison_reading",
+   "action": "reword",
+   "from": "56% favor",
+   "to": "56% of U.S. adults (February 2025)",
+   "why": "The comparison side names its population and its survey's date (February 2025, stated in the finding), like the group side.",
+   "check": "The from text matches. The finding states the February 2025 survey of U.S. adults. No answer word is shared, so read_as leaves the reading as typed.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[2].evidence[1].question",
+   "action": "reword",
+   "from": "Favor or oppose banning gender transition care for minors",
+   "to": "favor banning gender transition care for minors",
+   "why": "The readings are shares in favor, so the measure says what is favored.",
+   "check": "The from text matches. Both readings are shares in favor, and the measure now says what is favored.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[5].evidence[1].group_reading",
+   "action": "reword",
+   "from": "17% of LGBTQ adults favor (January 2025)",
+   "to": "17% of LGBTQ adults (January 2025)",
+   "why": "'Favor' moves into the measure, so the line names the population and date first.",
+   "check": "The from text matches. The pattern is the same as in edit 21.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[5].evidence[1].comparison_reading",
+   "action": "reword",
+   "from": "47% favor; 34% oppose",
+   "to": "47% of U.S. adults (February 2025)",
+   "why": "The comparison side names its population and its survey's date (February 2025, stated in the finding), like the group side.",
+   "check": "The from text matches, and February 2025 is in the finding. The 34% opposed falls out of a favor-only reading, but it stays in the finding and the conclusions row, and the group side gives no oppose figure either.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[5].evidence[1].question",
+   "action": "reword",
+   "from": "Favor or oppose making it illegal to teach about gender identity in elementary schools",
+   "to": "favor making it illegal to teach about gender identity in elementary schools",
+   "why": "The readings are shares in favor, so the measure says what is favored.",
+   "check": "The from text matches. The measure now names what is favored.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[12].evidence[1].group_reading",
+   "action": "reword",
+   "from": "61% of LGBTQ adults favor (January 2025)",
+   "to": "61% of LGBTQ adults (January 2025)",
+   "why": "'Favor' moves into the measure, so the line names the population and date first.",
+   "check": "The from text matches. The pattern is the same as in edit 21.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[12].evidence[1].comparison_reading",
+   "action": "reword",
+   "from": "22% favor; 53% oppose",
+   "to": "22% of U.S. adults (February 2025)",
+   "why": "The comparison side names its population and its survey's date (February 2025, stated in the finding), like the group side.",
+   "check": "The from text matches, and February 2025 is in the finding. The 53% opposed stays in the finding and the conclusions row.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[12].evidence[1].question",
+   "action": "reword",
+   "from": "Favor or oppose requiring insurers to cover gender transition care",
+   "to": "favor requiring insurers to cover gender transition care",
+   "why": "The readings are shares in favor, so the measure says what is favored.",
+   "check": "The from text matches. The measure now names what is favored.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.needs[7].evidence[0].group_reading",
+   "action": "reword",
+   "from": "45%",
+   "to": "45% of LGBT adults",
+   "why": "The group's figure names its population, as the comparison's does.",
+   "check": "The from text matches. The line renders as '45% of LGBT adults against 17% of non-LGBT adults', using KFF's own population name.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.needs[8].evidence[0].group_reading",
+   "action": "reword",
+   "from": "66%",
+   "to": "66% of LGBTQ adults",
+   "why": "The group's figure names its population, as the comparison's does.",
+   "check": "The from text matches. The line renders as '66% of LGBTQ adults against 16% of non-LGBTQ adults', using Pew's population name.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.needs[7].evidence[0].question",
+   "action": "reword",
+   "from": "Frequent worry about work or employment",
+   "to": "frequent worry about work or employment",
+   "why": "A measure set mid-line after 'measure:' starts lower case.",
+   "check": "The from text matches. The renderer's lower_lead does not lower 'Frequent', so the change has to be made in the research. The field is shown only after 'measure:'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.needs[8].evidence[0].question",
+   "action": "reword",
+   "from": "Ever participated in LGBTQ-related events during Pride Month",
+   "to": "ever participated in LGBTQ-related events during Pride Month",
+   "why": "A measure set mid-line after 'measure:' starts lower case.",
+   "check": "The from text matches. 'Ever' is not in the renderer's list of common words, so the research field must carry the lower case.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.needs[3].evidence[0].question",
+   "action": "reword",
+   "from": "Threatened or harassed in daily life in the past year",
+   "to": "threatened or harassed in daily life in the past year",
+   "why": "A measure set mid-line after 'measure:' starts lower case.",
+   "check": "The from text matches, and only the capital changes, as fault 17 asks.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.needs[1].evidence[0].question",
+   "action": "reword",
+   "from": "Treated unfairly or with disrespect by a doctor or other health care provider in the past three years",
+   "to": "treated unfairly or with disrespect by a doctor or other health care provider in the past three years",
+   "why": "A measure set mid-line after 'measure:' starts lower case.",
+   "check": "The from text matches, and only the capital changes, as fault 17 asks.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[12].reasoning",
+   "action": "reword",
+   "from": "The Supreme Court held in 2025 that Tennessee's ban on such care for minors needs only a rational basis. LGBTQ adults already favor requiring insurers to cover this care at nearly three times the rate of U.S. adults (61% against 22%), and 87% of transgender adults favor it.",
+   "to": "In 2025 the Supreme Court upheld Tennessee's ban on puberty blockers and hormones for transgender minors, holding that the ban is not subject to the stricter review that courts give some laws. In Pew Research Center's January 2025 survey, 87% of transgender adults favored requiring health insurance companies to cover medical care for gender transitions.",
+   "why": "'Such care', 'this care' and 'it' pointed at the need line; 'rational basis' is legal jargon, put in the ruling's own plain terms (not subject to heightened scrutiny); the 61% against 22% repeated the Measured line. Nothing is added about adults, since the ruling concerned minors only.",
+   "check": "The from text matches. The jargon, the pointing words and the repeated 61% against 22% are gone, and the 87% is confirmed (n12.e0). But 'held that the ban is not subject to stricter review' drops what the old 'needs only a rational basis' carried, that the ban was upheld, which n2.e2's confirmed finding states. The corrected words keep it.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.not_found[8]",
+   "action": "reword",
+   "from": "No survey of transgender adults' own access to gender transition care after the 2025 Skrmetti ruling was found.",
+   "to": "No survey was found of transgender adults' own access to gender transition care since the Supreme Court's 2025 ruling upholding Tennessee's ban on puberty blockers and hormones for transgender minors.",
+   "why": "'Skrmetti' appears nowhere else on the page; the ruling is named as the page describes it elsewhere.",
+   "check": "The from text matches. The ruling is now described in words the confirmed finding n2.e2 supports, and the unexplained case name is gone.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.not_found[4]",
+   "action": "reword",
+   "from": "No survey of LGBTQ adults' views on religious exemptions for businesses after the 2023 303 Creative ruling was found.",
+   "to": "No survey was found of LGBTQ adults' views on religious exemptions for businesses since the Supreme Court's 2023 ruling that a web designer could refuse to make wedding websites for same-sex couples.",
+   "why": "'303 Creative' is a case name a general reader will not know; the ruling is said in plain words.",
+   "check": "The from text matches. The case name becomes a plain, accurate account of the 2023 ruling, and the gap reported is unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.not_found[9]",
+   "action": "reword",
+   "from": "GLAAD's own description of its mission could not be opened.",
+   "to": "GLAAD was looked for among the bodies that speak for LGBTQ adults, but its own description of its mission could not be opened.",
+   "why": "GLAAD appears nowhere else on the page; the line now says why it was looked for.",
+   "check": "The from text matches. The line now says why GLAAD was looked for, and it stands alone because GLAAD is named.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.organised",
+   "action": "reword",
+   "from": "No membership body speaks for all LGBTQ adults. National advocacy groups such as the Human Rights Campaign, which reports more than 3.6 million members and supporters, mobilise voters and press for policies and laws. Lambda Legal works through impact litigation, education and public policy. Research groups such as the Williams Institute at UCLA and the Movement Advancement Project track data and state laws. Local Pride events reach most of the group: 66% of LGBTQ adults have taken part in one at least once.",
+   "to": "No membership body speaks for all LGBTQ adults. National advocacy groups such as the Human Rights Campaign, which reports more than 3.6 million members and supporters, mobilise voters and press for policies and laws. Research groups such as the Williams Institute at UCLA and the Movement Advancement Project track data and state laws.",
+   "why": "Lambda Legal's work is described in Who speaks for them, and the Pride figure appears in the openness need and What They Did; both are said once.",
+   "check": "The from text matches. Lambda Legal is described in Who speaks for them, and the Pride figure stays in the openness need and What They Did. Nothing is changed in the sentences that remain.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.record[2].did",
+   "action": "reword",
+   "from": "Two-thirds of LGBTQ adults (66%) have taken part in Pride Month events at least once, against 16% of non-LGBTQ adults (Pew, 2025).",
+   "to": "Most LGBTQ adults have taken part in Pride Month events at least once.",
+   "why": "The headline repeated the 66% and 16% that its What shows it line gives.",
+   "check": "The from text matches. 66% supports 'most', and the What shows it line keeps the figures.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.record[0].did",
+   "action": "reword",
+   "from": "LGBT voters backed Kamala Harris over Donald Trump by 86% to 12% in the 2024 presidential election, by the NBC News exit poll.",
+   "to": "LGBT voters backed Kamala Harris over Donald Trump by a wide margin in the 2024 presidential election, by the NBC News exit poll.",
+   "why": "The headline repeated the 86% to 12% that its What shows it line gives.",
+   "check": "The from text matches. 86% to 12% is a wide margin, and the figures stay in the line beneath.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.record[1].did",
+   "action": "reword",
+   "from": "LGBT voters made up 8% of the 2024 electorate, the highest share on record, by the NBC News exit poll.",
+   "to": "LGBT voters made up the highest share of the electorate on record in 2024, by the NBC News exit poll.",
+   "why": "The headline repeated the 8% that its What shows it line gives.",
+   "check": "The from text matches. NBC says the 8% is the highest share on record, and the figure stays beneath.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.record[3].did",
+   "action": "reword",
+   "from": "Same-sex couples have married in large numbers since the 2015 Obergefell ruling: about 823,000 married same-sex couples by the Williams Institute's 2025 estimate.",
+   "to": "Same-sex couples have married in large numbers since the 2015 Obergefell ruling, by the Williams Institute's 2025 estimate.",
+   "why": "The headline repeated the 823,000 that its What shows it line gives.",
+   "check": "The from text matches. It is narrower, and the 823,000 stays in the What shows it line.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.record[4].did",
+   "action": "reword",
+   "from": "About one-fourth of married LGBTQ+ people in a Williams Institute survey published in June 2024 had taken steps, such as second-parent adoptions, out of concern that marriage equality might be challenged.",
+   "to": "Some married LGBTQ+ people in a Williams Institute survey published in June 2024 had taken steps, such as second-parent adoptions, out of concern that marriage equality might be challenged.",
+   "why": "The headline repeated the 'about one-fourth' that its What shows it line gives.",
+   "check": "The from text matches. 'Some' is narrower than 'about one-fourth', which the line beneath gives.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.splits[0].split",
+   "action": "reword",
+   "from": "Transgender adults oppose bans on gender transition care for minors far more than other LGBTQ adults do: in Pew's January 2025 survey, 75% of transgender adults opposed such bans, against 47% of gay or lesbian adults and 42% of bisexual adults.",
+   "to": "Transgender adults oppose bans on gender transition care for minors far more than gay or lesbian adults and bisexual adults do.",
+   "why": "The headline repeated the 75%, 47% and 42% that its What shows it line gives.",
+   "check": "The from text matches. It names the two comparison groups the finding measures and repeats no figures.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.splits[1].split",
+   "action": "reword",
+   "from": "Bisexual adults, more than half of LGBTQ adults and mostly women, are much less often out than gay or lesbian adults: 47% say no one in their extended family knows, against 13% of gay or lesbian adults.",
+   "to": "Bisexual adults, more than half of LGBTQ adults and mostly women, are much less often out to their extended family than gay or lesbian adults are.",
+   "why": "The headline repeated the 47% and 13% that its What shows it line gives.",
+   "check": "The from text matches. 47% against 13% not out to anyone in their extended family supports 'much less often out to their extended family', which is narrower than before.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.splits[3].split",
+   "action": "reword",
+   "from": "LGBTQ identity is concentrated among young adults: 23% of adults under 30 identify as LGBTQ+, against 3% or less of adults 50 and older.",
+   "to": "LGBTQ identity is concentrated among young adults and is far less common among adults 50 and older.",
+   "why": "The headline repeated the 23% and 3% that its What shows it line gives.",
+   "check": "The from text matches, and the 23%, 10% and 3% or less support it.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.needs[2].against[0].point",
+   "action": "reword",
+   "from": "Fewer than half of LGBTQ adults (48%) oppose these bans and 23% neither favor nor oppose them, so firm opposition is concentrated among transgender adults rather than spread across the group.",
+   "to": "In Pew Research Center's January 2025 survey, fewer than half of LGBTQ adults (48%) opposed making it illegal for health care professionals to give people under 18 medical care for a gender transition, and 23% neither favored nor opposed such a law.",
+   "why": "'These bans' pointed at the need above; the sentence now names the law Pew asked about. The clause that firm opposition is concentrated among transgender adults is left out: the second reader found strong opponents are mostly not transgender.",
+   "check": "The from text matches. 'These bans' is replaced by the law Pew asked about, and 48% opposed and 23% neither are confirmed (n2.a0). The clause the second reader found weak is dropped. 'Such a law' points within its own sentence.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    25
+   ],
+   "path": "research.needs[7].against[1].point",
+   "action": "reword",
+   "from": "Federal law already bars firing workers for being gay or transgender, since the Supreme Court's 2020 Bostock ruling, so part of this need is met in law.",
+   "to": "Federal law has barred employers from firing workers for being gay or transgender since the Supreme Court's 2020 Bostock ruling, so part of the need of LGBTQ adults for steady work without unfair treatment by employers is already met in law.",
+   "why": "'This need' pointed at the need above; the sentence now names it.",
+   "check": "The from text matches. The Bostock holding is confirmed (n7.a1), and 'this need' now names the need, so the sentence stands on its own. It passes the standalone check.",
+   "round": 1
+  }
+ ],
+ "turned_down": [],
+ "unfixed": [
+  {
+   "fault_id": 2,
+   "reason": "The research gives only the share of LGBTQ adults in favor of requiring transgender athletes to compete by sex at birth (29%); the share opposed, which would show more of the group rejects than accepts, is not in the research or the second reader's items. The heading 'Most of the group rejects' over the 48% plurality on the minors' care ban is the site's label, not research wording.",
+   "round": 1
+  },
+  {
+   "fault_id": 5,
+   "reason": "The fix is a fresh tie audit (the Pride tie being true by the way the group is picked and not bearing on fear), which no rewording does. The only comparison figure the research has for this need is Pride attendance; the 57% who avoid showing affection has no comparison group, so it cannot serve as the tie.",
+   "round": 1
+  },
+  {
+   "fault_id": 6,
+   "reason": "The line under the title comes from the group's entry in the wave file (its compare field), not from the research, so no research edit reaches it. Each row already names its own population, and the record note's account of the comparison has been brought in line with the page's names.",
+   "round": 1
+  }
+ ]
+}

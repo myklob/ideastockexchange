@@ -1,0 +1,558 @@
+{
+ "key": "military-veterans",
+ "edits": [
+  {
+   "fault_ids": [
+    0,
+    13
+   ],
+   "path": "research.needs[10].evidence[1].comparison_reading",
+   "action": "drop",
+   "from": "45%",
+   "to": "",
+   "why": "The Iran poll's 45% of all registered voters was the only comparison figure under the Ukraine need, so it became that need's Measured line though it is about a different action and a different comparison group. Without it the need shows the no-figure line the other likely needs show; the Iran figure stays in the finding and in Why the need would follow.",
+   "check": "The 'from' (45%) is the value at the path. The tie only picks a finding that has both readings, and need 10 has no prevalence, so the Measured line falls back to the no-figure line, which fixes faults 0 and 13. The 45% stays in the finding, so nothing is lost.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[5].evidence[0].question",
+   "action": "reword",
+   "from": "Confidence in President Biden's ability to use military force wisely",
+   "to": "Share not at all confident in President Biden's ability to use military force wisely, September 2021",
+   "why": "49% and 33% are the shares NOT AT ALL confident, so the measure now says so and gives the survey's month, instead of reading as if veterans had more confidence.",
+   "check": "The 'from' matches. n5.e0 confirms that 49% and 33% are the shares not at all confident, and its note confirms September 2021. The new label is a measure name and says what the figures count, which fixes fault 1.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[5].need",
+   "action": "reword",
+   "from": "Military veterans need a commander in chief they trust to use military force wisely, a need Pew surveys documented in 2021.",
+   "to": "Military veterans need a commander in chief they trust to use military force wisely.",
+   "why": "Pew measured confidence in one president, not a need, and the row itself says the tie does not show the need, so the sourcing clause is dropped and the need states only the need.",
+   "check": "The 'from' matches. Dropping the sourcing clause is the fix fault 2 names, and the need still stands on its own.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2,
+    8
+   ],
+   "path": "research.needs[3].need",
+   "action": "reword",
+   "from": "Military veterans need U.S. troops sent to war only when the gains to the country justify the costs, a need surveys documented in 2019.",
+   "to": "Military veterans need U.S. troops sent to war only when the gains to the country justify the costs.",
+   "why": "The 2019 surveys asked about one war, not about a need, so the clause claiming surveys documented the need is dropped.",
+   "check": "The 'from' matches. This is the fix faults 2 and 8 name. No number is lost, since the measured figures stay in the evidence.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.needs[3].evidence[0].question",
+   "action": "reword",
+   "from": "Whether the war in Afghanistan was worth fighting",
+   "to": "Share saying the war in Afghanistan was not worth fighting, 2019",
+   "why": "58% and 59% are the shares saying the war was NOT worth fighting, so the measure now says that and gives the year.",
+   "check": "The 'from' matches. n3.e0 confirms that 58% and 59% are the shares saying the war was not worth fighting, and the finding states the year 2019. This fixes fault 8.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    14,
+    3
+   ],
+   "path": "research.arguments[2]",
+   "action": "drop",
+   "from": "Military service builds discipline and patriotism that set those who served apart from those who did not.",
+   "to": "",
+   "why": "The argument repeats the story about discipline and patriotism on the same Pew figure; the point is kept once, as the story, which now carries both figures. Dropping it also removes the Who weighs it less line that put an all-adults figure on adults who have not served.",
+   "check": "Path and premise match. The argument states the same proposition as story s1 and rests on the same Pew figure. Edit 13 puts both figures on the story, so dropping the argument loses nothing. Fault 14 asks for this drop, and the drop also removes fault 3's mislabelled line.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.arguments[2].weighed_less_by",
+   "action": "reword",
+   "from": "U.S. adults who have not served, about a third of whom in 2019 did not say disciplined better describes those who served.",
+   "to": "U.S. adults as a whole, about a third of whom in 2019 did not say disciplined better describes those who served.",
+   "why": "The 67% figure is of all U.S. adults, veterans included, as the source and the row's comparison group say, so the line no longer credits it to adults who have not served (kept in case the row is not dropped).",
+   "check": "The 'from' matches, and the edit applies even after the drop. The 67% is of all adults (a2 note, comparison_group 'U.S. adults'), so 'U.S. adults as a whole' is the correct population. This is fault 3's own fix, and it is harmless if the row is dropped.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.arguments[1]",
+   "action": "drop",
+   "from": "Military force used against a hostile government can make the United States safer.",
+   "to": "",
+   "why": "The only evidence is support for one action in Iran, the same sentence the conclusion row already carries; no figure shows veterans weigh the belief that force makes the country safer more than others, so the row is dropped rather than reuse the Iran poll a fifth time.",
+   "check": "Path and premise match. The only evidence is the Iran-support figure, which the conclusion row already carries word for word, and no source shows that veterans weigh the safety belief more than others. A narrower wording would just repeat the conclusion, so fault 13 is met by dropping the row.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.stories[3].story",
+   "action": "reword",
+   "from": "Many military veterans and military families hold that politicians and society are leaving veterans and military families behind.",
+   "to": "Many military veterans hold that politicians and society are leaving veterans and military families behind.",
+   "why": "The group excludes military families, so the story now says what veterans hold; veterans were 431 of the 731 polled, so for almost 80% of all respondents to agree most veterans must have agreed.",
+   "check": "The 'from' matches. This is the wording fault 4 asks for. Veterans were 431 of the 731 polled, so almost 80% of all respondents agreeing means a clear majority of veterans agreed. 'Many military veterans hold' is supported, and it is narrower than the old subject.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.stories[3].evidence.finding",
+   "action": "reword",
+   "from": "In a September 2026 Change Research poll for Common Defense of 431 veterans, 156 active-duty troops and 144 family members, almost 80% agreed that veterans and military families are being left behind by politicians and society.",
+   "to": "In a September 2026 Change Research poll for Common Defense of 431 veterans, 156 active-duty troops and 144 family members, almost 80% of all respondents, not of veterans alone, agreed that veterans and military families are being left behind by politicians and society.",
+   "why": "Makes plain that the almost 80% is of all respondents, as the source's quote says, and not a figure for veterans alone.",
+   "check": "The 'from' matches. The source's quote says 'almost 80% of respondents', and the s3 note says respondents are not veterans alone. Making that plain is narrower, supported, and finishes fault 4's fix.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.splits[2].split",
+   "action": "reword",
+   "from": "Women veterans lean differently from men: in IAVA's October 2024 survey of its post-9/11 members, 61% of women backed Kamala Harris, while members as a whole split 43% Harris to 42% Trump.",
+   "to": "Among the post-9/11 members of Iraq and Afghanistan Veterans of America (IAVA), women backed Kamala Harris more than members as a whole did in October 2024.",
+   "why": "The figures set IAVA's women members against all members, women included, and give no figure for men or for all women veterans, so the division now says exactly that.",
+   "check": "Right in aim: women members are set against all IAVA members, not against men, which matches sp2. But the new headline repeats its What shows it line figure for figure (61%, 43%, 42%), which is the repetition fault 20 lists and edits 37-39 remove elsewhere. Without the figures the headline fixes fault 5 and they stay in What shows it.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "research.splits[1].split",
+   "action": "reword",
+   "from": "Veterans divide sharply by race in party loyalty: in 2024, 72% of White veterans leaned Republican, while 82% of Black veterans leaned Democratic.",
+   "to": "Veterans divide sharply by race in party loyalty: in Pew's analysis of registered voters in its surveys through 2023, most White veterans identified with or leaned toward the Republican Party, while most Black veterans identified with or leaned toward the Democratic Party.",
+   "why": "The figures come from Pew's analysis of registered voters in its surveys through 2023 and count those who identified with or leaned toward a party, as the corrected finding says, not leaners in 2024.",
+   "check": "Right in aim: the corrected sp1 finding gives Pew's analysis of registered voters through 2023 and 'identified with or leaned toward', so fault 6 is fixed. But the new headline is the What shows it line almost word for word, the very fault 20 names. 'Most' is true of 72% and 82%, and both figures stay in What shows it.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.stories[2].evidence.finding",
+   "action": "reword",
+   "from": "In Pew's 2019 survey, 46% of veterans said the VA was doing an excellent or good job meeting veterans' needs.",
+   "to": "In Pew's 2019 survey, fewer than half (46%) of all veterans said the VA was doing an excellent or good job meeting veterans' needs.",
+   "why": "States the source's own framing, fewer than half (46%), so the figure plainly supports a story that the VA falls short.",
+   "check": "The 'from' matches. 'Fewer than half (46%) of all veterans' is the source's own wording in the quote, and it fixes fault 9.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.stories[1].evidence.finding",
+   "action": "reword",
+   "from": "In Pew's 2019 survey, 84% of veterans said disciplined better describes those who served, against 67% of all adults.",
+   "to": "In Pew's 2019 survey, 84% of veterans said disciplined better describes those who served and 71% said patriotic does, against 67% and 59% of all adults.",
+   "why": "Adds veterans' patriotic figure (71%) and all adults' (59%) from the same Pew piece, as the research's own readings give them, so both halves of the story have evidence for the group.",
+   "check": "The 'from' matches. The s1 note and the research's readings give 71% patriotic for veterans and 59% for all adults from the same Pew piece. This fixes fault 10.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[0].evidence[0].group_reading",
+   "action": "reword",
+   "from": "Rate 56.5% higher for male veterans; 99.9% higher for female veterans",
+   "to": "Suicide rate 56.5% higher for male veterans and 99.9% higher for female veterans",
+   "why": "Names what the rate is and joins the two figures, so the Measured line no longer opens on a bare 'Rate'.",
+   "check": "The 'from' matches. The line now names the suicide rate and joins the two figures, keeping both numbers. With edits 15 and 16 it renders as '...higher for female veterans against the rate for U.S. adults of the same sex who have not served', which fixes fault 15.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15,
+    18
+   ],
+   "path": "research.needs[0].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "Baseline rate",
+   "to": "the rate for U.S. adults of the same sex who have not served",
+   "why": "Replaces the stray 'Baseline rate' with what the comparison is, so the line reads: Suicide rate 56.5% higher for male veterans and 99.9% higher for female veterans against the rate for U.S. adults of the same sex who have not served.",
+   "check": "The 'from' matches. Emptying the reading, as the fault suggested, would make the filer drop this finding from the Measured line altogether. Naming the baseline instead keeps the page's most serious figure and removes the stray 'Baseline rate'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15,
+    18
+   ],
+   "path": "research.needs[0].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "Non-veteran U.S. adults of the same sex",
+   "to": "U.S. adults of the same sex who have not served",
+   "why": "Uses the page's one name for the comparison group, keeping 'of the same sex' that the suicide figures need.",
+   "check": "The 'from' matches. It uses the page's one name for the comparison group (fault 18) and keeps 'of the same sex', which the figures need.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[0].evidence[0].year",
+   "action": "reword",
+   "from": "2024",
+   "to": "2026",
+   "why": "The report was published in 2026 (its title says so); the data year 2024 is already in the measure. With the year matching the title, every row cites the report the same way.",
+   "check": "The 'from' (2024) matches. The second reader's note and the title give 2026 as the publication year, and the data year 2024 stays in the measure and finding. With the year in the title, the citation shows no conflicting '(2024)'. This fixes fault 16.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[0].evidence[1].year",
+   "action": "reword",
+   "from": "2024",
+   "to": "2026",
+   "why": "Same report, cited with its publication year so it is named one way everywhere.",
+   "check": "The 'from' matches. Same report, so it now carries the same publication year, and the finding keeps 'In 2024'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[1].evidence[2].year",
+   "action": "reword",
+   "from": "2024",
+   "to": "2026",
+   "why": "Same report, cited with its publication year so it is named one way everywhere.",
+   "check": "The 'from' matches. Same report. The year field is the research's own, since n1.e2's correction does not override it, and the finding keeps 'In 2024'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[7].evidence[0].year",
+   "action": "reword",
+   "from": "2024",
+   "to": "2026",
+   "why": "Same report, cited with its publication year so it is named one way everywhere.",
+   "check": "The 'from' matches. Same report, and the finding keeps the 2001 and 2024 data years.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.record[2].evidence.year",
+   "action": "reword",
+   "from": "2024",
+   "to": "2026",
+   "why": "The What They Did row cited the 2026 report as '(2024)'; with its publication year it reads as the other row citing it does.",
+   "check": "The 'from' matches. The What They Did citation now reads like the other record row citing the report, which fixes fault 16 where the reader saw it.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.needs[1].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "Non-veteran U.S. adults",
+   "to": "U.S. adults who have not served",
+   "why": "One name for the comparison group: U.S. adults who have not served.",
+   "check": "The 'from' matches. It gives the comparison group one name, as fault 18 asks, and renders as '44.9% against 20% of U.S. adults who have not served'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.needs[1].tie_claim",
+   "action": "reword",
+   "from": "A larger share of military veterans than of non-veteran adults owned a firearm in 2015.",
+   "to": "A larger share of military veterans than of U.S. adults who have not served owned a firearm in 2015.",
+   "why": "One name for the comparison group: U.S. adults who have not served.",
+   "check": "The 'from' matches. The tie keeps its 'A larger share of X than of Y' form with the unified comparison name, and the Measured line still picks n1.e0.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.needs[2].tie_claim",
+   "action": "reword",
+   "from": "A larger share of military veterans than of non-veterans say a candidate's military background makes the candidate more likely to earn their vote.",
+   "to": "A larger share of military veterans than of U.S. adults who have not served say a candidate's military background makes the candidate more likely to earn their vote.",
+   "why": "One name for the comparison group: U.S. adults who have not served.",
+   "check": "The 'from' matches. The new name matches n2.e0's comparison_group, and the tie form is kept.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.needs[4].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "Non-veterans",
+   "to": "U.S. adults who have not served",
+   "why": "One name for the comparison group: U.S. adults who have not served.",
+   "check": "The 'from' matches. BLS nonveterans are civilians who never served on active duty, so the unified name fits.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.needs[4].tie_claim",
+   "action": "reword",
+   "from": "About the same share of military veterans as of non-veterans in the labor force were unemployed in 2025.",
+   "to": "Among those in the labor force, about the same share of military veterans as of U.S. adults who have not served were unemployed in 2025.",
+   "why": "One name for the comparison group, keeping the labor-force qualifier the unemployment rate needs.",
+   "check": "The 'from' matches. It keeps 'about the same share of X as of Y', so the common-ground test still matches. The labor-force scope now clearly covers both groups, and 'those in' is not a dangling pointer.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.needs[5].tie_claim",
+   "action": "reword",
+   "from": "A larger share of military veterans than of non-veterans said in September 2021 that they were not at all confident in President Biden's ability to use military force wisely.",
+   "to": "A larger share of military veterans than of U.S. adults who have not served said in September 2021 that they were not at all confident in President Biden's ability to use military force wisely.",
+   "why": "One name for the comparison group: U.S. adults who have not served.",
+   "check": "The 'from' matches. It gives the comparison group one name, matching n5.e0's comparison_group, and the tie form is kept.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.needs[7].tie_claim",
+   "action": "reword",
+   "from": "A larger share of military veterans than of non-veteran adults would oppose further cuts to the VA workforce.",
+   "to": "A larger share of military veterans than of U.S. adults who have not served would oppose further cuts to the VA workforce.",
+   "why": "One name for the comparison group: U.S. adults who have not served.",
+   "check": "The 'from' matches. It gives the comparison group one name, and the tie form is kept.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.needs[8].tie_claim",
+   "action": "reword",
+   "from": "A larger share of military veterans than of non-veteran adults would oppose cutting VA disability compensation to reduce the federal deficit.",
+   "to": "A larger share of military veterans than of U.S. adults who have not served would oppose cutting VA disability compensation to reduce the federal deficit.",
+   "why": "One name for the comparison group: U.S. adults who have not served.",
+   "check": "The 'from' matches. It gives the comparison group one name, and the tie form is kept.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.needs[9].tie_claim",
+   "action": "reword",
+   "from": "A larger share of military veterans than of non-veteran adults support permanent legal status for Afghans who worked with U.S. forces.",
+   "to": "A larger share of military veterans than of U.S. adults who have not served support permanent legal status for Afghans who worked with U.S. forces.",
+   "why": "One name for the comparison group: U.S. adults who have not served.",
+   "check": "The 'from' matches. It gives the comparison group one name, and the tie form is kept.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.needs[10].tie_claim",
+   "action": "reword",
+   "from": "A larger share of military veterans than of non-veteran adults support sending U.S. military aid to Ukraine.",
+   "to": "A larger share of military veterans than of U.S. adults who have not served support sending U.S. military aid to Ukraine.",
+   "why": "One name for the comparison group: U.S. adults who have not served.",
+   "check": "The 'from' matches. It gives the comparison group one name, and the tie form is kept.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.arguments[0].evidence.finding",
+   "action": "reword",
+   "from": "In an August 2025 Gallup survey, 77% of veterans said candidates with military backgrounds are more likely to earn their vote, against 52% of non-veterans.",
+   "to": "In an August 2025 Gallup survey, 77% of veterans said candidates with military backgrounds are more likely to earn their vote, against 52% of U.S. adults who have not served.",
+   "why": "One name for the comparison group in the What shows it line, matching the row's comparison group.",
+   "check": "The 'from' matches. The What shows it line now uses the same name as the row's comparison_group, as fault 18 asks, and the figures are unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.conclusions[2].evidence.finding",
+   "action": "reword",
+   "from": "In a September 2021 Pew survey, 60% of veterans said the Biden administration had done a poor job on the Afghanistan withdrawal, against 47% of non-veterans.",
+   "to": "In a September 2021 Pew survey, 60% of veterans said the Biden administration had done a poor job on the Afghanistan withdrawal, against 47% of U.S. adults who have not served.",
+   "why": "One name for the comparison group in the What shows it line, matching the row's comparison group.",
+   "check": "The 'from' matches. The What shows it line now uses the same name as the row's comparison_group, and the figures are unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.needs[6].evidence[0].question",
+   "action": "reword",
+   "from": "Support for the current U.S. military action in Iran",
+   "to": "Support for the U.S. military action in Iran, April 2026",
+   "why": "'Current' goes out of date; the measure now names the poll's month, April 2026.",
+   "check": "The 'from' matches. The finding and n6.e0 state April 2026, and dropping 'current' fixes fault 19.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.needs[10].evidence[1].question",
+   "action": "reword",
+   "from": "Support for the current U.S. military action in Iran",
+   "to": "Support for the U.S. military action in Iran, April 2026",
+   "why": "'Current' goes out of date; the measure now names the poll's month, April 2026.",
+   "check": "The 'from' matches. The date is the same April 2026 poll. The change is harmless once edit 0 takes the reading off the Measured line.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.conclusions[0].evidence.question",
+   "action": "reword",
+   "from": "Support for the current U.S. military action in Iran",
+   "to": "Support for the U.S. military action in Iran, April 2026",
+   "why": "'Current' goes out of date; the measure now names the poll's month, April 2026.",
+   "check": "The 'from' matches. The date is stated in the finding, and the label is the same as in edits 34 and 35.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.record[2].did",
+   "action": "reword",
+   "from": "Veterans enrolled in VA health care in growing numbers, from 19.5% of all veterans in 2001 to 50.1% in 2024.",
+   "to": "A growing share of veterans enrolled in VA health care from 2001 to 2024.",
+   "why": "The headline repeated its What shows it line; it now states the act without the figures, which stay in What shows it.",
+   "check": "The 'from' matches. The source measures a share that rose from 2001 to 2024, so 'a growing share' is accurate. The headline no longer repeats its What shows it line, which fixes fault 20, and the figures stay below.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.splits[0].split",
+   "action": "reword",
+   "from": "Post-9/11 veterans found the return to civilian life harder than earlier veterans did: in 2019, about half of post-9/11 veterans said readjusting was difficult, against about one in five pre-9/11 veterans.",
+   "to": "Post-9/11 veterans were more likely than veterans who served before 9/11 to say in 2019 that readjusting to civilian life was difficult.",
+   "why": "The headline repeated its What shows it line; it now states the division without the figures, which stay in What shows it.",
+   "check": "The 'from' matches. The sp0 quote supports post-9/11 veterans being more likely than pre-9/11 veterans to call readjusting difficult in 2019. The repetition is gone, fixing fault 20, and the figures stay in What shows it.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.splits[3].split",
+   "action": "reword",
+   "from": "Combat veterans struggled more after service: in 2019, 46% of veterans with combat experience said readjusting was difficult, against 18% of those without it.",
+   "to": "Veterans with combat experience were more likely than veterans without it to say in 2019 that readjusting to civilian life was difficult.",
+   "why": "The headline repeated its What shows it line; it now states the division without the figures, and says what the survey measured (saying readjusting was difficult) rather than 'struggled'.",
+   "check": "The 'from' matches. sp3 supports it, and 'saying readjusting was difficult' is what was measured. 'It' points at 'combat experience', which the sentence names. This fixes fault 20.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.needs[10].need",
+   "action": "reword",
+   "from": "Military veterans need the United States to deter attacks on allies such as Ukraine and Taiwan by giving them military support.",
+   "to": "Military veterans need the United States to deter attacks on partners such as Ukraine and Taiwan by giving them military support.",
+   "why": "The scenario on the same row calls Ukraine and Taiwan U.S. partners, so the need uses the same word; 'allies' stays where the VFW's platform is reported.",
+   "check": "The 'from' matches. The need now uses the same word as its own scenario, 'partner', and 'allies' stays where the VFW is quoted. This fixes fault 22.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.size_evidence.year",
+   "action": "reword",
+   "from": "2024",
+   "to": "2025",
+   "why": "The Census release is the 2025 Veterans Day Facts for Features; with 2025 the citation no longer shows a 2024 year after a 2025 title. The size line already gives 2024 as the year counted.",
+   "check": "The 'from' matches. The release is the Census Bureau's 2025 Facts for Features, per its title, its 2025 URL and the verdict note. With 2025 the citation shows no clashing year, and the size line keeps 2024 as the year counted. This fixes fault 23.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.conclusions[3].conclusion",
+   "action": "reword",
+   "from": "Advising a young person to join the military was good advice in 2019.",
+   "to": "Joining the military was worth recommending to a young person in 2019.",
+   "why": "Plain wording of what was asked, whether people would advise a young person to join, instead of calling advice good advice.",
+   "check": "The 'from' matches. It rewords the conclusion plainly around what was asked (whether to advise a young person to join), keeps the date and adds no claim. This fixes fault 24.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    25
+   ],
+   "path": "research.needs[0].against[0].point",
+   "action": "reword",
+   "from": "PTSD, often linked to this need, is only slightly more common among veterans (7% over a lifetime) than among adults in general (6%), and VA's page gives no year for these figures.",
+   "to": "PTSD, often linked to veterans' need for mental health care, is only slightly more common among veterans (7% over a lifetime) than among adults in general (6%), and the VA's page on how common PTSD is gives no year for either figure.",
+   "why": "Names what 'this need' and 'these figures' pointed at (veterans' need for mental health care; the 7% and 6% on VA's PTSD page), so the objection stands on its own and is no longer held back. Figures and source unchanged.",
+   "check": "The 'from' matches. It names the need and the page in place of 'this need' and 'these figures', and keeps 7%, 6% and the source. n0.a0's note confirms the page gives no year. It passes the standalone check.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    26
+   ],
+   "path": "verdicts.ties[5].objection",
+   "action": "reword",
+   "from": "Military veterans' lower confidence in President Biden in 2021 may reflect party more than service, since Pew reports that veterans are more likely than non-veterans to align with the Republican Party and gives no veteran gap within each party on this question.",
+   "to": "Military veterans' lower confidence in President Biden in 2021 may reflect party more than service, since Pew reports that veterans are more likely than non-veterans to align with the Republican Party and gives no veteran gap within each party on confidence in President Biden's ability to use military force wisely.",
+   "why": "Names what 'this question' pointed at (confidence in President Biden's ability to use military force wisely), so the objection stands on its own and is no longer held back.",
+   "check": "The 'from' matches the tie objection, which this edit may reword. Naming the question in place of 'this question' adds no claim and passes the standalone check, so the objection is no longer held back.",
+   "round": 1
+  }
+ ],
+ "turned_down": [],
+ "unfixed": [
+  {
+   "fault_id": 11,
+   "reason": "The heading line 'Compared with U.S. adults who have not served, or all U.S. adults where a source gives only totals.' comes from the group's entry in the wave list (its 'compare' field in tools/static-site/groups/wave_c.json), not from the research, so no research or verdict edit can reach it. The research's own comparison note already says that where a source reports only all adults or all registered voters, the comparison names that group, and that sentence is shown under How well the record speaks for all of them. The heading must be changed in the wave entry at filing.",
+   "round": 1
+  }
+ ]
+}

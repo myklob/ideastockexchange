@@ -160,9 +160,9 @@ Kinds of argument this group weighs more heavily than others do.
 
 ## Conclusions Others Do Not Share
 
-Conclusions most of this group accepts or rejects where most of the comparison group does the opposite.
+Conclusions more of this group accepts than rejects, or the reverse, where the comparison group leans the other way.
 
-| Most of the group accepts | Most of the group rejects |
+| More of the group accepts than rejects | More of the group rejects than accepts |
 |---|---|
 | [a conclusion that could headline a page as a claim]<br>Measured: [e.g. 70% of [group] against 35% of U.S. adults] · [source] | [a conclusion]<br>Measured: [reading] · [source] |
 
@@ -244,7 +244,7 @@ Maslow names the kind of need; the arguments set its validity. The rung is a lab
 | Safety | Protection from violence, crime and war; an income they can count on, savings that hold their value, a legal order that applies tomorrow the way it did today. Financial needs sit here: "homeowners need to protect the value of their homes", "renters need a lease that cannot be cancelled on a whim". |
 | Belonging | A family, a community, a congregation, a country and a team to belong to. Every form of group solidarity. The need to belong is valid; what the group does to outsiders is a separate need, scored separately, and often below the floor. |
 | Esteem | To be respected, heard and credited. Officials need to be seen as honest; voters need to be answered; workers need their effort recognized. Status needs fail the mirror test: status is scarce by definition. |
-| Self-actualization | To grow, create, learn, worship and choose for themselves. These lose to survival when the two collide and win on their own arguments when they do not. |
+| Growth and purpose (Maslow's self-actualization) | To grow, create, learn, worship and choose for themselves. These lose to survival when the two collide and win on their own arguments when they do not. |
 | Asks others to lose | Not a rung. Needs that fail the criteria outright: domination (our group needs the other group kept down), tribal winning (we need them to lose), pretext (a belonging need worn as a disguise), and manufactured needs that exist only if a false claim is true. Listed only where the record documents them. |
 
 ### Bad Motives Are Scored, Not Deleted

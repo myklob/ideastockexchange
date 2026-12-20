@@ -1,0 +1,320 @@
+{
+ "key": "gun-owners",
+ "edits": [
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[8].need",
+   "action": "reword",
+   "from": "Gun owners need sellers to confirm that a buyer is not barred by law from having a gun, as most said in 2017.",
+   "to": "Gun owners need private gun sales and sales at gun shows to go through a background check, as most said in 2017.",
+   "why": "The survey asked only about background checks on private and gun-show sales, so the need is now worded to match that question.",
+   "check": "The from text matches. The need now names exactly the Pew item (private sales and gun-show sales). 'As most said in 2017' rests on the confirmed 77%. This is the reviewer's own suggested fix.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[8].tie_claim",
+   "action": "reword",
+   "from": "Most gun owners, like most non-gun owners, favored background checks on private and gun-show sales in 2017.",
+   "to": "Gun owners were nearly as likely as non-gun owners to favor background checks on private and gun-show sales in 2017 (77% against 87%).",
+   "why": "The research marks this need as shared with most, but the old wording of the tie did not say so in a form the site recognises, so the need was listed with the needs that move owners more. The tie now compares the two groups as shared ground, which moves the need to Common Ground, and it states that owners were 10 points lower (77% against 87%).",
+   "check": "The from text matches. 'Nearly as likely as' keeps a comparison and matches the common-ground rule (the SAME check in apply.py), so the need moves to Common Ground as the research marks it. Giving both figures, 77% against 87%, makes the 10-point gap plain, which the fault asked for. Every number comes from the confirmed n8.e0.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    25,
+    0
+   ],
+   "path": "research.needs[8].against[0].point",
+   "action": "reword",
+   "from": "The NRA, the largest gun-rights organisation, opposes expanding background checks, so the organised movement acts against this need.",
+   "to": "The NRA, the largest gun-rights organisation, opposes expanding background checks, so the organised movement acts against the need of gun owners for background checks on private and gun-show sales.",
+   "why": "The sentence was held back from the page because 'this need' pointed at nothing in the sentence. It now names the need itself.",
+   "check": "The from text matches. It replaces 'this need' with the need written out, so the standalone check no longer holds the sentence back. Nothing else changes.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[9].evidence[0].group_reading",
+   "action": "reword",
+   "from": "54% of gun owners",
+   "to": "54% of gun owners favor a federal database of gun sales",
+   "why": "The figure did not say what it counted, so readers took it as the share who object. Naming the answer (favor a federal database of gun sales) shows it is a stand-in measure about a government database, not card tracking.",
+   "check": "The from text matches. The answer counted is now named. read_as renders the line as 'Favor a federal database of gun sales: 54% of gun owners against 80% of U.S. adults who do not own a gun', so it can no longer be read as the share who object. It also shows the measure concerns a government sales database. The wording follows the confirmed n9.e0 finding.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[9].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "80%",
+   "to": "80% favor a federal database of gun sales",
+   "why": "The comparison figure now names the same answer, so the line reads 'Favor a federal database of gun sales: 54% of gun owners against 80% of U.S. adults who do not own a gun'.",
+   "check": "The from text matches. It names the same answer as edit 3, so the shared answer is printed once at the head of the line. The 80% is unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.needs[4].need",
+   "action": "reword",
+   "from": "Gun owners need the government kept from compiling a list of who owns which guns, a need last surveyed among owners in 2017.",
+   "to": "Gun owners need records of gun sales kept out of a federal government database.",
+   "why": "The measure is a federal database of gun sales, not a list of who owns which guns. The need is now worded to that measure. The ending 'a need last surveyed' is cut because the survey measured support for a database, not a need.",
+   "check": "The from text matches. The need now matches the measure, a federal database of gun sales, and drops the unsupported 'list of who owns which guns'. It also drops the 'a need last surveyed' ending, as the fault's fix asked. 'Federal' is narrower than 'the government'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.arguments[2].premise",
+   "action": "reword",
+   "from": "The argument that records of gun sales lead to a registry of owners carries more weight with gun owners than with non-owners.",
+   "to": "Objections to a federal government database tracking gun sales carry more weight with gun owners than with non-owners.",
+   "why": "The evidence never mentions a registry of owners. It shows only that fewer owners than non-owners favored a federal sales database (54% against 80%). The row now says only what that figure supports.",
+   "check": "The from text matches. It drops the registry argument, which no evidence shows owners hold. It keeps only what 54% against 80% supports: objections to a federal sales database weigh more with owners. This is close to the fix the fault proposed.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.arguments[2].weighed_less_by",
+   "action": "reword",
+   "from": "U.S. adults who do not own a gun, 80% of whom favored a federal sales database in 2017",
+   "to": "U.S. adults who do not own a gun",
+   "why": "The 80% already appears in the evidence line directly above, so repeating it added nothing.",
+   "check": "The from text matches. It cuts the 80% that the line above already gives, as the fault's fix asked. The comparison group stays named.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.stories[2]",
+   "action": "drop",
+   "from": "Many in the organised gun-rights movement hold that background checks on every gun transfer would build a registry of who owns guns.",
+   "to": "",
+   "why": "This is the NRA's position, not a story gun owners are shown to tell. The row's own figure shows 77% of owners favored the checks it argues against.",
+   "check": "The from text matches the story. The row states an NRA position and is sourced only to an NRA page. Its own rejection figure shows 77% of owners favored the checks it argues against. No narrower wording makes it a story owners are shown to tell, so dropping it is right.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "research.stories[3]",
+   "action": "drop",
+   "from": "Many in the organised gun-rights movement hold, as the NRA wrote in 2019, that letting law-abiding people carry guns deters violent crime.",
+   "to": "",
+   "why": "Its only source is one NRA web page, which does not show that gun owners widely tell this story. Its rejection figure measures support for a carry policy, not doubt that carrying deters crime.",
+   "check": "The from text matches. One NRA page shows the organisation's claim, not that owners widely tell it, and the rejection figure measures a carry policy, not doubt about deterrence. No narrower true wording fits Stories They Tell.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.splits[4]",
+   "action": "drop",
+   "from": "Adults in gun-owning households are more open to stricter laws than people who personally own a gun.",
+   "to": "",
+   "why": "Adults in gun-owning households include people who do not own a gun, so this is not a division inside the group. It also sets two polls with different questions side by side.",
+   "check": "The from text matches. Adults in gun-owning households include non-owners, so the row is not a division inside the group. It also compares two polls that asked different questions. Nothing narrower fits Divisions.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.needs[0].evidence[1].group_reading",
+   "action": "reword",
+   "from": "71% of gun owners",
+   "to": "71% of gun owners say gun ownership does more to increase safety",
+   "why": "The question offers two answers and the line did not say which one the 71% gave. It now names the answer.",
+   "check": "The from text matches. It names the answer counted, as the confirmed n0.e1 finding words it. It renders as 'Say gun ownership does more to increase safety: 71% of gun owners against 37% of U.S. adults who do not own a gun', with the question after it.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.needs[0].evidence[1].comparison_reading",
+   "action": "reword",
+   "from": "37%",
+   "to": "37% say gun ownership does more to increase safety",
+   "why": "The comparison figure now names the same answer, so the line reads 'Say gun ownership does more to increase safety: 71% of gun owners against 37% of U.S. adults who do not own a gun'.",
+   "check": "The from text matches. It names the same answer as edit 11, so the answer is printed once. The 37% is unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.needs[6].need",
+   "action": "reword",
+   "from": "Gun owners need self-defense law that does not require a person attacked in public to retreat before using force, a need surveyed in 2019.",
+   "to": "Gun owners need self-defense law that does not require a person attacked in public to retreat before using force.",
+   "why": "The survey measured support for stand-your-ground laws, not a need. The ending is cut, and the Measured line still gives the 2019 figures.",
+   "check": "The from text matches. It only cuts the 'a need surveyed in 2019' ending, which the fault and the second reader both flagged. The Measured line keeps the 2019 figures.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.stories[0].rejected_by",
+   "action": "reword",
+   "from": "Most U.S. adults who do not own a gun: 61% of them said in 2023 that gun ownership does more to decrease safety (Pew Research Center).",
+   "to": "Most U.S. adults who do not own a gun: 61% of them said in 2023 that gun ownership in the United States does more to decrease safety (Pew Research Center).",
+   "why": "Pew asked about gun ownership in the country as a whole. The line now keeps that scope, so it no longer reads as non-owners denying that a gun keeps its owner safe. The site's word check refuses 'this country', so 'the United States' is used.",
+   "check": "The from text matches. 'In the United States' restores the country-wide scope of Pew's question ('in this country', a U.S. survey). The standalone check would flag 'this country'. The 61%, the 2023 date and the source are unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.needs[7].need",
+   "action": "reword",
+   "from": "Gun owners need guns kept away from people whose mental illness or crisis makes them a danger to themselves or others.",
+   "to": "Gun owners need people with mental illnesses kept from buying guns.",
+   "why": "The measure covers only preventing people with mental illnesses from buying guns. Common ground on removing guns from a person in crisis was not shown, so that part is cut.",
+   "check": "The from text matches. The need now says exactly what the Pew item measured (87% against 89%). The second reader's tie objection says common ground on removing guns in a crisis is not shown, so 'crisis' and 'danger to themselves or others' are rightly cut from a Common Ground need.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    12
+   ],
+   "path": "research.record[2].did",
+   "action": "reword",
+   "from": "Gun-owning households voted for Donald Trump over Kamala Harris by a 26-point margin in the 2024 presidential election.",
+   "to": "Voters in gun-owning households, who include people who do not own a gun themselves, favored Donald Trump over Kamala Harris by 26 points in the 2024 presidential election.",
+   "why": "Households do not vote. The figure is for voters in gun-owning households, a stand-in population that includes non-owners, as the size finding shows: about four in ten adults live with a gun, against 32% who own one. The sentence now names that population.",
+   "check": "The from text matches. It names the population measured, voters in gun-owning households, as in the confirmed r2 finding. Its note that these voters include non-owners rests on the confirmed size finding (32% own a gun, about four in ten live with one). The figure, names and year are unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.needs[3].need",
+   "action": "reword",
+   "from": "Gun owners need semi-automatic rifles and high-capacity magazines to remain legal to buy and keep.",
+   "to": "Gun owners need assault-style weapons and high-capacity ammunition magazines to remain legal to buy and keep.",
+   "why": "The need now names the two items the survey asked about: assault-style weapons and high-capacity ammunition magazines. 'Semi-automatic rifles' was wider than what was measured.",
+   "check": "The from text matches. The need now names the two items Pew asked about (n3.e0 and n3.e1), and 'semi-automatic rifles', which was wider than what was measured, is gone.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.needs[3].tie_claim",
+   "action": "reword",
+   "from": "A smaller share of gun owners than of non-gun owners favor banning assault-style weapons.",
+   "to": "A smaller share of gun owners than of non-gun owners favor banning assault-style weapons and banning high-capacity ammunition magazines.",
+   "why": "The tie covered only weapons, so half the need had no figure under it. It now also covers magazines, which the need's confirmed magazine finding (45% against 78% favor a ban) supports.",
+   "check": "The from text matches. The added magazine half rests on the confirmed n3.e1 finding (45% against 78% favor a ban). The tie now covers both halves of the need and keeps the 'smaller share of X than of Y' form.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[11].reasoning",
+   "action": "reword",
+   "from": "About a third of gun owners said in 2017 that they hunt often or sometimes, and 38% called hunting a major reason they own a gun, while hunters were 14.4 million of the U.S. population aged 16 and older in 2022. Losing public land would fall harder on gun owners than on other adults.",
+   "to": "About a third of gun owners said in 2017 that they hunt often or sometimes, and 38% called hunting a major reason they own a gun. A separate federal survey counted 14.4 million hunters aged 16 and older in the United States in 2022; that is a count of people, not a share of adults, and its year and ages differ from the 2017 owner figure. Losing public land would fall harder on gun owners than on other adults.",
+   "why": "The old wording made 14.4 million look like a share of the population that could be set against 34%. The line now says it is a head count from a different year and age range.",
+   "check": "The from text matches, and the aim is right: it says the 14.4 million is a count, not a share, from a different year and age range. But 'a head count of everyone who hunted that year' is broader than the source, which counted only hunters aged 16 and older. The corrected words keep the count to what the source states.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[11].need",
+   "action": "reword",
+   "from": "Gun owners who hunt, about a third of owners in 2017, need wildlife and public land open to hunting.",
+   "to": "Gun owners who hunt need public land kept open to hunting.",
+   "why": "'Wildlife ... open to hunting' was garbled. 'About a third' repeated the Share line (34%) and the Why line, so it is cut.",
+   "check": "The from text matches. It removes the garbled 'wildlife ... open to hunting' and the 'about a third' that repeats the Share line. This is the reviewer's own suggested wording.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[11].scenario",
+   "action": "reword",
+   "from": "If federal public lands are sold or closed to hunting, gun owners who hunt will need other land open to them.",
+   "to": "If federal public lands used for hunting are proposed for sale or for closure to hunters, gun owners who hunt will need that land kept open to them.",
+   "why": "The scenario asked for other land while the need asks for public land kept open. Both now ask for the same thing.",
+   "check": "The from text matches. The scenario now asks for what the need asks for: public land kept open. 'Proposed for sale or for closure' keeps the condition coherent, since land already sold cannot be kept open. As a hypothetical, it asserts no fact, and 'used for hunting' narrows it.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.not_found[8]",
+   "action": "reword",
+   "from": "Results of the National Firearms Survey by William English could not be opened.",
+   "to": "Results of the National Firearms Survey by William English, a different survey from the 2021 National Firearms Survey published in Annals of Internal Medicine, could not be opened.",
+   "why": "Two surveys share one name. The line now says the survey that could not be opened is not the one cited under Divisions, so the cited division no longer looks unsourced.",
+   "check": "The from text matches. The research and the second reader's sp1 note credit the cited 2021 National Firearms Survey to Miller, Zhang and Azrael in Annals of Internal Medicine, so English's survey is a different one. The line now says so and the cited division no longer looks unsourced.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.record[1].did",
+   "action": "reword",
+   "from": "Gun buyers kept up a high pace after the 2020 surge, with an estimated 26.2 million first-time gun owners from 2020 through 2024.",
+   "to": "An estimated 26.2 million people bought a gun for the first time from 2020 through 2024, with first-time buyers falling from about 8.4 million in 2020 to about 3.9 million in 2024.",
+   "why": "The row's own figures show first-time buying falling from 8.4 million to 3.9 million, which contradicts 'kept up a high pace'. The 2023 figure (4.3 million) was slightly above 2022 (4.2 million), so the new wording gives the first and last years and does not say the number fell every year. It now uses one name, first-time buyers.",
+   "check": "The from text matches. Every figure (26.2, 8.4 and 3.9 million; 2020 through 2024) comes from the confirmed r1 finding and quote, and they add up (8.4+5.4+4.2+4.3+3.9 = 26.2). It drops 'kept up a high pace', which the row's own figures contradict, and uses one name, first-time buyers.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.definition",
+   "action": "reword",
+   "from": "Gun owners are U.S. adults who personally own a firearm, about a third of adults in 2023. They are a smaller population than the roughly four in ten adults who live in a household with a gun, which includes people who do not own one themselves. They are also distinct from the organised gun-rights movement (the NRA, Gun Owners of America, the firearm industry's National Shooting Sports Foundation and state rifle associations), whose members are a minority of owners: 19% of owners said they belonged to the NRA in 2017.",
+   "to": "Gun owners are U.S. adults who personally own a firearm. They are a smaller population than the adults who live in a household with a gun, which includes people who do not own one themselves. They are also distinct from the organised gun-rights movement (the NRA, Gun Owners of America, the firearm industry's National Shooting Sports Foundation and state rifle associations), whose members are a minority of owners.",
+   "why": "The opening paragraph repeated the size figures ('about a third', 'four in ten') from How many and the 19% NRA figure from How they are organised. Those two sections keep them. The repeated comparison sentence is added by the site's code and is not changed here.",
+   "check": "The from text matches. It cuts only the repeated size figures and the repeated 19% NRA figure, which How many and How they are organised still carry. The distinction from household members and from the organised movement stays.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.record[4].evidence.year",
+   "action": "reword",
+   "from": "2023",
+   "to": "2024",
+   "why": "The source reports the NRA's audit completed in July 2024, and its title says 'last year' of the 2023 figures, so it was published in 2024. Other citations give the year the source was published.",
+   "check": "The from text matches. Normally a date is not changed, but the source's own words fix this one. The quote says the audit was completed in July 2024, and the title calls the 2023 figures 'last year', so the piece was published in 2024. The 2023 date contradicts the row itself. The other citations give the year of publication.",
+   "round": 1
+  }
+ ],
+ "turned_down": [],
+ "unfixed": []
+}

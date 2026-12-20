@@ -1,0 +1,268 @@
+{
+ "key": "hispanic-americans",
+ "edits": [
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.needs[3].evidence[0].group_reading",
+   "action": "reword",
+   "from": "48.1% own",
+   "to": "48.1% of Hispanic householders own",
+   "why": "The Measured figure counts Hispanic householders, not all Hispanic adults. The reading now names that population, as the finding and tie do. The site's reading builder turns it into 'Own: 48.1% of Hispanic householders against 65.5% of all U.S. householders'.",
+   "check": "The from text matches exactly. The n3.e0 finding and the second reader's note both count Hispanic householders. The reading builder turns it into 'Own: 48.1% of Hispanic householders against 65.5% of all U.S. householders', which names the population as the fault asks.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.needs[5].evidence[0].group_reading",
+   "action": "reword",
+   "from": "31% extremely or very worried",
+   "to": "31% of Latino workers extremely or very worried",
+   "why": "The figure counts Latino workers, which the finding and tie both say. The reading names them, so the line no longer passes for all Hispanic adults. It reads 'Extremely or very worried: 31% of Latino workers against 15% of all U.S. workers'.",
+   "check": "The from text matches. The finding says Latino workers, and the n5.e0 note confirms the section is about workers. The builder gives 'Extremely or very worried: 31% of Latino workers against 15% of all U.S. workers'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.needs[7].evidence[0].group_reading",
+   "action": "reword",
+   "from": "86% extremely or very important",
+   "to": "86% of Hispanic parents with children under 18 extremely or very important",
+   "why": "The figure counts Hispanic parents with children under 18, as the finding and its quote state. The reading now names them, matching the comparison of White parents with children under 18.",
+   "check": "The from text matches. The finding, its quote and the n7.e0 note all say Hispanic parents with children under 18. The builder gives 'Extremely or very important: 86% of Hispanic parents with children under 18 against 67% of White parents with children under 18'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.needs[8].evidence[0].group_reading",
+   "action": "reword",
+   "from": "59% very important",
+   "to": "59% of Latino registered voters very important",
+   "why": "The figure counts Latino registered voters, not all Hispanic adults, as the finding and tie say. The reading now names them. It reads 'Very important: 59% of Latino registered voters against 61% of all registered voters'.",
+   "check": "The from text matches. The n8.e0 finding counts Latino registered voters. The builder gives 'Very important: 59% of Latino registered voters against 61% of all registered voters'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "verdicts.items[20].group_reading",
+   "action": "reword",
+   "from": "85% very important",
+   "to": "85% of Latino registered voters very important",
+   "why": "items[20] is n4.e0, a corrected item, so its reading is the one the page shows. The corrected finding counts Latino registered voters, and the reading now names them. It reads 'Very important: 85% of Latino registered voters against 81% of all registered voters'.",
+   "check": "items[20] is n4.e0, a corrected item whose group_reading is exactly '85% very important', and its corrected finding counts Latino registered voters. Its comparison_reading is empty, so the merge keeps the original 81%, and the line reads 'Very important: 85% of Latino registered voters against 81% of all registered voters'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.splits[4].split",
+   "action": "reword",
+   "from": "Hispanic voters along the Texas border have swung harder than Hispanic voters nationally: Trump drew 29% in the Rio Grande Valley in 2016 and carried all four of its counties in 2024, while in the 2026 midterms a small poll of Rio Grande Valley Latino voters found them backing Democratic House candidates 71% to 28%.",
+   "to": "Hispanic voters along the Texas border may have swung harder toward Trump than Hispanic voters nationally, to judge by county results that count every voter and not Hispanic voters alone: in 2024 Trump won 14 of the 18 Texas counties within 20 miles of the border and flipped Starr County by 16 points, a 76-point swing from his 60-point loss there in 2016.",
+   "why": "The row now says its figures are county results that count every voter, and it hedges the comparison to match. The figures it gives are the ones in the row's confirmed ProPublica finding. The 2026 Rio Grande Valley poll (71% to 28%) had no source on the row and read as the opposite of 'swung harder', so it is taken out instead of being left without a source. The national swing the row compares against is on the What They Did row from Pew's validated voters.",
+   "check": "The from text matches. No confirmed evidence anywhere in the file backs the 2026 Rio Grande Valley poll (71% to 28%), the 29% in 2016 or 'all four of its counties', and the r3 note does not mention the subsample. A narrower wording could not keep them. Every figure in the new text is in the confirmed sp4 finding (14 of 18 counties, 16 points, 76-point swing, 60-point loss in 2016). The row now says the figures are county results for every voter and hedges the comparison, which fixes both the mislabelling and the contradiction.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.arguments[4].premise",
+   "action": "reword",
+   "from": "Arguments from firsthand experience of immigration enforcement in one's own area carry more weight with Hispanic adults, who are more likely to have seen it.",
+   "to": "Arguments from seeing or hearing of immigration enforcement in one's own area carry more weight with Hispanic adults than with White adults, since a larger share of Hispanic adults than of White adults have seen or heard of ICE arrests or raids nearby.",
+   "why": "The corrected finding (a4) measures having 'seen or heard of' ICE arrests or raids nearby (74% against 50%), not firsthand experience. The argument now uses the finding's own words, and it names White adults, the comparison that 'Who weighs it less' already gives.",
+   "check": "The from text matches. 'Seen or hearing of' replaces 'firsthand experience', as the corrected a4 finding requires (74% against 50%, seen or heard of ICE arrests or raids). Naming White adults makes the claim narrower and matches 'Who weighs it less'. The new text is close to the fault's own suggested fix.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    12
+   ],
+   "path": "research.conclusions[2]",
+   "action": "drop",
+   "from": "Children growing up today will have a better standard of living than their parents have.",
+   "to": "",
+   "why": "Respondents were asked about their own children, not all children, so the row turns a personal expectation into a general belief. The same 53% against 29% already carries the story about living better than parents and the argument on progress across generations.",
+   "check": "The from text matches. The conclusion turns respondents' expectations for their own children into a general claim. The same 53% against 29% figures already carry story s2 and argument a3, so the drop loses nothing. The fault and the second reader both recommend dropping it.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    12
+   ],
+   "path": "research.conclusions[3]",
+   "action": "drop",
+   "from": "Adults today have a better standard of living than their parents had.",
+   "to": "",
+   "why": "Respondents described their own standard of living, not that of all adults today. The same 57% against 44% already carries the story that Hispanic adults live better than their parents did.",
+   "check": "The from text matches. The conclusion generalises respondents' reports of their own standard of living, and story s2 already carries the same 57% against 44%. Dropping it is the fault's recommended fix.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.conclusions[5]",
+   "action": "drop",
+   "from": "Health care costs are difficult to afford.",
+   "to": "",
+   "why": "The row reports a household's own difficulty paying for care. That is a condition, not a conclusion the comparison group rejects. Its figure and source (KFF, 55% against 39%) are already the health care need's Measured line.",
+   "check": "The from text matches. The row reports a condition, not a conclusion the comparison group rejects, and no narrower wording would make it one. The KFF figures (55% against 39%) stay on the health care need's Measured line.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.comparison",
+   "action": "reword",
+   "from": "U.S. adults, and non-Hispanic or White adults where the source gives them; for voting questions, all registered voters or all validated voters.",
+   "to": "U.S. adults, or non-Hispanic adults, White adults, White parents, all U.S. workers, all U.S. householders or all registered voters where a source gives them.",
+   "why": "The record paragraph's closing sentence is built from this field. It now names every comparison the page uses: White parents, all U.S. workers and all U.S. householders had been missing. All validated voters is gone, because no row compares the group with them. It reads 'Figures on this page compare the group with U.S. adults, or, where a source gives only those, non-Hispanic adults, ...'. Once the heading line says the same, the build leaves this sentence out as a repeat.",
+   "check": "The from text matches, and the aim is right: name the comparisons the needs actually use and drop 'all validated voters', which no row uses. But 'where a source gives only those' claims that no source on those rows also gives a U.S.-adults figure, and the evidence does not support that. The n5.e0 quote itself says 'compared with 15% among all U.S. adults', and the traffic-stop source is titled 'Latinos worry more than other U.S. adults'. The corrected words keep the full list without the unsupported 'only'. The edit cannot change the heading line, because that comes from the wave file's compare field. It does make the record paragraph's sentence accurate.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.stories[1].rejected_by",
+   "action": "reword",
+   "from": "Hispanic adults who voted for Trump in 2024, of whom 31% say the situation worsened and 40% say it stayed about the same.",
+   "to": "Most Hispanic adults who voted for Trump in 2024: 31% of them say the situation of Hispanics worsened and 40% say the situation stayed about the same.",
+   "why": "31% of these voters hold the story, so not all of them reject it. 'Most' now says how many do, in the same form as the line under the story above. The situation is named so the line stands on its own.",
+   "check": "The from text matches. With 31% holding the story, 'Most' is correct, and the line now has the same form as story 0's line. Both percentages are kept, and naming 'the situation of Hispanics' lets the line stand on its own.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.record[1].did",
+   "action": "reword",
+   "from": "In AP VoteCast, Latino voters gave Trump 42% in 2024, up from 35% in 2020, with Latino men (47%) more likely than Latino women (38%) to vote for him.",
+   "to": "Latino men voted for Trump more often than Latino women in 2024 (47% against 38%), according to AP VoteCast, a survey of voters that put Trump's share of Latino voters at 42%, up from 35% in 2020, and Harris's at 56%, a lower Trump share and a higher Harris share than Pew's study of validated voters found.",
+   "why": "The row now opens with what is new, the gap between men and women (47% against 38%, confirmed in the r1 note), instead of its source. It says the 42% and 56% come from a survey of voters that differs from Pew's validated count, so readers can tell why the shares differ from 48% and 51% in the row above. No new figures are added.",
+   "check": "The from text matches. Every figure (47%, 38%, 42%, 35%, 2020, 56%) is in the confirmed r1 note or finding. The comparison with Pew's validated voters (48% Trump, 51% Harris) is true by row r0, and it tells the reader why the shares differ. The row now opens with what is new, as the fault asks.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.arguments[0].premise",
+   "action": "reword",
+   "from": "Appeals to the cost of living and the state of the economy weigh more with Hispanic Democrats than with other Democrats.",
+   "to": "Appeals to the cost of living and the state of the economy weighed more in 2024 with Latino Harris supporters than with Harris supporters as a whole.",
+   "why": "The finding compares Latino Harris supporters (80%) with all Harris supporters (68%), not Hispanic Democrats with other Democrats. The claim now names the same two groups, with the finding's year.",
+   "check": "The from text matches. The a0 finding compares Latino Harris supporters with all Harris supporters in 2024 (80% against 68%). The new claim names the same two groups and the year, which is narrower and consistent with the finding.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.arguments[0].weighed_less_by",
+   "action": "reword",
+   "from": "Democratic voters as a whole, who in 2024 put health care and Supreme Court appointments ahead of the economy.",
+   "to": "Harris supporters as a whole.",
+   "why": "'Democratic voters as a whole' was a third name for the comparison. 'Who weighs it less' now names the comparison the finding measured. The ranking of health care and court appointments had no confirmed figure on the row.",
+   "check": "The from text matches. Nothing confirmed on the row backs the clause about health care and Supreme Court appointments, so dropping it is right. The line now names the same comparison as the finding, as the fault asks.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.arguments[1].premise",
+   "action": "reword",
+   "from": "Arguments about immigration policy weigh more in the votes of Hispanic Democrats than in the votes of other Democrats.",
+   "to": "Arguments about immigration policy weighed more in 2024 with Latino Harris supporters than with Harris supporters as a whole.",
+   "why": "The finding compares Latino Harris supporters (51%) with all Harris supporters (39%). The claim now names those groups, with the finding's year.",
+   "check": "The from text matches. The a1 finding compares Latino Harris supporters with all Harris supporters (51% against 39%). The claim now uses those groups and the 2024 year.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.arguments[1].weighed_less_by",
+   "action": "reword",
+   "from": "Democratic voters as a whole, 39% of whom called immigration very important in 2024.",
+   "to": "Harris supporters as a whole.",
+   "why": "The line called the people behind the 39% 'Democratic voters', but they are all Harris supporters, and it repeated the finding's figure. It now names the same comparison as the claim and the finding, without the repeat.",
+   "check": "The from text matches. The edit drops the repeated 39% and the wrong name 'Democratic voters', exactly as fault 18 asks, and it now names the finding's comparison.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.record[3].did",
+   "action": "reword",
+   "from": "Hispanic voters swung back toward Democrats in the 2026 midterms, giving Democratic House candidates 67% of their votes, 11 points above Harris's 2024 share as measured by the same pollster.",
+   "to": "Hispanic voters swung back toward Democrats in the 2026 midterms: a BSP Research poll for UnidosUS and allied groups found Democratic House candidates won 67% of the Latino vote, 11 points above the 56% that UnidosUS cites for Harris in 2024.",
+   "why": "The row now gives the 2024 figure the 11 points are counted from: the 56% for Harris in the UnidosUS release's own words. It drops 'as measured by the same pollster', which the second reader found the release does not show.",
+   "check": "The from text matches. Giving the 56% as the figure UnidosUS cites, and dropping 'as measured by the same pollster', fixes the fault, and 11 points is kept as the research gives it. But in the new sentence 'their votes' now follows 'UnidosUS and allied groups' and 'Democratic House candidates', so it no longer clearly means Hispanic voters. The release's own words, 'the Latino vote', remove the ambiguity.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.splits[2].split",
+   "action": "reword",
+   "from": "Immigrant generation divides Hispanic adults on language and on deportation: in 2022, 93% of immigrant Latinos could hold a conversation in Spanish against 34% of the third or higher generation, and in 2025 U.S.-born Latinos were more likely than immigrants to support deporting all immigrants living in the country illegally (17% against 7%).",
+   "to": "Immigrant generation divides Hispanic adults on language and on deportation: in 2022, 93% of immigrant Latinos could hold a conversation in Spanish against 34% of the third or higher generation, and in 2025, according to Pew's November 2025 report \"Majorities of Latinos Disapprove of Trump and His Policies on Immigration, Economy\", U.S.-born Latinos were more likely than immigrants to support deporting all immigrants living in the country illegally (17% against 7%).",
+   "why": "The row's source is the 2022 language survey. The 2025 figures (17% against 7%) come from Pew's November 2025 report, page 33 (the second reader's sp2 note). The sentence now names that report, so the figures can be traced. That report is already cited on other rows of the page.",
+   "check": "The from text matches. The sp2 note confirms that page 33 of Pew's November 2025 report backs the 17% against 7%, and the report's exact title appears as a source title elsewhere in the research. Naming it lets a reader trace the 2025 figures, which is one of the fixes fault 21 offers. No number is changed.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.splits[0].split",
+   "action": "reword",
+   "from": "Religion divides Hispanic voters: Latino Protestants leaned toward Trump in 2024 while Latino Catholics and the religiously unaffiliated leaned toward Harris, and in October 2025, 55% of Latino evangelical Protestants disapproved of the Trump administration's immigration approach, against 70% of Latino Catholics.",
+   "to": "Religion divides Hispanic voters: Latino Protestants leaned toward Trump in 2024 while Latino Catholics and the religiously unaffiliated leaned toward Harris, and in October 2025, according to Pew's November 2025 report \"Majorities of Latinos Disapprove of Trump and His Policies on Immigration, Economy\", 55% of Latino evangelical Protestants disapproved of the Trump administration's immigration approach, against 70% of Latino Catholics.",
+   "why": "The row's source is a 2024 report. The October 2025 figures (55% against 70%) come from Pew's November 2025 report, page 31 (the second reader's sp0 note). The sentence now names that report, so the figures can be traced.",
+   "check": "The from text matches. The sp0 note confirms that page 31 of the November 2025 report gives the October 2025 figures (55% against 70%), and the title is exact. No number or date is changed.",
+   "round": 1
+  }
+ ],
+ "turned_down": [],
+ "unfixed": [
+  {
+   "fault_id": 15,
+   "reason": "The line under the heading ('Compared with U.S. adults, and non-Hispanic adults where a source splits them') does not come from the research. It comes from the comparison typed for the group in the wave list (wave_c.json), and these edits can change only the research or a corrected verdict. The record paragraph's sentence now names every comparison the page uses. The heading has to be changed in the wave list to match, for example 'Compared with U.S. adults, or with non-Hispanic adults, White adults, White parents, all U.S. workers, all U.S. householders or all registered voters where a source gives only those.' Once its words match, the build leaves the record paragraph's repeat out.",
+   "round": 1
+  },
+  {
+   "fault_id": 10,
+   "reason": "The 2026 Rio Grande Valley poll (Latino voters backing Democratic House candidates 71% to 28%, a 176-voter subsample) needs a row of its own with the UnidosUS 2026 Midterm Election Voter Poll release as its source. Edits can only reword or drop: they cannot add a row or a second source. So the figure was taken out of the border row instead of being left there without a source, and the row no longer says the region swung back in 2026.",
+   "round": 1
+  },
+  {
+   "fault_id": 11,
+   "reason": "The reviewer also asked that the 2025 finding be filed again under its correct source. That finding is that Hispanic adults who had seen ICE activity nearby were more likely than those who had not to say it made their area feel less safe (58% against 32%). Its source is Pew's November 2025 report 'Majorities of Latinos Disapprove of Trump and His Policies on Immigration, Economy'. Filing it means adding a finding, which edits cannot do. The argument has been reworded to the 'seen or heard of' measure that its corrected finding shows.",
+   "round": 1
+  },
+  {
+   "fault_id": 4,
+   "reason": "The second reader's other point, that every Measured line says the answer twice ('85% very important against 81% very important'), is about how the site lays out the line and is being fixed in the site's code. Named in each reading, the group's population lets that code say the answer once ('Very important: 85% of Latino registered voters against 81% of all registered voters').",
+   "round": 1
+  }
+ ]
+}

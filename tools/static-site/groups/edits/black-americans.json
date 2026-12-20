@@ -1,0 +1,375 @@
+{
+ "key": "black-americans",
+ "edits": [
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.conclusions[5]",
+   "action": "drop",
+   "from": "Selective colleges should not consider race and ethnicity in admissions.",
+   "to": "",
+   "why": "Only 29% of Black adults disapproved, with 47% approving and 24% not sure, so no majority of the group rejects or accepts the conclusion. The split is already listed among the objections to the college need.",
+   "check": "The words match. With 47% approving, 29% disapproving and 24% not sure, no majority of Black adults accepts or rejects the conclusion, so no rewording fits Conclusions Others Do Not Share. The 47/29/24 split stays on the page as an objection under the college need (n8.a1).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.record[5]",
+   "action": "drop",
+   "from": "The NAACP filed an amicus brief in Brnovich v. DNC in January 2021, arguing that Section 2 of the Voting Rights Act must not be limited.",
+   "to": "",
+   "why": "One organisation's court filing is not something Black Americans did, and the NAACP speaks for its members, not the whole group. The filing stays as evidence under the Voting Rights Act need.",
+   "check": "The words match. The row records one organisation's court filing, not something Black Americans did, and the research's own record note says the NAACP speaks for its members, not the whole group. Making the NAACP plain as the actor would still leave a row that is not about the group. The filing stays as confirmed evidence under the Voting Rights Act need (n12.e1).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.arguments[0]",
+   "action": "drop",
+   "from": "Personal and family experience of racial mistreatment is strong evidence of how institutions treat Black people.",
+   "to": "",
+   "why": "The only evidence measures how many people feel they must guard their appearance to be treated fairly in health care. It does not show that the group treats personal experience as strong evidence about institutions, or who weighs that argument less.",
+   "check": "The words match. The corrected evidence (a0) measures how many feel they must guard their appearance to be treated fairly in health care. It does not show anyone weighing the premise, so the argument is not shown. A narrower wording that the evidence supports would be a belief about how providers treat patients. That is a story, not an argument, and it would still leave the unsupported 'Who weighs it less' line. Dropping the row is right.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "research.needs[9].evidence[0].group_reading",
+   "action": "reword",
+   "from": "About 4 in 10 voters under 45 in each racial and ethnic group",
+   "to": "About 4 in 10 voters under 45 across racial and ethnic groups, Black voters among them (no separate figure for Black voters under 45 is given)",
+   "why": "Names the pooled population the figure covers and says Black voters under 45 are part of it, since the source gives no separate figure for Black voters.",
+   "check": "Right in aim: it names the pooled population and says Black voters under 45 are part of it. But the second reader's note says only that the article gives no separate figure for Black voters under 45. 'No separate figure for Black voters' is broader, and the same article does give figures for young Black voters on other questions. The corrected words narrow it to the claim the note supports.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "research.needs[9].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "About 4 in 10",
+   "to": "about 4 in 10",
+   "why": "The comparison figure comes mid-line after 'against', so it starts lower case.",
+   "check": "The words match. read_as keeps the comparison figure's capital in the middle of the line ('against About 4 in 10 voters ...'), and the lower-case form gives 'against about 4 in 10 voters under 45 of other races and ethnicities'. No figure changes.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.splits[4].split",
+   "action": "reword",
+   "from": "Black Americans split on police presence in 2020: 20% wanted police to spend more time in their area, 61% the same and 19% less, and only 22% favored abolishing police departments.",
+   "to": "A minority of Black Americans wanted police to spend less time in their area in 2020 (19%), and 22% favored abolishing police departments.",
+   "why": "81% wanting the same or more police time is broad agreement, as the Common Ground need says, so the real division is the minority who wanted less.",
+   "check": "Right in aim: the real division is the minority who wanted less, and the 81% belongs to Common Ground. But 'wanted less policing' is broader than either measure (less police time in their area, abolishing departments) and could take in other forms of less policing, such as budget cuts, which neither figure measures. The corrected words state only the two measured figures.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.splits[4].evidence.finding",
+   "action": "reword",
+   "from": "In Gallup's summer 2020 panel, 20% of Black Americans wanted more police time in their area, 61% the same and 19% less, and 22% favored abolishing police departments.",
+   "to": "In Gallup's summer 2020 panel, 20% of Black Americans wanted police to spend more time in their area, 61% the same amount of time and 19% less.",
+   "why": "The evidence line now gives the full breakdown that the headline leaves out, instead of repeating the headline.",
+   "check": "The words match, and all three figures are confirmed (sp4). The line now gives the full breakdown, which the edited headline leaves out, without repeating the headline, as the fault's own fix suggested. The 22% stays in the headline.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.needs[9].need",
+   "action": "reword",
+   "from": "Black Americans need a strong economy with good jobs and prices they can afford.",
+   "to": "Black Americans need a strong economy.",
+   "why": "The Common Ground measure is only the economy named as the top issue. Jobs are the separate need that moves this group more (58% against 40%).",
+   "check": "The words match. The measure is only the economy named as the top issue. Removing 'good jobs' ends the apparent clash with the jobs need, which moves the group more (58% against 40%). The claim is narrower and still stands on its own.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.stories[0].rejected_by",
+   "action": "reword",
+   "from": "Pew asked only Black adults, so how many other adults reject it is not published; in Pew's February 2025 survey, 66% of White adults said the country has gone too far or been about right on equal rights for Black people.",
+   "to": "Pew asked only Black adults, so no figure for other adults is published.",
+   "why": "The 66% answered a different question, about progress on equal rights. Under Who rejects it, it read as rejection of a claim it does not measure.",
+   "check": "The words match. The 66% answered a different question and no second reader confirmed it. The first clause, kept in plainer words, stands on its own and matches how the next story's 'Who rejects it' line is worded.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.needs[11].evidence[0].group_reading",
+   "action": "reword",
+   "from": "10.1%",
+   "to": "10.1% of Black people under 65 uninsured",
+   "why": "Names the measure and shows that the group's figure is also limited to people under 65. The line now reads 'Uninsured: 10.1% of Black people under 65 against 6.8% of White people under 65'.",
+   "check": "The words match and the finding supports the wording (10.1% of Black people under 65 uninsured). With edit 10, read_as gives 'Uninsured: 10.1% of Black people under 65 against 6.8% of White people under 65', so the line now names the measure and both age limits.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.needs[11].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "6.8%",
+   "to": "6.8% uninsured",
+   "why": "Both readings end in the measure, so the line states it once for both figures.",
+   "check": "The words match. The finding supports it, and with edit 9 the shared answer is stated once at the front of the line.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.needs[11].tie_claim",
+   "action": "reword",
+   "from": "A larger share of Black people than of White people under 65 lacked health insurance in 2024.",
+   "to": "A larger share of Black people under 65 than of White people under 65 lacked health insurance in 2024.",
+   "why": "Both figures cover people under 65, so the age limit applies to both sides.",
+   "check": "The words match. Both figures are for people under 65, as the finding and the second reader's note say. The tie keeps its 'larger share of X than of Y' form and is narrower.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15,
+    10
+   ],
+   "path": "research.needs[11].reasoning",
+   "action": "reword",
+   "from": "Black people under 65 were already uninsured at a higher rate than White people in 2024 (10.1% against 6.8%). KFF expects the law's coverage losses to widen racial gaps because Black people rely more on these programs.",
+   "to": "KFF expects coverage losses from the Medicaid and Marketplace changes in the 2025 reconciliation law to widen racial gaps, because Black people rely more on Medicaid and Marketplace coverage.",
+   "why": "Names the law and the programs so the sentence stands on its own. Drops the sentence that repeated the uninsured figures a third time, with the age limit on one side only.",
+   "check": "The words match. It names the law and the programs that 'the law' and 'these programs' pointed to in the scenario line, and drops the sentence that repeated the uninsured figures, which had put the age limit on one side only. The 'because' clause is the researcher's own, carried over unchanged in substance. No new claim is added.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[12].reasoning",
+   "action": "reword",
+   "from": "The NAACP calls the act a bedrock law and argued in 2021 that Section 2 must not be limited. Black Protestants are far more likely than U.S. adults to see eligible voters being denied the vote as the bigger election problem.",
+   "to": "The NAACP calls the Voting Rights Act a bedrock law and argued in 2021 that Section 2 of the act must not be limited.",
+   "why": "Names the law so the sentence stands on its own, and drops the sentence that restated the tie.",
+   "check": "The words match. 'The act' becomes the Voting Rights Act, named in the need, and the dropped sentence restated the tie. Nothing else changes.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.needs[4].need",
+   "action": "reword",
+   "from": "Black Americans need redress for the economic harm of slavery and legal discrimination, a need most Black adults voiced in a 2021 survey.",
+   "to": "Black Americans need redress for the economic harm of slavery.",
+   "why": "The need now states only the need, and its evidence is on the Measured line. The survey asked only about repaying descendants of enslaved people, not about legal discrimination.",
+   "check": "The words match. The need now states only the need. The 2021 survey measured only repaying descendants of enslaved people, so dropping 'legal discrimination' narrows the claim to what was measured.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[10].need",
+   "action": "reword",
+   "from": "Black Americans need police to keep a steady presence in their neighborhoods, as most Black adults said in 2020.",
+   "to": "Black Americans need police to keep a steady presence in their neighborhoods.",
+   "why": "The evidence clause is said again on the Measured line and in the tie, so the need now states only the need.",
+   "check": "The words match. Only the evidence clause comes out, and it is repeated on the Measured line and in the tie. The need stands on its own.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.speaks_for",
+   "action": "reword",
+   "from": "No one speaks for all Black Americans. The NAACP and the National Urban League speak on civil rights, voting, jobs, housing, health and justice. The views of members themselves are recorded by large surveys of Black adults from Pew Research Center, Gallup, KFF and PRRI.",
+   "to": "No one speaks for all Black Americans. The NAACP and the National Urban League speak on civil rights, voting, jobs, housing, health and justice. The views of Black adults themselves are recorded by large surveys from Pew Research Center, Gallup, KFF and PRRI.",
+   "why": "'Members' treated a population as a membership body, and it could be read as the two organisations' members.",
+   "check": "The words match, and the new wording is the fault's own fix. It no longer treats the population as a membership body or reads as the two organisations' members. Nothing is added.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18,
+    24
+   ],
+   "path": "research.record[3].evidence.finding",
+   "action": "reword",
+   "from": "In Pew's June 2020 survey, Black adults were 17% of those who said they attended a protest focused on race in the past month, against 11% of all adults surveyed.",
+   "to": "Pew Research Center's June 2020 survey, which found recent protest attendees more racially and ethnically diverse, and younger, than Americans overall.",
+   "why": "The line repeated the headline and left out 'their share', so '11% of all adults surveyed' read as 11% of all adults attending. It now names the survey and gives its finding in the source title's words, which the headline lacks.",
+   "check": "The words match. The misreadable '11% of all adults surveyed' is gone (fault 18), and the line no longer repeats the headline (fault 24). Everything it says is in the finding (June 2020, Pew) or the source title ('more racially and ethnically diverse, younger than Americans overall'), which the rules allow. The figures stay in the headline.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.arguments[2].weighed_less_by",
+   "action": "reword",
+   "from": "Other U.S. adults, fewer of whom give to family and fewer of whom (35% against 51%) say the giving hurt their own finances.",
+   "to": "Other U.S. adults, fewer of whom give to family and fewer of whom say the giving hurt their own finances (51% of Black adults who gave against 35% of other U.S. adults who gave).",
+   "why": "Puts the group's figure first and says whose figure each is. The Pew report (page 11) gives both as shares of the adults who gave money to family.",
+   "check": "The words match. It puts the group's figure first and names whose figure each is. The base is right: the second reader read page 11 of this report, and that page says 51% of 'Black adults who gave money to family' and 35% of 'non-Black adults who gave money to family'. The original's 'say the giving hurt' already limited the figures to people who gave.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.needs[3].need",
+   "action": "reword",
+   "from": "Black Americans need housing they can afford and a fair path to owning a home.",
+   "to": "Black Americans need housing they can afford.",
+   "why": "The measure is worry about paying for housing and basic living expenses. Nothing on the row measures a fair path to owning a home.",
+   "check": "The words match. The tie and the Measured line are about worry over paying for housing and basic living expenses, and nothing on the row measures a fair path to owning a home. A homeownership gap is an outcome, not a measure of the need. The claim is narrower.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.aka[1]",
+   "action": "drop",
+   "from": "Black adults",
+   "to": "",
+   "why": "Names only the adults, the population the surveys cover, not the 49.2 million people counted, who include children.",
+   "check": "The words match. 'Black adults' names only the adult part of the 49.2 million counted, the population the surveys cover. The rules drop a name under aka that names a different population.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.size_evidence.year",
+   "action": "reword",
+   "from": "2024",
+   "to": "2026",
+   "why": "The Pew report was published in February 2026 (its address reads RE_2026.02.24). 2024 is the data year, which the sentence already states. One report should carry one date.",
+   "check": "The words match. The citation year names the report, which was published in February 2026: the second reader's note says 'Pew report (Feb 2026)' and the address carries 2026/02. The 2024 data year stays in the size sentence. This is the fault's own fix: one date for one report.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.arguments[2].evidence.year",
+   "action": "reword",
+   "from": "2025",
+   "to": "2026",
+   "why": "This is the same Pew report as the count under Who They Are, published in February 2026. The June 2025 survey date stays in the finding.",
+   "check": "The words match. This is the same Pew report, published in February 2026. The June 2025 survey date stays in the finding, so no date is lost.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.record[4].evidence.year",
+   "action": "reword",
+   "from": "2025",
+   "to": "2026",
+   "why": "Same Pew report, published in February 2026, so all its citations carry one date.",
+   "check": "The words match. Same report, same publication date. The June 2025 survey date stays in the record's evidence line (see edit 27).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.record[0].evidence.finding",
+   "action": "reword",
+   "from": "In Pew's study of validated 2024 voters, 83% of Black voters reported voting for Harris and 15% for Trump, up from 8% for Trump in 2020.",
+   "to": "Pew Research Center's study of the 2024 election, which used voting records to confirm who voted and asked voters whom they voted for.",
+   "why": "The line repeated the headline's figures. It now gives only the method, which the headline lacks.",
+   "check": "Right in aim: the line no longer repeats the headline's figures. But it drops the only sign that vote choice was self-reported: the finding and its quote say 83% 'reported voting for Harris', and only turnout was checked against records. 'Confirm who voted' alone lets a reader take the 83/15 split as checked against records. The corrected words keep that qualifier and still repeat no figure.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.record[1].evidence.finding",
+   "action": "reword",
+   "from": "AP VoteCast found that about 3 in 10 Black men under 45 voted for Trump in 2024, roughly double his 2020 share.",
+   "to": "AP VoteCast, the Associated Press survey of 2024 voters.",
+   "why": "The line repeated the headline word for word. It now names only the survey, which the headline lacks.",
+   "check": "The words match. AP VoteCast is the Associated Press's survey of voters (r1 note; the n9.e0 note calls it a survey of more than 120,000 voters). The line no longer repeats the headline word for word, and the headline keeps every figure.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.record[2].evidence.finding",
+   "action": "reword",
+   "from": "Census Bureau figures reported by USAFacts put 2024 turnout at 59.6% for Black citizens, down 3.0 points since 2020, against 70.5% for non-Hispanic White citizens.",
+   "to": "Census Bureau figures reported by USAFacts, which ranks the Black turnout rate the second highest of the racial and ethnic groups it reports.",
+   "why": "The line repeated the headline's figures. It now gives the source and the ranking from the quote ('the second highest rate'), which the headline lacks.",
+   "check": "The words match. 'The second highest rate' is the quote's own wording, and the second reader's note puts non-Hispanic White citizens at the highest rate, so the ranking is among racial and ethnic groups. 'It' refers to USAFacts, named in the same sentence. The figures stay in the headline.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.record[4].evidence.finding",
+   "action": "reword",
+   "from": "In Pew's June 2025 survey, 59% of Black adults said they gave money or financial help to family in the past year, against 42% of other U.S. adults.",
+   "to": "Pew Research Center's June 2025 survey, which asked about money or financial help given to family in the year before the survey and compared Black adults with U.S. adults who are not Black.",
+   "why": "The line repeated the headline's figures. It now gives the period asked about and who the other adults are, which the headline lacks.",
+   "check": "Right in aim, and its content is supported: the quote says 'in the year prior to the survey', and the a2 note says the report defines other adults as U.S. adults who are not Black. But the line mixes tenses ('which asked ... and compares'), and on a survey 'compares' reads oddly. The corrected words put both verbs in the past and change nothing else.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.splits[0].evidence.finding",
+   "action": "reword",
+   "from": "In Pew's study of validated 2024 voters, 21% of Black men and 10% of Black women voted for Trump.",
+   "to": "Pew Research Center's study of the 2024 election, which used voting records to confirm who voted.",
+   "why": "The line repeated the headline's figures. It now gives only the method, which the headline lacks.",
+   "check": "The words match. The line no longer repeats the headline's 21% and 10%, and 'used voting records to confirm who voted' is the plain meaning of 'validated voters' in the finding. The original finding said 'voted for Trump', with no 'reported', so no qualifier is lost.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    25
+   ],
+   "path": "research.needs[2].against[0].point",
+   "action": "reword",
+   "from": "PRRI reports this figure for Black Protestants, not for all Black adults, so it may overstate the view among Black adults of other faiths or none.",
+   "to": "PRRI reports its 2026 figure on racial discrimination in elections (85%) for Black Protestants, not for all Black adults, so the 85% may overstate the view among Black adults of other faiths or none.",
+   "why": "Names the figure the sentence was pointing at, so it stands on its own page. Every figure and the source are kept.",
+   "check": "The words match. 'This figure' now names what it pointed at: PRRI's 2026 figure of 85% on racial discrimination in elections, for Black Protestants (n2.e0). The source, the figure and the reasoning stay as they were, and the new text passes the site's stand-alone check.",
+   "round": 1
+  }
+ ],
+ "turned_down": [],
+ "unfixed": [
+  {
+   "fault_id": 22,
+   "reason": "Only partly fixed. The research's copy of 'Black adults' is dropped, but the group's entry in tools/static-site/groups/wave_c.json also lists 'Black adults' under 'also', and the filer puts that list first under Also called. An edit to the research cannot reach it, so the name will still show until it is removed from wave_c.json.",
+   "round": 1
+  }
+ ]
+}

@@ -5384,9 +5384,9 @@ def render_interests(c, title):
 # as on a belief page.
 RUNGS = ['physiological', 'safety', 'belonging', 'esteem', 'self-actualization', 'below-floor']
 RUNG_TIP = ('The need&rsquo;s rung on Maslow&rsquo;s ladder, from physical survival up through safety, belonging and esteem '
-            'to self-actualization; where two needs tie, the lower rung comes first')
+            'to growth and purpose (his self-actualization); where two needs tie, the lower rung comes first')
 RUNG_NAME = {'physiological': 'Physical survival', 'safety': 'Safety', 'belonging': 'Belonging', 'esteem': 'Esteem',
-             'self-actualization': 'Self-actualization', 'below-floor': 'Asks others to lose'}
+             'self-actualization': 'Growth and purpose', 'below-floor': 'Asks others to lose'}
 GROUP_PARTS = [('who', 'Who They Are'), ('needs', 'What This Group Needs'), ('likely', 'Likely Needs, If Things Change'),
                ('common', 'Common Ground'), ('conflicts', 'Where Each Need Is at Stake'), ('stories', 'Stories They Tell'),
                ('premises', 'Arguments That Carry Weight With Them'), ('conclusions', 'Conclusions Others Do Not Share'),
@@ -5485,7 +5485,7 @@ COMMON_WORDS = (r'All|Adults|People|Women|Men|Parents|Fathers|Mothers|Households
                 r'Over|Under|Just|Only|More|Most|Fewer|Less|Some|Half|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|'
                 r'Non[\w-]*|Whether|Which|What|How|Share|Shares|Percent|Percentage|Median|Average|Every|Each|Any|'
                 r'Homeowners|Renters|Owners|Employees|Teens|Married|Unmarried|Single|Wealthy|Retired|Immigrants|Tenants|'
-                r'Buyers|Eligible|Likely|Full-time|Part-time|Favor|Support|Oppose|Approve|Agree|Respondent|Respondents')
+                r'Buyers|Eligible|Likely|Full-time|Part-time|Favor|Support|Oppose|Approve|Agree|Respondent|Respondents|Religiously')
 # words that open a name of an organisation ("Gun Owners of America", "Students for Fair Admissions", "Urban
 # Institute", "Veterans Affairs") are left out, so a name keeps its capital
 COMMON_OPENER = re.compile(rf'(\(|\bagainst |\bof )({COMMON_WORDS})\b')
@@ -5533,17 +5533,19 @@ def need_cell(H, c, n):
     if n['side'] == 'likely' and (e.get('text') or '').strip(): lines.append(f'Scenario: {esc(e["text"])}')
     isp = c.specs[n['pid']]
     if (isp.get('value') or '').strip(): lines.append(f'Value it serves: {esc(isp["value"])}')
-    if n['rung'] in RUNG_NAME: lines.append(f'<abbr title="{RUNG_TIP}">Kind of need</abbr>: {esc(RUNG_NAME[n["rung"]])}')
+    # a value that already says the rung ("Belonging", "Physical safety") is not followed by the same word again
+    if n['rung'] in RUNG_NAME and not re.search(rf'\b{re.escape(RUNG_NAME[n["rung"]])}\b', isp.get('value') or '', re.I):
+        lines.append(f'<abbr title="{RUNG_TIP}">Kind of need</abbr>: {esc(RUNG_NAME[n["rung"]])}')
     # typed by a person, so shown only with its source (Rule 6)
     if (x.get('prevalence') or '').strip() and (x.get('prevalence_source') or '').strip():
         lines.append(f'Share of the group (typed): {esc(in_line(x["prevalence"]))}{asked(x, "prevalence_question")} ({esc(x["prevalence_source"])})')
     if (x.get('reading') or '').strip() and (x.get('reading_source') or '').strip():
         lines.append(f'Measured (typed): {esc(in_line(x["reading"]))}{asked(x, "reading_question")} ({esc(x["reading_source"])})')
-    elif n['tie'] and not n['unfit']:
+    elif n['tie']:
         # a need with no figure typed says so, so a missing line is not read as a fault of the page
         ev = (c.specs.get(n['tie']) or {}).get('evid') or {}
-        lines.append('Measured (typed): no figure sets the group against its comparison'
-                     + ('; the figures found are on the page of the claim below' if (ev.get('for') or ev.get('against')) else ''))
+        lines.append('Measured: no figure sets this group against its comparison'
+                     + ('; the findings are on the page of the claim that ties this need to the group' if (ev.get('for') or ev.get('against')) else ''))
     # the tie states the measured line as a claim, so it comes straight after it
     if n['tie'] and n['unfit']:
         lines.append(f'Tie offered: {H.a(n["tie"], strip_period(c.text(n["tie"])))}')
@@ -5618,7 +5620,8 @@ def render_group(c, gkey, title):
     meta = []
     if (g.get('also') or '').strip(): meta.append('Also called ' + esc(strip_period(g['also'])))
     if (g.get('compare') or '').strip(): meta.append('Compared with ' + esc(lower_lead(strip_period(g['compare']))))
-    if meta: o.append('<p class="meta">' + '. '.join(meta) + '.</p>')
+    # a name that ends in an abbreviation ("the U.S.") already ends the sentence
+    if meta: o.append('<p class="meta">' + ' '.join(m if m.endswith('.') else m + '.' for m in meta) + '</p>')
     o.append('<p class="views">' + ' · '.join(f'<a href="#{a}">{esc(t)}</a>' for a, t in GROUP_PARTS if has[a]) + '</p>')
 
     # who they are
@@ -5635,7 +5638,8 @@ def render_group(c, gkey, title):
     if facts: o.append('<dl class="who">' + ''.join(f'<dt>{lab}</dt><dd>{v}</dd>' for lab, v in facts) + '</dl>')
     o.append('</section>')
 
-    cap = 'Drives is how sure the site is that a need moves this group more than the people it is compared with; Validity, whether the need should be honored.'
+    cap = ('Validity is whether a need should be honored; Drives, how sure the site is that it moves this group more than the '
+           'people it is compared with; Interest score, the two multiplied.')
     for part, ns, blurb in (('needs', now, cap),
                             ('likely', likely, 'What this group would need under a named scenario, read from what it needs now.'),
                             ('common', common, 'Needs that move this group about as much as the group each need is compared with: ground for a compromise. Here Drives is how sure the site is of that.')):
@@ -5662,7 +5666,7 @@ def render_group(c, gkey, title):
         o.append(H.section(GROUP_PART['premises'], 'Kinds of argument that carry weight with this group, each with who weighs it less where a source shows that.', GUIDE.link('group-premises'), anchor='premises'))
         o.append(said_table(H, by['group_premise'], 'Argument', lambda e, x: against_line(x, 'weighed_less_by', 'Who weighs it less')) + '</section>')
     if has['conclusions']:
-        o.append(H.section(GROUP_PART['conclusions'], 'Conclusions most of this group accepts or rejects where most of the comparison group does the opposite.', GUIDE.link('group-conclusions'), anchor='conclusions'))
+        o.append(H.section(GROUP_PART['conclusions'], 'Conclusions more of this group accepts than rejects, or the reverse, where the comparison group leans the other way.', GUIDE.link('group-conclusions'), anchor='conclusions'))
         def reading(e, x):
             # the finding above a conclusion already sets the group against its comparison; a reading that shares a
             # figure with it is the same measure said twice, and only a reading the finding gives none of adds one
@@ -5671,7 +5675,7 @@ def render_group(c, gkey, title):
             return f'<div class="src">Measured (typed): {esc(in_line(r))}{asked(x, "reading_question")}</div>'
         acc = [e for e in by['group_conclusion'] if (e.get('side') or 'accepts') == 'accepts']
         rej = [e for e in by['group_conclusion'] if e.get('side') == 'rejects']
-        o.append(two_sided(H, c, 'Most of the group accepts', 'Most of the group rejects',
+        o.append(two_sided(H, c, 'More of the group accepts than rejects', 'More of the group rejects than accepts',
                            said_table(H, acc, 'Conclusion', reading) if acc else '<p class="empty">None found.</p>',
                            said_table(H, rej, 'Conclusion', reading) if rej else '<p class="empty">None found.</p>') + '</section>')
     if has['record']:
@@ -7534,13 +7538,12 @@ def _stamp(c):
                 'build cannot be tied to a state of the content and the numbers on it cannot be reproduced from '
                 'one.</p>')
     # A dirty build cannot promise what a clean one can: the revision it names is not what it was built from.
-    tail = (' with edits not yet committed, so the numbers above may differ from what that revision gives. '
-            'They are computed from the tables as edited.' if p['dirty'] else
-            '. Every number above is computed from the tables in that revision (pages, edges, topics and votes), so a '
-            'reader who fetches it gets these numbers and not different ones.')
+    # the same words as the citation on a belief page ("revision X of DATE"), so one thing has one name
+    tail = (' with changes not yet saved to it, so the scores above may differ from what that revision gives.' if p['dirty'] else
+            '. Every score above is worked out from the site&rsquo;s tables as they stood in that revision, so anyone who '
+            'downloads it gets the same scores; a figure marked typed was entered from its source.')
     return (f'<p class="consts">Built from revision <code>{esc(p["rev"])}</code>'
-            + (f', committed {esc(p["date"])}' if p['date'] else '') + tail
-            + f' {len(c.specs)} pages.</p>')
+            + (f' of {esc(p["date"])}' if p['date'] else '') + tail + '</p>')
 
 
 def build(entry, outdir, name='Government ethics', title='Idea Stock Exchange', gate=False):
