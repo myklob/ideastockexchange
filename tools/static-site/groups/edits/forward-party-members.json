@@ -1,7 +1,392 @@
 {
  "key": "forward-party-members",
- "edits": [],
- "turned_down": [],
- "unfixed": [],
+ "edits": [
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[0].tie_claim",
+   "action": "reword",
+   "from": "A larger share of Forward Party members than of U.S. adults favor ranked-choice voting.",
+   "to": "A larger share of Forward Party members than of voters overall favor ranked-choice voting.",
+   "why": "The figures under the tie come from a survey of voters, so the tie now names voters overall as its comparison instead of U.S. adults.",
+   "check": "The from text matches. The UMD survey measured voters, so wording the tie against voters overall fixes the mismatch between voters and U.S. adults, as fault 0's fix proposes. No number changes and the tie keeps its 'A larger share of X than of Y' form.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[0].evidence[1].group_reading",
+   "action": "reword",
+   "from": "55% of independents (look-alike population)",
+   "to": "55% of independents (look-alike population, a smaller share than voters overall)",
+   "why": "The Measured line now says plainly that the stand-in figure is below the comparison, so it no longer reads as support for the tie.",
+   "check": "The from text matches. 55% is below 61%, so the note is supported. Run through read_as it gives '55% of independents (look-alike population, a smaller share than voters overall) against 61% of voters; ...', which states the gap the fault says nothing explained. No figure changes.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.splits[1].split",
+   "action": "reword",
+   "from": "Supporters differ from registered members. The party counts more than 254,000 supporters, but only a few thousand voters are registered as Forward in Utah and Florida, so most supporters keep a major-party or unaffiliated registration.",
+   "to": "Forward Party members who sign up as supporters differ from those registered under the party's label. The party counts more than 254,000 supporters, but only a few thousand voters are registered as Forward in Utah and Florida, so most supporters keep a major-party or unaffiliated registration.",
+   "why": "The division used \"members\" for registrants only, while the group counts supporters as members. It now names both populations without giving \"members\" a second meaning.",
+   "check": "The from text matches. 'Members' no longer means registrants only, and both populations are named within the definition's sense of members. Every number and state is kept, including Florida, which the second reader confirmed under sp1.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.stories[0].story",
+   "action": "reword",
+   "from": "Many Forward Party supporters hold that the two major parties hoard power and enforce purity tests that keep officials from solving problems.",
+   "to": "Many Forward Party members hold that the two major parties hoard power and enforce purity tests that keep officials from solving problems.",
+   "why": "The stories now use the group's own name, Forward Party members, so one name is used for the group throughout.",
+   "check": "The from text matches. Fault 2's fix names this exact change. The group's definition counts supporters as members, and the evidence (a CEO statement) is not specific to supporters, so the claim is not broadened.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.stories[1].story",
+   "action": "reword",
+   "from": "Many Forward Party supporters hold that the existing parties have failed by catering to their fringes rather than the moderate majority.",
+   "to": "Many Forward Party members hold that the existing parties have failed by catering to their fringes rather than the moderate majority.",
+   "why": "The stories now use the group's own name, Forward Party members, so one name is used for the group throughout.",
+   "check": "The from text matches. Same renaming as fault 2's fix. The evidence is the founders' op-ed, which is not specific to supporters.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.stories[2].story",
+   "action": "reword",
+   "from": "Many Forward Party supporters hold that most voters want a new political party.",
+   "to": "Many Forward Party members hold that most voters want a new political party.",
+   "why": "The stories now use the group's own name, Forward Party members, so one name is used for the group throughout.",
+   "check": "The from text matches. Same renaming as fault 2's fix. Nothing else changes.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.stories[3].story",
+   "action": "reword",
+   "from": "Many Forward Party supporters hold that a bloc of officials willing to break with party leaders, from any party, can pull Congress toward problem solving.",
+   "to": "Many Forward Party members hold that a bloc of officials willing to break with party leaders, from any party, can pull Congress toward problem solving.",
+   "why": "The stories now use the group's own name, Forward Party members, so one name is used for the group throughout.",
+   "check": "The from text matches. Same renaming as fault 2's fix. Nothing else changes.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "research.stories[4].story",
+   "action": "reword",
+   "from": "Many Forward Party supporters hold that voters often have no real choice because most down-ballot races go uncontested.",
+   "to": "Many Forward Party members hold that voters often have no real choice because most down-ballot races go uncontested.",
+   "why": "The stories now use the group's own name, Forward Party members, so one name is used for the group throughout.",
+   "check": "The from text matches. Same renaming as fault 2's fix. Nothing else changes.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.conclusions[0].evidence.finding",
+   "action": "reword",
+   "from": "In Gallup's September 2025 survey, 74% of independents said a third major party is needed, against 58% of Democrats and 43% of Republicans; no figure exists for Forward members, whose party is founded on this claim.",
+   "to": "In Gallup's September 2025 survey, fewer than half of Republicans (43%) said a third major party is needed, against 74% of independents and 58% of Democrats; no figure exists for Forward members, whose party is founded on the claim that a third major party is needed.",
+   "why": "Names the comparison group that does not share the conclusion: fewer than half of Republicans said a third major party is needed. Also replaces the pointer \"this claim\".",
+   "check": "The from text matches. It leads with the comparison group that leans the other way (43% of Republicans, which is fewer than half), as the fault's fix asks, and keeps 43, 74, 58 and September 2025. 'This claim' becomes a full noun phrase. The row's comparison_group is already Republicans.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "verdicts.items[56].finding",
+   "action": "reword",
+   "from": "In Pew Research Center's July 2023 survey, 26% of U.S. adults said having more political parties would make the country's problems easier to solve and 24% said harder; a quarter of Democratic identifiers and 15% of Republican identifiers said easier, against 44% of Democratic-leaning and 29% of Republican-leaning independents.",
+   "to": "In Pew Research Center's July 2023 survey, only 15% of Republican identifiers and a quarter of Democratic identifiers said having more political parties would make the country's problems easier to solve, against 44% of Democratic-leaning and 29% of Republican-leaning independents; among all U.S. adults, 26% said easier and 24% said harder, so most did not say easier.",
+   "why": "Leads with the comparison groups that mostly do not hold the conclusion (15% of Republican identifiers, a quarter of Democratic identifiers) and says that most U.S. adults did not say easier. Every figure is kept.",
+   "check": "The path verdicts.items[56] is c4, and its from text matches. Every figure is kept (15%, a quarter, 44%, 29%, 26%, 24%). 'Most did not say easier' follows from 26% saying easier, and it shows the conclusion is one most of the comparison groups do not hold, which is the section's test.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.conclusions[2].evidence.group_reading",
+   "action": "reword",
+   "from": "Forward pledge supports ranked choice voting",
+   "to": "Forward's candidate pledge supports ranked-choice voting",
+   "why": "Says in plain words whose position it is.",
+   "check": "The from text matches. n0.e0 confirms that the candidate pledge supports ranked choice voting. The new words say plainly whose position it is.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.conclusions[2].evidence.comparison_reading",
+   "action": "reword",
+   "from": "Unanimous resolution against ranked-choice voting; Republican voters split 49% for, 50% against (UMD, 2021)",
+   "to": "a unanimous 2023 resolution of the Republican National Committee rejecting ranked-choice voting; Republican voters split 49% for, 50% against (University of Maryland, 2021)",
+   "why": "Names each group next to its own position or figure, drops the mid-sentence capital, and no longer runs two brackets together. The finding above already gives 2023, so the page no longer draws a separate Measured line for this row.",
+   "check": "The from text matches. 2023 is supported by c2 (a Federalist article of February 1, 2023 says 'last week'), and the second reader checked the UMD 49%/50% figure. With comparison_group naming both populations, read_as gives no trailing bracket. The reading now shares the figure 2023 with the finding, and render_site's conclusion rule ('a reading that shares a figure with it ... returns empty') then drops the Measured line, which is the fault's first fix. UMD spelled out as University of Maryland is the same name.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.conclusions[2].evidence.comparison_group",
+   "action": "reword",
+   "from": "Republican National Committee members",
+   "to": "Republican National Committee; Republican voters",
+   "why": "The comparison holds both the committee and Republican voters, so the trailing label no longer pins the voters' figure on committee members.",
+   "check": "The from text matches. The comparison holds both the RNC resolution and the Republican voters' split, so naming both stops the voters' figure being pinned on committee members. The new text names who the comparison is and nothing else.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.needs[3].evidence[1].question",
+   "action": "reword",
+   "from": "How well the Republican and Democratic parties represent people like you",
+   "to": "Say neither the Republican nor the Democratic Party represents people like them well",
+   "why": "The measure now names the answer the 41% and 25% gave.",
+   "check": "The from text matches. The confirmed finding and the n3.e1 note say the 41% and 25% are those who say neither major party represents people like them well. The page lowercases the lead, so the line reads 'measure: say neither ...'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.not_found[13]",
+   "action": "reword",
+   "from": "Comparison polls on U.S. alliances, a universal basic income or balanced budgets that could be set against Forward members: not fetched, which is why those needs are marked likely.",
+   "to": "Comparison polls on U.S. alliances, a universal basic income or balanced budgets that could be set against Forward members: none was read.",
+   "why": "Removes the second reason given for the likely needs, which conflicted with the first, and the tool word \"fetched\".",
+   "check": "The from text matches. It removes the second, conflicting reason for the likely needs and the word 'fetched'. 'None was read' is true to the original and stands on its own.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    12
+   ],
+   "path": "research.stories[1].rejected_by",
+   "action": "reword",
+   "from": "Critics on the left, such as writers at The New Republic and MS NOW, who call the party vapid or directionless, and partisans who see it as a spoiler.",
+   "to": "No source was found disputing that the existing parties cater to their fringes rather than the moderate majority.",
+   "why": "Critics of Forward do not reject the story about the existing parties, and nothing in the research disputes it.",
+   "check": "The from text matches. Calling Forward vapid or a spoiler does not reject the story about the existing parties, so no narrower wording keeps those critics under 'Who rejects it'. The new sentence names the claim and stands on its own. It rewords a field and drops no entry.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.arguments[1].weighed_less_by",
+   "action": "reword",
+   "from": "Critics such as The New Republic's Natalie Shure, who wrote in 2021 that the party was about projecting attitudes rather than solving problems.",
+   "to": "No source was found showing who gives less weight to judging a policy by its measurable outcomes and data.",
+   "why": "Shure's remark criticised the party. It did not give outcome data less weight.",
+   "check": "The from text matches. Shure criticised the party and did not weigh outcome data less, so nothing narrower can be kept. The new sentence names the argument, as fault 13's fix asks.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.conclusions[3].evidence.finding",
+   "action": "reword",
+   "from": "Colorado voters rejected Proposition 131, an all-candidate primary with a ranked general election, by 1,595,256 votes (53.5%) to 1,385,060 (46.5%) in November 2024.",
+   "to": "Forward's candidate pledge supports nonpartisan and open primaries, while Colorado voters rejected Proposition 131, an all-candidate primary with a ranked general election, by 1,595,256 votes (53.5%) to 1,385,060 (46.5%) in November 2024.",
+   "why": "Adds the group's side, taken from the same evidence item's own reading, so the row shows both who accepts the conclusion and who rejects it.",
+   "check": "The from text matches. The added clause comes from this evidence item's own group_reading, and n0.e0's confirmed pledge text ('nonpartisan and open primaries') backs it. The Colorado figures and date are kept exactly. The pattern matches conclusions[2], whose finding already pairs the pledge with its source. 'Nonpartisan' primaries match the all-candidate measure, as the fault asked.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.conclusions[5].evidence.finding",
+   "action": "reword",
+   "from": "The Republican Party's 2024 national platform states a position on abortion, as does the Democratic Party's ('We will restore the right to choose'), while the Forward Party says it will not dictate a top-down policy platform.",
+   "to": "The Republican Party's 2024 national platform states a position on abortion, as does the Democratic Party's, while the Forward Party says it will not dictate a top-down policy platform.",
+   "why": "Drops the quotation from the Democratic platform, which the source named under the row does not contain.",
+   "check": "The from text matches. Dropping the quotation, which is not in the Republican platform named under the row, is one of the two fixes fault 16 offers. An edit cannot add a second source, so no narrower wording could keep the quote correctly cited.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.needs[7].reasoning",
+   "action": "reword",
+   "from": "The party's October 2021 platform listed universal basic income, and Andrew Yang, who campaigned on it, is still vice-chair. The 2022 merger dropped the platform, so the need is documented for the founding membership and would likely return under a jobs shock.",
+   "to": "The party's October 2021 platform listed universal basic income, and Andrew Yang, who campaigned on it, is still vice-chair. The 2022 merger dropped the platform, so universal basic income is documented only as a plank of the founding party's 2021 platform, and the need would likely return under a jobs shock.",
+   "why": "A party platform records the party's position, not what its founding members need.",
+   "check": "The from text matches. The claim is narrower: universal basic income is now documented as a plank of the founding party's platform, not as a need of the founding members. It follows the n7.e0 note (an October 2021 column listing six platform items). The rest is unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.record_note",
+   "action": "reword",
+   "from": "The record list holds the party's own actions and the state voter rolls. Ballot measure results (Colorado Proposition 131, Arizona 2024) appear as evidence on how other voters behaved, because I found no source confirming that the Forward Party formally campaigned for them.",
+   "to": "The record list holds the party's own actions and the state voter rolls. Ballot measure results (Colorado Proposition 131, and Arizona's 2024 open-primary measure, which voters rejected 59% to 41%) appear as evidence on how other voters behaved, because no source was found confirming that the Forward Party formally campaigned for them.",
+   "why": "Names the Arizona measure, gives its result from the confirmed finding that holds it, and drops the first person.",
+   "check": "The from text matches. It names the Arizona measure and gives 59% to 41% from n1.a0, which the second reader confirmed (KJZZ, an open-primary measure 'shot down by a 59%-41% margin', identified as 2024). It also removes the first person.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.arguments[3].weighed_less_by",
+   "action": "reword",
+   "from": "The Republican National Committee, which unanimously opposed ranked-choice voting in 2023, and voters in Colorado and Arizona, who rejected primary reform measures in 2024.",
+   "to": "The Republican National Committee, which unanimously opposed ranked-choice voting in 2023, and the voters who rejected Colorado's Proposition 131 and Arizona's open-primary measure in 2024.",
+   "why": "Names the two measures instead of saying \"primary reform measures\".",
+   "check": "The from text matches. It names Proposition 131 and Arizona's open-primary measure in place of 'primary reform measures', and narrows 'voters in Colorado and Arizona' to the voters who rejected them. Both measures are supported by n1.e2, c3 and n1.a0.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.arguments[2].weighed_less_by",
+   "action": "reword",
+   "from": "Partisan voters, who generally weigh agreement on issues above cross-party cosponsorship; no poll measuring this was found.",
+   "to": "No source was found showing who gives less weight to an official's record of working across party lines.",
+   "why": "The line stated as fact a generalisation that nothing measured.",
+   "check": "The from text matches. No source supports the claim about partisan voters, so it cannot be narrowed. The replacement names the argument and follows fault 22's fix.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[2]",
+   "action": "reword",
+   "from": "Colorado's count of registered Forward voters: the Colorado Secretary of State publishes only XLSX files, which could not be read.",
+   "to": "Colorado's count of registered Forward voters: the Colorado Secretary of State publishes the count only as spreadsheets, which were not read.",
+   "why": "States the gap in plain words, without the file-format term, and no longer suggests that the data cannot be read at all.",
+   "check": "The from text matches. 'XLSX files' becomes plain 'spreadsheets', and 'were not read' no longer suggests the data cannot be read at all, as the second reader asked.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[3]",
+   "action": "reword",
+   "from": "Ballotpedia pages on the Forward Party, Colorado Proposition 131 and the 2024 ranked-choice measures: access refused.",
+   "to": "Ballotpedia pages on the Forward Party, Colorado Proposition 131 and the 2024 ranked-choice measures: could not be opened.",
+   "why": "States the gap in plain words, not as a log of refused access.",
+   "check": "The from text matches. 'Access refused' becomes 'could not be opened', as fault 24's fix asks.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[5]",
+   "action": "reword",
+   "from": "Official text of the RNC's 2023 resolution against ranked-choice voting: gop.com and state party copies refused access; only a news report (The Federalist) was read.",
+   "to": "Official text of the RNC's 2023 resolution against ranked-choice voting: the copies on gop.com and state party sites could not be opened; only a news report (The Federalist) was read.",
+   "why": "States the gap in plain words, not as a log of refused access.",
+   "check": "The from text matches. It is the same gap in plain words, and gop.com, the state party sites and The Federalist are kept.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[6]",
+   "action": "reword",
+   "from": "Primary or news sources on the United Utah Party merger (April 2025), the Minnesota Forward Independence merger (July 2025) and New Mexico minor-party status (May 2026): pages refused access, so none is relied on.",
+   "to": "Primary or news sources on the United Utah Party merger (April 2025), the Minnesota Forward Independence merger (July 2025) and New Mexico minor-party status (May 2026): the pages could not be opened, so none is relied on.",
+   "why": "States the gap in plain words, not as a log of refused access.",
+   "check": "The from text matches. Every name and date is kept, and the refusal of access becomes 'could not be opened'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[7]",
+   "action": "reword",
+   "from": "A source confirming the 2022 statement that Forward would take no position on abortion and guns (CBS 8): access refused; the party's own 'won't dictate a rigid, top-down policy platform' is used instead.",
+   "to": "A source confirming the 2022 statement that Forward would take no position on abortion and guns (CBS 8): could not be opened; the party's own 'won't dictate a rigid, top-down policy platform' is used instead.",
+   "why": "States the gap in plain words, not as a log of refused access.",
+   "check": "The from text matches. CBS 8, 2022 and the party's quoted words are kept, and only 'access refused' is reworded.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[8]",
+   "action": "reword",
+   "from": "Donor data for the Forward Party (FEC, OpenSecrets): OpenSecrets refused access, and FEC filings were not reached.",
+   "to": "Donor data for the Forward Party (FEC, OpenSecrets): OpenSecrets could not be opened, and FEC filings were not read.",
+   "why": "States the gap in plain words, not as a log of refused access and pages not reached.",
+   "check": "The from text matches. FEC and OpenSecrets are kept. 'Refused access' and 'not reached' become 'could not be opened' and 'not read'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[14]",
+   "action": "reword",
+   "from": "Pew's chapter on reform proposals (term limits by party) and its chapter on tone and polarization: access refused on a second attempt.",
+   "to": "Pew's chapter on reform proposals (term limits by party) and its chapter on tone and polarization: could not be opened on two tries.",
+   "why": "States the gap in plain words, not as a log of refused access.",
+   "check": "The from text matches. 'Access refused on a second attempt' becomes 'could not be opened on two tries', with no new claim. The researcher's original already reported this gap (the second reader's notes cite the polarization chapter), and this edit neither adds to it nor repeats it in new terms.",
+   "round": 1
+  }
+ ],
+ "turned_down": [
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.not_found[1]",
+   "action": "reword",
+   "from": "The Forward Party's own supporter surveys (the 'Forward Thinking' or 'Controlling What You Can' series on the national debt, spending cuts and Social Security, and a Massachusetts Forward ballot-question survey): reported in search results, but independentpoliticalreport.com refused access, so none of their figures are used.",
+   "to": "The Forward Party's own supporter surveys (the 'Forward Thinking' or 'Controlling What You Can' series on the national debt, spending cuts and Social Security, and a Massachusetts Forward ballot-question survey): known only from pages on independentpoliticalreport.com that could not be opened, so none of their figures are used.",
+   "why": "States the gap in plain words, not as a log of search results and refused access.",
+   "check": "The from text matches, but 'known only from pages on independentpoliticalreport.com' adds an exclusivity claim the evidence contradicts. In the n9.a0 note the second reader found the Forward Party's own 'Forward Thinking' recap on forwardparty.com (June 4, 2025). The corrected wording states the gap plainly without 'only'.",
+   "round": 1
+  }
+ ],
+ "unfixed": [
+  {
+   "fault_id": 1,
+   "reason": "The name \"registered Forward voters\" does not come from the research. It is in the wave file's own list of other names for the group (groups/wave_a.json, also), which the page prints before any name from research.aka, so rewording research.aka[2] would leave the page unchanged. The group is also already published, so a drop would not be applied. Removing the name means changing the wave file's list.",
+   "round": 1
+  },
+  {
+   "fault_id": 9,
+   "reason": "The clause \"and the tie claims more where the need is marked as shared\" is not in the group's file. It is the tie readers' reason as kept in groups/audit.json (unfit_why for needs 5 and 6), and an edit here can only reach research.* and verdicts.*. The research marks those two needs shared_with_most, which is a flag and not wording, so a reword cannot change it either. Fixing it means editing the audit record's reason, or having the page show which needs are shared.",
+   "round": 1
+  }
+ ],
  "filed_after_round": 0
 }

@@ -1,7 +1,480 @@
 {
  "key": "technology-founders-and-investors",
- "edits": [],
- "turned_down": [],
- "unfixed": [],
+ "edits": [
+  {
+   "fault_ids": [
+    0,
+    4
+   ],
+   "path": "research.needs[2].evidence[0].group_reading",
+   "action": "reword",
+   "from": "56% favor increasing immigration",
+   "to": "56% of technology founders and CEOs surveyed in February 2017 favored increasing immigration",
+   "why": "Names who was surveyed and when, so the Measured line is not read as a figure for the whole group today.",
+   "check": "The from text matches. The finding and the n2.e0 note say the survey was of technology founders and CEOs in February 2017, so naming who was surveyed and when is supported and fixes the population part of faults 0 and 4. The Measured line still compares with Democratic citizens while the tie compares with U.S. adults, so that part of fault 0 stays unfixed.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[2].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "15 points lower than technology founders",
+   "to": "a share 15 points lower among Democratic citizens",
+   "why": "The comparison was a phrase that read as nonsense after 'against'. It now says plainly that Democratic citizens' share was 15 points lower, with no figure the source does not give.",
+   "check": "The from text matches. The quote says founders were 15 points higher than Democratic citizens, so 'a share 15 points lower among Democratic citizens' is accurate and adds no derived figure. read_as keeps it as typed, and the line now reads '56% ... favored increasing immigration against a share 15 points lower among Democratic citizens', which fixes the nonsense comparison.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    1,
+    4
+   ],
+   "path": "research.needs[3].evidence[0].group_reading",
+   "action": "reword",
+   "from": "74% want unions' influence to decrease",
+   "to": "74% of technology founders surveyed in February 2017 wanted unions' influence to decrease",
+   "why": "Names who was surveyed and when.",
+   "check": "The from text matches. The finding and the n3.e0 note support '74% of technology founders surveyed in February 2017'. This names who was surveyed and when, which fixes fault 4 for this line.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.needs[8].prevalence",
+   "action": "reword",
+   "from": "87%",
+   "to": "87% of technology founders surveyed",
+   "why": "Says the share is of the founders surveyed, not of the whole group. The year is in the citation beside the figure, and this line cannot hold digits other than the share.",
+   "check": "The from text matches. '87% of technology founders surveyed' says the share is of the founders surveyed, and the citation beside it gives 2017. The prevalence still holds only the digits 87, so it still matches n8.e0's group_reading and stays on the page. This fixes fault 4 for this line.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4,
+    10
+   ],
+   "path": "research.needs[5].prevalence",
+   "action": "reword",
+   "from": "83%",
+   "to": "83% of technology founders surveyed supported higher taxes on people making over a million dollars a year",
+   "why": "Says who was surveyed and what the 83% supported: higher taxes on incomes over $1 million, written in words because the site matches a share to its finding by the digits it carries.",
+   "check": "The from text matches. The finding and the n5.e0 note give 83% backing higher taxes on incomes over $1 million ('$1,000,000 per year'), so the wording is supported, and spelling the amount in words keeps the value. Only the digits 83 are left, which still match n5.e0's group_reading. This fixes faults 4 and 10 for this need.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4,
+    10
+   ],
+   "path": "research.needs[6].prevalence",
+   "action": "reword",
+   "from": "96%",
+   "to": "96% of technology founders surveyed supported same-sex marriage",
+   "why": "Says who was surveyed and what the 96% supported. The year is in the citation beside the figure, and this line cannot hold digits other than the share.",
+   "check": "The from text matches. The n6.e0 finding and note give 96% supporting same-sex marriage. The line now says who was surveyed and what the share measures, and its only digits still match the group_reading.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4,
+    11
+   ],
+   "path": "research.needs[7].prevalence",
+   "action": "reword",
+   "from": "79%",
+   "to": "79% of technology founders surveyed viewed abortion as a matter of personal choice",
+   "why": "Says who was surveyed and which answer the 79% gave. The year is in the citation beside the figure, and this line cannot hold digits other than the share.",
+   "check": "The from text matches. The finding and quote give 79% viewing abortion 'as a matter of personal choice', so the line now says which answer the share counts. Its only digits still match the group_reading.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.needs[7].evidence[0].question",
+   "action": "reword",
+   "from": "View on abortion (scale with options)",
+   "to": "View on abortion",
+   "why": "Drops the research shorthand 'scale with options'.",
+   "check": "The from text matches. Dropping the research shorthand '(scale with options)' leaves a plain measure name and states nothing new. Together with edit 7 this fixes fault 11.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2,
+    3
+   ],
+   "path": "research.splits[1].split",
+   "action": "reword",
+   "from": "A few very large donors account for most of the group's political dollars, so dollar totals show where a handful of people stand, not the many. Elon Musk alone gave America PAC, a pro-Trump super PAC, single contributions of $40.5 million, $30 million and three of $25 million in the second half of 2024.",
+   "to": "A few donors give sums so large that dollar totals show where a handful of people stand, not the many. Elon Musk alone gave America PAC, a pro-Trump super PAC, contributions of $30 million and three of $25 million in the second half of 2024; Federal Election Commission records also attribute to him $40.5 million in in-kind petition incentives, listed as a memo entry and not as a cash contribution.",
+   "why": "Per the corrected finding, the $40.5 million is a memo entry for in-kind petition incentives and not a single contribution. Nothing on the page measures 'most of the group's political dollars'.",
+   "check": "The from text matches. Dropping 'account for most of the group's political dollars' fixes fault 3, and restating the $40.5 million as an in-kind memo entry follows the corrected sp1 item, which fixes fault 2. But 'rather than a contribution' goes further than the second reader: the note says 'not a cash contribution', and an in-kind entry is itself a kind of contribution. The corrected words follow the note.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.record_note",
+   "action": "reword",
+   "from": "Only one survey drew a random sample of the group: Broockman, Ferenstein and Malhotra, fielded in the last week of February 2017. It had 691 responses from founders and CEOs listed in Crunchbase, a 16% response rate. No comparable survey from 2020 or later was found. The newer evidence is of three kinds: one venture firm's stated platform (Andreessen Horowitz), FEC filings dominated by a handful of very large donors, and a self-selected 2024 survey of 225 venture investors who backed Kamala Harris. Most comparisons set 2017 founder figures against Gallup readings of U.S. adults from 2025 and 2026, so some gaps mix nine years of change with real differences between the groups. The 2024 move of some prominent investors toward Donald Trump is documented by endorsements and super PAC money, not by any survey of the group.",
+   "to": "Only one survey drew a random sample of technology founders and CEOs: Broockman, Ferenstein and Malhotra, fielded in the last week of February 2017. It had 691 responses from founders and CEOs listed in Crunchbase, a 16% response rate, and did not survey venture investors. No comparable survey from 2020 or later was found. The newer evidence is of three kinds: one venture firm's stated platform (Andreessen Horowitz), FEC filings dominated by a handful of very large donors, and a self-selected 2024 survey of 225 venture investors who backed Kamala Harris. Most comparisons set 2017 founder figures against Gallup readings of U.S. adults from 2025 and 2026, so some gaps mix nine years of change with real differences between the groups. The 2024 move of some prominent investors toward Donald Trump is documented by endorsements and super PAC money, not by any survey of the group.",
+   "why": "The survey sampled founders and CEOs listed in Crunchbase, not the whole group, and the second reader notes it did not cover investors.",
+   "check": "The from text matches. The paper drew a random sample of founders or CEOs listed in Crunchbase, and the n7.e0 note says the sample was founders and CEOs, not investors. The narrower wording is supported and fixes fault 5. Every number is kept.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "research.record[5].predicts",
+   "action": "unlink",
+   "from": "4",
+   "to": "",
+   "why": "The AP report on the Trump endorsement speaks only of crypto and, per the fact-check note, does not mention unrealized gains, so it shows nothing about taxing startup shares when they are sold.",
+   "check": "Need 4 is about taxing startup shares only when they are sold, not on paper gains. The record entry and its AP evidence speak only of crypto. The n4.e1 note says the AP story cites Biden's higher taxes on the wealthy and corporations and 'does not mention unrealized gains'. The entry therefore does not bear on need 4, so taking 4 off the Fits line is right, and the crypto need stays.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.record[3].did",
+   "action": "reword",
+   "from": "Signed a June 2024 letter, led by Y Combinator with about 140 AI startups, opposing California's SB 1047. Governor Newsom vetoed the bill on September 29, 2024.",
+   "to": "Signed a June 2024 letter, led by Y Combinator with about 140 AI startups, opposing California's SB 1047.",
+   "why": "The veto is not something the group did, and the evidence shown now is the report of the letter.",
+   "check": "The from text matches. The veto is not something the group did, and fault 7's fix allows dropping it. With the evidence moved to the letter's report (edits 13 to 18), nothing on the row would support a veto sentence. The remaining sentence matches the n0.e0 confirmed evidence.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.record[3].evidence.finding",
+   "action": "reword",
+   "from": "Governor Gavin Newsom returned SB 1047 unsigned on September 29, 2024, noting that California is home to 32 of the world's 50 leading AI companies.",
+   "to": "In June 2024 Y Combinator and about 140 AI startups signed a letter against California's SB 1047, arguing it could harm the state's technology economy and competition.",
+   "why": "The veto message says nothing about the letter. The source that shows the action is Silicon Republic's report of the letter, which the second reader confirmed as evidence for the AI-rules need (n0.e0).",
+   "check": "The from text matches. The new finding is n0.e0's confirmed finding cut short, so it is narrower and still supported (the note gives the letter, its technology-economy and competition line, and about 140 startups). It now shows the action the row lists, which fixes fault 7.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.record[3].evidence.source_title",
+   "action": "reword",
+   "from": "SB 1047 veto message",
+   "to": "Y Combinator rallies start-ups against California's AI safety bill",
+   "why": "The title of the report of the letter.",
+   "check": "The from text matches. The title is word for word the confirmed n0.e0 source_title for the Silicon Republic report of the letter.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.record[3].evidence.publisher",
+   "action": "reword",
+   "from": "Office of the Governor of California",
+   "to": "Silicon Republic",
+   "why": "The publisher of the report of the letter.",
+   "check": "The from text matches. Silicon Republic is the confirmed n0.e0 publisher.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.record[3].evidence.url",
+   "action": "reword",
+   "from": "https://www.gov.ca.gov/wp-content/uploads/2024/09/SB-1047-Veto-Message.pdf",
+   "to": "https://siliconrepublic.com/?p=1083564",
+   "why": "The address of the report of the letter.",
+   "check": "The from text matches. The address is the confirmed n0.e0 url.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.record[3].evidence.quote",
+   "action": "reword",
+   "from": "I am returning Senate Bill 1047 without my signature.",
+   "to": "inadvertently threaten the vibrancy of California's technology economy and undermine competition.",
+   "why": "The letter's words as Silicon Republic reports them, confirmed under n0.e0.",
+   "check": "The from text matches. The quote is word for word the confirmed n0.e0 quote, which the second reader saw in the report.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.record[3].evidence.kind",
+   "action": "reword",
+   "from": "record",
+   "to": "news",
+   "why": "The source is now a news report.",
+   "check": "The from text matches. The source is now a news report, and n0.e0 is filed as kind news.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.record[2].did",
+   "action": "reword",
+   "from": "Funded Leading the Future, an AI-industry super PAC: a16z Capital Management gave $25 million twice (August 2025 and February 2026), and OpenAI president Greg Brockman and a second contributor of the same surname gave $12.5 million each (September 2025).",
+   "to": "Funded Leading the Future, an AI-industry super PAC: a16z Capital Management gave $25 million twice (August 2025 and February 2026), and OpenAI president Greg Brockman gave $12.5 million (September 2025).",
+   "why": "The second gift was described coyly and is not in the evidence shown. Nothing on the page says the second giver belongs to the group.",
+   "check": "The from text matches. The r2 note confirms the a16z gifts and Greg Brockman's $12.5 million on 2025-09-12. The second gift's giver is not shown to belong to the group, so dropping that clause is the narrow, true wording the fault asks for. All other numbers and dates are kept.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.splits[2].split",
+   "action": "reword",
+   "from": "Founders and investors differ from rank-and-file technology workers. In 2024, employees listing Google, Microsoft or Meta as employer gave Kamala Harris's campaign committee many times what they gave Donald Trump's, even as several prominent investors backed Trump.",
+   "to": "Founders and investors differ from rank-and-file technology workers. In the 2023-2024 election cycle, contributors listing Google or Microsoft as employer gave the Democratic presidential campaign committee, Joe Biden's until July 2024 and then Kamala Harris's, many times what they gave Donald Trump's, even as several prominent investors backed Trump.",
+   "why": "The corrected evidence gives figures for Google and Microsoft only, covers 2023-2024, and the committee was Biden's until July 2024.",
+   "check": "The from text matches. The corrected sp2 item gives Google and Microsoft only, the 2023-2024 cycle, and a committee that was Biden's until July 2024 and then Harris's. The new sentence follows it and drops Meta. Fault 15's other point, that a contrast with rank-and-file workers is not a division inside the group, cannot be fixed by rewording a published entry, so that part stays unfixed.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.stories[3].rejected_by",
+   "action": "reword",
+   "from": "Immigration restrictionists in the Trump coalition, such as Laura Loomer, who predicted a 'divorce between President Trump and Big Tech'",
+   "to": "Immigration restrictionists in the Trump coalition, such as Laura Loomer, who sparred with Elon Musk over his support of the H-1B program in December 2024",
+   "why": "Says what Loomer rejected, in the cited article's words ('She also sparred with Musk over his support of the H-1B program'), instead of quoting her prediction about a political split.",
+   "check": "The from text matches. The cited article's title, 'A MAGA civil war on X between Musk and the far right over H-1B visas', together with the confirmed s3 finding (Musk's December 2024 posts during the H-1B dispute) supports restrictionists clashing with Musk over his support of H-1B visas. That disagreement bears directly on the story that companies must recruit engineers from abroad, so it fixes the first part of fault 18.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.stories[2].rejected_by",
+   "action": "reword",
+   "from": "Supporters of California's SB 1047, such as Yoshua Bengio, Geoffrey Hinton, Lawrence Lessig and Stuart Russell, who called the bill light-touch and limited to the largest developers (TIME, August 2024)",
+   "to": "Supporters of California's SB 1047, such as Yoshua Bengio, Geoffrey Hinton, Lawrence Lessig and Stuart Russell, who said the bill applied only to the largest developers (TIME, August 2024)",
+   "why": "Keeps the point that bears on whether startups are shut out and drops 'light-touch', which does not. No claim the research lacks is added.",
+   "check": "The from text matches. Dropping 'light-touch' and keeping the research's point that the bill applied only to the largest developers makes the line narrower, and that point bears on whether regulation shuts startups out. It adds no claim the research lacks, and it fixes the second part of fault 18.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.conclusions[5].evidence.finding",
+   "action": "reword",
+   "from": "In the February 2017 survey, 82% of technology founders said firing should be made easier, while majorities of Democratic donors and citizens wanted it made harder, a 50-point gap.",
+   "to": "In the February 2017 survey, 82% of technology founders said firing should be made easier, while majorities of Democratic donors and citizens wanted it made harder, which the authors call a 50 percentage point difference from the founders.",
+   "why": "Says what the 50 points separate, in the authors' own terms ('a 50 percentage point difference from technology entrepreneurs'), without inventing a Democratic share.",
+   "check": "The from text matches. The c5 note and the paper (p. 11) read 'a 50 percentage point difference from technology entrepreneurs'. The new wording says what the gap is measured from, in the authors' terms, without inventing a Democratic share. This fixes the first part of fault 21.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.arguments[4].evidence.finding",
+   "action": "reword",
+   "from": "In the February 2017 survey, technology founders favored privately run over government-run social programs by 0.39 points on a five-point scale, about as Republican citizens did and unlike Democratic donors and citizens.",
+   "to": "In the February 2017 survey, technology founders favored publicly funded programs run by the private sector over ones run by government, about as Republican citizens did and unlike Democratic donors and citizens.",
+   "why": "The 0.39 is a difference between two ratings, not a point on one five-point scale, and a general reader cannot interpret it. The narrower sentence keeps what the source states.",
+   "check": "The from text matches. The paper (p. 17) says founders favor 'programs run by the private sector rather than government', essentially identical to Republican citizens, while Democratic donors and citizens favor 'having the government run publicly funded programs'. Removing the 0.39 difference score, which a general reader cannot interpret, fixes the second part of fault 21.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.not_found[2]",
+   "action": "reword",
+   "from": "The FEC API's demo key hit its rate limit before 2024 contributions by Democratic-leaning technology donors (for example Reid Hoffman) could be checked, so the dollar picture of 2024 is weighted toward the Trump side.",
+   "to": "Contributions in 2024 by Democratic-leaning technology donors such as Reid Hoffman could not be checked in Federal Election Commission records, so the 2024 donation figures gathered on technology founders and investors lean toward the Trump side.",
+   "why": "Plain words instead of research-tool terms.",
+   "check": "The from text matches. It replaces 'API', 'demo key' and 'rate limit' with plain words and keeps the example (Reid Hoffman) and the consequence. It is true that the contributions could not be checked. This fixes fault 22 for this line.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.not_found[1]",
+   "action": "reword",
+   "from": "OpenSecrets refused automated access, so its tallies of Fairshake contributors and of technology-industry donations in 2024 were not used; FEC data were used instead.",
+   "to": "OpenSecrets' tallies of Fairshake contributors and of technology-industry donations in 2024 could not be opened, so Federal Election Commission records were used instead.",
+   "why": "Plain words instead of research-tool terms.",
+   "check": "The from text matches. It uses the plain 'could not be opened' the rules ask for and keeps what was missing and what was used instead.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.not_found[3]",
+   "action": "reword",
+   "from": "Pew Research Center pages refused access, so Pew's 2025 comparison of AI experts and U.S. adults on AI regulation and its crypto findings were not used.",
+   "to": "Pew Research Center's 2025 comparison of AI experts and U.S. adults on AI regulation, and its findings on crypto, could not be opened, so neither was used.",
+   "why": "Plain words instead of research-tool terms.",
+   "check": "The from text matches. It uses plain words, keeps the year and both missing findings, and states nothing new.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.arguments[2].premise",
+   "action": "reword",
+   "from": "Slowing a technology costs the lives and wealth it would have produced, so caution has its own victims.",
+   "to": "Holding back new technologies out of caution, as the precautionary principle asks, would have prevented virtually all past progress.",
+   "why": "The premise repeated the story that slowing AI costs lives. The row's own quoted sentence ('the Precautionary Principle, which would have prevented virtually all progress since man first harnessed fire') makes a separate argument, so the row now says that argument instead of being kept as a repeat.",
+   "check": "The from text matches. Since a drop is not applied, rewording the argument to the claim its own confirmed quote makes (the precautionary principle 'would have prevented virtually all progress since man first harnessed fire') ends the repeat of the slowing-AI-costs-lives story. The a2 note confirms that sentence. The Gallup line on keeping safety rules even if AI moves slower still fits as weighing it less.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.arguments[2].evidence.finding",
+   "action": "reword",
+   "from": "The Techno-Optimist Manifesto treats delay in AI as costing lives and names the precautionary principle as an enemy of progress.",
+   "to": "The Techno-Optimist Manifesto names the precautionary principle as an enemy, saying it would have prevented virtually all progress since man first harnessed fire.",
+   "why": "Matches the row's quoted sentence and no longer repeats the story's finding.",
+   "check": "The from text matches. The new finding restates the row's confirmed quote (a2 note) and no longer repeats the story's finding.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.stories[1].evidence.finding",
+   "action": "reword",
+   "from": "Marc Andreessen's 2023 Techno-Optimist Manifesto says any slowing of AI will cost lives and names the precautionary principle as an enemy.",
+   "to": "Marc Andreessen's 2023 Techno-Optimist Manifesto says any slowing of AI will cost lives.",
+   "why": "Leaves the precautionary principle to the argument row, so the story and the argument no longer say the same thing.",
+   "check": "The from text matches. The finding is narrower, keeps only what the story's quote says (s1 note: 'any deceleration of AI will cost lives'), and leaves the precautionary principle to the argument row.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.arguments[0].evidence.finding",
+   "action": "reword",
+   "from": "In the February 2017 survey, 93% of technology founders called Uber's surge pricing fair, against 43% of Democrats and 51% of Republicans in the public, and 96% called holiday flower price rises fair.",
+   "to": "In the February 2017 survey, 96% of technology founders said it is fair for sellers to raise flower prices on a holiday of high demand, a practice with nothing to do with the technology industry.",
+   "why": "The Uber figures (93% against 43% and 51%) are already the evidence for the surge-pricing conclusion. The argument now rests on the holiday-flower finding, which the second reader confirmed (96%).",
+   "check": "The from text matches. The paper (p. 15) and the a0 note give 96% of founders calling the holiday flower price rise fair, 'even though it has nothing to do with the technology industry'. Basing the argument on this finding removes the Uber figures it repeated from the conclusion, which fixes the second part of fault 23. The premise already names holiday flowers.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.arguments[0].evidence.quote",
+   "action": "reword",
+   "from": "when we asked technology entrepreneurs whether they thought Uber's surge pricing was fair, 93% said that they did. In contrast, both Democrats and Republicans in the mass public were split, with only 43% and 51%, respectively, finding it fair",
+   "to": "technology entrepreneurs were just as likely to consider this practice fair (96%), even though it has nothing to do with the technology industry. But a majority of both Democratic and Republican partisans, 61% and 58% respectively, still considered it unfair",
+   "why": "The paper's own words for the holiday-flower finding (page 15), so the quote matches the finding.",
+   "check": "The from text matches. The new quote is word for word the paper's text on p. 15 (checked against the paper's text), and it carries the 96%, 61% and 58% that the a0 note and the row's 'weighed less by' line give.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.arguments[0].evidence.group_reading",
+   "action": "reword",
+   "from": "93%",
+   "to": "96% call holiday flower price rises fair",
+   "why": "The reading for the holiday-flower finding.",
+   "check": "The from text matches. 96% calling the holiday flower price rises fair is confirmed by the a0 note and the paper.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.arguments[0].evidence.comparison_reading",
+   "action": "reword",
+   "from": "43% and 51%",
+   "to": "61% and 58% call holiday flower price rises unfair",
+   "why": "The reading for the holiday-flower finding, as the source and the row's 'who weighs it less' line give it.",
+   "check": "The from text matches. The paper gives 61% of Democratic and 58% of Republican partisans calling the price rise unfair, as the row's 'weighed less by' line does.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "research.record[4].did",
+   "action": "reword",
+   "from": "Split on AI politics: Anthropic gave $20 million in February 2026 to Public First Action, a group backing AI safeguards that later supported a candidate Leading the Future attacked.",
+   "to": "Funded Public First Action, a group backing AI safeguards: Anthropic gave it $20 million in February 2026.",
+   "why": "Opens with what was done, and drops the clause about the candidate, which repeats the fourth row of Divisions Inside the Group. The $20 million gift and its Cuts against links stay.",
+   "check": "The from text matches. The r4 and n0.a0 notes confirm Anthropic's $20 million to Public First Action in February 2026 and describe it as promoting AI safeguards. The row now opens with an action, drops the candidate clause that repeats the fourth division row, and keeps its Cuts against links. 'It' refers to Public First Action, which the sentence names.",
+   "round": 1
+  }
+ ],
+ "turned_down": [
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[3].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "33% of Democratic citizens; 18% of Democratic donors",
+   "to": "33% of Democratic citizens and 18% of Democratic donors",
+   "why": "Gives both comparison figures in one plain phrase, so the line says its comparison is Democratic citizens and donors.",
+   "check": "Changing the semicolon to 'and' fixes nothing in fault 1. The line already named Democratic citizens and donors, and it still does not say that the tie under it compares with U.S. adults. The U.S. adults figure (23%) comes from Gallup's 2026 poll, so it cannot go in a reading cited to the 2017 paper without being attributed to the wrong source. Fault 1's mismatch stays unfixed.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.splits[0].split",
+   "action": "reword",
+   "from": "The 2024 presidential race split prominent investors. Marc Andreessen, Ben Horowitz and Sequoia's former managing partner Doug Leone backed Donald Trump, while more than 700 venture capitalists backed Kamala Harris through VCs for Kamala. Rep. Ro Khanna put Trump supporters at a third or less of the region's tech community.",
+   "to": "The 2024 presidential race split prominent investors. Marc Andreessen, Ben Horowitz and Sequoia's former managing partner Doug Leone backed Donald Trump, while more than 700 venture capitalists backed Kamala Harris through VCs for Kamala. Rep. Ro Khanna, whose California district encompasses part of Silicon Valley, put Trump supporters at a third or less of the region's tech community.",
+   "why": "Names the region in the AP article's own words ('a Democrat whose California district encompasses part of Silicon Valley'), so the sentence stands on its own.",
+   "check": "The added clause 'whose California district encompasses part of Silicon Valley' is not in the sp0 finding, its quote, the second reader's note or the source title. The note says only 'the region's tech community'. The new text therefore states something the confirmed evidence does not support. Fault 16 stays unfixed unless a reader confirms the AP article's description of Khanna's district.",
+   "round": 1
+  }
+ ],
+ "unfixed": [
+  {
+   "fault_id": 0,
+   "reason": "Rewording made the line readable: it now names who was surveyed and when, and says Democratic citizens' share was 15 points lower. Two things could not be fixed. The source gives only the 15-point gap, so the Democratic citizens' own share cannot be typed without inventing a figure. And the U.S. adults figure the tie compares with (31%) comes from Gallup's June 2026 poll, which has no figure for the group. A Measured line carries one source's figures under that source's citation, so adding 31% here would credit Gallup's number to the 2017 paper. The line therefore still compares with Democratic citizens while the tie compares with U.S. adults.",
+   "round": 1
+  },
+  {
+   "fault_id": 1,
+   "reason": "The line now names who was surveyed and when, and gives the Democratic citizens and donors figures as one plain comparison. The U.S. adults figure the tie compares with (23%) is from Gallup's August 2026 poll, which gives no figure for the group. It cannot go on a line cited to the 2017 paper, and no single source in the research has both groups on unions. So the line still compares with Democratic citizens and donors while the tie compares with U.S. adults.",
+   "round": 1
+  },
+  {
+   "fault_id": 8,
+   "reason": "'tech-bros' is not in the research's list of other names (research.aka holds Silicon Valley's elite, technology entrepreneurs, tech elites, and tech industry leaders and investors). It comes from the site's own list of names for the group, which is also where 'tech founders and venture capitalists' comes from. No edit to the research's wording can remove it. It has to be taken off that list, or off the published names, by hand.",
+   "round": 1
+  },
+  {
+   "fault_id": 15,
+   "reason": "The wrong Meta and Harris-committee wording is fixed. But the row cannot be moved out of Divisions Inside the Group, because a group already published keeps each row in its section. No true wording makes a contrast with rank-and-file workers, who are outside the group, into a division inside it. Using its FEC figures as the source for the rank-and-file sentence in Who They Are is not an edit to wording either.",
+   "round": 1
+  }
+ ],
  "filed_after_round": 0
 }

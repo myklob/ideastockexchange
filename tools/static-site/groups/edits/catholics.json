@@ -1,7 +1,328 @@
 {
  "key": "catholics",
- "edits": [],
+ "edits": [
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.stories[4].story",
+   "action": "reword",
+   "from": "Many U.S. Catholic bishops hold that abortion is the gravest threat facing voters because it directly attacks the most vulnerable and voiceless.",
+   "to": "Many U.S. Catholic bishops hold that the threat of abortion is their preeminent priority because it directly attacks the most vulnerable and voiceless.",
+   "why": "The headline garbled the bishops' note. The note, its quote and the finding under it call the threat of abortion the bishops' preeminent priority, not 'the gravest threat facing voters'. The new wording uses the note's own terms and is stated as the hierarchy's view.",
+   "check": "The old text matches. The new headline uses the bishops' own words as the evidence quote gives them ('The threat of abortion remains our preeminent priority because it directly attacks our most vulnerable and voiceless'), so the garbled 'gravest threat facing voters' is gone, and the 225-to-11 vote supports 'many'. The other half of fault 3, that the story belongs to the bishops and not to lay Catholics, cannot be fixed by rewording, and the row cannot be taken down, so that half stays unfixed.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    4,
+    19
+   ],
+   "path": "research.stories[2].rejected_by",
+   "action": "reword",
+   "from": "Catholics who rarely or never attend Mass (21% say it is not at all reflective) and the 54% of Catholic voters who backed broad detention and deportation policies in November 2025.",
+   "to": "About one in five Catholics who rarely or never attend Mass (21% call the passage on welcoming immigrants not at all reflective of Church teaching).",
+   "why": "Backing a deportation policy does not reject what Church teaching says, and the 54% came from a poll the row does not cite, so that clause is removed. The line also named everyone who rarely attends Mass when the figure covers 21% of them, so it now says one in five. The passage is named in place of 'it'.",
+   "check": "The old text matches. Removing the 54% clause is right: the second reader agreed that backing deportation does not reject what the teaching says, and the figure came from a poll the row does not cite. 'About one in five' fits the 21% figure, which CARA's report (the a1 quote, same passage) gives for Catholics who rarely or never attend Mass. The passage is now named, so no loose 'it' is left.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "research.needs[1].tie_claim",
+   "action": "reword",
+   "from": "A smaller share of Hispanic Catholics than of U.S. adults favor rounding up and deporting undocumented immigrants into camps guarded by the military.",
+   "to": "A smaller share of Hispanic Catholics than of U.S. adults favor rounding up and deporting undocumented immigrants, even if it means encampments guarded by the U.S. military.",
+   "why": "The tie misstated the survey question, which asks about deporting people 'even if it means encampments guarded by the U.S. military', not deporting them 'into camps'. The tie now uses the question's wording and keeps its comparison.",
+   "check": "The old text matches. The new tie uses the survey question's wording from the confirmed n1.e0 item ('even if it means encampments guarded by the U.S. military') and keeps the 'A smaller share of ... than of U.S. adults' comparison. The 'it' in 'even if it means' points at the rounding up the sentence names.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.record[3].predicts",
+   "action": "unlink",
+   "from": "9",
+   "to": "",
+   "why": "Winning an exemption from Wisconsin's unemployment tax does nothing to keep public food, housing and health programs strong. The religious-freedom need stays on the Fits line.",
+   "check": "Need 9 is on record[3].predicts. An exemption from Wisconsin's unemployment tax for a Catholic charity says nothing about public food, housing and health programs being strong, so the Fits link is wrong. The religious-freedom need (6) stays.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.record[1].predicts",
+   "action": "unlink",
+   "from": "0",
+   "to": "",
+   "why": "The bishops' suit was over funding for refugee resettlement. Refugees are admitted lawfully, so the suit does not fit a need for a path to citizenship for people who lack legal status.",
+   "check": "Need 0 is on record[1].predicts. The r1 evidence shows the suit was over refugee resettlement funding, and refugees are admitted lawfully, so the suit does not bear on a path to citizenship for people without legal status. The second reader confirmed this fault.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.arguments[0].weighed_less_by",
+   "action": "reword",
+   "from": "U.S. adults outside the Church, nearly half of whom had no opinion of the pope.",
+   "to": "U.S. adults as a whole, 46% of whom did not know enough to have an opinion of the pope.",
+   "why": "The 46% with no opinion is a share of all U.S. adults, Catholics included, not of adults outside the Church. The line now names the population that was measured and gives its figure as the finding does.",
+   "check": "The old text matches. The a0 verdict note says '46% of the public did not know enough to have an opinion', and 'the public' means all U.S. adults, Catholics included. The new line names that population and that figure exactly, which fixes the mislabelled 'outside the Church'.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.splits[2].split",
+   "action": "reword",
+   "from": "Frequent Mass-goers are a minority of Catholics and differ from the rest, leaning more Republican and, in one 2025 poll, more favorable to mass deportation.",
+   "to": "Catholics who attend Mass daily or more than weekly are a small minority and, in one November 2025 poll of Catholic voters, were more favorable to mass deportation than weekly attendees.",
+   "why": "The only figure compares daily or more-than-weekly attendees with weekly attendees, so it says nothing about 'the rest'. 'Leaning more Republican' has no figure on the row. The division is narrowed to what the poll shows, and it is a small minority because it is a subset of the 19% who attend weekly or more.",
+   "check": "The old text matches. The new wording keeps only what the sp2 evidence shows: about 75% of daily or more-than-weekly attendees against 49% of weekly attendees, in the November 9-11, 2025 poll of Catholic voters. 'Leaning more Republican', which had no figure, and the comparison with 'the rest' are gone. 'Small minority' holds, because the group is a subset of CARA's 19% who attend weekly or more. The row still describes a division inside the group.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.needs[8].evidence[1].group_reading",
+   "action": "reword",
+   "from": "environment 66%",
+   "to": "environment 66% very or somewhat important",
+   "why": "The 66% counts 'very or somewhat important', while the Divisions row gives 'very important' figures from the same survey. Putting the answer counted into the Measured line shows the two are different measures.",
+   "check": "The path and old text match. The n8.e1 note confirms that 'important' here means 'somewhat' or 'very' important, so naming the answer counted separates this 66% from the 35% 'very important' figure under Divisions. No number changes.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.needs[8].evidence[1].comparison_reading",
+   "action": "reword",
+   "from": "abortion 53%",
+   "to": "abortion 53% very or somewhat important",
+   "why": "This is the comparison half of the same Measured line. The 53% also counts 'very or somewhat important', not the 29% 'very important' shown under Divisions.",
+   "check": "The old text matches. This is the comparison half of the same Measured line, and the 53% is also 'very or somewhat important' according to the n8.e1 note and the finding, so it is no longer confused with the 29% 'very important' figure.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    12
+   ],
+   "path": "research.size_evidence.year",
+   "action": "reword",
+   "from": "2024",
+   "to": "2025",
+   "why": "The PRRI spotlight on Pope Leo XIV is dated May 8, 2025, and the research already dates it 2025 under the same-sex marriage need. 'How many' keeps 2024 for the survey data its figure reports.",
+   "check": "The old value is 2024. The second reader dates this PRRI spotlight May 8, 2025 (size note), and the research already gives the same source 2025 under need 7. The fault, confirmed by the second reader, is that one source carries two dates. The 'How many' line keeps '(2024)' for the data year, and the finding still names the 2024 Census of American Religion.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    12
+   ],
+   "path": "research.splits[0].evidence.year",
+   "action": "reword",
+   "from": "2024",
+   "to": "2025",
+   "why": "The same PRRI spotlight was dated 2024 in this division and 2025 elsewhere. It now carries its 2025 publication date everywhere, and the row text still names the 2024 survey.",
+   "check": "The old value is 2024 at splits[0].evidence.year. It is the same spotlight, dated May 8, 2025 in the second reader's sp0 note, and the row text still names the 2024 American Values Survey for its data.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    12
+   ],
+   "path": "research.needs[0].evidence[0].year",
+   "action": "reword",
+   "from": "2024",
+   "to": "2025",
+   "why": "Same source, so the same publication year, giving the PRRI spotlight one date in every citation.",
+   "check": "The old value is 2024. It is the same PRRI spotlight with a confirmed publication date of May 8, 2025, and the finding still says 'In PRRI's 2024 American Values Survey', so the data year is not lost.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    12
+   ],
+   "path": "research.needs[1].evidence[1].year",
+   "action": "reword",
+   "from": "2024",
+   "to": "2025",
+   "why": "Same source, so the same publication year, giving the PRRI spotlight one date in every citation.",
+   "check": "The old value is 2024. It is the same spotlight with the same confirmed 2025 publication date, and the finding still names the 2024 survey.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    12
+   ],
+   "path": "research.needs[3].evidence[0].year",
+   "action": "reword",
+   "from": "2024-2025",
+   "to": "2025",
+   "why": "Same source, so the same publication year. The finding itself says PRRI reported the figure in May 2025.",
+   "check": "The old value is '2024-2025'. The finding says 'PRRI reported in May 2025', and the n3.e0 note says the spotlight is dated May 8, 2025 and names no survey for the 57%, so 2025 is the one date this citation supports.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.splits[4].split",
+   "action": "reword",
+   "from": "Many lay Catholics accept the death penalty although Church teaching since 2018 calls it inadmissible; the only survey found is old.",
+   "to": "In Gallup surveys from 2001 to 2016, before the Catechism was revised in 2018 to call the death penalty inadmissible, most Catholics called the death penalty morally acceptable.",
+   "why": "The only figure comes from surveys taken before 2018, so it cannot show Catholics accepting the death penalty 'although' the Church now calls it inadmissible. The row now says what the surveys show and when. The note that the data are old stays under Looked For and Not Found.",
+   "check": "The old text matches. The new row states only what the sp4 evidence shows: 61% of Catholics in Gallup's pooled 2001-2016 surveys (so 'most') called the death penalty morally acceptable, and the Catechism was revised in 2018 to call it inadmissible (the Vatican rescript in the sp4 note). It drops the 'although' overclaim and the research note, which is already under Looked For and Not Found.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[11].scenario",
+   "action": "reword",
+   "from": "If a state approves another religious charter school and the U.S. Supreme Court decides the question with all nine justices taking part, Catholic dioceses could open publicly funded Catholic charter schools.",
+   "to": "If a state approves another religious charter school and the U.S. Supreme Court, with all nine justices taking part, rules that states may fund religious charter schools, Catholic dioceses could open publicly funded Catholic charter schools.",
+   "why": "The scenario left out what the Court has to decide. Dioceses could open such schools only if the Court rules for religious charter schools, not merely if a full Court hears the case.",
+   "check": "The old text matches. The new scenario adds the missing condition that the Court rule for religious charter schools. That narrows the 'if' without changing the facts, which are the evenly split Court and Justice Barrett not taking part in n11.e0, and the nine-justice condition stays.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.splits[1].split",
+   "action": "reword",
+   "from": "White and Latino Catholics voted in opposite directions in 2024.",
+   "to": "White and Hispanic Catholics voted in opposite directions in 2024.",
+   "why": "Everywhere else the page calls this population Hispanic Catholics. Using one name keeps readers from thinking two groups are meant.",
+   "check": "The old text matches. 'Latino' and 'Hispanic' name the same population, and the second reader confirmed that using two names for it is a fault. The evidence line under the row keeps AP's own word 'Latino', which is the source's term.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.record[0].did",
+   "action": "reword",
+   "from": "Catholic voters backed Donald Trump over Kamala Harris 54% to 44% in the 2024 presidential election, up from an even split in 2020, with about 6 in 10 white Catholics for Trump and about 6 in 10 Latino Catholics for Harris.",
+   "to": "Catholic voters backed Donald Trump over Kamala Harris 54% to 44% in the 2024 presidential election, up from an even split in 2020, with about 6 in 10 white Catholics for Trump and about 6 in 10 Hispanic Catholics for Harris.",
+   "why": "Same naming fix on the 2024 vote row: Hispanic Catholics, as on the rest of the page.",
+   "check": "The old text matches, and only 'Latino' becomes 'Hispanic'. Leaving the white/Hispanic clause in place is right even though the fault proposed cutting it: that clause is what makes the row's Fits links to needs 1 (Hispanic Catholics) and 2 (white Catholics) hold.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.not_found[0]",
+   "action": "reword",
+   "from": "Pew Research Center refused automated access (HTTP 403) to its Religious Landscape Study 2023-24 Catholic profile, its 2025 and 2026 reports on U.S. Catholics and the pope, and its 2024 validated-voter study, so no Pew figure is used.",
+   "to": "Pew Research Center's Religious Landscape Study 2023-24 Catholic profile, its 2025 and 2026 reports on U.S. Catholics and the pope, and its 2024 validated-voter study could not be opened, so no Pew figure is used.",
+   "why": "'Refused automated access (HTTP 403)' is research-process jargon. It now says plainly that the reports could not be opened, and keeps the list of which reports were sought.",
+   "check": "The old text matches. The new wording replaces 'refused automated access (HTTP 403)' with 'could not be opened', and keeps every report named and the conclusion that no Pew figure is used. 'its' points at Pew Research Center, which the sentence names.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.not_found[1]",
+   "action": "reword",
+   "from": "usccb.org refused access (HTTP 403); the bishops' positions on immigration, the death penalty, poverty and school choice could not be read on their own pages and are taken from the Catechism, the Vatican, court records and a diocesan newspaper's account of the 2023 voting-guide note.",
+   "to": "The U.S. bishops' own website, usccb.org, could not be opened, so the bishops' positions on immigration, the death penalty, poverty and school choice could not be read on their own pages and are taken from the Catechism, the Vatican, court records and a diocesan newspaper's account of the 2023 voting-guide note.",
+   "why": "'Refused access (HTTP 403)' is an HTTP code that a general reader cannot follow. It is replaced with plain words.",
+   "check": "The old text matches. The HTTP code becomes plain words, the website is named as the U.S. bishops' own site, and the rest of the sentence is unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.not_found[2]",
+   "action": "reword",
+   "from": "AP VoteCast's own results page could not be fetched; the 2024 vote figures come from AP's story as republished by a newspaper.",
+   "to": "AP VoteCast's own results page could not be opened; the 2024 vote figures come from AP's story as republished by a newspaper.",
+   "why": "This is the same research-tool wording in the same section: 'fetched' becomes 'opened'.",
+   "check": "The old text matches. 'Fetched' becomes 'opened', which is plain wording and changes nothing else.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.not_found[7]",
+   "action": "reword",
+   "from": "No recent survey was found giving weekly Mass-goers' views on abortion legality; Gallup's attendance analysis pools 2006 to 2008 data and its charts were not readable.",
+   "to": "No recent survey was found giving weekly Mass-goers' views on abortion legality; Gallup's attendance analysis pools 2006 to 2008 data and its charts could not be read.",
+   "why": "The reviewer flagged 'its charts were not readable' as process wording. It now reads 'its charts could not be read'.",
+   "check": "The old text matches. 'Could not be read' says the same thing in plainer words, and the second reader flagged the old phrase as process wording.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.record_note",
+   "action": "reword",
+   "from": "The laity's record here rests on PRRI (2023 to 2025, large probability samples), CARA's December 2023 survey of 1,342 Catholics drawn from an opt-in panel (credibility interval 2.8 points, no non-Catholic comparison), AP VoteCast 2024 as reported in AP's own story, AP-NORC (June 2025, 1,158 adults, so a small Catholic subsample), and an EWTN News/RealClear poll of 1,000 Catholic voters commissioned by a Catholic network. Pew Research Center, the usual primary source on Catholics, refused automated access, so no Pew figure is used. Gallup's Catholic comparisons on abortion and the death penalty pool data from 2001 to 2016 and are old. The bishops' positions come from the Catechism, the Vatican, court records and a diocesan newspaper's account of the bishops' 2023 vote; the bishops, Catholic Charities USA and the Catholic Health Association speak for the institution, not for lay opinion. On most issues Catholics as a whole sit within a few points of U.S. adults; the large gaps run inside the group, by race and ethnicity and by Mass attendance.",
+   "to": "The laity's record here rests on PRRI (2023 to 2025, large probability samples), CARA's December 2023 survey of 1,342 Catholics drawn from an opt-in panel (an estimated error of 2.8 points, no non-Catholic comparison), AP VoteCast 2024 as reported in AP's own story, AP-NORC (June 2025, 1,158 adults, so a small Catholic subsample), and an EWTN News/RealClear poll of 1,000 Catholic voters commissioned by a Catholic network. Pew Research Center's reports, the usual primary source on Catholics, could not be opened, so no Pew figure is used. Gallup's Catholic comparisons on abortion and the death penalty pool data from 2001 to 2016 and are old. The bishops' positions come from the Catechism, the Vatican, court records and a diocesan newspaper's account of the bishops' 2023 vote; the bishops, Catholic Charities USA and the Catholic Health Association speak for the institution, not for lay opinion. On most issues Catholics as a whole sit within a few points of U.S. adults; the large gaps run inside the group, by race and ethnicity and by Mass attendance.",
+   "why": "'Credibility interval' and 'refused automated access' are technical terms. 'Credibility interval' becomes 'an estimated error of plus or minus 2.8 points', not 'margin of error', because CARA's opt-in panel reports no margin of error. The Pew sentence now says the reports could not be opened.",
+   "check": "The old text matches, and only the two jargon phrases change. 'Estimated error' correctly avoids 'margin of error', which the second reader said would be wrong for CARA's opt-in panel. But 'plus or minus' appears nowhere in the research or the verdicts, which give only 'credibility interval 2.8 points', so the corrected wording keeps just the figure as given.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.needs[9].reasoning",
+   "action": "reword",
+   "from": "Catholic Charities agencies served more than 15 million people in one year, and their national body lobbies to protect food programs, Medicaid access and affordable housing, so cuts would shift need onto Catholic agencies and parishes.",
+   "to": "Catholic Charities USA lobbies to protect food programs, Medicaid access and affordable housing, so cuts would shift need onto Catholic agencies and parishes.",
+   "why": "The 15 million figure is already the tie offered two lines above in the same entry. The reason now holds only what it adds: the lobbying and the effect of cuts.",
+   "check": "The old text matches. The 15 million figure is already the tie offered in the same entry, and the second reader confirmed the repetition. The reason keeps its own part, Catholic Charities USA's advocacy for food programs, Medicaid access and affordable housing (n9.e1), and the effect of cuts, and it adds nothing new.",
+   "round": 1
+  }
+ ],
  "turned_down": [],
- "unfixed": [],
+ "unfixed": [
+  {
+   "fault_id": 2,
+   "reason": "The Pope Leo XIV row and the vouchers row compare Catholics with U.S. adults. U.S. adults are 44% favorable with 46% holding no opinion of the pope, and roughly split on vouchers, so neither leans the other way. The research has no figure for any group that leans against either conclusion. AP-NORC says only that Catholics are more likely than the unaffiliated to support vouchers, with no percentages. No rewording can make these rows fit the section, and the group is already published, so the rows cannot be dropped.",
+   "round": 1
+  },
+  {
+   "fault_id": 3,
+   "reason": "Fixed only in part. The story's wording now matches the bishops' note, but the story is still the hierarchy's and not one the group widely tells. Its own 'Who rejects it' line names most lay Catholics. No wording makes a story most of the group rejects belong under Stories They Tell, and the group is already published, so the row cannot be dropped.",
+   "round": 1
+  },
+  {
+   "fault_id": 19,
+   "reason": "Fixed only in part. The Mass-attendance line on the immigration story is fixed. The climate story's line names Catholic Republicans for being 29 points less likely than Catholic Democrats to agree strongly, and the research has no figure for Catholic Republicans or any other Catholics who reject the story. The line's 'Who rejects it' label comes from the site's code, and a truthful line would need either a different label or a figure the research does not have.",
+   "round": 1
+  },
+  {
+   "fault_id": 20,
+   "reason": "Fixed only in part. Both rows now say Hispanic Catholics. The repetition remains. Cutting the white and Hispanic clause from the 2024 vote row would leave the row's Fits links, to the Hispanic Catholics' deportation need and the white Catholics' border need, with nothing on the row to support them. The division row cannot be dropped because the group is already published.",
+   "round": 1
+  },
+  {
+   "fault_id": 21,
+   "reason": "Fixed only in part. 'The confirmed findings show' in the reason under the pro-life tie comes from the tie audit's recorded reason, not from this group's research file, so it cannot be edited here. It has to be changed where the audit's reasons are kept.",
+   "round": 1
+  },
+  {
+   "fault_id": 24,
+   "reason": "'Programmes' is in the reason under the Catholic Charities tie, recorded by the tie audit and not in this group's research file, so it cannot be edited here. The heading 'How they are organised' comes from the site's code.",
+   "round": 1
+  }
+ ],
  "filed_after_round": 0
 }

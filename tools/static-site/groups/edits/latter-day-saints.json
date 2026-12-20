@@ -1,7 +1,277 @@
 {
  "key": "latter-day-saints",
- "edits": [],
+ "edits": [
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[3].tie_claim",
+   "action": "reword",
+   "from": "A larger share of Latter-day Saints than of U.S. adults say America's openness to people from all over the world is essential to who we are as a nation.",
+   "to": "About the same share of Latter-day Saints as of U.S. adults say America's openness to people from all over the world is essential to the country's national identity.",
+   "why": "The confirmed figures are 69% of Latter-day Saints and 69% of U.S. adults, so the tie now claims sameness, as the need's common-ground flag calls for. The question's 'who we are' is replaced with Pew's own words from the finding's quote, 'the country's national identity', so the claim does not speak in the first person. A trial run held back the first-person wording.",
+   "check": "The from text matches. The confirmed figures are 69% and 69% (n3.e0), so a sameness tie is correct, and 'About the same share' matches SAME, so the need will sit under Common Ground as shared_with_most asks. 'The country's national identity' is Pew's own wording from the finding's quote, and it removes the first-person 'we' that bad_words would block. The tie keeps its comparison, and the Measured line still takes n3.e0.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[5].tie_claim",
+   "action": "reword",
+   "from": "A larger share of Latter-day Saints than of U.S. adults say children with two parents are better off when one parent stays home.",
+   "to": "A larger share of Latter-day Saints than of adults in the United States say children with two parents are better off when one parent stays home.",
+   "why": "Naming the comparison as adults in the United States, the same people as U.S. adults, lets the Measured line take the finding that compares with them: 79% against 55% of U.S. adults, with its question. It no longer takes the evangelical Protestant figure, so the figure and the tie compare the group with the same people. A trial filing confirmed the switch.",
+   "check": "The from text matches. In the current tie, THAN stops at the period in 'U.S.', so measured_by_tie falls back to the first finding (evangelical Protestants). With 'adults in the United States' it picks n5.e1 (comparison group U.S. adults, 79% against 55%), which carries its question. That fixes both halves of fault 1. 'Adults in the United States' is the same population as U.S. adults, and no number or source changes.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    2
+   ],
+   "path": "verdicts.items[29].group_reading",
+   "action": "reword",
+   "from": "59% oppose, 32% favor",
+   "to": "59% oppose, 32% favor (Latter-day Saint voters in Utah)",
+   "why": "The group figure covers only Latter-day Saint voters in Utah, so the Measured line now names that population, as it already does for the comparison.",
+   "check": "Verdict item 29 is a corrected item, so the second reader's group_reading can be reworded. The line now reads '59% oppose, 32% favor (Latter-day Saint voters in Utah) against 44% oppose, 42% favor (all Utah registered voters)', which names the stand-in population as fault 2 asks. The population is supported by the corrected finding (a poll of Utah registered voters), and the figures are unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.stories[4].evidence.finding",
+   "action": "reword",
+   "from": "The church describes its welfare work as supporting self-reliance by giving people a hand up rather than a handout, so that those helped can help others in turn.",
+   "to": "The Church of Jesus Christ of Latter-day Saints describes its welfare work as supporting self-reliance by giving people a hand up rather than a handout, so that those helped can help others in turn. In Pew's 2023-24 Religious Landscape Study, 27% of Latter-day Saints said government should provide more assistance to people in need, against 46% of U.S. adults.",
+   "why": "Adds the members' own confirmed answer (n6.e1) beside the church's teaching and names its source, so the line no longer rests on the institution alone.",
+   "check": "The aim is right: it adds the members' own confirmed answer (n6.e1: 27% against 46% of U.S. adults), names Pew as its source, and names the church in full. But it drops the confirmed clause 'so that those helped can help others in turn' (s4 note: 'they can in turn help others'), which fault 7 did not ask to remove and which a fuller wording can keep.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.splits[3].split",
+   "action": "reword",
+   "from": "Latter-day Saint Republicans divide between traditional Republicans and MAGA Republicans, and in Utah's 2026 midterm, Latter-day Saint votes for Democratic House candidates more than doubled.",
+   "to": "Active Latter-day Saints in Utah divide between traditional Republicans (60%) and MAGA Republicans (29%), in a BYU survey of Utah voters.",
+   "why": "One claim, limited to Utah and using the source's own figures for active Latter-day Saints. The vote change, which is not a division, is taken out.",
+   "check": "The from text matches. The entry becomes one claim, limited to Utah, in the source's own words ('Active Latter-day Saints were 60% traditional Republicans and 29% MAGA'), with the BYU survey of Utah voters named. Fault 8 says the vote change is not a division, so taking it out of the division is the fix. A published group cannot take the new What They Did entry the fault suggested, so the vote change is kept in the evidence line instead (see edit 5).",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.splits[3].evidence.finding",
+   "action": "reword",
+   "from": "A BYU Center for the Study of Elections and Democracy survey of 5,230 Utah voters found active Latter-day Saints were 60% traditional Republicans and 29% MAGA. Their votes for Democratic congressional candidates rose from 13% to 28%.",
+   "to": "A BYU Center for the Study of Elections and Democracy survey of 5,230 Utah voters found active Latter-day Saints were 60% traditional Republicans and 29% MAGA. The share of active Latter-day Saints voting for Democratic congressional candidates rose from 13% in 2024 to 28% in the 2026 midterm.",
+   "why": "The vote change, whose earlier election the line did not name, is no longer part of the division this line supports.",
+   "check": "The aim is right: the evidence line must no longer leave the earlier election unnamed. But dropping the vote change takes confirmed information off a published page, and a narrower wording can keep it. The sp3 note confirms the share of active Latter-day Saints voting for Democratic congressional candidates went from 13% (2024) to 28% (2026 midterm House votes). Naming both years fixes the fault and keeps the information, which can no longer go into a new What They Did entry.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.record[4].did",
+   "action": "reword",
+   "from": "In the 2018 midterms, Mormon voters backed Republican candidates at a higher rate than they approved of President Trump, a gap white evangelical voters did not show.",
+   "to": "In the 2018 midterms, Latter-day Saint voters backed Republican candidates at a higher rate than they approved of President Trump, a gap white evangelical voters did not show.",
+   "why": "The page now uses one name for the group in its own words. 'Mormons' stays only in the AP title.",
+   "check": "The from text matches. The page uses one name for the group in its own voice, as fault 13 asks. The AP's 'Mormon voters' are the same self-identified group the page covers. No figure or date changes.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.record[4].evidence.finding",
+   "action": "reword",
+   "from": "AP VoteCast found that 67% of 1,528 Mormon voters nationally backed Republicans but 56% approved of Trump, while 79% of white evangelicals approved of Trump and about 8 in 10 voted Republican.",
+   "to": "AP VoteCast found that 67% of 1,528 Latter-day Saint voters nationally backed Republicans but 56% approved of Trump, while 79% of white evangelicals approved of Trump and about 8 in 10 voted Republican.",
+   "why": "The page now uses one name for the group in its own words.",
+   "check": "The from text matches. Only the group's name changes, to the page's own. The 1,528, 67%, 56%, 79% and 8 in 10 figures are kept exactly as the r4 note confirms them.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    13,
+    24
+   ],
+   "path": "research.conclusions[7].evidence.finding",
+   "action": "reword",
+   "from": "In AP VoteCast's 2018 midterm survey, 56% of Mormon voters approved of Trump's handling of the presidency, against 45% of all voters, though 67% of Mormon voters backed Republicans.",
+   "to": "In AP VoteCast's 2018 midterm survey, 56% of Latter-day Saint voters approved of Trump's handling of the presidency, against 45% of all voters.",
+   "why": "Uses one name for the group, and leaves the 67% Republican vote to the What They Did entry that already gives it.",
+   "check": "The from text matches. It uses one name for the group (fault 13) and ends the line at 'against 45% of all voters' (fault 24). The 67% Republican vote stays on the page in the What They Did entry (record[4]), so nothing is lost. The c7 note confirms 56% and 45%.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[6].need",
+   "action": "reword",
+   "from": "Latter-day Saints need help for people in need to come first through work, family and church, with government in a smaller role.",
+   "to": "Latter-day Saints need work, family and church to be the first help for people who are struggling, with government in a smaller role.",
+   "why": "Reads correctly the first time, no longer suggests that Latter-day Saints themselves need help, and says 'need' once. Where Each Need Is at Stake and the Fits line of the caring-report entry show the need page's text, so they take the same words.",
+   "check": "The from text matches. The new wording no longer reads as if Latter-day Saints themselves need help, says 'need' once, and keeps the meaning: work, family and church help first, with government in a smaller role. 'People who are struggling' is plain wording for 'people in need' and makes the claim no broader. It passes bad_words, and the need page's text carries to Where Each Need Is at Stake and to the Fits line.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[8].evidence[0].group_reading",
+   "action": "reword",
+   "from": "79% net positive",
+   "to": "79% mostly positive toward churches and other religious organizations, on six questions combined",
+   "why": "Says what the figure measures and uses the tie's own words, mostly positive, in place of net positive. The Measured line then reads 'Mostly positive toward churches and other religious organizations, on six questions combined: 79% against 51% of U.S. adults'.",
+   "check": "The from text matches. The finding and the n8.e0 note support the measure: mostly positive views of churches and other religious organizations on a scale built from six questions. With edit 11, read_as gives 'Mostly positive toward churches and other religious organizations, on six questions combined: 79% against 51% of U.S. adults'. That names the measure and drops 'net positive', as fault 15 asks.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[8].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "51% net positive",
+   "to": "51% mostly positive toward churches and other religious organizations, on six questions combined",
+   "why": "States the same measure in the same words for the comparison, so the line names the answer once.",
+   "check": "The from text matches. The comparison reading carries the same answer words as the group reading, so read_as says the answer once and the line reads cleanly. The figure is unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.stories[3].rejected_by",
+   "action": "reword",
+   "from": "Religiously unaffiliated adults (22%) and Jews (34%).",
+   "to": "Religiously unaffiliated adults (22% agree) and Jews (34% agree).",
+   "why": "Says the figures are the shares who agree, so they are not read as shares who reject.",
+   "check": "The from text matches. Fault 16's second reader found the bare figures are the shares who agree. Under 'Who rejects it', a share that agreed would make no sense as a rejecting share, and the first story already labels its figure 'of whom 36% agree'. Adding 'agree' only says what the figures count. The numbers are unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.arguments[0].weighed_less_by",
+   "action": "reword",
+   "from": "Religiously unaffiliated adults (16%) and atheists (2%).",
+   "to": "Religiously unaffiliated adults (16% agree) and atheists (2% agree).",
+   "why": "Says the figures are the shares who agree.",
+   "check": "The from text matches. Argument 2's line confirms that atheists' 2% is the share rating religious teachings important, so these are shares who agree. Labelling them fixes the misreading fault 16 names.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.arguments[1].weighed_less_by",
+   "action": "reword",
+   "from": "Religiously unaffiliated adults (30%), Hindus (25%) and Buddhists (29%).",
+   "to": "Religiously unaffiliated adults (30% agree), Hindus (25% agree) and Buddhists (29% agree).",
+   "why": "Says the figures are the shares who agree.",
+   "check": "The from text matches. The same labelling fix for fault 16, with the figures and group names unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.arguments[3].weighed_less_by",
+   "action": "reword",
+   "from": "Religiously unaffiliated adults (31%), Buddhists (38%) and Jews (45%).",
+   "to": "Religiously unaffiliated adults (31% agree), Buddhists (38% agree) and Jews (45% agree).",
+   "why": "Says the figures are the shares who agree.",
+   "check": "The from text matches. The same labelling fix for fault 16, with the figures and group names unchanged.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.not_found[1]",
+   "action": "reword",
+   "from": "AP VoteCast or Cooperative Election Study 2024 tables for Latter-day Saints read directly. The 2024 vote shares used here come from news reports: the Deseret News and KSL attribute 64% for Trump to the Fox News exit poll, and Fox 13 reports Ryan Burge's analysis without naming his data source.",
+   "to": "AP VoteCast or Cooperative Election Study 2024 tables for Latter-day Saints read directly. The 2024 presidential vote shares used here come from Fox 13's report of Ryan Burge's analysis, which does not name his data source. The Deseret News and KSL give a second estimate from the Fox News exit poll, 64% for Trump, which is not used here.",
+   "why": "Says which 2024 figures the page uses, and that the 64% is not one of them.",
+   "check": "The aim is right: the entry should say the 64% exit-poll figure is not used. But 'The 2024 vote shares used here come from Fox 13's report' is too broad. The Division entry's evidence (as corrected in edit 5, and as before, per the sp3 note) uses a 2024 House vote share (13%) from the BYU survey reported by the Deseret News. Saying 'presidential' makes the claim narrower and true either way, because every 2024 presidential share on the page (Trump 66%, moderates 46% and 50%) comes from Fox 13's report of Burge.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.splits[0].split",
+   "action": "reword",
+   "from": "Lifelong members and converts differ on party: 77% of lifelong Latter-day Saints identify as or lean Republican, against 62% of converts. Members in the Mountain states (84%) are far more Republican than those elsewhere (61%).",
+   "to": "Party identification divides Latter-day Saints by upbringing and by region: 77% of lifelong members identify as or lean Republican against 62% of converts, and 84% of members in the Mountain states against 61% of those elsewhere.",
+   "why": "States both as divisions of party identification in one claim, because a published group cannot take a new entry.",
+   "check": "The from text matches. A published group cannot take a new entry, so stating both as divisions of one thing, party identification, is the closest fix for 'two divisions packed into one entry'. All four figures (77, 62, 84, 61) are kept and confirmed by the sp0 note (Republicans or Republican leaners). Dropping 'far more' only makes the claim narrower.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.splits[0].evidence.finding",
+   "action": "reword",
+   "from": "In Pew's 2023-24 Religious Landscape Study, 77% of lifelong Latter-day Saints and 62% of converts identified as or leaned Republican, with no significant gaps by age, gender or education.",
+   "to": "In Pew's 2023-24 Religious Landscape Study, 77% of lifelong Latter-day Saints and 62% of converts identified as or leaned Republican, as did 84% of Latter-day Saints in the Mountain states and 61% of those in other regions, with no significant gaps by age, gender or education.",
+   "why": "The evidence line now gives the regional figures, which the second reader found on the same chart of the same Pew report (sp0 note: Mountain 84%, other regions 61%, Republicans or Republican leaners).",
+   "check": "The aim is right: the sp0 note confirms Mountain 84% and other regions 61% on the same chart of the same report, so the evidence line now supports the regional half. But the trailing '; ... did.' after the age, gender and education clause makes the reader reach back past that clause to find what 'did' means. Moving the regional figures next to the verb they share reads plainly and keeps every fact.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.not_found[0]",
+   "action": "reword",
+   "from": "Pew's 2012 'Mormons in America' report and the Pew Religious Landscape Study web pages: pewresearch.org and pewforum.org returned HTTP 403 to every page request, so the 2012 report was not read. Pew's 2025 Religious Landscape Study report and its 2026 Latter-day Saint report were read as PDFs instead.",
+   "to": "Pew's 2012 report 'Mormons in America' and the Pew Religious Landscape Study web pages could not be opened, so the 2012 report was not read. Pew's 2025 Religious Landscape Study report and its 2026 Latter-day Saint report were read instead.",
+   "why": "Uses plain words in place of the error code and the account of how the research was done.",
+   "check": "The from text matches. It replaces the error code and the research-tool account with 'could not be opened', as the rules require. It keeps the report title 'Mormons in America', the years and which reports were read. Dropping 'as PDFs' only removes an account of how the research was done.",
+   "round": 1
+  },
+  {
+   "fault_ids": [
+    23
+   ],
+   "path": "research.not_found[7]",
+   "action": "reword",
+   "from": "Any survey of Latter-day Saints on refugees specifically. The newsroom 'refugees' official statement address returned 404.",
+   "to": "Any survey of Latter-day Saints on refugees specifically. No official statement on refugees could be opened in the church newsroom.",
+   "why": "Uses plain words in place of the error code.",
+   "check": "The aim is right: it removes the error code. But 'The church newsroom's official statement on refugees could not be opened' asserts that such a statement exists. The research says only that the address tried for one did not exist, which nothing confirms. A neutral wording keeps the plain words without that claim.",
+   "round": 1
+  }
+ ],
  "turned_down": [],
- "unfixed": [],
+ "unfixed": [
+  {
+   "fault_id": 20,
+   "reason": "The line under the title ('Compared with U.S. adults, and other religious groups where a source reports them separately') comes from the group's 'compare' entry in the list of groups to research (groups/wave_a.json), not from the research file, so no edit to the research can reword it. The 'all Republicans' in Who They Are is left as it is: a finding filed under the racial-diversity tie uses that comparison, and the second reader called dropping it optional.",
+   "round": 1
+  },
+  {
+   "fault_id": 8,
+   "reason": "Only partly fixed. The vote change (Democratic House votes among active Latter-day Saints in Utah rising from 13% to 28%) could not be moved to What They Did as its own entry, because a published group cannot take a new entry. It was taken out of the division and its evidence line instead. The source does not say whether the 60% and 29% are shares of all active Latter-day Saints or of Latter-day Saint Republicans, so the entry keeps the source's own wording, which gives them as shares of active Latter-day Saints.",
+   "round": 1
+  },
+  {
+   "fault_id": 21,
+   "reason": "Only partly fixed. The regional division could not be given its own entry, because a published group cannot take a new one. The entry now presents both as divisions of party identification, and its evidence line gives both sets of figures from the same Pew chart.",
+   "round": 1
+  }
+ ],
  "filed_after_round": 0
 }

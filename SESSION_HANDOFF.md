@@ -114,8 +114,12 @@ scores, not ignored." "Each stakeholder has a dedicated profile tracking their b
    (each edits file carries `"filed_after_round": 0`), and `edit.js` takes `"filed": [keys]` so their editors are told
    no drop applies. Run `wf_14f96b22-a00` reviews the seven published pages (texts in the scratchpad's `page_a7`,
    rebuilt with `collect.page_text` from any full build); it was cut off by a usage limit at 11:00 UTC with five second
-   readers owed and resumed at 13:02. Then: `collect.review_faults`, layout faults fixed in `render_site.py`, `edit.js`
-   with `filed`, `collect.py --edits`, a scratch filing and build, a second review (`--round 2`), and the real filing.
+   readers owed and resumed at 13:02. Its 131 kept faults: the ten about layout were fixed in `render_site.py` for every
+   group (one need a line in the conflicts table, a comparison named before its note, no "(typed)" on reasons, a short
+   Measured line), and edit run `wf_ca0742d7-837` rewrote the rest (round 1, 300 edits kept, no drops; the trial
+   filing restates 287 published sentences and figures, adds and moves nothing). Second review: run `wf_8bb4a36b-895`
+   on the page texts in the scratchpad's `a7r1/pages`. Then `collect.py --review`, `edit.js` with `filed`,
+   `collect.py --edits --round 2`, and the real filing.
 2b. [x] Tie audit. Three readers judge whether each need's tie shows the need moves this group more than its
    comparison group (`groups/audit.js`, run with the arguments `python3 groups/collect.py --audit-inputs key,key` prints
    after writing its inputs to `checks/audit-<key>.json`). `python3 groups/collect.py --audit <run dir>` writes
