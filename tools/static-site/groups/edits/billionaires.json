@@ -1364,9 +1364,732 @@
    "why": "The article is dated 2013, as its title says; 2011 is the year of the survey.",
    "check": "The from-text matches. The article is dated 2013.",
    "round": 1
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "verdicts.items[17].group_reading",
+   "action": "reword",
+   "from": "92% contributed (2001 to end of 2012); 36% bundled or hosted fundraisers",
+   "to": "From 2001 to the end of 2012, 36% of the 100 richest Americans bundled others' contributions or hosted fundraisers, and 92% contributed to a political cause",
+   "why": "Names whose 92% and 36% these are, the 100 richest Americans, in the figure itself.",
+   "check": "Its \"from\" text matches item 17, which is a corrected item, so it can be reworded. The 100 richest Americans are the people the Jacobin interview names. But the Measured line adds \"against 14% ...\" straight after this reading, so in the editor's order the 36% bundling figure appears to be set against the 14% who contributed. Putting the 92% clause last makes it the figure compared. The numbers and dates are unchanged, and the period applies to both figures, as the corrected finding says.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1,
+    17
+   ],
+   "path": "research.needs[3].evidence[1].comparison_group",
+   "action": "reword",
+   "from": "general population (ANES 2008, from SESA paper)",
+   "to": "U.S. adults (American National Election Study, 2008, as cited in Democracy and the Policy Preferences of Wealthy Americans)",
+   "why": "The 14% comes from the SESA paper, not the Jacobin interview, so the comparison now names that source; and the comparison group takes its one name, U.S. adults.",
+   "check": "Its \"from\" text matches. The second reader's note says the 14% is ANES 2008 as cited in the separate SESA paper, so naming that paper fixes the citation part of fault 1. Using U.S. adults follows the one-name fix, and the poll goes in brackets as on the other rows.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    1
+   ],
+   "path": "research.needs[3].evidence[1].comparison_reading",
+   "action": "reword",
+   "from": "14% contributed",
+   "to": "14% contributed in one election cycle (not comparable)",
+   "why": "A drop cannot clear the comparison on a published group, so the line now says the 14% covers one election cycle and is not comparable with a twelve-year rate, as the second reader's correction found.",
+   "check": "Its \"from\" text matches. A correction's empty field cannot clear the researcher's comparison, and a published group takes no drop. The note supports both new words: the 14% covers one election cycle, and setting it against a 12-year rate is not like for like. This is the alternative the fault itself offers.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.stories[3].rejected_by",
+   "action": "reword",
+   "from": "Billionaire families whose 2024 federal election money backed Republican candidates and conservative causes, 70% of all the money 100 billionaire families gave, per Americans for Tax Fairness.",
+   "to": "No one was found on record rejecting the view that concentrated wealth and power destabilize the country.",
+   "why": "Where a family's election money went is not a stated position on the story; nobody on record rejecting it was found, and the line cannot be left empty on a published group.",
+   "check": "Its \"from\" text matches. Where a family's money went is not a stated rejection of the story, as the second reader said. No one in the research is on record rejecting it, and the line cannot be left empty. The new line covers only the first half of the story and stands on its own.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    8,
+    17
+   ],
+   "path": "research.stories[0].evidence.finding",
+   "action": "reword",
+   "from": "In SESA (2011), 87% of top-1-percent households called budget deficits a very important problem, the highest of eleven problems, while in a March 2011 CBS poll that asked for the single most important problem, only 7% of the public named deficits or the debt.",
+   "to": "In SESA (2011), 87% of top-1-percent households called budget deficits a very important problem, the highest of eleven problems.",
+   "why": "The CBS 7% is said once, in Who rejects it, so What shows it no longer repeats it (and no longer calls U.S. adults 'the public').",
+   "check": "Its \"from\" text matches. The 87% figure and the 'highest of eleven' rank are confirmed by the s0 note. The CBS 7% is kept once, under Who rejects it, which removes both the repetition and 'the public'.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.arguments[3].premise",
+   "action": "reword",
+   "from": "Technological innovation and new industries are harmed when regulators move first.",
+   "to": "One federal set of AI rules is better than differing state laws.",
+   "why": "The evidence shows money for candidates who want uniform federal AI rules, not a view that regulation coming first harms innovation; the argument now says what the money backs.",
+   "check": "Right in aim: the NBC evidence shows money for candidates who back uniform federal AI rules over state-by-state rules, not that regulation coming first harms innovation. But 'serves innovation better' is a reason that neither the a3 note nor its quote states. The narrower claim is what the money shows. Note that the row's Who weighs it less line (Gallup on keeping safety rules even if slower) does not answer a federal-against-state premise. A later round should look at it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.arguments[3].evidence.finding",
+   "action": "reword",
+   "from": "Technology donors behind the Leading the Future super PAC committed more than $100 million in 2025 to elect candidates who support uniform federal AI regulations.",
+   "to": "Technology donors, among them the investment firm Andreessen Horowitz, committed more than $100 million in 2025 through the Leading the Future super PAC to elect candidates who support uniform federal AI regulations.",
+   "why": "The donors include a firm and are not shown to be billionaires, so the finding calls them technology donors and firms and names the firm.",
+   "check": "Right in aim: the line must not present the donors as billionaires, and it should say a firm is among them. But NBC names only one firm among the donors (Andreessen Horowitz, beside Brockman, Lonsdale and Conway), so 'donors and firms' makes the claim broader. 'Donors' already covers a firm.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.needs[2].tie_claim",
+   "action": "reword",
+   "from": "Just 100 billionaire families supplied about one of every six dollars spent in 2024 federal elections, and all other donors and sources together supplied the other five-sixths.",
+   "to": "In 2024 federal elections, 100 billionaire families supplied about one of every six dollars spent by all candidates, parties and committees.",
+   "why": "Drops the loaded 'Just' and the second half, which only restated the first; the comparison is all spending by candidates, parties and committees, as the finding gives it.",
+   "check": "Its \"from\" text matches. The edit drops the loaded 'Just' and the second half, which only restated the first. 'Spent by all candidates, parties and committees' is the ATF release's own description of the total (n2.e0 note), so the comparison stays as the share of all spending. The heading's 'other political donors' comes from the wave file, which a research edit cannot reach.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[11].tie_claim",
+   "action": "reword",
+   "from": "A larger share of billionaires than of U.S. adults name tariffs as a top worry for the coming year.",
+   "to": "A larger share of billionaires than of U.S. adults name tariffs as a worry for the next year.",
+   "why": "The 66% counts tariffs named as a worry, not a top worry, and the share line says 'next year'.",
+   "check": "Its \"from\" text matches. UBS counts tariffs topping the worries 'in the next year' at 66%, not as a 'top worry'. The tie now matches the share line.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.needs[11].reasoning",
+   "action": "reword",
+   "from": "Tariffs topped the list of worries for the coming year among billionaires in UBS's 2025 survey (66%), with policy uncertainty also high, so lasting tariffs would keep both concerns live for owners of global companies.",
+   "to": "Tariffs topped the list of worries for the next year among billionaires in UBS's 2025 survey (66%), with policy uncertainty also high, so lasting tariffs would keep both concerns live for owners of global companies.",
+   "why": "Uses 'next year', as the share line, the tie and UBS's own words do.",
+   "check": "Its \"from\" text matches. Only 'coming year' becomes 'next year', the UBS wording, so the reasoning matches the share line and the tie.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.record[2].did",
+   "action": "reword",
+   "from": "From 2001 to 2012, 92% of the 100 richest U.S. billionaires contributed to a political cause, while over a decade 96% of them said nothing in public about Social Security.",
+   "to": "From 2001 to 2012, 92% of the 100 richest Americans contributed to a political cause, while 96% of them said nothing in public about Social Security over the ten-year period studied.",
+   "why": "One name for the population, as in the tie and the record note, and the ten years are the study's own period, which the source does not date more exactly.",
+   "check": "Its \"from\" text matches. 'The 100 richest Americans' is the Jacobin source's own name and the one the tie and record note use. The n3.e0 note says the period is the ten years studied and gives no years. 'Them' points at the people named in the same sentence.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.record[2].evidence.finding",
+   "action": "reword",
+   "from": "Page, Seawright and Lacombe found 92% of the 100 richest U.S. billionaires contributed to a political cause between 2001 and 2012.",
+   "to": "Page, Seawright and Lacombe found that 92% of the 100 richest Americans contributed to a political cause between 2001 and 2012, and that 96% of them said nothing in public about Social Security over a ten-year period.",
+   "why": "What shows it now carries the 96% half of the row too, from the same Jacobin interview the second reader confirmed for both figures.",
+   "check": "Its \"from\" text matches. The r2 note confirms both figures from the same Jacobin interview, so What shows it now supports both halves of the row.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.record[2].predicts",
+   "action": "unlink",
+   "from": "1",
+   "to": "",
+   "why": "Silence on Social Security does not show a wish to cut it, and the row does not carry the authors' finding that billionaires work for cuts, so the deficit need comes off its Fits line.",
+   "check": "Need 1 is on the predicts list. Contributing to politics and saying nothing about Social Security do not show a wish to cut it. The row does not carry the authors' claim (n3.e2) that billionaires quietly work for cuts, so the Fits link to the deficit need is not shown.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "verdicts.items[17].finding",
+   "action": "reword",
+   "from": "Page, Seawright and Lacombe found that between 2001 and the end of 2012, 92% of the 100 richest U.S. billionaires contributed to a political cause, and 36% bundled others' contributions or hosted political fundraisers.",
+   "to": "Page, Seawright and Lacombe found that between 2001 and the end of 2012, 92% of the 100 richest Americans contributed to a political cause, and 36% bundled others' contributions or hosted political fundraisers.",
+   "why": "One name for the 100 richest Americans wherever the study's figures appear.",
+   "check": "Its \"from\" text matches item 17, a corrected item. Only the population's name changes, to the one name the source and the tie use. The figures and the period are unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.record[5].predicts",
+   "action": "unlink",
+   "from": "8",
+   "to": "",
+   "why": "Patriotic Millionaires' founding was an act of wealthy Americans, mostly millionaires, so it does not show a billionaire need.",
+   "check": "Need 8 is on the predicts list. The founding was an act of wealthy Americans in Patriotic Millionaires, not one shown to be by billionaires, so it does not show a billionaire need. The entry stays. That it does not belong in What They Did remains unfixed.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.record[5].contradicts",
+   "action": "unlink",
+   "from": "0",
+   "to": "",
+   "why": "The founding by mostly millionaires does not cut against a need of billionaires.",
+   "check": "Need 0 is on the contradicts list. For the same reason as edit 14, an act not shown to be by billionaires does not cut against a billionaire need. The entry stays.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    6
+   ],
+   "path": "research.splits[1].split",
+   "action": "reword",
+   "from": "Taxes: a minority of the very wealthy, organised through Patriotic Millionaires and the Proud to Pay More letter, ask to be taxed more, against the majority of billionaire money that backs lower taxes.",
+   "to": "Taxes: some wealthy people ask to be taxed more through Patriotic Millionaires, whose members are mostly millionaires rather than billionaires, and the Proud to Pay More letter, while 70% of the 2024 election money of 100 billionaire families backed Republican candidates and conservative causes (Americans for Tax Fairness).",
+   "why": "States the sourced 70% figure in place of the unsourced claim that billionaire money backs lower taxes, and says the side asking to be taxed more is mostly millionaires.",
+   "check": "Its \"from\" text matches. 'Backs lower taxes' was the sentence's own inference, and the edit replaces it with the confirmed ATF 70% figure (r0). It says plainly that Patriotic Millionaires is mostly millionaires, as the page's record note and story already do. No wording the research supports makes this a split inside billionaires, so that part of fault 6 should be listed as unfixed.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.aka[1]",
+   "action": "reword",
+   "from": "the roughly 900 U.S. billionaires",
+   "to": "billionaires",
+   "why": "A count is not another name; the group's own name is not repeated under Also called, so the count leaves that line.",
+   "check": "Its \"from\" text matches. A count is not a name. The group's own name is merged into the group name on Also called, so the count leaves the line. The new word is narrower and true, and round 1 handled the other broad names the same way.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.aka[2]",
+   "action": "reword",
+   "from": "the roughly 900 U.S. billionaires",
+   "to": "billionaires",
+   "why": "A count is not another name; the group's own name is not repeated under Also called, so the count leaves that line.",
+   "check": "Its \"from\" text matches. Same as edit 18: the duplicate count becomes the group's own name and no longer shows.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.aka[3]",
+   "action": "reword",
+   "from": "the roughly 900 U.S. billionaires",
+   "to": "billionaires",
+   "why": "A count is not another name; the group's own name is not repeated under Also called, so the count leaves that line.",
+   "check": "Its \"from\" text matches. Only the first three research names are ever shown, so this changes nothing on the page. It does keep the count out of the research's names, and it is harmless.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.definition",
+   "action": "reword",
+   "from": "U.S. billionaires are people living in the United States whose net worth Forbes and similar trackers estimate at $1 billion or more. Billionaires are easily confused with millionaires and the top 1 percent: SESA, a 2011 survey of top-1-percent households in the Chicago area, measured households whose mean wealth was about $14 million, far below a billion.",
+   "to": "U.S. billionaires are people living in the United States whose net worth Forbes and similar trackers estimate at $1 billion or more. Billionaires are easily confused with millionaires and the top 1 percent, yet the top-1-percent households in SESA, a 2011 survey in the Chicago area, had a mean wealth of about $14 million, far below a billion.",
+   "why": "Says plainly how the example shows the confusion: a survey of the top 1 percent measured people far below a billion.",
+   "check": "Its \"from\" text matches. Every figure (2011, Chicago area, a mean of about $14 million) is in the n6.e0 note. The sentence now says the point the colon left unclear: the top 1 percent sit far below a billion. SESA's full name is not in the research, so it cannot be spelled out.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.arguments[2].weighed_less_by",
+   "action": "reword",
+   "from": "U.S. adults, 77% of whom favored merit pay for teachers (Gallup, June 2009), against 93% of top-1-percent households in SESA (2011).",
+   "to": "U.S. adults, among whom the share favoring merit pay for teachers was 16 points smaller than among top-1-percent households.",
+   "why": "No longer repeats the 77%, 93%, poll and date from What shows it above.",
+   "check": "Right in aim: the repetition of 77%, 93%, the poll and the date is removed. But '16 points smaller' never says smaller than whom, so the line does not stand on its own. 93 minus 77 gives the 16, and naming the other side completes the comparison.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.splits[2].split",
+   "action": "reword",
+   "from": "Level of wealth: in SESA (2011), a survey of top-1-percent households rather than billionaires, those worth $5 million or less leaned slightly toward more regulation, while those near $40 million leaned distinctly toward less.",
+   "to": "Level of wealth: in SESA (2011), a survey of top-1-percent households rather than billionaires, the wealthier the respondents, the more they leaned toward less regulation.",
+   "why": "States the split in general words; the $5 million and $40 million figures stay in What shows it only.",
+   "check": "Its \"from\" text matches. The sp2 note confirms a regression of regulation views on wealth with a negative slope, so 'the wealthier, the more toward less regulation' states the split in general words. The $5 million and $40 million figures stay in What shows it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.needs[4].tie_claim",
+   "action": "reword",
+   "from": "Technology billionaires and their firms press harder than U.S. adults for one federal set of AI rules in place of state laws.",
+   "to": "Technology billionaires back one federal set of AI rules in place of state laws more than U.S. adults do.",
+   "why": "Firms are not part of the group and cannot be set against individual adults, so the tie is about technology billionaires alone.",
+   "check": "Its \"from\" text matches. Dropping 'and their firms' makes the tie narrower, about the group alone, compared like for like with U.S. adults. This is the fault's own wording.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.needs[0].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "general public (Inequality Survey, June 2007)",
+   "to": "U.S. adults (Inequality Survey, June 2007)",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. The source's 'general public' becomes the one name, U.S. adults, with the poll and date kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.needs[1].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "general public (CBS, January 2011)",
+   "to": "U.S. adults (CBS, January 2011)",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. Only the comparison group's name changes, and the poll and date are kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.needs[1].evidence[1].comparison_group",
+   "action": "reword",
+   "from": "general public (Chicago Council on Global Affairs, June 2010)",
+   "to": "U.S. adults (Chicago Council on Global Affairs, June 2010)",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. Only the comparison group's name changes, and the poll and date are kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.needs[1].evidence[2].comparison_group",
+   "action": "reword",
+   "from": "general public (CBS, March 2011, open-ended most important problem)",
+   "to": "U.S. adults (CBS, March 2011, open-ended most important problem)",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. Only the comparison group's name changes, and the poll, date and question note are kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.needs[2].evidence[1].comparison_group",
+   "action": "reword",
+   "from": "general population (ANES 2008)",
+   "to": "U.S. adults (American National Election Study, 2008)",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. The quote names the American National Election Study and its 2008 general-population respondents, so the full survey name is the source's own words.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.needs[5].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "general public (Gallup, June 2010)",
+   "to": "U.S. adults (Gallup, June 2010)",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. Only the comparison group's name changes, and the poll and date are kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.needs[5].evidence[1].comparison_group",
+   "action": "reword",
+   "from": "general public (Inequality Survey, June 2007)",
+   "to": "U.S. adults (Inequality Survey, June 2007)",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. Only the comparison group's name changes, and the poll and date are kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.needs[6].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "general public (Chicago Council on Global Affairs, June 2010)",
+   "to": "U.S. adults (Chicago Council on Global Affairs, June 2010)",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. Only the comparison group's name changes, and the poll and date are kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.needs[7].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "general public (Washington Post, October 2000)",
+   "to": "U.S. adults (Washington Post, October 2000)",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. Only the comparison group's name changes, and the poll and date are kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.needs[8].evidence[0].comparison_group",
+   "action": "reword",
+   "from": "general public (General Social Survey, 2008)",
+   "to": "U.S. adults (General Social Survey, 2008)",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. Only the comparison group's name changes, and the survey and year are kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.stories[0].evidence.comparison_group",
+   "action": "reword",
+   "from": "general public (CBS, March 2011)",
+   "to": "U.S. adults (CBS, March 2011)",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. This field is not shown in the Stories section, but the edit keeps the research to one name and changes no figure.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.stories[1].evidence.comparison_group",
+   "action": "reword",
+   "from": "general public (Inequality Survey, June 2007)",
+   "to": "U.S. adults (Inequality Survey, June 2007)",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. Same as edit 35: one name, poll and date kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.arguments[0].evidence.comparison_group",
+   "action": "reword",
+   "from": "general public (CBS, March 2011)",
+   "to": "U.S. adults (CBS, March 2011)",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. One name, poll and date kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.arguments[1].evidence.comparison_group",
+   "action": "reword",
+   "from": "general public (Inequality Survey, June 2007)",
+   "to": "U.S. adults (Inequality Survey, June 2007)",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. One name, poll and date kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.arguments[2].evidence.comparison_group",
+   "action": "reword",
+   "from": "general public (Gallup, June 2009)",
+   "to": "U.S. adults (Gallup, June 2009)",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. One name, poll and date kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.conclusions[0].evidence.comparison_group",
+   "action": "reword",
+   "from": "general public (Gallup, March 2009)",
+   "to": "U.S. adults (Gallup, March 2009)",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. One name, poll and date kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.conclusions[1].evidence.comparison_group",
+   "action": "reword",
+   "from": "general public (Inequality Survey, June 2007)",
+   "to": "U.S. adults (Inequality Survey, June 2007)",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. One name, poll and date kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.conclusions[2].evidence.comparison_group",
+   "action": "reword",
+   "from": "general public (CBS, January 2011)",
+   "to": "U.S. adults (CBS, January 2011)",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. One name, poll and date kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.conclusions[3].evidence.comparison_group",
+   "action": "reword",
+   "from": "general public (Harvard/RWJ, March 2008)",
+   "to": "U.S. adults (Harvard/RWJ, March 2008)",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. One name, poll and date kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.conclusions[4].evidence.comparison_group",
+   "action": "reword",
+   "from": "general public (Inequality Survey, June 2007)",
+   "to": "U.S. adults (Inequality Survey, June 2007)",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. One name, poll and date kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.conclusions[5].evidence.comparison_group",
+   "action": "reword",
+   "from": "general public (Inequality Survey, June 2007)",
+   "to": "U.S. adults (Inequality Survey, June 2007)",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. One name, poll and date kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.conclusions[6].evidence.comparison_group",
+   "action": "reword",
+   "from": "general public (Inequality Survey, June 2007)",
+   "to": "U.S. adults (Inequality Survey, June 2007)",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. One name, poll and date kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.conclusions[7].evidence.comparison_group",
+   "action": "reword",
+   "from": "general public (CNN, November 2009)",
+   "to": "U.S. adults (CNN, November 2009)",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. One name, poll and date kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.stories[1].evidence.finding",
+   "action": "reword",
+   "from": "In SESA (2011), 70% of top-1-percent households said federal worker retraining efforts just create big government programs that do not work very well, while 57% of the public favored investing more in retraining.",
+   "to": "In SESA (2011), 70% of top-1-percent households said federal worker retraining efforts just create big government programs that do not work very well, while 57% of U.S. adults (Inequality Survey, June 2007) favored investing more in retraining.",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. 'The public' becomes U.S. adults. The s1 note states the poll and date (Inequality Survey, June 2007) for the 57% figure.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.arguments[1].evidence.finding",
+   "action": "reword",
+   "from": "In SESA (2011), 8% of top-1-percent households said the federal government should provide jobs for everyone able and willing to work who cannot find private work, against 53% of the general public (Inequality Survey, 2007).",
+   "to": "In SESA (2011), 8% of top-1-percent households said the federal government should provide jobs for everyone able and willing to work who cannot find private work, against 53% of U.S. adults (Inequality Survey, 2007).",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. Only the comparison group's name changes, and the poll and year are kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.arguments[2].evidence.finding",
+   "action": "reword",
+   "from": "In SESA (2011), 93% of top-1-percent households favored merit pay for teachers, against 77% of the general public (Gallup, June 2009).",
+   "to": "In SESA (2011), 93% of top-1-percent households favored merit pay for teachers, against 77% of U.S. adults (Gallup, June 2009).",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. Only the comparison group's name changes, and the poll and date are kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.conclusions[0].evidence.finding",
+   "action": "reword",
+   "from": "In SESA (2011), 17% of top-1-percent households agreed the government should redistribute wealth by heavy taxes on the rich, against 52% of the general public (Gallup, March 2009).",
+   "to": "In SESA (2011), 17% of top-1-percent households agreed the government should redistribute wealth by heavy taxes on the rich, against 52% of U.S. adults (Gallup, March 2009).",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. Only the comparison group's name changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.conclusions[1].evidence.finding",
+   "action": "reword",
+   "from": "In SESA (2011), 19% of top-1-percent households agreed the government in Washington ought to see to it that everyone who wants to work can find a job, against 68% of the general public (Inequality Survey, 2007).",
+   "to": "In SESA (2011), 19% of top-1-percent households agreed the government in Washington ought to see to it that everyone who wants to work can find a job, against 68% of U.S. adults (Inequality Survey, 2007).",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. Only the comparison group's name changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.conclusions[3].evidence.finding",
+   "action": "reword",
+   "from": "In SESA (2011), 32% of top-1-percent households favored tax-financed national health insurance, against 61% of the general public (Harvard/RWJ, March 2008).",
+   "to": "In SESA (2011), 32% of top-1-percent households favored tax-financed national health insurance, against 61% of U.S. adults (Harvard/RWJ, March 2008).",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. Only the comparison group's name changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.conclusions[4].evidence.finding",
+   "action": "reword",
+   "from": "In SESA (2011), 40% of top-1-percent households favored a minimum wage high enough to keep full-time workers' families above the poverty line, against 78% of the general public (Inequality Survey, 2007).",
+   "to": "In SESA (2011), 40% of top-1-percent households favored a minimum wage high enough to keep full-time workers' families above the poverty line, against 78% of U.S. adults (Inequality Survey, 2007).",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. Only the comparison group's name changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.conclusions[5].evidence.finding",
+   "action": "reword",
+   "from": "In SESA (2011), 35% of top-1-percent households agreed the federal government should spend whatever is necessary for really good public schools, against 87% of the general public (Inequality Survey, 2007).",
+   "to": "In SESA (2011), 35% of top-1-percent households agreed the federal government should spend whatever is necessary for really good public schools, against 87% of U.S. adults (Inequality Survey, 2007).",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. Only the comparison group's name changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.conclusions[6].evidence.finding",
+   "action": "reword",
+   "from": "In SESA (2011), 28% of top-1-percent households agreed the federal government should make sure everyone who wants to go to college can, against 78% of the general public (Inequality Survey, 2007).",
+   "to": "In SESA (2011), 28% of top-1-percent households agreed the federal government should make sure everyone who wants to go to college can, against 78% of U.S. adults (Inequality Survey, 2007).",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. Only the comparison group's name changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.conclusions[7].evidence.finding",
+   "action": "reword",
+   "from": "In SESA (2011), 73% of top-1-percent households accepted running a deficit when the country is in recession and at war, against 31% of the general public (CNN, November 2009).",
+   "to": "In SESA (2011), 73% of top-1-percent households accepted running a deficit when the country is in recession and at war, against 31% of U.S. adults (CNN, November 2009).",
+   "why": "The comparison group has one name on the page, U.S. adults, with the poll and date kept in brackets.",
+   "check": "Its \"from\" text matches. Only the comparison group's name changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "verdicts.items[57].finding",
+   "action": "reword",
+   "from": "In SESA (2011), 58% of top-1-percent households favored cutting spending on domestic programs like Medicare, education and highways to cut the federal deficit, while in a differently worded January 2011 CBS poll 27% of the general public said they were willing to decrease spending in areas such as health care or education to reduce the deficit.",
+   "to": "In SESA (2011), 58% of top-1-percent households favored cutting spending on domestic programs like Medicare, education and highways to cut the federal deficit, while in a differently worded January 2011 CBS poll 27% of U.S. adults said they were willing to decrease spending in areas such as health care or education to reduce the deficit.",
+   "why": "The comparison group has one name on the page, U.S. adults.",
+   "check": "Its \"from\" text matches item 57, a corrected item, so it can be reworded. Only 'the general public' becomes U.S. adults, and the wording caveat is kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.comparison",
+   "action": "reword",
+   "from": "U.S. adults. The SESA figures are compared with the general public in national polls from 2000 to 2011, and the election money of 100 billionaire families with the money from all other donors and sources in 2024 federal elections.",
+   "to": "U.S. adults. The SESA figures are compared with U.S. adults in national polls from 2000 to 2011, and the election money of 100 billionaire families with the money from all other donors and sources in 2024 federal elections.",
+   "why": "The record note calls the comparison group by its one name, U.S. adults.",
+   "check": "Its \"from\" text matches. The record note now uses the one name, U.S. adults, and the 2000 to 2011 span and the election-money comparison are unchanged.",
+   "round": 2
   }
  ],
- "turned_down": [],
+ "turned_down": [
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.aka[0]",
+   "action": "reword",
+   "from": "the ultra-wealthy",
+   "to": "billionaires",
+   "why": "A name for a wider population is not another name for billionaires; the group's own name is not repeated under Also called.",
+   "check": "This does not fix the fault it names. 'The ultra-wealthy' reaches Also called from the wave file's own list of names, which the filer puts first. Rewording the research's copy changes nothing on the page. The name should be listed as unfixed, because removing it needs a change outside the research.",
+   "round": 2
+  }
+ ],
  "unfixed": [
   {
    "fault_id": 7,
@@ -1392,6 +2115,41 @@
    "fault_id": 21,
    "reason": "SESA's full name appears nowhere in the research or in its sources' quoted words, so the definition says what SESA is (a 2011 survey of top-1-percent households in the Chicago area) instead of spelling it out. The ANES abbreviation still on the hidden-positions need's Measured line will go once the comparison there is cleared (fault 7).",
    "round": 1
+  },
+  {
+   "fault_id": 5,
+   "reason": "The Patriotic Millionaires story under Stories They Tell, and the founding row under What They Did, cannot be made the group's own. Their only source is Patriotic Millionaires' own page, which names no billionaire member. The group is already published, so neither entry can be taken down. The founding row's Fits and Cuts against links to billionaire needs are removed, so the row no longer claims to show one.",
+   "round": 2
+  },
+  {
+   "fault_id": 6,
+   "reason": "The split now states only sourced facts: the 70% figure replaces the unsourced claim that billionaire money backs lower taxes, and the side asking to be taxed more is said to be mostly millionaires. No source names a billionaire on that side, so no wording makes this a division inside the group, and a published entry cannot be taken down.",
+   "round": 2
+  },
+  {
+   "fault_id": 10,
+   "reason": "No source in the research gives Marc Andreessen's or Ben Horowitz's billionaire status. The story is already credited to those two people by name, and their view cannot be reworded into one the group widely tells. The entry cannot be taken down from a published group.",
+   "round": 2
+  },
+  {
+   "fault_id": 11,
+   "reason": "The argument and its finding are reworded to match what the money backs and to call the donors technology donors and firms. No source in the research shows that any of them (Andreessen Horowitz, Greg Brockman, Joe Lonsdale, Ron Conway) is a billionaire, so the row still does not show an argument this group weighs.",
+   "round": 2
+  },
+  {
+   "fault_id": 13,
+   "reason": "The tie no longer says 'Just' or restates itself. The heading's 'other political donors' comes from the group's entry in the wave file, not from the research. The Measured line keeps 'all other donors and sources', because the source does not say that all the other five-sixths came from donors.",
+   "round": 2
+  },
+  {
+   "fault_id": 18,
+   "reason": "The count 'the roughly 900 U.S. billionaires' is gone from Also called. 'The ultra-wealthy' stays, because it comes from the group's entry in the wave file and not from the research.",
+   "round": 2
+  },
+  {
+   "fault_id": 19,
+   "reason": "SESA's full name appears in none of the research's findings, quotes or source titles, so it cannot be spelled out. The definition now says plainly how the survey shows the confusion.",
+   "round": 2
   }
  ],
  "filed_after_round": 0

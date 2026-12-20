@@ -520,6 +520,210 @@
    "why": "'HTTP 403' is a research-tool word. The plain words are that the pages could not be opened. This line is now the one place where the gap is stated.",
    "check": "The from text matches. 'Refused access (HTTP 403)' becomes 'neither could be opened', the plain wording the rules ask for. The rest of the entry is unchanged, and it is now the one place on the page that states the gap.",
    "round": 1
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.comparison",
+   "action": "reword",
+   "from": "U.S. adults. Where a source allows, Democrats and Democratic-leaning independents (85% of whom said abortion should be legal in all or most cases in 2024) stand in for the broad, mostly inactive pro-choice public, and pro-choice voters who say they vote only for candidates sharing their view stand in for the active core.",
+   "to": "U.S. adults. Under the needs below, every survey figure given for the group is for Democrats (in Pew's surveys, Democrats and Democratic-leaning independents, 85% of whom said abortion should be legal in all or most cases in 2024), who stand in for the broad, mostly inactive pro-choice public and not for the activists themselves; pro-choice voters who say they vote only for candidates sharing their view stand in for the active core.",
+   "why": "Who They Are now says plainly that the only survey figures under the needs are for Democrats, and that Democrats stand in for the broad pro-choice public, not for activists. A reader can then tell what the needs' figures describe. The opening 'U.S. adults.' is kept so the line under the title is unchanged, and the 85% figure stays as the research gives it.",
+   "check": "The 'from' text matches research.comparison exactly. The claim is true: under the needs, every survey figure with a group reading (n0, n1, n2, n5, n7, n8) is for Democrats, with Pew counting Democratic leaners and PRRI and KFF counting Democrats alone. The 85% figure and 'U.S. adults.' are kept. The edit does what fault 4 asks: it says the needs' figures stand in for the broad pro-choice public and not for activists. No em dashes, and nothing new is claimed.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.needs[0].evidence[0].group_reading",
+   "action": "reword",
+   "from": "76% (Democrats and Democratic-leaning independents, used as a proxy)",
+   "to": "76% (Democrats and Democratic-leaning independents, used as a proxy for the broad pro-choice public)",
+   "why": "The line said 'used as a proxy' without saying for whom, under a tie about activists. It now names the population the proxy stands for, matching Who They Are.",
+   "check": "The 'from' text matches n0.e0.group_reading exactly. The edit names whom the proxy stands for, using the same words as the reworded Who They Are. The number and population are unchanged, so it fixes fault 4 on this line.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.needs[1].evidence[0].group_reading",
+   "action": "reword",
+   "from": "48% of Democrats and Democratic-leaning independents (used as a proxy) say easier",
+   "to": "48% of Democrats and Democratic-leaning independents (used as a proxy for the broad pro-choice public) say easier",
+   "why": "Names whom the proxy stands for, so the figure is not read as being about activists. The line still reads 'Say easier: 48% ... against 31% of U.S. adults'.",
+   "check": "The 'from' text matches n1.e0.group_reading exactly. The 48% and 'say easier' are kept, so the 'Say easier' label still renders, and the proxy is now named.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.needs[2].evidence[0].group_reading",
+   "action": "reword",
+   "from": "76% of Democrats and Democratic-leaning independents (used as a proxy) say legal",
+   "to": "76% of Democrats and Democratic-leaning independents (used as a proxy for the broad pro-choice public) say legal",
+   "why": "Names whom the proxy stands for, matching Who They Are. The 'Say legal' label still comes out the same.",
+   "check": "The 'from' text matches n2.e0.group_reading exactly. The 76% and 'say legal' are kept, and the proxy is now named, which fixes fault 4 here.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.needs[5].evidence[0].group_reading",
+   "action": "reword",
+   "from": "79% of Democrats (used as a proxy) oppose",
+   "to": "79% of Democrats (used as a proxy for the broad pro-choice public) oppose",
+   "why": "Names whom the proxy stands for, so a reader does not take PRRI's Democrats figure as a figure for activists.",
+   "check": "The 'from' text matches n5.e0.group_reading exactly. PRRI's 79% figure is for Democrats, so the population is correct, and the proxy is now named.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.needs[7].evidence[0].group_reading",
+   "action": "reword",
+   "from": "38% of Democrats (used as a proxy) say threatened",
+   "to": "38% of Democrats (used as a proxy for the broad pro-choice public) say threatened",
+   "why": "Names whom the proxy stands for, matching Who They Are. KFF counts Democrats alone, so the name stays 'Democrats'.",
+   "check": "The 'from' text matches n7.e0.group_reading exactly. KFF's 38% is for Democrats alone, which the line keeps, and the proxy is now named.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    4
+   ],
+   "path": "research.needs[8].evidence[0].group_reading",
+   "action": "reword",
+   "from": "18% (Democrats and Democratic-leaning independents, used as a proxy)",
+   "to": "18% (Democrats and Democratic-leaning independents, used as a proxy for the broad pro-choice public)",
+   "why": "Names whom the proxy stands for, as on every other line that gives a figure for the group.",
+   "check": "The 'from' text matches n8.e0.group_reading exactly. Pew's 18% is for Democrats and Democratic leaners, which the line keeps, and the proxy is now named.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    8
+   ],
+   "path": "research.needs[5].tie_claim",
+   "action": "reword",
+   "from": "A larger share of abortion-rights activists than of U.S. adults oppose laws making it a crime to send or receive abortion pills by mail.",
+   "to": "A larger share of abortion-rights activists than of U.S. adults oppose laws that make it illegal to use or receive abortion pills through the mail.",
+   "why": "PRRI asked only about laws against using or receiving pills by mail, not sending them. The tie now covers exactly what the measured question asks and keeps its comparison with U.S. adults. The need keeps its wording, as the fix allows.",
+   "check": "The 'from' text matches needs[5].tie_claim exactly. The new tie uses PRRI's own wording ('laws that make it illegal to use or receive ... through the mail'), so the sending half the measure never asked about is gone. It is narrower than the old tie, keeps the comparison with U.S. adults, and leaves the need's wording alone, as fault 8 asks.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.needs[8].evidence[0].question",
+   "action": "reword",
+   "from": "Does 'human life begins at conception, so an embryo is a person with rights' describe your views?",
+   "to": "Does 'human life begins at conception, so an embryo is a person with rights' describe your views extremely or very well?",
+   "why": "The 18% and 35% count only people who said the statement describes their views 'extremely or very well', as the finding and the second reader's note say. Without that qualifier, the figures read as everyone the statement describes at all.",
+   "check": "The 'from' text matches n8.e0.question exactly. Pew's 18% and 35% count only people who said the statement describes their views 'extremely or very well', as the finding, the quote and the second reader's note all state. The added words match the question form of n0.e0 and fix fault 10.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.splits[2].split",
+   "action": "reword",
+   "from": "Partisan mix of the wider base: many people who vote for abortion-rights measures do not vote with the movement on candidates, so the activists' electoral allies and the measure voters are different groups.",
+   "to": "Partisan mix of the wider base: many people who vote for abortion-rights measures do not vote with the abortion-rights movement on candidates, so abortion-rights activists' electoral allies and the measure voters overlap only in part.",
+   "why": "'Are different groups' claimed more than the evidence shows. About three in ten measure voters voted for Trump, so most did not. 'Overlap only in part' is what the figure supports. The movement and the activists are now named so the sentence stands on its own. Where the row is filed stays under unfixed.",
+   "check": "The 'from' text matches splits[2].split exactly. 'Overlap only in part' is what KFF's figure supports (about three in ten measure voters backed Trump), where 'are different groups' overstated it. Naming the abortion-rights movement and the activists lets the sentence stand on its own. No rewording can make this row a division among activists, and a drop is not applied to a published group, so leaving where the row is filed under unfixed is right.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[11].reasoning",
+   "action": "reword",
+   "from": "Telehealth supplied 27% of U.S. abortions in the first half of 2025 and eight states had shield laws by July 2025, so a federal label change would hit the channel the movement now leans on most; Reproductive Freedom for All is already campaigning against the review.",
+   "to": "Telehealth supplied 27% of U.S. abortions in the first half of 2025 and eight states had shield laws by July 2025, so a federal label change would hit a channel that supplies a large share of U.S. abortions; Reproductive Freedom for All is already campaigning against the review.",
+   "why": "The 27% beside it did not support 'the channel the movement now leans on most', and no source says telehealth is the most-used channel. The sentence now claims only what the 27% shows.",
+   "check": "The 'from' text matches needs[11].reasoning exactly. No source supports 'the channel the movement now leans on most', and the 27% beside it undercuts it. The new wording claims only that telehealth supplies a large share of U.S. abortions, which the 27% supports. The sentence still links the need to the movement through Reproductive Freedom for All's campaign. Narrower, and it fixes fault 16.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.not_found[2]",
+   "action": "reword",
+   "from": "Pew crosstabs of the 'decision solely to the pregnant woman', medication abortion and embryo personhood items by abortion view rather than by party; Pew's HTML pages and its 2022 report on views by stage of pregnancy refused access.",
+   "to": "Pew's figures broken down by people's view on abortion rather than by party, for the questions on whether the abortion decision should belong solely to the pregnant woman, on medication abortion and on embryo personhood; Pew's 2024 and 2026 reports were read as PDF files, but its web pages and its 2022 report on views by stage of pregnancy could not be opened.",
+   "why": "'Crosstabs', 'items', 'HTML pages' and 'refused access' are a researcher's log words. The new wording uses plain words, and it says the Pew figures above came from Pew's PDF reports, so a reader does not wonder how they were checked.",
+   "check": "The 'from' text matches not_found[2] exactly, and the plain-words aim of fault 17 is right. Two wordings need fixing. First, 'the questions on the pregnant woman's decision' drops 'solely', which defined the item and could be kept. Second, 'Pew's reports were read as PDF files, but ... its 2022 report ... could not be opened' contradicts itself. Only the 2024 and 2026 Pew reports (both PDF links in the evidence, cited by page in the second reader's notes) were read, so the corrected text names them.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.not_found[3]",
+   "action": "reword",
+   "from": "Public opinion on prosecuting people who self-manage abortion, on the Hyde Amendment and insurance coverage bans, on paid parental leave, and on IVF (Pew's IVF page refused access).",
+   "to": "Public opinion on prosecuting people who self-manage abortion, on the Hyde Amendment and insurance coverage bans, on paid parental leave, and on IVF (Pew's IVF page could not be opened).",
+   "why": "The fault asks for 'refused access' to be replaced with 'could not be opened' throughout Looked For and Not Found.",
+   "check": "The 'from' text matches not_found[3] exactly. Only 'refused access' becomes 'could not be opened', as fault 17 asks, and nothing else changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.not_found[4]",
+   "action": "reword",
+   "from": "A survey comparing activists with U.S. adults on reproductive health data privacy; the HHS page on the 2024 HIPAA reproductive health privacy rule refused access.",
+   "to": "A survey comparing activists with U.S. adults on reproductive health data privacy; the HHS page on the 2024 HIPAA reproductive health privacy rule could not be opened.",
+   "why": "Same plain-words fix: 'refused access' becomes 'could not be opened'.",
+   "check": "The 'from' text matches not_found[4] exactly. Only 'refused access' becomes 'could not be opened', as fault 17 asks.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.not_found[6]",
+   "action": "reword",
+   "from": "Ballotpedia's main measure pages returned no text, so per-measure 2022 and 2024 donor lists and vote shares (other than Florida's 57% and Missouri's 51.6%) were not read from a primary source; 2026 vote percentages for Missouri, Nevada, Virginia and Idaho were not read from an official tally.",
+   "to": "Ballotpedia's main measure pages could not be read, so per-measure 2022 and 2024 donor lists and vote shares (other than Florida's 57% and Missouri's 51.6%) were not read from a primary source; 2026 vote percentages for Missouri, Nevada, Virginia and Idaho were not read from an official tally.",
+   "why": "'Returned no text' is a research-tool phrase that the fault names. It becomes 'could not be read', and the rest of the line is unchanged.",
+   "check": "The 'from' text matches not_found[6] exactly. 'Returned no text', a research-tool phrase fault 17 names, becomes 'could not be read'. Every figure, state and year is unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.not_found[7]",
+   "action": "reword",
+   "from": "Guttmacher Institute pages refused access; #WeCount shield-law telehealth counts were not read directly.",
+   "to": "Guttmacher Institute pages could not be opened; #WeCount shield-law telehealth counts were not read directly.",
+   "why": "Same plain-words fix: 'refused access' becomes 'could not be opened'.",
+   "check": "The 'from' text matches not_found[7] exactly. Only 'refused access' becomes 'could not be opened', as fault 17 asks.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.arguments[0].weighed_less_by",
+   "action": "reword",
+   "from": "People who say human life begins at conception, so an embryo is a person with rights (53% of Republicans in Pew's 2024 survey), who place a competing right on the other side.",
+   "to": "People who say human life begins at conception, so an embryo is a person with rights (53% of Republicans in Pew's 2024 survey said the statement describes their views extremely or very well), who place a competing right on the other side.",
+   "why": "Pew's 53% counts only Republicans who said the statement describes their views 'extremely or very well', as the n8 finding states. The later Arguments row and the Conclusions row already give that qualifier. Without it, 53% reads as every Republican who holds the view at all.",
+   "check": "The 'from' text matches arguments[0].weighed_less_by exactly. Pew's 53% of Republicans counts only those who said the statement describes their views 'extremely or very well', per the n8.e0 finding and quote. The added words use the same form as the arguments[4] row, and the statement is named earlier in the same sentence, so 'the statement' is not left pointing at nothing. This fixes fault 20.",
+   "round": 2
   }
  ],
  "turned_down": [],
@@ -548,6 +752,46 @@
    "fault_id": 12,
    "reason": "The 'Partisan mix of the wider base' and 'Active core versus broad supporters' rows cannot be moved or taken down from a published page. Their evidence describes people outside the activist group (voters for abortion-rights measures, and people who say abortion should be legal in all or most cases), so no rewording makes them divisions inside the group.",
    "round": 1
+  },
+  {
+   "fault_id": 0,
+   "reason": "Removing the abortion-fund spending figures from the insurance need's Measured line means emptying that finding's two readings. A published group cannot have entries removed, and a rewording has to leave words in place. No rewording can turn the funds' 2024 spending, compared with 2020, into a comparison of activists with U.S. adults on insurance coverage. The research has no source for that comparison and lists opinion on coverage bans under Looked For and Not Found. The fix the fault offers, having the site refuse a Measured figure whose comparison group shares no words with the tie's, is a change to the site's code.",
+   "round": 2
+  },
+  {
+   "fault_id": 2,
+   "reason": "Gallup's figure is 40% of pro-choice voters, a minority, so the single-issue-voting conclusion cannot sit among conclusions more of the group accepts than rejects. Filing it as 'rejects' would not fit either, because 68% of all voters also reject it, so the comparison group leans the same way. The research has no figure that would support a narrower wording, and a published group cannot have the row taken down.",
+   "round": 2
+  },
+  {
+   "fault_id": 3,
+   "reason": "Most of the comparison group holds both the medication-abortion conclusion and the 'decision belongs solely to the pregnant woman' conclusion: their own findings give 55% and 54% of U.S. adults. So no wording can place them among conclusions others do not share. The research has no figure for a narrower conclusion that U.S. adults reject, and a published group cannot have the rows taken down.",
+   "round": 2
+  },
+  {
+   "fault_id": 5,
+   "reason": "The line 'Compared with U.S. adults, and people who favor legal abortion but are not active' comes from the group's listing in the wave file (its compare field), not from the research, so no edit to the research can change it. Changing that listing to 'U.S. adults' would fix it.",
+   "round": 2
+  },
+  {
+   "fault_id": 11,
+   "reason": "The only evidence for the 'voters protect abortion rights' story is KFF's neutral record of 2026 vote results. A record of how voters voted cannot show that activists tell the story, whatever the story's wording. The research has no abortion-rights organisation saying it. The row's source cannot be swapped, and a published group cannot have the story taken down.",
+   "round": 2
+  },
+  {
+   "fault_id": 13,
+   "reason": "The contraception story's only evidence is KFF's secure-or-threatened question, the same figure the Conclusions row and the birth-control need already give. Rewording the story as an account (for example, that the campaign against abortion will move on to birth control and IVF) would claim more than that question measures, which is why the first round of edits narrowed it. The research has no other source for an account, and a published group cannot have the story taken down.",
+   "round": 2
+  },
+  {
+   "fault_id": 14,
+   "reason": "The 'are different groups' overstatement is reworded to 'overlap only in part', but both rows still sit under Divisions Inside the Group. Their evidence describes people outside the activist group: voters for abortion-rights measures, and people who say abortion should be legal in all or most cases. So no rewording makes them divisions among activists. A published group's rows cannot be moved to Who They Are or taken down.",
+   "round": 2
+  },
+  {
+   "fault_id": 15,
+   "reason": "The November 2026 entry's only source is KFF's ballot tracker, which records what voters did and says nothing of the activists' campaign. The KCUR article of 27 May 2026 on the Missouri coalition's campaign is filed under the ballot-initiative need, not this entry. An entry's source cannot be swapped for another, and no wording of what voters did becomes something the group did. A published group cannot have the entry taken down.",
+   "round": 2
   }
  ],
  "filed_after_round": 0

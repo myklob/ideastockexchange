@@ -360,6 +360,262 @@
    "why": "States the gap in plain words, not as a log of refused access.",
    "check": "The from text matches. 'Access refused on a second attempt' becomes 'could not be opened on two tries', with no new claim. The researcher's original already reported this gap (the second reader's notes cite the polarization chapter), and this edit neither adds to it nor repeats it in new terms.",
    "round": 1
+  },
+  {
+   "fault_ids": [
+    1,
+    21
+   ],
+   "path": "research.conclusions[0].evidence.finding",
+   "action": "reword",
+   "from": "In Gallup's September 2025 survey, fewer than half of Republicans (43%) said a third major party is needed, against 74% of independents and 58% of Democrats; no figure exists for Forward members, whose party is founded on the claim that a third major party is needed.",
+   "to": "In Gallup's September 2025 survey, most U.S. adults (62%) said a third major party is needed, so the comparison for Forward Party members on that question is Republicans, fewer than half of whom (43%) agreed, while 74% of independents and 58% of Democrats did; no figure exists for Forward members, whose party is founded on the claim that a third major party is needed.",
+   "why": "The row now says that most U.S. adults agree and that the group leaning the other way is Republicans, so it no longer suggests the public at large disagrees. The 62% figure is Gallup's own, from the same survey, and is already this evidence item's comparison reading.",
+   "check": "The from text matches. The second reader confirmed that 62% of U.S. adults is in the same Gallup release, and it is already the item's comparison reading. The row now names Republicans as the comparison and says most U.S. adults agree, which is what fault 1 asks for. 'On that question' points at the question the sentence itself names.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.conclusions[2].evidence.finding",
+   "action": "reword",
+   "from": "At its January 2023 winter meeting, the Republican National Committee unanimously passed a resolution rejecting ranked-choice voting in U.S. elections, while Forward's candidate pledge supports it.",
+   "to": "In January 2023 the Republican National Committee unanimously passed a resolution rejecting ranked-choice voting in U.S. elections, while Forward's candidate pledge supports ranked-choice voting. The comparison on ranked-choice voting is the Republican National Committee, not voters overall: in a 2021 University of Maryland survey 61% of voters favored ranked-choice voting in general federal elections, and Republican voters split 49% for and 50% against.",
+   "why": "Names the committee as the comparison and gives the voters' figures, so readers are not led to think ranked-choice voting is broadly rejected. The 61% and 49 to 50 figures are the research's University of Maryland finding, which this item's comparison reading already cites. 'Winter meeting' is left out because the source says only 'last week', in late January 2023.",
+   "check": "The from text matches. Dropping 'winter meeting' follows the second reader's note that the source says only 'last week', in late January 2023. The 61% figure comes from the confirmed University of Maryland finding, and the 49 to 50 Republican split is in this item's comparison reading and the second reader's note. The row now names the committee as its comparison, which fixes fault 3.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    5,
+    21
+   ],
+   "path": "research.stories[0].rejected_by",
+   "action": "reword",
+   "from": "Most Republicans: in Gallup's 2025 poll only 43% of Republicans said a third major party is needed, against 58% of Democrats and 74% of independents.",
+   "to": "No source was found disputing that the two major parties hoard power and enforce purity tests that keep officials from solving problems.",
+   "why": "Not wanting a third party does not reject the purity-test story, and the research has no source that does. This also takes out the third repeat of the Gallup party figures.",
+   "check": "The from text matches. The Gallup question about a third party does not dispute the purity-test story, and the research has no source that does. The new line repeats the story's own words and stands on its own. It also removes the third repeat of the Gallup figures.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    6,
+    21
+   ],
+   "path": "research.stories[2].rejected_by",
+   "action": "reword",
+   "from": "Gallup's own follow-up: only 15% of U.S. adults said they were very likely to vote for a third-party candidate, and 54% would switch to a major-party candidate if theirs looked unlikely to win.",
+   "to": "No source was found disputing that most voters say a new political party is needed.",
+   "why": "The Gallup follow-up is about how people would vote and names no one who rejects the story. The soft-support figures stay under the first argument and the switching conclusion, so this repeat goes.",
+   "check": "The from text matches. The follow-up figures are about voting behaviour and name nobody who rejects the story, so no narrower wording could keep them under 'Who rejects it'. The 54% figure stays under the first argument and the switching conclusion. The new line stands on its own.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.stories[3].rejected_by",
+   "action": "reword",
+   "from": "Critics who see third parties as spoilers that help the other side, including the MS NOW columnist who wrote that many American voters view third parties as spoilers.",
+   "to": "No source was found disputing that a bloc of officials willing to break with party leaders, from any party, can pull Congress toward problem solving.",
+   "why": "The spoiler complaint is about third-party candidates and does not answer the story about a cross-party bloc. 'The MS NOW columnist' pointed at someone the page never names, and the research quotes no columnist on spoilers.",
+   "check": "The from text matches. The spoiler complaint is about third-party candidates and does not answer the story about a cross-party bloc. 'The MS NOW columnist' pointed at someone the page never names, and the research quotes no such columnist. The new line repeats the story's words.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.needs[8].tie_claim",
+   "action": "reword",
+   "from": "A larger share of Forward Party members than of Republicans favor keeping U.S. alliance commitments.",
+   "to": "A larger share of Forward Party members than of U.S. adults favor keeping U.S. alliance commitments.",
+   "why": "The tie now uses the page's stated comparison, U.S. adults, like the other ties. The research reads no poll that would justify picking Republicans instead.",
+   "check": "The from text matches. The tie now uses U.S. adults, the page's stated comparison, as fault 11 asks. No evidence supported choosing Republicans, and the new tie keeps the 'A larger share of X than of Y' form.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "verdicts.ties[8].objection",
+   "action": "reword",
+   "from": "The Forward Party says it won't dictate a top-down policy platform, and no survey compares Forward Party members with Republicans on alliance commitments, so the American Leadership value on the party's home page shows what the Forward Party organisation states, not whether Forward Party members value alliances more than Republicans do.",
+   "to": "The Forward Party says it won't dictate a top-down policy platform, and no survey compares Forward Party members with U.S. adults on alliance commitments, so the American Leadership value on the party's home page shows what the Forward Party organisation states, not whether Forward Party members value alliances more than U.S. adults do.",
+   "why": "The objection now answers the tie as it is worded after the change of comparison to U.S. adults. Its point is unchanged.",
+   "check": "The from text matches. The objection now answers the tie as reworded. It is still true: no survey compares Forward Party members with U.S. adults on alliances. Nothing else changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.arguments[3].premise",
+   "action": "reword",
+   "from": "Dysfunction comes from the incentives built into election rules, so changing the rules matters more than changing the people in office.",
+   "to": "Dysfunction in Washington comes from the incentives built into its rules, so changing the rules matters more than changing the people in office.",
+   "why": "The evidence names term limits, withholding pay and a balanced budget as well as primaries and gerrymandering, so the incentives are in Washington's rules generally, not only election rules.",
+   "check": "The from text matches. The second reader's corrected finding lists term limits, withholding pay and a balanced budget beside primaries and gerrymandering, all aimed at Washington's dysfunction, so 'election rules' was too narrow. 'Its' refers to Washington, which the sentence names. This is the wording the fault itself suggests.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.arguments[3].weighed_less_by",
+   "action": "reword",
+   "from": "The Republican National Committee, which unanimously opposed ranked-choice voting in 2023, and the voters who rejected Colorado's Proposition 131 and Arizona's open-primary measure in 2024.",
+   "to": "No source was found showing who gives less weight to the argument that changing the rules behind dysfunction in Washington matters more than changing the people in office.",
+   "why": "Opposing particular reforms is not the same as giving the argument less weight, and the research has no source that weighs the argument itself less.",
+   "check": "The from text matches. Opposing ranked-choice voting or one ballot measure is not giving less weight to the argument, so no narrower wording keeps those names under 'Who weighs it less'. The RNC and Proposition 131 stay elsewhere on the page. The new line follows the form of the page's other arguments.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.stories[4].evidence.finding",
+   "action": "reword",
+   "from": "Forward CEO Lindsey Drath told KJZZ in November 2025 that about 70% of down-ballot races go uncontested.",
+   "to": "Forward CEO Lindsey Williams Drath told KJZZ in November 2025 that about 70% of down-ballot races go uncontested.",
+   "why": "The CEO is Lindsey Williams Drath everywhere else in the research, so one person now has one name.",
+   "check": "The from text matches. This is the same person: the research's own source title and the second reader's corrected s0 finding give her full name, Lindsey Williams Drath. Using it fixes the one-thing-one-name fault without changing who is meant.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.needs[9].evidence[0].finding",
+   "action": "reword",
+   "from": "Announcing their Arizona partnership in November 2025, the Arizona Independent Party's Paul Johnson and Forward CEO Lindsey Drath named cost of living and balancing government budgets among their aims.",
+   "to": "Announcing their Arizona partnership in November 2025, the Arizona Independent Party's Paul Johnson and Forward CEO Lindsey Williams Drath named cost of living and balancing government budgets among their aims.",
+   "why": "The same short form of the CEO's name, fixed so she has one name on every page.",
+   "check": "The from text matches. The change gives the same CEO her full name, as the research's sources do elsewhere. Nothing else changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "verdicts.items[42].finding",
+   "action": "reword",
+   "from": "KJZZ reported in November 2025 that the platform of the Arizona Independent Party, the former No Labels Party that had just partnered with the Forward Party, was still somewhat unclear, with Paul Johnson and Forward CEO Lindsey Drath making only general statements about cost of living, balancing government budgets, public safety and education.",
+   "to": "KJZZ reported in November 2025 that the platform of the Arizona Independent Party, the former No Labels Party that had just partnered with the Forward Party, was still somewhat unclear, with Paul Johnson and Forward CEO Lindsey Williams Drath making only general statements about cost of living, balancing government budgets, public safety and education.",
+   "why": "The same short form of the CEO's name, fixed so she has one name on every page.",
+   "check": "The from text matches the second reader's corrected finding. Only the CEO's name is made consistent with her full name used elsewhere.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.definition",
+   "action": "reword",
+   "from": "Forward Party members are people who register with, volunteer for or sign up as supporters of the Forward Party, a U.S. political party Andrew Yang started in 2021. In July 2022 it merged with the Renew America Movement and the Serve America Movement. The party sets no national issue platform. It asks its candidates to pledge support for election changes such as open primaries and ranked choice voting, and it endorses candidates of any party alongside its own. Members are not the same as political independents, most of whom lean toward one of the two major parties, or as supporters of third parties that run on a full issue platform. Most of the people the party counts as supporters are not registered under its label.",
+   "to": "Forward Party members are people who register with, volunteer for or sign up as supporters of the Forward Party, a U.S. political party Andrew Yang started in 2021. In July 2022 it merged with the Renew America Movement and the Serve America Movement. The party sets no national issue platform. It asks its candidates to pledge support for election changes such as open primaries and ranked-choice voting, and it endorses candidates of any party alongside its own. Members are not the same as political independents, most of whom lean toward one of the two major parties, or as supporters of third parties that run on a full issue platform. Most of the people the party counts as supporters are not registered under its label.",
+   "why": "Uses the one spelling, ranked-choice voting, that the rest of the page uses.",
+   "check": "The from text matches. The only change is the hyphen in 'ranked-choice voting', which makes it the one spelling the page uses.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.needs[0].need",
+   "action": "reword",
+   "from": "Forward Party members need voting methods, such as ranked choice or approval voting, that let a vote for a candidate outside the two major parties still count.",
+   "to": "Forward Party members need voting methods, such as ranked-choice or approval voting, that let a vote for a candidate outside the two major parties still count.",
+   "why": "Uses the one spelling, ranked-choice, that the rest of the page uses.",
+   "check": "The from text matches. The only change is the hyphen in 'ranked-choice', which also carries into the conflict table and the Fits line that repeat this need.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.needs[0].evidence[1].question",
+   "action": "reword",
+   "from": "Favor or oppose ranked choice voting in general federal elections",
+   "to": "Favor or oppose ranked-choice voting in general federal elections",
+   "why": "The Measured line uses the same spelling as the tie printed under it.",
+   "check": "The from text matches. The page shows the question as a 'measure:' paraphrase, not in quotation marks, so hyphenating it alters no quoted words.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.splits[0].split",
+   "action": "reword",
+   "from": "Members' prior loyalties differ. Founder Andrew Yang left the Democratic Party in 2021, while co-founder Christine Todd Whitman is a former Republican governor of New Jersey, and the 2022 merger brought in the Renew America Movement, formed by former officials. People reach Forward from opposite sides, which matters for any issue the party leaves to candidates.",
+   "to": "Members' prior loyalties differ. Founder Andrew Yang left the Democratic Party in 2021, while co-founder Christine Todd Whitman is a former Republican governor of New Jersey, and the 2022 merger brought in the Renew America Movement, formed by former officials of Republican administrations. People reach Forward from opposite sides, which matters for any issue the party leaves to candidates.",
+   "why": "The division is about prior party loyalties, so it now says which side the Renew America Movement's founders came from. The second reader confirmed this from NBC News.",
+   "check": "The from text matches. The second reader's sp0 note confirms from NBC News that the Renew America Movement was formed by former Republican administration officials. The division now states the loyalty it depends on.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.splits[0].evidence.finding",
+   "action": "reword",
+   "from": "NBC News reported in July 2022 that the merged party joined Yang's Forward Party with the Renew America Movement and the Serve America Movement, a group of Democrats, Republicans and independents, under co-chairs Yang and Whitman.",
+   "to": "NBC News reported in July 2022 that the merged party joined Yang's Forward Party with the Renew America Movement, formed by former officials of Republican administrations, and the Serve America Movement, a group of Democrats, Republicans and independents, under co-chairs Yang and Whitman.",
+   "why": "The evidence line now states the detail the division rests on, as the second reader found it in the same NBC report, whose title names former Republican officials.",
+   "check": "The from text matches. The added clause is supported by the second reader's note on the same NBC report, and the source title names former Republican officials. The evidence line now says what the division rests on.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.record[4].did",
+   "action": "reword",
+   "from": "Few of the people Forward counts as supporters register under its label. Utah listed 2,918 Forward registrants on December 14, 2026, and Florida 2,265 active Forward voters on September 15, 2026, against the more than 254,000 supporters the party claimed in November 2026.",
+   "to": "Few of the people the Forward Party counts as supporters register under its label.",
+   "why": "States the act briefly. The Utah count sits on the evidence line just below, and the supporter and Florida counts stay in the division on supporters and registered voters, so they are no longer told twice.",
+   "check": "The from text matches. Nothing is lost: the Utah count and date stay on this row's evidence line, the Florida count and date stay on the division's evidence line, and the 254,000 supporters stay in How many and in the division. This is the shorter statement of the act that fault 21 asks for. 'Its' refers to the Forward Party, which the sentence names.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    22,
+    24
+   ],
+   "path": "research.organised",
+   "action": "reword",
+   "from": "The Forward Party is a national party. Lindsey Williams Drath is CEO, Kerry Healey is executive chair, and Andrew Yang and Christine Todd Whitman are vice-chairs. Under it sit state parties and partners, among them the Forward Party of Utah, the Colorado Forward Party (a recognised minor party since January 2024), the New Mexico Forward Party and the Arizona Independent Party, a partner since November 2025. KJZZ reported in November 2025 that Forward had full or partial ballot access in eight states. Candidates sign a pledge. Committees exist for AAPI, Black, Hispanic and Latino, LGBTQ+, Native American, veteran, women and young members. Alongside 31 official Forward candidates in 2026, the party ran a \"Fulcrum Strategy\" of endorsing candidates from any party.",
+   "to": "The Forward Party is a national party. Lindsey Williams Drath is CEO, Kerry Healey is executive chair, and Andrew Yang and Christine Todd Whitman are vice-chairs. Under it sit state parties and partners, among them the Forward Party of Utah, the Colorado Forward Party (a recognised minor party since January 2024), the New Mexico Forward Party and the Arizona Independent Party, a partner since November 2025. KJZZ reported in November 2025 that Forward had full or partial ballot access in eight states. Committees exist for Asian American and Pacific Islander, Black, Hispanic and Latino, LGBTQ+, Native American, veteran, women and young members. Alongside 31 official Forward candidates in 2026, the party ran a \"Fulcrum Strategy\" of endorsing candidates from any party.",
+   "why": "Cuts 'Candidates sign a pledge.', which repeats the opening paragraph, and spells out AAPI for a general reader.",
+   "check": "The from text matches. 'Candidates sign a pledge.' repeats the definition's statement that the party asks candidates to pledge, so cutting it loses nothing. Spelling out AAPI fixes the jargon part of fault 24. Every name, number and date is kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    22
+   ],
+   "path": "research.speaks_for",
+   "action": "reword",
+   "from": "CEO Lindsey Williams Drath speaks in the party's press releases. Executive Chair Kerry Healey and Vice-Chairs Andrew Yang and Christine Todd Whitman also speak for it. The party publishes no internal vote or member survey method, so how closely these leaders reflect what members want is unknown.",
+   "to": "Lindsey Williams Drath speaks in the Forward Party's press releases, and Kerry Healey, Andrew Yang and Christine Todd Whitman also speak for the party. The party publishes no internal vote or member survey method, so how closely these leaders reflect what members want is unknown.",
+   "why": "The paragraph just above already names each leader with their title, so this one names the roles only.",
+   "check": "The from text matches and the aim is right, but the edit drops the leaders' names. The fault's second reader said naming the leaders is this section's job and only their titles repeat the paragraph above. A narrower wording keeps the names, drops the titles, and still ends the repetition.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    24
+   ],
+   "path": "verdicts.items[60].finding",
+   "action": "reword",
+   "from": "On September 17, 2026, Justice Neil Gorsuch denied the New Mexico Forward Party's application for a writ of injunction pending its Tenth Circuit appeal (No. 26A357, Tenth Circuit No. 26-2145) against New Mexico Secretary of State Maggie Toulouse Oliver.",
+   "to": "On September 17, 2026, Justice Neil Gorsuch of the U.S. Supreme Court turned down the New Mexico Forward Party's request for an order putting its candidates on the ballot while its appeal against New Mexico Secretary of State Maggie Toulouse Oliver continued in the Tenth Circuit, a federal appeals court (Supreme Court case No. 26A357, Tenth Circuit case No. 26-2145).",
+   "why": "Plain words replace 'application for a writ of injunction pending appeal'. The Supreme Court case number stays because the source line shows only the site's address. The record entry above the line says the bid was to put candidates on the ballot.",
+   "check": "The from text matches, and the plain-words version is supported: the record entry and the second reader's note show the bid was to put Perls and Vigil on the ballot. But the edit drops Tenth Circuit case No. 26-2145, which the second reader confirmed from the docket. The fault asked for the docket numbers to be moved, not removed, and this item has no source title to move them to. Labelling both as case numbers keeps them in plain words.",
+   "round": 2
   }
  ],
  "turned_down": [
@@ -386,6 +642,21 @@
    "fault_id": 9,
    "reason": "The clause \"and the tie claims more where the need is marked as shared\" is not in the group's file. It is the tie readers' reason as kept in groups/audit.json (unfit_why for needs 5 and 6), and an edit here can only reach research.* and verdicts.*. The research marks those two needs shared_with_most, which is a flag and not wording, so a reword cannot change it either. Fixing it means editing the audit record's reason, or having the page show which needs are shared.",
    "round": 1
+  },
+  {
+   "fault_id": 9,
+   "reason": "The name 'registered Forward voters' does not come from the research. It is in the wave file's own list of other names for the group (groups/wave_a.json, also), and the page prints that list before any name from research.aka. Rewording research.aka[2] would leave the page unchanged, and because the group is already published a drop would not be applied. Removing the name means changing the wave file's list.",
+   "round": 2
+  },
+  {
+   "fault_id": 10,
+   "reason": "The clause 'and the tie claims more where the need is marked as shared' is not in the group's file. It is the tie readers' reason kept in groups/audit.json (unfit_why for needs 5 and 6), and an edit here can reach only research.* and verdicts.*. The research's shared_with_most mark on those needs is a flag, not wording, so no reword can change it. A fix means editing the audit record's reason, or having the page show which needs are shared, which is a layout change.",
+   "round": 2
+  },
+  {
+   "fault_id": 24,
+   "reason": "This fault is only partly fixed. The legal wording, the docket numbers and AAPI are fixed by the edits. The source line 'supremecourt.gov' is the site's address, shown because the second reader's corrected item (verdicts.items[60]) has no source title field. An edit can reword only words already in the file, so no title can be added. The Supreme Court case number now sits in the finding in plain words instead.",
+   "round": 2
   }
  ],
  "filed_after_round": 0

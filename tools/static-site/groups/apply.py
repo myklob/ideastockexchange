@@ -734,7 +734,8 @@ def restate_edits(tables, content, key, wave, found, edits, filed_after, audit, 
         ax = IT.parse_extra(a.get('extra'))
         # a reading the filer wrote in an older form from the same research, with the same figures in the same order,
         # takes the form the filer writes now before any edit is put into it
-        if ax.get('reading') and ox.get('reading') and ax['reading'] != ox['reading'] and FIGURES.findall(ax['reading']) == FIGURES.findall(ox['reading']):
+        if ax.get('reading') and ox.get('reading') and ax['reading'] not in (ox['reading'], nx.get('reading')) \
+                and FIGURES.findall(ax['reading']) == FIGURES.findall(ox['reading']):
             ax['reading'] = ox['reading']; a['extra'] = IT.fmt_extra(ax); changed += 1
         for f in ROW_FIELDS + KEY_FIELDS:
             if f == 'text' and (o.get(f) or '') != (n.get(f) or ''):

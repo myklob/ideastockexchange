@@ -289,6 +289,150 @@
    "why": "The 15 million figure is already the tie offered two lines above in the same entry. The reason now holds only what it adds: the lobbying and the effect of cuts.",
    "check": "The old text matches. The 15 million figure is already the tie offered in the same entry, and the second reader confirmed the repetition. The reason keeps its own part, Catholic Charities USA's advocacy for food programs, Medicaid access and affordable housing (n9.e1), and the effect of cuts, and it adds nothing new.",
    "round": 1
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.needs[5].prevalence",
+   "action": "reword",
+   "from": "65%",
+   "to": "65% of Catholic voters",
+   "why": "The figure is the share of Catholic voters in one poll (EWTN News/RealClear, 1,000 Catholic voters), not of all Catholics. Naming the population stops a reader from taking it as a share of the whole group under the 'Share of the group' label.",
+   "check": "The 'from' text matches. The confirmed finding (n5.e0) is a poll of 1,000 Catholic voters, so naming that population is narrower and true. The line will read 'Share of the group (typed): 65% of Catholic voters; measure: ...', which fixes fault 9. Prevalence matching still finds 65 in the finding's reading.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.needs[5].evidence[0].group_reading",
+   "action": "reword",
+   "from": "65% favor",
+   "to": "65% of Catholic voters favor",
+   "why": "The same figure appears as the finding's measured reading. A measured figure names its population when that population is not the group itself.",
+   "check": "The 'from' text matches. Naming the population on a stand-in figure follows the rules and keeps the finding in line with the prevalence from edit 0. The bare reading is not shown on any built page, so this edit changes nothing a reader sees. It is true and harmless, and the prevalence still matches the figure 65.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.arguments[0].premise",
+   "action": "reword",
+   "from": "An appeal to the teaching authority of the pope: what the pope says on a public question carries moral weight.",
+   "to": "An appeal to the words of Pope Leo XIV, whom most Catholics viewed favorably in June 2025.",
+   "why": "A favorable opinion of Pope Leo XIV does not show that Catholics accept papal teaching authority on public questions. The narrower premise is an appeal to this pope, made to people most of whom view him favorably (65%), and that is what the evidence measures.",
+   "check": "The 'from' text matches, and the aim is right. The confirmed AP-NORC finding (a0) measures favourable opinion of Pope Leo XIV, not acceptance of papal teaching authority, so narrowing the premise to an appeal to this pope is the instructed fix. The editor's words have two problems. 'From a pope' reads as if the pope were making the appeal. The present tense 'view' reaches past the June 2025 poll. The corrected words keep the premise narrow and date the figure, as the finding allows.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.arguments[0].weighed_less_by",
+   "action": "reword",
+   "from": "U.S. adults as a whole, 46% of whom did not know enough to have an opinion of the pope.",
+   "to": "U.S. adults as a whole, of whom 44% viewed Pope Leo XIV favorably in June 2025, against 65% of Catholics.",
+   "why": "Having no opinion of a pope is not the same as weighing papal teaching less. The line now gives the measured comparison, favorable views of Pope Leo XIV, which bears on how much an appeal to him weighs.",
+   "check": "The 'from' text matches. The new line uses only confirmed figures: 44% of the public and 65% of Catholics were favourable in AP-NORC's June 2025 poll. It replaces the 'no opinion' measure the second reader faulted with the comparison that bears on the narrowed premise. The sentence stands on its own, and the 46% stays in the finding above it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    13
+   ],
+   "path": "research.speaks_for",
+   "action": "reword",
+   "from": "On the record, the U.S. Conference of Catholic Bishops speaks for the Church's hierarchy in the United States, Catholic Charities USA for its social service agencies, the Catholic Health Association for its hospitals, and the pope and the Catechism for the universal Church. None is chosen by lay Catholics, and surveys show many lay Catholics disagree with them on abortion, the death penalty, same-sex marriage and immigration enforcement.",
+   "to": "On the record, the U.S. Conference of Catholic Bishops speaks for the Church's hierarchy in the United States, Catholic Charities USA for its social service agencies, the Catholic Health Association for its hospitals, and the pope and the Catechism for the universal Church. None is chosen by lay Catholics, and surveys show many lay Catholics disagree with them on abortion, same-sex marriage and immigration enforcement.",
+   "why": "The only death penalty figures (Gallup, 2001 to 2016) come from before the Catechism's 2018 revision, so they cannot show lay Catholics disagreeing with that teaching. The death penalty is taken off the list.",
+   "check": "The 'from' text matches, and only 'the death penalty' is removed. The only death penalty data (sp4, Gallup 2001 to 2016) predate the 2018 Catechism revision. No confirmed finding gives the speaking bodies' earlier position, so no narrower wording could keep the item truthfully. This fixes the 'Who speaks for them' half of fault 13. The Divisions row half is left as it was.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.needs[9].would_confirm",
+   "action": "reword",
+   "from": "Catholic Charities agencies reporting rising demand after cuts, or Catholic Charities USA and the bishops formally opposing the cuts in Congress.",
+   "to": "A poll showing a larger share of U.S. Catholics than of U.S. adults opposing cuts to SNAP, Medicaid or housing aid.",
+   "why": "The row turns down its tie because facts about church charities do not show what Catholics themselves want. 'What would show it' now names evidence about lay Catholics against the page's default comparison group.",
+   "check": "The 'from' text matches. The row rejects its own tie because facts about church charities do not show what lay Catholics want. The new 'What would show it' names evidence about lay Catholics against the page's default comparison group, which removes the contradiction. It agrees with Looked For and Not Found, which says no such comparison was found. It states no finding, only what would show the need.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.needs[4].need",
+   "action": "reword",
+   "from": "U.S. Catholics need the law to protect unborn human life, the issue the U.S. Catholic bishops call their preeminent priority.",
+   "to": "U.S. Catholics need the law to protect unborn human life.",
+   "why": "The second clause is about the bishops and lends the need their authority, while the page itself says that position belongs to the church and not to its members. The bishops' priority still stands under What They Did and Divisions Inside the Group. Wherever the need is linked, the new name appears.",
+   "check": "The 'from' text matches. Removing the bishops' clause takes the bishops' authority out of a need about lay Catholics, as fault 16's fix asks. The need itself is no broader, and the bishops' priority still stands in What They Did (r5) and the abortion split.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    19
+   ],
+   "path": "research.record_note",
+   "action": "reword",
+   "from": "The laity's record here rests on PRRI (2023 to 2025, large probability samples), CARA's December 2023 survey of 1,342 Catholics drawn from an opt-in panel (an estimated error of 2.8 points, no non-Catholic comparison), AP VoteCast 2024 as reported in AP's own story, AP-NORC (June 2025, 1,158 adults, so a small Catholic subsample), and an EWTN News/RealClear poll of 1,000 Catholic voters commissioned by a Catholic network. Pew Research Center's reports, the usual primary source on Catholics, could not be opened, so no Pew figure is used. Gallup's Catholic comparisons on abortion and the death penalty pool data from 2001 to 2016 and are old. The bishops' positions come from the Catechism, the Vatican, court records and a diocesan newspaper's account of the bishops' 2023 vote; the bishops, Catholic Charities USA and the Catholic Health Association speak for the institution, not for lay opinion. On most issues Catholics as a whole sit within a few points of U.S. adults; the large gaps run inside the group, by race and ethnicity and by Mass attendance.",
+   "to": "The laity's record here rests on PRRI (2023 to 2025, large probability samples), CARA's December 2023 survey of 1,342 Catholics drawn from an opt-in panel (an estimated error of 2.8 points, no non-Catholic comparison), AP VoteCast 2024 as reported in AP's own story, AP-NORC (June 2025, 1,158 adults, so a small Catholic subsample), and an EWTN News/RealClear poll of 1,000 Catholic voters commissioned by a Catholic network. No figure from Pew Research Center, the usual primary source on Catholics, is used (see Looked For and Not Found). Gallup's Catholic comparisons on abortion and the death penalty pool data from 2001 to 2016 and are old. The bishops' positions come from sources other than their own website (see Looked For and Not Found); the bishops, Catholic Charities USA and the Catholic Health Association speak for the institution, not for lay opinion. On most issues Catholics as a whole sit within a few points of U.S. adults; the large gaps run inside the group, by race and ethnicity and by Mass attendance.",
+   "why": "The Pew sentence and the list of sources for the bishops' positions were repeated almost word for word under Looked For and Not Found. Both are now short clauses that point there, and the full detail stays in that section. The Gallup sentence is left as it was.",
+   "check": "The 'from' text matches. Only the Pew sentence and the bishops' sources clause change. Both now point to Looked For and Not Found, which holds the full detail: Pew reports could not be opened, and usccb.org could not be opened so positions come from the Catechism, the Vatican, court records and a diocesan newspaper. 'Sources other than their own website' is true by that entry. The Gallup sentence is untouched, as the second reader advised, and no number, name or source is changed.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.splits[1].evidence.finding",
+   "action": "reword",
+   "from": "AP VoteCast found about 6 in 10 white Catholics voted for Trump and about 6 in 10 Latino Catholics voted for Harris in 2024.",
+   "to": "AP VoteCast found about 6 in 10 white Catholics voted for Trump and about 6 in 10 Hispanic Catholics voted for Harris in 2024.",
+   "why": "The rest of the page calls these people Hispanic Catholics, and one group should have one name. The line paraphrases AP rather than quoting it, so it can use the page's name. The quote keeps AP's own word.",
+   "check": "The 'from' text matches. The finding paraphrases AP and does not quote it, and the quote keeps AP's 'Latino'. The same AP story's 6 in 10 split is already given as 'Hispanic Catholics' in the confirmed record entry r0. The second reader of fault 21 endorsed using the page's name. No number or source changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.splits[1].evidence.comparison_group",
+   "action": "reword",
+   "from": "Latino Catholics",
+   "to": "Hispanic Catholics",
+   "why": "The comparison group on the same division row is changed for the same reason, so the row uses one name throughout.",
+   "check": "The 'from' text matches. It names the same comparison group by the page's single name, consistent with edit 8 and the record entry r0. The population is unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.needs[1].against[1].point",
+   "action": "reword",
+   "from": "About 4 in 10 Latino Catholics voted for Trump in 2024.",
+   "to": "About 4 in 10 Hispanic Catholics voted for Trump in 2024.",
+   "why": "This is the same two-name mistake in a second place: the need it argues against names Hispanic Catholics.",
+   "check": "The 'from' text matches. This against-point appears on the tie page for need 1, whose need and tie both say 'Hispanic Catholics'. Giving the same people AP's 'Latino' there is the two-names fault 21 describes. The figure, year and source are unchanged, and the quote keeps AP's word.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    5
+   ],
+   "path": "research.stories[4].story",
+   "action": "reword",
+   "from": "Many U.S. Catholic bishops hold that the threat of abortion is their preeminent priority because it directly attacks the most vulnerable and voiceless.",
+   "to": "Many U.S. Catholic bishops hold that the threat of abortion is preeminent among issues because it directly attacks the most vulnerable and voiceless.",
+   "why": "As worded, the story stated a fact about the bishops' own priority, which nobody can reject. It now states the claim itself, in the source title's words ('affirm abortion preeminent among issues'), so the 'Who rejects it' line (lay Catholics who want abortion legal) rejects what the story says. This fixes only half of the fault.",
+   "check": "The 'from' text matches. 'Preeminent among issues' comes from the source title, which the rules allow. The quote supports the 'because' clause. The story now states a claim that can be rejected, not a fact about the bishops' own priority, so the 'Who rejects it' line has something to reject. This fixes the half of fault 5 it claims. The other half, that the bishops' view is not a story the lay group widely tells, stays unfixed, since no confirmed source shows a wider share of the group telling it.",
+   "round": 2
   }
  ],
  "turned_down": [],
@@ -322,6 +466,26 @@
    "fault_id": 24,
    "reason": "'Programmes' is in the reason under the Catholic Charities tie, recorded by the tie audit and not in this group's research file, so it cannot be edited here. The heading 'How they are organised' comes from the site's code.",
    "round": 1
+  },
+  {
+   "fault_id": 3,
+   "reason": "The only comparison for the Pope Leo XIV row is U.S. adults (44% favorable, 46% with no opinion). For the vouchers row it is U.S. adults, who are roughly split, and AP-NORC gives no percentage for the unaffiliated. The research has no figure for any group that leans against either conclusion, so no wording can make either row meet the section's test. The group is already published, so the rows cannot be dropped.",
+   "round": 2
+  },
+  {
+   "fault_id": 5,
+   "reason": "Fixed only in part. The story now states a claim that can be rejected, but it is still the bishops' account. The only evidence is the bishops' 225 to 11 vote, and nothing in the research shows lay Catholics widely telling it. No wording can make a story that most of the group rejects belong under Stories They Tell, and the group is already published, so the row cannot be dropped.",
+   "round": 2
+  },
+  {
+   "fault_id": 13,
+   "reason": "Fixed only in part. The death penalty is now off the 'Who speaks for them' list. The Gallup row under Divisions Inside the Group compares Catholics with Protestants and people with no religion and names no two sides within the group. Its data, from 2001 to 2016, come from before the 2018 teaching. The research has no figure that would make it a division inside the group, and the group is already published, so the row cannot be dropped.",
+   "round": 2
+  },
+  {
+   "fault_id": 23,
+   "reason": "The words 'white evangelicals' in the line under the heading come from the group's short comparison line in the wave file ('compare' in groups/wave_a.json, copied into content/groups.csv), not from this research file. The research's own comparison already says 'white evangelical Protestants', so an edit here cannot reach the line. Change 'white evangelicals' to 'white evangelical Protestants' in that compare line.",
+   "round": 2
   }
  ],
  "filed_after_round": 0

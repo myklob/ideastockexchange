@@ -253,6 +253,258 @@
    "why": "Uses plain words in place of the error code.",
    "check": "The aim is right: it removes the error code. But 'The church newsroom's official statement on refugees could not be opened' asserts that such a statement exists. The research says only that the address tried for one did not exist, which nothing confirms. A neutral wording keeps the plain words without that claim.",
    "round": 1
+  },
+  {
+   "fault_ids": [
+    0
+   ],
+   "path": "research.needs[10].tie_claim",
+   "action": "reword",
+   "from": "A larger share of Latter-day Saints than of U.S. adults say the country's racial and ethnic diversity strengthens American society.",
+   "to": "About the same share of Latter-day Saints as of U.S. adults say the country's racial and ethnic diversity strengthens American society.",
+   "why": "The 76% against 71% gap is inside the 6.2-point margin of error for the Latter-day Saint sample, and the research marks the need shared_with_most. Saying 'about the same share' moves it to Common Ground.",
+   "check": "The from text matches. The 76% against 71% gap is inside the 6.2-point margin the page gives. The need is marked shared_with_most, and its own reason against calls it common ground. 'About the same share' is a narrower claim that the confirmed n10.e0 figures support, and it moves the need to Common Ground as the fault asks.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    3
+   ],
+   "path": "research.needs[0].evidence[0].question",
+   "action": "reword",
+   "from": "Opposition to religiously based service refusals to gay and lesbian people",
+   "to": "Allowing a small business owner to refuse products or services to gay or lesbian people on religious grounds",
+   "why": "The confirmed n0.e0 note says this is what PRRI asked. The measure now names the real setting, a small business and not a church, school or charity, and it no longer repeats the answer ('Oppose') as the question.",
+   "check": "The from text matches. The confirmed n0.e0 note says PRRI asked about allowing a small business owner to refuse products or services to gay or lesbian people on religious grounds. The new measure gives that setting and no longer repeats the answer 'Oppose'.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.organised",
+   "action": "reword",
+   "from": "One hierarchical church. At the end of 2025 it had 14,641 U.S. congregations (12,821 wards and 1,820 branches). Pew reports that most adult members hold a role in their congregation, called a calling, and are assigned specific people or families to serve and support. The church runs its own welfare and self-reliance system, which includes 121 bishops' storehouses, and says it spent US$1.58 billion caring for people in need in 2025. Members are concentrated geographically: about half live in the eight Mountain states and 31% in Utah.",
+   "to": "One hierarchical church. At the end of 2025 it had 14,641 U.S. congregations (12,821 wards and 1,820 branches). Pew reports that most adult members hold a role in their congregation, called a calling, and are assigned specific people or families to serve and support. The church runs its own welfare and self-reliance system, which includes 121 bishops' storehouses in six countries, and says it spent US$1.58 billion church-wide in 2025, not in the United States alone, caring for people in need. Members are concentrated geographically: about half live in the eight Mountain states and 31% in Utah.",
+   "why": "The figures come from the church's whole caring report, which covers humanitarian aid and emergency relief (n6.e2), and its storehouses are in six countries (r3 note). They sat among U.S. counts with no scope given.",
+   "check": "The from text matches. The r3 note confirms the 121 storehouses are in six countries. The n6.e2 corrected finding shows the US$1.58 billion is the church's own caring-report total, covering humanitarian aid and emergency relief. A report covering storehouses in six countries is not a U.S.-only figure, so 'church-wide, not in the United States alone' is supported. No number changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.record[3].did",
+   "action": "reword",
+   "from": "In 2025 the church spent US$1.58 billion caring for people in need, and members volunteered 7.4 million hours at its welfare and self-reliance facilities.",
+   "to": "In 2025 the church spent US$1.58 billion church-wide, not in the United States alone, caring for people in need, and members volunteered 7.4 million hours at its welfare and self-reliance facilities.",
+   "why": "The matching What They Did entry now gives the same scope as Who They Are.",
+   "check": "The from text matches. The entry now gives the same scope as Who They Are, using the same support as edit 2. No figure changes.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    7
+   ],
+   "path": "research.record[3].evidence.finding",
+   "action": "reword",
+   "from": "The church's 2025 caring report, released March 10, 2026, counted US$1.58 billion in expenditures and 7.4 million volunteer hours, plus more than 37 million pounds of food from 121 bishops' storehouses.",
+   "to": "The church's 2025 caring report, released March 10, 2026, counted US$1.58 billion in church-wide expenditures and 7.4 million volunteer hours, plus more than 37 million pounds of food from 121 bishops' storehouses in six countries.",
+   "why": "The confirmed r3 note says the storehouses are in six countries. The What shows it line now shows that the figures are not U.S. only.",
+   "check": "The from text matches. 'in six countries' comes from the confirmed r3 note, and 'church-wide' rests on the caring report covering several countries. Every figure and date is kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    9
+   ],
+   "path": "research.arguments[2].weighed_less_by",
+   "action": "reword",
+   "from": "U.S. adults overall and atheists, 92% of whom rate scientific information important against 2% for religious teachings.",
+   "to": "Atheists (92% rate scientific information as important for moral decisions, against 2% for religious teachings) and U.S. adults overall (75% against 53%).",
+   "why": "Each group now has its own figures, so the 92% and 2% can no longer be read as applying to U.S. adults. The 75% and 53% are from the confirmed a2 finding.",
+   "check": "The from text matches. Each group now has its own figures. The U.S. adult figures (75% scientific, 53% religious) are in the confirmed a2 finding and note, in the same order as the atheist pair. The atheists' 92% and 2% are kept exactly as the research gives them.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    10
+   ],
+   "path": "research.stories[2].rejected_by",
+   "action": "reword",
+   "from": "Evangelical Protestants, 38% of whom say religious diversity weakens American society.",
+   "to": "The 38% of evangelical Protestants who say religious diversity weakens American society.",
+   "why": "The line had named all evangelical Protestants when the figure shows only 38% of them hold the opposing view.",
+   "check": "The from text matches. The line now names only the 38% who hold the opposing view and not all evangelical Protestants. That is narrower and fixes the fault. The figure is unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    11
+   ],
+   "path": "research.stories[4].rejected_by",
+   "action": "reword",
+   "from": "Most historically Black Protestants (69%) and religiously unaffiliated adults (60%), who say government should provide more assistance to people in need (Pew, 2023-24), against 27% of Latter-day Saints.",
+   "to": "Most historically Black Protestants (69%) and religiously unaffiliated adults (60%), who say government should provide more assistance to people in need (Pew, 2023-24).",
+   "why": "The 27% figure was a repeat of the What shows it line directly above.",
+   "check": "The from text matches. This is a reword, not a drop. It removes only the 27% figure, which the What shows it line directly above already gives from the same story's evidence, so nothing is lost from the page.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    12
+   ],
+   "path": "research.comparison",
+   "action": "reword",
+   "from": "U.S. adults in the same survey wherever it reports Latter-day Saints separately (Pew's 2023-24 Religious Landscape Study, PRRI's American Values Atlas and American Values Survey). Where a source gives only another benchmark, the comparison is to other religious groups, to all Republicans, to all 2018 midterm voters or to all Utah voters, and each finding says which.",
+   "to": "U.S. adults in the same survey wherever it reports Latter-day Saints separately (Pew's 2023-24 Religious Landscape Study, PRRI's American Values Atlas and American Values Survey). Where a source gives only another benchmark, the comparison is to other religious groups, to all 2018 midterm voters or to all Utah voters, and each finding says which. One finding, filed under the need on racial and ethnic diversity, compares Latter-day Saint Republicans with all Republicans.",
+   "why": "The all-Republicans benchmark is used only in n10.e1, on the racial-diversity need's own page. The sentence now says where that finding is, so a reader is not sent looking for it on the group page.",
+   "check": "The from text matches. The only all-Republicans benchmark is n10.e1 (Latter-day Saint Republicans 75% against all Republicans 60%), which is filed under the racial and ethnic diversity need. The new sentence is accurate and tells the reader where to find it.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    14
+   ],
+   "path": "research.record[2].did",
+   "action": "reword",
+   "from": "In November 2010 the church endorsed the principles of the Utah Compact on immigration, and in 2011 it said immigrants without legal status should be able to square themselves with the law and keep working.",
+   "to": "In November 2010 the church endorsed the principles of the Utah Compact on immigration, in a statement that stressed a nation's right to secure its borders, but in 2011 it said immigrants without legal status should be able to square themselves with the law and keep working.",
+   "why": "The entry now names the border principle from its own finding and sets the 2011 statement against it, so the split is plain: the 2011 statement is the part listed under Cuts against for the enforcement need.",
+   "check": "The aim is right: it shows the 2011 statement is the part that cuts against enforcement. But 'which include a nation's right to secure its borders' credits that principle to the Utah Compact's own text. The confirmed r2 finding and note place it in the church's 2010 statement ('stressing ... a nation's right to secure its borders'). not_found[10] also says the Compact's five principles could not be read. The corrected wording credits it to the church's statement.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    15
+   ],
+   "path": "research.not_found[8]",
+   "action": "reword",
+   "from": "The Latter-day Saint percentage in the October 2026 Deseret News/Hinckley Institute deportation poll. The article gives only the 15-point gap over the national average.",
+   "to": "The Latter-day Saint percentage in the October 2026 Deseret News/Hinckley Institute deportation poll. The article gives only that Latter-day Saints in Utah were 15 percentage points more supportive than the national average of deporting immigrants who entered the U.S. illegally and have otherwise committed no crimes.",
+   "why": "The entry now says what was measured and which way the gap runs, in the wording of the corrected n12.a0 finding.",
+   "check": "The from text matches. The new wording follows the corrected n12.a0 finding: 15 percentage points more supportive than the national average of deporting immigrants who entered the U.S. illegally and have otherwise committed no crimes. It now says what was measured and which way the gap runs. The date and source are kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    16
+   ],
+   "path": "research.not_found[0]",
+   "action": "reword",
+   "from": "Pew's 2012 report 'Mormons in America' and the Pew Religious Landscape Study web pages could not be opened, so the 2012 report was not read. Pew's 2025 Religious Landscape Study report and its 2026 Latter-day Saint report were read instead.",
+   "to": "Pew's 2012 report 'Mormons in America' could not be opened and was not read. The Religious Landscape Study's web pages could not be opened either; Pew's 2025 report on the 2023-24 Religious Landscape Study, 'Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off', and its 2026 report 'Tradition and Change Among Latter-day Saints in the U.S.' were read instead.",
+   "why": "The two reports that were read now have the titles their citations use, so they no longer read like different studies.",
+   "check": "The from text matches. The two reports now carry the titles their citations use: 'Decline of Christianity in the U.S. Has Slowed, May Have Leveled Off' (the 2025 report on the 2023-24 study) and 'Tradition and Change Among Latter-day Saints in the U.S.' (2026). It still says the 2012 report and the web pages could not be opened. No research-tool words.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    17
+   ],
+   "path": "research.not_found[6]",
+   "action": "reword",
+   "from": "Latter-day Saint trust in the federal government, courts, elections or news media. Pew's social trust and views of religious institutions were used instead.",
+   "to": "Latter-day Saint trust in the federal government, courts, elections or news media. Pew's questions on whether most people can be trusted and on views of churches and other religious organizations were used instead.",
+   "why": "'Pew's social trust' was clipped and named no question. The entry now names the questions that were used.",
+   "check": "The from text matches. The questions now named are the ones in the confirmed n8.e1 (most people can be trusted) and n8.e0 (views of churches and other religious organizations). This replaces the clipped phrase 'Pew's social trust'.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.needs[5].evidence[1].group_reading",
+   "action": "reword",
+   "from": "79%",
+   "to": "79% better off when a parent stays home",
+   "why": "The figure now says which of the two answers it counts, so the line reads 'Better off when a parent stays home: 79% against 55%'.",
+   "check": "The from text '79%' matches needs[5].evidence[1].group_reading. 'Better off when a parent stays home' is the answer the confirmed n5.e1 finding counts. Like the other readings, it renders as 'Better off when a parent stays home: 79% against 55% of U.S. adults'.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.needs[5].evidence[1].comparison_reading",
+   "action": "reword",
+   "from": "55%",
+   "to": "55% better off when a parent stays home",
+   "why": "Matches the group reading, so both figures name the answer they count.",
+   "check": "The from text '55%' matches. The finding gives 55% of U.S. adults saying a child is better off with one parent at home. The label matches the group reading so the line renders with a shared answer label.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.needs[3].evidence[0].group_reading",
+   "action": "reword",
+   "from": "69%",
+   "to": "69% essential",
+   "why": "The Common Ground line gave a figure for a two-answer question without saying which answer it counts. It now reads 'Essential: 69% against 69%'.",
+   "check": "The from text '69%' matches needs[3].evidence[0].group_reading. The n3.e0 note confirms 69% say openness is essential. The line will read 'Essential: 69% against 69% of U.S. adults'.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    18
+   ],
+   "path": "research.needs[3].evidence[0].comparison_reading",
+   "action": "reword",
+   "from": "69%",
+   "to": "69% essential",
+   "why": "Matches the group reading, so both figures name the answer they count.",
+   "check": "The from text '69%' matches. The n3.e0 note gives all U.S. adults at 69% essential, and the label matches the group reading.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.record[5].did",
+   "action": "reword",
+   "from": "Latter-day Saint voters gave Trump less of their vote than their Republican identification in 2016, then more than it in 2024, after giving Romney 84% in 2012.",
+   "to": "After giving Romney 84% of their vote in 2012, Latter-day Saint voters gave Trump less of their vote than their Republican identification in 2016 and more than it in 2024.",
+   "why": "The sentence now runs forward in time.",
+   "check": "The from text matches. The sentence now runs forward in time, with every figure and year kept. The Romney 84% is confirmed in the r5 note.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    20
+   ],
+   "path": "research.record[5].evidence.finding",
+   "action": "reword",
+   "from": "Political scientist Ryan Burge's analysis, reported by Fox 13, found that 64% of Latter-day Saints identified as Republicans in 2016 while Trump won 52% of their votes. In 2024, 58% identified as Republicans and Trump won 66%.",
+   "to": "Fox 13 reported that Romney won 84% of the Latter-day Saint vote in 2012. Political scientist Ryan Burge's analysis, reported by Fox 13, found that 64% of Latter-day Saints identified as Republicans in 2016 while Trump won 52% of their votes. In 2024, 58% identified as Republicans and Trump won 66%.",
+   "why": "The confirmed r5 note says the Fox 13 article gives Romney 84% in 2012. The What shows it line now shows the figure the entry uses.",
+   "check": "The from text matches. The r5 note confirms the Fox 13 article gives Romney 84% in 2012, so the figure the entry uses now appears in What shows it. The other figures are unchanged.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.needs[3].evidence[0].question",
+   "action": "reword",
+   "from": "America's openness to people from all over the world is essential to who we are as a nation, or too much openness risks losing our identity",
+   "to": "America's openness to people from all over the world is essential to the country's national identity, or too much openness risks the country losing its identity",
+   "why": "The measure gave Pew's first-person wording ('who we are', 'our identity') without quotation marks. It is now in the third person, using Pew's own phrase 'the country's national identity'.",
+   "check": "The from text matches. The first-person wording, given without quotation marks, is now in the third person. It uses Pew's own phrase 'the country's national identity' from the n3.e0 quote, and the meaning is kept.",
+   "round": 2
+  },
+  {
+   "fault_ids": [
+    21
+   ],
+   "path": "research.needs[3].evidence[0].finding",
+   "action": "reword",
+   "from": "In Pew's 2023-24 Religious Landscape Study, 69% of Latter-day Saints said America's openness to people from all over the world is essential to who we are as a nation, the same as U.S. adults (69%).",
+   "to": "In Pew's 2023-24 Religious Landscape Study, 69% of Latter-day Saints said America's openness to people from all over the world is essential to the country's national identity, the same as U.S. adults (69%).",
+   "why": "The finding had the same first-person wording without quotation marks. It is now rephrased the same way as the measure.",
+   "check": "The from text matches. This is the same house-rule fault in the finding, rephrased like the measure with Pew's own words. The 69% figures are kept.",
+   "round": 2
   }
  ],
  "turned_down": [],
@@ -271,6 +523,11 @@
    "fault_id": 21,
    "reason": "Only partly fixed. The regional division could not be given its own entry, because a published group cannot take a new one. The entry now presents both as divisions of party identification, and its evidence line gives both sets of figures from the same Pew chart.",
    "round": 1
+  },
+  {
+   "fault_id": 13,
+   "reason": "The line under the title comes from the group's compare entry in the site's list of groups (groups/wave_a.json). No field of this group's research holds it, so it cannot be reworded here. It needs a change to that entry, for example: 'Mostly compared with U.S. adults; where a source gives another benchmark, such as Utah voters or all 2018 voters, the line names it.'",
+   "round": 2
   }
  ],
  "filed_after_round": 0

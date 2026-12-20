@@ -974,6 +974,30 @@ class TheFiler(unittest.TestCase):
         finally:
             shutil.rmtree(d, ignore_errors=True)
 
+    def test_a_reading_reworded_after_filing_is_counted_once_and_not_again(self):
+        import subprocess
+        d = tempfile.mkdtemp()
+        try:
+            content = os.path.join(d, 'content'); shutil.copytree(self.content, content)
+            ed = os.path.join(d, 'edits'); os.makedirs(ed)
+            edit = {'path': 'research.needs[0].evidence[0].group_reading', 'action': 'reword', 'from': '61%', 'to': '61% of Denver bike commuters polled',
+                    'why': 'names who was polled', 'round': 1}
+            with open(os.path.join(ed, 'riders.json'), 'w') as fh: json.dump({'key': 'riders', 'edits': [edit], 'filed_after_round': 0}, fh)
+            here = os.path.dirname(os.path.abspath(__file__))
+            run = lambda: subprocess.run([sys.executable, os.path.join(here, 'groups', 'apply.py'), '--today', '2026-12-20', '--content', content,
+                                          '--found', os.path.join(self.dir, 'found'), '--waves', os.path.join(self.dir, 'waves'), '--edits', ed,
+                                          '--audit', os.path.join(self.dir, 'audit.json')], capture_output=True, text=True)
+            first = run(); self.assertEqual(first.returncode, 0, first.stderr)
+            self.assertNotIn('restate 0 published', first.stdout)
+            need0 = next(e for e in IT.read_csv(content)[1] if e.get('page') == 'riders' and e.get('section') == 'group_need')
+            self.assertIn('61% of Denver bike commuters polled', IT.parse_extra(need0['extra'])['reading'])
+            with open(os.path.join(content, 'edges.csv')) as fh: once = fh.read()
+            again = run(); self.assertEqual(again.returncode, 0, again.stderr)
+            self.assertIn('restate 0 published sentences', again.stdout, 'a reading already in its new words is not counted as restated again')
+            with open(os.path.join(content, 'edges.csv')) as fh: self.assertEqual(fh.read(), once)
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
     def test_filing_again_changes_nothing(self):
         with open(os.path.join(self.content, 'edges.csv')) as fh: before = fh.read()
         self.assertIn('already filed', self.run_filer())
