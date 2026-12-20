@@ -856,6 +856,64 @@ class TheFiler(unittest.TestCase):
         finally:
             shutil.rmtree(d, ignore_errors=True)
 
+    def test_a_group_filed_before_its_page_was_read_takes_later_edits_where_they_stand(self):
+        d = tempfile.mkdtemp()
+        try:
+            content = os.path.join(d, 'content'); shutil.copytree(self.content, content)
+            r, v = FOUND['research'], FOUND['verdicts']['items']
+            pages, edges = IT.read_csv(content)
+            # a person has since changed the published premise, so the edit written for the filed words must not land
+            mine = next(e for e in edges if e.get('page') == 'riders' and e.get('section') == 'group_premise')
+            mine['text'] = 'Crash counts outweigh stories about traffic.'
+            IT.write_csv(pages, edges, content, topics=IT.read_topics(content), groups=IT.read_groups(content))
+            pages, edges = IT.read_csv(content)
+            later = [
+                {'path': 'research.needs[0].tie_claim', 'action': 'reword', 'from': r['needs'][0]['tie_claim'],
+                 'to': 'A larger share of Denver bike commuters than of other Denver adults ranked traffic safety first in 2023.', 'round': 1},
+                {'path': 'research.splits[0].split', 'action': 'reword', 'from': r['splits'][0]['split'], 'to': 'Commuters and weekend riders want different bike routes.', 'round': 1},
+                {'path': 'verdicts.items[2].finding', 'action': 'reword', 'from': v[2]['finding'],
+                 'to': 'In a 2023 city poll, 52% of Denver bike commuters called crashes their top worry.', 'round': 1},
+                {'path': 'research.record[0].contradicts', 'action': 'unlink', 'from': '4', 'to': '', 'round': 1},
+                {'path': 'research.stories[0]', 'action': 'drop', 'from': r['stories'][0]['story'], 'to': '', 'round': 1},
+                {'path': 'research.arguments[0].premise', 'action': 'reword', 'from': r['arguments'][0]['premise'], 'to': 'Crash counts outweigh anecdotes.', 'round': 1}]
+            ed = os.path.join(d, 'edits'); os.makedirs(ed)
+            with open(os.path.join(ed, 'riders.json'), 'w') as fh: json.dump({'key': 'riders', 'edits': later, 'filed_after_round': 0}, fh)
+            import subprocess
+            here = os.path.dirname(os.path.abspath(__file__))
+            run = lambda: subprocess.run([sys.executable, os.path.join(here, 'groups', 'apply.py'), '--today', '2026-12-20', '--content', content,
+                                          '--found', os.path.join(self.dir, 'found'), '--waves', os.path.join(self.dir, 'waves'), '--edits', ed,
+                                          '--audit', os.path.join(self.dir, 'audit.json'), '--report', os.path.join(d, 'report.json')], capture_output=True, text=True)
+            out = run()
+            self.assertEqual(out.returncode, 0, out.stderr)
+            p2, e2 = IT.read_csv(content)
+            text = {p['key']: p['text'] for p in p2}
+            self.assertEqual([p['key'] for p in p2], [p['key'] for p in pages], 'every page keeps its address and no page is added')
+            self.assertEqual([(e.get('page'), e.get('section'), e.get('claim')) for e in e2], [(e.get('page'), e.get('section'), e.get('claim')) for e in edges],
+                             'no row is added, taken down or moved')
+            need0 = next(e for e in e2 if e.get('page') == 'riders' and e.get('section') == 'group_need')
+            self.assertEqual(text[need0['drives']], 'A larger share of Denver bike commuters than of other Denver adults ranked traffic safety first in 2023.')
+            self.assertIn('In a 2023 city poll, 52% of Denver bike commuters called crashes their top worry.', text.values())
+            self.assertNotIn(v[2]['finding'], text.values())
+            row = lambda s: [e for e in e2 if e.get('page') == 'riders' and e.get('section') == s]
+            self.assertEqual([e['text'] for e in row('group_split')], ['Commuters and weekend riders want different bike routes.'])
+            self.assertEqual([e['text'] for e in row('group_story')], [r['stories'][0]['story']], 'a drop takes nothing published down')
+            self.assertEqual([e['text'] for e in row('group_premise')], ['Crash counts outweigh stories about traffic.'], 'what a person changed is kept')
+            rec, = row('group_record')
+            self.assertFalse(IT.parse_extra(rec.get('extra')).get('cuts'), 'the wrong link is taken off and the entry kept')
+            self.assertTrue(IT.parse_extra(rec.get('extra')).get('fits'))
+            with open(os.path.join(d, 'report.json')) as fh: rep = json.load(fh)['riders']
+            self.assertEqual([e['action'] for e in rep['edits_refused']], ['drop'])
+            self.assertEqual([b['want'] for b in rep['not_restated']], ['Crash counts outweigh anecdotes.'])
+            with open(os.path.join(content, 'edges.csv')) as fh: e_once = fh.read()
+            with open(os.path.join(content, 'pages.csv')) as fh: p_once = fh.read()
+            out = run()
+            self.assertEqual(out.returncode, 0, out.stderr)
+            self.assertIn('restate 0 published sentences', out.stdout)
+            with open(os.path.join(content, 'edges.csv')) as fh: self.assertEqual(fh.read(), e_once, 'filing again changes nothing')
+            with open(os.path.join(content, 'pages.csv')) as fh: self.assertEqual(fh.read(), p_once)
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
     def test_filing_again_changes_nothing(self):
         with open(os.path.join(self.content, 'edges.csv')) as fh: before = fh.read()
         self.assertIn('already filed', self.run_filer())
@@ -1030,6 +1088,14 @@ class TheEdits(unittest.TestCase):
         done, _, refused = self.A.apply_edits(FOUND, got['edits'])
         self.assertEqual(refused, [], 'the second round reads the words the first round left')
         self.assertTrue(done['research']['needs'][0]['tie_claim'].endswith('in the 2023 city poll.'))
+        # a group filed before its page was read says so in its edits file, and every round keeps it saying so
+        filed = os.path.join(self.dir, 'filed')
+        os.makedirs(filed, exist_ok=True)
+        with open(os.path.join(filed, 'riders.json'), 'w') as fh: json.dump({'key': 'riders', 'edits': [], 'filed_after_round': 0}, fh)
+        C.kept_edits([first], out=filed)
+        C.kept_edits([run(os.path.join(self.dir, 'r2'), second, [True])], out=filed, rnd=2)
+        with open(os.path.join(filed, 'riders.json')) as fh: self.assertEqual(json.load(fh).get('filed_after_round'), 0)
+        with open(os.path.join(out, 'riders.json')) as fh: self.assertNotIn('filed_after_round', json.load(fh))
 
     def test_the_second_readers_objection_to_a_tie_can_be_reworded_and_never_dropped(self):
         frm = FOUND['verdicts']['ties'][0]['objection']

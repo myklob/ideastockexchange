@@ -16,7 +16,9 @@ is left out and reported. For each group:
 A finding is filed under its tie only when the second reader found the tie shown or weak: findings that do not bear
 on the tie would raise Drives for a reason that is not one. Every sentence that becomes a page is held to
 standalone.py, and one that fails is held back and listed, with whatever rested on it. A group already in groups.csv
-is left as it is: the tables only grow, and nothing argued is deleted.
+is left as it is: the tables only grow, and nothing argued is deleted. The one exception is a group filed before its
+page was read: its edits file says after which round it was filed, and the rounds written later are put into its
+published sentences where they stand (restate_edits), each page keeping its address and each row its place.
 
 Before a group is filed, the wording edits in edits/<key>.json that a third reader let stand are applied to a copy of
 what was found (apply_edits); found/<key>.json itself is never changed, so the research stays as it was written.
@@ -383,22 +385,28 @@ def bad_words(text):
 
 
 class Filer:
-    def __init__(self, tables, today):
-        self.t, self.today = tables, today
+    def __init__(self, tables, today, lenient=False):
+        """lenient holds nothing back, for a trial filing that only has to say what each sentence would be."""
+        self.t, self.today, self.lenient = tables, today, lenient
         self.pages, self.edges, self.groups = [], [], []
+        self.asked = []
         self.report = {}
         self.text_key = {clean(p.get('text')): p['key'] for p in tables.pages if p.get('text')}
+
+    def bad(self, text): return None if self.lenient else bad_words(text)
 
     def page(self, text, kind='claim', key_text=None, **fields):
         """The page for a sentence: an existing page with the same words and kind, or a new one, whose address is made
         from key_text where one is given (a need's address leads with the group's stem, not its full name)."""
         text = clean(text)
+        wrote = {'text': text, **{k: clean(v) if isinstance(v, str) else v for k, v in fields.items() if v not in (None, '')}}
         same = self.text_key.get(text)
-        if same and (self.t.by_key.get(same) or {}).get('kind', 'claim') == kind: return same, False
+        if same and (self.t.by_key.get(same) or {}).get('kind', 'claim') == kind:
+            self.asked.append((same, wrote)); return same, False
         key = self.t.new_key(key_text or text)
-        pg = {'key': key, 'kind': kind, 'text': text}
-        pg.update({k: clean(v) if isinstance(v, str) else v for k, v in fields.items() if v not in (None, '')})
+        pg = {'key': key, 'kind': kind, **wrote}
         self.pages.append(pg); self.t.by_key[key] = pg; self.text_key[text] = key
+        self.asked.append((key, wrote))
         return key, True
 
     def row(self, **r):
@@ -407,7 +415,7 @@ class Filer:
     def finding(self, tie, ev, side, rep):
         """A confirmed finding filed on the tie's page, for it (agree) or against it (disagree)."""
         text = cap(ev.get('finding'))
-        why = bad_words(text)
+        why = self.bad(text)
         if why: rep['held'].append({'what': 'finding', 'text': text, 'why': why}); return False
         key, _ = self.page(text, parent=tie, etype=tier(ev.get('kind'), text, ev.get('url')))
         if any(e.get('page') == tie and e.get('claim') == key for e in self.edges): return True
@@ -448,7 +456,7 @@ class Filer:
             need, tie_text = cap(n.get('need')), cap(n.get('tie_claim'))
             mark = unfit_mark(audit.get(str(i)))
             if mark: rep['unfit'].append({'need': need, 'tie': tie_text, 'fault': mark['unfit']})
-            why = bad_words(need) or bad_words(tie_text)
+            why = self.bad(need) or self.bad(tie_text)
             if why: rep['held'].append({'what': 'need', 'text': need, 'tie': tie_text, 'why': why}); continue
             for ev in [x for x in (n.get('evidence') or []) + (n.get('against') or []) if x.get('_drop')]:
                 rep['dropped'].append({'what': 'finding', 'text': cap(ev.get('finding') or ev.get('point')), 'why': ev['_drop']})
@@ -469,7 +477,7 @@ class Filer:
                 if ev: self.finding(tk, ev, 'disagree', rep)
             obj = cap((ties.get(i) or {}).get('objection'))
             if obj:
-                ow = bad_words(obj)
+                ow = self.bad(obj)
                 if ow: rep['held'].append({'what': 'objection', 'text': obj, 'why': ow})
                 else:
                     url = str((ties.get(i) or {}).get('objection_url') or '').strip()
@@ -501,7 +509,7 @@ class Filer:
                 if it.get('_drop'): rep['dropped'].append({'what': section, 'text': text, 'why': it['_drop']}); continue
                 ev = judged(verdicts, f'{prefix}{i}', it.get('evidence'))
                 if not ev or not text: rep['dropped'].append({'what': section, 'text': text, 'why': 'not confirmed'}); continue
-                if speaks(text): rep['held'].append({'what': section, 'text': text, 'why': bad_words(text)}); continue
+                if not self.lenient and speaks(text): rep['held'].append({'what': section, 'text': text, 'why': bad_words(text)}); continue
                 x = {'finding': cap(ev.get('finding')), 'url': ev['url'], 'checked': self.today}
                 if more: x.update(more(it, ev))
                 self.row(page=key, section=section, side=side(it) if side else None, text=text, source=source_of(ev, ev['_moved']), extra=extra(x))
@@ -631,6 +639,105 @@ def ask_filed(tables, key, found):
     return n
 
 
+# Seven groups were filed (2026-12-19) before a reader went over any group page. Their edits are written later and
+# marked so: the edits file says after which round the group was filed ("filed_after_round"), and a later round is
+# put into the published sentences where they stand. Nothing published is taken down and no row moves, because the
+# fact-check record names rows by their place, so a drop is refused and every page keeps its address. The filer is
+# run twice in trial, on the research as filed and as edited, holding nothing back so that both trials file the same
+# entries in the same order; each sentence and figure that differs between them is restated, and only where the
+# published words are still word for word what the first trial writes, so nothing a person has changed since is lost.
+PAGE_FIELDS = ('text', 'value', 'measured_by', 'etype', 'parent')
+ROW_FIELDS = ('side', 'text', 'source', 'category')
+KEY_FIELDS = ('page', 'claim', 'drives')
+
+
+def trial(content, wave, found, audit, today):
+    f = Filer(K.Tables(content), today, lenient=True)
+    f.group(wave, found, audit)
+    return f
+
+
+def restate_edits(tables, content, key, wave, found, edits, filed_after, audit, today):
+    """Restate a filed group's published sentences with the rounds of edits written after it was filed. Returns
+    (sentences and figures changed, edits applied, edits refused, what could not be restated and why)."""
+    later = [e for e in edits or [] if (e.get('round') or 1) > filed_after]
+    if not later: return 0, [], [], []
+    was = apply_edits(found, [e for e in edits if (e.get('round') or 1) <= filed_after])[0]
+    refused = [dict(e, refused='a group already filed keeps every entry, so a drop is not applied: reword it instead')
+               for e in later if e.get('action') == 'drop']
+    now, done, no = apply_edits(was, [e for e in later if e.get('action') != 'drop'])
+    refused += no
+    old, new = trial(content, wave, was, audit, today), trial(content, wave, now, audit, today)
+    if len(old.asked) != len(new.asked) or len(old.edges) != len(new.edges) or len(old.groups) != len(new.groups):
+        return 0, [], refused + [dict(e, refused='the edits would file the group in another shape') for e in done], []
+    by = tables.by_key
+    # a page is the published one either trial names: the first before it is restated, the second after (a rerun)
+    pub = {}
+    for (ok, _), (nk, _) in zip(old.asked, new.asked):
+        k = ok if ok in by else nk if nk in by else None
+        if k: pub.setdefault(ok, k); pub.setdefault(nk, k)
+    mapped = lambda v: ';'.join(pub.get(x, x) for x in str(v).split(';')) if v else v
+
+    def as_published(e):
+        e = {f: (mapped(v) if f in KEY_FIELDS else v) for f, v in e.items()}
+        x = IT.parse_extra(e.get('extra'))
+        for k in ('fits', 'cuts'):
+            if x.get(k): x[k] = mapped(x[k])
+        return e, x
+    ident = lambda e: (e.get('page'), e.get('section'), e.get('claim') or '', '' if e.get('claim') else clean(e.get('text')))
+    index = {}
+    for e in tables.edges: index.setdefault(ident(e), []).append(e)
+    pairs = [(as_published(o), as_published(n)) for o, n in zip(old.edges, new.edges)]
+    hits = [index.get(ident(o)) or index.get(ident(n)) or [] for (o, _), (n, _) in pairs]
+    mine = {id(h[0]) for h in hits if len(h) == 1}
+    elsewhere = {e.get(f) for e in tables.edges if id(e) not in mine for f in KEY_FIELDS if e.get(f)}
+    changed, blocked = 0, []
+
+    def put(cell, field, ov, nv, what):
+        nonlocal changed
+        ov, nv, now_ = ov or '', nv or '', cell.get(field) or ''
+        if ov == nv or now_ == nv: return False
+        if now_ != ov: blocked.append({'what': what, 'field': field, 'want': nv, 'why': 'the published words are not what the filing wrote'}); return False
+        if nv: cell[field] = nv
+        else: cell.pop(field, None)
+        changed += 1
+        return True
+
+    for (ok, ow), (nk, nw) in zip(old.asked, new.asked):
+        ok = pub.get(ok)
+        p = by.get(ok)
+        if p is None:
+            if ow != nw: blocked.append({'what': ow.get('text'), 'field': 'text', 'want': nw.get('text'), 'why': 'no such page is published'})
+            continue
+        ow, nw = dict(ow, parent=mapped(ow.get('parent'))), dict(nw, parent=mapped(nw.get('parent')))
+        for f in PAGE_FIELDS:
+            if (ow.get(f) or '') == (nw.get(f) or ''): continue
+            if f == 'text':
+                if ok in elsewhere and (p.get('text') or '') != (nw.get('text') or ''):
+                    blocked.append({'what': ow.get('text'), 'field': f, 'want': nw.get(f), 'why': 'another page lists it too'}); continue
+                why = bad_words(nw.get(f))
+                if why: blocked.append({'what': ow.get('text'), 'field': f, 'want': nw.get(f), 'why': why}); continue
+            put(p, f, ow.get(f), nw.get(f), ow.get('text'))
+    for ((o, ox), (n, nx)), h in zip(pairs, hits):
+        if all((o.get(f) or '') == (n.get(f) or '') for f in ROW_FIELDS + KEY_FIELDS) and ox == nx: continue
+        if len(h) != 1:
+            blocked.append({'what': o.get('text') or o.get('claim'), 'field': o.get('section'), 'want': n.get('text') or n.get('claim'),
+                            'why': 'no one published row is the one the filing wrote'}); continue
+        a = h[0]
+        for f in ROW_FIELDS + KEY_FIELDS:
+            if f == 'text' and (o.get(f) or '') != (n.get(f) or ''):
+                why = bad_words(n.get(f)) if n.get('section') != 'group_gap' else None
+                if why: blocked.append({'what': o.get(f), 'field': f, 'want': n.get(f), 'why': why}); continue
+            put(a, f, o.get(f), n.get(f), o.get('text') or o.get('claim'))
+        ax = IT.parse_extra(a.get('extra'))
+        if any([put(ax, k, ox.get(k), nx.get(k), o.get('text') or o.get('claim')) for k in sorted(set(ox) | set(nx))]):
+            a['extra'] = IT.fmt_extra(ax)
+    g = next((g for g in tables.groups if g.get('key') == key), None)
+    if g and old.groups and new.groups:
+        for f in sorted(set(old.groups[0]) | set(new.groups[0])): put(g, f, old.groups[0].get(f), new.groups[0].get(f), key)
+    return changed, done, refused, blocked
+
+
 def main():
     a = sys.argv[1:]
     get = lambda flag, default=None: a[a.index(flag) + 1] if flag in a else default
@@ -652,14 +759,26 @@ def main():
         if only and key not in only: continue
         ef = os.path.join(get('--edits', os.path.join(HERE, 'edits')), key + '.json')
         if key in have:
-            # a filed group's own rows take no edits, but what is read from its research to mark them is read as edited,
-            # so a question an editor dropped is not put back
-            found = apply_edits(found, json.load(open(ef)).get('edits') if os.path.exists(ef) else [])[0]
+            # a filed group's own rows take no edits, unless they were written after it was filed (restate_edits), but
+            # what is read from its research to mark them is read as edited, so a question an editor dropped is not put back
+            ed = json.load(open(ef)) if os.path.exists(ef) else {}
+            edits, after = ed.get('edits') or [], ed.get('filed_after_round')
+            said = ''
+            if after is not None:
+                audit = {i: v for i, v in (audits.get(key) or {}).items() if v.get('unfit')}
+                n, done, refused, blocked = restate_edits(tables, content, key, waves[key], found, edits, after, audit, today)
+                filer.report[key] = {'restated': n, 'edits': len(done), 'edits_refused': refused, 'not_restated': blocked}
+                if done or refused or blocked:
+                    said = (f'; {len(done)} later edits restate {n} published sentences and figures'
+                            + (f', {len(refused)} refused' if refused else '') + (f', {len(blocked)} not restated' if blocked else '') + ' (see the report)')
+                changed |= bool(n)
+                edits = [e for e in edits if (e.get('round') or 1) <= after or e.get('action') != 'drop']
+            found = apply_edits(found, edits)[0]
             marked = mark_filed(tables, key, found, {i: v for i, v in (audits.get(key) or {}).items() if v.get('unfit')})
             asked = ask_filed(tables, key, found)
             restated = restate_record(tables, key, found)
             reread = restate_reading(tables, key, found)
-            print(f'{key}: already filed, left as it is' + (f'; {marked} unfit ties marked on its rows' if marked else '')
+            print(f'{key}: already filed' + (said or ', left as it is') + (f'; {marked} unfit ties marked on its rows' if marked else '')
                   + (f'; {asked} typed figures given the question they answer' if asked else '')
                   + ('; its record note no longer repeats the comparison' if restated else '')
                   + (f'; {reread} typed figures restated' if reread else '')); changed |= bool(marked or asked or restated or reread)

@@ -322,13 +322,17 @@ def kept_edits(dirs, out=os.path.join(HERE, 'edits'), rnd=1):
             else: turned.append(dict(e, check=(c or {}).get('reason') or 'no checker read it', round=rnd))
         unfixed = [dict(u, round=rnd) for u in res.get('unfixed') or []]
         path = os.path.join(out, key + '.json')
-        if rnd > 1 and os.path.exists(path):
+        was = {}
+        if os.path.exists(path):
             with open(path, encoding='utf-8') as fh: was = json.load(fh)
+        if rnd > 1:
             before = lambda xs: [x for x in xs or [] if (x.get('round') or 1) < rnd]
             kept, turned, unfixed = before(was.get('edits')) + kept, before(was.get('turned_down')) + turned, before(was.get('unfixed')) + unfixed
         os.makedirs(out, exist_ok=True)
+        # a group filed before its page was read says so, and keeps saying so through every round (apply.restate_edits)
+        after = {'filed_after_round': was['filed_after_round']} if 'filed_after_round' in was else {}
         with open(path, 'w', encoding='utf-8') as fh:
-            json.dump({'key': key, 'edits': kept, 'turned_down': turned, 'unfixed': unfixed}, fh, indent=1, ensure_ascii=False)
+            json.dump({'key': key, 'edits': kept, 'turned_down': turned, 'unfixed': unfixed, **after}, fh, indent=1, ensure_ascii=False)
         done[key] = (sum(1 for x in kept if (x.get('round') or 1) == rnd), len([x for x in turned if (x.get('round') or 1) == rnd]))
     return done
 
